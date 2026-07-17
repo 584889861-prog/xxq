@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 201,
+  "inputContentHash": "sha256:9927fbe8cb41f2a448f02de3afc4ee5decdc2bba5288be629bf485d67a332a0b",
+  "authorAgent": "author:q201-imagenet-scale-boundary",
+  "reviewerAgent": "reviewer:q201-blind",
+  "reviewedContentHash": "sha256:10e23a04733ef1c977d8f29844c9c9ece72da278dca3f32c0e59d546dea98783",
+  "independentAnswerDocumentHash": "sha256:c802db127f38b2b8584eab30c7b746f99b6a0e0c11594643a34a11888b51aa81",
+  "independentAnswer": "C",
+  "authorProposedAnswer": "C",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "正式500题库、封存盲答与分析均绑定第201题输入哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "题号、ImageNet规模题干、四个数量级和历史C一致。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "作者、盲答、来源检索和写后复核身份分离。"},
+    "optionCoverageComplete": {"passed": true, "notes": "万、百万、千万和亿均用10次幂及对象边界解释。"},
+    "terminologyComplete": {"passed": true, "notes": "ImageNet、synset、ILSVRC与数量级均含定义、机制和边界。"},
+    "evidenceTraceable": {"passed": true, "notes": "ImageNet官方下载页、ILSVRC官方页和CVPR论文均有URL、定位、短摘录与SHA-256。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "官方统计直接支持全量约14.2M，竞赛页直接证明1.2M是子集。"},
+    "visualConceptBound": {"passed": true, "notes": "图绑定全量/子集集合、科学计数法、版本轴和数量级阶梯。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "1600×1000源PNG、提示词、WebP和声明哈希一致。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "14,197,122与1.2M的指数、集合嵌套和A-D数量级均准确；复核发现的旧年份标签已改为核验于2026-07。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "历史、盲答、作者、复核和计分答案均为C。"},
+    "correctionAuditComplete": {"passed": true, "notes": "原答案C经独立复核保留，没有答案修正。"},
+    "noUnsafeContent": {"passed": true, "notes": "只展示公开数据集统计与示意缩略图，不含凭据或个人敏感数据。"}
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "C",
+    "reason": "ImageNet官方全量统计约1.42×10^7，属于千万张；约1.2×10^6只属于ILSVRC分类训练子集，C唯一符合题干对象。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-17T16:20:00+08:00"
+}

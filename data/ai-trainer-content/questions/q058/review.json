@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 58,
+  "inputContentHash": "sha256:5bb7fbf7ac3a5f770e793db362bcd9f6e5357df89a2758b19bdd799dd722bf52",
+  "authorAgent": "author:q058-image-video-annotation-differences-20260715",
+  "reviewerAgent": "reviewer:q058-zero-contact-blind",
+  "reviewedContentHash": "sha256:1a92f8028ea9eb3b625a3afbbf60ab49592a3e2b37af28e4011b54d35e6802d3",
+  "independentAnswerDocumentHash": "sha256:f4a585303bb0d8782f551532e938df30d6d9423fc9a5a6b5522341e241687229",
+  "independentAnswer": "D",
+  "authorProposedAnswer": "D",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "临时输入快照、封存盲答和作者分析均引用同一 inputContentHash；规范化重算题干、A-D选项与原答案D后哈希一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "输入、封存盲答、作者分析、八条证据编号、教学图路径和本复核文件均对应第058题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者为 author:q058-image-video-annotation-differences-20260715，复核者沿用已封存且未接触作者分析时作答的 reviewer:q058-zero-contact-blind，身份与角色前缀不同。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A-D均有独立结论和边界：A解释帧序列与跨帧关系，B把模糊洞察力限定为额外时序信息，C同时说明前序帧辅助与遮挡失败条件，D限定在同目标、同粒度、同质量要求的可比任务中。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "十个术语覆盖图像标注、视频帧序列、时空标注、实例关联、跟踪、遮挡、插值外推、时序一致性、时序洞察和可比难度；每项均含定义、机制、边界和关联知识。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "八条证据均具有稳定evidenceId、已登记sourceId、HTTPS来源、网页章节或PDF页码、短摘录及其哈希、本地路径和工件哈希；四个sourceId全部存在于最新来源目录，四个本地工件SHA-256复算一致。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "AWS官方文档支撑帧序列、同一实例ID和Predict next人工校正；WACV论文支撑视频标注耗时、插值外推和既有标注引导；ICCV论文给出视频时间边界标注比图像标注更难的具体同行评审实例；CVPR论文同时支撑视频时序潜力与部分任务不依赖时序的限制。各证据均保留任务边界。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书以同一街景为对照，左侧单张图只表达类别、位置和轮廓，右侧四帧视频明确加入骑行者#7、时间轴、轨迹、跨帧同一ID、遮挡辅助与一致性检查，并设A-D判别区。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "PNG源图与发布WebP均为1600×1000；PNG哈希ac89ebfa…68aea、WebP哈希f141102a…148da与分析记录一致，prompt-v1和requiredStructures均存在。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "原图目检确认t1至t4顺序正确，四帧保持骑行者#7，第三帧由路柱造成部分遮挡并以虚线候选框和前序箭头表示辅助推断，底部明确视频通常更耗时、更复杂，同时把B写为需限定任务、D写为同类任务下方向错误；没有把辅助误画成保证恢复。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "封存独立答案D、作者original/proposed/grading答案D、confirmed状态、correction.newAnswer=D及板书D红叉完全一致；B的partially-correct状态在正文和板书均表现为术语边界，而非第二个计分错误项。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者保留originalAnswer=D，correction.required=false、newAnswer=D、reason=null、evidenceIds为空，符合确认原答案且无需纠错的审计结构。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "分析、来源和资产元数据使用仓库相对路径与公开HTTPS来源，无敏感凭据、个人隐私、可执行HTML注入或不安全操作指令。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "D",
+    "reason": "封存盲答与作者结论独立一致，D可以作为本题唯一明确错误项。A由视频帧序列、实例ID和轨迹等新增结构支撑；C在目标跟踪语境中成立，因为前序可见帧和同一ID历史可辅助当前部分遮挡帧的身份与位置判断，作者同时明确该辅助不保证成功。D在标注目标、空间粒度和质量要求可比的通常比较下方向相反：视频还需处理多帧、关联、轨迹、遮挡、插值或外推及一致性检查，同行评审来源也给出视频标注耗时和视频时间边界标注更难的实例。B的“洞察力”确非规范指标，但作者没有把它写成无条件优势，而是用CVPR论文把它还原为视频可提供单图之外的事件时序、因果和动态线索，并同时引用“部分任务不需要时序理解”的反例限制其外延；因此它属于可教学化的模糊表述，不与D构成同等级的明确错误。解析、证据和教学图都保留了不同任务可能发生难度反转的边界，没有把“视频通常更复杂”升级为绝对定律。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-15T21:43:48+08:00"
+}

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "examId": 2026070501,
-  "generatedFromResolvedAt": "2026-07-15T18:37:32.3141515+08:00",
-  "count": 29,
+  "generatedFromResolvedAt": "2026-07-17T18:46:00+08:00",
+  "count": 74,
   "items": [
     {
       "questionNumber": 2,
@@ -1934,6 +1934,2301 @@
       }
     },
     {
+      "questionNumber": 52,
+      "question": "关于图像标注中的 3D 包围框说法错误的是（ ）。",
+      "status": "ambiguous",
+      "originalAnswer": "B",
+      "gradingAnswer": null,
+      "gradingEligible": false,
+      "reason": "现有证据与独立复核未形成唯一答案，等待进一步核验。",
+      "evidence": [
+        {
+          "evidenceId": "q052-evidence-01",
+          "sourceId": "nuscenes-devkit-schema-3d-box",
+          "sourceTitle": "nuScenes Database Schema — sample_annotation and calibrated_sensor",
+          "sourceUrl": "https://github.com/nutonomy/nuscenes-devkit/blob/master/docs/schema_nuscenes.md",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "sample_annotation — translation"
+        },
+        {
+          "evidenceId": "q052-evidence-02",
+          "sourceId": "nuscenes-devkit-schema-3d-box",
+          "sourceTitle": "nuScenes Database Schema — sample_annotation and calibrated_sensor",
+          "sourceUrl": "https://github.com/nutonomy/nuscenes-devkit/blob/master/docs/schema_nuscenes.md",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "sample_annotation — size"
+        },
+        {
+          "evidenceId": "q052-evidence-03",
+          "sourceId": "nuscenes-devkit-schema-3d-box",
+          "sourceTitle": "nuScenes Database Schema — sample_annotation and calibrated_sensor",
+          "sourceUrl": "https://github.com/nutonomy/nuscenes-devkit/blob/master/docs/schema_nuscenes.md",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "sample_annotation — rotation"
+        },
+        {
+          "evidenceId": "q052-evidence-04",
+          "sourceId": "nuscenes-devkit-schema-3d-box",
+          "sourceTitle": "nuScenes Database Schema — sample_annotation and calibrated_sensor",
+          "sourceUrl": "https://github.com/nutonomy/nuscenes-devkit/blob/master/docs/schema_nuscenes.md",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "calibrated_sensor"
+        },
+        {
+          "evidenceId": "q052-evidence-05",
+          "sourceId": "nvidia-tlt-kitti-object-format",
+          "sourceTitle": "Data Input for Object Detection — KITTI Format",
+          "sourceUrl": "https://docs.nvidia.com/metropolis/TLT/archive/tlt-30/text/object_detection/dataset_format.html",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "KITTI data format — 3-D dimension"
+        },
+        {
+          "evidenceId": "q052-evidence-06",
+          "sourceId": "nvidia-tlt-kitti-object-format",
+          "sourceTitle": "Data Input for Object Detection — KITTI Format",
+          "sourceUrl": "https://docs.nvidia.com/metropolis/TLT/archive/tlt-30/text/object_detection/dataset_format.html",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "KITTI data format — Rotation_y"
+        },
+        {
+          "evidenceId": "q052-evidence-07",
+          "sourceId": "mousavian-cvpr-2017-3d-bounding-box",
+          "sourceTitle": "3D Bounding Box Estimation Using Deep Learning and Geometry",
+          "sourceUrl": "https://openaccess.thecvf.com/content_cvpr_2017/papers/Mousavian_3D_Bounding_Box_CVPR_2017_paper.pdf",
+          "locatorKind": "page",
+          "pageNumber": 2,
+          "sectionTitle": "Introduction"
+        },
+        {
+          "evidenceId": "q052-evidence-08",
+          "sourceId": "mousavian-cvpr-2017-3d-bounding-box",
+          "sourceTitle": "3D Bounding Box Estimation Using Deep Learning and Geometry",
+          "sourceUrl": "https://openaccess.thecvf.com/content_cvpr_2017/papers/Mousavian_3D_Bounding_Box_CVPR_2017_paper.pdf",
+          "locatorKind": "page",
+          "pageNumber": 3,
+          "sectionTitle": "3. Geometric Reasoning in 3D"
+        },
+        {
+          "evidenceId": "q052-evidence-09",
+          "sourceId": "stanford-cs231a-camera-models",
+          "sourceTitle": "CS231A Course Notes 1: Camera Models",
+          "sourceUrl": "https://web.stanford.edu/class/cs231a/course_notes/01-camera-models.pdf",
+          "locatorKind": "page",
+          "pageNumber": 6,
+          "sectionTitle": "4. Going to digital image space"
+        },
+        {
+          "evidenceId": "q052-evidence-10",
+          "sourceId": "stanford-cs231a-camera-models",
+          "sourceTitle": "CS231A Course Notes 1: Camera Models",
+          "sourceUrl": "https://web.stanford.edu/class/cs231a/course_notes/01-camera-models.pdf",
+          "locatorKind": "page",
+          "pageNumber": 7,
+          "sectionTitle": "4.1.1 Introduction to the Camera Matrix Model — Equation 4"
+        }
+      ],
+      "agents": {
+        "author": "author:q052-3d-bbox-projection-audit-20260715",
+        "reviewer": "reviewer:q052-strict-blind",
+        "adjudicator": "adjudicator:q052-3d-projection-20260715"
+      },
+      "hashes": {
+        "inputContentHash": "sha256:2b4bc5bc36066ce0d665efa19612d1eab03846f6455442aa615300c4d5ba9529",
+        "contentHash": "sha256:ea23b243975e962230c271b9b81d595bb0809e8a9cc8f5f19114fde6ed9d752e",
+        "analysisContentHash": "sha256:7c83b737268e2b495cd618c7c75cceeb5ec3edc5c4194bf11f29b34ffc6625f0",
+        "independentAnswerContentHash": "sha256:638e97d61f839379dab2054b637cdfa48fb6d23512b6a422f922ba5ce3dd4aab",
+        "reviewContentHash": "sha256:5ebe2b6bfab4dcffcb03f7c10d5178cd2b1f04a232f058050d25d8f997df6496",
+        "adjudicationContentHash": "sha256:75099c94d4a325058648bd6d5c13a4b493344804129592a3e23b2cb307928823"
+      }
+    },
+    {
+      "questionNumber": 53,
+      "question": "机器学习需要精确标注的数据来运行模型，体现了数据标注中关于（ ）的挑战。",
+      "status": "ambiguous",
+      "originalAnswer": "B",
+      "gradingAnswer": null,
+      "gradingEligible": false,
+      "reason": "现有证据与独立复核未形成唯一答案，等待进一步核验。",
+      "evidence": [
+        {
+          "evidenceId": "q053-evidence-01",
+          "sourceId": "google-developers-what-is-machine-learning",
+          "sourceTitle": "What is Machine Learning?",
+          "sourceUrl": "https://developers.google.com/machine-learning/intro-to-ml/what-is-ml",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Page Summary and Types of ML Systems"
+        },
+        {
+          "evidenceId": "q053-evidence-02",
+          "sourceId": "nist-image-quality-classification-accuracy",
+          "sourceTitle": "Image Quality and Classification Accuracy",
+          "sourceUrl": "https://www.nist.gov/itl/ai/applied-ai-research-group/image-quality-and-classification-accuracy",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Project Overview and Research Focus"
+        },
+        {
+          "evidenceId": "q053-evidence-03",
+          "sourceId": "nist-dads-complexity-definition",
+          "sourceTitle": "complexity",
+          "sourceUrl": "https://www.nist.gov/dads/HTML/complexity.html",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Definition"
+        },
+        {
+          "evidenceId": "q053-evidence-04",
+          "sourceId": "stanford-aimi-image-labeling-nlp",
+          "sourceTitle": "Image Labeling & NLP",
+          "sourceUrl": "https://aimi.stanford.edu/research/focal-areas/image-labeling-nlp",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Cross-Modal Weak Supervision"
+        },
+        {
+          "evidenceId": "q053-evidence-05",
+          "sourceId": "nist-tn-2287-human-loop-annotation",
+          "sourceTitle": "Human-in-the-loop Technical Document Annotation: Developing and Validating a System to Provide Machine-Assistance for Domain-Specific Text Analysis",
+          "sourceUrl": "https://www.nist.gov/publications/human-loop-technical-document-annotation-developing-and-validating-system-provide",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Abstract"
+        }
+      ],
+      "agents": {
+        "author": "author:q053-data-annotation-boundary-20260715",
+        "reviewer": "reviewer:q053-fresh-blind",
+        "adjudicator": "adjudicator:q053-label-challenge-20260715"
+      },
+      "hashes": {
+        "inputContentHash": "sha256:38e686b479909997ce34aff54dc01cafd0b409ffd8c585d73a715f4afe9a1e8c",
+        "contentHash": "sha256:05f14f3b1bbb3f6277a020b7172ee26fdc79b29bb1751bd393936776ecd47aec",
+        "analysisContentHash": "sha256:56e244b844e8b3b969f2d5473efeb6a64775bb75f377e957aa1357e0028c832d",
+        "independentAnswerContentHash": "sha256:03e00709b3a8ba37c39a9105d8b5ae9f7a43f15c64cdd713a18a4754b24cc493",
+        "reviewContentHash": "sha256:34e2c3cc1eae2b1b4716731c66a608563f041d4b2af9287bfe2fc4fe515f2627",
+        "adjudicationContentHash": "sha256:73ac402edb3ed10e76919b773e9c5605899e0004d716440f3ec8836da3d8f27a"
+      }
+    },
+    {
+      "questionNumber": 54,
+      "question": "常见的图像标注类型中的（ ）最常用的应用场景是自动驾驶领域，用来识别车道及\n边界。",
+      "status": "ambiguous",
+      "originalAnswer": "B",
+      "gradingAnswer": null,
+      "gradingEligible": false,
+      "reason": "现有证据与独立复核未形成唯一答案，等待进一步核验。",
+      "evidence": [
+        {
+          "evidenceId": "q054-evidence-01",
+          "sourceId": "cvf-bdd100k-paper-2020",
+          "sourceTitle": "BDD100K: A Diverse Driving Dataset for Heterogeneous Multitask Learning",
+          "sourceUrl": "https://openaccess.thecvf.com/content_CVPR_2020/html/Yu_BDD100K_A_Diverse_Driving_Dataset_for_Heterogeneous_Multitask_Learning_CVPR_2020_paper.html",
+          "locatorKind": "page",
+          "pageNumber": 4,
+          "sectionTitle": "3.3 Lane Marking"
+        },
+        {
+          "evidenceId": "q054-evidence-02",
+          "sourceId": "ucbdrive-bdd100k-annotation-format",
+          "sourceTitle": "BDD100K Annotation Format",
+          "sourceUrl": "https://github.com/ucbdrive/bdd100k/blob/master/doc/format.md",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Format > Label structure and BDD100K Details"
+        },
+        {
+          "evidenceId": "q054-evidence-03",
+          "sourceId": "cuhk-culane-dataset",
+          "sourceTitle": "CULane Dataset",
+          "sourceUrl": "https://xingangpan.github.io/projects/CULane.html",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Description"
+        },
+        {
+          "evidenceId": "q054-evidence-04",
+          "sourceId": "cuhk-culane-dataset",
+          "sourceTitle": "CULane Dataset",
+          "sourceUrl": "https://xingangpan.github.io/projects/CULane.html",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Downloads > Training and validation images and annotations"
+        },
+        {
+          "evidenceId": "q054-evidence-05",
+          "sourceId": "cuhk-culane-dataset",
+          "sourceTitle": "CULane Dataset",
+          "sourceUrl": "https://xingangpan.github.io/projects/CULane.html",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Tools"
+        },
+        {
+          "evidenceId": "q054-evidence-06",
+          "sourceId": "tensorflow-image-segmentation-tutorial",
+          "sourceTitle": "Image segmentation",
+          "sourceUrl": "https://www.tensorflow.org/tutorials/images/segmentation",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "What is image segmentation?"
+        }
+      ],
+      "agents": {
+        "author": "author:q054-locator-revision-20260715",
+        "reviewer": "reviewer:q054-strict-blind",
+        "adjudicator": "adjudicator:q054-lane-representation-20260715"
+      },
+      "hashes": {
+        "inputContentHash": "sha256:5982d435f0d85418a8bd05441853d48f8b7844eb52c7dd7191f625dd30b923fb",
+        "contentHash": "sha256:2685317b0acf410fa1d30165dbc7adea23a8441961668a7012765e3bdefecf4e",
+        "analysisContentHash": "sha256:4ee550302e9f914e6a5ed6ad504ab5cc44ecd6dba46e40f7b5d56d5be76bc47a",
+        "independentAnswerContentHash": "sha256:f507fab4e8f1a1682bc069e5e93ae2650e5d13e52661d1b065b4167c49ab1b74",
+        "reviewContentHash": "sha256:81978387a3714871695c4fbf615912b4ef7f6086cf75142a289dcb2395b11955",
+        "adjudicationContentHash": "sha256:17a9601e7f21d98ec32436ac7052b0d63c5c8eaf002046bbe3adf4e3e64e0dd8"
+      }
+    },
+    {
+      "questionNumber": 55,
+      "question": "声音的四个基本特征不包括（ ）。",
+      "status": "ambiguous",
+      "originalAnswer": "D",
+      "gradingAnswer": null,
+      "gradingEligible": false,
+      "reason": "现有证据与独立复核未形成唯一答案，等待进一步核验。",
+      "evidence": [
+        {
+          "evidenceId": "q055-evidence-01",
+          "sourceId": "moe-gf3007-universal-phonetic-symbols",
+          "sourceTitle": "中国通用音标符号集（GF 3007—2006）",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_sjzl/ziliao/A19/200602/t20060201_186105.html",
+          "locatorKind": "page",
+          "pageNumber": 6,
+          "sectionTitle": "3.5.1 调高（Pitch）"
+        },
+        {
+          "evidenceId": "q055-evidence-02",
+          "sourceId": "tsinghua-press-putonghua-tutorial-four-elements",
+          "sourceTitle": "《普通话教程（第4版）》第二章 语音概说",
+          "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/073508-01.pdf",
+          "locatorKind": "page",
+          "pageNumber": 3,
+          "sectionTitle": "第二章 语音概说 > 二、语音的物理属性"
+        },
+        {
+          "evidenceId": "q055-evidence-03",
+          "sourceId": "tsinghua-acta-acustica-prosody-prediction-2003",
+          "sourceTitle": "基于数据挖掘算法的汉语合成韵律参数预测方法",
+          "sourceUrl": "https://hcsi.cs.tsinghua.edu.cn/Paper/Paper03/200301.pdf",
+          "locatorKind": "page",
+          "pageNumber": 2,
+          "sectionTitle": "1 韵律参数"
+        },
+        {
+          "evidenceId": "q055-evidence-04",
+          "sourceId": "tsinghua-press-speech-production-timbre",
+          "sourceTitle": "《语音发声实用教程》第一章 语音概说",
+          "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/070261-01.pdf",
+          "locatorKind": "page",
+          "pageNumber": 19,
+          "sectionTitle": "第1章 语音概说 > 音色"
+        },
+        {
+          "evidenceId": "q055-evidence-05",
+          "sourceId": "indiana-university-acoustics-timbre",
+          "sourceTitle": "Acoustics Chapter One: Timbre",
+          "sourceUrl": "https://cmtext.indiana.edu/acoustics/chapter1_timbre.php",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "17. What is Timbre?"
+        }
+      ],
+      "agents": {
+        "author": "author:q055-sound-terminology-20260715-01",
+        "reviewer": "reviewer:q055-zero-contact-blind",
+        "adjudicator": "adjudicator:q055-pitch-terminology-20260715"
+      },
+      "hashes": {
+        "inputContentHash": "sha256:c179c61ab24de0a6e7d183ddaac61af6486aac23db6f84acad3b7a8bd12beda1",
+        "contentHash": "sha256:064e07f8c245d5f2fa949d1db0c91a3f9a739dc1401e5e955ad8c6dd72516aa9",
+        "analysisContentHash": "sha256:77a8c13a88579ead8d5228ff49b6b0b18f18eac1fb5ae16a801f88a87a02ab42",
+        "independentAnswerContentHash": "sha256:91e287add11c34be8bb295cdd414cc35631c277e64ffee06b2faf652d66ea526",
+        "reviewContentHash": "sha256:020e1d47949f64abe864ecde0705e69f9db380cb5e84108e12f7d774170fd893",
+        "adjudicationContentHash": "sha256:a905a92ecd70651ed234d81c6e5f450f617c199576c00f324f45e43eda06a35b"
+      }
+    },
+    {
+      "questionNumber": 57,
+      "question": "文本标注实时检验方法的优点不包括（ ）。",
+      "status": "ambiguous",
+      "originalAnswer": "C",
+      "gradingAnswer": null,
+      "gradingEligible": false,
+      "reason": "现有证据与独立复核未形成唯一答案，等待进一步核验。",
+      "evidence": [
+        {
+          "evidenceId": "q057-evidence-01",
+          "sourceId": "wqxuetang-data-annotation-engineering-realtime-inspection",
+          "sourceTitle": "《数据标注工程》第3章：数据标注质量检验方法（教材节选）",
+          "sourceUrl": "https://wqxuetang.oss-cn-beijing.aliyuncs.com/upload/source/b9/b9b998029aa873b82980d0de94ef80cb",
+          "locatorKind": "page",
+          "pageNumber": 15,
+          "sectionTitle": "3.3.3 数据标注质量检验方法——实时检验方法"
+        },
+        {
+          "evidenceId": "q057-evidence-02",
+          "sourceId": "wqxuetang-data-annotation-engineering-realtime-inspection",
+          "sourceTitle": "《数据标注工程》第3章：数据标注质量检验方法（教材节选）",
+          "sourceUrl": "https://wqxuetang.oss-cn-beijing.aliyuncs.com/upload/source/b9/b9b998029aa873b82980d0de94ef80cb",
+          "locatorKind": "page",
+          "pageNumber": 15,
+          "sectionTitle": "3.3.3 数据标注质量检验方法——实时检验方法"
+        },
+        {
+          "evidenceId": "q057-evidence-03",
+          "sourceId": "aws-sagemaker-label-verification-adjustment",
+          "sourceTitle": "Label verification and adjustment",
+          "sourceUrl": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms-verification-data.html",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Label verification and adjustment"
+        },
+        {
+          "evidenceId": "q057-evidence-04",
+          "sourceId": "aws-sagemaker-mechanical-turk-workforce",
+          "sourceTitle": "Using the Amazon Mechanical Turk Workforce",
+          "sourceUrl": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms-workforce-management-public.html",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Use Mechanical Turk with Ground Truth"
+        },
+        {
+          "evidenceId": "q057-evidence-05",
+          "sourceId": "klie-et-al-2024-annotation-quality-management",
+          "sourceTitle": "Analyzing Dataset Annotation Quality Management in the Wild",
+          "sourceUrl": "https://aclanthology.org/2024.cl-3.1.pdf",
+          "locatorKind": "page",
+          "pageNumber": 8,
+          "sectionTitle": "Figure 2 and Annotation Process"
+        },
+        {
+          "evidenceId": "q057-evidence-06",
+          "sourceId": "klie-et-al-2024-annotation-quality-management",
+          "sourceTitle": "Analyzing Dataset Annotation Quality Management in the Wild",
+          "sourceUrl": "https://aclanthology.org/2024.cl-3.1.pdf",
+          "locatorKind": "page",
+          "pageNumber": 17,
+          "sectionTitle": "Annotator Training through Feedback"
+        },
+        {
+          "evidenceId": "q057-evidence-07",
+          "sourceId": "label-studio-enterprise-quality-management",
+          "sourceTitle": "Label Studio Enterprise Features",
+          "sourceUrl": "https://labelstud.io/guide/enterprise_features",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Low-trust annotator guardrails"
+        },
+        {
+          "evidenceId": "q057-evidence-08",
+          "sourceId": "aws-sagemaker-automated-data-labeling",
+          "sourceTitle": "Automate data labeling",
+          "sourceUrl": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms-automated-labeling.html",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "How It Works"
+        }
+      ],
+      "agents": {
+        "author": "author:q057-realtime-quality-control-boundary-20260715",
+        "reviewer": "reviewer:q057-zero-contact-blind",
+        "adjudicator": "adjudicator:q057-realtime-qc-20260715"
+      },
+      "hashes": {
+        "inputContentHash": "sha256:58e1b5df7f96cae5ef8c7529ab0e1ca8d2c4da069b061eb2917ae9aaa4b6e788",
+        "contentHash": "sha256:5852e5cc004603b5b500ef6e79f60f4e2d7894c2aa2bd341303e35d9b239292b",
+        "analysisContentHash": "sha256:981fdd359bfdb531d84621e5d2bf57032129d9628af1e9a93f73ff528931bd2e",
+        "independentAnswerContentHash": "sha256:2ceff8f3114b4917e3bacb25bb5a62536fd9872ccaf66f1ab1723868664757ec",
+        "reviewContentHash": "sha256:1fbe474507e75cdefd7f686c2ff1a495b0b615741c0e760ba66737b30a3bb187",
+        "adjudicationContentHash": "sha256:b6873cb43a0ffe9dcd08ff163f5d4b07f8575ab09bb775c93ed68432d17cf7cb"
+      }
+    },
+    {
+      "questionNumber": 60,
+      "question": "行为识别数据标注工具的需求不包括（ ）。",
+      "status": "ambiguous",
+      "originalAnswer": "C",
+      "gradingAnswer": null,
+      "gradingEligible": false,
+      "reason": "现有证据与独立复核未形成唯一答案，等待进一步核验。",
+      "evidence": [
+        {
+          "evidenceId": "q060-evidence-01",
+          "sourceId": "zybuluo-video-annotation-tool-requirements",
+          "sourceTitle": "视频标注工具介绍",
+          "sourceUrl": "https://www.zybuluo.com/Matrixzhu/note/1730742",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "需求"
+        },
+        {
+          "evidenceId": "q060-evidence-02",
+          "sourceId": "cvf-ava-action-dataset-2018",
+          "sourceTitle": "AVA: A Video Dataset of Spatio-Temporally Localized Atomic Visual Actions",
+          "sourceUrl": "https://openaccess.thecvf.com/content_cvpr_2018/papers/Gu_AVA_A_Video_CVPR_2018_paper.pdf",
+          "locatorKind": "page",
+          "pageNumber": 1,
+          "sectionTitle": "Abstract and Introduction"
+        },
+        {
+          "evidenceId": "q060-evidence-03",
+          "sourceId": "cvf-ava-action-dataset-2018",
+          "sourceTitle": "AVA: A Video Dataset of Spatio-Temporally Localized Atomic Visual Actions",
+          "sourceUrl": "https://openaccess.thecvf.com/content_cvpr_2018/papers/Gu_AVA_A_Video_CVPR_2018_paper.pdf",
+          "locatorKind": "page",
+          "pageNumber": 1,
+          "sectionTitle": "Introduction"
+        },
+        {
+          "evidenceId": "q060-evidence-04",
+          "sourceId": "cvat-track-mode",
+          "sourceTitle": "Track mode",
+          "sourceUrl": "https://docs.cvat.ai/docs/annotation/manual-annotation/modes/track-mode-basics/",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Basic track creation"
+        },
+        {
+          "evidenceId": "q060-evidence-05",
+          "sourceId": "cvat-video-annotation-vocabulary",
+          "sourceTitle": "Vocabulary",
+          "sourceUrl": "https://docs.cvat.ai/docs/getting_started/vocabulary/",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Track"
+        },
+        {
+          "evidenceId": "q060-evidence-06",
+          "sourceId": "cvf-activitynet-2015",
+          "sourceTitle": "ActivityNet: A Large-Scale Video Benchmark for Human Activity Understanding",
+          "sourceUrl": "https://openaccess.thecvf.com/content_cvpr_2015/papers/Heilbron_ActivityNet_A_Large-Scale_2015_CVPR_paper.pdf",
+          "locatorKind": "page",
+          "pageNumber": 4,
+          "sectionTitle": "Data collection"
+        },
+        {
+          "evidenceId": "q060-evidence-07",
+          "sourceId": "cvf-activitynet-2015",
+          "sourceTitle": "ActivityNet: A Large-Scale Video Benchmark for Human Activity Understanding",
+          "sourceUrl": "https://openaccess.thecvf.com/content_cvpr_2015/papers/Heilbron_ActivityNet_A_Large-Scale_2015_CVPR_paper.pdf",
+          "locatorKind": "page",
+          "pageNumber": 6,
+          "sectionTitle": "Activity classification"
+        }
+      ],
+      "agents": {
+        "author": "author:q060-action-annotation-scope-audit",
+        "reviewer": "reviewer:q060-zero-contact-blind",
+        "adjudicator": "adjudicator:q060-action-tool-scope-20260715"
+      },
+      "hashes": {
+        "inputContentHash": "sha256:e3025ae459cc52d7c48b1cd203da4eb5ec09b48de717476f95dd13564059fadc",
+        "contentHash": "sha256:d235ba2cf3a6aaa048dcb6871d3aa777684d9b75d6d525c06fd10de9a129b034",
+        "analysisContentHash": "sha256:0394598d673c79289ef22c2307310ed39a13ec34504d469a6635ccffceab9aef",
+        "independentAnswerContentHash": "sha256:1de3e787673eca7a4e795787413de7fbfbc04184f92c7ad288bba6203acbf1ce",
+        "reviewContentHash": "sha256:6887c46d589caf38ce6ab70db8b2c9b475652aaf474b8185c61ef6c7d4aa5b68",
+        "adjudicationContentHash": "sha256:f02e52063f7036f571acd2f842de2f87a4e656c7cb774495fe3dd88e805134ba"
+      }
+    },
+    {
+      "questionNumber": 63,
+      "question": "Kettle 的最大优势是其（ ）的特性。",
+      "status": "ambiguous",
+      "originalAnswer": "A",
+      "gradingAnswer": null,
+      "gradingEligible": false,
+      "reason": "现有证据与独立复核未形成唯一答案，等待进一步核验。",
+      "evidence": [
+        {
+          "evidenceId": "q063-evidence-01",
+          "sourceId": "pentaho-kettle-upstream-readme-q063",
+          "sourceTitle": "Pentaho Data Integration (ETL) a.k.a Kettle",
+          "sourceUrl": "https://raw.githubusercontent.com/pentaho/pentaho-kettle/master/README.md",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Project heading"
+        },
+        {
+          "evidenceId": "q063-evidence-02",
+          "sourceId": "pentaho-kettle-upstream-readme-q063",
+          "sourceTitle": "Pentaho Data Integration (ETL) a.k.a Kettle",
+          "sourceUrl": "https://raw.githubusercontent.com/pentaho/pentaho-kettle/master/README.md",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Packaging"
+        },
+        {
+          "evidenceId": "q063-evidence-03",
+          "sourceId": "pentaho-kettle-license-q063",
+          "sourceTitle": "Pentaho Developer Edition 10.3 License",
+          "sourceUrl": "https://raw.githubusercontent.com/pentaho/pentaho-kettle/master/LICENSE.TXT",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "License header"
+        },
+        {
+          "evidenceId": "q063-evidence-04",
+          "sourceId": "pentaho-kettle-license-q063",
+          "sourceTitle": "Pentaho Developer Edition 10.3 License",
+          "sourceUrl": "https://raw.githubusercontent.com/pentaho/pentaho-kettle/master/LICENSE.TXT",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Business Source License terms"
+        },
+        {
+          "evidenceId": "q063-evidence-05",
+          "sourceId": "pentaho-pdi-graphical-interface-q063",
+          "sourceTitle": "Pentaho configuration — PDI graphical interface",
+          "sourceUrl": "https://docs.pentaho.com/install/pentaho-configuration",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "PDI design tools and utilities"
+        },
+        {
+          "evidenceId": "q063-evidence-06",
+          "sourceId": "pentaho-pdi-graphical-interface-q063",
+          "sourceTitle": "Pentaho configuration — PDI graphical interface",
+          "sourceUrl": "https://docs.pentaho.com/install/pentaho-configuration",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "PDI design tools and utilities"
+        },
+        {
+          "evidenceId": "q063-evidence-07",
+          "sourceId": "pentaho-pdi-getting-started-q063",
+          "sourceTitle": "Getting started with Pentaho Data Integration",
+          "sourceUrl": "https://docs.pentaho.com/pdia-try-pdia/getting-started-with-pdi",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "PDI tutorial"
+        },
+        {
+          "evidenceId": "q063-evidence-08",
+          "sourceId": "pentaho-pdi-getting-started-q063",
+          "sourceTitle": "Getting started with Pentaho Data Integration",
+          "sourceUrl": "https://docs.pentaho.com/pdia-try-pdia/getting-started-with-pdi",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Create a new transformation"
+        },
+        {
+          "evidenceId": "q063-evidence-09",
+          "sourceId": "electronic-industry-press-kettle-textbook-q063",
+          "sourceTitle": "《人工智能数据处理》Kettle 教材节选",
+          "sourceUrl": "https://oss0.changxianggu.com/book/chapter/35_9787121432934.pdf",
+          "locatorKind": "page",
+          "pageNumber": 46,
+          "sectionTitle": "2.4.1 Kettle 概述"
+        },
+        {
+          "evidenceId": "q063-evidence-10",
+          "sourceId": "electronic-industry-press-kettle-textbook-q063",
+          "sourceTitle": "《人工智能数据处理》Kettle 教材节选",
+          "sourceUrl": "https://oss0.changxianggu.com/book/chapter/35_9787121432934.pdf",
+          "locatorKind": "page",
+          "pageNumber": 46,
+          "sectionTitle": "Kettle 部署"
+        },
+        {
+          "evidenceId": "q063-evidence-11",
+          "sourceId": "electronic-industry-press-kettle-textbook-q063",
+          "sourceTitle": "《人工智能数据处理》Kettle 教材节选",
+          "sourceUrl": "https://oss0.changxianggu.com/book/chapter/35_9787121432934.pdf",
+          "locatorKind": "page",
+          "pageNumber": 48,
+          "sectionTitle": "创建转换"
+        }
+      ],
+      "agents": {
+        "author": "author:q063-kettle-superlative-scope-audit",
+        "reviewer": "reviewer:q063-fresh-blind-20260715",
+        "adjudicator": "adjudicator:q063-superlative-license-scope-20260715"
+      },
+      "hashes": {
+        "inputContentHash": "sha256:48d467d63086d48a5f9aaa0bec981c7d3854641217d6e2dcee97e09032720648",
+        "contentHash": "sha256:624108984975cf4a8070ef2c3348c662d04848d5d87677c1b9e5034161972730",
+        "analysisContentHash": "sha256:697549be0b9095344cfe6a27cd5d0e11fd8651c51312131568d0bb5c91e5e69d",
+        "independentAnswerContentHash": "sha256:b73c4e09a56ec92d9edddbe0ec1a222f6e212151f125881084628502f6be0b53",
+        "reviewContentHash": "sha256:a3c5417402a157b5863eafb9d9a04158ac9a9fba108d7c3921efb9bb834b0820",
+        "adjudicationContentHash": "sha256:bff85bc8943125c56d4b4b22e94fbd25ae69ff0e6c2ff467cff7c37a112f39b3"
+      }
+    },
+    {
+      "questionNumber": 65,
+      "question": "使用 ETL 工具（ ）进行数据整合，以下选项是正确的。",
+      "status": "ambiguous",
+      "originalAnswer": "C",
+      "gradingAnswer": null,
+      "gradingEligible": false,
+      "reason": "现有证据与独立复核未形成唯一答案，等待进一步核验。",
+      "evidence": [
+        {
+          "evidenceId": "q065-evidence-01",
+          "sourceId": "informatica-cloud-data-integration-etl-q065",
+          "sourceTitle": "Cloud Data Integration",
+          "sourceUrl": "https://www.informatica.com/products/cloud-data-integration.html.html.html",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Cloud Data Integration"
+        },
+        {
+          "evidenceId": "q065-evidence-02",
+          "sourceId": "informatica-cloud-data-integration-etl-q065",
+          "sourceTitle": "Cloud Data Integration",
+          "sourceUrl": "https://www.informatica.com/products/cloud-data-integration.html.html.html",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Feed cloud data warehouses and lakes"
+        },
+        {
+          "evidenceId": "q065-evidence-03",
+          "sourceId": "informatica-data-integration-patterns-q065",
+          "sourceTitle": "What Is Data Integration?",
+          "sourceUrl": "https://www.informatica.com/resources/articles/what-is-data-integration.html.html.html.html.html",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "What is data integration?"
+        },
+        {
+          "evidenceId": "q065-evidence-04",
+          "sourceId": "informatica-data-integration-patterns-q065",
+          "sourceTitle": "What Is Data Integration?",
+          "sourceUrl": "https://www.informatica.com/resources/articles/what-is-data-integration.html.html.html.html.html",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Data integration patterns"
+        },
+        {
+          "evidenceId": "q065-evidence-05",
+          "sourceId": "oracle-goldengate-26-data-integration-q065",
+          "sourceTitle": "Overview of Oracle GoldenGate",
+          "sourceUrl": "https://docs.oracle.com/en/database/goldengate/core/26/coredoc/overview-oracle-goldengate.html",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "About Oracle GoldenGate"
+        },
+        {
+          "evidenceId": "q065-evidence-06",
+          "sourceId": "oracle-goldengate-26-data-integration-q065",
+          "sourceTitle": "Overview of Oracle GoldenGate",
+          "sourceUrl": "https://docs.oracle.com/en/database/goldengate/core/26/coredoc/overview-oracle-goldengate.html",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Data integration styles"
+        },
+        {
+          "evidenceId": "q065-evidence-07",
+          "sourceId": "oracle-goldengate-26-data-integration-q065",
+          "sourceTitle": "Overview of Oracle GoldenGate",
+          "sourceUrl": "https://docs.oracle.com/en/database/goldengate/core/26/coredoc/overview-oracle-goldengate.html",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Overview of Oracle GoldenGate"
+        },
+        {
+          "evidenceId": "q065-evidence-08",
+          "sourceId": "pentaho-pdi-etl-workflows-q065",
+          "sourceTitle": "Pentaho Data Integration workflows",
+          "sourceUrl": "https://docs.pentaho.com/pdia-try-pdia/archive-flattened-pages/pentaho-data-integration-workflows.md",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Pentaho Data Integration workflows"
+        },
+        {
+          "evidenceId": "q065-evidence-09",
+          "sourceId": "datapipeline-57-data-fusion-q065",
+          "sourceTitle": "DataPipeline 5.7 产品概览",
+          "sourceUrl": "https://docs.datapipeline.com/grkdugcx0lcvcsdi/okaitzxbfvfs7q8c/",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "1.1 产品概览"
+        },
+        {
+          "evidenceId": "q065-evidence-10",
+          "sourceId": "datapipeline-57-data-fusion-q065",
+          "sourceTitle": "DataPipeline 5.7 产品概览",
+          "sourceUrl": "https://docs.datapipeline.com/grkdugcx0lcvcsdi/okaitzxbfvfs7q8c/",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "数据加载引擎"
+        }
+      ],
+      "agents": {
+        "author": "author:q065-etl-tool-boundary-20260715",
+        "reviewer": "reviewer:q065-independent-blind",
+        "adjudicator": "adjudicator:q065-etl-tool-scope-20260715"
+      },
+      "hashes": {
+        "inputContentHash": "sha256:69a8eeedfd8f3cfd2e75f58aba558896a7c50c713075532ccdac45cd52dcd808",
+        "contentHash": "sha256:3c0621fd811a2ffd3285002f57b3b810441ba090023c9e26b75035781b258a76",
+        "analysisContentHash": "sha256:c55f107fe3788131ef8af02184fbcc42179adcf28b2a0c51f4a3ae51702fde70",
+        "independentAnswerContentHash": "sha256:01f9624a9fc4815c999d050af351600fe7f81f70024e9c35e8830a2109a1bc55",
+        "reviewContentHash": "sha256:2ef4a6c78ba1cfe0eb227dedd26caa7be5dca5e384062222c53b3724162243be",
+        "adjudicationContentHash": "sha256:01fe1055a30a8c066ea86b6fabd3f83de583da8370b9eb10b9d733bdefa2d92e"
+      }
+    },
+    {
+      "questionNumber": 69,
+      "question": "计算器组件对数值型字段数据进行加减乘除等简单运算，以及（ ）等方面的运算，\n以下选项不正确的。",
+      "status": "ambiguous",
+      "originalAnswer": "C",
+      "gradingAnswer": null,
+      "gradingEligible": false,
+      "reason": "现有证据与独立复核未形成唯一答案，等待进一步核验。",
+      "evidence": [
+        {
+          "evidenceId": "q069-evidence-01",
+          "sourceId": "pentaho-calculator-11-functions-q069",
+          "sourceTitle": "Calculator（PDI 11.0）",
+          "sourceUrl": "https://docs.pentaho.com/pdia/11.0-data-integration/pdi-transformation-steps-reference-overview/calculator",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Calculator"
+        },
+        {
+          "evidenceId": "q069-evidence-02",
+          "sourceId": "pentaho-calculator-11-functions-q069",
+          "sourceTitle": "Calculator（PDI 11.0）",
+          "sourceUrl": "https://docs.pentaho.com/pdia/11.0-data-integration/pdi-transformation-steps-reference-overview/calculator",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Calculator"
+        },
+        {
+          "evidenceId": "q069-evidence-03",
+          "sourceId": "pentaho-calculator-11-functions-q069",
+          "sourceTitle": "Calculator（PDI 11.0）",
+          "sourceUrl": "https://docs.pentaho.com/pdia/11.0-data-integration/pdi-transformation-steps-reference-overview/calculator",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Calculator functions list"
+        },
+        {
+          "evidenceId": "q069-evidence-04",
+          "sourceId": "pentaho-calculator-11-functions-q069",
+          "sourceTitle": "Calculator（PDI 11.0）",
+          "sourceUrl": "https://docs.pentaho.com/pdia/11.0-data-integration/pdi-transformation-steps-reference-overview/calculator",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Calculator functions list"
+        },
+        {
+          "evidenceId": "q069-evidence-05",
+          "sourceId": "pentaho-calculator-11-functions-q069",
+          "sourceTitle": "Calculator（PDI 11.0）",
+          "sourceUrl": "https://docs.pentaho.com/pdia/11.0-data-integration/pdi-transformation-steps-reference-overview/calculator",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Calculator functions list"
+        },
+        {
+          "evidenceId": "q069-evidence-06",
+          "sourceId": "pentaho-calculator-11-functions-q069",
+          "sourceTitle": "Calculator（PDI 11.0）",
+          "sourceUrl": "https://docs.pentaho.com/pdia/11.0-data-integration/pdi-transformation-steps-reference-overview/calculator",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Calculator functions list"
+        },
+        {
+          "evidenceId": "q069-evidence-07",
+          "sourceId": "pentaho-calculator-meta-function-source-q069",
+          "sourceTitle": "CalculatorMetaFunction.java（pentaho-kettle f322074）",
+          "sourceUrl": "https://raw.githubusercontent.com/pentaho/pentaho-kettle/f32207488fd25af488b5099459a66b4589c284d8/engine/src/main/java/org/pentaho/di/trans/steps/calculator/CalculatorMetaFunction.java",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "calc_desc"
+        },
+        {
+          "evidenceId": "q069-evidence-08",
+          "sourceId": "pentaho-calculator-meta-function-source-q069",
+          "sourceTitle": "CalculatorMetaFunction.java（pentaho-kettle f322074）",
+          "sourceUrl": "https://raw.githubusercontent.com/pentaho/pentaho-kettle/f32207488fd25af488b5099459a66b4589c284d8/engine/src/main/java/org/pentaho/di/trans/steps/calculator/CalculatorMetaFunction.java",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "calc_desc"
+        },
+        {
+          "evidenceId": "q069-evidence-09",
+          "sourceId": "pentaho-calculator-meta-function-source-q069",
+          "sourceTitle": "CalculatorMetaFunction.java（pentaho-kettle f322074）",
+          "sourceUrl": "https://raw.githubusercontent.com/pentaho/pentaho-kettle/f32207488fd25af488b5099459a66b4589c284d8/engine/src/main/java/org/pentaho/di/trans/steps/calculator/CalculatorMetaFunction.java",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "calcDefaultResultType"
+        },
+        {
+          "evidenceId": "q069-evidence-10",
+          "sourceId": "pentaho-calculator-meta-function-source-q069",
+          "sourceTitle": "CalculatorMetaFunction.java（pentaho-kettle f322074）",
+          "sourceUrl": "https://raw.githubusercontent.com/pentaho/pentaho-kettle/f32207488fd25af488b5099459a66b4589c284d8/engine/src/main/java/org/pentaho/di/trans/steps/calculator/CalculatorMetaFunction.java",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "calcDefaultResultType"
+        },
+        {
+          "evidenceId": "q069-evidence-11",
+          "sourceId": "pentaho-calculator-meta-function-source-q069",
+          "sourceTitle": "CalculatorMetaFunction.java（pentaho-kettle f322074）",
+          "sourceUrl": "https://raw.githubusercontent.com/pentaho/pentaho-kettle/f32207488fd25af488b5099459a66b4589c284d8/engine/src/main/java/org/pentaho/di/trans/steps/calculator/CalculatorMetaFunction.java",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "calcDefaultResultType"
+        },
+        {
+          "evidenceId": "q069-evidence-12",
+          "sourceId": "pentaho-calculator-execution-source-q069",
+          "sourceTitle": "Calculator.java（pentaho-kettle f322074）",
+          "sourceUrl": "https://raw.githubusercontent.com/pentaho/pentaho-kettle/f32207488fd25af488b5099459a66b4589c284d8/engine/src/main/java/org/pentaho/di/trans/steps/calculator/Calculator.java",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Calculator calculation switch"
+        }
+      ],
+      "agents": {
+        "author": "author:q069_codex",
+        "reviewer": "reviewer:q069-fresh-blind-20260715",
+        "adjudicator": "adjudicator:root/q049-strict-blind"
+      },
+      "hashes": {
+        "inputContentHash": "sha256:50254b41410148ad1efc715a9fb064c4921ce0c13d59d9bb6c58cf347de017fd",
+        "contentHash": "sha256:d6592216e6f2cce5e265642f3e2e3d829db182ddccdda563799bb77cd6cc0585",
+        "analysisContentHash": "sha256:dce7debd8dbe9e0b579ebc237a69bc2e408247fd77520aff80f299d5325b4cd0",
+        "independentAnswerContentHash": "sha256:3b178148bc34ed0e6b07b9d96137a69872a94c64c8943df9482e7452d1d17138",
+        "reviewContentHash": "sha256:97cb6e564a299c641b51051cf6311f5762a1b98b7eb5de575f089445fdb2f92d",
+        "adjudicationContentHash": "sha256:0548d39d78cab353e8c7dceac06734ac03b1bfc84ca94e9cb33a3e74f51d2c77"
+      }
+    },
+    {
+      "questionNumber": 72,
+      "question": "ETL 是通过建立（ ）进行数据整合和处理的，以下选项不正确的。",
+      "status": "ambiguous",
+      "originalAnswer": "D",
+      "gradingAnswer": null,
+      "gradingEligible": false,
+      "reason": "现有证据与独立复核未形成唯一答案，等待进一步核验。",
+      "evidence": [
+        {
+          "evidenceId": "q072-evidence-01",
+          "sourceId": "pentaho-pdi-job-orchestration-q072",
+          "sourceTitle": "Basic concepts of ETL in PDI",
+          "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/basic-concepts-of-pdi.md",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Basic concepts of ETL in PDI"
+        },
+        {
+          "evidenceId": "q072-evidence-02",
+          "sourceId": "pentaho-pdi-job-orchestration-q072",
+          "sourceTitle": "Basic concepts of ETL in PDI",
+          "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/basic-concepts-of-pdi.md",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Jobs"
+        },
+        {
+          "evidenceId": "q072-evidence-03",
+          "sourceId": "pentaho-pdi-job-orchestration-q072",
+          "sourceTitle": "Basic concepts of ETL in PDI",
+          "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/basic-concepts-of-pdi.md",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Jobs"
+        },
+        {
+          "evidenceId": "q072-evidence-04",
+          "sourceId": "pentaho-pdi-job-orchestration-q072",
+          "sourceTitle": "Basic concepts of ETL in PDI",
+          "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/basic-concepts-of-pdi.md",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Jobs"
+        },
+        {
+          "evidenceId": "q072-evidence-05",
+          "sourceId": "pentaho-pdi-schedule-job-102-q072",
+          "sourceTitle": "Schedule a transformation or job",
+          "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/10.2-data-integration/schedule-perspective-in-the-pdi-client/schedule-a-transformation-or-job.md",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Schedule a transformation or job"
+        },
+        {
+          "evidenceId": "q072-evidence-06",
+          "sourceId": "pentaho-pdi-schedule-job-102-q072",
+          "sourceTitle": "Schedule a transformation or job",
+          "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/10.2-data-integration/schedule-perspective-in-the-pdi-client/schedule-a-transformation-or-job.md",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Schedule a transformation or job"
+        },
+        {
+          "evidenceId": "q072-evidence-07",
+          "sourceId": "pentaho-pdi-transformation-job-entry-q072",
+          "sourceTitle": "Transformation (job entry)",
+          "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-job-entries-reference-overview/transformation-job-entry-cp.md",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Transformation job entry"
+        },
+        {
+          "evidenceId": "q072-evidence-08",
+          "sourceId": "pentaho-pdi-transformation-job-entry-q072",
+          "sourceTitle": "Transformation (job entry)",
+          "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-job-entries-reference-overview/transformation-job-entry-cp.md",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Transformation job entry example"
+        },
+        {
+          "evidenceId": "q072-evidence-09",
+          "sourceId": "apache-airflow-330-dags-q072",
+          "sourceTitle": "Dags — Airflow 3.3.0 Documentation",
+          "sourceUrl": "https://airflow.apache.org/docs/apache-airflow/3.3.0/core-concepts/dags.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Dags"
+        },
+        {
+          "evidenceId": "q072-evidence-10",
+          "sourceId": "apache-airflow-330-dags-q072",
+          "sourceTitle": "Dags — Airflow 3.3.0 Documentation",
+          "sourceUrl": "https://airflow.apache.org/docs/apache-airflow/3.3.0/core-concepts/dags.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Dags"
+        },
+        {
+          "evidenceId": "q072-evidence-11",
+          "sourceId": "apache-airflow-330-dags-q072",
+          "sourceTitle": "Dags — Airflow 3.3.0 Documentation",
+          "sourceUrl": "https://airflow.apache.org/docs/apache-airflow/3.3.0/core-concepts/dags.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Task Dependencies"
+        }
+      ],
+      "agents": {
+        "author": "author:q072-strict-blind",
+        "reviewer": "reviewer:q072-etl-orchestration-blind-20260715",
+        "adjudicator": "adjudicator:q072-etl-orchestration-third-party-20260716"
+      },
+      "hashes": {
+        "inputContentHash": "sha256:0b208d1d0c59252044914e943d5c6047c530a1ebf8acb86a5e3b9cec7eab4105",
+        "contentHash": "sha256:5e7df5678c5c9465c4396ab35026ec8a1ee69c2e06de4e1e4908fb252cfcec05",
+        "analysisContentHash": "sha256:23c183f288e2f94580b2960b65cf806020c85386cbc7abb048afe1a580f63367",
+        "independentAnswerContentHash": "sha256:1781a4519d3b31a92356884180f484a8d55e7457570f06fbc5705f83907724b2",
+        "reviewContentHash": "sha256:92c96d12d1a7d46fb44c4a0ad76f1c7fbfcf2874b0f1660836c00f4dc9cc780d",
+        "adjudicationContentHash": "sha256:44916dd1909c8de349b39e44dd7e3f9653228b02b86b0c99a13410acde430118"
+      }
+    },
+    {
+      "questionNumber": 74,
+      "question": "数据埋点是一种良好的（ ）部署数据采集方式。",
+      "status": "ambiguous",
+      "originalAnswer": "C",
+      "gradingAnswer": null,
+      "gradingEligible": false,
+      "reason": "现有证据与独立复核未形成唯一答案，等待进一步核验。",
+      "evidence": [
+        {
+          "evidenceId": "q074-evidence-01",
+          "sourceId": "snowplow-tracker-sources-q074",
+          "sourceTitle": "Snowplow sources overview",
+          "sourceUrl": "https://raw.githubusercontent.com/snowplow/documentation/b6408473c87639198a7b6650c6a918d9c2e4184f/docs/sources/index.md",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Snowplow sources overview"
+        },
+        {
+          "evidenceId": "q074-evidence-02",
+          "sourceId": "snowplow-tracker-sources-q074",
+          "sourceTitle": "Snowplow sources overview",
+          "sourceUrl": "https://raw.githubusercontent.com/snowplow/documentation/b6408473c87639198a7b6650c6a918d9c2e4184f/docs/sources/index.md",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Snowplow sources overview"
+        },
+        {
+          "evidenceId": "q074-evidence-03",
+          "sourceId": "snowplow-deployment-options-q074",
+          "sourceTitle": "First steps with Snowplow（deployment options）",
+          "sourceUrl": "https://raw.githubusercontent.com/snowplow/documentation/b6408473c87639198a7b6650c6a918d9c2e4184f/docs/get-started/index.md",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Deployment options"
+        },
+        {
+          "evidenceId": "q074-evidence-04",
+          "sourceId": "snowplow-deployment-options-q074",
+          "sourceTitle": "First steps with Snowplow（deployment options）",
+          "sourceUrl": "https://raw.githubusercontent.com/snowplow/documentation/b6408473c87639198a7b6650c6a918d9c2e4184f/docs/get-started/index.md",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Deployment options"
+        },
+        {
+          "evidenceId": "q074-evidence-05",
+          "sourceId": "snowplow-deployment-options-q074",
+          "sourceTitle": "First steps with Snowplow（deployment options）",
+          "sourceUrl": "https://raw.githubusercontent.com/snowplow/documentation/b6408473c87639198a7b6650c6a918d9c2e4184f/docs/get-started/index.md",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Customer Data Infrastructure"
+        },
+        {
+          "evidenceId": "q074-evidence-06",
+          "sourceId": "snowplow-deployment-options-q074",
+          "sourceTitle": "First steps with Snowplow（deployment options）",
+          "sourceUrl": "https://raw.githubusercontent.com/snowplow/documentation/b6408473c87639198a7b6650c6a918d9c2e4184f/docs/get-started/index.md",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "CDI Private Managed Cloud"
+        },
+        {
+          "evidenceId": "q074-evidence-07",
+          "sourceId": "snowplow-deployment-options-q074",
+          "sourceTitle": "First steps with Snowplow（deployment options）",
+          "sourceUrl": "https://raw.githubusercontent.com/snowplow/documentation/b6408473c87639198a7b6650c6a918d9c2e4184f/docs/get-started/index.md",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "CDI Cloud"
+        },
+        {
+          "evidenceId": "q074-evidence-08",
+          "sourceId": "snowplow-deployment-options-q074",
+          "sourceTitle": "First steps with Snowplow（deployment options）",
+          "sourceUrl": "https://raw.githubusercontent.com/snowplow/documentation/b6408473c87639198a7b6650c6a918d9c2e4184f/docs/get-started/index.md",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "CDI Cloud"
+        },
+        {
+          "evidenceId": "q074-evidence-09",
+          "sourceId": "snowplow-deployment-options-q074",
+          "sourceTitle": "First steps with Snowplow（deployment options）",
+          "sourceUrl": "https://raw.githubusercontent.com/snowplow/documentation/b6408473c87639198a7b6650c6a918d9c2e4184f/docs/get-started/index.md",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Self-Hosted"
+        },
+        {
+          "evidenceId": "q074-evidence-10",
+          "sourceId": "snowplow-stream-collector-q074",
+          "sourceTitle": "Introduction to Snowplow Collector",
+          "sourceUrl": "https://raw.githubusercontent.com/snowplow/documentation/b6408473c87639198a7b6650c6a918d9c2e4184f/docs/api-reference/stream-collector/index.md",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Introduction to Snowplow Collector"
+        }
+      ],
+      "agents": {
+        "author": "author:q074-deployment-boundary-20260716",
+        "reviewer": "reviewer:q074-private-deployment-tracking-blind-20260715",
+        "adjudicator": "adjudicator:q074-tracking-deployment-third-party-20260716"
+      },
+      "hashes": {
+        "inputContentHash": "sha256:26713418aae4665093589ac848b60c5f267e0bfd3a168c4220078e507705620e",
+        "contentHash": "sha256:d4f37517796a43218728014c568f0ac8ad0da96e59fd42081bead2d6c05ef7c6",
+        "analysisContentHash": "sha256:a967fd32485b2daae07808c20aca64f1ab092e98f1cdd3cea0533bd08b9bbb5d",
+        "independentAnswerContentHash": "sha256:372dd071808e47360c55a949e79feebebd8a1ef417aaf8b0ea62cf6e735c6ec9",
+        "reviewContentHash": "sha256:65f2ad78bf02f913345aa59d852ee07e607c1f9d98baa3f2075889fe4999b4cc",
+        "adjudicationContentHash": "sha256:bfd46456db6dee74efc3e2c00f228f1efa53f15689a20d379b64259d0f1c08b2"
+      }
+    },
+    {
+      "questionNumber": 75,
+      "question": "以下选项对于数据采集渠道的描述是不正确的（ ）。",
+      "status": "ambiguous",
+      "originalAnswer": "D",
+      "gradingAnswer": null,
+      "gradingEligible": false,
+      "reason": "现有证据与独立复核未形成唯一答案，等待进一步核验。",
+      "evidence": [
+        {
+          "evidenceId": "q075-evidence-01",
+          "sourceId": "govuk-uk-business-data-survey-2026-q075",
+          "sourceTitle": "UK Business Data Survey 2026",
+          "sourceUrl": "https://www.gov.uk/government/statistics/uk-business-data-survey-2026/uk-business-data-survey-2026",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "1.2. Data collection and acquisition"
+        },
+        {
+          "evidenceId": "q075-evidence-02",
+          "sourceId": "govuk-uk-business-data-survey-2026-q075",
+          "sourceTitle": "UK Business Data Survey 2026",
+          "sourceUrl": "https://www.gov.uk/government/statistics/uk-business-data-survey-2026/uk-business-data-survey-2026",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "1.2. Data collection and acquisition"
+        },
+        {
+          "evidenceId": "q075-evidence-03",
+          "sourceId": "ons-data-acquisition-policy-q075",
+          "sourceTitle": "Data acquisition policy",
+          "sourceUrl": "https://www.ons.gov.uk/aboutus/transparencyandgovernance/datastrategy/datapolicies/dataacquisitionpolicy",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Scope"
+        },
+        {
+          "evidenceId": "q075-evidence-04",
+          "sourceId": "ons-data-acquisition-policy-q075",
+          "sourceTitle": "Data acquisition policy",
+          "sourceUrl": "https://www.ons.gov.uk/aboutus/transparencyandgovernance/datastrategy/datapolicies/dataacquisitionpolicy",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Policy statement"
+        },
+        {
+          "evidenceId": "q075-evidence-05",
+          "sourceId": "nda-public-data-automated-collection-q075",
+          "sourceTitle": "政策解读｜自动化程序收集公开数据的合法边界",
+          "sourceUrl": "https://www.nda.gov.cn/sjj/zwgk/zcjd/0317/20260317163014624457168_pc.html",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "自动化程序收集公开数据的合法边界"
+        },
+        {
+          "evidenceId": "q075-evidence-06",
+          "sourceId": "nda-public-data-automated-collection-q075",
+          "sourceTitle": "政策解读｜自动化程序收集公开数据的合法边界",
+          "sourceUrl": "https://www.nda.gov.cn/sjj/zwgk/zcjd/0317/20260317163014624457168_pc.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "第一，通过自动化程序收集公开数据的合法性边界是什么？"
+        },
+        {
+          "evidenceId": "q075-evidence-07",
+          "sourceId": "nda-enterprise-data-resource-opinion-q075",
+          "sourceTitle": "国家数据局等部门关于促进企业数据资源开发利用的意见",
+          "sourceUrl": "https://www.nda.gov.cn/sjj/zwgk/zcfb/1225/20241225154636252082589_pc.html",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "国家数据局等部门关于促进企业数据资源开发利用的意见"
+        },
+        {
+          "evidenceId": "q075-evidence-08",
+          "sourceId": "nda-enterprise-data-resource-opinion-q075",
+          "sourceTitle": "国家数据局等部门关于促进企业数据资源开发利用的意见",
+          "sourceUrl": "https://www.nda.gov.cn/sjj/zwgk/zcfb/1225/20241225154636252082589_pc.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "（二）完善企业数据权益保护机制"
+        },
+        {
+          "evidenceId": "q075-evidence-09",
+          "sourceId": "govuk-business-data-use-wave-2-q075",
+          "sourceTitle": "Business data use and productivity study: wave 2 statistical report",
+          "sourceUrl": "https://www.gov.uk/government/publications/business-data-use-and-productivity-study-wave-2/business-data-use-and-productivity-study-wave-2-statistical-report",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "3.4. Data collection and sharing"
+        },
+        {
+          "evidenceId": "q075-evidence-10",
+          "sourceId": "govuk-business-data-use-wave-2-q075",
+          "sourceTitle": "Business data use and productivity study: wave 2 statistical report",
+          "sourceUrl": "https://www.gov.uk/government/publications/business-data-use-and-productivity-study-wave-2/business-data-use-and-productivity-study-wave-2-statistical-report",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "3.4. Data collection and sharing"
+        },
+        {
+          "evidenceId": "q075-evidence-11",
+          "sourceId": "nbs-data-security-law-q075",
+          "sourceTitle": "中华人民共和国数据安全法",
+          "sourceUrl": "https://www.stats.gov.cn/gk/tjfg/xgfxfg/202503/t20250310_1958928.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "第四章 数据安全保护义务｜第三十二条"
+        },
+        {
+          "evidenceId": "q075-evidence-12",
+          "sourceId": "samr-personal-information-protection-law-q075",
+          "sourceTitle": "中华人民共和国个人信息保护法",
+          "sourceUrl": "https://www.samr.gov.cn/wljys/gzzd/art/2023/art_3ef1e889c1e644d4b65b5f5c7f432386.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "第二章 个人信息处理规则｜第二十七条"
+        }
+      ],
+      "agents": {
+        "author": "author:q075-fresh-blind",
+        "reviewer": "reviewer:q075-fresh-blind-20260716",
+        "adjudicator": "adjudicator:root/q049-strict-blind"
+      },
+      "hashes": {
+        "inputContentHash": "sha256:4d159b8ca93128046d2758d76e3055e982ae739da4c18d9ebe53057ab8834164",
+        "contentHash": "sha256:42ecbe42df407e5a46d905270655ae42d5b3521ea7c9602eda2a2a783d6b07ba",
+        "analysisContentHash": "sha256:846b74c4cabd4e65f1914db6fdbcae1e7208689bd2ca1fc8441d8ae48c5807ce",
+        "independentAnswerContentHash": "sha256:92c6e614f4fe966b457539b77aab17148a669e99c87b3cd0700b1f4c9edd8f05",
+        "reviewContentHash": "sha256:589c09a750e6bcbd2cd7c2864ae24d50028b428863e004da280f3b7e05b2b427",
+        "adjudicationContentHash": "sha256:0f015f933d383958ce315bb96c0505694c440494182d97d7b17f4424587eaacf"
+      }
+    },
+    {
+      "questionNumber": 76,
+      "question": "数据整合建立转换工程是在（ ）中最先进行操作的。",
+      "status": "ambiguous",
+      "originalAnswer": "B",
+      "gradingAnswer": null,
+      "gradingEligible": false,
+      "reason": "现有证据与独立复核未形成唯一答案，等待进一步核验。",
+      "evidence": [
+        {
+          "evidenceId": "q076-evidence-01",
+          "sourceId": "pentaho-pdi-transformation-object-q076",
+          "sourceTitle": "Basic concepts of PDI",
+          "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/basic-concepts-of-pdi",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Transformations"
+        },
+        {
+          "evidenceId": "q076-evidence-02",
+          "sourceId": "pentaho-pdi-spoon-transformations-q076",
+          "sourceTitle": "Work with transformations",
+          "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/10.2-data-integration/data-integration-perspective-in-the-pdi-client/work-with-transformations-cp",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Work with transformations"
+        },
+        {
+          "evidenceId": "q076-evidence-03",
+          "sourceId": "informatica-powercenter-designer-q076",
+          "sourceTitle": "PowerCenter 10.5.6 Designer Guide",
+          "sourceUrl": "https://docs.informatica.com/content/dam/source/GUID-B/GUID-B54ED1F4-60B8-4F11-8E22-48C4BECE109A/34/en/PC_1056_DesignerGuide_en.pdf",
+          "locatorKind": "page",
+          "pageNumber": 108,
+          "sectionTitle": "Mappings Overview"
+        },
+        {
+          "evidenceId": "q076-evidence-04",
+          "sourceId": "informatica-powercenter-designer-q076",
+          "sourceTitle": "PowerCenter 10.5.6 Designer Guide",
+          "sourceUrl": "https://docs.informatica.com/content/dam/source/GUID-B/GUID-B54ED1F4-60B8-4F11-8E22-48C4BECE109A/34/en/PC_1056_DesignerGuide_en.pdf",
+          "locatorKind": "page",
+          "pageNumber": 110,
+          "sectionTitle": "Creating a Mapping"
+        },
+        {
+          "evidenceId": "q076-evidence-05",
+          "sourceId": "informatica-powercenter-workflow-q076",
+          "sourceTitle": "PowerCenter Workflow Basics Guide",
+          "sourceUrl": "https://docs.informatica.com/content/dam/source/GUID-7/GUID-7D547585-D0CF-4692-9CB1-9AEF344711E5/30/en/PC_102HF2_WorkflowBasicsGuide_en.pdf",
+          "locatorKind": "page",
+          "pageNumber": 17,
+          "sectionTitle": "Workflow Manager Tools"
+        },
+        {
+          "evidenceId": "q076-evidence-06",
+          "sourceId": "informatica-powercenter-workflow-q076",
+          "sourceTitle": "PowerCenter Workflow Basics Guide",
+          "sourceUrl": "https://docs.informatica.com/content/dam/source/GUID-7/GUID-7D547585-D0CF-4692-9CB1-9AEF344711E5/30/en/PC_102HF2_WorkflowBasicsGuide_en.pdf",
+          "locatorKind": "page",
+          "pageNumber": 37,
+          "sectionTitle": "Step 2. Create a Session"
+        },
+        {
+          "evidenceId": "q076-evidence-07",
+          "sourceId": "oracle-goldengate-overview-q076",
+          "sourceTitle": "Overview of Oracle GoldenGate",
+          "sourceUrl": "https://docs.oracle.com/en/database/goldengate/core/26/coredoc/overview-oracle-goldengate.html",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "About Oracle GoldenGate"
+        },
+        {
+          "evidenceId": "q076-evidence-08",
+          "sourceId": "oracle-goldengate-transformations-q076",
+          "sourceTitle": "Mapping and Manipulating Data",
+          "sourceUrl": "https://docs.oracle.com/en/database/goldengate/core/26/coredoc/administer-mapping-and-manipulating-data.html",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Testing and Transforming Data"
+        },
+        {
+          "evidenceId": "q076-evidence-09",
+          "sourceId": "datapipeline-415-integration-q076",
+          "sourceTitle": "DataPipeline v4.15 产品概览",
+          "sourceUrl": "https://docs.datapipeline.com/v4.15/ezlshku7ygi8rigg/vbof36qmw1kr65gv/",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "1.1 产品概览"
+        },
+        {
+          "evidenceId": "q076-evidence-10",
+          "sourceId": "datapipeline-product-capabilities-q076",
+          "sourceTitle": "DataPipeline 企业级实时数据融合平台",
+          "sourceUrl": "https://www.datapipeline.com/productDetail/product",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "配置式 敏捷管理"
+        },
+        {
+          "evidenceId": "q076-evidence-11",
+          "sourceId": "datapipeline-product-capabilities-q076",
+          "sourceTitle": "DataPipeline 企业级实时数据融合平台",
+          "sourceUrl": "https://www.datapipeline.com/productDetail/product",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "自动映射"
+        }
+      ],
+      "agents": {
+        "author": "author:q076-transformation-tools-research",
+        "reviewer": "reviewer:q076-fresh-blind-20260716",
+        "adjudicator": "adjudicator:q076-third-party-product-scope-20260716"
+      },
+      "hashes": {
+        "inputContentHash": "sha256:e2b089eb22bf42e0dddefe59e1093b197a45e30fb28d48f3b1b0e4f09b0752e3",
+        "contentHash": "sha256:6f2ccea6101e28fdfa8b5e2adb8ed1819c863cd913e088dba319b11c1b99dda9",
+        "analysisContentHash": "sha256:7e30a7715b5a880aff39a89ef8f42cb551370bd97762975b9fe14ff472a299c5",
+        "independentAnswerContentHash": "sha256:26ecf02d312ad2c326038dfcc31556117af374e173388ba38e89197c882b2e06",
+        "reviewContentHash": "sha256:19f48c044a8d91744703446b2d0119773f4edcd8a1693b78914d5fdef7547ea5",
+        "adjudicationContentHash": "sha256:a27d9a4c815812654bf133c7de906e6487d682e47094452363334fc09077f52b"
+      }
+    },
+    {
+      "questionNumber": 79,
+      "question": "以下选项不属于数据整合过程的是（ ）。",
+      "status": "ambiguous",
+      "originalAnswer": "C",
+      "gradingAnswer": null,
+      "gradingEligible": false,
+      "reason": "现有证据与独立复核未形成唯一答案，等待进一步核验。",
+      "evidence": [
+        {
+          "evidenceId": "q079-evidence-01",
+          "sourceId": "microsoft-etl-cleaning-hierarchy-q079",
+          "sourceTitle": "Extract, transform, and load (ETL)",
+          "sourceUrl": "https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/etl",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Extract, transform, load (ETL) process"
+        },
+        {
+          "evidenceId": "q079-evidence-02",
+          "sourceId": "microsoft-etl-cleaning-hierarchy-q079",
+          "sourceTitle": "Extract, transform, and load (ETL)",
+          "sourceUrl": "https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/etl",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Data transformation operations"
+        },
+        {
+          "evidenceId": "q079-evidence-03",
+          "sourceId": "aws-etl-three-steps-cleaning-q079",
+          "sourceTitle": "What is ETL?",
+          "sourceUrl": "https://aws.amazon.com/what-is/etl/",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "How does ETL work?"
+        },
+        {
+          "evidenceId": "q079-evidence-04",
+          "sourceId": "aws-etl-three-steps-cleaning-q079",
+          "sourceTitle": "What is ETL?",
+          "sourceUrl": "https://aws.amazon.com/what-is/etl/",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "The three ETL steps"
+        },
+        {
+          "evidenceId": "q079-evidence-05",
+          "sourceId": "aws-etl-three-steps-cleaning-q079",
+          "sourceTitle": "What is ETL?",
+          "sourceUrl": "https://aws.amazon.com/what-is/etl/",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "What is data transformation?"
+        },
+        {
+          "evidenceId": "q079-evidence-06",
+          "sourceId": "aws-etl-three-steps-cleaning-q079",
+          "sourceTitle": "What is ETL?",
+          "sourceUrl": "https://aws.amazon.com/what-is/etl/",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Data cleansing"
+        },
+        {
+          "evidenceId": "q079-evidence-07",
+          "sourceId": "aws-data-integration-cleansing-q079",
+          "sourceTitle": "What is Data Integration?",
+          "sourceUrl": "https://aws.amazon.com/what-is/data-integration/",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Data consolidation"
+        },
+        {
+          "evidenceId": "q079-evidence-08",
+          "sourceId": "aws-data-integration-cleansing-q079",
+          "sourceTitle": "What is Data Integration?",
+          "sourceUrl": "https://aws.amazon.com/what-is/data-integration/",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "How does AWS help with data integration?"
+        },
+        {
+          "evidenceId": "q079-evidence-09",
+          "sourceId": "ibm-data-transformation-cleaning-q079",
+          "sourceTitle": "What is data transformation?",
+          "sourceUrl": "https://www.ibm.com/think/topics/data-transformation",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "What is data transformation?"
+        },
+        {
+          "evidenceId": "q079-evidence-10",
+          "sourceId": "ibm-data-transformation-cleaning-q079",
+          "sourceTitle": "What is data transformation?",
+          "sourceUrl": "https://www.ibm.com/think/topics/data-transformation",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "ETL data transformation vs. ELT data transformation"
+        },
+        {
+          "evidenceId": "q079-evidence-11",
+          "sourceId": "ibm-data-transformation-cleaning-q079",
+          "sourceTitle": "What is data transformation?",
+          "sourceUrl": "https://www.ibm.com/think/topics/data-transformation",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Benefits of data transformation"
+        }
+      ],
+      "agents": {
+        "author": "author:q079-etl-cleaning-hierarchy-20260716",
+        "reviewer": "reviewer:q079-fresh-blind-20260716",
+        "adjudicator": "adjudicator:q079-third-party-cleaning-scope-20260716"
+      },
+      "hashes": {
+        "inputContentHash": "sha256:291f6340f1983de37980fa6eb852d1ede51d8b54a51bfd2ecab08a705ca3c6cb",
+        "contentHash": "sha256:60f88f20c9b04eefa683ce0a7076010978c4e4ace9d9d682f08e26e6f2b9f90c",
+        "analysisContentHash": "sha256:c10c059e53ddfa87da683c7f205c01b3663f14238a835aab7d4480602090cbde",
+        "independentAnswerContentHash": "sha256:5f6a486377dfa97e835d3afc8612775a2a17219ab37e14a091edaac57bb2f2b1",
+        "reviewContentHash": "sha256:08106cc9d7bb8bf0754d520b5286bc12dc24c12a0bf07329d119090e9182f028",
+        "adjudicationContentHash": "sha256:b59cc9eb4c65d6822b9e06b275fbcfb04090e7d6804c870ff5c6edeb5b05f76e"
+      }
+    },
+    {
+      "questionNumber": 83,
+      "question": "转换主要是针对（ ）的各种处理，一个转换可以包含多个组件。",
+      "status": "ambiguous",
+      "originalAnswer": "C",
+      "gradingAnswer": null,
+      "gradingEligible": false,
+      "reason": "现有证据与独立复核未形成唯一答案，等待进一步核验。",
+      "evidence": [
+        {
+          "evidenceId": "q083-evidence-01",
+          "sourceId": "pentaho-pdi-transformation-dataflow-q083",
+          "sourceTitle": "Basic concepts of PDI",
+          "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/basic-concepts-of-pdi",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "What is a transformation?"
+        },
+        {
+          "evidenceId": "q083-evidence-02",
+          "sourceId": "pentaho-pdi-transformation-dataflow-q083",
+          "sourceTitle": "Basic concepts of PDI",
+          "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/basic-concepts-of-pdi",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Transformation steps"
+        },
+        {
+          "evidenceId": "q083-evidence-03",
+          "sourceId": "pentaho-pdi-transformation-dataflow-q083",
+          "sourceTitle": "Basic concepts of PDI",
+          "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/basic-concepts-of-pdi",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Transformation hops"
+        },
+        {
+          "evidenceId": "q083-evidence-04",
+          "sourceId": "pentaho-pdi-step-row-field-value-q083",
+          "sourceTitle": "PDI transformation steps",
+          "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Select Values"
+        },
+        {
+          "evidenceId": "q083-evidence-05",
+          "sourceId": "pentaho-pdi-step-row-field-value-q083",
+          "sourceTitle": "PDI transformation steps",
+          "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Set Field Value"
+        },
+        {
+          "evidenceId": "q083-evidence-06",
+          "sourceId": "pentaho-pdi-step-row-field-value-q083",
+          "sourceTitle": "PDI transformation steps",
+          "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "String Operations"
+        },
+        {
+          "evidenceId": "q083-evidence-07",
+          "sourceId": "pentaho-transformation-executor-records-q083",
+          "sourceTitle": "Transformation Executor",
+          "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/10.2-data-integration/pdi-transformation-steps-reference-overview/transformation-executor",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "General"
+        },
+        {
+          "evidenceId": "q083-evidence-08",
+          "sourceId": "pentaho-transformation-executor-records-q083",
+          "sourceTitle": "Transformation Executor",
+          "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/10.2-data-integration/pdi-transformation-steps-reference-overview/transformation-executor",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Grouping records"
+        },
+        {
+          "evidenceId": "q083-evidence-09",
+          "sourceId": "pentaho-python-row-processing-q083",
+          "sourceTitle": "Row by row processing",
+          "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/10.2-data-integration/pdi-transformation-steps-reference-overview/python-executor/options-python-executor/input-tab/row-by-row-processing",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Row by row processing"
+        },
+        {
+          "evidenceId": "q083-evidence-10",
+          "sourceId": "pentaho-result-rows-fields-q083",
+          "sourceTitle": "Get rows from result",
+          "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview/get-rows-from-result",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Get rows from result"
+        },
+        {
+          "evidenceId": "q083-evidence-11",
+          "sourceId": "pentaho-result-rows-fields-q083",
+          "sourceTitle": "Get rows from result",
+          "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview/get-rows-from-result",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Fields"
+        }
+      ],
+      "agents": {
+        "author": "author:q083-transformation-object-layer-20260716",
+        "reviewer": "reviewer:q083-strict-blind-20260716",
+        "adjudicator": "adjudicator:q083-data-row-layer-20260716"
+      },
+      "hashes": {
+        "inputContentHash": "sha256:4a255fa5f36620e8a8212da0b83da2fac4118acbbca33badaf23fe42f1932c65",
+        "contentHash": "sha256:f4f8d771f10bf5a92fa9a9d45440916f0fae7447f9ce1175e8b3f51d4a5ef4de",
+        "analysisContentHash": "sha256:52afd91d49871437efed1e8508fc0a13696008ef6176b6d1d60870a4885b2c98",
+        "independentAnswerContentHash": "sha256:5d6543604ff6e7afbf7d0c4d33e2350274741a4623471fc3b438398818e3768b",
+        "reviewContentHash": "sha256:6edce978b7ed88193c64c8b37514050acb4e5ca4a94e1bbde2d38d405e111d31",
+        "adjudicationContentHash": "sha256:f034ebf2df48686942dc17da6db6f721f6c9e2bc70a6da9eef43a83883ad811a"
+      }
+    },
+    {
+      "questionNumber": 84,
+      "question": "以下选项会影响监督学习的计算速度。（ ）",
+      "status": "ambiguous",
+      "originalAnswer": "A",
+      "gradingAnswer": null,
+      "gradingEligible": false,
+      "reason": "现有证据与独立复核未形成唯一答案，等待进一步核验。",
+      "evidence": [
+        {
+          "evidenceId": "q084-evidence-01",
+          "sourceId": "scikit-computational-performance-q084",
+          "sourceTitle": "Computational Performance",
+          "sourceUrl": "https://scikit-learn.org/stable/computing/computational_performance.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Influence of the Number of Features"
+        },
+        {
+          "evidenceId": "q084-evidence-02",
+          "sourceId": "scikit-computational-performance-q084",
+          "sourceTitle": "Computational Performance",
+          "sourceUrl": "https://scikit-learn.org/stable/computing/computational_performance.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Prediction Throughput"
+        },
+        {
+          "evidenceId": "q084-evidence-03",
+          "sourceId": "tensorflow-multiworker-network-q084",
+          "sourceTitle": "Multi-worker training with Keras",
+          "sourceUrl": "https://www.tensorflow.org/tutorials/distribute/multi_worker_with_keras",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Choose the right strategy"
+        },
+        {
+          "evidenceId": "q084-evidence-04",
+          "sourceId": "tensorflow-multiworker-network-q084",
+          "sourceTitle": "Multi-worker training with Keras",
+          "sourceUrl": "https://www.tensorflow.org/tutorials/distribute/multi_worker_with_keras",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Performance"
+        },
+        {
+          "evidenceId": "q084-evidence-05",
+          "sourceId": "nvidia-nccl-socket-performance-q084",
+          "sourceTitle": "NCCL Environment Variables",
+          "sourceUrl": "https://docs.nvidia.com/deeplearning/nccl/archives/nccl_2251/user-guide/docs/env.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "NCCL_SOCKET_NTHREADS"
+        },
+        {
+          "evidenceId": "q084-evidence-06",
+          "sourceId": "nvidia-nccl-socket-performance-q084",
+          "sourceTitle": "NCCL Environment Variables",
+          "sourceUrl": "https://docs.nvidia.com/deeplearning/nccl/archives/nccl_2251/user-guide/docs/env.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "NCCL_NSOCKS_PERTHREAD"
+        },
+        {
+          "evidenceId": "q084-evidence-07",
+          "sourceId": "scikit-multioutput-performance-q084",
+          "sourceTitle": "MultiOutputClassifier",
+          "sourceUrl": "https://scikit-learn.org/stable/modules/generated/sklearn.multioutput.MultiOutputClassifier.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "MultiOutputClassifier"
+        },
+        {
+          "evidenceId": "q084-evidence-08",
+          "sourceId": "scikit-multioutput-performance-q084",
+          "sourceTitle": "MultiOutputClassifier",
+          "sourceUrl": "https://scikit-learn.org/stable/modules/generated/sklearn.multioutput.MultiOutputClassifier.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "n_jobs"
+        }
+      ],
+      "agents": {
+        "author": "author:q084-supervised-compute-scope-20260716",
+        "reviewer": "reviewer:q084-fresh-blind-20260716",
+        "adjudicator": "adjudicator:q084-supervised-performance-scope-20260716"
+      },
+      "hashes": {
+        "inputContentHash": "sha256:293435763f410f7502819de30197aa04570412d0c2597019bdbbe07aa4b021ea",
+        "contentHash": "sha256:889a60bf68a19f532eb37d7d9b5d8393a346df0e3aaa7eaa75ddfe22113b5509",
+        "analysisContentHash": "sha256:a320df3785c747163211254ed9a74ccb5e5592f49eaa8b3e448309ce7c99ef07",
+        "independentAnswerContentHash": "sha256:20c72623eb49e604142a67e10967b50394d720f2fa76dc72c39c4ce0598e4345",
+        "reviewContentHash": "sha256:547e377125ffc73fc8e931d93c8c301d9d332afd376b638642d06372e5a837bf",
+        "adjudicationContentHash": "sha256:46ab223ca48b3169351b9df4a8c08a0758e600ef985f9ce0e63bd5f0ef6b212c"
+      }
+    },
+    {
+      "questionNumber": 86,
+      "question": "以下选项不属于监督学习算法。（ ）",
+      "status": "ambiguous",
+      "originalAnswer": "A",
+      "gradingAnswer": null,
+      "gradingEligible": false,
+      "reason": "现有证据与独立复核未形成唯一答案，等待进一步核验。",
+      "evidence": [
+        {
+          "evidenceId": "q086-evidence-01",
+          "sourceId": "google-ml-task-taxonomy-q086",
+          "sourceTitle": "What is Machine Learning?",
+          "sourceUrl": "https://developers.google.com/machine-learning/intro-to-ml/what-is-ml",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Page Summary"
+        },
+        {
+          "evidenceId": "q086-evidence-02",
+          "sourceId": "scikit-clustering-unlabeled-q086",
+          "sourceTitle": "2.3. Clustering",
+          "sourceUrl": "https://scikit-learn.org/stable/modules/clustering.html",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "2.3. Clustering"
+        },
+        {
+          "evidenceId": "q086-evidence-03",
+          "sourceId": "nist-time-series-definition-q086",
+          "sourceTitle": "6.4.1. Definitions, Applications and Techniques",
+          "sourceUrl": "https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc41.htm",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Definition"
+        },
+        {
+          "evidenceId": "q086-evidence-04",
+          "sourceId": "tensorflow-time-series-targets-q086",
+          "sourceTitle": "tf.keras.preprocessing.timeseries_dataset_from_array",
+          "sourceUrl": "https://www.tensorflow.org/api_docs/python/tf/keras/preprocessing/timeseries_dataset_from_array",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Args / targets"
+        },
+        {
+          "evidenceId": "q086-evidence-05",
+          "sourceId": "scikit-time-series-regression-q086",
+          "sourceTitle": "Lagged features for time series forecasting",
+          "sourceUrl": "https://scikit-learn.org/stable/auto_examples/applications/plot_time_series_lagged_features.html",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Introduction"
+        },
+        {
+          "evidenceId": "q086-evidence-06",
+          "sourceId": "scikit-time-series-regression-q086",
+          "sourceTitle": "Lagged features for time series forecasting",
+          "sourceUrl": "https://scikit-learn.org/stable/auto_examples/applications/plot_time_series_lagged_features.html",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Target construction"
+        },
+        {
+          "evidenceId": "q086-evidence-07",
+          "sourceId": "keras-time-series-task-spectrum-q086",
+          "sourceTitle": "Timeseries",
+          "sourceUrl": "https://keras.io/examples/timeseries/",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Timeseries code examples"
+        }
+      ],
+      "agents": {
+        "author": "author:q086-strict-blind",
+        "reviewer": "reviewer:q086-blind-20260716",
+        "adjudicator": "adjudicator:q086-task-domain-signal-20260716"
+      },
+      "hashes": {
+        "inputContentHash": "sha256:391ca59887f02f1467202d10a420f2f074313fcf88b53b8056c610e6f17a92be",
+        "contentHash": "sha256:708799b307e850175a9423ed6ee0df5c36cbd9e717d5a1ba756691f90364c756",
+        "analysisContentHash": "sha256:7454a37996f37735c9aaff59a56ce26be9b797a8e0b0fc842480733ada67ade8",
+        "independentAnswerContentHash": "sha256:0d37d223477f475c4def9946d61b4308be15802e284f9f2f52ffe556786f5ab7",
+        "reviewContentHash": "sha256:8a394233746db2fa1e14418364e45fd5455e30da2ef340e3e6a2a6a3fde2c4b6",
+        "adjudicationContentHash": "sha256:9373b0113eb348aeac1f088f02d7ec0bfb59515e8e031ce03e3036ed535955d4"
+      }
+    },
+    {
+      "questionNumber": 87,
+      "question": "（ ）是指一种机器学习算法，用于从没有特征的输入数据组成的数据集中进行推\n断。",
+      "status": "ambiguous",
+      "originalAnswer": "A",
+      "gradingAnswer": null,
+      "gradingEligible": false,
+      "reason": "现有证据与独立复核未形成唯一答案，等待进一步核验。",
+      "evidence": [
+        {
+          "evidenceId": "q087-evidence-01",
+          "sourceId": "google-ml-feature-label-q087",
+          "sourceTitle": "Machine Learning Glossary: ML Fundamentals",
+          "sourceUrl": "https://developers.google.com/machine-learning/glossary/fundamentals",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "feature"
+        },
+        {
+          "evidenceId": "q087-evidence-02",
+          "sourceId": "google-ml-feature-label-q087",
+          "sourceTitle": "Machine Learning Glossary: ML Fundamentals",
+          "sourceUrl": "https://developers.google.com/machine-learning/glossary/fundamentals",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "example"
+        },
+        {
+          "evidenceId": "q087-evidence-03",
+          "sourceId": "google-ml-feature-label-q087",
+          "sourceTitle": "Machine Learning Glossary: ML Fundamentals",
+          "sourceUrl": "https://developers.google.com/machine-learning/glossary/fundamentals",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "example"
+        },
+        {
+          "evidenceId": "q087-evidence-04",
+          "sourceId": "google-ml-unsupervised-q087",
+          "sourceTitle": "Machine Learning Glossary: unlabeled example and unsupervised machine learning",
+          "sourceUrl": "https://developers.google.com/machine-learning/glossary",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "unlabeled example"
+        },
+        {
+          "evidenceId": "q087-evidence-05",
+          "sourceId": "google-ml-unsupervised-q087",
+          "sourceTitle": "Machine Learning Glossary: unlabeled example and unsupervised machine learning",
+          "sourceUrl": "https://developers.google.com/machine-learning/glossary",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "unsupervised machine learning"
+        },
+        {
+          "evidenceId": "q087-evidence-06",
+          "sourceId": "google-supervised-learning-q087",
+          "sourceTitle": "Supervised Learning",
+          "sourceUrl": "https://developers.google.com/machine-learning/intro-to-ml/supervised",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Training"
+        },
+        {
+          "evidenceId": "q087-evidence-07",
+          "sourceId": "scikit-semi-supervised-overview-q087",
+          "sourceTitle": "sklearn.semi_supervised",
+          "sourceUrl": "https://scikit-learn.org/stable/api/sklearn.semi_supervised.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "sklearn.semi_supervised"
+        },
+        {
+          "evidenceId": "q087-evidence-08",
+          "sourceId": "scikit-label-propagation-q087",
+          "sourceTitle": "LabelPropagation",
+          "sourceUrl": "https://scikit-learn.org/stable/modules/generated/sklearn.semi_supervised.LabelPropagation.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "fit(X, y)"
+        },
+        {
+          "evidenceId": "q087-evidence-09",
+          "sourceId": "scikit-label-propagation-q087",
+          "sourceTitle": "LabelPropagation",
+          "sourceUrl": "https://scikit-learn.org/stable/modules/generated/sklearn.semi_supervised.LabelPropagation.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "fit(X, y)"
+        },
+        {
+          "evidenceId": "q087-evidence-10",
+          "sourceId": "gymnasium-env-signals-q087",
+          "sourceTitle": "Env",
+          "sourceUrl": "https://gymnasium.farama.org/api/env/",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Env"
+        },
+        {
+          "evidenceId": "q087-evidence-11",
+          "sourceId": "gymnasium-env-signals-q087",
+          "sourceTitle": "Env",
+          "sourceUrl": "https://gymnasium.farama.org/api/env/",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Env.step(action) returns"
+        },
+        {
+          "evidenceId": "q087-evidence-12",
+          "sourceId": "gymnasium-env-signals-q087",
+          "sourceTitle": "Env",
+          "sourceUrl": "https://gymnasium.farama.org/api/env/",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Env.step(action) returns"
+        }
+      ],
+      "agents": {
+        "author": "author:q087-learning-signal-boundaries-20260716",
+        "reviewer": "reviewer:q087-blind-independent-20260716",
+        "adjudicator": "adjudicator:q087-literal-signal-audit-20260716"
+      },
+      "hashes": {
+        "inputContentHash": "sha256:feb16dae9838222ade061f890b41315d827d4223185a977144d64c1f4c4de6e7",
+        "contentHash": "sha256:676a93148198f917f2e21bc99f45f5c0ca6dd9372efc51ed5ea59f7c2b09b1e8",
+        "analysisContentHash": "sha256:725a483e025f49c7b351f62fe665dbfa3b60c0543ca6ff079bd0b1fdc58ff6cb",
+        "independentAnswerContentHash": "sha256:81e6e11e5b16d6082a3222f68d070ca13cb2762682db9149269fbd3924d35f27",
+        "reviewContentHash": "sha256:49e3983df281a5d9226a1cc8d30b48bb81ecea56cb9aa7c7059a48150b11e091",
+        "adjudicationContentHash": "sha256:0e69bb264ebc778399341821b194e5f4c70b53807c7634c2a8cd7f2b7b197bd0"
+      }
+    },
+    {
+      "questionNumber": 89,
+      "question": "以下选项不属于无监督学习的算法。（ ）",
+      "status": "ambiguous",
+      "originalAnswer": "C",
+      "gradingAnswer": null,
+      "gradingEligible": false,
+      "reason": "现有证据与独立复核未形成唯一答案，等待进一步核验。",
+      "evidence": [
+        {
+          "evidenceId": "q089-evidence-01",
+          "sourceId": "scikit-cluster-family-q089",
+          "sourceTitle": "sklearn.cluster API Reference",
+          "sourceUrl": "https://scikit-learn.org/stable/api/sklearn.cluster.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "sklearn.cluster"
+        },
+        {
+          "evidenceId": "q089-evidence-02",
+          "sourceId": "scikit-cluster-family-q089",
+          "sourceTitle": "sklearn.cluster API Reference",
+          "sourceUrl": "https://scikit-learn.org/stable/api/sklearn.cluster.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Birch"
+        },
+        {
+          "evidenceId": "q089-evidence-03",
+          "sourceId": "scikit-cluster-family-q089",
+          "sourceTitle": "sklearn.cluster API Reference",
+          "sourceUrl": "https://scikit-learn.org/stable/api/sklearn.cluster.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "HDBSCAN"
+        },
+        {
+          "evidenceId": "q089-evidence-04",
+          "sourceId": "scikit-birch-cftree-q089",
+          "sourceTitle": "2.3.10. BIRCH",
+          "sourceUrl": "https://scikit-learn.org/stable/modules/clustering.html#birch",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "2.3.10. BIRCH"
+        },
+        {
+          "evidenceId": "q089-evidence-05",
+          "sourceId": "scikit-birch-cftree-q089",
+          "sourceTitle": "2.3.10. BIRCH",
+          "sourceUrl": "https://scikit-learn.org/stable/modules/clustering.html#birch",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "How BIRCH works"
+        },
+        {
+          "evidenceId": "q089-evidence-06",
+          "sourceId": "scikit-decision-tree-supervised-q089",
+          "sourceTitle": "1.10. Decision Trees",
+          "sourceUrl": "https://scikit-learn.org/stable/modules/tree.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "1.10. Decision Trees"
+        },
+        {
+          "evidenceId": "q089-evidence-07",
+          "sourceId": "scikit-neural-supervised-q089",
+          "sourceTitle": "1.17. Neural network models (supervised)",
+          "sourceUrl": "https://scikit-learn.org/stable/modules/neural_networks_supervised.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "1.17.1. Multi-layer Perceptron"
+        },
+        {
+          "evidenceId": "q089-evidence-08",
+          "sourceId": "scikit-neural-unsupervised-q089",
+          "sourceTitle": "2.9. Neural network models (unsupervised)",
+          "sourceUrl": "https://scikit-learn.org/stable/modules/neural_networks_unsupervised.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "2.9.1. Restricted Boltzmann machines"
+        },
+        {
+          "evidenceId": "q089-evidence-09",
+          "sourceId": "keras-neural-semi-supervised-q089",
+          "sourceTitle": "Semi-supervised image classification using contrastive pretraining with SimCLR",
+          "sourceUrl": "https://keras.io/examples/vision/semisupervised_simclr/",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Introduction"
+        },
+        {
+          "evidenceId": "q089-evidence-10",
+          "sourceId": "keras-neural-semi-supervised-q089",
+          "sourceTitle": "Semi-supervised image classification using contrastive pretraining with SimCLR",
+          "sourceUrl": "https://keras.io/examples/vision/semisupervised_simclr/",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Introduction"
+        },
+        {
+          "evidenceId": "q089-evidence-11",
+          "sourceId": "tensorflow-neural-reinforcement-q089",
+          "sourceTitle": "Introduction to RL and Deep Q Networks",
+          "sourceUrl": "https://www.tensorflow.org/agents/tutorials/0_intro_rl",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "DQN Agent"
+        }
+      ],
+      "agents": {
+        "author": "author:q089-unsupervised-algorithm-boundary-20260716",
+        "reviewer": "reviewer:q089-blind-independent-20260716",
+        "adjudicator": "adjudicator:q089-cross-paradigm-ambiguity-20260716"
+      },
+      "hashes": {
+        "inputContentHash": "sha256:23fb544460b55ef2ecf200f9acc8ffe2c6ec0f241297c5e484fe641c85257da2",
+        "contentHash": "sha256:8a0fb423db22bfd2bab2cc61ea1f2b5c7c84b64551194d9ba16f1ad1c8dc866f",
+        "analysisContentHash": "sha256:264864c9530b49d2b40be686172dad3703aee57edb4bdee3432664f4e3077db5",
+        "independentAnswerContentHash": "sha256:d4295ac89f21c73550223e51ddcefbf260047c8a2858c601a7d138d8f496de5a",
+        "reviewContentHash": "sha256:2658d9bc2288e462140176af6b9b218203b7dbaad3cda0214fe70d03d485202f",
+        "adjudicationContentHash": "sha256:0e44e85b29a0e3b79533c850721f779a8c82cd2218b2b2ba781fd41272ff68d4"
+      }
+    },
+    {
+      "questionNumber": 90,
+      "question": "属于半监督学习的算法的有（ ）",
+      "status": "ambiguous",
+      "originalAnswer": "A",
+      "gradingAnswer": null,
+      "gradingEligible": false,
+      "reason": "现有证据与独立复核未形成唯一答案，等待进一步核验。",
+      "evidence": [
+        {
+          "evidenceId": "q090-evidence-01",
+          "sourceId": "neurips-generative-semi-supervised-q090",
+          "sourceTitle": "Semi-supervised Learning with Deep Generative Models",
+          "sourceUrl": "https://proceedings.neurips.cc/paper/2014/hash/6d42b1217a6996997ead5a8398c1f944-Abstract.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Abstract"
+        },
+        {
+          "evidenceId": "q090-evidence-02",
+          "sourceId": "neurips-generative-semi-supervised-q090",
+          "sourceTitle": "Semi-supervised Learning with Deep Generative Models",
+          "sourceUrl": "https://proceedings.neurips.cc/paper/2014/hash/6d42b1217a6996997ead5a8398c1f944-Abstract.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Abstract"
+        },
+        {
+          "evidenceId": "q090-evidence-03",
+          "sourceId": "scikit-generative-unlabeled-gmm-q090",
+          "sourceTitle": "2.1. Gaussian mixture models",
+          "sourceUrl": "https://scikit-learn.org/stable/modules/mixture.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "2.1. Gaussian mixture models"
+        },
+        {
+          "evidenceId": "q090-evidence-04",
+          "sourceId": "scikit-generative-unlabeled-gmm-q090",
+          "sourceTitle": "2.1. Gaussian mixture models",
+          "sourceUrl": "https://scikit-learn.org/stable/modules/mixture.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Estimation algorithm expectation-maximization"
+        },
+        {
+          "evidenceId": "q090-evidence-05",
+          "sourceId": "scikit-semi-supervised-families-q090",
+          "sourceTitle": "sklearn.semi_supervised API Reference",
+          "sourceUrl": "https://scikit-learn.org/stable/api/sklearn.semi_supervised.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "sklearn.semi_supervised"
+        },
+        {
+          "evidenceId": "q090-evidence-06",
+          "sourceId": "scikit-self-training-q090",
+          "sourceTitle": "SelfTrainingClassifier",
+          "sourceUrl": "https://scikit-learn.org/stable/modules/generated/sklearn.semi_supervised.SelfTrainingClassifier.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "SelfTrainingClassifier"
+        },
+        {
+          "evidenceId": "q090-evidence-07",
+          "sourceId": "scikit-label-spreading-q090",
+          "sourceTitle": "LabelSpreading",
+          "sourceUrl": "https://scikit-learn.org/stable/modules/generated/sklearn.semi_supervised.LabelSpreading.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "LabelSpreading"
+        },
+        {
+          "evidenceId": "q090-evidence-08",
+          "sourceId": "pmlr-co-training-q090",
+          "sourceTitle": "Self-Paced Co-training",
+          "sourceUrl": "https://proceedings.mlr.press/v70/ma17b.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Abstract"
+        },
+        {
+          "evidenceId": "q090-evidence-09",
+          "sourceId": "scikit-kmeans-unsupervised-q090",
+          "sourceTitle": "2.3. Clustering — K-means",
+          "sourceUrl": "https://scikit-learn.org/stable/modules/clustering.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "2.3. Clustering"
+        },
+        {
+          "evidenceId": "q090-evidence-10",
+          "sourceId": "scikit-kmeans-unsupervised-q090",
+          "sourceTitle": "2.3. Clustering — K-means",
+          "sourceUrl": "https://scikit-learn.org/stable/modules/clustering.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "2.3.2. K-means"
+        },
+        {
+          "evidenceId": "q090-evidence-11",
+          "sourceId": "scikit-birch-unsupervised-q090",
+          "sourceTitle": "Birch",
+          "sourceUrl": "https://scikit-learn.org/stable/modules/generated/sklearn.cluster.Birch.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Birch"
+        },
+        {
+          "evidenceId": "q090-evidence-12",
+          "sourceId": "snu-cure-clustering-q090",
+          "sourceTitle": "CURE: An efficient clustering algorithm for large databases",
+          "sourceUrl": "https://snu.elsevierpure.com/en/publications/cure-an-efficient-clustering-algorithm-for-large-databases-2/",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Abstract"
+        }
+      ],
+      "agents": {
+        "author": "author:q090-generative-semi-supervised-boundary-20260716",
+        "reviewer": "reviewer:q090-zero-contact-blind-20260716",
+        "adjudicator": "adjudicator:q090-generative-scope-ambiguity-20260716"
+      },
+      "hashes": {
+        "inputContentHash": "sha256:1f13e148a85bda0cec16c8d0dd1620de7d576dc45d1312116afdd26032be54d6",
+        "contentHash": "sha256:f37de2287b92f3049c958fb562e14c4b5cfa7726117da654df3a8368ec6ce6e1",
+        "analysisContentHash": "sha256:4ec24449e6493c656804b271ce9dcd64598d80f046313e2c262537771d367011",
+        "independentAnswerContentHash": "sha256:400f3de02cdf9199a78a9af36b0af3d0bdc27fed93c3ecc98946752081204e3b",
+        "reviewContentHash": "sha256:8a63e9b263f0647078c9de9b99dba7a5bba68d8f3850c7288f9ae750fbeb388e",
+        "adjudicationContentHash": "sha256:f58f56660aa831bc5e07b8c9c270e3f9a5de854c0a6c66ae71d91f61abe0c956"
+      }
+    },
+    {
+      "questionNumber": 92,
+      "question": "以下选项不属于半监督学习的算法。（ ）",
+      "status": "ambiguous",
+      "originalAnswer": "D",
+      "gradingAnswer": null,
+      "gradingEligible": false,
+      "reason": "现有证据与独立复核未形成唯一答案，等待进一步核验。",
+      "evidence": [
+        {
+          "evidenceId": "q092-evidence-01",
+          "sourceId": "scikit-self-training-q092",
+          "sourceTitle": "SelfTrainingClassifier",
+          "sourceUrl": "https://scikit-learn.org/stable/modules/generated/sklearn.semi_supervised.SelfTrainingClassifier.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "SelfTrainingClassifier"
+        },
+        {
+          "evidenceId": "q092-evidence-02",
+          "sourceId": "scikit-self-training-q092",
+          "sourceTitle": "SelfTrainingClassifier",
+          "sourceUrl": "https://scikit-learn.org/stable/modules/generated/sklearn.semi_supervised.SelfTrainingClassifier.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "SelfTrainingClassifier"
+        },
+        {
+          "evidenceId": "q092-evidence-03",
+          "sourceId": "scikit-dbscan-unsupervised-q092",
+          "sourceTitle": "Demo of DBSCAN clustering algorithm",
+          "sourceUrl": "https://scikit-learn.org/stable/auto_examples/cluster/plot_dbscan.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Demo of DBSCAN clustering algorithm"
+        },
+        {
+          "evidenceId": "q092-evidence-04",
+          "sourceId": "scikit-dbscan-unsupervised-q092",
+          "sourceTitle": "Demo of DBSCAN clustering algorithm",
+          "sourceUrl": "https://scikit-learn.org/stable/auto_examples/cluster/plot_dbscan.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Compute DBSCAN"
+        },
+        {
+          "evidenceId": "q092-evidence-05",
+          "sourceId": "pmlr-co-training-q092",
+          "sourceTitle": "Self-Paced Co-training",
+          "sourceUrl": "https://proceedings.mlr.press/v70/ma17b.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Abstract"
+        },
+        {
+          "evidenceId": "q092-evidence-06",
+          "sourceId": "scikit-svm-supervised-q092",
+          "sourceTitle": "1.4. Support Vector Machines",
+          "sourceUrl": "https://scikit-learn.org/stable/modules/svm.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "1.4. Support Vector Machines"
+        },
+        {
+          "evidenceId": "q092-evidence-07",
+          "sourceId": "scikit-svm-supervised-q092",
+          "sourceTitle": "1.4. Support Vector Machines",
+          "sourceUrl": "https://scikit-learn.org/stable/modules/svm.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "1.4.1. Classification"
+        },
+        {
+          "evidenceId": "q092-evidence-08",
+          "sourceId": "jmlr-s3vm-boundary-q092",
+          "sourceTitle": "Optimization Techniques for Semi-Supervised Support Vector Machines",
+          "sourceUrl": "https://jmlr.org/papers/v9/chapelle08a.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Abstract"
+        },
+        {
+          "evidenceId": "q092-evidence-09",
+          "sourceId": "jmlr-s3vm-boundary-q092",
+          "sourceTitle": "Optimization Techniques for Semi-Supervised Support Vector Machines",
+          "sourceUrl": "https://jmlr.org/papers/v9/chapelle08a.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Abstract"
+        }
+      ],
+      "agents": {
+        "author": "author:q092-semi-supervised-algorithm-boundary-20260716",
+        "reviewer": "reviewer:q092-zero-contact-20260716",
+        "adjudicator": "adjudicator:q092-double-hit-boundary-20260716"
+      },
+      "hashes": {
+        "inputContentHash": "sha256:1e50794bec8ebddba6c4d5c8b00002e136017ff8c615f25690a8ae16a6fcf6b3",
+        "contentHash": "sha256:e69e14cb902a7ac6bd2fdfe37212826947800d6fe5e54154a948b4adef5f3138",
+        "analysisContentHash": "sha256:4010fe794c6ef8098a3128539e4ada02f3b96b786d27a2ef3724b9068df502d1",
+        "independentAnswerContentHash": "sha256:8227dd974d5c35f05fbe7aeb3a9a704c81f103273b3776535d5794ef501d4625",
+        "reviewContentHash": "sha256:d6858f9d71e0bd46a9552a828127df2da18934b2f377ab462ff1d848e89b1de8",
+        "adjudicationContentHash": "sha256:9fb14e60d52d26c80811fb5cad643fb4418750481cd3f1e9b95f7a4ceba50816"
+      }
+    },
+    {
       "questionNumber": 98,
       "question": "由条件概率表示的模型称为（ ）。",
       "status": "ambiguous",
@@ -1991,6 +4286,1662 @@
         "independentAnswerContentHash": "sha256:4fb63051e58296720854f5acece1b963f6a7aba3d62e6671c8a9222e3cb5a4e5",
         "reviewContentHash": "sha256:3aa7661237b4ef2e5e534dc483d1310bf53d201a9ba39224e898af8a5675e87d",
         "adjudicationContentHash": "sha256:38bca965df56d6abb529eb1a1defcb9f60f2f0d6daacfd8967b5e53e22432353"
+      }
+    },
+    {
+      "questionNumber": 106,
+      "question": "数据集中每条记录是关于一个事件或对象的描述，称为一个（ ）。",
+      "status": "ambiguous",
+      "originalAnswer": "A",
+      "gradingAnswer": null,
+      "gradingEligible": false,
+      "reason": "现有证据与独立复核未形成唯一答案，等待进一步核验。",
+      "evidence": [
+        {
+          "evidenceId": "q106-evidence-01",
+          "sourceId": "scikit-learn-sample-feature-q106",
+          "sourceTitle": "Glossary of Common Terms and API Elements",
+          "sourceUrl": "https://scikit-learn.org/stable/glossary.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "sample / samples"
+        },
+        {
+          "evidenceId": "q106-evidence-02",
+          "sourceId": "scikit-learn-sample-feature-q106",
+          "sourceTitle": "Glossary of Common Terms and API Elements",
+          "sourceUrl": "https://scikit-learn.org/stable/glossary.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "feature / features / feature vector"
+        },
+        {
+          "evidenceId": "q106-evidence-03",
+          "sourceId": "google-ml-example-feature-glossary-q106",
+          "sourceTitle": "Machine Learning Glossary",
+          "sourceUrl": "https://developers.google.com/machine-learning/glossary?hl=en",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "example"
+        },
+        {
+          "evidenceId": "q106-evidence-04",
+          "sourceId": "google-ml-example-feature-glossary-q106",
+          "sourceTitle": "Machine Learning Glossary",
+          "sourceUrl": "https://developers.google.com/machine-learning/glossary?hl=en",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "example — labeled and unlabeled"
+        },
+        {
+          "evidenceId": "q106-evidence-05",
+          "sourceId": "google-ml-example-feature-glossary-q106",
+          "sourceTitle": "Machine Learning Glossary",
+          "sourceUrl": "https://developers.google.com/machine-learning/glossary?hl=en",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "feature vector"
+        },
+        {
+          "evidenceId": "q106-evidence-06",
+          "sourceId": "google-ml-dataset-example-feature-q106",
+          "sourceTitle": "ML terminology — Machine Learning Crash Course",
+          "sourceUrl": "https://developers.google.com/machine-learning/crash-course/framing/ml-terminology?hl=en",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Data, datasets, and examples"
+        },
+        {
+          "evidenceId": "q106-evidence-07",
+          "sourceId": "google-ml-dataset-example-feature-q106",
+          "sourceTitle": "ML terminology — Machine Learning Crash Course",
+          "sourceUrl": "https://developers.google.com/machine-learning/crash-course/framing/ml-terminology?hl=en",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Data, datasets, and examples — spreadsheet analogy"
+        },
+        {
+          "evidenceId": "q106-evidence-08",
+          "sourceId": "google-ml-dataset-example-feature-q106",
+          "sourceTitle": "ML terminology — Machine Learning Crash Course",
+          "sourceUrl": "https://developers.google.com/machine-learning/crash-course/framing/ml-terminology?hl=en",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Features"
+        },
+        {
+          "evidenceId": "q106-evidence-09",
+          "sourceId": "tensorflow-dataset-elements-q106",
+          "sourceTitle": "tf.data: Build TensorFlow input pipelines",
+          "sourceUrl": "https://www.tensorflow.org/guide/data?hl=en",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Dataset structure"
+        },
+        {
+          "evidenceId": "q106-evidence-10",
+          "sourceId": "tensorflow-dataset-elements-q106",
+          "sourceTitle": "tf.data: Build TensorFlow input pipelines",
+          "sourceUrl": "https://www.tensorflow.org/guide/data?hl=en",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Dataset elements — image pipeline example"
+        },
+        {
+          "evidenceId": "q106-evidence-11",
+          "sourceId": "pytorch-dataset-samples-q106",
+          "sourceTitle": "Datasets & DataLoaders",
+          "sourceUrl": "https://docs.pytorch.org/tutorials/beginner/basics/data_tutorial.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Datasets and samples"
+        },
+        {
+          "evidenceId": "q106-evidence-12",
+          "sourceId": "pytorch-dataset-samples-q106",
+          "sourceTitle": "Datasets & DataLoaders",
+          "sourceUrl": "https://docs.pytorch.org/tutorials/beginner/basics/data_tutorial.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Fashion-MNIST example"
+        }
+      ],
+      "agents": {
+        "author": "author:q106-dataset-record-terminology-20260716",
+        "reviewer": "reviewer:q106-zero-contact-20260716",
+        "adjudicator": "adjudicator:q106-fresh-independent-20260716"
+      },
+      "hashes": {
+        "inputContentHash": "sha256:ac0bdcbaef0e137d3d8a6cb5e3ad54266719026b90cf1829ee0afed6788aa612",
+        "contentHash": "sha256:4813840717772f732c666b6739e721f405bee8b1c17c691bcd9f0c1a5c9a8927",
+        "analysisContentHash": "sha256:4ca50aa2ff5d4714db922d4b6eae9da38628071dd2525b33b31a4660be944842",
+        "independentAnswerContentHash": "sha256:b34124b6d3a331cb0f3a20266af346f2bd51a6058158e76552424ba09c71236e",
+        "reviewContentHash": "sha256:2b3085e9a553b856f129967e754ffa38b8fad8b189527e61a94c8030550d7e62",
+        "adjudicationContentHash": "sha256:aeda710fdd9b569d7e5a390ee1726ebea256a962fe5ed8ef8435c78839e4b4be"
+      }
+    },
+    {
+      "questionNumber": 118,
+      "question": "TensorFlow 中所有的计算都会被转化为（ ）上的节点。",
+      "status": "ambiguous",
+      "originalAnswer": "B",
+      "gradingAnswer": null,
+      "gradingEligible": false,
+      "reason": "现有证据与独立复核未形成唯一答案，等待进一步核验。",
+      "evidence": [
+        {
+          "evidenceId": "q118-evidence-01",
+          "sourceId": "tensorflow-introduction-to-graphs-q118",
+          "sourceTitle": "Introduction to graphs and tf.function",
+          "sourceUrl": "https://www.tensorflow.org/guide/intro_to_graphs",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "What are graphs? — eager execution"
+        },
+        {
+          "evidenceId": "q118-evidence-02",
+          "sourceId": "tensorflow-introduction-to-graphs-q118",
+          "sourceTitle": "Introduction to graphs and tf.function",
+          "sourceUrl": "https://www.tensorflow.org/guide/intro_to_graphs",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "What are graphs? — graph contents"
+        },
+        {
+          "evidenceId": "q118-evidence-03",
+          "sourceId": "tensorflow-introduction-to-graphs-q118",
+          "sourceTitle": "Introduction to graphs and tf.function",
+          "sourceUrl": "https://www.tensorflow.org/guide/intro_to_graphs",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "tf.function and PolymorphicFunction"
+        },
+        {
+          "evidenceId": "q118-evidence-04",
+          "sourceId": "tensorflow-graph-api-q118",
+          "sourceTitle": "tf.Graph",
+          "sourceUrl": "https://www.tensorflow.org/api_docs/python/tf/Graph",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Using graphs directly (deprecated)"
+        },
+        {
+          "evidenceId": "q118-evidence-05",
+          "sourceId": "tensorflow-operation-api-q118",
+          "sourceTitle": "tf.Operation",
+          "sourceUrl": "https://www.tensorflow.org/api_docs/python/tf/Operation",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "tf.Operation definition"
+        },
+        {
+          "evidenceId": "q118-evidence-06",
+          "sourceId": "tensorflow-operation-api-q118",
+          "sourceTitle": "tf.Operation",
+          "sourceUrl": "https://www.tensorflow.org/api_docs/python/tf/Operation",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Operation construction contexts"
+        },
+        {
+          "evidenceId": "q118-evidence-07",
+          "sourceId": "tensorflow-operation-api-q118",
+          "sourceTitle": "tf.Operation",
+          "sourceUrl": "https://www.tensorflow.org/api_docs/python/tf/Operation",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "control_inputs"
+        },
+        {
+          "evidenceId": "q118-evidence-08",
+          "sourceId": "tensorflow-eager-execution-api-q118",
+          "sourceTitle": "tf.executing_eagerly",
+          "sourceUrl": "https://www.tensorflow.org/api_docs/python/tf/executing_eagerly",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Default eager execution"
+        },
+        {
+          "evidenceId": "q118-evidence-09",
+          "sourceId": "tensorflow-tf1-vs-tf2-execution-q118",
+          "sourceTitle": "TensorFlow 1.x vs TensorFlow 2 — Behaviors and APIs",
+          "sourceUrl": "https://www.tensorflow.org/guide/migrate/tf1_vs_tf2",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Eager execution — TF1.x graph and session.run"
+        },
+        {
+          "evidenceId": "q118-evidence-10",
+          "sourceId": "tensorflow-tf1-vs-tf2-execution-q118",
+          "sourceTitle": "TensorFlow 1.x vs TensorFlow 2 — Behaviors and APIs",
+          "sourceUrl": "https://www.tensorflow.org/guide/migrate/tf1_vs_tf2",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Eager execution — TF2"
+        },
+        {
+          "evidenceId": "q118-evidence-11",
+          "sourceId": "tensorflow-tf1-vs-tf2-execution-q118",
+          "sourceTitle": "TensorFlow 1.x vs TensorFlow 2 — Behaviors and APIs",
+          "sourceUrl": "https://www.tensorflow.org/guide/migrate/tf1_vs_tf2",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Functions, not sessions"
+        },
+        {
+          "evidenceId": "q118-evidence-12",
+          "sourceId": "tensorflow-whitepaper-graph-model-q118",
+          "sourceTitle": "TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems",
+          "sourceUrl": "https://www.tensorflow.org/static/extras/tensorflow-whitepaper2015.pdf",
+          "locatorKind": "page",
+          "pageNumber": 2,
+          "sectionTitle": "Programming Model and Basic Concepts"
+        }
+      ],
+      "agents": {
+        "author": "author:q118-tensorflow-computation-graph-20260716",
+        "reviewer": "reviewer:q118-zero-contact-blind-20260716",
+        "adjudicator": "adjudicator:q118-fresh-independent-20260716"
+      },
+      "hashes": {
+        "inputContentHash": "sha256:73c91bec6053135f414c018b46614af80c28eafa5c9c0b0b6aa954706fc58583",
+        "contentHash": "sha256:dd94a57206cd3b2eb45b4cb12b345755cb7cdc591a8d108323fab35c3757c7fe",
+        "analysisContentHash": "sha256:8edec33da6a98004920d04bcf96bf7f7c5a719778d90330f50958798861e7031",
+        "independentAnswerContentHash": "sha256:13646c1b6f99e92453272ca80e8d58e678cee9ce22c73de6790f315f52d10962",
+        "reviewContentHash": "sha256:b48e0c0c340b08548c55fba057d605b6c6f7ea37d9679a847d92aa18917f9361",
+        "adjudicationContentHash": "sha256:221e2424544c11a1d36002dee287adb2c2e3c7d2dd235a5b848864adc53b3b5f"
+      }
+    },
+    {
+      "questionNumber": 120,
+      "question": "下面属于 TensorFlow 计算图的步骤的是（ ）。",
+      "status": "ambiguous",
+      "originalAnswer": "B",
+      "gradingAnswer": null,
+      "gradingEligible": false,
+      "reason": "现有证据与独立复核未形成唯一答案，等待进一步核验。",
+      "evidence": [
+        {
+          "evidenceId": "q120-evidence-01",
+          "sourceId": "tensorflow-graph-api-q120",
+          "sourceTitle": "tf.Graph API",
+          "sourceUrl": "https://www.tensorflow.org/api_docs/python/tf/Graph",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "tf.Graph definition"
+        },
+        {
+          "evidenceId": "q120-evidence-02",
+          "sourceId": "tensorflow-graph-api-q120",
+          "sourceTitle": "tf.Graph API",
+          "sourceUrl": "https://www.tensorflow.org/api_docs/python/tf/Graph",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Graph structure"
+        },
+        {
+          "evidenceId": "q120-evidence-03",
+          "sourceId": "tensorflow-graph-api-q120",
+          "sourceTitle": "tf.Graph API",
+          "sourceUrl": "https://www.tensorflow.org/api_docs/python/tf/Graph",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Using graphs directly (deprecated)"
+        },
+        {
+          "evidenceId": "q120-evidence-04",
+          "sourceId": "tensorflow-function-tracing-q120",
+          "sourceTitle": "Better performance with tf.function",
+          "sourceUrl": "https://www.tensorflow.org/guide/function",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Tracing — first stage"
+        },
+        {
+          "evidenceId": "q120-evidence-05",
+          "sourceId": "tensorflow-function-tracing-q120",
+          "sourceTitle": "Better performance with tf.function",
+          "sourceUrl": "https://www.tensorflow.org/guide/function",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Tracing — second stage"
+        },
+        {
+          "evidenceId": "q120-evidence-06",
+          "sourceId": "tensorflow-function-tracing-q120",
+          "sourceTitle": "Better performance with tf.function",
+          "sourceUrl": "https://www.tensorflow.org/guide/function",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Trace reuse"
+        },
+        {
+          "evidenceId": "q120-evidence-07",
+          "sourceId": "tensorflow-function-tracing-q120",
+          "sourceTitle": "Better performance with tf.function",
+          "sourceUrl": "https://www.tensorflow.org/guide/function",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Tracing terminology"
+        },
+        {
+          "evidenceId": "q120-evidence-08",
+          "sourceId": "tensorflow-intro-graphs-q120",
+          "sourceTitle": "Introduction to graphs and tf.function",
+          "sourceUrl": "https://www.tensorflow.org/guide/intro_to_graphs",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Converting Python functions to graphs"
+        },
+        {
+          "evidenceId": "q120-evidence-09",
+          "sourceId": "tensorflow-tf1-vs-tf2-q120",
+          "sourceTitle": "TensorFlow 1.x vs TensorFlow 2 — Behaviors and APIs",
+          "sourceUrl": "https://www.tensorflow.org/guide/migrate/tf1_vs_tf2",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Eager execution — TF1.x"
+        },
+        {
+          "evidenceId": "q120-evidence-10",
+          "sourceId": "tensorflow-tf1-vs-tf2-q120",
+          "sourceTitle": "TensorFlow 1.x vs TensorFlow 2 — Behaviors and APIs",
+          "sourceUrl": "https://www.tensorflow.org/guide/migrate/tf1_vs_tf2",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Eager execution — TF2"
+        },
+        {
+          "evidenceId": "q120-evidence-11",
+          "sourceId": "tensorflow-whitepaper-session-graph-q120",
+          "sourceTitle": "TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems",
+          "sourceUrl": "https://www.tensorflow.org/static/extras/tensorflow-whitepaper2015.pdf",
+          "locatorKind": "page",
+          "pageNumber": 2,
+          "sectionTitle": "Sessions — graph construction"
+        },
+        {
+          "evidenceId": "q120-evidence-12",
+          "sourceId": "tensorflow-whitepaper-session-graph-q120",
+          "sourceTitle": "TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems",
+          "sourceUrl": "https://www.tensorflow.org/static/extras/tensorflow-whitepaper2015.pdf",
+          "locatorKind": "page",
+          "pageNumber": 3,
+          "sectionTitle": "Sessions — Run and dependencies"
+        }
+      ],
+      "agents": {
+        "author": "author:q120-tensorflow-graph-workflow-20260716",
+        "reviewer": "reviewer:q120-zero-contact-blind-20260716",
+        "adjudicator": "adjudicator:q120-fresh-independent-20260716"
+      },
+      "hashes": {
+        "inputContentHash": "sha256:750247dfe138a8096d4d5e3cbc9f4f8c57a691a319c022738db9f5a19701e94e",
+        "contentHash": "sha256:236209f0b50dc7f0306959deb3e329a87b60c2034b2503900836908a0379f002",
+        "analysisContentHash": "sha256:bc03ca3a57d8a8fbce69be1f8a833271817a3171ae8be5c9a1b27ada92caa2a0",
+        "independentAnswerContentHash": "sha256:2558dbcdcf3bb2e6e5c0a25820028df345f3bfb0a63d466ade8fef43658c9cf3",
+        "reviewContentHash": "sha256:b3954113d0709c219295683325d49b6c7d50a313c156d0230db414439d68243f",
+        "adjudicationContentHash": "sha256:5886897505bf8ba0127d319255ea611496a99aefe6fc1d3c0248feab0afa926c"
+      }
+    },
+    {
+      "questionNumber": 123,
+      "question": "下面不属于 TensorFlow 的官方提供的安装方式的是（ ）。",
+      "status": "ambiguous",
+      "originalAnswer": "D",
+      "gradingAnswer": null,
+      "gradingEligible": false,
+      "reason": "现有证据与独立复核未形成唯一答案，等待进一步核验。",
+      "evidence": [
+        {
+          "evidenceId": "q123-evidence-01",
+          "sourceId": "tf-install",
+          "sourceTitle": "Install TensorFlow 2",
+          "sourceUrl": "https://www.tensorflow.org/install",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Install TensorFlow 2"
+        },
+        {
+          "evidenceId": "q123-evidence-02",
+          "sourceId": "tf-pip",
+          "sourceTitle": "Install TensorFlow with pip",
+          "sourceUrl": "https://www.tensorflow.org/install/pip",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Install TensorFlow with pip"
+        }
+      ],
+      "agents": {
+        "author": "author:q123-tensorflow-installation-20260716",
+        "reviewer": "reviewer:q123-zero-contact-blind-20260716",
+        "adjudicator": "adjudicator:q123-fresh-third-party-20260716"
+      },
+      "hashes": {
+        "inputContentHash": "sha256:7dbe4a57029599b0d2f018e732e68b3e639e3bcbc35e65954458d4a683cbb4b8",
+        "contentHash": "sha256:d103c95c171366a2dc445889ba49c5359501a0bc4f8775cb03d70f56a306189b",
+        "analysisContentHash": "sha256:b6fe23a8dd92f36e90b49563af38dcbef353533b8fbb036e04fb9f25bcfeecc6",
+        "independentAnswerContentHash": "sha256:79ce79b337d178efa6d70055f342f63c3d15d838dcceb186f487fd853ae7cf7f",
+        "reviewContentHash": "sha256:dce5632cfd8561117a288866307b17615033363743b7674cf4de0773b48e671b",
+        "adjudicationContentHash": "sha256:36cab45b9225b300c911db40f2def77872dc2cca3dce01df2ee94dba1a421ab1"
+      }
+    },
+    {
+      "questionNumber": 132,
+      "question": "目前日志数据采集系统不常用的是（ ）。",
+      "status": "ambiguous",
+      "originalAnswer": "D",
+      "gradingAnswer": null,
+      "gradingEligible": false,
+      "reason": "现有证据与独立复核未形成唯一答案，等待进一步核验。",
+      "evidence": [
+        {
+          "evidenceId": "q132-evidence-01",
+          "sourceId": "apache-flume-user-guide",
+          "sourceTitle": "Apache Flume User Guide",
+          "sourceUrl": "https://flume.apache.org/FlumeUserGuide.html",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Overview / Flume Event Model"
+        },
+        {
+          "evidenceId": "q132-evidence-02",
+          "sourceId": "apache-flume-user-guide",
+          "sourceTitle": "Apache Flume User Guide",
+          "sourceUrl": "https://flume.apache.org/FlumeUserGuide.html",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Flume Event Model"
+        },
+        {
+          "evidenceId": "q132-evidence-03",
+          "sourceId": "apache-kafka-documentation",
+          "sourceTitle": "Apache Kafka Documentation",
+          "sourceUrl": "https://kafka.apache.org/documentation/",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Introduction"
+        },
+        {
+          "evidenceId": "q132-evidence-04",
+          "sourceId": "apache-flink-overview",
+          "sourceTitle": "Apache Flink Concepts Overview",
+          "sourceUrl": "https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/overview/",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Overview"
+        }
+      ],
+      "agents": {
+        "author": "author:q132-log-collection-20260716",
+        "reviewer": "reviewer:q132-zero-contact-blind-20260716",
+        "adjudicator": "adjudicator:q132-fresh-third-party-20260716"
+      },
+      "hashes": {
+        "inputContentHash": "sha256:eaf91b5aaf03d66cf4afa34c99417f5355ded216a8af7634b0cd1008ad08cbd7",
+        "contentHash": "sha256:0fc783d4d57876020d2e43d541c39d880c0c9858b90bb1cf649fb591fa81a1f7",
+        "analysisContentHash": "sha256:447c26d900132e74fc8244fc4cefdaee5bddfe909073835436c363f571b7c9af",
+        "independentAnswerContentHash": "sha256:ab1d4c3c5c73b483e7548c895cbba4b4658c7a37f41f6def92a6645c718c0589",
+        "reviewContentHash": "sha256:765372fbf45a13d543d25c70ba1490908e584b8426f3ee9b7e418521262dbd78",
+        "adjudicationContentHash": "sha256:221e181a7ed41a2c72ac06deac65fae1d918731394397f97d43df562f37fa230"
+      }
+    },
+    {
+      "questionNumber": 134,
+      "question": "在对数据进行标准化时，需要考虑数据特征，因为不同特征之间往往具有不同的\n（ ），会造成数值间分布差异较大。",
+      "status": "ambiguous",
+      "originalAnswer": "B",
+      "gradingAnswer": null,
+      "gradingEligible": false,
+      "reason": "现有证据与独立复核未形成唯一答案，等待进一步核验。",
+      "evidence": [
+        {
+          "evidenceId": "q134-evidence-01",
+          "sourceId": "nist-sp811",
+          "sourceTitle": "NIST Special Publication 811",
+          "sourceUrl": "https://www.nist.gov/pml/special-publication-811",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Quantity and dimension"
+        },
+        {
+          "evidenceId": "q134-evidence-02",
+          "sourceId": "bipm-vim3",
+          "sourceTitle": "International Vocabulary of Metrology, third edition",
+          "sourceUrl": "https://www.bipm.org/en/publications/guides/vim.html",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "measurement unit"
+        },
+        {
+          "evidenceId": "q134-evidence-03",
+          "sourceId": "scikit-learn-standardscaler",
+          "sourceTitle": "scikit-learn StandardScaler documentation",
+          "sourceUrl": "https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.StandardScaler.html",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "StandardScaler"
+        }
+      ],
+      "agents": {
+        "author": "author:q134-dimensions-units-20260716",
+        "reviewer": "reviewer:q134-zero-contact-blind-20260716",
+        "adjudicator": "adjudicator:q134-third-party-20260716"
+      },
+      "hashes": {
+        "inputContentHash": "sha256:82e03e716cc545494638d29fab7a902eb115d490cacf9a5a3f67243bb3bb9b38",
+        "contentHash": "sha256:4fce9830ff375f9c315b80fcaa531e219721691231a8187bdb12b90be73aab9f",
+        "analysisContentHash": "sha256:2147a3d53034d6e015c8adb2983de61141539ee8dc09a776729e5057d66b7442",
+        "independentAnswerContentHash": "sha256:a24e0964a721acdfcb01833a7796299e90f616544ce0c8ee6adbd800a5346829",
+        "reviewContentHash": "sha256:4c04aca898bf93f7f3236dfd99c9319b56551e09b5cd19353b396145e32d1f30",
+        "adjudicationContentHash": "sha256:8c7ca834d6f5570885f7a92ce7048519244e8bfca7e0ee868d797238f0f561f4"
+      }
+    },
+    {
+      "questionNumber": 135,
+      "question": "不常见的数据变换方法是以下（ ）。",
+      "status": "ambiguous",
+      "originalAnswer": "C",
+      "gradingAnswer": null,
+      "gradingEligible": false,
+      "reason": "现有证据与独立复核未形成唯一答案，等待进一步核验。",
+      "evidence": [
+        {
+          "evidenceId": "q135-evidence-01",
+          "sourceId": "sklearn-preprocessing-api",
+          "sourceTitle": "scikit-learn preprocessing API reference",
+          "sourceUrl": "https://scikit-learn.org/stable/api/sklearn.preprocessing.html",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "sklearn.preprocessing"
+        },
+        {
+          "evidenceId": "q135-evidence-02",
+          "sourceId": "sklearn-functiontransformer",
+          "sourceTitle": "scikit-learn FunctionTransformer documentation",
+          "sourceUrl": "https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.FunctionTransformer.html",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "FunctionTransformer"
+        },
+        {
+          "evidenceId": "q135-evidence-03",
+          "sourceId": "sklearn-onehotencoder",
+          "sourceTitle": "scikit-learn OneHotEncoder documentation",
+          "sourceUrl": "https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.OneHotEncoder.html",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "OneHotEncoder"
+        },
+        {
+          "evidenceId": "q135-evidence-04",
+          "sourceId": "sklearn-kbinsdiscretizer",
+          "sourceTitle": "scikit-learn KBinsDiscretizer documentation for q135",
+          "sourceUrl": "https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.KBinsDiscretizer.html",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "KBinsDiscretizer"
+        }
+      ],
+      "agents": {
+        "author": "author:q135-content-20260716",
+        "reviewer": "reviewer:q135-zero-contact-blind-20260716",
+        "adjudicator": "adjudicator:q135-third-party-20260716"
+      },
+      "hashes": {
+        "inputContentHash": "sha256:2a3a260e1cd769053ad373f713e9d1957bf2bf7db609ec2f2877d18b922f3a70",
+        "contentHash": "sha256:a3724e878cf02818543520dcbcf5989551772f1bc6e4063b6e0f711ae94ad9de",
+        "analysisContentHash": "sha256:3735fcaeb1b42db9378c17fee244119d6f1f5249daeb9768f83742ee69d212de",
+        "independentAnswerContentHash": "sha256:fa5c65ac55d5f622b0f586dbc73b9f9951dcf13c54ff8b6074d7fa45a7bbf2fd",
+        "reviewContentHash": "sha256:d7800b7248459dd3c986c161ccb45136b392690370b5846736b006595094a2d3",
+        "adjudicationContentHash": "sha256:441245f00b4d047d9986a9af087e8c9085c6484517621b53a84a7a5487c9c993"
+      }
+    },
+    {
+      "questionNumber": 136,
+      "question": "数据预处理方法不包括（ ）。",
+      "status": "ambiguous",
+      "originalAnswer": "C",
+      "gradingAnswer": null,
+      "gradingEligible": false,
+      "reason": "现有证据与独立复核未形成唯一答案，等待进一步核验。",
+      "evidence": [
+        {
+          "evidenceId": "q136-evidence-01",
+          "sourceId": "ibm-data-preprocessing",
+          "sourceTitle": "IBM: What is data preprocessing?",
+          "sourceUrl": "https://www.ibm.com/think/topics/data-preprocessing",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Data preprocessing and data labeling"
+        },
+        {
+          "evidenceId": "q136-evidence-02",
+          "sourceId": "ibm-data-labeling",
+          "sourceTitle": "IBM: What is data labeling?",
+          "sourceUrl": "https://www.ibm.com/topics/data-labeling",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Data labeling definition"
+        }
+      ],
+      "agents": {
+        "author": "author:q136-content-20260716",
+        "reviewer": "reviewer:q136-zero-contact-blind-20260716",
+        "adjudicator": "adjudicator:q136-third-party-20260716"
+      },
+      "hashes": {
+        "inputContentHash": "sha256:d97a416ed272a2b708b0c2acf154d747aed9801242837c9c4809f0e44151488f",
+        "contentHash": "sha256:5b64116d0377c3e769ab3d9e5561bbdb37034d6f9537b9cff6906313473c32ec",
+        "analysisContentHash": "sha256:d6f09f3c357b5a6d941d4e76cd40f7531169eaf42981119bfc1a4562dfe19bd9",
+        "independentAnswerContentHash": "sha256:79cb400e12177af00469ce06f25672b5aba5e47ec730e37ca8d837c7a512be4a",
+        "reviewContentHash": "sha256:543e0c343cb6b42f22eac2f9d90d9f80adeec45b8c8e58b37f815b999e8dcace",
+        "adjudicationContentHash": "sha256:44c9bc17e4b0009967faac6e64f000ed50ecbdcfdb87bcefec9cdbad825fd4dc"
+      }
+    },
+    {
+      "questionNumber": 139,
+      "question": "缺失值的常见处理方法不包括（ ）。",
+      "status": "ambiguous",
+      "originalAnswer": "D",
+      "gradingAnswer": null,
+      "gradingEligible": false,
+      "reason": "现有证据与独立复核未形成唯一答案，等待进一步核验。",
+      "evidence": [
+        {
+          "evidenceId": "q139-evidence-01",
+          "sourceId": "azure-ml-clean-missing-data",
+          "sourceTitle": "Azure Machine Learning——“清理缺失数据”组件",
+          "sourceUrl": "https://learn.microsoft.com/zh-cn/azure/machine-learning/component-reference/clean-missing-data?view=azureml-api-2",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "“清理缺失数据”组件"
+        },
+        {
+          "evidenceId": "q139-evidence-02",
+          "sourceId": "azure-ml-clean-missing-data",
+          "sourceTitle": "Azure Machine Learning——“清理缺失数据”组件",
+          "sourceUrl": "https://learn.microsoft.com/zh-cn/azure/machine-learning/component-reference/clean-missing-data?view=azureml-api-2",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "“清理缺失数据”组件"
+        },
+        {
+          "evidenceId": "q139-evidence-03",
+          "sourceId": "aws-data-labeling",
+          "sourceTitle": "AWS——什么是数据标注？",
+          "sourceUrl": "https://aws.amazon.com/cn/what-is/data-labeling/",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "什么是数据标注？"
+        }
+      ],
+      "agents": {
+        "author": "author:q139-content-author",
+        "reviewer": "reviewer:q139-zero-contact-blind-20260716",
+        "adjudicator": "adjudicator:q139-third-party-20260716"
+      },
+      "hashes": {
+        "inputContentHash": "sha256:6a3d1303831d4fc3b4c7f3fba7f3cac350f1d97ec9bd1e9b53999c3ec1fe1a0f",
+        "contentHash": "sha256:5f187941428c45650d2a13077e1f737921782a57f48e62dc849ea79cd9693979",
+        "analysisContentHash": "sha256:c042514856948da83c91422c01af96afff2f6ddb73ed626a51e9dbb1c446caa1",
+        "independentAnswerContentHash": "sha256:6be89b84c4e1d1dddf258f63cd99e50975cc67d783583440a298c9e6c710b036",
+        "reviewContentHash": "sha256:8414a773f4609863068c8073d9177fb11ddbdb8ee3fe79026df1d91d74f5155d",
+        "adjudicationContentHash": "sha256:d3f03c4090e0655a48f07ea55f7c65873137ca00204f97c55ddc87db0771b59c"
+      }
+    },
+    {
+      "questionNumber": 153,
+      "question": "不是语音标注需要了解的常规操作是（ ）。",
+      "status": "ambiguous",
+      "originalAnswer": "B",
+      "gradingAnswer": null,
+      "gradingEligible": false,
+      "reason": "现有证据与独立复核未形成唯一答案，等待进一步核验。",
+      "evidence": [
+        {
+          "evidenceId": "q153-evidence-01",
+          "sourceId": "python-wave-parameters-q153",
+          "sourceTitle": "Python Standard Library——wave: Read and write WAV files",
+          "sourceUrl": "https://docs.python.org/3/library/wave.html",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Wave_read Objects — getnchannels"
+        },
+        {
+          "evidenceId": "q153-evidence-02",
+          "sourceId": "python-wave-parameters-q153",
+          "sourceTitle": "Python Standard Library——wave: Read and write WAV files",
+          "sourceUrl": "https://docs.python.org/3/library/wave.html",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Wave_read Objects — getsampwidth"
+        },
+        {
+          "evidenceId": "q153-evidence-03",
+          "sourceId": "python-wave-parameters-q153",
+          "sourceTitle": "Python Standard Library——wave: Read and write WAV files",
+          "sourceUrl": "https://docs.python.org/3/library/wave.html",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Wave_read Objects — getframerate"
+        },
+        {
+          "evidenceId": "q153-evidence-04",
+          "sourceId": "google-audio-encoding-q153",
+          "sourceTitle": "Google Cloud Speech-to-Text——Introduction to audio encoding",
+          "sourceUrl": "https://docs.cloud.google.com/speech-to-text/docs/encoding",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Sampling rates"
+        },
+        {
+          "evidenceId": "q153-evidence-05",
+          "sourceId": "google-audio-encoding-q153",
+          "sourceTitle": "Google Cloud Speech-to-Text——Introduction to audio encoding",
+          "sourceUrl": "https://docs.cloud.google.com/speech-to-text/docs/encoding",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Bit depths"
+        },
+        {
+          "evidenceId": "q153-evidence-06",
+          "sourceId": "microsoft-audio-concepts-q153",
+          "sourceTitle": "Microsoft Learn——Azure语音中的音频概念",
+          "sourceUrl": "https://learn.microsoft.com/zh-cn/azure/ai-services/speech-service/concepts/audio-concepts",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "音频采样"
+        },
+        {
+          "evidenceId": "q153-evidence-07",
+          "sourceId": "microsoft-audio-concepts-q153",
+          "sourceTitle": "Microsoft Learn——Azure语音中的音频概念",
+          "sourceUrl": "https://learn.microsoft.com/zh-cn/azure/ai-services/speech-service/concepts/audio-concepts",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "声道"
+        }
+      ],
+      "agents": {
+        "author": "author:q153-audio-parameter-boundary",
+        "reviewer": "reviewer:q153-blind-review",
+        "adjudicator": "adjudicator:q153-third-party"
+      },
+      "hashes": {
+        "inputContentHash": "sha256:e51df3b6a3906bf081bba70b46862af7f9e0565f71059a3cc4210fa585cb19ec",
+        "contentHash": "sha256:24d6f296ee66d96e1aef1762cd254fbdafff9423231720b565e2c6d78ded1fc4",
+        "analysisContentHash": "sha256:2dfe7ed767ebc40aaa9e2b0198ce469c3b7ecc14d6d7b34dad87ee7144496c6d",
+        "independentAnswerContentHash": "sha256:806b5931d091a167f94395ea31bfe22fc6474066051409c91f9553df5ccdd11a",
+        "reviewContentHash": "sha256:3714ea4df76b767a52b9f5a98530823343656e00339f4d64fc70f37f4a50f266",
+        "adjudicationContentHash": "sha256:4c23bd2e801c3a706259a234520a4a0bad031afa83257777ca9ac574e3017b1d"
+      }
+    },
+    {
+      "questionNumber": 158,
+      "question": "数据标注就是使用计算机，按照（ ）的执行规范对各种各样的原始数据进行标注。",
+      "status": "ambiguous",
+      "originalAnswer": "C",
+      "gradingAnswer": null,
+      "gradingEligible": false,
+      "reason": "现有证据与独立复核未形成唯一答案，等待进一步核验。",
+      "evidence": [
+        {
+          "evidenceId": "q158-evidence-01",
+          "sourceId": "nda-demand-workflow-q158",
+          "sourceTitle": "数据标注优秀案例集之二十一：小语种数据标注特色创新模式",
+          "sourceUrl": "https://www.nda.gov.cn/sjj/zhuanti/sjbz/0528/20250528203816560852825_pc.html",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "二、举措与成效"
+        },
+        {
+          "evidenceId": "q158-evidence-02",
+          "sourceId": "nda-data-annotation-draft-q158",
+          "sourceTitle": "高质量数据集 数据标注要求（征求意见稿）",
+          "sourceUrl": "https://www.nda.gov.cn/sjj/zwgk/tzgg/0407/ff808081-9b5e8626-019d-68550241-0dda.pdf",
+          "locatorKind": "page",
+          "pageNumber": 1,
+          "sectionTitle": "3 术语和定义"
+        },
+        {
+          "evidenceId": "q158-evidence-03",
+          "sourceId": "nda-data-annotation-draft-q158",
+          "sourceTitle": "高质量数据集 数据标注要求（征求意见稿）",
+          "sourceUrl": "https://www.nda.gov.cn/sjj/zwgk/tzgg/0407/ff808081-9b5e8626-019d-68550241-0dda.pdf",
+          "locatorKind": "page",
+          "pageNumber": 1,
+          "sectionTitle": "3 术语和定义"
+        },
+        {
+          "evidenceId": "q158-evidence-04",
+          "sourceId": "nda-data-annotation-draft-q158",
+          "sourceTitle": "高质量数据集 数据标注要求（征求意见稿）",
+          "sourceUrl": "https://www.nda.gov.cn/sjj/zwgk/tzgg/0407/ff808081-9b5e8626-019d-68550241-0dda.pdf",
+          "locatorKind": "page",
+          "pageNumber": 1,
+          "sectionTitle": "表1 标注参与方职责定义"
+        },
+        {
+          "evidenceId": "q158-evidence-05",
+          "sourceId": "nda-data-annotation-draft-q158",
+          "sourceTitle": "高质量数据集 数据标注要求（征求意见稿）",
+          "sourceUrl": "https://www.nda.gov.cn/sjj/zwgk/tzgg/0407/ff808081-9b5e8626-019d-68550241-0dda.pdf",
+          "locatorKind": "page",
+          "pageNumber": 2,
+          "sectionTitle": "表1 标注参与方职责定义"
+        },
+        {
+          "evidenceId": "q158-evidence-06",
+          "sourceId": "nda-data-annotation-draft-q158",
+          "sourceTitle": "高质量数据集 数据标注要求（征求意见稿）",
+          "sourceUrl": "https://www.nda.gov.cn/sjj/zwgk/tzgg/0407/ff808081-9b5e8626-019d-68550241-0dda.pdf",
+          "locatorKind": "page",
+          "pageNumber": 5,
+          "sectionTitle": "6.2.6 规则优化"
+        }
+      ],
+      "agents": {
+        "author": "author:q158-annotation-role-boundary",
+        "reviewer": "reviewer:q158-blind",
+        "adjudicator": "adjudicator:q158-third-party"
+      },
+      "hashes": {
+        "inputContentHash": "sha256:b8f3f0fe1896862311f72fa55ba550ffad7afbe974a751d57af9d8abc441f04f",
+        "contentHash": "sha256:a547527bb695bec4c512a24f2bbf5b3b67dbe4d22b20c9319b5e312434101242",
+        "analysisContentHash": "sha256:a383e33fb289369ff8c399f89c4ea93dbdd2596b384a8dae9b814c4ea61003b2",
+        "independentAnswerContentHash": "sha256:2202d5b0149791afa7e0a4a0acca89acf59d1b50c5a935d5447f783bdec5ffc4",
+        "reviewContentHash": "sha256:599bc09155b25f6c151e79789a35f10959aad8f49637844ec19de0687a28d7ad",
+        "adjudicationContentHash": "sha256:5a209f1216c3ed3e7f261b7daf0d414d517f9948c9d6d43da3a15dd1d453d233"
+      }
+    },
+    {
+      "questionNumber": 164,
+      "question": "以下选项描述了行之有效的数据分析复杂性降低手段（ ）。",
+      "status": "ambiguous",
+      "originalAnswer": "A",
+      "gradingAnswer": null,
+      "gradingEligible": false,
+      "reason": "现有证据与独立复核未形成唯一答案，等待进一步核验。",
+      "evidence": [
+        {
+          "evidenceId": "q164-evidence-01",
+          "sourceId": "nist-dimensionality-reduction-q164",
+          "sourceTitle": "NIST SP 1500-10r1: Big Data Interoperability Framework Volume 9",
+          "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1500-10r1.pdf",
+          "locatorKind": "page",
+          "pageNumber": 39,
+          "sectionTitle": "Dimensionality Reduction Techniques"
+        },
+        {
+          "evidenceId": "q164-evidence-02",
+          "sourceId": "nist-dimensionality-reduction-q164",
+          "sourceTitle": "NIST SP 1500-10r1: Big Data Interoperability Framework Volume 9",
+          "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1500-10r1.pdf",
+          "locatorKind": "page",
+          "pageNumber": 39,
+          "sectionTitle": "Dimensionality Reduction Techniques"
+        },
+        {
+          "evidenceId": "q164-evidence-03",
+          "sourceId": "sklearn-selection-sparse-coding-q164",
+          "sourceTitle": "scikit-learn Feature selection",
+          "sourceUrl": "https://scikit-learn.org/stable/modules/feature_selection.html",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "1.13.1 Removing features with low variance"
+        },
+        {
+          "evidenceId": "q164-evidence-04",
+          "sourceId": "sklearn-sparse-coding-q164",
+          "sourceTitle": "scikit-learn User Guide: Sparse coding with a precomputed dictionary",
+          "sourceUrl": "https://scikit-learn.org/stable/modules/decomposition.html#sparse-coding-with-a-precomputed-dictionary",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "2.5.4.1 Sparse coding with a precomputed dictionary"
+        }
+      ],
+      "agents": {
+        "author": "author:q164-complexity-scope",
+        "reviewer": "reviewer:q164-blind",
+        "adjudicator": "adjudicator:q164-third-party"
+      },
+      "hashes": {
+        "inputContentHash": "sha256:f0268039738b37fe41de46a346e83d58749400c12c39c360109917cde20c062f",
+        "contentHash": "sha256:52c0fbb16bdf229db21701c6048fab87526fd6e94d0bfd8f908c10603adfc6b7",
+        "analysisContentHash": "sha256:e4ca55414ed1f73f58390182f40881c2351ef8d5743027c2c935cc23a23d7993",
+        "independentAnswerContentHash": "sha256:42a056391329beec3354b773531e4ebae0c236d568f5308492c8a024fc761159",
+        "reviewContentHash": "sha256:3fcfcb3792036c7e168555ddd3b5f2dd8c6834c9f88ae3537ec30b4873e2c9f8",
+        "adjudicationContentHash": "sha256:0849283a94e11b59ceb956af301d8280b036aa0f01e42348033eaef11961b90a"
+      }
+    },
+    {
+      "questionNumber": 170,
+      "question": "以下哪项最直接属于算法层面的人工智能安全风险来源？（）",
+      "status": "ambiguous",
+      "originalAnswer": "A",
+      "gradingAnswer": null,
+      "gradingEligible": false,
+      "reason": "现有证据与独立复核未形成唯一答案，等待进一步核验。",
+      "evidence": [
+        {
+          "evidenceId": "q170-evidence-01",
+          "sourceId": "nist-ai-risk-q170",
+          "sourceTitle": "AI Risks and Trustworthiness",
+          "sourceUrl": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "3.7 Fair — with Harmful Bias Managed"
+        },
+        {
+          "evidenceId": "q170-evidence-02",
+          "sourceId": "nist-ai-risk-q170",
+          "sourceTitle": "AI Risks and Trustworthiness",
+          "sourceUrl": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "3.4 Accountable and Transparent"
+        },
+        {
+          "evidenceId": "q170-evidence-03",
+          "sourceId": "nist-ai-risk-q170",
+          "sourceTitle": "AI Risks and Trustworthiness",
+          "sourceUrl": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "3.5 Explainable and Interpretable"
+        },
+        {
+          "evidenceId": "q170-evidence-04",
+          "sourceId": "oecd-ai-principles-q170",
+          "sourceTitle": "Recommendation of the Council on Artificial Intelligence",
+          "sourceUrl": "https://legalinstruments.oecd.org/public/doc/648/1df51f15-53fc-43ef-9f13-ee9f957076bc.htm",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "1.3 Transparency and explainability"
+        },
+        {
+          "evidenceId": "q170-evidence-05",
+          "sourceId": "oecd-ai-principles-q170",
+          "sourceTitle": "Recommendation of the Council on Artificial Intelligence",
+          "sourceUrl": "https://legalinstruments.oecd.org/public/doc/648/1df51f15-53fc-43ef-9f13-ee9f957076bc.htm",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "1.4 Robustness, security and safety"
+        }
+      ],
+      "agents": {
+        "author": "author:q170-ai-risk-source-layering",
+        "reviewer": "reviewer:q170-blind",
+        "adjudicator": "adjudicator:q170-independent-audit"
+      },
+      "hashes": {
+        "inputContentHash": "sha256:1d86bfa0a192c624b43c6caa1d4c47a0a11b2c964587a42cb2b722e922d5fb17",
+        "contentHash": "sha256:65712f0fa116f3ce71036621835d5a2a07f79d4857cd7f10d389902b1c66e271",
+        "analysisContentHash": "sha256:2e9795ba2e128af3e17c984bb9614cddc8bd1c76a481df457faf4a4d770b043b",
+        "independentAnswerContentHash": "sha256:8b5dd136e8f2c3ef34ba2fa47059e72c99a699ca68bea1ef1989fb24d7eb60b8",
+        "reviewContentHash": "sha256:e9a74eb7ef87435c44e450cbd2deffd43d4c2e8a5344f89ea50055f536ce807a",
+        "adjudicationContentHash": "sha256:bab895306630a4a726abbe2b482daacd21323ef665ba4f316375bc910d94b26d"
+      }
+    },
+    {
+      "questionNumber": 172,
+      "question": "以下对字典的说法不正确的是（）",
+      "status": "ambiguous",
+      "originalAnswer": "D",
+      "gradingAnswer": null,
+      "gradingEligible": false,
+      "reason": "现有证据与独立复核未形成唯一答案，等待进一步核验。",
+      "evidence": [
+        {
+          "evidenceId": "q172-evidence-01",
+          "sourceId": "python-dict-types-q172",
+          "sourceTitle": "Python Built-in Types — Mapping Types — dict",
+          "sourceUrl": "https://docs.python.org/3/library/stdtypes.html#mapping-types-dict",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Mapping Types — dict"
+        },
+        {
+          "evidenceId": "q172-evidence-02",
+          "sourceId": "python-dict-types-q172",
+          "sourceTitle": "Python Built-in Types — Mapping Types — dict",
+          "sourceUrl": "https://docs.python.org/3/library/stdtypes.html#mapping-types-dict",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Mapping Types — dict"
+        },
+        {
+          "evidenceId": "q172-evidence-03",
+          "sourceId": "python-dict-types-q172",
+          "sourceTitle": "Python Built-in Types — Mapping Types — dict",
+          "sourceUrl": "https://docs.python.org/3/library/stdtypes.html#mapping-types-dict",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Mapping Types — dict"
+        },
+        {
+          "evidenceId": "q172-evidence-04",
+          "sourceId": "python-dict-display-q172",
+          "sourceTitle": "Python Language Reference — Dictionary displays",
+          "sourceUrl": "https://docs.python.org/3/reference/expressions.html#dictionary-displays",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Dictionary displays"
+        },
+        {
+          "evidenceId": "q172-evidence-05",
+          "sourceId": "python-dict-display-q172",
+          "sourceTitle": "Python Language Reference — Dictionary displays",
+          "sourceUrl": "https://docs.python.org/3/reference/expressions.html#dictionary-displays",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Dictionary displays"
+        },
+        {
+          "evidenceId": "q172-evidence-06",
+          "sourceId": "python-hashable-glossary-q172",
+          "sourceTitle": "Python Glossary — hashable",
+          "sourceUrl": "https://docs.python.org/3/glossary.html#term-hashable",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "hashable"
+        }
+      ],
+      "agents": {
+        "author": "author:q172-python-dict-hashability-values",
+        "reviewer": "reviewer:q172-blind",
+        "adjudicator": "adjudicator:q172-independent-audit"
+      },
+      "hashes": {
+        "inputContentHash": "sha256:fd79623c36e73714fd3983a91caaa35e92de796e56d1724be28e69fc92ae3cca",
+        "contentHash": "sha256:e7871268275a706a10d727641d22293ba37748af47df9a764bf8f73783fa412a",
+        "analysisContentHash": "sha256:3103bf0ee436c5c6f03d2ead2ce5aaf72a4b1d7b9edcae11f5ac3a9b67a382d3",
+        "independentAnswerContentHash": "sha256:4e728bed1a0d91a2c749543458c1280834e4eebdba016264f08aaca8815f2852",
+        "reviewContentHash": "sha256:3667e3af23fdb13613378de83d50ae55edcf418071131dbbdf9b35e0c3c5f817",
+        "adjudicationContentHash": "sha256:ed157506c2b75b1290131c7eed7a9c51de2427ad4c54e10c2f7dcc4b3f7b18e8"
+      }
+    },
+    {
+      "questionNumber": 173,
+      "question": "在数据挖掘项目中，通常第一步进行的是？",
+      "status": "ambiguous",
+      "originalAnswer": "C",
+      "gradingAnswer": null,
+      "gradingEligible": false,
+      "reason": "现有证据与独立复核未形成唯一答案，等待进一步核验。",
+      "evidence": [
+        {
+          "evidenceId": "q173-evidence-01",
+          "sourceId": "ibm-crisp-dm-q173",
+          "sourceTitle": "Projects phases for data mining in SPSS Modeler",
+          "sourceUrl": "https://www.ibm.com/docs/en/ws-and-kc?topic=modeler-mining-data-in-spss",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Business understanding"
+        },
+        {
+          "evidenceId": "q173-evidence-02",
+          "sourceId": "ibm-crisp-dm-q173",
+          "sourceTitle": "Projects phases for data mining in SPSS Modeler",
+          "sourceUrl": "https://www.ibm.com/docs/en/ws-and-kc?topic=modeler-mining-data-in-spss",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Data understanding"
+        },
+        {
+          "evidenceId": "q173-evidence-03",
+          "sourceId": "ibm-crisp-dm-q173",
+          "sourceTitle": "Projects phases for data mining in SPSS Modeler",
+          "sourceUrl": "https://www.ibm.com/docs/en/ws-and-kc?topic=modeler-mining-data-in-spss",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Data preparation"
+        },
+        {
+          "evidenceId": "q173-evidence-04",
+          "sourceId": "microsoft-data-mining-process-q173",
+          "sourceTitle": "Data Mining Concepts",
+          "sourceUrl": "https://learn.microsoft.com/en-us/analysis-services/data-mining/data-mining-concepts?view=asallproducts-allversions",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Defining the Problem"
+        },
+        {
+          "evidenceId": "q173-evidence-05",
+          "sourceId": "microsoft-data-mining-process-q173",
+          "sourceTitle": "Data Mining Concepts",
+          "sourceUrl": "https://learn.microsoft.com/en-us/analysis-services/data-mining/data-mining-concepts?view=asallproducts-allversions",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Preparing Data"
+        }
+      ],
+      "agents": {
+        "author": "author:q173-data-mining-first-step-scope",
+        "reviewer": "reviewer:q173-blind",
+        "adjudicator": "adjudicator:q173-independent-audit"
+      },
+      "hashes": {
+        "inputContentHash": "sha256:a6ecbe64616f1f782d0389385c274d4fa14098ec176ad00e6392fdd41a5815ab",
+        "contentHash": "sha256:fa19846d3725424875b9d86075f1849a6fea065e38f40d3561329d6954e9501a",
+        "analysisContentHash": "sha256:353ef0b8c18b77e9f77331ee84f9b37c525d47188762b038f24fdd4f6395f183",
+        "independentAnswerContentHash": "sha256:49bf1338b90432211c757cb0511f623fb796467dc367121713621d0ac89b9997",
+        "reviewContentHash": "sha256:6c9beeeffba931474651994a1d5e010ca8d22d9ab2505c0364dd0db4b0f6d814",
+        "adjudicationContentHash": "sha256:a9ba6afd11495e0f68d85974c0859747f50c1eb829bd2ac1ecef3c7a57650989"
+      }
+    },
+    {
+      "questionNumber": 179,
+      "question": "以下哪个是计算机视觉中常用的图像金字塔表示方法？",
+      "status": "ambiguous",
+      "originalAnswer": "D",
+      "gradingAnswer": null,
+      "gradingEligible": false,
+      "reason": "现有证据与独立复核未形成唯一答案，等待进一步核验。",
+      "evidence": [
+        {
+          "evidenceId": "q179-evidence-01",
+          "sourceId": "opencv-image-pyramids-q179",
+          "sourceTitle": "OpenCV Image Pyramids Tutorial",
+          "sourceUrl": "https://docs.opencv.org/4.x/d4/d1f/tutorial_pyramids.html",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Goal"
+        },
+        {
+          "evidenceId": "q179-evidence-02",
+          "sourceId": "burt-adelson-pyramid-q179",
+          "sourceTitle": "The Laplacian Pyramid as a Compact Image Code",
+          "sourceUrl": "https://persci.mit.edu/pub_pdfs/pyramid83.pdf",
+          "locatorKind": "page",
+          "pageNumber": 2,
+          "sectionTitle": "II. THE PYRAMID TECHNIQUE"
+        },
+        {
+          "evidenceId": "q179-evidence-03",
+          "sourceId": "burt-adelson-pyramid-q179",
+          "sourceTitle": "The Laplacian Pyramid as a Compact Image Code",
+          "sourceUrl": "https://persci.mit.edu/pub_pdfs/pyramid83.pdf",
+          "locatorKind": "page",
+          "pageNumber": 3,
+          "sectionTitle": "II. THE PYRAMID TECHNIQUE"
+        },
+        {
+          "evidenceId": "q179-evidence-04",
+          "sourceId": "steerable-pyramid-q179",
+          "sourceTitle": "The Steerable Pyramid",
+          "sourceUrl": "https://www.cns.nyu.edu/pub/eero/simoncelli95b.pdf",
+          "locatorKind": "page",
+          "pageNumber": 1,
+          "sectionTitle": "Abstract"
+        }
+      ],
+      "agents": {
+        "author": "author:q179-image-pyramid-ambiguity",
+        "reviewer": "reviewer:q179-blind",
+        "adjudicator": "adjudicator:q179-independent-audit"
+      },
+      "hashes": {
+        "inputContentHash": "sha256:776fa08f6c1d7fc7d2e3178665b983975079356781f83ed45732188697907192",
+        "contentHash": "sha256:29f2eb7872d6bae12fecbc5afb3f25e86504b028023f3f2641e6e3e41f364092",
+        "analysisContentHash": "sha256:dd73e988a9f66866fed375349abc0102ff83a774997f25d71e79f9fc8a93ea5a",
+        "independentAnswerContentHash": "sha256:5b2e094a7fc6e3b7081c0e5cdcb9614f89cf76f9700e06c5a2b11944ab70b4d6",
+        "reviewContentHash": "sha256:8792e2c30fbeb7e47e3584a530da6c8a8434fdfd645b2f0ab44c89942374077d",
+        "adjudicationContentHash": "sha256:dc01a36fed7e2579dcdc284fccd137f6f32478741081879285a5a651bea1c222"
+      }
+    },
+    {
+      "questionNumber": 187,
+      "question": "第一个成功应用的专家系统是",
+      "status": "ambiguous",
+      "originalAnswer": "B",
+      "gradingAnswer": null,
+      "gradingEligible": false,
+      "reason": "现有证据与独立复核未形成唯一答案，等待进一步核验。",
+      "evidence": [
+        {
+          "evidenceId": "q187-evidence-01",
+          "sourceId": "mit-dendral-history-q187",
+          "sourceTitle": "DENDRAL: A Case Study of the First Expert System for Scientific Hypothesis Formation",
+          "sourceUrl": "https://web.mit.edu/6.034/www/6.s966/dendral-history.pdf",
+          "locatorKind": "page",
+          "pageNumber": 1,
+          "sectionTitle": "Document title"
+        },
+        {
+          "evidenceId": "q187-evidence-02",
+          "sourceId": "nara-expert-systems-history-q187",
+          "sourceTitle": "Expert Systems Technology and Its Implication for Archives",
+          "sourceUrl": "https://files.eric.ed.gov/fulltext/ED344605.pdf",
+          "locatorKind": "page",
+          "pageNumber": 11,
+          "sectionTitle": "Building Expert Systems: History"
+        },
+        {
+          "evidenceId": "q187-evidence-03",
+          "sourceId": "nara-expert-systems-history-q187",
+          "sourceTitle": "Expert Systems Technology and Its Implication for Archives",
+          "sourceUrl": "https://files.eric.ed.gov/fulltext/ED344605.pdf",
+          "locatorKind": "page",
+          "pageNumber": 12,
+          "sectionTitle": "Building Expert Systems: History"
+        },
+        {
+          "evidenceId": "q187-evidence-04",
+          "sourceId": "weizenbaum-eliza-q187",
+          "sourceTitle": "ELIZA — A Computer Program for the Study of Natural Language Communication Between Man and Machine",
+          "sourceUrl": "https://dl.acm.org/doi/10.1145/365153.365168",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Abstract"
+        },
+        {
+          "evidenceId": "q187-evidence-05",
+          "sourceId": "ibm-deep-blue-q187",
+          "sourceTitle": "Deep Blue",
+          "sourceUrl": "https://research.ibm.com/publications/deep-blue",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Abstract"
+        }
+      ],
+      "agents": {
+        "author": "author:q187-success-criterion-ambiguity",
+        "reviewer": "reviewer:q187-blind",
+        "adjudicator": "adjudicator:q187-independent-success-criterion-audit"
+      },
+      "hashes": {
+        "inputContentHash": "sha256:3b0923c03e4d22b878ea5bcf961926acc50ab443517b7d9df4e92c4c817f81ad",
+        "contentHash": "sha256:f80cd340473f3d85dddd34090e66dc7660d46bdfdbd8e69c19b58e585595e536",
+        "analysisContentHash": "sha256:a867e487e0a06a47059c6b9940feb63b065ad8392dd7cc56025aab7106019c2c",
+        "independentAnswerContentHash": "sha256:200303f8950ff0ea12880acede40c1c50a070979e01bf863579ef7a580a15f51",
+        "reviewContentHash": "sha256:9c31f4f216279d79feca9b2e751bf8285b0e4569324f0d26cc439a96f67ee324",
+        "adjudicationContentHash": "sha256:b6939fb5d969faa8b2ef4222af7070a54749833cb774405b58cbac21d3a12ee1"
+      }
+    },
+    {
+      "questionNumber": 189,
+      "question": "影响深度卷积神经网络算法的关键参数是",
+      "status": "ambiguous",
+      "originalAnswer": "B",
+      "gradingAnswer": null,
+      "gradingEligible": false,
+      "reason": "现有证据与独立复核未形成唯一答案，等待进一步核验。",
+      "evidence": [
+        {
+          "evidenceId": "q189-evidence-01",
+          "sourceId": "vgg-depth-q189",
+          "sourceTitle": "Very Deep Convolutional Networks for Large-Scale Image Recognition",
+          "sourceUrl": "https://arxiv.org/abs/1409.1556",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Abstract"
+        },
+        {
+          "evidenceId": "q189-evidence-02",
+          "sourceId": "resnet-depth-q189",
+          "sourceTitle": "Deep Residual Learning for Image Recognition",
+          "sourceUrl": "https://arxiv.org/abs/1512.03385",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Abstract"
+        },
+        {
+          "evidenceId": "q189-evidence-03",
+          "sourceId": "resnet-depth-q189",
+          "sourceTitle": "Deep Residual Learning for Image Recognition",
+          "sourceUrl": "https://arxiv.org/abs/1512.03385",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Abstract"
+        }
+      ],
+      "agents": {
+        "author": "author:q189-cnn-depth-architecture-boundary",
+        "reviewer": "reviewer:q189-blind",
+        "adjudicator": "adjudicator:q189-independent-depth-architecture-audit"
+      },
+      "hashes": {
+        "inputContentHash": "sha256:148a87bcd701e84a2c9e3cc1db86f80a6a5a31af3576ae70e753238fd22401bb",
+        "contentHash": "sha256:5c5541826454601a77986ab3bfd7193cf69f3af59ce125515d1809c0c8cd9906",
+        "analysisContentHash": "sha256:acfea2cb0a43505be746d70aca53424fa86344b69b63b23c9c4e451fe788cef1",
+        "independentAnswerContentHash": "sha256:4a13c93edab347ff11b012667ed21330c62d56b32a3260db5cfe70fe10ccc92e",
+        "reviewContentHash": "sha256:8da95d2c33bc304e14abe6cf124e57d482bdde3a46e39e0353268ffde388ebb9",
+        "adjudicationContentHash": "sha256:980f769ad5a6da7108e4d78cf6e58fa5877d344b6c2ce7acb7c2c0ab2abaab25"
+      }
+    },
+    {
+      "questionNumber": 194,
+      "question": "如下关于 XML 格式的文件，哪一个不是真的",
+      "status": "ambiguous",
+      "originalAnswer": "B",
+      "gradingAnswer": null,
+      "gradingEligible": false,
+      "reason": "现有证据与独立复核未形成唯一答案，等待进一步核验。",
+      "evidence": [
+        {
+          "evidenceId": "q194-evidence-01",
+          "sourceId": "w3c-xml-wellformed-q194",
+          "sourceTitle": "Extensible Markup Language (XML) 1.0 (Fifth Edition)",
+          "sourceUrl": "https://www.w3.org/TR/xml/",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "1.2 Terminology — match"
+        },
+        {
+          "evidenceId": "q194-evidence-02",
+          "sourceId": "w3c-xml-wellformed-q194",
+          "sourceTitle": "Extensible Markup Language (XML) 1.0 (Fifth Edition)",
+          "sourceUrl": "https://www.w3.org/TR/xml/",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "2.1 Well-Formed XML Documents"
+        },
+        {
+          "evidenceId": "q194-evidence-03",
+          "sourceId": "w3c-xml-wellformed-q194",
+          "sourceTitle": "Extensible Markup Language (XML) 1.0 (Fifth Edition)",
+          "sourceUrl": "https://www.w3.org/TR/xml/",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "3.1 Start-Tags, End-Tags, and Empty-Element Tags"
+        },
+        {
+          "evidenceId": "q194-evidence-04",
+          "sourceId": "w3c-xml-wellformed-q194",
+          "sourceTitle": "Extensible Markup Language (XML) 1.0 (Fifth Edition)",
+          "sourceUrl": "https://www.w3.org/TR/xml/",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "3.1 Tags for Empty Elements"
+        }
+      ],
+      "agents": {
+        "author": "author:q194-xml-wellformedness-rules",
+        "reviewer": "reviewer:q194-blind",
+        "adjudicator": "adjudicator:q194-independent-closing-tag-audit"
+      },
+      "hashes": {
+        "inputContentHash": "sha256:b18172ad9d08df83de7f9fb58a6ffbdc18a99e30273fdc9a227dfc7e7a122adc",
+        "contentHash": "sha256:85d2fd09b75ca41a47c94e5fec143102b0ffd5e7fa6ca2152ff176c355c90ce1",
+        "analysisContentHash": "sha256:5987fc91f5f74b2370597f31241e1462fe7cfbd44f085d16c5954bdaf9cde8a1",
+        "independentAnswerContentHash": "sha256:5e547669b0cc2375a272072758303e01bccddf52a710cc83d1697cff9f4f9453",
+        "reviewContentHash": "sha256:b3cba7bb1ea0c150958221b91fa048ac5dacef59e41fb19f40245ed4f82f1235",
+        "adjudicationContentHash": "sha256:f24bd95c61aed1235c565d32ed4b61941860cbfe44577c72951529e2085155e0"
+      }
+    },
+    {
+      "questionNumber": 196,
+      "question": "以下选项不属于在分布式机器学习的架构设计过程中需要考虑的因素（ ）。",
+      "status": "ambiguous",
+      "originalAnswer": "D",
+      "gradingAnswer": null,
+      "gradingEligible": false,
+      "reason": "现有证据与独立复核未形成唯一答案，等待进一步核验。",
+      "evidence": [
+        {
+          "evidenceId": "q196-evidence-01",
+          "sourceId": "tensorflow-distributed-training-q196",
+          "sourceTitle": "Distributed training with TensorFlow",
+          "sourceUrl": "https://www.tensorflow.org/guide/distributed_training",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Synchronous vs asynchronous training"
+        },
+        {
+          "evidenceId": "q196-evidence-02",
+          "sourceId": "tensorflow-parameter-server-q196",
+          "sourceTitle": "Parameter server training with ParameterServerStrategy",
+          "sourceUrl": "https://www.tensorflow.org/tutorials/distribute/parameter_server_training",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Callbacks and training"
+        },
+        {
+          "evidenceId": "q196-evidence-03",
+          "sourceId": "google-cloud-ml-cost-q196",
+          "sourceTitle": "AI and ML perspective: Cost optimization",
+          "sourceUrl": "https://docs.cloud.google.com/architecture/framework/perspectives/ai-ml/cost-optimization",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Define strategic objectives and ROI-focused KPIs"
+        }
+      ],
+      "agents": {
+        "author": "author:q196-distributed-ml-architecture-tradeoffs",
+        "reviewer": "reviewer:q196-blind",
+        "adjudicator": "adjudicator:q196-independent-architecture-audit"
+      },
+      "hashes": {
+        "inputContentHash": "sha256:e196f13a39b9b9d0baa0458e4595be608d85896c4af64045c1b6e388f3866769",
+        "contentHash": "sha256:d8ae95ad7a6cec5da36aea3482baf4b46b0bcd3e2a6f81250c86c9212e981c65",
+        "analysisContentHash": "sha256:645e5016bb7a5f77ac6f884d1befaa34d6590a5d5ec3d8d84ed25ed3f283c962",
+        "independentAnswerContentHash": "sha256:aef04538c0ae663746b8ff67b68208613e6fec7dbefbbfeaf324cfec28852ba2",
+        "reviewContentHash": "sha256:d0f418f293182a266d1661d199770d96bd838cbda402c1e63dc5ccac94c67ed1",
+        "adjudicationContentHash": "sha256:1f7d3a5b38cca54bedcdb3bbd4c3df62fcb6f1afb5a0d0ddcc0a0ee8536da518"
+      }
+    },
+    {
+      "questionNumber": 203,
+      "question": "图像区域标注现在主要是( )。",
+      "status": "ambiguous",
+      "originalAnswer": "A",
+      "gradingAnswer": null,
+      "gradingEligible": false,
+      "reason": "现有证据与独立复核未形成唯一答案，等待进一步核验。",
+      "evidence": [
+        {
+          "evidenceId": "q203-evidence-01",
+          "sourceId": "phei-data-annotation-textbook-q203",
+          "sourceTitle": "数据标注工程——概念、方法、工具与案例",
+          "sourceUrl": "https://cbjj.phei.com.cn/module/goods/wssd_content.jsp?bookid=57527",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "官方目录—第3章 图像数据标注"
+        },
+        {
+          "evidenceId": "q203-evidence-02",
+          "sourceId": "cvat-automatic-annotation-q203",
+          "sourceTitle": "Automatic Annotation Overview",
+          "sourceUrl": "https://docs.cvat.ai/docs/annotation/auto-annotation/automatic-annotation/",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Overview"
+        },
+        {
+          "evidenceId": "q203-evidence-03",
+          "sourceId": "label-studio-ml-assisted-q203",
+          "sourceTitle": "Integrate Label Studio into your machine learning pipeline",
+          "sourceUrl": "https://labelstud.io/guide/ml",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Smart tools / Interactive pre-annotations"
+        },
+        {
+          "evidenceId": "q203-evidence-04",
+          "sourceId": "segment-anything-iccv2023-q203",
+          "sourceTitle": "Segment Anything",
+          "sourceUrl": "https://openaccess.thecvf.com/content/ICCV2023/html/Kirillov_Segment_Anything_ICCV_2023_paper.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Abstract"
+        }
+      ],
+      "agents": {
+        "author": "author:q203-region-annotation-era-boundary",
+        "reviewer": "reviewer:q203-blind",
+        "adjudicator": "adjudicator:q203-independent-temporal-audit"
+      },
+      "hashes": {
+        "inputContentHash": "sha256:3ea178824aa5bc4c132c2f16da2b3d364251910bafa06dcec4f54bed59a7e1d2",
+        "contentHash": "sha256:d4ca08894957f862aa4272bd01ea7bd03c420bcc683b2c65381b78fbaafe722e",
+        "analysisContentHash": "sha256:36864c24c12422b717cc7209e229f1cb9a9e8dc3ec8c233875123d985ccc98e0",
+        "independentAnswerContentHash": "sha256:ab4cde9b7bd7b572404853bf95d423e3323e1b0d5acc8a0cb95a3eb3dffa35db",
+        "reviewContentHash": "sha256:2a9e2b74cfa89e8698264ea05e7ef21260e3e4557adf311dd03c8aa7bdfefebf",
+        "adjudicationContentHash": "sha256:20083ca6fc38fbd549cbfaf6ab2a882b527ebb57083c5467777a054ae4514fa1"
+      }
+    },
+    {
+      "questionNumber": 204,
+      "question": "图像前处理对图像进行( )。",
+      "status": "ambiguous",
+      "originalAnswer": "A",
+      "gradingAnswer": null,
+      "gradingEligible": false,
+      "reason": "现有证据与独立复核未形成唯一答案，等待进一步核验。",
+      "evidence": [
+        {
+          "evidenceId": "q204-evidence-01",
+          "sourceId": "google-ml-data-scrubbing-q204",
+          "sourceTitle": "Machine Learning Crash Course — Scrubbing numerical data",
+          "sourceUrl": "https://developers.google.com/machine-learning/crash-course/numerical-data/scrubbing",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Common data problems"
+        },
+        {
+          "evidenceId": "q204-evidence-02",
+          "sourceId": "ibm-image-recognition-preprocessing-q204",
+          "sourceTitle": "What is Image Recognition?",
+          "sourceUrl": "https://www.ibm.com/think/topics/image-recognition",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Normalization"
+        },
+        {
+          "evidenceId": "q204-evidence-03",
+          "sourceId": "adobe-pixel-dimensions-resolution-q204",
+          "sourceTitle": "Advanced cropping, resizing, resampling",
+          "sourceUrl": "https://helpx.adobe.com/cn/photoshop/kb/advanced-cropping-resizing-resampling.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Image size, dimensions and resolution"
+        },
+        {
+          "evidenceId": "q204-evidence-04",
+          "sourceId": "ibm-data-labeling-preprocessing-q204",
+          "sourceTitle": "What is data labeling?",
+          "sourceUrl": "https://www.ibm.com/think/topics/data-labeling",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "What is data labeling?"
+        }
+      ],
+      "agents": {
+        "author": "author:q204-image-preprocessing-scope",
+        "reviewer": "reviewer:q204-blind",
+        "adjudicator": "adjudicator:q204-independent-scope-audit"
+      },
+      "hashes": {
+        "inputContentHash": "sha256:8f6d942df40ecddadd9ec124d4612a3a4b524e7519c6eb304289c0e97fcd02f2",
+        "contentHash": "sha256:92db0a1a6244fdfe26703546a4f54c99e738ffd2911e7fd30e80e049f13f177d",
+        "analysisContentHash": "sha256:7a75e177dddd20bbc5116c76cf529dd3c331d3dea2f3b48e5c0856d2690a7abc",
+        "independentAnswerContentHash": "sha256:244cc95a54424a49ad2b152999bd0e1714632572fd78869e129606f0103a7460",
+        "reviewContentHash": "sha256:864e57ae961b7ad7d4793aa33da72984a8eca8643cd8569e3fbc9ec3d20c148b",
+        "adjudicationContentHash": "sha256:b562edce1250da66722a99a0cbd7659e64084656739204bf7b097c500287ad6a"
+      }
+    },
+    {
+      "questionNumber": 212,
+      "question": "在 Windows 操作系统中，当双击 myfile.docx 文件时下面说法正确的是( ）",
+      "status": "ambiguous",
+      "originalAnswer": "C",
+      "gradingAnswer": null,
+      "gradingEligible": false,
+      "reason": "现有证据与独立复核未形成唯一答案，等待进一步核验。",
+      "evidence": [
+        {
+          "evidenceId": "q212-evidence-01",
+          "sourceId": "microsoft-windows-file-extensions-q212",
+          "sourceTitle": "Common file name extensions in Windows",
+          "sourceUrl": "https://support.microsoft.com/en-US/Windows/Experience/Storage-FileManagement/common-file-name-extensions-in-windows",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "File name extensions"
+        },
+        {
+          "evidenceId": "q212-evidence-02",
+          "sourceId": "microsoft-windows-file-extensions-q212",
+          "sourceTitle": "Common file name extensions in Windows",
+          "sourceUrl": "https://support.microsoft.com/en-US/Windows/Experience/Storage-FileManagement/common-file-name-extensions-in-windows",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "File name extensions"
+        },
+        {
+          "evidenceId": "q212-evidence-03",
+          "sourceId": "microsoft-change-default-apps-q212",
+          "sourceTitle": "Change default apps in Windows",
+          "sourceUrl": "https://support.microsoft.com/en-us/windows/change-default-apps-in-windows",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Change the default app for a file type"
+        }
+      ],
+      "agents": {
+        "author": "author:q212-windows-docx-file-association",
+        "reviewer": "reviewer:q212-blind",
+        "adjudicator": "adjudicator:q212-file-association-precondition"
+      },
+      "hashes": {
+        "inputContentHash": "sha256:e62f6ef957dc79900a3d7f38b08d00fea88f86d6ff2026242b7d88e9a62e1e69",
+        "contentHash": "sha256:d41077ab9f75f58639ca39ae5773850e98e65dbe817fa16f72bb3d925a07012f",
+        "analysisContentHash": "sha256:d80ad9bbd63719d9f46e5a5e9df98d4217dc41b2568fdc35e1cc86af0022079d",
+        "independentAnswerContentHash": "sha256:72719ca9daeb3a61ae71f8ca162510c83fa29022878660b65dbe58ef8adf5bf0",
+        "reviewContentHash": "sha256:897b8588ab81c8678e43fc627b60e7b6f9e2bbd9cac2b25a9a073fc689fdecaf",
+        "adjudicationContentHash": "sha256:742ad6865cc1dc128b1e52525ed21520f20b7516349cc0aaf265f263d14479c0"
+      }
+    },
+    {
+      "questionNumber": 214,
+      "question": "下面哪种说法是错误的",
+      "status": "ambiguous",
+      "originalAnswer": "D",
+      "gradingAnswer": null,
+      "gradingEligible": false,
+      "reason": "现有证据与独立复核未形成唯一答案，等待进一步核验。",
+      "evidence": [
+        {
+          "evidenceId": "q214-evidence-01",
+          "sourceId": "python-io-text-binary-q214",
+          "sourceTitle": "io — Core tools for working with streams",
+          "sourceUrl": "https://docs.python.org/3/library/io.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Text I/O"
+        },
+        {
+          "evidenceId": "q214-evidence-02",
+          "sourceId": "python-io-text-binary-q214",
+          "sourceTitle": "io — Core tools for working with streams",
+          "sourceUrl": "https://docs.python.org/3/library/io.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Text I/O"
+        },
+        {
+          "evidenceId": "q214-evidence-03",
+          "sourceId": "python-io-text-binary-q214",
+          "sourceTitle": "io — Core tools for working with streams",
+          "sourceUrl": "https://docs.python.org/3/library/io.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Binary I/O"
+        }
+      ],
+      "agents": {
+        "author": "author:q214-text-binary-file-boundary",
+        "reviewer": "reviewer:q214-blind",
+        "adjudicator": "adjudicator:q214-binary-encoding-wording"
+      },
+      "hashes": {
+        "inputContentHash": "sha256:683746662157eb50ca551af569d8c078b87304ecb48a34c41b5d79faa917c0e1",
+        "contentHash": "sha256:e49a62e340cffaf6d6e687d74c7c53f7031c6acd286ec7ebc69659cb5ee8479f",
+        "analysisContentHash": "sha256:32a4e2f26ee8f99689e18efe4d00cb41ebc2642d96913080da34ff3ebc244428",
+        "independentAnswerContentHash": "sha256:adf183b24cb2e92d26f11a729cc8e56128d121d681acd65823bf0a01c8f79d81",
+        "reviewContentHash": "sha256:b551878020ce6a9710e8b24ae97a51c1be8068154fe966beb5f0626e34288874",
+        "adjudicationContentHash": "sha256:0045d6f688a2c586f1bf9c23c687fe5e5754799b42debc928d6f3c1448c0e61d"
       }
     },
     {

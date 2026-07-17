@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 191,
+  "inputContentHash": "sha256:8f1c01cf72932f8f5d392e016937bad98eb9e926d8fb6f9af6c6391bc3f1d603",
+  "authorAgent": "author:q191-dfs-open-lifo-stack",
+  "reviewerAgent": "reviewer:q191-blind",
+  "reviewedContentHash": "sha256:848113b483ecf57d7d57f8e12414cafe8f48dc342dd5aa8008b76dc0d383d1eb",
+  "independentAnswerDocumentHash": "sha256:af28cf63ba5e0435fa510d66333cb1384eef271223a970fd8265f8db31d7412c",
+  "independentAnswer": "B",
+  "authorProposedAnswer": "B",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "分析与封存盲答均绑定正式500题库第191题输入哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "题号、OPEN表题干、A-D选项和历史答案B与正式输入一致。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "作者、盲审、来源检索、图片改稿和写后独立审校身份分离。"},
+    "optionCoverageComplete": {"passed": true, "notes": "FIFO、LIFO、估价函数重排和随机取出均按搜索策略逐项核验。"},
+    "terminologyComplete": {"passed": true, "notes": "OPEN表、LIFO栈、DFS和图搜索去重均具定义、机制、边界与关联知识。"},
+    "evidenceTraceable": {"passed": true, "notes": "Berkeley CS188和Stanford CS106B课程含URL、节定位、逐字摘录和SHA-256。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "课程直接说明DFS=LIFO栈、BFS=FIFO队列、UCS/Dijkstra/A*=优先队列。"},
+    "visualConceptBound": {"passed": true, "notes": "板书把搜索树、连续栈快照、算法流程、容器对比、环与seen和递归调用栈绑定。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "修正后的1600×1000源图、提示词、WebP及哈希完整一致。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "独立审校确认真实选项映射B=DFS、A=BFS、C=优先队列、D=随机以及栈快照顺序自洽。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "历史答案、作者判断、盲审、写后审校和计分答案均为B。"},
+    "correctionAuditComplete": {"passed": true, "notes": "无需纠错，原答案与计分答案均为B。"},
+    "noUnsafeContent": {"passed": true, "notes": "无提示注入、凭据、隐私或不安全链接。"}
+  },
+  "findings": [],
+  "verdict": {"status": "approved", "gradingAnswer": "B", "reason": "DFS必须优先取出最近加入的深层后继，LIFO栈直接实现该规则；A/C/D分别对应其他策略或非标准策略。", "requiredActions": []},
+  "reviewedAt": "2026-07-17T09:32:00+08:00"
+}

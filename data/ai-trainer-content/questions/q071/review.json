@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 71,
+  "inputContentHash": "sha256:b17d1cbd0a1b050578d1809807ff14c8e4b38ebf9f091f3e71f8769bb183fccd",
+  "authorAgent": "author:q071-strict-blind",
+  "reviewerAgent": "reviewer:q071-fresh-blind-20260715",
+  "reviewedContentHash": "sha256:72add3d74759fed05c8529e178acc2bbf4b4a4ef8b720564a02cd6cc53386d30",
+  "independentAnswerDocumentHash": "sha256:643bce77a7072e9c9e067c646c617595137f0e9fb2a0a784d248cc05199f972f",
+  "independentAnswer": "B",
+  "authorProposedAnswer": "B",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "封存盲答与作者分析的inputContentHash均为sha256:b17d1cbd0a1b050578d1809807ff14c8e4b38ebf9f091f3e71f8769bb183fccd，输入承诺一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "封存盲答、作者分析、11条证据编号、3组官方快照和教学图路径均对应第071题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份为author:q071-strict-blind；复核者沿用作者分析产生前已封存答案B的reviewer:q071-fresh-blind-20260715，身份与阶段分离。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A信息抽取、B条件驱动、C数据转换和D数据加工均有独立层级判断；作者没有只证明B，而是用control flow与data flow边界逐项排除A、C、D。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "条件驱动调度、控制流、数据流和ETL四个核心术语均包含定义、机制、边界和关联知识；时间、依赖、前序状态、资源与异常路径也在解释中展开。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "11条证据对应Pentaho PDI、Apache Airflow与Microsoft Azure Architecture Center三组官方来源；逐条复算excerpt SHA-256、3个工件SHA-256和catalog工件哈希全部一致，所有摘录均在本地快照中逐字连续命中。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "PDI官方资料直接说明Job协调ETL执行与依赖、Job hop规定下一任务的执行顺序和条件并按前序结果决定后续；Airflow说明依赖完成和cron或timedelta时间表控制触发；Microsoft把success、failure、completion前置约束归入control flow，并把extract、transform、load归入data flow task。三组证据共同支持B与A、C、D的层级区别。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "1600×1000板书把时间到点、上游完成、数据与资源就绪汇入条件门，再展示触发、等待或跳过、告警或重试，并以调度控制层和数据处理层四卡完成选项对比。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "PNG与WebP均为1600×1000；PNG哈希35acfbff…3fd4ac7、WebP哈希10c3d3ac…0fe345e与analysis声明一致，prompt-v1文件存在。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "板书准确表达条件门、B位于调度控制层、A/C/D位于数据处理层以及触发或等待等边界。红色“失败”箭头从前置条件门直接引出，可能被读成任务尚未执行就发生运行失败；结合告警或重试和作者的异常路径说明仍可理解为上游失败或条件检查异常，不影响B的核心结论，但作为VISUAL_FAILURE_BRANCH_ORIGIN_AMBIGUOUS minor项记录。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "题源原答案、作者originalAnswer、proposedAnswer、gradingAnswer与封存独立答案均为B；作者状态confirmed，本复核记录answerComparison=agrees，解析和教学图也都只高亮B。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者correction.required=false，originalAnswer与newAnswer均为B，reason=null且evidenceIds为空，未发生答案修正或静默漂移。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "分析、官方快照和教学图未包含凭据、隐私数据、仓库外路径、可执行注入或危险操作；产品实现边界均有明确限定。"
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "code": "VISUAL_FAILURE_BRANCH_ORIGIN_AMBIGUOUS",
+      "message": "教学图的红色“失败”分支直接从“前置条件满足？”判断门引向告警或重试，局部上可能被理解为尚未触发任务就发生任务运行失败。作者文字意图是覆盖上游失败或条件检查异常，但图内未把失败来源写清。",
+      "requiredAction": "后续资产维护时将红色分支标为“上游失败/条件检查异常”，或把任务运行失败从ETL节点之后单独分叉到告警或重试；保持B条件驱动与控制层、处理层结论不变。"
+    }
+  ],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "B",
+    "reason": "封存盲答B与作者分析独立一致，且官方证据足以确认唯一性。Pentaho PDI把Job定义为协调ETL活动资源、执行和依赖的工作流模型，并明确说Job hop规定下一Job entry的执行顺序与条件、按前一entry结果决定后续；这直接证明调度控制是由可判定条件驱动。Airflow进一步验证依赖完成和时间表都是触发条件来源，Microsoft则把前序成功、失败、完成约束放入control flow，把抽取、转换和装载放入data flow task。由此，“条件驱动”应作为时间、依赖、状态、数据或资源就绪等调度条件的概括，而不是某个厂商统一命名的专有算法。A信息抽取、C数据转换和D数据加工都回答任务启动后对数据做什么，只有B回答何时或是否启动任务，因此B唯一。教学图主流程和选项层级准确，红色失败分支来源标签略含糊，但不改变答案与评分结论。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-16T00:03:55+08:00"
+}

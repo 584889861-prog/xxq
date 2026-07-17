@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 85,
+  "inputContentHash": "sha256:9f74e1b520dde0a34f975b5f051be4bcf1a874faea7949256f81b73b1fa69a26",
+  "authorAgent": "author:q085-strict-blind",
+  "reviewerAgent": "reviewer:q085-blind-20260716",
+  "reviewedContentHash": "sha256:2a8d9a00bc4723c1cf1809e9dec36d5490631e5c3e14167ceb985de98663840f",
+  "independentAnswerDocumentHash": "sha256:6beb806ddda6769d1d365dadbac958dcd7f813d937ebc7ff014b2c45a187f969",
+  "independentAnswer": "B",
+  "authorProposedAnswer": "B",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "analysis 与封存盲答均登记 inputContentHash sha256:9f74e1b520dde0a34f975b5f051be4bcf1a874faea7949256f81b73b1fa69a26，题号、题干和四个选项对应同一锁定输入。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "analysis、封存盲答、7 条证据、5 个 catalog 来源及 PNG/WebP 教学资产均一致指向第085题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者为 author:q085-strict-blind，复核者为 reviewer:q085-blind-20260716；复核者在读取作者材料前已封存独立答案 B，阶段与身份隔离成立。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "文字分析逐项覆盖 A 无监督学习、B 监督学习、C 迁移学习、D 半监督学习，并分别说明聚类标签、预定义 y、知识复用和混合标签数据的边界。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "分类、监督学习、无监督学习、强化学习、半监督学习和迁移学习均给出定义、机制、边界及关联概念；默认监督分类与特殊训练设置的关系说明充分。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "7 条摘录均可在 5 个本地官方工件中逐字定位；摘录 SHA-256、工件 SHA-256、5 个 q085 catalog 路径及 evidenceUse 授权全部独立复算一致。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "Google 官方基础课程直接把 classification 列为 supervised learning 常见用途，并区分无监督聚类和强化奖惩；scikit-learn 证明半监督分类、无标签聚类和异常检测边界；TensorFlow 证明迁移学习可用于分类。证据共同支持 B 是基础默认归类，同时要求保留特殊设置限定。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "修订后的板书顶部以 X+y→分类器→预测类别绑定 B，中部四张主卡严格按真实选项呈现 A 无监督、B 监督、C 迁移、D 半监督；右侧强化学习明确标为非选项扩展。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "新源 PNG 与发布 WebP 均实测为 1600×1000；哈希分别为 sha256:1a3b8d86fb496358be55c8c68d83623cd5bcbb7b49c90342767e4cc0316e7106 和 sha256:b907dbf36c660a4eef3198af3d996ae1a6fd791ba41987a85f57b65d7c1e5f6f，与更新后的 analysis 登记一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "PNG 与 WebP 逐字一致：A、B、C、D 映射分别为无监督、监督、迁移、半监督，B 被唯一高亮；强化学习框使用“非选项扩展”标题且没有 A 至 D 或数字编号。聚类、异常检测和迁移学习边界与文字分析一致。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "封存盲答、author proposedAnswer、gradingAnswer 与 optionAnalysis 均为 B；analysis.status=confirmed，文字结论和证据没有把默认归类外推为所有分类方法的排他断言。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "原答案与确认答案均为 B，correction.required=false、reason=null、evidenceIds 为空；本次 finding 针对教学图选项映射，不要求更改计分答案。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "材料仅包含公开官方文档、规范化仓库相对路径和机器学习教学内容，未发现凭据、敏感地址、HTML 注入、脚本载荷或越界路径。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "B",
+    "reason": "盲答 B 与作者 B 一致，Google 官方基础课程把分类列为监督学习常见用途；作者又用半监督分类、迁移分类和异常检测的官方材料限定 B 是未加特殊设定时的基础默认归类。原视觉 finding 已消除：新图按真实 A 无监督、B 监督、C 迁移、D 半监督逐项映射，强化学习只作为无冲突编号的非选项扩展。证据、文字、PNG/WebP、答案表示与新 analysis 哈希全部一致，因此批准计分答案 B。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-15T19:20:29.113Z"
+}

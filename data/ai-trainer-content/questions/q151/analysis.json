@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 151,
+  "inputContentHash": "sha256:0d4e86e4d873ba71e07f1ce42e5cc270c06f57697a8f082344b675efc07cd324",
+  "authorAgent": "author:q151-speech-annotation-qc",
+  "classification": {
+    "chapter": "数据采集清洗与标注",
+    "knowledgePoint": "语音标注质量检验",
+    "secondaryChapter": null,
+    "difficulty": "容易",
+    "tags": ["人工智能训练师初赛", "语音标注", "时间对齐"]
+  },
+  "answerDecision": {
+    "originalAnswer": "B",
+    "proposedAnswer": "B",
+    "gradingAnswer": "B",
+    "status": "confirmed",
+    "reason": "题干同时出现发音、时间轴、标注区间和音标，质量检验对象是录音声学信号与其语音标注之间的时间对齐关系，因此选语音数据。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "B",
+      "newAnswer": "B",
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "识别语音标注质检的核心对象：在共同时间轴上核对录音发音边界、标注区间与音标内容是否一致，因此选B。",
+    "reasoningSteps": [
+      "先抓取题干的联合信号：发音属于声音事件，时间轴描述录音中的起止位置，音标用于转写实际语音单位。",
+      "质检时应在同一录音时间基准上比较波形/听感、标注区间和音标；开始或结束边界偏移都会造成对齐错误。",
+      "LDC口语转写规范明确要求转写可靠引用录音中的time offsets，并用Breakpoint统一表示时间偏移，说明时间轴依附于语音录音。",
+      "文本、图像和多媒体分别缺少声学时间轴、属于其他模态或范围过宽，不能替代题干所指的具体语音数据。"
+    ],
+    "terminology": [
+      {
+        "term": "时间偏移与断点（Time Offset / Breakpoint）",
+        "definition": "相对于录音起点定位语音事件的时间值，以及划分标注区间起止位置的边界点。",
+        "mechanism": "标注工具把录音、波形和标注层放在共同时间轴上，使用开始/结束断点引用对应发音片段。",
+        "boundary": "时间偏移只能在明确录音和时间基准后解释；不同采样率、剪辑版本或时间单位不能直接混用。",
+        "relatedConcepts": ["时间轴", "起止边界", "采样率", "语音切分"]
+      },
+      {
+        "term": "标注区间（Annotation Span）",
+        "definition": "在录音时间轴上由开始和结束位置限定、承载文字或音标标签的连续片段。",
+        "mechanism": "质检员试听并观察波形，检查区间是否完整覆盖目标发音，同时排除多余静音、相邻音或重叠说话。",
+        "boundary": "区间边界的容许误差由项目规范决定；波形能辅助定位，但不能脱离听感和上下文机械切分。",
+        "relatedConcepts": ["波形", "静音", "重叠语音", "边界容差"]
+      },
+      {
+        "term": "语音转写与音标（Phonetic Transcription）",
+        "definition": "把实际发音表示为可读符号序列；音标关注语音单位和发音特征，普通文本转写更关注词语内容。",
+        "mechanism": "标注员把听到的语音单位写入对应时间区间，质检员同时核对符号内容和它所覆盖的声音。",
+        "boundary": "IPA是常见音标体系但不是所有项目的唯一方案；项目也可能使用拼音、音素集或自定义标签。",
+        "relatedConcepts": ["IPA", "音素", "文字转写", "发音词典"]
+      },
+      {
+        "term": "语音—标注对齐（Speech–Annotation Alignment）",
+        "definition": "让转写符号或标签与录音中的词、音节或音素在时间上建立对应关系。",
+        "mechanism": "人工对齐通过试听和波形定位，强制对齐则在给定转写时由声学模型估计各单位的起止时间，再进行人工复核。",
+        "boundary": "自动对齐输出只是候选边界；噪声、口音、停顿和重叠语音会降低可靠性，不能省略质量检验。",
+        "relatedConcepts": ["强制对齐", "声学模型", "音素边界", "人工复核"]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "文本数据可保存字词或符号，却不携带可供核对发音边界的原始声学波形；本题不是只做文字内容校对。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "correct",
+        "reason": "语音数据具有录音时间轴，音标标注区间必须与实际发音片段在时间和内容上相符。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "图像数据主要使用像素空间坐标或区域标注，不存在题干所述发音、音标和录音时间轴的组合。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "partially-correct",
+        "reason": "多媒体可以包含音频，但它是同时覆盖文字、图像、音视频的上位概念；题干已经把对象限定为语音轨与语音标注。"
+      }
+    ],
+    "relatedKnowledgePoints": ["语音波形", "音素级标注", "时间戳", "强制对齐", "语音活动检测", "标注一致性"],
+    "commonPitfalls": [
+      "看到音标就只想到文本数据，忽略音标必须与录音发音区间绑定。",
+      "看到数据同时包含声音和标签就选择多媒体，混淆具体模态与上位容器概念。",
+      "只核对音标字符是否正确，却不检查起止时间、静音和相邻音是否被错误包含。",
+      "把强制对齐结果当成最终真值，忽略噪声、口音和重叠语音带来的自动边界偏差。"
+    ],
+    "memoryAid": "听的是语音，标的是音标，对的是同一时间轴。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q151-evidence-01",
+      "sourceId": "iso-spoken-transcription-q151",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://www.iso.org/standard/37338.html",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "Abstract"},
+      "excerpt": "ISO 24624:2016 specifies rules for representing transcriptions of audio- and video-recorded spoken interactions in XML documents based on the guidelines of the TEI.",
+      "excerptSha256": "sha256:5fffbf00c10d7de109e8ed7e149cbfe564760a9c91e4c6274f51d3003e4e6e82",
+      "sourceArtifactSha256": "sha256:d12f44d9ad2a0d08f3891c0a17df76c5575da84d48699fc06c29d92731928639",
+      "localRelativePath": "data/ai-trainer-content/questions/q151/evidence/official-speech-alignment.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持口语转写以音频/视频录制为对象；不规定本题具体企业质检流程。",
+      "supportsClaims": ["语音转写依附录制的口语交互"]
+    },
+    {
+      "evidenceId": "q151-evidence-02",
+      "sourceId": "iso-spoken-transcription-q151",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://www.iso.org/standard/37338.html",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "Abstract"},
+      "excerpt": "As a secondary objective, the document aims to relate transcribed data with standards for annotated corpora.",
+      "excerptSha256": "sha256:9fa21683125e13185e8e6ca2643ef9358193ee1455af387a5804a9d52f07fc1f",
+      "sourceArtifactSha256": "sha256:d12f44d9ad2a0d08f3891c0a17df76c5575da84d48699fc06c29d92731928639",
+      "localRelativePath": "data/ai-trainer-content/questions/q151/evidence/official-speech-alignment.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持转写数据与标注语料标准有关；不声称所有标注项目采用同一格式。",
+      "supportsClaims": ["口语转写属于可标注语料的一部分"]
+    },
+    {
+      "evidenceId": "q151-evidence-03",
+      "sourceId": "ldc-spoken-time-offset-q151",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://catalog.ldc.upenn.edu/docs/LDC98T29/sgmlspec.html",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "Introduction"},
+      "excerpt": "an important feature of the convention is to provide consistent and reliable references to time offsets within the recordings.",
+      "excerptSha256": "sha256:4f057f791305e3dc0cc0e37da3bba94c1fc69bf5dfc944b35012ba82604a28ef",
+      "sourceArtifactSha256": "sha256:d12f44d9ad2a0d08f3891c0a17df76c5575da84d48699fc06c29d92731928639",
+      "localRelativePath": "data/ai-trainer-content/questions/q151/evidence/official-speech-alignment.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持转写与录音共同使用并可靠引用录音时间偏移；不定义所有项目的边界容差。",
+      "supportsClaims": ["语音转写需要引用录音时间偏移", "质检应核对录音与标注时间关系"]
+    },
+    {
+      "evidenceId": "q151-evidence-04",
+      "sourceId": "ldc-spoken-time-offset-q151",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://catalog.ldc.upenn.edu/docs/LDC98T29/sgmlspec.html",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "Transcript Boundaries"},
+      "excerpt": "All transcripts are derived from recordings of speech, so the boundaries of a transcript are, at maximum, the boundaries of a particular recording.",
+      "excerptSha256": "sha256:da20fbde2aeef7e55538fe2e8eb4061679d44e61a37d02d4c799b45aeb4c6781",
+      "sourceArtifactSha256": "sha256:d12f44d9ad2a0d08f3891c0a17df76c5575da84d48699fc06c29d92731928639",
+      "localRelativePath": "data/ai-trainer-content/questions/q151/evidence/official-speech-alignment.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持语音转写边界受对应录音约束；不表示一个录音只能产生一个标注层。",
+      "supportsClaims": ["标注区间必须落在对应语音录音范围内"]
+    },
+    {
+      "evidenceId": "q151-evidence-05",
+      "sourceId": "ldc-spoken-time-offset-q151",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://catalog.ldc.upenn.edu/docs/LDC98T29/sgmlspec.html",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "Breakpoint Tags"},
+      "excerpt": "All time offsets in a transcript are given a single, uniform representation, called a \"Breakpoint\" tag.",
+      "excerptSha256": "sha256:a0ae00e1111f1007f6df4859d331da4252d7538424265fb7400eceeacd13067b",
+      "sourceArtifactSha256": "sha256:d12f44d9ad2a0d08f3891c0a17df76c5575da84d48699fc06c29d92731928639",
+      "localRelativePath": "data/ai-trainer-content/questions/q151/evidence/official-speech-alignment.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持用统一断点表示转写时间偏移；Breakpoint是该规范术语，不要求所有工具使用同名字段。",
+      "supportsClaims": ["时间断点用于表示语音标注边界"]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "共同时间轴上的三层对齐",
+        "teachingPurpose": "把录音波形、标注区间和音标放在同一时间轴，直观看出质检对象是语音数据。",
+        "visualElement": "左上三层时间轴依次展示波形、彩色标注段和IPA音标，并用竖向断点贯穿三层。"
+      },
+      {
+        "concept": "正确对齐与边界偏移",
+        "teachingPurpose": "比较发音区间完全覆盖、起止点过早/过晚和包含静音等常见问题。",
+        "visualElement": "中部对照案例用绿色勾和红色错位框展示对齐正确与错误。"
+      },
+      {
+        "concept": "质量检验流程与四选项边界",
+        "teachingPurpose": "串联试听、看波形、核区间、对音标和通过/返工，并排除文本、图像和过宽的多媒体概念。",
+        "visualElement": "底部箭头流程连接五个质检步骤，右侧四选项表突出B语音数据。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://catalog.ldc.upenn.edu/docs/LDC98T29/sgmlspec.html",
+          "decision": "rejected",
+          "reason": "LDC规范提供时间偏移定义和转写结构，但没有适合本题的波形、音标区间、错位案例与选项对比教学图。"
+        }
+      ],
+      "rejectionSummary": "以ISO和LDC原文核验概念后，生成专用横版板书展示语音—区间—音标三层对齐与质检流程。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q151/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q151/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:72e87bd3d7839aaa72bb7b10da248b20f72a5481c918a3258345ab71d95ad4a6",
+      "requiredStructures": ["flow", "process", "comparison", "data-relationship", "relationships", "arrows"]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q151-teaching.webp",
+    "publishedWebpSha256": "sha256:57ef881af3de980a8dcf4fd9a994778a6eaaef6b8564969f530efd0b0cc7e973",
+    "instructionalSummary": "板书用波形、时间断点、标注段和IPA三层对齐展示语音质检，并比较正确/错位边界及四类数据选项。"
+  },
+  "createdAt": "2026-07-16T00:00:00Z"
+}

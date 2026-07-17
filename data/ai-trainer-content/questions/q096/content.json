@@ -1,0 +1,585 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 96,
+  "inputContentHash": "sha256:786adb1635def987c126375c34c6c5229d2523fee0d894d6eaf93edf7664b304",
+  "authorAgent": "author:q096-statistical-learning-model-boundary-20260716",
+  "reviewerAgent": "reviewer:q096-zero-contact-blind-20260716",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "C",
+  "authorAnswer": "C",
+  "reviewerAnswer": "C",
+  "finalAnswer": "C",
+  "gradingAnswer": "C",
+  "correction": {
+    "required": false,
+    "originalAnswer": "C",
+    "newAnswer": "C",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "机器学习与深度学习",
+    "knowledgePoint": "统计学习的学习对象",
+    "secondaryChapter": "假设空间、模型选择与数据模态",
+    "difficulty": "容易",
+    "tags": [
+      "统计学习",
+      "模型",
+      "假设空间",
+      "模型选择",
+      "评价准则",
+      "经验风险",
+      "算法",
+      "数据模态",
+      "概念层级"
+    ]
+  },
+  "explanation": {
+    "examPoint": "本题考查统计学习中‘数据、模型、策略、算法’的层级。首要考虑的是学习什么样的模型，也就是先确定假设空间；数字、文字和图片属于输入数据形态或表示载体，不是与模型同层级的最终学习对象。",
+    "reasoningSteps": [
+      "先抓住题干中的固定术语‘学习什么样的’。清华大学出版社官方教材样章明确写出，统计学习总目标是考虑学习什么样的模型以及如何学习模型，原句直接对应 C。",
+      "区分研究对象与学习产物：统计学习研究数据并从数据出发，但通过数据抽象、训练和选择得到的是模型。‘以数据为研究对象’不等于‘最终只学习某种数据模态’。",
+      "建立主流程：训练数据 D 进入学习系统；学习者先确定包含所有候选模型的假设空间 H；策略给出评价准则或风险 R(h)；算法在 H 中搜索并选择 h*；h* 再用于新数据预测或分析。",
+      "理解假设空间：H 不是一份数据，也不是单个参数，而是候选模型集合。例如 H 可以包含不同参数的线性函数，也可以在更广泛比较中包含树模型或神经网络结构。",
+      "理解模型选择：基础经验风险最小化可写成 h* = argmin_{h∈H} R_hat(h)。公式表明被比较和被选中的对象是候选模型 h；风险是好坏标准，算法是完成搜索的方法。",
+      "判断 A 数字：数值可以是特征值、标签、权重或参数的存储形式。参数属于模型表示的一部分，但一串数字本身不自动构成能从输入映射到输出并用于预测的模型，所以 A 把表示材料误当成学习对象。",
+      "判断 B 文字：文字可以组成语料、标签或提示等训练数据，也可先被编码成向量供模型处理。学习系统从文字中学习规律，所得仍是模型，而不是‘文字’这一模态本身。",
+      "判断 D 图片：图片可以是像素输入、视觉标签来源或生成目标。视觉学习得到的分类器、检测器或生成模型仍属于模型，图片只是模型处理或产生的数据形态。",
+      "判断 C 模型：模型以参数和结构表达输入与输出、数据分布或潜在结构之间的规律，是训练后承担预测与分析的学习产物，与教材定义、假设空间和模型选择公式完全一致。",
+      "完成唯一性审查：A/B/D 都需要额外改写成‘数值模型’‘文本模型’‘图像模型’才可能描述模型类型；当前选项仅给出数据或载体名称，只有 C 直接回答‘首要学习什么样的对象’。"
+    ],
+    "terminology": [
+      {
+        "term": "统计学习",
+        "definition": "计算机基于数据构建概率统计模型，并利用模型对数据进行预测与分析的学习范式。",
+        "mechanism": "从有限训练数据提取规律，在预先规定的模型范围内依据评价准则搜索合适模型，再检验其对新数据的预测或分析能力。",
+        "boundary": "统计学习以数据为研究对象，但训练产物通常是模型；不能把输入数据模态直接当成最终学习对象。",
+        "relatedConcepts": [
+          "机器学习",
+          "数据驱动",
+          "预测",
+          "分析"
+        ]
+      },
+      {
+        "term": "模型",
+        "definition": "表达输入与输出、观测与潜在结构或数据概率规律的参数化结构，是学习系统用于预测和分析的对象。",
+        "mechanism": "监督学习中可表现为决策函数 y=f(x) 或条件概率 P(y|x)；训练确定其结构或参数，使其在给定准则下表现较好。",
+        "boundary": "模型不等于参数列表；参数和结构共同定义模型，单独的数字、文字或图片都不自动具备预测规则。",
+        "relatedConcepts": [
+          "决策函数",
+          "条件概率",
+          "参数",
+          "结构"
+        ]
+      },
+      {
+        "term": "假设",
+        "definition": "学习理论中对一个候选预测函数或候选模型的称呼，通常记为 h。",
+        "mechanism": "每个 h 接收输入并产生预测；算法比较多个候选 h 后输出最终假设 h*。",
+        "boundary": "假设在这里是可计算的候选模型，不是未经检验的自然语言猜测。",
+        "relatedConcepts": [
+          "预测函数",
+          "候选模型",
+          "最终假设"
+        ]
+      },
+      {
+        "term": "假设空间 H",
+        "definition": "学习算法允许考虑的全部候选模型或函数的集合，规定了学习的搜索范围。",
+        "mechanism": "H 可由模型结构和参数范围共同确定；算法只在 H 内比较并选择候选。",
+        "boundary": "H 是模型集合，不是训练样本集合 D；H 也不等于最终选出的单个模型 h*。",
+        "relatedConcepts": [
+          "函数族",
+          "模型容量",
+          "搜索空间",
+          "归纳偏置"
+        ]
+      },
+      {
+        "term": "策略或评价准则",
+        "definition": "规定如何衡量候选模型好坏的目标或原则，常由损失、风险和复杂度约束构成。",
+        "mechanism": "对每个候选 h 计算 R(h) 或其经验估计，数值和约束用于排序或比较候选模型。",
+        "boundary": "策略规定‘什么算好’，算法负责‘怎样找到它’；二者不能混为同一概念。",
+        "relatedConcepts": [
+          "损失函数",
+          "经验风险",
+          "结构风险",
+          "正则化"
+        ]
+      },
+      {
+        "term": "学习算法",
+        "definition": "依据数据与评价准则，在假设空间中搜索或求解最终模型的计算过程。",
+        "mechanism": "可通过解析求解、梯度优化、树搜索、坐标更新或其他过程寻找较优 h*。",
+        "boundary": "算法是获得模型的方法，不是模型本身；同一模型族可配合不同算法训练。",
+        "relatedConcepts": [
+          "优化",
+          "搜索",
+          "训练",
+          "收敛"
+        ]
+      },
+      {
+        "term": "经验风险最小化",
+        "definition": "在训练样本上最小化平均损失，以从假设空间选择候选模型的基础原则。",
+        "mechanism": "常写为 h* = argmin_{h∈H} R_hat(h)，其中 R_hat(h) 由有限训练样本估计。",
+        "boundary": "训练风险最低不保证新数据表现最好；模型容量过大时还需验证、正则化或结构风险控制。",
+        "relatedConcepts": [
+          "argmin",
+          "训练误差",
+          "过拟合",
+          "结构风险最小化"
+        ]
+      },
+      {
+        "term": "泛化",
+        "definition": "学习得到的模型对未参与训练的新样本仍能作出有效预测或分析的能力。",
+        "mechanism": "通过独立验证、测试数据和复杂度控制评估模型是否只记住训练集，还是捕捉了可迁移规律。",
+        "boundary": "训练集拟合好只是必要信号之一，不等于已经具有良好泛化能力。",
+        "relatedConcepts": [
+          "测试集",
+          "验证集",
+          "泛化误差",
+          "过拟合"
+        ]
+      },
+      {
+        "term": "数据模态",
+        "definition": "数据呈现或采集的形式，例如数值、文字、图片、音频和视频。",
+        "mechanism": "不同模态经特征工程或表示学习转为模型可处理的输入，也可作为监督目标或生成目标。",
+        "boundary": "模态回答‘数据以什么形式存在’，模型回答‘学习系统获得什么规律与预测结构’，二者处于不同层级。",
+        "relatedConcepts": [
+          "数值数据",
+          "文本数据",
+          "图像数据",
+          "多模态学习"
+        ]
+      },
+      {
+        "term": "参数与模型表示",
+        "definition": "参数是模型内部可学习数值，模型表示还包括结构、计算关系、特征定义和必要状态。",
+        "mechanism": "训练算法更新参数，使整个模型的预测或概率结构在评价准则下改进。",
+        "boundary": "模型通常以数字存储参数，但‘由数字表示’不等于‘学习对象就是数字’，正如程序由字节存储却不等于程序概念只是字节。",
+        "relatedConcepts": [
+          "权重",
+          "偏置",
+          "模型结构",
+          "序列化"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "数字可以是数值特征、标签、损失值或模型参数的载体，但题干问的是统计学习首先要确定哪一类学习对象。即使模型最终以大量数字参数保存，被学习和用于预测的完整对象仍是包含结构与参数的模型。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "文字是训练数据模态，可被分词、编码并用于文本分类、语言建模等任务；学习系统从文字数据中获得的是文本模型或语言模型，而不是把‘文字’本身作为与模型同层级的学习产物。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "correct",
+        "reason": "统计学习首先确定要学习什么样的模型，也就是确定假设空间 H；随后用策略评价候选模型，并由算法选择最终模型 h*。C 与教材原句、学习理论和模型选择公式一致。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "图片是图像学习的输入、标签来源或生成目标，像素可进入训练数据 D；训练后得到的分类器、检测器或生成器属于模型，因此 D 把数据形态误当成学习对象。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "统计学习方法的模型、策略、算法三要素",
+      "训练数据 D 与假设空间 H 的区别",
+      "候选模型 h 与最终模型 h*",
+      "经验风险最小化与结构风险最小化",
+      "参数、结构与完整模型的关系",
+      "数据模态与模型类型的层级",
+      "监督学习中的决策函数与条件概率",
+      "验证、测试与模型泛化"
+    ],
+    "commonPitfalls": [
+      "看到统计学习‘以数据为研究对象’就选数字、文字或图片。研究材料是数据，训练产物是模型，两句话描述的是不同层级。",
+      "认为神经网络参数全是数字，所以学习的是数字。数字是参数载体，完整网络还包含结构、计算关系和输入输出语义。",
+      "把假设空间 H 当成训练数据集 D。D 存样本，H 存候选模型；算法利用 D 在 H 中进行选择。",
+      "把策略和算法混为一谈。策略给评价准则，算法实现优化或搜索。",
+      "把模型只理解为某个已训练文件。统计学习中的模型还可指条件概率、决策函数或候选函数族中的一个成员。",
+      "认为文字和图片不能被‘学习’。它们当然可作为学习数据，但题干固定问的是统计学习首要确定的模型类型，而非输入模态。",
+      "只追求训练风险最低而忽略泛化。最终目标是让模型对未知数据也能有效预测或分析。"
+    ],
+    "memoryAid": "D 是数据材料，H 是候选模型仓库，R(h) 是评分尺，算法是搜索者，h* 才是学到的模型；数字、文字、图片都能进 D，只有模型从 H 中被选出来。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q096-evidence-01",
+      "sourceId": "tsinghua-statistical-learning-core-q096",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/081329-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 4,
+        "sectionTitle": "1.1 统计学习—3. 统计学习的目的"
+      },
+      "excerpt": "统计学习总的目标就是考虑学习什么样的模型和如何学习模型，以使模型能对数据进行准确的预测与分析，同时也要考虑尽可能地提高学习效率。",
+      "excerptSha256": "sha256:b8bf7591a5d30aa358218129ee8df8daa57fefae4070a648c708ee9f221abb14",
+      "sourceArtifactSha256": "sha256:5bb20fea02c599270068b7e599a0bf40fadb56a57c67f556fb81638a0e7416e5",
+      "localRelativePath": "data/ai-trainer-content/questions/q096/evidence/tsinghua-statistical-learning-core.txt",
+      "retrievedAt": "2026-07-16T04:38:22.5679839+08:00",
+      "usageBoundary": "用于直接核证 C 及题干固定表述；总目标还包含如何学习、预测准确性和效率，不能据此把统计学习简化为只选一个模型名称。",
+      "supportsClaims": [
+        "C 与教材原句直接对应",
+        "统计学习首要确定模型类型",
+        "模型用于预测与分析"
+      ]
+    },
+    {
+      "evidenceId": "q096-evidence-02",
+      "sourceId": "tsinghua-statistical-learning-core-q096",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/081329-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 4,
+        "sectionTitle": "1.1 统计学习—2. 统计学习的对象"
+      },
+      "excerpt": "作为统计学习的对象，数据是多样的，包括存在于计算机及网络上的各种数字、文字、图像、视频、音频数据以及它们的组合。",
+      "excerptSha256": "sha256:cd65e647e583b52cc5d6b6627ee07766dfe1689860a81d175d78d77489c9e8df",
+      "sourceArtifactSha256": "sha256:5bb20fea02c599270068b7e599a0bf40fadb56a57c67f556fb81638a0e7416e5",
+      "localRelativePath": "data/ai-trainer-content/questions/q096/evidence/tsinghua-statistical-learning-core.txt",
+      "retrievedAt": "2026-07-16T04:38:22.5679839+08:00",
+      "usageBoundary": "用于说明 A/B/D 属于数据模态或数据表现；教材写‘图像’，题目选项写‘图片’，这里只作同一视觉数据模态的基础对应，不改写选项。",
+      "supportsClaims": [
+        "数字是数据形态",
+        "文字是数据形态",
+        "图片属于图像数据模态",
+        "A/B/D 与模型层级不同"
+      ]
+    },
+    {
+      "evidenceId": "q096-evidence-03",
+      "sourceId": "tsinghua-statistical-learning-core-q096",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/081329-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 4,
+        "sectionTitle": "1.1 统计学习—4. 统计学习的方法"
+      },
+      "excerpt": "统计学习方法可以概括如下：从给定的、有限的、用于学习的训练数据（training data）集合出发，假设数据是独立同分布产生的；并且假设要学习的模型属于某个函数的集合，称为假设空间（hypothesis space）；应用某个评价准则（evaluation criterion），从假设空间中选取一个最优模型，使它对已知的训练数据及未知的测试数据（test data）在给定的评价准则下有最优的预测；最优模型的选取由算法实现。",
+      "excerptSha256": "sha256:690a33611dd50db855f72057094bfaea2283c8bacbe4a144470d5c8111f7076c",
+      "sourceArtifactSha256": "sha256:5bb20fea02c599270068b7e599a0bf40fadb56a57c67f556fb81638a0e7416e5",
+      "localRelativePath": "data/ai-trainer-content/questions/q096/evidence/tsinghua-statistical-learning-core.txt",
+      "retrievedAt": "2026-07-16T04:38:22.5679839+08:00",
+      "usageBoundary": "用于建立训练数据、假设空间、评价准则和最优模型的主链；独立同分布与最优的具体定义需结合任务假设，不能脱离评价准则绝对化。",
+      "supportsClaims": [
+        "数据进入学习过程",
+        "H 是候选模型集合",
+        "准则比较候选",
+        "学习选择最终模型"
+      ]
+    },
+    {
+      "evidenceId": "q096-evidence-04",
+      "sourceId": "tsinghua-statistical-learning-core-q096",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/081329-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 4,
+        "sectionTitle": "1.1 统计学习—4. 统计学习的方法"
+      },
+      "excerpt": "统计学习方法包括模型的假设空间、模型选择的准则以及模型学习的算法。称其为统计学习方法的三要素，简称为模型、策略和算法。",
+      "excerptSha256": "sha256:5ff51343fd43f147b61b7131ae02b750614bdfce343ccc0189b4ef50d9cbe6f3",
+      "sourceArtifactSha256": "sha256:5bb20fea02c599270068b7e599a0bf40fadb56a57c67f556fb81638a0e7416e5",
+      "localRelativePath": "data/ai-trainer-content/questions/q096/evidence/tsinghua-statistical-learning-core.txt",
+      "retrievedAt": "2026-07-16T04:38:22.5679839+08:00",
+      "usageBoundary": "用于关联模型、策略、算法三要素及其职责；三要素是方法论分解，不表示代码工程中只能有三个模块。",
+      "supportsClaims": [
+        "模型规定假设空间",
+        "策略规定选择准则",
+        "算法实现模型学习"
+      ]
+    },
+    {
+      "evidenceId": "q096-evidence-05",
+      "sourceId": "stanford-cs229-hypothesis-q096",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://cs229.stanford.edu/notes2019fall/cs229-notes1.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 2,
+        "sectionTitle": "Supervised learning"
+      },
+      "excerpt": "To describe the supervised learning problem slightly more formally, our goal is, given a training set, to learn a function h : X ↦ Y so that h(x) is a “good” predictor for the corresponding value of y. For historical reasons, this function h is called a hypothesis.",
+      "excerptSha256": "sha256:cf3b968dfb1567a4e5c9e0310a667b5e17448249dfaaf1b5b960cf6cdfb0ef4a",
+      "sourceArtifactSha256": "sha256:7beb30c32e75d14225ad7c5bb2c79e93e987a8de45103aa12b2035aeb2db9d87",
+      "localRelativePath": "data/ai-trainer-content/questions/q096/evidence/stanford-cs229-hypothesis.txt",
+      "retrievedAt": "2026-07-16T04:38:22.5679839+08:00",
+      "usageBoundary": "用于独立确认监督学习从训练集学习函数/假设；h:X→Y 是监督学习表示，不把无监督概率模型或强化学习策略排除在广义模型之外。",
+      "supportsClaims": [
+        "学习对象可表示为函数 h",
+        "h 是候选假设或模型",
+        "模型承担预测"
+      ]
+    },
+    {
+      "evidenceId": "q096-evidence-06",
+      "sourceId": "stanford-cs229-hypothesis-q096",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://cs229.stanford.edu/notes2019fall/cs229-notes1.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 3,
+        "sectionTitle": "Part I — Linear Regression"
+      },
+      "excerpt": "To perform supervised learning, we must decide how we’re going to represent functions/hypotheses h in a computer.",
+      "excerptSha256": "sha256:91a95c092182330f368db8184b99c92553973f245bbc20917cd87b9ab65d0bd8",
+      "sourceArtifactSha256": "sha256:7beb30c32e75d14225ad7c5bb2c79e93e987a8de45103aa12b2035aeb2db9d87",
+      "localRelativePath": "data/ai-trainer-content/questions/q096/evidence/stanford-cs229-hypothesis.txt",
+      "retrievedAt": "2026-07-16T04:38:22.5679839+08:00",
+      "usageBoundary": "用于区分模型/假设与其计算机表示；后续线性参数化只是例子，不能因参数是数字就把模型概念降格为数字。",
+      "supportsClaims": [
+        "模型需要表示",
+        "表示形式不等于学习对象",
+        "数值参数只是模型组成"
+      ]
+    },
+    {
+      "evidenceId": "q096-evidence-07",
+      "sourceId": "stanford-cs229-erm-q096",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://cs229.stanford.edu/summer2023/cs229-notes4.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 4,
+        "sectionTitle": "Empirical risk minimization"
+      },
+      "excerpt": "We define the hypothesis class H used by a learning algorithm to be the set of all classifiers considered by it.",
+      "excerptSha256": "sha256:fedfdcf799edd5ebc90af0ee62b9c2030d825a0b2565a03ed11dd0c07e4e220b",
+      "sourceArtifactSha256": "sha256:362f1673924c6ea9d09be6a4bdb9c35ad837bee3745cfa927ef692b79890f6f6",
+      "localRelativePath": "data/ai-trainer-content/questions/q096/evidence/stanford-cs229-erm.txt",
+      "retrievedAt": "2026-07-16T04:38:22.5679839+08:00",
+      "usageBoundary": "用于定义 H 为算法考虑的候选分类器集合；分类器是学习理论示例，更广泛的假设空间还可包含回归函数、概率模型或其他结构。",
+      "supportsClaims": [
+        "H 是候选模型集合",
+        "H 规定算法考虑范围",
+        "H 不等于数据集"
+      ]
+    },
+    {
+      "evidenceId": "q096-evidence-08",
+      "sourceId": "stanford-cs229-erm-q096",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://cs229.stanford.edu/summer2023/cs229-notes4.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 4,
+        "sectionTitle": "Empirical risk minimization"
+      },
+      "excerpt": "Empirical risk minimization can be thought of as a minimization over the class of functions H, in which the learning algorithm picks the hypothesis:",
+      "excerptSha256": "sha256:2c2cca2f07c1ade67a184bbb826d3af7b705cf6ed59a3b1757fef9c8153433b1",
+      "sourceArtifactSha256": "sha256:362f1673924c6ea9d09be6a4bdb9c35ad837bee3745cfa927ef692b79890f6f6",
+      "localRelativePath": "data/ai-trainer-content/questions/q096/evidence/stanford-cs229-erm.txt",
+      "retrievedAt": "2026-07-16T04:38:22.5679839+08:00",
+      "usageBoundary": "用于说明算法依据经验风险从 H 中选择 h；经验风险最小化是基础原则，不代表所有实践模型选择都无需正则化、验证或约束。",
+      "supportsClaims": [
+        "风险准则比较候选模型",
+        "算法选择最终假设",
+        "h* 来自 H"
+      ]
+    },
+    {
+      "evidenceId": "q096-evidence-09",
+      "sourceId": "google-ml-model-definition-q096",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://developers.google.com/machine-learning/glossary/fundamentals",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "model"
+      },
+      "excerpt": "A model is the set of parameters and structure needed for a system to make predictions.",
+      "excerptSha256": "sha256:82037d93587065d5524242f81cf0bf934801f9c1d190545e2c8883063c3d118e",
+      "sourceArtifactSha256": "sha256:f5864df6392b9411025c1f3ee55e0da570365bc56def2a38ff21f6971b733ff0",
+      "localRelativePath": "data/ai-trainer-content/questions/q096/evidence/google-ml-model-definition.txt",
+      "retrievedAt": "2026-07-16T04:38:22.5679839+08:00",
+      "usageBoundary": "用于界定模型由参数与结构共同构成并承担预测；不要求所有模型必须以同一种软件结构或文件格式实现。",
+      "supportsClaims": [
+        "模型是参数与结构的整体",
+        "数字参数不等于完整模型",
+        "模型承担预测"
+      ]
+    },
+    {
+      "evidenceId": "q096-evidence-10",
+      "sourceId": "google-ml-model-definition-q096",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://developers.google.com/machine-learning/glossary/fundamentals",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "machine learning"
+      },
+      "excerpt": "A program or system that trains a model from input data. The trained model can make useful predictions from new (never-before-seen) data drawn from the same distribution as the one used to train the model.",
+      "excerptSha256": "sha256:30c31aea7a4fed9dd222453f79e427f52b71e6a44258079c15b55a41abc15706",
+      "sourceArtifactSha256": "sha256:f5864df6392b9411025c1f3ee55e0da570365bc56def2a38ff21f6971b733ff0",
+      "localRelativePath": "data/ai-trainer-content/questions/q096/evidence/google-ml-model-definition.txt",
+      "retrievedAt": "2026-07-16T04:38:22.5679839+08:00",
+      "usageBoundary": "用于独立确认输入数据、训练模型和新数据预测的职责链；相同分布是这里的基础泛化语境，分布漂移需另行处理。",
+      "supportsClaims": [
+        "数据是训练输入",
+        "模型是训练产物",
+        "最终模型用于新数据",
+        "学习目标包含泛化"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "数据模态与学习对象的层级",
+        "teachingPurpose": "把 A 数字、B 文字和 D 图片放回训练数据 D，避免因它们都能被处理就误认为是题干所问的学习产物。",
+        "visualElement": "左上训练数据 D 以数值表格、文字文档和三张图片缩略图呈现三种实体，并统一标注‘数据形态 / 输入材料’。"
+      },
+      {
+        "concept": "假设空间是候选模型集合",
+        "teachingPurpose": "用容器和多个结构说明首要选择的是模型范围，而不是单个参数或数据样本。",
+        "visualElement": "中央绿色大容器‘假设空间 H / 候选模型集合’内同时放置 h₁(x) 拟合曲线、h₂(x) 决策树和 h₃(x) 神经网络。"
+      },
+      {
+        "concept": "评价准则与模型选择",
+        "teachingPurpose": "展示风险只负责比较候选，算法才把选择结果落实为最终模型。",
+        "visualElement": "风险 R(h) 柱状比较图连接公式 h* = argmin_{h∈H} R(h)，再经搜索策略、优化方法和迭代更新指向最终模型 h*。"
+      },
+      {
+        "concept": "模型、策略、算法三要素",
+        "teachingPurpose": "把统计学习方法的三个组成按职责分开，建立可迁移的知识框架。",
+        "visualElement": "左下三个相连板书卡分别写‘模型：假设空间 H’‘策略：评价准则 R(h)’‘算法：搜索并求解 h*’，并用齿轮和底部箭头表示协作关系。"
+      },
+      {
+        "concept": "四选项唯一性",
+        "teachingPurpose": "通过同屏层级对照快速排除 A/B/D，并确认 C。",
+        "visualElement": "右下 A 数字、B 文字、D 图片均位于‘数据形态 / 表示载体’虚线容器并带红叉；C 模型位于‘学习对象’容器并带绿色对勾。"
+      },
+      {
+        "concept": "模型用于新数据预测",
+        "teachingPurpose": "说明模型不是静态名词，而是训练后接收新输入并产生预测的可执行规律。",
+        "visualElement": "右上最终模型 h* 下方画出‘新样本 x_new → 模型 h* → 预测输出 ŷ’的独立小流程。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/081329-01.pdf",
+          "decision": "rejected",
+          "reason": "官方样章提供最贴近原题的定义、步骤和监督学习示意，但现成图没有同时呈现数字/文字/图片三种选项、假设空间内多类候选模型、风险公式和三要素层级。"
+        },
+        {
+          "sourceUrl": "https://cs229.stanford.edu/notes2019fall/cs229-notes1.pdf",
+          "decision": "rejected",
+          "reason": "官方讲义能说明训练集学习函数 h 和参数化表示，但图示集中于线性回归，没有中文四选项对照及模型—策略—算法全链路。"
+        },
+        {
+          "sourceUrl": "https://www.work.caltech.edu/library/182.pdf",
+          "decision": "rejected",
+          "reason": "Caltech Learning From Data 课件含 DATA SET、HYPOTHESIS SET、ALGORITHM 和 FINAL HYPOTHESIS 流程，但该页服务于贝叶斯学习语境，文字提取与中文阅读体验不适合直接用作本题板书，也没有 A 至 D 选项边界。"
+        },
+        {
+          "sourceUrl": "https://developers.google.com/machine-learning/glossary/fundamentals",
+          "decision": "rejected",
+          "reason": "官方术语表能核证模型、参数、结构和新数据预测，但没有一张现成教学图能解释假设空间、风险选择、三要素与四个选项的层级。"
+        }
+      ],
+      "rejectionSummary": "权威资料分别提供了教材原句、假设函数、经验风险选择和模型定义，Caltech 课件也存在一般学习流程，但没有单一现成图能同时准确覆盖中文题干、数据模态、候选模型容器、R(h) 选择公式、三要素与四选项唯一性。因此依据这些来源生成专用 1600×1000 横版科学板书，并保留提示词、源 PNG 和发布 WebP 供独立复核。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q096/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q096/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:9e8389f44b4b240895af82be9ea3b81b1d5f2cd878be5ee04b067e9ef4deb8b1",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "structure",
+        "hierarchy",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q096-teaching.webp",
+    "publishedWebpSha256": "sha256:5565b253275295057cec3cd0c39c5c97ba5bd882375701e213c1d456e1f1e11b",
+    "instructionalSummary": "板书以训练数据 D 为起点，把数字、文字和图片放在数据模态层；随后进入包含曲线、树和神经网络候选的假设空间 H，经评价准则 R(h) 和算法求解得到最终模型 h*，并用新样本预测展示模型用途。下方三要素卡解释模型、策略、算法分工，右下把 A/B/D 放入数据载体容器并标错，只把 C 模型置于学习对象容器。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "不可变输入、作者分析和封存盲答均声明同一输入哈希 sha256:786adb1635def987c126375c34c6c5229d2523fee0d894d6eaf93edf7664b304；题号、题型、题干、A 至 D 选项及原答案 C 一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "不可变输入、作者分析、封存盲答、十条证据、提示词、PNG 源图、发布 WebP 和本复核文档均绑定第 096 题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份 author:q096-statistical-learning-model-boundary-20260716 与复核者身份 reviewer:q096-zero-contact-blind-20260716 不同；复核者在读取作者分析前已封存独立答案 C、high 置信度及零接触声明。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A 数字、B 文字、C 模型、D 图片均有逐项分析。A/B/D 被准确定位为数据取值、模态或表示载体，C 被定位为统计学习首先确定类型并最终获得的学习对象。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "统计学习、模型、假设、假设空间、评价准则、学习算法、经验风险最小化、泛化、数据模态及参数与模型表示均包含定义、机制、边界和关联概念，覆盖题目所需层级区分。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "十条证据均关联 source catalog 中四个有效 sourceId，具有官方 HTTPS 地址、页码或章节定位、必要摘录、摘录哈希、本地工件哈希、检索时间、用途边界和支持主张。逐字复核修复后的 q096-evidence-03、05、06、10：清华样章完整保留独立同分布、假设空间、评价准则及最优模型链；Stanford 原文完整保留 “good” 引号、hypothesis 句、we’re 和 functions/hypotheses；Google 原文完整保留 new 后的 never-before-seen 括注。十个摘录哈希、四个证据工件哈希与 source catalog 的 artifactSha256 全部复算匹配。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "尽管四条摘录存在未标注文字归一化或删节，原始官方资料仍明确支持全部关键主张。清华大学出版社样章直接给出“学习什么样的模型和如何学习模型”，并区分数字、文字、图像等数据形态；Stanford CS229 定义训练集到假设函数及 H 中的经验风险选择；Google 官方术语表把模型界定为参数与结构的整体并说明由输入数据训练模型。核心答案与概念链没有事实错误。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "六组概念绑定均有正式图对应：数字、文字、图片作为训练数据 D；假设空间 H 内的曲线、决策树和神经网络候选；风险 R(h) 比较与 argmin；模型、策略、算法三要素；A/B/D 与 C 的层级对照；最终模型对新样本产生预测。requiredStructures 要求的流程、过程、结构、层级、比较、实体、关系、数据关系和箭头均可见。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "提示词、PNG 源图和发布 WebP 均存在且可解码；PNG 与 WebP 均为 1600×1000、sRGB、无透明通道。PNG 实算哈希为 sha256:9e8389f44b4b240895af82be9ea3b81b1d5f2cd878be5ee04b067e9ef4deb8b1，WebP 实算哈希为 sha256:5565b253275295057cec3cd0c39c5c97ba5bd882375701e213c1d456e1f1e11b，与作者声明一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "已按原始分辨率逐字目视核对 PNG 与 WebP：训练数据进入假设空间，候选模型接受评价准则比较，算法求解 h*，最终模型用于新样本预测；h1 曲线、h2 决策树、h3 神经网络均处于 H 内；模型、策略、算法职责正确；A/B/D 仅作数据模态并标错，C 模型标为唯一学习对象。图中文字、公式、箭头、边界均无乱码或概念错误。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "原答案、作者 proposedAnswer、作者 gradingAnswer、C 项解析、推理结论、记忆内容、板书结论和封存独立答案均指向 C，answerComparison 为 agrees。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者记录 correction.required=false、originalAnswer=C、newAnswer=C；原答案与独立判断一致，且官方教材原句直接支持 C，因此不涉及计分答案变更或第三方答案裁决。此前证据摘录完整性问题已修复并复算全链哈希。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "分析、证据、提示词和视觉说明只使用公开教育资料、普通教学文本及仓库相对资产路径；未发现 HTML 脚本、敏感凭据、Cookie、密钥、父目录跳转、危险 URL 或可执行注入。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:683e197f753b674920a16eca83884d398fee2aa5473ab14beb80798a70687ba9",
+    "independentAnswerContentHash": "sha256:6a6779b0e9f818311ba26c4d16dcd19a5268c002a328829d4a06d15de3bd36c3",
+    "reviewContentHash": "sha256:0e2d96e0d71f7889553bc37a51ecc672250a1f98bfda566abc589228e45d9dd1",
+    "reviewedContentHash": "sha256:683e197f753b674920a16eca83884d398fee2aa5473ab14beb80798a70687ba9",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-16T05:32:57.6981334+08:00"
+}

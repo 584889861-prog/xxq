@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+
+<html class="theme">
+
+<head>
+    <meta charset="utf-8">
+    
+    <meta name="description" content="Cmd Markdown 编辑阅读器，支持实时同步预览，区分写作和阅读模式，支持在线存储，分享文稿网址。">
+    <meta name="author" content="Jiawei Zhang">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    
+    <title>视频标注工具介绍 - 作业部落 Cmd Markdown 编辑阅读器</title>
+
+
+    <link href="https://www.zybuluo.com/static/img/favicon.png" type="image/x-icon" rel="icon">
+
+    <link href="https://www.zybuluo.com/static/assets/1bc053c8.base.lib.min.css" rel="stylesheet" media="screen">
+
+
+    
+    <!-- id="prettify-style" will be used to get the link element below and change href to change prettify code, so it can't be in beginmin/endmin block. -->
+    <link id="prettify-style" href="https://www.zybuluo.com/static/editor/libs/google-code-prettify/prettify-cmd.css" type="text/css" rel="stylesheet">
+    <link href="https://www.zybuluo.com/static/assets/mdeditor/94810a74.layout.min.css" rel="stylesheet" media="screen">
+
+
+    
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7B7DMB08LJ"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-7B7DMB08LJ');
+    </script>
+</head>
+
+<body class="theme">
+
+    <div id="global-prompt-alert" class="hide alert alert-warning">
+        <span id="global-prompt-message"></span>
+        <a id="close-global-prompt-alert" href="">[关闭]</a>
+    </div>
+
+    <!-- zybuluo's body -->
+    
+
+
+
+
+
+
+
+<!-- mdeditor's body -->
+
+
+
+
+
+
+<div id="editor-reader-full" class="editor-reader-full-shown" style="position: static;">
+    <div id="reader-full-topInfo" class="reader-full-topInfo-shown">
+        <span>
+            <code>@Matrixzhu</code>
+        </span>
+        <code><span class="article-updated-date">2020-09-04T07:46:04.000000Z</span></code>
+        <code><span>字数 </span><span class="article-characters">4496</span></code>
+        <code><span>阅读 </span><span class="article-read">3143</span></code>
+    </div>
+    <div id="wmd-preview" class="wmd-preview wmd-preview-full-reader"><div class="md-section-divider"></div><div class="md-section-divider"></div><h1 id="视频标注工具介绍" data-anchor-id="dd9f">视频标注工具介绍</h1><div class="md-section-divider"></div><h2 id="工具" data-anchor-id="pyhc"><code>工具</code></h2><p data-anchor-id="puvu"><div class="toc"><div class="toc">
+<ul>
+<li><a href="#视频标注工具介绍">视频标注工具介绍</a><ul>
+<li><a href="#工具">工具</a></li>
+<li><a href="#0-简介">0 简介</a><ul>
+<li><a href="#01-行为识别数据标注工具的需求">0.1 行为识别数据标注工具的需求</a></li>
+<li><a href="#02-目前已有的工具">0.2 目前已有的工具</a></li>
+<li><a href="#03-小总结">0.3 小总结</a></li>
+</ul>
+</li>
+<li><a href="#1-vott">1. VOTT</a><ul>
+<li><a href="#11-基本情况">1.1 基本情况</a></li>
+<li><a href="#12-使用方法">1.2 使用方法</a><ul>
+<li><a href="#121-新建项目">1.2.1 新建项目</a></li>
+<li><a href="#122-标注视频">1.2.2 标注视频</a></li>
+<li><a href="#124-输出标签">1.2.4 输出标签</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="#2-ultimatelabeling">2. ultimatelabeling</a><ul>
+<li><a href="#21-功能实现情况">2.1 功能实现情况：</a></li>
+<li><a href="#22-开启方法">2.2 开启方法</a></li>
+<li><a href="#23-界面使用方法">2.3 界面使用方法</a></li>
+<li><a href="#24-输出格式">2.4 输出格式</a></li>
+</ul>
+</li>
+<li><a href="#3-vatic">3. Vatic</a><ul>
+<li><a href="#31-功能实现情况">3.1 功能实现情况</a></li>
+<li><a href="#32-使用方法">3.2 使用方法</a><ul>
+<li><a href="#321">3.2.1</a></li>
+<li><a href="#322-创建项目与导出结果以下操作都是在进入docker容器后的">3.2.2 创建项目与导出结果（以下操作都是在进入docker容器后的）</a></li>
+<li><a href="#323-标注工具的使用">3.2.3 标注工具的使用</a></li>
+</ul>
+</li>
+<li><a href="#33-注意">3.3 注意</a></li>
+</ul>
+</li>
+<li><a href="#4-elan视频整体标注工具">4 ELAN（视频整体标注工具）</a><ul>
+<li><a href="#41-功能实现情况">4.1 功能实现情况</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+</p><hr><div class="md-section-divider"></div><h2 id="0-简介" data-anchor-id="7t2t">0 简介</h2><div class="md-section-divider"></div><h3 id="01-行为识别数据标注工具的需求" data-anchor-id="p00l">0.1 行为识别数据标注工具的需求</h3><ul data-anchor-id="js62">
+<li>1、标注视频框</li>
+<li>2、按帧率采样</li>
+<li>3、单个框多类标签</li>
+<li>4、相邻帧之间框关联（设置box ID,同一个人物同一个ID)</li>
+<li>5、对一段视频内容进行整体的行为标注，不必标框。最好可以选取一个时间段并播放, 以便人为确定行为的种类。</li>
+</ul><div class="md-section-divider"></div><h3 id="02-目前已有的工具" data-anchor-id="n46h">0.2 目前已有的工具</h3><ul data-anchor-id="y32y">
+<li>VOTT: <strong>目前倾向使用此工具</strong>对视频帧进行标框。该工具操作流畅，适合大量标注，可以设置采样模式，是唯一具有<code>3、一框多标签</code>标注能力的工具。</li>
+<li>Ultimatelabeling: 唯一具有<code>4、标注框关联性</code>功能的工具，但没有一框多标，同时使用卡顿。</li>
+<li>Vatic: 不推荐使用，基本只具有上述标注视频的功能，估计是早期目标识别比较常用的工具</li>
+<li>ELAN：<strong>建议用于整体标注</strong>，对于视频内容整体标注的需求。但不具有标框的功能。</li>
+</ul><table class="table table-striped-white table-bordered" data-anchor-id="vqpz">
+<thead>
+<tr>
+ <th style="text-align:center;">标注工具</th>
+ <th style="text-align:center;">标注视频框</th>
+ <th style="text-align:center;">按帧率采样</th>
+ <th style="text-align:center;">单个框多类标签</th>
+ <th style="text-align:center;">相邻帧之间框关联</th>
+ <th style="text-align:center;">对视频进行整体标注</th>
+ <th style="text-align:center;">特点</th>
+</tr>
+</thead>
+<tbody><tr>
+ <td style="text-align:center;"><strong>VOTT（目前选择）</strong></td>
+ <td style="text-align:center;">支持</td>
+ <td style="text-align:center;">支持</td>
+ <td style="text-align:center;">支持</td>
+ <td style="text-align:center;">不支持</td>
+ <td style="text-align:center;">不支持</td>
+ <td style="text-align:center;">唯一可以一框多标</td>
+</tr>
+<tr>
+ <td style="text-align:center;"><strong>Ultimatelabeling</strong></td>
+ <td style="text-align:center;">支持</td>
+ <td style="text-align:center;">不支持</td>
+ <td style="text-align:center;">不支持</td>
+ <td style="text-align:center;">支持</td>
+ <td style="text-align:center;">不支持</td>
+ <td style="text-align:center;">唯一可以框关联</td>
+</tr>
+<tr>
+ <td style="text-align:center;"><strong>Vatic</strong></td>
+ <td style="text-align:center;">支持</td>
+ <td style="text-align:center;">不支持</td>
+ <td style="text-align:center;">不支持</td>
+ <td style="text-align:center;">不支持</td>
+ <td style="text-align:center;">不支持</td>
+ <td style="text-align:center;">无</td>
+</tr>
+<tr>
+ <td style="text-align:center;"><strong>ELAN（目前选择）</strong></td>
+ <td style="text-align:center;">不支持</td>
+ <td style="text-align:center;">支持</td>
+ <td style="text-align:center;">不支持</td>
+ <td style="text-align:center;">不支持</td>
+ <td style="text-align:center;">支持</td>
+ <td style="text-align:center;">适用整体标注需求</td>
+</tr>
+</tbody></table><div class="md-section-divider"></div><h3 id="03-小总结" data-anchor-id="xjgk">0.3 小总结</h3><ul data-anchor-id="996a">
+<li>目前已调研的工具还没有一种可以囊括上述的所有需求。当然这毫不意外。</li>
+<li>对于视频的标框，建议使用VoTT。因为我们的行为识别基本上只关注一个人的行为，所以<code>4、相邻帧之间框关联</code>显得没有这么重要，但VoTT的独有功能<code>3、单个框多类标签</code>就会很需要。同时VoTT的界面设计方便快速大量地标注。 <br>
+对于<code>5、视频整体内容的标注</code>毫无疑问使用ELAN</li>
+</ul><hr><div class="md-section-divider"></div><h2 id="1-vott" data-anchor-id="a97e">1. VOTT</h2><div class="md-section-divider"></div><h3 id="11-基本情况" data-anchor-id="d4rb">1.1 基本情况</h3><ul data-anchor-id="7uvl">
+<li>参考资料：<a href="https://github.com/microsoft/VoTT#using-vott" target="_blank">github</a> （有详细的使用说明）</li>
+<li>需求实现情况 ： <br>
+<ul><li class="todo-list-item"><i class="icon-check-sign"></i>标注视频框</li>
+<li class="todo-list-item"><i class="icon-check-sign"></i>按帧率采样</li>
+<li class="todo-list-item"><i class="icon-check-sign"></i>单个框多类标签</li>
+<li class="todo-list-item"><i class="icon-check-empty"></i>相邻帧之间框关联（设置box ID,同一个人物同一个ID)</li>
+<li class="todo-list-item"><i class="icon-check-empty"></i>对一段视频内容进行整体的标注，不必标框。最好可以选取一个时间段并播放, 以便人为确定行为的种类。</li></ul></li>
+<li>优点与缺点 <br>
+<ul><li>支持多人编辑，同一个项目中切换多个视频，操作流畅，支持一框多标</li>
+<li>源码安装有一定难度，容易失败。如使用可执行档安装，没有修改余地。</li></ul></li>
+<li>下载 <br>
+<ul><li><a href="https://github.com/Microsoft/VoTT/releases" target="_blank">链接</a> （建议直接下载可执行档）</li>
+<li>选择需要的版本下载</li>
+<li><img title="" alt="选择对应版本下载" src="https://img-blog.csdnimg.cn/2020080311053863.jpg?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3dlaXhpbl80OTI1MTUyNw==,size_16,color_FFFFFF,t_70"></li></ul></li>
+<li>安装与使用：<a href="https://blog.csdn.net/qq_22764813/article/details/105215072" target="_blank">如需在服务器重新安装</a>，我们的服务器上设置 <a href="/hdd01/zhuhongyi/UltimateLabeling/data" target="_blank">x11 forwarding</a>后可以直接 <code>source ~/.bashrc</code> <code>sudo snap run vott</code> </li>
+</ul><div class="md-section-divider"></div><h3 id="12-使用方法" data-anchor-id="1w8q">1.2 使用方法</h3><div class="md-section-divider"></div><h4 id="121-新建项目" data-anchor-id="eazp">1.2.1 新建项目</h4><ul data-anchor-id="yqrs">
+<li>选择新项目</li>
+<li>下次用的时候就选open local project 找到之前存的.vott项目文件 <br>
+<img title="" alt="在这里插入图片描述" src="https://img-blog.csdnimg.cn/20200805105028504.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3dlaXhpbl80OTI1MTUyNw==,size_16,color_FFFFFF,t_70"></li>
+<li>source connection - 导入图片的路径,点击add connection。</li>
+<li>target connection - 输出图片的位置</li>
+<li>video settngs - 设置采样率（每秒采多少帧）</li>
+<li>Targets - 设置标签enter设置下一个 <br>
+<img title="" alt="https://img-blog.csdnimg.cn/20200803110954460.jpg?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3dlaXhpbl80OTI1MTUyNw==,size_16,color_FFFFFF,t_70" src="https://img-blog.csdnimg.cn/20200803110954460.jpg?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3dlaXhpbl80OTI1MTUyNw==,size_16,color_FFFFFF,t_70"></li>
+<li>点击add connection 进入文件获取界面</li>
+<li>设定路径名和路径位置</li>
+<li>save connection</li>
+<li><strong>注意</strong>： 返回上一个界面后要在 source&amp;target connection 选择已经存好的路径， 上述所有的设定都可以在项目创建后到最左边第三个图标project setting里去做更改。 <br>
+<img title="" alt="在这里插入图片描述" src="https://img-blog.csdnimg.cn/20200805104359131.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3dlaXhpbl80OTI1MTUyNw==,size_16,color_FFFFFF,t_70"></li>
+</ul><div class="md-section-divider"></div><h4 id="122-标注视频" data-anchor-id="k1t6">1.2.2 标注视频</h4><p data-anchor-id="cdws">标记一个视频很像标记一系列图像。当从左边选择一个视频，它将开始自动播放，播放器上有几个控制，如下图所示: <br>
+<img title="" alt="在这里插入图片描述" src="https://img-blog.csdnimg.cn/20200803111915159.jpg?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3dlaXhpbl80OTI1MTUyNw==,size_16,color_FFFFFF,t_70"></p><ul data-anchor-id="r492">
+<li>除了正常的视频播放控制，还有两对额外的按钮。 <br>
+<ul><li>在左侧，有previous和next框架按钮。单击这些将暂停视频，并根据项目设置移动到下一个适当的帧。例如，如果项目设置的帧提取率为1，这些按钮将导致视频向后或向前移动1秒，而如果帧提取率为10，视频将向后或向前移动0.1秒。</li>
+<li>在右边，有上一个和下一个标记的框架按钮。如果存在已标记的帧，则单击这些将暂停视频并移动到具有先前标记区域的下一个或上一个帧。彩色线也将沿着视频的时间轴可见。这些表示已经访问过的视频帧。黄线表示只访问过的框架，而绿线表示访问过和标记过的框架。可以单击彩色线条来快速导航到指定的框架。时间轴还可以用来手动将视频刷洗到任意点，不过帧提取率的项目设置始终是遵守的。暂停时，视频将根据此项目设置移动到最近的帧。这样，可以为已知包含少量标记项的视频片断设置非常低的帧抽取率(如每秒1帧)，并为更高的帧抽取率(如每秒30帧)以允许细粒度控制。在播放视频时不可能标记和绘制区域。</li></ul></li>
+<li>此外右边的标注栏是支持多选的，选中框后点一下标签添加再点一下同一个取消，选不同标签添加第二个。 正上方有复制标注按钮，当两帧之间变化不大时可以直接把上一帧的结果复制过来。点击博士帽按钮会自动标注框，之后人工添加标签即可。 <br>
+<strong>注意</strong> ： 一次导入的视频太多会导致标注操作比较卡。</li>
+</ul><div class="md-section-divider"></div><h4 id="124-输出标签" data-anchor-id="9pup">1.2.4 输出标签</h4><ul data-anchor-id="dmbk">
+<li>支持的输出格式如下 <br>
+<ul><li><a href="https://azure.microsoft.com/en-us/services/cognitive-services/custom-vision-service/" target="_blank">azure custom vision service</a></li>
+<li>TensorFlow (Pascal VOC and TFRecords)</li>
+<li>VoTT (generic JSON schema)</li>
+<li>Comma Separated Values (CSV)</li></ul></li>
+<li>一般来说输出到本地会是一个json文件，每一帧对应一个Json档，数据转化为ava格式的脚本已经写好。</li>
+<li>单击左侧导航中的Export(箭头)图标。选择适当的导出提供者以及要导出的格式。分割成测试集和训练集的百分比也可以在这里调整。</li>
+<li><strong>注意</strong> ： Asset state 栏最好选only label Assets. 标的时候也最好不要有浏览过但没有标的帧。 <br>
+<img title="" alt="在这里插入图片描述" src="https://img-blog.csdnimg.cn/20200803113903216.jpg?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3dlaXhpbl80OTI1MTUyNw==,size_16,color_FFFFFF,t_70"></li>
+</ul><hr><div class="md-section-divider"></div><h2 id="2-ultimatelabeling" data-anchor-id="tfy9">2. ultimatelabeling</h2><ul data-anchor-id="ol97">
+<li><a href="https://github.com/alexandre01/UltimateLabeling" target="_blank">github</a></li>
+</ul><div class="md-section-divider"></div><h3 id="21-功能实现情况" data-anchor-id="04yv">2.1 功能实现情况：</h3><ul data-anchor-id="i6gu">
+<li>需求实现情况： <br>
+<ul><li class="todo-list-item"><i class="icon-check-sign"></i>标注视频框</li>
+<li class="todo-list-item"><i class="icon-check-empty"></i>按帧率采样</li>
+<li class="todo-list-item"><i class="icon-check-empty"></i>单个框多类标签</li>
+<li class="todo-list-item"><i class="icon-check-sign"></i>相邻帧之间框关联（设置box ID,同一个人物同一个ID)</li>
+<li class="todo-list-item"><i class="icon-check-empty"></i>对一段视频内容进行整体的标注，不必标框。最好可以选取一个时间段并播放, 以便人为确定行为的种类。</li></ul></li>
+<li>优点与缺点 <br>
+<ul><li>可以做到相邻帧之间框关联</li>
+<li>操作卡顿，标签输出容易出错</li></ul></li>
+</ul><div class="md-section-divider"></div><h3 id="22-开启方法" data-anchor-id="gfse">2.2 开启方法</h3><ul data-anchor-id="3y49">
+<li>设置 <a href="/hdd01/zhuhongyi/UltimateLabeling/data" target="_blank">x11 forwarding</a></li>
+<li>cd  /hdd01/zhuhongyi/UltimateLabeling</li>
+<li>source ~/.bashrc</li>
+<li>python -m ultimatelabeling.main</li>
+</ul><div class="md-section-divider"></div><h3 id="23-界面使用方法" data-anchor-id="91gc">2.3 界面使用方法</h3><ul data-anchor-id="jq2z">
+<li>在服务器中把视频文档复制到 /hdd01/zhuhongyi/UltimateLabeling/data 即可载入。 结果会显示在界面的左边。</li>
+<li>在界面中左上角<code>file-&gt;export</code>输出label.csv 结果到/hdd01/zhuhongyi/UltimateLabeling/output</li>
+<li>左右光标可以切换帧，ctrl+left 可以框选， 右下角<code>Ifno</code>栏位 class选择类别， istance ID选编号，<code>Edit</code>提供修改类别栏</li>
+<li><img title="" alt="在这里插入图片描述" src="https://img-blog.csdnimg.cn/20200803151600601.jpg?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3dlaXhpbl80OTI1MTUyNw==,size_16,color_FFFFFF,t_70"></li>
+</ul><div class="md-section-divider"></div><h3 id="24-输出格式" data-anchor-id="fzpt">2.4 输出格式</h3><ul data-anchor-id="wdcx">
+<li>一行代表一个框的内容</li>
+<li>column1:帧编号(从0开始）column2:框标签编号 column3:框的ID（用于框关联帧） column4~7:'x','y','w','h' column8:内置算法输出的score</li>
+</ul><hr><div class="md-section-divider"></div><h2 id="3-vatic" data-anchor-id="zwkr">3. Vatic</h2><div class="md-section-divider"></div><h3 id="31-功能实现情况" data-anchor-id="7bgb">3.1 功能实现情况</h3><ul data-anchor-id="egf9">
+<li>需求实现情况 ： <br>
+<ul><li class="todo-list-item"><i class="icon-check-sign"></i>标注视频框</li>
+<li class="todo-list-item"><i class="icon-check-empty"></i>按帧率采样</li>
+<li class="todo-list-item"><i class="icon-check-empty"></i>单个框多类标签</li>
+<li class="todo-list-item"><i class="icon-check-empty"></i>相邻帧之间框关联（设置box ID,同一个人物同一个ID)</li>
+<li class="todo-list-item"><i class="icon-check-empty"></i>对一段视频内容进行整体的标注，不必标框。最好可以选取一个时间段并播放, 以便人为确定行为的种类。</li></ul></li>
+<li>优点与缺点 <br>
+<ul><li>无特别优点</li>
+<li>不方便使用</li></ul></li>
+</ul><div class="md-section-divider"></div><h3 id="32-使用方法" data-anchor-id="4f46">3.2 使用方法</h3><div class="md-section-divider"></div><h4 id="321" data-anchor-id="y9ok">3.2.1</h4><ul data-anchor-id="ij7l">
+<li>Demon 可直接浏览器输入<a href="http://10.0.10.56:8111/?id=1&amp;hitId=offline" target="_blank">http://10.0.10.56:8111/?id=1&amp;hitId=offline</a></li>
+<li>文件项目配置可以进入服务器 <code>docker start 231369fb87a9</code>(现在应该可以不用） <code>docker attach 231369fb87a9</code>  <br>
+启动vatic <code>cd ~/vatic</code> <code>./startup.sh</code> 退出的时候用<code>ctrl+p+q</code></li>
+<li><a href="https://blog.csdn.net/weixin_43159628/article/details/89156717?utm_medium=distribute.pc_relevant_download.none-task-blog-baidujs-1.nonecase&amp;depth_1-utm_source=distribute.pc_relevant_download.none-task-blog-baidujs-1.nonecase" target="_blank">加载视频和导出结果链接</a></li>
+<li><a href="https://hub.docker.com/r/jldowns/vatic-docker-contrib/" target="_blank">github</a> 也是使用指南和上一条差不多</li>
+</ul><div class="md-section-divider"></div><h4 id="322-创建项目与导出结果以下操作都是在进入docker容器后的" data-anchor-id="ap4e">3.2.2 创建项目与导出结果（以下操作都是在进入docker容器后的）</h4><p data-anchor-id="5p1r">1、首先我们需要对视频做取帧操作，命令行如下（此处的路径要先创建）：</p><div class="md-section-divider"></div><pre class="prettyprint linenums prettyprinted" data-anchor-id="9yzn"><ol class="linenums"><li class="L0"><code class="language-linux"><span class="pln">turkic extract </span><span class="pun">/</span><span class="pln">path</span><span class="pun">/</span><span class="pln">to</span><span class="pun">/</span><span class="pln">video</span><span class="pun">.</span><span class="pln">mp4 </span><span class="pun">/</span><span class="pln">path</span><span class="pun">/</span><span class="pln">to</span><span class="pun">/</span><span class="pln">output</span><span class="pun">/</span><span class="pln">directory1</span></code></li><li class="L1"><code class="language-linux"><span class="pln">    </span><span class="pun">--</span><span class="pln">width </span><span class="lit">1000</span><span class="pln"> </span><span class="pun">--</span><span class="pln">height </span><span class="lit">1000</span><span class="pln"> </span><span class="com">#也可以换成 -- no-resize</span></code></li></ol></pre><p data-anchor-id="koyg">2、然后我们将导出的帧转换成Vatic的格式：(这一步倒不是必须的）</p><div class="md-section-divider"></div><pre class="prettyprint linenums prettyprinted" data-anchor-id="32wu"><ol class="linenums"><li class="L0"><code class="language-linux"><span class="pln">turkic formatframes </span><span class="pun">/</span><span class="pln">path</span><span class="pun">/</span><span class="pln">to</span><span class="pun">/</span><span class="pln">output</span><span class="pun">/</span><span class="pln">directory1 </span><span class="pun">/</span><span class="pln">path</span><span class="pun">/</span><span class="pln">to</span><span class="pun">/</span><span class="pln">output</span><span class="pun">/</span><span class="pln">directory2</span></code></li></ol></pre><p data-anchor-id="ay14">3、导入视频</p><div class="md-section-divider"></div><pre class="prettyprint linenums prettyprinted" data-anchor-id="x74q"><ol class="linenums"><li class="L0"><code class="language-linux"><span class="pln">sudo turkic load name  path</span><span class="pun">/</span><span class="pln">to</span><span class="pun">/</span><span class="pln">output</span><span class="pun">/</span><span class="pln">directory2 </span><span class="typ">Label1</span><span class="pln"> </span><span class="pun">~</span><span class="typ">Attr1A</span><span class="pln"> </span><span class="pun">~</span><span class="typ">Attr1B</span></code></li><li class="L1"><code class="language-linux"><span class="pln"> </span><span class="typ">Label2</span><span class="pln"> </span><span class="pun">~</span><span class="typ">Attr2A</span><span class="pln"> </span><span class="pun">~</span><span class="typ">Attr2B</span><span class="pln"> </span><span class="pun">~</span><span class="typ">Attr2C</span><span class="pln"> </span><span class="typ">Label3</span><span class="pln"> </span><span class="pun">--</span><span class="pln">offline</span></code></li></ol></pre><p data-anchor-id="yy8e">name是数据库的名字自己取，也是你之后导出视频时需要使用的名字（最好每个视频对应一个）。 Labelx代表你要标记的类别，而Attrx是你标记类别的属性，作者说至少需要一个。最后的–offline参数，离线操作的话是必须要带上的，否则无法进行之后的操作。 <br>
+4、发布视频</p><div class="md-section-divider"></div><pre class="prettyprint linenums prettyprinted" data-anchor-id="dxhv"><ol class="linenums"><li class="L0"><code class="language-linux"><span class="pln">turkic publish </span><span class="pun">--</span><span class="pln">offline</span></code></li></ol></pre><p data-anchor-id="gpz1">生成以下结果</p><div class="md-section-divider"></div><pre class="prettyprint linenums prettyprinted" data-anchor-id="o882"><ol class="linenums"><li class="L0"><code><span class="pln">http</span><span class="pun">:</span><span class="com">//localhost/?id=1&amp;hitId=offline</span></code></li><li class="L1"><code><span class="pln">http</span><span class="pun">:</span><span class="com">//localhost/?id=2&amp;hitId=offline</span></code></li><li class="L2"><code><span class="pln">http</span><span class="pun">:</span><span class="com">//localhost/?id=3&amp;hitId=offline</span></code></li><li class="L3"><code><span class="pln">http</span><span class="pun">:</span><span class="com">//localhost/?id=4&amp;hitId=offline</span></code></li><li class="L4"><code><span class="pln">http</span><span class="pun">:</span><span class="com">//localhost/?id=5&amp;hitId=offline</span></code></li></ol></pre><p data-anchor-id="bcj2">在浏览器中输入域名（e.g. <a href="http://10.0.10.56:8111/?id=1&amp;hitId=offline" target="_blank">http://10.0.10.56:8111/?id=1&amp;hitId=offline</a>) <br>
+5、导出结果</p><div class="md-section-divider"></div><pre class="prettyprint linenums prettyprinted" data-anchor-id="534m"><ol class="linenums"><li class="L0"><code class="language-linux"><span class="pln">turkic </span><span class="kwd">dump</span><span class="pln"> identifier </span><span class="pun">-</span><span class="pln">o </span><span class="pun">/</span><span class="pln">output </span><span class="pun">--</span><span class="pln">pascal </span><span class="pun">--</span><span class="pln">pascal</span><span class="pun">-</span><span class="pln">skip </span><span class="lit">1</span></code></li></ol></pre><p data-anchor-id="q0je">大致使用如上，其他细节可参考3.2.1中的链接</p><div class="md-section-divider"></div><h4 id="323-标注工具的使用" data-anchor-id="fsc4">3.2.3 标注工具的使用</h4><p data-anchor-id="kfud">具体内容可参考图中右上角的instructions按钮。 点击右上角的new object可以生成一个框选的任务，在图中框完后在右边选框中勾选标签。如图中生成的playphone2框还可以选择outside of the view frame(不显示）occluded or obsreucted(遮挡）</p><p data-anchor-id="32e9"><img title="" alt="在这里插入图片描述" src="https://img-blog.csdnimg.cn/20200803143637853.jpg?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3dlaXhpbl80OTI1MTUyNw==,size_16,color_FFFFFF,t_70"></p><div class="md-section-divider"></div><h3 id="33-注意" data-anchor-id="uqt1">3.3 注意</h3><p data-anchor-id="mtp0">进入docker容器后turkic相关的指令都在~/vatic目录下。<a href="https://blog.csdn.net/qq_33530388/article/details/72811816" target="_blank">docker和本地传文件</a></p><hr><div class="md-section-divider"></div><h2 id="4-elan视频整体标注工具" data-anchor-id="5fy4">4 ELAN（视频整体标注工具）</h2><div class="md-section-divider"></div><h3 id="41-功能实现情况" data-anchor-id="ubgr">4.1 功能实现情况</h3><ul data-anchor-id="dtjb">
+<li>对视频取时间段，并附上标注</li>
+<li>按秒、按帧索引视频时间点，并播放选取的时间段。</li>
+<li>不能标框 <br>
+<a href="https://blog.csdn.net/qq_39213580/article/details/107782988" target="_blank">详细使用可以参考</a> <br>
+<a href="https://archive.mpi.nl/tla/elan" target="_blank">官网</a> <br>
+<img title="" alt="在这里插入图片描述" src="https://img-blog.csdnimg.cn/2020080315032259.jpg?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3dlaXhpbl80OTI1MTUyNw==,size_16,color_FFFFFF,t_70"></li>
+</ul></div>
+    <div class="remark-icons">
+    </div>
+</div>
+
+<!--in page preview buttons. -->
+<div class="in-page-preview-buttons in-page-preview-buttons-full-reader">
+    <ul>
+        <li class="in-page-button dropdown" id="preview-toc-button" title="内容目录 Ctrl+Alt+O">
+            <span class="dropdown-toggle icon-list" data-toggle="dropdown"></span>
+            <div id="toc-list" class="dropdown-menu theme pull-right"> <!-- Add theme means this element will be changed when apply theme color. -->
+                <h3>内容目录</h3>
+                <hr>
+                <div class="table-of-contents"></div>
+            </div>
+        </li>
+    </ul>
+</div>
+
+<div id="reader-full-toolbar" class="reader-full-toolbar-shown" style="padding-top: 0;">
+    <ul id="reader-full-toolbar-home" class="preview-button-row">
+        <li class="preview-button-full-reader" id="preview-editor-button" title="撰写文本 Ctrl+Alt+M">
+            <span class="icon-pencil"></span>
+        </li>
+    </ul>
+    <ul id="preview-button-row" class="preview-button-row">
+        <li class="preview-button-full-reader dropdown" id="preview-list-button" title="文本列表 Ctrl+Alt+F">
+            <span class="dropdown-toggle icon-reorder" data-toggle="dropdown"></span>
+            <ul id="file-list" class="dropdown-menu theme pull-right" role="menu">
+                    <li>
+                    <ul class="tag-list">
+                        <li class="tag-item item" tag-name="Dataset">
+                            <span class="pull-left"><i class="icon-tag"></i><span class="tag-name">Dataset</span></span>
+                            <span class="tag-count pull-right">1</span>
+                            <div class="clearfix"></div>
+                        </li>
+                            
+    <li class="file-item item" file-created-date="2023-02-27T15:19:30.000000Z">
+        <a tabindex="-1" href="https://www.zybuluo.com/Matrixzhu/note/2516184" title="【已发布】 2023-02-27T15:21:56.000000Z">
+        <i class="icon-share-sign"></i>
+        <span id="2516184">Bank Customer Subscription Product Prediction</span>
+        </a>
+    </li>
+
+                    </ul>
+                    </li>
+                    <li>
+                    <ul class="tag-list">
+                        <li class="tag-item item" tag-name="代码文档">
+                            <span class="pull-left"><i class="icon-tag"></i><span class="tag-name">代码文档</span></span>
+                            <span class="tag-count pull-right">1</span>
+                            <div class="clearfix"></div>
+                        </li>
+                            
+    <li class="file-item item" file-created-date="2020-09-15T06:06:50.000000Z">
+        <a tabindex="-1" href="https://www.zybuluo.com/Matrixzhu/note/1740996" title="【已发布】 2020-09-15T06:55:15.000000Z">
+        <i class="icon-share-sign"></i>
+        <span id="1740996">slowfast 改装说明</span>
+        </a>
+    </li>
+
+                    </ul>
+                    </li>
+                    <li>
+                    <ul class="tag-list">
+                        <li class="tag-item item" tag-name="工具">
+                            <span class="pull-left"><i class="icon-tag"></i><span class="tag-name">工具</span></span>
+                            <span class="tag-count pull-right">2</span>
+                            <div class="clearfix"></div>
+                        </li>
+                            
+    <li class="file-item item" file-created-date="2020-08-05T03:14:13.000000Z">
+        <a tabindex="-1" href="https://www.zybuluo.com/Matrixzhu/note/1730742" title="【已发布】 2020-09-04T07:46:04.000000Z">
+        <i class="icon-share-sign"></i>
+        <span id="1730742" class="whiter-on-black">视频标注工具介绍</span>
+        </a>
+    </li>
+
+                            
+    <li class="file-item item" file-created-date="2020-08-04T02:18:40.000000Z">
+        <a tabindex="-1" href="https://www.zybuluo.com/Matrixzhu/note/1730324" title="【已发布】 2020-08-04T02:18:40.000000Z">
+        <i class="icon-share-sign"></i>
+        <span id="1730324">视频标注工具介绍</span>
+        </a>
+    </li>
+
+                    </ul>
+                    </li>
+                    <li>
+                    <ul class="tag-list">
+                        <li class="tag-item item" tag-name="未分类">
+                            <span class="pull-left"><i class="icon-tag"></i><span class="tag-name">未分类</span></span>
+                            <span class="tag-count pull-right">11</span>
+                            <div class="clearfix"></div>
+                        </li>
+                            
+    <li class="file-item item" file-created-date="2022-06-12T23:08:25.000000Z">
+        <a tabindex="-1" href="https://www.zybuluo.com/Matrixzhu/note/2295174" title="【已发布】 2022-06-12T23:08:25.000000Z">
+        <i class="icon-share-sign"></i>
+        <span id="2295174">意向公司</span>
+        </a>
+    </li>
+
+                            
+    <li class="file-item item" file-created-date="2021-11-03T09:38:17.000000Z">
+        <a tabindex="-1" href="https://www.zybuluo.com/Matrixzhu/note/1829234" title="【已发布】 2021-11-18T09:32:16.000000Z">
+        <i class="icon-share-sign"></i>
+        <span id="1829234">Experiment report on OFT dataset</span>
+        </a>
+    </li>
+
+                            
+    <li class="file-item item" file-created-date="2021-10-06T09:01:32.000000Z">
+        <a tabindex="-1" href="https://www.zybuluo.com/Matrixzhu/note/1824594" title="【已发布】 2021-10-06T09:01:32.000000Z">
+        <i class="icon-share-sign"></i>
+        <span id="1824594">Experiment result</span>
+        </a>
+    </li>
+
+                            
+    <li class="file-item item" file-created-date="2021-09-28T11:36:55.000000Z">
+        <a tabindex="-1" href="https://www.zybuluo.com/Matrixzhu/note/1823713" title="【已发布】 2021-09-28T11:36:55.000000Z">
+        <i class="icon-share-sign"></i>
+        <span id="1823713">Experiment result</span>
+        </a>
+    </li>
+
+                            
+    <li class="file-item item" file-created-date="2021-09-22T08:59:13.000000Z">
+        <a tabindex="-1" href="https://www.zybuluo.com/Matrixzhu/note/1822613" title="【已发布】 2021-09-22T08:59:13.000000Z">
+        <i class="icon-share-sign"></i>
+        <span id="1822613">Experiment result</span>
+        </a>
+    </li>
+
+                            
+    <li class="file-item item" file-created-date="2021-08-14T20:52:16.000000Z">
+        <a tabindex="-1" href="https://www.zybuluo.com/Matrixzhu/note/1815644" title="【已发布】 2021-08-14T20:52:16.000000Z">
+        <i class="icon-share-sign"></i>
+        <span id="1815644">Some study to the ML animal behaviour analysis</span>
+        </a>
+    </li>
+
+                            
+    <li class="file-item item" file-created-date="2020-09-29T06:07:17.000000Z">
+        <a tabindex="-1" href="https://www.zybuluo.com/Matrixzhu/note/1743886" title="【已发布】 2020-09-29T06:07:17.000000Z">
+        <i class="icon-share-sign"></i>
+        <span id="1743886">数据集构建与项目进度</span>
+        </a>
+    </li>
+
+                            
+    <li class="file-item item" file-created-date="2020-09-17T09:57:10.000000Z">
+        <a tabindex="-1" href="https://www.zybuluo.com/Matrixzhu/note/1740322" title="【已发布】 2020-09-18T07:48:18.000000Z">
+        <i class="icon-share-sign"></i>
+        <span id="1740322">人工智能在养老场景下的数据标注规程</span>
+        </a>
+    </li>
+
+                            
+    <li class="file-item item" file-created-date="2020-08-03T07:33:15.000000Z">
+        <a tabindex="-1" href="https://www.zybuluo.com/Matrixzhu/note/1730165" title="【已发布】 2020-08-03T09:23:26.000000Z">
+        <i class="icon-share-sign"></i>
+        <span id="1730165">视频标注工具介绍</span>
+        </a>
+    </li>
+
+                            
+    <li class="file-item item" file-created-date="2020-08-03T07:09:05.000000Z">
+        <a tabindex="-1" href="https://www.zybuluo.com/Matrixzhu/note/1730153" title="【已发布】 2020-08-03T07:09:05.000000Z">
+        <i class="icon-share-sign"></i>
+        <span id="1730153">视频标注工具介绍</span>
+        </a>
+    </li>
+
+                            
+    <li class="file-item item" file-created-date="2020-07-17T07:56:59.000000Z">
+        <a tabindex="-1" href="https://www.zybuluo.com/Matrixzhu/note/1725183" title="【已发布】 2020-07-31T09:52:09.000000Z">
+        <i class="icon-share-sign"></i>
+        <span id="1725183">视频标注工具介绍</span>
+        </a>
+    </li>
+
+                    </ul>
+                    </li>
+            </ul>
+            <ul id="file-list-topbar" class="dropdown-menu theme pull-right" role="menu">
+                <li id="search-file-bar">
+                    <i class="icon-search icon-large"></i>
+                    <input type="text" id="search-file-textbox" autocomplete="off" placeholder="搜索 Matrixzhu 的文稿标题， * 显示全部">
+                    <i class="icon-level-down icon-rotate-90 icon-large"></i>
+                </li>
+                <li id="tag-file-bar">
+                    以下【标签】将用于标记这篇文稿：
+                </li>
+            </ul>
+        </li>
+        <li class="preview-button-full-reader dropdown" id="preview-theme-button" title="主题切换 Ctrl+Alt+Y">
+            <span class="dropdown-toggle icon-adjust" data-toggle="dropdown"></span>
+            <div id="theme-menu" class="dropdown-menu theme pull-right">
+                <h4>选择主题</h4>
+                <hr>
+                <ul>
+                    <li data-theme="theme-white">
+                        <a href="javascript:void(0)"><i class="icon-ok theme-check"></i>经典白</a>
+                    </li>
+                    <li data-theme="theme-gruvbox">
+                        <a href="javascript:void(0)"><i class="icon-ok theme-check"></i>护眼黄</a>
+                    </li>
+                    <li data-theme="theme-mint">
+                        <a href="javascript:void(0)"><i class="icon-ok theme-check"></i>薄荷绿</a>
+                    </li>
+                    <li data-theme="theme-tokyonight">
+                        <a href="javascript:void(0)"><i class="icon-ok theme-check"></i>东京夜</a>
+                    </li>
+                    <li data-theme="theme-black">
+                        <a href="javascript:void(0)"><i class="icon-ok theme-check"></i>经典黑</a>
+                    </li>
+                </ul>
+            </div>
+        </li>
+        <li class="preview-button-full-reader" id="preview-fullscreen-button" title="全屏模式 F11">
+            <span class="icon-fullscreen"></span>
+        </li>
+        <li class="preview-button-full-reader wmd-spacer"></li>
+        <li class="preview-button-full-reader dropdown" id="preview-about-button" title="关于本站">
+            <span class="dropdown-toggle icon-info-sign" data-toggle="dropdown" data-hover="dropdown" data-delay="100" data-close-others="true"></span>
+            <ul id="about-menu" class="dropdown-menu theme pull-right" role="menu">
+                <li title="下载全平台客户端"><a tabindex="-1" href="https://www.zybuluo.com/cmd" target="_blank"><i class="icon-laptop"></i>下载客户端</a></li>
+                <li title="@ghosert"><a tabindex="-1" href="http://www.weibo.com/ghosert" target="_blank"><i class="icon-weibo"></i>关注开发者</a></li>
+                <li title=""><a tabindex="-1" href="https://github.com/ghosert/cmd-editor/issues" target="_blank"><i class="icon-github-alt"></i>报告问题，建议</a></li>
+                <li title="support@zybuluo.com"><a tabindex="-1" href="mailto:support@zybuluo.com" target="_blank"><i class="icon-envelope"></i>联系我们</a></li>
+            </ul>
+        </li>
+    </ul>
+</div>
+<ul id="reader-full-toolbar-tail" class="reader-full-toolbar-tail-shown">
+    <li class="preview-button-full-reader" id="preview-hidden-button" title="隐藏工具栏 Ctrl+Alt+I">
+        <span class="icon-chevron-sign-right"></span>
+    </li>
+</ul>
+
+
+
+
+
+
+<!-- side remark, hidden when loading. -->
+<div class="remark-list side-remark-hidden">
+    <div class="remark-items">
+    </div>
+    <div class="leave-remark unselectable"><span class='icon-plus-sign-alt'></span><span>添加新批注</span></div>
+    <div class="new-remark">
+        <!-- clone the template $('.new-remark-reply').html() to here.-->
+        <div class="remark-notice">在作者公开此批注前，只有你和作者可见。</div>
+    </div>
+</div>
+
+<!-- template for new remark/reply -->
+<div class="new-remark-reply side-remark-hidden">
+    <div class="remark-head"><a><img src="https://www.zybuluo.com/static/img/default-head.jpg"></a></div>
+    <div class="remark-author unselectable"></div>
+    <div class="remark-editor" contentEditable="true" spellcheck="false"></div>
+    <!-- this will be filled up by js.
+    <div class="inline-error">402/400</div> for new remark
+    <div class="inline-error">202/200</div> for new reply
+    -->
+    <div class="remark-footer unselectable">
+        <button class="remark-save btn-link">保存</button>
+        <button class="remark-cancel btn-link">取消</button>
+    </div>
+</div>
+
+<!-- template for .remark-item/.remark-reply -->
+<div class="remark-item-reply side-remark-hidden">
+    <div class="remark-head"><a><img src="https://www.zybuluo.com/static/img/default-head.jpg"></a></div>
+    <div class="remark-author unselectable"></div>
+    <div class="remark-delete-link unselectable"><span class="icon-remove"></span></div> <!--This is mainly for deleting remark-reply, shown when author/remark hovering on remark-reply.-->
+    <div class="remark-editor" contentEditable="true" spellcheck="false"></div>
+    <!-- this will be filled up by js.
+    <div class="inline-error">402/400</div> for new remark
+    <div class="inline-error">202/200</div> for new reply
+    -->
+    <div class="remark-footer unselectable">
+        <button class="remark-edit btn-link">修改</button>
+        <button class="remark-save btn-link">保存</button>
+        <button class="remark-cancel btn-link">取消</button>
+        <button class="remark-delete btn-link">删除</button>
+    </div>
+</div>
+
+<!-- template for remark-item-->
+<div class="remark-item side-remark-hidden" data-rand-id="" data-version-id="">
+    <div class="remark-published-link unselectable"><span class="icon-link icon-rotate-90"></span></div>
+    <ul class="remark-options theme unselectable">
+        <li class="remark-private"><span class="icon-eye-close"></span><span>私有</span></li>
+        <li class="remark-public"><span class="icon-group"></span><span>公开</span></li>
+        <li class="remark-delete"><span class="icon-remove"></span><span>删除</span></li>
+    </ul>
+
+    <!-- clone the template $('.remark-item-reply').html() to here.-->
+
+    <button class="remark-reply-view-more btn-link">查看更早的 5 条回复</button>
+    <div class="remark-replies">
+        <!--
+        <div class="remark-reply">
+            clone the template $('.remark-item-reply').html() to here.
+        </div>
+        -->
+    </div>
+
+    <div class="leave-reply unselectable"><span>回复批注</span></div>
+    <div class="new-reply">
+        <!-- clone the template $('.new-remark-reply').html() to here.-->
+    </div>
+</div>
+
+<!-- jiawzhang NOTICE: .remark-icons will be put to mdeditor.mako and user_note.mako, where next to .wmd-preview -->
+<!-- <div class="remark-icons"></div> -->
+
+<!-- template for remark-icon -->
+<div class="remark-icon unselectable side-remark-hidden remark-icon-empty" style="display: none;">
+    <span class="icon-stack">
+        <i class="glyph-comment"></i>
+        <span class="remark-count"></span>
+    </span>
+</div>
+
+
+<!-- canvas, hidden always, this is used to convert svg to canvas and then convert canvas to png. -->
+<canvas id="svg-canvas-image" class="editor-reader-hidden-always"></canvas>
+
+<!-- This is the image panel to hold enlarged image/svg. -->
+<div id="large-image-panel">
+    <img id="large-image"/>
+</div>
+
+
+    
+
+
+    <!-- Hidden Popup Modal -->
+    <div id="notification-popup-window" class="modal hide fade theme" tabindex="-1" role="dialog" aria-labelledby="notification-title" aria-hidden="true">
+        <div class="modal-header theme">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+            <h3 id="notification-title">通知</h3>
+        </div>
+        <div class="modal-body theme">
+            <p></p>
+        </div>
+        <div class="modal-footer theme">
+            <button id="notification-cancel" class="btn" data-dismiss="modal" aria-hidden="true">取消</button>
+            <button id="notification-confirm" class="btn btn-primary">确认</button>
+        </div>
+    </div>
+
+    <!-- zybuluo's foot -->
+
+    <script src="https://www.zybuluo.com/static/assets/1ac951ea.base.lib.min.js"></script>
+
+    <script>
+        Namespace('com.zybuluo.base');
+        com.zybuluo.base.initData = {
+            globalPromptUrl: "https://www.zybuluo.com/global/prompt",
+        };
+    </script>
+
+    
+    <!--mathjax-->
+    <!--blacker: 1 below means font weight.-->
+    <script type="text/x-mathjax-config">
+        MathJax.Hub.Config({
+            tex2jax: {
+                skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+                ignoreClass: 'mermaid', // NOTICE: jiawzhang: skip mathjax render for .mermaid, since .mermaid is for mermaid rendering
+                inlineMath: [['$','$'], ["\\(","\\)"]],
+                processEscapes: true
+            },
+            TeX: { equationNumbers: { autoNumber: "AMS" } },
+            messageStyle: "none",
+            SVG: { blacker: 1 }
+        });
+    </script>
+    <script defer src="https://www.zybuluo.com/static/editor/libs/mathJax.js"></script>
+    <!--mathjax source code is here: https://github.com/mathjax/MathJax.-->
+    <script defer src="https://www.zybuluo.com/static/MathJax/MathJax.js?config=TeX-AMS-MML_SVG"></script>
+
+    <script>
+        Namespace('com.zybuluo.mdeditor.layout');
+        com.zybuluo.mdeditor.layout.initData = {
+            // '' means not logged in, otherwise the logged in username, for mdeditor.mako, this value will be reset in render.js otherwise, for user_note.mako, it's rendered by server side.
+            loggedInUsername: '',
+            isPageOwner: 'False' === 'True' ? true : false,
+            loginComeFromUrl: 'https://www.zybuluo.com/login?return_to=https%3A%2F%2Fwww.zybuluo.com%2FMatrixzhu%2Fnote%2F1730742',
+            noteRemarksUrl: "https://www.zybuluo.com/note/1730742/remarks", 
+            newNoteRemarkUrl: "https://www.zybuluo.com/note/1730742/remark/new", 
+            updateNoteRemarkUrl: "https://www.zybuluo.com/note/1730742/remark/update", 
+            deleteNoteRemarkUrl: "https://www.zybuluo.com/note/1730742/remark/delete", 
+            publishNoteRemarkUrl: "https://www.zybuluo.com/note/1730742/remark/publish", 
+            newNoteRemarkReplyUrl: "https://www.zybuluo.com/note/1730742/remark_reply/new", 
+            updateNoteRemarkReplyUrl: "https://www.zybuluo.com/note/1730742/remark_reply/update", 
+            deleteNoteRemarkReplyUrl: "https://www.zybuluo.com/note/1730742/remark_reply/delete", 
+        };
+
+        // BEGIN: pace.js configuration
+        window.paceOptions = {
+            // disable others, enable for ajax call only,
+            ajax: true,
+            document: false,
+            elements: false,
+            eventLag: false,
+        };
+        // jiawzhang NOTICE: to make sure pace.js is working for any ajax call especially the jquery ajax, add 'Pace.restart()' into jquery ajax call like '$.post'
+        // Originally, pace 0.5.6 doesn't support jquery ajax, see details in: https://github.com/HubSpot/pace/issues/29
+        // END: pace.js configuration
+
+    </script>
+
+    <script src="https://www.zybuluo.com/static/assets/mdeditor/aeecf214.layout.lib.min.js"></script>
+
+    <script src="https://www.zybuluo.com/static/assets/mdeditor/a25c4d83.layout.min.js"></script>
+
+
+
+    
+
+    <script src="https://www.zybuluo.com/static/editor/libs/mermaid/mermaid-11.2.0.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            mermaid.initialize({ startOnLoad: false }); // not to load since we may have old mermaid svg published instead of mermaid source published
+            window.mermaid = mermaid; // Make Mermaid globally accessible
+        });
+    </script>
+
+    <!-- https://www.zybuluo.com/static/assets/mdeditor/user_note.lib.min.js -->
+
+    <script>
+        Namespace('com.zybuluo.mdeditor.user_note');
+        com.zybuluo.mdeditor.user_note.initData = {
+            isLoggedIn: 'False',
+            mdeditorUrl: "https://www.zybuluo.com/mdeditor",
+            passwordPassed: 'True' === 'True' ? true : false,
+        };
+    </script>
+
+    <script src="https://www.zybuluo.com/static/assets/mdeditor/31b2c7f4.user_note.min.js"></script>
+
+
+
+</body>
+</html>
+    

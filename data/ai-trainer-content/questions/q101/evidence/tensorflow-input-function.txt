@@ -1,0 +1,11 @@
+Title: Premade Estimators
+Publisher: TensorFlow Core
+URL: https://www.tensorflow.org/tutorials/estimator/premade
+Section: Create input functions
+Retrieved: 2026-07-16T04:01:38.9911526+08:00
+
+An input function is a function that returns a tf.data.Dataset object which outputs a two-element tuple: features and label.
+
+The features element is a dictionary of feature names and values; the label element contains the label value for every example.
+
+The input function builds an input pipeline by converting features and labels to a Dataset, optionally shuffling and repeating during training, then returning batches.

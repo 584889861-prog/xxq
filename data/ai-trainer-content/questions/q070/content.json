@@ -1,0 +1,555 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 70,
+  "inputContentHash": "sha256:ec82f04b14fefde6a8836d63fbc663084542dae46ef6285699980e053a5d5a8c",
+  "authorAgent": "author:q070-etl-execution-loop-20260715",
+  "reviewerAgent": "reviewer:q070-independent-blind",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "D",
+  "authorAnswer": "D",
+  "reviewerAnswer": "D",
+  "finalAnswer": "D",
+  "gradingAnswer": "D",
+  "correction": {
+    "required": false,
+    "originalAnswer": "D",
+    "newAnswer": "D",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "数据采集、清洗与转换",
+    "knowledgePoint": "ETL任务执行与工作流编排闭环",
+    "secondaryChapter": "依赖关系、条件调度、状态反馈与异常告警",
+    "difficulty": "容易",
+    "tags": [
+      "ETL",
+      "任务执行",
+      "DAG",
+      "依赖关系",
+      "调度策略",
+      "触发规则",
+      "成功通知",
+      "失败告警",
+      "工作流编排"
+    ]
+  },
+  "explanation": {
+    "examPoint": "本题考查ETL任务执行不是单次运行按钮，而是一个闭环：先用依赖关系描述流程，再由调度策略判断可运行性并分配资源，执行后对成功和失败状态都产生反馈。辨析关键在“仅”字，D只保留成功通知，遗漏失败告警，因此不属于完整主要内容。",
+    "reasoningSteps": [
+      "先识别否定式题干：要选择的是“不属于主要内容”的选项，不能把真实存在的执行能力误当成应选项。",
+      "A描述工作流结构。任务通常有上游和下游，依赖关系决定先后顺序、并行、汇合与分支，是DAG执行的基础。",
+      "依赖不只是画箭头；调度器需要读取上游状态，判断当前任务是否满足运行条件，依赖关系因此直接进入执行判定。",
+      "B描述运行决策。时间计划决定何时创建或触发运行，触发规则决定满足哪些状态条件，资源池、并发限制和优先级决定如何分配执行机会。",
+      "官方Scheduler说明任务依赖完成后才触发实例，并按资源池空闲槽位限制一次可调度数量，说明调度算法和策略属于执行主链。",
+      "C描述运行结果闭环。成功需要确认交付，失败更需要告警、重试、降级或人工处理；两类终态都应进入监控与通知。",
+      "官方Callbacks文档并列提供on_success_callback和on_failure_callback，并说明Notifier可按任务或Dag运行状态发送通知，C与该完整双分支模型一致。",
+      "D的“仅”把失败分支删除。它不是C之外的新主要内容，而是C的严格子集；只提示成功会使失败静默，破坏可观测性和恢复闭环。",
+      "逐项比较后，A、B、C分别对应结构、决策和反馈三个必要层次，只有D把完整反馈缩减成单边提示，因此D唯一。",
+      "实际产品可能把这些能力称为Job、Dag、workflow、trigger rule、callback或alert，考试判断应抓住机制，不拘泥于具体API名称。"
+    ],
+    "terminology": [
+      {
+        "term": "ETL任务执行",
+        "definition": "把抽取、转换、加载及其控制步骤按既定流程真正运行并交付结果的过程。",
+        "mechanism": "执行器接收调度器提交的任务实例，读取输入、运行处理逻辑、记录状态，再把结果交给下游任务和监控系统。",
+        "boundary": "任务执行不只等于业务转换代码；依赖判定、资源分配、状态记录、重试与通知都属于运行闭环。",
+        "relatedConcepts": [
+          "Extract",
+          "Transform",
+          "Load",
+          "工作流"
+        ]
+      },
+      {
+        "term": "DAG",
+        "definition": "Directed Acyclic Graph，有向无环图，用节点表示任务、用有向边表示先后依赖。",
+        "mechanism": "调度器沿依赖边计算哪些上游已完成、哪些下游可运行，并允许无依赖冲突的节点并行。",
+        "boundary": "DAG禁止循环依赖；业务上的周期运行通过schedule产生新的运行实例，不是在同一任务图中画回路。",
+        "relatedConcepts": [
+          "节点",
+          "有向边",
+          "拓扑顺序",
+          "并行执行"
+        ]
+      },
+      {
+        "term": "上游与下游",
+        "definition": "上游是当前任务所依赖的前置任务，下游是依赖当前任务结果的后续任务。",
+        "mechanism": "上游状态通过依赖边传递给调度器，调度器据此决定下游是运行、等待、跳过还是标记上游失败。",
+        "boundary": "上游完成不一定等于成功；实际是否运行还要结合trigger rule等条件。",
+        "relatedConcepts": [
+          "依赖关系",
+          "前置条件",
+          "任务状态",
+          "触发规则"
+        ]
+      },
+      {
+        "term": "任务依赖关系",
+        "definition": "描述任务之间必须先后、可以并行、需要汇合或按条件分支的约束。",
+        "mechanism": "依赖关系形成执行图，调度器持续检查父任务状态并释放满足条件的子任务。",
+        "boundary": "依赖只定义结构与前置约束，不单独决定具体运行时间、资源配额或失败通知渠道。",
+        "relatedConcepts": [
+          "DAG",
+          "汇合",
+          "分支",
+          "拓扑排序"
+        ]
+      },
+      {
+        "term": "调度器",
+        "definition": "监控工作流和任务状态、计算可运行实例并把任务提交给执行器的控制组件。",
+        "mechanism": "周期或事件触发调度循环，检查依赖、时间窗口、资源槽位、并发限制和优先级，然后排队或触发任务。",
+        "boundary": "调度器负责决定何时和哪些任务可执行，具体业务数据处理通常由执行器或任务进程完成。",
+        "relatedConcepts": [
+          "执行器",
+          "队列",
+          "并发",
+          "优先级"
+        ]
+      },
+      {
+        "term": "时间计划",
+        "definition": "按固定时间、周期、一次性时间点或连续运行规则创建工作流运行的配置。",
+        "mechanism": "schedule把时间规则转换为Dag或作业运行实例，之后仍要经过依赖与资源条件检查。",
+        "boundary": "时间到达只表示具备时间条件，不保证任务立即执行；资源不足或依赖未满足时仍会等待。",
+        "relatedConcepts": [
+          "Cron",
+          "数据时间窗口",
+          "逻辑日期",
+          "触发器"
+        ]
+      },
+      {
+        "term": "触发规则",
+        "definition": "根据上游任务的成功、失败、完成或跳过状态决定当前任务能否运行的条件策略。",
+        "mechanism": "调度器汇总上游状态并与规则匹配，例如全部成功、至少一个失败或全部完成，再释放或跳过当前任务。",
+        "boundary": "触发规则是条件调度的一部分，不等同于时间计划；同一时间到达后仍可能因状态条件不同走不同分支。",
+        "relatedConcepts": [
+          "all_success",
+          "all_failed",
+          "one_failed",
+          "条件分支"
+        ]
+      },
+      {
+        "term": "资源池与优先级",
+        "definition": "资源池限制可同时占用的执行槽位，优先级用于竞争资源时决定候选任务顺序。",
+        "mechanism": "调度器先计算可运行任务，再按pool容量、并发上限和优先权重选择进入执行队列的实例。",
+        "boundary": "优先级通常只在资源竞争时生效，不能覆盖未满足的依赖或把失败任务强行视为成功。",
+        "relatedConcepts": [
+          "Pool",
+          "并发限制",
+          "队列",
+          "资源隔离"
+        ]
+      },
+      {
+        "term": "任务状态",
+        "definition": "任务实例在生命周期中的离散结果或阶段，例如排队、运行、成功、失败、重试和跳过。",
+        "mechanism": "执行器与调度器更新状态，依赖判定、监控、统计和通知再消费这些状态事件。",
+        "boundary": "状态不是日志文本的同义词；日志记录细节，状态用于控制工作流和触发自动动作。",
+        "relatedConcepts": [
+          "成功",
+          "失败",
+          "重试",
+          "跳过"
+        ]
+      },
+      {
+        "term": "Callback",
+        "definition": "当任务或工作流发生特定生命周期事件时被调用的处理函数。",
+        "mechanism": "成功、失败、重试等事件触发对应callback，callback可写审计记录、调用Notifier或启动恢复动作。",
+        "boundary": "Callback是事件处理入口，不保证通知最终送达；通知渠道、重试和幂等仍需单独设计。",
+        "relatedConcepts": [
+          "on_success_callback",
+          "on_failure_callback",
+          "事件驱动",
+          "幂等"
+        ]
+      },
+      {
+        "term": "成功确认与失败告警",
+        "definition": "对正常完成发送结果确认，对异常终止发送需要关注和处置的告警。",
+        "mechanism": "Notifier根据任务或工作流状态选择消息模板与渠道；失败分支还可关联重试、工单或人工介入。",
+        "boundary": "仅成功提示缺少异常发现能力；仅失败告警也可能缺少交付确认，完整状态反馈通常应覆盖两端。",
+        "relatedConcepts": [
+          "Notifier",
+          "监控",
+          "告警",
+          "故障恢复"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "任务流程的依赖关系定义上游、下游、先后、并行与分支，官方文档明确说依赖关系构成Dag结构；A属于ETL任务执行的主要内容，因此不是题干应选项。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "调度算法和策略负责检查依赖、时间、trigger rule、资源槽位和优先级，并把可运行实例提交执行；B属于执行控制核心，因此不是题干应选项。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "成功确认和失败告警构成完整状态反馈。官方Callbacks与Notifier资料同时覆盖success和failure，C属于运行监控与处置闭环，因此不是题干应选项。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "correct",
+        "reason": "D只保留成功通知，删除失败告警、重试和人工处置入口，是C的不完整子集。题干问“不属于主要内容”，D中的“仅”造成唯一缺口，所以D是正确答案。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "DAG拓扑与依赖解析",
+      "基于状态的条件调度",
+      "时间计划与数据窗口",
+      "资源池、并发和优先级",
+      "任务生命周期状态机",
+      "成功与失败回调",
+      "Notifier与多渠道告警",
+      "自动重试与人工介入",
+      "工作流可观测性",
+      "故障恢复闭环"
+    ],
+    "commonPitfalls": [
+      "忽略题干中的“不属于”，看到A、B、C都正确就误选其中一个。",
+      "把依赖关系只理解成设计阶段的画图，忽略调度器运行时必须依据上游状态释放下游任务。",
+      "把调度算法狭义理解成固定数学算法，遗漏时间计划、触发规则、资源池、并发和优先级等策略组合。",
+      "认为任务成功后发一条消息就完成监控，忽略失败静默会直接阻断故障发现和恢复。",
+      "把D当成与C并列的新能力；实际上D是C删掉失败分支后的真子集。",
+      "把Callback、Notifier和具体邮件渠道混为一谈；前两者是事件处理与通知抽象，邮件只是实现之一。",
+      "在DAG图中画循环依赖；周期运行应由schedule创建新实例，不应让同一依赖图形成环。",
+      "只记录日志却不维护任务状态，导致调度、依赖判断和告警系统无法可靠消费结果。"
+    ],
+    "memoryAid": "执行闭环四步：依赖画路，调度放行，执行产出，成败都报。看到“仅成功提示”，立刻检查失败告警缺口，答案选D。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q070-evidence-01",
+      "sourceId": "apache-airflow-dags-dependencies-q070",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://airflow.apache.org/docs/apache-airflow/stable/_sources/core-concepts/dags.rst.txt",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Task Dependencies"
+      },
+      "excerpt": "A Task/Operator does not usually live alone; it has dependencies on other tasks (those *upstream* of it), and other tasks depend on it (those *downstream* of it). Declaring these dependencies between tasks is what makes up the Dag structure.",
+      "excerptSha256": "sha256:5994496994b4a1f1db678ac5efb7fea5b62ef4483a520c43273d32bd7b61b10f",
+      "sourceArtifactSha256": "sha256:e1ec7117e89d70858ce743cf109b7ab41a41bccebb72d3d4413cedd8e450ab17",
+      "localRelativePath": "data/ai-trainer-content/questions/q070/evidence/apache-airflow-dags.rst.txt",
+      "retrievedAt": "2026-07-15T23:34:14+08:00",
+      "usageBoundary": "用于证明任务上下游依赖构成工作流Dag结构；Airflow术语作为现代编排实例，不外推为所有ETL产品必须使用相同名称。",
+      "supportsClaims": [
+        "A属于任务执行的结构性主要内容。",
+        "依赖关系决定上下游与Dag结构。"
+      ]
+    },
+    {
+      "evidenceId": "q070-evidence-02",
+      "sourceId": "apache-airflow-dags-dependencies-q070",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://airflow.apache.org/docs/apache-airflow/stable/_sources/core-concepts/dags.rst.txt",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Dag Runs"
+      },
+      "excerpt": "Dags do not *require* a schedule, but it's very common to define one. You define it via the ``schedule`` argument, like this::",
+      "excerptSha256": "sha256:680fe586dd09799d08ba8636e695a448ca2eec75a1279b3ed2eda38d532d818f",
+      "sourceArtifactSha256": "sha256:e1ec7117e89d70858ce743cf109b7ab41a41bccebb72d3d4413cedd8e450ab17",
+      "localRelativePath": "data/ai-trainer-content/questions/q070/evidence/apache-airflow-dags.rst.txt",
+      "retrievedAt": "2026-07-15T23:34:14+08:00",
+      "usageBoundary": "用于证明工作流运行常由schedule定义时间计划；具体周期表达式和调度语义仍依产品与版本配置。",
+      "supportsClaims": [
+        "B包含时间计划策略。",
+        "任务执行需要明确运行时机。"
+      ]
+    },
+    {
+      "evidenceId": "q070-evidence-03",
+      "sourceId": "apache-airflow-dags-dependencies-q070",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://airflow.apache.org/docs/apache-airflow/stable/_sources/core-concepts/dags.rst.txt",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Trigger Rules"
+      },
+      "excerpt": "However, this is just the default behaviour, and you can control it using the ``trigger_rule`` argument to a Task.",
+      "excerptSha256": "sha256:1be7e0db227f71e69f1a23039c69e8f28d6cc3cb6d110e0510e7ab9a6b60c3ce",
+      "sourceArtifactSha256": "sha256:e1ec7117e89d70858ce743cf109b7ab41a41bccebb72d3d4413cedd8e450ab17",
+      "localRelativePath": "data/ai-trainer-content/questions/q070/evidence/apache-airflow-dags.rst.txt",
+      "retrievedAt": "2026-07-15T23:34:14+08:00",
+      "usageBoundary": "用于证明依赖后的运行条件可由trigger rule控制；该短摘录不单独枚举所有规则，也不等同完整调度算法。",
+      "supportsClaims": [
+        "B包含基于状态的条件策略。",
+        "依赖完成与是否触发需要规则连接。"
+      ]
+    },
+    {
+      "evidenceId": "q070-evidence-04",
+      "sourceId": "apache-airflow-scheduler-q070",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://airflow.apache.org/docs/apache-airflow/stable/_sources/administration-and-deployment/scheduler.rst.txt",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Scheduler"
+      },
+      "excerpt": "The Airflow scheduler monitors all tasks and Dags, then triggers the\ntask instances once their dependencies are complete.",
+      "excerptSha256": "sha256:73c06b39f87dbab9363765ffea117ada00d0b1a98429aa1364d9b876456cf29c",
+      "sourceArtifactSha256": "sha256:f959f4d3e41f9a70f850e10eadbee721579ddd4248f8a2026641c16a3950cfe9",
+      "localRelativePath": "data/ai-trainer-content/questions/q070/evidence/apache-airflow-scheduler.rst.txt",
+      "retrievedAt": "2026-07-15T23:34:14+08:00",
+      "usageBoundary": "用于连接A与B：调度器监控依赖并触发任务；不据此断言依赖完成是所有触发规则下的唯一条件。",
+      "supportsClaims": [
+        "调度器根据依赖状态触发任务。",
+        "A与B共同进入执行主链。"
+      ]
+    },
+    {
+      "evidenceId": "q070-evidence-05",
+      "sourceId": "apache-airflow-scheduler-q070",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://airflow.apache.org/docs/apache-airflow/stable/_sources/administration-and-deployment/scheduler.rst.txt",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Scheduler pool slots"
+      },
+      "excerpt": "The scheduler checks how many free slots available in a pool and schedule at most that number of tasks instances in one iteration.",
+      "excerptSha256": "sha256:f7a970e0e28925c5684911df347e718235263eeea9311ad416a550f0c97fd040",
+      "sourceArtifactSha256": "sha256:f959f4d3e41f9a70f850e10eadbee721579ddd4248f8a2026641c16a3950cfe9",
+      "localRelativePath": "data/ai-trainer-content/questions/q070/evidence/apache-airflow-scheduler.rst.txt",
+      "retrievedAt": "2026-07-15T23:34:14+08:00",
+      "usageBoundary": "用于展示资源池槽位是调度策略实例；不能把Airflow pool实现外推为所有ETL工具的统一算法。",
+      "supportsClaims": [
+        "B包含资源容量决策。",
+        "调度策略影响一次可提交的任务数量。"
+      ]
+    },
+    {
+      "evidenceId": "q070-evidence-06",
+      "sourceId": "apache-airflow-callbacks-notifiers-q070",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://airflow.apache.org/docs/apache-airflow/stable/_sources/administration-and-deployment/logging-monitoring/callbacks.rst.txt",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Callback example"
+      },
+      "excerpt": "In the following example, failures in ``task1`` call the ``task_failure_alert`` function, and success at Dag level calls the ``dag_success_alert`` function.",
+      "excerptSha256": "sha256:2704d45cbe3cefc5d1a9030ad3640d39428452d12428be3dd386ec65d5f5dfc9",
+      "sourceArtifactSha256": "sha256:ea6ddfff5a8d198a8fc66c099fbebfc699ccfdf54c0c86cfdecead80dd591106",
+      "localRelativePath": "data/ai-trainer-content/questions/q070/evidence/apache-airflow-callbacks.rst.txt",
+      "retrievedAt": "2026-07-15T23:34:14+08:00",
+      "usageBoundary": "用于证明失败告警与成功告警可作为并列状态反馈；示例层级一个在task、一个在Dag，不代表层级必须不同。",
+      "supportsClaims": [
+        "C覆盖成功和失败两类状态。",
+        "D仅保留成功会遗漏失败告警。"
+      ]
+    },
+    {
+      "evidenceId": "q070-evidence-07",
+      "sourceId": "apache-airflow-callbacks-notifiers-q070",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://airflow.apache.org/docs/apache-airflow/stable/_sources/administration-and-deployment/logging-monitoring/callbacks.rst.txt",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Using Notifiers"
+      },
+      "excerpt": "For example, you can use it with ``on_success_callback`` or ``on_failure_callback`` to send notifications based\non the status of a task or a Dag run.",
+      "excerptSha256": "sha256:227684e0f4b410dab07259caf993777b238325aa1cb41f7fb733f389302ba16a",
+      "sourceArtifactSha256": "sha256:ea6ddfff5a8d198a8fc66c099fbebfc699ccfdf54c0c86cfdecead80dd591106",
+      "localRelativePath": "data/ai-trainer-content/questions/q070/evidence/apache-airflow-callbacks.rst.txt",
+      "retrievedAt": "2026-07-15T23:34:14+08:00",
+      "usageBoundary": "用于证明Notifier可按成功或失败状态发送通知；通知渠道和最终送达保障不在该摘录范围内。",
+      "supportsClaims": [
+        "C属于完整状态通知闭环。",
+        "成功与失败通知使用同一事件机制。"
+      ]
+    },
+    {
+      "evidenceId": "q070-evidence-08",
+      "sourceId": "apache-airflow-callbacks-notifiers-q070",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://airflow.apache.org/docs/apache-airflow/stable/_sources/administration-and-deployment/logging-monitoring/callbacks.rst.txt",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Notifier success example"
+      },
+      "excerpt": "on_success_callback=MyNotifier(message=\"Success!\"),",
+      "excerptSha256": "sha256:e27a734554bbef6e289a56256a5d1aa54a8cdecf9d4bfa550b0c5ef2beeb3d4f",
+      "sourceArtifactSha256": "sha256:ea6ddfff5a8d198a8fc66c099fbebfc699ccfdf54c0c86cfdecead80dd591106",
+      "localRelativePath": "data/ai-trainer-content/questions/q070/evidence/apache-airflow-callbacks.rst.txt",
+      "retrievedAt": "2026-07-15T23:34:14+08:00",
+      "usageBoundary": "用于定位成功通知配置实例；单独看此行不能推出仅需成功提示，必须与相邻失败配置共同解释。",
+      "supportsClaims": [
+        "成功状态可以触发通知。",
+        "D截取了完整示例的一半。"
+      ]
+    },
+    {
+      "evidenceId": "q070-evidence-09",
+      "sourceId": "apache-airflow-callbacks-notifiers-q070",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://airflow.apache.org/docs/apache-airflow/stable/_sources/administration-and-deployment/logging-monitoring/callbacks.rst.txt",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Notifier failure example"
+      },
+      "excerpt": "on_failure_callback=MyNotifier(message=\"Failure!\"),",
+      "excerptSha256": "sha256:ad663c5a6b273dfe24225f3666981f26ead2169a2cfbf4176b8a1cf90ce168db",
+      "sourceArtifactSha256": "sha256:ea6ddfff5a8d198a8fc66c099fbebfc699ccfdf54c0c86cfdecead80dd591106",
+      "localRelativePath": "data/ai-trainer-content/questions/q070/evidence/apache-airflow-callbacks.rst.txt",
+      "retrievedAt": "2026-07-15T23:34:14+08:00",
+      "usageBoundary": "用于定位与成功通知并列的失败通知配置；具体消息内容只是示例，不限定告警平台。",
+      "supportsClaims": [
+        "失败状态同样可以触发通知。",
+        "D遗漏失败分支，因此不完整。"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "DAG依赖关系",
+        "teachingPurpose": "用节点和箭头展示上游完成后下游才可运行，说明A是任务结构基础。",
+        "visualElement": "左上A至F任务节点组成无环依赖图，旁边标出上游完成到下游可运行。"
+      },
+      {
+        "concept": "条件调度与资源策略",
+        "teachingPurpose": "把时间计划、触发规则、资源池和优先级并列，解释B不是单一按钮而是一组执行决策。",
+        "visualElement": "中上时钟、漏斗和资源池图标汇入执行队列，再流向运行任务。"
+      },
+      {
+        "concept": "成功与失败双向反馈",
+        "teachingPurpose": "展示任务状态分叉后，成功通知与失败告警都回到监控和调度闭环。",
+        "visualElement": "右上状态判定菱形分成绿色成功通知和红色失败告警，失败还连接重试或人工处理。"
+      },
+      {
+        "concept": "D项缺失失败分支",
+        "teachingPurpose": "把仅成功提示与完整双分支并排比较，直观看出“仅”造成的信息缺口。",
+        "visualElement": "右下D卡只画成功勾和铃铛，失败路径以红色断线、叉号和缺少失败分支标出。"
+      },
+      {
+        "concept": "四选项逐项对比",
+        "teachingPurpose": "一次确认A依赖、B调度、C双向提示属于主要内容，D是不完整子集。",
+        "visualElement": "底部A、B、C绿色勾选卡与D红叉卡并排，结论条明确答案D。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dags.html",
+          "decision": "rejected",
+          "reason": "官方Dags页面给出依赖、schedule与trigger rules，但没有把执行队列、双向通知和四选项缺口放在一张教学图中。"
+        },
+        {
+          "sourceUrl": "https://airflow.apache.org/docs/apache-airflow/stable/administration-and-deployment/scheduler.html",
+          "decision": "rejected",
+          "reason": "官方Scheduler页面能证明依赖、资源池和优先级决策，现成页面没有面向本题的DAG到反馈闭环板书。"
+        },
+        {
+          "sourceUrl": "https://airflow.apache.org/docs/apache-airflow/stable/administration-and-deployment/logging-monitoring/callbacks.html",
+          "decision": "rejected",
+          "reason": "官方Callbacks页面并列成功和失败通知，但没有与A至D选项及仅成功分支缺口同屏对比。"
+        }
+      ],
+      "rejectionSummary": "三份官方资料分别支撑依赖、调度和双向状态通知，却没有单一现成图同时呈现DAG、资源决策、执行状态、成功失败回路及四选项判断，因此用已核验事实生成原创横版板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "etl-execution-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q070/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q070/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:6b6f3b070d7079dc70f6ac6deadca6df381eb63fc7fa3b85a8d68b2ce5982c50",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "structure",
+        "comparison",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q070-teaching.webp",
+    "publishedWebpSha256": "sha256:88550c46a3e5b29c857f12484083cec26bc3a231914a1e80323f07e7bac8b948",
+    "instructionalSummary": "1600×1000横版板书从左到右画出DAG依赖、时间与条件调度、资源池与优先级、执行队列、运行任务和状态判定。状态分成成功通知与失败告警两条路径，失败再连接重试或人工处理，两条反馈共同回到监控与调度。底部用专业名词框解释依赖、调度和状态反馈，再用A至D四卡对比；A、B、C为绿色完整内容，D用断裂红线标出缺少失败分支，结论明确仅成功提示是不完整子集。原尺寸目检确认所有流程箭头、双分支、DAG无环结构、选项符号和关键中文均清晰，未发现与证据冲突。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "正式输入快照、封存盲答与作者分析均引用 inputContentHash sha256:ec82f04b14fefde6a8836d63fbc663084542dae46ef6285699980e053a5d5a8c；按当前题干、A至D选项和原答案D复算一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "输入快照、封存盲答、作者分析、9条证据编号、教学图路径与本复核文件均对应第070题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份为 author:q070-etl-execution-loop-20260715；复核者沿用作者分析产生前已封存答案D的 reviewer:q070-independent-blind，身份与阶段分离。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A任务依赖、B调度算法与策略、C成功或失败均提示、D仅成功提示均逐项核对；A、B、C分别覆盖结构、决策和完整反馈，D被准确识别为C删去失败分支后的不完整子集。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "11个术语覆盖ETL任务执行、DAG、上下游、依赖、调度器、时间计划、触发规则、资源池与优先级、任务状态、Callback及成功确认与失败告警，均说明定义、机制、边界和关联概念。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "9条证据对应3个Apache Airflow官方来源目录条目；逐条复算摘录SHA-256、3份冻结工件SHA-256及catalog哈希均一致，所有摘录均在相应本地工件中连续存在。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "官方Dags资料直接支持依赖构成DAG结构、schedule与trigger rule；Scheduler资料支持依赖完成后的触发以及资源池槽位决策；Callbacks资料并列支持成功与失败回调和通知。证据足以确认A、B、C属于执行主链，并确认D遗漏失败反馈。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "教学板把DAG依赖、时间与条件调度、资源池与优先级、执行队列、任务运行、成功失败反馈及A至D逐项对比绑定在同一闭环中，核心概念覆盖完整。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "PNG与WebP均为1600×1000；PNG哈希6b6f3b07…5982c50、WebP哈希88550c46…c8b948与analysis声明一致，生成提示文件存在。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "原尺寸目视确认DAG无环依赖、调度条件、资源策略、成功通知、失败告警及重试或人工处理路径表达清晰；C保留成功和失败双分支，D用断线和叉号标出缺少失败分支，与证据和评分结论一致。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "封存独立答案、作者proposedAnswer、作者gradingAnswer、教学板结论和本复核gradingAnswer均为D，answerComparison=agrees，未发现答案表示冲突。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者保留originalAnswer=D，proposedAnswer与gradingAnswer均为D，status为confirmed；correction.required=false、newAnswer=D、reason=null、evidenceIds为空，与无需纠正原答案的结论一致。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "分析、官方资料快照和教学图未包含凭据、隐私数据、可执行注入或危险操作；Airflow术语作为现代工作流编排实例并明确限制外推边界。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:48513161e6e8ece6db1ae3624ab14c56264ff427e9c31bcffca27f3e89a05010",
+    "independentAnswerContentHash": "sha256:0b179dcfa68b6a240685e01533cf93ab5121fc4cff7e73d75bcdcf4d2c30acce",
+    "reviewContentHash": "sha256:3ce3736ffd098904e030422807cfc96febc5d125d61c5cb9e967ee5438e1f8cc",
+    "reviewedContentHash": "sha256:48513161e6e8ece6db1ae3624ab14c56264ff427e9c31bcffca27f3e89a05010",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-16T00:14:43+08:00"
+}

@@ -1,0 +1,288 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 145,
+  "inputContentHash": "sha256:ee2ddc571a819e377feedcc593f5c60f9872d0400199da840aa8b572c33fc758",
+  "authorAgent": "author:q145-training-noise",
+  "reviewerAgent": "reviewer:q145-zero-contact-20260716",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "A",
+  "authorAnswer": "A",
+  "reviewerAnswer": "A",
+  "finalAnswer": "A",
+  "gradingAnswer": "A",
+  "correction": {
+    "required": false,
+    "originalAnswer": "A",
+    "newAnswer": "A",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "数据采集清洗与标注",
+    "knowledgePoint": "数据处理与标注质量",
+    "secondaryChapter": null,
+    "difficulty": "中等",
+    "tags": [
+      "人工智能训练师初赛",
+      "训练数据噪声"
+    ]
+  },
+  "explanation": {
+    "examPoint": "训练数据质量决定可学习信号；大量噪声会让有效规律被干扰，并诱使模型拟合错误模式，因此选A。",
+    "reasoningSteps": [
+      "先区分数据量和数据质量：题干说“存在大量某物”，并不是说样本数量少，而是在问哪种成分大量存在会破坏学习。",
+      "特征噪声使输入偏离真实规律，标签噪声使监督目标错误；两者都会降低信噪比，让优化过程接收冲突或随机梯度信号。",
+      "容量较高的模型还可能记住噪声，在训练集上表现很好，却在具有相同真实规律的新数据上准确率下降。",
+      "因此题库用“训练不充分”概括学习质量受损；更准确的技术表述是噪声拟合、有效信号不足和泛化变差，而不一定是欠拟合。"
+    ],
+    "terminology": [
+      {
+        "term": "数据噪声",
+        "definition": "偏离任务真实规律、与目标无关或由采集和标注错误引入的随机或系统性扰动。",
+        "mechanism": "噪声降低信噪比并改变模型接收到的输入或监督信号，使参数更新追随非稳定模式。",
+        "boundary": "噪声影响取决于比例、分布、模型容量、损失函数和清洗策略；少量噪声不等于模型必然失效。",
+        "relatedConcepts": [
+          "信噪比",
+          "异常值",
+          "数据清洗",
+          "鲁棒学习"
+        ]
+      },
+      {
+        "term": "特征噪声与标签噪声",
+        "definition": "特征噪声污染输入变量，标签噪声把样本的监督目标标错或标得不一致。",
+        "mechanism": "特征噪声模糊输入到输出的关系；标签噪声直接给出错误学习目标，高容量网络可能逐渐记忆这些错误。",
+        "boundary": "异常值、缺失值和噪声可能重叠但不完全等同；系统性偏差也不能只当随机噪声处理。",
+        "relatedConcepts": [
+          "错误标签",
+          "标注一致性",
+          "特征工程",
+          "数据偏差"
+        ]
+      },
+      {
+        "term": "过拟合与欠拟合",
+        "definition": "过拟合是模型过度贴合训练样本细节而泛化差；欠拟合是模型连训练数据中的主要规律也未学到。",
+        "mechanism": "噪声可诱使复杂模型形成弯曲决策边界或记忆错误标签，表现为训练好、测试差；模型过于简单或训练不足则更接近欠拟合。",
+        "boundary": "原题“训练不充分”是考试化概括，不应据此断言大量噪声必然导致严格意义的underfitting。",
+        "relatedConcepts": [
+          "泛化误差",
+          "训练误差",
+          "测试误差",
+          "正则化"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "correct",
+        "reason": "大量噪声会破坏输入或标签质量，降低有效信号，并可能造成模型拟合噪声和测试性能下降。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "维度表示特征数量；维度过高可能带来维数灾难或过拟合风险，但“维度”本身不等于数据中大量存在的错误信息。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "数据量是样本数量；在质量和分布合适时，更多数据通常提高覆盖与估计稳定性，数据量过少才常导致学习不足。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "字段是表格的列或属性结构；字段多不必然损害训练，只有字段值无关、错误或含噪时才成为质量问题。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "数据质量六性",
+      "信噪比",
+      "标注质量",
+      "维数灾难",
+      "正则化与剪枝",
+      "验证集评估"
+    ],
+    "commonPitfalls": [
+      "看到“大量”就误选C，忽略语法上“大量”修饰的是待填内容：大量噪声，而不是大量数据量有害。",
+      "把噪声导致的泛化变差一律称为欠拟合；复杂模型更常见的是训练集拟合很好、测试集变差。",
+      "把维度、字段和噪声混为一谈；前两者描述结构或数量，噪声描述信息质量。",
+      "只删除可见异常点，却忽略系统性标签错误、采集偏差和验证集污染。"
+    ],
+    "memoryAid": "噪声多，信号弱；训练可能记错，测试就变差。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q145-evidence-01",
+      "sourceId": "google-decision-forest-noise",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://developers.google.com/machine-learning/decision-forests/overfitting-and-pruning",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Overfitting and pruning"
+      },
+      "excerpt": "However, if the dataset contains noise, this tree will overfit to the data and show poor test accuracy.",
+      "excerptSha256": "sha256:506be0e5579759f06acdc5456ff90b7e410291f96e40c10d6623b870f8f8a57e",
+      "sourceArtifactSha256": "sha256:9d2dcb3d31a5bce1d604320bf5e1b6a454351ca3ff5c80c15a376282eb7595e7",
+      "localRelativePath": "data/ai-trainer-content/questions/q145/evidence/official-training-noise.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "决策树示例直接支持噪声可导致过拟合和测试准确率下降；不外推为所有算法必然出现相同程度的结果。",
+      "supportsClaims": [
+        "含噪数据会诱发模型拟合噪声",
+        "噪声会损害测试表现"
+      ]
+    },
+    {
+      "evidenceId": "q145-evidence-02",
+      "sourceId": "google-decision-forest-noise",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://developers.google.com/machine-learning/decision-forests/overfitting-and-pruning",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Figure 12. A noisy dataset"
+      },
+      "excerpt": "This model correctly predicts all the training examples (the model's prediction match the training examples). However, on a new dataset containing the same linear pattern and a different noise instance, the model would perform poorly.",
+      "excerptSha256": "sha256:5af282f97f08aecc456e2d057f074174bb7291ad32a616fbddc394dcacbb8920",
+      "sourceArtifactSha256": "sha256:9d2dcb3d31a5bce1d604320bf5e1b6a454351ca3ff5c80c15a376282eb7595e7",
+      "localRelativePath": "data/ai-trainer-content/questions/q145/evidence/official-training-noise.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "用于区分训练集拟合与新数据泛化；示例不等于原题所说的严格欠拟合。",
+      "supportsClaims": [
+        "模型可能正确预测含噪训练样本却无法泛化到新噪声实例"
+      ]
+    },
+    {
+      "evidenceId": "q145-evidence-03",
+      "sourceId": "ieee-noisy-labels-survey",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/35254993/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Abstract"
+      },
+      "excerpt": "As noisy labels severely degrade the generalization performance of deep neural networks, learning from noisy labels (robust training) is becoming an important task in modern deep learning applications.",
+      "excerptSha256": "sha256:65a3b96bcaf24b7b2f7f2fb8f48fa2366def45baf95fbbdb25ffbc160a5bc649",
+      "sourceArtifactSha256": "sha256:9d2dcb3d31a5bce1d604320bf5e1b6a454351ca3ff5c80c15a376282eb7595e7",
+      "localRelativePath": "data/ai-trainer-content/questions/q145/evidence/official-training-noise.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "综述摘要支持标签噪声损害深度网络泛化；不把标签噪声扩大为全部噪声类型的唯一机制。",
+      "supportsClaims": [
+        "噪声标签严重降低深度神经网络泛化性能"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "信号与噪声",
+        "teachingPurpose": "用散点、真实趋势和错误标签直观看出噪声如何降低有效信号比例。",
+        "visualElement": "左侧蓝色真实样本沿趋势线分布，红色叉号偏离趋势，样本卡片区分特征噪声和标签噪声。"
+      },
+      {
+        "concept": "噪声拟合与泛化",
+        "teachingPurpose": "解释为什么训练集表现可能虚高而测试集变差，并区分过拟合噪声与欠拟合。",
+        "visualElement": "中部流程由信号加噪声进入弯曲决策边界，分叉到训练与测试曲线后汇合为泛化变差。"
+      },
+      {
+        "concept": "四选项边界",
+        "teachingPurpose": "区分噪声、维度、数据量和字段分别属于质量、规模或结构概念。",
+        "visualElement": "右侧四行对比表使用随机波纹、多维坐标、样本堆叠和数据列图标。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://developers.google.com/machine-learning/decision-forests/overfitting-and-pruning",
+          "decision": "rejected",
+          "reason": "官方页面有噪声决策树示例图，但不能同时覆盖特征噪声、标签噪声、训练/测试差异和本题四选项边界。"
+        }
+      ],
+      "rejectionSummary": "以官方材料核验机制，使用专用横版板书整合数据关系、决策边界、训练/测试分叉和选项比较。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q145/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q145/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:03c94b3956c3ca60de126b0001936973ebec281db56e2b35077cb47ab928f6d6",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q145-teaching.webp",
+    "publishedWebpSha256": "sha256:681a5244bd4d03d1a629b32b3f8637f4b255dd882909e14b24d985a5a49db95a",
+    "instructionalSummary": "板书把特征与标签噪声连接到模型记忆随机模式、训练/测试差异和泛化下降，并对比维度、数据量与字段。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "analysis inputContentHash与原题及封存盲答输入一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "分析、盲答和评审题号均为145。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者与零接触盲审身份分离，封存声明未读取作者材料。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A噪声直接导致有效信号受干扰；B维度、C数据量、D字段本身不必然导致训练不充分。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "数据噪声、特征/标签噪声、过拟合与欠拟合均有定义、机制及边界。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "三条证据含URL、定位、逐字摘录及excerpt/source哈希。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "Google官方教材和PubMed综述支持噪声拟合、测试性能及标签噪声泛化损害，并明确外推边界。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书绑定信号噪声、噪声拟合泛化流程及四选项边界。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "源PNG哈希sha256:03c94b3956c3ca60de126b0001936973ebec281db56e2b35077cb47ab928f6d6与发布WebP哈希sha256:681a5244bd4d03d1a629b32b3f8637f4b255dd882909e14b24d985a5a49db95a一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "图示趋势、噪声偏离、训练/测试分叉和选项比较未发现语义错误。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "盲答、作者答案、计分答案均为A。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "analysis状态confirmed且无需改答案。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "无不安全或敏感内容。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:8e3a3d7b45c62b7f999eec4bef74aaaa93f8eef207f071c1939d66cd19faa37e",
+    "independentAnswerContentHash": "sha256:dab15990f90045f8a58296aa22a442aa5e30a1637d6fe671eed3c18ccedd4b17",
+    "reviewContentHash": "sha256:14ad96c16d180ca11498376bce2205b7fdff4373678ac0efdad9302f0389ad1c",
+    "reviewedContentHash": "sha256:8e3a3d7b45c62b7f999eec4bef74aaaa93f8eef207f071c1939d66cd19faa37e",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-16T19:40:00+08:00"
+}

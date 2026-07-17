@@ -1,0 +1,15 @@
+Source: CS229 Lecture Notes
+Authors: Andrew Ng; updated by Tengyu Ma
+Publisher: Stanford University
+URL: https://cs229.stanford.edu/notes2022fall/main_notes.pdf
+Locator: PDF physical pages 6–9, Part I “Supervised learning”, Chapter 1
+Retrieved: 2026-07-16T04:49:29.6526695+08:00
+
+Exact excerpts:
+1. To establish notation for future use, we’ll use x^(i) to denote the “input” variables (living area in this example), also called input features, and y^(i) to denote the “output” or target variable that we are trying to predict (price).
+2. To describe the supervised learning problem slightly more formally, our goal is, given a training set, to learn a function h : X → Y so that h(x) is a “good” predictor for the corresponding value of y.
+3. For historical reasons, this function h is called a hypothesis.
+4. To perform supervised learning, we must decide how we’re going to represent functions/hypotheses h in a computer.
+5. Here, the θ_i’s are the parameters (also called weights) parameterizing the space of linear functions mapping from X to Y.
+
+Use boundary: 用于区分输入变量 x、目标/输出 y 与学习所得函数 h，并说明函数族属于候选假设表示。线性 h_θ 只是课程中的首个实例，不把“模型”限定为线性函数，也不覆盖概率模型的全部形式。

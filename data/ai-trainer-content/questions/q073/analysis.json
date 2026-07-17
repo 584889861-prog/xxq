@@ -1,0 +1,217 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 73,
+  "inputContentHash": "sha256:181be2f8b86d53ba366ad2bff5c53687c556fc2757d91ddf9e63d12ee3d6150d",
+  "authorAgent": "author:q073-web-crawler-definition-20260716",
+  "classification": {
+    "chapter": "计算机与网络基础",
+    "knowledgePoint": "网络爬虫的定义与工作流程",
+    "secondaryChapter": "互联网信息获取",
+    "difficulty": "容易",
+    "tags": ["网络爬虫", "程序", "URL 队列", "HTTP", "HTML 解析", "信息抽取", "robots.txt", "访问边界"]
+  },
+  "answerDecision": {
+    "originalAnswer": "A",
+    "proposedAnswer": "A",
+    "gradingAnswer": "A",
+    "status": "confirmed",
+    "reason": "Google 官方把 crawler 直接定义为用于自动发现和扫描网站的 program；Scrapy 官方架构进一步表明，爬虫会主动调度请求、下载网页、解析响应、抽取数据、产生新请求并循环执行。电脑或服务器只是装置，网址是输入地址，数据文件是可持久化的输出，三者都不是执行抓取规则的主动主体。因此 A 唯一成立。",
+    "correction": {"required": false, "originalAnswer": "A", "newAnswer": "A", "reason": null, "evidenceIds": []}
+  },
+  "explanation": {
+    "examPoint": "本题考查网络爬虫的概念层级。判断关键是找出谁能“按照规则自动抓取”：只有程序能读取 URL、发起请求、解析响应、抽取信息并继续调度新 URL；装置是运行载体，网址是输入标识，数据文件是输出载体。",
+    "reasoningSteps": [
+      "题干的动作词是“按照规则”和“自动抓取”，要求主体能够执行指令、保存状态并反复调度任务，属于软件程序的能力。",
+      "Google 官方定义把 crawler 归为 program，并说明其用途是自动发现和扫描网站，直接对应题干。",
+      "程序从 URL 队列取得地址，发出 HTTP 请求并下载响应，再解析 HTML、抽取目标字段和新链接。",
+      "新链接经规范化与去重后重新入队；调度器持续取出下一请求，直到队列耗尽或达到停止条件，形成闭环。",
+      "装置承载程序运行，网址指向资源，数据文件保存结果；它们分别是载体、输入和输出，不能单独主动完成闭环。",
+      "程序能力不等于访问授权；应遵守适用 robots.txt 规则、控制访问频率，并另行核对授权、网站条款与隐私要求。"
+    ],
+    "terminology": [
+      {
+        "term": "网络爬虫",
+        "definition": "按照预设规则自动发现、请求并处理网络资源的软件程序，也常称 crawler、robot 或 spider。",
+        "mechanism": "从种子 URL 或 URL 队列开始，下载响应，解析内容，抽取信息与新链接，再把合格的新 URL 送回队列。",
+        "boundary": "它是主动执行逻辑的软件主体，不是服务器等硬件装置，也不是网址或结果文件。",
+        "relatedConcepts": ["网络机器人", "信息采集", "搜索引擎"]
+      },
+      {
+        "term": "程序",
+        "definition": "由计算机执行的一组指令与控制逻辑，可接收输入、改变状态并产生输出。",
+        "mechanism": "爬虫程序把规则编码为请求调度、响应处理、链接发现、去重和停止条件。",
+        "boundary": "程序是软件；电脑、服务器和网络设备是运行环境，不应把执行逻辑与物理载体混淆。",
+        "relatedConcepts": ["算法", "软件", "运行时"]
+      },
+      {
+        "term": "URL",
+        "definition": "统一资源定位符，用于标识网络资源的位置和访问方式。",
+        "mechanism": "爬虫依据 URL 中的方案、主机、路径和查询参数定位待访问资源。",
+        "boundary": "URL 是地址标识和输入，不会自行发出请求、解析页面或抽取数据。",
+        "relatedConcepts": ["URI", "域名", "HTTP 请求"]
+      },
+      {
+        "term": "URL 队列",
+        "definition": "保存待抓取 URL 的任务集合，也称 URL frontier。",
+        "mechanism": "调度器按优先级、深度、域名或时间策略取出 URL，并把发现且允许抓取的新 URL 入队。",
+        "boundary": "队列负责保存和排序待办任务，不等于下载器、解析器或最终数据存储。",
+        "relatedConcepts": ["调度器", "优先队列", "广度优先"]
+      },
+      {
+        "term": "HTTP 请求与响应",
+        "definition": "客户端以请求访问网络资源，服务端以状态、首部和消息体返回响应。",
+        "mechanism": "爬虫根据 URL 构造请求，下载器发送请求并把网页响应交给解析阶段。",
+        "boundary": "收到响应不代表内容可任意使用，仍需处理权限、缓存、频率和内容使用边界。",
+        "relatedConcepts": ["状态码", "请求头", "响应体"]
+      },
+      {
+        "term": "HTML 解析",
+        "definition": "把 HTML 文本转换为可遍历的结构表示，例如文档对象模型树。",
+        "mechanism": "解析器识别元素、属性与层级关系，使选择器能定位标题、正文和链接等节点。",
+        "boundary": "解析建立结构，不等于已经得到业务字段；动态内容还可能需要额外执行环境。",
+        "relatedConcepts": ["DOM", "选择器", "网页结构"]
+      },
+      {
+        "term": "信息抽取",
+        "definition": "从网页结构或文本中识别并输出目标字段的过程。",
+        "mechanism": "通过 CSS 选择器、XPath、正则表达式或语义模型提取标题、正文和价格等字段。",
+        "boundary": "抽取结果是数据，不是执行抓取动作的主体；准确性还受页面变化影响。",
+        "relatedConcepts": ["字段映射", "数据清洗", "结构化数据"]
+      },
+      {
+        "term": "链接抽取与去重",
+        "definition": "从页面发现候选链接，并识别已经访问或已入队的等价 URL。",
+        "mechanism": "补全相对地址、规范化 URL，再用集合、哈希指纹或过滤结构阻止重复任务入队。",
+        "boundary": "发现链接不等于允许访问；仍须通过抓取范围、robots 规则和授权边界检查。",
+        "relatedConcepts": ["URL 规范化", "哈希", "重复内容"]
+      },
+      {
+        "term": "调度器",
+        "definition": "管理待抓取请求并决定下一个请求的控制组件。",
+        "mechanism": "接收初始请求和解析产生的新请求，按策略入队、出队并协调下载器持续工作。",
+        "boundary": "调度器控制顺序和状态，不直接下载网页，也不替代解析和抽取组件。",
+        "relatedConcepts": ["任务队列", "优先级", "停止条件"]
+      },
+      {
+        "term": "robots.txt",
+        "definition": "部署在服务顶层路径的文本文件，用于向自动客户端发布 Robots Exclusion Protocol 访问规则。",
+        "mechanism": "爬虫匹配自身 User-agent 组，再依据 Allow 与 Disallow 路径规则判断 URI 是否可抓取。",
+        "boundary": "robots.txt 是抓取约定，不是访问授权，也不是安全措施；敏感资源仍需认证与访问控制。",
+        "relatedConcepts": ["User-agent", "Allow 与 Disallow", "访问控制"]
+      }
+    ],
+    "optionAnalyses": [
+      {"optionKey": "A", "conclusion": "correct", "reason": "程序能把规则变成可执行控制逻辑，主动完成 URL 调度、网络请求、响应解析、信息抽取、新链接发现和循环停止；官方定义也直接使用 program 作为 crawler 的上位类别。"},
+      {"optionKey": "B", "conclusion": "incorrect", "reason": "电脑、服务器或网络设备可以承载爬虫程序运行，但装置是物理载体；没有软件和规则，装置本身不会自动判断 URL、解析页面和调度后续请求。"},
+      {"optionKey": "C", "conclusion": "incorrect", "reason": "网址用于定位待访问资源，是爬虫的输入之一；它只描述地址，不包含执行抓取、解析和循环调度的主动逻辑。"},
+      {"optionKey": "D", "conclusion": "incorrect", "reason": "数据文件通常是抽取结果的保存形式，例如 JSON 或 CSV；它属于输出或存储载体，不是自动抓取网页信息的执行主体。"}
+    ],
+    "relatedKnowledgePoints": ["客户端与服务端", "HTTP 请求响应模型", "URL 与 URI", "HTML 与 DOM", "任务队列与调度", "URL 规范化与去重", "Robots Exclusion Protocol", "身份认证与访问授权", "限流与退避"],
+    "commonPitfalls": [
+      "看到爬虫需要服务器运行，就把运行载体误当成爬虫定义。",
+      "把网址理解成网页信息来源后误选 C；来源地址只是输入。",
+      "把抓取到的数据文件误认为爬虫本身；文件是结果，程序才是执行者。",
+      "只记住下载网页，忽略新链接入队和重复调度这一闭环。",
+      "把 robots.txt 当成网站授权；RFC 明确它不是访问授权，也不能替代安全措施。"
+    ],
+    "memoryAid": "记住四层：程序是主动者，装置是载体，网址是输入，数据文件是输出。再记闭环“队列取址—请求下载—解析抽取—新链入队”；能驱动整个闭环的只有程序。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q073-evidence-01", "sourceId": "google-crawler-program-definition-q073", "evidenceUse": "answer-fact",
+      "sourceUrl": "https://developers.google.com/crawling/docs/crawlers-fetchers/overview-google-crawlers",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "Overview of Google crawlers and fetchers"},
+      "excerpt": "Crawler (sometimes also called a \"robot\" or \"spider\") is a generic term for any program that is used to automatically discover and scan websites.",
+      "excerptSha256": "sha256:a235b518124d868e735aa1c9a6a887032ee95b032b64aed663c66de24d42338e",
+      "sourceArtifactSha256": "sha256:a329042065b5cf3e880c1c61740a3ba26d3c9305897861f8f53d3c1c06e309a8",
+      "localRelativePath": "data/ai-trainer-content/questions/q073/evidence/google-crawler-overview.txt", "retrievedAt": "2026-07-16T00:13:50+08:00",
+      "usageBoundary": "用于确定通用 crawler 的上位类别是 program，不据此限定实现语言、部署设备或产品架构。",
+      "supportsClaims": ["网络爬虫是用于自动发现和扫描网站的程序。", "A 与官方定义直接一致。"]
+    },
+    {
+      "evidenceId": "q073-evidence-02", "sourceId": "scrapy-architecture-data-flow-q073", "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.scrapy.org/en/latest/topics/architecture.html",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "Data flow"},
+      "excerpt": "The Engine schedules the Requests in the Scheduler and asks for the next Requests to crawl.\n\nThe Scheduler returns the next Requests to the Engine.\n\nThe Engine sends the Requests to the Downloader, passing through the Downloader Middlewares (see process_request()).",
+      "excerptSha256": "sha256:b73df884deb3986012656e90acba91f383755da1309f3f3faeb2b50312f61e4d",
+      "sourceArtifactSha256": "sha256:a500891df3d90d0b1445dade1da8e979e53a2f579c44ea236a5d074d9b81196e",
+      "localRelativePath": "data/ai-trainer-content/questions/q073/evidence/scrapy-architecture.txt", "retrievedAt": "2026-07-16T00:13:50+08:00",
+      "usageBoundary": "Scrapy 组件名属于该框架；用于证明程序会调度请求并交给下载器，板书抽象为 URL 队列与请求下载。",
+      "supportsClaims": ["爬虫程序管理待抓取请求并持续取出下一任务。", "请求调度和下载是主动执行流程。"]
+    },
+    {
+      "evidenceId": "q073-evidence-03", "sourceId": "scrapy-architecture-data-flow-q073", "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.scrapy.org/en/latest/topics/architecture.html",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "Data flow"},
+      "excerpt": "The Spider processes the Response and returns scraped items and new Requests (to follow) to the Engine, passing through the Spider Middleware (see process_spider_output()).",
+      "excerptSha256": "sha256:c6d2ccd43270eba911af33f11f48a48bdf32432b3c6468cbcd093a3ad277b1d3",
+      "sourceArtifactSha256": "sha256:a500891df3d90d0b1445dade1da8e979e53a2f579c44ea236a5d074d9b81196e",
+      "localRelativePath": "data/ai-trainer-content/questions/q073/evidence/scrapy-architecture.txt", "retrievedAt": "2026-07-16T00:13:50+08:00",
+      "usageBoundary": "用于说明响应处理会同时产生抽取项和后续请求，不把 Scrapy 的 Spider 类视为唯一实现。",
+      "supportsClaims": ["解析阶段会抽取数据并产生新请求。", "数据文件是结果载体而不是执行主体。"]
+    },
+    {
+      "evidenceId": "q073-evidence-04", "sourceId": "scrapy-architecture-data-flow-q073", "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.scrapy.org/en/latest/topics/architecture.html",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "Data flow"},
+      "excerpt": "The Engine sends processed items to Item Pipelines, then sends processed Requests to the Scheduler and asks for possible next Requests to crawl.\n\nThe process repeats (from step 3) until there are no more requests from the Scheduler.",
+      "excerptSha256": "sha256:6451a3ec61838476708868ab418fe8680cebc658a52f8f0668e4d08b0e7a1554",
+      "sourceArtifactSha256": "sha256:a500891df3d90d0b1445dade1da8e979e53a2f579c44ea236a5d074d9b81196e",
+      "localRelativePath": "data/ai-trainer-content/questions/q073/evidence/scrapy-architecture.txt", "retrievedAt": "2026-07-16T00:13:50+08:00",
+      "usageBoundary": "用于确认新请求回到调度器形成闭环，不把队列耗尽视为所有爬虫唯一停止条件。",
+      "supportsClaims": ["新请求回到调度器后形成重复抓取循环。", "板书闭环有官方架构依据。"]
+    },
+    {
+      "evidenceId": "q073-evidence-05", "sourceId": "ietf-rfc9309-robots-exclusion-q073", "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.rfc-editor.org/rfc/rfc9309.html",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "1. Introduction"},
+      "excerpt": "This document specifies the rules originally defined by the \"Robots Exclusion Protocol\" [ROBOTSTXT] that crawlers are requested to honor when accessing URIs.\n\nThese rules are not a form of access authorization.",
+      "excerptSha256": "sha256:6a845df90175f3d66fd45ffe855f1d006964d01ab37bf29f7e4e9ce17020948b",
+      "sourceArtifactSha256": "sha256:7effe4743968e5ef0f5739cadce0cb8a376a01529fedd6329fbaad306e4f0fa1",
+      "localRelativePath": "data/ai-trainer-content/questions/q073/evidence/rfc9309-robots-exclusion.txt", "retrievedAt": "2026-07-16T00:13:50+08:00",
+      "usageBoundary": "用于区分 robots 抓取规则和访问授权，不从规则推断合同许可、身份认证或法律结论。",
+      "supportsClaims": ["爬虫应尊重适用 Robots Exclusion Protocol 规则。", "robots.txt 不构成访问授权。"]
+    },
+    {
+      "evidenceId": "q073-evidence-06", "sourceId": "ietf-rfc9309-robots-exclusion-q073", "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.rfc-editor.org/rfc/rfc9309.html",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "3. Security Considerations"},
+      "excerpt": "The Robots Exclusion Protocol is not a substitute for valid content security measures.",
+      "excerptSha256": "sha256:48b260d96c202462aebcd4b7d03b0844e15591a91bf009c3c51d7bb43b51e31f",
+      "sourceArtifactSha256": "sha256:7effe4743968e5ef0f5739cadce0cb8a376a01529fedd6329fbaad306e4f0fa1",
+      "localRelativePath": "data/ai-trainer-content/questions/q073/evidence/rfc9309-robots-exclusion.txt", "retrievedAt": "2026-07-16T00:13:50+08:00",
+      "usageBoundary": "用于说明 robots 与安全措施分层，不扩张为具体认证方案或安全配置建议。",
+      "supportsClaims": ["robots.txt 不是内容安全措施。", "授权和认证是另一层访问边界。"]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {"concept": "抓取闭环", "teachingPurpose": "把自动抓取拆成六步循环，说明程序为什么能持续运行。", "visualElement": "URL 队列、请求下载、解析 HTML、抽取信息、发现新链接、去重入队由绿色箭头首尾相连。"},
+      {"concept": "程序是主动控制者", "teachingPurpose": "突出 A 的主动性，避免把输入、输出或载体误认为爬虫。", "visualElement": "中央绿色齿轮与代码窗口标注爬虫程序等于主动控制者。"},
+      {"concept": "四选项层级", "teachingPurpose": "用主动者、载体、输入、输出四层关系排除 B、C、D。", "visualElement": "右上 A 程序带绿色对勾，B 装置、C 网址、D 数据文件分别配图标。"},
+      {"concept": "robots 合规边界", "teachingPurpose": "说明技术能力、抓取约定、访问授权和安全措施不是同一层。", "visualElement": "右下红框列出 robots.txt、User-agent、Allow 与 Disallow、频率控制，并以锁图标分离授权认证。"}
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {"sourceUrl": "https://docs.scrapy.org/en/latest/topics/architecture.html", "decision": "rejected", "reason": "官方架构图能表达 Scrapy 数据流，但英文产品组件密集，缺少四选项层级和 robots 授权边界。"},
+        {"sourceUrl": "https://developers.google.com/crawling/docs/crawlers-fetchers/overview-google-crawlers", "decision": "rejected", "reason": "官方页面提供精确定义，但没有同时解释抓取闭环与四选项区别的教学图。"},
+        {"sourceUrl": "https://www.rfc-editor.org/rfc/rfc9309.html", "decision": "rejected", "reason": "标准文本适合核验 robots 边界，但没有面向初学者的中文流程图或选项对比图。"}
+      ],
+      "rejectionSummary": "权威来源分别覆盖定义、架构与协议边界，但没有一张现成图能同时呈现通用闭环、四选项层级和 robots 非授权边界，因此生成横版板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "q073-crawler-loop-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q073/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q073/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:24a2995a0c40daed526e83de2a99e07eee9718f7e88c7832b3e50c20d42fbc7c",
+      "requiredStructures": ["flow", "process", "hierarchy", "comparison", "entities", "relationships", "arrows"]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q073-teaching.webp",
+    "publishedWebpSha256": "sha256:ab7f6e70d149f56ee3302cebf1eec911aa273ed3555f452c74ec8d04e8c8c2c8",
+    "instructionalSummary": "板书以六步闭环呈现 URL 队列到新链接去重入队的全过程，中央突出程序是主动控制者；右侧把装置、网址、数据文件定位为载体、输入和输出，并将 robots 约定与授权认证边界分开。"
+  },
+  "createdAt": "2026-07-16T00:20:00+08:00"
+}

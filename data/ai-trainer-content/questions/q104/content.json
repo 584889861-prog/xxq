@@ -1,0 +1,619 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 104,
+  "inputContentHash": "sha256:6b2b89f6f6c1b6a9c84571ad1fc8860b91f92092963fad5e21711317b2683a3a",
+  "authorAgent": "author:q104-algorithm-space-complexity-20260716",
+  "reviewerAgent": "reviewer:q104-zero-contact-blind-20260716",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "C",
+  "authorAnswer": "C",
+  "reviewerAnswer": "C",
+  "finalAnswer": "C",
+  "gradingAnswer": "C",
+  "correction": {
+    "required": false,
+    "originalAnswer": "C",
+    "newAnswer": "C",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "计算机与网络基础",
+    "knowledgePoint": "算法空间复杂度与资源度量",
+    "secondaryChapter": "时间复杂度、空间复杂度、可执行性与机器效率边界",
+    "difficulty": "中等",
+    "tags": [
+      "计算机基础",
+      "算法",
+      "复杂度",
+      "空间复杂度",
+      "时间复杂度",
+      "输入规模",
+      "存储单元",
+      "辅助空间",
+      "递归栈",
+      "大O记号"
+    ]
+  },
+  "explanation": {
+    "examPoint": "根据被量度的计算资源判断复杂度类型：存储单元/内存对应空间复杂度，操作次数/运行时间对应时间复杂度。",
+    "reasoningSteps": [
+      "先识别量词。题干说‘所需的存储单元’，关键词是存储而不是步骤、时间、速度或能否执行。",
+      "设输入规模为 n，算法使用的空间可写为 S(n)。北京大学讲义明确把规模为 n 时算法所需存储空间按空间单位计为 S(n)，称为空间复杂性。",
+      "空间复杂度描述存储需求随输入规模增长的趋势。常见表达有 O(1)、O(log n)、O(n)、O(n²) 等，而不是只报某次运行的绝对字节数。",
+      "实现算法时，占用空间的对象可包括局部变量、辅助数组、临时数据结构、中间结果、递归调用栈以及栈帧中的参数、局部状态和返回地址。",
+      "统计口径需说明：教材的总空间口径可能包含程序、输入和执行额外空间；工程与算法讨论中常另报 auxiliary space，只统计除输入外的额外存储。两者都属于空间维度，但数值可能不同。",
+      "例如递归斐波那契的调用深度最多为 n 时，活动栈帧数为 O(n)，所以即使总调用次数呈指数增长，其同时占用的递归栈空间仍可为 O(n)。",
+      "记忆化会用字典或数组保存已算结果，增加 O(n) 额外空间，却可避免重复计算；这体现时间与空间是不同资源，并可能发生用空间换时间。",
+      "排除 B：时间复杂度记为 T(n)，关注基本操作次数或运行时间如何随 n 增长。存储单元不是时间单位，也不能仅凭空间大小推出时间复杂度。",
+      "排除 A：可执行性或可行性描述每一步能否由已实现的基本操作完成、算法是否能按有限过程执行。它是算法成立的性质，不是资源用量函数。",
+      "排除 D：真实计算机的速度和内存效率受 CPU、缓存、编译器、操作系统和实现影响。MIT 指出精确运行时间依赖机器和实现，而算法渐近分析可在抽象层面独立于具体机器。",
+      "NIST 把 time/space complexity 定义为输入长度 n 下所需的最大时间或空间，进一步确认复杂度按输入规模刻画资源，而不是泛指设备性能。",
+      "完成单选检查：四个选项中只有 C 对应存储资源这一度量维度，因此确认原答案 C。"
+    ],
+    "terminology": [
+      {
+        "term": "输入规模 n",
+        "definition": "表示问题实例大小的参数，例如数组长度、图的顶点/边数、矩阵维度或输入位数。",
+        "mechanism": "时间和空间需求都写成 n 的函数，用于比较输入扩大时资源增长的速度。",
+        "boundary": "n 的含义由问题决定；多参数问题可能需要 T(n,m) 或 S(V,E)，不能机械地把所有输入都压成一个元素数。",
+        "relatedConcepts": [
+          "问题规模",
+          "输入长度",
+          "渐近分析",
+          "资源函数"
+        ]
+      },
+      {
+        "term": "空间复杂度 S(n)",
+        "definition": "算法在输入规模为 n 时所需存储空间按约定空间单位计量的函数或其渐近增长级别。",
+        "mechanism": "统计实现执行期间需要同时保留的输入、程序状态、变量、数据结构、调用栈和中间结果，再分析其随 n 的增长。",
+        "boundary": "应说明总空间还是辅助空间、最坏还是其他情形；空间复杂度通常看峰值同时占用，而不是把整个运行过程中每次分配简单累加。",
+        "relatedConcepts": [
+          "内存",
+          "存储单元",
+          "峰值空间",
+          "大O记号"
+        ]
+      },
+      {
+        "term": "辅助空间",
+        "definition": "除输入本身占用外，算法为执行而额外申请或维持的存储空间。",
+        "mechanism": "局部变量、临时数组、哈希表、队列、递归栈和缓存通常计入辅助空间。",
+        "boundary": "有的教材用‘空间复杂度’指总空间，有的题目默认强调辅助空间；作答和分析必须交代统计口径。",
+        "relatedConcepts": [
+          "额外空间",
+          "输入存储",
+          "原地算法",
+          "工作区"
+        ]
+      },
+      {
+        "term": "递归调用栈",
+        "definition": "递归执行时保存尚未返回调用的参数、局部变量、返回地址和执行状态的栈空间。",
+        "mechanism": "同时活动的最大递归深度决定栈帧峰值数量；深度为 n 且每帧常量大小时，栈空间通常为 O(n)。",
+        "boundary": "总调用次数决定时间的部分成本，但不等于同时存在的栈帧数；指数时间递归仍可能只有线性栈空间。",
+        "relatedConcepts": [
+          "栈帧",
+          "递归深度",
+          "返回地址",
+          "峰值空间"
+        ]
+      },
+      {
+        "term": "时间复杂度 T(n)",
+        "definition": "算法在输入规模为 n 时所执行基本操作数量或运行时间的函数及其渐近增长级别。",
+        "mechanism": "选择计算模型下的基本操作，统计执行次数并保留主导增长项，以 O、Θ、Ω 等记号表达。",
+        "boundary": "时间复杂度不是某台机器的单次秒数；实际耗时仍受硬件、实现、编译器、缓存和输入实例影响。",
+        "relatedConcepts": [
+          "操作次数",
+          "运行时间",
+          "渐近增长",
+          "计算模型"
+        ]
+      },
+      {
+        "term": "可执行性或可行性",
+        "definition": "算法所描述的步骤能够由已实现的基本操作完成，并可按有限过程得到目标结果的性质。",
+        "mechanism": "每条指令必须有明确含义且可计算，整体需满足规定的终止和结果要求。",
+        "boundary": "可执行不代表高效；一个算法可能完全可执行，却需要指数时间或超过可用内存。",
+        "relatedConcepts": [
+          "可计算性",
+          "有穷性",
+          "确定性",
+          "终止性"
+        ]
+      },
+      {
+        "term": "计算机的效率",
+        "definition": "对具体计算机硬件、系统软件和实现运行表现的笼统描述，可能涉及速度、吞吐、能耗、利用率或内存行为。",
+        "mechanism": "CPU、缓存、存储层次、编译优化、操作系统调度和程序实现共同影响实际指标。",
+        "boundary": "它不是题干所问的标准算法复杂度名称；算法复杂度旨在抽象比较资源增长，真实效率还需基准测试。",
+        "relatedConcepts": [
+          "基准测试",
+          "硬件性能",
+          "吞吐量",
+          "实现效率"
+        ]
+      },
+      {
+        "term": "空间—时间权衡",
+        "definition": "通过增加存储来减少重复计算，或通过重复计算来降低存储占用的设计取舍。",
+        "mechanism": "记忆化、缓存和预计算通常消耗额外空间换取更少操作；滚动数组或重算中间结果可降低空间。",
+        "boundary": "不是空间增加就必然降低时间；必须分析具体算法的数据访问、缓存、分配和计算路径。",
+        "relatedConcepts": [
+          "记忆化",
+          "缓存",
+          "滚动数组",
+          "重计算"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "可执行性/可行性关注算法步骤是否可由基本操作实现并按有限过程执行，是算法能否成立的性质，不是所需存储单元的资源量函数。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "时间复杂度衡量基本操作次数或运行时间 T(n) 随输入规模的增长。题干给的是存储单元，度量维度与时间不符。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "correct",
+        "reason": "空间复杂度 S(n) 正是规模为 n 时算法所需存储空间/内存的度量；局部变量、辅助数组、临时数据结构和递归栈均是典型统计对象。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "计算机的效率是受硬件、系统和实现影响的笼统表现，不是‘实现算法所需存储单元’这一标准算法度量的名称。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "输入规模与复杂度函数",
+      "时间复杂度与操作计数",
+      "空间复杂度与峰值内存",
+      "总空间与辅助空间",
+      "递归深度与调用栈",
+      "局部变量、数组和临时数据结构",
+      "记忆化与空间—时间权衡",
+      "渐近记号 O、Θ、Ω",
+      "算法分析与机器基准测试区别",
+      "算法可行性、可计算性与终止性"
+    ],
+    "commonPitfalls": [
+      "看到‘实现算法’就选 A 可执行性。题干真正被量度的是后半句‘所需的存储单元’，所以应按空间资源判断。",
+      "把存储访问耗时当成时间复杂度。访问内存确实耗时，但题干统计的是存储单元数量，不是访问次数或时间。",
+      "认为空间复杂度只统计辅助数组。递归栈、局部变量、临时容器和中间结果同样可能占用辅助空间。",
+      "混淆总空间与辅助空间。输入本身是否计入必须看题目和教材口径，不能在不同口径间直接比较。",
+      "把所有递归调用次数都累加为空间。空间通常看同时活动的最大栈深度；已返回的栈帧不再占用峰值空间。",
+      "把实际内存字节数直接当渐近复杂度。复杂度关心随输入规模增长的主导阶，常数和实现细节通常被抽象。",
+      "认为时间复杂度和空间复杂度必然同步增减。二者是独立资源维度，常存在用空间换时间或用时间换空间。",
+      "把复杂度等同某台计算机的效率。算法增长阶可独立于具体机器分析，真实运行表现则需在目标系统上测量。"
+    ],
+    "memoryAid": "步骤/时间看 T(n)，存储/内存看 S(n)；题干出现‘存储单元’，锁定 C 空间复杂度。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q104-evidence-01",
+      "sourceId": "pku-algorithm-analysis-space-time-q104",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://math.pku.edu.cn/teachers/qiuzy/ds/slides/ds_1.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 26,
+        "sectionTitle": "1.4 算法分析——空间代价（空间复杂性）"
+      },
+      "excerpt": "空间代价(空间复杂性)：被解决问题的规模(以某种单位计)为n时，某求解算法所需存储空间按某种单位为S(n)，称该算法的空间代价（空间复杂性）为S(n)",
+      "excerptSha256": "sha256:59c7ac6f81b3c78c0f29f7905df8cef694bb3be09935600c33d144a07f151da8",
+      "sourceArtifactSha256": "sha256:b38c4ee1c89c8003570359abde9ec9cf1dd41e845adc46054b4abf2359d62ec6",
+      "localRelativePath": "data/ai-trainer-content/questions/q104/evidence/pku-algorithm-analysis-space-time.txt",
+      "retrievedAt": "2026-07-16T06:41:29.7355679+08:00",
+      "usageBoundary": "用于直接确认存储空间/空间单位对应 S(n) 与空间复杂性；具体空间单位必须按问题和计算模型说明。",
+      "supportsClaims": [
+        "C 空间复杂度是计分答案",
+        "存储单元属于空间维度",
+        "空间复杂度可写为 S(n)",
+        "复杂度与问题规模 n 相关"
+      ]
+    },
+    {
+      "evidenceId": "q104-evidence-02",
+      "sourceId": "pku-algorithm-analysis-space-time-q104",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://math.pku.edu.cn/teachers/qiuzy/ds/slides/ds_1.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 26,
+        "sectionTitle": "1.4 算法分析——时间代价（时间复杂性）"
+      },
+      "excerpt": "时间代价(时间复杂性)：当问题规模（以某种单位）为n时，算法所耗时间以某种单位计算为T(n)，则称该算法的时间代价（时间复杂性）为T(n)",
+      "excerptSha256": "sha256:941314b4f2f9b4ce404402e2524e5192f72ba02c6d614903ab5ac3ca7a460a6b",
+      "sourceArtifactSha256": "sha256:b38c4ee1c89c8003570359abde9ec9cf1dd41e845adc46054b4abf2359d62ec6",
+      "localRelativePath": "data/ai-trainer-content/questions/q104/evidence/pku-algorithm-analysis-space-time.txt",
+      "retrievedAt": "2026-07-16T06:41:29.7355679+08:00",
+      "usageBoundary": "用于排除 B 并建立 T(n)/S(n) 对照；实际秒数仍受机器和实现影响。",
+      "supportsClaims": [
+        "时间复杂度度量时间资源",
+        "B 与存储单位不匹配",
+        "板书 T(n) 与 S(n) 双链正确"
+      ]
+    },
+    {
+      "evidenceId": "q104-evidence-03",
+      "sourceId": "tup-computational-resources-q104",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/106660-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 121,
+        "sectionTitle": "5.1.2 计算资源"
+      },
+      "excerpt": "计算机软件运行需要的资源有两种：计算时间和存储空间。资源是有限的，一个算法对这两种资源的使用程度可以用来衡量该算法的优劣。",
+      "excerptSha256": "sha256:cf9427d155fb7a2c5299c406be18fccf8079fed2a5b75bebd41b1e079fe1d458",
+      "sourceArtifactSha256": "sha256:4a2034d3caf11e7fdaece541c32a0ac386a2740bd53cbda0e701a3967a330658",
+      "localRelativePath": "data/ai-trainer-content/questions/q104/evidence/tup-computational-resources.txt",
+      "retrievedAt": "2026-07-16T06:41:29.7355679+08:00",
+      "usageBoundary": "用于区分时间与存储两类核心计算资源；能耗、通信和 I/O 等工程资源不因此被否定。",
+      "supportsClaims": [
+        "算法资源至少可分时间与存储空间",
+        "时间复杂度和空间复杂度是不同维度",
+        "存储单元应归入空间资源"
+      ]
+    },
+    {
+      "evidenceId": "q104-evidence-04",
+      "sourceId": "tup-computational-resources-q104",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/106660-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 121,
+        "sectionTitle": "5.1.2 计算资源——空间复杂度"
+      },
+      "excerpt": "空间复杂度：代码运行需要的存储空间。",
+      "excerptSha256": "sha256:e167ff93187670e6e23dc1abee1fba86a8a39a942ede4098ee0d88f51c322eb9",
+      "sourceArtifactSha256": "sha256:4a2034d3caf11e7fdaece541c32a0ac386a2740bd53cbda0e701a3967a330658",
+      "localRelativePath": "data/ai-trainer-content/questions/q104/evidence/tup-computational-resources.txt",
+      "retrievedAt": "2026-07-16T06:41:29.7355679+08:00",
+      "usageBoundary": "用于教材层面的直接定义；具体分析仍应说明总空间或辅助空间、最坏或其他情形。",
+      "supportsClaims": [
+        "运行所需存储空间就是空间复杂度的度量对象",
+        "C 与题干逐字对应",
+        "板书结论正确"
+      ]
+    },
+    {
+      "evidenceId": "q104-evidence-05",
+      "sourceId": "tup-computational-resources-q104",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/106660-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 121,
+        "sectionTitle": "5.1.1 算法特征——可行性"
+      },
+      "excerpt": "可行性。算法描述的操作可以通过已经实现的基本操作执行有限次来实现。",
+      "excerptSha256": "sha256:79a8f687769f582e6b206cf5006eea703527776b3d470da98b622085211c3c1f",
+      "sourceArtifactSha256": "sha256:4a2034d3caf11e7fdaece541c32a0ac386a2740bd53cbda0e701a3967a330658",
+      "localRelativePath": "data/ai-trainer-content/questions/q104/evidence/tup-computational-resources.txt",
+      "retrievedAt": "2026-07-16T06:41:29.7355679+08:00",
+      "usageBoundary": "用于解释选项 A 的接近概念；题目写可执行性，教材术语写可行性，二者只在步骤可实现语义上对应，不宣称完全同义。",
+      "supportsClaims": [
+        "A 关注操作能否实现",
+        "可执行性不是存储量函数",
+        "可执行算法仍可能资源开销很大"
+      ]
+    },
+    {
+      "evidenceId": "q104-evidence-06",
+      "sourceId": "mit-1204-complexity-q104",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://ocw.mit.edu/courses/1-204-computer-algorithms-in-systems-engineering-spring-2010/8ee75d49f1cb9a947f1d3f15a2aa9e00_MIT1_204S10_lec05.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 2,
+        "sectionTitle": "Analysis of algorithms — Time complexity"
+      },
+      "excerpt": "Time complexity of a given algorithm — How does time depend on problem size?",
+      "excerptSha256": "sha256:aac5fb8b5bf98e0b05b99fde48deae8216b502d27106166023912b10dd3e83d0",
+      "sourceArtifactSha256": "sha256:71e29daeb2e5ce088d7c3b022533c1f2de9505c0e7d80969934d226c0e30b2c2",
+      "localRelativePath": "data/ai-trainer-content/questions/q104/evidence/mit-1204-complexity.txt",
+      "retrievedAt": "2026-07-16T06:41:29.7355679+08:00",
+      "usageBoundary": "用于时间复杂度的输入规模关系；并非所有算法只用一个规模参数，也不限定只分析最坏情形。",
+      "supportsClaims": [
+        "时间复杂度是时间随问题规模的关系",
+        "B 对应左侧 T(n) 链",
+        "B 不回答存储单元问题"
+      ]
+    },
+    {
+      "evidenceId": "q104-evidence-07",
+      "sourceId": "mit-1204-complexity-q104",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://ocw.mit.edu/courses/1-204-computer-algorithms-in-systems-engineering-spring-2010/8ee75d49f1cb9a947f1d3f15a2aa9e00_MIT1_204S10_lec05.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 2,
+        "sectionTitle": "Analysis of algorithms — Space complexity"
+      },
+      "excerpt": "Space complexity — How much memory is required for a given problem size?",
+      "excerptSha256": "sha256:687a23c8d62bcd1681c8e3ca68821593ff040739b46093ebd9f9fc52222de8f6",
+      "sourceArtifactSha256": "sha256:71e29daeb2e5ce088d7c3b022533c1f2de9505c0e7d80969934d226c0e30b2c2",
+      "localRelativePath": "data/ai-trainer-content/questions/q104/evidence/mit-1204-complexity.txt",
+      "retrievedAt": "2026-07-16T06:41:29.7355679+08:00",
+      "usageBoundary": "用于空间复杂度的核心问法；memory 所含范围仍需按课程、题目或实现口径说明。",
+      "supportsClaims": [
+        "空间复杂度问所需内存",
+        "给定问题规模对应 S(n)",
+        "C 与国际课程定义一致"
+      ]
+    },
+    {
+      "evidenceId": "q104-evidence-08",
+      "sourceId": "mit-6100l-machine-independence-q104",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/mit6_100l_f22_lec22.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 26,
+        "sectionTitle": "Asymptotic complexity — machine and implementation independence"
+      },
+      "excerpt": "Assesses algorithm independent of machine and implementation (what is intrinsic efficiency of algorithm?)",
+      "excerptSha256": "sha256:898ef9a5b052e5238528fd3654b2e6bdf824bd0ce5a865c779e4f22d5238c8c0",
+      "sourceArtifactSha256": "sha256:17fed43b1ea387f0dd8e6cf4de045e49807e44e1e5f85650ee327ed6cf215d5c",
+      "localRelativePath": "data/ai-trainer-content/questions/q104/evidence/mit-6100l-machine-independence.txt",
+      "retrievedAt": "2026-07-16T06:41:29.7355679+08:00",
+      "usageBoundary": "用于排除 D 的具体机器效率；机器独立是渐近抽象，实际工程表现仍需基准测试。",
+      "supportsClaims": [
+        "算法复杂度可抽象于具体机器",
+        "计算机效率不是空间复杂度名称",
+        "D 是系统层面的笼统概念"
+      ]
+    },
+    {
+      "evidenceId": "q104-evidence-09",
+      "sourceId": "nist-time-space-complexity-q104",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://xlinux.nist.gov/dads/HTML/timespace.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Definition — time/space complexity"
+      },
+      "excerpt": "The maximum time or space required by a Turing machine on any input of length n.",
+      "excerptSha256": "sha256:180d01800d3d3a5f83d22a4fd357d44102433b24bdbb8a468991d56d92a01bcb",
+      "sourceArtifactSha256": "sha256:d5a4219d1e8aa98554197b9bb863b40aa105f209eda7223efa4bea27bb641e4a",
+      "localRelativePath": "data/ai-trainer-content/questions/q104/evidence/nist-time-space-complexity.txt",
+      "retrievedAt": "2026-07-16T06:41:29.7355679+08:00",
+      "usageBoundary": "用于 NIST 计算模型下的资源定义；题目是基础教材口径，不要求采用图灵机形式化或只分析最坏输入。",
+      "supportsClaims": [
+        "复杂度量度输入长度 n 下的时间或空间",
+        "时间与空间是两个资源维度",
+        "存储对应 space"
+      ]
+    },
+    {
+      "evidenceId": "q104-evidence-10",
+      "sourceId": "nist-algorithm-executability-q104",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://xlinux.nist.gov/dads/HTML/algorithm.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Definition — algorithm"
+      },
+      "excerpt": "A computable set of steps to achieve a desired result.",
+      "excerptSha256": "sha256:9256773e664b4d69d2b97207d6dbf49115e3b06c076ffe0ff3e5c780901d6066",
+      "sourceArtifactSha256": "sha256:7cc3ab103dde9252a51b058f606c9a747f28c6de96ba8f46fa1d47e355bb9354",
+      "localRelativePath": "data/ai-trainer-content/questions/q104/evidence/nist-algorithm-executability.txt",
+      "retrievedAt": "2026-07-16T06:41:29.7355679+08:00",
+      "usageBoundary": "用于算法步骤可计算的基本性质；简短词典定义不能替代对具体算法正确性、终止性和复杂度的证明。",
+      "supportsClaims": [
+        "算法由可计算步骤组成",
+        "A 关注能否执行而非存储量",
+        "可执行性与空间复杂度职责不同"
+      ]
+    },
+    {
+      "evidenceId": "q104-evidence-11",
+      "sourceId": "tsinghua-space-examples-q104",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://pacman.cs.tsinghua.edu.cn/~hanwentao/cpct/lec07.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "重叠子问题——空间复杂度分析"
+      },
+      "excerpt": "空间复杂度为 O(n)，因为递归深度最多为 n 层；每一层递归调用占用一个栈帧。",
+      "excerptSha256": "sha256:f694f4374e54d4312008f9269feb6a88fb221935153818f6a72c61f4ddcb3e83",
+      "sourceArtifactSha256": "sha256:fd4f1bbafdb3b1627e174f10ac69fb0b23669dbcd044f5c4a3b401c522bbcc19",
+      "localRelativePath": "data/ai-trainer-content/questions/q104/evidence/tsinghua-space-examples.txt",
+      "retrievedAt": "2026-07-16T06:41:29.7355679+08:00",
+      "usageBoundary": "用于递归栈帧的空间实例；O(n) 来自该斐波那契实现的深度，不外推到所有递归算法。",
+      "supportsClaims": [
+        "调用栈计入空间复杂度",
+        "递归深度决定栈峰值",
+        "板书递归调用栈分支正确"
+      ]
+    },
+    {
+      "evidenceId": "q104-evidence-12",
+      "sourceId": "tsinghua-space-examples-q104",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://pacman.cs.tsinghua.edu.cn/~hanwentao/cpct/lec07.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "关于空间复杂度的补充说明——记忆化与动态规划"
+      },
+      "excerpt": "记忆化存储（memo 字典）：O(n)；总空间复杂度：O(n)。\n动态规划的空间复杂度：基本版本：存储所有中间结果，O(n)；优化版本：只存储最近两个值，O(1)。",
+      "excerptSha256": "sha256:989bd314017eb5a4e542c4e368ade2b84d31a3de5a9a23a007b92b6ab3aad0b0",
+      "sourceArtifactSha256": "sha256:fd4f1bbafdb3b1627e174f10ac69fb0b23669dbcd044f5c4a3b401c522bbcc19",
+      "localRelativePath": "data/ai-trainer-content/questions/q104/evidence/tsinghua-space-examples.txt",
+      "retrievedAt": "2026-07-16T06:41:29.7355679+08:00",
+      "usageBoundary": "用于字典、中间结果和空间优化实例；具体 O(n)/O(1) 结论只适用于页面中的相应斐波那契实现。",
+      "supportsClaims": [
+        "临时数据结构和中间结果计入空间",
+        "空间复杂度可通过只保留必要状态降低",
+        "空间—时间权衡有具体实现依据"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "输入规模分流",
+        "teachingPurpose": "以同一个 n 为起点比较时间和空间两种资源函数，避免按术语死记。",
+        "visualElement": "顶部输入规模 n 分出左右两条等权箭头链。"
+      },
+      {
+        "concept": "时间复杂度链",
+        "teachingPurpose": "把 B 与操作次数和运行时间建立明确映射。",
+        "visualElement": "左链依次连接运行步骤/基本操作次数、运行时间 T(n)、时间复杂度，并追问随 n 增长执行多少步、耗费多少时间。"
+      },
+      {
+        "concept": "空间复杂度链",
+        "teachingPurpose": "把题干的存储单元具体化为可观察的内存对象。",
+        "visualElement": "右链由局部变量/辅助数组、递归调用栈/栈帧、临时数据结构/中间结果三路合流至所需存储单元 S(n)，再进入空间复杂度。"
+      },
+      {
+        "concept": "空间资源边界",
+        "teachingPurpose": "显示 S(n) 链所量度的是内存/空间资源。",
+        "visualElement": "青色大括号包围右侧存储链，标注内存/空间资源。"
+      },
+      {
+        "concept": "总空间与辅助空间口径",
+        "teachingPurpose": "避免学习者把不同教材或题目采用的空间统计口径混为一谈。",
+        "visualElement": "底部左侧琥珀色虚线框写总空间可含输入/程序，辅助空间只计额外存储。"
+      },
+      {
+        "concept": "空间—时间权衡",
+        "teachingPurpose": "说明 T(n) 与 S(n) 是不同资源但可相互取舍。",
+        "visualElement": "两条链之间用琥珀色双向箭头标注可能用空间换时间。"
+      },
+      {
+        "concept": "可执行性与机器效率边界",
+        "teachingPurpose": "给 A、D 安排正确概念位置而非简单否定。",
+        "visualElement": "底部两个中性卡片分别说明可执行性是步骤可实现并按有限过程执行，计算机效率是受硬件、系统和实现影响的笼统表现。"
+      },
+      {
+        "concept": "四选项映射与结论",
+        "teachingPurpose": "把四个概念压缩为能否执行、步骤/时间、存储/内存、设备/系统四类角色。",
+        "visualElement": "底部四张等宽选项卡中只有 C 使用绿色边框、勾和正确标签，结论明确题干量度存储空间。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://math.pku.edu.cn/teachers/qiuzy/ds/slides/ds_1.pdf",
+          "decision": "rejected",
+          "reason": "北京大学讲义直接定义 S(n) 和 T(n)，但原页是文字与公式型课程幻灯片，没有局部变量、调用栈、临时数据结构三路合流，也没有四选项映射。"
+        },
+        {
+          "sourceUrl": "https://ocw.mit.edu/courses/1-204-computer-algorithms-in-systems-engineering-spring-2010/8ee75d49f1cb9a947f1d3f15a2aa9e00_MIT1_204S10_lec05.pdf",
+          "decision": "rejected",
+          "reason": "MIT 讲义清楚并列 time depends on problem size 与 how much memory，但没有总空间/辅助空间口径和 A、D 概念边界。"
+        },
+        {
+          "sourceUrl": "https://pacman.cs.tsinghua.edu.cn/~hanwentao/cpct/lec07.html",
+          "decision": "rejected",
+          "reason": "清华课程页面提供递归栈、字典、中间结果和空间换时间实例，但页面较长且聚焦动态规划，不是一张用于本题四选项的总览图。"
+        },
+        {
+          "sourceUrl": "https://xlinux.nist.gov/dads/HTML/timespace.html",
+          "decision": "rejected",
+          "reason": "NIST 术语页给出简明形式化定义，却没有工程内存对象、两条度量链或中文选项比较。"
+        }
+      ],
+      "rejectionSummary": "权威资料能分别核定 S(n)、T(n)、可计算步骤、机器独立性和递归/记忆化空间实例，但没有一张现成图把输入规模 n 分成时间与空间两条链，并把辅助数组、调用栈、临时数据结构合流到存储单元 S(n)，同时说明总空间/辅助空间口径和四个选项。因此依据核验后的事实生成 1600×1000 横版板书，保留完整提示词、源 PNG 和发布 WebP。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q104/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q104/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:bf95d4d4cb223d425c1428bddcbbea27b9d2ec9ebcefb65303a3afd869e12189",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "hierarchy",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q104-teaching.webp",
+    "publishedWebpSha256": "sha256:72856efec7a0b5fe15ba8845fb96192fab6325a938350b6fe1d5961a9cddb830",
+    "instructionalSummary": "板书以输入规模 n 为起点，左链将操作次数映射为运行时间 T(n) 和时间复杂度，右链把局部变量/辅助数组、递归调用栈/栈帧、临时数据结构/中间结果合流为所需存储单元 S(n) 和空间复杂度。中间标注可能用空间换时间，底部说明总空间与辅助空间口径，并把 A 可执行性、D 计算机效率放回正确概念层级；四选项只标记 C。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "按题干、A至D四个选项和源答案 C 重新计算输入哈希，得到 sha256:6b2b89f6f6c1b6a9c84571ad1fc8860b91f92092963fad5e21711317b2683a3a，与盲答文件及 analysis.json 完全一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "盲答文件、作者解析、证据编号 q104-evidence-01 至 q104-evidence-12、图片规范路径和本复核均对应第 104 题，没有跨题引用。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份为 author:q104-algorithm-space-complexity-20260716，复核者身份为 reviewer:q104-zero-contact-blind-20260716；盲答声明 authorAnalysisRead=false 且 authorIdentityKnown=false，两阶段身份与读取边界分离。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "解析逐项覆盖 A 可执行性、B 时间复杂度、C 空间复杂度和 D 计算机的效率；每项均从题干量词与概念职责给出具体排除或确认理由，C 被唯一标记为正确。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "输入规模 n、空间复杂度 S(n)、辅助空间、递归调用栈、时间复杂度 T(n)、可执行性或可行性、计算机的效率、空间—时间权衡八个术语均包含定义、机制、边界和关联概念，并明确总空间/辅助空间与峰值同时占用口径。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "12 条证据全部可回溯到 7 个本地工件、稳定 sourceId、HTTPS 官方 URL 和页码或章节；工件哈希、catalog 哈希、用途白名单与路径均一致。q104-evidence-12 是同一清华课程小节中 memo 与动态规划两组相邻要点的组合摘录，两段文字已分别逐字核到原页第 340 至 346 行。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "北大讲义和清华出版社样章直接把所需存储空间映射到 S(n)/空间复杂度；MIT 1.204 并列时间与内存两条资源链，MIT 6.100L 支撑机器独立的渐近边界，NIST 支撑 time/space 与可计算步骤定义，清华课程实例支撑栈帧、局部变量、memo 和中间结果。证据足以支持 C 并排除 A、B、D。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "八项 conceptBindings 均在板书中有对应实体：输入规模 n 分成时间/空间双链，三类存储对象合流到 S(n)，总空间/辅助空间口径、空间换时间、A/D 概念边界和四选项结论均能直接定位。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "generated-board 的 prompt、源 PNG 和正式 WebP 均存在；PNG 与 WebP 都是 1600×1000，实际哈希分别为 sha256:bf95d4d4cb223d425c1428bddcbbea27b9d2ec9ebcefb65303a3afd869e12189 与 sha256:72856efec7a0b5fe15ba8845fb96192fab6325a938350b6fe1d5961a9cddb830，和 analysis.json 一致。结构列表包含 arrows 以及 flow、process、hierarchy、comparison、entities、relationships、data-relationship。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "板书把基本操作次数/运行时间导向 T(n)，把局部变量与辅助数组、递归栈与栈帧、临时数据结构与中间结果导向 S(n)；双向箭头使用“可能”限定空间—时间权衡，口径框没有把总空间与辅助空间混同，只有 C 使用绿色正确标识。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "预封存独立答案 C、原答案 C、作者 proposedAnswer C、gradingAnswer C、选项分析的唯一 correct 项 C 和教学图结论 C 完全一致，没有静默改答或多选歧义。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者确认原答案，correction.required=false，originalAnswer 与 newAnswer 均为 C，reason=null、evidenceIds 为空；本题无需答案修正或裁决。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "analysis.json、证据文本、提示词与图片登记均未包含 HTML、脚本、内联样式、仓库外路径、绝对路径、隐私信息或敏感凭据；文本为题目范围内的专业解释。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:7e83cc0a800b067ac338d4c2cc06aa73e71569e9fc9905a19e0738ccc92ad387",
+    "independentAnswerContentHash": "sha256:ed66634069228534339c74a2ea09ba3ecbf3ca9832a28a63b38a1ac950c46faf",
+    "reviewContentHash": "sha256:b8feb085fc7dd07e62c842267d282ed9689cdd676afc5350d8832849bbf1db50",
+    "reviewedContentHash": "sha256:7e83cc0a800b067ac338d4c2cc06aa73e71569e9fc9905a19e0738ccc92ad387",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-16T07:22:51.1301755+08:00"
+}

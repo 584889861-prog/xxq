@@ -1,0 +1,14 @@
+Source: Deep Learning, Chapter 8 “Optimization for Training Deep Models”
+Authors: Ian Goodfellow; Yoshua Bengio; Aaron Courville
+Publisher: MIT Press; author-hosted online edition
+URL: https://www.deeplearningbook.org/contents/optimization.html
+Locator: equation 8.1 and its immediately following definitions
+Retrieved: 2026-07-16T04:49:29.6526695+08:00
+
+Exact excerpts:
+1. J(θ) = E_(x,y)∼p̂_data L(f(x; θ), y).
+2. f(x; θ) is the predicted output when the input is x, and p̂_data is the empirical distribution.
+3. In the supervised learning case, y is the target output.
+4. The goal of a machine learning algorithm is to reduce the expected generalization error.
+
+Use boundary: 用于在同一公式中区分模型函数 f(x;θ)、输入 x、目标输出 y 和数据分布 p̂_data，证明四者层级不同。该章聚焦深度模型训练优化，不能据此把所有监督模型都说成神经网络或确定性函数。

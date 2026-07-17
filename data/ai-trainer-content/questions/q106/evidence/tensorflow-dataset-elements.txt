@@ -1,0 +1,13 @@
+Source: tf.data: Build TensorFlow input pipelines
+Publisher: TensorFlow
+URL: https://www.tensorflow.org/guide/data?hl=en
+Retrieved: 2026-07-16T08:15:13.6915300+08:00
+
+Dataset elements
+The tf.data API introduces a tf.data.Dataset abstraction that represents a sequence of elements, in which each element consists of one or more components.
+For example, in an image pipeline, an element might be a single training example, with a pair of tensor components representing the image and its label.
+
+Dataset structure
+A dataset produces a sequence of elements, where each element is the same (nested) structure of components.
+Individual components of the structure can be of any type representable by tf.TypeSpec, including tf.Tensor, tf.sparse.SparseTensor, tf.RaggedTensor, tf.TensorArray, or tf.data.Dataset.
+

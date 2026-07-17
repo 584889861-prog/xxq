@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 167,
+  "inputContentHash": "sha256:c0b1105a93813b631b942f8c740663c966f8160807867712c7231f96440c296b",
+  "authorAgent": "author:q167-ai-application-task-loop",
+  "reviewerAgent": "reviewer:q167-blind",
+  "reviewedContentHash": "sha256:c298ea5e2aff215579db69a77111d707d75878ee4915ea875f6d669af0731ea6",
+  "independentAnswerDocumentHash": "sha256:b2d8d08c1714f6f6915f7adfbc41a76a6cffe2fb065d7cbcb0e50cf5cc0590ba",
+  "independentAnswer": "C",
+  "authorProposedAnswer": "C",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "分析和封存盲答均绑定第167题输入哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "题号与q167目录一致。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "作者与盲审者身份分离，盲审只使用题干、题型和选项。"},
+    "optionCoverageComplete": {"passed": true, "notes": "医疗诊断、游戏开发、手工编织和自动驾驶均按是否存在AI任务闭环逐项区分。"},
+    "terminologyComplete": {"passed": true, "notes": "AI应用领域、医疗AI、智能体和自动驾驶具备定义、机制、边界与关联概念。"},
+    "evidenceTraceable": {"passed": true, "notes": "WHO、Unity ML-Agents和NHTSA官方资料含URL、章节、逐字摘录与哈希。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "三类官方资料分别支持医疗、游戏智能体和自动驾驶作为AI应用领域。"},
+    "visualConceptBound": {"passed": true, "notes": "板书绑定感知—推理—决策—行动闭环，并把四个选项放入对应任务边界。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "1600×1000源图、提示词和发布WebP路径及SHA-256完整。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "图中医疗、游戏和自动驾驶均展示可执行AI任务，手工编织被准确标为活动本身不等于AI领域。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "原答案、作者答案、盲审答案和计分答案均为C。"},
+    "correctionAuditComplete": {"passed": true, "notes": "无需纠错，原新答案均为C。"},
+    "noUnsafeContent": {"passed": true, "notes": "未发现HTML注入、凭据、隐私或不安全链接。"}
+  },
+  "findings": [],
+  "verdict": {"status": "approved", "gradingAnswer": "C", "reason": "盲审与作者一致，医疗、游戏智能体和自动驾驶均有官方AI应用证据，手工编织活动本身不属于AI应用领域。", "requiredActions": []},
+  "reviewedAt": "2026-07-17T02:14:00+08:00"
+}

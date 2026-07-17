@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 76,
+  "inputContentHash": "sha256:e2b089eb22bf42e0dddefe59e1093b197a45e30fb28d48f3b1b0e4f09b0752e3",
+  "reviewerAgent": "reviewer:q076-fresh-blind-20260716",
+  "reviewStage": "blind-independent-answer",
+  "independentAnswer": "B",
+  "confidence": "medium",
+  "rationale": "按常见数据集成工具的对象命名判断，Kettle以Transformation作为核心设计对象，建立转换通常是构建ETL流程的起点；Oracle GoldenGate主要面向日志捕获与数据复制，DataPipeline在题干中缺乏明确产品边界，Informatica通常以Mapping、Workflow等对象组织工程。因此B最符合‘建立转换工程’这一措辞。不过题干没有限定具体产品、界面或版本，且Informatica同样具有转换与数据集成功能，‘最先进行操作’也未定义流程范围，所以B更像命题者预期而不是跨工具严格唯一的技术结论。",
+  "uncertaintyReasons": [
+    "题干未限定具体数据集成产品、版本或操作界面。",
+    "Informatica也支持转换与数据集成，单凭‘转换工程’措辞不足以建立严格排他性。",
+    "‘最先进行操作’未说明是新建工程、设计映射还是运行数据管道的哪个阶段。"
+  ],
+  "blindReviewDeclaration": {
+    "allowedInputs": [
+      "question",
+      "questionType",
+      "options"
+    ],
+    "authorAnalysisRead": false,
+    "authorIdentityKnown": false
+  },
+  "createdAt": "2026-07-16T00:37:49+08:00"
+}

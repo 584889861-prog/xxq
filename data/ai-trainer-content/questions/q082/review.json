@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 82,
+  "inputContentHash": "sha256:a302f4dfa79fc48b7393f86a52772b7f86bee6f6b798fc75f1e164a3267ae4c2",
+  "authorAgent": "author:q082-transformation-data-scope-20260716",
+  "reviewerAgent": "reviewer:q082-strict-blind-20260716",
+  "reviewedContentHash": "sha256:c6d100c9ff26a078fe310b3c840f5d4ffcc766b91b5177ddbbc42775d08d7229",
+  "independentAnswerDocumentHash": "sha256:272c1ef635d9800c9b11e05cb6d0ffb85b6d6ee1c30dd5e6a866152fa4d91910",
+  "independentAnswer": "C",
+  "authorProposedAnswer": "A",
+  "answerComparison": "disagrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "analysis 与封存盲答登记了相同的 inputContentHash，均对应第082题锁定输入快照。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "analysis、封存盲答、12 条证据、5 个本地 Pentaho 工件及视觉资产均一致指向第082题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者为 author:q082-transformation-data-scope-20260716，复核者为 reviewer:q082-strict-blind-20260716；封存声明显示盲答阶段未读取作者分析，身份与阶段隔离成立。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A 数据、B 组件、C 字段值、D 字符串均有独立分析；作者分别从上位对象、处理单元、局部操作数和类型子集四个层级完成比较。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "术语完整区分 Data、Row、Field、Field Value、String、Step 与 Transformation，并说明字段元数据和运行时值的边界。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "12 条证据均能在 5 个 Pentaho 官方 Markdown 工件中逐字定位；摘录 SHA-256、工件 SHA-256、catalog 登记和 evidenceUse 授权全部复算一致。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "Transformation Properties 直接把总体目标表述为处理 data；步骤总览、Select Values、Calculator 和 String Operations 分别证明记录、字段结构与元数据、字段值及字符串类型等多粒度操作。A 能覆盖全部粒度，C 只能覆盖值级子集，作者对盲答 C 的挑战成立。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书从 PDI Transformation 展开 Data、Row、Field、Field Value，并把清洗、映射、计算、结构调整和类型树绑定到对应证据结论；底部四选项卡与解析逐项对应。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "teaching-source.png 实测为 1600×1000，源 PNG 与发布 WebP 的 SHA-256 分别为 c5c7c186…9270c0 和 8ff9433f…bd82e，均与 analysis 登记一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "图中 Data 明确作为覆盖记录、字段、字段值与元数据的上位总称；C 标为常见直接操作数但非完整范围，D 与 Number、Date、Boolean 并列为类型分支，B 标为处理单元，未见裁切或关键语义错误。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "封存盲答保持 C，作者提出 A，本复核如实登记 answerComparison 为 disagrees；复核在读取证据后认可 A 的层级论证，但没有静默覆盖封存答案，verdict 转入第三方裁决且 gradingAnswer 保持 null。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "原答案和作者答案均为 A，analysis 状态为 confirmed；correction.required 为 false，originalAnswer 与 newAnswer 均为 A，未伪造答案纠错。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "本题材料仅包含公开 Pentaho 文档、规范化仓库路径和教学概念；未发现凭据、敏感信息、脚本注入、越界路径或不安全操作。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "needs-adjudication",
+    "gradingAnswer": null,
+    "reason": "盲答阶段仅依据题干和选项把 C‘字段值’视为转换的主要直接操作对象。对照作者分析和 5 个 Pentaho 官方工件后，该判断过窄：官方整体说明直接使用 processing of your data；步骤总览不仅包含 Set Field Value、Calculator 和按字段值排序，还包含对 input rows 添加常量、选择或移除字段、修改类型、长度和精度等记录、字段结构与元数据级操作。Select Values 独立页面进一步确认字段集合和元数据可被改变，String Operations 则把字符串限定为输入字段值的一种专门类型。由此 A‘数据’是能够覆盖 rows、fields、metadata、values 和 types 的唯一上位对象；B 是处理单元，C 是局部操作数，D 是类型子集。作者 A 的证据链充分，复核后的实质判断支持 A。但封存独立答案 C 与作者答案 A 不一致，按照流程不能由同一复核者静默批准或改写盲答，必须由身份独立的第三方裁决后才能设置计分答案。",
+    "requiredActions": [
+      "由未参与作者和盲答阶段的第三代理裁决 A 与 C 的层级争议，重点核对题干总体过程口径是否足以唯一指向上位对象 Data。",
+      "第三方裁决完成前维持 gradingAnswer 为 null，不按作者 A 或封存盲答 C 直接计分。"
+    ]
+  },
+  "reviewedAt": "2026-07-16T02:24:58.211+08:00"
+}

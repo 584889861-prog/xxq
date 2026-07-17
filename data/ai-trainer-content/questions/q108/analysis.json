@@ -1,0 +1,606 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 108,
+  "inputContentHash": "sha256:5e733cb9abec1bb05f8bad06c518fc6415feafb2b2a754b53d4d069d1c639ac6",
+  "authorAgent": "author:q108-reasonableness-test-audit-20260716",
+  "classification": {
+    "chapter": "人工智能训练师综合知识",
+    "knowledgePoint": "合理性测试法的变量关系与预期值评价",
+    "secondaryChapter": "审计分析程序：趋势、比率、合理性测试与回归分析",
+    "difficulty": "中等",
+    "tags": [
+      "分析程序",
+      "合理性测试法",
+      "关联项目",
+      "影响变量",
+      "预期值",
+      "可接受差异额",
+      "趋势分析",
+      "比率分析",
+      "回归分析",
+      "审计证据"
+    ]
+  },
+  "answerDecision": {
+    "originalAnswer": "A",
+    "proposedAnswer": "A",
+    "gradingAnswer": "A",
+    "status": "confirmed",
+    "reason": "题干的核心结构是“彼此相关联的项目或造成变化的各种变量”加“测试某项目是否合理”。中注协2006年官方征求意见稿对合理性测试法的逐字定义为：通过彼此相关联的项目或造成某种变化的各种变量，测试某项目金额是否合理；这与题干仅省略“金额”二字后完全对应。现行依据也能交叉闭合：2022年修订的第1313号准则把分析程序定义为分析财务数据之间以及财务与非财务数据之间的内在关系，并要求形成预期值、比较已记录金额和可接受差异额；2023年修订的应用指南明确把趋势分析法、比率分析法、合理性测试法和回归分析法列为实务中的主要方法。因此独立答案为A。B、C、D是其他通用质量判断词，不是该段方法目录中对“组合相关变量推导预期金额”的名称；D还存在“一致性性”的重复字。历史征求意见稿只用于逐字出处和教学细节，现行方法地位由现行准则与应用指南确认。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "A",
+      "newAnswer": "A",
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "本题考查分析程序中“合理性测试法”的定义识别。解题关键不是看到“测试”二字就选择任意带测试名称的选项，而是抓住完整机制：先找能解释被测试金额变化的关联项目或变量，再确定关系、形成预期金额，最后与已记录金额比较以判断是否合理。",
+    "reasoningSteps": [
+      "先提取题干的三个动作要素：输入是彼此相关联的项目或造成变化的变量，处理是把这些关系用于测试，输出是判断某项目是否合理。",
+      "把题干放回上位概念。现行第1313号准则规定，分析程序通过分析财务数据之间以及财务数据与非财务数据之间的内在关系，对财务信息作出评价；题干描述正落在这一关系分析框架中。",
+      "现行应用指南进一步确认可分析两类关系：财务信息要素之间的关系，以及财务信息与相关非财务信息之间的关系。例如毛利率、工资成本与员工人数都可以形成可预测关系。",
+      "现行应用指南列出的主要方法是趋势分析法、比率分析法、合理性测试法和回归分析法，因此四个选项中只有A属于这一明确的方法目录。",
+      "核对题干逐字来源。中注协2006年官方征求意见稿写明，合理性测试法通过彼此相关联的项目或造成某种变化的各种变量，测试某项目金额是否合理；题干只把“金额”省略成“项目”。",
+      "合理性测试不是凭直觉说一个金额看起来合理，而是构造可检验预期：识别影响变量，确定变量与被测试项目的恰当关系，再将变量结合起来评价被测试项目。",
+      "例如固定员工人数和固定工资可以推导工资总额；租金水平、公寓数量和空置率可以推导租金收入。变量有可靠依据、关系稳定时，预期值会更有说服力。",
+      "判断A：名称、机制和目的都与题干逐字匹配，因此A正确。",
+      "判断B：可靠性关注资料来源、性质、控制或结果是否值得信赖，它是实施分析程序时的数据质量前提，不是题干所述关系推导方法的名称。",
+      "判断C：正确性通常表示与已知事实、规则或标准答案相符；题干并非直接拿项目与一个已知真值逐项核对，而是利用相关变量形成预期，所以C不匹配。",
+      "判断D：一致性通常关注信息之间或不同时点是否相互符合；即使把原题重复字修正为“一致性测试法”，它也没有表达组合多个影响变量推导预期金额的特征。",
+      "结论：选A。专业表述应补回被省略的“金额”，并保留边界——现行应用指南确认方法名称，历史官方征求意见稿提供逐字定义和三步细节。"
+    ],
+    "terminology": [
+      {
+        "term": "分析程序",
+        "definition": "注册会计师分析不同财务数据之间以及财务数据与非财务数据之间的内在关系，从而对财务信息作出评价的审计程序。",
+        "mechanism": "选择具有可预测关系的数据，形成对金额、比率或趋势的预期，与已记录结果比较；对与相关信息不一致或与预期值差异重大的波动和关系进一步调查。",
+        "boundary": "分析程序通常提供基于关系的证据，不等于逐笔检查。关系不稳定、基础数据不可靠或风险较高时，仍可能需要细节测试或其他审计程序。",
+        "relatedConcepts": [
+          "财务数据",
+          "非财务数据",
+          "预期值",
+          "重大错报",
+          "细节测试"
+        ]
+      },
+      {
+        "term": "合理性测试法",
+        "definition": "利用彼此相关联的项目或会造成被测试项目变化的各种变量，推导预期金额并判断被测试项目金额是否合理的分析方法。",
+        "mechanism": "先识别影响变量，再确定变量与被测试项目之间的恰当关系，最后组合变量形成预期或合理区间，并把它与已记录金额比较。",
+        "boundary": "这里的“合理”是基于可验证数据和可预测关系的合理，不是主观感觉，也不保证已记录金额绝对正确；异常差异需要调查。",
+        "relatedConcepts": [
+          "影响变量",
+          "关系模型",
+          "预期金额",
+          "合理区间",
+          "异常调查"
+        ]
+      },
+      {
+        "term": "关联项目",
+        "definition": "与被测试项目存在经济、业务、会计勾稽或统计联系，并能帮助解释其金额变化的其他项目。",
+        "mechanism": "例如销售收入与销售量、单价相关，工资成本与员工人数、工资标准相关，租金收入与房间数量、租金水平、空置率相关。",
+        "boundary": "相关联不等于必然因果。只有关系在业务上可解释、在期间内相对稳定且基础数据可靠时，才适合用于形成有说服力的预期。",
+        "relatedConcepts": [
+          "相关关系",
+          "因果关系",
+          "勾稽关系",
+          "业务驱动因素",
+          "可预测性"
+        ]
+      },
+      {
+        "term": "变量",
+        "definition": "会取不同数值，并可能引起或解释被测试项目金额变化的量化因素。",
+        "mechanism": "把销量、单价、员工人数、工资标准、产能利用率、空置率等变量代入业务关系，就可以估算被测试金额应处的水平。",
+        "boundary": "不能无选择地堆叠变量。遗漏重要变量、重复计算同一影响、使用不可靠变量或忽略结构变化都会使预期失真。",
+        "relatedConcepts": [
+          "自变量",
+          "因变量",
+          "业务驱动因素",
+          "量化模型",
+          "敏感性"
+        ]
+      },
+      {
+        "term": "预期值",
+        "definition": "注册会计师根据可靠数据、业务规律和恰当关系，对已记录金额或比率作出的独立预估。",
+        "mechanism": "可以用简单乘法、比率、趋势或统计模型形成。例如固定员工数乘固定工资得到工资总额预期，公寓数量、租金和入住率组合得到租金收入预期。",
+        "boundary": "预期值不是已知真值。其精确性受数据质量、分解程度、关系稳定性和模型假设影响，必须设置与风险和重要性匹配的可接受差异。",
+        "relatedConcepts": [
+          "已记录金额",
+          "预测模型",
+          "精确性",
+          "合理区间",
+          "模型假设"
+        ]
+      },
+      {
+        "term": "可接受差异额",
+        "definition": "已记录金额与预期值之间在无需立即进一步调查时可以容许的差异范围。",
+        "mechanism": "比较实际与预期后，若差异超过预先确定的阈值，就询问原因、核验解释并视情况实施其他审计程序。",
+        "boundary": "阈值不是随意百分比；它受重要性、计划保证水平和重大错报风险影响。风险越高，通常需要越有说服力的证据和更谨慎的差异范围。",
+        "relatedConcepts": [
+          "重要性",
+          "保证水平",
+          "异常差异",
+          "调查",
+          "审计风险"
+        ]
+      },
+      {
+        "term": "财务信息与非财务信息的关系",
+        "definition": "金额、成本、收入等财务数据与数量、人数、产能、面积、入住率等非财务数据之间可解释、可预测的联系。",
+        "mechanism": "非财务数据常提供业务数量基础，财务数据提供金额结果；二者组合能形成比单纯跨期比较更有针对性的金额预期。",
+        "boundary": "非财务数据也需要核验完整性和准确性。若销售数量、员工人数或空置率记录失真，由它们形成的预期同样不可靠。",
+        "relatedConcepts": [
+          "工资成本",
+          "员工人数",
+          "销售数量",
+          "生产能力",
+          "数据可靠性"
+        ]
+      },
+      {
+        "term": "趋势分析法",
+        "definition": "比较两期或连续数期的财务或非财务数据，观察增减方向、数额或幅度，以掌握趋势并识别异常变动。",
+        "mechanism": "把同一项目按时间排列，比较绝对值、增长率、结构比例或财务比率的变化轨迹。",
+        "boundary": "趋势依赖期间可比性和经营环境稳定性。重大业务变化、会计政策改变或季节结构不同会削弱历史趋势的预测力。",
+        "relatedConcepts": [
+          "时间序列",
+          "同比",
+          "环比",
+          "异常波动",
+          "可比期间"
+        ]
+      },
+      {
+        "term": "比率分析法",
+        "definition": "把同一报表内部或不同报表间的相关项目联系起来，通过计算比率反映数据关系并评价财务信息。",
+        "mechanism": "计算毛利率、周转率、费用率等比率，再与历史水平、预算、行业值或稳定关系比较。",
+        "boundary": "比率可能同时受分子和分母变化影响，表面稳定也可能掩盖双方同向错报；需要回到组成数据和业务原因解释。",
+        "relatedConcepts": [
+          "毛利率",
+          "周转率",
+          "结构比例",
+          "分子",
+          "分母"
+        ]
+      },
+      {
+        "term": "回归分析法",
+        "definition": "利用大量观察数据和统计方法，建立因变量与一个或多个自变量之间回归关系的函数表达式并进行分析。",
+        "mechanism": "估计回归系数形成回归方程，用自变量预测因变量的预期值，并可量化拟合误差与不确定性。",
+        "boundary": "回归需要足够数据、恰当模型和稳定关系；统计相关不自动证明因果，异常值、共线性、结构变化和过拟合都可能误导结论。",
+        "relatedConcepts": [
+          "因变量",
+          "自变量",
+          "回归方程",
+          "统计模型",
+          "预测误差"
+        ]
+      },
+      {
+        "term": "可靠性",
+        "definition": "信息、证据、测量或结果在其来源、性质、控制和环境下值得信赖的程度。",
+        "mechanism": "审计中会考察信息来源是否独立、数据是否可比、相关、完整、准确，以及编制控制是否有效。",
+        "boundary": "数据可靠性是合理性测试能否成立的重要前提，但“评价数据可靠性”不是本题所述用相关变量推导项目金额的方法名称。",
+        "relatedConcepts": [
+          "数据来源",
+          "可比性",
+          "内部控制",
+          "审计证据",
+          "可重复性"
+        ]
+      },
+      {
+        "term": "正确性",
+        "definition": "结果与已知事实、规则、标准答案或规定计算相符合的程度。",
+        "mechanism": "通常通过重新计算、对照规则、核对原始记录或与已知真值比较来判断。",
+        "boundary": "合理性测试形成的是基于关系的预期证据，不会仅凭落入合理范围就证明每一笔记录绝对正确，因此不能把“合理性”与“正确性”混为同义。",
+        "relatedConcepts": [
+          "真值",
+          "规则校验",
+          "重新计算",
+          "准确性",
+          "合理性"
+        ]
+      },
+      {
+        "term": "一致性",
+        "definition": "不同记录、表述、项目或时点之间相互符合、没有矛盾的程度。",
+        "mechanism": "可以通过跨表勾稽、字段对应、前后期间口径核对或多来源比对发现冲突。",
+        "boundary": "一致的数据仍可能共同错误；一致性也没有表达本题“把多个影响变量组合成预期金额”的关键机制。原选项“一致性性”疑为重复字，不影响排除。",
+        "relatedConcepts": [
+          "勾稽",
+          "口径",
+          "冲突检测",
+          "跨表核对",
+          "共同错误"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "correct",
+        "reason": "中注协历史官方征求意见稿对“合理性测试法”的定义与题干逐字对应：通过彼此相关联的项目或造成某种变化的各种变量，测试某项目金额是否合理。现行应用指南仍把合理性测试法列为分析程序的主要方法之一；所以A在名称、输入、机制和目的四个层面都命中。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "可靠性在审计中主要回答数据或证据能否信赖，例如来源是否独立、信息是否可比、编制控制是否有效。它会影响合理性测试所得预期值的质量，但不是现行应用指南列出的关系推导方法名称，也没有覆盖题干“组合相关项目和变量判断金额”的定义。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "正确性通常通过与已知事实、规则、原始记录或规定计算核对来判断。题干没有提供一个已知真值，而是要求利用相关项目和影响变量形成预期后判断合理程度；这是合理性测试，不是笼统的正确性测试。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "一致性通常检查信息之间、报表之间或不同时点的口径是否相互符合。即使把原选项中的“一致性性”修正为“一致性”，它仍没有表达识别影响变量、确定关系、组合变量评价金额的三步机制，所以不能替代A。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "分析程序的现行定义与审计目的",
+      "财务信息要素之间的可预测关系",
+      "财务信息与非财务信息的关联",
+      "已记录金额、预期值与可接受差异额",
+      "合理性测试的三步流程",
+      "固定员工人数和固定工资的预测模型",
+      "租金水平、公寓数量与空置率的收入预测",
+      "趋势分析的跨期比较",
+      "比率分析的分子分母关系",
+      "回归分析的因变量与自变量",
+      "数据可靠性对预期精度的影响",
+      "异常差异的解释与进一步调查"
+    ],
+    "commonPitfalls": [
+      "只看到题干中的“测试”二字，就在四个带“测试法”的名称中凭日常语感选择。应抓住关联项目、影响变量和合理性三个同时出现的特征。",
+      "忽略题干省略了官方定义中的“金额”。专业理解应还原为判断某项目金额是否合理，但这一省略不改变A的唯一性。",
+      "把合理性测试理解成主观经验判断。它要求变量可验证、关系恰当、预期可比较，并对超出范围的差异调查。",
+      "把合理性与正确性当同义词。落入合理范围只提供支持性证据，不证明每笔记录绝对正确。",
+      "把数据可靠性当作合理性测试的同级替代方法。可靠性是基础数据质量属性，会影响测试结论，但不是题干方法名称。",
+      "把趋势、比率和合理性测试混淆。趋势看时间变化，比率计算项目比例，合理性测试组合影响变量构造预期；回归则用统计方程量化关系。",
+      "忽略关系失效的边界。价格政策、产品结构、产能、季节或会计口径发生变化时，历史关系可能不再适用。",
+      "直接复述历史征求意见稿而不说明效力。逐字定义来自2006年官方征求意见稿，现行方法目录应由2023年应用指南确认。",
+      "照抄D中的“一致性性”而不识别重复字。即使规范化为“一致性测试法”，仍不符合变量关系推导机制。"
+    ],
+    "memoryAid": "三步记忆：找变量、定关系、算预期；再把预期与已记录金额比较。四法区分：趋势看时间，比率看比例，合理性看变量组合，回归看统计方程。题干出现“关联项目/变量＋是否合理”，直接选A。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q108-evidence-01",
+      "sourceId": "cicpa-1313-current-standard-q108",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.cicpa.org.cn/ztzl1/Professional_standards/xxzztx/zyzz/sjzz/202105/P020240412542529330962.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 1,
+        "sectionTitle": "第二章 定义 第三条"
+      },
+      "excerpt": "分析程序，是指注册会计师通过分析不同财务数据之间以及财务数据与非财务数据之间的内在关系，对财务信息作出评价。分析程序还包括在必要时对识别出的、与其他相关信息不一致或与预期值差异重大的波动或关系进行调查。",
+      "excerptSha256": "sha256:a1c978abda6cd670f2a3bbf077653736d0670e1e5a890bda3ba7bc2720c9717c",
+      "sourceArtifactSha256": "sha256:cc4b49de76c18be53a9e23b9684889478c21243eb09d2a4a9196595d74154f0a",
+      "localRelativePath": "data/ai-trainer-content/questions/q108/evidence/cicpa-1313-current-standard.txt",
+      "retrievedAt": "2026-07-16T08:09:14.0910000+08:00",
+      "usageBoundary": "用于分析程序的现行上位定义；该条没有逐项定义四种具体方法，不能单独承担题干逐字出处。",
+      "supportsClaims": [
+        "分析程序以财务数据及财务与非财务数据的内在关系为基础",
+        "关系分析用于评价财务信息",
+        "重大异常关系需要调查"
+      ]
+    },
+    {
+      "evidenceId": "q108-evidence-02",
+      "sourceId": "cicpa-1313-current-standard-q108",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://www.cicpa.org.cn/ztzl1/Professional_standards/xxzztx/zyzz/sjzz/202105/P020240412542529330962.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 2,
+        "sectionTitle": "第四章 第一节 第五条第（三）项"
+      },
+      "excerpt": "（三）对已记录的金额或比率作出预期，并评价预期值是否足够精确以识别重大错报（包括单项重大的错报和单项虽不重大但连同其他错报可能导致财务报表产生重大错报的错报）；",
+      "excerptSha256": "sha256:79a7dba3a43a3c448b32024b53cf78323535e814ec0802ee97609890f286ca89",
+      "sourceArtifactSha256": "sha256:cc4b49de76c18be53a9e23b9684889478c21243eb09d2a4a9196595d74154f0a",
+      "localRelativePath": "data/ai-trainer-content/questions/q108/evidence/cicpa-1313-current-standard.txt",
+      "retrievedAt": "2026-07-16T08:09:14.0910000+08:00",
+      "usageBoundary": "用于已记录金额、比率与预期值框架；精确预期仍依赖可靠数据和恰当关系。",
+      "supportsClaims": [
+        "分析程序需要对已记录金额或比率形成预期",
+        "预期值需要达到适合识别错报的精确程度",
+        "合理性判断不是主观印象"
+      ]
+    },
+    {
+      "evidenceId": "q108-evidence-03",
+      "sourceId": "cicpa-1313-current-standard-q108",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://www.cicpa.org.cn/ztzl1/Professional_standards/xxzztx/zyzz/sjzz/202105/P020240412542529330962.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 3,
+        "sectionTitle": "第四章 第一节 第五条第（四）项"
+      },
+      "excerpt": "（四）确定已记录金额与预期值之间可接受的，且无需按本准则第七条的要求作进一步调查的差异额。",
+      "excerptSha256": "sha256:be3fe00e806199bc53c4966ce7b85ed8f6a2d0e5a988eaf7e3799b21b09034c4",
+      "sourceArtifactSha256": "sha256:cc4b49de76c18be53a9e23b9684889478c21243eb09d2a4a9196595d74154f0a",
+      "localRelativePath": "data/ai-trainer-content/questions/q108/evidence/cicpa-1313-current-standard.txt",
+      "retrievedAt": "2026-07-16T08:09:14.0910000+08:00",
+      "usageBoundary": "用于解释实际与预期不是机械相等，而是依据风险和重要性确定可接受差异；不提供固定通用阈值。",
+      "supportsClaims": [
+        "已记录金额需要与预期值比较",
+        "分析程序允许有可接受差异范围",
+        "超过合理范围的差异需要进一步调查"
+      ]
+    },
+    {
+      "evidenceId": "q108-evidence-04",
+      "sourceId": "cicpa-1313-current-guide-q108",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.cicpa.org.cn/xxfb/tzgg/202304/W020230410260829914094.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 1,
+        "sectionTitle": "一、分析程序的定义 第2段"
+      },
+      "excerpt": "在实施分析程序时，还需要考虑下列关系：\n（1）财务信息要素之间的关系（根据被审计单位的经验，预期这种关系符合某种可预测的规律，如毛利率）；\n（2）财务信息和相关非财务信息之间的关系，如工资成本与员工人数的关系等。",
+      "excerptSha256": "sha256:209ef6df8befaffde4f80aa487e83fea24a1ec27cfc1a699735c076f0808031d",
+      "sourceArtifactSha256": "sha256:b27ac03444aa60bce54bb42c8cd11d5876645696b2f1b184bafd0a70171b154f",
+      "localRelativePath": "data/ai-trainer-content/questions/q108/evidence/cicpa-1313-current-application-guide.txt",
+      "retrievedAt": "2026-07-16T08:09:14.0910000+08:00",
+      "usageBoundary": "用于现行指南确认两类关系；示例只说明可预测联系，不能假设所有单位和期间具有相同关系。",
+      "supportsClaims": [
+        "分析程序考虑财务信息要素之间的关系",
+        "分析程序考虑财务与非财务信息之间的关系",
+        "工资成本与员工人数可以形成可预测关系"
+      ]
+    },
+    {
+      "evidenceId": "q108-evidence-05",
+      "sourceId": "cicpa-1313-current-guide-q108",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.cicpa.org.cn/xxfb/tzgg/202304/W020230410260829914094.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 1,
+        "sectionTitle": "一、分析程序的定义 第3段"
+      },
+      "excerpt": "在实务中，可使用的方法主要有趋势分析法、比率分析法、合理性测试法和回归分析法。",
+      "excerptSha256": "sha256:d0b05d1994ac004aea1ff92a46fd02e89f94348ebd888f135efd8f31ec1722d7",
+      "sourceArtifactSha256": "sha256:b27ac03444aa60bce54bb42c8cd11d5876645696b2f1b184bafd0a70171b154f",
+      "localRelativePath": "data/ai-trainer-content/questions/q108/evidence/cicpa-1313-current-application-guide.txt",
+      "retrievedAt": "2026-07-16T08:09:14.0910000+08:00",
+      "usageBoundary": "用于确认现行方法目录；“主要有”不是穷尽性列举，但足以确认合理性测试法是正式方法名称。",
+      "supportsClaims": [
+        "合理性测试法是现行应用指南列出的分析程序方法",
+        "趋势、比率、合理性测试和回归是相邻方法",
+        "B、C、D不是该段列出的名称"
+      ]
+    },
+    {
+      "evidenceId": "q108-evidence-06",
+      "sourceId": "cicpa-1313-current-guide-q108",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://www.cicpa.org.cn/xxfb/tzgg/202304/W020230410260829914094.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 2,
+        "sectionTitle": "二、实质性分析程序 第7段"
+      },
+      "excerpt": "如果被审计单位在某一会计期间对既定数量的员工支付固定工资，注册会计师可利用这一数据非常准确地估计出该期间的员工工资总额，从而获取有关该重要财务报表项目的审计证据，并降低对工资成本实施细节测试的必要性。",
+      "excerptSha256": "sha256:e026449fc963172739416385e2608f03c4e7475735097b6febadbb43c79fe4c0",
+      "sourceArtifactSha256": "sha256:b27ac03444aa60bce54bb42c8cd11d5876645696b2f1b184bafd0a70171b154f",
+      "localRelativePath": "data/ai-trainer-content/questions/q108/evidence/cicpa-1313-current-application-guide.txt",
+      "retrievedAt": "2026-07-16T08:09:14.0910000+08:00",
+      "usageBoundary": "用于演示从员工数量和固定工资推导工资总额的简单预测模型；仅在数量、工资和期间关系成立且数据可靠时适用。",
+      "supportsClaims": [
+        "相关变量可以组合估计被测试金额",
+        "员工人数和固定工资可以形成工资总额预期",
+        "恰当预测能提供审计证据"
+      ]
+    },
+    {
+      "evidenceId": "q108-evidence-07",
+      "sourceId": "cicpa-1313-exposure-draft-q108",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.cicpa.org.cn/news/newsaffix/7720_2006821_4.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 8,
+        "sectionTitle": "第二章 合理性测试法"
+      },
+      "excerpt": "合理性测试法通过彼此相关联的项目或造成某种变化的各种变量，测试某项目金额是否合理。",
+      "excerptSha256": "sha256:c5bc7e4578882ca66d3ba498ac8cd861213c2f5ffc2ea31d241d2d4bcfa04ecb",
+      "sourceArtifactSha256": "sha256:08a56ed23e0010886240f53d04f192460230d146f659a08902ac604a45b654dd",
+      "localRelativePath": "data/ai-trainer-content/questions/q108/evidence/cicpa-1313-2006-exposure-draft.txt",
+      "retrievedAt": "2026-07-16T08:09:14.0910000+08:00",
+      "usageBoundary": "用于题干逐字出处与A的定义命中；该文件是2006年官方征求意见稿，不作为现行规范效力依据，现行方法名称由2023年指南交叉确认。",
+      "supportsClaims": [
+        "题干措辞直接对应合理性测试法",
+        "合理性测试使用关联项目和影响变量",
+        "被测试对象在官方原句中是项目金额"
+      ]
+    },
+    {
+      "evidenceId": "q108-evidence-08",
+      "sourceId": "cicpa-1313-exposure-draft-q108",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://www.cicpa.org.cn/news/newsaffix/7720_2006821_4.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 8,
+        "sectionTitle": "第二章 合理性测试法三个基本步骤"
+      },
+      "excerpt": "简单合理性测试包括三个基本步骤：（1）识别能够引起和影响被测试项目金额变化的各种变量；（2）确定变量与被测试项目间的恰当关系；（3）将变量结合在一起对被测试项目作出评价。",
+      "excerptSha256": "sha256:215b23aa4e76ba28dc147f672daf1b1dc9470d0b2e985eb74ae63b55660d6db8",
+      "sourceArtifactSha256": "sha256:08a56ed23e0010886240f53d04f192460230d146f659a08902ac604a45b654dd",
+      "localRelativePath": "data/ai-trainer-content/questions/q108/evidence/cicpa-1313-2006-exposure-draft.txt",
+      "retrievedAt": "2026-07-16T08:09:14.0910000+08:00",
+      "usageBoundary": "用于教学解释三步机制；属于历史官方征求意见稿的细化描述，不应表述为现行准则逐字强制步骤。",
+      "supportsClaims": [
+        "第一步是识别影响变量",
+        "第二步是确定恰当关系",
+        "第三步是组合变量评价项目"
+      ]
+    },
+    {
+      "evidenceId": "q108-evidence-09",
+      "sourceId": "cicpa-1313-exposure-draft-q108",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://www.cicpa.org.cn/news/newsaffix/7720_2006821_4.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 7,
+        "sectionTitle": "第二章 趋势分析法"
+      },
+      "excerpt": "趋势分析法主要是通过对比两期或连续数期的财务或非财务数据，确定其增减变动的方向、数额或幅度，以掌握有关数据的变动趋势或发现异常的变动。",
+      "excerptSha256": "sha256:8882b7a3eb7b43d046a3b449bce47e84241f7cf79901f0921e70d617eeb29dcf",
+      "sourceArtifactSha256": "sha256:08a56ed23e0010886240f53d04f192460230d146f659a08902ac604a45b654dd",
+      "localRelativePath": "data/ai-trainer-content/questions/q108/evidence/cicpa-1313-2006-exposure-draft.txt",
+      "retrievedAt": "2026-07-16T08:09:14.0910000+08:00",
+      "usageBoundary": "用于区分趋势分析的跨期比较特征；来自历史征求意见稿，现行指南只确认方法名称。",
+      "supportsClaims": [
+        "趋势分析关注两期或多期数据",
+        "趋势分析识别增减方向、数额或幅度",
+        "趋势分析不同于组合变量推导金额"
+      ]
+    },
+    {
+      "evidenceId": "q108-evidence-10",
+      "sourceId": "cicpa-1313-exposure-draft-q108",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://www.cicpa.org.cn/news/newsaffix/7720_2006821_4.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 8,
+        "sectionTitle": "第二章 比率分析法"
+      },
+      "excerpt": "比率分析法主要是结合其他有关信息，将同一报表内部或不同报表间的相关项目联系起来，通过计算比率，反映数据之间的关系，用以评价被审计单位的财务信息。",
+      "excerptSha256": "sha256:0e9552c0e9696d9164645861b6852da1487586b29a56383f39a73175cbaa75ef",
+      "sourceArtifactSha256": "sha256:08a56ed23e0010886240f53d04f192460230d146f659a08902ac604a45b654dd",
+      "localRelativePath": "data/ai-trainer-content/questions/q108/evidence/cicpa-1313-2006-exposure-draft.txt",
+      "retrievedAt": "2026-07-16T08:09:14.0910000+08:00",
+      "usageBoundary": "用于区分比率分析的计算比率特征；来自历史征求意见稿，不能据此声称所有相关项目分析都是比率分析。",
+      "supportsClaims": [
+        "比率分析通过计算比率表达项目关系",
+        "比率分析可以联系同表或跨表项目",
+        "比率分析与合理性测试的变量组合重点不同"
+      ]
+    },
+    {
+      "evidenceId": "q108-evidence-11",
+      "sourceId": "cicpa-1313-exposure-draft-q108",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://www.cicpa.org.cn/news/newsaffix/7720_2006821_4.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 9,
+        "sectionTitle": "第二章 回归分析法"
+      },
+      "excerpt": "回归分析法是在掌握大量观察数据的基础上，利用统计方法建立因变量与自变量之间回归关系的函数表达式（即回归方程式），并利用回归方程式进行分析。",
+      "excerptSha256": "sha256:d4043112ddb7a942352260b9389d8db9804c261ea86708f67f69a01daf7e9dfd",
+      "sourceArtifactSha256": "sha256:08a56ed23e0010886240f53d04f192460230d146f659a08902ac604a45b654dd",
+      "localRelativePath": "data/ai-trainer-content/questions/q108/evidence/cicpa-1313-2006-exposure-draft.txt",
+      "retrievedAt": "2026-07-16T08:09:14.0910000+08:00",
+      "usageBoundary": "用于区分回归分析的统计方程特征；来自历史征求意见稿，具体模型有效性仍需按数据和统计假设验证。",
+      "supportsClaims": [
+        "回归分析建立因变量与自变量的函数关系",
+        "回归分析依赖大量观察数据和统计方法",
+        "回归分析比简单合理性测试更形式化"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "合理性测试的变量关系",
+        "teachingPurpose": "把题干中的“关联项目或变量”转化为可见的输入网络。",
+        "visualElement": "左侧销售量、单价、生产能力、员工人数、租金/空置率五类变量经箭头进入关系模型齿轮。"
+      },
+      {
+        "concept": "预期金额与合理区间",
+        "teachingPurpose": "说明合理性测试不是直接判真，而是先依据关系推导可比较预期。",
+        "visualElement": "关系模型输出到“预期金额/合理区间”仪表盘，再连接已记录金额与预期金额天平。"
+      },
+      {
+        "concept": "已记录金额与预期值比较",
+        "teachingPurpose": "展示分析程序从形成预期到识别异常差异的完整结果链。",
+        "visualElement": "天平并列“已记录金额”和“预期金额/合理区间”，超出范围后箭头指向“调查原因”。"
+      },
+      {
+        "concept": "合理性测试三步流程",
+        "teachingPurpose": "把历史官方指南的三步细节压缩成可复述的作答流程。",
+        "visualElement": "中央三个绿色编号卡按箭头连接：识别影响变量、确定恰当关系、结合变量评价金额。"
+      },
+      {
+        "concept": "制造企业营业收入实例",
+        "teachingPurpose": "让学习者理解变量可以来自业务量、资源能力和费用，而非只看财务报表数字。",
+        "visualElement": "左下工厂微型情境以营业收入为中心，连接销量×单价、产能利用、运费、电费、水费、销售工资。"
+      },
+      {
+        "concept": "四种分析方法的差异",
+        "teachingPurpose": "区分时间比较、比率关系、变量组合和统计回归，避免把所有关系分析混为一类。",
+        "visualElement": "右侧四行对比表分别使用趋势折线、比率饼图、变量层级和回归散点图，仅合理性测试行使用绿色边框。"
+      },
+      {
+        "concept": "四选项辨析",
+        "teachingPurpose": "在保留B、C、D通用含义边界的同时，突出A与题干逐字定义的唯一对应。",
+        "visualElement": "底部四张等宽选项卡中只有A带绿色边框、对勾和正确标记；B、C、D均为灰蓝说明卡。"
+      },
+      {
+        "concept": "题干文字缺省与重复字",
+        "teachingPurpose": "提醒学习者补回官方定义中的金额对象，并规范识别D的重复字而不被干扰。",
+        "visualElement": "A卡强调“题干逐字定义命中”，D卡注明原题“一致性性”疑为重复字，底部结论条回到金额合理性。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.cicpa.org.cn/xxfb/tzgg/202304/W020230410260829914094.pdf",
+          "decision": "rejected",
+          "reason": "现行应用指南是权威文字资料，能确认关系类型、四种方法和预测实例，但PDF没有一张同时呈现合理性测试三步流程、变量网络、四方法对比和四选项的教学图。"
+        },
+        {
+          "sourceUrl": "https://www.cicpa.org.cn/ztzl1/Professional_standards/xxzztx/zyzz/sjzz/202105/P020240412542529330962.pdf",
+          "decision": "rejected",
+          "reason": "现行准则正文适合核验分析程序、预期值和可接受差异额，页面为规范文字排版，缺少可直接裁切复用的变量—预期—差异流程图。"
+        },
+        {
+          "sourceUrl": "https://www.cicpa.org.cn/news/newsaffix/7720_2006821_4.pdf",
+          "decision": "rejected",
+          "reason": "历史官方征求意见稿提供题干逐字定义、三步流程和相邻方法解释，但没有单张综合课件图，而且其历史效力边界必须与现行资料分开表达。"
+        }
+      ],
+      "rejectionSummary": "官方一手资料足以支持全部事实判断，却都是分散的规范文字，没有可直接复用且同时覆盖定义、流程、实例、方法差异和选项辨析的单张课件。依据官方证据生成1600×1000横版教学板书；生成图只承担教学组织，不作为事实来源。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "q108-reasonableness-testing-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q108/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q108/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:37f8a9b31e5cf519ef7f63db2695bdb059d6863c259ab801b31dc449f3f61aeb",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "structure",
+        "hierarchy",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q108-teaching.webp",
+    "publishedWebpSha256": "sha256:2eeac5b5ecc9e6ba8c381753b913091c14939166a17b1ecc4c4b5d3b5c178d00",
+    "instructionalSummary": "1600×1000横版板书以销售量、单价、生产能力、员工人数、租金/空置率进入关系模型为主图，输出预期金额并与已记录金额比较；中部呈现三步流程，左下用制造企业营业收入实例连接业务与费用变量，右侧比较趋势、比率、合理性测试和回归分析，底部仅高亮A并注明D的重复字。"
+  },
+  "createdAt": "2026-07-16T08:16:03.2783792+08:00"
+}

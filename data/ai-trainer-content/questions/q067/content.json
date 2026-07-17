@@ -1,0 +1,544 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 67,
+  "inputContentHash": "sha256:8ab04e503fdf7f10ce422a9f7d5993604c5c0478de042249254d0811af92ca41",
+  "authorAgent": "author:q067-pdi-input-parser-contract-20260715",
+  "reviewerAgent": "reviewer:q067-text-file-input-blind-20260715",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "A",
+  "authorAnswer": "A",
+  "reviewerAnswer": "A",
+  "finalAnswer": "A",
+  "gradingAnswer": "A",
+  "correction": {
+    "required": false,
+    "originalAnswer": "A",
+    "newAnswer": "A",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "数据采集、清洗与转换",
+    "knowledgePoint": "Kettle/PDI输入组件的格式契约",
+    "secondaryChapter": "通用文本、分隔文本、XML与数据库输入边界",
+    "difficulty": "中等",
+    "tags": [
+      "Kettle",
+      "Pentaho Data Integration",
+      "文本文件输入",
+      "CSV文件输入",
+      "表输入",
+      "XML输入",
+      "分隔文本",
+      "固定宽度",
+      "文件扩展名",
+      "格式契约",
+      "Preview rows"
+    ]
+  },
+  "explanation": {
+    "examPoint": "本题考查输入组件的职责范围。通用Text File Input可以按分隔符或固定宽度解析多种文本文件；CSV File Input是分隔文本的专用子集；Table Input以数据库连接和SQL为入口；XML输入要求XML结构。判断依据应是内容结构与数据来源，而不是.txt扩展名本身。",
+    "reasoningSteps": [
+      "先识别题干中的范围词“不同文本文件”：它没有限定单一分隔符、XML标签或数据库连接，指向可配置多种文本格式的通用文件输入步骤。",
+      "核对A的官方契约：Text File Input读取多种文本文件类型，包含固定宽度平面文件；其Filetype可配置为CSV或Fixed length，直接覆盖题干的宽泛描述。",
+      "检查B的来源契约：Table Input需要数据库连接并执行SQL语句，读取的是数据库中的行，不是打开普通TXT文件。",
+      "检查C的重叠范围：CSV File Input读取分隔文本，分隔符不限逗号，也可以是竖线、Tab或分号；因此扩展名为.txt的严格分隔文件可能由C读取。",
+      "用包含关系消除疑问：Pentaho官方说CSV File Input的选项是Text File Input的子集。题干若明确“简单分隔文本、专用或并行高吞吐”，C会更有针对性；当前题干说“不同文本文件”，A更通用。",
+      "检查D的格式契约：XML输入使用XML解析器处理XML文件及其标签层级，不能把普通约定文本默认当作XML。",
+      "复核扩展名边界：.txt只是文件名后缀；相同后缀的内容可能是分隔、固定宽度，甚至保存了结构化标记。实际工程应先抽样查看内容，再选择解析器并Preview rows。",
+      "因此维持A为唯一最佳答案，同时明确这不是“任何.txt都排他映射A”的绝对规则。"
+    ],
+    "terminology": [
+      {
+        "term": "Text File Input",
+        "definition": "PDI中面向多种文本文件的通用输入步骤，可读取文件或目录并把文本记录解析成转换中的rows。",
+        "mechanism": "先指定文件来源，再配置编码、行结束、分隔符或固定宽度、字段类型与转换格式，最后预览和输出记录。",
+        "boundary": "它不是只能读取.txt后缀，也不是无需配置就能理解任意文本；内容必须符合所设定的结构契约。",
+        "relatedConcepts": [
+          "分隔文本",
+          "固定宽度",
+          "字段元数据",
+          "编码",
+          "Preview rows"
+        ]
+      },
+      {
+        "term": "CSV File Input",
+        "definition": "面向分隔文本文件的专用输入步骤，名称虽含CSV，但分隔符可使用逗号之外的竖线、Tab或分号。",
+        "mechanism": "按delimiter、enclosure、header、encoding和字段定义切分每条记录，并可使用NIO、并行读取和延迟转换等能力。",
+        "boundary": "它适合结构稳定的分隔文本，不覆盖固定宽度或XML层级；官方说明其选项是Text File Input的子集。",
+        "relatedConcepts": [
+          "delimiter",
+          "enclosure",
+          "header",
+          "NIO",
+          "并行读取"
+        ]
+      },
+      {
+        "term": "Table Input",
+        "definition": "通过已配置的数据库连接执行SQL并把查询结果读入PDI转换的输入步骤。",
+        "mechanism": "选择Connection，编写或生成SELECT语句，可绑定参数并将数据库返回行转换为PDI rows。",
+        "boundary": "数据库表中可以包含文本字段，但Table Input的入口仍是数据库连接与SQL，不是文本文件路径。",
+        "relatedConcepts": [
+          "数据库连接",
+          "SQL",
+          "SELECT",
+          "查询结果"
+        ]
+      },
+      {
+        "term": "XML输入",
+        "definition": "使用XML解析器读取具有标签、属性、命名空间和嵌套层级的XML内容，并转换为行或元素事件。",
+        "mechanism": "XML Input Stream使用StAX流式解析；其他XML步骤也可按XPath提取字段，具体选择取决于文件规模与结构。",
+        "boundary": "XML本质上也是文本编码，但只有内容满足XML语法和层级契约时才应使用XML解析组件。",
+        "relatedConcepts": [
+          "StAX",
+          "XPath",
+          "标签",
+          "属性",
+          "嵌套结构"
+        ]
+      },
+      {
+        "term": "分隔文本",
+        "definition": "每行表示一条记录，字段通过逗号、竖线、Tab、分号等约定字符分开的文本格式。",
+        "mechanism": "解析器按分隔符切分字段，并结合包围符、转义、表头、编码和换行规则恢复记录。",
+        "boundary": "CSV是分隔文本家族的常用称呼，不等于只能逗号分隔；字段内换行或转义会影响并行读取。",
+        "relatedConcepts": [
+          "CSV",
+          "delimiter",
+          "enclosure",
+          "escape"
+        ]
+      },
+      {
+        "term": "固定宽度文本",
+        "definition": "字段没有分隔符，而是通过字符或字节起始位置和长度确定边界的平面文本格式。",
+        "mechanism": "Text File Input按字段位置与长度切片，再根据类型、格式和编码完成转换。",
+        "boundary": "列在屏幕上看似对齐并不足够，还要确认是否按字符还是字节计长以及编码是否一致。",
+        "relatedConcepts": [
+          "字段位置",
+          "字段长度",
+          "字符",
+          "字节",
+          "平面文件"
+        ]
+      },
+      {
+        "term": "文件扩展名与格式契约",
+        "definition": "扩展名是文件名的一部分；格式契约规定内容怎样编码、分行、分字段和嵌套，两者不能简单等同。",
+        "mechanism": "解析器依据实际字节、编码和结构规则生成rows，扩展名最多提供候选提示，不能代替内容抽样和配置验证。",
+        "boundary": "本题用TXT帮助识别教材中的通用文本输入组件，但工程实施不能只按后缀自动选择步骤。",
+        "relatedConcepts": [
+          "MIME类型",
+          "编码",
+          "结构抽样",
+          "解析器选择"
+        ]
+      },
+      {
+        "term": "Preview rows",
+        "definition": "在正式运行转换前，根据当前组件配置预览步骤将生成的记录。",
+        "mechanism": "预览会用当前文件、分隔符、固定宽度、字段类型和编码设置解析样本，帮助检查列错位与类型转换。",
+        "boundary": "预览样本正确不保证所有文件都正确；多文件场景还要验证异常行、编码变化和错误处理。",
+        "relatedConcepts": [
+          "抽样",
+          "字段校验",
+          "错误处理",
+          "数据剖析"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "correct",
+        "reason": "A与题干最匹配。官方定义明确说明Text File Input读取多种文本文件，并可配置CSV或Fixed length；“不同文本文件、约定TXT”描述的是通用文本输入职责。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "B通过数据库连接和SQL查询读取信息。即使数据库字段是文本类型，它也不是用于打开普通TXT文件的组件。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "partially-correct",
+        "reason": "C可以读取严格分隔的文本文件，扩展名即使是.txt也不妨碍其内容满足delimiter契约；但它是Text File Input的专用子集，题干未限定简单分隔文本，不能替代A作为本题最佳答案。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "D要求输入内容具有XML语法和标签层级，并由XPath或StAX等XML解析机制处理。题干只说不同约定文本，没有给出XML结构。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "文本文件解析流程",
+      "CSV与分隔符契约",
+      "固定宽度字段映射",
+      "数据库连接与SQL输入",
+      "XML流式解析",
+      "编码与行结束符",
+      "文件后缀与内容格式的区别",
+      "多文件与目录通配符",
+      "错误行处理",
+      "Preview rows验证"
+    ],
+    "commonPitfalls": [
+      "把.txt后缀当成唯一格式，忽略同名文件可能是分隔、固定宽度或结构化标记内容。",
+      "认为CSV File Input只能读取逗号分隔；官方还支持竖线、Tab和分号等分隔符。",
+      "看到表格状文本就选Table Input；表输入要求数据库连接和SQL，不等于读取排成表格的文件。",
+      "把XML也归入普通文本后直接按分隔符切列；XML需要处理标签、属性和嵌套层级。",
+      "认为Text File Input无需配置即可理解任何TXT；仍需设置编码、行结束、分隔或固定宽度以及字段类型。",
+      "只用一个样例预览就推断所有文件一致，忽略多文件编码、异常行和字段漂移。"
+    ],
+    "memoryAid": "先看来源，再看结构：数据库加SQL选表输入；XML标签树选XML输入；明确简单分隔选CSV文件输入；不同约定文本、固定宽度或多文件场景优先文本文件输入。口诀：后缀只提示，内容定解析。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q067-evidence-01",
+      "sourceId": "pentaho-pdi-text-file-input-q064",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview/text-file-input-cp.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Text File Input"
+      },
+      "excerpt": "The **Text File Input** step reads data from a variety of text file types, including formats generated by spreadsheets and fixed-width flat files.",
+      "excerptSha256": "sha256:3b2ff5c16e2a4a8aca57d96cb7f49604c7ef915f354b7bdb04f025ec249c2979",
+      "sourceArtifactSha256": "sha256:dcdadfe992920465f1a16c06a91e216225736890c42cab6e726cefcf3e0e9a0b",
+      "localRelativePath": "data/ai-trainer-content/questions/q067/evidence/pdi-text-file-input.md",
+      "retrievedAt": "2026-07-15T23:10:24+08:00",
+      "usageBoundary": "用于定义通用文本文件输入范围；电子表格生成文本与固定宽度只是示例，不代表任意二进制电子表格都由该步骤读取。",
+      "supportsClaims": [
+        "A面向多种文本文件类型。",
+        "A直接覆盖固定宽度平面文件。"
+      ]
+    },
+    {
+      "evidenceId": "q067-evidence-02",
+      "sourceId": "pentaho-pdi-text-file-input-q064",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview/text-file-input-cp.md",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Content tab Filetype"
+      },
+      "excerpt": "Select **CSV** or **Fixed length**. Based on this selection, the **Get Fields** behavior in the **Fields** tab changes.",
+      "excerptSha256": "sha256:47112d2fc1c766ea90b26b512144497ce4bb50d84a49e085d7acec3d2ead1fea",
+      "sourceArtifactSha256": "sha256:dcdadfe992920465f1a16c06a91e216225736890c42cab6e726cefcf3e0e9a0b",
+      "localRelativePath": "data/ai-trainer-content/questions/q067/evidence/pdi-text-file-input.md",
+      "retrievedAt": "2026-07-15T23:10:24+08:00",
+      "usageBoundary": "CSV在此是Text File Input内部的文件类型配置，不等同于CSV File Input专用步骤的全部性能能力。",
+      "supportsClaims": [
+        "A可配置分隔文本或固定宽度文本。"
+      ]
+    },
+    {
+      "evidenceId": "q067-evidence-03",
+      "sourceId": "pentaho-pdi-text-file-input-q064",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview/text-file-input-cp.md",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Fields tab"
+      },
+      "excerpt": "When **Filetype** is **Fixed length**, you typically define field **positions** and **lengths**. When **Filetype** is **CSV**, you typically define field **types** and **conversion formats**.",
+      "excerptSha256": "sha256:91a7cab281d22eb29fd2226b52f41a7da29efd05de3b4fbf7eb07a97b4b79c01",
+      "sourceArtifactSha256": "sha256:dcdadfe992920465f1a16c06a91e216225736890c42cab6e726cefcf3e0e9a0b",
+      "localRelativePath": "data/ai-trainer-content/questions/q067/evidence/pdi-text-file-input.md",
+      "retrievedAt": "2026-07-15T23:10:24+08:00",
+      "usageBoundary": "字段位置、长度、类型和转换格式必须与实际文本一致；组件不会凭扩展名自动推断全部元数据。",
+      "supportsClaims": [
+        "分隔与固定宽度需要不同字段配置。",
+        "选择解析器后仍需定义字段契约。"
+      ]
+    },
+    {
+      "evidenceId": "q067-evidence-04",
+      "sourceId": "pentaho-pdi-csv-file-input-q067",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview/csv-file-input.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "CSV File Input"
+      },
+      "excerpt": "The **CSV File Input** step reads data from delimited text files into a PDI transformation.",
+      "excerptSha256": "sha256:c522ef5bd70457c4c7a045e9cf3e77cf7265e1ee6c2563cce2b78e6c282c3364",
+      "sourceArtifactSha256": "sha256:f1b1ff5215689fdb61d07b57e3c293693db3a074216f2eb7562984134a5a7b4e",
+      "localRelativePath": "data/ai-trainer-content/questions/q067/evidence/pdi-csv-file-input.md",
+      "retrievedAt": "2026-07-15T23:10:24+08:00",
+      "usageBoundary": "用于确认C的真实适用范围；分隔文本只是多种文本格式之一。",
+      "supportsClaims": [
+        "C面向分隔文本文件。",
+        "扩展名为TXT不排除内容采用分隔格式。"
+      ]
+    },
+    {
+      "evidenceId": "q067-evidence-05",
+      "sourceId": "pentaho-pdi-csv-file-input-q067",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview/csv-file-input.md",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Delimiter types"
+      },
+      "excerpt": "Although this step is called *CSV File Input*, you can use it with many delimiter types, such as pipes (`|`), tabs, and semicolons (`;`).",
+      "excerptSha256": "sha256:310aef518c89be334d32afcd0559a30993a9092761709911f3bd104916b3cc76",
+      "sourceArtifactSha256": "sha256:f1b1ff5215689fdb61d07b57e3c293693db3a074216f2eb7562984134a5a7b4e",
+      "localRelativePath": "data/ai-trainer-content/questions/q067/evidence/pdi-csv-file-input.md",
+      "retrievedAt": "2026-07-15T23:10:24+08:00",
+      "usageBoundary": "列举的分隔符是示例；字段内换行、包围符和转义仍需按文件契约配置。",
+      "supportsClaims": [
+        "CSV File Input不只支持逗号。",
+        "C也可读取竖线或Tab分隔的文本。"
+      ]
+    },
+    {
+      "evidenceId": "q067-evidence-06",
+      "sourceId": "pentaho-pdi-csv-file-input-q067",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview/csv-file-input.md",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Relationship to Text File Input"
+      },
+      "excerpt": "The options for this step are a subset of the [Text File Input](/pdia-data-integration/pdi-transformation-steps-reference-overview/text-file-input-cp.md) step.",
+      "excerptSha256": "sha256:972443172024cd6305f7031329331d7b46f16758a34b82275f80192a7a33ceb8",
+      "sourceArtifactSha256": "sha256:f1b1ff5215689fdb61d07b57e3c293693db3a074216f2eb7562984134a5a7b4e",
+      "localRelativePath": "data/ai-trainer-content/questions/q067/evidence/pdi-csv-file-input.md",
+      "retrievedAt": "2026-07-15T23:10:24+08:00",
+      "usageBoundary": "子集指配置选项范围；CSV File Input仍有NIO、并行读取等差异，不能说两个步骤完全相同。",
+      "supportsClaims": [
+        "C与A存在重叠但范围更专用。",
+        "题干宽泛描述优先映射A。"
+      ]
+    },
+    {
+      "evidenceId": "q067-evidence-07",
+      "sourceId": "pentaho-pdi-table-input-q067",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview/table-input.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Table Input"
+      },
+      "excerpt": "The **Table Input** step reads information from a connected database using SQL statements.",
+      "excerptSha256": "sha256:bbcf7af29c9d0b4f347a12540e5bd701626c57533f4bb88aa624f1dfde1cab6d",
+      "sourceArtifactSha256": "sha256:000fcb24d43ace8d4fa52e9f9d8abbb5d8cb87ececcb7f30003b6942fc0b2ee8",
+      "localRelativePath": "data/ai-trainer-content/questions/q067/evidence/pdi-table-input.md",
+      "retrievedAt": "2026-07-15T23:10:24+08:00",
+      "usageBoundary": "用于界定B的数据库入口；数据库表包含文本列不等于读取文本文件。",
+      "supportsClaims": [
+        "B需要已连接数据库。",
+        "B通过SQL而不是普通文件路径取数。"
+      ]
+    },
+    {
+      "evidenceId": "q067-evidence-08",
+      "sourceId": "pentaho-pdi-table-input-q067",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview/table-input.md",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "SQL option"
+      },
+      "excerpt": "SQL statement used to read data from the connected database.",
+      "excerptSha256": "sha256:7c69947f2c732d1f72583987a00ea1b8a3963a4b03df56081de7c51ccd68263c",
+      "sourceArtifactSha256": "sha256:000fcb24d43ace8d4fa52e9f9d8abbb5d8cb87ececcb7f30003b6942fc0b2ee8",
+      "localRelativePath": "data/ai-trainer-content/questions/q067/evidence/pdi-table-input.md",
+      "retrievedAt": "2026-07-15T23:10:24+08:00",
+      "usageBoundary": "SQL字段是Table Input的核心配置之一；参数化与逐行执行不改变其数据库来源。",
+      "supportsClaims": [
+        "B的解析契约由数据库连接和SQL共同决定。"
+      ]
+    },
+    {
+      "evidenceId": "q067-evidence-09",
+      "sourceId": "pentaho-pdi-xml-input-stream-q067",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview/xml-input-stream-stax.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "XML Input Stream (StAX)"
+      },
+      "excerpt": "The XML Input Stream (StAX) step reads data from XML files using the Streaming API for XML (StAX) parser.",
+      "excerptSha256": "sha256:46755e75121aa72d74fca7ec92b380a9dab4858fadc7b8b487024865150389a6",
+      "sourceArtifactSha256": "sha256:d498a96de642b63301b093cb9bc7f3cd05b799576cf69f122617deaf8ffb204a",
+      "localRelativePath": "data/ai-trainer-content/questions/q067/evidence/pdi-xml-input-stream.md",
+      "retrievedAt": "2026-07-15T23:10:24+08:00",
+      "usageBoundary": "StAX是PDI的XML输入实现之一；本题D的中文名称也可能泛指Get Data from XML等XML解析步骤。",
+      "supportsClaims": [
+        "D要求XML文件与XML解析器。",
+        "普通约定文本不自动满足D的结构契约。"
+      ]
+    },
+    {
+      "evidenceId": "q067-evidence-10",
+      "sourceId": "pentaho-pdi-xml-input-stream-q067",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview/xml-input-stream-stax.md",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Large and complex XML structures"
+      },
+      "excerpt": "This step is designed for fast processing of large and complex XML structures.",
+      "excerptSha256": "sha256:d7027d975e728a842bc78d0a308823d48db1635151d5e35cd4b8eeb40a8d43ea",
+      "sourceArtifactSha256": "sha256:d498a96de642b63301b093cb9bc7f3cd05b799576cf69f122617deaf8ffb204a",
+      "localRelativePath": "data/ai-trainer-content/questions/q067/evidence/pdi-xml-input-stream.md",
+      "retrievedAt": "2026-07-15T23:10:24+08:00",
+      "usageBoundary": "大型复杂XML是适用场景，不表示小型XML不能使用其他XML输入步骤。",
+      "supportsClaims": [
+        "XML输入关注标签层级而非通用行列文本。"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "扩展名与内容契约分离",
+        "teachingPurpose": "用三个同名data.txt文件说明扩展名不能唯一决定解析器。",
+        "visualElement": "左侧分别展示竖线分隔、固定宽度和XML标签内容，并用大括号标出结构契约不同。"
+      },
+      {
+        "concept": "输入组件选择流程",
+        "teachingPurpose": "把来源检查、内容抽样、结构判断、解析器选择和Preview rows串成可执行流程。",
+        "visualElement": "中央决策树从数据库连接或文件分支出发，再按XML、简单分隔、多种文本和未知结构流向B、D、C、A或格式转换。"
+      },
+      {
+        "concept": "四种组件格式契约",
+        "teachingPurpose": "区分文件与目录、数据库与SQL、分隔符参数以及XML标签树的输入要求。",
+        "visualElement": "右侧四个契约框分别用文件、数据库、齿轮、XML树和rows图标展示A至D的数据路径。"
+      },
+      {
+        "concept": "A与C的重叠边界",
+        "teachingPurpose": "说明CSV File Input可读取某些TXT分隔内容，但题干的通用多格式措辞仍以A为最佳答案。",
+        "visualElement": "C卡用橙色三角和Text File Input子集说明，A卡用绿色唯一勾选并写通用CSV或固定宽度。"
+      },
+      {
+        "concept": "四选项结论",
+        "teachingPurpose": "让学习者一次看清题干落点和非绝对化边界。",
+        "visualElement": "底部A绿色勾选、B和D红叉、C橙色三角，右侧明确最佳答案A并提示不是所有.txt都只能选A。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview/text-file-input-cp",
+          "decision": "rejected",
+          "reason": "官方Text File Input页面提供完整参数表，但没有文件后缀、三种内容结构、四组件分流和A/C边界的统一教学图。"
+        },
+        {
+          "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview/csv-file-input",
+          "decision": "rejected",
+          "reason": "官方CSV页面能解释delimiter和子集关系，单独页面仍不能覆盖固定宽度、数据库与XML选择流程。"
+        },
+        {
+          "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview/table-input",
+          "decision": "rejected",
+          "reason": "官方Table Input页面只展示数据库连接和SQL契约，无法说明为何表格状TXT不等于Table Input。"
+        },
+        {
+          "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview/xml-input-stream-stax",
+          "decision": "rejected",
+          "reason": "官方XML页面解释StAX和XML结构，但没有与通用文本、分隔文本及题干四选项同屏比较。"
+        }
+      ],
+      "rejectionSummary": "四份Pentaho官方资料分别定义通用文本、分隔文本、数据库SQL和XML解析器契约，却没有单一现成图呈现同名.txt的多种内容、文件或数据库分流、A与C的包含关系和A至D题目结论。因此保留官方Markdown作事实证据，并用内置imagegen生成原创横版板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "pdi-input-parser-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q067/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q067/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:8843877ea64521568a09b642c9829616106fd6b49640b8c2ea901d3e23902103",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q067-teaching.webp",
+    "publishedWebpSha256": "sha256:18806ac0b98f60392314b4268d05dba87fa44d9e6e6dea305e8abe79d0aacecf",
+    "instructionalSummary": "1600×1000横版板书左侧用三个同名data.txt分别展示竖线分隔、固定宽度和XML标签内容，直接建立扩展名不等于格式契约的边界。中央决策树先区分数据库连接与文件，再通过打开前几行或Preview判断XML、简单分隔、多种文本或未知结构，并分别流向D、C、A或先转换格式；数据库分支流向B。右侧四个契约框画出A的文件或目录到字段转换、B的数据库和SQL、C的delimiter与enclosure、D的XML树和StAX。底部A绿色唯一勾选，B与D红叉，C橙色三角；右下明确题干最佳答案A，同时写出不是所有.txt都只能选A。原尺寸目检确认决策箭头、文件示例、SQL、XML树、A/C边界和四选项结论均清晰可辨。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "作者分析与封存盲答的 inputContentHash 均为 sha256:8ab04e503fdf7f10ce422a9f7d5993604c5c0478de042249254d0811af92ca41。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "作者分析、封存盲答和本次复核均对应第 67 题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者为 author:q067-pdi-input-parser-contract-20260715，复核者为封存盲答者 reviewer:q067-text-file-input-blind-20260715，身份与角色分离。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A 至 D 均有独立分析：A覆盖多种约定文本与固定宽度，B要求数据库连接和SQL，C面向分隔文本且与A存在子集重叠，D要求XML结构与解析器。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "Text File Input、CSV File Input、Table Input、XML输入、分隔文本、固定宽度、扩展名与格式契约及Preview rows均包含定义、机制、边界与关联概念。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "4个Pentaho工件、10条工件哈希、sourceId、官方URL、available状态和answer-fact用途均可核对；q067-evidence-01至03复用的pentaho-pdi-text-file-input-q064也与目录规范工件URL及哈希一致，q067本地副本字节相同。修复后的q067-evidence-01至07与原本已通过的08至10均能在对应冻结Markdown中逐字连续定位，excerptSha256全部匹配。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "逐字证据直接支持结论：Text File Input覆盖多种文本、CSV与Fixed length；CSV File Input处理多种分隔符且选项是Text File Input子集；Table Input经数据库连接和SQL读取；XML Input Stream使用StAX解析XML。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书绑定扩展名与内容契约分离、来源和结构决策树、四组件职责、A与C重叠边界及四选项结论，覆盖作者声明的全部教学目的。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "教学源图为1600×1000 PNG，源图哈希sha256:8843877ea64521568a09b642c9829616106fd6b49640b8c2ea901d3e23902103；发布WebP哈希sha256:18806ac0b98f60392314b4268d05dba87fa44d9e6e6dea305e8abe79d0aacecf，均与作者分析一致，提示词文件存在。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "目视复核确认同名data.txt分别展示分隔、固定宽度和XML内容；中央流程先区分数据库与文件，再按内容结构流向B、D、C或A；底部明确A是题干最佳答案，同时写明不是所有.txt都只能选A。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "来源答案、作者原答案、作者建议答案、作者评分答案与封存盲答均为A，复核比较状态为agrees。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者状态为confirmed，correction.required为false，originalAnswer与newAnswer均为A，reason为null且evidenceIds为空，未发生静默改答案。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "分析、来源与视觉引用使用纯文本、安全项目相对路径及公开HTTPS地址；未发现HTML注入、越界路径或敏感信息。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:b88efbb18585cb8e57ddeef4f3b333ca3e22209805f2a31a435e78e1aeec1500",
+    "independentAnswerContentHash": "sha256:c281611762e02175b341a07ea8bcbdec321efdb16a205104c45aaa62350f3593",
+    "reviewContentHash": "sha256:0e6d8e11810a28386d241b550261e87e95fa3e951a696b12de99291f72cc0806",
+    "reviewedContentHash": "sha256:b88efbb18585cb8e57ddeef4f3b333ca3e22209805f2a31a435e78e1aeec1500",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-15T23:29:14+08:00"
+}

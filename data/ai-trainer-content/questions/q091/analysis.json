@@ -1,0 +1,328 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 91,
+  "inputContentHash": "sha256:2aad20c15fc767f8ad1cf3e6f9b74fd4a8efe08292e64fabb920fdaceb0de9dc",
+  "authorAgent": "author:q091-independent-research",
+  "classification": {
+    "chapter": "机器学习与深度学习",
+    "knowledgePoint": "学习范式与训练信号",
+    "secondaryChapter": "半监督学习",
+    "difficulty": "容易",
+    "tags": [
+      "人工智能训练师初赛",
+      "监督学习",
+      "无监督学习",
+      "半监督学习",
+      "强化学习"
+    ]
+  },
+  "answerDecision": {
+    "originalAnswer": "D",
+    "proposedAnswer": "D",
+    "gradingAnswer": "D",
+    "status": "confirmed",
+    "reason": "题干要求识别“监督学习与无监督学习相结合”的学习方法。监督学习主要从带有已知正确结果的样本学习，无监督学习主要从无标签数据发现结构；半监督学习则在同一个训练问题中联合利用少量有标签样本与大量无标签样本，并可通过标签传播、自训练、伪标签或一致性约束让无标签数据参与模型更新。强化学习使用环境交互产生的奖励或惩罚作为反馈，信号结构不同。因此 D“半监督学习”是唯一符合题意的选项。这里的“相结合”不是先独立运行一套监督算法和一套无监督算法后简单拼接输出，而是对有标签与无标签数据进行联合建模。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "D",
+      "newAnswer": "D",
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "本题考查按照训练数据中的标签可用性和反馈信号区分监督、无监督、半监督与强化学习。核心不是比较四个名称是否都与机器学习有关，而是把题干的“监督与无监督相结合”还原为少量有标签数据与大量无标签数据在同一学习过程中的联合利用。",
+    "reasoningSteps": [
+      "先锁定判别维度：题干谈的是学习范式，应该比较训练时可获得的数据结构和反馈信号，而不是只比较最终任务名称或模型结构。",
+      "监督学习的典型训练集由特征 X 与对应目标 y 构成，模型依据预测与已知正确结果之间的误差更新；若只有这种标签监督，就没有体现题干中的无监督成分。",
+      "无监督学习的典型输入只有 X，没有训练时提供的目标 y，算法依靠相似性、距离、密度或重构目标发现簇、表示或分布结构；若完全没有标签，也没有体现题干中的监督成分。",
+      "半监督学习把少量有标签集合与大量无标签集合放入同一个学习问题。无标签样本可通过相似图上的标签传播、自训练伪标签或一致性约束影响模型，因此它同时使用标签监督和数据结构信息。",
+      "“相结合”应理解为数据与训练目标的联合利用：同一模型或协同目标在有标签损失和无标签结构约束之间传递信息，不是把两套互不关联的算法各跑一次再拼接结果。",
+      "强化学习的训练信号来自智能体在环境中采取动作后得到的奖励或惩罚，并通过策略更新追求长期回报；它既不是静态 X、y 监督，也不是题干所说的有标签与无标签样本联合训练。",
+      "逐项对照后，A 只覆盖无监督，B 只覆盖监督，C 使用环境奖惩，只有 D 对应少量有标签与大量无标签数据的联合学习，所以 D 唯一成立。"
+    ],
+    "terminology": [
+      {
+        "term": "监督学习",
+        "definition": "利用带有已知目标标签的训练样本学习从输入特征 X 到目标 y 的映射的学习范式。",
+        "mechanism": "模型产生预测后，以真实 y 计算损失或误差并更新参数，常见任务包括分类和回归。",
+        "boundary": "监督学习的关键是训练阶段有可用的目标或正确结果；仅在训练后人工解释聚类结果，不会把原本的无监督训练改成监督学习。",
+        "relatedConcepts": [
+          "带标签数据",
+          "分类",
+          "回归",
+          "监督损失"
+        ]
+      },
+      {
+        "term": "无监督学习",
+        "definition": "在没有训练目标标签的数据中发现结构、分布、表示或规律的学习范式。",
+        "mechanism": "算法依据样本间相似性、密度、重构误差或生成目标形成簇、低维表示或数据分布。",
+        "boundary": "无监督学习不是没有输入数据，而是没有作为正确答案提供的 y；算法输出簇编号也不等于训练时已有类别标签。",
+        "relatedConcepts": [
+          "无标签数据",
+          "聚类",
+          "降维",
+          "表示学习"
+        ]
+      },
+      {
+        "term": "半监督学习",
+        "definition": "在同一训练问题中联合使用少量有标签样本和大量无标签样本的学习范式。",
+        "mechanism": "常见方法利用自训练或伪标签扩大可监督样本，利用标签传播在相似图上传递类别信息，或用一致性约束让无标签样本参与参数更新。",
+        "boundary": "半监督不等于把一套监督算法和一套无监督算法的最终结果简单拼接；关键是有标签监督与无标签数据结构在联合目标、图或迭代反馈中相互作用。它也不同于只有少量有标签数据但完全丢弃无标签数据的普通监督学习。",
+        "relatedConcepts": [
+          "标签传播",
+          "自训练",
+          "伪标签",
+          "一致性正则化"
+        ]
+      },
+      {
+        "term": "强化学习",
+        "definition": "智能体通过与环境交互并依据奖励或惩罚学习策略的学习范式。",
+        "mechanism": "环境给出状态，智能体选择动作，随后接收奖励和后继状态，并更新策略或价值估计以提高长期累计回报。",
+        "boundary": "奖励评价动作后果，不是静态样本的目标标签；强化学习可以使用监督或无监督辅助目标，但其核心训练闭环仍是状态、动作、奖励和策略更新。",
+        "relatedConcepts": [
+          "状态",
+          "动作",
+          "奖励",
+          "策略"
+        ]
+      },
+      {
+        "term": "训练信号",
+        "definition": "训练过程中用于判断模型应如何更新的信息来源，包括目标标签、结构约束、重构目标或环境奖励等。",
+        "mechanism": "训练信号进入损失、目标函数或策略更新规则，决定参数变化的方向和强度。",
+        "boundary": "输出形式不能单独决定学习范式；同样是类别预测，可能来自监督、半监督甚至强化学习中的辅助模型，必须回看训练时实际使用的信号。",
+        "relatedConcepts": [
+          "目标函数",
+          "损失函数",
+          "反馈",
+          "标签可用性"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "无监督学习使用无标签数据发现模式或结构，只覆盖题干中的无监督一侧。它没有少量已知 y 所提供的监督信号，因此不能表达“监督与无监督相结合”。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "监督学习依赖带有已知正确结果的样本训练，预测误差来自 y。若把大量无标签样本排除在训练之外，就没有利用无监督数据结构，不符合题干的结合关系。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "强化学习围绕环境、状态、动作、奖励或惩罚和策略更新形成交互闭环。奖励信号与静态样本标签不同，也不等同于少量有标签和大量无标签数据的联合利用。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "correct",
+        "reason": "半监督学习的标准数据结构正是少量有标签样本加大量无标签样本，并让二者在同一模型、相似图或迭代训练目标中共同发挥作用，直接对应题干表述。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "标签可用性与学习范式",
+      "监督损失与无标签结构约束",
+      "半监督自训练与伪标签",
+      "图上的标签传播",
+      "一致性正则化",
+      "强化学习交互反馈闭环",
+      "任务类型与训练范式的区别"
+    ],
+    "commonPitfalls": [
+      "把“相结合”理解为软件工程上的两个算法模块串联或结果拼接；半监督的本质是有标签与无标签数据在同一学习目标中联合起作用。",
+      "把半监督误解为标签质量不高的弱监督；半监督关注的是部分样本有标签、部分样本无标签，弱监督关注标签可能不精确、不完整或有噪声。",
+      "认为只要训练集标签数量少就是半监督；如果无标签数据被丢弃，仍然只是小样本监督学习。",
+      "把强化学习的奖励当成普通类别标签；奖励依赖动作和环境转移，目标通常是长期累计回报。",
+      "根据最终输出是否有类别名来判断范式；正确判断应回到训练数据结构和参数更新所用的反馈信号。"
+    ],
+    "memoryAid": "看四种信号结构：全是 X+y、用误差更新是监督；只有 X、自己找结构是无监督；少量 X+y 加大量 X、在一个流程中联合训练是半监督；环境给状态，动作换奖惩并更新策略是强化。题干出现“监督与无监督相结合”，直接锁定半监督学习。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q091-evidence-01",
+      "sourceId": "google-ml-learning-signals-q091",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://developers.google.com/machine-learning/intro-to-ml/what-is-ml",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Supervised learning"
+      },
+      "excerpt": "Supervised learning models can make predictions after seeing lots of data with the correct answers.",
+      "excerptSha256": "sha256:b5325ab57098c70b6ccf3a2c2dfcd85665aa1bf24e385c7ca75d6529e7cb7da2",
+      "sourceArtifactSha256": "sha256:9a4354e5bb1bb84392a39c72d8d93c9017ca60dd3ea489265e098c58d47ac568",
+      "localRelativePath": "data/ai-trainer-content/questions/q091/evidence/google-ml-learning-signals.txt",
+      "retrievedAt": "2026-07-16T03:06:08.9179096+08:00",
+      "usageBoundary": "用于确认监督学习通过含已知正确结果的数据获得训练信号；入门定义不表示监督学习只包含分类或回归两种具体算法。",
+      "supportsClaims": [
+        "监督学习使用已知正确结果作为训练信号",
+        "B 只覆盖题干中的监督一侧",
+        "学习范式应按训练反馈而非输出名称判断"
+      ]
+    },
+    {
+      "evidenceId": "q091-evidence-02",
+      "sourceId": "google-ml-learning-signals-q091",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://developers.google.com/machine-learning/intro-to-ml/what-is-ml",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Unsupervised learning"
+      },
+      "excerpt": "An unsupervised learning model aims to identify meaningful patterns in a dataset.",
+      "excerptSha256": "sha256:8ed43db02b7b5d3245488f8b044c7b2b367e94b110381319265185126c8c11f4",
+      "sourceArtifactSha256": "sha256:9a4354e5bb1bb84392a39c72d8d93c9017ca60dd3ea489265e098c58d47ac568",
+      "localRelativePath": "data/ai-trainer-content/questions/q091/evidence/google-ml-learning-signals.txt",
+      "retrievedAt": "2026-07-16T03:06:08.9179096+08:00",
+      "usageBoundary": "用于确认无监督学习从数据中发现模式；不能据此把所有无标签训练都缩减为聚类，或否认生成、表示学习等其他目标。",
+      "supportsClaims": [
+        "无监督学习依靠无标签数据中的结构或模式",
+        "A 只覆盖题干中的无监督一侧",
+        "半监督需要保留无标签数据的结构贡献"
+      ]
+    },
+    {
+      "evidenceId": "q091-evidence-03",
+      "sourceId": "google-ml-learning-signals-q091",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://developers.google.com/machine-learning/intro-to-ml/what-is-ml",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Reinforcement learning"
+      },
+      "excerpt": "Reinforcement learning models make predictions by getting rewards or penalties based on actions performed within an environment.",
+      "excerptSha256": "sha256:727ba46accb4d1388f0940c212b115c7c2d29388f57e667e7f66e17b6f8e0cc1",
+      "sourceArtifactSha256": "sha256:9a4354e5bb1bb84392a39c72d8d93c9017ca60dd3ea489265e098c58d47ac568",
+      "localRelativePath": "data/ai-trainer-content/questions/q091/evidence/google-ml-learning-signals.txt",
+      "retrievedAt": "2026-07-16T03:06:08.9179096+08:00",
+      "usageBoundary": "用于区分强化学习的环境动作与奖惩反馈；不把这段入门描述扩张为强化学习全部数学目标或算法。",
+      "supportsClaims": [
+        "强化学习依靠环境中的动作后奖惩",
+        "奖励信号不同于静态样本标签",
+        "C 不符合题干的数据结合关系"
+      ]
+    },
+    {
+      "evidenceId": "q091-evidence-04",
+      "sourceId": "scikit-semi-supervised-learning-q091",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/modules/semi_supervised.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "1.14. Semi-supervised learning"
+      },
+      "excerpt": "Semi-supervised learning is a situation in which in your training data some of the samples are not labeled.",
+      "excerptSha256": "sha256:0a0bb9290d2017bb7b40ed70d15243872b258b8996671bfc68625a3921c8e13e",
+      "sourceArtifactSha256": "sha256:ed931f9362cf59094f82be9ac31f60d7030b86221d3e6ae4a88e28a01bacdc72",
+      "localRelativePath": "data/ai-trainer-content/questions/q091/evidence/scikit-semi-supervised-learning.txt",
+      "retrievedAt": "2026-07-16T03:06:08.9179096+08:00",
+      "usageBoundary": "用于确认半监督训练集中同时存在有标签和无标签样本；该实现文档不能把半监督学习限定为 scikit-learn 当前提供的分类器。",
+      "supportsClaims": [
+        "半监督学习的数据中只有部分样本带标签",
+        "D 直接对应题干描述",
+        "只有少量标签但丢弃无标签样本不构成半监督"
+      ]
+    },
+    {
+      "evidenceId": "q091-evidence-05",
+      "sourceId": "scikit-semi-supervised-learning-q091",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/modules/semi_supervised.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "1.14.2. Label Propagation"
+      },
+      "excerpt": "Both work by constructing a similarity graph over all items in the input dataset. The class label can be propagated to the unlabeled observations of the training set.",
+      "excerptSha256": "sha256:e3eda721cabca36bd6308e6383fc89181cf48f0267d932f463727e3f11ba83c8",
+      "sourceArtifactSha256": "sha256:ed931f9362cf59094f82be9ac31f60d7030b86221d3e6ae4a88e28a01bacdc72",
+      "localRelativePath": "data/ai-trainer-content/questions/q091/evidence/scikit-semi-supervised-learning.txt",
+      "retrievedAt": "2026-07-16T03:06:08.9179096+08:00",
+      "usageBoundary": "用于用标签传播举例说明有标签与无标签数据如何在同一相似图中相互作用；标签传播不是半监督学习唯一机制。",
+      "supportsClaims": [
+        "半监督方法可在全部样本的相似图上传播标签",
+        "无标签样本能够参与同一个学习过程",
+        "半监督不是两套互不相关算法结果的简单拼接"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "训练数据分流",
+        "teachingPurpose": "用同一数据池分出的四条流程建立统一比较基准，防止只背名称。",
+        "visualElement": "左侧共享数据池通过粗箭头进入监督、无监督、半监督和强化学习四条横向管线。"
+      },
+      {
+        "concept": "监督与无监督信号对照",
+        "teachingPurpose": "直接比较大量 X+y 的预测误差反馈与只有 X 的结构发现。",
+        "visualElement": "监督支路用成对彩色标签点、模型与红色误差回传箭头；无监督支路用蓝色无标签点和可见聚类输出。"
+      },
+      {
+        "concept": "半监督联合利用",
+        "teachingPurpose": "突出少量有标签与大量无标签数据在一个训练问题中的合流和反馈，而非两套算法拼接。",
+        "visualElement": "中央青绿色高亮支路把小型 X+y 集合与大型 X 集合合并到同一图模型，并用标签传播或伪标签箭头回流到未标记节点。"
+      },
+      {
+        "concept": "强化学习闭环",
+        "teachingPurpose": "把环境奖惩与静态样本标签区分开。",
+        "visualElement": "底部环境、状态、动作、奖励或惩罚、策略更新依次相连，并由回程箭头闭合到环境。"
+      },
+      {
+        "concept": "题干映射",
+        "teachingPurpose": "把文字条件落回半监督范式，形成考试记忆锚点。",
+        "visualElement": "底部结论条用箭头将“监督与无监督相结合”映射到“半监督学习”。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://developers.google.com/machine-learning/intro-to-ml/what-is-ml",
+          "decision": "rejected",
+          "reason": "官方课程包含无监督聚类等局部插图，但没有单张横版图同时呈现四种范式的标签比例、训练反馈和半监督合流机制。"
+        },
+        {
+          "sourceUrl": "https://scikit-learn.org/stable/modules/semi_supervised.html",
+          "decision": "rejected",
+          "reason": "官方用户指南的标签传播示意只覆盖半监督局部机制，不能完整对照监督、无监督与强化学习的训练信号。"
+        },
+        {
+          "sourceUrl": "https://scikit-learn.org/stable/auto_examples/semi_supervised/plot_semi_supervised_newsgroups.html",
+          "decision": "rejected",
+          "reason": "官方示例图主要比较分类性能，未把少量有标签与大量无标签数据的合流、伪标签反馈及强化学习闭环画成统一流程。"
+        }
+      ],
+      "rejectionSummary": "检索到的官方图只覆盖聚类、标签传播或性能比较的局部概念，没有单一视觉能够同时承担四范式数据结构、训练反馈和半监督非简单拼接边界的教学任务，因此生成专用科学板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q091/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q091/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:9406aff40d311fa43252e0a8ea8c3af5843b5ef8f619d537fe331647db4dd416",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "data-relationship",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q091-teaching.webp",
+    "publishedWebpSha256": "sha256:c608746158de0604b1da2a52240e2c244fca73865848a3cf2ba821ef65975467",
+    "instructionalSummary": "板书从共享数据池分出四条流程：监督学习用大量 X+y 和预测误差，无监督学习用 X 发现簇，半监督学习将少量 X+y 与大量 X 合流并通过标签传播或伪标签回馈同一模型，强化学习则用环境奖惩闭环更新策略。中央高亮和底部题干映射共同说明答案是 D，且半监督不是两套算法的简单拼接。"
+  },
+  "createdAt": "2026-07-16T03:11:04.3902984+08:00"
+}

@@ -1,0 +1,498 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 72,
+  "inputContentHash": "sha256:0b208d1d0c59252044914e943d5c6047c530a1ebf8acb86a5e3b9cec7eab4105",
+  "authorAgent": "author:q072-strict-blind",
+  "reviewerAgent": "reviewer:q072-etl-orchestration-blind-20260715",
+  "adjudicatorAgent": "adjudicator:q072-etl-orchestration-third-party-20260716",
+  "status": "ambiguous",
+  "originalAnswer": "D",
+  "authorAnswer": null,
+  "reviewerAnswer": null,
+  "finalAnswer": null,
+  "gradingAnswer": null,
+  "correction": {
+    "required": false,
+    "originalAnswer": "D",
+    "newAnswer": null,
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "人工智能训练师综合知识",
+    "knowledgePoint": "ETL 作业编排组成",
+    "secondaryChapter": "工作流、调度与任务依赖",
+    "difficulty": "困难",
+    "tags": [
+      "ETL",
+      "作业编排",
+      "DAG",
+      "时间调度",
+      "任务依赖",
+      "歧义题"
+    ]
+  },
+  "explanation": {
+    "examPoint": "识别 ETL 作业编排的组成与能力，并检查题干是否提供了足以排除唯一选项的限定。工作流、时间调度、调用转换和任务依赖都可能出现在正式作业模型中。",
+    "reasoningSteps": [
+      "先检查题干结构。“ETL 是通过建立（ ）进行……”若把四个选项逐一填入，只有部分搭配语法自然；但题尾又要求找“不正确”，说明题目实际想比较 ETL 作业编排相关能力，不能只靠病句强行选项。",
+      "核验 A 与 D。Pentaho 把 Job 定义为协调资源、执行和依赖的工作流模型，并说明 Job 聚合多个功能实现完整流程；Job hop 还明确规定后继 Job entry 的执行顺序和条件。因此任务流程与任务依赖都是作业控制结构。",
+      "核验 B。Pentaho 官方提供 Schedule a transformation or job 功能，可按具体时间启动，也可按秒、分钟、每周、每小时、每月或每年重复。设置时间调度是真实能力，只是可以不配置。",
+      "核验 C。Pentaho 的 Transformation job entry 在 Job 内运行已定义的 transformation，并被官方描述为作业编排与 ETL 处理之间的连接，因此调用相应转换任务也成立。",
+      "用 Airflow DAG 交叉验证。官方将 Schedule、Tasks、Task Dependencies 并列为执行工作流所需模型的属性，并指出声明任务依赖构成 DAG 结构。D 不仅不是明显错误，反而是 DAG 的核心结构。",
+      "四项都能成立，且题干没有限定产品、必需性、创建阶段或运行阶段，无法找出唯一“不正确”项。结论只能是歧义，评分答案为空。"
+    ],
+    "terminology": [
+      {
+        "term": "ETL 作业",
+        "definition": "ETL 作业是协调多个数据处理与外围任务的控制流模型，用来组织执行顺序、条件、依赖、调度和异常处理。",
+        "mechanism": "作业由 Job entry 或任务节点构成，节点通过 hop 或依赖边连接；调度器按时间或事件创建运行，随后依据依赖和状态执行节点。",
+        "boundary": "作业负责编排，不等同于 transformation 内部逐行处理数据的步骤网络；不同产品对 Job、Workflow、DAG 的命名不同。",
+        "relatedConcepts": [
+          "任务流程",
+          "控制流",
+          "Job entry",
+          "DAG",
+          "异常处理"
+        ]
+      },
+      {
+        "term": "时间调度",
+        "definition": "时间调度按指定时间或重复周期触发作业或转换运行。",
+        "mechanism": "常见配置包括立即运行、指定日期时间、单次运行以及按秒、分钟、小时、周、月或年重复。",
+        "boundary": "时间调度是可用的触发方式而非每个 ETL 作业的必需字段；手工、事件或数据到达也可触发作业。题干未把“可选”限定为“不正确”。",
+        "relatedConcepts": [
+          "Schedule",
+          "周期任务",
+          "触发器",
+          "立即运行",
+          "事件触发"
+        ]
+      },
+      {
+        "term": "任务依赖关系",
+        "definition": "任务依赖关系规定哪些任务必须先完成，以及后继任务在什么顺序和条件下执行。",
+        "mechanism": "有向边连接上游与下游任务，调度器检查前序状态和触发规则后放行后继节点；这些边共同形成 DAG 或 Job 控制流。",
+        "boundary": "依赖关系是作业结构核心，但不描述节点内部对数据执行何种转换；依赖边也不必然只表示成功路径，还可表达失败或无条件分支。",
+        "relatedConcepts": [
+          "上游任务",
+          "下游任务",
+          "Job hop",
+          "执行顺序",
+          "触发条件"
+        ]
+      },
+      {
+        "term": "Transformation job entry",
+        "definition": "Transformation job entry 是 Pentaho Job 中调用既有 transformation 的任务入口。",
+        "mechanism": "作业节点引用 transformation 路径或仓库名称，运行该转换并可传递参数、接收结果、等待远程完成或沿后续 hop 继续。",
+        "boundary": "它证明作业可以调用转换任务，但不是说所有 ETL 产品都使用同名组件；其他平台可能称为 operator、activity 或 task。",
+        "relatedConcepts": [
+          "调用转换任务",
+          "ETL 处理",
+          "参数传递",
+          "作业节点",
+          "子流程"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "correct",
+        "reason": "官方资料把 Job 描述为工作流模型，并说明 Job 聚合多个功能以实现完整过程。建立任务流程是 ETL 作业编排的基本职责，不能作为唯一“不正确”项。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "correct",
+        "reason": "Pentaho 官方支持按具体时间或重复周期调度 transformation 和 job。时间调度虽然可选，却是正式的作业运行能力；题干没有说“每个作业都必须建立的结构”，因此不能据可选性判错。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "correct",
+        "reason": "Transformation job entry 明确在 Job 内运行先前定义的 transformation，并连接作业编排与 ETL 处理。调用相应转换任务是典型作业节点行为。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "correct",
+        "reason": "Pentaho Job 直接协调 ETL 活动依赖，Job hop 规定执行顺序和条件；Airflow 也明确说声明任务依赖构成 DAG 结构。D 反而是作业或 DAG 的核心，历史答案缺乏事实支持。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "ETL 作业与转换",
+      "DAG 任务模型",
+      "时间与事件触发",
+      "上游下游依赖",
+      "Job hop 条件",
+      "单选题唯一性"
+    ],
+    "commonPitfalls": [
+      "把历史答案当作事实依据。D 任务依赖关系被两个官方工作流体系明确列为核心结构。",
+      "把可选能力误判为错误能力。时间调度不必出现在每个作业中，但确实是 ETL 平台正式支持的运行方式。",
+      "仅按“建立”后的中文搭配选择 A 或 D。题干本身语法残缺，不能用病句消除专业事实上的多项成立。",
+      "把 Job 与 Transformation 混为一体。Job 负责编排，Transformation 负责数据处理；Job 调用 Transformation 正是二者的正常连接。",
+      "发现历史 D 错误后直接改成 B。B 也有官方支持，缺少“必需组成”之类限定时不能形成新的唯一答案。"
+    ],
+    "memoryAid": "作业编排四件套：流程装任务，时间来触发，依赖定先后，节点调转换。四件都真却问唯一错误，先判题目条件不足。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q072-evidence-01",
+      "sourceId": "pentaho-pdi-job-orchestration-q072",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/basic-concepts-of-pdi.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Basic concepts of ETL in PDI"
+      },
+      "excerpt": "PDI uses a workflow metaphor as building blocks for transforming your data and other tasks. Workflows are built using steps or entries as you create transformations and jobs.",
+      "excerptSha256": "sha256:765289713e9b8787b432994653aa51d16c218f56ca91779668af6799def0435a",
+      "sourceArtifactSha256": "sha256:519ab53ad2c46fcd7159ac0e40cfe7a438f3f3a8f7932f685349ed4dd9442c24",
+      "localRelativePath": "data/ai-trainer-content/questions/q072/evidence/pentaho-pdi-basic-concepts.md",
+      "retrievedAt": "2026-07-15T23:54:10+08:00",
+      "usageBoundary": "用于确认 PDI 以 workflow、steps、entries、transformations 和 jobs 组织 ETL；不把该产品术语当作所有平台唯一命名。",
+      "supportsClaims": [
+        "A 任务流程有正式工作流模型支持。",
+        "ETL 数据处理可以由工作流组件组织。"
+      ]
+    },
+    {
+      "evidenceId": "q072-evidence-02",
+      "sourceId": "pentaho-pdi-job-orchestration-q072",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/basic-concepts-of-pdi.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Jobs"
+      },
+      "excerpt": "Jobs are workflow-like models for coordinating resources, execution, and dependencies of ETL activities.",
+      "excerptSha256": "sha256:bd7181715a55b28b7698e83e0308a07aec85cbd29d0aca47b1c79b31764f8636",
+      "sourceArtifactSha256": "sha256:519ab53ad2c46fcd7159ac0e40cfe7a438f3f3a8f7932f685349ed4dd9442c24",
+      "localRelativePath": "data/ai-trainer-content/questions/q072/evidence/pentaho-pdi-basic-concepts.md",
+      "retrievedAt": "2026-07-15T23:54:10+08:00",
+      "usageBoundary": "用于直接核验 Job 同时属于工作流并协调依赖；限定于 ETL 作业控制层，不代替 transformation 内部数据流定义。",
+      "supportsClaims": [
+        "A 任务流程与 D 任务依赖关系都属于 Job。",
+        "历史 D 与官方 Job 定义直接冲突。"
+      ]
+    },
+    {
+      "evidenceId": "q072-evidence-03",
+      "sourceId": "pentaho-pdi-job-orchestration-q072",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/basic-concepts-of-pdi.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Jobs"
+      },
+      "excerpt": "Jobs aggregate individual pieces of functionality to implement an entire process.",
+      "excerptSha256": "sha256:7b795a669e241911aeea2519a9ca9eec723c107d29fd1011d105e016bfcd74b9",
+      "sourceArtifactSha256": "sha256:519ab53ad2c46fcd7159ac0e40cfe7a438f3f3a8f7932f685349ed4dd9442c24",
+      "localRelativePath": "data/ai-trainer-content/questions/q072/evidence/pentaho-pdi-basic-concepts.md",
+      "retrievedAt": "2026-07-15T23:54:10+08:00",
+      "usageBoundary": "用于说明 Job 将多个功能组成完整流程；不推断任何任意功能都必须属于单一 Job。",
+      "supportsClaims": [
+        "任务流程可聚合多个功能节点。",
+        "A 是作业编排的真实描述。"
+      ]
+    },
+    {
+      "evidenceId": "q072-evidence-04",
+      "sourceId": "pentaho-pdi-job-orchestration-q072",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/basic-concepts-of-pdi.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Jobs"
+      },
+      "excerpt": "Job hops specify the execution order and the condition on which the next job entry will be executed.",
+      "excerptSha256": "sha256:340e88b853e5f70a7dee31ce6172c328aec3a919aeaeaf1f3b0b4140a58227ac",
+      "sourceArtifactSha256": "sha256:519ab53ad2c46fcd7159ac0e40cfe7a438f3f3a8f7932f685349ed4dd9442c24",
+      "localRelativePath": "data/ai-trainer-content/questions/q072/evidence/pentaho-pdi-basic-concepts.md",
+      "retrievedAt": "2026-07-15T23:54:10+08:00",
+      "usageBoundary": "用于确认依赖边或 hop 规定后继任务的执行顺序和条件；不把所有依赖简化成单一成功条件。",
+      "supportsClaims": [
+        "D 任务依赖关系决定执行先后与条件。",
+        "D 是控制流核心而非错误项。"
+      ]
+    },
+    {
+      "evidenceId": "q072-evidence-05",
+      "sourceId": "pentaho-pdi-schedule-job-102-q072",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/10.2-data-integration/schedule-perspective-in-the-pdi-client/schedule-a-transformation-or-job.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Schedule a transformation or job"
+      },
+      "excerpt": "You can schedule transformations and jobs to run at specific times by performing the following steps:",
+      "excerptSha256": "sha256:ce19e33008477690d8ca201adfc9b7b669bf3ce6fcda9224e4486526dba348f2",
+      "sourceArtifactSha256": "sha256:159cadc41fef6406b56f5fea92aa42421607a59afbb0ee400e39462bdc34b5e6",
+      "localRelativePath": "data/ai-trainer-content/questions/q072/evidence/pentaho-schedule-transformation-job-102.md",
+      "retrievedAt": "2026-07-15T23:54:10+08:00",
+      "usageBoundary": "Pentaho 10.2 官方调度页面用于证明 B 是产品支持能力；版本差异不影响“可按指定时间运行”这一通用事实，也不表示所有作业必须配置时间表。",
+      "supportsClaims": [
+        "B 设置时间调度是真实 ETL 平台能力。",
+        "Transformation 与 Job 均可被定时运行。"
+      ]
+    },
+    {
+      "evidenceId": "q072-evidence-06",
+      "sourceId": "pentaho-pdi-schedule-job-102-q072",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/10.2-data-integration/schedule-perspective-in-the-pdi-client/schedule-a-transformation-or-job.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Schedule a transformation or job"
+      },
+      "excerpt": "select **Run Once** to run the transformation or job once or select **Seconds**, **Minutes**, **Weekly**, **Hourly**, **Monthly**, or **Yearly** to run it at regular intervals.",
+      "excerptSha256": "sha256:25e89ad50e3aacc0e2427d15690fe02642d79814fc055975c2e8e658f2c81235",
+      "sourceArtifactSha256": "sha256:159cadc41fef6406b56f5fea92aa42421607a59afbb0ee400e39462bdc34b5e6",
+      "localRelativePath": "data/ai-trainer-content/questions/q072/evidence/pentaho-schedule-transformation-job-102.md",
+      "retrievedAt": "2026-07-15T23:54:10+08:00",
+      "usageBoundary": "用于核验单次与周期调度的具体存在；不把列出的周期穷举为所有可用调度表达。",
+      "supportsClaims": [
+        "时间调度可配置为单次或周期运行。",
+        "不能仅因 B 可选就判定其不正确。"
+      ]
+    },
+    {
+      "evidenceId": "q072-evidence-07",
+      "sourceId": "pentaho-pdi-transformation-job-entry-q072",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-job-entries-reference-overview/transformation-job-entry-cp.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Transformation job entry"
+      },
+      "excerpt": "The **Transformation** job entry runs a previously defined transformation within a job. It provides the link between your job orchestration and your ETL processing.",
+      "excerptSha256": "sha256:b3a284729f056a5c32a0f9fcf56e5967ba4be9ca68ef1849720c5e5f90de31b5",
+      "sourceArtifactSha256": "sha256:f1b5952728a18afdf64bbb04da595e3f73c30dd27ae7855d16b24838cb58f7fb",
+      "localRelativePath": "data/ai-trainer-content/questions/q072/evidence/pentaho-transformation-job-entry.md",
+      "retrievedAt": "2026-07-15T23:54:10+08:00",
+      "usageBoundary": "用于直接证明 Pentaho Job 能调用既有 Transformation；组件名称和配置字段限定于 PDI，不泛化为其他平台同名实现。",
+      "supportsClaims": [
+        "C 调用相应转换任务有直接官方支持。",
+        "Job 编排与 ETL 处理可通过 Transformation job entry 连接。"
+      ]
+    },
+    {
+      "evidenceId": "q072-evidence-08",
+      "sourceId": "pentaho-pdi-transformation-job-entry-q072",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-job-entries-reference-overview/transformation-job-entry-cp.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Transformation job entry example"
+      },
+      "excerpt": "Run a transformation that populates the table.",
+      "excerptSha256": "sha256:a91850e307184d3b7abd2f4bb70fa0f0ee278074b5195b3bb75e9694753e6f81",
+      "sourceArtifactSha256": "sha256:f1b5952728a18afdf64bbb04da595e3f73c30dd27ae7855d16b24838cb58f7fb",
+      "localRelativePath": "data/ai-trainer-content/questions/q072/evidence/pentaho-transformation-job-entry.md",
+      "retrievedAt": "2026-07-15T23:54:10+08:00",
+      "usageBoundary": "用于给出 Job 调用 Transformation 的直接示例；表填充只是示例场景，不限定 Transformation 的全部用途。",
+      "supportsClaims": [
+        "作业节点可以运行负责数据处理的转换。",
+        "C 不是可排除的错误陈述。"
+      ]
+    },
+    {
+      "evidenceId": "q072-evidence-09",
+      "sourceId": "apache-airflow-330-dags-q072",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://airflow.apache.org/docs/apache-airflow/3.3.0/core-concepts/dags.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Dags"
+      },
+      "excerpt": "A Dag is a model that encapsulates everything needed to execute a workflow. Some Dag attributes include the following:",
+      "excerptSha256": "sha256:0d7cce04dd99dfebaac8275c25ccc62769ae862c61f098739194a029915e0c5a",
+      "sourceArtifactSha256": "sha256:c0e59f3b296c3affe69f496838a5053c1cbe032dc3269c2aea68c0bee5e5e96e",
+      "localRelativePath": "data/ai-trainer-content/questions/q072/evidence/apache-airflow-3.3.0-dags.html",
+      "retrievedAt": "2026-07-15T23:54:10+08:00",
+      "usageBoundary": "Airflow 3.3.0 用作独立工作流体系的交叉验证；不把 Airflow DAG 当成题库的指定产品，也不替代 Pentaho 直接证据。",
+      "supportsClaims": [
+        "DAG 封装执行工作流所需信息。",
+        "A 任务流程属于通用编排模型。"
+      ]
+    },
+    {
+      "evidenceId": "q072-evidence-10",
+      "sourceId": "apache-airflow-330-dags-q072",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://airflow.apache.org/docs/apache-airflow/3.3.0/core-concepts/dags.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Dags"
+      },
+      "excerpt": "When the workflow should run.",
+      "excerptSha256": "sha256:5b6efd4d6160c6f5e68d91ec2273c58cf6c47952e652a7f88f8ef5ff5d6e1d18",
+      "sourceArtifactSha256": "sha256:c0e59f3b296c3affe69f496838a5053c1cbe032dc3269c2aea68c0bee5e5e96e",
+      "localRelativePath": "data/ai-trainer-content/questions/q072/evidence/apache-airflow-3.3.0-dags.html",
+      "retrievedAt": "2026-07-15T23:54:10+08:00",
+      "usageBoundary": "该短摘录来自 Airflow DAG 的 Schedule 属性说明；仅用于确认工作流模型包含何时运行的信息，不证明时间表是每个 DAG 的强制项。",
+      "supportsClaims": [
+        "Schedule 回答工作流何时运行。",
+        "B 与 DAG 编排属性一致。"
+      ]
+    },
+    {
+      "evidenceId": "q072-evidence-11",
+      "sourceId": "apache-airflow-330-dags-q072",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://airflow.apache.org/docs/apache-airflow/3.3.0/core-concepts/dags.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Task Dependencies"
+      },
+      "excerpt": "Declaring these dependencies between tasks is what makes up the Dag structure.",
+      "excerptSha256": "sha256:0f3b191cc0d2f536458ad29af2071a542ff1d1c94a8da03934ae97c00897b416",
+      "sourceArtifactSha256": "sha256:c0e59f3b296c3affe69f496838a5053c1cbe032dc3269c2aea68c0bee5e5e96e",
+      "localRelativePath": "data/ai-trainer-content/questions/q072/evidence/apache-airflow-3.3.0-dags.html",
+      "retrievedAt": "2026-07-15T23:54:10+08:00",
+      "usageBoundary": "用于确认任务依赖构成 DAG 结构这一通用事实；不把 Airflow 的声明语法套用到 Pentaho Job 文件。",
+      "supportsClaims": [
+        "D 任务依赖关系是 DAG 核心结构。",
+        "历史答案 D 不能作为唯一不正确项。"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "作业与 DAG 总体结构",
+        "teachingPurpose": "把任务流程、时间触发、依赖边和转换调用放入同一个编排框架，直观看到它们不是互斥答案。",
+        "visualElement": "左侧大框“作业 / DAG”包含时钟、任务节点、依赖箭头、Transformation job entry 和 Extract、Transform、Load。"
+      },
+      {
+        "concept": "四选项逐项映射",
+        "teachingPurpose": "让学习者看到 A、B、C、D 分别对应 Tasks、Schedule、Call Transformation、Dependencies，且都有官方支撑。",
+        "visualElement": "右侧四张绿色选项卡均带勾和“有官方支持”，D 另以橙色箭头标出“D 恰是 DAG 核心”。"
+      },
+      {
+        "concept": "时间触发与任务依赖",
+        "teachingPurpose": "区分何时创建运行与运行内部先后关系，同时说明二者都属于作业编排信息。",
+        "visualElement": "左侧时钟箭头进入任务流，任务节点之间以实线和红色虚线依赖箭头连接，并明确标注“任务依赖”。"
+      },
+      {
+        "concept": "单选条件不足",
+        "teachingPurpose": "阻止学习者在发现历史 D 错误后，未经证据改选另一个单项答案。",
+        "visualElement": "底部红色警示框说明题干问“不正确”但四项均可成立，旁注不能把历史 D 改成另一个单项答案。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/basic-concepts-of-pdi",
+          "decision": "rejected",
+          "reason": "官方 Job 与 hop 示例可展示工作流和依赖，但单张产品图没有时间调度、Transformation job entry 与四选项映射，无法独立解释歧义。"
+        },
+        {
+          "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/10.2-data-integration/schedule-perspective-in-the-pdi-client/schedule-a-transformation-or-job",
+          "decision": "rejected",
+          "reason": "官方 Schedule 窗口截图只展示时间设置，不能覆盖任务流程、依赖结构、转换调用和历史 D 的问题。"
+        },
+        {
+          "sourceUrl": "https://airflow.apache.org/docs/apache-airflow/3.3.0/core-concepts/dags.html",
+          "decision": "rejected",
+          "reason": "官方 basic DAG 图能说明任务与依赖，但不含 Pentaho Transformation job entry，也没有中文四选项及单选条件不足的教学结论。"
+        }
+      ],
+      "rejectionSummary": "官方候选分别覆盖流程依赖、时间调度或 DAG，但没有一张图能同时映射四个选项并解释为何历史 D 与单选唯一性都不成立，因此生成受证据约束的综合板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "q072-etl-job-composition-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q072/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q072/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:4c9efee3b38362c3bce87d1fc532b95debd58356dc5f3baaf23139a470004ab1",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "structure",
+        "hierarchy",
+        "comparison",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q072-teaching.webp",
+    "publishedWebpSha256": "sha256:47decc31d9374627babb98089939f1379f6a273856f6e752a521bf41825dd005",
+    "instructionalSummary": "板书把作业或 DAG 中的时间触发、任务流程、任务依赖、调用转换和 ETL 处理串成完整图，再将 A、B、C、D 全部映射为有官方支持的能力，突出 D 是 DAG 核心并说明题目缺少唯一错误项。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "input、封存盲答和作者分析的 questionNumber 均为 72，inputContentHash 均为 sha256:0b208d1d0c59252044914e943d5c6047c530a1ebf8acb86a5e3b9cec7eab4105。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "题干、四个选项、11 条证据、教学图和复核对象都明确绑定第 072 题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份为 author:q072-strict-blind，复核身份为 reviewer:q072-etl-orchestration-blind-20260715；封存盲答声明未读取作者分析，两个阶段身份和输入边界分离。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "作者逐项覆盖 A 任务流程、B 设置时间调度、C 调用相应转换任务和 D 任务依赖关系；四项均给出结论、官方证据和适用边界。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "ETL 作业、时间调度、任务依赖关系和 Transformation job entry 的定义、机制、边界及相关概念完整，且正确区分 Job 编排层与 Transformation 数据处理层。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "11 条摘录均能在四份本地官方工件中逐字命中；摘录 SHA、工件 SHA、source-catalog SHA 和本地路径逐项一致，四个 sourceId 均可回溯至 Pentaho 或 Apache 官方文档。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "Pentaho Basic concepts 直接支持 workflow、完整 process、Job dependencies 和 hop 执行顺序；调度文档支持按具体时间及周期运行；Transformation job entry 支持 Job 调用既有转换；Airflow 明确 Schedule、Tasks、Task Dependencies 均属 DAG 属性，并说明依赖构成 DAG 结构。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "教学图把时间触发、任务流程、任务依赖、Transformation job entry 和 ETL 处理串成一张作业或 DAG 图，并将 A、B、C、D 与相应结构一一映射。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "源 PNG 与发布 WebP 均存在且为 1600×1000；实算 SHA 分别为 sha256:4c9efee3b38362c3bce87d1fc532b95debd58356dc5f3baaf23139a470004ab1 和 sha256:47decc31d9374627babb98089939f1379f6a273856f6e752a521bf41825dd005，与 analysis 完全一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "源图和发布图目视清晰，箭头、节点与文字无关键错漏；“D 恰是 DAG 核心”与 Airflow 关于任务依赖构成 DAG 结构的原文一致，四项有官方支持及单选条件不足的结论没有超出证据。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "封存盲答 independentAnswer 为 null，作者 proposedAnswer 和 gradingAnswer 均为 null，作者 status 为 ambiguous；两阶段对“无法唯一作答”的表示一致。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者没有把歧义题伪装为答案纠正：correction.required 为 false，originalAnswer 保留 D，newAnswer 和 reason 为 null，evidenceIds 为空，符合 ambiguous 审计契约。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "分析、证据和教学图均为 ETL 技术教学内容，不包含密钥、凭据、个人敏感信息、危险操作或不受控外部输入。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:23c183f288e2f94580b2960b65cf806020c85386cbc7abb048afe1a580f63367",
+    "independentAnswerContentHash": "sha256:1781a4519d3b31a92356884180f484a8d55e7457570f06fbc5705f83907724b2",
+    "reviewContentHash": "sha256:92c96d12d1a7d46fb44c4a0ad76f1c7fbfcf2874b0f1660836c00f4dc9cc780d",
+    "reviewedContentHash": "sha256:23c183f288e2f94580b2960b65cf806020c85386cbc7abb048afe1a580f63367",
+    "adjudicationContentHash": "sha256:44916dd1909c8de349b39e44dd7e3f9653228b02b86b0c99a13410acde430118"
+  },
+  "resolvedAt": "2026-07-16T00:40:58+08:00"
+}

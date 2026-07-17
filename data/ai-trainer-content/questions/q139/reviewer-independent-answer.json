@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 139,
+  "inputContentHash": "sha256:6a3d1303831d4fc3b4c7f3fba7f3cac350f1d97ec9bd1e9b53999c3ec1fe1a0f",
+  "reviewerAgent": "reviewer:q139-zero-contact-blind-20260716",
+  "reviewStage": "blind-independent-answer",
+  "independentAnswer": "D",
+  "confidence": "medium",
+  "rationale": "删除含缺失值的记录或字段，以及使用统计量、模型或相邻观测进行数据插补，都是直接且常见的缺失值处理方法。数据标注的目标是为样本添加类别或其他监督信息，并不用于修复缺失观测，因此 D 是最明确的不包括项。",
+  "uncertaintyReasons": [
+    "C“数据变换”不是常见缺失值处理方法的精确名称，按狭义分类也可能被视为不包括项；但广义数据变换可涵盖缺失标记、类别编码、替换或派生特征。题干没有说明分类口径，因此 D 的唯一性来自其与缺失值处理最明显无关。"
+  ],
+  "blindReviewDeclaration": {
+    "authorAnalysisRead": false,
+    "authorIdentityKnown": false,
+    "allowedInputs": [
+      "question",
+      "questionType",
+      "options"
+    ]
+  },
+  "createdAt": "2026-07-16T08:31:40.0287364+08:00"
+}

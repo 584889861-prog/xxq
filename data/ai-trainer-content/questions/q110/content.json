@@ -1,0 +1,636 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 110,
+  "inputContentHash": "sha256:8c72a77fc7f47615f11c750f0c03cc1f231be31fc91df87c9df5840f74ee6fa6",
+  "authorAgent": "author:q110-test-environment-result-correctness-20260716",
+  "reviewerAgent": "reviewer:q110-zero-contact-20260716",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "D",
+  "authorAnswer": "D",
+  "reviewerAnswer": "D",
+  "finalAnswer": "D",
+  "gradingAnswer": "D",
+  "correction": {
+    "required": false,
+    "originalAnswer": "D",
+    "newAnswer": "D",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "人工智能训练师综合知识",
+    "knowledgePoint": "测试环境适用性与测试结果正确性",
+    "secondaryChapter": "目标环境保真度、测试结果质量与符合性判断边界",
+    "difficulty": "中等",
+    "tags": [
+      "软件测试",
+      "测试环境",
+      "运行环境",
+      "环境保真度",
+      "测试结果",
+      "真实性",
+      "正确性",
+      "一致性",
+      "可靠性",
+      "符合性测试"
+    ]
+  },
+  "explanation": {
+    "examPoint": "本题考查测试环境适用性对测试结果的影响，并要求识别来源固定句式中的“真实性和正确性”；同时需区分正确性、一致性、符合性结论与结果可靠性。",
+    "reasoningSteps": [
+      "先识别题型。题干不是开放式询问环境可能影响哪些性质，而是在一段既有表述中补一个词；因此应同时核对固定句式和技术机制。",
+      "测试环境由硬件、操作系统、运行库、中间件、数据库、网络、外部服务、工具、配置和测试数据等共同构成。目标运行环境规定软件真实部署时面对的条件。",
+      "环境适用性的核心是保真度：测试环境应足以代表目标运行环境。ISTQB 把 fidelity 定义为环境项代表或偏离生产环境的程度，NASA 也要求使用运行环境或高保真测试环境。",
+      "如果版本、配置、数据或依赖存在偏差，同一输入可能走不同执行路径，或由测试工具、模拟器和观测装置产生环境伪影。结果会表现为本来正确却失败的假失败，或真实缺陷未被暴露的漏缺陷。",
+      "测试结果的真实性关注观测是否来自目标相关的真实系统行为，而不是由不适合的环境制造；正确性关注观测与预期结果、测试预言机和实际行为是否吻合。两者共同决定结果能否支撑正确结论。",
+      "公开专利 CN110196806A 的背景技术完整复现题干句式，缺词明确是“正确性”；LY/T 3127—2019 也逐字列出“审查测试结果的真实性和正确性”。",
+      "排除 A 的固定缺词地位：一致性通常比较不同记录、测试数据、报告、实际过程或重复运行是否相符。LY/T 3127—2019 把记录/报告一致性与结果真实性/正确性分成不同条目。",
+      "排除 B：合格性或符合性是把测试结果与规范、接受准则比较后形成的下游 pass/fail 判断。NIST 明确说明一次测试结果是 pass 或 fail，且全部通过也不能保证实现对未测试区域必然符合。",
+      "审慎处理 C：现代 ISTQB 明确写测试环境影响 the reliability of test results，并要求测试环境中的通过或失败在生产环境得到相同结果。因此可靠性是相关且真实的工程影响，不能说它与环境无关。",
+      "但 C 不是本题固定原句的缺词。若把题干改成开放问题“环境会影响测试结果的哪些属性”，正确性、可靠性、可复现性甚至准确性都可能被影响；本题之所以可单选，是因为它复现了特定中文表述。",
+      "NIST 要求符合性测试结果客观、可复现、无歧义且准确，说明这些性质应分维度理解：可复现不自动等于准确，准确也不自动证明完整符合。",
+      "完成计分检查：原答案 D 与固定句式、行业标准中文搭配及环境偏差因果链一致，保留 C 的现代术语边界后仍不需要修改本题计分答案。"
+    ],
+    "terminology": [
+      {
+        "term": "测试环境",
+        "definition": "为执行测试而配置的硬件、软件、网络、数据、工具、服务、接口和场地等条件集合。",
+        "mechanism": "它承载被测对象、输入、依赖、执行与观测；其中任一版本或配置都可能改变软件行为或测量结果。",
+        "boundary": "测试环境不必与生产环境逐项物理相同，但必须满足测试目的所需的代表性、可控性和保真度；不同测试级别可采用不同环境。",
+        "relatedConcepts": [
+          "测试床",
+          "模拟器",
+          "测试数据",
+          "配置管理"
+        ]
+      },
+      {
+        "term": "目标运行环境",
+        "definition": "被测软件实际部署、运行并接受业务输入的预期环境，也可称生产环境或操作环境。",
+        "mechanism": "它定义真实版本、资源、网络、依赖、数据和负载条件，是判断测试环境是否具有代表性的参照。",
+        "boundary": "目标环境可能有多个合法变体；测试不能只代表其中一个变体却把结论无条件外推到全部部署场景。",
+        "relatedConcepts": [
+          "生产环境",
+          "操作环境",
+          "部署配置",
+          "环境矩阵"
+        ]
+      },
+      {
+        "term": "环境保真度",
+        "definition": "测试环境项代表或偏离生产环境的程度。",
+        "mechanism": "通过对齐版本、配置、数据分布、外部依赖、网络、时序和资源限制，使测试中的行为对真实运行条件具有解释力。",
+        "boundary": "高保真不等于复制生产数据或取消隔离；隐私、安全、成本和破坏性测试可能要求受控替身，并需记录差异及其影响。",
+        "relatedConcepts": [
+          "代表性",
+          "测试替身",
+          "仿真",
+          "环境差异"
+        ]
+      },
+      {
+        "term": "测试结果真实性",
+        "definition": "本题来源语境中指测试观测真实反映目标相关软件行为，而非由错误环境、错误版本、工具缺陷或记录失真制造。",
+        "mechanism": "通过高保真环境、受控输入、配置追踪、工具校准和原始结果留存，降低环境伪影与证据失真。",
+        "boundary": "“真实性”不是 ISO/IEC 25010 中测试结果的统一正式质量子特性；它是该中文材料的结果可信语义，不能与安全属性 authenticity 或数据来源认证混为一谈。",
+        "relatedConcepts": [
+          "证据真实性",
+          "环境伪影",
+          "可追溯性",
+          "目标代表性"
+        ]
+      },
+      {
+        "term": "测试结果正确性",
+        "definition": "测试观测、记录和判定与测试预言机、期望结果及目标条件下实际行为相符的程度。",
+        "mechanism": "将实际输出、状态、性能或事件序列与明确的预期结果和接受准则比较，识别错误观测与错误判断。",
+        "boundary": "结果正确性不同于被测产品的功能正确性；一次测试结果记录正确，也不证明未覆盖功能全部正确。",
+        "relatedConcepts": [
+          "预期结果",
+          "测试预言机",
+          "准确性",
+          "误判"
+        ]
+      },
+      {
+        "term": "一致性",
+        "definition": "两个或多个记录、数据、报告、过程、环境快照或重复执行结果之间相符的程度。",
+        "mechanism": "通过版本固定、随机种子控制、配置快照和统一记录格式，使重复执行或多份证据能够比较。",
+        "boundary": "一致不代表正确；两个运行可以稳定地产生同一个错误结果。环境不适合也可能损害一致性，但本题固定句式未以它作为缺词。",
+        "relatedConcepts": [
+          "可重复性",
+          "可复现性",
+          "记录一致性",
+          "确定性"
+        ]
+      },
+      {
+        "term": "合格性或符合性",
+        "definition": "实现、产品或过程满足规定要求、规范或接受准则的状态。",
+        "mechanism": "依据测试证据对具体要求作 pass/fail 判断，再形成符合或不符合结论。",
+        "boundary": "它是基于结果的下游结论，不是结果本身的真实性或正确性；有限测试全部通过也不能证明未测试区域必然符合。",
+        "relatedConcepts": [
+          "符合性测试",
+          "接受准则",
+          "通过",
+          "不通过"
+        ]
+      },
+      {
+        "term": "测试结果可靠性",
+        "definition": "结果在规定条件下保持可信、稳定并能支持一致解释的程度，常与可重复、可复现及跨测试/生产环境得到相同结果相关。",
+        "mechanism": "通过稳定环境、明确前置条件、受控数据、可重复流程和高保真生产映射，减少偶然或环境相关结果。",
+        "boundary": "ISTQB 明确认为环境会影响 test result reliability，因此 C 有真实工程关联；但该英文术语不能替换本题来源中文固定搭配中的“正确性”。它也不同于软件产品在时间维度上的可靠性特性。",
+        "relatedConcepts": [
+          "可复现性",
+          "稳定性",
+          "环境鲁棒性",
+          "结果可信度"
+        ]
+      },
+      {
+        "term": "假失败与漏缺陷",
+        "definition": "假失败是环境或工具导致测试失败但产品在目标条件下并无相应缺陷；漏缺陷是测试通过或未报警但目标环境中实际存在缺陷。",
+        "mechanism": "错误依赖、版本差异、模拟器不完整、数据分布偏差或观测缺口分别制造额外失败或掩盖真实故障。",
+        "boundary": "假失败和漏缺陷描述测试判定错误，不等同统计分类任务中的固定假阳性、假阴性定义；具体映射取决于把“缺陷”还是“通过”定义为阳性事件。",
+        "relatedConcepts": [
+          "误报",
+          "漏报",
+          "环境伪影",
+          "缺陷检测"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "一致性比较记录、报告、过程或多次运行是否相符。LY/T 3127—2019 把记录/报告与实际过程和结果的一致性单列，并另列结果真实性和正确性；所以 A 是相关质量维度，但不是本题固定缺词。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "合格性或符合性是依据测试结果和接受准则形成的下游 pass/fail 结论。环境偏差会间接使该结论失真，但“合格性”不是来源句式中与“真实性”并列的结果属性。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "作为本题固定句式的缺词，C 不正确；公开原文和行业标准均写“真实性和正确性”。但 ISTQB 2025 明确说环境会影响测试结果的可靠性，因此不能把 C 解释成技术上完全无关，它只是没有复现本题原句。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "correct",
+        "reason": "公开专利原句逐字为“测试结果的真实性和正确性”，LY/T 3127—2019 也采用相同搭配；环境偏差还会通过错误执行或观测导致结果与预期及真实行为不符，故 D 是本题计分答案。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "测试环境与生产环境差异管理",
+      "环境保真度与代表性",
+      "版本、配置和测试数据管理",
+      "测试预言机与预期结果",
+      "假失败、误报与漏缺陷",
+      "结果正确性与可复现性区别",
+      "符合性测试与接受准则",
+      "测试报告中的环境影响披露",
+      "测试替身、模拟器和仿真边界",
+      "题库固定表述与现代标准术语差异"
+    ],
+    "commonPitfalls": [
+      "只凭“环境稳定”选择 C 可靠性。现代 ISTQB 确实支持这种技术关联，但本题是固定句式填空，必须先还原来源表述。",
+      "把一致性当成正确性。重复得到同一个结果只说明稳定或可复现，该结果仍可能稳定地错误。",
+      "把合格性当成结果属性。合格/不合格是根据结果和要求形成的结论，位于测试结果之后。",
+      "认为只要测试环境能运行软件就算适合。缺少目标版本、依赖、网络、资源和数据代表性时，测试仍可能产生误导。",
+      "把测试环境与生产环境完全复制等同。高保真强调对测试目标有代表性，安全隔离、隐私脱敏和破坏性测试仍可能要求受控差异。",
+      "忽略环境偏差的双向错误：它既可能制造假失败，也可能让真实缺陷未被发现。",
+      "把测试结果正确性等同产品整体功能正确性。正确记录一个测试结果不能覆盖未执行的需求、输入组合和部署环境。",
+      "把题干的“真实性”当作 ISO/IEC 25010 的正式统一子特性。这里是特定中文材料的结果可信语义，应保留来源边界。",
+      "看到全部测试通过就断言产品合格。NIST 明确指出，未测试区域仍可能违反规范。"
+    ],
+    "memoryAid": "先看固定原句：环境不适合，会让结果‘不真、也不对’，所以选 D 正确性；再记边界：一致性看是否相符，合格性是下游结论，可靠性在现代术语中相关但不是本题原句。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q110-evidence-01",
+      "sourceId": "cnipa-test-environment-wording-q110",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://patentimages.storage.googleapis.com/d8/0e/5d/9f7e38031b56b3/CN110196806A.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 3,
+        "sectionTitle": "说明书第 [0003] 段"
+      },
+      "excerpt": "其中，配置测试环境是测试实施的一个重要阶段，测试环境的适合与否会严重影响测试结果的真实性和正确性。",
+      "excerptSha256": "sha256:63e49a79b75efa3d4f28753e581493277c9dc3da467d5cb540cd4c7fcbc9c1d6",
+      "sourceArtifactSha256": "sha256:45047f3498ba73ea25182fc1dcbaa0129540572659e0af580268ef9e43d95187",
+      "localRelativePath": "data/ai-trainer-content/questions/q110/evidence/cn110196806a-test-environment-wording.txt",
+      "retrievedAt": "2026-07-16T06:00:34.5640363+08:00",
+      "usageBoundary": "用于追溯题干完整固定句式及缺词 D；专利背景技术是申请人陈述，不作为通用规范，通用机制另以行业标准、ISTQB、NASA 和 NIST 交叉核验。",
+      "supportsClaims": [
+        "原句缺词是正确性",
+        "测试环境适合与否影响结果真实性和正确性",
+        "D 与题干来源措辞完全一致"
+      ]
+    },
+    {
+      "evidenceId": "q110-evidence-02",
+      "sourceId": "ly-t-3127-test-review-q110",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://lcj.yn.gov.cn/uploadfile/s37/2025/0512/20250512032607198.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 10,
+        "sectionTitle": "5.9 测试评审，印刷第 7 页，条目 g)"
+      },
+      "excerpt": "审查测试结果的真实性和正确性；",
+      "excerptSha256": "sha256:5fdb672d4eac10744c4441de8521fe512cc6ae49db849b916db7b54f87222220",
+      "sourceArtifactSha256": "sha256:6a7c4282410496f2785b95001c5a2915b06b4bee3f1a705d7d15ed77caaf6cc7",
+      "localRelativePath": "data/ai-trainer-content/questions/q110/evidence/ly-t-3127-test-review.txt",
+      "retrievedAt": "2026-07-16T06:00:34.5640363+08:00",
+      "usageBoundary": "用于标准化中文搭配的交叉确认；该林业行业标准的适用领域不能扩展为所有软件测试组织的唯一术语体系。",
+      "supportsClaims": [
+        "D 正确性与真实性并列",
+        "测试结果真实性和正确性是可审查对象",
+        "本题中文搭配并非孤立表述"
+      ]
+    },
+    {
+      "evidenceId": "q110-evidence-03",
+      "sourceId": "ly-t-3127-test-review-q110",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://lcj.yn.gov.cn/uploadfile/s37/2025/0512/20250512032607198.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 10,
+        "sectionTitle": "5.9 测试评审，印刷第 7 页，条目 d)"
+      },
+      "excerpt": "审查测试记录、测试数据以及测试报告内容与实际测试过程和结果的一致性；",
+      "excerptSha256": "sha256:486cb1f96d24ca1f3d5fd00e8863af55926931723eb865b16927036b595a1d48",
+      "sourceArtifactSha256": "sha256:6a7c4282410496f2785b95001c5a2915b06b4bee3f1a705d7d15ed77caaf6cc7",
+      "localRelativePath": "data/ai-trainer-content/questions/q110/evidence/ly-t-3127-test-review.txt",
+      "retrievedAt": "2026-07-16T06:00:34.5640363+08:00",
+      "usageBoundary": "用于区分 A 一致性的比较关系与结果真实性/正确性；不否认不适合环境也可能损害重复运行一致性。",
+      "supportsClaims": [
+        "一致性是记录报告与实际过程结果之间的关系",
+        "A 与 D 在标准条目中分属不同检查项",
+        "一致性不能直接替换正确性"
+      ]
+    },
+    {
+      "evidenceId": "q110-evidence-04",
+      "sourceId": "istqb-test-environment-requirements-q110",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.istqb.org/wp-content/uploads/sdm-uploads/ISTQB-CTAL-TA-Syllabus-v4.0-EN-4.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 19,
+        "sectionTitle": "1.3.3 Test Environment Requirements"
+      },
+      "excerpt": "The implementation of the test environment impacts testability, defect detection, overall testing costs, and the reliability of test results. A test case that passes or fails in the test environment should have the same test result when executed in production.",
+      "excerptSha256": "sha256:1e5007a519d26eb92e01948f7e504c27d673099cafea01c572a3d148da59c8b1",
+      "sourceArtifactSha256": "sha256:957d4d1e19e14da7cb1e93572f6c54be90600f7939acd75a463b73fdfc5f098f",
+      "localRelativePath": "data/ai-trainer-content/questions/q110/evidence/istqb-test-environment-requirements.txt",
+      "retrievedAt": "2026-07-16T06:00:34.5640363+08:00",
+      "usageBoundary": "用于环境重要性、结果可靠性和测试/生产同结果要求；如实证明 C 技术相关，但不把英文 reliability 静默替换成题干固定中文原句。",
+      "supportsClaims": [
+        "测试环境实现影响测试结果可靠性",
+        "测试环境中的通过失败应与生产环境相同",
+        "C 是相关工程属性但非本题原句缺词"
+      ]
+    },
+    {
+      "evidenceId": "q110-evidence-05",
+      "sourceId": "istqb-test-environment-requirements-q110",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://www.istqb.org/wp-content/uploads/sdm-uploads/ISTQB-CTAL-TA-Syllabus-v4.0-EN-4.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 19,
+        "sectionTitle": "1.3.3 Test Environment Requirements — environment item information"
+      },
+      "excerpt": "fidelity - the degree to which this item represents or deviates from the production environment",
+      "excerptSha256": "sha256:6006ba5a47a1b31fa737d448358cd80ff2c731c2cc1a2430ba9ee995e2576844",
+      "sourceArtifactSha256": "sha256:957d4d1e19e14da7cb1e93572f6c54be90600f7939acd75a463b73fdfc5f098f",
+      "localRelativePath": "data/ai-trainer-content/questions/q110/evidence/istqb-test-environment-requirements.txt",
+      "retrievedAt": "2026-07-16T06:00:34.5640363+08:00",
+      "usageBoundary": "用于环境保真度定义；不要求测试环境逐项复制生产环境，也不忽视安全隔离、脱敏或测试替身的必要性。",
+      "supportsClaims": [
+        "环境适用性核心之一是生产代表性",
+        "环境偏差必须明确",
+        "板书目标环境与测试环境对比有正式术语依据"
+      ]
+    },
+    {
+      "evidenceId": "q110-evidence-06",
+      "sourceId": "nasa-test-environment-fidelity-q110",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://swehb.nasa.gov/plugins/viewsource/viewpagesrc.action?pageId=102695739",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "2.1 During Test Execution — test environment verification"
+      },
+      "excerpt": "Verify that the test environment is either the operational environment or a high-fidelity test environment (e.g., software simulator)",
+      "excerptSha256": "sha256:2461394a69005d8ba5f6af79ba3faeb6ac76babefa4a74a00fad6308c6ab4831",
+      "sourceArtifactSha256": "sha256:40ebd7a9bdf3e187202529d2ec6f9d12c562a281c6cfae96d88ad586f8ff31cc",
+      "localRelativePath": "data/ai-trainer-content/questions/q110/evidence/nasa-test-environment-fidelity.txt",
+      "retrievedAt": "2026-07-16T06:00:34.5640363+08:00",
+      "usageBoundary": "用于运行环境或高保真环境要求；NASA 安全关键任务语境不被扩大为所有项目相同的见证和审批流程。",
+      "supportsClaims": [
+        "测试环境需代表操作环境",
+        "高保真环境是目标相关结果的前提",
+        "板书虚线参考箭头方向正确"
+      ]
+    },
+    {
+      "evidenceId": "q110-evidence-07",
+      "sourceId": "nasa-test-environment-fidelity-q110",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://swehb.nasa.gov/plugins/viewsource/viewpagesrc.action?pageId=102695739",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "2.1 During Test Execution — environment differences"
+      },
+      "excerpt": "Test environment elements (simulators, emulators, etc.) could be areas where defects could go undetected.",
+      "excerptSha256": "sha256:e6c0beb81e688cdc0a073cb7f52399707ece6b2121aa63e72e97ab310b43219f",
+      "sourceArtifactSha256": "sha256:40ebd7a9bdf3e187202529d2ec6f9d12c562a281c6cfae96d88ad586f8ff31cc",
+      "localRelativePath": "data/ai-trainer-content/questions/q110/evidence/nasa-test-environment-fidelity.txt",
+      "retrievedAt": "2026-07-16T06:00:34.5640363+08:00",
+      "usageBoundary": "用于环境元素导致缺陷漏检的风险；could 表示可能性，不把所有模拟器或仿真环境一概判定为不可靠。",
+      "supportsClaims": [
+        "不适合环境可能漏缺陷",
+        "环境差异可造成错误通过",
+        "结果偏差因果链包含漏检分支"
+      ]
+    },
+    {
+      "evidenceId": "q110-evidence-08",
+      "sourceId": "nasa-test-report-environment-effects-q110",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://swehb.nasa.gov/spaces/SWEHBVB/pages/32604429/STR%2B-%2BSoftware%2BTest%2BReport",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Guidance — test report thoroughness"
+      },
+      "excerpt": "Differences in the test environment and the operational environment and any effects those differences had on the test results.",
+      "excerptSha256": "sha256:5248b849efe2c604f9875cc42e0858703f495ae770a696a7aae9ffbf95a2f7cb",
+      "sourceArtifactSha256": "sha256:40bcf48f3666d6100b29b220585a7aba59bd649694e69dc4d56bfad516fa8d7f",
+      "localRelativePath": "data/ai-trainer-content/questions/q110/evidence/nasa-test-report-environment-effects.txt",
+      "retrievedAt": "2026-07-16T06:00:34.5640363+08:00",
+      "usageBoundary": "用于确认环境差异会影响结果且应被报告；该页不规定影响必须使用“真实性和正确性”这一中文属性组合命名。",
+      "supportsClaims": [
+        "测试与运行环境差异作用于测试结果",
+        "环境影响需记录和披露",
+        "题干因果前提符合权威工程指南"
+      ]
+    },
+    {
+      "evidenceId": "q110-evidence-09",
+      "sourceId": "nist-conformance-test-results-q110",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.nist.gov/itl/voting/conformance-testing-101",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Conformance Testing 101 — result qualities"
+      },
+      "excerpt": "Each test should lend itself to providing objective, reproducible, unambiguous, and accurate results.",
+      "excerptSha256": "sha256:ac7a5c5cb337e956813edf1aa81dfdd06a1b796814230ffd23c3874ad46c21d9",
+      "sourceArtifactSha256": "sha256:5e22d9acabec0e5c2434a8917d1f9c436bdfb512ea422c4a2ed7abdce70695a8",
+      "localRelativePath": "data/ai-trainer-content/questions/q110/evidence/nist-conformance-test-results.txt",
+      "retrievedAt": "2026-07-16T06:00:34.5640363+08:00",
+      "usageBoundary": "用于区分客观、可复现、无歧义和准确等结果维度；NIST 此页聚焦符合性测试，不把其清单宣称为所有测试结果质量属性的穷举。",
+      "supportsClaims": [
+        "正确或准确与可复现是不同维度",
+        "A 一致性不能自动替代 D 正确性",
+        "测试结果需要客观和准确"
+      ]
+    },
+    {
+      "evidenceId": "q110-evidence-10",
+      "sourceId": "nist-conformance-test-results-q110",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.nist.gov/itl/voting/conformance-testing-101",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Conformance Testing 101 — pass/fail and conformance"
+      },
+      "excerpt": "The outcome of a test is either a pass or a fail result. If the implementation fails a test, then it is not a conforming implementation.",
+      "excerptSha256": "sha256:6d20e3313b0e7e72aed63a837f14bfcc545fc8110821283704c513c5a6161afe",
+      "sourceArtifactSha256": "sha256:5e22d9acabec0e5c2434a8917d1f9c436bdfb512ea422c4a2ed7abdce70695a8",
+      "localRelativePath": "data/ai-trainer-content/questions/q110/evidence/nist-conformance-test-results.txt",
+      "retrievedAt": "2026-07-16T06:00:34.5640363+08:00",
+      "usageBoundary": "用于 B 合格性或符合性是下游结论且有限测试通过不保证整体符合；不把 NIST 投票系统场景扩大为所有认证制度的法律效果。",
+      "supportsClaims": [
+        "合格或符合结论建立在 pass/fail 结果之后",
+        "B 不是结果本身的属性",
+        "错误结果会传导为错误合格结论"
+      ]
+    },
+    {
+      "evidenceId": "q110-evidence-11",
+      "sourceId": "nasa-test-environment-fidelity-q110",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://swehb.nasa.gov/plugins/viewsource/viewpagesrc.action?pageId=102695739",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "2.2 After Test Execution"
+      },
+      "excerpt": "Confirm test results match the expected test results in the test case?",
+      "excerptSha256": "sha256:637392cea174022320292e0bfebc123d15307828e71e7c3eecd347d48e18e326",
+      "sourceArtifactSha256": "sha256:40ebd7a9bdf3e187202529d2ec6f9d12c562a281c6cfae96d88ad586f8ff31cc",
+      "localRelativePath": "data/ai-trainer-content/questions/q110/evidence/nasa-test-environment-fidelity.txt",
+      "retrievedAt": "2026-07-16T06:00:34.5640363+08:00",
+      "usageBoundary": "用于结果正确性与测试用例预期结果的比较机制；预期结果本身仍需来自可靠测试基础或预言机。",
+      "supportsClaims": [
+        "结果需与预期结果核对",
+        "正确性涉及观测和预期是否吻合",
+        "环境偏差可造成错误比较结论"
+      ]
+    },
+    {
+      "evidenceId": "q110-evidence-12",
+      "sourceId": "nist-conformance-test-results-q110",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.nist.gov/itl/voting/conformance-testing-101",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Conformance Testing 101 — limits of passing tests"
+      },
+      "excerpt": "However, passing all the tests is no guarantee that an implementation really does conform, since it might well violate the specification in untested areas.",
+      "excerptSha256": "sha256:e5e3a9783f3cb4957c8fdb21da335f4f4bf02aae38b6341637cf4f4a17654215",
+      "sourceArtifactSha256": "sha256:5e22d9acabec0e5c2434a8917d1f9c436bdfb512ea422c4a2ed7abdce70695a8",
+      "localRelativePath": "data/ai-trainer-content/questions/q110/evidence/nist-conformance-test-results.txt",
+      "retrievedAt": "2026-07-16T06:00:34.5640363+08:00",
+      "usageBoundary": "用于限定有限符合性测试的证明范围；不把“不能保证全部符合”误解成测试通过没有任何证据价值。",
+      "supportsClaims": [
+        "全部已执行测试通过不保证未测试区域符合",
+        "B 合格性结论受测试覆盖范围限制",
+        "结果正确也不能证明产品整体完全合格"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "目标环境与测试环境保真度",
+        "teachingPurpose": "把‘适合与否’具体化为版本、配置和数据是否具有目标代表性。",
+        "visualElement": "左上真实目标环境与左下测试环境两张分层卡片逐项对照，偏差项用琥珀色标出，并由括号标注环境不适合。"
+      },
+      {
+        "concept": "环境偏差进入测试执行链",
+        "teachingPurpose": "说明环境不是背景装饰，而会参与输入处理、执行路径和观测。",
+        "visualElement": "环境不适合括号指向输入，随后以明确箭头依次连接输入、执行和观测三个独立节点。"
+      },
+      {
+        "concept": "高保真目标参考",
+        "teachingPurpose": "建立测试环境代表目标环境的正确参照方向。",
+        "visualElement": "从真实目标环境到执行链的青色虚线箭头写高保真才可代表目标环境。"
+      },
+      {
+        "concept": "结果偏差与错误结论",
+        "teachingPurpose": "展示不适合环境可双向制造假失败和漏缺陷，并进一步污染合格判断。",
+        "visualElement": "观测节点进入红色结果偏差框，分支为假失败和漏缺陷，再由箭头进入错误结论及通过/不通过判断失真。"
+      },
+      {
+        "concept": "固定句式与 D 正确性",
+        "teachingPurpose": "在机制图下方直接锁定本题来源语境的计分答案。",
+        "visualElement": "中央绿色框写固定句式：测试结果的真实性和正确性，下方大号 D 正确性与绿色勾。"
+      },
+      {
+        "concept": "A 一致性边界",
+        "teachingPurpose": "防止把记录或重复运行相符误作结果正确。",
+        "visualElement": "底部 A 卡片写不同记录或多次运行是否相符，并标注相关但不是固定缺词。"
+      },
+      {
+        "concept": "B 合格性边界",
+        "teachingPurpose": "把符合性结论定位到结果之后。",
+        "visualElement": "底部 B 卡片写依据结果作出的符合性结论，并标注是下游判定。"
+      },
+      {
+        "concept": "C 可靠性术语边界",
+        "teachingPurpose": "保留 ISTQB 现代术语中的真实相关性，避免错误绝对排除。",
+        "visualElement": "底部 C 卡片写结果是否稳定、可信、可复现，使用中性灰色三角并标注现代术语相关、非本题原句。"
+      },
+      {
+        "concept": "D 正确性职责",
+        "teachingPurpose": "明确正确性是观测符合实际与预期，并且是本题固定答案。",
+        "visualElement": "底部 D 卡片写观测是否符合实际与预期，显示绿色勾和本题固定答案。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://lcj.yn.gov.cn/uploadfile/s37/2025/0512/20250512032607198.pdf",
+          "decision": "rejected",
+          "reason": "行业标准物理第10页能核定真实性、正确性和一致性条目，但原页是纯文字清单，没有呈现目标环境差异到错误结论的因果链。"
+        },
+        {
+          "sourceUrl": "https://www.istqb.org/wp-content/uploads/sdm-uploads/ISTQB-CTAL-TA-Syllabus-v4.0-EN-4.pdf",
+          "decision": "rejected",
+          "reason": "ISTQB 物理第19页清楚定义环境保真和结果可靠性，但没有按本题中文四个选项组织，也没有假失败与漏缺陷分支图。"
+        },
+        {
+          "sourceUrl": "https://swehb.nasa.gov/plugins/viewsource/viewpagesrc.action?pageId=102695739",
+          "decision": "rejected",
+          "reason": "NASA 指南提供高保真、配置差异和漏检事实，但公开页面是流程条目，不是一张可直接复用的教学关系图。"
+        },
+        {
+          "sourceUrl": "https://www.nist.gov/itl/voting/conformance-testing-101",
+          "decision": "rejected",
+          "reason": "NIST 页面适合区分准确、可复现和符合性结论，却没有测试环境差异的视觉过程，也不能单独覆盖题干固定句式。"
+        }
+      ],
+      "rejectionSummary": "权威资料分别提供固定中文搭配、环境保真度、结果可靠性、漏检和符合性边界，但没有一张现成课件同时解释目标环境→环境偏差→输入/执行/观测→结果偏差→错误结论，并保留 C 的术语相关性。因此使用核验后的事实生成 1600×1000 横版板书，保存完整提示词、PNG 源图和发布 WebP 供复核。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q110/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q110/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:8b28a4117704f3533c626b8dfbd3afc58afbae1aef6ddf67c6ae30174a029836",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "hierarchy",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q110-teaching.webp",
+    "publishedWebpSha256": "sha256:168dea3ac4f880fc418fc1e12811842e5b80f4662b854c9331eed07ce245a2e9",
+    "instructionalSummary": "板书先比较真实目标环境和存在版本、配置、数据偏差的测试环境，再沿输入、执行、观测展示环境偏差如何形成假失败或漏缺陷并传导为错误的通过/不通过结论。下方用固定句式锁定 D，同时把一致性、合格性、可靠性和正确性分层，C 以中性三角保留现代术语相关性。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "不可变题干、A至D选项和原答案经analysis阶段校验，inputContentHash为sha256:8c72a77fc7f47615f11c750f0c03cc1f231be31fc91df87c9df5840f74ee6fa6，与输入快照、作者分析及封存盲答一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "输入快照、封存盲答、作者分析、十二条证据、视觉说明、PNG/WebP资产和本复核文档均绑定第110题，证据ID、目录与发布文件名题号一致。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份author:q110-test-environment-result-correctness-20260716与复核者身份reviewer:q110-zero-contact-20260716不同；复核者在作者内容开放前已封存独立答案D及high置信度，二阶段才读取作者分析。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A一致性、B合格性、C可靠性、D正确性四项均有独立结论和边界。A被定位为记录、过程或重复运行之间是否相符；B是依据结果与要求形成的下游符合性结论；C被如实保留为现代测试术语中的真实相关维度；D对应固定句式缺词。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "测试环境、目标运行环境、环境保真度、结果真实性、结果正确性、一致性、合格性/符合性、结果可靠性、假失败与漏缺陷九组术语均包含定义、机制、边界与关联概念；尤其区分结果正确性与产品整体正确性、可靠性与固定句式答案。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "十二条证据均登记sourceId、公开HTTPS地址、定位、短摘录、摘录SHA-256、本地工件SHA-256、检索时间、用途边界及支持主张。十二个摘录哈希、六个本地证据工件哈希、工件内逐字存在性、catalog路径和用途授权全部复算通过。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "CN110196806A说明书第[0003]段逐字复现题干并写明‘真实性和正确性’；LY/T 3127—2019第5.9节将环境是否符合要求、记录/数据/报告与实际过程结果的一致性、测试结果真实性和正确性列为c)、d)、g)三个独立条目。ISTQB CTAL-TA v4.0又明确指出测试环境影响the reliability of test results并定义fidelity，证明C技术相关但不能替换题干固定缺词。NASA与NIST证据进一步支持环境差异、漏检、预期结果比较、结果准确/可复现及符合性结论边界，作者使用均未越界。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "九组视觉概念绑定覆盖目标环境/测试环境保真度、环境偏差进入输入—执行—观测链、高保真参照、假失败/漏缺陷、错误结论、固定句式，以及A至D四项职责边界；流程、分支、比较、实体关系和箭头均实际出现。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "提示词、PNG源图和正式WebP均存在且可正常解码。PNG与WebP实测均为1600×1000；PNG哈希sha256:8b28a4117704f3533c626b8dfbd3afc58afbae1aef6ddf67c6ae30174a029836，WebP哈希sha256:168dea3ac4f880fc418fc1e12811842e5b80f4662b854c9331eed07ce245a2e9，与作者声明完全一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "已逐张目视核对源PNG与发布WebP：真实目标环境和存在版本、配置、数据偏差的测试环境清楚分层；环境不适合沿输入→执行→观测造成假失败或漏缺陷，并传导为通过/不通过判断失真。中央固定句式与D正确性绿色勾一致；C仅用中性三角标注‘现代术语相关，非本题原句’，没有被错误画成完全无关。中文、箭头和选项均清晰。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "原答案、作者proposedAnswer、作者gradingAnswer、逐项分析、记忆口诀、教学图与封存独立答案均指向D；作者状态为confirmed，本复核answerComparison为agrees，未发生静默纠错或答案漂移。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者完整保留originalAnswer=D，correction.required为false，newAnswer=D，reason为null且evidenceIds为空；本题不改变计分答案，不需要第三方纠错裁决。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "作者分析、证据、提示词和视觉说明只引用公开HTTPS来源与仓库相对路径；未发现脚本注入、敏感凭据、密钥、Cookie、父目录跳转、不安全URL或将生产数据复制到测试环境的危险建议。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:f584ea3a070143dd6b1aeaf1b17b380a1c1ed7a37b85e164b0956887e80892c8",
+    "independentAnswerContentHash": "sha256:6a3df181c8ecda561d6440d6aa527b283163f89a99c444cda7f60a8d02dc0be8",
+    "reviewContentHash": "sha256:2dda1b2b4c2120db7d6a19a22198f3b04001eb539aa57d5e28ff7cf17f310c38",
+    "reviewedContentHash": "sha256:f584ea3a070143dd6b1aeaf1b17b380a1c1ed7a37b85e164b0956887e80892c8",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-16T06:21:37.7735999+08:00"
+}

@@ -1,0 +1,619 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 120,
+  "inputContentHash": "sha256:750247dfe138a8096d4d5e3cbc9f4f8c57a691a319c022738db9f5a19701e94e",
+  "authorAgent": "author:q120-tensorflow-graph-workflow-20260716",
+  "classification": {
+    "chapter": "深度学习框架 TensorFlow",
+    "knowledgePoint": "计算图构建、追踪与执行的版本边界",
+    "secondaryChapter": "TF1 Graph/Session 与 TF2 Eager/tf.function",
+    "difficulty": "困难",
+    "tags": [
+      "TensorFlow",
+      "计算图",
+      "Graph",
+      "Session",
+      "Eager",
+      "tf.function",
+      "Tracing",
+      "ConcreteFunction",
+      "AutoGraph",
+      "版本边界"
+    ]
+  },
+  "answerDecision": {
+    "originalAnswer": "B",
+    "proposedAnswer": null,
+    "gradingAnswer": null,
+    "status": "ambiguous",
+    "reason": "TensorFlow 官方资料没有把计算图工作流定义为“识别、创建源、变换、分析”中的任何一个。TF1.x 的经典用户流程是通过 API 调用把 Operation 节点和 Tensor 边加入 Graph，再由 Session.run 按 fetch/feed 执行所需子图；TF2 默认 eager，不必先显式构建用户可见图，进入 tf.function 路径时才通过 tracing 捕获 TensorFlow 操作、创建 tf.Graph，并在随后调用中执行或复用对应 ConcreteFunction。B“创建源”既不是官方阶段名，也不能等同“创建图”；输入或 source node 只是某些图中的节点角色。C“变换”只能在明确指 AutoGraph 或图优化时成立，但这些不是所有计算图的统一必经阶段。A“识别”和D“分析”同样不是标准构图步骤。因此原答案 B 缺乏术语依据，四项均不成立，作者阶段应撤销计分并等待第三方裁决重写题干或选项。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "B",
+      "newAnswer": null,
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "本题真正应考查的是计算图的结构与执行范式：图由 Operation 计算节点和在节点间流动的 Tensor 数据构成；TF1.x 显式区分构图与 Session 执行，TF2 默认 eager，而 tf.function 使用 tracing 创建并缓存图后执行。解题必须先确定版本和术语层级，不能把相近的普通动词强排成官方步骤。",
+    "reasoningSteps": [
+      "先检查题干是否给出版本、流程范围或术语出处。“TensorFlow 计算图的步骤”没有说明 TF1.x、TF2 eager、tf.function tracing、图优化还是可视化分析，因此范围本身不完整。",
+      "核对图的结构定义。官方 tf.Graph API 把图定义为 TensorFlow 计算的数据流图，其中 Operation 是计算单元，Tensor 是在操作之间流动的数据；这说明图的基本元素是节点与边。",
+      "还原 TF1.x 经典流程：调用 tf.* API 或在默认图上下文中定义操作，会把 operations/tensors 加到 Graph；随后 Session.run 根据 fetches 和 feeds 执行满足输出依赖的节点。可概括为“构建图→执行图”。",
+      "还原 TF2 默认路径：官方迁移指南明确 TF2 默认 eager，普通操作像 Python 一样立即执行，graph 与 session 对用户而言成为实现细节，所以并不存在每次都先显式完成某个统一“计算图步骤”的前提。",
+      "还原 TF2 tf.function 路径：第一次遇到某个输入签名时，tracing 运行 Python 并捕获 TensorFlow operations，创建 tf.Graph；第二阶段运行图。签名匹配时复用已有 trace，不兼容类型或形状可能触发 retracing。",
+      "判断A“识别”：运行时确实会根据请求输出确定依赖节点，开发者也会识别输入、输出或性能问题，但官方没有把“识别”命名为通用构图阶段。",
+      "判断B“创建源”：官方说的是创建 computation graph、添加 nodes and edges、tracing creates a new tf.Graph；没有“创建源”这一标准动作。source/input node 可作为无入边节点存在，但节点角色不是流程步骤。",
+      "判断C“变换”：tf.function 内的 AutoGraph 会把部分 Python 控制流转换为生成图的代码，图优化也可能做变换；但 eager 路径、纯 TensorFlow ops 和 TF1 构图不都要求一个名为“变换”的统一阶段。",
+      "判断D“分析”：TensorBoard、Profiler 或依赖闭包分析可分析图，但它们分别是可选工具或运行时内部工作，不是构建和执行任意计算图的必经用户步骤。",
+      "检查唯一性：A、B、C、D 都无法与官方跨版本流程一一对应，且 B 不能通过把“源”偷换成“图”成立，因此没有可计分的唯一答案。",
+      "给出修题方案：若考 TF1，可问“构建计算图后用什么执行”并提供 Session.run；若考 TF2，可问“tf.function 创建图的过程称为什么”并提供 tracing；若问通用流程，选项应出现“构建/添加操作形成图”和“运行/执行图”。"
+    ],
+    "terminology": [
+      {
+        "term": "计算图",
+        "definition": "用数据流图表示 TensorFlow 计算的结构，其中节点表示计算单元，边表示在节点之间传递的数据依赖。",
+        "mechanism": "每个操作消费零个或多个 Tensor 并产生新的 Tensor，运行时依据请求输出追踪依赖关系并安排必要节点执行。",
+        "boundary": "计算图是表示形式，不等于绘图界面、训练流程或数据源；TF2 默认 eager 时用户可能不直接操作图对象。",
+        "relatedConcepts": [
+          "数据流图",
+          "节点",
+          "边",
+          "依赖关系",
+          "GraphDef"
+        ]
+      },
+      {
+        "term": "Operation",
+        "definition": "计算图中的计算单元，例如 MatMul、Add、ReLU、变量更新或输入输出操作。",
+        "mechanism": "Operation 接收 Tensor，调用相应设备内核执行计算，并把结果作为 Tensor 输出给下游节点。",
+        "boundary": "Operation 是图的节点类型，不是“计算图步骤”的同义词；不同操作可能由优化器融合、裁剪或放置到不同设备。",
+        "relatedConcepts": [
+          "算子",
+          "内核",
+          "节点",
+          "设备放置",
+          "算子融合"
+        ]
+      },
+      {
+        "term": "Tensor 边",
+        "definition": "在 Operation 之间流动的类型化数据，是计算图的数据依赖载体。",
+        "mechanism": "上游操作产生 Tensor，下游操作把该 Tensor 作为输入；边的方向给出必须满足的数据依赖。",
+        "boundary": "Tensor 在 eager 模式中可直接持有具体值，在图 tracing 阶段可能是符号张量；两种上下文的可观察行为不同。",
+        "relatedConcepts": [
+          "dtype",
+          "shape",
+          "符号张量",
+          "输入",
+          "输出"
+        ]
+      },
+      {
+        "term": "图构建",
+        "definition": "创建 Graph 并向其中添加 Operation 节点、Tensor 边及其属性的过程。",
+        "mechanism": "TF1.x 中 API 调用在默认 Graph 上登记操作；早期 Session 接口也以 Extend 增加节点和边。",
+        "boundary": "图构建不是“创建源”。输入节点只是图的一部分；在 TF2 中直接使用 tf.Graph 已弃用，通常由 tf.function tracing 生成图。",
+        "relatedConcepts": [
+          "默认图",
+          "Graph.as_default",
+          "节点注册",
+          "构图阶段",
+          "tf.function"
+        ]
+      },
+      {
+        "term": "Session.run",
+        "definition": "TF1.x 风格中驱动图执行的调用，指定要获取的输出以及可选的输入替换。",
+        "mechanism": "运行时从 fetches 反向确定必需节点的依赖闭包，按依赖顺序执行相应子图并返回输出。",
+        "boundary": "Session 是 TF1/compat.v1 机制，现代 TF2 推荐函数调用和 eager/tf.function；不能把 Session 写成所有版本的必需对象。",
+        "relatedConcepts": [
+          "fetches",
+          "feed_dict",
+          "子图",
+          "依赖闭包",
+          "执行阶段"
+        ]
+      },
+      {
+        "term": "Eager execution",
+        "definition": "TensorFlow 操作被调用时立即执行并返回具体结果的命令式执行方式，是 TF2 的默认行为。",
+        "mechanism": "Python 控制流直接驱动操作顺序，Tensor 值可立即观察，调试体验接近普通 Python。",
+        "boundary": "eager 默认不表示 TensorFlow 不再使用图；进入 tf.function、导出 SavedModel 或某些运行时仍会使用图表示。",
+        "relatedConcepts": [
+          "命令式执行",
+          "即时求值",
+          "调试",
+          "TF2",
+          "图执行"
+        ]
+      },
+      {
+        "term": "tf.function",
+        "definition": "把 Python 可调用对象包装为可追踪、可缓存并按图执行的 TensorFlow 多态函数机制。",
+        "mechanism": "依据输入 TraceType/FunctionType 选择已有 ConcreteFunction；无匹配时 tracing 新图，有匹配时直接分派到已缓存图。",
+        "boundary": "并非任意 Python 副作用都能进入图；使用可变 Python 对象或频繁变化的签名可能导致行为差异和 retracing 开销。",
+        "relatedConcepts": [
+          "PolymorphicFunction",
+          "FunctionType",
+          "TraceType",
+          "graph execution",
+          "缓存"
+        ]
+      },
+      {
+        "term": "Tracing",
+        "definition": "tf.function 运行 Python 函数并捕获其中 TensorFlow 操作，从而生成新 tf.Graph 的过程。",
+        "mechanism": "tracing 阶段执行 Python 逻辑但延迟 TensorFlow operations，把操作及数据依赖记录进图；随后执行该图。",
+        "boundary": "tracing 不等于训练一步，也不一定每次调用都发生；已有签名可复用，新的不兼容类型或形状可能重追踪。",
+        "relatedConcepts": [
+          "图生成",
+          "捕获操作",
+          "输入签名",
+          "延迟执行",
+          "Retracing"
+        ]
+      },
+      {
+        "term": "ConcreteFunction",
+        "definition": "一个特定输入签名对应的已追踪函数，包装相应 tf.Graph 以及输入输出签名。",
+        "mechanism": "tf.function 可管理多个 ConcreteFunction，并在调用时根据输入类型与形状选择最匹配的实例。",
+        "boundary": "ConcreteFunction 不是图优化报告或源节点；一个 tf.function 可能对应多个图，而非永远只有一个。",
+        "relatedConcepts": [
+          "输入签名",
+          "函数缓存",
+          "多态",
+          "tf.Graph",
+          "dispatch"
+        ]
+      },
+      {
+        "term": "Retracing",
+        "definition": "tf.function 因新的输入类型、形状或 Python 参数等条件而再次生成图的行为。",
+        "mechanism": "当现有 ConcreteFunction 的签名都不能处理当前参数时，系统创建新的 trace 并加入缓存。",
+        "boundary": "retrace 有必要性但成本较高；固定 input_signature、传递 Tensor 参数和避免无界 Python 值变化可减少非必要重追踪。",
+        "relatedConcepts": [
+          "缓存未命中",
+          "input_signature",
+          "形状多态",
+          "性能开销",
+          "函数分派"
+        ]
+      },
+      {
+        "term": "AutoGraph",
+        "definition": "tf.function 默认使用的转换机制，把受支持的 Python 控制流转换为可生成 TensorFlow 图的代码。",
+        "mechanism": "例如将依赖 Tensor 的 if 或循环转换为 tf.cond、tf.while_loop 等图兼容结构。",
+        "boundary": "AutoGraph 的“转换”只覆盖受支持的 Python 逻辑，并非计算图都必须经历一个名为“变换”的独立通用步骤。",
+        "relatedConcepts": [
+          "控制流",
+          "tf.cond",
+          "tf.while_loop",
+          "源代码转换",
+          "图兼容"
+        ]
+      },
+      {
+        "term": "图分析与优化",
+        "definition": "对图结构、性能、设备放置或可裁剪节点进行检查、变换和诊断的可选工具链或运行时内部过程。",
+        "mechanism": "优化器可做常量折叠、节点裁剪或算子融合，Profiler/TensorBoard 可展示执行和结构信息。",
+        "boundary": "这些能力不等于所有用户都必须依次完成“分析”或“变换”步骤，也不能据此把 C 或 D 设为唯一答案。",
+        "relatedConcepts": [
+          "Grappler",
+          "Profiler",
+          "TensorBoard",
+          "常量折叠",
+          "节点裁剪"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "TensorFlow 运行时会根据请求输出识别必需依赖，开发者也可识别输入、输出或性能瓶颈，但官方构图流程没有名为“识别”的通用阶段。它既不能替代 TF1 的添加节点/边，也不能替代 TF2 的 tracing 与 graph execution。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "“创建源”不是 TensorFlow 官方术语。官方使用的是 create a computation graph、add operations、augment the graph with nodes and edges 或 tracing creates a new tf.Graph。输入/源节点可以没有入边，但创建某类节点不等于跨版本计算图步骤；不能把“源”偷换成“图”来迁就原答案。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "AutoGraph 确实会转换部分 Python 控制流，图优化器也可能变换图，但二者都有明确范围。纯 TensorFlow ops 可直接被 tracing 捕获，TF1 构图和 TF2 eager 也不以一个统一“变换”阶段为前提，所以 C 不是唯一通用步骤。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "依赖分析可由运行时内部完成，TensorBoard 或 Profiler 也可分析和可视化图；这些是执行实现或可选诊断能力。图的基本用户流程是构建/追踪和执行，而不是必须先完成名为“分析”的阶段，因此 D 不成立。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "数据流图的节点与边",
+      "Operation 与 Tensor",
+      "TF1 默认图与 Session",
+      "fetches、feeds 与子图执行",
+      "TF2 默认 eager execution",
+      "tf.function 的两阶段模型",
+      "Tracing 与 Retracing",
+      "ConcreteFunction 与输入签名",
+      "AutoGraph 控制流转换",
+      "图优化、裁剪与性能分析",
+      "GraphDef 与 SavedModel",
+      "TF1 到 TF2 的迁移边界"
+    ],
+    "commonPitfalls": [
+      "把“创建源”看成“创建图”的笔误后直接选 B。选项文字必须按原文判定，source 与 graph 是不同概念。",
+      "把所有 TensorFlow 版本都套进 Graph→Session。该流程属于 TF1/compat.v1；TF2 默认 eager，tf.function 才形成现代图执行路径。",
+      "把 tracing、AutoGraph 和图优化混成一个“变换”。tracing 是捕获操作生成图，AutoGraph 是部分 Python 控制流转换，优化是后续运行时能力。",
+      "认为每次调用 tf.function 都重新构图。签名匹配时会复用 ConcreteFunction；只有没有兼容签名时才需要新的 trace。",
+      "把图中无入边的输入或常量节点称为“源”，再推导“创建源”是标准步骤。节点拓扑角色不能替代官方工作流名称。",
+      "把依赖闭包分析当作用户必须执行的独立步骤。运行时会内部选择所需节点，但用户侧动作仍是请求执行图或函数。",
+      "认为 TF2 默认 eager 就完全没有计算图。tf.function、SavedModel 和部署运行时仍广泛使用图表示。",
+      "把 TensorBoard 可视化或 Profiler 性能分析当成构图必经过程。它们用于观察与诊断，不是创建计算图的前置要求。",
+      "题干只写“步骤”却不问构建、执行、优化还是分析。遇到这种范围缺失且无标准选项的题，应标为歧义而不是猜命题人心意。"
+    ],
+    "memoryAid": "先分版本，再记两条线：TF1 是“加节点和边构图→Session.run 执行”；TF2 默认“Eager 立即执行”，需要图时是“tf.function→Tracing 创建图→ConcreteFunction 复用/执行”。题中识别、创建源、变换、分析都不在这套标准主线里。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q120-evidence-01",
+      "sourceId": "tensorflow-graph-api-q120",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/api_docs/python/tf/Graph",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "tf.Graph definition"
+      },
+      "excerpt": "A TensorFlow computation, represented as a dataflow graph.",
+      "excerptSha256": "sha256:a449dc6adf5c7d5dd17c9f72c1922c06aca1a6a8e4a7e2329a58b3065ad6812d",
+      "sourceArtifactSha256": "sha256:582be95b7ba3e16cbecf2c50d741ac791cf50525bfa03747074b81c11aff8bb8",
+      "localRelativePath": "data/ai-trainer-content/questions/q120/evidence/tensorflow-graph-api.txt",
+      "retrievedAt": "2026-07-16T08:43:50.7924693+08:00",
+      "usageBoundary": "用于计算图的官方总体定义；该一句不单独说明构建和执行阶段，需要与同页结构及版本资料合用。",
+      "supportsClaims": [
+        "计算图是 TensorFlow 计算的数据流表示",
+        "题目应使用图结构或执行术语",
+        "四个普通动词不能仅凭字面成为标准步骤"
+      ]
+    },
+    {
+      "evidenceId": "q120-evidence-02",
+      "sourceId": "tensorflow-graph-api-q120",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/api_docs/python/tf/Graph",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Graph structure"
+      },
+      "excerpt": "Graphs are used by tf.functions to represent the function's computations. Each graph contains a set of tf.Operation objects, which represent units of computation; and tf.Tensor objects, which represent the units of data that flow between operations.",
+      "excerptSha256": "sha256:70246161b399b7696cabbd08f04cf53dae30ea71a600ff56d5af91f7ebbaa2da",
+      "sourceArtifactSha256": "sha256:582be95b7ba3e16cbecf2c50d741ac791cf50525bfa03747074b81c11aff8bb8",
+      "localRelativePath": "data/ai-trainer-content/questions/q120/evidence/tensorflow-graph-api.txt",
+      "retrievedAt": "2026-07-16T08:43:50.7924693+08:00",
+      "usageBoundary": "用于 Operation 节点与 Tensor 数据单元的结构职责；不把所有 Tensor 都解释为持有即时具体值。",
+      "supportsClaims": [
+        "Operation 是计算单元",
+        "Tensor 是操作之间流动的数据",
+        "图由节点和数据关系构成"
+      ]
+    },
+    {
+      "evidenceId": "q120-evidence-03",
+      "sourceId": "tensorflow-graph-api-q120",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://www.tensorflow.org/api_docs/python/tf/Graph",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Using graphs directly (deprecated)"
+      },
+      "excerpt": "A tf.Graph can be constructed and used directly without a tf.function, as was required in TensorFlow 1, but this is deprecated and it is recommended to use a tf.function instead.",
+      "excerptSha256": "sha256:bd63d8b8f30e51deca190249231a8a53fe58e25fc37a63519560a70ad1d363dc",
+      "sourceArtifactSha256": "sha256:582be95b7ba3e16cbecf2c50d741ac791cf50525bfa03747074b81c11aff8bb8",
+      "localRelativePath": "data/ai-trainer-content/questions/q120/evidence/tensorflow-graph-api.txt",
+      "retrievedAt": "2026-07-16T08:43:50.7924693+08:00",
+      "usageBoundary": "用于区分 TF1 直接构图与 TF2 推荐 tf.function；deprecated 表示新代码不应把直接 Graph API 当作唯一现代流程。",
+      "supportsClaims": [
+        "TF1 曾要求直接构建图",
+        "现代 TF2 推荐 tf.function",
+        "题干缺失版本限定"
+      ]
+    },
+    {
+      "evidenceId": "q120-evidence-04",
+      "sourceId": "tensorflow-function-tracing-q120",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/guide/function",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Tracing — first stage"
+      },
+      "excerpt": "In the first stage, referred to as \"tracing\", tf.function creates a new tf.Graph. Python code runs normally, but all TensorFlow operations (like adding two Tensors) are deferred: they are captured by the tf.Graph and not run.",
+      "excerptSha256": "sha256:bc68905392fb256c1a3b1ae636e3c5d5cdc5f83910d142cea7104a65bd2433c2",
+      "sourceArtifactSha256": "sha256:1160ac3e7498577214e4c0289f2d3b9a602b2cc337ed1d92111288a5b92fed18",
+      "localRelativePath": "data/ai-trainer-content/questions/q120/evidence/tensorflow-function-tracing.txt",
+      "retrievedAt": "2026-07-16T08:43:50.7924693+08:00",
+      "usageBoundary": "用于 TF2 tf.function 第一步的官方名称和动作；只适用于决定 tracing 的调用，不表示所有 eager 调用都创建图。",
+      "supportsClaims": [
+        "第一阶段官方名称是 tracing",
+        "tracing 创建新的 tf.Graph",
+        "TensorFlow operations 被捕获而非当场执行"
+      ]
+    },
+    {
+      "evidenceId": "q120-evidence-05",
+      "sourceId": "tensorflow-function-tracing-q120",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/guide/function",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Tracing — second stage"
+      },
+      "excerpt": "In the second stage, a tf.Graph which contains everything that was deferred in the first stage is run. This stage is much faster than the tracing stage.",
+      "excerptSha256": "sha256:b4602b93bd237b3c6966f02d6bff96aabe9e6ee0f5d082516527b0fa73a6d75a",
+      "sourceArtifactSha256": "sha256:1160ac3e7498577214e4c0289f2d3b9a602b2cc337ed1d92111288a5b92fed18",
+      "localRelativePath": "data/ai-trainer-content/questions/q120/evidence/tensorflow-function-tracing.txt",
+      "retrievedAt": "2026-07-16T08:43:50.7924693+08:00",
+      "usageBoundary": "用于说明 tracing 后的第二阶段是运行图；速度描述是相对该示例流程的一般机制，不提供具体性能倍数。",
+      "supportsClaims": [
+        "第二阶段运行已创建的图",
+        "TF2 图路径可概括为创建后执行",
+        "四项未包含明确的执行图动作"
+      ]
+    },
+    {
+      "evidenceId": "q120-evidence-06",
+      "sourceId": "tensorflow-function-tracing-q120",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://www.tensorflow.org/guide/function",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Trace reuse"
+      },
+      "excerpt": "Note that if you repeatedly call a tf.function with the same argument type, TensorFlow will skip the tracing stage and reuse a previously traced graph, as the generated graph would be identical.",
+      "excerptSha256": "sha256:c73c4d7e92afb0cf0be611a1be2a2b8cd851489c60ac46a322ed146a9cbcf5ce",
+      "sourceArtifactSha256": "sha256:1160ac3e7498577214e4c0289f2d3b9a602b2cc337ed1d92111288a5b92fed18",
+      "localRelativePath": "data/ai-trainer-content/questions/q120/evidence/tensorflow-function-tracing.txt",
+      "retrievedAt": "2026-07-16T08:43:50.7924693+08:00",
+      "usageBoundary": "用于同类输入可跳过 tracing 并复用图；实际签名匹配还涉及形状、Python 值和 TraceType，不能只看一个表面 dtype。",
+      "supportsClaims": [
+        "tf.function 不一定每次重新构图",
+        "已有图可以缓存复用",
+        "固定步骤序列会随调用签名变化"
+      ]
+    },
+    {
+      "evidenceId": "q120-evidence-07",
+      "sourceId": "tensorflow-function-tracing-q120",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/guide/function",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Tracing terminology"
+      },
+      "excerpt": "Tracing is the process through which new tf.Graphs are generated from Python code.\nEach traced tf.Graph has a corresponding ConcreteFunction.",
+      "excerptSha256": "sha256:e6a165f366fd50c53d230eafedc4ad4da42efefd73712c9c15039463a2bddaeb",
+      "sourceArtifactSha256": "sha256:1160ac3e7498577214e4c0289f2d3b9a602b2cc337ed1d92111288a5b92fed18",
+      "localRelativePath": "data/ai-trainer-content/questions/q120/evidence/tensorflow-function-tracing.txt",
+      "retrievedAt": "2026-07-16T08:43:50.7924693+08:00",
+      "usageBoundary": "用于官方定义 tracing 与 ConcreteFunction 关系；一个 tf.function 可管理多个签名对应的图。",
+      "supportsClaims": [
+        "创建图的标准术语是 tracing",
+        "每个 traced graph 对应 ConcreteFunction",
+        "B 创建源不是官方替代术语"
+      ]
+    },
+    {
+      "evidenceId": "q120-evidence-08",
+      "sourceId": "tensorflow-intro-graphs-q120",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://www.tensorflow.org/guide/intro_to_graphs",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Converting Python functions to graphs"
+      },
+      "excerpt": "While TensorFlow operations are easily captured by a tf.Graph, Python-specific logic needs to undergo an extra step in order to become part of the graph. tf.function uses a library called AutoGraph to convert Python code into graph-generating code.",
+      "excerptSha256": "sha256:f2fc5d211ce5e9082da0f6b4e909fd26869621d897443fc17b8053ac6b7931b7",
+      "sourceArtifactSha256": "sha256:a702323fbf2c55234701c32288b910716e517d86f59fa46d5e322f566ef5d1b7",
+      "localRelativePath": "data/ai-trainer-content/questions/q120/evidence/tensorflow-intro-graphs.txt",
+      "retrievedAt": "2026-07-16T08:43:50.7924693+08:00",
+      "usageBoundary": "用于限定 AutoGraph 对 Python-specific logic 的转换职责；这不是所有 TensorFlow 图或 eager 执行都必须出现的独立阶段。",
+      "supportsClaims": [
+        "AutoGraph 转换 Python 逻辑为图生成代码",
+        "TensorFlow operations 可直接被图捕获",
+        "C 变换只具有局部条件性"
+      ]
+    },
+    {
+      "evidenceId": "q120-evidence-09",
+      "sourceId": "tensorflow-tf1-vs-tf2-q120",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/guide/migrate/tf1_vs_tf2",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Eager execution — TF1.x"
+      },
+      "excerpt": "TF1.x required you to manually stitch together an abstract syntax tree (the graph) by making tf.* API calls and then manually compile the abstract syntax tree by passing a set of output tensors and input tensors to a session.run call.",
+      "excerptSha256": "sha256:fad357f4d811dc0bb9df79beab7d713f43d8dd29b4cad0a151b633c5935dbec0",
+      "sourceArtifactSha256": "sha256:826c6869a6f16922f57cf32b3c0453f17d2406dadb89426cfd48c5cef6427945",
+      "localRelativePath": "data/ai-trainer-content/questions/q120/evidence/tensorflow-tf1-vs-tf2.txt",
+      "retrievedAt": "2026-07-16T08:43:50.7924693+08:00",
+      "usageBoundary": "用于 TF1.x 手工构图和 session.run 的经典范式；文中的 compile 是迁移指南类比，不应与 XLA 编译或传统编译器流程混同。",
+      "supportsClaims": [
+        "TF1.x 先用 API 拼接图",
+        "TF1.x 再用 session.run 驱动执行",
+        "经典主流程不是创建源"
+      ]
+    },
+    {
+      "evidenceId": "q120-evidence-10",
+      "sourceId": "tensorflow-tf1-vs-tf2-q120",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/guide/migrate/tf1_vs_tf2",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Eager execution — TF2"
+      },
+      "excerpt": "TF2 executes eagerly (like Python normally does) and makes graphs and sessions feel like implementation details.",
+      "excerptSha256": "sha256:d1faaeba48f04639e8aefc32f429a4c7dd877abfd01503ff014ca2fe64d5d23b",
+      "sourceArtifactSha256": "sha256:826c6869a6f16922f57cf32b3c0453f17d2406dadb89426cfd48c5cef6427945",
+      "localRelativePath": "data/ai-trainer-content/questions/q120/evidence/tensorflow-tf1-vs-tf2.txt",
+      "retrievedAt": "2026-07-16T08:43:50.7924693+08:00",
+      "usageBoundary": "用于 TF2 默认 eager 的用户体验；实现细节不表示 TF2 永不生成图，tf.function 仍可进入图执行。",
+      "supportsClaims": [
+        "TF2 默认像 Python 一样 eager 执行",
+        "图与 Session 对普通 TF2 调用不是显式步骤",
+        "题干不能忽略版本直接设单选"
+      ]
+    },
+    {
+      "evidenceId": "q120-evidence-11",
+      "sourceId": "tensorflow-whitepaper-session-graph-q120",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://www.tensorflow.org/static/extras/tensorflow-whitepaper2015.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 2,
+        "sectionTitle": "Sessions — graph construction"
+      },
+      "excerpt": "To create a computation graph, the Session interface supports an Extend method to augment the current graph managed by the session with additional nodes and edges (the initial graph when a session is created is empty).",
+      "excerptSha256": "sha256:fb0e23c301d8e31d08f3c8da42a3fa8256556fbf12a7d84735d151c91d0acb14",
+      "sourceArtifactSha256": "sha256:0cd16afa2c35977bed918f7e5928c26711bd364101437711a8598d0a4a752e43",
+      "localRelativePath": "data/ai-trainer-content/questions/q120/evidence/tensorflow-whitepaper-session-graph.txt",
+      "retrievedAt": "2026-07-16T08:43:50.7924693+08:00",
+      "usageBoundary": "用于早期 TensorFlow Session 架构中的节点/边增量构图；这是 2015 年白皮书语境，现代 TF2 用户级流程应以 tf.function 指南为准。",
+      "supportsClaims": [
+        "早期图创建通过增加 nodes and edges",
+        "官方没有创建源这一阶段",
+        "图构建与节点拓扑角色不同"
+      ]
+    },
+    {
+      "evidenceId": "q120-evidence-12",
+      "sourceId": "tensorflow-whitepaper-session-graph-q120",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://www.tensorflow.org/static/extras/tensorflow-whitepaper2015.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 3,
+        "sectionTitle": "Sessions — Run and dependencies"
+      },
+      "excerpt": "Using the arguments to Run, the TensorFlow implementation can compute the transitive closure of all nodes that must be executed in order to compute the outputs that were requested, and can then arrange to execute the appropriate nodes in an order that respects their dependencies.",
+      "excerptSha256": "sha256:b3566e1afef2528685bdbb3c3d385b9b2510da12c8960f33cf82feb684bae0b0",
+      "sourceArtifactSha256": "sha256:0cd16afa2c35977bed918f7e5928c26711bd364101437711a8598d0a4a752e43",
+      "localRelativePath": "data/ai-trainer-content/questions/q120/evidence/tensorflow-whitepaper-session-graph.txt",
+      "retrievedAt": "2026-07-16T08:43:50.7924693+08:00",
+      "usageBoundary": "用于说明依赖识别与排序是 Run 驱动的运行时内部工作；不能把该实现细节提升为用户侧名为“识别”或“分析”的统一阶段。",
+      "supportsClaims": [
+        "Run 根据请求输出确定依赖闭包",
+        "必要节点按依赖顺序执行",
+        "A 和 D 最多是内部工作而非官方构图阶段"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "TF1.x 构图与执行双阶段",
+        "teachingPurpose": "明确经典图模式先添加 Operation/Tensor 形成 Graph，再由 Session.run 执行所需子图。",
+        "visualElement": "左上泳道用阶段括号和箭头串联 Python API、Operation 节点、Tensor 边、tf.Graph、Session.run、所需子图与输出，并配微型数据流图。"
+      },
+      {
+        "concept": "TF2 eager 与 tf.function 分流",
+        "teachingPurpose": "防止把现代 TF2 误写成任何调用都必须显式构图并启动 Session。",
+        "visualElement": "右上从普通 Python 函数分成默认 Eager 立即执行和 @tf.function tracing 图执行两条路径，以闪电图标标识即时执行。"
+      },
+      {
+        "concept": "Tracing、缓存与 Retracing",
+        "teachingPurpose": "展示第一次签名创建图、匹配签名复用图以及新类型/不兼容形状可能重追踪的动态流程。",
+        "visualElement": "tf.function 路径依次经过输入签名、Tracing、tf.Graph、ConcreteFunction 缓存和执行图，并用绿色复用回路与红色 Retracing 虚线分支对照。"
+      },
+      {
+        "concept": "计算图结构",
+        "teachingPurpose": "区分图里有什么与用户执行什么步骤，建立 Operation 节点和 Tensor 边的专业模型。",
+        "visualElement": "中央 x→MatMul→Add→ReLU→y 数据流图用圆形节点和方向箭头分别标出 Operation 计算单元与 Tensor 流动数据。"
+      },
+      {
+        "concept": "标准动作词表",
+        "teachingPurpose": "用真正可复述的动作替换题目四个无依据普通动词。",
+        "visualElement": "左下三行对照 TF1 构建/添加操作→Session.run，TF2 Tracing 创建图→执行/复用图，以及默认 TF2 Eager 立即执行。"
+      },
+      {
+        "concept": "四项均不成立",
+        "teachingPurpose": "逐项解释 A 是内部依赖选择、B 无官方术语、C 是局部 AutoGraph 机制、D 是可选分析工具，避免迁就原答案。",
+        "visualElement": "右下 A 至 D 四张同等权重卡片全部使用红色叉号且没有绿色高亮，顶部琥珀色横幅明确无唯一答案。"
+      },
+      {
+        "concept": "题目修正路径",
+        "teachingPurpose": "给题库治理提供可执行的标准选项词，而不是只指出错误。",
+        "visualElement": "底部修题条列出构建/添加操作形成图、Tracing 创建图、运行/执行图，并以琥珀色标记撤销计分和重写选项。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.tensorflow.org/api_docs/python/tf/Graph",
+          "decision": "rejected",
+          "reason": "官方 API 页面权威定义图、Operation/Tensor 和直接构图边界，但页面以参考文本与代码为主，没有在一张图中对照 TF1、TF2 和四个中文选项。"
+        },
+        {
+          "sourceUrl": "https://www.tensorflow.org/guide/function",
+          "decision": "rejected",
+          "reason": "官方 tf.function 指南清楚给出 tracing/执行两阶段、缓存和 retracing，但长篇教程没有整合 TF1 Session 流程和本题 A 至 D 排除理由。"
+        },
+        {
+          "sourceUrl": "https://www.tensorflow.org/guide/intro_to_graphs",
+          "decision": "rejected",
+          "reason": "官方入门指南提供 AutoGraph、ConcreteFunction 和 graph execution 示例，却没有可直接裁切为题目解析的版本分流与四项对比板书。"
+        },
+        {
+          "sourceUrl": "https://www.tensorflow.org/guide/migrate/tf1_vs_tf2",
+          "decision": "rejected",
+          "reason": "官方迁移指南直接核证 TF1 手工构图/Session 与 TF2 默认 eager 的差异，但现成页面没有节点—边结构、tracing 缓存回路和修题方案的统一图。"
+        },
+        {
+          "sourceUrl": "https://www.tensorflow.org/static/extras/tensorflow-whitepaper2015.pdf",
+          "decision": "rejected",
+          "reason": "官方白皮书含早期图与 Session 架构图，但属于 2015 年 TF1 语境，不能单独教学现代 TF2 eager/tf.function，也没有题目四项。"
+        }
+      ],
+      "rejectionSummary": "五个 TensorFlow 官方来源分别核证图结构、TF1 构图/Session、TF2 eager、tf.function tracing/执行、ConcreteFunction 缓存、AutoGraph 与运行时依赖，但没有一张现成图能同时呈现 TF1/TF2 双版本流程、图的节点—边结构、签名复用与 retracing、A 至 D 四项全排除以及标准修题词表。因此依据官方资料生成专用 1600×1000 横版科学板书；生成图只组织教学关系，不作为事实证据。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q120/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q120/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:7ad1a19d9fc711900685a9715bb7dc517b39b50c7d4351b6575318cf58666d9f",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "structure",
+        "hierarchy",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q120-teaching.webp",
+    "publishedWebpSha256": "sha256:c930c79fcee904786314767bad42d16e1cbfcf2dd3b86dea7bb6501246bf85e4",
+    "instructionalSummary": "板书以两个版本泳道解释真实流程：TF1.x 先通过 API 添加 Operation 节点和 Tensor 边形成 tf.Graph，再由 Session.run 执行所需子图；TF2 普通函数默认 eager 立即执行，@tf.function 则依据输入签名 tracing 创建图、缓存 ConcreteFunction，并在匹配时复用、在不兼容时 retracing。中央节点—边图解释结构，底部四项全部红叉，并把规范修题词改为构建/添加操作、Tracing 创建图和运行/执行图。"
+  },
+  "createdAt": "2026-07-16T08:54:02.0309680+08:00"
+}

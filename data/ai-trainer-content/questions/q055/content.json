@@ -1,0 +1,451 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 55,
+  "inputContentHash": "sha256:c179c61ab24de0a6e7d183ddaac61af6486aac23db6f84acad3b7a8bd12beda1",
+  "authorAgent": "author:q055-sound-terminology-20260715-01",
+  "reviewerAgent": "reviewer:q055-zero-contact-blind",
+  "adjudicatorAgent": "adjudicator:q055-pitch-terminology-20260715",
+  "status": "ambiguous",
+  "originalAnswer": "D",
+  "authorAnswer": null,
+  "reviewerAnswer": "D",
+  "finalAnswer": null,
+  "gradingAnswer": null,
+  "correction": {
+    "required": false,
+    "originalAnswer": "D",
+    "newAnswer": null,
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "数据采集清洗与标注",
+    "knowledgePoint": "数据处理与标注质量",
+    "secondaryChapter": "语音声学与术语规范",
+    "difficulty": "中等",
+    "tags": [
+      "人工智能训练师初赛",
+      "声音四要素",
+      "音高",
+      "音调",
+      "语音声学",
+      "术语口径",
+      "歧义题"
+    ]
+  },
+  "explanation": {
+    "examPoint": "考查声音或语音的四个物理/听觉维度时，必须先固定教材术语表，再把音高、音强、音长、音色分别映射到基频、振幅或强度、持续时间、频谱与时间包络；尤其不能把“音高”和可能作为其同义名称的“音调”并列后要求唯一排除。",
+    "reasoningSteps": [
+      "逐字审计题干与四个选项：题目问“不包括”，A 是音色，B 是音长，C 是音高，D 是音调，来源答案为 D；选项中没有通常列入四要素的音强，却同时放入两个可能指声音高低的名称。",
+      "核对常见普通话教材口径：清华大学出版社《普通话教程》明确列出音高、音强、音长、音色四个方面，也称语音四要素；在这一指定列表里，A、B、C 在列，D 不在列，能解释命题者为什么选 D。",
+      "核对替代教材口径是否存在：清华大学《声学学报》论文把每一种音的物理特性写成音色、音调、音强、音长，并直接说明音调指声音高低、在汉语语音学中称为音高。按这一同样成立的口径，A、B、D 在列，C 只是同一维度的另一名称，原答案失去排他性。",
+      "再以语言文字规范收紧定义：教育部、国家语委 GF 3007—2006 把 Pitch 记为“调高”，又称“音高”，并把它定义为语音音调的高低，指出其高低取决于基频。规范文本把音调、调高、音高放在同一概念链上，不能支持把 D 无条件当作四要素之外的概念。",
+      "区分严格语言学层级：声调是音节层面具有辨义作用的高低升降模式，语调是语句层面的高低走向；二者以音高轨迹为主要声学载体。题目写的是较宽泛的“音调”，不是定义明确的“声调”或“语调”，不能擅自替换术语来制造唯一答案。",
+      "核对四维机制：音高主要由基频或周期线索决定，音强与振幅/声强有关，音长对应持续时间，音色由泛音组成、相对强度、频谱包络及随时间展开的包络共同塑造。这四维是不同观察轴，名称选择必须前后一致。",
+      "因此原 D 可视为命题意图，但不能作为严格单选的唯一排除项；C 与 D 至少有两个权威口径可分别占据同一个四要素槽位，且题干没有指定教材、术语表或语言学层级，应将本题判为疑义并暂停自动判分。",
+      "可判重写一：明确指定词表——“某教材规定语音四要素的名称为音高、音强、音长、音色。下列哪项不在该教材列举中？”保留 A 音色、B 音长、C 音高、D 音调，此时 D 可唯一判定。",
+      "可判重写二：直接考缺项——“在音高、音长、音色之外，声音四个基本物理特征还包括哪一项？”把唯一正确选项设为音强，并用非同义的其他维度作干扰项，避免再并列音高与音调。"
+    ],
+    "terminology": [
+      {
+        "term": "声音四要素",
+        "definition": "在常见声学或语音教材中，用来从声音高低、强弱、长短和质地四个维度描述声音的一组基本属性。",
+        "mechanism": "同一段声音可同时从基频、振幅或强度、持续时间以及频谱与包络结构提取特征，分别形成音高、音强、音长、音色的感知。",
+        "boundary": "“四要素”是教材分类框架，不是所有学科唯一统一的命名表；有的材料用音高，有的材料把同一维度写作音调，作答前必须固定来源口径。",
+        "relatedConcepts": [
+          "语音物理属性",
+          "听觉属性",
+          "声学特征",
+          "术语规范"
+        ]
+      },
+      {
+        "term": "音高",
+        "definition": "人对声音高低的听觉感知，对周期性语音通常主要由基频 F0 及其随时间的变化提供线索。",
+        "mechanism": "周期越短、基频越高，通常听起来越高；周期越长、基频越低，通常听起来越低。语音处理中常从声带振动周期估计 F0。",
+        "boundary": "音高是感知量，频率或基频是物理/信号量，二者相关但不宜在所有复杂声音中机械等同；音高也不等于声音大小或音色。",
+        "relatedConcepts": [
+          "Pitch",
+          "基频 F0",
+          "周期",
+          "声带振动",
+          "音高轨迹"
+        ]
+      },
+      {
+        "term": "音强",
+        "definition": "声音强弱这一维度，在物理描述中与声强、声压和振动幅度有关，在听觉上通常对应但不完全等同于响度。",
+        "mechanism": "在其他条件相近时，振幅或声压增大，声强提高，听感往往更响；语音中的轻重音也会利用这一维度。",
+        "boundary": "音强是物理属性，响度是受频率、持续时间和听觉系统影响的主观感受；原题四个选项恰好漏掉了这一通常无争议的四要素成员。",
+        "relatedConcepts": [
+          "振幅",
+          "声强",
+          "声压级",
+          "响度",
+          "轻重音"
+        ]
+      },
+      {
+        "term": "音长",
+        "definition": "声音持续时间的长短，是从起始到终止的时间跨度。",
+        "mechanism": "测量有效发声区间或音段边界即可得到时长；延长或缩短发声会改变节奏、语速，并可能影响某些语言中的意义或韵律。",
+        "boundary": "音长描述时间尺度，不等同于振幅大小、基频高低或频谱形状；起止阈值和分段规则会影响实际测量值。",
+        "relatedConcepts": [
+          "Duration",
+          "持续时间",
+          "音段边界",
+          "节奏",
+          "语速"
+        ]
+      },
+      {
+        "term": "音色",
+        "definition": "在音高、强弱等条件相近时仍能区分不同声源、乐器或发声方式的声音质地，也称音质。",
+        "mechanism": "泛音数量及相对强度塑造频谱和频谱包络；起音、维持、衰减等时间包络及频谱随时间的变化共同影响音色。",
+        "boundary": "音色不是某一个单独频率或单一振幅能够完整决定的标量；相同基频和总强度的声音仍可因谐波结构、共振峰或瞬态不同而具有不同音色。",
+        "relatedConcepts": [
+          "Timbre",
+          "泛音",
+          "谐波",
+          "频谱包络",
+          "时间包络",
+          "共鸣"
+        ]
+      },
+      {
+        "term": "音调",
+        "definition": "跨学科使用并不完全统一的词：在普通声学和部分汉语语音材料中可直接指声音高低，即音高；在宽泛语言描述中也可能指声音高低升降的走向或调子。",
+        "mechanism": "若作为 Pitch 的中文名称，它主要关联基频；若用于描述调子或走向，则关注基频随时间形成的轮廓。",
+        "boundary": "不能在未给定义时自动把“音调”窄化成声调、语调或音乐调性，也不能一边承认它指声音高低，一边把“音高”当作完全不同的四要素成员。",
+        "relatedConcepts": [
+          "音高",
+          "Pitch",
+          "调高",
+          "高低升降",
+          "术语多义"
+        ]
+      },
+      {
+        "term": "声调",
+        "definition": "在声调语言中，音节层面具有区别意义作用的高低升降模式。",
+        "mechanism": "普通话阴平、阳平、上声、去声以相对音高轨迹呈现不同的平、升、降升、降调型。",
+        "boundary": "声调是语言系统中的音位/韵律类别，不等于任意单点的音高，也不应与题目中未经定义的宽泛“音调”直接互换。",
+        "relatedConcepts": [
+          "Tone",
+          "调型",
+          "调值",
+          "相对音高",
+          "普通话四声"
+        ]
+      },
+      {
+        "term": "语调",
+        "definition": "语句层面由音高走向为主，并可结合时长、强弱等线索形成的韵律模式。",
+        "mechanism": "说话者在句子范围调节基频、重音、停顿和节奏，用来表达陈述、疑问、强调或情感等功能。",
+        "boundary": "语调作用范围大于单个音节，不能等同于音高这一基础感知维度；它也不是原题选项 D“音调”的必然唯一解释。",
+        "relatedConcepts": [
+          "Intonation",
+          "语句韵律",
+          "音高曲线",
+          "重音",
+          "停顿"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "音色在两套已核权威口径中都属于四个基本维度：它由泛音组成、相对强度、频谱包络和时间演化等因素共同塑造，因此不能作为“不包括”的排除项。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "音长直接描述声音持续时间，在以音高/音调、音强、音长、音色构成的两套命名表中均在列，不能作为排除项。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "partially-correct",
+        "reason": "在《普通话教程》的命名表中，音高是四要素之一；但在把同一声音高低维度命名为“音调”的教材口径里，C 与 D 是同义替换，若只按词面列表反而可能把 C 视为“不在列”。这暴露了 C、D 不具排他性。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "partially-correct",
+        "reason": "D 是原命题意图：若预先规定四要素名称只能写作音高、音强、音长、音色，则音调不在该逐字列表中；但权威论文明确把四维写成含“音调”的列表并称其在汉语语音学中为音高，国家语委规范也把音调高低与音高、基频相连，所以 D 不能唯一排除。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "周期性声音的基频 F0 是音高的重要声学线索",
+      "振幅、声强、声压级与主观响度相关但概念不同",
+      "持续时间由音段起止边界决定并参与节奏与韵律",
+      "音色同时依赖泛音相对强度、频谱包络和时间包络",
+      "同一基频、相近强度的两个声音仍可因音色不同而可辨",
+      "声调是音节层面的音高模式，语调是语句层面的韵律模式",
+      "音调在不同教材中可能是 Pitch/音高的同义名称，也可能泛指高低走向",
+      "单选题采用多义或同义术语时必须指定教材词表和层级",
+      "若四要素选项中缺少音强而并列音高、音调，应优先检查术语冲突而不是机械套答案"
+    ],
+    "commonPitfalls": [
+      "只背“音高、音强、音长、音色”这一套名称，未检查其他权威材料是否用“音调”替代“音高”。",
+      "把音调直接解释成声调或语调，忽略原选项没有使用这两个更具体的语言学术语。",
+      "把音高和基频完全画等号，忽略音高是听觉感知、基频是物理信号参数。",
+      "把音强和响度完全画等号，忽略响度还受频率、持续时间和听觉系统影响。",
+      "认为音色只由波形外观决定，忽略泛音相对强度、频谱包络及起音—维持—衰减的时间演化。",
+      "看到来源答案 D 就把 D 标红为绝对错误，没有检验 C、D 是否是同一维度的不同译名。",
+      "用严格语言学的声调/语调层级替换题目中的“音调”，却不在题干中明示该限定。",
+      "重写时仍同时保留音高和音调但不指定词表，导致歧义原样保留。"
+    ],
+    "memoryAid": "四维看信号：F0 看高低、振幅看强弱、Δt 看长短、频谱与包络看音色；遇到“音调”先问教材口径，可能就是“音高”的另一名称。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q055-evidence-01",
+      "sourceId": "moe-gf3007-universal-phonetic-symbols",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.moe.gov.cn/jyb_sjzl/ziliao/A19/200602/t20060201_186105.html",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 6,
+        "sectionTitle": "3.5.1 调高（Pitch）"
+      },
+      "excerpt": "又称“音高”。指语音音调的高低，是构成声调和语调的决定性因素。音调的高低取决于基频的大小。",
+      "excerptSha256": "sha256:864b4c09c82baf5e9f2bf1690d115e93968269ec91c00f69c7eb1f0f040ad6e0",
+      "sourceArtifactSha256": "sha256:4713bc5d94983eda7c9e25254b39e6022311b05a07ba69dc33f5f343c650fab2",
+      "localRelativePath": "data/ai-trainer-content/questions/q055/evidence/moe-gf3007-universal-phonetic-symbols.pdf",
+      "retrievedAt": "2026-07-15T19:52:57+08:00",
+      "usageBoundary": "仅用教育部、国家语委规范界定调高/Pitch、音高、音调高低与基频之间的术语关系；该规范的主题是音标符号集，不直接规定所有声学教材必须采用哪一套“四要素”名称。",
+      "supportsClaims": [
+        "调高 Pitch 又称音高。",
+        "语音音调的高低与基频相联系。",
+        "不能把音高与音调的高低预设为毫无关系的两个基本维度。"
+      ]
+    },
+    {
+      "evidenceId": "q055-evidence-02",
+      "sourceId": "tsinghua-press-putonghua-tutorial-four-elements",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/073508-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 3,
+        "sectionTitle": "第二章 语音概说 > 二、语音的物理属性"
+      },
+      "excerpt": "语音的物理属性表现为音高、音强、音长、音色四个方面，也称语音四要素。",
+      "excerptSha256": "sha256:a9415759504f114076ff065e9c328ac3f5f7dcbd67bcf85970146534f5ab20d4",
+      "sourceArtifactSha256": "sha256:4e3c090ef1875216cca4d99b40f1eaeb2405423a308afbb9ff2a2b13f7aa66cc",
+      "localRelativePath": "data/ai-trainer-content/questions/q055/evidence/tsinghua-press-putonghua-tutorial-ch2.pdf",
+      "retrievedAt": "2026-07-15T19:52:57+08:00",
+      "usageBoundary": "仅用清华大学出版社教材证明“音高、音强、音长、音色”是一套明确常见的语音四要素命名，并解释原答案 D 的命题来源；不把单一教材词表外推为唯一允许的跨学科术语表。",
+      "supportsClaims": [
+        "常见普通话教材把四要素列为音高、音强、音长、音色。",
+        "按这一指定词表，A、B、C 在列而 D 不在列。",
+        "原题选项漏掉了该词表中的音强。"
+      ]
+    },
+    {
+      "evidenceId": "q055-evidence-03",
+      "sourceId": "tsinghua-acta-acustica-prosody-prediction-2003",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://hcsi.cs.tsinghua.edu.cn/Paper/Paper03/200301.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 2,
+        "sectionTitle": "1 韵律参数"
+      },
+      "excerpt": "音调是指声音的高低，在汉语语音学中称为音高。",
+      "excerptSha256": "sha256:ab01043734f1a39e5ec076ae8128e701600d6ce3cab1ff34e4672fd90aa3c48f",
+      "sourceArtifactSha256": "sha256:30da1ca6fd766bafc09b38c99028b038861c297e3e42bd8efe0ba0e52a28aef7",
+      "localRelativePath": "data/ai-trainer-content/questions/q055/evidence/tsinghua-acta-acustica-prosody-prediction.pdf",
+      "retrievedAt": "2026-07-15T19:52:57+08:00",
+      "usageBoundary": "仅用清华大学发表于《声学学报》的论文证明汉语语音学材料中存在“音调指声音高低、称为音高”的直接同义口径；论文研究主题是语音合成韵律参数预测，不据此规定所有语言学分支的唯一术语。",
+      "supportsClaims": [
+        "部分权威语音材料把音调与音高作为同一声音高低维度的名称。",
+        "C 与 D 在题干未指定术语表时可能同义。",
+        "原答案 D 不具跨口径排他性。"
+      ]
+    },
+    {
+      "evidenceId": "q055-evidence-04",
+      "sourceId": "tsinghua-press-speech-production-timbre",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/070261-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 19,
+        "sectionTitle": "第1章 语音概说 > 音色"
+      },
+      "excerpt": "音色主要是由所含的泛音数量和它们之间的相对强度决定的。",
+      "excerptSha256": "sha256:386c1bd74d92d2421963a5a6ba1e79caa82d57054b78fc381cc518b4a92f94a6",
+      "sourceArtifactSha256": "sha256:8b2829f8532c1259cb895a2bf6b4a0358f6642042766099f2f6e4673b5d580fa",
+      "localRelativePath": "data/ai-trainer-content/questions/q055/evidence/tsinghua-press-speech-production-tutorial.pdf",
+      "retrievedAt": "2026-07-15T19:52:57+08:00",
+      "usageBoundary": "仅用清华大学出版社教材说明音色与泛音数量、相对强度的关系，并支撑板书中的谐波频谱结构；不把音色简化为仅由稳态泛音决定。",
+      "supportsClaims": [
+        "音色与泛音组成及相对强度有关。",
+        "音色维度可用频谱和谐波结构辅助解释。"
+      ]
+    },
+    {
+      "evidenceId": "q055-evidence-05",
+      "sourceId": "indiana-university-acoustics-timbre",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://cmtext.indiana.edu/acoustics/chapter1_timbre.php",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "17. What is Timbre?"
+      },
+      "excerpt": "the relative strength of the partials in a sound—its spectral envelope—and the way that spectrum unfolds and shifts",
+      "excerptSha256": "sha256:ab6e20403538038f95e07aaa8d23f38e9f8f27fd53722b78fc058ba721bfa6f7",
+      "sourceArtifactSha256": "sha256:63e8988bd23630bc46d86744181ec90feb0a088d3b4e4fdbe10743728cd491e8",
+      "localRelativePath": "data/ai-trainer-content/questions/q055/evidence/indiana-acoustics-timbre.html",
+      "retrievedAt": "2026-07-15T19:52:57+08:00",
+      "usageBoundary": "仅用 Indiana University 声学课程材料补充音色与频谱包络、频谱随时间演化的关系；英文课程页不用于裁定中文“音高/音调”的词义。",
+      "supportsClaims": [
+        "音色与分音相对强度形成的频谱包络有关。",
+        "音色还受到频谱随时间展开和变化的影响。",
+        "教学图同时展示频谱包络与时间包络具有声学依据。"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "四个声音观察维度",
+        "teachingPurpose": "把抽象名词映射到可观测信号结构，并突出原选项漏掉音强。",
+        "visualElement": "顶部同一复合波形以四条粗箭头分流到音高、音强、音长、音色四张机制卡；音强卡使用琥珀色并标注“原选项缺失”。"
+      },
+      {
+        "concept": "音高与基频",
+        "teachingPurpose": "用周期变化解释音高高低，避免只背术语。",
+        "visualElement": "音高卡并列短周期和长周期波形，标注基频 F0，并用“频率↑ → 音高↑”连接物理量与听感。"
+      },
+      {
+        "concept": "音强与音长",
+        "teachingPurpose": "区分振幅维度和持续时间维度。",
+        "visualElement": "音强卡保持频率相同并放大振幅；音长卡在波形下用 Δt 双向时间括号标示起止跨度。"
+      },
+      {
+        "concept": "音色的频谱与时间结构",
+        "teachingPurpose": "说明音色不是单一频率，而由泛音比例、频谱包络和时间演化共同形成。",
+        "visualElement": "音色卡包含 F0、2F0、3F0、4F0 离散谱峰、频谱包络曲线，以及攻击—维持—衰减时间包络。"
+      },
+      {
+        "concept": "C 音高与 D 音调的口径重叠",
+        "teachingPurpose": "直观呈现严格单选失效的核心原因。",
+        "visualElement": "底部 C“音高”和 D“音调”以青色双向箭头连接，标注“部分教材同义”，并由同一个琥珀色括号圈定。"
+      },
+      {
+        "concept": "语言学层级边界",
+        "teachingPurpose": "区分音调的宽泛用法与声调、语调的具体作用范围，防止偷换术语。",
+        "visualElement": "右下“音调”节点分叉到“普通声学/部分语音教材→声音高低≈音高”和“严格语言学层级→声调/语调”两条路径。"
+      },
+      {
+        "concept": "判题结论",
+        "teachingPurpose": "把证据冲突收束为可执行判分边界。",
+        "visualElement": "右下珊瑚色结论框写明“题干未限定口径，D 不能唯一排除”，且没有给 D 绘制绝对错误红叉。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/070261-01.pdf",
+          "decision": "rejected",
+          "reason": "教材样章含波形、基音与泛音示意，适合核验机制，但不能在一张图中同时呈现四选项、音高/音调术语分叉和疑义结论。"
+        },
+        {
+          "sourceUrl": "https://www.moe.gov.cn/jyb_sjzl/ziliao/A19/200602/t20060201_186105.html",
+          "decision": "rejected",
+          "reason": "国家语委规范能固定术语边界，但页面与 PDF 是标准文本，不是覆盖四声音特征及信号机制的可发布教学图。"
+        },
+        {
+          "sourceUrl": "https://cmtext.indiana.edu/acoustics/chapter1_timbre.php",
+          "decision": "rejected",
+          "reason": "大学声学课程页能展示频谱包络与音色，却不包含中文四选项、音高/音调同义口径和声调/语调层级。"
+        }
+      ],
+      "rejectionSummary": "现有权威图表分别覆盖术语规范、四要素列表或音色频谱机制，没有单一图片同时满足四选项逐项对比、波形/频谱/基频/时长/包络/泛音结构、音高与音调的双口径边界和疑义结论，因此使用内置 imagegen 生成原创科学教育板书，并由本地权威证据约束结论。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q055/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q055/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:f32cb0b91305f0ef463fba1b127c2fc204d0dd8a695172767ff2f1639d80b12e",
+      "requiredStructures": [
+        "flow",
+        "comparison",
+        "structure",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q055-teaching.webp",
+    "publishedWebpSha256": "sha256:5907b8d2c9ea11de9f36f41cac120dc498829327f14837faf7b71526727d0a28",
+    "instructionalSummary": "板书从同一复合声音分流到音高、音强、音长、音色四个信号维度，分别用周期/基频、振幅、持续时间、泛音频谱与时间包络解释机制；下方完整对照 A—D，显式标出题目漏掉音强，并以双向箭头说明 C 音高与 D 音调在部分教材中同义；右侧再分离普通声学用法与声调、语调的严格语言学层级，最终收束为题干未限定口径、D 不能唯一排除。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "锁定input、analysis及不可改写的封存盲答均登记同一inputContentHash sha256:c179c61ab24de0a6e7d183ddaac61af6486aac23db6f84acad3b7a8bd12beda1；题干、A至D选项键值、顺序及历史原答案D一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "input、analysis、封存盲答、q055-evidence-01至05、提示词、PNG源图及正式WebP均绑定第55题；证据主题、资产内容和相对路径一致，未发现跨题材料。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份author:q055-sound-terminology-20260715-01与复核身份reviewer:q055-zero-contact-blind相互分离；reviewerAgent完全匹配sealed中的实际身份。独立答案D在读取作者分析、历史答案和证据前形成并封存，本阶段未改写封存文件。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "作者完整审查A至D：A音色与B音长在两套权威四维口径中均在列；C音高属于清华大学出版社《普通话教程》的四要素词表；D音调属于《声学学报》论文采用的替代词表并被直接解释为声音高低、在汉语语音学中称为音高。C、D的同义重叠和原选项漏列音强均已明确处理。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "八个术语条目均含定义、机制、边界和关联概念，覆盖声音四要素、音高、音强、音长、音色、音调、声调和语调；音高与基频、音强与响度、音色与频谱/时间包络以及声调/语调的作用层级边界准确。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "五条证据均有稳定evidenceId、sourceId、官方或大学HTTPS来源、物理页码或网页章节、逐字摘录、excerptSha256、工件哈希、本地路径、获取时间、用途边界和supportsClaims。5/5摘录哈希与5/5本地PDF或HTML工件哈希复算一致；五个sourceId在source-catalog中各唯一出现一次，目录路径、工件哈希及answer-fact授权全部匹配。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "教育部、国家语委GF 3007—2006物理页6把Pitch记为调高、又称音高，并说明语音音调高低取决于基频；清华大学出版社教材物理页3逐字列出音高、音强、音长、音色四要素；清华大学《声学学报》论文物理页2把四种物理特性列为音色、音调、音强、音长，并直接说明音调指声音高低、在汉语语音学中称为音高。另两份大学教材/课程材料支撑音色的泛音、频谱包络和时间演化机制。证据足以确认两套词表并存及C/D非排他性，且用途边界未被越权扩张。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "七项conceptBindings均可在板书中定位：同一复合波形分流到四个观察维度；音高卡展示周期与基频F0；音强卡展示同频振幅变化并标出原选项缺失；音长卡用Δt标示持续时间；音色卡包含F0至4F0谱峰、频谱包络与攻击—维持—衰减时间包络；C/D以双向箭头连接；音调再分叉到普通声学同义口径和声调/语调语言学层级。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "prompt-v1、PNG源图和正式WebP均存在并可正常解码；两图均为1600×1000、sRGB三通道。PNG实算哈希为sha256:f32cb0b91305f0ef463fba1b127c2fc204d0dd8a695172767ff2f1639d80b12e，WebP实算哈希为sha256:5907b8d2c9ea11de9f36f41cac120dc498829327f14837faf7b71526727d0a28，与analysis登记完全一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "逐项目视PNG和WebP确认：波形周期与F0、同频振幅变化、持续时间Δt、谐波谱峰、频谱包络及时间包络均清晰；A音色和B音长标为无争议成员，C音高与D音调被同一警示括号圈定并以‘部分教材同义’双向连接；右侧准确区分普通声学/部分语音教材的声音高低≈音高与严格语言学中的声调、语调层级，结论为题干未限定口径、D不能唯一排除。无乱码、D绝对错误红叉或把独立D画成当前计分答案。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "input历史原答案与封存独立答案均为D；作者originalAnswer保留D，但status=ambiguous、proposedAnswer=null、gradingAnswer=null。本复核确认D符合指定‘音高、音强、音长、音色’词表的命题意图，同时确认权威替代口径把音调作为同一高低维度，因此answerComparison=ambiguous、verdict.gradingAnswer=null，历史/独立D仅保留审计而不构成答案纠正。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者没有把疑义包装成答案纠正：correction.required=false、originalAnswer=D、newAnswer=null、reason=null且evidenceIds为空。现阶段不生成新答案，必须由第三方裁决。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "input、analysis、封存盲答、提示词、证据与资产登记仅使用纯文本、公开HTTPS地址及仓库相对路径；未发现HTML注入、父目录跳转、仓库外绝对路径、密钥、Cookie、内部地址、个人敏感信息或危险执行指令。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:77a8c13a88579ead8d5228ff49b6b0b18f18eac1fb5ae16a801f88a87a02ab42",
+    "independentAnswerContentHash": "sha256:91e287add11c34be8bb295cdd414cc35631c277e64ffee06b2faf652d66ea526",
+    "reviewContentHash": "sha256:020e1d47949f64abe864ecde0705e69f9db380cb5e84108e12f7d774170fd893",
+    "reviewedContentHash": "sha256:77a8c13a88579ead8d5228ff49b6b0b18f18eac1fb5ae16a801f88a87a02ab42",
+    "adjudicationContentHash": "sha256:a905a92ecd70651ed234d81c6e5f450f617c199576c00f324f45e43eda06a35b"
+  },
+  "resolvedAt": "2026-07-15T20:11:28+08:00"
+}

@@ -1,0 +1,17 @@
+[scikit-learn｜Feature selection]
+来源：https://scikit-learn.org/stable/modules/feature_selection.html
+
+VarianceThreshold is a simple baseline approach to feature selection. It removes all features whose variance doesn’t meet some threshold. By default, it removes all zero-variance features, i.e. features that have the same value in all samples.
+
+Given an external estimator that assigns weights to features (e.g., the coefficients of a linear model), the goal of recursive feature elimination (RFE) is to select features by recursively considering smaller and smaller sets of features.
+
+SelectFromModel is a meta-transformer that can be used alongside any estimator that assigns importance to each feature through a specific attribute (such as coef_, feature_importances_) or via an importance_getter callable after fitting.
+
+[scikit-learn｜VarianceThreshold API]
+来源：https://scikit-learn.org/stable/modules/generated/sklearn.feature_selection.VarianceThreshold.html
+
+Feature selector that removes all low-variance features.
+
+This feature selection algorithm looks only at the features (X), not the desired outputs (y), and can thus be used for unsupervised learning.
+
+Learn empirical variances from X.

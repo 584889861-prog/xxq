@@ -1,0 +1,164 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>CULane Dataset</title>
+
+<!-- Meta tags for search engines to crawl -->
+<meta name="robots" content="index,follow">
+<meta name="description" content="CULane is a large scale challenging dataset for academic research on traffic lane detection. It is collected by cameras mounted on six different vehicles driven by different drivers in Beijing. More than 55 hours of videos were collected and 133,235 frames were extracted. Data examples are shown above. We have divided the dataset into 88880 for training set, 9675 for validation set, and 34680 for test set. The test set is divided into normal and 8 challenging categories, which correspond to the 9 examples above.
+
+For each frame, we manually annotate the traffic lanes with cubic splines. For cases where lane markings are occluded by vehicles or are unseen, we still annotate the lanes according to the context, as shown in (2)(4). We also hope that algorithms could distinguish barriers on the road, like the one in (1). Thus the lanes on the other side of the barrier are not annotated. In this dataset we focus our attention on the detection of four lane markings, which are paid most attention to in real applications. Other lane markings are not annotated.">
+<meta name="keywords" content="lane detection dataset; deep learning;">
+<link rel="author" href="https://xingangpan.github.io/">
+
+<!-- Fonts and stuff -->
+<link href="./css" rel="stylesheet" type="text/css">
+<link rel="stylesheet" type="text/css" href="./project.css" media="screen">
+<link rel="stylesheet" type="text/css" media="screen" href="./iconize.css">
+<script async="" src="./prettify.js"></script>
+
+</head>
+
+<body>
+  <div id="content">
+    <div id="content-inner">
+      
+    <div class="section head">
+    <h1>CULane Dataset</h1>
+
+    <div class="affiliations">
+      <a href="http://mmlab.ie.cuhk.edu.hk/">Multimedia Laboratory, </a>
+      <a href="http://www.cuhk.edu.hk/english/index.html">The Chinese University of Hong Kong</a>
+    </div>
+</div>
+      
+    <center><img src="./CULane.png" border="0" width="85%"></center>
+
+<div class="section abstract">
+    <h2>Description</h2>
+    <br>
+    <p>
+    CULane is a large scale challenging dataset for academic research on traffic lane detection. It is collected by cameras mounted on six different vehicles driven by different drivers in Beijing. More than 55 hours of videos were collected and 133,235 frames were extracted. Data examples are shown above. We have divided the dataset into 88880 for training set, 9675 for validation set, and 34680 for test set. The test set is divided into normal and 8 challenging categories, which correspond to the 9 examples above.</p>
+
+    <p>For each frame, we manually annotate the traffic lanes with cubic splines. For cases where lane markings are occluded by vehicles or are unseen, we still annotate the lanes according to the context, as shown in (2)(4). We also hope that algorithms could distinguish barriers on the road, like the one in (1). Thus the lanes on the other side of the barrier are not annotated. In this dataset we focus our attention on the detection of four lane markings, which are paid most attention to in real applications. Other lane markings are not annotated.</p>
+
+    <p>
+    For more details, please refer to <a href="https://arxiv.org/abs/1712.06080">our paper</a>.
+    </p>
+</div>
+      
+<div class="section materials">
+    <h2>Downloads</h2>
+    <br>
+    <p>
+    You can download the dataset from <a href="https://drive.google.com/open?id=1mSLgwVTiaUMAb4AVOWwlCD5JcWdrwpvu">Google Drive</a> or <a href="https://pan.baidu.com/s/1KUtzC24cH20n6BtU5D0oyw">Baidu Cloud</a> (If you use Baidu Cloud, make sure that images in driver_23_30frame_part1.tar.gz and driver_23_30frame_part2.tar.gz are located in one folder 'driver_23_30frame' instead of two seperate folders after you decompress them. This should naturally be the case if you decompress the two files with the default setting. ).
+    </p>
+    <p>
+    The dataset folder should include:  <br>
+    <br>
+    1. Training&ampvalidation images and annotations:  <br>
+     &nbsp  - driver_23_30frame.tar.gz  <br>
+     &nbsp  - driver_161_90frame.tar.gz  <br>
+     &nbsp  - driver_182_30frame.tar.gz  <br>
+     For each image, there would be a .txt annotation file, in which each line gives the x,y coordinates for key points of a lane marking. <br>
+     <br>
+    2. Testing images and annotations:  <br>
+     &nbsp  - driver_37_30frame.tar.gz  <br>
+     &nbsp  - driver_100_30frame.tar.gz  <br>
+     &nbsp  - driver_193_90frame.tar.gz  <br>
+     <br>
+    3. Training/validation/testing list:  <br>
+     &nbsp  - list.tar.gz  <br>
+     For train_gt.txt, which is used for training, the format for each line is "input image, per-pixel label, four 0/1 numbers which indicate the existance of four lane markings from left to right".  <br>
+     <br>
+    4. Lane segmentation labels for train&ampval:  <br>
+     &nbsp  - laneseg_label_w16.tar.gz  <br>
+     &nbsp  which are generated from original annotations. <br>
+     <br>
+     <b>Note: </b>The raw annotations (not segmentation labels) for training&ampval set are not correct before April 16th 2018. To update to the right version, you could either download "annotations_new.tar.gz" and cover the original annotation files or download the training&ampval set again.
+    </p>
+    <!-- <center>
+      <ul>
+           
+          <li class="grid">
+          <div class="griditem">
+        <a href="https://arxiv.org/abs/1712.00661" target="_blank" class="imageLink"><img src="./m&m/paper.png"></a><br>
+          <a href="https://arxiv.org/abs/1712.00661" target="_blank">Paper</a>
+        </div>
+          </li>
+      
+        </ul>
+        </center> -->
+        </div>
+        
+<div class="section code">
+    <h2>Tools</h2>
+    <br>
+    <p>
+    1. To evaluate your method, you may use evaluation code in this <a href="https://github.com/XingangPan/SCNN">repo</a>.  <br>
+
+    2. To generate per-pixel labels from raw annotation files, you could use <a href="https://github.com/XingangPan/seg_label_generate">this code</a>.
+    </p>
+    <!-- <center>
+      <ul>
+           
+          <li class="grid">
+          <div class="griditem">
+        <a href="https://github.com/XiaohangZhan/mix-and-match/" target="_blank" class="imageLink"><img src="./m&m/code.png"></a><br>
+          <a href="https://github.com/XiaohangZhan/mix-and-match/" target="_blank">Code and Models</a>
+        </div>
+          </li>
+
+        </ul>
+        </center> -->
+</div>
+
+<div class="section contact">
+    <h2>Contact</h2>
+    <br>
+    <p>
+   Should you have any question about this dataset, please send email to xingangpan1994@gmail.com.
+    </p>
+</div>
+
+<div class="section license">
+    <h2>License</h2>
+    <br>
+    <p>
+    This dataset is made freely available to academic and non-academic entities for non-commercial purposes such as academic research, teaching, scientific publications, or personal experimentation. Permission is granted to use the data given that you agree:  <br>
+
+    1. That the dataset comes “AS IS”, without express or implied warranty. Although every effort has been made to ensure accuracy, we (SenseTime Group Limited) do not accept any responsibility for errors or omissions. <br>
+
+    2. That you include a reference to the CULane Dataset in any work that makes use of the dataset. <br>
+
+    3. That you do not distribute this dataset or modified versions. It is permissible to distribute derivative works in as far as they are abstract representations of this dataset (such as models trained on it or additional annotations that do not directly include any of our data) and do not allow to recover the dataset or something similar in character. <br>
+
+    4. That you may not use the dataset or any derivative work for commercial purposes as, for example, licensing or selling the data, or using the data with a purpose to procure a commercial gain. <br>
+
+    5. That all rights not expressly granted to you are reserved by us (SenseTime Group Limited). <br>
+</div>
+
+<br>
+
+<div class="section citation">
+    <h2>Citation</h2>
+    <div class="section bibtex">
+      <pre>@inproceedings{pan2018SCNN,
+ author = {Xingang Pan, Xiaohang Zhan, Jianping Shi, Ping Luo, Xiaogang Wang, and Xiaoou Tang},
+ title = {Spatial As Deep: Spatial CNN for Traffic Scene Understanding},
+ booktitle = {AAAI Conference on Artificial Intelligence (AAAI)},
+ month = {February},
+ year = {2018} 
+}</pre>
+      </div>
+      </div>
+
+<div class="section acknowledgement">
+    <h2>Acknowledgments</h2>
+    <br>
+    <p>
+    Most work for building this dataset is done by <a href="https://xiaohangzhan.github.io/">Xiaohang Zhan</a>, Jun Li, and Xudong Cao. We thank them for their contribution.
+    </p>
+</div>
+
+</body></html>

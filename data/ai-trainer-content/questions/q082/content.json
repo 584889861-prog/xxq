@@ -1,0 +1,557 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 82,
+  "inputContentHash": "sha256:a302f4dfa79fc48b7393f86a52772b7f86bee6f6b798fc75f1e164a3267ae4c2",
+  "authorAgent": "author:q082-transformation-data-scope-20260716",
+  "reviewerAgent": "reviewer:q082-strict-blind-20260716",
+  "adjudicatorAgent": "adjudicator:q082-data-scope-20260716",
+  "status": "approved",
+  "originalAnswer": "A",
+  "authorAnswer": "A",
+  "reviewerAnswer": "C",
+  "finalAnswer": "A",
+  "gradingAnswer": "A",
+  "correction": {
+    "required": false,
+    "originalAnswer": "A",
+    "newAnswer": "A",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "人工智能训练师综合知识",
+    "knowledgePoint": "PDI 转换的数据处理层级",
+    "secondaryChapter": "数据、记录、字段、字段值与类型边界",
+    "difficulty": "中等",
+    "tags": [
+      "人工智能训练师初赛",
+      "PDI",
+      "数据整合",
+      "数据转换",
+      "字段值",
+      "数据类型",
+      "层级辨析"
+    ]
+  },
+  "explanation": {
+    "examPoint": "本题考查数据转换的处理对象层级。转换整体处理数据流；数据可以表现为记录、字段、字段元数据和字段值。字段值是许多步骤的直接操作数，但不是全部范围；字符串则只是字段值可采用的一种数据类型。",
+    "reasoningSteps": [
+      "先判断题干问的是转换过程的总体对象，而不是某一个具体步骤的操作数。Pentaho 对转换属性的整体说明直接使用 processing of your data，表明上位对象是数据。",
+      "再展开数据层级：转换中的数据按流传递，记录由字段组成；字段同时具有名称、类型、长度、精度等元数据，并在每条记录中承载具体字段值。",
+      "核对记录与字段级操作：PDI 步骤可以给输入记录添加常量，也可以选择、移除、重命名字段并改变类型、长度和精度，这些都不能被‘只处理字段值’完整概括。",
+      "核对字段值级操作：Calculator 对输入字段值运行函数并把结果写入新字段，Set Field Value 用另一个字段值替换当前值，按字段值排序也属于常见处理，因此 C 描述了真实但较窄的子层级。",
+      "核对字符串边界：Calculator 同时列出 Number、String、Date 等类型，String Operations 只对输入字符串执行修剪、大小写和填充等专门操作，所以 D 不能代表全部转换对象。",
+      "据此按题干层级选择：A 是覆盖各处理粒度的上位总称；B 是处理单元，C 是常见子层级，D 是类型子集，唯一最佳答案为 A。"
+    ],
+    "terminology": [
+      {
+        "term": "Data",
+        "definition": "转换过程中被读取、传递、修改并输出的信息总称，可由记录、字段、字段元数据和字段值共同表达。",
+        "mechanism": "PDI 的步骤通过数据流接收输入数据，在记录、字段结构、元数据或具体值上执行操作，再把结果传给后续步骤。",
+        "boundary": "数据是上位对象，不等同于单个字段值，也不等同于执行处理的 Step 组件。",
+        "relatedConcepts": [
+          "数据流",
+          "记录",
+          "字段",
+          "字段值"
+        ]
+      },
+      {
+        "term": "Row",
+        "definition": "数据流中的一条记录，按字段布局承载一组相互关联的值。",
+        "mechanism": "转换步骤可以添加常量、复制、过滤、排序、合并或重构记录，并把记录继续送入下游。",
+        "boundary": "记录是数据的组织单位；它不只等于某一个字段值。",
+        "relatedConcepts": [
+          "记录",
+          "输入行",
+          "字段布局"
+        ]
+      },
+      {
+        "term": "Field",
+        "definition": "记录中的命名单元，具有名称、数据类型、长度、精度等元数据，并在每条记录中对应一个值。",
+        "mechanism": "Select Values 可选择、移除、重命名字段，并改变其类型、长度和精度；映射还可建立源字段与目标字段的对应关系。",
+        "boundary": "字段包含结构和元数据含义，不能把字段本身缩减为它在某条记录中的一个值。",
+        "relatedConcepts": [
+          "字段元数据",
+          "字段映射",
+          "数据类型"
+        ]
+      },
+      {
+        "term": "Field Value",
+        "definition": "某个字段在一条具体记录中承载的运行时内容，例如金额 88.5、日期 2026-07-16 或姓名 Alice。",
+        "mechanism": "Calculator 可对输入字段值执行计算，Set Field Value 可用另一字段值替换它，排序和条件步骤也常以字段值为依据。",
+        "boundary": "字段值是转换的常见直接操作数，但转换还会改变记录集合、字段结构和元数据，因此它不是全过程的唯一对象。",
+        "relatedConcepts": [
+          "字段",
+          "计算",
+          "值映射"
+        ]
+      },
+      {
+        "term": "String",
+        "definition": "字段值可采用的一种文本数据类型。",
+        "mechanism": "String Operations 可对字符串字段执行修剪、大小写转换、填充、数字字符提取和特殊字符移除。",
+        "boundary": "字符串只是类型之一；数值、日期、布尔等字段值同样可在转换中处理。",
+        "relatedConcepts": [
+          "Number",
+          "Date",
+          "Boolean",
+          "String Operations"
+        ]
+      },
+      {
+        "term": "Step",
+        "definition": "PDI 转换画布中承担某类处理职责的执行单元。",
+        "mechanism": "多个 Step 通过数据流协作，分别执行计算、字段选择、字符串处理、排序、查找等任务。",
+        "boundary": "Step 是处理者和流程组件，不是题干所问的主要被处理对象。",
+        "relatedConcepts": [
+          "组件",
+          "Transformation",
+          "数据流"
+        ]
+      },
+      {
+        "term": "Transformation",
+        "definition": "由步骤组成、用于处理数据并形成期望输出的 PDI 转换流程。",
+        "mechanism": "输入数据按记录在步骤间流动，不同步骤可作用于记录、字段、元数据或值。",
+        "boundary": "整体转换的对象范围大于任一具体步骤的局部操作数。",
+        "relatedConcepts": [
+          "PDI",
+          "数据处理",
+          "步骤"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "correct",
+        "reason": "官方整体定义直接说明转换用于处理数据；步骤总览覆盖记录、字段结构、元数据、字段值和不同类型的操作，因此‘数据’是当前题干最完整的上位对象。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "组件或 Step 是执行转换处理的流程单元。它配置规则并接收、输出数据，但不是题干所问的主要被处理对象。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "partially-correct",
+        "reason": "字段值是 Calculator、Set Field Value、排序等步骤的常见直接操作数，但 PDI 还会添加或处理记录、增删和重命名字段、修改类型与精度，因此字段值只覆盖一个细粒度子集，把 C 设为唯一答案不严谨。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "String Operations 只负责字符串字段的专门处理；Calculator 文档同时列出 Number、String、Date 等类型，说明字符串只是字段值类型之一，范围过窄。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "PDI 数据流与记录",
+      "字段结构与字段元数据",
+      "字段值计算与映射",
+      "Select Values 字段处理",
+      "String Operations 类型边界",
+      "处理单元与处理对象",
+      "上下位概念辨析"
+    ],
+    "commonPitfalls": [
+      "因为 Calculator 直接作用于字段值，就把所有转换步骤都概括成只处理字段值；这忽略了记录、字段结构和元数据级操作。",
+      "把更具体的选项自动当成更正确。单选题仍需与题干抽象层级匹配，当前问的是整体转换过程，而不是值计算步骤。",
+      "把 Step 组件与数据对象混为一谈；组件执行规则，数据才是被处理载荷。",
+      "把字符串当成字段值的同义词；字段值还可能是 Number、Date、Boolean 等类型。",
+      "认为选择、移除或重命名字段只是界面配置而非数据转换；这些动作会改变下游数据流的字段结构和元数据。"
+    ],
+    "memoryAid": "先看范围：数据是整棵树，记录和字段是枝干，字段值是叶子，字符串只是叶子的一种类型；问整体选 A。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q082-evidence-01",
+      "sourceId": "pentaho-transformation-data-scope-q082",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/10.2-data-integration/data-integration-perspective-in-the-pdi-client/work-with-transformations-cp/configure-transformation-properties.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Configure transformation properties"
+      },
+      "excerpt": "Transformation properties are a collection of properties that describe the transformation and configure its behavior. You can use transformation properties to customize the processing of your data to achieve the desired output.",
+      "excerptSha256": "sha256:b49dad22437de28985f8a851a85dcbf5d8b19b8c98a878cda041b118ff14746e",
+      "sourceArtifactSha256": "sha256:67dfb3a2102b6ccc0c939a5283df82cce1e27eec6a8f99f05d3a04834ccd2b2c",
+      "localRelativePath": "data/ai-trainer-content/questions/q082/evidence/pentaho-transformation-properties.md",
+      "retrievedAt": "2026-07-16T01:58:45+08:00",
+      "usageBoundary": "用于界定转换总体处理对象是数据；不据此断言每个具体步骤都修改每个字段值。",
+      "supportsClaims": [
+        "PDI 转换整体用于处理数据以获得期望输出。",
+        "A 与题干的总体过程口径一致。"
+      ]
+    },
+    {
+      "evidenceId": "q082-evidence-02",
+      "sourceId": "pentaho-transformation-steps-scope-q082",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "PDI transformation steps"
+      },
+      "excerpt": "Steps extend and expand the functionality of Pentaho Data Integration (PDI) transformations. You can use the following steps in PDI.",
+      "excerptSha256": "sha256:5fa53a2f245e9c7ca4550efa320359084ff55759be855c4e04f2dd6685ad343f",
+      "sourceArtifactSha256": "sha256:351a8ef1ecce7952800051fbf4f8a99151b2f82e734039d67da11f3279f4af3c",
+      "localRelativePath": "data/ai-trainer-content/questions/q082/evidence/pentaho-transformation-steps.md",
+      "retrievedAt": "2026-07-16T01:58:45+08:00",
+      "usageBoundary": "用于确认 Step 是扩展转换功能的处理单元；具体被处理对象需结合各步骤描述判断。",
+      "supportsClaims": [
+        "组件或 Step 是转换中的处理者。",
+        "B 不应与数据载荷混为一谈。"
+      ]
+    },
+    {
+      "evidenceId": "q082-evidence-03",
+      "sourceId": "pentaho-transformation-steps-scope-q082",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Add constants"
+      },
+      "excerpt": "Add one or more constants to the input rows.",
+      "excerptSha256": "sha256:afce9627df406314df0cd72166d2a9a88dfedb96cee619783954d1742c318f56",
+      "sourceArtifactSha256": "sha256:351a8ef1ecce7952800051fbf4f8a99151b2f82e734039d67da11f3279f4af3c",
+      "localRelativePath": "data/ai-trainer-content/questions/q082/evidence/pentaho-transformation-steps.md",
+      "retrievedAt": "2026-07-16T01:58:45+08:00",
+      "usageBoundary": "作为记录级处理示例；不表示所有记录级操作都只添加常量。",
+      "supportsClaims": [
+        "转换步骤可以直接改变输入记录。",
+        "转换处理粒度不只限于已有字段值。"
+      ]
+    },
+    {
+      "evidenceId": "q082-evidence-04",
+      "sourceId": "pentaho-transformation-steps-scope-q082",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Select Values"
+      },
+      "excerpt": "Select or remove fields in a row. Optionally, set the field meta-data: type, length and precision.",
+      "excerptSha256": "sha256:5cb75defe4c7a09d64f413db4289091f73cbb911b2008498354f5bd309558353",
+      "sourceArtifactSha256": "sha256:351a8ef1ecce7952800051fbf4f8a99151b2f82e734039d67da11f3279f4af3c",
+      "localRelativePath": "data/ai-trainer-content/questions/q082/evidence/pentaho-transformation-steps.md",
+      "retrievedAt": "2026-07-16T01:58:45+08:00",
+      "usageBoundary": "用于证明字段结构和元数据也是转换对象；不把 Select Values 视为所有步骤的统一实现。",
+      "supportsClaims": [
+        "转换可选择或移除记录中的字段。",
+        "类型、长度、精度等字段元数据也可被转换。",
+        "C 不能完整覆盖转换范围。"
+      ]
+    },
+    {
+      "evidenceId": "q082-evidence-05",
+      "sourceId": "pentaho-transformation-steps-scope-q082",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Set Field Value"
+      },
+      "excerpt": "Replace value of a field with another value field.",
+      "excerptSha256": "sha256:cbb84062d2fb5be2a48bb47122a255e87833f26ab1c0ce35a50977ac063bd3bc",
+      "sourceArtifactSha256": "sha256:351a8ef1ecce7952800051fbf4f8a99151b2f82e734039d67da11f3279f4af3c",
+      "localRelativePath": "data/ai-trainer-content/questions/q082/evidence/pentaho-transformation-steps.md",
+      "retrievedAt": "2026-07-16T01:58:45+08:00",
+      "usageBoundary": "用于说明字段值是部分转换步骤的直接操作数；不能由单一步骤外推整个转换只处理字段值。",
+      "supportsClaims": [
+        "C 描述了真实的值级处理场景。",
+        "字段值是数据层级中的细粒度对象。"
+      ]
+    },
+    {
+      "evidenceId": "q082-evidence-06",
+      "sourceId": "pentaho-transformation-steps-scope-q082",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Sort rows"
+      },
+      "excerpt": "Sort rows based upon field values (ascending or descending).",
+      "excerptSha256": "sha256:d4007a58f6f649995a4c5d473f264c57d252011056d91d7e92c5e600f1c9736d",
+      "sourceArtifactSha256": "sha256:351a8ef1ecce7952800051fbf4f8a99151b2f82e734039d67da11f3279f4af3c",
+      "localRelativePath": "data/ai-trainer-content/questions/q082/evidence/pentaho-transformation-steps.md",
+      "retrievedAt": "2026-07-16T01:58:45+08:00",
+      "usageBoundary": "字段值在此作为排序依据，排序结果作用于记录顺序；不把排序等同于修改字段值本身。",
+      "supportsClaims": [
+        "字段值可作为转换规则的判断或排序依据。",
+        "转换效果也可以发生在记录级顺序上。"
+      ]
+    },
+    {
+      "evidenceId": "q082-evidence-07",
+      "sourceId": "pentaho-transformation-steps-scope-q082",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "String Operations"
+      },
+      "excerpt": "Apply certain operations like trimming, padding, and others to string value.",
+      "excerptSha256": "sha256:7fc58c550311bccdd824f746cf0e2a4dbd16d6495dbccf964061564c639e31f7",
+      "sourceArtifactSha256": "sha256:351a8ef1ecce7952800051fbf4f8a99151b2f82e734039d67da11f3279f4af3c",
+      "localRelativePath": "data/ai-trainer-content/questions/q082/evidence/pentaho-transformation-steps.md",
+      "retrievedAt": "2026-07-16T01:58:45+08:00",
+      "usageBoundary": "仅界定 String Operations 的字符串值操作，不把字符串扩张为所有转换步骤的统一对象。",
+      "supportsClaims": [
+        "字符串处理是专门的值类型操作。",
+        "D 的范围小于转换整体数据范围。"
+      ]
+    },
+    {
+      "evidenceId": "q082-evidence-08",
+      "sourceId": "pentaho-calculator-field-values-q082",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview/calculator.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Calculator"
+      },
+      "excerpt": "The **Calculator** step provides predefined functions that you can run on input field values. Use Calculator as a quick alternative to custom JavaScript for common calculations.",
+      "excerptSha256": "sha256:8222974440ae0a4c46ccebe1964bb879b49573943cba7c670e23b88a6b77ff66",
+      "sourceArtifactSha256": "sha256:776b321c6e43c4b069ddcea49e19986efca9a546cc33cd9533ea98a18effc3d5",
+      "localRelativePath": "data/ai-trainer-content/questions/q082/evidence/pentaho-calculator.md",
+      "retrievedAt": "2026-07-16T01:58:45+08:00",
+      "usageBoundary": "Calculator 代表字段值计算场景；不据此断言全部转换步骤都只运行函数。",
+      "supportsClaims": [
+        "字段值是 Calculator 的直接计算输入。",
+        "C 是局部正确但非总体答案。"
+      ]
+    },
+    {
+      "evidenceId": "q082-evidence-09",
+      "sourceId": "pentaho-calculator-field-values-q082",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview/calculator.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Calculator options"
+      },
+      "excerpt": "To use Calculator, specify the input fields and the calculation type, and then write results to new fields. You can also remove temporary fields from the output after all values are calculated.",
+      "excerptSha256": "sha256:57a0b462d104360c04f4bf0b4bab1c9ef57ddff6f73a43d07716999ef405e118",
+      "sourceArtifactSha256": "sha256:776b321c6e43c4b069ddcea49e19986efca9a546cc33cd9533ea98a18effc3d5",
+      "localRelativePath": "data/ai-trainer-content/questions/q082/evidence/pentaho-calculator.md",
+      "retrievedAt": "2026-07-16T01:58:45+08:00",
+      "usageBoundary": "用于说明计算输入、输出字段和临时字段移除；不外推 Calculator 能代表所有记录级转换。",
+      "supportsClaims": [
+        "转换计算会读取字段并生成或移除字段。",
+        "值计算与字段结构处理可以同时出现。"
+      ]
+    },
+    {
+      "evidenceId": "q082-evidence-10",
+      "sourceId": "pentaho-calculator-field-values-q082",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview/calculator.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Calculator value type"
+      },
+      "excerpt": "**Number** = total number of significant figures; **String** = total string length; **Date** = length of printed output, such as `yyyy` for a year",
+      "excerptSha256": "sha256:4b449f59a29204ee1edea763e806c4b0fd1a8f60be0951cad9bb5f94c6acf41e",
+      "sourceArtifactSha256": "sha256:776b321c6e43c4b069ddcea49e19986efca9a546cc33cd9533ea98a18effc3d5",
+      "localRelativePath": "data/ai-trainer-content/questions/q082/evidence/pentaho-calculator.md",
+      "retrievedAt": "2026-07-16T01:58:45+08:00",
+      "usageBoundary": "该摘录只列举文档中的 Number、String、Date 类型示例，不声称它穷尽 PDI 的全部数据类型。",
+      "supportsClaims": [
+        "String 与 Number、Date 并列为字段数据类型。",
+        "D 只是类型子集。"
+      ]
+    },
+    {
+      "evidenceId": "q082-evidence-11",
+      "sourceId": "pentaho-select-values-fields-q082",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview/select-values.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Select Values"
+      },
+      "excerpt": "The Select Values step can perform all the following actions on fields in the PDI stream:\n\n* Select fields\n* Remove fields\n* Rename fields\n* Change data types\n* Set length and precision",
+      "excerptSha256": "sha256:34f2dabdad50f2af391c1e130cd9966d56d24d05a9813040cda41ff9e029c4f2",
+      "sourceArtifactSha256": "sha256:42390f1ea854caccc33a227475184c51380da405c0cd17f6b83fec62afe54276",
+      "localRelativePath": "data/ai-trainer-content/questions/q082/evidence/pentaho-select-values.md",
+      "retrievedAt": "2026-07-16T01:58:45+08:00",
+      "usageBoundary": "用于交叉核验字段和元数据级操作；不表示值替换是 Select Values 的全部职责。",
+      "supportsClaims": [
+        "转换可改变字段集合与字段元数据。",
+        "数据处理范围大于具体字段值。",
+        "A 比 C 更符合整体过程层级。"
+      ]
+    },
+    {
+      "evidenceId": "q082-evidence-12",
+      "sourceId": "pentaho-string-operations-type-q082",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview/string-operations.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Fields to process"
+      },
+      "excerpt": "Use the **Fields to process** table to specify which operations you want to apply to your input strings.",
+      "excerptSha256": "sha256:4370672e094e6aed43013833509948121e7a311ed922a5cb8916263011a3d525",
+      "sourceArtifactSha256": "sha256:2f12baf806717b0c03b514bf683f61d83c65194924da2ef8ded9699a60c3de78",
+      "localRelativePath": "data/ai-trainer-content/questions/q082/evidence/pentaho-string-operations.md",
+      "retrievedAt": "2026-07-16T01:58:45+08:00",
+      "usageBoundary": "用于确认 String Operations 明确以 input strings 为专门对象；不能据此把所有字段值都视为字符串。",
+      "supportsClaims": [
+        "字符串操作只覆盖输入字符串字段。",
+        "D 不是转换总体对象。"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "数据对象层级",
+        "teachingPurpose": "先建立数据、记录、字段和字段值的包含关系，避免把细粒度操作数误当成总体对象。",
+        "visualElement": "左侧从 PDI Transformation 向下连接 Data、Row、Field、Field Value 四层卡片，外侧大括号标明数据覆盖记录、字段、字段值与元数据。"
+      },
+      {
+        "concept": "多粒度转换处理",
+        "teachingPurpose": "说明转换会处理值，也会处理记录、字段结构和元数据。",
+        "visualElement": "中间从不同数据层级分别连向清洗、映射、计算和结构调整四张卡，结构调整明确包含增删、重命名字段及修改类型与精度。"
+      },
+      {
+        "concept": "字符串类型边界",
+        "teachingPurpose": "把字符串放回字段值的数据类型分支，防止把 String 与全部转换数据画等号。",
+        "visualElement": "右侧类型树并列展示 Number、String、Date、Boolean，并在 String 旁用红字注明字符串只是类型之一。"
+      },
+      {
+        "concept": "四选项粒度比较",
+        "teachingPurpose": "直接对照处理者、上位对象、细粒度对象和类型子集，明确为什么 A 最完整。",
+        "visualElement": "底部 A 绿色勾号、B 和 D 红色叉号、C 橙色提示卡并列，C 标注常见直接操作数但不是完整范围。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/10.2-data-integration/data-integration-perspective-in-the-pdi-client/work-with-transformations-cp/configure-transformation-properties",
+          "decision": "rejected",
+          "reason": "官方页面能证明转换处理数据，但其界面截图不展示记录、字段、字段值和类型的完整层级。"
+        },
+        {
+          "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview/calculator",
+          "decision": "rejected",
+          "reason": "Calculator 页面只展示字段值计算，若单独用图容易强化 C 是唯一对象的误解，缺少记录和字段结构处理。"
+        },
+        {
+          "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview/select-values",
+          "decision": "rejected",
+          "reason": "Select Values 页面能证明字段与元数据处理，但没有同时呈现值计算、字符串类型和四选项比较。"
+        },
+        {
+          "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview/string-operations",
+          "decision": "rejected",
+          "reason": "String Operations 页面只覆盖字符串专用操作，无法独立解释 String 是类型子集以及 A、C 的上下位关系。"
+        }
+      ],
+      "rejectionSummary": "没有单张官方图同时覆盖数据流、记录、字段、字段值、字段类型、多粒度处理和四个选项。为避免用局部步骤截图造成层级误导，基于 Pentaho 官方文字证据生成统一横版板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q082/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q082/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:c5c7c186c06ae17b866ab58d3eabc69830f056e6b84d05d6e2889bc9fb9270c0",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "structure",
+        "hierarchy",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q082-teaching.webp",
+    "publishedWebpSha256": "sha256:8ff9433fa5bad9b1475f52bea058c66526916f83ae2c0b27c3b7e5146dbbd82e",
+    "instructionalSummary": "1600×1000 横版板书从 PDI Transformation 展开 Data、Row、Field、Field Value 四层结构，并把清洗、映射、计算和结构调整分别连接到不同粒度；右侧将 String 与 Number、Date、Boolean 并列为字段值类型，底部四卡明确 A 是上位总称、C 只是常见细粒度对象。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "analysis 与封存盲答登记了相同的 inputContentHash，均对应第082题锁定输入快照。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "analysis、封存盲答、12 条证据、5 个本地 Pentaho 工件及视觉资产均一致指向第082题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者为 author:q082-transformation-data-scope-20260716，复核者为 reviewer:q082-strict-blind-20260716；封存声明显示盲答阶段未读取作者分析，身份与阶段隔离成立。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A 数据、B 组件、C 字段值、D 字符串均有独立分析；作者分别从上位对象、处理单元、局部操作数和类型子集四个层级完成比较。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "术语完整区分 Data、Row、Field、Field Value、String、Step 与 Transformation，并说明字段元数据和运行时值的边界。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "12 条证据均能在 5 个 Pentaho 官方 Markdown 工件中逐字定位；摘录 SHA-256、工件 SHA-256、catalog 登记和 evidenceUse 授权全部复算一致。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "Transformation Properties 直接把总体目标表述为处理 data；步骤总览、Select Values、Calculator 和 String Operations 分别证明记录、字段结构与元数据、字段值及字符串类型等多粒度操作。A 能覆盖全部粒度，C 只能覆盖值级子集，作者对盲答 C 的挑战成立。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书从 PDI Transformation 展开 Data、Row、Field、Field Value，并把清洗、映射、计算、结构调整和类型树绑定到对应证据结论；底部四选项卡与解析逐项对应。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "teaching-source.png 实测为 1600×1000，源 PNG 与发布 WebP 的 SHA-256 分别为 c5c7c186…9270c0 和 8ff9433f…bd82e，均与 analysis 登记一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "图中 Data 明确作为覆盖记录、字段、字段值与元数据的上位总称；C 标为常见直接操作数但非完整范围，D 与 Number、Date、Boolean 并列为类型分支，B 标为处理单元，未见裁切或关键语义错误。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "封存盲答保持 C，作者提出 A，本复核如实登记 answerComparison 为 disagrees；复核在读取证据后认可 A 的层级论证，但没有静默覆盖封存答案，verdict 转入第三方裁决且 gradingAnswer 保持 null。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "原答案和作者答案均为 A，analysis 状态为 confirmed；correction.required 为 false，originalAnswer 与 newAnswer 均为 A，未伪造答案纠错。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "本题材料仅包含公开 Pentaho 文档、规范化仓库路径和教学概念；未发现凭据、敏感信息、脚本注入、越界路径或不安全操作。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:c6d100c9ff26a078fe310b3c840f5d4ffcc766b91b5177ddbbc42775d08d7229",
+    "independentAnswerContentHash": "sha256:272c1ef635d9800c9b11e05cb6d0ffb85b6d6ee1c30dd5e6a866152fa4d91910",
+    "reviewContentHash": "sha256:701fe62beeb47301877b1d841f0ee1d63b864ce20cab42ff020b9d074de8911b",
+    "reviewedContentHash": "sha256:c6d100c9ff26a078fe310b3c840f5d4ffcc766b91b5177ddbbc42775d08d7229",
+    "adjudicationContentHash": "sha256:6145aa312ef0758236ccbb4e792622e62c393fb7886370ae86986a2e9cf9780a"
+  },
+  "resolvedAt": "2026-07-16T02:35:48.235+08:00"
+}

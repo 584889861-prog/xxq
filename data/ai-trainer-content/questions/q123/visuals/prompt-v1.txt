@@ -1,0 +1,8 @@
+Use case: scientific-educational
+Asset type: 人工智能刷题解析板书图
+Primary request: 生成一张 1600×1000 横版中文手绘白板教学图，主题是“TensorFlow 安装方式：官方提供 ≠ 环境工具”。用于考试题解析，必须是真正的流程图和对比图，不是文字海报。
+Scene/backdrop: 温暖白色实体白板，深蓝马克笔主线，绿色表示官方成立，红色表示明确错误，橙色表示版本/语义边界。
+Composition/framing: 横向三层结构。上层画安装决策流程：选择受支持 Python → 新建隔离环境 venv/conda env → 官方 PyPI 用 pip 安装 TensorFlow；另一支为官方 tensorflow/tensorflow Docker 镜像。中层四张等宽选项卡与图标：A“用 pip 安装”绿色成立；B“基于 Docker 的安装”绿色成立；C“用 Anaconda 安装”橙色边界，明确“Anaconda 可提供环境，但当前 TensorFlow 仅官方发布到 PyPI；不要用 conda 安装 TensorFlow”；D“电脑系统自带”红色错误，画空电脑→必须显式安装。下层画时间轴：早期文档可在 conda 环境内安装 → 当前指南“only officially released to PyPI”，并给出结论框“按当前官方语义：C 与 D 都不属于，原单选题无唯一答案；若按旧教材意图通常选 D”。
+Required structures: pip 与 Docker 两条流程；conda 环境和 conda 包的区别；电脑系统自带的反例；历史→当前时间轴；四项逐项区别；定义框“官方提供 / 官方推荐 / 第三方渠道”。
+Text (verbatim): “TensorFlow 安装方式：官方提供 ≠ 环境工具”, “A 用 pip 安装”, “B 基于 Docker 的安装”, “C 用 Anaconda 安装”, “D 电脑系统自带”, “PyPI”, “pip install tensorflow”, “tensorflow/tensorflow”, “venv / conda env”, “Do not install TensorFlow with conda”, “当前题面：C、D 并列不成立”, “gradingAnswer = null”, “修题建议：把 C 改为‘在 Anaconda 环境中用 pip 安装’或改为多选题”。
+Constraints: 中文必须清楚可读；只使用少量必要英文命令；四个选项同权，不给任何单项绿色对勾；C 与 D 都标为“不属于当前官方提供”；用箭头、容器、包管理器、电脑、环境隔离盒子和时间轴解释；不要密集小字；不要装饰插画；无人物；无品牌Logo；无水印。

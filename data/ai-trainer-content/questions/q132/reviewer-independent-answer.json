@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 132,
+  "inputContentHash": "sha256:eaf91b5aaf03d66cf4afa34c99417f5355ded216a8af7634b0cd1008ad08cbd7",
+  "reviewerAgent": "reviewer:q132-zero-contact-blind-20260716",
+  "reviewStage": "blind-independent-answer",
+  "independentAnswer": "B",
+  "confidence": "medium",
+  "rationale": "日志数据采集系统的直接职责通常是从数据源采集日志、组织采集链路并持续传输数据，因此会涉及采集技术、数据采集系统架构以及面向持续日志流的流式处理。数据分析技术主要用于采集完成后的查询、统计、挖掘和业务解释，属于下游消费环节；按采集系统的职责边界，B 是唯一不常作为其核心技术的选项。",
+  "uncertaintyReasons": [
+    "现代日志平台可能把采集、流处理、实时分析和可观测性界面集成为一体，因而也会使用数据分析技术；题目答案依赖于把“日志数据采集系统”按狭义采集链路理解，而不是端到端日志分析平台。"
+  ],
+  "blindReviewDeclaration": {
+    "authorAnalysisRead": false,
+    "authorIdentityKnown": false,
+    "allowedInputs": [
+      "question",
+      "questionType",
+      "options"
+    ]
+  },
+  "createdAt": "2026-07-16T08:17:29.6686384+08:00"
+}

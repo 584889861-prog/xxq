@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 147,
+  "inputContentHash": "sha256:35b119495e2def88f72d666e3491872af355de0cf0195f75d4a66d0e30c8dc1c",
+  "authorAgent": "author:q147-quality-inspector",
+  "reviewerAgent": "reviewer:q147-zero-contact-20260716",
+  "reviewedContentHash": "sha256:a42f19df20440a42a5249e89e00610cc265d0e0d4f79de4dae3a2cb458463516",
+  "independentAnswerDocumentHash": "sha256:c84289656b8d6aa95bb8a46080357050e502f379c1f4d47c0e3d087ffa69976e",
+  "independentAnswer": "C",
+  "authorProposedAnswer": "C",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "输入哈希一致。"},
+    "questionNumberMatches": {"passed": true, "notes": "题号147一致。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "作者与复核者身份分离。"},
+    "optionCoverageComplete": {"passed": true, "notes": "A-D逐项核验。"},
+    "terminologyComplete": {"passed": true, "notes": "术语边界完整。"},
+    "evidenceTraceable": {"passed": true, "notes": "ISO来源可追溯。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "证据支持检验能力与符合性判定，岗位映射标注为推断。"},
+    "visualConceptBound": {"passed": true, "notes": "图示结构与概念绑定。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "已核对源图与发布图哈希。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "保留技术工人条件性自检边界。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "盲审与作者答案均为C。"},
+    "correctionAuditComplete": {"passed": true, "notes": "无需纠错。"},
+    "noUnsafeContent": {"passed": true, "notes": "未发现不安全内容。"}
+  },
+  "findings": [{"code":"MINOR_WORDING_BOUNDARY","severity":"minor","message":"技术工人在培训、授权和能力证明齐备时可参与自检或协作；常规单选语境仍唯一指向C。","requiredAction":"保留答案并明确条件性自检边界。"}],
+  "verdict": {"status":"approved","gradingAnswer":"C","reason":"独立盲审与作者答案一致；ISO证据、岗位推断边界及图片语义均通过核验。B仅在未给出的授权自检情境成立，不足以破坏常规单选唯一性。","requiredActions":[]},
+  "reviewedAt":"2026-07-16T20:05:00.000+08:00"
+}

@@ -1,9 +1,156 @@
 {
   "schemaVersion": 1,
   "examId": 2026070501,
-  "generatedFromResolvedAt": "2026-07-15T18:37:32.3141515+08:00",
-  "count": 3,
+  "generatedFromResolvedAt": "2026-07-17T18:46:00+08:00",
+  "count": 6,
   "items": [
+    {
+      "questionNumber": 131,
+      "question": "在对一些实时数据进行处理时，可使用（ ）技术下的交互式数据分析系统完成。",
+      "originalAnswer": "A",
+      "correctedAnswer": "B",
+      "reason": "官方Apache Beam/Dataflow证据明确：无界PCollection来自持续更新源，必须采用流式管道并在数据到达时处理；窗口、watermark和触发器支持连续输出。批处理对有界输入要等全部输入处理后才输出，微批只是按时间片成批执行的近实时折中，仍非连续流处理。C线下采集、D线上采集描述数据获取入口，采集后可采用任一计算范式，不能作为本题答案。",
+      "evidence": [
+        {
+          "evidenceId": "q131-evidence-01",
+          "sourceId": "tensorflow-graph-dataflow-q121",
+          "sourceTitle": "Introduction to graphs and tf.function",
+          "sourceUrl": "https://www.tensorflow.org/guide/intro_to_graphs",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Streaming pipelines"
+        },
+        {
+          "evidenceId": "q131-evidence-02",
+          "sourceId": "tensorflow-tf1-vs-tf2-dataflow-q121",
+          "sourceTitle": "TensorFlow 1.x vs TensorFlow 2 — Behaviors and APIs",
+          "sourceUrl": "https://www.tensorflow.org/guide/migrate/tf1_vs_tf2",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Basic batch and streaming processing concepts"
+        }
+      ],
+      "agents": {
+        "author": "author:q131-stream-processing-20260716",
+        "reviewer": "reviewer:q131-zero-contact-blind-20260716",
+        "adjudicator": "adjudicator:q131-independent-third-party-20260716"
+      },
+      "hashes": {
+        "inputContentHash": "sha256:76d66d9d36e0dfc68572046fcda4715493ebe81ef211c36fc6bfbd07801fbd20",
+        "contentHash": "sha256:052c85979f0ba98f482beb15b76f75c69f13889df14be5f153ecc9e52d3b2d2a",
+        "analysisContentHash": "sha256:a337f1e30127df32f3364df7f6c0c8859efb80d4e0007b51b878ce34ebe1c881",
+        "independentAnswerContentHash": "sha256:3e1b9dcc4a46822ad939626536746eba56cf56dc399d09e08e152955a7340a24",
+        "reviewContentHash": "sha256:9e2228017af169e625d64b8225cbf52f352284976bcaa58d051e541407e00816",
+        "adjudicationContentHash": "sha256:067f44bddda1f77231ea29f21d7a383dad99afa14bdd8aac52f7890ee4488547"
+      }
+    },
+    {
+      "questionNumber": 152,
+      "question": "语音标注是标注员不断对语音信息进行（ ）。",
+      "originalAnswer": "A",
+      "correctedAnswer": "B",
+      "reason": "阿里云PAI明确将Audio segmentation定义为利用波形图把音频分割成多段并匹配不同标签；NIST将Speaker Segmentation与Speech-to-Text Transcription列为独立任务，并要求识别不同说话人的语音时间区域。题干询问语音标注员持续进行的操作，只有B“分割”直接对应按时间边界形成片段并标注；A“翻译”是跨语言转换，故原答案A应纠正为B。",
+      "evidence": [
+        {
+          "evidenceId": "q152-evidence-02",
+          "sourceId": "aliyun-audio-segmentation-q152",
+          "sourceTitle": "阿里云PAI——语音类标注任务类型数据格式",
+          "sourceUrl": "https://help.aliyun.com/zh/pai/audio-labeling-templates",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "音频分割"
+        },
+        {
+          "evidenceId": "q152-evidence-04",
+          "sourceId": "nist-speaker-segmentation-q152",
+          "sourceTitle": "NIST SP 500-257——The Rich Transcription 2004 Spring Meeting Recognition Evaluation",
+          "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication500-257.pdf",
+          "locatorKind": "page",
+          "pageNumber": 1,
+          "sectionTitle": "Abstract"
+        },
+        {
+          "evidenceId": "q152-evidence-06",
+          "sourceId": "nist-speaker-segmentation-q152",
+          "sourceTitle": "NIST SP 500-257——The Rich Transcription 2004 Spring Meeting Recognition Evaluation",
+          "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication500-257.pdf",
+          "locatorKind": "page",
+          "pageNumber": 2,
+          "sectionTitle": "3.1 Speaker Segmentation Tasks"
+        }
+      ],
+      "agents": {
+        "author": "author:q152-audio-segmentation-correction",
+        "reviewer": "reviewer:q152-blind-review",
+        "adjudicator": "adjudicator:q152-third-party"
+      },
+      "hashes": {
+        "inputContentHash": "sha256:eefa882b06d92d5168e2d1ab35322ac864a66574fa128ce311957b6314380c76",
+        "contentHash": "sha256:d1afb5113e837be1e1d83e143b212a5a6f7843430866f454cc0ec330d4ac349e",
+        "analysisContentHash": "sha256:7b1dca8757b0936dae8ecb0d9b335355e3bf3f815d9b67fb61c42b8d77982a62",
+        "independentAnswerContentHash": "sha256:fd2f5741a5ca824e30e25076599b5cc39d4b84f463326f6365a258e5b274e43a",
+        "reviewContentHash": "sha256:c0532e882a2d553481f7814342a6b7b02a04d6a9468b8bb69e83ef8de60acad9",
+        "adjudicationContentHash": "sha256:cdf635313ce17c22a46c0dc34959c3dcd62dfe6e04ef59f190b03d05e342e0c8"
+      }
+    },
+    {
+      "questionNumber": 215,
+      "question": "下面不属于分布式并行计算的类型有（ ）。",
+      "originalAnswer": "B",
+      "correctedAnswer": "D",
+      "reason": "NVIDIA Megatron官方指南明确把数据并行定义为复制模型并拆分batch，把张量并行定义为跨GPU切分模型层，并说明这些方式可组合；PyTorch也正式提供DistributedDataParallel。因此B显然属于分布式深度学习并行类型，不能作为‘不属于’的答案。D‘键盘并行’没有定义任何计算切分机制，原答案B应纠正为D。",
+      "evidence": [
+        {
+          "evidenceId": "q215-evidence-01",
+          "sourceId": "nvidia-megatron-parallelism-q215",
+          "sourceTitle": "Megatron Core Parallelism Strategies Guide",
+          "sourceUrl": "https://docs.nvidia.com/megatron-core/developer-guide/latest/user-guide/parallelism-guide.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Data Parallelism (DP)"
+        },
+        {
+          "evidenceId": "q215-evidence-02",
+          "sourceId": "nvidia-megatron-parallelism-q215",
+          "sourceTitle": "Megatron Core Parallelism Strategies Guide",
+          "sourceUrl": "https://docs.nvidia.com/megatron-core/developer-guide/latest/user-guide/parallelism-guide.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Tensor Parallelism (TP)"
+        },
+        {
+          "evidenceId": "q215-evidence-03",
+          "sourceId": "nvidia-megatron-parallelism-q215",
+          "sourceTitle": "Megatron Core Parallelism Strategies Guide",
+          "sourceUrl": "https://docs.nvidia.com/megatron-core/developer-guide/latest/user-guide/parallelism-guide.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Tensor Parallelism — When to Use"
+        },
+        {
+          "evidenceId": "q215-evidence-04",
+          "sourceId": "pytorch-ddp-q215",
+          "sourceTitle": "DistributedDataParallel API Reference",
+          "sourceUrl": "https://docs.pytorch.org/docs/stable/generated/torch.nn.parallel.DistributedDataParallel.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Class summary"
+        }
+      ],
+      "agents": {
+        "author": "author:q215-distributed-parallelism-correction",
+        "reviewer": "reviewer:q215-blind",
+        "adjudicator": "adjudicator:q215-official-parallelism-taxonomy"
+      },
+      "hashes": {
+        "inputContentHash": "sha256:2066f3b3e90cac275b358027f1feb1f3cf44cfcde5732524bc76dc96627b24fd",
+        "contentHash": "sha256:00f7dfd1bb2cfe5c325a89b7aca54e6e796d189f899c0f9edaae93585dc6a02b",
+        "analysisContentHash": "sha256:cdbbbfd0c286b7b1e0c2726244d632c248ce2a4ebd9379d475bc6d16fb5d14de",
+        "independentAnswerContentHash": "sha256:963728bd98151a32cf7dd23251654ed8a38fd5699407aa32245136ebd557cce1",
+        "reviewContentHash": "sha256:8b6cb6585d26615e56c91b6240b13a2cc52412e0c5acb67b3db3213dd2e12162",
+        "adjudicationContentHash": "sha256:4201b6ee4b7122ee39d432aedf5f123420e375a77a3951a8ac58c9c356c5ef3d"
+      }
+    },
     {
       "questionNumber": 318,
       "question": "将分布的、异构数据源中的数据抽取至临时中间层后，进行（ ）等操作，最后将数\n据加载到目标数据库或数据文件。以下选项是正确的。",

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 153,
+  "inputContentHash": "sha256:e51df3b6a3906bf081bba70b46862af7f9e0565f71059a3cc4210fa585cb19ec",
+  "authorAgent": "author:q153-audio-parameter-boundary",
+  "reviewerAgent": "reviewer:q153-blind-review",
+  "adjudicatorAgent": "adjudicator:q153-third-party",
+  "analysisContentHash": "sha256:2dfe7ed767ebc40aaa9e2b0198ce469c3b7ecc14d6d7b34dad87ee7144496c6d",
+  "reviewContentHash": "sha256:3714ea4df76b767a52b9f5a98530823343656e00339f4d64fc70f37f4a50f266",
+  "issueSummary": "题干问‘不是语音标注需要了解的常规操作’，作者按音频基础参数边界选B合并，盲审按‘操作’字面将采样精度视为参数而选C；题干未明确操作与参数的分类口径。",
+  "competingAnswers": [
+    {"role": "source", "answer": "B", "rationale": "原题参考答案登记为B，但不可变输入没有提供逐项解析或界定‘常规操作’的分类口径。"},
+    {"role": "author", "answer": null, "rationale": "作者确认历史B在音频基础参数口径下合理，但在第三方裁决后将proposedAnswer与gradingAnswer置空，避免用出题意图覆盖‘操作’字面造成的C/D竞争。"},
+    {"role": "reviewer", "answer": "C", "rationale": "盲审按题干‘操作’字面，认为采样、合并和声道是流程中处理的操作或维度，而采样精度是采集参数而非操作。"}
+  ],
+  "decision": {
+    "status": "ambiguous",
+    "originalAnswer": "B",
+    "finalAnswer": null,
+    "gradingAnswer": null,
+    "correction": {"required": false, "originalAnswer": "B", "newAnswer": null, "reason": null, "evidenceIds": []},
+    "rationale": "Python wave官方文档将声道数、样本宽度和采样频率列为WAV参数；Google文档定义采样率和位深，Microsoft文档定义采样率、位深及单/多声道输入。这些证据支持作者把A、C、D视为音频属性，但并未规定题干‘常规操作’必须按参数分类。反之，盲审对‘操作’的字面解释使C（采样精度）成为可辩答案，而题面没有说明是否把参数纳入操作。A‘采样’本身也可指数字化过程，D‘声道’更偏属性，四项语法类别不平行；因此无法严格排除C并形成唯一答案，保留历史B但不计分。"
+  },
+  "adjudicationGates": {"agentIdentitySeparated": true, "evidenceSufficient": true, "questionHasUniqueAnswer": false, "correctionAuditComplete": true},
+  "resolvedAt": "2026-07-16T14:00:00.000Z"
+}

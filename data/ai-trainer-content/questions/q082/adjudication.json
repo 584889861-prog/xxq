@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 82,
+  "inputContentHash": "sha256:a302f4dfa79fc48b7393f86a52772b7f86bee6f6b798fc75f1e164a3267ae4c2",
+  "authorAgent": "author:q082-transformation-data-scope-20260716",
+  "reviewerAgent": "reviewer:q082-strict-blind-20260716",
+  "adjudicatorAgent": "adjudicator:q082-data-scope-20260716",
+  "analysisContentHash": "sha256:c6d100c9ff26a078fe310b3c840f5d4ffcc766b91b5177ddbbc42775d08d7229",
+  "reviewContentHash": "sha256:701fe62beeb47301877b1d841f0ee1d63b864ce20cab42ff020b9d074de8911b",
+  "issueSummary": "题库原答案与作者均选择 A‘数据’，封存盲答选择 C‘字段值’。争议不在于字段值会不会被转换，而在于题干询问‘数据整合的转换过程主要针对’的总体处理对象时，是否应选择覆盖记录、字段结构、元数据和值的上位概念 Data，还是把具体 Step 的常见直接操作数 Field Value 当作全过程对象。复核在读取证据后实质支持 A，但因封存答案不同而依法转入第三方裁决。",
+  "competingAnswers": [
+    {
+      "role": "source",
+      "answer": "A",
+      "rationale": "题库原答案把‘数据’作为转换过程总体处理对象；该口径与题干使用的整体过程和各种处理相匹配。"
+    },
+    {
+      "role": "author",
+      "answer": "A",
+      "rationale": "作者依据 Pentaho 官方整体定义及多类 Step 证明转换同时涉及记录、字段结构、元数据、字段值和类型，因而 A 是覆盖全部粒度的上位总称。"
+    },
+    {
+      "role": "reviewer",
+      "answer": "C",
+      "rationale": "盲答阶段把清洗、标准化、映射和计算理解为主要针对字段值的操作，认为‘数据’过宽；在后续对照证据后，复核者已确认该理解未覆盖记录、字段与元数据级处理，但不能自行改写封存答案。"
+    }
+  ],
+  "decision": {
+    "status": "approved",
+    "originalAnswer": "A",
+    "finalAnswer": "A",
+    "gradingAnswer": "A",
+    "correction": {
+      "required": false,
+      "originalAnswer": "A",
+      "newAnswer": "A",
+      "reason": null,
+      "evidenceIds": []
+    },
+    "rationale": "裁定维持唯一答案 A。第一，Pentaho Transformation Properties 直接说明转换属性用于定制 processing of your data 以获得期望输出，题干问的是转换过程总体‘主要针对’什么，因此官方整体对象与 A 精确对应。第二，PDI 步骤总览和 Select Values 给出不能被 C 覆盖的反例：Step 可向 input rows 添加常量，可选择或移除 row 中的 fields，并可改变字段的数据类型、长度和精度；这些操作改变记录、字段集合和元数据，而不只是修改某个现有字段值。第三，Set Field Value、Calculator 和 Sort rows 证明字段值确实是常见直接操作数，但 Calculator 同时会生成或移除字段，字段值只是 Data 层级中的细粒度组成，不能代表全过程。第四，String Operations 与 Number、String、Date 等类型材料说明 D 只是字段值类型子集；B Step 则是执行处理的组件而非被处理载荷。故 A、B、C、D 的层级分别是上位处理对象、处理者、局部操作数、类型子集，只有 A 能完整回答整体过程口径。原答案本就是 A，裁决只是解决作者 A 与盲答 C 的分歧，不构成题库答案纠正，因此 correction.required=false。"
+  },
+  "adjudicationGates": {
+    "agentIdentitySeparated": true,
+    "evidenceSufficient": true,
+    "questionHasUniqueAnswer": true,
+    "correctionAuditComplete": true
+  },
+  "resolvedAt": "2026-07-16T02:35:48.235+08:00"
+}

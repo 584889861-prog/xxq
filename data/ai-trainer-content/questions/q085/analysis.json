@@ -1,0 +1,379 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 85,
+  "inputContentHash": "sha256:9f74e1b520dde0a34f975b5f051be4bcf1a874faea7949256f81b73b1fa69a26",
+  "authorAgent": "author:q085-strict-blind",
+  "classification": {
+    "chapter": "机器学习与深度学习",
+    "knowledgePoint": "学习范式与分类任务",
+    "secondaryChapter": "监督学习",
+    "difficulty": "容易",
+    "tags": [
+      "人工智能训练师初赛",
+      "分类算法",
+      "监督学习",
+      "学习范式"
+    ]
+  },
+  "answerDecision": {
+    "originalAnswer": "B",
+    "proposedAnswer": "B",
+    "gradingAnswer": "B",
+    "status": "confirmed",
+    "reason": "按基础机器学习的默认任务分类，分类模型利用带有预定义类别标签的样本学习从特征 X 到类别 y 的映射；Google 官方入门课程也把 classification 列为 supervised learning 的常见用途。因此本题作为基础范式单选题时，B“监督学习”是唯一最恰当的总括。A 对应无标签数据上的结构发现，C 是复用预训练知识的策略，D 是混合少量有标签与大量无标签数据的特殊训练设置。半监督分类、迁移分类和无监督异常检测确实存在，所以 B 应理解为默认归类，而不能外推成“任何产生类别式输出的方法都只能是纯监督学习”。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "B",
+      "newAnswer": "B",
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "本题考查按照训练信号区分机器学习范式，并识别分类任务在基础教材中的默认归类。判断时要看训练阶段是否提供预定义类别标签 y，而不是只看算法最终是否输出一个整数编号或正常/异常标签。",
+    "reasoningSteps": [
+      "先识别分类任务的目标：给定样本特征 X，预测该样本属于预先定义的哪个类别，训练时需要用真实类别 y 评价并修正预测。",
+      "带有 X 和 y 标签的训练信号符合监督学习；官方基础课程把分类与回归并列为监督学习的常见用途，所以本题默认归类指向 B。",
+      "无监督学习没有预先给定的正确类别标签，常见目标是从 X 中发现结构。聚类虽然会生成簇编号，但簇编号不是训练前提供的语义类别 y，不能仅因输出类似标签就等同于监督分类。",
+      "强化学习通过状态、动作及其后续奖惩学习策略，反馈信号是奖励而不是静态类别标签，因此不属于本题四个选项中的分类默认范式。",
+      "半监督学习可以用少量有标签数据和大量无标签数据完成分类，迁移学习也可以复用预训练表示来做分类；二者说明分类可与特殊训练设置组合，但不取代题干所问的基础默认归类。",
+      "异常检测进一步说明输出表象不能决定范式：离群点检测可按无监督方式学习，新颖性检测可按半监督设置学习，核心仍是训练数据和反馈信号。"
+    ],
+    "terminology": [
+      {
+        "term": "分类",
+        "definition": "从一组预先定义的离散类别中，为输入样本预测所属类别的任务。",
+        "mechanism": "基础监督分类使用带标签样本学习 X 到 y 的映射，再对新样本的 X 输出类别或类别概率。",
+        "boundary": "聚类生成的簇编号、异常检测生成的正常或异常标记都可能具有类别外观，但若训练时没有预定义的 y，就不能仅凭输出形式称为监督分类。",
+        "relatedConcepts": [
+          "二分类",
+          "多分类",
+          "类别标签",
+          "决策边界"
+        ]
+      },
+      {
+        "term": "监督学习",
+        "definition": "利用包含输入特征和已知目标标签的样本训练预测模型的学习范式。",
+        "mechanism": "模型比较预测结果与真实 y，通过损失或其他训练准则更新参数，学习从 X 到 y 的规律。",
+        "boundary": "监督学习不仅包括分类，也包括回归；把分类归入监督学习是基础默认口径，不代表所有扩展分类方法只能使用纯监督数据。",
+        "relatedConcepts": [
+          "标签",
+          "分类",
+          "回归",
+          "损失函数"
+        ]
+      },
+      {
+        "term": "无监督学习",
+        "definition": "在没有预先给定目标标签的数据中发现结构、表示或分布规律的学习范式。",
+        "mechanism": "算法只接收特征 X，根据距离、密度、相似性或生成机制形成簇、低维表示或异常分数。",
+        "boundary": "聚类结果可以用整数表示簇，但这些整数是算法发现的分组标识，不是训练前作为正确答案提供的语义类别。",
+        "relatedConcepts": [
+          "聚类",
+          "降维",
+          "密度估计",
+          "离群点检测"
+        ]
+      },
+      {
+        "term": "强化学习",
+        "definition": "智能体在环境中采取动作并依据奖励或惩罚学习策略的范式。",
+        "mechanism": "训练信号沿状态、动作、奖励和后继状态的交互序列产生，目标通常是最大化长期累计回报。",
+        "boundary": "奖励评价行为结果，不等同于静态样本的预定义类别 y；即使策略网络内部含分类式动作选择，也不能把整体范式改称普通监督分类。",
+        "relatedConcepts": [
+          "状态",
+          "动作",
+          "奖励",
+          "策略"
+        ]
+      },
+      {
+        "term": "半监督学习",
+        "definition": "同时利用少量有标签样本和大量无标签样本进行学习的训练设置。",
+        "mechanism": "常见方法通过标签传播、伪标签或一致性约束，把无标签数据的结构信息用于改进分类器。",
+        "boundary": "半监督分类是真实存在的特殊情况；本题选择 B 的依据是基础默认归类，而不是否认 D 所描述的扩展任务。",
+        "relatedConcepts": [
+          "标签传播",
+          "伪标签",
+          "自训练",
+          "弱监督"
+        ]
+      },
+      {
+        "term": "迁移学习",
+        "definition": "把一个任务或数据域中学到的表示、参数或知识复用于新的相关任务。",
+        "mechanism": "常见做法是加载预训练模型，冻结或微调部分层，再为新任务训练分类头。",
+        "boundary": "迁移学习描述知识复用策略，可与监督分类、半监督方法等组合，不是仅凭“分类”二字即可确定的学习信号范式。",
+        "relatedConcepts": [
+          "预训练模型",
+          "特征提取",
+          "微调",
+          "分类头"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "无监督学习通常只有 X 而没有预定义类别 y，典型任务是聚类、表示学习或离群点检测。聚类产生簇编号不等于在已知类别标签监督下完成分类，因此 A 不是基础分类算法的默认归类。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "correct",
+        "reason": "基础监督分类通过带有 X 和 y 的标注样本学习预定义类别，官方入门课程也把 classification 列为 supervised learning 的常见用途；按本题的基础范式口径，B 是唯一最恰当答案。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "迁移学习是复用预训练知识的策略。它可以用来训练分类器，也可以服务其他任务，且仍需结合目标任务的具体监督信号；因此不能把所有分类算法总括为迁移学习算法。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "半监督分类确实存在，但它特指少量有标签数据加大量无标签数据的特殊训练设置。题干没有给出这种混合标签条件，基础教材对分类算法的一般归类仍是监督学习，所以 D 不是本题的总括答案。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "训练信号与学习范式",
+      "类别标签与簇编号",
+      "监督分类与半监督分类",
+      "聚类和异常检测边界",
+      "迁移学习与目标任务",
+      "强化学习奖励信号"
+    ],
+    "commonPitfalls": [
+      "看到算法输出整数标签就认为它一定是监督分类；聚类的簇编号和无监督异常检测的正负标记都属于反例。",
+      "把半监督分类的存在误解为基础归类无法作答；单选题问一般范式时应选监督学习，同时保留特殊设置边界。",
+      "把迁移学习当成与监督、无监督完全互斥的任务类型；迁移学习描述知识复用方式，可以与分类及不同标签设置组合。",
+      "把强化学习的奖励当成类别标签；奖励用于评价动作和累计回报，信号结构与静态 X、y 分类不同。"
+    ],
+    "memoryAid": "先看训练信号：X+y 是监督，只有 X 找结构是无监督，状态—动作—奖励是强化，少量 X+y 加大量 X 是半监督。分类的基础默认口径是 X+y，所以选 B；聚类、异常检测和迁移学习要另看具体设置。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q085-evidence-01",
+      "sourceId": "google-ml-learning-paradigms-q085",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://developers.google.com/machine-learning/intro-to-ml/what-is-ml",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Page Summary / Supervised learning"
+      },
+      "excerpt": "Supervised learning uses labeled data to make predictions, often for regression (predicting numerical values) or classification (categorizing data). Two of the most common use cases for supervised learning are regression and classification.",
+      "excerptSha256": "sha256:b7818bfe0736ecea42b64ea4ba7d28f25043e81820841f37876af6e20dbdffad",
+      "sourceArtifactSha256": "sha256:e717b7733523eb92bc355eb444980bc677db64db7043cb8a36a2b2f2f1f57c14",
+      "localRelativePath": "data/ai-trainer-content/questions/q085/evidence/google-ml-learning-paradigms.txt",
+      "retrievedAt": "2026-07-16T02:38:24.8078127+08:00",
+      "usageBoundary": "用于确认基础教学口径把分类列为监督学习的常见用途；不能据此否认半监督分类、迁移分类或无监督异常检测。",
+      "supportsClaims": [
+        "分类是监督学习的常见基础用途",
+        "带标签数据是监督学习的核心训练信号",
+        "本题基础单选口径下 B 最恰当"
+      ]
+    },
+    {
+      "evidenceId": "q085-evidence-02",
+      "sourceId": "google-ml-learning-paradigms-q085",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://developers.google.com/machine-learning/intro-to-ml/what-is-ml",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Unsupervised learning"
+      },
+      "excerpt": "Clustering differs from classification because the categories aren't defined by you. An unsupervised approach is given data without the correct answer. Its job is to find groupings in the data.",
+      "excerptSha256": "sha256:0edea7c536a4c99cbb42144e0f197ff35d6516c68cc17ec7d7191f95fe81e06c",
+      "sourceArtifactSha256": "sha256:e717b7733523eb92bc355eb444980bc677db64db7043cb8a36a2b2f2f1f57c14",
+      "localRelativePath": "data/ai-trainer-content/questions/q085/evidence/google-ml-learning-paradigms.txt",
+      "retrievedAt": "2026-07-16T02:38:24.8078127+08:00",
+      "usageBoundary": "用于区分无监督聚类和预定义类别的监督分类；不能把所有无监督学习简化为只有聚类。",
+      "supportsClaims": [
+        "无监督学习没有预先给定的正确答案",
+        "聚类类别不是训练前定义的语义类别",
+        "A 不是普通分类算法的默认归类"
+      ]
+    },
+    {
+      "evidenceId": "q085-evidence-03",
+      "sourceId": "google-ml-learning-paradigms-q085",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://developers.google.com/machine-learning/intro-to-ml/what-is-ml",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Reinforcement learning"
+      },
+      "excerpt": "Reinforcement learning models make predictions by getting rewards or penalties based on actions performed within an environment. A reinforcement learning system generates a policy that defines the best strategy for getting the most rewards.",
+      "excerptSha256": "sha256:ca015271eacef07a798b658994a6ebe6eb2ad67140a75e95ac252b988a8f239f",
+      "sourceArtifactSha256": "sha256:e717b7733523eb92bc355eb444980bc677db64db7043cb8a36a2b2f2f1f57c14",
+      "localRelativePath": "data/ai-trainer-content/questions/q085/evidence/google-ml-learning-paradigms.txt",
+      "retrievedAt": "2026-07-16T02:38:24.8078127+08:00",
+      "usageBoundary": "用于说明强化学习依赖环境动作和奖惩信号；不把该入门描述扩大为所有强化学习算法的完整数学定义。",
+      "supportsClaims": [
+        "强化学习通过动作后的奖励或惩罚学习",
+        "强化学习目标是形成高回报策略",
+        "奖励信号不同于静态类别标签"
+      ]
+    },
+    {
+      "evidenceId": "q085-evidence-04",
+      "sourceId": "scikit-semi-supervised-classification-q085",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/api/sklearn.semi_supervised.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "sklearn.semi_supervised"
+      },
+      "excerpt": "These algorithms utilize small amounts of labeled data and large amounts of unlabeled data for classification tasks.",
+      "excerptSha256": "sha256:af5b07e772176f30b56c2950ecc99323102c06928345999e0036a1143b94801e",
+      "sourceArtifactSha256": "sha256:f96dd0cb1e64425057d0d177e737578965cce201c0791c7b46652433582fb1cd",
+      "localRelativePath": "data/ai-trainer-content/questions/q085/evidence/scikit-semi-supervised-classification.txt",
+      "retrievedAt": "2026-07-16T02:38:24.8078127+08:00",
+      "usageBoundary": "用于确认半监督分类的混合标签边界；不据此把所有分类算法都归为半监督学习。",
+      "supportsClaims": [
+        "半监督分类同时使用有标签和无标签数据",
+        "D 描述真实但特殊的分类设置",
+        "B 不能解释为排除一切半监督分类"
+      ]
+    },
+    {
+      "evidenceId": "q085-evidence-05",
+      "sourceId": "tensorflow-transfer-learning-classification-q085",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/tutorials/images/transfer_learning",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Introduction"
+      },
+      "excerpt": "In this tutorial, you will learn how to classify images of cats and dogs by using transfer learning from a pre-trained network. You either use the pretrained model as is or use transfer learning to customize this model to a given task.",
+      "excerptSha256": "sha256:7fdf258c25a3bbd6bc4fc93f6b2f778f466fb2d76d14d43a8c57cfc023c14057",
+      "sourceArtifactSha256": "sha256:d718c2f1bec95a83b42c5f2ae28fd67b0d933cbda3c98e3b7051925fc3bec277",
+      "localRelativePath": "data/ai-trainer-content/questions/q085/evidence/tensorflow-transfer-learning-classification.txt",
+      "retrievedAt": "2026-07-16T02:38:24.8078127+08:00",
+      "usageBoundary": "用于证明迁移学习能够服务分类且与目标任务组合；图像示例不代表迁移学习只适用于图像分类。",
+      "supportsClaims": [
+        "迁移学习可以复用预训练网络完成分类",
+        "迁移学习是可与分类组合的策略",
+        "C 不是分类算法的默认总括"
+      ]
+    },
+    {
+      "evidenceId": "q085-evidence-06",
+      "sourceId": "scikit-clustering-unlabeled-q085",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/modules/clustering.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "2.3. Clustering"
+      },
+      "excerpt": "Clustering of unlabeled data can be performed with the module sklearn.cluster.",
+      "excerptSha256": "sha256:b2459dd7767075fb176ddb9bbe0f6ecf04def8f9e12be666907ebbd86b710c71",
+      "sourceArtifactSha256": "sha256:ddd01001ae81b729829d8fdb245700b130e7588716760f0e98e4a57d4c3467ee",
+      "localRelativePath": "data/ai-trainer-content/questions/q085/evidence/scikit-clustering-unlabeled.txt",
+      "retrievedAt": "2026-07-16T02:38:24.8078127+08:00",
+      "usageBoundary": "用于确认聚类可直接处理无标签数据；不把 scikit-learn 模块布局作为全部聚类理论的定义。",
+      "supportsClaims": [
+        "聚类可以在无标签数据上学习",
+        "簇编号不同于预定义类别标签",
+        "输出标签形式不能单独决定学习范式"
+      ]
+    },
+    {
+      "evidenceId": "q085-evidence-07",
+      "sourceId": "scikit-anomaly-detection-boundary-q085",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/modules/outlier_detection.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Novelty and Outlier Detection"
+      },
+      "excerpt": "Outlier detection and novelty detection are both used for anomaly detection, where one is interested in detecting abnormal or unusual observations. Outlier detection is then also known as unsupervised anomaly detection and novelty detection as semi-supervised anomaly detection.",
+      "excerptSha256": "sha256:5c474604ac4d1c1613f79afcefcf12a05aae4c7555016df28c84245f718a248c",
+      "sourceArtifactSha256": "sha256:14327f202c3bc8989bb1fa54f2340fb5cac0f7fd0a7bb29da01a643ded605ec0",
+      "localRelativePath": "data/ai-trainer-content/questions/q085/evidence/scikit-anomaly-detection-boundary.txt",
+      "retrievedAt": "2026-07-16T02:38:24.8078127+08:00",
+      "usageBoundary": "用于说明异常检测可采用不同标签设置；scikit-learn 的术语边界不强制外推到所有文献。",
+      "supportsClaims": [
+        "离群点检测可按无监督异常检测处理",
+        "新颖性检测可按半监督异常检测处理",
+        "正常或异常输出不自动意味着监督分类"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "监督分类主流程",
+        "teachingPurpose": "把分类的默认训练信号和输出关系放在首要视觉位置，直接解释 B 的依据。",
+        "visualElement": "顶部以 X 特征加 y 类别标签经分类器指向预测类别的三段箭头流程，并高亮基础默认口径。"
+      },
+      {
+        "concept": "四个题目选项逐项对照",
+        "teachingPurpose": "让学习者把训练信号和知识复用方式与题目 A 至 D 的真实文字逐项对应，避免把非选项强化学习误作 C。",
+        "visualElement": "中部四张等宽卡严格列出 A 无监督、B 监督、C 迁移、D 半监督；B 卡以亮黄描边和勾选高亮。"
+      },
+      {
+        "concept": "聚类与异常检测边界",
+        "teachingPurpose": "防止把簇编号或正常异常标签误判为必然的监督分类。",
+        "visualElement": "底部特殊边界带用节点和箭头区分聚类簇编号、无监督或半监督异常检测。"
+      },
+      {
+        "concept": "迁移学习的正交关系",
+        "teachingPurpose": "说明迁移学习可与分类组合，但不是分类任务按训练信号的默认总括。",
+        "visualElement": "C 选项卡和底部迁移学习节点共同标明复用预训练知识、冻结或微调模型，并可与分类组合。"
+      },
+      {
+        "concept": "强化学习的非选项边界",
+        "teachingPurpose": "保留奖励信号的延伸辨析，同时明确强化学习不属于本题四个选项。",
+        "visualElement": "右侧独立小框以“非选项扩展：强化学习”为标题，仅呈现观测—动作—奖励链路，不使用 A 至 D 或数字编号。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://developers.google.com/machine-learning/intro-to-ml/what-is-ml",
+          "decision": "rejected",
+          "reason": "官方课程包含监督、无监督和强化学习的分散插图，但没有一张同时表达 X+y 分类主流程、半监督与特殊边界的完整横版图。"
+        },
+        {
+          "sourceUrl": "https://scikit-learn.org/stable/api/sklearn.semi_supervised.html",
+          "decision": "rejected",
+          "reason": "该页面提供权威文字与 API 列表，没有覆盖四范式关系和题目选项的可直接复用教学图。"
+        },
+        {
+          "sourceUrl": "https://www.tensorflow.org/tutorials/images/transfer_learning",
+          "decision": "rejected",
+          "reason": "教程图围绕具体图像迁移学习管线，不能完整承担本题学习信号分类与异常检测边界的教学目标。"
+        }
+      ],
+      "rejectionSummary": "检索到的官方页面分别提供定义、局部示意或具体示例，没有单一图能同时清楚呈现监督分类主流程、四类学习信号和聚类、异常检测、迁移学习边界，因此生成专用教学板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q085/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q085/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:1a3b8d86fb496358be55c8c68d83623cd5bcbb7b49c90342767e4cc0316e7106",
+      "requiredStructures": [
+        "flow",
+        "comparison",
+        "data-relationship",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q085-teaching.webp",
+    "publishedWebpSha256": "sha256:b907dbf36c660a4eef3198af3d996ae1a6fd791ba41987a85f57b65d7c1e5f6f",
+    "instructionalSummary": "教学板书先以 X 特征加 y 类别标签进入分类器的流程确认监督分类，再按题目真实顺序逐项比较 A 无监督、B 监督、C 迁移、D 半监督，并把强化学习单独标为非选项扩展；底部边界带进一步说明簇编号、异常检测与迁移学习的适用边界。"
+  },
+  "createdAt": "2026-07-16T03:12:43.8015219+08:00"
+}

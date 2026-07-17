@@ -1,0 +1,313 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 202,
+  "inputContentHash": "sha256:c021b8b7cc7e9148cf1370395d7051f3437e6ef893a0350ae4aef822dd3dbfdf",
+  "authorAgent": "author:q202-closed-region-topology",
+  "reviewerAgent": "reviewer:q202-blind",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "B",
+  "authorAnswer": "B",
+  "reviewerAnswer": "B",
+  "finalAnswer": "B",
+  "gradingAnswer": "B",
+  "correction": {
+    "required": false,
+    "originalAnswer": "B",
+    "newAnswer": "B",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "图像数据标注",
+    "knowledgePoint": "闭区域标注的几何判据",
+    "secondaryChapter": "闭合曲线、多边形、线与点的边界",
+    "difficulty": "中等",
+    "tags": [
+      "闭区域",
+      "闭合曲线",
+      "多边形标注",
+      "折线标注",
+      "点标注",
+      "拓扑",
+      "图像分割"
+    ]
+  },
+  "explanation": {
+    "examPoint": "闭区域的判断关键是边界是否首尾闭合并围出可判定内部，而不是线条是直还是曲。",
+    "reasoningSteps": [
+      "图像区域标注需要把目标内部与外部区分开，因此边界必须形成闭环；只有一条开放轨迹时，无法定义哪一侧属于目标内部。",
+      "多边形由多个顶点顺序连接，并将最后一个点连接回第一个点，闭合后可对内部填充或生成mask。",
+      "闭合曲线同样首尾相接，虽然边界平滑而非分段直线，仍能围成内部，所以可表示闭区域。",
+      "普通直线、折线或开放曲线只描述道路、路线或边界轨迹，不必闭合；CVAT把polyline明确用于path或boundary而非area。",
+      "点标注只有位置坐标，没有连续边界，也没有由边界围出的内部，不能单独构成闭区域。",
+      "因此题库意图为B，但必须把‘曲线标注’读作‘闭合曲线标注’；若按任意开放曲线理解，原题措辞就不充分。"
+    ],
+    "terminology": [
+      {
+        "term": "闭区域",
+        "definition": "由闭合边界围成、内部与外部可判定的二维图像区域。",
+        "mechanism": "标注工具记录闭合轮廓后，可用点在多边形测试或栅格化把内部像素写入mask。",
+        "boundary": "一条开放线段或开放曲线没有封闭内部，不能只凭‘看起来像边界’称为闭区域。",
+        "relatedConcepts": [
+          "closed contour",
+          "interior",
+          "mask",
+          "point-in-polygon",
+          "拓扑"
+        ]
+      },
+      {
+        "term": "多边形标注",
+        "definition": "用一组有序顶点和首尾闭合边连接，描绘不规则目标轮廓的区域标注方式。",
+        "mechanism": "标注员依次落点，工具把相邻点连线并在完成时连接末点与首点，生成可填充区域。",
+        "boundary": "顶点未闭合时只是polyline；自相交多边形还需按工具填充规则处理。",
+        "relatedConcepts": [
+          "polygon",
+          "vertex",
+          "edge",
+          "segmentation",
+          "rasterization"
+        ]
+      },
+      {
+        "term": "曲线与闭合曲线",
+        "definition": "曲线是连续轨迹；只有起点和终点重合、形成闭环的曲线才围成区域。",
+        "mechanism": "闭合样条或贝塞尔路径可通过控制点拟合目标边缘，并将闭合路径内部转成mask。",
+        "boundary": "‘曲线’不自动等于‘闭合曲线’，题干在此使用了课程缩写，解析必须补全条件。",
+        "relatedConcepts": [
+          "curve",
+          "closed curve",
+          "spline",
+          "Bezier",
+          "contour"
+        ]
+      },
+      {
+        "term": "Polyline与点标注",
+        "definition": "Polyline是由线段组成的开放或可选闭合轨迹；点标注只记录离散坐标。",
+        "mechanism": "Polyline适合车道、路线和细长边界，点适合关键点、中心点或计数目标。",
+        "boundary": "开放polyline与单点都没有二维内部，不能当作区域mask。",
+        "relatedConcepts": [
+          "polyline",
+          "keypoint",
+          "landmark",
+          "path",
+          "lane marking"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "多边形可闭合，但普通线标注通常是开放的一维轨迹，组合中并非两者都属于闭区域。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "correct",
+        "reason": "按题库意图把曲线理解为闭合曲线时，它与多边形都能围出内部；这是唯一可成立组合。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "点只有坐标没有边界；且未限定闭合的曲线也可能开放。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "多边形可表示区域，但点标注不能围成内部，因此组合不成立。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "轮廓与mask",
+      "Polygon/Polyline区别",
+      "关键点标注",
+      "语义分割",
+      "实例分割",
+      "点在多边形内判定",
+      "自相交轮廓",
+      "贝塞尔曲线",
+      "栅格化",
+      "拓扑闭合"
+    ],
+    "commonPitfalls": [
+      "看到‘曲线’就默认闭合，忽略起点终点是否相接。",
+      "把线性边界与二维区域混为同一标注类型。",
+      "认为多个点自然形成区域，却没有顶点顺序和闭合边。",
+      "只看直线或曲线外形，不检查内部是否可定义。"
+    ],
+    "memoryAid": "闭区域只看两件事：边界闭合、内部可判；闭合曲线和多边形满足，所以按题意选B。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q202-evidence-01",
+      "sourceId": "tup-big-data-annotation-courseware-q202",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/091274-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 14,
+        "sectionTitle": "第5章 图像数据标注—3.多边形、4.线和样条线"
+      },
+      "excerpt": "在使用多边形时，通常会在需要标注的对象外边缘，标记许多个点来绘制成线。这个过程与“连点成线，勾勒轮廓”相似。",
+      "excerptSha256": "sha256:15ed77526f4129444256f068d8fe7cd70052304344d1fc3cc8c4d9cb88462c2b",
+      "sourceArtifactSha256": "sha256:f5184acdd371baf7ad7296719fa73b033d32fa9a9e177f5fbb1a4be3ad41aacb",
+      "localRelativePath": "data/ai-trainer-content/questions/q202/evidence/tup-big-data-annotation-sample.pdf",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "课件说明多边形勾勒轮廓以及线标注包含直线和曲线；闭合判据由工具文档和几何定义交叉限制。",
+      "supportsClaims": [
+        "多边形用于勾勒目标轮廓",
+        "线和曲线可作为线性标注而不天然构成区域"
+      ]
+    },
+    {
+      "evidenceId": "q202-evidence-02",
+      "sourceId": "cvat-polygon-polyline-q202",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.cvat.ai/academy/polygon-and-polyline-annotation",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Polyline annotation"
+      },
+      "excerpt": "Unlike polygons, polylines don't require a closed contour and are used to annotate paths or boundaries rather than areas.",
+      "excerptSha256": "sha256:69afc79030db7619cc17b44efe34ba4703121e14bebd70af2a0296e77c703f81",
+      "sourceArtifactSha256": "sha256:b6619dc6941bf635d1b9dde85028acb6a5349b05e8a45a43656e900980362dda",
+      "localRelativePath": "data/ai-trainer-content/questions/q202/evidence/closed-region-annotation-boundary.txt",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "CVAT术语用于polygon/polyline操作边界；不同标注工具快捷键和交互可能不同。",
+      "supportsClaims": [
+        "polyline不要求闭合",
+        "开放线用于路径或边界而非区域"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "hybrid",
+    "conceptBindings": [
+      {
+        "concept": "课件分类",
+        "teachingPurpose": "保留多边形和线/样条线的出版社原页语境。",
+        "visualElement": "第93页原课件裁片与红色圈注。"
+      },
+      {
+        "concept": "内部可判定性",
+        "teachingPurpose": "用图形而不是口号区分开放轨迹与闭区域。",
+        "visualElement": "开放线、开放曲线、闭合曲线、多边形四图对照和内部填充。"
+      },
+      {
+        "concept": "拓扑判据",
+        "teachingPurpose": "掌握任何形状都可复用的判断流程。",
+        "visualElement": "是否首尾闭合→内部是否可定义→闭区域的分支流程。"
+      },
+      {
+        "concept": "选项限定",
+        "teachingPurpose": "说明B成立依赖‘闭合曲线’限定。",
+        "visualElement": "A-D组合卡及B的题库意图提示。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/091274-01.pdf",
+          "decision": "selected",
+          "reason": "出版社样章第93页同时呈现多边形与线/样条线的定义和应用图，可作为课程原页圈注。"
+        },
+        {
+          "sourceUrl": "https://www.cvat.ai/academy/polygon-and-polyline-annotation",
+          "decision": "selected",
+          "reason": "CVAT官方教学明确polygon闭合、polyline不要求闭合，可限制题干‘曲线’的含义。"
+        }
+      ],
+      "rejectionSummary": "选用出版社原页作课程证据，并补画开放/闭合几何、内部填充、拓扑流程与四项边界。"
+    },
+    "coursewareSource": {
+      "evidenceId": "q202-evidence-01",
+      "sourceId": "tup-big-data-annotation-courseware-q202",
+      "pageNumber": 14,
+      "cropSourcePath": "data/ai-trainer-content/questions/q202/visuals/courseware-source.png",
+      "cropSourceSha256": "sha256:2d2685e68faca6b61ca4c18f7a09f67d28a141baa4b63e4eb02a85980131d13e"
+    },
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q202/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q202/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:30a08bb0e4ac6ba6855a3ad054b9fbf042063c71279d93cd113b42422b198d24",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "data-relationship",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q202-teaching.webp",
+    "publishedWebpSha256": "sha256:912568c7cff54f6d8ee2dda7a818335ff889341f936c2465978f6254ea71104a",
+    "instructionalSummary": "圈注出版社课件原页，再用开放/闭合图形、内部填充和拓扑判断流程解释B及其必要限定。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "正式500题库、封存盲答与分析均绑定第202题输入哈希。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "题号、闭区域题干、四个组合与历史B一致。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者、盲答、出版社课件核验、工具文档核验和写后复核身份分离。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "线、开放/闭合曲线、点和多边形均按内部可判定性解释。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "闭区域、多边形、闭合曲线、polyline和点标注均含定义、机制与边界。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "清华大学出版社PDF原页和CVAT官方教学均含URL、页码/章节、摘录与SHA-256。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "课件支持课程分类，CVAT直接区分闭合polygon与开放polyline。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "图绑定课件圈注、四种几何、拓扑流程与A-D组合。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "原课件裁片、1600×1000混合板书、提示词、WebP和哈希一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "开放线/曲线不填充，闭合曲线/多边形围出内部，并醒目注明B的闭合限定。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "历史、盲答、作者、复核和计分答案均为B。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "原答案B保留；题干措辞边界已记录，不构成答案修正。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "内容为公开课件和静态几何示意，不含隐私或可执行载荷。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:a132f605108c558e8deac9b460301d9803fe7be49dc1cfc3c3e0af103d83060c",
+    "independentAnswerContentHash": "sha256:36047d04e1cf101f86def43b47e213349bfc9d078071ed3d6f3747c2b003f554",
+    "reviewContentHash": "sha256:b8c16b9b2f2eaf6477c98fa4ccab627ac96f0e999ef3f8d51cd16dd6531055aa",
+    "reviewedContentHash": "sha256:a132f605108c558e8deac9b460301d9803fe7be49dc1cfc3c3e0af103d83060c",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-17T16:22:00+08:00"
+}

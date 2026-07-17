@@ -1,0 +1,17 @@
+Source: Multi-worker training with Keras
+Publisher: TensorFlow
+URL: https://www.tensorflow.org/tutorials/distribute/multi_worker_with_keras?hl=en
+Retrieved: 2026-07-16T07:34:11.1251859+08:00
+
+Overview
+This tutorial demonstrates how to perform multi-worker distributed training with a Keras model and the Model.fit API using the tf.distribute.MultiWorkerMirroredStrategy API.
+
+Data parallel execution
+All workers train over different slices of input data in sync, and aggregating gradients at each step.
+If you are looking for multi-worker synchronous training without TPU, then tf.distribute.MultiWorkerMirroredStrategy is your choice.
+It creates copies of all variables in the model's layers on each device across all workers.
+
+Cluster boundary
+In TensorFlow, distributed training involves a 'cluster' with several jobs, and each of the jobs may have one or more 'task's.
+You will need the TF_CONFIG configuration environment variable for training on multiple machines, each of which possibly has a different role.
+

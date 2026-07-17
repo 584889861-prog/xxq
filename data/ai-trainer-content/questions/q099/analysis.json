@@ -1,0 +1,554 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 99,
+  "inputContentHash": "sha256:da18ebce646badffe2868b55ad4b5a5fdefc36060891ef64bb1825906c412213",
+  "authorAgent": "author:q099-hypothesis-space-model-selection-20260716",
+  "classification": {
+    "chapter": "机器学习与深度学习",
+    "knowledgePoint": "从假设空间选择最优模型",
+    "secondaryChapter": "经验风险最小化与模型选择",
+    "difficulty": "中等",
+    "tags": [
+      "统计学习",
+      "假设空间",
+      "候选模型",
+      "模型选择",
+      "经验风险",
+      "期望风险",
+      "损失函数",
+      "argmin",
+      "输入输出",
+      "联合分布"
+    ]
+  },
+  "answerDecision": {
+    "originalAnswer": "A",
+    "proposedAnswer": "A",
+    "gradingAnswer": "A",
+    "status": "confirmed",
+    "reason": "清华大学出版社官方样章直接说明，统计学习应用评价准则从假设空间中选取一个最优模型，并由算法实现选择。假设空间 H 是候选模型或假设的集合，学习策略用损失、经验风险或带复杂度控制的准则评价每个 h，算法求得 h*。输入 x 和输出 y 是模型映射的两端；联合分布 P(X,Y) 产生数据并定义期望风险，但通常对学习系统未知，不是算法从 H 中选出的成员。因此 A‘模型’是唯一能补全题干的选项，原答案无需修正。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "A",
+      "newAnswer": "A",
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "本题考查统计学习的模型选择框架：假设空间 H 规定候选模型集合，评价准则衡量候选模型，学习算法在 H 中选择最优模型 h*。输入、输出和联合分布与模型相关，但不属于题干所说从 H 中被选出的对象。",
+    "reasoningSteps": [
+      "先锁定题干结构‘从假设空间中选取最优什么’。假设空间按定义是所有候选模型或假设的集合，所以从集合中被选出的仍应是一个模型，而不是映射的输入、输出或数据生成分布。",
+      "清华大学出版社官方样章逐字给出，统计学习应用评价准则从假设空间中选取一个最优模型，最优模型的选取由算法实现；这与 A 完全对应。",
+      "建立模型选择流程：训练数据 D 提供样本；假设空间 H 给出 h1、h2 至 hn 等候选模型；策略计算每个候选的损失或风险；算法执行搜索或优化；最终输出 h* 并用于新数据预测。",
+      "基础经验风险最小化可写为 h* = argmin_{h∈H} R_hat(h)。argmin 返回使目标函数最小的自变量 h，因此被选中的是候选模型 h，R_hat 只是评价候选模型的标尺。",
+      "期望风险 R(h)=E_{(X,Y)~P}[L(Y,h(X))] 由联合分布 P(X,Y) 定义。真实分布通常未知，学习系统用有限样本形成经验风险估计；这说明分布影响评价目标，却不是 H 中被选出的模型成员。",
+      "判断 B 输入：x 是模型接收的自变量或样本特征。模型 h 对 x 进行处理，但输入本身不是从模型候选集合 H 中选出的对象。",
+      "判断 C 输出：y 可表示真实输出，ŷ=h(x) 表示预测输出。输出位于映射结果端，真实 y 还参与损失计算；两者都不是负责产生预测的完整候选模型。",
+      "判断 D 分布：联合分布 P(X,Y) 描述数据生成规律并决定期望风险；监督学习通常只观察其样本。概率模型可以用条件分布 P(Y|X) 表示，但这与把联合数据分布 P(X,Y) 直接作为本题答案不是同一层级。",
+      "判断 A 模型：模型可表示为决策函数 h:X→Y 或条件概率 P(Y|X)，是 H 的成员，也是训练后承担预测任务的对象，所以 A 正确。",
+      "完成唯一性检查：B、C 是模型映射的两端，D 是样本来源与风险期望所依赖的环境规律；只有 A 与‘假设空间的成员’和‘argmin 的返回对象’同时一致。"
+    ],
+    "terminology": [
+      {
+        "term": "统计学习",
+        "definition": "基于有限数据构建概率统计模型，并用模型对未知数据进行预测或分析的方法体系。",
+        "mechanism": "从训练样本出发，限定候选模型范围，定义评价策略，再由算法选择和求解模型。",
+        "boundary": "统计学习研究数据并依赖数据，但题干中的学习产物是模型；数据来源、输入和输出不能因此与模型混为一谈。",
+        "relatedConcepts": [
+          "机器学习",
+          "训练数据",
+          "预测",
+          "泛化"
+        ]
+      },
+      {
+        "term": "模型或假设 h",
+        "definition": "描述输入与输出关系或条件概率规律的候选预测结构，学习理论中通常记为 h。",
+        "mechanism": "非概率模型可用决策函数 y=h(x) 表示，概率模型可用条件分布 P(Y|X) 表示；训练确定其参数或具体成员。",
+        "boundary": "模型不是单个输入 x、单个输出 y，也不等于产生全部样本的未知联合分布 P(X,Y)。",
+        "relatedConcepts": [
+          "决策函数",
+          "条件概率",
+          "参数",
+          "预测器"
+        ]
+      },
+      {
+        "term": "假设空间 H",
+        "definition": "学习算法允许考虑的所有候选模型或函数的集合，规定了模型选择的搜索范围。",
+        "mechanism": "H 可由函数形式、网络结构、树深、参数范围或其他归纳偏置限定；算法对其中的候选 h 进行评价和搜索。",
+        "boundary": "H 是模型集合，不是训练数据集 D；H 也不是已经选出的单个最优模型 h*。",
+        "relatedConcepts": [
+          "候选模型",
+          "函数族",
+          "模型容量",
+          "归纳偏置"
+        ]
+      },
+      {
+        "term": "输入 x",
+        "definition": "模型接收的实例、特征向量或自变量，属于输入空间 X。",
+        "mechanism": "训练时 x 与相应监督信息组成样本，预测时新输入 x_new 经模型 h* 产生预测。",
+        "boundary": "输入是映射的起点和数据的一端，不是候选模型集合 H 的成员。",
+        "relatedConcepts": [
+          "输入空间",
+          "特征",
+          "实例",
+          "样本"
+        ]
+      },
+      {
+        "term": "输出 y 与预测 ŷ",
+        "definition": "y 通常表示训练样本中的真实输出，ŷ=h(x) 表示模型根据输入得到的预测结果。",
+        "mechanism": "损失函数比较 y 与 ŷ 的差异，多个样本损失再汇总为经验风险。",
+        "boundary": "真实输出不能提前进入模型生成预测，否则会造成标签泄漏；输出也是映射结果，不是被选择的模型本身。",
+        "relatedConcepts": [
+          "输出空间",
+          "标签",
+          "预测值",
+          "标签泄漏"
+        ]
+      },
+      {
+        "term": "联合分布 P(X,Y)",
+        "definition": "描述输入随机变量 X 与输出随机变量 Y 共同出现规律的数据生成分布。",
+        "mechanism": "训练样本通常被看作从该分布独立同分布抽取，期望风险也对该分布求期望。",
+        "boundary": "监督学习通常不知道 P(X,Y) 的具体形式，只能观察有限样本；它不是算法从 H 中直接选出的最终模型。",
+        "relatedConcepts": [
+          "独立同分布",
+          "数据生成过程",
+          "期望风险",
+          "条件分布"
+        ]
+      },
+      {
+        "term": "损失函数 L",
+        "definition": "衡量一次预测 ŷ 与真实输出 y 之间差异或代价的非负函数。",
+        "mechanism": "对每个样本计算 L(y,h(x))，再通过平均、加权或其他聚合形成模型评价指标。",
+        "boundary": "损失函数是评价单次预测的规则，不是被选中的模型；不同任务需要不同损失。",
+        "relatedConcepts": [
+          "预测误差",
+          "经验风险",
+          "代价函数",
+          "优化目标"
+        ]
+      },
+      {
+        "term": "期望风险 R(h)",
+        "definition": "模型损失关于真实数据分布 P(X,Y) 的期望，表示总体意义下的平均预测代价。",
+        "mechanism": "理论上比较不同 h 的 R(h) 可得到类内最优模型，但真实分布未知时通常无法直接精确计算。",
+        "boundary": "期望风险是总体评价目标，不是一个输出标签，也不是最终模型；它依赖分布但以 h 为被评价对象。",
+        "relatedConcepts": [
+          "总体分布",
+          "泛化误差",
+          "风险最小化",
+          "贝叶斯风险"
+        ]
+      },
+      {
+        "term": "经验风险 R_hat(h)",
+        "definition": "模型在有限训练样本上的平均损失，是期望风险的样本估计。",
+        "mechanism": "把每个训练样本的 L(y_i,h(x_i)) 求和并除以样本数，用于比较 H 中的候选模型。",
+        "boundary": "经验风险最低不保证总体风险最低；容量过大时可能过拟合，需要验证、正则化或复杂度控制。",
+        "relatedConcepts": [
+          "训练误差",
+          "样本平均",
+          "过拟合",
+          "正则化"
+        ]
+      },
+      {
+        "term": "经验风险最小化 ERM",
+        "definition": "在假设空间 H 中选择使经验风险最小的模型的基础学习原则。",
+        "mechanism": "写作 h* = argmin_{h∈H} R_hat(h)，算法计算或近似求解该优化问题并返回候选模型 h*。",
+        "boundary": "ERM 是基础框架而非所有实践的唯一准则；实际模型选择常加入正则项、验证指标、约束或早停。",
+        "relatedConcepts": [
+          "argmin",
+          "模型选择",
+          "结构风险最小化",
+          "验证集"
+        ]
+      },
+      {
+        "term": "学习策略",
+        "definition": "规定如何衡量候选模型好坏的原则，例如风险最小化或带复杂度惩罚的目标。",
+        "mechanism": "把损失、数据、正则项和约束组合成可比较的目标，使候选模型形成优先顺序。",
+        "boundary": "策略回答‘什么算好’，算法回答‘怎样找到它’，模型回答‘最终学到什么’，三者职责不同。",
+        "relatedConcepts": [
+          "评价准则",
+          "正则化",
+          "目标函数",
+          "模型选择"
+        ]
+      },
+      {
+        "term": "学习算法",
+        "definition": "依据训练数据和学习策略，在假设空间中搜索或求解最终模型的计算过程。",
+        "mechanism": "可通过解析求解、梯度优化、组合搜索或其他方法近似实现 argmin。",
+        "boundary": "算法是选择模型的过程，不是最终模型；同一 H 和策略也可能由不同算法求解。",
+        "relatedConcepts": [
+          "优化",
+          "搜索",
+          "训练",
+          "收敛"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "correct",
+        "reason": "假设空间 H 由候选模型或候选假设组成，评价准则给每个 h 计算风险，学习算法通过 argmin 选择 h*。因此从 H 中被选出的最优对象是模型。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "输入 x 是模型的自变量、样本特征和映射起点。算法使用包含输入的训练样本评价模型，但不会把一个输入当成 H 中的候选模型。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "真实输出 y 是监督信号，预测输出 ŷ 是模型运行结果；二者用于计算损失或表达预测，却都不是承担输入到输出映射的完整候选模型。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "联合分布 P(X,Y) 产生样本并定义期望风险，通常对学习系统未知。虽然概率模型可表示条件分布 P(Y|X)，但题目中的假设空间成员是模型，不是作为环境规律的未知联合分布。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "统计学习的模型、策略、算法三要素",
+      "假设空间 H 与训练数据集 D 的区别",
+      "候选模型 h 与最终模型 h*",
+      "输入空间 X 与输出空间 Y",
+      "决策函数与条件概率模型",
+      "联合分布与条件分布的区别",
+      "损失函数、经验风险与期望风险",
+      "经验风险最小化与 argmin",
+      "正则化、验证集与过拟合控制",
+      "模型泛化与类内最优"
+    ],
+    "commonPitfalls": [
+      "把‘假设空间’误解为输入空间或输出空间。假设空间存放候选模型，输入空间和输出空间分别存放映射两端的可能取值。",
+      "看到概率模型就直接选‘分布’。模型可由条件分布 P(Y|X) 表示，但 D 选项没有限定条件分布，且题干的上位答案仍是模型。",
+      "把联合分布 P(X,Y) 与候选模型混为一谈。联合分布决定数据生成与期望风险，监督学习系统通常只看到其有限样本。",
+      "认为 argmin 选出的是最小风险数值。min 返回最小值，argmin 返回使目标最小的自变量，这里返回 h。",
+      "把策略与算法混为一谈。风险函数规定候选模型的好坏，优化算法才执行搜索或求解。",
+      "只看训练风险而忽略泛化。经验风险最小只是基础示意，模型选择还需考虑验证性能、复杂度和正则化。",
+      "让真实标签 y 进入预测模型生成 ŷ。正确流程是 x 进入模型得到 ŷ，y 只在损失函数处与 ŷ 比较。"
+    ],
+    "memoryAid": "记住‘H 是候选模型仓库，R 是评分尺，算法是搜索者，h* 是选出的模型’：x 和 y 位于映射两端，P(X,Y) 在仓库外产生样本，只有 h 才能从 H 中被 argmin 选出。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q099-evidence-01",
+      "sourceId": "tsinghua-statistical-learning-selection-q099",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/081329-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 3,
+        "sectionTitle": "1.1 统计学习——统计学习的方法"
+      },
+      "excerpt": "应用某个评价准则（evaluation criterion），从假设空间中选取一个最优模型，使它对已知的训练数据及未知的测试数据（test data）在给定的评价准则下有最优的预测；最优模型的选取由算法实现。",
+      "excerptSha256": "sha256:9883cf0ba0a3eedecd83f33079d36be198498ecfcb17bf4b8de685a9942e2024",
+      "sourceArtifactSha256": "sha256:e201a2d88a4f358fffd04f8d05d7c47ab6a8689e193555c983d85048346ed42d",
+      "localRelativePath": "data/ai-trainer-content/questions/q099/evidence/tsinghua-statistical-learning-method.txt",
+      "retrievedAt": "2026-07-16T05:05:56.2983241+08:00",
+      "usageBoundary": "直接核证题干答案和模型—策略—算法链；该段是统计学习统一框架，不限定具体模型类型或优化算法。",
+      "supportsClaims": [
+        "统计学习从假设空间选取最优模型",
+        "评价准则用于比较候选模型",
+        "最优模型的选取由算法实现",
+        "A 是唯一正确选项"
+      ]
+    },
+    {
+      "evidenceId": "q099-evidence-02",
+      "sourceId": "tsinghua-statistical-learning-selection-q099",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/081329-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 4,
+        "sectionTitle": "统计学习方法的步骤"
+      },
+      "excerpt": "（2）确定包含所有可能的模型的假设空间，即学习模型的集合；\n（3）确定模型选择的准则，即学习的策略；\n（4）实现求解最优模型的算法，即学习的算法；\n（5）通过学习方法选择最优模型；\n（6）利用学习的最优模型对新数据进行预测或分析。",
+      "excerptSha256": "sha256:7f295a1b6cd494cab2112791ca4f68a005536cff6ea570be9b064fe40366bebe",
+      "sourceArtifactSha256": "sha256:e201a2d88a4f358fffd04f8d05d7c47ab6a8689e193555c983d85048346ed42d",
+      "localRelativePath": "data/ai-trainer-content/questions/q099/evidence/tsinghua-statistical-learning-method.txt",
+      "retrievedAt": "2026-07-16T05:05:56.2983241+08:00",
+      "usageBoundary": "用于核证完整教学流程；步骤中的‘最优’是相对于给定假设空间和准则，不代表所有可能模型中的绝对全局最优。",
+      "supportsClaims": [
+        "H 是所有可能候选模型的集合",
+        "策略、算法和模型职责不同",
+        "选定模型用于新数据预测或分析"
+      ]
+    },
+    {
+      "evidenceId": "q099-evidence-03",
+      "sourceId": "tsinghua-statistical-learning-selection-q099",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/081329-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 5,
+        "sectionTitle": "1.2.1 输入空间、特征空间和输出空间"
+      },
+      "excerpt": "在监督学习中，将输入与输出所有可能取值的集合分别称为输入空间（input space）与输出空间（output space）。",
+      "excerptSha256": "sha256:84b7662c5038d50d77699a43fb869ab436e68d0d8d58fe261a55ab37da233de7",
+      "sourceArtifactSha256": "sha256:e201a2d88a4f358fffd04f8d05d7c47ab6a8689e193555c983d85048346ed42d",
+      "localRelativePath": "data/ai-trainer-content/questions/q099/evidence/tsinghua-statistical-learning-method.txt",
+      "retrievedAt": "2026-07-16T05:05:56.2983241+08:00",
+      "usageBoundary": "用于区分输入、输出的取值空间与模型假设空间；不把输入空间或输出空间说成单个样本。",
+      "supportsClaims": [
+        "B 输入属于映射起点",
+        "C 输出属于映射结果端",
+        "输入空间和输出空间不等于假设空间"
+      ]
+    },
+    {
+      "evidenceId": "q099-evidence-04",
+      "sourceId": "tsinghua-statistical-learning-selection-q099",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/081329-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 6,
+        "sectionTitle": "1.2.1 联合概率分布"
+      },
+      "excerpt": "监督学习假设输入与输出的随机变量 X 和 Y 遵循联合概率分布 P(X, Y)。",
+      "excerptSha256": "sha256:629bbdfd85c4239017a2d6306dd4b902135886cecca90eb56afbbff1fb7dc4cc",
+      "sourceArtifactSha256": "sha256:e201a2d88a4f358fffd04f8d05d7c47ab6a8689e193555c983d85048346ed42d",
+      "localRelativePath": "data/ai-trainer-content/questions/q099/evidence/tsinghua-statistical-learning-method.txt",
+      "retrievedAt": "2026-07-16T05:05:56.2983241+08:00",
+      "usageBoundary": "用于定位联合分布的数据生成层级；联合分布与作为候选模型表示的条件分布不能混同。",
+      "supportsClaims": [
+        "P(X,Y) 描述输入输出的联合规律",
+        "D 分布不是输入或输出本身",
+        "联合分布位于数据生成层级"
+      ]
+    },
+    {
+      "evidenceId": "q099-evidence-05",
+      "sourceId": "tsinghua-statistical-learning-selection-q099",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/081329-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 6,
+        "sectionTitle": "1.2.1 假设空间"
+      },
+      "excerpt": "模型属于由输入空间到输出空间的映射的集合，这个集合就是假设空间（hypothesis space）。",
+      "excerptSha256": "sha256:c648a944db56e97597c2b3e24ad72c783719087d3b7403ce3537850417716fe3",
+      "sourceArtifactSha256": "sha256:e201a2d88a4f358fffd04f8d05d7c47ab6a8689e193555c983d85048346ed42d",
+      "localRelativePath": "data/ai-trainer-content/questions/q099/evidence/tsinghua-statistical-learning-method.txt",
+      "retrievedAt": "2026-07-16T05:05:56.2983241+08:00",
+      "usageBoundary": "直接核证 H 的成员是模型映射；该定义处于监督学习上下文，不把无监督或强化学习模型强制写成同一输入输出形式。",
+      "supportsClaims": [
+        "假设空间是模型映射集合",
+        "A 模型与 H 的成员类型一致",
+        "B、C 只是映射两端"
+      ]
+    },
+    {
+      "evidenceId": "q099-evidence-06",
+      "sourceId": "tsinghua-statistical-learning-selection-q099",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/081329-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 6,
+        "sectionTitle": "1.2.1 假设空间"
+      },
+      "excerpt": "监督学习的模型可以是概率模型或非概率模型，由条件概率分布 P(Y |X) 或决策函数（decision function）Y = f(X) 表示，随具体学习方法而定。",
+      "excerptSha256": "sha256:edce022f67c6ab6938ed61511eede00752439ae3142e58225b6c8712fd271e3d",
+      "sourceArtifactSha256": "sha256:e201a2d88a4f358fffd04f8d05d7c47ab6a8689e193555c983d85048346ed42d",
+      "localRelativePath": "data/ai-trainer-content/questions/q099/evidence/tsinghua-statistical-learning-method.txt",
+      "retrievedAt": "2026-07-16T05:05:56.2983241+08:00",
+      "usageBoundary": "用于解释概率模型与非概率模型的两种表示；条件分布 P(Y|X) 不等于样本来源的联合分布 P(X,Y)。",
+      "supportsClaims": [
+        "模型可由条件概率或决策函数表示",
+        "选择模型不等于选择输入或输出",
+        "D 分布选项存在联合分布与条件模型的层级陷阱"
+      ]
+    },
+    {
+      "evidenceId": "q099-evidence-07",
+      "sourceId": "stanford-cs229-hypothesis-erm-q099",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://cs229.stanford.edu/notes_archive/cs229-notes4.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 3,
+        "sectionTitle": "Hypothesis class"
+      },
+      "excerpt": "We define the hypothesis class H used by a learning algorithm to be the set of all classifiers considered by it.",
+      "excerptSha256": "sha256:fedfdcf799edd5ebc90af0ee62b9c2030d825a0b2565a03ed11dd0c07e4e220b",
+      "sourceArtifactSha256": "sha256:7892da6997ca24c97c89d56c4212a63349bbddab4dc9531ba896a036b39d7182",
+      "localRelativePath": "data/ai-trainer-content/questions/q099/evidence/stanford-cs229-hypothesis-erm.txt",
+      "retrievedAt": "2026-07-16T05:05:56.2983241+08:00",
+      "usageBoundary": "以二分类讲义独立核证假设类的集合含义；classifier 是示例，不能把结论限制为分类任务。",
+      "supportsClaims": [
+        "H 是学习算法考虑的候选假设集合",
+        "候选成员是模型或分类器",
+        "输入、输出和分布不是 H 的同类成员"
+      ]
+    },
+    {
+      "evidenceId": "q099-evidence-08",
+      "sourceId": "stanford-cs229-hypothesis-erm-q099",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://cs229.stanford.edu/notes_archive/cs229-notes4.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 3,
+        "sectionTitle": "Empirical risk minimization"
+      },
+      "excerpt": "Empirical risk minimization can now be thought of as a minimization over the class of functions H, in which the learning algorithm picks the hypothesis:",
+      "excerptSha256": "sha256:9f84e9ca38bfb4f109001ac004ec8073b10bb9afdfca5d5b241c223f38bdbd31",
+      "sourceArtifactSha256": "sha256:7892da6997ca24c97c89d56c4212a63349bbddab4dc9531ba896a036b39d7182",
+      "localRelativePath": "data/ai-trainer-content/questions/q099/evidence/stanford-cs229-hypothesis-erm.txt",
+      "retrievedAt": "2026-07-16T05:05:56.2983241+08:00",
+      "usageBoundary": "用于核证 ERM 在 H 上进行并选择 hypothesis；经验分类错误只是讲义示例，不说成所有模型唯一准则。",
+      "supportsClaims": [
+        "ERM 的优化变量是候选假设 h",
+        "argmin 返回模型而不是风险数值",
+        "模型选择与风险最小化相关"
+      ]
+    },
+    {
+      "evidenceId": "q099-evidence-09",
+      "sourceId": "mit-erm-best-in-class-q099",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://ocw.mit.edu/courses/18-657-mathematics-of-machine-learning-fall-2015/86f311c7073869c5e0c199008787d5c9_MIT18_657F15_L2.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 4,
+        "sectionTitle": "Empirical risk minimization"
+      },
+      "excerpt": "We therefore limit our attention to classifiers in a certain family H.",
+      "excerptSha256": "sha256:a1aa6e8ae95a0d7f8be373c31ecaee5dda567bd57b51e4af22b1dd0793afdd21",
+      "sourceArtifactSha256": "sha256:07238a70efc4ba72a2f0f93cb9f8190a129e8fc5613e75ef1c362bff03202489",
+      "localRelativePath": "data/ai-trainer-content/questions/q099/evidence/mit-erm-best-in-class.txt",
+      "retrievedAt": "2026-07-16T05:05:56.2983241+08:00",
+      "usageBoundary": "用于交叉核证学习需要限定候选族 H；H 的大小涉及逼近与估计权衡，但本题不要求计算该权衡。",
+      "supportsClaims": [
+        "模型选择发生在限定候选族 H 内",
+        "最优模型是相对于 H 的类内最优",
+        "候选范围由假设空间确定"
+      ]
+    },
+    {
+      "evidenceId": "q099-evidence-10",
+      "sourceId": "mit-erm-best-in-class-q099",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://ocw.mit.edu/courses/18-657-mathematics-of-machine-learning-fall-2015/86f311c7073869c5e0c199008787d5c9_MIT18_657F15_L2.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 4,
+        "sectionTitle": "Oracle inequalities"
+      },
+      "excerpt": "a classifier in H that minimizes the true risk.",
+      "excerptSha256": "sha256:0c579244fc6e88822f4b6b3cd0a7fb714a2e36eda79792b1f5f989f1e72e58d5",
+      "sourceArtifactSha256": "sha256:07238a70efc4ba72a2f0f93cb9f8190a129e8fc5613e75ef1c362bff03202489",
+      "localRelativePath": "data/ai-trainer-content/questions/q099/evidence/mit-erm-best-in-class.txt",
+      "retrievedAt": "2026-07-16T05:05:56.2983241+08:00",
+      "usageBoundary": "用于定义真实风险意义下的类内最优对象；真实风险依赖未知分布，实际算法通常只能从样本近似。",
+      "supportsClaims": [
+        "真实风险最小化的对象仍是 H 中的模型",
+        "分布定义风险但不是被选择的候选模型",
+        "最优模型是相对于 H 的 best-in-class"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "数据生成与训练样本",
+        "teachingPurpose": "说明联合分布 P(X,Y) 产生样本，但不会作为 H 中候选模型被算法直接选择。",
+        "visualElement": "左上紫色未知联合分布云只向训练数据 D 画产生样本箭头，并以另一条虚线只连接期望风险框。"
+      },
+      {
+        "concept": "假设空间 H",
+        "teachingPurpose": "把抽象集合具体化为多个可比较候选模型，强调 h1、h2、h3 是 H 的成员。",
+        "visualElement": "蓝色集合框内并列线性模型、决策树和神经网络三种实体，每个候选旁明确标出属于 H。"
+      },
+      {
+        "concept": "损失与经验风险",
+        "teachingPurpose": "展示真实输出 y 只在损失函数处与模型预测比较，多个样本损失汇聚成经验风险。",
+        "visualElement": "评价准则框中由 L(y,h(x)) 连接各样本损失，再汇聚到 R_hat(h)=1/n 求和公式。"
+      },
+      {
+        "concept": "期望风险与分布",
+        "teachingPurpose": "区分理论总体目标和可计算样本估计，解释 D 分布为何影响评价但不是最终答案。",
+        "visualElement": "紫色虚线从 P(X,Y) 只指向 R(h)=E[L(Y,h(X))]，并标明理论目标、分布未知。"
+      },
+      {
+        "concept": "argmin 模型选择",
+        "teachingPurpose": "让学习者看到 argmin 返回使风险最小的候选模型，而不是只返回最小风险数值。",
+        "visualElement": "学习算法框以 h*=argmin_{h∈H} R_hat(h) 为中心，并比较 h1、h2、h3 的风险值，只勾选最小的 h2。"
+      },
+      {
+        "concept": "最优模型用于预测",
+        "teachingPurpose": "把训练后的模型与新数据预测连接起来，明确输入和输出只是映射两端。",
+        "visualElement": "右侧绿色框画 x_new→h*→ŷ，并标注用于新数据预测。"
+      },
+      {
+        "concept": "模型、策略、算法三要素",
+        "teachingPurpose": "区分候选范围、评价标准和求解过程，避免把风险或算法当成模型。",
+        "visualElement": "主流程下方用三段箭头连接模型 H、策略风险最小和算法 argmin 求解。"
+      },
+      {
+        "concept": "四选项层级",
+        "teachingPurpose": "直接比较模型、输入、输出和分布的职责，形成单选题唯一性判断。",
+        "visualElement": "下方四卡中 A 模型使用绿色勾号，B 输入、C 输出和 D 分布分别用红色叉号，并给出各自层级说明。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/081329-01.pdf",
+          "decision": "rejected",
+          "reason": "官方样章直接核证答案并包含监督学习示意，但没有一张现成图同时呈现 H 内多候选、经验风险比较、argmin、期望风险和本题四个选项。"
+        },
+        {
+          "sourceUrl": "https://cs229.stanford.edu/notes_archive/cs229-notes4.pdf",
+          "decision": "rejected",
+          "reason": "Stanford 讲义清楚给出 hypothesis class 和 ERM 公式，但原页以证明文本为主，不能直接作为中文横版板书，也未区分输入、输出和分布选项。"
+        },
+        {
+          "sourceUrl": "https://ocw.mit.edu/courses/18-657-mathematics-of-machine-learning-fall-2015/86f311c7073869c5e0c199008787d5c9_MIT18_657F15_L2.pdf",
+          "decision": "rejected",
+          "reason": "MIT 讲义能核证 ERM 与真实风险的 best-in-class 含义，但没有适合本题的单张中文流程图和四选项定位。"
+        }
+      ],
+      "rejectionSummary": "三份官方教材或课程资料共同支撑事实结论，但现成页面都无法在一张 1600×1000 图中同时画出数据生成、H 候选集合、损失汇聚、经验/期望风险、argmin 风险比较、最优模型预测及 A 至 D 层级。因而生成专用横版板书，并保留提示词、源 PNG 和发布 WebP 供二阶段逐字复核。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q099/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q099/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:60e616ae8f0d20f33b845011fbad850e01d1df37e59cdf12f8cfeaf95e5e7e5c",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "structure",
+        "hierarchy",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q099-teaching.webp",
+    "publishedWebpSha256": "sha256:9687f350aca5f1575e1e0bbb6c2eedde38fc23d16a201dee8589a93652b10557",
+    "instructionalSummary": "板书按未知联合分布→训练样本→假设空间 H→损失与风险→argmin 学习算法→最优模型预测组织。H 内画线性模型、决策树和神经网络三个候选；策略框把样本损失汇聚为经验风险，并用独立紫色关系说明分布只定义期望风险；算法框比较三个风险值并选择 h2；最终用 x_new→h*→ŷ 表示预测。下方把 A 模型与 B 输入、C 输出、D 分布逐项分层，只高亮 A。"
+  },
+  "createdAt": "2026-07-16T05:20:24.0581371+08:00"
+}

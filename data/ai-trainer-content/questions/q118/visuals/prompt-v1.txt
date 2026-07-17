@@ -1,0 +1,42 @@
+Use case: scientific-educational
+Asset type: 第118题跨版本疑义教学板书
+Primary request: 生成一张1600×1000横版中文课堂板书，准确解释TensorFlow在TF1显式图、TF2默认Eager、TF2 tf.function图执行三种语境下的不同执行路径；保留Operation节点、Tensor边和依赖知识，同时明确当前题干因绝对词“所有计算”且未限定版本/执行模式而没有跨版本严格唯一答案。四个选项均不得作为跨版本绝对正确项，不高亮任何字母。
+Scene/backdrop: 深海军蓝黑板背景，米白粉笔线，青蓝用于计算图与Tensor数据流，橙色用于疑义和修题建议；禁止使用绿色正确态。
+Style/medium: 科学教育型粉笔板书插画；三分支流程、节点、连线和选项卡占画面主体，不能是文字海报。
+Composition/framing: 16:10横版，顶部标题和疑义说明，中部三列等宽执行分支，底部四个中性选项卡及修题建议；所有箭头方向清楚、不交叉，留白充足。
+
+Text (verbatim):
+标题：“TensorFlow 执行模式：同一题干，版本边界不同”
+副标题：“题干绝对词‘所有计算’未限定 TF1 / TF2 与执行模式”
+
+中部必须清楚画出三条并列分支：
+
+第一列“① TF1.x：显式 Graph + Session”
+流程：“tf.* 构建 Graph” → “Operation 节点 + Tensor 边” → “Session.run(fetch)” → “按依赖执行”
+在小型Graph中画“Tensor a”“Tensor b”以青蓝实线箭头进入“MatMul Op”，输出“Tensor m”进入“Add Op”，再输出“Tensor y”；另画“Init Op”以灰白虚线控制依赖箭头指向“Add Op”。
+图例：“实线 = Tensor 数据流”“虚线 = 控制依赖（无数据流）”
+结论标签：“在此语境：B 计算图成立”
+
+第二列“② TF2 默认 Eager”
+流程：“Python 调用 Op” → “立即执行” → “立即返回 Tensor”
+必须画成线性即时流程，不画Graph外框，不把Op画成预先构建的Graph节点，不使用Session。
+结论标签：“反例：并非所有计算都先变成图节点”
+
+第三列“③ TF2 @tf.function”
+流程：“Python 函数” → “Tracing / 追踪” → “ConcreteFunction / tf.Graph” → “Operation 节点” → “图执行”
+用小型Graph外框、两个Operation节点和Tensor实线箭头表示追踪后的图执行。
+结论标签：“在图执行语境：B 计算图成立”
+
+三列下方放一条橙色疑义结论：
+“当前题面跨版本不成立：无严格唯一答案，gradingAnswer = null”
+
+底部四个等宽选项卡，A/B/C/D必须使用完全一致的米白或低饱和灰蓝边框、相同字号、相同背景；不得使用绿色、对勾、叉号、“正确”“选B”或任何单项高亮：
+“A 数组｜Tensor 的数据组织形式，不是执行结构”
+“B 计算图｜仅在 TF1 / 图执行语境成立”
+“C 字典｜Python 键值容器，不是执行图”
+“D 指针｜地址 / 引用概念，不是 TensorFlow 计算结构”
+
+最底部修题建议条，使用橙色边框，不高亮选项字母：
+“修题建议：限定‘在 TF1.x 或 TensorFlow 图执行中’，则答案为 B 计算图”
+
+Constraints: 中文准确完整、字号可读；Operation、Tensor、tf.Graph、Session.run、Eager、@tf.function、Tracing、ConcreteFunction、gradingAnswer = null拼写准确；三分支清楚可区分；TF2 Eager分支不得画Graph外框或Session；A/B/C/D全部中性同权，不高亮任何现有选项；不能出现绿色正确态、对勾、红叉、“正确”“选B”；正常数据边为青蓝实线箭头，控制依赖为灰白虚线箭头；不能把Tensor画成计算节点；图解面积明显大于文字面积；无水印、无无关装饰、不得模仿任何现有艺术家风格。

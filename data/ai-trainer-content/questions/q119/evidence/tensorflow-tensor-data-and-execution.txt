@@ -1,0 +1,22 @@
+Source: TensorFlow API, “tf.Tensor”
+Publisher: TensorFlow
+URL: https://www.tensorflow.org/api_docs/python/tf/Tensor
+Status: Current official TensorFlow API documentation, v2.16.1 page
+Retrieved: 2026-07-16
+
+[Verbatim evidence — Tensor as data]
+A tf.Tensor represents a multidimensional array of elements.
+
+[Verbatim evidence — numeric and text element types]
+A tf.Tensor has the following properties:
+a single data type (float32, int32, or string, for example)
+a shape
+
+[Verbatim evidence — eager and graph execution]
+TensorFlow supports eager execution and graph execution. In eager execution, operations are evaluated immediately. In graph execution, a computational graph is constructed for later evaluation.
+
+[Verbatim evidence — tf.function boundary]
+In TensorFlow, tf.functions are a common way to define graph execution.
+
+[Use boundary]
+This page is used to separate data representation from computation representation. Numeric and string values can be Tensor contents; that does not make “number” or “text” the programming structure used to express computation.

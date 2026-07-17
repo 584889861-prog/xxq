@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 74,
+  "inputContentHash": "sha256:26713418aae4665093589ac848b60c5f267e0bfd3a168c4220078e507705620e",
+  "authorAgent": "author:q074-deployment-boundary-20260716",
+  "reviewerAgent": "reviewer:q074-private-deployment-tracking-blind-20260715",
+  "adjudicatorAgent": "adjudicator:q074-tracking-deployment-third-party-20260716",
+  "analysisContentHash": "sha256:a967fd32485b2daae07808c20aca64f1ab092e98f1cdd3cea0533bd08b9bbb5d",
+  "reviewContentHash": "sha256:65f2ad78bf02f913345aa59d852ee07e607c1f9d98baa3f2075889fe4999b4cc",
+  "issueSummary": "题库历史答案与封存盲答都选择 C“私有化”，因为它是四项中最接近规范部署术语的表达；作者在读取官方工件后提出，数据埋点描述 Tracker SDK 产生并发送事件的机制，而私有化描述 Collector、流、存储和控制面的托管边界。Snowplow 同一平台并列供应商托管 Cloud、客户云 Private Managed Cloud 与 Self-Hosted，形成了埋点后端并非只能私有化的直接反例。争议在于能否仅凭四个词的表面搭配确认 C，还是题干缺少使 C 唯一的部署条件。",
+  "competingAnswers": [
+    {
+      "role": "source",
+      "answer": "C",
+      "rationale": "题库历史答案把私有化视为数据埋点的良好部署场景，但没有给出限定场景、课程定义或排除其他托管形态的证据。"
+    },
+    {
+      "role": "author",
+      "answer": null,
+      "rationale": "作者认为埋点采集机制与后端部署边界独立；同一官方产品支持供应商云、客户云私有托管和自托管，C 只能表示一种可行形态，不能由题干推出唯一性。"
+    },
+    {
+      "role": "reviewer",
+      "answer": "C",
+      "rationale": "复核者封存阶段选择 C；在逐条核验官方工件后，复核结论接受作者的反例，认为 A 若意指供应商托管云也可技术成立，题干缺少托管主体、数据边界或规范术语限定，故暂停评分。"
+    }
+  ],
+  "decision": {
+    "status": "ambiguous",
+    "originalAnswer": "C",
+    "finalAnswer": null,
+    "gradingAnswer": null,
+    "correction": {
+      "required": false,
+      "originalAnswer": "C",
+      "newAnswer": null,
+      "reason": null,
+      "evidenceIds": []
+    },
+    "rationale": "第三方核验三份 Snowplow 官方工件后，埋点机制与后端部署形态确为独立维度。sources 文档把 Tracker SDK 定义为客户端或服务端事件采集库，并说明事件发送到 Collector endpoint；Collector 文档说明原始事件经 HTTP 到达 Collector，序列化后写入 sink。上述链路定义事件怎样被采集和传输，没有规定 Collector 与 sink 必须位于客户私有环境。deployment options 文档对同一 Snowplow 平台同时列出三类边界：Private Managed Cloud 位于客户自己的云账户但由 Snowplow 管理；Cloud 由 Snowplow 托管管理，数据在 Snowplow 云账户中采集处理；Self-Hosted 由用户部署和托管全部组件。因此 C“私有化”是现实且可成立的场景，却不是数据埋点的固有或唯一属性。A“公有化”不是严谨的标准术语，但若命题意图是供应商托管云或公有云，Cloud 构成技术反例；B“公开化”和 D“自助式”分别属于信息开放与服务交互维度，它们的概念错层只能说明选项体系不齐整，不能补足 C 的排他条件。题干还使用主观的“良好”，却未提供数据不出域、客户云账户、网络隔离、托管责任或“最规范术语”等判据。故不能仅凭表面词语搭配自动计分 C，应裁为歧义，finalAnswer 与 gradingAnswer 均为 null；由于没有唯一替代答案，correction.required 保持 false。"
+  },
+  "adjudicationGates": {
+    "agentIdentitySeparated": true,
+    "evidenceSufficient": true,
+    "questionHasUniqueAnswer": false,
+    "correctionAuditComplete": true
+  },
+  "resolvedAt": "2026-07-16T00:49:42+08:00"
+}

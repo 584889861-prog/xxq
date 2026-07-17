@@ -1,0 +1,33 @@
+Source 1: Python Standard Library — wave — Read and write WAV files
+URL: https://docs.python.org/3/library/wave.html
+Retrieved: 2026-07-16
+
+Exact excerpts:
+Returns number of audio channels (`1` for mono, `2` for stereo).
+
+Returns sample width in bytes.
+
+Returns sampling frequency.
+
+Returns a namedtuple() `(nchannels, sampwidth, framerate, nframes, comptype, compname)`, equivalent to output of the `get*()` methods.
+
+Source 2: Google Cloud Speech-to-Text — Introduction to audio encoding
+URL: https://docs.cloud.google.com/speech-to-text/docs/encoding
+Retrieved: 2026-07-16
+
+Exact excerpts:
+A digital audio segment's sample rate specifies the number of samples to take from an audio's source material (per second); a high sample rate increases the ability of digital audio to faithfully represent high frequencies.
+
+A higher bit depth lets you represent more precise amplitudes.
+
+Source 3: Microsoft Learn — Azure 语音中的音频概念
+URL: https://learn.microsoft.com/zh-cn/azure/ai-services/speech-service/concepts/audio-concepts
+Retrieved: 2026-07-16
+
+Exact excerpts:
+采样率是每秒采样的次数，位深度是衡量每个样本的准确性的度量值。
+
+语音服务通常预期并提供单声道音频流。 立体声和多通道文件的行为特定于 API。
+
+Usage boundary:
+These sources establish sample rate/sampling, sample width or bit depth, and channel count as ordinary digital-audio parameters relevant to speech input. They support grouping A, C, and D as audio fundamentals and treating B “合并” as an editing operation. They do not claim that audio merging can never appear in an annotation workflow; the distinction is between basic audio parameters and a separate editing action.

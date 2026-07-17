@@ -1,0 +1,46 @@
+Use case: scientific-educational
+Asset type: 第119题作者侧独立教学板书
+Primary request: 生成一张1600×1000横版中文课堂板书，解释TensorFlow用计算图表述计算，区分“计算结构”和“数据内容”，呈现Operation节点、Tensor边、依赖执行、TF1/TF2边界与四选项；只能高亮独立答案C。
+Scene/backdrop: 深海军蓝黑板，米白粉笔线，青蓝表示Tensor数据流，橙色表示版本边界，翠绿色只用于正确答案C和核心结论。
+Style/medium: 科学教育型粉笔板书插画；计算结构图、数据转化图、依赖流程和执行模式对照占主体，不能做成文字海报。
+Composition/framing: 16:10横版；顶部标题，中央大型“数据内容进入Tensor→Operation节点组成计算图→输出”结构，右上依赖执行缩略图，左下数据/结构区别，右下TF1/TF2对照，底部四个等宽选项卡。
+
+Text (verbatim):
+标题：“TensorFlow 如何表述计算：计算图”
+副标题：“结构：Operation 节点 + Tensor 边 + 依赖关系”
+
+中央主图：
+1. 左侧三类输入数据图标和短标签：“文本”“数字”“图片”。
+2. 三类输入分别进入“编码为 Tensor”漏斗；输出三个Tensor胶囊：“string Tensor”“numeric Tensor”“image Tensor”。
+3. Tensor胶囊通过青蓝实线数据边进入一个大框“tf.Graph / 计算图”。
+4. 大框内画三个清楚的Operation节点：“Decode Op”→“MatMul Op”→“Add Op”，节点之间的青蓝实线边标注“Tensor”。
+5. 独立“Init Op”用灰白虚线控制依赖箭头指向“Add Op”，旁注：“控制依赖：规定先后，不传数据”。
+6. 右端输出“Result Tensor”。
+7. 图框上方大标签：“计算图 = 表述计算的结构”；左侧数据区大标签：“文本/数字/图片 = 可被Tensor承载的数据内容”。
+
+右上依赖执行缩略图：
+“目标输出 Result” → “沿边回溯依赖” → “执行所需 Op” → “返回 Tensor”
+画出发光的所需子图和一个灰暗无关分支，旁注：“图执行只运行产生可观察结果所需的操作”。
+
+左下“别混层级”对比：
+“内容层：文本、数字、图片”
+向下箭头：“编码/批处理”
+“数据层：Tensor”
+向下箭头：“连接Operation”
+“结构层：计算图”——此层用绿色细框但不要出现答案对勾，避免与选项高亮冲突。
+
+右下执行模型对照：
+“TF1.x：构建 Graph → Session.run(fetch) → 执行依赖子图”
+“TF2 默认 Eager：Python 调用 Op → 立即执行 → 返回 Tensor”
+“@tf.function：追踪/构建 Graph → 图执行”
+橙色边界条：“题干是经典图模型概括；TF2并非每次运行都先显式建图。”
+
+底部四个等宽选项卡，只允许C使用翠绿色边框、绿色对勾和“正确”标签；A/B/D为低饱和灰蓝，不用红叉：
+“A 文本｜可成为string Tensor内容，不是计算结构”
+“B 数字｜可成为numeric Tensor内容，不是计算结构”
+“C 计算图｜用节点、边和依赖表述计算”
+“D 图片｜可编码为image Tensor，不是计算结构”
+
+底部结论条：“题干问表述计算的形式：选 C 计算图。”
+
+Constraints: 中文必须完整准确；TensorFlow、Operation、Tensor、tf.Graph、Session.run、Eager、@tf.function拼写准确；只高亮C；不能把文本、数字或图片画成Operation节点；正常Tensor边为青蓝实线，控制依赖为灰白虚线；中央图面积大于文字面积；连线不交叉；无水印、无无关装饰、不得模仿任何现有艺术家风格。

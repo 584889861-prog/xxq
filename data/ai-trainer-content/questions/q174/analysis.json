@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 174,
+  "inputContentHash": "sha256:8ec26ee1d4ed1d258cbbb0ff4c042497cd3296a22e0222b201c2fe99ef2466dd",
+  "authorAgent": "author:q174-grid-search-hyperparameter-tuning",
+  "classification": {
+    "chapter": "机器学习与深度学习",
+    "knowledgePoint": "超参数搜索与交叉验证",
+    "secondaryChapter": "模型选择与评估",
+    "difficulty": "中等",
+    "tags": ["GridSearchCV", "超参数", "参数网格", "交叉验证", "模型选择"]
+  },
+  "answerDecision": {
+    "originalAnswer": "C",
+    "proposedAnswer": "C",
+    "gradingAnswer": "C",
+    "status": "confirmed",
+    "reason": "scikit-learn官方把GridSearchCV定义为对估计器指定参数值进行穷举搜索，并在用户指南中明确建议搜索超参数空间以取得最佳交叉验证分数。其直接目的就是超参数调优，故C正确；预处理、特征选择和模型融合是可与搜索组合的不同任务。",
+    "correction": {"required": false, "originalAnswer": "C", "newAnswer": "C", "reason": null, "evidenceIds": []}
+  },
+  "explanation": {
+    "examPoint": "识别网格搜索的输入、搜索机制和输出：在离散超参数组合上做交叉验证，选择验证得分最佳的配置。",
+    "reasoningSteps": [
+      "先区分模型参数与超参数：权重等模型参数由训练数据拟合，正则强度、树深、核函数等超参数由训练前设定。",
+      "网格搜索把每个超参数的候选值组成笛卡尔积，例如2个C值乘2个kernel值产生4组配置。",
+      "每组配置都在训练集内部进行同一交叉验证，比较平均验证分数，避免只凭一次划分偶然选中。",
+      "搜索得到best_params_后，可用最佳配置在完整训练集上重新拟合，再只在未参与选择的测试集上做最终评估。",
+      "预处理或特征选择器可以放入Pipeline，其参数也能成为网格项，但这不改变网格搜索本质仍是超参数优化。",
+      "模型融合是把多个已训练模型的预测组合起来；网格搜索是在候选配置中选一组，机制不同，因此答案为C。"
+    ],
+    "terminology": [
+      {"term": "超参数", "definition": "控制模型结构、训练过程或正则化强度、但不直接由一次拟合求出的配置。", "mechanism": "候选值通过验证集或交叉验证比较，依据目标指标选择。", "boundary": "不要与训练得到的权重、偏置等模型参数混淆。", "relatedConcepts": ["模型参数", "正则化", "学习率", "树深"]},
+      {"term": "网格搜索", "definition": "对预先给定的离散超参数取值做笛卡尔积并穷举评估的搜索方法。", "mechanism": "逐一构造候选配置、交叉验证评分并保留最佳组合。", "boundary": "只能搜索网格覆盖的值，组合多时计算量按各维候选数乘积增长。", "relatedConcepts": ["参数网格", "笛卡尔积", "随机搜索", "贝叶斯优化"]},
+      {"term": "交叉验证", "definition": "把训练数据轮换分成训练折和验证折，多次评估后汇总性能。", "mechanism": "K折中每个样本通常轮流作为验证数据一次，候选配置用相同规则比较。", "boundary": "测试集不得参与调参；时间序列、分组数据需选择与数据结构相符的切分器。", "relatedConcepts": ["K折", "验证集", "数据泄漏", "泛化误差"]},
+      {"term": "Pipeline", "definition": "把预处理、特征选择和估计器串成一个可整体拟合与调参的复合对象。", "mechanism": "每个交叉验证训练折单独拟合转换器，再变换对应验证折。", "boundary": "若先在全数据上做标准化或筛选再交叉验证，会泄漏验证信息。", "relatedConcepts": ["数据预处理", "特征选择", "复合估计器", "参数命名"]}
+    ],
+    "optionAnalyses": [
+      {"optionKey": "A", "conclusion": "incorrect", "reason": "数据预处理负责清洗、缩放、编码或变换数据；它可进入Pipeline并被调参，但不是grid search的通常目的。"},
+      {"optionKey": "B", "conclusion": "incorrect", "reason": "特征选择从输入变量中保留子集；选择器的k、阈值等可被搜索，但搜索的动作仍属于超参数调优。"},
+      {"optionKey": "C", "conclusion": "correct", "reason": "网格搜索穷举超参数组合，以交叉验证分数选择最佳配置，正是超参数调优。"},
+      {"optionKey": "D", "conclusion": "incorrect", "reason": "模型融合通过投票、平均、stacking等组合多个模型预测；网格搜索通常选择最佳参数组合而非融合预测。"}
+    ],
+    "relatedKnowledgePoints": ["模型参数与超参数", "笛卡尔积", "K折交叉验证", "Pipeline", "数据泄漏", "RandomizedSearchCV", "嵌套交叉验证", "测试集隔离"],
+    "commonPitfalls": [
+      "把网格搜索理解成训练权重；它外层搜索超参数，候选模型内部仍要正常拟合参数。",
+      "在全数据上先标准化或特征选择，再做交叉验证，导致验证折信息泄漏。",
+      "搜索完成后反复查看测试集选配置，使测试集退化为调参集。",
+      "忽略组合爆炸；m个超参数各有k个值时可能产生k^m组候选。"
+    ],
+    "memoryAid": "先画参数网格，再逐格交叉验证：Grid Search直接搜索超参数组合，选C。"
+  },
+  "evidence": [
+    {"evidenceId": "q174-evidence-01", "sourceId": "sklearn-grid-search-guide-q174", "evidenceUse": "answer-fact", "sourceUrl": "https://scikit-learn.org/stable/modules/grid_search.html", "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "3.2 Tuning the hyper-parameters of an estimator"}, "excerpt": "It is possible and recommended to search the hyper-parameter space for the best cross validation score.", "excerptSha256": "sha256:d0d160db61c141dd766862b4730810326c42a659bbcb4430b8b1d3e96afe3957", "sourceArtifactSha256": "sha256:7c6e7b95c349c622666c4ed85ad5be3b581af7b87a76cae2e577cd2e6f9473bf", "localRelativePath": "data/ai-trainer-content/questions/q174/evidence/scikit-learn-grid-search.txt", "retrievedAt": "2026-07-16T00:00:00Z", "usageBoundary": "说明搜索目标是超参数空间中的最佳交叉验证分数，不保证获得连续空间全局最优。", "supportsClaims": ["网格搜索用于超参数调优", "交叉验证用于候选比较"]},
+    {"evidenceId": "q174-evidence-02", "sourceId": "sklearn-grid-search-guide-q174", "evidenceUse": "answer-fact", "sourceUrl": "https://scikit-learn.org/stable/modules/grid_search.html", "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "3.2.1 Exhaustive Grid Search"}, "excerpt": "For given values, GridSearchCV exhaustively considers all parameter combinations", "excerptSha256": "sha256:bb52fa3bb456f770332b4c93d2de177ec6af2d6ebaf30f7c7b75e4aebe311ff7", "sourceArtifactSha256": "sha256:7c6e7b95c349c622666c4ed85ad5be3b581af7b87a76cae2e577cd2e6f9473bf", "localRelativePath": "data/ai-trainer-content/questions/q174/evidence/scikit-learn-grid-search.txt", "retrievedAt": "2026-07-16T00:00:00Z", "usageBoundary": "穷举范围限于param_grid给出的离散候选值。", "supportsClaims": ["网格搜索穷举组合", "候选由参数网格产生"]},
+    {"evidenceId": "q174-evidence-03", "sourceId": "sklearn-gridsearchcv-api-q174", "evidenceUse": "answer-fact", "sourceUrl": "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.GridSearchCV.html", "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "GridSearchCV"}, "excerpt": "Exhaustive search over specified parameter values for an estimator.", "excerptSha256": "sha256:eabb39b4f15e89860976beb371425a1a7b10bf38b72844779bbe7195fb7410d8", "sourceArtifactSha256": "sha256:7c6e7b95c349c622666c4ed85ad5be3b581af7b87a76cae2e577cd2e6f9473bf", "localRelativePath": "data/ai-trainer-content/questions/q174/evidence/scikit-learn-grid-search.txt", "retrievedAt": "2026-07-16T00:00:00Z", "usageBoundary": "API摘要描述搜索机制，不把特征选择或融合本身定义为GridSearchCV。", "supportsClaims": ["GridSearchCV是参数搜索器", "C直接对应定义"]},
+    {"evidenceId": "q174-evidence-04", "sourceId": "sklearn-gridsearchcv-api-q174", "evidenceUse": "curriculum-scope", "sourceUrl": "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.GridSearchCV.html", "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "refit"}, "excerpt": "Refit an estimator using the best found parameters on the whole dataset.", "excerptSha256": "sha256:a84827adf1e0befb4671b976f5dfbb396aee0dc2c19579043ef6bcdafd1e4fed", "sourceArtifactSha256": "sha256:7c6e7b95c349c622666c4ed85ad5be3b581af7b87a76cae2e577cd2e6f9473bf", "localRelativePath": "data/ai-trainer-content/questions/q174/evidence/scikit-learn-grid-search.txt", "retrievedAt": "2026-07-16T00:00:00Z", "usageBoundary": "whole dataset指提供给搜索器的训练数据，不应包含隔离测试集。", "supportsClaims": ["最佳参数可用于重新拟合", "测试集应留作最终评估"]}
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {"concept": "参数网格", "teachingPurpose": "把离散候选如何形成组合可视化。", "visualElement": "C与kernel组成2×2笛卡尔网格。"},
+      {"concept": "交叉验证选择", "teachingPurpose": "展示每组配置为何必须在相同验证协议下比较。", "visualElement": "四组候选分别进入5折并汇总平均分表。"},
+      {"concept": "任务边界", "teachingPurpose": "区分预处理、特征选择、超参数调优和模型融合。", "visualElement": "底部A-D机制卡与Pipeline防泄漏流程。"}
+    ],
+    "retrievalDecision": {"searched": true, "candidates": [{"sourceUrl": "https://scikit-learn.org/stable/modules/grid_search.html", "decision": "rejected", "reason": "官方指南有代码与文字，但缺少单屏参数网格—K折—评分—重拟合完整流程图。"}, {"sourceUrl": "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.GridSearchCV.html", "decision": "rejected", "reason": "API页面用于核验参数语义，不适合作为四选项课堂板书。"}], "rejectionSummary": "权威资料足以核验答案但没有适合单屏圈注的综合课件图，因此生成横版机制板书。"},
+    "coursewareSource": null,
+    "generatedSource": {"promptVersion": "ai-board-v1", "promptRelativePath": "data/ai-trainer-content/questions/q174/visuals/prompt-v1.txt", "sourceAssetPath": "data/ai-trainer-content/questions/q174/visuals/teaching-source.png", "sourceAssetSha256": "sha256:70fb48f92d247adf0994fe5e13332821e07269fb8de8f903443bb3afdda957df", "requiredStructures": ["flow", "process", "comparison", "data-relationship", "relationships", "arrows"]},
+    "publishedWebpPath": "data/raw/images/ai-trainer-q174-teaching.webp",
+    "publishedWebpSha256": "sha256:d8005c3f1e573a0334abeaa39c745cd2a3b4c35ecbd0a0abf61bf5952b922060",
+    "instructionalSummary": "用参数笛卡尔网格、K折评分、best_params_和测试集隔离串成完整调参流程，并把三个干扰任务放到Pipeline与融合边界中比较。"
+  },
+  "createdAt": "2026-07-16T00:00:00Z"
+}

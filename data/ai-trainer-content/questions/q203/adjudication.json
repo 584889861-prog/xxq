@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 203,
+  "inputContentHash": "sha256:3ea178824aa5bc4c132c2f16da2b3d364251910bafa06dcec4f54bed59a7e1d2",
+  "authorAgent": "author:q203-region-annotation-era-boundary",
+  "reviewerAgent": "reviewer:q203-blind",
+  "adjudicatorAgent": "adjudicator:q203-independent-temporal-audit",
+  "analysisContentHash": "sha256:36864c24c12422b717cc7209e229f1cb9a9e8dc3ec8c233875123d985ccc98e0",
+  "reviewContentHash": "sha256:2a9e2b74cfa89e8698264ea05e7ef21260e3e4557adf311dd03c8aa7bdfefebf",
+  "issueSummary": "历史题库和封存盲答按传统教材语境选择A手动；作者与写后复核查得2026年官方工具链已正式支持自动预标注、提示式分割和人工接受/拒绝/修正，题干‘现在主要是’缺少年份、行业与占比条件，无法排他。",
+  "competingAnswers": [
+    {
+      "role": "source",
+      "answer": "A",
+      "rationale": "历史题库把区域轮廓逐点描边的传统流程概括为手动标注。"
+    },
+    {
+      "role": "author",
+      "answer": null,
+      "rationale": "A、B、C均可在不同项目中成为主要方式；现代常见C也没有题干统计支持，开放语义无唯一答案。"
+    },
+    {
+      "role": "reviewer",
+      "answer": "A",
+      "rationale": "封存盲答在未读作者分析时按教材课程口径选择A，同时提前指出现代交互式分割会造成时效歧义。"
+    }
+  ],
+  "decision": {
+    "status": "ambiguous",
+    "originalAnswer": "A",
+    "finalAnswer": null,
+    "gradingAnswer": null,
+    "correction": {
+      "required": false,
+      "originalAnswer": "A",
+      "newAnswer": null,
+      "reason": null,
+      "evidenceIds": []
+    },
+    "rationale": "出版社公开页只能确定题干位于2021教材的图像区域标注章节，不能直接证明A。CVAT直接支持模型自动预标注，Label Studio直接描述建议—人工接受/拒绝/修正，SAM论文证明提示式分割能力已在2023年形成新范式。A可作历史口径留存，C在现代常见但没有跨项目占比证据，故不改成其它选项并停止唯一计分。"
+  },
+  "adjudicationGates": {
+    "agentIdentitySeparated": true,
+    "evidenceSufficient": true,
+    "questionHasUniqueAnswer": false,
+    "correctionAuditComplete": true
+  },
+  "resolvedAt": "2026-07-17T16:28:00+08:00"
+}

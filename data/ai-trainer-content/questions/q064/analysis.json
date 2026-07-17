@@ -1,0 +1,418 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 64,
+  "inputContentHash": "sha256:c86c3a0e45fbf4528366b503f05f732639780da5d5e0e0c0a50eb6e189c6716d",
+  "authorAgent": "author:root/q049-strict-blind",
+  "classification": {
+    "chapter": "数据采集、清洗与转换",
+    "knowledgePoint": "PDI 转换步骤的行流处理模型",
+    "secondaryChapter": "字段操作、分组聚合与文件输入输出边界",
+    "difficulty": "中等",
+    "tags": [
+      "PDI",
+      "Kettle",
+      "转换步骤",
+      "记录",
+      "行流",
+      "字段",
+      "分组聚合",
+      "文件输入输出"
+    ]
+  },
+  "answerDecision": {
+    "originalAnswer": "A",
+    "proposedAnswer": "A",
+    "gradingAnswer": "A",
+    "status": "confirmed",
+    "reason": "在 Kettle/PDI 的转换模型中，步骤之间传递的基础数据载体是 row stream，典型转换步骤按传入 row 执行或对 row 进行修改、过滤、生成与传递。字段是记录内部的结构；分组是 Group By 等聚合步骤跨多条记录形成的专门边界；文件则是输入来源或输出目标，内容进入转换后会生成记录。虽然并非所有步骤都严格一行输入对应一行输出，但题干询问转换组件的一般处理对象，四项中只有 A“每个记录”符合这一基础语义。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "A",
+      "newAnswer": "A",
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "考查 Kettle/PDI 转换中“记录是行流的基本数据单元”这一通用模型，并要求区分记录内部的字段、跨记录的分组聚合以及承载数据的文件边界。",
+    "reasoningSteps": [
+      "先把题干中的“转换组件”放回 PDI 转换步骤语境：步骤通过 hop 接收和传递数据流，官方步骤索引反复使用 input row、rows 和 row stream 描述输入与输出。",
+      "典型的 Modified Java Script Value 步骤明确对每个传入行执行一次，且没有传入行流便不能运行，因此记录是转换过程中的直接执行载体。",
+      "Select Values 确实能够选择、删除、重命名或改变字段类型，但官方表述是对 PDI 流中的字段执行这些动作；字段仍隶属于当前记录，不能据此把 B 提升为所有转换组件的通用处理对象。",
+      "Group By 会把多条源记录按字段分组并为每组生成一条新记录，说明“分组”是聚合步骤对记录流施加的特殊处理边界，不是一般转换组件的基础数据单元。",
+      "Text File Input 从文件读取数据并生成记录，Text File Output 则把记录写入文件；文件属于输入或输出容器。综合四项，A 能概括一般模型，B、C、D 只描述内部结构或特定边界。"
+    ],
+    "terminology": [
+      {
+        "term": "记录（Row）",
+        "definition": "一条记录是由多个字段值组成的数据行，是 PDI 转换步骤之间传递数据时的基础载体。",
+        "mechanism": "上游步骤产生记录并通过行流交给下游步骤；下游步骤可以读取字段、修改字段、过滤记录、复制记录或生成新的记录。",
+        "boundary": "“以记录为处理对象”不等于每个步骤都保证一进一出。排序、连接、分组、阻塞、过滤等步骤可能缓存、丢弃、合并或产生多条记录。",
+        "relatedConcepts": [
+          "row stream",
+          "hop",
+          "输入记录",
+          "输出记录"
+        ]
+      },
+      {
+        "term": "字段（Field）",
+        "definition": "字段是记录内部的属性位置，例如 ID、姓名、金额和城市；字段元数据还包括名称、类型、长度与精度。",
+        "mechanism": "Select Values 等步骤按配置选择、删除、重命名或改变字段属性，但这些变化发生在流经步骤的记录结构中。",
+        "boundary": "字段级操作说明步骤能处理记录中的局部内容，并不说明字段脱离记录成为所有转换步骤独立传递的通用数据单元。",
+        "relatedConcepts": [
+          "字段元数据",
+          "数据类型",
+          "Select Values",
+          "行内变换"
+        ]
+      },
+      {
+        "term": "分组（Group）",
+        "definition": "分组是依据一个或多个字段值把多条记录划分为集合，以便计算计数、求和、平均值等聚合结果。",
+        "mechanism": "Group By 读取多条记录，根据分组字段形成组，并为每个组输出一条包含聚合值的新记录。",
+        "boundary": "分组只适用于需要跨记录聚合的步骤，而且往往要求输入满足排序等前置条件；普通字段转换、过滤和映射不以分组为基础单位。",
+        "relatedConcepts": [
+          "Group By",
+          "聚合",
+          "分组字段",
+          "排序输入"
+        ]
+      },
+      {
+        "term": "文件（File）",
+        "definition": "文件是数据进入或离开转换的物理或逻辑容器，例如 CSV 文本文件。",
+        "mechanism": "Text File Input 解析文件内容并生成记录，后续步骤处理记录流；Text File Output 把记录序列化并写入目标文件。",
+        "boundary": "输入步骤可以没有传入记录，文件处理步骤也可能把文件名放在一条记录中传递，因此不能把“文件”概括为所有转换组件的处理对象。",
+        "relatedConcepts": [
+          "Text File Input",
+          "Text File Output",
+          "解析",
+          "序列化"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "correct",
+        "reason": "PDI 转换的基础数据载体是行流，典型步骤接收、处理并向下游传递记录；官方文档也直接以 each input row、incoming row stream 等表述步骤的输入与执行对象。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "字段是记录内部的组成部分。Select Values 等步骤能够操作字段，但这些字段位于 PDI 数据流的记录中，字段级配置不能代表所有转换组件的通用处理对象。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "分组是 Group By 等聚合步骤的专门机制：先读取多条记录，再按字段形成组并输出每组的新记录。它是记录流上的特例边界，不适用于所有转换步骤。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "文件通常是输入来源或输出目标。Text File Input 把文件内容转换成记录，Text File Output 把记录写回文件；即使处理文件，文件名也可以作为一条输入记录中的字段传递。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "PDI transformation 与 job 的职责区别",
+      "步骤之间的 hop 与 row stream",
+      "记录结构与字段元数据",
+      "逐行步骤与阻塞步骤",
+      "Group By 的排序输入要求",
+      "文本文件输入输出的解析与序列化"
+    ],
+    "commonPitfalls": [
+      "看到转换步骤能修改字段，就把“字段”误判为通用处理对象；应先区分行流载体与行内操作目标。",
+      "把 Group By 的分组单位推广到所有步骤；分组只是跨多行聚合时才出现的处理边界。",
+      "把数据来源文件和转换中的数据单元混为一谈；文件被输入步骤解析后，后续步骤看到的是记录流。",
+      "把“以记录为对象”误读为严格一进一出；过滤、分组、排序和连接等步骤会改变记录数量或暂存多行。"
+    ],
+    "memoryAid": "一行带多字段，沿着步骤向下游；字段在行内，分组跨多行，文件装载行。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q064-evidence-01",
+      "sourceId": "pentaho-pdi-transformation-steps-q064",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Steps: A - F"
+      },
+      "excerpt": "Add a checksum column for each input row.",
+      "excerptSha256": "sha256:5f396bfd7ebcc77c33887f47eba2f86ca1b7c15432f2306e4837d6761ec74ec7",
+      "sourceArtifactSha256": "sha256:351a8ef1ecce7952800051fbf4f8a99151b2f82e734039d67da11f3279f4af3c",
+      "localRelativePath": "data/ai-trainer-content/questions/q064/evidence/pdi-transformation-steps.md",
+      "retrievedAt": "2026-07-15T22:44:03+08:00",
+      "usageBoundary": "用于证明一个典型 Transform 类步骤对每条输入记录增加校验字段；不能单凭这一条断言所有步骤都严格逐行一进一出。",
+      "supportsClaims": [
+        "典型转换步骤把输入记录作为直接处理载体。",
+        "新增字段发生在每条输入记录之上。"
+      ]
+    },
+    {
+      "evidenceId": "q064-evidence-02",
+      "sourceId": "pentaho-pdi-transformation-steps-q064",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Steps: A - F"
+      },
+      "excerpt": "Execute an SQL statement or file for every input row.",
+      "excerptSha256": "sha256:df1f551856b0005f7fd140d39f221877140d1596e74d5f32a59accb831bdb718",
+      "sourceArtifactSha256": "sha256:351a8ef1ecce7952800051fbf4f8a99151b2f82e734039d67da11f3279f4af3c",
+      "localRelativePath": "data/ai-trainer-content/questions/q064/evidence/pdi-transformation-steps.md",
+      "retrievedAt": "2026-07-15T22:44:03+08:00",
+      "usageBoundary": "用于补强不同类别步骤也可明确按每条输入记录执行；该步骤的具体 SQL 副作用和事务配置不属于本题范围。",
+      "supportsClaims": [
+        "PDI 步骤文档直接使用 every input row 描述执行粒度。",
+        "记录是步骤接收参数和触发处理的基础载体。"
+      ]
+    },
+    {
+      "evidenceId": "q064-evidence-03",
+      "sourceId": "pentaho-pdi-transformation-steps-q064",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Steps: O - S"
+      },
+      "excerpt": "Process one file per row (copy or move or delete). This step only accept filename in input.",
+      "excerptSha256": "sha256:6bb93e16c0b7340088dc749b1bd33d43c51426b9ab3c73bc149c374206347998",
+      "sourceArtifactSha256": "sha256:351a8ef1ecce7952800051fbf4f8a99151b2f82e734039d67da11f3279f4af3c",
+      "localRelativePath": "data/ai-trainer-content/questions/q064/evidence/pdi-transformation-steps.md",
+      "retrievedAt": "2026-07-15T22:44:03+08:00",
+      "usageBoundary": "用于说明即使步骤执行文件操作，文件名也由输入记录承载；不把 Process files 的工具类语义推广到文件输入步骤。",
+      "supportsClaims": [
+        "文件操作可以按输入记录触发。",
+        "文件名可以作为记录中的输入值传入步骤。"
+      ]
+    },
+    {
+      "evidenceId": "q064-evidence-04",
+      "sourceId": "pentaho-pdi-transformation-steps-q064",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Steps: T - Z"
+      },
+      "excerpt": "Write rows to a text file.",
+      "excerptSha256": "sha256:fd8c44a992a77967f34abca798a43ce3dcd1d4aa5b2837ca094f43160ebd7997",
+      "sourceArtifactSha256": "sha256:351a8ef1ecce7952800051fbf4f8a99151b2f82e734039d67da11f3279f4af3c",
+      "localRelativePath": "data/ai-trainer-content/questions/q064/evidence/pdi-transformation-steps.md",
+      "retrievedAt": "2026-07-15T22:44:03+08:00",
+      "usageBoundary": "用于区分记录与文件：输出步骤把多条记录写入文件，文件是目标容器而不是所有转换步骤的通用处理单元。",
+      "supportsClaims": [
+        "Text File Output 的输入是记录。",
+        "文件属于输出边界。"
+      ]
+    },
+    {
+      "evidenceId": "q064-evidence-05",
+      "sourceId": "pentaho-pdi-modified-javascript-q064",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview/modified-java-script-value.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Modified Java Script Value"
+      },
+      "excerpt": "The script you write runs **once per incoming row**.",
+      "excerptSha256": "sha256:b3a4308dac5d5ca2f092f666ef44b302a13160415e8ed62f97de88743f72458e",
+      "sourceArtifactSha256": "sha256:f3d55d4fce193d4c80740d22c3b2d26d754a477bcc0baa8ec02b79a7af7236dc",
+      "localRelativePath": "data/ai-trainer-content/questions/q064/evidence/pdi-modified-java-script-value.md",
+      "retrievedAt": "2026-07-15T22:44:03+08:00",
+      "usageBoundary": "用于直接证明一个典型字段转换步骤对每条传入记录执行一次；结论限定于该步骤，不否认聚合、排序和连接步骤需要多行上下文。",
+      "supportsClaims": [
+        "典型转换步骤的执行与每条传入记录直接绑定。",
+        "A 符合逐行转换步骤的处理对象表述。"
+      ]
+    },
+    {
+      "evidenceId": "q064-evidence-06",
+      "sourceId": "pentaho-pdi-modified-javascript-q064",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview/modified-java-script-value.md",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Information note"
+      },
+      "excerpt": "This step is not an input step and cannot run without an incoming row stream.",
+      "excerptSha256": "sha256:7e951d44d27b746115dc5042b665beded36fb5ae416d221fd9e8bd9499c09fbc",
+      "sourceArtifactSha256": "sha256:f3d55d4fce193d4c80740d22c3b2d26d754a477bcc0baa8ec02b79a7af7236dc",
+      "localRelativePath": "data/ai-trainer-content/questions/q064/evidence/pdi-modified-java-script-value.md",
+      "retrievedAt": "2026-07-15T22:44:03+08:00",
+      "usageBoundary": "用于证明非输入型转换步骤依赖传入行流；同时保留输入步骤可以没有传入行这一重要边界。",
+      "supportsClaims": [
+        "row stream 是典型非输入转换步骤的运行前提。",
+        "输入步骤与普通转换步骤的输入边界不同。"
+      ]
+    },
+    {
+      "evidenceId": "q064-evidence-07",
+      "sourceId": "pentaho-pdi-select-values-q064",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview/select-values.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Select Values"
+      },
+      "excerpt": "The Select Values step can perform all the following actions on fields in the PDI stream:",
+      "excerptSha256": "sha256:c4fb85d07ccffb99614bf8af4c376af10a98fd006a61756b8cb40cd8210783c5",
+      "sourceArtifactSha256": "sha256:42390f1ea854caccc33a227475184c51380da405c0cd17f6b83fec62afe54276",
+      "localRelativePath": "data/ai-trainer-content/questions/q064/evidence/pdi-select-values.md",
+      "retrievedAt": "2026-07-15T22:44:03+08:00",
+      "usageBoundary": "用于承认字段级处理确实存在，同时限定字段位于 PDI stream 的记录结构中；不能据此把 B 判为一般答案。",
+      "supportsClaims": [
+        "转换步骤可以选择、删除、重命名和修改字段属性。",
+        "字段操作发生在 PDI 数据流内部。",
+        "B 描述局部操作目标而非通用流数据单元。"
+      ]
+    },
+    {
+      "evidenceId": "q064-evidence-08",
+      "sourceId": "pentaho-pdi-group-by-q064",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/9.3-data-integration/pdi-transformation-steps-reference-overview/group-by-landing-page-article.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Group By"
+      },
+      "excerpt": "This step groups rows from a source, based on a specified field or collection of fields. A new row is generated for each group. It can also generate one or more aggregate values for the groups.",
+      "excerptSha256": "sha256:682cfd7ffb8175c3f1e5b37500f1d82003e27c8d7976df6a041b1c5f33032ac0",
+      "sourceArtifactSha256": "sha256:1c1136480b85007197a357c81c92a538b4865b131f9c8bb18eea80a38d6d4c42",
+      "localRelativePath": "data/ai-trainer-content/questions/q064/evidence/pdi-group-by.md",
+      "retrievedAt": "2026-07-15T22:44:03+08:00",
+      "usageBoundary": "用于说明分组聚合跨多条源记录并为每组生成新记录；该证据是 C 的特例边界，不代表全部转换步骤。",
+      "supportsClaims": [
+        "Group By 的输入基础仍是源记录。",
+        "分组是跨记录的聚合机制。",
+        "每组输出新记录说明组不是通用传递单元。"
+      ]
+    },
+    {
+      "evidenceId": "q064-evidence-09",
+      "sourceId": "pentaho-pdi-text-file-input-q064",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview/text-file-input-cp.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Text File Input"
+      },
+      "excerpt": "The **Text File Input** step reads data from a variety of text file types, including formats generated by spreadsheets and fixed-width flat files.",
+      "excerptSha256": "sha256:3b2ff5c16e2a4a8aca57d96cb7f49604c7ef915f354b7bdb04f025ec249c2979",
+      "sourceArtifactSha256": "sha256:dcdadfe992920465f1a16c06a91e216225736890c42cab6e726cefcf3e0e9a0b",
+      "localRelativePath": "data/ai-trainer-content/questions/q064/evidence/pdi-text-file-input.md",
+      "retrievedAt": "2026-07-15T22:44:03+08:00",
+      "usageBoundary": "用于确认文件是 Text File Input 的来源类型；输入步骤本身属于流程边界，不能用它否定转换内部的记录流模型。",
+      "supportsClaims": [
+        "文本文件是数据输入来源。",
+        "D 描述的是特定输入边界。"
+      ]
+    },
+    {
+      "evidenceId": "q064-evidence-10",
+      "sourceId": "pentaho-pdi-text-file-input-q064",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview/text-file-input-cp.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Step name and preview"
+      },
+      "excerpt": "* **Preview rows**: Displays the rows generated by this step based on your configuration. Use preview to validate that the configuration matches the rows you intend to read.",
+      "excerptSha256": "sha256:203ae9db0da17883691145471dadc15ed2185c9d5d212455fdeafdc769bd0e78",
+      "sourceArtifactSha256": "sha256:dcdadfe992920465f1a16c06a91e216225736890c42cab6e726cefcf3e0e9a0b",
+      "localRelativePath": "data/ai-trainer-content/questions/q064/evidence/pdi-text-file-input.md",
+      "retrievedAt": "2026-07-15T22:44:03+08:00",
+      "usageBoundary": "用于连接文件来源与步骤生成记录两层语义；预览功能只证明解析后的输出单位，不涉及具体文本格式配置。",
+      "supportsClaims": [
+        "Text File Input 根据配置生成记录。",
+        "文件内容进入转换后表现为记录流。",
+        "文件是容器而记录是转换中的数据单元。"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "记录流是基础载体",
+        "teachingPurpose": "让学习者看到多条记录沿 hop 进入转换步骤并继续作为记录流输出，直接建立 A 的一般模型。",
+        "visualElement": "顶部用三张输入记录卡、转换步骤模块、三张输出记录卡和青色箭头组成主流程。"
+      },
+      {
+        "concept": "字段属于记录内部",
+        "teachingPurpose": "承认字段能被修改，同时阻止把字段级操作误判为转换流的通用处理单位。",
+        "visualElement": "左下字段操作卡把一条记录拆成四个字段格，只高亮金额字段的变化。"
+      },
+      {
+        "concept": "分组是聚合特例",
+        "teachingPurpose": "展示分组跨多条记录并输出每组新记录，从而界定 C 的适用范围。",
+        "visualElement": "中下 Group By 卡把三条城市记录汇聚为北京、上海两条汇总记录。"
+      },
+      {
+        "concept": "文件是输入输出容器",
+        "teachingPurpose": "区分文件来源或目标与转换内部的记录流，界定 D 的边界。",
+        "visualElement": "右下用 CSV、Text File Input、行流、Text File Output 和目标 CSV 串联文件边界。"
+      },
+      {
+        "concept": "并非所有步骤一进一出",
+        "teachingPurpose": "避免把“以记录为对象”绝对化为一条记录必然对应一条输出记录。",
+        "visualElement": "底部提醒条列出过滤、分组、排序、连接可能丢弃、缓存或合并多行。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview/modified-java-script-value",
+          "decision": "rejected",
+          "reason": "官方页面提供步骤界面截图和逐行文字说明，但不能在单图中同时解释记录、字段、分组与文件四种层级边界。"
+        },
+        {
+          "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/9.3-data-integration/pdi-transformation-steps-reference-overview/group-by-landing-page-article",
+          "decision": "rejected",
+          "reason": "官方 Group By 页面只覆盖聚合特例，不能独立承担一般行流模型和四选项对比的教学任务。"
+        },
+        {
+          "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview/text-file-input-cp",
+          "decision": "rejected",
+          "reason": "官方 Text File Input 页面聚焦配置与文件读取，缺少从文件生成记录后再进入转换步骤的完整边界对照。"
+        }
+      ],
+      "rejectionSummary": "官方资料分别给出逐行步骤、字段操作、分组聚合和文件输入的界面或文字，没有一张可直接复用且能准确呈现四个选项层级关系的统一教学图，因此使用官方事实约束生成原创板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "pdi-row-boundary-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q064/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q064/visuals/generated-board-v1.png",
+      "sourceAssetSha256": "sha256:f5459a84ee972d1ab6c63b94b0eb8947781445a4f6866e6ba352af8e5117f169",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "structure",
+        "comparison",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q064-teaching.webp",
+    "publishedWebpSha256": "sha256:cbb3f71a1d511df5ee1623ba690090c94d7dea2d9c5d431bcd5fea88f60f0259",
+    "instructionalSummary": "横版板书先用记录流进入转换步骤的主流程确立 A，再用字段操作、Group By 和文本文件输入输出三个边界卡解释 B、C、D 为什么只描述记录内部结构或专门步骤；底部保留多行缓存、合并与丢弃的非一一映射提醒。"
+  },
+  "createdAt": "2026-07-15T22:44:03+08:00"
+}

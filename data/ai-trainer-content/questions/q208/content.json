@@ -1,0 +1,348 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 208,
+  "inputContentHash": "sha256:644abd02f98e7e358696ed25b3ba4a125acb89c7628c87d3df1072b7ced4f593",
+  "authorAgent": "author:q208-text-classification-nlp-foundation",
+  "reviewerAgent": "reviewer:q208-blind",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "C",
+  "authorAnswer": "C",
+  "reviewerAnswer": "C",
+  "finalAnswer": "C",
+  "gradingAnswer": "C",
+  "correction": {
+    "required": false,
+    "originalAnswer": "C",
+    "newAnswer": "C",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "自然语言处理",
+    "knowledgePoint": "文本分类的任务定义与基础流程",
+    "secondaryChapter": "二分类、多分类、多标签及课程口径",
+    "difficulty": "中等",
+    "tags": [
+      "NLP",
+      "文本分类",
+      "监督学习",
+      "Embedding",
+      "Softmax",
+      "多标签",
+      "课程口径"
+    ]
+  },
+  "explanation": {
+    "examPoint": "文本分类把一段文本映射到预先定义的类别标签；题干的‘最基础’按课程措辞理解，而非NLP任务的普适排名。",
+    "reasoningSteps": [
+      "分类任务先规定标签集合，例如垃圾/正常、体育/财经/科技或多个可同时命中的工单标签。",
+      "原始文本经过标准化、分词或子词切分，再变成词袋、TF-IDF或embedding等数值表示。",
+      "分类模型输出类别分数或概率；单标签任务通常用softmax加argmax，多标签任务常用逐类sigmoid和阈值。",
+      "标注语料按train/dev/test隔离，训练以交叉熵等损失更新模型，验证集调阈值与超参数，测试集只用于最终评估。",
+      "文本识别通常把图像或语音转写为字符；机器翻译输出另一语言序列；问答系统根据问题与知识生成或抽取答案，输入输出均不同于类别标签。",
+      "课程原句直接指向文本分类，且其分类范式广泛，因此确认C；但不把‘最基础’写成所有教材都必须同意的绝对排序。"
+    ],
+    "terminology": [
+      {
+        "term": "文本分类",
+        "definition": "根据文本内容把样本分配到一个或多个预定义类别的监督学习任务。",
+        "mechanism": "文本向量进入分类器，输出类别分数，再通过argmax或阈值形成标签。",
+        "boundary": "开放式生成答案、翻译句子或识别图片文字都不是同一输出空间。",
+        "relatedConcepts": [
+          "label space",
+          "classifier",
+          "softmax",
+          "sigmoid",
+          "cross-entropy"
+        ]
+      },
+      {
+        "term": "二分类、多分类与多标签",
+        "definition": "二分类在两个互斥类中选择，多分类在多个互斥类中选一个，多标签允许多个类别同时为真。",
+        "mechanism": "二/多分类常用softmax， 多标签通常对每类使用独立sigmoid并设置阈值。",
+        "boundary": "多分类的类别多不等于多标签；关键是标签是否互斥。",
+        "relatedConcepts": [
+          "binary",
+          "multiclass",
+          "multilabel",
+          "threshold",
+          "one-hot"
+        ]
+      },
+      {
+        "term": "文本表示与Embedding",
+        "definition": "把离散字符、词或子词映射为模型可计算的向量。",
+        "mechanism": "可用词袋、TF-IDF、静态词向量或上下文化Transformer表示。",
+        "boundary": "embedding是中间表示，不是最终类别结论。",
+        "relatedConcepts": [
+          "tokenization",
+          "TF-IDF",
+          "vectorization",
+          "Transformer"
+        ]
+      },
+      {
+        "term": "课程口径",
+        "definition": "题目按照特定教材的概念排序、命名与措辞确定预期答案。",
+        "mechanism": "用一手技术资料验证机制，再用可追溯教材线索限制‘重要’‘基础’等评价词。",
+        "boundary": "课程口径不能被扩张成跨教材、跨研究方向的唯一真理。",
+        "relatedConcepts": [
+          "curriculum scope",
+          "source wording",
+          "task taxonomy",
+          "temporal validity"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "文本识别通常指OCR或语音转写，把图像/声音变为字符，输出不是预定义类别。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "机器翻译把源语言序列变成目标语言序列，是条件生成任务，不是本题课程原句。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "correct",
+        "reason": "文本分类把文本映射到类别标签，且题干原句与课程资料逐字对应。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "问答系统根据问题和知识产生答案，通常包含检索、阅读理解或生成，任务链更复杂。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "分词与子词",
+      "TF-IDF",
+      "Embedding",
+      "Softmax",
+      "Sigmoid",
+      "交叉熵",
+      "情感分析",
+      "意图识别",
+      "主题分类",
+      "数据集划分"
+    ],
+    "commonPitfalls": [
+      "把文本识别与文本分类混为一谈。",
+      "把多分类和多标签只按类别数量区分。",
+      "训练前未固定标签定义，导致标签漂移。",
+      "用测试集调阈值或超参数造成评估泄漏。",
+      "把教材中的‘最基础’写成NLP研究的绝对排序。"
+    ],
+    "memoryAid": "分类看输出：文本进去、预定义标签出来；单标签argmax，多标签过阈值，所以选C。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q208-evidence-01",
+      "sourceId": "nltk-text-classification-q208",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.nltk.org/book/ch06.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Supervised Classification / Summary"
+      },
+      "excerpt": "Classification is the task of choosing the correct class label for a given input.",
+      "excerptSha256": "sha256:858df7319e05f741b40090b1339cd2cf88af0bb4fcb63c7a48c0f8002cbd170d",
+      "sourceArtifactSha256": "sha256:ba945e8a949f929001cf64a32800ba94a262d41a714045cf58094162a606e68a",
+      "localRelativePath": "data/ai-trainer-content/questions/q208/evidence/text-classification-nlp-foundation.txt",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "用于分类任务的输入—标签定义；NLTK示例不限定所有现代模型架构。",
+      "supportsClaims": [
+        "文本分类输出预定义类别标签",
+        "C与其它序列生成或识别任务边界不同"
+      ]
+    },
+    {
+      "evidenceId": "q208-evidence-02",
+      "sourceId": "nltk-text-classification-q208",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://www.nltk.org/book/ch06.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Summary"
+      },
+      "excerpt": "Supervised classifiers can perform a wide variety of NLP tasks, including document classification, part-of-speech tagging, sentence segmentation, dialogue act type identification, and determining entailment relations.",
+      "excerptSha256": "sha256:9061d6327d0824dd042da027f5e5645b808d13c10e48b6b7e7654e5a008c2b1a",
+      "sourceArtifactSha256": "sha256:ba945e8a949f929001cf64a32800ba94a262d41a714045cf58094162a606e68a",
+      "localRelativePath": "data/ai-trainer-content/questions/q208/evidence/text-classification-nlp-foundation.txt",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "支持分类范式用途广泛，不据此证明它在所有教材中拥有唯一‘最基础’排名。",
+      "supportsClaims": [
+        "分类范式广泛应用于NLP",
+        "课程称其基础有技术依据"
+      ]
+    },
+    {
+      "evidenceId": "q208-evidence-03",
+      "sourceId": "tensorflow-basic-text-classification-q208",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/tutorials/keras/text_classification",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Basic text classification / Prepare the dataset"
+      },
+      "excerpt": "This tutorial demonstrates text classification starting from plain text files stored on disk.",
+      "excerptSha256": "sha256:269616d508eb1bc2718e63de065c763270335232c76615d2aa155eb47fd38b21",
+      "sourceArtifactSha256": "sha256:ba945e8a949f929001cf64a32800ba94a262d41a714045cf58094162a606e68a",
+      "localRelativePath": "data/ai-trainer-content/questions/q208/evidence/text-classification-nlp-foundation.txt",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "用于基础分类流水线示例；不把特定Keras实现视为文本分类唯一做法。",
+      "supportsClaims": [
+        "文本分类可从纯文本构建完整基础流程",
+        "标准化向量化和分类器属于核心步骤"
+      ]
+    },
+    {
+      "evidenceId": "q208-evidence-04",
+      "sourceId": "tencent-text-classification-wording-q208",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://cloud.tencent.com.cn/developer/news/107170",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "概述"
+      },
+      "excerpt": "文本分类是自然语言处理的重要应用，也可以说是最基础的应用。",
+      "excerptSha256": "sha256:4e9d5612eeb0b781c93cbd04933a74ad3dd8fc991ca77d3e43d1c2dd1d8ddc58",
+      "sourceArtifactSha256": "sha256:ba945e8a949f929001cf64a32800ba94a262d41a714045cf58094162a606e68a",
+      "localRelativePath": "data/ai-trainer-content/questions/q208/evidence/text-classification-nlp-foundation.txt",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "社区转载只用于定位题干逐字课程措辞，不作为分类机制或普适排名的一手证据。",
+      "supportsClaims": [
+        "题干原句对应C文本分类",
+        "‘最基础’是可追溯课程口径"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "文本到标签数据流",
+        "teachingPurpose": "理解每个处理节点和概率输出。",
+        "visualElement": "原始文本、标准化、token、embedding、分类器、softmax与标签的八步箭头。"
+      },
+      {
+        "concept": "分类任务类型",
+        "teachingPurpose": "分清二分类、多分类和多标签。",
+        "visualElement": "垃圾邮件、新闻类别和退款+物流工单的集合与向量对照。"
+      },
+      {
+        "concept": "训练闭环",
+        "teachingPurpose": "把标签、数据划分、损失和预测连接起来。",
+        "visualElement": "标注语料到train/dev/test、损失更新和新文本预测的闭环。"
+      },
+      {
+        "concept": "NLP任务边界",
+        "teachingPurpose": "通过输入输出形状区别A-D。",
+        "visualElement": "OCR、翻译、文本分类和问答的并列箭头表。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.nltk.org/book/ch06.html",
+          "decision": "rejected",
+          "reason": "教材证明分类定义和广泛用途，但没有完整的现代向量、概率和多标签同屏图。"
+        },
+        {
+          "sourceUrl": "https://www.tensorflow.org/tutorials/keras/text_classification",
+          "decision": "rejected",
+          "reason": "教程有代码和模型流程，不能直接承担四个选项与课程边界的横版板书。"
+        }
+      ],
+      "rejectionSummary": "权威资料用于任务定义，另生成从文本到概率标签、三类分类任务、训练闭环和A-D输入输出对照板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q208/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q208/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:dff2314ac3f92828809ca4588b2ac398ea62ea012fc9c38b7c9b7567078b6b82",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "data-relationship",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q208-teaching.webp",
+    "publishedWebpSha256": "sha256:9dc7cfc4571a0f10c0478497a10241435ba96f3ee84c97875df1b700bd31f68a",
+    "instructionalSummary": "用文本到概率标签的真实数据流、二/多/多标签区别、训练闭环和任务输入输出对照确认C并限制课程措辞。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "正式500题库、封存盲答与分析均绑定第208题输入哈希。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "题号、NLP基础应用题干、四项和历史C一致。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者、盲答、NLTK/TensorFlow机制核验、措辞定位和写后复核身份分离。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "文本识别、翻译、分类和问答均按输入输出形状逐项核验。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "文本分类、二/多/多标签、embedding和课程口径均含定义、机制与边界。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "NLTK、TensorFlow和题干措辞来源均有URL、章节、短摘录与SHA-256。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "一手资料直接定义分类与基础教程；二手转载仅用于定位原句。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "图绑定文本到概率标签、三种分类任务、训练闭环和A-D输入输出。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "1600×1000源PNG、提示词、WebP和声明哈希一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "图明确‘最基础’是课程口径，未伪造跨教材唯一排序。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "历史、盲答、作者、复核和计分答案均为C。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "原答案C保留，没有答案修正。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "示例文本和分类标签均为通用虚构数据。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:b2def470d7c96e605475d7c248ff1624083b792e42baafe497a9fe01d2652e7f",
+    "independentAnswerContentHash": "sha256:97611d532e3d2cfcb09b2f5a6e1b2ecd3ab25fc16baf88313f216a777d77d4d0",
+    "reviewContentHash": "sha256:ca82025d98c5336774edbb59e65fbd3d16de44db03df3710a0f8f6034c1a992c",
+    "reviewedContentHash": "sha256:b2def470d7c96e605475d7c248ff1624083b792e42baafe497a9fe01d2652e7f",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-17T17:28:00+08:00"
+}

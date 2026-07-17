@@ -1,0 +1,225 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 152,
+  "inputContentHash": "sha256:eefa882b06d92d5168e2d1ab35322ac864a66574fa128ce311957b6314380c76",
+  "authorAgent": "author:q152-audio-segmentation-correction",
+  "classification": {
+    "chapter": "数据采集清洗与标注",
+    "knowledgePoint": "语音分割标注",
+    "secondaryChapter": null,
+    "difficulty": "中等",
+    "tags": ["人工智能训练师初赛", "语音标注", "音频分割"]
+  },
+  "answerDecision": {
+    "originalAnswer": "A",
+    "proposedAnswer": "B",
+    "gradingAnswer": "B",
+    "status": "corrected",
+    "reason": "在四个选项中，只有“分割”准确描述标注员根据波形和时间边界把连续语音切成片段并绑定标签的操作；“翻译”是跨语言转换，原答案A与官方音频标注定义冲突。",
+    "correction": {
+      "required": true,
+      "originalAnswer": "A",
+      "newAnswer": "B",
+      "reason": "阿里云PAI官方把音频分割定义为利用波形图将音频分成多段并匹配标签；NIST也将Speaker Segmentation与Speech-to-Text分列，并以不同说话人的语音时间区域定义分割。题干问持续对语音信息进行的标注操作，故应由A“翻译”修正为B“分割”。",
+      "evidenceIds": ["q152-evidence-02", "q152-evidence-04", "q152-evidence-06"]
+    }
+  },
+  "explanation": {
+    "examPoint": "判断语音标注的基本操作：依据录音时间轴确定起止边界、切分连续波形并为各片段绑定标签，因此选B，并修正原答案A。",
+    "reasoningSteps": [
+      "语音是连续时间信号，标注系统必须先用start/end把需要标注的事件、词句或说话人活动表示成可管理区间。",
+      "阿里云PAI明确把Audio segmentation定义为利用波形图把音频分成多段，再为不同片段匹配标签，这与“分割”完全对应。",
+      "NIST将Speaker Segmentation和Speech-to-Text设为不同任务：前者寻找不同说话人的语音时间区域，后者输出说出的词及其时间，说明分割不等于翻译。",
+      "翻译改变语言表达，合并把片段拼回更长对象，“瞄点”不是规范题面术语且单点也不足以形成起止区间，所以均不能替代分割。"
+    ],
+    "terminology": [
+      {
+        "term": "音频分割（Audio Segmentation）",
+        "definition": "依据时间边界把一段连续音频划分为多个可独立标注的区间，并为区间绑定类别或内容标签。",
+        "mechanism": "标注员试听和查看波形，确定每段start/end，切出语音、静音或事件区间，再填写说话人、内容或声音类别。",
+        "boundary": "分割定义区间结构，不必然完成语义识别或跨语言翻译；切分粒度和边界容差由项目规范决定。",
+        "relatedConcepts": ["波形", "时间戳", "区间标签", "语音活动检测"]
+      },
+      {
+        "term": "说话人分割（Speaker Segmentation / Diarization）",
+        "definition": "回答“谁在何时说话”，在时间轴上识别不同说话人的语音区域并分配身份标签。",
+        "mechanism": "检测语音活动、寻找说话人变化点、聚类同一说话人的片段，再输出带起止时间的说话人区间。",
+        "boundary": "说话人分割关心说话者和时间，不直接保证词语转写正确；重叠语音可能产生并行区间。",
+        "relatedConcepts": ["who spoke when", "变化点检测", "说话人聚类", "重叠语音"]
+      },
+      {
+        "term": "语音转写（Speech-to-Text Transcription）",
+        "definition": "把语音片段中的语言内容表示为文字，并可附带词级或句级起止时间。",
+        "mechanism": "人工或ASR识别片段里说了什么，输出词句；时间对齐可把转写绑定回相应音频区间。",
+        "boundary": "转写是同一语言的语音到文字，不等于翻译；翻译还要把内容转换为另一种语言。",
+        "relatedConcepts": ["ASR", "词级时间戳", "文本转写", "机器翻译"]
+      },
+      {
+        "term": "边界点与区间",
+        "definition": "单个时间点只定位一个瞬间，完整标注区间必须由开始与结束两个边界共同确定。",
+        "mechanism": "连续波形在多个变化点被切开，相邻边界之间形成片段；片段再与标签构成训练样本。",
+        "boundary": "题面“瞄点”不是通行的语音标注术语；即使意指打点，打一个点也不能表达完整时间跨度。",
+        "relatedConcepts": ["start", "end", "断点", "片段"]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "翻译是中文到英文等跨语言内容转换，既不负责在波形上确定start/end，也不是题干所述语音标注的持续切片操作。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "correct",
+        "reason": "分割直接对应按波形和时间边界把连续语音切成多段，并为每段匹配标签的官方定义。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "“瞄点”不是所查官方规范中的音频标注任务名，疑似题面错词；即便理解为打点，也只定位时刻而非建立完整片段。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "合并把多个片段组合成更长对象，操作方向与从连续音频建立可标注区间相反。"
+      }
+    ],
+    "relatedKnowledgePoints": ["音频波形", "时间区间标注", "说话人日志", "语音活动检测", "ASR转写", "边界误差"],
+    "commonPitfalls": [
+      "把语音转写、机器翻译和音频分割混为同一任务。",
+      "只在波形上打一个点，没有用start/end组成完整可训练区间。",
+      "把片段合并误当作建立标注单元，忽略标注通常先从连续录音中切出对象。",
+      "机械沿用题库原答案，不核对官方语音标注模板和说话人分割定义。"
+    ],
+    "memoryAid": "波形先切段，区间再贴签；翻译换语言，合并反方向。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q152-evidence-01",
+      "sourceId": "aliyun-audio-segmentation-q152",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://help.aliyun.com/zh/pai/audio-labeling-templates",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "语音类"},
+      "excerpt": "iTAG 提供了音频分类、音频分割、音频识别的语音类标注模板，创建标注任务时，您需要根据应用场景选择标注模板。",
+      "excerptSha256": "sha256:b403cdbe824b7be57c0cf6b678aff0ab2cd8d563111de6bf874420a7c8f1fc83",
+      "sourceArtifactSha256": "sha256:757567adc1ff0471011ae54f0833361e1008c7b900028cebbe0fb04a0bc502ad",
+      "localRelativePath": "data/ai-trainer-content/questions/q152/evidence/official-audio-segmentation.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持音频分割是独立语音类标注模板；不表示所有项目只有这三种模板。",
+      "supportsClaims": ["音频分割属于语音标注任务"]
+    },
+    {
+      "evidenceId": "q152-evidence-02",
+      "sourceId": "aliyun-audio-segmentation-q152",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://help.aliyun.com/zh/pai/audio-labeling-templates",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "音频分割"},
+      "excerpt": "音频分割（Audio segmentation）是指将一段音频通过识别后，利用波形图将音频分割成多段，并匹配上不同的标签内容。",
+      "excerptSha256": "sha256:c9e54414412a14fd6fedfdec7f3760fa8d4213632be29b5e7793918a393757a6",
+      "sourceArtifactSha256": "sha256:757567adc1ff0471011ae54f0833361e1008c7b900028cebbe0fb04a0bc502ad",
+      "localRelativePath": "data/ai-trainer-content/questions/q152/evidence/official-audio-segmentation.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "直接支持利用波形分段并匹配标签；不规定所有项目的具体切分粒度。",
+      "supportsClaims": ["本题正确操作是分割", "语音分割输出片段和标签"]
+    },
+    {
+      "evidenceId": "q152-evidence-03",
+      "sourceId": "aliyun-audio-segmentation-q152",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://help.aliyun.com/zh/pai/audio-labeling-templates",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "音频识别"},
+      "excerpt": "音频识别 ASR 是指将一段音频识别为文本内容，同时可以进行相应标签的匹配。",
+      "excerptSha256": "sha256:a08fce384bffa8e1bb400dd9cf899e2734e802a56c9eea65bcdc2f7c74a21df0",
+      "sourceArtifactSha256": "sha256:757567adc1ff0471011ae54f0833361e1008c7b900028cebbe0fb04a0bc502ad",
+      "localRelativePath": "data/ai-trainer-content/questions/q152/evidence/official-audio-segmentation.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "用于区分分割与语音识别；ASR仍不等同于跨语言翻译。",
+      "supportsClaims": ["语音分割与内容识别是不同任务"]
+    },
+    {
+      "evidenceId": "q152-evidence-04",
+      "sourceId": "nist-speaker-segmentation-q152",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication500-257.pdf",
+      "locator": {"kind": "page", "pageNumber": 1, "sectionTitle": "Abstract"},
+      "excerpt": "The evaluation included both Speaker Segmentation (SPKR) and Speech-to-Text Transcription (STT) tasks.",
+      "excerptSha256": "sha256:1667438550672a2b2020af8cc9ade13543148930c1dd9c20bb4f9d59d48ece52",
+      "sourceArtifactSha256": "sha256:757567adc1ff0471011ae54f0833361e1008c7b900028cebbe0fb04a0bc502ad",
+      "localRelativePath": "data/ai-trainer-content/questions/q152/evidence/official-audio-segmentation.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持说话人分割与语音转写是独立任务；页码按PDF阅读器一基编号登记。",
+      "supportsClaims": ["分割不等同于语音转写或翻译"]
+    },
+    {
+      "evidenceId": "q152-evidence-05",
+      "sourceId": "nist-speaker-segmentation-q152",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication500-257.pdf",
+      "locator": {"kind": "page", "pageNumber": 2, "sectionTitle": "3.1 Speaker Segmentation Tasks"},
+      "excerpt": "A “who spoke when” speaker segmentation task was included in RT04S and was designed to be similar to the RT03 Spring broadcast news diarization task.",
+      "excerptSha256": "sha256:ad696bb545bcf331f5baffe25d51cf852260eff6749d182d10c65452d4eca188",
+      "sourceArtifactSha256": "sha256:757567adc1ff0471011ae54f0833361e1008c7b900028cebbe0fb04a0bc502ad",
+      "localRelativePath": "data/ai-trainer-content/questions/q152/evidence/official-audio-segmentation.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持who spoke when是说话人分割目标；该目标只是音频分割的一类应用。",
+      "supportsClaims": ["说话人分割回答谁在何时说话"]
+    },
+    {
+      "evidenceId": "q152-evidence-06",
+      "sourceId": "nist-speaker-segmentation-q152",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication500-257.pdf",
+      "locator": {"kind": "page", "pageNumber": 2, "sectionTitle": "3.1 Speaker Segmentation Tasks"},
+      "excerpt": "For this task, systems were required to identify temporal regions of speech from different talkers with an arbitrary unique ID.",
+      "excerptSha256": "sha256:fffb554ca7be4188074ed923e69c986117f3248d4a6606b386053223a8b304d9",
+      "sourceArtifactSha256": "sha256:757567adc1ff0471011ae54f0833361e1008c7b900028cebbe0fb04a0bc502ad",
+      "localRelativePath": "data/ai-trainer-content/questions/q152/evidence/official-audio-segmentation.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持说话人分割识别不同说话人的语音时间区域；不要求本题所有音频分割都按说话人分类。",
+      "supportsClaims": ["语音分割以时间区域为基本单位"]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "连续波形到时间片段",
+        "teachingPurpose": "用可见断点展示分割不是抽象名词，而是把连续录音切成带start/end的区间。",
+        "visualElement": "左侧7.3秒波形用橙色断点切出说话人A、B、静音和A四段，每段连接JSON标签卡。"
+      },
+      {
+        "concept": "语音标注操作流程",
+        "teachingPurpose": "串联试听、看波形、找边界、切片、贴标签和质检，说明标注员反复进行的具体动作。",
+        "visualElement": "中部六步图标流程和who spoke when时间带使用粗箭头连接。"
+      },
+      {
+        "concept": "分割、翻译、打点和合并的边界",
+        "teachingPurpose": "把四个选项变成不同可视操作，解释原答案A为什么必须修正。",
+        "visualElement": "右侧翻译气泡、正确分段波形、单点定位针和反向合并图逐项对照。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://help.aliyun.com/zh/pai/audio-labeling-templates",
+          "decision": "rejected",
+          "reason": "官方页面提供定义和JSON示例，但没有把连续波形、断点、说话人时间带和四选项操作差异整合成一张教学图。"
+        }
+      ],
+      "rejectionSummary": "采用阿里云和NIST原文核验答案，再生成横版板书把分段动作、数据结构和任务边界完整可视化。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q152/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q152/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:7a8689b087516e5d47b6d9dab5924d95ff42387866d0371fec90df2ce5e4d3b5",
+      "requiredStructures": ["flow", "process", "comparison", "data-relationship", "relationships", "arrows"]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q152-teaching.webp",
+    "publishedWebpSha256": "sha256:775a653e0411b2f82746c11474638a646631c60f38e3f5a6918b64bc11062eb0",
+    "instructionalSummary": "板书把连续波形切成带起止时间和标签的区间，并用图示区分分割、翻译、单点和合并。"
+  },
+  "createdAt": "2026-07-16T00:00:00Z"
+}

@@ -1,0 +1,370 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 187,
+  "inputContentHash": "sha256:3b0923c03e4d22b878ea5bcf961926acc50ab443517b7d9df4e92c4c817f81ad",
+  "authorAgent": "author:q187-success-criterion-ambiguity",
+  "reviewerAgent": "reviewer:q187-blind",
+  "adjudicatorAgent": "adjudicator:q187-independent-success-criterion-audit",
+  "status": "ambiguous",
+  "originalAnswer": "B",
+  "authorAnswer": null,
+  "reviewerAnswer": "B",
+  "finalAnswer": null,
+  "gradingAnswer": null,
+  "correction": {
+    "required": false,
+    "originalAnswer": "B",
+    "newAnswer": null,
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "人工智能发展史",
+    "knowledgePoint": "早期专家系统与应用时间线",
+    "secondaryChapter": "DENDRAL、ELIZA、XCON与Deep Blue",
+    "difficulty": "中等",
+    "tags": [
+      "专家系统",
+      "DENDRAL",
+      "XCON",
+      "ELIZA",
+      "Deep Blue",
+      "发展史",
+      "口径歧义"
+    ]
+  },
+  "explanation": {
+    "examPoint": "按时间和成功口径区分早期专家系统：DENDRAL最早科研成功，XCON首个商业运营，并识别题干口径缺失。",
+    "reasoningSteps": [
+      "专家系统通常把领域专家知识放入知识库，由推理机应用规则，并可提供解释。",
+      "DENDRAL在20世纪60年代把化学知识和启发式规则用于从质谱数据推断分子结构，被教材广泛列为第一个或最早成功的专家系统。",
+      "ELIZA也很早，但主要用脚本和模式匹配进行自然语言对话，不是该历史口径下的专家系统。",
+      "XCON/R1在1980年前后为DEC配置VAX订单，是公认的首个商业运营专家系统和重要产业成功。",
+      "若‘成功’指科学/方法论和早期实验室应用，B符合；若‘成功应用’特指商业运营部署，C符合。题干未给限定，严格单选不唯一。",
+      "原选项D‘Deppepblue’是Deep Blue的拼写瑕疵；即使按正确拼写，它也是1997年著名棋类搜索系统，时间与类别都不符。"
+    ],
+    "terminology": [
+      {
+        "term": "专家系统",
+        "definition": "在狭窄专业领域利用知识库和推理机制模拟专家判断的知识型系统。",
+        "mechanism": "知识库保存事实与启发式规则，推理机执行前向/后向推理，解释设施说明结论。",
+        "boundary": "并非所有早期AI程序、搜索程序或对话程序都是专家系统。",
+        "relatedConcepts": [
+          "知识库",
+          "推理机",
+          "启发式规则",
+          "解释设施"
+        ]
+      },
+      {
+        "term": "DENDRAL",
+        "definition": "面向有机化学结构推断的早期知识密集型专家系统。",
+        "mechanism": "用质谱数据约束候选结构，再以化学知识和启发式规则搜索与评价。",
+        "boundary": "被称为首个/最早成功专家系统，不等于首个商业运营专家系统。",
+        "relatedConcepts": [
+          "质谱",
+          "分子结构",
+          "科学假设",
+          "领域知识"
+        ]
+      },
+      {
+        "term": "XCON/R1",
+        "definition": "为DEC VAX计算机订单自动配置组件的规则型专家系统。",
+        "mechanism": "使用大量生产规则检查客户需求、部件兼容性和空间约束。",
+        "boundary": "是首个商业运营专家系统，但出现时间晚于DENDRAL。",
+        "relatedConcepts": [
+          "DEC",
+          "VAX",
+          "OPS5",
+          "生产规则"
+        ]
+      },
+      {
+        "term": "ELIZA",
+        "definition": "通过脚本和模式匹配模拟自然语言会话的早期程序。",
+        "mechanism": "识别输入模式、变换关键词并选择脚本回复。",
+        "boundary": "对话表现不等于拥有领域知识库与专家推理能力。",
+        "relatedConcepts": [
+          "自然语言对话",
+          "脚本",
+          "模式匹配",
+          "DOCTOR"
+        ]
+      },
+      {
+        "term": "Deep Blue",
+        "definition": "IBM用于国际象棋搜索与局面评价的专用高性能系统。",
+        "mechanism": "结合大规模并行搜索、评价函数和棋谱数据库选择着法。",
+        "boundary": "不是20世纪60年代专家系统；原题选项还存在拼写瑕疵。",
+        "relatedConcepts": [
+          "博弈搜索",
+          "评价函数",
+          "并行计算",
+          "Kasparov"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "ELIZA是1966年的自然语言对话程序，不是教材所指的知识库专家系统。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "partially-correct",
+        "reason": "DENDRAL符合首个/最早成功科学专家系统的教材口径，是历史答案。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "partially-correct",
+        "reason": "XCON明确是首个商业运营专家系统；若‘成功应用’按商业部署理解，C成立。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "‘Deppepblue’应为Deep Blue；它是1990年代棋类搜索机器，不是早期专家系统。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "MYCIN",
+      "知识工程",
+      "产生式规则",
+      "前向推理",
+      "后向推理",
+      "解释设施",
+      "启发式搜索",
+      "第二次AI热潮"
+    ],
+    "commonPitfalls": [
+      "不先界定‘科研成功’还是‘商业运营成功’就强行唯一作答。",
+      "因ELIZA年代早就把所有早期AI程序都称专家系统。",
+      "只记系统名称，不记任务、类别和时间。",
+      "忽略Deep Blue选项的拼写瑕疵与系统类型。"
+    ],
+    "memoryAid": "历史题库想选DENDRAL，但‘成功应用’未限定口径；科研首个看B，商业运营首个看C，严格不计分。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q187-evidence-01",
+      "sourceId": "mit-dendral-history-q187",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://web.mit.edu/6.034/www/6.s966/dendral-history.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 1,
+        "sectionTitle": "Document title"
+      },
+      "excerpt": "DENDRAL: A case study of the first expert system for scientific hypothesis formation.",
+      "excerptSha256": "sha256:5b75b4c658af051c87e8ff48e551c0eace5f1c455ab9f356b51923d850af347a",
+      "sourceArtifactSha256": "sha256:7fb456c8f17aab985c7c112a1171a13baf8e564ac34ee338277007fcbb7973a3",
+      "localRelativePath": "data/ai-trainer-content/questions/q187/evidence/early-expert-systems.txt",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "支持科学专家系统的首个口径，不支持首个商业运营口径。",
+      "supportsClaims": [
+        "DENDRAL是教材历史答案",
+        "B早于XCON"
+      ]
+    },
+    {
+      "evidenceId": "q187-evidence-02",
+      "sourceId": "nara-expert-systems-history-q187",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://files.eric.ed.gov/fulltext/ED344605.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 11,
+        "sectionTitle": "Building Expert Systems: History"
+      },
+      "excerpt": "One of the earliest successful systems, Dendral, assists chemists to determine molecular structures.",
+      "excerptSha256": "sha256:e5a3cf68f616b8bd34ed5fd1c5d7c088758940ebd43dd1801ac8cfd182e2d450",
+      "sourceArtifactSha256": "sha256:7fb456c8f17aab985c7c112a1171a13baf8e564ac34ee338277007fcbb7973a3",
+      "localRelativePath": "data/ai-trainer-content/questions/q187/evidence/early-expert-systems.txt",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "报告采用‘最早之一’的谨慎措辞，解析不夸大为唯一历史起点。",
+      "supportsClaims": [
+        "DENDRAL属于最早成功系统",
+        "DENDRAL用于分子结构推断"
+      ]
+    },
+    {
+      "evidenceId": "q187-evidence-03",
+      "sourceId": "nara-expert-systems-history-q187",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://files.eric.ed.gov/fulltext/ED344605.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 12,
+        "sectionTitle": "Building Expert Systems: History"
+      },
+      "excerpt": "The first commercial operational expert system, Xcon, was developed by Digital Equipment Corporation in 1980.",
+      "excerptSha256": "sha256:88d439ec4f6917f95a5befd2dfcd769cdcb74b15117706adecf4db15dfb34401",
+      "sourceArtifactSha256": "sha256:7fb456c8f17aab985c7c112a1171a13baf8e564ac34ee338277007fcbb7973a3",
+      "localRelativePath": "data/ai-trainer-content/questions/q187/evidence/early-expert-systems.txt",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "只在明确‘商业运营首个’时支持C。",
+      "supportsClaims": [
+        "XCON商业口径更窄",
+        "XCON出现时间晚于DENDRAL"
+      ]
+    },
+    {
+      "evidenceId": "q187-evidence-04",
+      "sourceId": "weizenbaum-eliza-q187",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://dl.acm.org/doi/10.1145/365153.365168",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Abstract"
+      },
+      "excerpt": "ELIZA is a program which makes natural language conversation with a computer possible.",
+      "excerptSha256": "sha256:905bc289ce6b5c561e877cd3cbcda3dacde9efc3610b8999f8fc096009f77fc4",
+      "sourceArtifactSha256": "sha256:7fb456c8f17aab985c7c112a1171a13baf8e564ac34ee338277007fcbb7973a3",
+      "localRelativePath": "data/ai-trainer-content/questions/q187/evidence/early-expert-systems.txt",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "支持ELIZA的会话程序身份；不穷尽其脚本机制。",
+      "supportsClaims": [
+        "ELIZA不是本题专家系统答案"
+      ]
+    },
+    {
+      "evidenceId": "q187-evidence-05",
+      "sourceId": "ibm-deep-blue-q187",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://research.ibm.com/publications/deep-blue",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Abstract"
+      },
+      "excerpt": "Deep Blue is the chess machine that defeated then-reigning World Chess Champion Garry Kasparov.",
+      "excerptSha256": "sha256:ce31836bca0ffe4835c1688cce59352f7bb04514389a233ca3bbb57b390442f2",
+      "sourceArtifactSha256": "sha256:7fb456c8f17aab985c7c112a1171a13baf8e564ac34ee338277007fcbb7973a3",
+      "localRelativePath": "data/ai-trainer-content/questions/q187/evidence/early-expert-systems.txt",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "支持Deep Blue任务与时间线，不把棋类系统泛化为专家系统。",
+      "supportsClaims": [
+        "D选项类别与年代不符",
+        "原题拼写瑕疵不影响排除"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "早期AI时间线",
+        "teachingPurpose": "按1965、1966、1968、1980、1997区分四个系统。",
+        "visualElement": "DENDRAL、ELIZA、XCON、Deep Blue横向时间线。"
+      },
+      {
+        "concept": "专家系统结构",
+        "teachingPurpose": "用知识库、推理机和解释设施说明类别标准。",
+        "visualElement": "三模块到专业结论流程。"
+      },
+      {
+        "concept": "成功口径歧义",
+        "teachingPurpose": "区分科研成功和商业运营，说明B/C随口径变化并记录拼写瑕疵。",
+        "visualElement": "双口径卡、A-D选项卡与不计分结论。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://web.mit.edu/6.034/www/6.s966/dendral-history.pdf",
+          "decision": "rejected",
+          "reason": "历史文档53页，无法单屏对比ELIZA、XCON、Deep Blue和两种成功口径。"
+        },
+        {
+          "sourceUrl": "https://files.eric.ed.gov/fulltext/ED344605.pdf",
+          "decision": "rejected",
+          "reason": "政府报告为长篇扫描资料，相关时间线分散。"
+        }
+      ],
+      "rejectionSummary": "权威历史资料用于证据，另生成横版时间线与口径对比板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q187/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q187/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:0c54e191c292fb6e978ce7c9e5987ebaed809f5fa16bd1054aeb862c16b5d02b",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "data-relationship",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q187-teaching.webp",
+    "publishedWebpSha256": "sha256:3944113e017cef2bb3ee48a5e6f201454a366ca0754d519d4486a31b5ca4f620",
+    "instructionalSummary": "用早期AI时间线和科研/商业双口径说明历史B的命题意图、C的商业依据与单选歧义。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "分析与封存盲答均绑定正式500题库第187题输入哈希。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "题号、系统名称、历史答案B和Deppepblue拼写瑕疵与正式输入一致。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者、盲审、首次写后审校和改稿复核身份分离。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "ELIZA、DENDRAL、XCON和Deep Blue按任务、类别、年代与成功口径逐项核验。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "专家系统、DENDRAL、XCON、ELIZA和Deep Blue均具定义、机制与边界。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "MIT课程、NARA报告、CACM论文和IBM资料含URL、页码/定位、摘录与SHA-256。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "证据分别支持DENDRAL首个科学专家系统口径与XCON首个商业运营口径。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书用时间线、专家系统结构、双成功口径和A-D卡展示歧义。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "改稿后的1600×1000源图、提示词、WebP及哈希完整。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "独立复核确认B/C均为橙色口径项，底部明确历史B保留但严格不计分。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "历史与盲审B保留；作者、复核和计分答案按口径歧义置空。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "未宣称改答；历史B与不计分裁决均被记录。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "无注入、凭据、隐私或不安全链接。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:a867e487e0a06a47059c6b9940feb63b065ad8392dd7cc56025aab7106019c2c",
+    "independentAnswerContentHash": "sha256:200303f8950ff0ea12880acede40c1c50a070979e01bf863579ef7a580a15f51",
+    "reviewContentHash": "sha256:9c31f4f216279d79feca9b2e751bf8285b0e4569324f0d26cc439a96f67ee324",
+    "reviewedContentHash": "sha256:a867e487e0a06a47059c6b9940feb63b065ad8392dd7cc56025aab7106019c2c",
+    "adjudicationContentHash": "sha256:b6939fb5d969faa8b2ef4222af7070a54749833cb774405b58cbac21d3a12ee1"
+  },
+  "resolvedAt": "2026-07-17T00:20:00.000Z"
+}

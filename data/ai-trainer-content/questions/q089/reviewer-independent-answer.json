@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 89,
+  "inputContentHash": "sha256:23fb544460b55ef2ecf200f9acc8ffe2c6ec0f241297c5e484fe641c85257da2",
+  "reviewerAgent": "reviewer:q089-blind-independent-20260716",
+  "reviewStage": "blind-independent-answer",
+  "independentAnswer": "D",
+  "confidence": "medium",
+  "rationale": "按常见入门机器学习分类，D 决策树通过带标签样本学习划分规则，主要用于分类或回归，属于监督学习，因此是不属于无监督学习的预期答案。A 密度聚类依据样本密度发现簇结构，属于无监督聚类；B BIRCH 是面向大规模数据的层次聚类方法，也属于无监督学习。C 神经网络是宽泛的模型结构家族，既可用于监督学习，也存在自编码器、自组织映射等无监督用法，所以不能把‘神经网络’整体断言为不属于无监督学习。由此在标准教材口径下 D 是唯一最佳答案。",
+  "uncertaintyReasons": [
+    "C‘神经网络’不是单一算法且跨越监督、无监督和自监督等学习范式；若命题材料把它默认缩窄为普通有标签神经网络，C 也可能被误判为非无监督项，因此选项表述存在一定类别粒度不一致。"
+  ],
+  "blindReviewDeclaration": {
+    "authorAnalysisRead": false,
+    "authorIdentityKnown": false,
+    "allowedInputs": [
+      "question",
+      "questionType",
+      "options"
+    ]
+  },
+  "createdAt": "2026-07-16T02:48:14.254+08:00"
+}

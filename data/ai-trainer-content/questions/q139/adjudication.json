@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 139,
+  "inputContentHash": "sha256:6a3d1303831d4fc3b4c7f3fba7f3cac350f1d97ec9bd1e9b53999c3ec1fe1a0f",
+  "authorAgent": "author:q139-content-author",
+  "reviewerAgent": "reviewer:q139-zero-contact-blind-20260716",
+  "adjudicatorAgent": "adjudicator:q139-third-party-20260716",
+  "analysisContentHash": "sha256:c042514856948da83c91422c01af96afff2f6ddb73ed626a51e9dbb1c446caa1",
+  "reviewContentHash": "sha256:8414a773f4609863068c8073d9177fb11ddbdb8ee3fe79026df1d91d74f5155d",
+  "issueSummary": "作者与复核均判 ambiguous；盲审独立答案为 D 但置信度 medium，并承认 C 分类风险。Azure 官方文档既将删除、替换、推断列为缺失值处理，又将清理输出称为可复用的转换；AWS 将数据标注定义为添加标签。题干未限定严格方法分类或工具流水线分类，C 与 D 均存在被排除的路径，无法唯一评分。",
+  "competingAnswers": [
+    {"role":"source","answer":"D","rationale":"封存 sourceAnswer 为 D；Azure 明确支持删除、替换或推断缺失值，但同页称清理输出为转换，不能排除 C 的工具分类路径。"},
+    {"role":"author","answer":null,"rationale":"作者分析将 D 视为标注语义排除项，同时指出 C 在严格分类下也可能是不包括项，题干缺少分类口径，故 proposedAnswer 与 gradingAnswer 均为 null。"},
+    {"role":"reviewer","answer":"D","rationale":"盲审独立选择 D（medium），但 uncertaintyReasons 明确承认 C 也可能是不包括项，因题干未说明分类口径而存在唯一性不确定。"}
+  ],
+  "decision": {
+    "status":"ambiguous",
+    "originalAnswer":"D",
+    "finalAnswer":null,
+    "gradingAnswer":null,
+    "correction":{"required":false,"originalAnswer":"D","newAnswer":null,"reason":null,"evidenceIds":[]},
+    "rationale":"裁决为 ambiguous，不构成答案修正。q139-evidence-01 证明删除及替换/推断是缺失值处理；q139-evidence-02 显示同一清理组件输出可复用的转换定义，支持将 C 归入工具/流水线转换的分类风险；q139-evidence-03 将数据标注定义为向原始数据添加标签，支持 D 在严格语义下为不包括项。由于题干未指定严格专门方法 taxonomy 还是实现流水线 taxonomy，C 与 D 形成双重排除风险，现有证据不足以唯一评分。保留 sourceAnswer D 仅作历史记录，最终及计分答案置空。"
+  },
+  "adjudicationGates":{"agentIdentitySeparated":true,"evidenceSufficient":true,"questionHasUniqueAnswer":false,"correctionAuditComplete":true},
+  "resolvedAt":"2026-07-16T20:00:00+08:00"
+}

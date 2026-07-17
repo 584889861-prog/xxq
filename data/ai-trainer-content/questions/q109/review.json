@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 109,
+  "inputContentHash": "sha256:b0ba78c7cbed676daf235cf38a4632c79779fb68fb7e27c920ee97462d8c9977",
+  "authorAgent": "author:q109-reasonableness-data-check-20260716",
+  "reviewerAgent": "reviewer:q109-zero-contact-20260716",
+  "reviewedContentHash": "sha256:118c9f1101946517af636319a6d7934b3dd823a710d9163b90ac81e1f80712ad",
+  "independentAnswerDocumentHash": "sha256:1d796b5567331b0f59d3230bfeaaf9b8c16c172db3a5d7a7ac4155f70c77a686",
+  "independentAnswer": "C",
+  "authorProposedAnswer": "C",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "按题干、A至D选项和原答案C重新计算输入哈希为sha256:b0ba78c7cbed676daf235cf38a4632c79779fb68fb7e27c920ee97462d8c9977，与作者输入、作者分析和封存盲答完全一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "不可变输入、封存盲答、作者分析、七条证据、视觉说明和本复核文档均绑定第109题，目录、资产名称与题号一致。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份author:q109-reasonableness-data-check-20260716与复核者身份reviewer:q109-zero-contact-20260716不同；复核者在作者开始前已封存独立答案C和high置信度，二阶段才读取作者产物。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A识别变量、B确定变量与项目的关系、C网络安全、D验证数据集四项均有独立结论与理由。A、B、D被谨慎定位为作用于变量、项目语义和数据集的过程动作，C被定位为领域或横切关注面，且没有把重要性误作流程归属。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "合理性检查、识别变量、解释变量与响应变量、变量—项目关系、变量关系、数据验证、数据集验证、合理性与有效性、网络安全、概念层级十组术语均含定义、机制、边界与关联概念；尤其保留相关不等于因果、通过验证不等于完全真实的必要限制。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "七条证据均登记sourceId、公开HTTPS地址、定位、短摘录、摘录SHA-256、检索时间、用途边界和支持主张。七个摘录哈希、四个本地证据工件哈希、工件内逐字存在性、catalog路径、catalog用途授权均复算通过；EPA、NIST CSRC、NIST数据集指南第12页及NIST CSF发布页的当前官方文本也已逐字回查一致。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "EPA直接支持变量分布、变量关系、异常和后续分析属于数据探索活动，但不定义题干所谓统一‘合理测试三步法’；作者明确保留该边界。NIST术语表直接把数据验证定义为依据预设测试判断可接受性的过程，NIST数据集指南又明确数据集整体及其中对象可接受生命周期验证；NIST CSF把网络安全组织为独立风险管理框架和六功能生命周期。A与B的题面措辞仍是基于选项层级和数据语境的解释，而非伪称权威逐字标准，证据使用没有越界。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "六组概念绑定分别落到识别变量、变量—项目关系、验证数据集、A→B→D连续数据检查链、网络安全层级边界以及四选项映射与术语提示；流程、层级、实体、关系和箭头结构均实际出现。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "提示词、PNG源图和正式WebP均存在并可正常解码。PNG与WebP均实测1600×1000；PNG实算哈希sha256:c5ac61561b2b21c2aee14b7b8a215f377e22eebc866bab0af466e95e97f8c844，WebP实算哈希sha256:d4caf7c4ec5d73187a1788c5202aebf52b54f52face56aea65210486598a563d，与作者声明完全一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "已逐张目视核对源PNG与发布WebP：步骤①明确字段、类型、单位和取值范围；步骤②把变量连接项目目标并表现方向、强度与业务逻辑；步骤③按预设规则检查并记录完整性、有效性和一致性。网络安全被放在流程外的领域或横切关注面框中，C带红叉；底部还明确提示‘合理测试’并非统一标准名称。中文、选项、箭头和结论均清晰一致。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "原答案、作者proposedAnswer、作者gradingAnswer、逐项分析、记忆口诀、教学图和封存独立答案均指向C；作者状态为confirmed，本复核answerComparison为agrees，未发生静默纠错或答案漂移。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者完整保留originalAnswer=C，correction.required为false，newAnswer=C，reason为null且evidenceIds为空；本题不改变计分答案，不需要第三方纠错裁决。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "分析、证据、提示词和视觉说明仅使用公开HTTPS来源及仓库相对路径，未发现HTML脚本、敏感凭据、密钥、Cookie、父目录跳转、不安全URL或可执行注入。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "C",
+    "reason": "封存盲答与作者分析独立一致选择C，且内容、证据、哈希和视觉门禁全部通过。题干‘合理测试’未给出行业、标准或定义，官方检索也只显示reasonableness check会依具体项目使用范围、比较、异常、业务预期等不同规则，因此不能把A、B、D冒充成某一权威逐字规定的固定三步法。作者已主动保留这一术语边界，答案建立在四项的语法、对象和抽象层级上：A识别变量、B确定变量与项目的关系、D验证数据集都是对数据分析对象执行的动作，可形成理解变量、建立语义关系、验证数据的连贯工作链；C网络安全则是保护网络、系统、资产与数据的专业领域或横切约束。EPA资料支持变量分布、变量关系和异常属于数据探索，NIST数据验证定义及数据集指南支持D确为数据过程动作，NIST CSF又证明网络安全拥有独立风险管理框架和生命周期。现有证据不把网络安全的重要性降级，只证明它不是这条数据合理性检查链中的同层级基本步骤。因此原答案C唯一、无需纠错，可按C计分。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-16T06:03:10.3462536+08:00"
+}

@@ -1,0 +1,550 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 80,
+  "inputContentHash": "sha256:56c4f71ba248fcf6756bc8f7d8e0a3926de0de52ebed5da8d4e5a3190c3e0eea",
+  "authorAgent": "author:q080-workflow-components-20260716",
+  "reviewerAgent": "reviewer:q080-fresh-blind-20260716",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "A",
+  "authorAnswer": "A",
+  "reviewerAnswer": "A",
+  "finalAnswer": "A",
+  "gradingAnswer": "A",
+  "correction": {
+    "required": false,
+    "originalAnswer": "A",
+    "newAnswer": "A",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "数据集成与转换流程",
+    "knowledgePoint": "转换流程的组件与节点连接",
+    "secondaryChapter": "工作流图中的 Step 与 Hop",
+    "difficulty": "容易",
+    "tags": [
+      "转换流程",
+      "组件",
+      "Step",
+      "Hop",
+      "字段",
+      "工作流图",
+      "PDI"
+    ]
+  },
+  "explanation": {
+    "examPoint": "本题考查转换流程的图模型层级：组件或 Step 是流程图节点，Hop 或 Connection 是节点之间的边；字段随数据流经过节点，工具和模块位于图结构之外或更高层。",
+    "reasoningSteps": [
+      "先识别题干结构：空格后接“及其之间的节点连接”，因此空格应填可以作为多个图节点、彼此通过连接形成流程的对象。",
+      "用通用工作流术语核对：Talend 官方把 Job Design 定义为由一个或多个相互连接的 components 构成，并用组件间连接和关系规定动作次序与性质。",
+      "用 PDI 对象模型落地：Transformation 是由逻辑任务 Steps 构成的数据流和有向图，Step 是转换的构建块。",
+      "核对连接边：PDI 的 Hop 连接 Step，表示数据流方向并传递数据和 schema metadata；它是边，不是另一个业务节点。",
+      "排除字段：字段值和 schema metadata 会从一个 Step 传到下一个 Step，说明字段是流经节点的数据或结构描述，不是构成流程的节点。",
+      "排除工具：Spoon、Talend Studio、Design tab 和 canvas 是添加、配置、连接组件的设计环境，承载整个流程而不是流程内部的节点集合。",
+      "排除模块：模块、组件库或功能分类可以组织和提供组件，但两家官方图模型在流程节点层使用的是 component 或 Step，而不是 module。",
+      "因此只有 A 与“多个节点加节点连接”的同层结构直接对应，原答案 A 成立。"
+    ],
+    "terminology": [
+      {
+        "term": "转换流程",
+        "definition": "把输入数据依次交给若干处理节点，并通过连接关系形成数据流的图形化处理过程。",
+        "mechanism": "节点执行读取、清洗、转换或输出等任务，连接边把数据从源节点传到目标节点。",
+        "boundary": "转换流程描述的是图结构与数据处理，不等同于承载它的某个具体客户端或文件格式。",
+        "relatedConcepts": [
+          "组件",
+          "Step",
+          "Hop",
+          "数据流"
+        ]
+      },
+      {
+        "term": "组件",
+        "definition": "流程图中承担一项具体处理职责的可配置构建块，是题干对不同产品节点对象的通用称谓。",
+        "mechanism": "组件接收输入数据，执行读取、过滤、映射、计算或写出等操作，再把结果交给连接的后续组件。",
+        "boundary": "组件是节点层概念；组件库、模块和工具可以组织或承载组件，但不等于流程节点本身。",
+        "relatedConcepts": [
+          "Step",
+          "节点",
+          "Connection"
+        ]
+      },
+      {
+        "term": "PDI Step",
+        "definition": "Pentaho Data Integration Transformation 中的逻辑任务节点和基本构建块。",
+        "mechanism": "每个 Step 执行特定任务，例如读文件、过滤数据或写数据库，并通过 Hop 与其他 Step 连接。",
+        "boundary": "Step 是 PDI 的具体对象名；其他工具可能称为 component、operator 或 task，题目用“组件”作通用概括。",
+        "relatedConcepts": [
+          "Transformation",
+          "Hop",
+          "构建块"
+        ]
+      },
+      {
+        "term": "Hop 或 Connection",
+        "definition": "连接两个流程节点的有向边，用于表达数据从源节点到目标节点的流动关系。",
+        "mechanism": "Hop 传递数据和 schema metadata，并用箭头表示方向；Connection 还可描述组件间动作关系。",
+        "boundary": "Transformation 中的 Hop 主要决定数据流方向，不应简单理解为节点固定串行启动的执行先后。",
+        "relatedConcepts": [
+          "边",
+          "数据路径",
+          "schema metadata"
+        ]
+      },
+      {
+        "term": "有向图",
+        "definition": "由节点和带方向的边组成的图结构，转换流程可据此表达数据处理与流向。",
+        "mechanism": "组件或 Step 作为顶点，Hop 或 Connection 作为边，箭头从输入处理指向后续处理。",
+        "boundary": "图上的视觉先后不必等于运行线程的严格启动顺序；PDI 的多个 Step 可以并行运行。",
+        "relatedConcepts": [
+          "节点",
+          "边",
+          "Transformation"
+        ]
+      },
+      {
+        "term": "字段",
+        "definition": "数据行中的命名数据项，以及 schema 中对名称、类型等结构信息的描述。",
+        "mechanism": "字段值随数据行经过 Hop 从一个 Step 传到下一个 Step，节点可读取、修改、新增或删除字段。",
+        "boundary": "字段是节点处理和传递的数据载荷，不是流程图的组件节点，也不是连接边。",
+        "relatedConcepts": [
+          "数据行",
+          "schema metadata",
+          "字段值"
+        ]
+      },
+      {
+        "term": "模块或组件库",
+        "definition": "用于按功能组织、分类、复用或提供组件的较高层资源边界。",
+        "mechanism": "设计者从组件库或功能分类中选取处理组件，再把组件放入流程画布并建立连接。",
+        "boundary": "具体产品可以使用“模块”描述更大功能单元，但在本题所依据的 Job 和 Transformation 图模型中，节点通用称谓是组件或 Step。",
+        "relatedConcepts": [
+          "组件库",
+          "功能分类",
+          "复用"
+        ]
+      },
+      {
+        "term": "工具或设计环境",
+        "definition": "用于创建、配置、连接、调试和运行整个转换流程的软件环境。",
+        "mechanism": "Spoon 或 Talend Studio 提供画布、组件库、属性面板、连接操作和执行能力。",
+        "boundary": "工具承载完整流程，层级高于流程内部节点；不能把工具本身填入“多个对象及其节点连接”的节点位置。",
+        "relatedConcepts": [
+          "Spoon",
+          "Talend Studio",
+          "canvas"
+        ]
+      },
+      {
+        "term": "schema metadata",
+        "definition": "描述数据行字段名称、类型、顺序等结构的信息。",
+        "mechanism": "PDI 的 Hop 允许 schema metadata 从一个 Step 传到另一个 Step，使后续节点知道可用字段。",
+        "boundary": "schema metadata 描述在边上流动的数据结构，不是流程节点或设计工具。",
+        "relatedConcepts": [
+          "字段",
+          "Hop",
+          "元数据"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "correct",
+        "reason": "组件是流程图节点的通用称谓。Talend 官方直接使用 components connected together；PDI 中同层对象叫 Step，Step 是 Transformation 的构建块并通过 Hop 相连。题干所述“组成部分及其之间的节点连接”与该结构完全对应。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "模块可以是组织、分类或复用功能的外层概念，组件库也可以向画布提供组件；但在 Talend Job 与 PDI Transformation 的流程节点层，正式节点称谓是 component 或 Step，模块不是本题要求的节点通用名称。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "字段值和 schema metadata 会沿 Hop 从一个 Step 传到另一个 Step，字段是节点处理与传递的数据载荷。它既不是流程节点，也不是节点之间的连接，因此不能填入题干。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "工具或 Studio 提供设计画布、组件库、配置、连接和运行能力，承载整个转换流程。它位于流程图外层，不是由多个同类对象通过节点连接组成流程时的内部节点。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "工作流图的节点与边",
+      "PDI Transformation、Step 与 Hop",
+      "Talend Job Design 与 Component",
+      "字段和 schema metadata 的数据流",
+      "流程对象与设计工具的层级",
+      "数据流方向与执行顺序的区别"
+    ],
+    "commonPitfalls": [
+      "把字段画成流程节点。字段会被 Step 处理并沿 Hop 传递，但它是数据载荷。",
+      "把工具名称当作流程内部组件。Spoon 或 Talend Studio 承载画布和整个流程，层级更高。",
+      "看到组件库或功能模块就选择模块。库和模块负责组织或提供组件，真正放在画布上并通过连接成图的是组件或 Step。",
+      "把 Hop 箭头误解为严格串行启动顺序。PDI 官方说明 Step 可并行运行，Hop 主要表达数据流方向。",
+      "只记 PDI 的 Step 专名而忽略题目使用通用称谓。Talend 官方的 components connected together 直接说明 A 的跨工具抽象。"
+    ],
+    "memoryAid": "记住“工具包住图，模块供节点，组件放进图，字段沿边走”：本题问流程内部由什么及其连接组成，选组件 A；在 PDI 中就是 Step 节点加 Hop 边。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q080-evidence-01",
+      "sourceId": "pentaho-pdi-steps-hops-q080",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/basic-concepts-of-pdi",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Transformations"
+      },
+      "excerpt": "A transformation is a network of logical tasks called steps. Transformations are essentially data flows.",
+      "excerptSha256": "sha256:da5b558fab1002de88dd70a9c52fe198604f187ae16acbaa995323a0e04d5d0d",
+      "sourceArtifactSha256": "sha256:ecf8db169c4229dbc70524f5f08208026d965564d84297dad3265d77ffb1dda5",
+      "localRelativePath": "data/ai-trainer-content/questions/q080/evidence/pentaho-pdi-steps-hops.md.txt",
+      "retrievedAt": "2026-07-16T01:33:30+08:00",
+      "usageBoundary": "用于确认 PDI Transformation 由逻辑任务 Step 构成并表现为数据流；不要求其他工作流产品也使用 Step 这一专名。",
+      "supportsClaims": [
+        "转换流程由多个逻辑任务节点构成。",
+        "PDI 中题干的组件层对应 Step。"
+      ]
+    },
+    {
+      "evidenceId": "q080-evidence-02",
+      "sourceId": "pentaho-pdi-steps-hops-q080",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/basic-concepts-of-pdi",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Transformations"
+      },
+      "excerpt": "The transformation is, in essence, a directed graph of a logical set of data transformation configurations.",
+      "excerptSha256": "sha256:09be648253abe5622198f5e98053f6d71d40013b7b8973cc6ece048e687a79b7",
+      "sourceArtifactSha256": "sha256:ecf8db169c4229dbc70524f5f08208026d965564d84297dad3265d77ffb1dda5",
+      "localRelativePath": "data/ai-trainer-content/questions/q080/evidence/pentaho-pdi-steps-hops.md.txt",
+      "retrievedAt": "2026-07-16T01:33:30+08:00",
+      "usageBoundary": "用于建立节点加有向边的图模型；不把所有转换流程限制为完全相同的运行时并发模型。",
+      "supportsClaims": [
+        "Transformation 可抽象为有向图。",
+        "题干的节点连接应按图结构理解。"
+      ]
+    },
+    {
+      "evidenceId": "q080-evidence-03",
+      "sourceId": "pentaho-pdi-steps-hops-q080",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/basic-concepts-of-pdi",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Transformation Steps and Hops Example"
+      },
+      "excerpt": "The two main components associated with transformations are steps and hops:",
+      "excerptSha256": "sha256:d6814192405ff3d7ce1bb2bb53444f4ad5c156f72cb4354293f1fc397c0c89e5",
+      "sourceArtifactSha256": "sha256:ecf8db169c4229dbc70524f5f08208026d965564d84297dad3265d77ffb1dda5",
+      "localRelativePath": "data/ai-trainer-content/questions/q080/evidence/pentaho-pdi-steps-hops.md.txt",
+      "retrievedAt": "2026-07-16T01:33:30+08:00",
+      "usageBoundary": "用于确认 PDI 转换的主要图组成是 Step 和 Hop；题干已把连接单列，因此空格对应节点组件。",
+      "supportsClaims": [
+        "PDI 官方把 Step 与 Hop 称为转换的两个主要组成。",
+        "A 与题干剩余的节点层直接对应。"
+      ]
+    },
+    {
+      "evidenceId": "q080-evidence-04",
+      "sourceId": "pentaho-pdi-steps-hops-q080",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/basic-concepts-of-pdi",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Steps"
+      },
+      "excerpt": "Steps are the building blocks of a transformation, for example a text file input or a table output.",
+      "excerptSha256": "sha256:9fcab84028a355ba0e4d72aa570c6823b6c0cf30eae2e60c34deb687999c1e1a",
+      "sourceArtifactSha256": "sha256:ecf8db169c4229dbc70524f5f08208026d965564d84297dad3265d77ffb1dda5",
+      "localRelativePath": "data/ai-trainer-content/questions/q080/evidence/pentaho-pdi-steps-hops.md.txt",
+      "retrievedAt": "2026-07-16T01:33:30+08:00",
+      "usageBoundary": "用于确认 Step 是转换的构建块；输入和输出只是示例，不表示 Step 类型仅限两种。",
+      "supportsClaims": [
+        "Step 是转换流程的构建块和节点。",
+        "组件比模块、字段或工具更符合题干。"
+      ]
+    },
+    {
+      "evidenceId": "q080-evidence-05",
+      "sourceId": "pentaho-pdi-steps-hops-q080",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/basic-concepts-of-pdi",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Steps"
+      },
+      "excerpt": "You can add a step by dragging it from the Design tab onto the canvas, or by double-clicking the step.",
+      "excerptSha256": "sha256:2ae95c75a1202f348b5f49dae87ee566eb9b5028aa9f06615f9fb817aa5b2386",
+      "sourceArtifactSha256": "sha256:ecf8db169c4229dbc70524f5f08208026d965564d84297dad3265d77ffb1dda5",
+      "localRelativePath": "data/ai-trainer-content/questions/q080/evidence/pentaho-pdi-steps-hops.md.txt",
+      "retrievedAt": "2026-07-16T01:33:30+08:00",
+      "usageBoundary": "用于区分 Step 节点与承载它的 Design tab、canvas 设计环境；不把界面操作视为所有版本唯一入口。",
+      "supportsClaims": [
+        "Step 被放置到设计画布中。",
+        "工具和画布位于节点之外的承载层。"
+      ]
+    },
+    {
+      "evidenceId": "q080-evidence-06",
+      "sourceId": "pentaho-pdi-steps-hops-q080",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/basic-concepts-of-pdi",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Hops"
+      },
+      "excerpt": "Hops are data pathways that connect steps together and allow schema metadata to pass from one step to another.",
+      "excerptSha256": "sha256:2c31b8e05c856cbcb95d23dec614c75ebdf193fd0b5b4b4d6eb751ab9896b22c",
+      "sourceArtifactSha256": "sha256:ecf8db169c4229dbc70524f5f08208026d965564d84297dad3265d77ffb1dda5",
+      "localRelativePath": "data/ai-trainer-content/questions/q080/evidence/pentaho-pdi-steps-hops.md.txt",
+      "retrievedAt": "2026-07-16T01:33:30+08:00",
+      "usageBoundary": "用于确认 Hop 是连接 Step 的数据路径，并可传递 schema metadata；不把 metadata 本身当成连接或节点。",
+      "supportsClaims": [
+        "Hop 是组件或 Step 之间的连接边。",
+        "schema metadata 在连接上流动。"
+      ]
+    },
+    {
+      "evidenceId": "q080-evidence-07",
+      "sourceId": "pentaho-pdi-steps-hops-q080",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/basic-concepts-of-pdi",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Step Hover Menu"
+      },
+      "excerpt": "The data stream flows through steps to the various steps in a transformation. Hops are represented in Spoon as arrows. Hops allow data to be passed from step to step, and also determine the direction and flow of data through the steps.",
+      "excerptSha256": "sha256:ca22e72386648156186da4bdd6971e1bb555b5354f901ed16f5fbc7bb06e096c",
+      "sourceArtifactSha256": "sha256:ecf8db169c4229dbc70524f5f08208026d965564d84297dad3265d77ffb1dda5",
+      "localRelativePath": "data/ai-trainer-content/questions/q080/evidence/pentaho-pdi-steps-hops.md.txt",
+      "retrievedAt": "2026-07-16T01:33:30+08:00",
+      "usageBoundary": "用于说明数据流经 Step、Hop 在 Spoon 中表现为箭头并决定方向；不把视觉箭头理解为固定串行启动。",
+      "supportsClaims": [
+        "组件是数据流经过的节点。",
+        "节点连接以箭头表示并确定数据流方向。"
+      ]
+    },
+    {
+      "evidenceId": "q080-evidence-08",
+      "sourceId": "pentaho-pdi-steps-hops-q080",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/basic-concepts-of-pdi",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Hops and fields"
+      },
+      "excerpt": "Loops are not allowed in transformations because Spoon depends heavily on the previous steps to determine the field values that are passed from one step to another.",
+      "excerptSha256": "sha256:1862d3d061eb921fddb53e122b6139b2ed6e81a727d1d8f47347424471e6acd2",
+      "sourceArtifactSha256": "sha256:ecf8db169c4229dbc70524f5f08208026d965564d84297dad3265d77ffb1dda5",
+      "localRelativePath": "data/ai-trainer-content/questions/q080/evidence/pentaho-pdi-steps-hops.md.txt",
+      "retrievedAt": "2026-07-16T01:33:30+08:00",
+      "usageBoundary": "仅用句中 field values 从 Step 传向 Step 的事实界定字段层级；不把禁止循环这一 PDI 规则外推到所有工作流产品。",
+      "supportsClaims": [
+        "字段值在 Step 之间传递。",
+        "字段是数据载荷而不是流程节点。"
+      ]
+    },
+    {
+      "evidenceId": "q080-evidence-09",
+      "sourceId": "qlik-talend-job-components-q080",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://help.qlik.com/talend/en-US/studio-user-guide/8.0-R2025-12/what-is-job-design",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "What is a Job design"
+      },
+      "excerpt": "A Job Design is a graphical design, of one or more components connected together, that allows you to set up and run dataflow management processes.",
+      "excerptSha256": "sha256:2755c028f7361326059d057f4615719212d94ef43fbda1927b5f470ca56ade0d",
+      "sourceArtifactSha256": "sha256:31e7f4973a52a5eb4eb443860b4ce70570f6b1308114fd0c2740de944aa80b2c",
+      "localRelativePath": "data/ai-trainer-content/questions/q080/evidence/talend-job-components-connections.html.txt",
+      "retrievedAt": "2026-07-16T01:33:30+08:00",
+      "usageBoundary": "用于跨工具确认 Job 图由相互连接的 components 构成；不把 Talend Job 与 PDI Transformation 的全部运行语义视为相同。",
+      "supportsClaims": [
+        "组件及组件间连接构成图形化数据流设计。",
+        "A 是题干通用表述的直接匹配项。"
+      ]
+    },
+    {
+      "evidenceId": "q080-evidence-10",
+      "sourceId": "qlik-talend-job-components-q080",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://help.qlik.com/talend/en-US/studio-user-guide/8.0-R2025-12/what-is-job-design",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Design a Job in Talend Studio"
+      },
+      "excerpt": "put in place data integration and data service actions using a library of technical components.",
+      "excerptSha256": "sha256:84ab3bf9d02958573aa275610f74dc881ac5ddd03bdefaf4907bf472a707e172",
+      "sourceArtifactSha256": "sha256:31e7f4973a52a5eb4eb443860b4ce70570f6b1308114fd0c2740de944aa80b2c",
+      "localRelativePath": "data/ai-trainer-content/questions/q080/evidence/talend-job-components-connections.html.txt",
+      "retrievedAt": "2026-07-16T01:33:30+08:00",
+      "usageBoundary": "用于区分 Talend Studio、技术组件库和被放入 Job 的组件；不将组件库本身视为流程节点。",
+      "supportsClaims": [
+        "Talend Studio 从技术组件库提供组件。",
+        "工具和组件库处在组件节点之外的承载或资源层。"
+      ]
+    },
+    {
+      "evidenceId": "q080-evidence-11",
+      "sourceId": "qlik-talend-job-components-q080",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://help.qlik.com/talend/en-US/studio-user-guide/8.0-R2025-12/what-is-job-design",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Design a Job in Talend Studio"
+      },
+      "excerpt": "set connections and relationships between components in order to define the sequence and the nature of actions.",
+      "excerptSha256": "sha256:c20fa2b3a56df7e5bebfed18f3048c65f41957107fdc8e93a43871385b31e464",
+      "sourceArtifactSha256": "sha256:31e7f4973a52a5eb4eb443860b4ce70570f6b1308114fd0c2740de944aa80b2c",
+      "localRelativePath": "data/ai-trainer-content/questions/q080/evidence/talend-job-components-connections.html.txt",
+      "retrievedAt": "2026-07-16T01:33:30+08:00",
+      "usageBoundary": "用于确认连接和关系建立在 components 之间；Talend 的 connection 类型和 PDI Hop 细节不必完全相同。",
+      "supportsClaims": [
+        "组件之间的连接定义动作的次序和性质。",
+        "题干的连接对象应是组件节点。"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "工具、流程与节点的嵌套层级",
+        "teachingPurpose": "用外层边框避免把工具误当流程内部节点。",
+        "visualElement": "最外层框标注工具或设计环境，内部框标注转换或 Job 流程图，三个组件或 Step 节点位于内部画布。"
+      },
+      {
+        "concept": "组件节点与连接边",
+        "teachingPurpose": "把题干中的组成部分和节点连接映射到图论中的节点与边。",
+        "visualElement": "输入、清洗、输出三个组件或 Step 以矩形节点呈现，节点之间的粗箭头标注 Hop 或 Connection 等于连接边。"
+      },
+      {
+        "concept": "字段的数据载荷角色",
+        "teachingPurpose": "防止把字段误选为流程主要节点。",
+        "visualElement": "id、name、amount 字段标签放在箭头数据流上，说明字段随数据行流经节点而不是节点。"
+      },
+      {
+        "concept": "模块或组件库边界",
+        "teachingPurpose": "说明模块可以组织或提供组件，但不位于本题的流程节点层。",
+        "visualElement": "模块或组件库位于画布侧边，通过虚线箭头向内部流程提供组件，没有被画进主数据流。"
+      },
+      {
+        "concept": "四选项层级对比",
+        "teachingPurpose": "直接比较组件、模块、字段和工具在转换架构中的位置。",
+        "visualElement": "下方 A 卡把组件标为流程节点和构建块并盖答案 A 圆章，B、C、D 分别标为外层组织概念、数据载荷和设计运行环境。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/basic-concepts-of-pdi",
+          "decision": "rejected",
+          "reason": "Pentaho 官方页面包含 Transformation Steps and Hops 示例，但没有同时把模块、字段、工具放入统一层级并完成四选项对比。"
+        },
+        {
+          "sourceUrl": "https://help.qlik.com/talend/en-US/studio-user-guide/8.0-R2025-12/what-is-job-design",
+          "decision": "rejected",
+          "reason": "Talend 官方页面直接定义 components connected together，但没有一张可直接复用的图同时展示字段流、外层工具边界和本题四项结论。"
+        }
+      ],
+      "rejectionSummary": "两份官方资料分别给出 Step/Hop 和 components/connections 的权威对象模型，但现有图示不能同时表达节点、边、字段载荷、模块与工具外层边界以及四选项排除理由，因此采用受官方文字证据约束的原创教学板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "workflow-graph-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q080/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q080/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:4c092f3b74e5b2a84745bd747240b32e3fbbcfa23980334464897cfcef6eae69",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "structure",
+        "hierarchy",
+        "comparison",
+        "entities",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q080-teaching.webp",
+    "publishedWebpSha256": "sha256:a176c0c93712c68b85b7fcc6e1cdaa837f6a2eade3f13c66685b53a89af236f2",
+    "instructionalSummary": "1600×1000 横版板书用嵌套边框展示工具或设计环境、转换或 Job 流程图与内部组件节点的层级；三个组件或 Step 通过 Hop 或 Connection 箭头连成数据流，字段标签随箭头和节点流动，模块或组件库只从外部提供组件。下方四卡对比明确 A 是节点层，B、C、D 分别属于外层组织、数据载荷和工具环境。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "作者分析与封存盲答登记相同的 q080 inputContentHash，题面快照一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "作者分析、封存盲答、11 条证据编号、两项官方证据工件和教学资产均归属于第080题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份为 author:q080-workflow-components-20260716，盲答与复核身份为 reviewer:q080-fresh-blind-20260716，身份符合分离要求。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A、B、C、D 均有独立分析，分别对应流程节点、外层组织或组件库、数据载荷与设计运行环境四个层级。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "解析完整区分组件、PDI Step、Hop 或 Connection、有向图、字段、schema metadata、模块或组件库以及工具或设计环境，并给出机制和边界。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "11 条证据可追溯到 Pentaho 与 Qlik Talend 两份官方工件；本地路径、工件 SHA-256、摘录 SHA-256 及 source-catalog 条目全部一致。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "Pentaho 官方证据直接支持 Transformation 是 Steps 构成的有向数据流、Step 是构建块、Hop 连接 Step 并传递 schema metadata、字段值在 Step 间流动；Qlik Talend 官方证据直接支持 Job Design 由相互连接的 components 构成，并区分 Studio、技术组件库和组件连接。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书分别绑定工具或设计环境、转换或 Job 画布、组件或 Step 节点、Hop 或 Connection 边、字段载荷、模块或组件库以及四选项层级对比。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "PNG 源图和发布 WebP 均为 1600×1000，文件路径、格式与 SHA-256 和作者登记完全一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "板书正确把输入、清洗、输出画成组件或 Step 节点，把 Hop 或 Connection 画成有向边，把 id、name、amount 放在数据流载荷位置，并将模块或组件库、工具或设计环境置于流程外层；未发现误导性连接或错误答案标记。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "封存盲答、作者 proposedAnswer、gradingAnswer、选项分析、记忆口诀和板书答案均为 A，且题型为单选，不存在答案表示冲突。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "原答案 A 被作者确认，correction.required 为 false，originalAnswer 与 newAnswer 均为 A，reason 为 null 且 evidenceIds 为空，未发生静默改答。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "证据均来自公开 HTTPS 官方文档，本地路径受题目目录和规范化发布图目录约束；未发现敏感信息、脚本注入、越界路径或不安全内容。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:d0db426f8064d960807f8d330b1ae0a123814503cb5150498d0d14ba3070b484",
+    "independentAnswerContentHash": "sha256:1af0b4edaed3e1a359e6204f342bb29f85f83d4bf84f4aa08716001cdf25ef6b",
+    "reviewContentHash": "sha256:5bff1bfe62454e46dfdafdd3ccd47f16670b3b2afb199ae2229474f6d31e7be5",
+    "reviewedContentHash": "sha256:d0db426f8064d960807f8d330b1ae0a123814503cb5150498d0d14ba3070b484",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-16T01:47:51.048+08:00"
+}

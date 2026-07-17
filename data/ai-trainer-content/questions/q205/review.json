@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 205,
+  "inputContentHash": "sha256:20d0b4fb077a1d891e23fc44cf40c24267e52f3186cd7190988f1988b2b5211f",
+  "authorAgent": "author:q205-open-region-line-annotation",
+  "reviewerAgent": "reviewer:q205-blind",
+  "reviewedContentHash": "sha256:54119db6ce792a445d5e6a6edd11156d8ccab9c5cdf4b326030b99e8f49cc1de",
+  "independentAnswerDocumentHash": "sha256:fb5e2c4bdc08fdea65462280f23339072d98c7c5f0710454698b67c4b6b7fe8c",
+  "independentAnswer": "D",
+  "authorProposedAnswer": "D",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "正式500题库、封存盲答与分析均绑定第205题输入哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "题号、开区域题干、四项和历史D一致。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "作者、盲答、出版社课件、工具文档和写后复核身份分离。"},
+    "optionCoverageComplete": {"passed": true, "notes": "曲线、多边形、框和线标注按上位类型与闭合性逐项核验。"},
+    "terminologyComplete": {"passed": true, "notes": "开区域、线标注、开放/闭合曲线和闭区域均含定义、机制与边界。"},
+    "evidenceTraceable": {"passed": true, "notes": "清华大学出版社PDF原页和CVAT文档含URL、页码/章节、短摘录与SHA-256；课件定位同时标明PDF物理页14和书内印刷页93。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "课件直接证明线标注包含直线和曲线，CVAT直接证明polyline不要求闭合。"},
+    "visualConceptBound": {"passed": true, "notes": "图绑定课件圈注、开放/闭合几何、分类树和四项层级。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "原课件裁片、1600×1000混合板书、提示词、WebP和哈希一致。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "图明确A是可能开放的子类而D是课程上位类型。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "历史、盲答、作者、复核和计分答案均为D。"},
+    "correctionAuditComplete": {"passed": true, "notes": "原答案D保留，没有答案修正。"},
+    "noUnsafeContent": {"passed": true, "notes": "内容为公开课件和几何示意，不含个人或敏感数据。"}
+  },
+  "findings": [
+    {"code": "CURVE_IS_SUBCLASS_NOT_ALWAYS_OPEN", "message": "A曲线可能开放也可能闭合，并且是D线标注的几何子类。", "severity": "minor", "requiredAction": "保持D为上位类型答案；解析和板书持续保留曲线闭合性边界。"}
+  ],
+  "verdict": {"status": "approved", "gradingAnswer": "D", "reason": "出版社课程把线标注定义为包含直线和曲线的上位类型，CVAT说明polyline无需闭合并用于路径/边界；D比只描述曲线子类的A完整。", "requiredActions": []},
+  "reviewedAt": "2026-07-17T17:22:00+08:00"
+}

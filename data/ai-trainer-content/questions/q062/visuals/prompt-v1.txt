@@ -1,0 +1,18 @@
+Create an original 1600×1000 landscape scientific-educational infographic board in simplified Chinese. Topic: “Kettle / Pentaho Data Integration 故障定位：日志是主线，时间戳是字段，配置与架构是排查上下文”. This must be a visual systems diagram, not a text poster, not a screenshot, no product logo, no decorative stock illustration.
+
+Visual style: clean professional technical courseware, off-white grid background, dark navy structure, cyan/blue healthy execution flow, amber warnings, red failures, green confirmed answer. Precise geometric connectors and strong hierarchy. Use generous whitespace and readable Chinese labels. No tiny paragraphs.
+
+Main composition:
+1. Across the upper-left and center, draw a concrete ETL pipeline with illustrated nodes and directional arrows: “输入数据” → “转换步骤” → “加载目标”. Show the conversion step failing with a red error badge. Continue a thick downward arrow labeled “产生日志事件”.
+2. Center panel titled “日志：故障定位主线”. Render a structured log stream with 4–5 realistic short lines, each visibly segmented into fields: “时间戳”, “级别 ERROR”, “执行ID”, “步骤名”, “错误消息”. Include a compact exception stack card showing “SQLException”, “at 写入数据库”, “连接被拒绝”. Use callout arrows from the fields to their role: “按时间关联”, “锁定一次执行”, “定位失败步骤”, “读取直接原因”.
+3. Beside the log stream, a step-metrics mini-table with columns “步骤 / 读入 / 写出 / 错误 / 行每秒”. Highlight “写入数据库” in red with 错误 1 and 写出 0. Connect “错误日志 + 步骤指标” to a magnifier node “定位故障”. From that node branch to three possible root-cause cards: “配置：凭据/地址”, “数据：字段/类型”, “架构：网络/资源”. Make clear that configuration and architecture are possible causes or investigation contexts, not the primary evidence carrier.
+4. On the right, show two explicit temporal lanes. Upper lane “执行后复盘” with arrows “查看日志 → 关联时间 → 定位步骤 → 修复”. Lower lane “运行中监控与处置” with “周期反馈 / 步骤指标” feeding a warning bell, then “失败分支 / Abort” and “邮件告警”. A boundary label must say: “被动查日志偏后处理；当前 PDI 可配置运行中反馈与失败处置”. Make the distinction visually obvious.
+5. Along the bottom, four compact comparison cards A–D with icons and one-line mechanisms:
+   A “日志” — green border and check, “记录执行、错误与上下文；首要定位资料”.
+   B “时间戳” — neutral blue, “日志中的关联字段，不是独立定位机制”.
+   C “架构” — neutral, “系统层排查范围，需由证据指向”.
+   D “配置” — neutral, “可能的故障原因/修复对象，不等于定位记录”.
+   Make A visually unique as the single best answer; do not mark B/C/D as absurd, only distinguish their boundaries.
+6. Add a small version note, legible but secondary: “Kettle 是 PDI 的常用旧称；日志字段与监控能力随版本、部署方式和配置而异”.
+
+Required visual structures: end-to-end flow, branching relationships, causal arrows, log-field anatomy, step-metrics table, post-run versus in-run comparison, A–D answer comparison. Emphasize mechanism and boundary. Ensure all arrows terminate clearly and all Chinese text is correctly rendered. No people, no mascots, no photographic scenes, no long prose blocks, no gradients that reduce readability.

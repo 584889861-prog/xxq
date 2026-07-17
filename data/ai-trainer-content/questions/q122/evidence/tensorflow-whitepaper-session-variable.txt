@@ -1,0 +1,16 @@
+Source: Martín Abadi et al., “TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems”
+Publisher: TensorFlow / Google Research
+URL: https://www.tensorflow.org/static/extras/tensorflow-whitepaper2015.pdf
+Status: Official TensorFlow whitepaper (2015)
+Retrieved: 2026-07-16
+
+[Verbatim evidence — Session Run]
+the session interface is Run, which takes a set of output names that need to be computed, as well as an optional set of tensors to be fed into the graph in place of certain outputs of nodes.
+
+[Verbatim evidence — Variable state]
+However, a Variable is a special kind of operation that returns a handle to a persistent mutable tensor that survives across executions of a graph.
+
+Handles to these persistent mutable tensors can be passed to a handful of special operations, such as Assign and AssignAdd (equivalent to +=) that mutate the referenced tensor.
+
+[Use boundary]
+The whitepaper records the original TF1-era model: Session Run selects graph work; Variable and Assign-family operations hold and mutate persistent state. It predates TF2, whose eager and tf.function behavior is established with current documentation.

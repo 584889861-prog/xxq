@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 155,
+  "inputContentHash": "sha256:62b327ae7af7d6934df3cca0f03e0787d141d61f663385fc234efbbbbc2ae5fa",
+  "authorAgent": "author:q155-labelme-default-shortcuts",
+  "reviewerAgent": "reviewer:q155-blind",
+  "reviewedContentHash": "sha256:2d74103c747230a628d68d2fb9ed17749edc96d65bc70100122659dfb440f5f8",
+  "independentAnswerDocumentHash": "sha256:94ecd2c6b5d1384383a881503efa834358c5eb7b61a37efdfbfd155e65772077",
+  "independentAnswer": "A",
+  "authorProposedAnswer": "A",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "analysis与封存盲审文档输入哈希一致。"},
+    "questionNumberMatches": {"passed": true, "notes": "题号155与q155目录一致。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "作者与复核者身份不同，盲审声明两项author均为false。"},
+    "optionCoverageComplete": {"passed": true, "notes": "A-D四项均有分析，A正确。"},
+    "terminologyComplete": {"passed": true, "notes": "open、open_dir、save及默认快捷键配置均具备定义、机制、边界和关联概念。"},
+    "evidenceTraceable": {"passed": true, "notes": "官方default_config证据含HTTPS来源、定位、摘录和哈希。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "官方配置逐字支持open=Ctrl+O、open_dir=Ctrl+U、save=Ctrl+S及Ctrl+I缺失。"},
+    "visualConceptBound": {"passed": true, "notes": "板书绑定文件菜单、单文件/目录/标注文件对象及工作流。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "PNG源图、提示词和发布WebP均登记哈希。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "图示准确区分读取文件、打开目录与保存标注。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "独立答案、作者答案、原答案和计分答案均为A。"},
+    "correctionAuditComplete": {"passed": true, "notes": "confirmed且无需纠错，原新答案均为A。"},
+    "noUnsafeContent": {"passed": true, "notes": "未发现不安全链接、HTML、密钥或隐私。"}
+  },
+  "findings": [],
+  "verdict": {"status": "approved", "gradingAnswer": "A", "reason": "盲审答案与作者答案一致；官方快捷键证据、选项判别、术语、板书语义及资产完整性均通过。", "requiredActions": []},
+  "reviewedAt": "2026-07-16T22:20:00+08:00"
+}

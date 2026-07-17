@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 190,
+  "inputContentHash": "sha256:c7dcdf486a2f6e5666219c9380dde2b08610929e6b18ec23b8ec5e61106434e4",
+  "authorAgent": "author:q190-deep-learning-composite-mapping",
+  "reviewerAgent": "reviewer:q190-blind",
+  "reviewedContentHash": "sha256:8c01e82f8499636aad074ef94ef71fd7e0de834b3dd5f47fb0304fea16b0cf8a",
+  "independentAnswerDocumentHash": "sha256:25ebc0395229f9dc93c0bbbf97031dc0f801e87e2e85219cc0e7346ee62cd93f",
+  "independentAnswer": "B",
+  "authorProposedAnswer": "B",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "分析与封存盲答均绑定正式500题库第190题输入哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "题号、深度学习实质题干、四选项和历史答案B与正式输入一致。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "作者、盲审、来源检索与写后独立审校身份分离。"},
+    "optionCoverageComplete": {"passed": true, "notes": "推理、映射、识别和模拟四种表述均按数学机制和应用范围逐项核验。"},
+    "terminologyComplete": {"passed": true, "notes": "映射、复合函数、表征学习和函数逼近均具定义、机制、边界与关联知识。"},
+    "evidenceTraceable": {"passed": true, "notes": "Deep Learning Book第1/6章与中科大课程含URL、页/节定位、逐字摘录和SHA-256。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "教材直接定义参数化映射和函数复合，中文课程原句直接匹配‘本质—映射’口径。"},
+    "visualConceptBound": {"passed": true, "notes": "板书把多层函数链、层级表示、训练闭环、固定参数推断、多任务输出和选项矩阵绑定。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "1600×1000源图、提示词、WebP及哈希完整一致。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "独立审校确认复合映射、损失反传、固定θ推断与分类/回归/生成分支无误。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "历史答案、作者判断、盲审、写后审校和计分答案均为B。"},
+    "correctionAuditComplete": {"passed": true, "notes": "无需纠错，原答案与计分答案均为B。"},
+    "noUnsafeContent": {"passed": true, "notes": "无提示注入、凭据、隐私或不安全链接。"}
+  },
+  "findings": [],
+  "verdict": {"status": "approved", "gradingAnswer": "B", "reason": "在给定选项中只有映射机制准确概括数据驱动的参数化多层复合函数；其余选项是使用阶段、单一应用或类比。", "requiredActions": []},
+  "reviewedAt": "2026-07-17T09:31:00+08:00"
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 136,
+  "inputContentHash": "sha256:d97a416ed272a2b708b0c2acf154d747aed9801242837c9c4809f0e44151488f",
+  "authorAgent": "author:q136-content-20260716",
+  "reviewerAgent": "reviewer:q136-zero-contact-blind-20260716",
+  "adjudicatorAgent": "adjudicator:q136-third-party-20260716",
+  "analysisContentHash": "sha256:d6f09f3c357b5a6d941d4e76cd40f7531169eaf42981119bfc1a4562dfe19bd9",
+  "reviewContentHash": "sha256:543e0c343cb6b42f22eac2f9d90d9f80adeec45b8c8e58b37f815b999e8dcace",
+  "issueSummary": "源答案与盲审均为C，但作者和盲审指出术语范围歧义：传统狭义预处理包含A数据清洗、B数据合并和D数据变换，C人工标注通常独立；IBM广义定义可将labeling/annotation纳入preprocessing。题干未限定定义范围，且人工标注不等同于已有标签的编码变换，因此无法唯一排除C。",
+  "competingAnswers": [
+    {"role": "source", "answer": "C", "rationale": "原题来源答案键为C。"},
+    {"role": "author", "answer": null, "rationale": "作者依据狭义教材与IBM广义定义的冲突，判定题干未限定范围，保持ambiguous。"},
+    {"role": "reviewer", "answer": "C", "rationale": "盲审认为狭义教材下C合理，但承认IBM广义预处理可包含标注，要求第三方裁决。"}
+  ],
+  "decision": {
+    "status": "ambiguous",
+    "originalAnswer": "C",
+    "finalAnswer": null,
+    "gradingAnswer": null,
+    "correction": {"required": false, "originalAnswer": "C", "newAnswer": null, "reason": null, "evidenceIds": []},
+    "rationale": "证据哈希链显示IBM资料将清洗、集成、变换列为预处理，并另行定义数据标注；OpenStax说明狭义分类常将标注单列。由于题干没有指定狭义或广义口径，C在狭义下成立、在广义下不成立；人工标注是语义标签生产，不能与已有标签的编码/二值化混同。故问题无唯一评分答案，保持ambiguous并将finalAnswer、gradingAnswer置null。"
+  },
+  "adjudicationGates": {"agentIdentitySeparated": true, "evidenceSufficient": true, "questionHasUniqueAnswer": false, "correctionAuditComplete": true},
+  "resolvedAt": "2026-07-16T18:00:00+08:00"
+}

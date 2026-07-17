@@ -1,0 +1,21 @@
+[sklearn.preprocessing API]
+Methods for scaling, centering, normalization, binarization, and more.
+FunctionTransformer | Constructs a transformer from an arbitrary callable.
+KBinsDiscretizer | Bin continuous data into intervals.
+OneHotEncoder | Encode categorical features as a one-hot numeric array.
+StandardScaler | Standardize features by removing the mean and scaling to unit variance.
+
+[FunctionTransformer]
+Constructs a transformer from an arbitrary callable.
+A FunctionTransformer forwards its X (and optionally y) arguments to a user-defined function or function object and returns the result of this function. This is useful for stateless transformations such as taking the log of frequencies, doing custom scaling, etc.
+
+[OneHotEncoder]
+Encode categorical features as a one-hot numeric array.
+The input to this transformer should be an array-like of integers or strings, denoting the values taken on by categorical (discrete) features. The features are encoded using a one-hot (aka ‘one-of-K’ or ‘dummy’) encoding scheme. This creates a binary column for each category and returns a sparse matrix or dense array (depending on the sparse_output parameter).
+
+[KBinsDiscretizer]
+Bin continuous data into intervals.
+encode='onehot' ... return a sparse matrix; 'onehot-dense' ... return a dense array; 'ordinal' ... bin identifier encoded as an integer value.
+
+[StandardScaler]
+Standardize features by removing the mean and scaling to unit variance.

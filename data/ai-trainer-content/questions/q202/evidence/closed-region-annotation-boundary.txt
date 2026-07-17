@@ -1,0 +1,19 @@
+第202题证据包：闭区域、闭合曲线、多边形与点/线标注的边界
+
+来源1：清华大学出版社《大数据标注（微课视频版）》样章
+URL：https://www.tup.tsinghua.edu.cn/upload/books/yz/091274-01.pdf
+定位：PDF第13—14页（书页92—93），第5章“图像数据标注”，3.多边形、4.线和样条线
+摘录1：在使用多边形时，通常会在需要标注的对象外边缘，标记许多个点来绘制成线。这个过程与“连点成线，勾勒轮廓”相似。
+摘录2：线标注包含直线和曲线，主要用于描绘图像的各个部分。
+核验说明：多边形通过首尾闭合的边界围成区域；普通线/样条线强调线性目标或边界轨迹，本身不必闭合。题目中的“曲线标注”只有在理解为“闭合曲线轮廓”时才属于闭区域。
+
+来源2：CVAT Academy — Polygon and Polyline Annotation
+URL：https://www.cvat.ai/academy/polygon-and-polyline-annotation
+定位：Polygon annotation / Polyline annotation
+摘录1：To finish the polygon, press N again or click the first point. The last point will be connected with the first, closing the contour.
+摘录2：Unlike polygons, polylines don't require a closed contour and are used to annotate paths or boundaries rather than areas.
+核验说明：polygon闭合并围成面积；polyline可开放，适合道路、路线和边界，不直接表示区域。
+
+严格几何判据：闭区域要求边界首尾闭合且内部可判定。多边形满足；闭合曲线满足；点没有边界；普通线/开放曲线只有一维轨迹，不能围出内部。
+
+结论边界：按题库课程把“曲线标注”缩写为“闭合曲线轮廓标注”时选B。若把“曲线”理解为任意开放曲线，B的表述不严谨，正式解析必须明示这一限定。

@@ -1,0 +1,22 @@
+第199题证据包：32位微处理器中的“32”
+
+[清华大学出版社《计算机体系结构设计》第一章课件/教材页]
+本地PDF: data/ai-trainer-content/questions/q199/evidence/tup-computer-architecture-design-ch1.pdf
+PDF页序: 31（印刷页20）
+定位: 1.4.3 基本性能指标，1. 处理机字长（机器字长）
+短摘录: 处理机字长（机器字长）指处理机一次能够完成二进制运算的位数，标志着运算精度，如32位、64位；机器字长与系统数据总线宽度有一定的相关性，但并非完全相同。
+用途边界: 直接支持题库的传统计算机基础课程口径；一次处理位数是概念定义，不能据此断言地址总线、数据总线和每条指令编码都恰好等宽。
+
+[RISC-V Unprivileged ISA Specification — Introduction]
+URL: https://docs.riscv.org/reference/isa/v20240411/unpriv/intro.html
+定位: 1.3 RISC-V ISA Overview
+短摘录1: Each base integer instruction set is characterized by the width of the integer registers ...
+短摘录2: We use the term XLEN to refer to the width of an integer register in bits (either 32 or 64).
+用途边界: 用现代ISA术语说明“位数”常落在整数寄存器/基本整数运算宽度；RISC-V的具体地址空间规则不能机械外推到所有处理器。
+
+[RISC-V Unprivileged ISA Specification — instruction length]
+定位: 1.5 Base Instruction-Length Encoding
+短摘录: The standard compressed ISA extension ... provides compressed 16-bit instructions.
+用途边界: 仅用于反例说明32位处理器可以出现16位压缩指令，故“处理器32位”不等同“所有指令均32位”。
+
+结论: 题目按计算机基础教材口径考查处理机/机器字长，答案B；速度、内存个数和接口数都是独立指标。

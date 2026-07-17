@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 63,
+  "inputContentHash": "sha256:48d467d63086d48a5f9aaa0bec981c7d3854641217d6e2dcee97e09032720648",
+  "authorAgent": "author:q063-kettle-superlative-scope-audit",
+  "reviewerAgent": "reviewer:q063-fresh-blind-20260715",
+  "adjudicatorAgent": "adjudicator:q063-superlative-license-scope-20260715",
+  "analysisContentHash": "sha256:697549be0b9095344cfe6a27cd5d0e11fd8651c51312131568d0bb5c91e5e69d",
+  "reviewContentHash": "sha256:a3c5417402a157b5863eafb9d9a04158ac9a9fba108d7c3921efb9bb834b0820",
+  "issueSummary": "争议不在于A是否曾是Kettle的真实特性，而在于题干能否把A作为当前、无条件且唯一的“最大优势”。历史答案A与2022年教材把Kettle称为开源ETL工具的口径一致，封存盲答也据此选择A；但盲答将开源进一步推导为免费、可审查、可扩展和最具区分度，没有引用具体版本许可，也没有建立与安装成本、操作成本和图形化效率之间的共同评价尺度。同一教材在同一小节还明确写出图形化用户界面和部署非常简单，后续页面展示鼠标拖动步骤；因此B、D有直接教材依据，C在基础任务中也有依据。当前上游LICENSE.TXT又明确把Developer Edition 10.3置于BSL 1.1，Additional Use Grant为None，变更日前授权集中于非生产使用，说明历史开源表述不能无条件外推到未限定版本的当前发行形态。题干没有版本、发行形态、目标用户、任务场景、指标、比较基准和权重，无法复核四个不同量纲的唯一最大值。新版复核已确认两项阻断问题均由本裁决的ambiguous与gradingAnswer=null落实，剩余安装、操作、组件边界和教学图许可标签四项均为minor。",
+  "competingAnswers": [
+    {
+      "role": "source",
+      "answer": "A",
+      "rationale": "题库历史答案为A；2022年出版社教材明确称Kettle是开源ETL工具，因此A具有可识别的历史课程意图。但该教材没有在所核对段落中把A与B、C、D按统一指标排序，也不能替代当前具体版本的许可文本。"
+    },
+    {
+      "role": "author",
+      "answer": null,
+      "rationale": "作者认为A、B、C、D分别对应许可或分发、安装、操作和界面等不同维度；同一教材支持多个候选，当前BSL 1.1又增加版本边界，而题干未定义“最大”的指标和权重，因此建议暂停唯一计分。"
+    },
+    {
+      "role": "reviewer",
+      "answer": "A",
+      "rationale": "复核者在封存盲答阶段选择A，该竞争答案必须按封存结果保留；读取证据后的正式复核确认A只反映历史教材意图，并接受作者的歧义判断，认为没有证据把答案唯一改成B、C或D，也没有条件继续把A作为严格评分答案。"
+    }
+  ],
+  "decision": {
+    "status": "ambiguous",
+    "originalAnswer": "A",
+    "finalAnswer": null,
+    "gradingAnswer": null,
+    "correction": {
+      "required": false,
+      "originalAnswer": "A",
+      "newAnswer": null,
+      "reason": null,
+      "evidenceIds": []
+    },
+    "rationale": "裁决维持歧义并暂停本题单选计分。第一，A有历史命题依据：q063-evidence-09记录2022年教材把Kettle称为开源ETL工具，故不能把原答案简单判成知识错误。第二，同一来源不能证明A唯一最大：q063-evidence-09在同一句中同时确认图形化用户界面，q063-evidence-10直接称部署非常简单，q063-evidence-11说明可通过鼠标拖动添加转换环节；Pentaho官方材料q063-evidence-05至08也分别确认GUI、基础六步教程和拖放机制。它们足以说明B、D是直接产品特性，C在限定的基础任务中也具有事实基础。第三，A存在显著版本边界：q063-evidence-03、04显示当前Developer Edition 10.3使用BSL 1.1，Additional Use Grant为None，并明确授予变更日前的非生产使用权；公开仓库和CE构建产物不能代替具体版本许可。第四，“最大优势”是比较结论，不是特性存在性判断；没有版本、用户、场景、指标、基准和权重，就不能把许可自由度、部署成本、学习或操作成本和可视化效率放入唯一可复核的排序。封存盲答A关于“最核心、最具区分度”的判断属于未给评价函数的主观偏好。因此最终答案与评分答案均置空。correction.required=false，因为这里没有把历史答案A纠正为B、C或D，而是认定原题不满足唯一评分条件。新版复核已确认“最大优势缺评价函数”和“许可必须限定版本”两项阻断动作由本裁决落实，剩余四项finding均为minor，不影响ambiguous/null结论。现有教学图的流程、组件边界和无唯一答案漏斗与裁决一致，但A卡中的“开源许可证”标签会弱化当前BSL 1.1的版本边界；该视觉问题不改变本次答案裁决，也不在裁决阶段修改上游资产。"
+  },
+  "adjudicationGates": {
+    "agentIdentitySeparated": true,
+    "evidenceSufficient": true,
+    "questionHasUniqueAnswer": false,
+    "correctionAuditComplete": true
+  },
+  "resolvedAt": "2026-07-15T22:35:00+08:00"
+}

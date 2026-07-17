@@ -1,0 +1,14 @@
+Source: TensorFlow 1.x vs TensorFlow 2 - Behaviors and APIs
+Publisher: TensorFlow
+URL: https://www.tensorflow.org/guide/migrate/tf1_vs_tf2
+Retrieved: 2026-07-16T08:43:50.7924693+08:00
+
+High-level execution change
+TensorFlow 2 prefers functions over sessions and integrates better with the Python runtime with Eager execution enabled by default along with tf.function that provides automatic control dependencies for graphs and compilation.
+
+TF1.x and TF2 execution
+TF1.x required you to manually stitch together an abstract syntax tree (the graph) by making tf.* API calls and then manually compile the abstract syntax tree by passing a set of output tensors and input tensors to a session.run call. TF2 executes eagerly (like Python normally does) and makes graphs and sessions feel like implementation details.
+
+Version boundary
+tf.Graph().as_default() enters TF1.x graph behaviors and does not follow standard TF2-compatible tf.function behaviors. Code that enters graphs like this will generally run them via Sessions, and should not be considered TF2-compatible.
+

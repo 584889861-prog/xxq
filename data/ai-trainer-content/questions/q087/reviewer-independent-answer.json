@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 87,
+  "inputContentHash": "sha256:feb16dae9838222ade061f890b41315d827d4223185a977144d64c1f4c4de6e7",
+  "reviewerAgent": "reviewer:q087-blind-independent-20260716",
+  "reviewStage": "blind-independent-answer",
+  "independentAnswer": "A",
+  "confidence": "medium",
+  "rationale": "四个选项中，A 无监督学习最符合可识别的命题意图：它只利用未标注输入样本本身的结构、相似性或分布进行聚类、降维、密度估计等推断。B 监督学习依赖输入与目标标签的对应样本，C 强化学习依赖智能体与环境交互产生的状态、动作和奖励信号，D 半监督学习同时使用少量有标签数据与大量无标签数据。题干中的‘没有特征的输入数据’在机器学习语义上不严谨，因为可供算法推断的样本仍需某种特征或表示；结合选项对比，它更可能想表达‘没有标签或标记响应的输入数据’。按这一明确可恢复的含义，A 是唯一匹配项。",
+  "uncertaintyReasons": [
+    "题干使用‘没有特征’而不是通常的‘没有标签/标记响应’，若完全按字面理解，则没有任何选项能从缺少可用特征的数据中完成通常意义的学习；答案唯一性依赖对该术语错误的合理还原。"
+  ],
+  "blindReviewDeclaration": {
+    "authorAnalysisRead": false,
+    "authorIdentityKnown": false,
+    "allowedInputs": [
+      "question",
+      "questionType",
+      "options"
+    ]
+  },
+  "createdAt": "2026-07-16T02:24:08.494+08:00"
+}

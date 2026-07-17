@@ -1,0 +1,24 @@
+Question 189 evidence pack — CNN depth and architecture
+Retrieved: 2026-07-17T00:00:00Z
+
+[1] Simonyan, Karen; Zisserman, Andrew. Very Deep Convolutional Networks for Large-Scale Image Recognition. ICLR 2015 / arXiv:1409.1556.
+Landing page: https://arxiv.org/abs/1409.1556
+Locator: Abstract.
+Excerpt: In this work we investigate the effect of the convolutional network depth on its accuracy in the large-scale image recognition setting.
+Excerpt: Our main contribution is a thorough evaluation of networks of increasing depth using an architecture with very small (3x3) convolution filters, which shows that a significant improvement on the prior-art configurations can be achieved by pushing the depth to 16-19 weight layers.
+Use boundary: The paper directly establishes depth as an influential architecture dimension in its controlled VGG configurations. It does not establish depth as the only architecture variable that affects every CNN.
+
+[2] He, Kaiming; Zhang, Xiangyu; Ren, Shaoqing; Sun, Jian. Deep Residual Learning for Image Recognition. CVPR 2016 / arXiv:1512.03385.
+Landing page: https://arxiv.org/abs/1512.03385
+Locator: Abstract.
+Excerpt: Deeper neural networks are more difficult to train.
+Excerpt: We provide comprehensive empirical evidence showing that these residual networks are easier to optimize, and can gain accuracy from considerably increased depth.
+Excerpt: The depth of representations is of central importance for many visual recognition tasks.
+Use boundary: ResNet demonstrates benefits and optimization costs of increased depth and also changes connections through residual blocks. It therefore supports B as a concrete parameter while showing that architecture C remains a meaningful upper-level concept.
+
+Question-specific synthesis:
+- Network depth is the number of successive learned layers or computational stages and is a measurable architecture hyperparameter.
+- Increasing depth can increase representation hierarchy and effective receptive field, but also changes optimization difficulty, compute, latency, and overfitting risk.
+- Network architecture includes depth, width, layer types, kernel sizes, strides, pooling, normalization, and connection topology. Therefore option C is broader than option B, not scientifically irrelevant.
+- The source bank marks B. Under the intended “specific key parameter” reading, B is the expected answer. Without that qualifier, B and C cannot be made strictly exclusive, so the item should not be scored as a unique single-choice question.
+

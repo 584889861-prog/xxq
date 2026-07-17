@@ -1,0 +1,382 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 54,
+  "inputContentHash": "sha256:5982d435f0d85418a8bd05441853d48f8b7844eb52c7dd7191f625dd30b923fb",
+  "authorAgent": "author:q054-locator-revision-20260715",
+  "classification": {
+    "chapter": "数据采集清洗与标注",
+    "knowledgePoint": "数据处理与标注质量",
+    "secondaryChapter": "计算机视觉数据标注",
+    "difficulty": "中等",
+    "tags": [
+      "人工智能训练师初赛",
+      "线标注",
+      "像素标注",
+      "车道检测",
+      "语义分割",
+      "标注表示",
+      "歧义题"
+    ]
+  },
+  "answerDecision": {
+    "originalAnswer": "B",
+    "proposedAnswer": null,
+    "gradingAnswer": null,
+    "status": "ambiguous",
+    "reason": "B“线标注”符合常见命题意图：车道线和道路边界是细长、连续的几何目标，可用有序关键点、折线或样条保存轨迹；BDD100K 的 poly2d 路径和 CULane 的三次样条、关键点坐标都能直接支撑这种做法。但 CULane 同一官方页面还明确提供由原始车道曲线生成的逐像素标签，TensorFlow 官方教程也把逐像素赋类定义为分割并列出自动驾驶应用，因此 D“像素标注”在需要车道或区域掩码、精细边界时同样成立。题干只给出“自动驾驶”“识别车道及边界”这一应用场景，没有限定标签保存的是中心线/边界轨迹还是每像素类别；“最常用的应用场景”也没有给出比较范围、统计口径或教材定义，不能排除 D。另，A 的原文是“点标准”，疑似“点标注”的笔误，但本分析不静默改写原选项。故原答案 B 可视为命题意图，却不是严格单选下可由题干唯一推出的答案，应暂停自动判分。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "B",
+      "newAnswer": null,
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "考查点不应只是记住“自动驾驶对应线标注”，而应根据目标输出的表示方式区分点标注、线标注、分类标注和像素标注，尤其要识别线几何标签与逐像素分割掩码都可服务于车道任务。",
+    "reasoningSteps": [
+      "逐字核对原题：题干询问常见图像标注类型中，哪一种常用于自动驾驶以识别车道及边界；A 的字面是“点标准”，B 是“线标注”，C 是“分类标注”，D 是“像素标注”，来源答案为 B。不能把 A 静默改成“点标注”后再假装原文无误。",
+      "先按输出表示理解 B：若标注目标是细长、连续的车道中心线或边界轨迹，标注员通常沿目标放置有序关键点，并用折线或样条连接。BDD100K 用 poly2d 的开放路径表达路径，CULane 直接说明以三次样条人工标注车道，并在文本文件中保存车道标线关键点坐标。",
+      "再检查 B 是否能成为唯一答案：CULane 同一车道数据集还提供由原始标注生成的逐像素标签，说明线几何是原始表示时，训练或评测仍可采用像素级车道分割标签。",
+      "核对 D 的技术含义：像素标注为图像中每个像素赋类别并形成分割掩码，能表达区域归属和精细边界；TensorFlow 官方教程把分割定义为逐像素赋类，并明确列举自动驾驶为应用之一。",
+      "因此“自动驾驶”只是应用场景，不能唯一决定标签的几何表示。目标是中心线或边界轨迹时偏向 B；目标是每像素车道/道路区域及其精细边界时偏向 D。",
+      "“最常用”也不能消除歧义：题干没有给数据集、任务输出、标注成本、模型范式、统计样本或指定教材口径，现有权威资料只能证明 B 常见，不能证明 D 在该表述下必然错误。",
+      "若要让 B 成为唯一答案，建议重写为：“若需沿车道中心线或道路边界放置一串有序关键点，并连接为折线或样条以保存几何轨迹，应采用哪种标注？”此时答案为 B。",
+      "若要考 D，建议重写为：“若需为图像中每个像素赋类别，输出车道或可行驶区域的分割掩码及精细边界，应采用哪种标注？”此时答案为 D。"
+    ],
+    "terminology": [
+      {
+        "term": "标注表示",
+        "definition": "把监督信号编码成点、线、类别或逐像素掩码等数据结构的方式。",
+        "mechanism": "标注任务先确定目标输出，再选择相应几何原语和存储格式；相同道路图像可以同时派生线轨迹标签、像素掩码和整图属性。",
+        "boundary": "应用领域不能单独决定标注表示；自动驾驶中同时存在检测、跟踪、车道线、可行驶区域、语义分割等任务。",
+        "relatedConcepts": [
+          "监督信号",
+          "标签模式",
+          "几何原语",
+          "任务输出"
+        ]
+      },
+      {
+        "term": "点标注",
+        "definition": "用单个或一组离散坐标标记关键位置、地标或目标中心的标注方式。",
+        "mechanism": "标注员在图像坐标系中点击关键点，并可给点附加类别、可见性或实例归属。多个有序点被连接后才进一步形成线或曲线。",
+        "boundary": "离散点本身不直接表达连续车道轨迹或填充区域；若原题 A 的“点标准”不是笔误，则它也不是常见标注类型术语。",
+        "relatedConcepts": [
+          "关键点",
+          "地标",
+          "坐标",
+          "可见性"
+        ]
+      },
+      {
+        "term": "线标注",
+        "definition": "用有序顶点连接成折线、开放路径或样条曲线，以表达细长连续目标及其几何轨迹的标注方式。",
+        "mechanism": "标注员沿车道线、道路边界或电线等目标布置关键点，系统按直线段或平滑曲线连接；开放路径保留方向、形状和拓扑顺序。",
+        "boundary": "线标注强调一维几何轨迹，不天然给出封闭区域内每个像素的类别；曲线可栅格化为像素标签，但派生结果与原始表示不是同一概念。",
+        "relatedConcepts": [
+          "折线",
+          "样条",
+          "开放路径",
+          "车道中心线",
+          "道路边界"
+        ]
+      },
+      {
+        "term": "分类标注",
+        "definition": "为整幅图像、一个对象或一段样本赋予离散类别标签，而不必描述其精确空间位置。",
+        "mechanism": "依据预定义类别体系选择一个或多个标签，形成样本到类别的映射，用于图像分类、多标签分类或属性识别。",
+        "boundary": "分类结果能说明“有什么”或“属于哪类”，通常不能单独指出车道线位于哪些坐标或像素。",
+        "relatedConcepts": [
+          "图像分类",
+          "多标签分类",
+          "类别体系",
+          "属性标签"
+        ]
+      },
+      {
+        "term": "像素标注",
+        "definition": "为图像中的每个像素赋予类别或实例标识，从而得到语义分割或实例分割掩码的标注方式。",
+        "mechanism": "标注工具以画刷、封闭多边形、自动分割或由曲线栅格化等方式生成掩码；模型据此学习逐像素类别概率。",
+        "boundary": "像素标注可以表达车道、路面和边界，但成本和数据量通常高于稀疏线几何；它不等同于仅保存一条中心线或开放路径。",
+        "relatedConcepts": [
+          "语义分割",
+          "实例分割",
+          "分割掩码",
+          "逐像素分类",
+          "栅格化"
+        ]
+      },
+      {
+        "term": "车道标线与车道区域",
+        "definition": "车道标线是道路上的细长线性标记或边缘，车道区域则是由边界约束的可通行或语义区域。",
+        "mechanism": "车道标线检测可输出曲线、关键点或多项式；车道/可行驶区域分割可输出像素掩码，二者还能在同一感知系统中协同。",
+        "boundary": "题干中的“车道及边界”可能指线性边界，也可能指区域分割的边缘；不说明目标对象和输出格式就会把两类任务混在一起。",
+        "relatedConcepts": [
+          "车道检测",
+          "可行驶区域",
+          "边界检测",
+          "道路场景理解"
+        ]
+      },
+      {
+        "term": "原始几何标签与派生像素标签",
+        "definition": "原始几何标签直接保存关键点、折线或样条；派生像素标签把这些几何元素按宽度和类别规则栅格化为图像网格。",
+        "mechanism": "渲染器遍历曲线段，在像素网格上绘制相应类别值，生成训练或评测使用的逐像素掩码。CULane 明确把逐像素标签描述为由原始标注生成。",
+        "boundary": "由线生成掩码不代表线标注与像素标注完全相同；前者保留可编辑几何，后者保留栅格类别，分辨率、线宽和抗锯齿规则都会影响转换结果。",
+        "relatedConcepts": [
+          "矢量表示",
+          "栅格表示",
+          "标签转换",
+          "线宽",
+          "分辨率"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "原文写作“点标准”，不是常见图像标注类型名称，疑似“点标注”的笔误；即使按点标注理解，离散关键点适合地标或目标中心，未连接时不能完整表达连续车道及其边界轨迹。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "partially-correct",
+        "reason": "线标注适合沿车道线或道路边界布置有序关键点并连接为折线、开放路径或样条，BDD100K 和 CULane 都提供直接例证，所以它是最可能的命题意图；但题干没有限定输出必须是线几何，不能据此排除 D。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "分类标注给整图、对象或样本赋类别，能判断场景或对象类型，却不直接提供车道及边界的空间坐标、曲线或逐像素区域，和题干的定位需求不匹配。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "partially-correct",
+        "reason": "像素标注通过逐像素类别形成分割掩码，能够表达车道、可行驶区域及精细边界；CULane 还提供由原始车道曲线生成的逐像素标签。因此 D 在分割任务口径下成立，正是原题无法严格单选的原因。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "点、线、面和像素掩码是不同粒度的空间监督表示",
+      "开放路径适合中心线和边界轨迹，封闭多边形适合区域轮廓",
+      "样条曲线用较少控制点表达平滑车道几何",
+      "语义分割把每个像素映射到类别，实例分割还区分对象实例",
+      "矢量车道标签可按线宽和分辨率规则栅格化为像素标签",
+      "同一自动驾驶图像可同时具有车道线、可行驶区域、目标框和场景分类标签",
+      "标注方式应由模型输出、评测指标、精度需求和标注成本共同决定",
+      "单选题必须让正确选项在给定定义和边界下具有排他性"
+    ],
+    "commonPitfalls": [
+      "看到“自动驾驶”就机械匹配线标注，忽略自动驾驶同样大量使用语义分割和实例分割。",
+      "把应用场景当成标注表示；场景回答“在哪里用”，表示回答“标签怎样存”。",
+      "把车道标线、车道中心线、道路边界、车道区域和可行驶区域当成同一个目标。",
+      "认为能由曲线生成逐像素标签就说明线标注与像素标注完全等价，忽略矢量与栅格的精度和可编辑性差异。",
+      "仅凭来源答案 B 就把 D 判错，没有检查题干是否限定中心线/轨迹或逐像素掩码。",
+      "静默把 A 的“点标准”改成“点标注”，从而掩盖原题文本质量问题。",
+      "用“最常用”制造唯一性，却不给比较样本、统计口径、数据集或教材定义。",
+      "重写题目时只增加“车道检测”四个字，仍未说明最终标签的几何结构和输出粒度。"
+    ],
+    "memoryAid": "先问标签最后长什么样：一串点连成轨迹是线标注，每个像素都有类别是像素标注，整图只有类别是分类标注。只给“自动驾驶”场景，不能替代输出表示。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q054-evidence-01",
+      "sourceId": "cvf-bdd100k-paper-2020",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://openaccess.thecvf.com/content_CVPR_2020/html/Yu_BDD100K_A_Diverse_Driving_Dataset_for_Heterogeneous_Multitask_Learning_CVPR_2020_paper.html",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 4,
+        "sectionTitle": "3.3 Lane Marking"
+      },
+      "excerpt": "The lane marking detection is critical for vision-based vehicle localization and trajectory planning.",
+      "excerptSha256": "sha256:748c31d46054a44f6819e941420cd6548ce50ae67b9ee52ce50f123a17df74c3",
+      "sourceArtifactSha256": "sha256:5123a1ac802f639a87975199ed9972463b5faa43fcbade3ef58de9a26f06531e",
+      "localRelativePath": "data/ai-trainer-content/questions/q054/evidence/bdd100k-paper-cvpr2020.pdf",
+      "retrievedAt": "2026-07-15T18:59:25+08:00",
+      "usageBoundary": "仅用 CVF 公开论文的短摘录证明车道标线检测与车辆定位、轨迹规划直接相关；该句不规定唯一标注格式，也不证明线标注在所有自动驾驶数据集中比像素标注更常用。",
+      "supportsClaims": [
+        "车道标线检测是自动驾驶视觉定位和轨迹规划的重要任务。",
+        "车道任务与题干所述自动驾驶应用场景直接相关。"
+      ]
+    },
+    {
+      "evidenceId": "q054-evidence-02",
+      "sourceId": "ucbdrive-bdd100k-annotation-format",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://github.com/ucbdrive/bdd100k/blob/master/doc/format.md",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Format > Label structure and BDD100K Details"
+      },
+      "excerpt": "poly2d: an array of objects, with the structure - vertices: [][]float (list of 2-tuples [x, y]) - closed: boolean (closed for polygon and otherwise for path)",
+      "excerptSha256": "sha256:05d614132ae5ebe26595877dd879b92cc088d25b99b100d82c8e77ea69790e1b",
+      "sourceArtifactSha256": "sha256:4852fbc6ca498a6eaee83d0c77ffaad236c6a0783522713b934e813dba1fb657",
+      "localRelativePath": "data/ai-trainer-content/questions/q054/evidence/bdd100k-format.md",
+      "retrievedAt": "2026-07-15T18:59:25+08:00",
+      "usageBoundary": "仅用 BDD100K 官方仓库格式说明中的顶点和 closed 字段解释开放路径与封闭多边形的结构差异；poly2d 是该数据集格式，不外推为所有标注平台的统一字段名。",
+      "supportsClaims": [
+        "线几何可由有序二维顶点组成。",
+        "开放路径与封闭多边形在数据结构上可以通过是否闭合区分。"
+      ]
+    },
+    {
+      "evidenceId": "q054-evidence-03",
+      "sourceId": "cuhk-culane-dataset",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://xingangpan.github.io/projects/CULane.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Description"
+      },
+      "excerpt": "For each frame, we manually annotate the traffic lanes with cubic splines.",
+      "excerptSha256": "sha256:34ffe3e7e85d044a2d7ad2b27575215a32cfd525c246165dbb6f7f39970e2cb2",
+      "sourceArtifactSha256": "sha256:0d047cc77dd696a6c9322586464365b2dd6f3940cbfa3ba966ed51cbcb709c2e",
+      "localRelativePath": "data/ai-trainer-content/questions/q054/evidence/culane-dataset.html",
+      "retrievedAt": "2026-07-15T18:59:25+08:00",
+      "usageBoundary": "仅以 CULane 官方项目页说明该车道数据集采用三次样条人工标注；这是一种具有代表性的线几何方案，不证明所有自动驾驶车道任务都必须采用样条。",
+      "supportsClaims": [
+        "真实车道检测数据集可用平滑曲线保存车道标注。",
+        "线标注 B 具有权威数据集中的直接实例。"
+      ]
+    },
+    {
+      "evidenceId": "q054-evidence-04",
+      "sourceId": "cuhk-culane-dataset",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://xingangpan.github.io/projects/CULane.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Downloads > Training and validation images and annotations"
+      },
+      "excerpt": "For each image, there would be a .txt annotation file, in which each line gives the x,y coordinates for key points of a lane marking.",
+      "excerptSha256": "sha256:64d4ccc2bca9e64b6810dc64a0f2376b321f5e6a80543530e374940b3bcab3c1",
+      "sourceArtifactSha256": "sha256:0d047cc77dd696a6c9322586464365b2dd6f3940cbfa3ba966ed51cbcb709c2e",
+      "localRelativePath": "data/ai-trainer-content/questions/q054/evidence/culane-dataset.html",
+      "retrievedAt": "2026-07-15T18:59:25+08:00",
+      "usageBoundary": "仅说明 CULane 原始文本标注以车道标线关键点坐标组织；文件行结构和最多车道数属于该数据集约定，不作为通用标注格式标准。",
+      "supportsClaims": [
+        "车道线可由有序关键点坐标记录。",
+        "关键点连接成曲线属于线标注的典型机制。"
+      ]
+    },
+    {
+      "evidenceId": "q054-evidence-05",
+      "sourceId": "cuhk-culane-dataset",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://xingangpan.github.io/projects/CULane.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Tools"
+      },
+      "excerpt": "To generate per-pixel labels from raw annotation files, you could use this code.",
+      "excerptSha256": "sha256:970eb7893ebe02a1fe60aaef94b6e4d162651e66fad063f452eb2ee75572abd7",
+      "sourceArtifactSha256": "sha256:0d047cc77dd696a6c9322586464365b2dd6f3940cbfa3ba966ed51cbcb709c2e",
+      "localRelativePath": "data/ai-trainer-content/questions/q054/evidence/culane-dataset.html",
+      "retrievedAt": "2026-07-15T18:59:25+08:00",
+      "usageBoundary": "仅用官方项目页证明 CULane 提供从原始车道标注生成逐像素标签的流程；不把派生掩码等同原始样条，也不据此声称像素标注在全部车道任务中优先。",
+      "supportsClaims": [
+        "同一车道任务可以使用逐像素标签。",
+        "像素标签可以由原始线几何标签派生。",
+        "D 在题干未限定输出表示时不能被直接排除。"
+      ]
+    },
+    {
+      "evidenceId": "q054-evidence-06",
+      "sourceId": "tensorflow-image-segmentation-tutorial",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/tutorials/images/segmentation",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "What is image segmentation?"
+      },
+      "excerpt": "In this case, you need to assign a class to each pixel of the image—this task is known as segmentation.",
+      "excerptSha256": "sha256:a1fb8b2bffdd31b012c0f0dda51c55334c18e77066b8a44d034b0d4a3cb6351d",
+      "sourceArtifactSha256": "sha256:4904a64690a0e21e90c0741d463b3b3c0103e07a7956362e560f4b06dba07e6d",
+      "localRelativePath": "data/ai-trainer-content/questions/q054/evidence/tensorflow-image-segmentation.html",
+      "retrievedAt": "2026-07-15T18:59:25+08:00",
+      "usageBoundary": "仅使用 TensorFlow 官方教程定义像素级分割；教程示例主体是宠物数据集，虽列举自动驾驶为应用，但不提供车道数据集使用比例或 B、D 的唯一性排序。",
+      "supportsClaims": [
+        "像素标注的核心是给每个像素赋类别。",
+        "像素级分割能表达对象区域和边界。"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "同一道路场景的两种标签表示",
+        "teachingPurpose": "让学习者看到应用场景相同并不意味着标签结构唯一。",
+        "visualElement": "左侧同一前视道路分别以粗箭头连接到青蓝线几何框和橙黄像素掩码框。"
+      },
+      {
+        "concept": "线标注机制",
+        "teachingPurpose": "呈现有序关键点如何连接成折线或样条并保存几何轨迹。",
+        "visualElement": "车道边界上的多个蓝色关键点、连接曲线以及“关键点→折线/样条→几何轨迹”流程。"
+      },
+      {
+        "concept": "像素标注机制",
+        "teachingPurpose": "呈现逐像素赋类形成分割掩码，与开放线轨迹进行视觉对照。",
+        "visualElement": "橙黄色车道区域像素网格和“每个像素赋类→分割掩码”流程。"
+      },
+      {
+        "concept": "原始曲线到逐像素标签",
+        "teachingPurpose": "解释同一数据集可从线几何派生像素标签，因此 B、D 不是由场景名称互斥决定。",
+        "visualElement": "从线标注框指向像素标注框的向下箭头，标注“可由原始曲线生成逐像素标签”。"
+      },
+      {
+        "concept": "严格单选边界",
+        "teachingPurpose": "按输出目标给出选择条件，并突出题干缺少该限定。",
+        "visualElement": "右侧条件分支与红色结论框：保存轨迹选线标注，每像素类别选像素标注，原题严格单选有歧义。"
+      },
+      {
+        "concept": "四选项辨析与原文笔误",
+        "teachingPurpose": "覆盖所有选项，同时保留 A“点标准”的原题字面并说明通常理解。",
+        "visualElement": "底部 A、B、C、D 四列对照，分别展示点/线/分类/像素的表示粒度和适用目标。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://openaccess.thecvf.com/content_CVPR_2020/html/Yu_BDD100K_A_Diverse_Driving_Dataset_for_Heterogeneous_Multitask_Learning_CVPR_2020_paper.html",
+          "decision": "rejected",
+          "reason": "BDD100K 论文有车道标线和可行驶区域示例，但图像面向数据集展示，无法在同一张教学图中明确对照关键点曲线、逐像素掩码、四选项边界和本题歧义结论。"
+        },
+        {
+          "sourceUrl": "https://xingangpan.github.io/projects/CULane.html",
+          "decision": "rejected",
+          "reason": "CULane 页面能证明样条、关键点和派生逐像素标签，但页面示例不包含本题 A/B/C/D 的表示对照，且原数据集图片许可边界不适合作为可直接发布的整题板书。"
+        },
+        {
+          "sourceUrl": "https://www.tensorflow.org/tutorials/images/segmentation",
+          "decision": "rejected",
+          "reason": "TensorFlow 官方教程可定义逐像素分割，但示例是宠物掩码，不具备车道线几何、曲线到掩码转换和单选题辨析结构。"
+        }
+      ],
+      "rejectionSummary": "没有检索到一张可直接发布且同时覆盖同一道路场景、线几何、像素掩码、曲线到像素的派生关系、四选项区别及严格单选边界的权威课件图，因此采用内置 imagegen 生成原创科学教育板书，并以本地权威证据约束文字结论。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q054/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q054/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:ec1803cdfc8a487bc9d30293aea130a28354638e6a98680a86807b4a0dcabd4d",
+      "requiredStructures": [
+        "comparison",
+        "structure",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q054-teaching.webp",
+    "publishedWebpSha256": "sha256:6503aa467661c530f6cd2cadb51e2758b15febf4189ab37577026df633bb4257",
+    "instructionalSummary": "板书以同一前视道路为起点，分别展示有序关键点连接成车道曲线和逐像素赋类形成掩码，再用向下箭头说明原始线几何可以派生像素标签；右侧按输出目标给出 B、D 的适用条件，底部覆盖 A/B/C/D 的粒度区别并保留“点标准”原文字面，最终强调题干未限定输出表示时严格单选不唯一。"
+  },
+  "createdAt": "2026-07-15T19:08:00+08:00"
+}

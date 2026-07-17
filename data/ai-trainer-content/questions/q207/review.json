@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 207,
+  "inputContentHash": "sha256:6d50af691b4d062e2f9b2a78699a0c4c4cae2ed43136b4e041b83837b8531f03",
+  "authorAgent": "author:q207-business-card-ocr-pattern-recognition",
+  "reviewerAgent": "reviewer:q207-blind",
+  "reviewedContentHash": "sha256:5e88233d3882104c344b798994395604fea32cd0a15fcd3a5a609cffd874b644",
+  "independentAnswerDocumentHash": "sha256:d1d9cd53c1ab6082b4f2e54aa99cf739094867d2b4e98eb163e43c02b0f5ade4",
+  "independentAnswer": "A",
+  "authorProposedAnswer": "A",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "正式500题库、封存盲答与分析均绑定第207题输入哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "题号、名片拍照提字场景、四项和历史A一致。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "作者、盲答、IBM定义、名片OCR论文和写后复核身份分离。"},
+    "optionCoverageComplete": {"passed": true, "notes": "模式识别、文字合成、图像搜索和图像还原均按输入输出方向逐项核验。"},
+    "terminologyComplete": {"passed": true, "notes": "OCR、模式识别、文字检测/识别和字段解析均含定义、机制与边界。"},
+    "evidenceTraceable": {"passed": true, "notes": "IBM官方资料和名片OCR论文均含URL、章节、短摘录与SHA-256。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "IBM直接把OCR定义为图像转机器可读文本并说明pattern recognition机制。"},
+    "visualConceptBound": {"passed": true, "notes": "图绑定名片校正、文字检测、序列识别、字段解析和四项方向。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "1600×1000源PNG、提示词、WebP和声明哈希一致。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "图将OCR与字段解析分层，并使用明确标注的虚构联系人数据。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "历史、盲答、作者、复核和计分答案均为A。"},
+    "correctionAuditComplete": {"passed": true, "notes": "原答案A保留，没有答案修正。"},
+    "noUnsafeContent": {"passed": true, "notes": "名片姓名、电话和邮箱均为虚构示例，不含真实个人信息。"}
+  },
+  "findings": [],
+  "verdict": {"status": "approved", "gradingAnswer": "A", "reason": "名片照片中的字符像素经OCR转换成机器可读文本，核心是模式识别；其它三项分别是生成、检索和像素修复，输入输出不符。", "requiredActions": []},
+  "reviewedAt": "2026-07-17T17:26:00+08:00"
+}

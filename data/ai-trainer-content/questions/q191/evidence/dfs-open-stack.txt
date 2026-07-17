@@ -1,0 +1,25 @@
+Question 191 evidence pack — DFS OPEN/frontier is a LIFO stack
+Retrieved: 2026-07-17T00:00:00Z
+
+[1] University of California, Berkeley, CS 188. Introduction to Artificial Intelligence, 1.3 Uninformed Search.
+Landing page: https://inst.eecs.berkeley.edu/~cs188/textbook/search/uninformed.html
+Locator: Sections 1.3.1–1.3.3.
+Excerpt: This implies that to implement DFS, we require a structure that always gives the most recently added objects highest priority. A last-in, first-out (LIFO) stack does exactly this, and is what is traditionally used to represent the frontier when implementing DFS.
+Excerpt: For this, BFS uses a first-in, first-out (FIFO) queue, which does exactly this.
+Excerpt: To represent the frontier for UCS, the choice is usually a heap-based priority queue.
+Use boundary: The course uses “frontier”; classical AI texts often call the same pending-node collection OPEN. Recursive DFS can use the call stack implicitly rather than a separately named container.
+
+[2] Stanford University, CS106B Search handout, Chris Piech.
+Landing page: https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1164/handouts/search.html
+Locator: Think about the todo-list collection, algorithm comparison table.
+Excerpt: The fundamental difference between Depth First Search, Breadth First Search, Dijkstra and A Star is the collection used to represent the “todo” list of paths to process.
+Excerpt: Depth First Search — Stack; Breadth First Search — Queue; Dijkstra’s Algorithm — Priority Queue; A Star — Priority Queue.
+Excerpt: In all cases Recursive Exploration is the same of Depth First Search.
+Use boundary: The table focuses on collection discipline. Completeness, optimality, and duplicate-state behavior additionally depend on whether tree search or graph search is used and on graph assumptions.
+
+Question-specific synthesis:
+- OPEN/frontier stores generated but not yet expanded nodes. DFS always expands the deepest/current-path node, achieved by pushing successors and popping the most recently added node: LIFO, option B “先进后出”.
+- FIFO, option A, produces breadth-first behavior. Reordering by an evaluation value, option C, describes uniform-cost, greedy best-first, or A* style priority queues. Random removal, option D, is not DFS.
+- In graph search, an explored/seen set prevents repeated states and cycles. This changes duplicate handling but not the stack discipline of OPEN.
+- Recursive DFS has no visible OPEN variable in some programs; the runtime call stack still provides the same LIFO semantics.
+

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 106,
+  "inputContentHash": "sha256:ac0bdcbaef0e137d3d8a6cb5e3ad54266719026b90cf1829ee0afed6788aa612",
+  "authorAgent": "author:q106-dataset-record-terminology-20260716",
+  "reviewerAgent": "reviewer:q106-zero-contact-20260716",
+  "adjudicatorAgent": "adjudicator:q106-fresh-independent-20260716",
+  "analysisContentHash": "sha256:4ca50aa2ff5d4714db922d4b6eae9da38628071dd2525b33b31a4660be944842",
+  "reviewContentHash": "sha256:2b3085e9a553b856f129967e754ffa38b8fad8b189527e61a94c8030550d7e62",
+  "issueSummary": "封存原答案为 A“特征”，但作者与零接触盲审者均认为现有选项无正确项。争议核心是题干所指的一条完整记录属于样本、实例或示例这一行级实体，而 A 是属性、列或特征向量元素；B、C、D 又分别是值或数据模态。",
+  "competingAnswers": [
+    {
+      "role": "source",
+      "answer": "A",
+      "rationale": "封存输入将 A“特征”登记为原答案，但未附答案理由或可核验证据；该答案需要把描述一个事件或对象的整条记录宽泛称为单个特征。"
+    },
+    {
+      "role": "author",
+      "answer": null,
+      "rationale": "作者认为完整记录在机器学习数据矩阵中应称为样本、实例、示例、数据点或观测，这些术语均未出现在选项中；A 是列级属性，B 是值或编码，C/D 是模态，因此不能从四项中强选。"
+    },
+    {
+      "role": "reviewer",
+      "answer": null,
+      "rationale": "盲审者在未读取作者产物时独立判断，一条记录对应被观测对象或事件的样本/实例，特征只是记录中的单个属性或维度，数字、图片、视频也不是记录单位，故封存独立答案为 null。"
+    }
+  ],
+  "decision": {
+    "status": "ambiguous",
+    "originalAnswer": "A",
+    "finalAnswer": null,
+    "gradingAnswer": null,
+    "correction": {
+      "required": false,
+      "originalAnswer": "A",
+      "newAnswer": null,
+      "reason": null,
+      "evidenceIds": []
+    },
+    "rationale": "现有单选题没有可批准或可纠正为其他字母的唯一答案。q106-evidence-01 将单个特征向量称为 sample，并列出 instance、data point、observation 等同义表达，同时把样本数对应到数据矩阵行数；q106-evidence-03、q106-evidence-07 又分别把 example 定义为一行特征值及可选标签、类比为电子表格单行。与之相对，q106-evidence-02 明确 feature 是表示样本的向量元素和数据矩阵列，q106-evidence-05 说明 feature vector 是构成 example 的特征值数组，因此 A 混淆了整行条目与列级属性。B“数字”仅能是特征值、标签值或编码，不是记录的通用角色名称；q106-evidence-10 和 q106-evidence-12 显示图片是 training example 的组件，视频同属内容模态，故 C、D 也不能成为通用答案。作者与盲审者的 null 结论由相互独立的官方术语体系交叉支持，且板书仅准确呈现层级和四项缺失，不作为事实证据。应将本题保持为 ambiguous 并暂停计分；若新增“样本（实例/示例）”选项或改写题干，则属于输入修订，需重新运行完整工作流。"
+  },
+  "adjudicationGates": {
+    "agentIdentitySeparated": true,
+    "evidenceSufficient": true,
+    "questionHasUniqueAnswer": false,
+    "correctionAuditComplete": true
+  },
+  "resolvedAt": "2026-07-16T08:53:08.8433197+08:00"
+}

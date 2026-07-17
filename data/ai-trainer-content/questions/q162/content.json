@@ -1,0 +1,349 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 162,
+  "inputContentHash": "sha256:6c143a6d1d64aeccae88e88159ba933cab63084b386177e942ccd9cdbe2c8ad0",
+  "authorAgent": "author:q162-feature-engineering-boundary",
+  "reviewerAgent": "reviewer:q162-blind",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "D",
+  "authorAnswer": "D",
+  "reviewerAnswer": "D",
+  "finalAnswer": "D",
+  "gradingAnswer": "D",
+  "correction": {
+    "required": false,
+    "originalAnswer": "D",
+    "newAnswer": "D",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "机器学习基础",
+    "knowledgePoint": "特征工程步骤与可视化边界",
+    "secondaryChapter": "数据预处理与特征表示",
+    "difficulty": "中等",
+    "tags": [
+      "特征工程",
+      "特征选择",
+      "特征降维",
+      "特征构造"
+    ]
+  },
+  "explanation": {
+    "examPoint": "用输入输出判断是否属于特征工程：能把原始字段变成模型使用的特征表示，才是选择、降维或构造；把点画到坐标轴上主要是EDA可视化。",
+    "reasoningSteps": [
+      "特征工程的核心产物是特征向量或特征矩阵，目的是把原始数据转换为适合模型学习的表示。",
+      "特征选择从原始列中保留子集，输出列数减少但变量含义通常保留。",
+      "特征降维学习低维映射，例如PCA把多列线性组合成少量主成分，输出表示发生变化。",
+      "特征构造基于原始变量创建交叉、比值、聚合或分桶等新变量，Google课程中的feature cross就是典型实例。",
+      "描点或散点图把样本坐标可视化，能发现相关性、异常点和分布结构，但通常不直接生成供模型训练的新特征矩阵。",
+      "所以A、B、C都属于标准特征工程操作，D是题目要求选择的“不包括”。"
+    ],
+    "terminology": [
+      {
+        "term": "特征工程",
+        "definition": "决定模型使用哪些特征，并把原始数据转换为有效特征表示的过程。",
+        "mechanism": "围绕训练目标完成字段选择、编码、缩放、构造、提取或降维，再形成模型输入矩阵X。",
+        "boundary": "它关注模型输入表示；纯展示数据而不改变表示的图表通常属于探索性数据分析。",
+        "relatedConcepts": [
+          "特征向量",
+          "预处理",
+          "编码",
+          "数据泄漏"
+        ]
+      },
+      {
+        "term": "特征选择",
+        "definition": "从已有原始特征中保留有用列、删除无关或冗余列。",
+        "mechanism": "根据方差、相关性、模型权重或验证性能得到原始列的子集。",
+        "boundary": "选择通常不创造新变量；它与PCA生成主成分的特征提取不同。",
+        "relatedConcepts": [
+          "Filter",
+          "Wrapper",
+          "Embedded",
+          "冗余特征"
+        ]
+      },
+      {
+        "term": "特征降维",
+        "definition": "把高维特征表示映射到维数更低的表示，同时尽量保留任务所需信息。",
+        "mechanism": "可通过选择原始列，或用PCA、随机投影、流形学习等生成低维坐标。",
+        "boundary": "降维不等于把样本点画在二维图上；可视化可能使用降维结果，但画图本身不是降维算法。",
+        "relatedConcepts": [
+          "PCA",
+          "主成分",
+          "投影",
+          "维数灾难"
+        ]
+      },
+      {
+        "term": "特征构造",
+        "definition": "利用原始变量及领域知识创建新的合成特征。",
+        "mechanism": "进行交叉、组合、比值、聚合、分桶或时序窗口计算，使模型更容易表达关系。",
+        "boundary": "新特征应在训练与推理阶段用同一规则生成，并避免使用未来信息造成泄漏。",
+        "relatedConcepts": [
+          "feature cross",
+          "交互项",
+          "多项式特征",
+          "分桶"
+        ]
+      },
+      {
+        "term": "探索性数据分析（EDA）",
+        "definition": "通过统计量和图形探索数据分布、关系、异常与质量问题。",
+        "mechanism": "使用散点图、箱线图、直方图和相关矩阵形成诊断线索。",
+        "boundary": "EDA可指导后续特征工程，但图形观察本身通常不是模型输入变换。",
+        "relatedConcepts": [
+          "散点图",
+          "异常值",
+          "相关性",
+          "数据质量"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "特征选择直接改变模型使用的列集合，是标准特征工程步骤；题目问“不包括”，因此A不选。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "特征降维把高维表示变为低维表示，常作为建模前变换，是标准特征工程内容。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "特征构造会创建交叉、聚合等新变量，直接改变训练特征矩阵，属于特征工程。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "correct",
+        "reason": "“特征描点”不是规范步骤名称；若指散点可视化，它服务于观察与诊断，不是特征表示变换。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "数值编码",
+      "归一化",
+      "PCA",
+      "特征交叉",
+      "EDA",
+      "训练-推理一致性",
+      "数据泄漏"
+    ],
+    "commonPitfalls": [
+      "看到散点图展示特征就把画图动作误认为特征工程。",
+      "把特征选择和PCA都理解成简单删列，忽略PCA生成线性组合。",
+      "构造训练特征时使用标签或未来时点信息，造成数据泄漏。",
+      "只按术语背诵，不检查操作是否真正改变模型输入表示。"
+    ],
+    "memoryAid": "选择是留原列，降维是换低维，构造是造新列；描点只观察。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q162-evidence-01",
+      "sourceId": "google-ml-glossary-feature-engineering-q162",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://developers.google.com/machine-learning/glossary/#feature_engineering",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "feature engineering"
+      },
+      "excerpt": "Feature engineering determines how to represent features in the feature vector.",
+      "excerptSha256": "sha256:4d7390565d8d7fc82f06c3043a5982b79de056debc07b6ae4225986d84c19d58",
+      "sourceArtifactSha256": "sha256:1cff1a2588b4a86da536c5243e5fe59d26bf4d04d5963cb0d687db5b9226605b",
+      "localRelativePath": "data/ai-trainer-content/questions/q162/evidence/official-feature-engineering.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "直接界定特征工程围绕特征向量表示；不把术语表当作穷举清单。",
+      "supportsClaims": [
+        "特征工程的产物是模型特征表示",
+        "纯展示数据不等同于特征表示变换"
+      ]
+    },
+    {
+      "evidenceId": "q162-evidence-02",
+      "sourceId": "sklearn-feature-transformations-q162",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/modules/feature_selection.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "1.13 Feature selection"
+      },
+      "excerpt": "The classes in the sklearn.feature_selection module can be used for feature selection/dimensionality reduction on sample sets, either to improve estimators’ accuracy scores or to boost their performance on very high-dimensional datasets.",
+      "excerptSha256": "sha256:8c0c4b3641d84ad5f01ce4e7abbbc8975c4e2d6fc9798a11d24b9235277b5351",
+      "sourceArtifactSha256": "sha256:1cff1a2588b4a86da536c5243e5fe59d26bf4d04d5963cb0d687db5b9226605b",
+      "localRelativePath": "data/ai-trainer-content/questions/q162/evidence/official-feature-engineering.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持特征选择兼具降维作用；不主张所有降维都属于选择。",
+      "supportsClaims": [
+        "特征选择是标准处理",
+        "选择可减少高维特征数量"
+      ]
+    },
+    {
+      "evidenceId": "q162-evidence-03",
+      "sourceId": "sklearn-unsupervised-reduction-q162",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/modules/unsupervised_reduction.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "8.5 Unsupervised dimensionality reduction"
+      },
+      "excerpt": "If your number of features is high, it may be useful to reduce it with an unsupervised step prior to supervised steps.",
+      "excerptSha256": "sha256:ff14b85d77ad51de50448c4b55e55d15552f2fa08aa39f7237d6052d6e17a03a",
+      "sourceArtifactSha256": "sha256:1cff1a2588b4a86da536c5243e5fe59d26bf4d04d5963cb0d687db5b9226605b",
+      "localRelativePath": "data/ai-trainer-content/questions/q162/evidence/official-feature-engineering.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持降维是监督建模前可用步骤；具体算法需另行选择。",
+      "supportsClaims": [
+        "特征降维可作为建模前步骤"
+      ]
+    },
+    {
+      "evidenceId": "q162-evidence-04",
+      "sourceId": "google-feature-crosses-q162",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://developers.google.com/machine-learning/crash-course/categorical-data/feature-crosses",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Categorical data: Feature crosses"
+      },
+      "excerpt": "Feature crosses are created by combining two or more categorical or bucketed features to capture interactions and nonlinearities within a dataset.",
+      "excerptSha256": "sha256:c044c742371ad4d9eed5ff40086625eecb13ebf203488fd800f10e7f0dbd0e80",
+      "sourceArtifactSha256": "sha256:1cff1a2588b4a86da536c5243e5fe59d26bf4d04d5963cb0d687db5b9226605b",
+      "localRelativePath": "data/ai-trainer-content/questions/q162/evidence/official-feature-engineering.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持特征交叉是特征构造实例；不把交叉当作全部构造方法。",
+      "supportsClaims": [
+        "特征构造会从已有特征生成新表示"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "特征工程输入输出",
+        "teachingPurpose": "展示原始数据经清洗和表示变换进入模型。",
+        "visualElement": "原始矩阵、编码矩阵、三分支与模型特征矩阵。"
+      },
+      {
+        "concept": "选择、降维与构造",
+        "teachingPurpose": "用删原列、投影和创建交叉特征区分三种机制。",
+        "visualElement": "划列矩阵、PCA点云投影和新特征表。"
+      },
+      {
+        "concept": "描点与EDA边界",
+        "teachingPurpose": "说明可视化观察不等于改变训练表示。",
+        "visualElement": "独立散点图区、放大镜、虚线隔断和红叉。"
+      },
+      {
+        "concept": "四选项差异",
+        "teachingPurpose": "把每项放回对应层级并给出排除结论。",
+        "visualElement": "底部A-D勾叉卡片和定义关系框。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://developers.google.com/machine-learning/glossary/#feature_engineering",
+          "decision": "rejected",
+          "reason": "官方定义准确但没有选择、降维、构造和描点的四项一体化图。"
+        },
+        {
+          "sourceUrl": "https://scikit-learn.org/stable/modules/feature_selection.html",
+          "decision": "rejected",
+          "reason": "官方指南按算法分节，缺少对EDA可视化边界的直观对照。"
+        }
+      ],
+      "rejectionSummary": "使用官方课程和项目文档核验术语，生成横版白板展示完整流水线、矩阵变化与可视化边界。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q162/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q162/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:1dbfbebf3f1d0f6d0486ea55f817fb5d58c25807af735eba2c67d99f7d039a61",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "data-relationship",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q162-teaching.webp",
+    "publishedWebpSha256": "sha256:7cd080f4f01df470747e2eb0c483683ebd419dcd4c40c19323c62f002598f223",
+    "instructionalSummary": "横版板书用矩阵流水线、三类特征变换和独立散点图区解释为什么D不是标准特征工程步骤。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "分析和封存盲答均绑定第162题输入哈希。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "题号与q162目录一致。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者与盲审者身份分离，盲审未读取作者解析。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "选择、降维、构造和描点均按输入输出与标准术语逐项分析。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "特征工程、选择、降维、构造和EDA均有定义、机制、边界及关联概念。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "Google官方课程和scikit-learn官方文档含URL、章节、逐字摘录、本地证据包和SHA-256。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "证据支持特征表示、选择、降维和特征交叉；描点边界由这些定义与操作输入输出共同推出。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书绑定矩阵流水线、三种特征变换、独立散点图区和选项卡。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "1600×1000源图、提示词与WebP路径和哈希完整。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "图中选择删列、PCA投影、构造新列及EDA不进入模型流水线的语义准确。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "历史答案、作者答案、盲审答案和计分答案均为D。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "无需纠错，原新答案均为D。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "未发现HTML注入、凭据、隐私或不安全链接。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:6206a11206898cc161f7ede610dacd30d1226ca049a7f0d697b19656ea0fe937",
+    "independentAnswerContentHash": "sha256:0bccc4309417cd1a0a43fd93c6bb56cb181c3e6150ab376c9aaf736243975d58",
+    "reviewContentHash": "sha256:473898f1e5e17da0149c25d50c467e3753d919c0175c4a4dc9227fbc7a1acbba",
+    "reviewedContentHash": "sha256:6206a11206898cc161f7ede610dacd30d1226ca049a7f0d697b19656ea0fe937",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-17T01:10:00+08:00"
+}

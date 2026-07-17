@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 121,
+  "inputContentHash": "sha256:b4066fdddf4859aebed8122723fb3270ec7d96650acdac9b2e3c345082f502f3",
+  "reviewerAgent": "reviewer:q121-zero-contact-blind-20260716",
+  "reviewStage": "blind-independent-answer",
+  "independentAnswer": "B",
+  "confidence": "high",
+  "rationale": "在计算图中，源 op 产生输出张量；其他 op 读取这些输出作为后续运算的输入。因此题干所指被传递的是源 op 的输出，B 是唯一符合计算图数据依赖关系的选项。输入是源 op 自身接收的数据，分析和识别都不是 op 之间传递的标准结果类别。",
+  "uncertaintyReasons": [],
+  "blindReviewDeclaration": {
+    "authorAnalysisRead": false,
+    "authorIdentityKnown": false,
+    "allowedInputs": [
+      "question",
+      "questionType",
+      "options"
+    ]
+  },
+  "createdAt": "2026-07-16T07:44:40.3891978+08:00"
+}

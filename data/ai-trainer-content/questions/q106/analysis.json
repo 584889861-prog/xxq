@@ -1,0 +1,529 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 106,
+  "inputContentHash": "sha256:ac0bdcbaef0e137d3d8a6cb5e3ad54266719026b90cf1829ee0afed6788aa612",
+  "authorAgent": "author:q106-dataset-record-terminology-20260716",
+  "classification": {
+    "chapter": "机器学习与数据基础",
+    "knowledgePoint": "数据集、样本与特征的层级关系",
+    "secondaryChapter": "数据表示与训练样本",
+    "difficulty": "中等",
+    "tags": [
+      "数据集",
+      "样本",
+      "实例",
+      "示例",
+      "特征",
+      "特征向量",
+      "标签",
+      "数据模态"
+    ]
+  },
+  "answerDecision": {
+    "originalAnswer": "A",
+    "proposedAnswer": null,
+    "gradingAnswer": null,
+    "status": "ambiguous",
+    "reason": "题干问数据集中描述一个事件或对象的整条记录。在通用机器学习语境中，这一行级实体通常称为样本、实例、数据点、观测或示例；题目没有提供这些标准术语。A“特征”通常是一条样本的某个属性、特征函数的输出或数据矩阵的一列，不是整条记录。B“数字”、C“图片”、D“视频”描述的是值、表示形式或数据模态，也不是所有记录的通用角色名称。因此四个选项均不成立，原答案 A 不能作为唯一正确答案，必须交由第三方裁决决定修题或撤销计分，作者阶段不擅自把错误选项改成另一选项。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "A",
+      "newAnswer": null,
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "考点应是识别数据的层级：数据集由多条样本或示例组成；每条样本包含若干特征值，并在监督学习中可能另带标签。关键不是记录长得像数字、图片还是视频，而是区分行级实体、列级属性和内容模态。按这一标准，题目缺少“样本/实例/示例”选项，没有唯一正确答案。",
+    "reasoningSteps": [
+      "先找题干所指粒度：“数据集中每条记录”指一个完整的行级实体，而不是该实体中的单个字段。",
+      "再用标准术语定位：scikit-learn 将单个特征向量称为 sample，并指出 instance、data point、observation 是常见同义表达；Google 将 example 类比为表格的一行。",
+      "区分整行与列：一条样本可由面积、房间数、距离等多个特征值组成；特征在数据矩阵中通常对应列，不能用一个“特征”替代整条记录。",
+      "考虑标签边界：监督学习的已标注样本可由特征和标签组成，未标注样本可以没有标签，所以标签不是所有数据记录的必需字段。",
+      "判断 B、C、D：数字可作为某个特征值，图片或视频可作为样本内容或模态，但它们不等于记录在数据集中的角色名称。",
+      "检查选项覆盖：A 是列级属性，B、C、D 是值或模态，正确的行级术语没有出现，因此不能从四项中强选一个答案。",
+      "给出修题方向：可把 A 改为“样本（或实例/示例）”，其余选项保留为干扰项；也可把题干改问“描述对象的某个属性称为什么”，那时 A 才成立。"
+    ],
+    "terminology": [
+      {
+        "term": "数据集",
+        "definition": "围绕某个任务组织的一组数据条目；在表格型机器学习中通常表现为多行样本和多列字段。",
+        "mechanism": "学习算法从多个样本的特征及可选标签中估计规律，数据集可再按训练、验证和测试用途划分。",
+        "boundary": "数据集不一定是二维表；图、序列、音视频和嵌套张量也可构成数据集，但仍需要区分条目与条目内部组件。",
+        "relatedConcepts": [
+          "训练集",
+          "验证集",
+          "测试集",
+          "数据划分"
+        ]
+      },
+      {
+        "term": "样本、实例、示例与观测",
+        "definition": "描述一个对象、事件或一次观测的完整数据条目，是数据集中的行级实体；不同资料常使用 sample、instance、example、observation 或 data point。",
+        "mechanism": "一条样本汇集同一对象的多个特征值，监督学习时还可能绑定目标标签，随后作为训练或推理的基本输入单位。",
+        "boundary": "统计抽样中 sample 有时指整批抽取结果，框架 API 也可能称条目为 element；本题采用机器学习数据矩阵的一条记录语境。",
+        "relatedConcepts": [
+          "数据点",
+          "记录",
+          "行",
+          "数据元素"
+        ]
+      },
+      {
+        "term": "特征",
+        "definition": "由对象计算、测量或编码得到的属性或变量；在数据矩阵中通常对应一列，在一条样本中体现为一个特征值。",
+        "mechanism": "特征把原始对象映射为模型可使用的数值或类别表示，例如房屋面积、房间数和到地铁的距离。",
+        "boundary": "口语中有人把整组输入误称为“特征”，但严格区分时整组输入是特征向量，完整行级实体是样本或示例。",
+        "relatedConcepts": [
+          "变量",
+          "字段",
+          "列",
+          "特征工程"
+        ]
+      },
+      {
+        "term": "特征向量",
+        "definition": "按固定顺序排列的一组特征值，用于表示一条样本的输入部分。",
+        "mechanism": "模型训练和推理接收特征向量，例如面积、房间数、距离组成 x；每条样本为同一组特征提供不同取值。",
+        "boundary": "特征向量可以构成样本的主要输入，但监督学习中的完整已标注示例还常包含标签；不能总把向量与完整记录绝对等同。",
+        "relatedConcepts": [
+          "输入张量",
+          "维度",
+          "编码",
+          "样本矩阵"
+        ]
+      },
+      {
+        "term": "标签",
+        "definition": "监督学习中希望模型预测的目标值或类别，通常与一条已标注样本关联。",
+        "mechanism": "训练时模型根据特征产生预测，再与标签计算损失并更新参数；推理时新样本通常只有特征而没有可见标签。",
+        "boundary": "无监督数据和未标注示例没有标签，因此不能把标签写成所有数据记录的必需组成。",
+        "relatedConcepts": [
+          "目标变量",
+          "监督学习",
+          "未标注样本",
+          "损失函数"
+        ]
+      },
+      {
+        "term": "数据模态",
+        "definition": "数据的感知或表示类型，例如数值、文本、图片、音频和视频。",
+        "mechanism": "不同模态先经相应编码器转换为张量或特征表示，再进入模型；一条样本也可以同时包含多个模态。",
+        "boundary": "模态回答“数据是什么形式”，样本回答“数据集中这一条记录扮演什么角色”，两者不是同一分类维度。",
+        "relatedConcepts": [
+          "多模态学习",
+          "图像样本",
+          "视频样本",
+          "数值特征"
+        ]
+      },
+      {
+        "term": "记录与行",
+        "definition": "数据库或电子表格中由多个字段共同组成的一个条目；在常见表格型机器学习中常映射为一条样本或示例。",
+        "mechanism": "同一行收集同一对象的属性，列定义属性语义，行列交叉处保存具体值。",
+        "boundary": "数据库记录与机器学习样本经常对应，但经过窗口切分、聚合或配对后，多个原始记录也可能形成一个训练样本。",
+        "relatedConcepts": [
+          "字段",
+          "关系表",
+          "数据预处理",
+          "窗口切分"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "特征是描述样本某个方面的属性、变量或特征函数输出，在数据矩阵中通常对应一列；一条完整记录则对应样本、实例、示例或观测。原答案把列级概念误当成行级概念。只有把题干改成“对象的某个属性”时，A 才可能正确。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "数字是值的类型或表示形式。一个数字可以是某个特征值，也可能是标签，但数据集的一条记录可以包含多个数字、类别、文本或更复杂结构，因此“数字”不是行级条目的通用名称。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "图片是一种数据模态或样本组件。图像分类中一条示例可能由图片和标签组成，但表格、文本或音频任务的记录并不是图片；所以图片不能充当所有数据记录的通用术语。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "视频也是一种数据模态或内容载体。视频任务的一条样本可以包含一个视频片段及标签，其他任务则完全不含视频；它回答的是内容形式，不是记录在数据集中的角色名称。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "数据矩阵的行与列",
+      "样本与特征向量",
+      "已标注与未标注示例",
+      "监督学习输入与目标",
+      "结构化与非结构化数据",
+      "数据模态与多模态样本",
+      "训练集、验证集和测试集",
+      "原始记录到训练样本的转换"
+    ],
+    "commonPitfalls": [
+      "把一条记录和一个特征混为一谈。记住：行通常是样本，列通常是特征，单元格通常是特征值。",
+      "把样本等同于纯特征向量。监督学习的已标注示例还常包含标签，而未标注或推理样本可以没有标签。",
+      "把图片、视频当作数据层级名称。它们描述模态；一张图片可以是一条样本的输入，也可与文本、标签等共同组成多模态样本。",
+      "看到原答案就迁就 A。权威术语和选项都不支持时，应标记无唯一答案并进入裁决，不能用含糊口语替代标准定义。",
+      "认为 sample 在所有学科中只有一种含义。统计学可能用 sample 指一组观测，机器学习工具文档常用 sample 指一条特征向量，要结合题干语境说明。",
+      "误以为一条数据库记录永远等于一个训练样本。滑动窗口、配对、聚合和数据增强都可能改变原始记录与训练样本的映射。"
+    ],
+    "memoryAid": "先看层级再看形式：数据集是一摞表，行是样本或示例，列是特征，格子是特征值，标签是可选目标；数字、图片、视频只是内容或模态。题目没给“样本”，四项都不能选。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q106-evidence-01",
+      "sourceId": "scikit-learn-sample-feature-q106",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/glossary.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "sample / samples"
+      },
+      "excerpt": "We usually use this term as a noun to indicate a single feature vector.\nElsewhere a sample is called an instance, data point, or observation.\nn_samples indicates the number of samples in a dataset, being the number of rows in a data array X.",
+      "excerptSha256": "sha256:f9a5017923af995d8042a2a178f7043475b6c00cd02a4d3f15577246483a951d",
+      "sourceArtifactSha256": "sha256:a0dd1438efa49d2069fae0f899dc1554412fa173042ffa351a8746d3c4e27354",
+      "localRelativePath": "data/ai-trainer-content/questions/q106/evidence/scikit-learn-sample-feature-glossary.txt",
+      "retrievedAt": "2026-07-16T08:15:13.6915300+08:00",
+      "usageBoundary": "用于确认机器学习数据矩阵中 sample 是一条特征向量/一行，并列出 instance、data point、observation 同义表达；不推广到统计抽样中 sample 可指一批观测的另一语义。",
+      "supportsClaims": [
+        "每条记录的标准术语是样本或实例等",
+        "数据矩阵的行数对应样本数",
+        "题目缺少正确的行级选项"
+      ]
+    },
+    {
+      "evidenceId": "q106-evidence-02",
+      "sourceId": "scikit-learn-sample-feature-q106",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/glossary.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "feature / features / feature vector"
+      },
+      "excerpt": "“Feature” is also commonly used to refer to these quantities, being the individual elements of a vector representing a sample.\nIn a data matrix, features are represented as columns: each column contains the result of applying a feature function to a set of samples.",
+      "excerptSha256": "sha256:38d7164f8f937fc58bf2209d3e36104c1d3687220fe3d4987b9bcac9616a4e2d",
+      "sourceArtifactSha256": "sha256:a0dd1438efa49d2069fae0f899dc1554412fa173042ffa351a8746d3c4e27354",
+      "localRelativePath": "data/ai-trainer-content/questions/q106/evidence/scikit-learn-sample-feature-glossary.txt",
+      "retrievedAt": "2026-07-16T08:15:13.6915300+08:00",
+      "usageBoundary": "用于区分特征是样本向量的单个元素以及数据矩阵的一列；不否认非表格模型会用更高阶张量表示特征。",
+      "supportsClaims": [
+        "A 特征属于列级或属性级概念",
+        "一条记录不能直接等同单个特征",
+        "原答案发生行列层级混淆"
+      ]
+    },
+    {
+      "evidenceId": "q106-evidence-03",
+      "sourceId": "google-ml-example-feature-glossary-q106",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://developers.google.com/machine-learning/glossary?hl=en",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "example"
+      },
+      "excerpt": "The values of one row of features and possibly a label.",
+      "excerptSha256": "sha256:ca95bb00c9f9c9df5d7b5e306fa8e790a6cd3b4395460ab72a676f72d1e66ddf",
+      "sourceArtifactSha256": "sha256:cec2be3d92c385ed073ec199d097a23685d6c047c4c0d8e3d53483e12123f182",
+      "localRelativePath": "data/ai-trainer-content/questions/q106/evidence/google-ml-example-feature-glossary.txt",
+      "retrievedAt": "2026-07-16T08:15:13.6915300+08:00",
+      "usageBoundary": "用于定义 example 为一行特征值及可选标签；possibly 表明标签并非每条记录都必须具备。",
+      "supportsClaims": [
+        "示例对应表格的一行",
+        "一条示例包含多个特征值",
+        "标签可以是可选组成"
+      ]
+    },
+    {
+      "evidenceId": "q106-evidence-04",
+      "sourceId": "google-ml-example-feature-glossary-q106",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://developers.google.com/machine-learning/glossary?hl=en",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "example — labeled and unlabeled"
+      },
+      "excerpt": "A labeled example consists of one or more features and a label.\nAn unlabeled example consists of one or more features but no label.",
+      "excerptSha256": "sha256:9c08920fe7aeb46b9dfb1a81b8da14dca7d39b9b22a942811d9fb137a8269cd1",
+      "sourceArtifactSha256": "sha256:cec2be3d92c385ed073ec199d097a23685d6c047c4c0d8e3d53483e12123f182",
+      "localRelativePath": "data/ai-trainer-content/questions/q106/evidence/google-ml-example-feature-glossary.txt",
+      "retrievedAt": "2026-07-16T08:15:13.6915300+08:00",
+      "usageBoundary": "用于区分已标注和未标注示例的组成；不把 Google 课程的分类范围扩展为所有数据工程系统的强制命名。",
+      "supportsClaims": [
+        "样本可由多个特征组成",
+        "已标注样本还包含标签",
+        "未标注样本不要求标签"
+      ]
+    },
+    {
+      "evidenceId": "q106-evidence-05",
+      "sourceId": "google-ml-example-feature-glossary-q106",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://developers.google.com/machine-learning/glossary?hl=en",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "feature vector"
+      },
+      "excerpt": "The array of feature values comprising an example.\nThe feature vector is input during training and during inference.",
+      "excerptSha256": "sha256:6c2d83b6b8e5f10e3edfa00d09f5793359ac0e7d7bb987f827310961808d49aa",
+      "sourceArtifactSha256": "sha256:cec2be3d92c385ed073ec199d097a23685d6c047c4c0d8e3d53483e12123f182",
+      "localRelativePath": "data/ai-trainer-content/questions/q106/evidence/google-ml-example-feature-glossary.txt",
+      "retrievedAt": "2026-07-16T08:15:13.6915300+08:00",
+      "usageBoundary": "用于说明特征向量是构成 example 的特征值数组并作为模型输入；不把特征向量与带标签的完整示例在所有场景下画等号。",
+      "supportsClaims": [
+        "特征向量由多个特征值构成",
+        "特征向量是示例的组成部分",
+        "A 单个特征不是完整记录"
+      ]
+    },
+    {
+      "evidenceId": "q106-evidence-06",
+      "sourceId": "google-ml-dataset-example-feature-q106",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://developers.google.com/machine-learning/crash-course/framing/ml-terminology?hl=en",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Data, datasets, and examples"
+      },
+      "excerpt": "Datasets are made up of individual examples that contain features and a label.",
+      "excerptSha256": "sha256:bd396e748585b60194ba8d5273a45d36830ec6c60719a8533e205dbb45718160",
+      "sourceArtifactSha256": "sha256:4ce3e3381cd649dee5e14155d076d5ce353b26691b0f1fa689b6033bcf8eb4da",
+      "localRelativePath": "data/ai-trainer-content/questions/q106/evidence/google-ml-dataset-example-feature.txt",
+      "retrievedAt": "2026-07-16T08:15:13.6915300+08:00",
+      "usageBoundary": "用于监督学习入门语境中的数据集—示例—特征—标签层级；该段不能证明无监督数据也必须含标签。",
+      "supportsClaims": [
+        "数据集由单个示例组成",
+        "示例是包含特征的上位条目",
+        "本题应考查层级而非模态"
+      ]
+    },
+    {
+      "evidenceId": "q106-evidence-07",
+      "sourceId": "google-ml-dataset-example-feature-q106",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://developers.google.com/machine-learning/crash-course/framing/ml-terminology?hl=en",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Data, datasets, and examples — spreadsheet analogy"
+      },
+      "excerpt": "You could think of an example as analogous to a single row in a spreadsheet.",
+      "excerptSha256": "sha256:1d23ff583b180b0265fbf52c7b3b36292900c27418e60096da724c9353e132a4",
+      "sourceArtifactSha256": "sha256:4ce3e3381cd649dee5e14155d076d5ce353b26691b0f1fa689b6033bcf8eb4da",
+      "localRelativePath": "data/ai-trainer-content/questions/q106/evidence/google-ml-dataset-example-feature.txt",
+      "retrievedAt": "2026-07-16T08:15:13.6915300+08:00",
+      "usageBoundary": "用于把 example 与电子表格的一行直接对应；这是便于理解的表格类比，不代表所有数据集物理上都以电子表格保存。",
+      "supportsClaims": [
+        "一条记录对应一个 example",
+        "正确术语属于行级实体",
+        "A 特征应与列级实体区分"
+      ]
+    },
+    {
+      "evidenceId": "q106-evidence-08",
+      "sourceId": "google-ml-dataset-example-feature-q106",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://developers.google.com/machine-learning/crash-course/framing/ml-terminology?hl=en",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Features"
+      },
+      "excerpt": "Features are the values that a supervised model uses to predict the label.",
+      "excerptSha256": "sha256:5d691c61ee6db3fdf67ab579f93d316782ad827ae8e15df0ac3a53293d4d31f4",
+      "sourceArtifactSha256": "sha256:4ce3e3381cd649dee5e14155d076d5ce353b26691b0f1fa689b6033bcf8eb4da",
+      "localRelativePath": "data/ai-trainer-content/questions/q106/evidence/google-ml-dataset-example-feature.txt",
+      "retrievedAt": "2026-07-16T08:15:13.6915300+08:00",
+      "usageBoundary": "用于监督学习中 feature 的输入职责；不据此断言特征只能是标量或所有任务都有标签。",
+      "supportsClaims": [
+        "特征是模型使用的输入值",
+        "特征与标签职责不同",
+        "特征不是整条记录的标准名称"
+      ]
+    },
+    {
+      "evidenceId": "q106-evidence-09",
+      "sourceId": "tensorflow-dataset-elements-q106",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://www.tensorflow.org/guide/data?hl=en",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Dataset structure"
+      },
+      "excerpt": "The tf.data API introduces a tf.data.Dataset abstraction that represents a sequence of elements, in which each element consists of one or more components.",
+      "excerptSha256": "sha256:509df257ee3682101d59ebb197aa6e2c99df28c1ec07574d1716675fd9ae62ad",
+      "sourceArtifactSha256": "sha256:557e0eaaae316b742462ef612a9cd5b3f5fc29c8b9084afcc9e0d5ac57c6df1d",
+      "localRelativePath": "data/ai-trainer-content/questions/q106/evidence/tensorflow-dataset-elements.txt",
+      "retrievedAt": "2026-07-16T08:15:13.6915300+08:00",
+      "usageBoundary": "用于从框架 API 说明数据集条目/元素是可含多个组件的上位容器；element 是 TensorFlow 术语，不强制替换其他资料中的 sample 或 example。",
+      "supportsClaims": [
+        "一个数据集元素可含多个组件",
+        "条目与条目内部组件必须区分",
+        "数字图片视频可能只是组件"
+      ]
+    },
+    {
+      "evidenceId": "q106-evidence-10",
+      "sourceId": "tensorflow-dataset-elements-q106",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/guide/data?hl=en",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Dataset elements — image pipeline example"
+      },
+      "excerpt": "For example, in an image pipeline, an element might be a single training example, with a pair of tensor components representing the image and its label.",
+      "excerptSha256": "sha256:96831902058b297283975c51c6bf1dc0bc7517a54e97cff922acaa048133c6c4",
+      "sourceArtifactSha256": "sha256:557e0eaaae316b742462ef612a9cd5b3f5fc29c8b9084afcc9e0d5ac57c6df1d",
+      "localRelativePath": "data/ai-trainer-content/questions/q106/evidence/tensorflow-dataset-elements.txt",
+      "retrievedAt": "2026-07-16T08:15:13.6915300+08:00",
+      "usageBoundary": "用于说明图像管线的一条 training example 可由 image 和 label 两个组件组成；不能据此要求所有图片样本都有标签。",
+      "supportsClaims": [
+        "图片可以是示例的一个组件",
+        "C 图片不是行级通用术语",
+        "示例可具有复合结构"
+      ]
+    },
+    {
+      "evidenceId": "q106-evidence-11",
+      "sourceId": "pytorch-dataset-samples-q106",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://docs.pytorch.org/tutorials/beginner/basics/data_tutorial.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Datasets and samples"
+      },
+      "excerpt": "Dataset stores the samples and their corresponding labels, and DataLoader wraps an iterable around the Dataset to enable easy access to the samples.",
+      "excerptSha256": "sha256:c8c7c679e5269636de6a87d57595bde372b9a1ceb7abab1da1ebd50e8c2f297d",
+      "sourceArtifactSha256": "sha256:568af972b72fa9cd20d314c2eedc3d78189ca7309def4f2b2f3dd0ee24f7f6c4",
+      "localRelativePath": "data/ai-trainer-content/questions/q106/evidence/pytorch-dataset-samples.txt",
+      "retrievedAt": "2026-07-16T08:15:13.6915300+08:00",
+      "usageBoundary": "用于以另一主流框架交叉确认 Dataset 保存 samples 及其标签；该教程句子面向监督学习数据加载，不覆盖所有无标签任务。",
+      "supportsClaims": [
+        "数据集的条目称为 samples",
+        "标签与样本关联但概念不同",
+        "正确术语不在现有四项中"
+      ]
+    },
+    {
+      "evidenceId": "q106-evidence-12",
+      "sourceId": "pytorch-dataset-samples-q106",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pytorch.org/tutorials/beginner/basics/data_tutorial.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Fashion-MNIST example"
+      },
+      "excerpt": "Each example comprises a 28×28 grayscale image and an associated label from one of 10 classes.",
+      "excerptSha256": "sha256:36b5a306d27bb73758bebad9d527c9a20e42d60d52314d9f0449ab32cf3ab443",
+      "sourceArtifactSha256": "sha256:568af972b72fa9cd20d314c2eedc3d78189ca7309def4f2b2f3dd0ee24f7f6c4",
+      "localRelativePath": "data/ai-trainer-content/questions/q106/evidence/pytorch-dataset-samples.txt",
+      "retrievedAt": "2026-07-16T08:15:13.6915300+08:00",
+      "usageBoundary": "用于具体展示一个 example 由灰度图片和类别标签组成；Fashion-MNIST 的结构只是图像分类实例，不代表视频或表格样本的固定结构。",
+      "supportsClaims": [
+        "图片是 example 的内容而非通用名称",
+        "示例可以由输入和标签组成",
+        "C 把模态与条目角色混淆"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "对象到样本的形成流程",
+        "teachingPurpose": "展示真实对象经过特征提取形成特征向量，再与可选标签共同组成样本并汇入数据集。",
+        "visualElement": "上方用房屋对象、面积/房间数/距离/朝向特征、向量 x、可选标签 y、样本和数据集节点串联成带箭头流程。"
+      },
+      {
+        "concept": "行与列的粒度差异",
+        "teachingPurpose": "把题干的“每条记录”定位到行，把“特征”定位到列，直接解释 A 的层级错误。",
+        "visualElement": "中央数据表用横向括号标出一整行是样本/实例/示例，用纵向高亮标出一列是特征，单元格标为特征值。"
+      },
+      {
+        "concept": "样本的嵌套结构",
+        "teachingPurpose": "说明样本是上位容器，内部可包含特征向量和可选标签，避免把一个组件等同整条记录。",
+        "visualElement": "左下用层级盒展示数据集包含样本，样本包含特征向量及可选标签，特征向量再包含多个特征值。"
+      },
+      {
+        "concept": "数据模态与数据角色",
+        "teachingPurpose": "区分数字、图片、视频这些内容形式与样本、特征这些结构角色。",
+        "visualElement": "下方并列数值、图片、视频三个模态卡片，箭头指向样本输入组件，并明确它们不是记录的通用名称。"
+      },
+      {
+        "concept": "四选项无正确项",
+        "teachingPurpose": "逐项呈现 A 是特征列、B 是值类型、C/D 是模态，防止因原答案而误高亮 A。",
+        "visualElement": "右侧 A 至 D 四行全部使用红色叉号，顶部琥珀色结论条标记“无唯一答案/缺少样本选项”。"
+      },
+      {
+        "concept": "两种修题路径",
+        "teachingPurpose": "给出可执行的题库治理方案，并区分修选项与修题干产生的不同正确答案。",
+        "visualElement": "右下分支箭头分别指向“把 A 改为样本”与“把题干改问某个属性”，前者答案为样本，后者答案才是特征。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://scikit-learn.org/stable/glossary.html",
+          "decision": "rejected",
+          "reason": "官方术语表能直接核证 sample、instance、feature、row 与 column，但页面以长文本定义为主，没有把对象、向量、样本、数据集和四个中文选项整合成单张横版教学图。"
+        },
+        {
+          "sourceUrl": "https://developers.google.com/machine-learning/glossary?hl=en",
+          "decision": "rejected",
+          "reason": "Google 术语表权威定义 example、feature vector 和可选标签，却没有同时呈现行列对照、模态边界和题目修正分支。"
+        },
+        {
+          "sourceUrl": "https://developers.google.com/machine-learning/crash-course/framing/ml-terminology?hl=en",
+          "decision": "rejected",
+          "reason": "官方课程提供 example 类似表格单行的文字和局部图示，但现成内容不能直接逐项解释 A 至 D 均错误，也没有针对原题的两条修题路径。"
+        },
+        {
+          "sourceUrl": "https://www.tensorflow.org/guide/data?hl=en",
+          "decision": "rejected",
+          "reason": "tf.data 指南适合说明 element 由一个或多个 components 组成，但 API 页面不是面向数据集—样本—特征层级的统一板书。"
+        },
+        {
+          "sourceUrl": "https://docs.pytorch.org/tutorials/beginner/basics/data_tutorial.html",
+          "decision": "rejected",
+          "reason": "PyTorch 教程可交叉证明 sample 与 image/label 组件的关系，但 Fashion-MNIST 示例只覆盖图像模态，无法独立解释表格行列、数值和视频干扰项。"
+        }
+      ],
+      "rejectionSummary": "五个官方来源分别提供标准术语、行列层级、可选标签、复合元素和图像样本实例，但没有一张现成课件能同时展示对象到特征向量再到样本与数据集的流程、行列差异、样本嵌套结构、数字/图片/视频的模态边界、四项均错误以及两种修题路径。因此依据这些权威定义生成专用 1600×1000 横版科学板书，并保留提示词、源 PNG 与发布 WebP 供独立复核。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q106/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q106/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:9bd09ba47f7fd22ebf3101fbd0332f9a6c8ab3dab2564fd43a98a348fe91c2f7",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "structure",
+        "hierarchy",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q106-teaching.webp",
+    "publishedWebpSha256": "sha256:00307889f9146fcf839ed5967773892256c193b8d25a87077a9b4a1a7803bb05",
+    "instructionalSummary": "板书用一条主流程建立对象、特征提取、特征向量、可选标签、样本和数据集的层级，再用数据表把一整行标为样本/实例/示例、一整列标为特征、交叉格标为特征值。下方嵌套结构和模态卡片说明数字、图片、视频只是值或内容形式，右侧四个原选项全部判错，并给出“把选项改为样本”或“把题干改问属性”两条修题路径。"
+  },
+  "createdAt": "2026-07-16T08:28:59.2637336+08:00"
+}

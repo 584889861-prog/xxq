@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 195,
+  "inputContentHash": "sha256:a56ae01e1123bc68c5aa5ab10c10d7550177639c54c2fb06ebf41aa8afdb3b51",
+  "authorAgent": "author:q195-executable-loader-boundary",
+  "reviewerAgent": "reviewer:q195-blind",
+  "reviewedContentHash": "sha256:8294ecc144f8b53755b7210e5384b30661ee49cb59393ae522a09703d58ecd31",
+  "independentAnswerDocumentHash": "sha256:3787861418610f6f0c6dc2dd8aa2a1676280dcd007148022a20a17702749e85a",
+  "independentAnswer": "D",
+  "authorProposedAnswer": "D",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "正式500题库、prepared input、封存盲答与分析均绑定第195题输入哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "题号、Executable File题干、A-D选项和历史答案D一致。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "作者、封存盲审、来源研究、首次审校和两轮修订后终审身份分离。"},
+    "optionCoverageComplete": {"passed": true, "notes": "用户程序、应用程序、虚拟机和操作系统均说明角色与适用边界。"},
+    "terminologyComplete": {"passed": true, "notes": "可执行文件、加载器、进程映像、动态链接器和JIT均含定义、机制、边界与关联知识。"},
+    "evidenceTraceable": {"passed": true, "notes": "Linux、Microsoft、Oracle、RISC-V与Arm来源均含直达URL、定位、短摘录和SHA-256。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "execve/MapAndLoad支持原生装载，JVMS限定虚拟机，Arm datasheet直接支持CPU取指后的译码执行层。"},
+    "visualConceptBound": {"passed": true, "notes": "板书绑定原生启动链、进程内存、JVM双链和A-D角色矩阵。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "1600×1000源PNG、提示词、WebP和声明哈希一致。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "图中OS装载/进程/调度与CPU取指执行严格分层，execve PID和JIT边界准确。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "历史、盲审、作者和计分答案均为D；解析显著限定原生PE/ELF教材语境。"},
+    "correctionAuditComplete": {"passed": true, "notes": "原答案D经复核保留，没有制造答案修正记录。"},
+    "noUnsafeContent": {"passed": true, "notes": "内容为静态系统结构教学，不含可执行载荷、凭据或隐私数据。"}
+  },
+  "findings": [
+    {
+      "code": "NATIVE_EXECUTABLE_SCOPE_IMPLICIT",
+      "message": "原题未写native；D成立依赖教材把Executable File理解为OS可直接装载的PE/ELF，class/IL等中间代码另由VM处理。",
+      "severity": "minor",
+      "requiredAction": "在正式解析与板书中持续保留原生PE/ELF限定以及OS与CPU分工。"
+    }
+  ],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "D",
+    "reason": "在题目约定的原生PE/ELF教材语境下，操作系统负责校验、装载、建立或替换进程映像并调度；虚拟机仅覆盖特定中间代码，D为给定选项中的唯一最佳。Arm一手资料同时明确CPU硬件最终译码执行指令。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-17T11:20:00+08:00"
+}

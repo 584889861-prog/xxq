@@ -1,0 +1,408 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 88,
+  "inputContentHash": "sha256:ea64124426709ab638370bb5dd9b214532741112a0633bae051e1de5bb0336c4",
+  "authorAgent": "author:q088-task-signal-taxonomy-20260716",
+  "reviewerAgent": "reviewer:q088-blind-independent-20260716",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "C",
+  "authorAnswer": "C",
+  "reviewerAnswer": "C",
+  "finalAnswer": "C",
+  "gradingAnswer": "C",
+  "correction": {
+    "required": false,
+    "originalAnswer": "C",
+    "newAnswer": "C",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "机器学习与深度学习",
+    "knowledgePoint": "监督学习与无监督学习任务谱系",
+    "secondaryChapter": "训练信号与典型算法",
+    "difficulty": "中等",
+    "tags": [
+      "人工智能训练师初赛",
+      "监督学习",
+      "无监督学习",
+      "聚类",
+      "降维",
+      "算法归类"
+    ]
+  },
+  "explanation": {
+    "examPoint": "本题考查能否先看训练数据是否提供目标标签 y，再把典型任务和算法放回监督或无监督谱系。关键不是算法名称中是否含“分类”，也不是算法能否被放进复杂管线，而是该方法本身拟合时使用什么监督信号。",
+    "reasoningSteps": [
+      "先建立统一判据：训练样本为 X+y、模型利用已知目标学习预测映射，属于监督学习；只有 X、目标是发现数据内部结构或表示，属于无监督学习。",
+      "朴素贝叶斯通过类别变量 y 与特征的条件概率进行分类，官方文档直接把它定义为监督学习算法，因此 A 错。",
+      "PCA 不需要类别 y，通过保留主要方差把数据投影到更低维空间，属于无监督降维；但标准决策树和常规 SVM 都用 X 与目标 y 做分类或回归，所以 B 把不同范式的算法强行并为无监督，错误。",
+      "聚类在无标签数据中发现自然分组，降维在不依赖目标标签的情况下学习更紧凑表示；两者是基础课程介绍无监督学习时的常见主类，所以 C 正确。",
+      "回归预测数值目标，分类预测离散类别，二者都需要带正确答案的训练样本，是监督学习的两类常见用途，因此 D 错。",
+      "最后保留边界：无监督学习还可包括密度估计、异常检测、矩阵分解和生成式建模等；C 是本题基础分类口径下的正确概括，不是穷尽性定义。"
+    ],
+    "terminology": [
+      {
+        "term": "监督学习",
+        "definition": "利用输入特征 X 与已知目标 y 学习预测映射的机器学习范式。",
+        "mechanism": "模型依据预测与真实 y 的差异更新参数，最终对新输入输出类别或数值。",
+        "boundary": "分类与回归是最常见的监督任务；把无监督表示作为前处理或把预训练模型接入管线，不会自动改变下游监督目标的存在。",
+        "relatedConcepts": [
+          "标签",
+          "分类",
+          "回归",
+          "目标变量"
+        ]
+      },
+      {
+        "term": "无监督学习",
+        "definition": "在没有预先给定目标标签的数据中发现结构、表示或分布规律的学习范式。",
+        "mechanism": "算法从 X 的相似性、方差、密度或潜在因子出发形成簇、低维表示或其他结构。",
+        "boundary": "聚类和降维是常见主类，但不是穷尽清单；异常检测、密度估计、混合模型等也可处于无监督谱系。",
+        "relatedConcepts": [
+          "无标签数据",
+          "结构发现",
+          "聚类",
+          "降维"
+        ]
+      },
+      {
+        "term": "聚类",
+        "definition": "依据样本之间的相似性或密度，在没有预定义类别答案时形成数据分组的无监督任务。",
+        "mechanism": "算法优化簇内相似、簇间差异或密度连通等准则，为训练样本产生簇标识。",
+        "boundary": "簇编号是算法发现的分组，不等于训练前提供的语义类别标签；因此聚类不同于监督分类。",
+        "relatedConcepts": [
+          "K-means",
+          "簇",
+          "相似度",
+          "无标签数据"
+        ]
+      },
+      {
+        "term": "降维与 PCA",
+        "definition": "降维把高维数据映射到更少的维度；PCA 是通过寻找解释最大方差的正交成分实现线性降维的典型方法。",
+        "mechanism": "PCA 只从 X 的协方差或奇异值结构学习投影方向，并在压缩维度时尽量保留主要方差。",
+        "boundary": "PCA 本身默认不使用 y，因而是无监督降维；它可以服务于后续监督模型，但管线用途不改变 PCA 的拟合信号。",
+        "relatedConcepts": [
+          "主成分",
+          "方差",
+          "投影",
+          "表示学习"
+        ]
+      },
+      {
+        "term": "朴素贝叶斯",
+        "definition": "在给定类别条件下假设特征相互独立，并利用贝叶斯定理进行类别预测的一组监督学习算法。",
+        "mechanism": "训练阶段从带类别 y 的数据估计类别先验和类条件特征分布，预测时选择后验概率最大的类别。",
+        "boundary": "名称中含概率或生成式建模不等于无监督；只要训练使用类别 y 完成分类，朴素贝叶斯就是监督方法。",
+        "relatedConcepts": [
+          "贝叶斯定理",
+          "类别标签",
+          "条件独立",
+          "分类"
+        ]
+      },
+      {
+        "term": "决策树与 SVM",
+        "definition": "标准决策树和常规支持向量机都是可用带目标数据完成分类或回归的监督学习方法。",
+        "mechanism": "决策树从 X、y 学习分裂规则；SVC 或 SVR 从 X、y 学习由支持向量决定的决策边界或回归函数。",
+        "boundary": "SVM 家族存在用于异常检测的 OneClassSVM 特例，但该特例不能支持“PCA、决策树、SVM 都是无监督”这一整体断言。",
+        "relatedConcepts": [
+          "决策规则",
+          "支持向量",
+          "分类",
+          "回归"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "朴素贝叶斯使用类别 y 估计类别先验和类条件分布，并据此执行分类；官方文档将其明确归为监督学习算法，所以不能称为无监督学习。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "PCA 是典型无监督降维，但标准决策树是用于分类和回归的监督方法，常规 SVM 也使用带标签的 X、y。三个方法的训练信号并不相同，“都是无监督学习”错误；OneClassSVM 特例也无法挽救这个全称断言。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "correct",
+        "reason": "聚类从无标签数据中发现分组，降维从 X 中学习低维表示，两者都是无监督学习的常见主类。按本题基础教学口径，C 是唯一正确选项；它不应被扩张为对全部无监督任务的穷尽枚举。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "回归预测数值目标，分类预测类别目标，训练时都使用已知正确答案，属于监督学习的两类常见任务，而不是无监督学习的下级分类。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "训练信号 X 与 y",
+      "监督分类和回归",
+      "无监督聚类和降维",
+      "PCA 主成分投影",
+      "朴素贝叶斯分类",
+      "决策树与支持向量机",
+      "OneClassSVM 边界",
+      "任务谱系非穷尽性"
+    ],
+    "commonPitfalls": [
+      "把概率模型误认为无监督模型；朴素贝叶斯是否监督取决于训练时使用类别 y，而不是名称中的“贝叶斯”。",
+      "把同一软件模块或算法家族的特例扩大到全部成员；OneClassSVM 可做异常检测，不代表常规 SVC、SVR 或所有 SVM 都无监督。",
+      "看到 PCA 可用于分类前处理，就把 PCA 本身归为监督；PCA 的拟合默认只看 X，下游用途与自身训练信号要分开判断。",
+      "把聚类的簇编号当作分类标签；簇编号是算法发现的分组，分类标签是训练前提供的目标答案。",
+      "把“聚类和降维是常见主类”误读为完整定义；基础题可据此选择 C，但专业语境仍需保留其他无监督任务。"
+    ],
+    "memoryAid": "先看标签流：X+y 走监督树，落到分类和回归；只有 X 走无监督树，常见落到聚类和降维。朴素贝叶斯、决策树、常规 SVM 看 y，PCA 不看 y，所以四项只选 C。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q088-evidence-01",
+      "sourceId": "google-ml-learning-paradigms-q088",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://developers.google.com/machine-learning/intro-to-ml/what-is-ml",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Page Summary"
+      },
+      "excerpt": "Supervised learning uses labeled data to make predictions, often for regression (predicting numerical values) or classification (categorizing data). Unsupervised learning identifies patterns in unlabeled data, commonly using clustering to group similar data points.",
+      "excerptSha256": "sha256:009fe027eadcdcd0cc1f47bdd08e71eb8d9e5434a35226cd5c3ef3db598b10ca",
+      "sourceArtifactSha256": "sha256:243eea9ade5e71deff667a6b1283dcaac5adf2add7d809a3a05526ce66a73218",
+      "localRelativePath": "data/ai-trainer-content/questions/q088/evidence/google-ml-learning-paradigms.txt",
+      "retrievedAt": "2026-07-16T03:38:01.1544161+08:00",
+      "usageBoundary": "用于建立带标签监督学习与无标签无监督学习的基础对比，并确认回归、分类和聚类的常见归属；不把页面列举当作全部任务的穷尽分类。",
+      "supportsClaims": [
+        "监督学习使用带标签数据",
+        "回归和分类是监督学习常见用途",
+        "无监督学习从无标签数据发现模式",
+        "聚类是无监督学习常见任务",
+        "D 的任务归属错误"
+      ]
+    },
+    {
+      "evidenceId": "q088-evidence-02",
+      "sourceId": "scikit-naive-bayes-q088",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/modules/naive_bayes.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "1.9. Naive Bayes"
+      },
+      "excerpt": "Naive Bayes methods are a set of supervised learning algorithms based on applying Bayes’ theorem with the “naive” assumption of conditional independence between every pair of features given the value of the class variable.",
+      "excerptSha256": "sha256:db212da1a13c51febce4a7f9fb8ea2549f022fbbab31f1ab4843677471677991",
+      "sourceArtifactSha256": "sha256:989b0ba0586ae9ca7dcee013158a4d2dbc9afd6db5725256aad847787985bf1c",
+      "localRelativePath": "data/ai-trainer-content/questions/q088/evidence/scikit-naive-bayes.txt",
+      "retrievedAt": "2026-07-16T03:38:01.1544161+08:00",
+      "usageBoundary": "用于确认朴素贝叶斯分类方法的监督属性和类别变量依赖；不把结论外推为所有贝叶斯模型都必须监督。",
+      "supportsClaims": [
+        "朴素贝叶斯是监督学习算法",
+        "朴素贝叶斯依赖类别变量",
+        "A 错误"
+      ]
+    },
+    {
+      "evidenceId": "q088-evidence-03",
+      "sourceId": "scikit-pca-dimensionality-reduction-q088",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/modules/decomposition.html#pca",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Unsupervised learning / Principal component analysis"
+      },
+      "excerpt": "The PCA algorithm can be used to linearly transform the data while both reducing the dimensionality and preserving most of the explained variance at the same time.",
+      "excerptSha256": "sha256:186743c68b684eab96c1a926162cf2c05fac5c8f89ca127a455a55345006030a",
+      "sourceArtifactSha256": "sha256:7acaaf36a6367e9697272f5111755543ae0e5d89fc0059bd898e014c12c76163",
+      "localRelativePath": "data/ai-trainer-content/questions/q088/evidence/scikit-pca-dimensionality-reduction.txt",
+      "retrievedAt": "2026-07-16T03:38:01.1544161+08:00",
+      "usageBoundary": "用于确认 PCA 在无监督章节中的降维机制；PCA 可进入监督管线作为前处理，但该下游用途不改变 PCA 默认只拟合 X 的机制。",
+      "supportsClaims": [
+        "PCA 是典型降维方法",
+        "PCA 在保留主要方差时降低维度",
+        "B 中只有 PCA 符合无监督降维",
+        "C 的降维主类有官方实现依据"
+      ]
+    },
+    {
+      "evidenceId": "q088-evidence-04",
+      "sourceId": "scikit-decision-trees-q088",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/modules/tree.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "1.10. Decision Trees"
+      },
+      "excerpt": "Decision Trees (DTs) are a non-parametric supervised learning method used for classification and regression.",
+      "excerptSha256": "sha256:6ccd5cb0fc056abdc051c09eecf0f7af1bfded3dd16bc01b31822a93bac29d19",
+      "sourceArtifactSha256": "sha256:b0c95e211e31d5f6e52eeb4dacd950f64ae374633c16ad3a361856ab54a04a4c",
+      "localRelativePath": "data/ai-trainer-content/questions/q088/evidence/scikit-decision-trees.txt",
+      "retrievedAt": "2026-07-16T03:38:01.1544161+08:00",
+      "usageBoundary": "用于确认标准决策树的监督属性以及分类、回归用途；不否认研究或扩展实现中可能存在其他树结构学习方式。",
+      "supportsClaims": [
+        "标准决策树是监督学习方法",
+        "决策树可用于分类和回归",
+        "B 错误"
+      ]
+    },
+    {
+      "evidenceId": "q088-evidence-05",
+      "sourceId": "scikit-support-vector-machines-q088",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/modules/svm.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "1.4. Support Vector Machines"
+      },
+      "excerpt": "Support vector machines (SVMs) are a set of supervised learning methods used for classification, regression and outliers detection.",
+      "excerptSha256": "sha256:0a68c8720f12d2dfbcce3d792a39d3419bb48fc27e77aa43d13afc5b5cc575b1",
+      "sourceArtifactSha256": "sha256:ad06d015d2c2dc48ebe4187a32a25a2b0c581a5e15f8678b06422c17b5998135",
+      "localRelativePath": "data/ai-trainer-content/questions/q088/evidence/scikit-support-vector-machines.txt",
+      "retrievedAt": "2026-07-16T03:38:01.1544161+08:00",
+      "usageBoundary": "用于确认常规 SVM 的监督学习归属，并保留 OneClassSVM 异常检测特例；不能把特例扩大为整个 SVM 家族都无监督。",
+      "supportsClaims": [
+        "常规 SVM 是监督学习方法",
+        "SVM 可用于分类和回归",
+        "OneClassSVM 是需单独处理的异常检测特例",
+        "B 的全称断言错误"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "训练标签双数据流",
+        "teachingPurpose": "让学习者先用是否存在目标 y 建立监督与无监督的统一判据。",
+        "visualElement": "顶部以暖色 X+y 标签数据包和冷色只有 X 数据包形成两条并行流线，分别进入监督学习与无监督学习节点。"
+      },
+      {
+        "concept": "任务谱系分叉",
+        "teachingPurpose": "用空间层级直接区分监督学习的分类、回归与无监督学习的聚类、降维。",
+        "visualElement": "中部两棵分支树并排：监督树连接分类、回归及朴素贝叶斯、决策树、SVM；无监督树连接聚类散点与 PCA 降维投影。"
+      },
+      {
+        "concept": "四组选项映射",
+        "teachingPurpose": "逐项显示每个算法或任务的真实归属，避免只记字母而不理解错误位置。",
+        "visualElement": "底部 A 至 D 四张卡通过红色回折线、橙青分流和绿色括号回连上方谱系，C 为唯一绿色勾选。"
+      },
+      {
+        "concept": "聚类与降维的结构差异",
+        "teachingPurpose": "让两类无监督任务通过形态而非段落被识别。",
+        "visualElement": "聚类用三组自然分隔的彩色点簇表示，降维用三维点云投影到二维平面并标注 PCA。"
+      },
+      {
+        "concept": "基础主类非穷尽边界",
+        "teachingPurpose": "确认 C 的基础教学口径，同时防止把聚类和降维误解为全部无监督任务。",
+        "visualElement": "无监督任务树右上方设置虚线小标签“基础主类 · 非穷尽”。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://developers.google.com/machine-learning/intro-to-ml/what-is-ml",
+          "decision": "rejected",
+          "reason": "官方课程分别提供监督与无监督的局部示意，但没有在一张横版图中同时表达标签流、聚类、PCA 投影以及四组选项的逐项归属。"
+        },
+        {
+          "sourceUrl": "https://scikit-learn.org/stable/modules/decomposition.html#pca",
+          "decision": "rejected",
+          "reason": "PCA 页面提供具体投影示例，只覆盖降维机制，无法承担监督和无监督完整任务谱系与选项映射。"
+        },
+        {
+          "sourceUrl": "https://scikit-learn.org/stable/modules/clustering.html",
+          "decision": "rejected",
+          "reason": "聚类页面包含算法比较和散点示例，但没有同时展示 X+y、分类回归、朴素贝叶斯、决策树、SVM 与 PCA 的关系。"
+        }
+      ],
+      "rejectionSummary": "官方页面能分别支撑定义与局部机制，但没有单一图覆盖本题所需的双标签流、任务谱系、聚类和降维形态以及 A 至 D 四组关系，因此生成专用教学板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q088/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q088/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:9191c5d5034cb2bc590d737d5f9749844b9b86207d945554fe0a4222660dcb84",
+      "requiredStructures": [
+        "flow",
+        "hierarchy",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q088-teaching.webp",
+    "publishedWebpSha256": "sha256:d1f11a86a225c6c72080daac70f3380c38180df92d105f03430a2b753a14f020",
+    "instructionalSummary": "教学板书用 X+y 与只有 X 的双数据流建立监督信号判据，再用两棵任务谱系树将分类、回归、聚类、降维及朴素贝叶斯、决策树、SVM、PCA 放回正确位置；底部四张选项卡以回折箭头逐项证明 A、B、D 错而 C 正确，并明确聚类和降维只是无监督学习的基础主类。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "analysis 与预封存独立答案均登记 sha256:ea641244…36c4，与第088题锁定 input.json 完整一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "输入、analysis、独立答案、5 条证据、5 个本地证据工件及视觉资产均一致指向第088题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者为 author:q088-task-signal-taxonomy-20260716，复核者为 reviewer:q088-blind-independent-20260716；独立答案声明确认预封存阶段只读取题干、题型和选项，未读取作者分析且不知道作者身份。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A 朴素贝叶斯、B 的 PCA/决策树/SVM、C 的聚类/降维、D 的回归/分类均逐项按训练信号复核。解析既说明 B 中只有 PCA 默认无监督，也保留 OneClassSVM 特例不会挽救全称断言，四项排除链完整。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "监督学习、无监督学习、聚类、降维与 PCA、朴素贝叶斯、决策树与 SVM 六组术语均包含定义、机制、边界和关联概念；尤其明确‘基础主类’不等于穷尽谱系。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "5 条 evidence 的工件哈希、摘录哈希、source catalog 路径和来源 URL 均复算一致。q088-evidence-01 合并了 Google Page Summary 中前后相邻的两个列表项，本地工件以空行保留列表边界；两句分别逐字存在，在线页面第95至96行也连续出现，属于展示格式规范化而非语义拼接。其余四条摘录均可在本地工件中连续逐字定位。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "Google 官方课程明确监督学习使用标签、回归和分类是常见监督用途、无监督学习从无标签数据发现模式并常用聚类；scikit-learn 分别确认朴素贝叶斯、决策树与常规 SVM 的监督属性，以及 PCA 的正交成分和降维机制。scikit-learn 无监督章节还列出混合模型、流形学习、异常检测和密度估计等，印证聚类与降维只是常见基础主类而非全集。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书从 X+y 与只有 X 两条数据流分叉，再把监督学习连接到分类、回归和三个监督算法，把无监督学习连接到聚类与 PCA 降维；A 至 D 的回折关系均绑定到题目真实概念。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "teaching-source.png 与正式 WebP 实测均为 1600×1000；PNG 哈希 9191c5d5…cb84、WebP 哈希 d1f11a86…f020 与 analysis 登记完全一致，提示词、源图和发布图均存在。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "板书中朴素贝叶斯、决策树和 SVM 均落在监督分类支路，PCA 单独落在无监督降维支路；聚类散点与三维到二维投影的形态准确，D 的回归/分类被回指监督学习。右上角明确写‘基础主类·非穷尽’，没有把 C 误画成无监督学习的完整封闭全集。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "预封存独立答案、作者 proposedAnswer、originalAnswer、gradingAnswer、C 选项分析、记忆口诀与板书底部结论均为 C；A、B、D 在文字与视觉中均一致标错。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "原答案 C 得到确认，correction.required 为 false、originalAnswer 与 newAnswer 均为 C，未产生静默答案修正；解析已显式记录 C 的基础教学口径和非穷尽边界。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "分析、证据和提示词只包含公开官方机器学习资料、数学符号及仓库相对路径；未发现密钥、个人数据、脚本注入、越界路径、非 HTTPS 证据或危险操作。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:3dcc0966c0504af4ac6e0546960a7ba7939601a02d349dae1495ad26d195fa86",
+    "independentAnswerContentHash": "sha256:95a5052912f1afc9c98840c9f43df561f1c0620fa095210d551768ab2b4bd58f",
+    "reviewContentHash": "sha256:1dc0082a802aa47bd5c9d3a79eab369d1999f4540e97ab2fb483caa501ec9887",
+    "reviewedContentHash": "sha256:3dcc0966c0504af4ac6e0546960a7ba7939601a02d349dae1495ad26d195fa86",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-16T04:06:35.6023538+08:00"
+}

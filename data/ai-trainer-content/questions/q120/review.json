@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 120,
+  "inputContentHash": "sha256:750247dfe138a8096d4d5e3cbc9f4f8c57a691a319c022738db9f5a19701e94e",
+  "authorAgent": "author:q120-tensorflow-graph-workflow-20260716",
+  "reviewerAgent": "reviewer:q120-zero-contact-blind-20260716",
+  "reviewedContentHash": "sha256:bc03ca3a57d8a8fbce69be1f8a833271817a3171ae8be5c9a1b27ada92caa2a0",
+  "independentAnswerDocumentHash": "sha256:2558dbcdcf3bb2e6e5c0a25820028df345f3bfb0a63d466ade8fef43658c9cf3",
+  "independentAnswer": null,
+  "authorProposedAnswer": null,
+  "answerComparison": "ambiguous",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "analysis与封存盲审均引用输入哈希sha256:750247dfe138a8096d4d5e3cbc9f4f8c57a691a319c022738db9f5a19701e94e，题干及A识别、B创建源、C变换、D分析四项完全一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "原始输入、analysis、封存盲审、12条证据、5个source catalog条目和两项视觉资产均归属于第120题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份author:q120-tensorflow-graph-workflow-20260716与原盲审身份reviewer:q120-zero-contact-blind-20260716不同，封存盲审声明确认未读取作者分析。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "analysis逐项审查A至D：识别与分析至多是内部或可选工作，创建源不是官方阶段名，变换仅在AutoGraph或优化等局部语境成立；四项均不能成为跨版本统一且唯一的计算图步骤。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "tf.Graph、Operation、Tensor、TF1 Graph/Session、TF2 Eager、tf.function、Tracing、ConcreteFunction、Retracing和AutoGraph均区分了结构、阶段、缓存复用与版本边界。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "12条证据均提供TensorFlow官方URL、定位、逐字摘录、excerpt SHA、工件SHA和本地路径；5个sourceId在source catalog中均唯一命中，路径、哈希和使用边界一致。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "官方tf.Graph、tf.function、图入门、TF1/TF2迁移指南和2015白皮书共同支持TF1构图后Session执行、TF2默认eager、tf.function tracing与运行图及签名匹配复用；12条摘录全部逐字命中对应工件。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书分别绑定TF1构图与执行、TF2 eager与tf.function分流、tracing缓存与retracing、Operation/Tensor结构、四项排除和标准修题词表，覆盖analysis中的核心教学概念。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "1600×1000源PNG和发布WebP均可读取，实际SHA分别为sha256:7ad1a19d9fc711900685a9715bb7dc517b39b50c7d4351b6575318cf58666d9f与sha256:c930c79fcee904786314767bad42d16e1cbfcf2dd3b86dea7bb6501246bf85e4，与analysis完全一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "两项视觉资产语义一致，正确呈现TF1构图后Session.run、TF2 eager即时执行、tf.function按签名tracing并缓存或重追踪；A至D均为同等红叉且顶部明确无唯一答案，没有暗示B或C可计分。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "封存独立答案、作者proposedAnswer与gradingAnswer均为null，作者status为ambiguous；推理、四项分析、记忆提示、板书及本复核均一致认为原答案B缺乏术语依据且当前不能唯一计分。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者保留originalAnswer=B用于历史审计，并将proposedAnswer与gradingAnswer置为null、status置为ambiguous；correction.required=false准确表示未以另一选项替换B，歧义撤分交由第三代理裁决。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "analysis、官方摘录、生成提示和视觉资产未包含提示注入、秘密信息、外部凭据、恶意代码或不安全操作指令。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "ambiguous",
+    "gradingAnswer": null,
+    "reason": "题干没有限定TF1显式构图、TF2默认eager、tf.function tracing、图执行、优化或分析中的哪条流程。官方术语支持的主线是TF1构建图后由Session.run执行，以及TF2默认eager或通过tf.function进行tracing、图复用与执行；识别、创建源、变换、分析均不是跨版本统一步骤，其中局部可解释性也不能建立单选唯一性。因此同意作者撤销B并保持不计分，问题来自锁定题面本身，不构成当前analysis或板书的可修finding。",
+    "requiredActions": [
+      "由第三代理裁决确认第120题保持gradingAnswer为null并撤销当前单选计分。",
+      "重写题干时明确版本与流程范围，例如考查tf.function的第一阶段tracing，或考查TF1构图后的Session.run执行。",
+      "将选项替换为官方可核验的阶段名称；若题干或选项变化，生成新的inputContentHash并重新执行盲审、作者分析和复核。"
+    ]
+  },
+  "reviewedAt": "2026-07-16T09:03:57.2278964+08:00"
+}

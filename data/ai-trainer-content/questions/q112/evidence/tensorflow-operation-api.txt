@@ -1,0 +1,9 @@
+来源：TensorFlow 官方 API 文档，tf.Operation
+网址：https://www.tensorflow.org/api_docs/python/tf/Operation
+检索日期：2026-07-16
+
+必要摘录：
+
+“takes zero or more Tensor objects as input, and produces zero or more Tensor objects as output.”
+
+核验说明：Operation 是计算图中的运算节点；输入张量进入节点，节点执行计算并产生输出张量。这里的“流”是张量数据沿依赖边传递。

@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 100,
+  "inputContentHash": "sha256:4699d815a97696bc0c9ed299725e3928cb2958fd3c2041ec1a1d0b007e225f8e",
+  "authorAgent": "author:q100-risk-function-average-prediction-20260716",
+  "reviewerAgent": "reviewer:q100-zero-contact-blind-20260716",
+  "reviewedContentHash": "sha256:4ff16c496bea5d89b62fe38854d2c04a5b57b86b2ea8aa79b28e0ef4c5d7baf8",
+  "independentAnswerDocumentHash": "sha256:b7ab0345f1ca881c48a74d38b1d6050d62ff4ad98d1a4bec612f5b57f7235940",
+  "independentAnswer": "B",
+  "authorProposedAnswer": "B",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "不可变输入、作者分析和封存盲答均声明同一输入哈希 sha256:4699d815a97696bc0c9ed299725e3928cb2958fd3c2041ec1a1d0b007e225f8e；题号、单选题型、题干和 A 至 D 四个选项一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "不可变输入、作者分析、封存盲答、六条证据、提示词、PNG 源图、发布 WebP 和本复核文档均绑定第 100 题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份 author:q100-risk-function-average-prediction-20260716 与复核者身份 reviewer:q100-zero-contact-blind-20260716 不同；复核者在读取作者分析前已封存独立答案 B、high 置信度和零接触声明。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A 决策函数、B 风险函数、C 损失函数和 D 输入函数均有逐项分析。A 产生预测，C 首先给出具体样本损失，B 才把损失在数据分布上取期望，D 不是该评价链中的标准概念；只有 B 同时满足度量预测好坏与平均意义两个条件。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "决策函数、损失函数、风险函数、经验风险、期望风险、联合分布 P(X,Y)、风险最小化及输入函数均给出定义、机制、边界和关联概念；明确区分单样本损失、训练集算术平均与真实分布期望。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "六条证据均关联 source catalog 中三个有效 sourceId，具有官方 HTTPS 地址、物理页码或公式定位、必要短摘录、摘录哈希、本地工件哈希、检索时间、用途边界和支持主张。已重新下载并渲染 Hebrew University 作者托管教材第 48 页、Stanford CS229 主讲义第 6 页及损失函数补充讲义第 2 页：e01、e03、e05、e06 均是原页连续逐字短摘录，未拼接非连续文字；e02、e04 将原页排版的定义等号 def= 无损转写为 :=，并按本地转写说明归一化上下标、求和与换行。六个 excerptSha256、三个本地工件 SHA-256 及 source catalog 的 artifactSha256 全部复算匹配。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "Hebrew University 作者托管教材直接定义风险函数为分类器相对分布的期望损失，并用公式 L_D(h)=E_{z∼D}[ℓ(h,z)] 区分真实风险；同页把经验风险定义为给定样本上的期望并给出 1/m 求和。Stanford CS229 主讲义把 h:X→Y 定位为产生预测的函数，补充讲义把损失绑定到具体样本并另给训练样本平均。六条证据共同完整支持 B，以及单样本损失、经验风险和分布期望风险的职责关系。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "正式板书完整绑定单样本、决策函数、预测、单样本损失、训练集经验风险、真实数据分布、期望风险和 A 至 D 职责定位；流程、层级、比较、实体、关系、数据关系和箭头均可见。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "提示词、PNG 源图和发布 WebP 均存在且可解码；两图均为 1600×1000、RGB、无透明通道。PNG 实算哈希为 sha256:c7c9b39429ee65a41d3dfce4df51fc51b9165b9fab2c08ba92cf513a6cee230b，WebP 实算哈希为 sha256:e6be38766cd51a8865a0a1ea036694ffaed5fe0eaeeab719317990239fd5cd3d，与作者分析一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "已按原始分辨率逐字核对 PNG 与 WebP：单个样本 (x_i,y_i) 经 f 得到预测，再进入 L(y_i,f(x_i))；多个样本损失以 1/n 求和形成经验风险。真实数据分布 P(X,Y) 通过向下的取期望 E 箭头进入 R(f)=E_{(X,Y)∼P}[L(Y,f(X))]，经验风险到风险函数的虚线箭头准确标示样本平均估计分布期望。平均、期望、实体层级和箭头方向无误，仅 B 为绿色勾，未发现乱码、断箭头或公式符号错误。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "原答案、作者 proposedAnswer、作者 gradingAnswer、B 项解析、推理结论、记忆口诀、板书结论和封存独立答案均指向 B，answerComparison 为 agrees。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者记录 correction.required=false、originalAnswer=B、newAnswer=B；原答案与封存独立判断一致，且正式教材直接把 risk function 定义为 expected loss，因此不涉及计分答案变更或第三方答案裁决。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "分析、证据、提示词和视觉说明只使用公开教育资料、普通教学文本及仓库相对资产路径；未发现 HTML 脚本、敏感凭据、Cookie、密钥、父目录跳转、危险 URL 或可执行注入。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "B",
+    "reason": "封存盲答与作者分析独立一致选择 B。风险函数是损失相对真实数据分布的期望，直接对应平均意义下对模型预测好坏的度量；损失函数首先评价具体样本，经验风险是有限训练样本上的算术平均，决策函数则负责产生预测。六条官方证据的连续文字或已声明公式归一化、摘录哈希、三个证据工件、source catalog、analysis 内容哈希及两张正式图资产均复算一致。板书中的平均、期望公式和箭头因果关系准确，无未解决问题。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-16T05:49:54.8036577+08:00"
+}

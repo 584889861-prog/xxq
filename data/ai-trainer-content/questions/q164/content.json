@@ -1,0 +1,338 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 164,
+  "inputContentHash": "sha256:f0268039738b37fe41de46a346e83d58749400c12c39c360109917cde20c062f",
+  "authorAgent": "author:q164-complexity-scope",
+  "reviewerAgent": "reviewer:q164-blind",
+  "adjudicatorAgent": "adjudicator:q164-third-party",
+  "status": "ambiguous",
+  "originalAnswer": "A",
+  "authorAnswer": null,
+  "reviewerAnswer": null,
+  "finalAnswer": null,
+  "gradingAnswer": null,
+  "correction": {
+    "required": false,
+    "originalAnswer": "A",
+    "newAnswer": null,
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "机器学习基础",
+    "knowledgePoint": "数据复杂性降低手段与口径",
+    "secondaryChapter": "特征工程与表示学习",
+    "difficulty": "中等",
+    "tags": [
+      "降维",
+      "冗余",
+      "稀疏编码",
+      "歧义题"
+    ]
+  },
+  "explanation": {
+    "examPoint": "先问“复杂性”指什么：若限定特征维数，A最直接；若包括冗余信息和表示稀疏度，C与D也可能有效，题干缺少唯一性约束。",
+    "reasoningSteps": [
+      "NIST明确说明降维用更少预测变量尽量保留信息，并可降低计算时间、噪声和复杂性，所以历史A有充分依据且最贴近教材标准总称。",
+      "剔除重复、低方差或高度相关特征会减少列数和无效信息；scikit-learn把特征选择和降维并列描述，低方差删除就是具体例子。",
+      "稀疏编码用尽量少的字典原子表示样本，使多数系数为0；它可降低表示、存储或求解复杂性，但输出向量的名义维数未必下降。",
+      "更新操作只表示数据或模型被刷新，更新后维数、冗余和稀疏度可以不变，因此B没有必然降低作用。",
+      "若题干写成“降低特征维数的标准总称”，A可以唯一；当前只说“数据分析复杂性降低手段”，没有排除C和D的宽口径效果。",
+      "因此保留历史A供追溯，但不把它作为本题唯一计分答案；这不是把A纠正成另一选项。"
+    ],
+    "terminology": [
+      {
+        "term": "降维",
+        "definition": "把原始特征表示转换为更少的预测变量或低维坐标，并尽量保留任务相关信息。",
+        "mechanism": "可选择原始列，也可通过PCA、SVD等学习低维组合表示。",
+        "boundary": "维数下降不保证模型一定更准；保留多少信息、是否泄漏以及下游任务决定收益。",
+        "relatedConcepts": [
+          "特征选择",
+          "PCA",
+          "低秩近似",
+          "维数灾难"
+        ]
+      },
+      {
+        "term": "冗余剔除",
+        "definition": "删除重复、近重复、低信息或高度相关的数据项或特征。",
+        "mechanism": "通过去重、方差阈值、相关过滤或业务规则减少不提供新增信息的变量。",
+        "boundary": "判断冗余需结合任务；高度相关变量也可能因稳定性、成本或解释需求被保留。",
+        "relatedConcepts": [
+          "去重",
+          "相关性",
+          "低方差",
+          "特征选择"
+        ]
+      },
+      {
+        "term": "稀疏编码",
+        "definition": "用字典中少量原子的线性组合表示一个样本，使大多数编码系数为0。",
+        "mechanism": "在重构误差与稀疏惩罚之间优化，得到非零项很少的系数向量。",
+        "boundary": "非零项少不等于向量长度短；字典可能过完备，所以稀疏性和低维性是不同概念。",
+        "relatedConcepts": [
+          "字典学习",
+          "L1正则",
+          "原子",
+          "稀疏表示"
+        ]
+      },
+      {
+        "term": "复杂性口径",
+        "definition": "评价数据分析负担时所指的维数、计算、存储、冗余、噪声或模型容量等具体维度。",
+        "mechanism": "只有先给出指标，才能判断某一处理是否真正让复杂性下降。",
+        "boundary": "不同口径可能给同一方法不同结论；单选题必须限制语境才能唯一计分。",
+        "relatedConcepts": [
+          "时间复杂度",
+          "空间复杂度",
+          "表示复杂度",
+          "模型复杂度"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "partially-correct",
+        "reason": "A是最直接和最标准的答案：减少预测变量能降低计算时间、噪声和复杂性；但题干未使它对C/D构成排他。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "更新只说明发生刷新或重算，不保证维数、冗余、非零项或算法成本下降。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "partially-correct",
+        "reason": "剔除冗余特征会减少列数和无效信息，通常属于特征选择，也可被视为选择型降维。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "partially-correct",
+        "reason": "稀疏编码用尽量少的字典原子表示数据，可降低表示复杂性；但它不保证名义维数下降。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "特征选择",
+      "PCA",
+      "方差阈值",
+      "相关过滤",
+      "字典学习",
+      "L1正则",
+      "时间/空间复杂度"
+    ],
+    "commonPitfalls": [
+      "把教材最常用术语等同于题面唯一可成立的技术手段。",
+      "把稀疏向量误认为低维向量；稀疏度与维数是两个量。",
+      "认为删除任何相关特征都安全，忽略任务信息和稳定性。",
+      "见到“更新”就假设性能提升，没有检查复杂性指标是否真的变化。"
+    ],
+    "memoryAid": "A减维、C减冗余、D减非零项；题干不说减哪一种，就不能硬选唯一。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q164-evidence-01",
+      "sourceId": "nist-dimensionality-reduction-q164",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1500-10r1.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 39,
+        "sectionTitle": "Dimensionality Reduction Techniques"
+      },
+      "excerpt": "In that these methods attempt to reduce the data by capturing as much information as possible with a smaller set of predictors, they are very important for Big Data.",
+      "excerptSha256": "sha256:878bffac9911e15c57c756ab138399f2329940c16d7583c5abeeab7eaf2401e9",
+      "sourceArtifactSha256": "sha256:cb5f183e39b5a12e1a310788876f95a229ecf248153ce35b070a766620492e23",
+      "localRelativePath": "data/ai-trainer-content/questions/q164/evidence/official-complexity-reduction.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持降维用较少预测变量保留信息；不声称它是唯一数据简化方法。",
+      "supportsClaims": [
+        "A是直接的数据降低手段",
+        "降维追求用更少预测变量保留信息"
+      ]
+    },
+    {
+      "evidenceId": "q164-evidence-02",
+      "sourceId": "nist-dimensionality-reduction-q164",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1500-10r1.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 39,
+        "sectionTitle": "Dimensionality Reduction Techniques"
+      },
+      "excerpt": "Dimensionality reduction methods can increase interpretability and model accuracy, and reduce computational time, noise, and complexity.",
+      "excerptSha256": "sha256:2536ecb5a63de8b2ff32d46e98054b0494a088f27e5ddfa7f2992d1cc1c1d36b",
+      "sourceArtifactSha256": "sha256:cb5f183e39b5a12e1a310788876f95a229ecf248153ce35b070a766620492e23",
+      "localRelativePath": "data/ai-trainer-content/questions/q164/evidence/official-complexity-reduction.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "直接支持降维降低复杂性；准确率提升是可能效果而非无条件保证。",
+      "supportsClaims": [
+        "降维可降低计算时间、噪声和复杂性"
+      ]
+    },
+    {
+      "evidenceId": "q164-evidence-03",
+      "sourceId": "sklearn-selection-sparse-coding-q164",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/modules/feature_selection.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "1.13.1 Removing features with low variance"
+      },
+      "excerpt": "VarianceThreshold is a simple baseline approach to feature selection. It removes all features whose variance doesn’t meet some threshold.",
+      "excerptSha256": "sha256:5df0751de0f8dc383350afc69f7055bc148bacf275a938a2998a2925363a2002",
+      "sourceArtifactSha256": "sha256:cb5f183e39b5a12e1a310788876f95a229ecf248153ce35b070a766620492e23",
+      "localRelativePath": "data/ai-trainer-content/questions/q164/evidence/official-complexity-reduction.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持删除低信息列是特征选择实例；题面C更宽泛，不能假设所有冗余判断都由方差完成。",
+      "supportsClaims": [
+        "剔除冗余可能减少特征集合",
+        "C在宽口径下是有效手段"
+      ]
+    },
+    {
+      "evidenceId": "q164-evidence-04",
+      "sourceId": "sklearn-sparse-coding-q164",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/modules/decomposition.html#sparse-coding-with-a-precomputed-dictionary",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "2.5.4.1 Sparse coding with a precomputed dictionary"
+      },
+      "excerpt": "The transformation amounts to a sparse coding problem: finding a representation of the data as a linear combination of as few dictionary atoms as possible.",
+      "excerptSha256": "sha256:03c5845093bddec54a5f1991ec174ecb0d2b59bd1192e72620c285973b274e4d",
+      "sourceArtifactSha256": "sha256:cb5f183e39b5a12e1a310788876f95a229ecf248153ce35b070a766620492e23",
+      "localRelativePath": "data/ai-trainer-content/questions/q164/evidence/official-complexity-reduction.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持稀疏编码减少使用的非零原子；不支持其输出维数必然下降。",
+      "supportsClaims": [
+        "D可降低表示复杂性",
+        "稀疏度与低维性需要区分"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "三种复杂性口径",
+        "teachingPurpose": "区分维数、冗余与表示稀疏度。",
+        "visualElement": "定义树分别连到A、C、D。"
+      },
+      {
+        "concept": "降维与冗余删除",
+        "teachingPurpose": "展示100→10与100→80的不同降列路径。",
+        "visualElement": "矩阵、PCA/选择管线和重复列删除。"
+      },
+      {
+        "concept": "稀疏编码边界",
+        "teachingPurpose": "说明非零项减少但名义维数未必下降。",
+        "visualElement": "字典原子乘稀疏系数重构信号。"
+      },
+      {
+        "concept": "题干歧义",
+        "teachingPurpose": "把教材窄口径和一般技术宽口径并列复核。",
+        "visualElement": "口径漏斗、A/C/D分叉和不计分结论框。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1500-10r1.pdf",
+          "decision": "rejected",
+          "reason": "NIST表格支持A，但不能解释C和D在宽口径下的成立条件。"
+        },
+        {
+          "sourceUrl": "https://scikit-learn.org/stable/modules/decomposition.html#sparse-coding-with-a-precomputed-dictionary",
+          "decision": "rejected",
+          "reason": "官方文档单独讲稀疏编码，缺少维数、冗余、稀疏度三种复杂性的对照。"
+        }
+      ],
+      "rejectionSummary": "保留NIST与scikit-learn证据，生成横版白板把三种复杂性口径和单选歧义显式画出。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q164/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q164/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:6aa378547d897aded7ad209d0133a3bcfb88ee43bd8286b5e4d7bef6b7057f76",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "data-relationship",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q164-teaching.webp",
+    "publishedWebpSha256": "sha256:9c4886498c57042bffad54771f5ff57bb9f82caf8d0844952902b7aa1afa80ea",
+    "instructionalSummary": "横版板书用矩阵降维、冗余删除、字典稀疏编码和口径漏斗解释为什么保留历史A但不计分。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "分析和封存盲答均绑定第164题输入哈希。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "题号164在输入、分析、盲答和复核中一致。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者、盲审和第三方裁决身份分离，盲审未读取作者内容。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A-D均按维数、冗余、稀疏表示和更新操作逐项分析。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "降维、冗余剔除、稀疏编码和复杂性口径均具备定义、机制、边界及关联概念。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "NIST出版物和scikit-learn官方文档含URL、PDF页码/网页章节、逐字摘录和SHA-256。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "证据支持A降低复杂性，也支持C删列和D少原子表示，无法证明A对宽题干具有排他性。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书展示降维、冗余删除、稀疏编码、更新操作和口径漏斗。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "1600×1000源图、提示词与发布WebP路径和哈希完整。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "图中A减维、C减冗余、D减非零项以及B无必然效果与分析一致。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "历史A保留；作者、盲审和计分答案均置空，状态统一为ambiguous。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "未宣布答案纠错；历史A与不计分裁决均完整记录。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "未发现HTML注入、凭据、隐私或不安全链接。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:e4ca55414ed1f73f58390182f40881c2351ef8d5743027c2c935cc23a23d7993",
+    "independentAnswerContentHash": "sha256:42a056391329beec3354b773531e4ebae0c236d568f5308492c8a024fc761159",
+    "reviewContentHash": "sha256:3fcfcb3792036c7e168555ddd3b5f2dd8c6834c9f88ae3537ec30b4873e2c9f8",
+    "reviewedContentHash": "sha256:e4ca55414ed1f73f58390182f40881c2351ef8d5743027c2c935cc23a23d7993",
+    "adjudicationContentHash": "sha256:0849283a94e11b59ceb956af301d8280b036aa0f01e42348033eaef11961b90a"
+  },
+  "resolvedAt": "2026-07-16T17:25:00.000Z"
+}

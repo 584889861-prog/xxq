@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 172,
+  "inputContentHash": "sha256:fd79623c36e73714fd3983a91caaa35e92de796e56d1724be28e69fc92ae3cca",
+  "authorAgent": "author:q172-python-dict-hashability-values",
+  "reviewerAgent": "reviewer:q172-blind",
+  "reviewedContentHash": "sha256:3103bf0ee436c5c6f03d2ead2ce5aaf72a4b1d7b9edcae11f5ac3a9b67a382d3",
+  "independentAnswerDocumentHash": "sha256:4e728bed1a0d91a2c749543458c1280834e4eebdba016264f08aaca8815f2852",
+  "independentAnswer": "D",
+  "authorProposedAnswer": null,
+  "answerComparison": "ambiguous",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "分析和封存盲答均绑定第172题输入哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "题号与q172目录一致。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "作者、盲审和第三方写后裁决身份分离；盲审按常见教材口径选择D。"},
+    "optionCoverageComplete": {"passed": true, "notes": "空字典、重复键覆盖、键的可哈希条件和值的可变性均逐项分析。"},
+    "terminologyComplete": {"passed": true, "notes": "字典、可哈希、重复键覆盖和可变值均具备定义、机制、边界与关联概念。"},
+    "evidenceTraceable": {"passed": true, "notes": "Python官方标准类型与语言参考含URL、章节、逐字摘录和SHA-256。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "官方资料直接支持空字典、重复键后值覆盖、键需hashable和值可为任意对象，也显示C的教材简化不能替代严格条件。"},
+    "visualConceptBound": {"passed": true, "notes": "重绘板书包含哈希桶、重复覆盖、可变value和状态可变但仍可哈希的对象反例。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "重绘后的1600×1000源图、提示词和发布WebP路径及SHA-256完整。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "板书明确hashable不等同字面不可变，C、D分别汇入单选不唯一结论。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "历史D和盲审D被保留；作者、复核与计分答案按歧义置空。"},
+    "correctionAuditComplete": {"passed": true, "notes": "未把D改成另一答案；历史D保留并完整记录不计分裁决。"},
+    "noUnsafeContent": {"passed": true, "notes": "未发现HTML注入、凭据、隐私或不安全链接。"}
+  },
+  "findings": [
+    {"code": "HASHABLE_NOT_EQUIVALENT_TO_IMMUTABLE", "message": "D‘值不可变’明确错误，但C把字典键的严格条件hashable绝对化为不可变；用户定义对象可在状态改变时保持身份哈希，故C也可能被判错。", "severity": "minor", "requiredAction": "保持gradingAnswer为null；若要唯一选D，应把C改写为‘字典的键必须可哈希’。"}
+  ],
+  "verdict": {"status": "ambiguous", "gradingAnswer": null, "reason": "历史D符合入门教材意图，但严格Python语义下C与D都存在错误表述，单选不具排他性；保留D但不计分。", "requiredActions": []},
+  "reviewedAt": "2026-07-17T03:32:00+08:00"
+}

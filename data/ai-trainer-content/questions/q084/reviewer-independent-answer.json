@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 84,
+  "inputContentHash": "sha256:293435763f410f7502819de30197aa04570412d0c2597019bdbbe07aa4b021ea",
+  "reviewerAgent": "reviewer:q084-fresh-blind-20260716",
+  "reviewStage": "blind-independent-answer",
+  "independentAnswer": "A",
+  "confidence": "medium",
+  "rationale": "按常见单机监督学习的算法复杂度口径，输入特征数量增加会扩大每个样本的向量维度，通常增加训练和预测中的运算量、内存占用与数据读写，因此 A 是最直接的预期答案。TCP 协议不是模型计算复杂度变量，网络带宽也只有在分布式训练或远程数据传输场景下才成为速度瓶颈；‘输出的特征数量’不是常规单输出监督学习的标准表述。不过题干只说‘会影响’且未限定单机、模型类型或单输出任务：分布式训练中的网络带宽以及多输出模型的输出维度也可能实际影响总耗时，所以 A 最符合教材预期，但当前表述不构成跨场景严格唯一答案。",
+  "uncertaintyReasons": [
+    "题干未限定单机训练还是分布式训练，网络带宽在分布式参数同步中可能影响总训练速度。",
+    "题干未限定单输出任务，多输出回归或多标签模型的输出维度也会增加输出层和损失计算量。"
+  ],
+  "blindReviewDeclaration": {
+    "allowedInputs": [
+      "question",
+      "questionType",
+      "options"
+    ],
+    "authorAnalysisRead": false,
+    "authorIdentityKnown": false
+  },
+  "createdAt": "2026-07-16T02:02:06.251+08:00"
+}

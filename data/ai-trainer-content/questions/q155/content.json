@@ -1,0 +1,326 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 155,
+  "inputContentHash": "sha256:62b327ae7af7d6934df3cca0f03e0787d141d61f663385fc234efbbbbc2ae5fa",
+  "authorAgent": "author:q155-labelme-default-shortcuts",
+  "reviewerAgent": "reviewer:q155-blind",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "A",
+  "authorAnswer": "A",
+  "reviewerAnswer": "A",
+  "finalAnswer": "A",
+  "gradingAnswer": "A",
+  "correction": {
+    "required": false,
+    "originalAnswer": "A",
+    "newAnswer": "A",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "数据采集清洗与标注",
+    "knowledgePoint": "Labelme文件操作",
+    "secondaryChapter": null,
+    "difficulty": "中等",
+    "tags": [
+      "人工智能训练师初赛",
+      "Labelme",
+      "快捷键"
+    ]
+  },
+  "explanation": {
+    "examPoint": "按操作对象区分Labelme默认快捷键：open读取单个图像文件，open_dir选择目录，save写出标注文件，因此打开图像文件选Ctrl+O。",
+    "reasoningSteps": [
+      "把题干动作拆为动词和对象：动词是打开，对象是图像文件，目标配置键应是open。",
+      "官方default_config.yaml在shortcuts下直接把open映射为Ctrl+O，因此A有一手配置证据。",
+      "同一配置把open_dir映射为Ctrl+U、save映射为Ctrl+S，说明B和D虽然是合法快捷键，但操作对象或方向不同。",
+      "Ctrl+I未出现在所核验的默认快捷键映射中；不能把其他软件的Import习惯迁移到Labelme，故C排除。"
+    ],
+    "terminology": [
+      {
+        "term": "open",
+        "definition": "Labelme中打开单个图像文件的动作和默认快捷键配置项。",
+        "mechanism": "触发文件选择器，选择一张受支持的图像后载入画布，供用户绘制形状并填写标签。",
+        "boundary": "对象是单个文件，不等于选择目录、批量建立文件列表或保存标注。默认快捷键可被版本或用户配置改变。",
+        "relatedConcepts": [
+          "Ctrl+O",
+          "文件选择器",
+          "图像画布",
+          "读取"
+        ]
+      },
+      {
+        "term": "open_dir",
+        "definition": "选择包含多张图像的目录并把文件加入浏览列表的动作。",
+        "mechanism": "用户选定文件夹后，工具扫描目录中的图像，文件列表支持逐张切换和批量标注。",
+        "boundary": "Ctrl+U打开的是目录而非某一个图像文件；最终仍要从列表中选择具体图像。",
+        "relatedConcepts": [
+          "Ctrl+U",
+          "目录",
+          "文件列表",
+          "批量标注"
+        ]
+      },
+      {
+        "term": "save / save_as",
+        "definition": "save写入当前标注，save_as则把结果写到用户另选的位置或名称。",
+        "mechanism": "工具将图像路径、形状坐标、类别和其他属性序列化为标注文件。",
+        "boundary": "Ctrl+S执行写出而不是读取；Ctrl+Shift+S与Ctrl+S也不应混淆。",
+        "relatedConcepts": [
+          "Ctrl+S",
+          "Ctrl+Shift+S",
+          "JSON",
+          "持久化"
+        ]
+      },
+      {
+        "term": "默认快捷键配置",
+        "definition": "项目在default_config.yaml中为各动作提供的初始按键映射。",
+        "mechanism": "应用加载默认配置并可叠加用户设置，把键盘组合与open、open_dir、save等命令绑定。",
+        "boundary": "默认值不是不可变规范；用户自定义或未来版本可能修改映射，本题依据当前官方默认配置回答。",
+        "relatedConcepts": [
+          "default_config.yaml",
+          "shortcuts",
+          "配置覆盖",
+          "版本差异"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "correct",
+        "reason": "Ctrl+O在官方默认配置中对应open，用于打开单个图像文件，完全符合题干。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "Ctrl+U对应open_dir，选择图像目录并建立文件列表，不是直接打开题干所说的单个文件。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "Ctrl+I未出现在所核验的官方默认映射中；不能按其他软件中Import的习惯推断Labelme。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "Ctrl+S对应save，把当前标注写入文件；数据方向是输出，而不是读取图像。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "Labelme JSON",
+      "文件与目录选择",
+      "默认配置",
+      "快捷键自定义",
+      "标注保存",
+      "批量浏览"
+    ],
+    "commonPitfalls": [
+      "把Open Dir的Ctrl+U当成打开单张图像，忽略操作对象不同。",
+      "把Save的Ctrl+S误当成Open，忽略读写方向相反。",
+      "看到Ctrl+I就按其他软件的Import习惯猜测，而不核对Labelme配置。",
+      "把默认快捷键说成所有版本和所有用户环境绝对不变。"
+    ],
+    "memoryAid": "O读文件，U选目录，S写标注；先看操作对象，再记按键。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q155-evidence-01",
+      "sourceId": "labelme-default-config-q155",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://github.com/wkentaro/labelme/blob/main/labelme/config/default_config.yaml",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "shortcuts"
+      },
+      "excerpt": "shortcuts:",
+      "excerptSha256": "sha256:6f696883cac903a02355599b6801f6c96fc80717e29e01f6ac765f1e384771f6",
+      "sourceArtifactSha256": "sha256:fb581c22726957d5d3392538898ac9e1da637a58b1ae6914500d1903acee1af5",
+      "localRelativePath": "data/ai-trainer-content/questions/q155/evidence/official-labelme-shortcuts.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "确认后续映射属于官方默认快捷键配置块；不声称用户不能覆盖。",
+      "supportsClaims": [
+        "Labelme在默认配置中集中定义快捷键"
+      ]
+    },
+    {
+      "evidenceId": "q155-evidence-02",
+      "sourceId": "labelme-default-config-q155",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://github.com/wkentaro/labelme/blob/main/labelme/config/default_config.yaml",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "shortcuts — open"
+      },
+      "excerpt": " open: Ctrl+O",
+      "excerptSha256": "sha256:420ed82d2529d8989f1ab51b6cea079359d1a2f01f8cc5b8cc7b2d0558d843cb",
+      "sourceArtifactSha256": "sha256:fb581c22726957d5d3392538898ac9e1da637a58b1ae6914500d1903acee1af5",
+      "localRelativePath": "data/ai-trainer-content/questions/q155/evidence/official-labelme-shortcuts.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "直接支持默认open快捷键为Ctrl+O；动作对象结合open与open_dir配置名区分。",
+      "supportsClaims": [
+        "打开图像文件的默认快捷键是Ctrl+O"
+      ]
+    },
+    {
+      "evidenceId": "q155-evidence-03",
+      "sourceId": "labelme-default-config-q155",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://github.com/wkentaro/labelme/blob/main/labelme/config/default_config.yaml",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "shortcuts — open_dir"
+      },
+      "excerpt": " open_dir: Ctrl+U",
+      "excerptSha256": "sha256:e2d1930f3809988e980235f03f32bc251002822554593902ae1a09d6106acfe6",
+      "sourceArtifactSha256": "sha256:fb581c22726957d5d3392538898ac9e1da637a58b1ae6914500d1903acee1af5",
+      "localRelativePath": "data/ai-trainer-content/questions/q155/evidence/official-labelme-shortcuts.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持Ctrl+U对应打开目录；目录内容与递归行为仍依应用实现。",
+      "supportsClaims": [
+        "Ctrl+U是打开目录而非单个文件"
+      ]
+    },
+    {
+      "evidenceId": "q155-evidence-04",
+      "sourceId": "labelme-default-config-q155",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://github.com/wkentaro/labelme/blob/main/labelme/config/default_config.yaml",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "shortcuts — save"
+      },
+      "excerpt": " save: Ctrl+S",
+      "excerptSha256": "sha256:67b9d5a081f9376aa5ff8bdafd92418482bed35875e9bcc89933edfc82e63de0",
+      "sourceArtifactSha256": "sha256:fb581c22726957d5d3392538898ac9e1da637a58b1ae6914500d1903acee1af5",
+      "localRelativePath": "data/ai-trainer-content/questions/q155/evidence/official-labelme-shortcuts.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持Ctrl+S对应保存；标注文件格式取决于Labelme保存实现和配置。",
+      "supportsClaims": [
+        "Ctrl+S用于保存标注而非打开图像"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "文件菜单与快捷键映射",
+        "teachingPurpose": "把Open、Open Dir、Save菜单项直接连接到Ctrl+O、Ctrl+U、Ctrl+S。",
+        "visualElement": "左侧Labelme窗口展开文件菜单，三条彩色箭头指向大键帽。"
+      },
+      {
+        "concept": "单文件、目录和标注文件三种对象",
+        "teachingPurpose": "用数据流说明open读取一张图片、open_dir选择文件夹、save写出JSON。",
+        "visualElement": "中部cat.jpg、images文件夹和annotation.json分别通过箭头进入或离开标注画布。"
+      },
+      {
+        "concept": "单张与批量标注流程",
+        "teachingPurpose": "把快捷键放进真实工作流，避免只背孤立组合键。",
+        "visualElement": "底部Ctrl+O单张流程和Ctrl+U目录流程最终都连接Ctrl+S保存。"
+      },
+      {
+        "concept": "四个选项的操作边界",
+        "teachingPurpose": "逐项比较Ctrl+O、Ctrl+U、Ctrl+I和Ctrl+S的对象与结果。",
+        "visualElement": "右侧四卡片使用文件、文件夹、问号和保存图标并标记A正确。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://github.com/wkentaro/labelme/blob/main/labelme/config/default_config.yaml",
+          "decision": "rejected",
+          "reason": "官方配置提供精确键值映射但没有图像文件、目录列表、标注画布和保存数据流的教学图。"
+        }
+      ],
+      "rejectionSummary": "用官方默认配置核验快捷键后，生成横版白板把配置键、操作对象、标注流程和四选项整合起来。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q155/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q155/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:db0cb531df53e9b38cb6c90b0a0d0d7cf01e387bb7fd2dab689fc9fdf920e7bf",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "data-relationship",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q155-teaching.webp",
+    "publishedWebpSha256": "sha256:73c6c287f4ac91a56161362981304cad283d3e96a865e360a45e8650e0381c43",
+    "instructionalSummary": "板书把Labelme默认配置映射到单文件、目录和保存三种对象，并展示单张与批量标注流程。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "analysis与封存盲审文档输入哈希一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "题号155与q155目录一致。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者与复核者身份不同，盲审声明两项author均为false。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A-D四项均有分析，A正确。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "open、open_dir、save及默认快捷键配置均具备定义、机制、边界和关联概念。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "官方default_config证据含HTTPS来源、定位、摘录和哈希。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "官方配置逐字支持open=Ctrl+O、open_dir=Ctrl+U、save=Ctrl+S及Ctrl+I缺失。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书绑定文件菜单、单文件/目录/标注文件对象及工作流。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "PNG源图、提示词和发布WebP均登记哈希。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "图示准确区分读取文件、打开目录与保存标注。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "独立答案、作者答案、原答案和计分答案均为A。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "confirmed且无需纠错，原新答案均为A。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "未发现不安全链接、HTML、密钥或隐私。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:2d74103c747230a628d68d2fb9ed17749edc96d65bc70100122659dfb440f5f8",
+    "independentAnswerContentHash": "sha256:94ecd2c6b5d1384383a881503efa834358c5eb7b61a37efdfbfd155e65772077",
+    "reviewContentHash": "sha256:13b87d7d21948fa0870485b3acfba3659580c2ecc8bf91d72181b465d10e372a",
+    "reviewedContentHash": "sha256:2d74103c747230a628d68d2fb9ed17749edc96d65bc70100122659dfb440f5f8",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-16T22:20:00+08:00"
+}

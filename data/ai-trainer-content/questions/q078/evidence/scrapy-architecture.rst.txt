@@ -1,0 +1,16 @@
+Source: Scrapy documentation, Architecture overview
+Canonical URL: https://docs.scrapy.org/en/latest/topics/architecture.html
+Pinned source: https://raw.githubusercontent.com/scrapy/scrapy/d8ba1571e714b069216e5f21804f3754cdc2a032/docs/topics/architecture.rst
+Retrieved: 2026-07-16
+
+The Downloader is responsible for fetching web pages and feeding them to the
+engine which, in turn, feeds them to the spiders.
+
+Spiders are custom classes written by Scrapy users to parse responses and
+extract :ref:`items <topics-items>` from them or additional requests to
+follow. For more information see :ref:`topics-spiders`.
+
+The Item Pipeline is responsible for processing the items once they have been
+extracted (or scraped) by the spiders. Typical tasks include cleansing,
+validation and persistence (like storing the item in a database). For more
+information see :ref:`topics-item-pipeline`.

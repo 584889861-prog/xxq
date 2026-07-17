@@ -1,0 +1,54 @@
+Use case: scientific-educational
+Asset type: project teaching board for an AI exam question
+Primary request: create one original 1600×1000 landscape classroom whiteboard diagram in Chinese that teaches why TensorFlow's correct advantage is high-performance numerical computation, while comparing flexibility, portability, web deployment and realistic limitations.
+Style/medium: neat teacher-drawn marker board on a warm off-white surface; dark navy headings, blue structure lines, teal flow arrows, orange performance cautions, green correct answer, muted red incorrect options. Use actual diagrams, arrows, tensors, matrices, graph nodes, device icons and deployment branches. Dense but highly legible. No corporate logo, no TensorFlow logo, no mascot, no photo, no watermark, no decorative filler, not a text-only poster.
+
+Exact main title: “TensorFlow 的优势：高性能数值计算”
+
+Main left panel, about 56% width, title: “数值计算主流程”. Draw a visual pipeline from left to right:
+1. input blocks labeled “多维张量 tf.Tensor” showing a matrix and a small image tensor cube;
+2. a computation graph with connected nodes labeled “MatMul”, “Conv”, “ReLU”, “Loss”, “自动微分 ∇”; arrows must show data flowing through operations and gradients flowing backward;
+3. a runtime placement box labeled “图优化 + 算子调度”;
+4. three branches to clearly drawn device cards “CPU”, “GPU”, “TPU”, with an additional small group of devices labeled “多设备并行”; arrows return to outputs “训练 / 推理”.
+Under the pipeline add a green conclusion strip: “张量数学运算 + 图优化 + 加速器/并行执行 → 高性能数值计算（B）”
+
+Top-right panel, title: “灵活性不是低”. Draw three connected levels rather than paragraphs:
+- “Keras 高层 API” for quick model building;
+- “Eager 即时执行” with a magnifying glass labeled “调试 / 快速迭代”;
+- “Functional / Subclassing” connected to a non-linear model graph labeled “复杂拓扑”.
+Use a two-way arrow labeled “按需求选择抽象层级”. Add a red X note: “A 灵活性低 ✕”.
+
+Middle-right panel, title: “计算图带来可移植”. Draw one SavedModel/graph package in the center, then branch arrows to three environments:
+- server rack “服务器 / 后端”
+- phone and edge chip “移动端 / 边缘设备”
+- embedded board “嵌入式设备”
+Add exact note: “图可保存、运行、恢复；可脱离原 Python 环境”. Add a red X note: “C 不可移植性 ✕”.
+
+Lower-right panel, title: “网页也能部署”. Draw a clear deployment path:
+“Python TensorFlow 模型” → “模型转换” → “TensorFlow.js” → two output cards “浏览器” and “Node.js”.
+Inside the browser card draw a web page running a small classifier, not just text. Add a red X note: “D 不能部署在网页 ✕”.
+
+Bottom-left wide comparison panel, title: “优势与边界要同时记”. Divide it vertically into two equal columns:
+Green-tinted “真实优势” with icon rows:
+- “多维数组/张量数值运算”
+- “GPU / TPU 加速与多设备并行”
+- “计算图优化、自动微分”
+- “多层 API 与多环境部署”
+Orange-tinted “不是无条件更快” with mechanism diagrams and concise labels:
+- supported operation chooses CPU/GPU kernel; label “算子和硬件要匹配”
+- input queue waiting in front of GPU; label “I/O / 数据管线可能成为瓶颈”
+- repeated graph cards; label “不必要 retracing 会变慢”
+- browser conversion gate; label “Web 仍需转换与兼容性检查”
+Add one bold orange formula: “性能 = 框架能力 + 正确配置 + 合理图/数据管线 + 实测”
+
+Bottom full-width four equal option cards, clearly separated and in exact order:
+- “A 灵活性低” muted red with X, caption “官方提供多层抽象与灵活 API”
+- “B 高性能数值计算” green with a large check, caption “张量运算 + 图优化 + 加速器”
+- “C 不可移植性” muted red with X, caption “计算图可跨多种环境”
+- “D 不能部署在网页” muted red with X, caption “TensorFlow.js 支持浏览器”
+Only B may be green or carry a check mark.
+
+At the very bottom add a compact icon memory chain:
+“张量 → 计算图 → CPU/GPU/TPU → 训练/推理 → 服务器/边缘/Web”
+
+Semantic constraints: High performance must be shown as a capability under suitable configuration, not a universal speed guarantee. Do not imply every operation runs on GPU/TPU. Do not say TensorFlow is inflexible. Do not say every Python model works in the browser without conversion. Keep CPU, GPU and TPU as distinct device targets. The computation graph must visibly contain nodes and data/gradient arrows. The portability and web paths must be diagrams, not prose blocks. Chinese typography must be correctly spelled and readable.

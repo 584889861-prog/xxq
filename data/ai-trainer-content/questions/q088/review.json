@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 88,
+  "inputContentHash": "sha256:ea64124426709ab638370bb5dd9b214532741112a0633bae051e1de5bb0336c4",
+  "authorAgent": "author:q088-task-signal-taxonomy-20260716",
+  "reviewerAgent": "reviewer:q088-blind-independent-20260716",
+  "reviewedContentHash": "sha256:3dcc0966c0504af4ac6e0546960a7ba7939601a02d349dae1495ad26d195fa86",
+  "independentAnswerDocumentHash": "sha256:95a5052912f1afc9c98840c9f43df561f1c0620fa095210d551768ab2b4bd58f",
+  "independentAnswer": "C",
+  "authorProposedAnswer": "C",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "analysis 与预封存独立答案均登记 sha256:ea641244…36c4，与第088题锁定 input.json 完整一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "输入、analysis、独立答案、5 条证据、5 个本地证据工件及视觉资产均一致指向第088题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者为 author:q088-task-signal-taxonomy-20260716，复核者为 reviewer:q088-blind-independent-20260716；独立答案声明确认预封存阶段只读取题干、题型和选项，未读取作者分析且不知道作者身份。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A 朴素贝叶斯、B 的 PCA/决策树/SVM、C 的聚类/降维、D 的回归/分类均逐项按训练信号复核。解析既说明 B 中只有 PCA 默认无监督，也保留 OneClassSVM 特例不会挽救全称断言，四项排除链完整。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "监督学习、无监督学习、聚类、降维与 PCA、朴素贝叶斯、决策树与 SVM 六组术语均包含定义、机制、边界和关联概念；尤其明确‘基础主类’不等于穷尽谱系。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "5 条 evidence 的工件哈希、摘录哈希、source catalog 路径和来源 URL 均复算一致。q088-evidence-01 合并了 Google Page Summary 中前后相邻的两个列表项，本地工件以空行保留列表边界；两句分别逐字存在，在线页面第95至96行也连续出现，属于展示格式规范化而非语义拼接。其余四条摘录均可在本地工件中连续逐字定位。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "Google 官方课程明确监督学习使用标签、回归和分类是常见监督用途、无监督学习从无标签数据发现模式并常用聚类；scikit-learn 分别确认朴素贝叶斯、决策树与常规 SVM 的监督属性，以及 PCA 的正交成分和降维机制。scikit-learn 无监督章节还列出混合模型、流形学习、异常检测和密度估计等，印证聚类与降维只是常见基础主类而非全集。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书从 X+y 与只有 X 两条数据流分叉，再把监督学习连接到分类、回归和三个监督算法，把无监督学习连接到聚类与 PCA 降维；A 至 D 的回折关系均绑定到题目真实概念。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "teaching-source.png 与正式 WebP 实测均为 1600×1000；PNG 哈希 9191c5d5…cb84、WebP 哈希 d1f11a86…f020 与 analysis 登记完全一致，提示词、源图和发布图均存在。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "板书中朴素贝叶斯、决策树和 SVM 均落在监督分类支路，PCA 单独落在无监督降维支路；聚类散点与三维到二维投影的形态准确，D 的回归/分类被回指监督学习。右上角明确写‘基础主类·非穷尽’，没有把 C 误画成无监督学习的完整封闭全集。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "预封存独立答案、作者 proposedAnswer、originalAnswer、gradingAnswer、C 选项分析、记忆口诀与板书底部结论均为 C；A、B、D 在文字与视觉中均一致标错。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "原答案 C 得到确认，correction.required 为 false、originalAnswer 与 newAnswer 均为 C，未产生静默答案修正；解析已显式记录 C 的基础教学口径和非穷尽边界。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "分析、证据和提示词只包含公开官方机器学习资料、数学符号及仓库相对路径；未发现密钥、个人数据、脚本注入、越界路径、非 HTTPS 证据或危险操作。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "C",
+    "reason": "预封存独立答案与作者答案一致为 C，五项官方来源也构成互相闭合的归类证据。朴素贝叶斯被直接定义为监督学习算法；标准决策树用于监督分类与回归；常规 SVM 属于监督方法，OneClassSVM 异常检测只是不能扩张到整个家族的特例；PCA 则从数据方差结构学习低维投影。Google 官方课程把回归和分类列为常见监督用途，把聚类列为无监督学习常见技术。因此 A、B、D 均有明确反证，C 是当前四项中唯一符合基础课程口径的说法。与此同时，scikit-learn 的无监督章节还包含混合模型、流形学习、异常检测与密度估计，作者解析和板书均已把‘聚类和降维’限定为常见基础主类而不是穷尽全集，避免了过度概括。证据哈希、目录登记、答案表示与 1600×1000 图文语义均通过复核。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-16T04:06:35.6023538+08:00"
+}

@@ -1,0 +1,16 @@
+Source: Convex Optimization
+Authors: Stephen Boyd; Lieven Vandenberghe
+Publisher: Cambridge University Press; author-hosted at Stanford University
+URL: https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf
+Landing page: https://web.stanford.edu/~boyd/cvxbook/
+Locator: PDF physical pages 14 and 20–21, sections 1.1 “Mathematical optimization” and 1.3.1 “Solving convex optimization problems”
+Retrieved: 2026-07-16T06:08:53.6916125+08:00
+
+Exact excerpts:
+1. Here the vector x = (x_1, . . . , x_n) is the optimization variable of the problem, the function f_0 : R^n → R is the objective function
+2. A vector x^⋆ is called optimal, or a solution of the problem (1.1), if it has the smallest objective value among all vectors that satisfy the constraints.
+3. There is in general no analytical formula for the solution of convex optimization problems, but (as with linear programming problems) there are very effective methods for solving them.
+4. We will see that interior-point methods can solve the problem (1.8) in a number of steps or iterations that is almost always in the range between 10 and 100.
+
+Transcription note: PDF 的断行、连字符、上下标与星号已规范为连续 plain Unicode；第1条在“objective function”处截断，未把后续约束函数定义并入本题必要摘录。
+Use boundary: 用于区分目标函数、优化变量、最优解与求解方法，并说明优化方法通常通过若干步骤或迭代求解。页中结论针对凸优化与内点法示例，不能外推为所有统计学习算法都收敛到全局最优，也不能把板书中的梯度下降示例当成唯一算法。

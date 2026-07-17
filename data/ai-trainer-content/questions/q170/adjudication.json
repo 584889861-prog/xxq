@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 170,
+  "inputContentHash": "sha256:1d86bfa0a192c624b43c6caa1d4c47a0a11b2c964587a42cb2b722e922d5fb17",
+  "authorAgent": "author:q170-ai-risk-source-layering",
+  "reviewerAgent": "reviewer:q170-blind",
+  "adjudicatorAgent": "adjudicator:q170-independent-audit",
+  "analysisContentHash": "sha256:2e9795ba2e128af3e17c984bb9614cddc8bd1c76a481df457faf4a4d770b043b",
+  "reviewContentHash": "sha256:e9a74eb7ef87435c44e450cbd2deffd43d4c2e8a5344f89ea50055f536ce807a",
+  "issueSummary": "历史题库和盲审选择A，理由是算法偏见最直接发生在算法过程；作者成稿曾尝试用‘最直接、算法层面、风险来源’唯一化A，但写后独立裁决指出D透明度不足也可直接来自黑箱模型结构，权威资料没有给出排除D的分层判据。",
+  "competingAnswers": [
+    {
+      "role": "source",
+      "answer": "A",
+      "rationale": "历史题库登记A，NIST明确证明计算和统计偏见可以存在于算法过程中，因此A符合常见教材意图。"
+    },
+    {
+      "role": "author",
+      "answer": null,
+      "rationale": "作者在写后证据复核中接受A与D重叠：透明度不足既是治理属性缺口，也可由黑箱算法结构直接产生，题干没有客观排他条件。"
+    },
+    {
+      "role": "reviewer",
+      "answer": "A",
+      "rationale": "盲审在未读取作者内容时倾向A，但置信度仅为medium，并明确记录D若被视为算法属性缺陷也会与A重叠。"
+    }
+  ],
+  "decision": {
+    "status": "ambiguous",
+    "originalAnswer": "A",
+    "finalAnswer": null,
+    "gradingAnswer": null,
+    "correction": {
+      "required": false,
+      "originalAnswer": "A",
+      "newAnswer": null,
+      "reason": null,
+      "evidenceIds": []
+    },
+    "rationale": "NIST AI RMF 3.7直接说明计算和统计偏见可存在于算法过程，充分支持A；但同一框架3.4—3.5也把透明度范围延伸到模型训练和结构，并明确缺乏可解释性会形成风险，充分支持D可能是算法层属性风险。OECD同样把透明度/可解释性与bias分别纳入可信AI原则和风险管理。B硬件漏洞、C数据泄露可以按层级排除，但题干没有定义‘最直接’、没有给出风险来源分层标准，也没有把D限定为纯管理流程，因此A与D均有合理依据。保留历史A，不生成替代答案并停止计分；这不是把A纠正为D。"
+  },
+  "adjudicationGates": {
+    "agentIdentitySeparated": true,
+    "evidenceSufficient": true,
+    "questionHasUniqueAnswer": false,
+    "correctionAuditComplete": true
+  },
+  "resolvedAt": "2026-07-16T19:20:00.000Z"
+}

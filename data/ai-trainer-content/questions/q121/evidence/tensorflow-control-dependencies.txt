@@ -1,0 +1,17 @@
+Source: TensorFlow API, “tf.control_dependencies”
+Publisher: TensorFlow
+URL: https://www.tensorflow.org/api_docs/python/tf/control_dependencies
+Status: Current official TensorFlow API documentation, v2.16.1 page
+Retrieved: 2026-07-16
+
+[Verbatim evidence — current TF2 guidance]
+In TensorFlow 2 with eager and/or Autograph, you should not need this method most of the times, as ops execute in the expected order thanks to automatic control dependencies.
+
+[Verbatim evidence — control input meaning]
+A list of Operation or Tensor objects which must be executed or computed before running the operations defined in the context.
+
+[Verbatim evidence — context behavior]
+A context manager that specifies control dependencies for all operations constructed within the context.
+
+[Use boundary]
+This page supports the distinction between a data input and an ordering prerequisite. A control dependency constrains execution order; it is not the Tensor payload transferred from one Operation output to another Operation input. In idiomatic TF2, automatic control dependencies usually replace manual use.

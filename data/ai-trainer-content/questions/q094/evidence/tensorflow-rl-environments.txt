@@ -1,0 +1,18 @@
+Source: TensorFlow Agents, Environments
+URL: https://www.tensorflow.org/agents/tutorials/2_environments_tutorial
+Retrieved: 2026-07-16T03:29:23.0381573+08:00
+Sections: Introduction; Python Environments
+
+The goal of Reinforcement Learning (RL) is to design agents that learn by interacting with an environment.
+
+In the standard RL setting, the agent receives an observation at every time step and chooses an action.
+
+The action is applied to the environment and the environment returns a reward and a new observation.
+
+The agent trains a policy to choose actions to maximize the sum of rewards, also known as return.
+
+observation: This is the part of the environment state that the agent can observe to choose its actions at the next step.
+
+reward: The agent is learning to maximize the sum of these rewards across multiple steps.
+
+discount: This is a float representing how much to weight the reward at the next time step relative to the reward at the current time step.

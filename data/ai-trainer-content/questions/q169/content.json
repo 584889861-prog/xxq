@@ -1,0 +1,335 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 169,
+  "inputContentHash": "sha256:234dc34d7f828fcf97b1fdc24e47373a2645c708e11c544e1894fb9767b0ffe0",
+  "authorAgent": "author:q169-cnn-image-spatial-priors",
+  "reviewerAgent": "reviewer:q169-blind",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "B",
+  "authorAnswer": "B",
+  "reviewerAnswer": "B",
+  "finalAnswer": "B",
+  "gradingAnswer": "B",
+  "correction": {
+    "required": false,
+    "originalAnswer": "B",
+    "newAnswer": "B",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "机器学习与深度学习",
+    "knowledgePoint": "卷积神经网络与图像处理",
+    "secondaryChapter": "神经网络结构",
+    "difficulty": "容易",
+    "tags": [
+      "CNN",
+      "卷积",
+      "局部感受野",
+      "权重共享",
+      "图像识别"
+    ]
+  },
+  "explanation": {
+    "examPoint": "按数据结构选择神经网络：图像是具有宽、高和通道的规则网格，CNN通过局部感受野、卷积核权重共享和层级特征提取利用其空间结构。",
+    "reasoningSteps": [
+      "图像相邻像素通常存在强相关性，边缘、角点和纹理等局部模式会在不同位置重复出现。",
+      "卷积层让一个小卷积核只观察局部像素邻域，卷积核在图像上滑动并在各位置复用同一组权重。",
+      "不同卷积核产生边缘、纹理、形状等特征图，后续卷积与池化逐层扩大有效感受野并形成更高层语义。",
+      "局部连接减少单层连接数，权重共享让同一模式可在不同位置被检测，同时保留二维空间关系。",
+      "RNN通过循环状态处理序列依赖；感知机是单个加权单元；MLP通常先把图像展平并全连接，能处理图像但缺少CNN的内置空间归纳偏置。",
+      "题干问用于处理图像的典型神经网络结构，因此B卷积神经网络最准确。"
+    ],
+    "terminology": [
+      {
+        "term": "卷积神经网络",
+        "definition": "包含一个或多个卷积层、专门利用网格数据局部空间结构的神经网络。",
+        "mechanism": "卷积核在输入上滑动计算局部加权和，生成保持空间位置关系的特征图。",
+        "boundary": "CNN是经典视觉结构，不表示视觉任务只能使用CNN；视觉Transformer等也可处理图像。",
+        "relatedConcepts": [
+          "卷积层",
+          "特征图",
+          "池化",
+          "视觉任务"
+        ]
+      },
+      {
+        "term": "局部感受野",
+        "definition": "某个神经元或特征位置在输入上能够直接或间接观察的区域。",
+        "mechanism": "早期卷积只看小邻域，叠加多层后有效感受野扩大并组合成复杂形状。",
+        "boundary": "感受野不是固定看到整张图；核大小、步幅、空洞率和层数都会改变它。",
+        "relatedConcepts": [
+          "局部连接",
+          "卷积核大小",
+          "步幅",
+          "层级特征"
+        ]
+      },
+      {
+        "term": "权重共享",
+        "definition": "同一个卷积核在不同空间位置复用同一组参数。",
+        "mechanism": "卷积核滑动到各位置时执行相同局部模式检测，显著减少参数数量。",
+        "boundary": "共享的是同一滤波器跨位置的参数，不是所有通道和所有卷积核共用一套参数。",
+        "relatedConcepts": [
+          "平移等变",
+          "参数效率",
+          "滤波器",
+          "泛化"
+        ]
+      },
+      {
+        "term": "多层感知机",
+        "definition": "由全连接层和非线性激活组成的前馈神经网络。",
+        "mechanism": "每个全连接单元读取上一层全部输入，图像通常先被展平成一维向量。",
+        "boundary": "MLP可以分类图像，但普通MLP不天然编码像素邻近关系，参数量通常大于同规模卷积层。",
+        "relatedConcepts": [
+          "全连接层",
+          "前馈网络",
+          "展平",
+          "非线性激活"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "RNN用循环状态建模先后顺序和时间依赖，典型对象是文本、语音、时间序列；它不是本题所指的标准二维图像结构。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "correct",
+        "reason": "CNN用像素局部邻域、共享卷积核和特征图直接利用图像空间模式，是图像识别、检测和分割的经典结构。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "单层感知机本质是加权求和后输出一个决策，表达能力受线性可分性限制，也没有局部卷积结构。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "MLP可处理展平后的图像，但普通全连接结构破坏显式二维邻接并为不同位置学习独立权重，不是题目考查的典型图像网络。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "卷积核",
+      "特征图",
+      "通道",
+      "步幅",
+      "填充",
+      "池化",
+      "平移等变",
+      "图像分类",
+      "目标检测",
+      "语义分割"
+    ],
+    "commonPitfalls": [
+      "把‘能处理图像’与‘最适合利用图像空间结构’混为一谈，因MLP也能输入像素而误选D。",
+      "认为卷积核每滑到一个位置就学习一套新权重，忽略权重共享。",
+      "把RNN名称中的‘神经网络’当作通用答案，不看其序列循环结构。",
+      "只背CNN用于图像，不理解局部连接、权重共享和层级特征三个原因。"
+    ],
+    "memoryAid": "图像有邻域，卷积核会滑；同核到处用，特征逐层长——图像典型选CNN。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q169-evidence-01",
+      "sourceId": "google-earth-cnn-q169",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://developers.google.com/earth-engine/guides/ml_examples",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Regression with an FCNN"
+      },
+      "excerpt": "A \"convolutional\" neural network (CNN) contains one or more convolutional layers, in which inputs are neighborhoods of pixels, resulting in a network that is not fully-connected, but is suited to identifying spatial patterns.",
+      "excerptSha256": "sha256:d5b2d68fe57f82f381d92969087bdc8d6bf59918419ebc05ffa1f17a0782cda8",
+      "sourceArtifactSha256": "sha256:33ca4a5ab7d6282e38dfdcb8cc262dc99ece44bd3e75af95bc9c070187b2e20a",
+      "localRelativePath": "data/ai-trainer-content/questions/q169/evidence/official-cnn-image-processing.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "页面示例标为deprecated，但CNN输入像素邻域并识别空间模式的结构说明仍可作为概念证据。",
+      "supportsClaims": [
+        "CNN以像素邻域为卷积输入",
+        "CNN适合识别图像空间模式"
+      ]
+    },
+    {
+      "evidenceId": "q169-evidence-02",
+      "sourceId": "stanford-cs231n-cnn-q169",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://cs231n.github.io/convolutional-networks/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Local Connectivity"
+      },
+      "excerpt": "We will connect each neuron to only a local region of the input volume.",
+      "excerptSha256": "sha256:3775d5fbb401a4d76de4e7de958a21fe59f486492084081d203aea08bbbf6a7f",
+      "sourceArtifactSha256": "sha256:33ca4a5ab7d6282e38dfdcb8cc262dc99ece44bd3e75af95bc9c070187b2e20a",
+      "localRelativePath": "data/ai-trainer-content/questions/q169/evidence/official-cnn-image-processing.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持卷积层局部连接，不表示深层神经元的有效感受野永远很小。",
+      "supportsClaims": [
+        "CNN通过局部感受野利用图像邻域"
+      ]
+    },
+    {
+      "evidenceId": "q169-evidence-03",
+      "sourceId": "stanford-cs231n-cnn-q169",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://cs231n.github.io/convolutional-networks/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Parameter Sharing"
+      },
+      "excerpt": "We are going to constrain the neurons in each depth slice to use the same weights and bias.",
+      "excerptSha256": "sha256:6829c928fdf5f17c0913a42381db491213f6902b8a53dc746696146b733ab1af",
+      "sourceArtifactSha256": "sha256:33ca4a5ab7d6282e38dfdcb8cc262dc99ece44bd3e75af95bc9c070187b2e20a",
+      "localRelativePath": "data/ai-trainer-content/questions/q169/evidence/official-cnn-image-processing.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持同一卷积特征切片跨空间位置共享参数，不表示不同滤波器之间也共享全部参数。",
+      "supportsClaims": [
+        "CNN通过权重共享减少参数并跨位置检测模式"
+      ]
+    },
+    {
+      "evidenceId": "q169-evidence-04",
+      "sourceId": "google-rnn-glossary-q169",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://developers.google.com/machine-learning/crash-course/llm",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Recurrent neural networks"
+      },
+      "excerpt": "A recurrent neural network is a type of neural network that trains on a sequence of tokens.",
+      "excerptSha256": "sha256:56ab6859f86210696d22ee13b11f8e093b0ef85037af0fa4c384a3c898354c7f",
+      "sourceArtifactSha256": "sha256:33ca4a5ab7d6282e38dfdcb8cc262dc99ece44bd3e75af95bc9c070187b2e20a",
+      "localRelativePath": "data/ai-trainer-content/questions/q169/evidence/official-cnn-image-processing.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "用语言序列示例说明RNN的顺序建模定位；RNN也可处理其他序列。",
+      "supportsClaims": [
+        "RNN典型用于序列而非二维卷积空间结构"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "局部感受野",
+        "teachingPurpose": "让学习者看到卷积核只读取3×3像素邻域。",
+        "visualElement": "左上像素网格、局部框与3×3裁片。"
+      },
+      {
+        "concept": "权重共享",
+        "teachingPurpose": "展示同一卷积核滑到多个位置而不是重复学习参数。",
+        "visualElement": "中上相同卷积核、三个位置、箭头与输出数值。"
+      },
+      {
+        "concept": "结构选择",
+        "teachingPurpose": "把RNN、CNN、感知机和MLP按数据结构及归纳偏置对齐。",
+        "visualElement": "底部四行对比表、选项卡及CNN/MLP参数量示意。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://cs231n.github.io/convolutional-networks/",
+          "decision": "rejected",
+          "reason": "课程图文分散在多个纵向段落，无法在单张图同时呈现卷积流程、四结构区别和参数量对比。"
+        },
+        {
+          "sourceUrl": "https://developers.google.com/earth-engine/guides/ml_examples",
+          "decision": "rejected",
+          "reason": "官方页面给出定义和应用示例，但没有适合该四选一题的完整结构比较图。"
+        }
+      ],
+      "rejectionSummary": "找到高质量官方/高校课件作为证据，但现有页面没有覆盖完整考点的单屏课件图，因此生成横版板书重建像素—卷积—特征图流程。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q169/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q169/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:a6c6b943a772bc946d9b1771de67c0ceb625f56d3d3ab521d18cc601ddf85596",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "data-relationship",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q169-teaching.webp",
+    "publishedWebpSha256": "sha256:5d0c73af9520b3f8b4c488532f942ab4440abd9d64c5ce770b222530321d1829",
+    "instructionalSummary": "从像素网格到卷积核滑动、特征图和分类器完整展示CNN，再按结构与图像空间先验排除RNN、感知机和普通MLP。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "分析和封存盲答均绑定第169题输入哈希。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "题号与q169目录一致。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者、盲审和写后审校身份分离，盲审只使用题干、题型和选项。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "RNN、CNN、感知机和MLP均按结构、数据对象与图像空间先验逐项覆盖。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "CNN、局部感受野、权重共享和MLP均具备定义、机制、边界与关联概念。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "Google官方资料与Stanford CS231n课程含URL、网页章节、逐字摘录和SHA-256。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "证据直接支持CNN像素邻域、空间模式、局部连接与权重共享，并支持RNN序列定位。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书含像素网格、3×3感受野、同核滑动、特征图、池化、分类和四结构对比。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "1600×1000源图、提示词和发布WebP路径及SHA-256完整。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "写后审校验证局部感受野、权重共享及CNN/MLP参数量示例算术正确。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "历史答案、作者答案、盲审答案和计分答案均为B。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "无需纠错，原新答案均为B。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "未发现HTML注入、凭据、隐私或不安全链接。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:3b5a7c55b23a653d4f279994e1e68f39fc5da15bb405f58bcb51c6a5388dcb05",
+    "independentAnswerContentHash": "sha256:4f0d8f9109dfb22d05fd65b0a93fb64cacb626e805599ead2ea9ac59cb907693",
+    "reviewContentHash": "sha256:60a2c9abc7b530d967778ce7a4f9275d67567ca9d66a16def2ac19f3a01bb19e",
+    "reviewedContentHash": "sha256:3b5a7c55b23a653d4f279994e1e68f39fc5da15bb405f58bcb51c6a5388dcb05",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-17T03:12:00+08:00"
+}

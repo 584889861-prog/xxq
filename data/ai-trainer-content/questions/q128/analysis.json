@@ -1,0 +1,292 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 128,
+  "inputContentHash": "sha256:3b4b3f058adcc876e33a5c8cc583664e43c44c55ca2ba7abad60ef55c4fb255c",
+  "authorAgent": "author:q128-tensorboard-visualization-20260716",
+  "classification": {
+    "chapter": "人工智能基础",
+    "knowledgePoint": "TensorBoard训练可视化与日志",
+    "difficulty": "中等",
+    "tags": [
+      "TensorFlow",
+      "TensorBoard",
+      "Scalars",
+      "Graphs",
+      "Histograms",
+      "Projector",
+      "Profiler",
+      "Apache 2.0",
+      "跨平台"
+    ],
+    "secondaryChapter": "深度学习框架"
+  },
+  "answerDecision": {
+    "originalAnswer": "C",
+    "proposedAnswer": "C",
+    "gradingAnswer": "C",
+    "status": "confirmed",
+    "reason": "TensorBoard是TensorFlow生态中读取训练事件日志并提供可视化仪表盘的工具，C准确；其余选项属于不同软件职责。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "C",
+      "newAnswer": "C",
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "TensorBoard读取已记录summary/event日志并按面板展示标量、图、分布、嵌入、多媒体及性能数据；开源、多语言和跨平台均有版本边界。",
+    "reasoningSteps": [
+      "训练代码写summary/event到logdir后TensorBoard读取",
+      "Scalars显示loss/accuracy等标量，Graphs显示已记录计算图，Histograms显示分布",
+      "Projector降维嵌入；Images/Text/Audio展示对应摘要；Profiler展示采集的性能轨迹",
+      "TensorFlow为Apache 2.0开源，Python/C++主API并有其他语言边界",
+      "Linux/macOS/Windows/WSL2及浏览器可用，但Android与GPU支持随版本平台变化"
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "数据分析是后续用途，不是TensorBoard的软件类型。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "模式识别是算法任务，不是TensorBoard的职责。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "correct",
+        "reason": "TensorBoard提供训练指标、计算图、分布、嵌入和性能轨迹等可视化仪表盘。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "网络安全软件用于防护与检测，非TensorBoard核心定位。"
+      }
+    ],
+    "terminology": [
+      {
+        "term": "TensorBoard",
+        "definition": "用于检查和理解 TensorFlow 运行的 Web 应用套件。",
+        "mechanism": "读取 logdir 中 event/summary 数据并渲染可视化面板。",
+        "boundary": "只能展示已记录的数据，不能恢复未写入的内容。",
+        "relatedConcepts": [
+          "summary",
+          "event file",
+          "logdir"
+        ]
+      },
+      {
+        "term": "summary/event 日志",
+        "definition": "训练期间写入磁盘的结构化摘要事件。",
+        "mechanism": "tf.summary API 写入，TensorBoard 从 logdir 读取。",
+        "boundary": "未记录的指标不会出现在面板。",
+        "relatedConcepts": [
+          "tf.summary",
+          "logdir",
+          "Scalars"
+        ]
+      },
+      {
+        "term": "Graphs dashboard",
+        "definition": "TensorBoard 中检查模型计算图的面板。",
+        "mechanism": "读取 tracing 期间记录的图和元数据。",
+        "boundary": "未追踪或未记录的图无法展示。",
+        "relatedConcepts": [
+          "计算图",
+          "tracing",
+          "metadata"
+        ]
+      },
+      {
+        "term": "Embedding Projector",
+        "definition": "将高维嵌入投影到低维空间的 TensorBoard 插件。",
+        "mechanism": "使用 PCA、t-SNE 等方法可视化嵌入。",
+        "boundary": "需先提供嵌入数据，不能替代训练或推理。",
+        "relatedConcepts": [
+          "embedding",
+          "PCA",
+          "t-SNE"
+        ]
+      }
+    ],
+    "memoryAid": "先写日志再看板；C是可视化，A/B/D分别是数据分析、模式识别和网络安全。",
+    "relatedKnowledgePoints": [
+      "Summary API",
+      "TensorBoard plugins",
+      "TensorFlow安装平台"
+    ],
+    "commonPitfalls": [
+      "把任意文件当作TensorBoard输入",
+      "把多语言API当作完全同等",
+      "把跨平台误解为所有GPU同等支持"
+    ]
+  },
+  "evidence": [
+    {
+      "evidenceId": "q128-evidence-01",
+      "sourceId": "tensorboard-overview",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/tensorboard/get_started",
+      "locator": {
+        "kind": "web-fragment",
+        "sectionTitle": "Get started with TensorBoard",
+        "pageNumber": null
+      },
+      "excerpt": "TensorBoard is a suite of web applications for inspecting and understanding your TensorFlow runs.",
+      "localRelativePath": "data/ai-trainer-content/questions/q128/evidence/tensorboard-overview.txt",
+      "excerptSha256": "sha256:712832620dc8e70571128dbda27ccb42afa59af1b61c02a7fe884f6d0f7c1364",
+      "sourceArtifactSha256": "sha256:a3bd3128695cdc35651b779546107e65ac1e8db0f2269a7f5e7d51093034e080",
+      "retrievedAt": "2026-07-16T10:00:00+08:00",
+      "supportsClaims": [
+        "TensorBoard定位为运行检查与理解工具",
+        "提供多种可视化面板"
+      ],
+      "usageBoundary": "仅支持TensorBoard定位与面板能力。"
+    },
+    {
+      "evidenceId": "q128-evidence-02",
+      "sourceId": "tensorboard-summaries",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/tensorboard/scalars",
+      "locator": {
+        "kind": "web-fragment",
+        "sectionTitle": "Scalars dashboard",
+        "pageNumber": null
+      },
+      "excerpt": "tf.summary APIs write summary data; TensorBoard reads event files from a logdir.",
+      "localRelativePath": "data/ai-trainer-content/questions/q128/evidence/tensorboard-summaries.txt",
+      "usageBoundary": "仅支持日志输入边界。",
+      "excerptSha256": "sha256:419617e21832f30d31692fd0e15a0dc634184e649526db330b14357b6c5a1cb8",
+      "sourceArtifactSha256": "sha256:99dc4037b33c1cb4641e77cae85523efa6b3c4140f054ad5414f23e4610e0147",
+      "retrievedAt": "2026-07-16T10:00:00+08:00",
+      "supportsClaims": [
+        "仅支持日志输入边界。"
+      ]
+    },
+    {
+      "evidenceId": "q128-evidence-03",
+      "sourceId": "tensorboard-graphs",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/tensorboard/graphs",
+      "locator": {
+        "kind": "web-fragment",
+        "sectionTitle": "Graphs dashboard",
+        "pageNumber": null
+      },
+      "excerpt": "The Graphs dashboard helps inspect a TensorFlow model's graph.",
+      "localRelativePath": "data/ai-trainer-content/questions/q128/evidence/tensorboard-graphs.txt",
+      "usageBoundary": "仅支持Graphs条件。",
+      "excerptSha256": "sha256:ab0327d68ef28f011e9452a32bf65c2d1f58b55079e5fe0e1e702a25bcd5ef5f",
+      "sourceArtifactSha256": "sha256:86d8d12c164a288e4cf71d62a3844dcdb8b6b71a4b2512af6a1c1500caada93a",
+      "retrievedAt": "2026-07-16T10:00:00+08:00",
+      "supportsClaims": [
+        "仅支持Graphs条件。"
+      ]
+    },
+    {
+      "evidenceId": "q128-evidence-04",
+      "sourceId": "tensorboard-projector",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/tensorboard/tensorboard_projector_plugin",
+      "locator": {
+        "kind": "web-fragment",
+        "sectionTitle": "Embedding Projector",
+        "pageNumber": null
+      },
+      "excerpt": "visualizes high-dimensional data by projecting embeddings",
+      "localRelativePath": "data/ai-trainer-content/questions/q128/evidence/tensorboard-projector.txt",
+      "usageBoundary": "仅支持Projector功能。",
+      "excerptSha256": "sha256:d3ea39bdc5bdfbc91611cbf90fcae8300039011783ebc19628af73c055ed8be8",
+      "sourceArtifactSha256": "sha256:96a61fd75dc556cc9008a923316ce27b90bbce8f8cd1b2d8b249acb3df8abe5f",
+      "retrievedAt": "2026-07-16T10:00:00+08:00",
+      "supportsClaims": [
+        "仅支持Projector功能。"
+      ]
+    },
+    {
+      "evidenceId": "q128-evidence-05",
+      "sourceId": "tensorboard-profiler",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/tensorboard/tensorboard_profiling_keras",
+      "locator": {
+        "kind": "web-fragment",
+        "sectionTitle": "Profiler",
+        "pageNumber": null
+      },
+      "excerpt": "presents host/device traces and performance information",
+      "localRelativePath": "data/ai-trainer-content/questions/q128/evidence/tensorboard-profiler.txt",
+      "usageBoundary": "仅支持Profiler需先采集。",
+      "excerptSha256": "sha256:56b8f7801f392d704d5c4df07081c9650838d14c94a60c4c949351f2e0ab29f2",
+      "sourceArtifactSha256": "sha256:f01da052b75c2ab000e94a985e2102079d526298755a797674decf66386f9d15",
+      "retrievedAt": "2026-07-16T10:00:00+08:00",
+      "supportsClaims": [
+        "仅支持Profiler需先采集。"
+      ]
+    },
+    {
+      "evidenceId": "q128-evidence-06",
+      "sourceId": "tensorflow-license-platform",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/install",
+      "locator": {
+        "kind": "web-fragment",
+        "sectionTitle": "Install TensorFlow",
+        "pageNumber": null
+      },
+      "excerpt": "Apache License 2.0; support varies by release, platform and hardware",
+      "localRelativePath": "data/ai-trainer-content/questions/q128/evidence/tensorflow-license-platform.txt",
+      "usageBoundary": "支持开源和平台边界，不宣称等同支持。",
+      "excerptSha256": "sha256:4c0b2f2ced6f7f8ea873a0dab0646958de7ac81a397dffaeafad70b2e1018f1b",
+      "sourceArtifactSha256": "sha256:ea446970ee81dafe34985739bbf7df4cf5b2270971ecbb2507c68bd856c9f397",
+      "retrievedAt": "2026-07-16T10:00:00+08:00",
+      "supportsClaims": [
+        "支持开源和平台边界，不宣称等同支持。"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "generatedSource": {
+      "promptVersion": "q128-tensorboard-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q128/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q128/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:6a158c902945cec2a6e4c43794bffb89017db703d2788a13f15dae8e60de8c00",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q128-teaching.webp",
+    "publishedWebpSha256": "sha256:d8054bcd8f486b482e6dfa7be281fd2fa38237899fde4d304f59ec5bbcbddaac",
+    "instructionalSummary": "板书展示训练到日志到TensorBoard及六类面板，并标注开源、多语言和平台/GPU边界。",
+    "conceptBindings": [
+      {
+        "concept": "训练日志到面板",
+        "teachingPurpose": "展示先写summary/event再由TensorBoard读取。",
+        "visualElement": "训练→logdir→TensorBoard箭头流程。"
+      },
+      {
+        "concept": "六类面板",
+        "teachingPurpose": "区分Scalars、Graphs、Histograms、Projector、Images/Text/Audio、Profiler。",
+        "visualElement": "中心dashboard分支面板节点。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.tensorflow.org/tensorboard/get_started",
+          "decision": "rejected",
+          "reason": "官方概览覆盖TensorBoard定位和面板。"
+        }
+      ],
+      "rejectionSummary": "生成图仅作教学组织，不作为事实来源。"
+    },
+    "coursewareSource": null
+  },
+  "createdAt": "2026-07-16T00:00:00+08:00"
+}

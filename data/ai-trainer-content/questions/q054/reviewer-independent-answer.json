@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 54,
+  "inputContentHash": "sha256:5982d435f0d85418a8bd05441853d48f8b7844eb52c7dd7191f625dd30b923fb",
+  "reviewerAgent": "reviewer:q054-strict-blind",
+  "reviewStage": "blind-independent-answer",
+  "independentAnswer": "B",
+  "confidence": "high",
+  "rationale": "车道线和道路边界是细长、连续且具有明确走向的几何结构，线标注可用折线或曲线沿结构连续描绘，适合自动驾驶场景中的车道及边界识别。点标注只能给出离散位置，不能直接表达完整连续边界；分类标注只给图像或目标类别，不提供车道位置；像素标注能够做更细粒度的车道区域分割，但题干强调常见类型中用于识别车道及边界的典型形式，对应线标注。因此独立答案为B。",
+  "uncertaintyReasons": [
+    "像素标注也可用于车道语义分割，但其目标通常是逐像素区域掩码；题干以车道及边界这一连续线状结构为特征，优先对应线标注。"
+  ],
+  "blindReviewDeclaration": {
+    "authorAnalysisRead": false,
+    "authorIdentityKnown": false,
+    "allowedInputs": [
+      "question",
+      "questionType",
+      "options"
+    ]
+  },
+  "createdAt": "2026-07-15T11:14:30.980Z"
+}

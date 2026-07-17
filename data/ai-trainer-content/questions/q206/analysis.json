@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 206,
+  "inputContentHash": "sha256:30ee20d25b23b0a096f3aecd2ca6ce5f95f91a307ead43215a6b600503fe6e01",
+  "authorAgent": "author:q206-interactive-segmentation-refinement",
+  "classification": {
+    "chapter": "智能数据标注",
+    "knowledgePoint": "交互式图像分割的人机协同闭环",
+    "secondaryChapter": "模型预分割、人工修边、筛选与质检",
+    "difficulty": "中等",
+    "tags": ["交互式分割", "预标注", "Mask", "人工修边", "筛选", "Human-in-the-loop", "质量控制"]
+  },
+  "answerDecision": {
+    "originalAnswer": "B",
+    "proposedAnswer": "B",
+    "gradingAnswer": "B",
+    "status": "confirmed",
+    "reason": "题干已说明机器先对图像智能分割；Label Studio官方文档把模型预测定位为供人工review、correction、accept、reject或refine的建议，CVAT也称其为pre-annotation。空格后的步骤应是人工修正边界并筛选候选结果，B最完整。A和D重复已有机器阶段，C只说审核而没有指出分割任务关键的边界修正。",
+    "correction": {"required": false, "originalAnswer": "B", "newAnswer": "B", "reason": null, "evidenceIds": []}
+  },
+  "explanation": {
+    "examPoint": "交互式分割不是机器一次输出即完结，而是模型给粗mask、人工修边与筛选、质检入库的闭环。",
+    "reasoningSteps": [
+      "模型根据图像或点/框提示输出候选mask、多边形和置信度，这一步是预识别或预标注。",
+      "粗mask在遮挡、细小部件、反光和域偏移处可能漏标或越界，不能直接当作ground truth。",
+      "人工通过正负点、拖动顶点、画笔补区域或橡皮去背景来修正边界，这就是修边。",
+      "对多个候选结果还要接受、拒绝、修改或重做，并按类别、遮挡、边界贴合和质量阈值进行筛选。",
+      "抽检通过后才形成高质量标签，必要时把修正数据回流模型，持续提升下一轮预标注。",
+      "因此B同时覆盖边界修正和结果筛选；C审核只描述质量动作，少了本题交互式分割的核心操作。"
+    ],
+    "terminology": [
+      {"term": "预标注", "definition": "模型在人工最终确认前生成的候选类别、框、轮廓或mask。", "mechanism": "预训练模型推理后做标签映射、阈值过滤和坐标回写，结果进入标注界面。", "boundary": "预标注是建议而非真值；自动生成不等于自动验收。", "relatedConcepts": ["prediction", "confidence", "label mapping", "auto-annotation"]},
+      {"term": "交互式分割", "definition": "用户提供点、框、粗mask或边界编辑，模型实时更新分割结果的人机联合方式。", "mechanism": "正点提示前景、负点提示背景，模型重算mask，人工继续迭代到边界合格。", "boundary": "交互式不等于纯手工逐像素，也不等于完全无人自动化。", "relatedConcepts": ["positive point", "negative point", "prompt", "SAM", "mask refinement"]},
+      {"term": "人工修边", "definition": "针对模型mask或polygon的漏标、越界和锯齿边缘进行局部增加、删除或顶点调整。", "mechanism": "用brush、eraser、polygon vertex或contour snapping把轮廓贴合真实对象。", "boundary": "只确认类别而不检查边界不能替代修边。", "relatedConcepts": ["brush mask", "eraser", "polygon editing", "boundary IoU"]},
+      {"term": "筛选与质检", "definition": "接受、拒绝或退回候选标注，并按规则抽检其类别、属性和边界质量。", "mechanism": "阈值初筛后由人工决策，抽样计算IoU/边界指标并追踪问题类型。", "boundary": "高置信度不保证正确；困难样本和高风险数据仍需人工检查。", "relatedConcepts": ["accept", "reject", "review", "ground truth", "quality assurance"]}
+    ],
+    "optionAnalyses": [
+      {"optionKey": "A", "conclusion": "incorrect", "reason": "机器标注已在题干的‘智能分割’阶段发生，且缺少人工修正，无法降低模型边界误差。"},
+      {"optionKey": "B", "conclusion": "correct", "reason": "模型先给候选mask，人工再修边并接受/拒绝/筛选，完整对应交互式人机协同。"},
+      {"optionKey": "C", "conclusion": "incorrect", "reason": "人工审核是上位质量动作，未明确分割标注特有的边界修正和候选筛选。"},
+      {"optionKey": "D", "conclusion": "incorrect", "reason": "自动识别与标注仍是题干已经描述的机器预识别阶段，不是其后的人工步骤。"}
+    ],
+    "relatedKnowledgePoints": ["Promptable segmentation", "正负点提示", "Mask/Polygon转换", "置信度阈值", "边界IoU", "Domain shift", "人工质检", "主动学习", "Ground truth", "反馈回流"],
+    "commonPitfalls": ["把预标注直接当真值。", "只看整体IoU而漏掉细边界和小目标。", "把人工审核等同于实际修边。", "高置信度结果全部自动接受。", "修边后不同步更新类别和遮挡属性。"],
+    "memoryAid": "机器先画粗轮廓，人工再修边、筛选、质检；这三个动作把预测变成标签，所以选B。"
+  },
+  "evidence": [
+    {"evidenceId": "q206-evidence-01", "sourceId": "label-studio-predictions-q206", "evidenceUse": "answer-fact", "sourceUrl": "https://labelstud.io/guide/predictions.html", "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "Import predictions / Interactive pre-annotations"}, "excerpt": "Predictions can be imported into Label Studio for review and correction.", "excerptSha256": "sha256:efe8dbf3b2d428c73ae9d7b30fd7080c0ad10398ce0a7259a898c64f7ebd1e92", "sourceArtifactSha256": "sha256:b8c9f3b872aed32a610a87294d854163a2ac62b38b17b9f39ee91b8e95915a44", "localRelativePath": "data/ai-trainer-content/questions/q206/evidence/interactive-segmentation-human-refinement.txt", "retrievedAt": "2026-07-17T00:00:00Z", "usageBoundary": "证明预测供复核和修正，不代表特定项目必须采用同一审核比例。", "supportsClaims": ["模型输出不是最终真值", "人工修正属于后续步骤"]},
+    {"evidenceId": "q206-evidence-02", "sourceId": "label-studio-smart-tools-q206", "evidenceUse": "answer-fact", "sourceUrl": "https://labelstud.io/guide/ml", "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "Smart tools / Interactive pre-annotations"}, "excerpt": "Smart tools can automatically detect and suggest annotations for objects in images, which annotators can then review and refine.", "excerptSha256": "sha256:c9454c4f13feeaa7cce3cdc01ab2ddb9e96650453022157b5b31b5d5305bcef9", "sourceArtifactSha256": "sha256:b8c9f3b872aed32a610a87294d854163a2ac62b38b17b9f39ee91b8e95915a44", "localRelativePath": "data/ai-trainer-content/questions/q206/evidence/interactive-segmentation-human-refinement.txt", "retrievedAt": "2026-07-17T00:00:00Z", "usageBoundary": "用于建议—人工review/refine机制；工具支持的具体形状可能随版本变化。", "supportsClaims": ["B人工修边与筛选符合交互式流程", "人工可接受拒绝或修正"]},
+    {"evidenceId": "q206-evidence-03", "sourceId": "cvat-auto-annotation-q206", "evidenceUse": "curriculum-scope", "sourceUrl": "https://docs.cvat.ai/docs/annotation/auto-annotation/automatic-annotation/", "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "Overview"}, "excerpt": "Automatic annotation in CVAT is a tool that you can use to automatically pre-annotate your data with pre-trained models.", "excerptSha256": "sha256:b9c0295569c321d4db91ab2f169189b2e4c86e14378504788b09f331cac2f7bf", "sourceArtifactSha256": "sha256:b8c9f3b872aed32a610a87294d854163a2ac62b38b17b9f39ee91b8e95915a44", "localRelativePath": "data/ai-trainer-content/questions/q206/evidence/interactive-segmentation-human-refinement.txt", "retrievedAt": "2026-07-17T00:00:00Z", "usageBoundary": "用于定义机器预标注阶段，不推断所有mask无需人工。", "supportsClaims": ["A/D重复题干机器阶段", "pre-annotation需要后续质量控制"]}
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {"concept": "模型粗分割", "teachingPurpose": "看见漏标、越界和置信度不确定。", "visualElement": "街景车辆粗mask与后视镜、车轮、遮挡边缘误差。"},
+      {"concept": "交互修边", "teachingPurpose": "理解正负点、顶点、画笔和橡皮如何改变mask。", "visualElement": "同车编辑界面和像素级粗/精边界对照。"},
+      {"concept": "筛选分支", "teachingPurpose": "区分接受、拒绝和继续修正。", "visualElement": "Accept/Reject/Revise三分支。"},
+      {"concept": "质量闭环", "teachingPurpose": "从预测走到ground truth并回流训练。", "visualElement": "贴合检查、属性、抽检、入库和反馈循环。"}
+    ],
+    "retrievalDecision": {"searched": true, "candidates": [{"sourceUrl": "https://labelstud.io/guide/ml", "decision": "rejected", "reason": "文档描述交互预标注，但没有同屏呈现像素修边、筛选和质量闭环。"}, {"sourceUrl": "https://docs.cvat.ai/docs/annotation/auto-annotation/automatic-annotation/", "decision": "rejected", "reason": "自动标注页面集中在机器阶段，不能完整解释人工修边后的ground truth流程。"}], "rejectionSummary": "官方资料用于流程证据，另生成粗mask、人工编辑、筛选分支和质检回流板书。"},
+    "coursewareSource": null,
+    "generatedSource": {"promptVersion": "ai-board-v1", "promptRelativePath": "data/ai-trainer-content/questions/q206/visuals/prompt-v1.txt", "sourceAssetPath": "data/ai-trainer-content/questions/q206/visuals/teaching-source.png", "sourceAssetSha256": "sha256:7a1ea16440a07ab29cd333b7e66319244a88caf3baf64176ae56c37a5b001183", "requiredStructures": ["flow", "process", "comparison", "data-relationship", "relationships", "arrows"]},
+    "publishedWebpPath": "data/raw/images/ai-trainer-q206-teaching.webp",
+    "publishedWebpSha256": "sha256:dd7c2d778cdb17e403ea73437233442f16e98d3eb83333093531cad2474e974d",
+    "instructionalSummary": "用模型粗mask、人工正负点/画笔修边、接受拒绝筛选和质检回流说明B。"
+  },
+  "createdAt": "2026-07-17T00:00:00Z"
+}

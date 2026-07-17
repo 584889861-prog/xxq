@@ -1,0 +1,483 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 58,
+  "inputContentHash": "sha256:5bb7fbf7ac3a5f770e793db362bcd9f6e5357df89a2758b19bdd799dd722bf52",
+  "authorAgent": "author:q058-image-video-annotation-differences-20260715",
+  "classification": {
+    "chapter": "数据采集清洗与标注",
+    "knowledgePoint": "图像标注与视频标注的空间—时序差异",
+    "secondaryChapter": "跨帧实例关联、遮挡辅助与难度比较边界",
+    "difficulty": "中等",
+    "tags": [
+      "图像标注",
+      "视频标注",
+      "帧序列",
+      "时序信息",
+      "实例ID",
+      "目标跟踪",
+      "遮挡",
+      "插值与外推",
+      "标注难度",
+      "表述边界"
+    ]
+  },
+  "answerDecision": {
+    "originalAnswer": "D",
+    "proposedAnswer": "D",
+    "gradingAnswer": "D",
+    "status": "confirmed",
+    "reason": "原答案D可以确认。单张图像通常只承载一个时刻的空间内容，而视频是按时间排列的帧序列；视频目标跟踪标注还要让同一对象在不同帧中保持同一实例ID，并维护轨迹、遮挡状态和时序一致性。AWS官方文档明确要求同一实例ID贯穿各帧，并提供基于一帧标注预测其他帧位置的辅助能力；WACV论文把视频框标注描述为耗时过程，研究跨帧插值、外推和后续人工修正；ICCV论文还明确指出视频时间边界标注比图像标注更难。因此，在标注对象和任务粒度相近的通常比较中，说“图像标注的难度更高”方向相反。A、C符合视频多出时间维度和跨帧关联的事实。B的“洞察力”不是规范指标，严格措辞应改为“视频可提供单图不具备的运动、事件时序和因果线索”；CVPR研究同时说明这种潜力不代表所有视频任务都需要时序理解。该措辞缺陷需要教学限定，但不足以形成与D并列的明确错误项，故保留D为唯一计分答案，不修正历史答案。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "D",
+      "newAnswer": "D",
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "本题考查的不是文件扩展名，而是标注对象的数据结构和工作链路：图像是单个时刻的二维空间样本；视频是有顺序的帧序列，除逐帧类别、位置或轮廓外，还可能要求跨帧实例关联、轨迹、时间边界、遮挡状态和一致性检查。比较难度时必须控制标注目标、质量标准和样本粒度；在同类目标检测与跟踪任务下，视频通常增加工作而不是更简单。B中的“洞察力”应理解为可利用额外时序线索，而不是媒体本身拥有可统一测量的洞察力。",
+    "reasoningSteps": [
+      "第一步识别题型。题干要求选出关于图像与视频数据标注差异的错误说法；判断每项时要区分数据结构、可利用信息、标注工具机制和任务难度四个层面。",
+      "第二步建立可比口径。合理比较应让标注对象、类别体系、质量门槛和空间标注粒度大致相同，例如都标车辆边界框；否则一张需要像素级医学分割的图像完全可能比一个只做片段分类的视频更难，不能由媒体类型单独决定绝对难度。",
+      "第三步判断A。图像主要包含二维空间位置与外观；视频是按时间排序的多帧图像集合，还可附带时间戳、帧号、轨迹、实例ID和事件边界。即使单帧标注形式相同，视频仍多出顺序和跨帧关系，因此“数据结构更复杂”在通常语境下成立。",
+      "第四步处理B的术语。视频可以观察单图无法直接呈现的运动方向、速度变化、事件先后、持续时间和部分因果线索，所以命题者所说的“洞察力更强”可还原为“可提供额外时序信息”。但“洞察力”不是标准技术量，不能理解为所有任务、指标和场景中视频都必然优于单图。",
+      "第五步判断C。视频目标跟踪用同一实例ID把同一对象在不同帧的框连接为轨迹；平台还可根据已标帧复制或预测后续帧位置。对象在当前帧被部分遮挡时，前序可见位置、运动趋势、外观和ID历史能缩小候选范围并帮助维持身份。",
+      "第六步限定C的能力边界。前序帧信息是辅助证据，不是保证恢复：长时间完全遮挡、目标外观相似、镜头切换、剧烈运动或低帧率仍可能导致身份切换。人工需要检查预测框和轨迹，必要时标记遮挡、暂停轨迹或重新关联。",
+      "第七步判断D。在同类逐对象标注中，视频不仅包含更多帧，还要处理跨帧关联、插值或外推误差、遮挡、轨迹断裂和时间一致性。WACV论文称视频标注耗时，并专门研究如何减少人工框和时间；ICCV论文也把视频时间边界标注描述为比图像标注更难。故D的通常难度方向错误。",
+      "第八步避免把D反转成绝对命题。正确结论不是“任何视频标注都一定比任何图像标注难”，而是“在标注目标、粒度和质量要求可比时，视频通常因帧序列和时序关联增加复杂度与成本”。不同任务之间仍可能出现难度反转。",
+      "第九步检查唯一性。A有数据结构依据；B虽然措辞含糊，但其合理、可教学化的含义是视频可提供额外时序线索；C有跨帧跟踪和预测机制依据；D在可比任务下与实际工作量方向相反，因此仍是唯一明确错误项。",
+      "第十步给出可判重写。建议题干改为：“在标注对象、空间标注粒度和质量要求相同，且视频需要进行逐帧目标跟踪的前提下，下列说法错误的是（ ）。”选项可改为：A 视频还要维护帧序列和跨帧实例关系；B 视频可提供运动与事件先后等时序线索；C 前序帧可辅助判断当前帧中部分遮挡对象的身份与位置；D 图像还需承担视频不需要的跨帧轨迹一致性检查。此时D错误且边界清楚。"
+    ],
+    "terminology": [
+      {
+        "term": "图像标注",
+        "definition": "针对一个静态图像样本标记类别、边界框、关键点、轮廓、像素区域或属性的过程。",
+        "mechanism": "标注者依据当前图像可见的空间和外观证据，对对象建立标签及二维坐标；质检主要核对类别、位置、边界和遗漏。",
+        "boundary": "图像标注并不天然简单；像素级医学分割、密集关键点或细粒度属性可能非常困难。它与视频的核心区别是单个样本本身没有跨帧时间关系。",
+        "relatedConcepts": [
+          "图像分类",
+          "目标检测",
+          "语义分割",
+          "实例分割",
+          "关键点"
+        ]
+      },
+      {
+        "term": "视频帧序列",
+        "definition": "按采集时间或播放顺序排列的一组图像帧，通常带有帧号、时间戳、帧率和片段边界。",
+        "mechanism": "相邻帧记录场景随时间的变化，标注系统按顺序展示或抽取关键帧，并保存每帧标签及其跨帧关系。",
+        "boundary": "视频帧之间常有冗余，但压缩、抽帧、镜头切换和丢帧会破坏简单连续性；不能假定相邻帧总是平滑变化。",
+        "relatedConcepts": [
+          "帧号",
+          "时间戳",
+          "帧率",
+          "关键帧",
+          "镜头切换"
+        ]
+      },
+      {
+        "term": "时空标注",
+        "definition": "同时描述对象或事件在空间中的位置和在时间中的出现、持续、移动或变化范围的标注。",
+        "mechanism": "空间部分记录每帧框、点或掩码，时间部分记录起止帧、轨迹或片段边界，两者通过实例ID或事件ID关联。",
+        "boundary": "并非所有视频任务都需要完整时空标注；片段级分类可能只有一个视频标签，时间定位可能只有起止时刻而没有对象框。",
+        "relatedConcepts": [
+          "空间坐标",
+          "时间边界",
+          "轨迹",
+          "事件定位",
+          "时空检测"
+        ]
+      },
+      {
+        "term": "跨帧实例关联",
+        "definition": "判断不同视频帧中的标注是否对应现实中的同一个对象，并用稳定的实例ID连接这些标注。",
+        "mechanism": "综合位置邻近、运动趋势、外观特征和遮挡前后的历史，把各帧框或掩码串成对象轨迹；同一对象保持同一ID。",
+        "boundary": "同类对象交叉、完全遮挡或重新入场会造成关联歧义；距离近不等于同一对象，自动关联必须由人工或质量规则复核。",
+        "relatedConcepts": [
+          "实例ID",
+          "数据关联",
+          "重识别",
+          "身份切换",
+          "轨迹"
+        ]
+      },
+      {
+        "term": "目标跟踪标注",
+        "definition": "在视频多帧中持续标记目标的位置与身份，使同一对象形成按时间排序的轨迹。",
+        "mechanism": "先在关键帧建立对象和实例ID，再逐帧修正或利用跟踪、复制、插值工具传播标注，并处理出现、消失和遮挡状态。",
+        "boundary": "跟踪标注不同于逐帧独立检测；前者要求身份连续。它也不同于只给整个视频一个动作类别的片段分类。",
+        "relatedConcepts": [
+          "多目标跟踪",
+          "关键帧",
+          "轨迹片段",
+          "出现与消失",
+          "检测"
+        ]
+      },
+      {
+        "term": "部分遮挡",
+        "definition": "目标仍在场景中，但一部分外观被其他物体或画面边界挡住，当前帧只保留不完整的可见证据。",
+        "mechanism": "标注者结合当前可见部分和前序帧的完整外观、位置、速度与实例ID历史判断身份，并按指南标记遮挡属性或可见边界。",
+        "boundary": "部分遮挡不等于完全不可见；完全遮挡期间是否保留框、外推轨迹或暂停轨迹取决于项目指南，不能凭空制造不可观测位置。",
+        "relatedConcepts": [
+          "可见区域",
+          "完全遮挡",
+          "遮挡属性",
+          "外推",
+          "重识别"
+        ]
+      },
+      {
+        "term": "插值与外推",
+        "definition": "插值根据前后已标关键帧估计中间帧标注，外推根据已有帧趋势估计时间范围之外的后续或前序位置。",
+        "mechanism": "工具利用已标框、运动模型或跟踪器生成候选框，标注者在运动突变、尺度变化和遮挡处进行人工校正。",
+        "boundary": "自动传播减少重复绘制，不免除检查；非线性运动、形变、镜头运动和遮挡会降低预测精度，错误还可能连续扩散到多帧。",
+        "relatedConcepts": [
+          "关键帧",
+          "预测框",
+          "运动模型",
+          "人工修正",
+          "误差传播"
+        ]
+      },
+      {
+        "term": "时序一致性",
+        "definition": "同一对象或事件的类别、实例ID、属性、空间位置和时间边界在连续帧中保持符合真实变化与标注规则的状态。",
+        "mechanism": "质检检查ID是否跳变、框是否异常抖动、轨迹是否无故断裂、属性是否在无依据时突变，并追踪传播错误。",
+        "boundary": "一致性不等于标签永远不变；对象类别细化、遮挡状态、姿态和活动阶段可以随时间真实变化，规则必须允许合法转移。",
+        "relatedConcepts": [
+          "身份连续",
+          "框抖动",
+          "轨迹断裂",
+          "属性转移",
+          "质量检查"
+        ]
+      },
+      {
+        "term": "时序洞察",
+        "definition": "从多帧顺序中获得的运动、持续时间、事件先后、状态变化和可能因果关系等信息。",
+        "mechanism": "比较连续帧可以观察位置和外观的变化，并把独立时刻组织成轨迹或事件过程，这是单张静态图像不能直接提供的维度。",
+        "boundary": "“洞察力”不是统一指标；部分任务靠一个代表帧即可完成，视频还可能包含冗余或噪声，因此只能说提供额外时序信息的可能性。",
+        "relatedConcepts": [
+          "运动线索",
+          "事件顺序",
+          "持续时间",
+          "因果线索",
+          "单帧基线"
+        ]
+      },
+      {
+        "term": "可比任务下的标注难度",
+        "definition": "在标注对象、输出粒度、质量要求、工具和样本规模大致一致时，对完成时间、认知负荷、错误风险与质检成本的比较。",
+        "mechanism": "先固定比较条件，再统计每个对象或单位时长所需操作、跨样本关系、返工和一致性检查；视频新增的时序关联通常提高成本。",
+        "boundary": "媒体类型不能单独决定难度；把简单视频分类与复杂图像分割直接比较会混入任务差异，无法支持普遍排序。",
+        "relatedConcepts": [
+          "控制变量",
+          "标注粒度",
+          "操作时间",
+          "错误率",
+          "质检成本"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "correct",
+        "reason": "视频由按时间排序的多帧构成，除单帧类别和空间位置外，还可能保存帧号、时间戳、事件边界、同一实例ID和轨迹。AWS官方视频跟踪任务明确要求同一对象的标注以相同实例ID贯穿各帧，因此在本题通常比较口径下，视频数据结构和标注结果结构都更复杂。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "partially-correct",
+        "reason": "若“洞察力”指可获得的信息维度，视频能够补充运动、事件先后、持续时间、因果和动态变化线索，命题意图成立。但它不是规范、可统一测量的技术术语；CVPR研究还显示不少视频语言任务不依赖事件时序也能取得强结果。因此应改写为“视频可提供额外时序信息”，不能写成所有任务中普遍更强。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "correct",
+        "reason": "视频跟踪把各帧中同一对象用稳定ID连接。AWS的Predict next可从单帧框预测其他帧同ID框，WACV论文也根据既有标注选择下一帧并做插值或外推；对象部分遮挡时，先前可见帧的外观、位置和运动趋势能辅助判断当前身份与候选位置。辅助不等于保证，预测仍需校正。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "在标注目标和粒度相近的通常比较中，视频还要维护多帧、实例关联、轨迹、遮挡和一致性。WACV论文称视频框标注耗时，ICCV论文明确把视频时间边界标注描述为比图像标注更难，因此“图像标注难度更高”的方向错误。不同任务可反转难度，但不能据此支持D的笼统结论。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "图像分类、目标检测与分割",
+      "视频片段分类与时间定位",
+      "视频帧、帧率、时间戳和关键帧",
+      "跨帧实例ID与数据关联",
+      "多目标跟踪和身份切换",
+      "部分遮挡、完全遮挡与重识别",
+      "边界框插值、外推和误差传播",
+      "轨迹与时序一致性质量检查",
+      "标注工具的复制与预测辅助",
+      "标注成本的控制变量比较",
+      "时序信息潜力与单帧基线",
+      "模糊术语和绝对化表述审计"
+    ],
+    "commonPitfalls": [
+      "把视频理解为单张图像加一个播放按钮，忽略帧顺序、时间戳、实例ID、轨迹和事件边界等结构。",
+      "只按总文件大小判断复杂度。压缩体积不是标注结构；一个短视频也可能需要大量逐帧关系和一致性检查。",
+      "把逐帧独立检测等同于目标跟踪。逐帧框正确但实例ID频繁切换，仍然不是合格的跟踪标注。",
+      "认为自动插值或Predict next会消除人工成本。传播候选框仍需在遮挡、急转、尺度变化和镜头切换处校正。",
+      "把前序帧辅助识别理解成必然恢复。长时间完全遮挡、相似目标交叉和低帧率都可能使身份无法可靠判断。",
+      "混淆部分遮挡与完全遮挡。部分遮挡仍有当前帧证据；完全遮挡期间是否保留框或轨迹必须按指南处理。",
+      "把“洞察力更强”当成行业标准指标。更准确的说法是视频有机会提供单图缺少的时序线索。",
+      "由视频含时序信息推出所有视频任务都优于单图。部分任务只需一个代表帧，额外帧也可能只是冗余。",
+      "用复杂图像分割对比简单视频分类，再据此否定D。题目要比较媒体标注差异，应先控制任务与粒度。",
+      "把“视频通常更难”写成绝对定律。正确边界是同类、同粒度、同质量要求下，跨帧关联通常增加工作。",
+      "只检查每帧框，不检查ID、轨迹断裂和属性跳变。视频质量问题常存在于帧与帧之间。",
+      "重写题目时仍保留“洞察力”或“难度更高”而不加条件。应明确时序信息、逐帧跟踪和可比任务前提。"
+    ],
+    "memoryAid": "一张图看空间，一段视频还看时间；同一对象跨帧同ID，遮挡可借前序但仍要复核。可比任务下视频通常多做关联与一致性，所以错误项是D；B要改成“多时序信息”，不能说处处更强。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q058-evidence-01",
+      "sourceId": "aws-sagemaker-video-object-tracking-q058",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms-video-object-tracking.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Track objects in video frames using video frame object tracking"
+      },
+      "excerpt": "You can use the video frame object tracking task type to have workers track the movement of objects in a sequence of video frames (images extracted from a video) using bounding boxes, polylines, polygons or keypoint annotation tools.",
+      "excerptSha256": "sha256:62c18a915ae0460e9b2d0ed543546bcea6f2b84c27cc9b704a31717898ae256e",
+      "sourceArtifactSha256": "sha256:6114d046f7e6e0ac7963ac67f2e6ef503f2365492a7a298ac6c2a9c94475bbd8",
+      "localRelativePath": "data/ai-trainer-content/questions/q058/evidence/aws-sagemaker-video-object-tracking.html",
+      "retrievedAt": "2026-07-15T21:09:33+08:00",
+      "usageBoundary": "用于证明视频目标跟踪的输入是从视频提取的帧序列，并且标注工具面向对象运动；这是AWS具体任务类型，不证明每一种视频分类任务都需要框、关键点或轨迹。",
+      "supportsClaims": [
+        "视频标注可处理按时间组织的帧序列",
+        "视频目标跟踪需要描述对象运动",
+        "A的结构复杂性具有官方工具语境依据"
+      ]
+    },
+    {
+      "evidenceId": "q058-evidence-02",
+      "sourceId": "aws-sagemaker-video-object-tracking-q058",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms-video-object-tracking.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Track objects in video frames using video frame object tracking"
+      },
+      "excerpt": "To track an object's movement, the worker adds annotations associated with the same instance ID around to object in all frames.",
+      "excerptSha256": "sha256:25c3ab7c46d019534b23032057b785720d80310e91398f281726cef6b2c92da7",
+      "sourceArtifactSha256": "sha256:6114d046f7e6e0ac7963ac67f2e6ef503f2365492a7a298ac6c2a9c94475bbd8",
+      "localRelativePath": "data/ai-trainer-content/questions/q058/evidence/aws-sagemaker-video-object-tracking.html",
+      "retrievedAt": "2026-07-15T21:09:33+08:00",
+      "usageBoundary": "用于证明视频跟踪标注以同一实例ID维持跨帧对象身份；保留官方页面原句的语法，不据此要求所有视频任务必须标注每一帧。",
+      "supportsClaims": [
+        "同一对象在不同帧需要保持同一实例ID",
+        "跨帧实例关联是视频跟踪结果的重要结构",
+        "A和C所依赖的身份历史可以落到具体字段"
+      ]
+    },
+    {
+      "evidenceId": "q058-evidence-03",
+      "sourceId": "aws-sagemaker-video-object-tracking-q058",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms-video-object-tracking.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Preview the Worker UI"
+      },
+      "excerpt": "Workers can use a Predict next feature to draw a bounding box in a single frame, and then have Ground Truth predict the location of boxes with the same unique ID in all other frames. Workers can then make adjustments to correct predicted box locations.",
+      "excerptSha256": "sha256:63675029c46a93e9b5272b7a34abfc26cf2e5fc5cb565449f13075bd53c9b981",
+      "sourceArtifactSha256": "sha256:6114d046f7e6e0ac7963ac67f2e6ef503f2365492a7a298ac6c2a9c94475bbd8",
+      "localRelativePath": "data/ai-trainer-content/questions/q058/evidence/aws-sagemaker-video-object-tracking.html",
+      "retrievedAt": "2026-07-15T21:09:33+08:00",
+      "usageBoundary": "用于说明已标帧和同一ID可辅助预测其他帧位置，并且人工仍需校正；功能没有直接承诺在任何遮挡程度下都能正确识别或恢复目标。",
+      "supportsClaims": [
+        "前序或关键帧标注可服务于其他帧位置预测",
+        "C所述辅助机制在官方平台中真实存在",
+        "自动预测仍需要人工调整"
+      ]
+    },
+    {
+      "evidenceId": "q058-evidence-04",
+      "sourceId": "cvf-kuznetsova-2021-efficient-video-annotation",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://openaccess.thecvf.com/content/WACV2021/papers/Kuznetsova_Efficient_Video_Annotation_With_Visual_Interpolation_and_Frame_Selection_Guidance_WACV_2021_paper.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 1,
+        "sectionTitle": "Abstract"
+      },
+      "excerpt": "Video annotation is a longstanding problem, as it is a tedious and time-consuming process. We tackle two important challenges of video annotation: automatic temporal interpolation and extrapolation of bounding boxes, and automatic selection of frames to annotate manually.",
+      "excerptSha256": "sha256:6edce0dd810f9964fd8d9c1e823635cbb08c0b8cba948352963eb1cffcbf13bf",
+      "sourceArtifactSha256": "sha256:9881fe3a1bda3687f51d54208f52c7e5cc1af85ae95f6d390f1db98f9bad6367",
+      "localRelativePath": "data/ai-trainer-content/questions/q058/evidence/kuznetsova-2021-efficient-video-annotation.pdf",
+      "retrievedAt": "2026-07-15T21:09:33+08:00",
+      "usageBoundary": "用于证明视频边界框标注耗时，并包含时间插值、外推和人工选帧等额外工作；论文不量化所有图像与视频标注任务的统一难度比例。",
+      "supportsClaims": [
+        "视频框标注是耗时过程",
+        "视频标注涉及时间插值和外推",
+        "D在同类任务中的难度方向不成立"
+      ]
+    },
+    {
+      "evidenceId": "q058-evidence-05",
+      "sourceId": "cvf-kuznetsova-2021-efficient-video-annotation",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://openaccess.thecvf.com/content/WACV2021/papers/Kuznetsova_Efficient_Video_Annotation_With_Visual_Interpolation_and_Frame_Selection_Guidance_WACV_2021_paper.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 1,
+        "sectionTitle": "Abstract"
+      },
+      "excerpt": "Our guiding mechanism sequentially generates suggestions for what frame to annotate next, based on the annotations made previously.",
+      "excerptSha256": "sha256:143d591f881eb27e2d9b72260fccb7d0782e3760441fe22966db2ed21a6ad1fb",
+      "sourceArtifactSha256": "sha256:9881fe3a1bda3687f51d54208f52c7e5cc1af85ae95f6d390f1db98f9bad6367",
+      "localRelativePath": "data/ai-trainer-content/questions/q058/evidence/kuznetsova-2021-efficient-video-annotation.pdf",
+      "retrievedAt": "2026-07-15T21:09:33+08:00",
+      "usageBoundary": "用于证明视频标注系统可根据之前完成的标注为下一帧提供建议；它支持C的跨帧辅助机制，但不等于仅凭前一帧即可解决所有遮挡和身份歧义。",
+      "supportsClaims": [
+        "既有帧标注可引导下一帧选择与处理",
+        "视频标注利用时间顺序复用信息",
+        "C是能力陈述而不是成功保证"
+      ]
+    },
+    {
+      "evidenceId": "q058-evidence-06",
+      "sourceId": "cvf-huang-2021-cross-sentence-video-localisation",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://openaccess.thecvf.com/content/ICCV2021/papers/Huang_Cross-Sentence_Temporal_and_Semantic_Relations_in_Video_Activity_Localisation_ICCV_2021_paper.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 1,
+        "sectionTitle": "Abstract"
+      },
+      "excerpt": "For supervised model training, a temporal annotation of both the start and end time index of each video segment for a sentence must be given. This is not only very expensive but also sensitive to ambiguity and subjective annotation bias, a much harder task than image labelling.",
+      "excerptSha256": "sha256:4eefa96f188b0ac593df1ad35400d3bfd28cc4893ffeb9a24200174523d3f1cb",
+      "sourceArtifactSha256": "sha256:7edffba19074f8072db1955d73054ad05566813c3eb6ccc54a41390697a02f6a",
+      "localRelativePath": "data/ai-trainer-content/questions/q058/evidence/huang-2021-cross-sentence-video-localisation.pdf",
+      "retrievedAt": "2026-07-15T21:09:33+08:00",
+      "usageBoundary": "用于提供视频时间边界标注成本和难度高于图像标注的同行评审实例，直接反驳D；比较严格限于论文的视频活动定位任务，不能外推为所有任务的绝对定律。",
+      "supportsClaims": [
+        "视频任务可能需要额外时间起止边界",
+        "视频时间标注存在成本、歧义和主观偏差",
+        "D至少在重要典型任务中方向相反"
+      ]
+    },
+    {
+      "evidenceId": "q058-evidence-07",
+      "sourceId": "cvf-buch-2022-revisiting-video-understanding",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://openaccess.thecvf.com/content/CVPR2022/papers/Buch_Revisiting_the_Video_in_Video-Language_Understanding_CVPR_2022_paper.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 1,
+        "sectionTitle": "Introduction"
+      },
+      "excerpt": "Videos offer the promise of understanding not only what can be discerned from a single image, but also multi-frame event temporality, causality, and dynamics.",
+      "excerptSha256": "sha256:5f121cff955f9157d25635a11f87f90fe5385c8b246f17e5d168f1aa46cb4d96",
+      "sourceArtifactSha256": "sha256:7dd034e74869fefb63cb2c730f2ed60cfff846adf63ebc4b04a13e8048698a17",
+      "localRelativePath": "data/ai-trainer-content/questions/q058/evidence/buch-2022-revisiting-video-understanding.pdf",
+      "retrievedAt": "2026-07-15T21:09:33+08:00",
+      "usageBoundary": "用于把B的模糊“洞察力”解释为视频可表达事件时序、因果和动态的潜力；论文使用promise和potential语境，不支持所有视频任务必然优于单图。",
+      "supportsClaims": [
+        "视频可以提供单图之外的多帧时序和动态线索",
+        "B有可恢复的专业命题意图",
+        "时序信息是视频相对静态图像的核心增量"
+      ]
+    },
+    {
+      "evidenceId": "q058-evidence-08",
+      "sourceId": "cvf-buch-2022-revisiting-video-understanding",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://openaccess.thecvf.com/content/CVPR2022/papers/Buch_Revisiting_the_Video_in_Video-Language_Understanding_CVPR_2022_paper.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 1,
+        "sectionTitle": "Abstract"
+      },
+      "excerpt": "We find that understanding of event temporality is often not necessary to achieve strong or state-of-the-art performance, even in contexts intended to benchmark deeper video-level understanding.",
+      "excerptSha256": "sha256:66f27c42a28cec0e526fa0f3680f2f493f581be46803bb337ba9fd830c16f7f4",
+      "sourceArtifactSha256": "sha256:7dd034e74869fefb63cb2c730f2ed60cfff846adf63ebc4b04a13e8048698a17",
+      "localRelativePath": "data/ai-trainer-content/questions/q058/evidence/buch-2022-revisiting-video-understanding.pdf",
+      "retrievedAt": "2026-07-15T21:09:33+08:00",
+      "usageBoundary": "用于约束B的普遍性：部分视频理解基准不需要事件时序也能取得强结果；论文讨论的是模型与基准，不直接测量人工标注效率或媒体“洞察力”。",
+      "supportsClaims": [
+        "额外时序信息并非每个视频任务都必需",
+        "B不能解释为所有任务中的普遍性能优势",
+        "保留B时必须添加任务和指标边界"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "单帧空间标注与视频帧序列",
+        "teachingPurpose": "把图像的单时刻二维标签与视频的空间、时间和跨帧关联放在同一街景对象上对比。",
+        "visualElement": "左侧单张街景给骑行者和汽车画框并标出类别、位置、轮廓；右侧四格胶片按t1至t4排列同一骑行者。"
+      },
+      {
+        "concept": "同一实例ID与轨迹",
+        "teachingPurpose": "说明视频结果不是互不相关的多张图，而是必须把同一对象在不同帧中的标注连接起来。",
+        "visualElement": "四帧骑行者均标“骑行者 #7”，下方青色轨迹和跨帧同一ID连线贯穿时间轴。"
+      },
+      {
+        "concept": "部分遮挡与前序帧辅助",
+        "teachingPurpose": "展示C的真实机制和边界：前序位置与运动趋势可产生候选框，但遮挡帧仍需虚线表示推断并接受复核。",
+        "visualElement": "第三帧骑行者被路柱部分遮挡，虚线框、前序信息蓝色箭头和轨迹预测共同指向遮挡位置，第四帧恢复同一ID。"
+      },
+      {
+        "concept": "难度比较与选项审计",
+        "teachingPurpose": "把视频多出的实例关联、轨迹和一致性工作连接到通常更高的复杂度，并同时提示B、D的表述边界。",
+        "visualElement": "底部双栏比较单帧与帧序列工作量，复杂度箭头指向视频侧；右下A至D卡片突出D错误、B需限定任务。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms-video-object-tracking.html",
+          "decision": "rejected",
+          "reason": "AWS页面给出实例ID和Predict next的权威文字及演示入口，但没有一张可直接复用的静态图同时比较单图、四帧轨迹、遮挡和A至D边界。"
+        },
+        {
+          "sourceUrl": "https://openaccess.thecvf.com/content/WACV2021/html/Kuznetsova_Efficient_Video_Annotation_With_Visual_Interpolation_and_Frame_Selection_Guidance_WACV_2021_paper.html",
+          "decision": "rejected",
+          "reason": "论文图示聚焦其插值与选帧算法，不能直接承担图像与视频基础数据结构、同一ID、遮挡辅助和本题选项审计的完整教学任务。"
+        },
+        {
+          "sourceUrl": "https://openaccess.thecvf.com/content/ICCV2021/html/Huang_Cross-Sentence_Temporal_and_Semantic_Relations_in_Video_Activity_Localisation_ICCV_2021_paper.html",
+          "decision": "rejected",
+          "reason": "论文图示针对句子与视频片段的时间定位，不包含逐帧目标框、同一实例ID和部分遮挡机制，无法直接解释A、C。"
+        },
+        {
+          "sourceUrl": "https://openaccess.thecvf.com/content/CVPR2022/html/Buch_Revisiting_the_Video_in_Video-Language_Understanding_CVPR_2022_paper.html",
+          "decision": "rejected",
+          "reason": "论文Figure 1适合说明视频时序潜力和单帧基线，但不覆盖人工标注结构、跨帧ID、轨迹、遮挡校正与难度比较。"
+        }
+      ],
+      "rejectionSummary": "权威来源分别覆盖帧序列与实例ID、插值外推成本、视频时间边界难度以及B的时序潜力和反例，但没有单一来源图同时呈现单帧空间标注、四帧同一ID、遮挡推断、复杂度比较和选项边界；因此保留原始来源作事实证据，并用内置imagegen生成原创机制教学板。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q058/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q058/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:ac89ebfa3cc0f0b5ecc3d5c84a0f3ac8100e4d003252c0dc42cb9e2fd4c68aea",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q058-teaching.webp",
+    "publishedWebpSha256": "sha256:f141102afaf969c2e98715c9a0a713f5816d9856cc765adf8aec65d0ee8148da",
+    "instructionalSummary": "1600×1000横版教学板以同一街景骑行者为对象：左侧是单帧类别、位置和轮廓标注；右侧是t1至t4帧序列、同一骑行者#7、轨迹、时序一致性和第三帧部分遮挡。蓝色前序信息与轨迹箭头指向遮挡帧虚线候选框，底部用单帧/跨帧工作量和复杂度箭头解释D为何错误，并明确B只表示可获得额外时序信息。目检确认四帧位置真实变化、同一ID连续、遮挡关系和中文标签可辨。"
+  },
+  "createdAt": "2026-07-15T21:09:33+08:00"
+}

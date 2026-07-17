@@ -1,0 +1,614 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 65,
+  "inputContentHash": "sha256:69a8eeedfd8f3cfd2e75f58aba558896a7c50c713075532ccdac45cd52dcd808",
+  "authorAgent": "author:q065-etl-tool-boundary-20260715",
+  "reviewerAgent": "reviewer:q065-independent-blind",
+  "adjudicatorAgent": "adjudicator:q065-etl-tool-scope-20260715",
+  "status": "ambiguous",
+  "originalAnswer": "C",
+  "authorAnswer": null,
+  "reviewerAnswer": null,
+  "finalAnswer": null,
+  "gradingAnswer": null,
+  "correction": {
+    "required": false,
+    "originalAnswer": "C",
+    "newAnswer": null,
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "人工智能训练师综合知识",
+    "knowledgePoint": "ETL工具与数据整合产品边界",
+    "secondaryChapter": "批处理ETL、CDC、连续加载与数据管道的集合关系",
+    "difficulty": "中等",
+    "tags": [
+      "数据整合",
+      "ETL",
+      "ELT",
+      "批处理",
+      "CDC",
+      "事务复制",
+      "连续转换加载",
+      "数据管道",
+      "Informatica",
+      "Oracle GoldenGate",
+      "Kettle PDI",
+      "DataPipeline"
+    ]
+  },
+  "explanation": {
+    "examPoint": "本题真正需要审查的是分类口径与单选充分性。数据整合是把不同来源数据组合并交付给目标的上位目标，ETL是常见实现模式之一；CDC、事务复制、连续转换加载、批处理和管道编排可以在同一产品平台中交叉组合。判断产品时应区分“厂商直接称为ETL工具”“产品包含ETL/ELT能力”“主要定位为CDC或实时融合”三种强度。当前题干只写“使用ETL工具进行数据整合”且没有完整判别条件，A和C均得到官方直接支持，B和D又落在宽泛数据整合边界，因而不能唯一评分为C。",
+    "reasoningSteps": [
+      "第一步审查句法。题干“使用ETL工具（ ）进行数据整合，以下选项是正确的”没有说明要选某一厂商、某项独有功能、某种部署模式或某段官方表述；“以下选项是正确的”也没有给出可区分四项的完整谓词。",
+      "第二步建立集合。Informatica官方把数据整合定义为把不同来源数据组合成统一视图，并把ETL称为最常见模式；因此“数据整合”是目标或上位集合，“ETL”是常见处理模式，而非与CDC、复制、流处理和管道完全互斥的唯一产品类别。",
+      "第三步独立核验A。Informatica官方Cloud Data Integration页直接写明可用ETL、ELT等方式整合数据，并把高性能ELT/ETL与复制、CDC并列。A不仅是泛称的数据平台，而且有直接ETL产品能力，不能因题源给C就排除。",
+      "第四步独立核验C。Pentaho官方文档把Pentaho Data Integration直接称为robust ETL tool，并说明可用于integrate、manipulate和visualize数据。Kettle是该产品谱系的常见历史名称，所以C本身有最直接的ETL工具证据。",
+      "第五步比较A与C。题干只要求“ETL工具进行数据整合”时，A与C都满足存在性条件；C的厂商表述更像教科书式ETL工具，并不自动产生排他性。单选题只要有两个合理选项就已失去唯一评分条件。",
+      "第六步独立核验B。Oracle把GoldenGate称为复制与整合数据的方案，26ai平台核心能力包括CDC、事务复制、数据摄取和连续转换加载；文档还列出OCI GoldenGate Data Transforms的批量ETL/ELT。B属于宽泛数据整合，但是否称为传统批ETL工具必须限定产品族和组件。",
+      "第七步独立核验D。DataPipeline 5.7官方把产品定位为数据融合平台，统一管理异构节点的实时同步与批量处理任务；数据加载引擎执行清洗、融合并加载到目的地。它具有ETL类动作和批量能力，但当前官方口径更偏实时数据融合，不能无条件等同经典离线ETL。",
+      "第八步区分名称与能力。一个产品可以以CDC或复制为核心，又在平台层包含转换、加载和批量ETL；另一个产品可以被直接称为ETL工具，又提供流式或编排能力。题目若按产品名称分类，必须说明是在比较核心定位、任一能力还是完整产品族。",
+      "第九步检查版本边界。GoldenGate的OCI Data Transforms与基础复制组件不可混为一体，DataPipeline证据限定为5.7，Kettle与当前PDI名称也存在历史演进；题干没有版本与模块限定，无法用某一时代的狭义标签排除其他选项。",
+      "第十步形成评分结论。A与C均有直接ETL证据，足以判定本单选歧义；B、D的宽泛数据整合与ETL类能力进一步放大术语重叠。作者阶段应将proposedAnswer和gradingAnswer置空，而不是猜测命题人想考Kettle。",
+      "第十一步给出唯一C的重写条件。可改为：“Pentaho官方文档直接称为robust ETL tool，并用Transformation处理数据、用Job编排工作流的产品是（ ）。A Informatica B Oracle GoldenGate C Kettle/PDI D DataPipeline。”此时C由厂商谱系和独有描述共同锁定。",
+      "第十二步给出宽泛知识题重写。若想考数据整合生态，应改为多选或匹配题，分别要求把Informatica、GoldenGate、Kettle/PDI和DataPipeline映射到ETL/ELT、CDC复制、Transformation与Job、实时同步与批量融合等定位，避免把重叠集合伪装成互斥单选。"
+    ],
+    "terminology": [
+      {
+        "term": "数据整合",
+        "definition": "把来自不同来源的数据组合、协调并交付为可统一使用的信息或数据产品的过程与目标。",
+        "mechanism": "通过连接器读取异构来源，再按需要复制、转换、清洗、融合、加载或编排到仓库、湖、应用和分析系统。",
+        "boundary": "数据整合是上位概念，不等同于单一ETL顺序；实现可以包含ELT、CDC、复制、流式处理、虚拟化和管道编排。",
+        "relatedConcepts": [
+          "统一视图",
+          "异构数据源",
+          "数据融合",
+          "数据交付"
+        ]
+      },
+      {
+        "term": "ETL",
+        "definition": "Extract、Transform、Load，即先抽取数据、进行转换，再加载到目标系统的常见数据整合模式。",
+        "mechanism": "从来源读取数据，在中间处理阶段执行清洗、映射、校验、聚合等转换，最后写入仓库或其他目标。",
+        "boundary": "ETL描述处理顺序，不足以唯一指向某个产品；现代平台可同时提供ETL、ELT、CDC和流式能力。",
+        "relatedConcepts": [
+          "Extract",
+          "Transform",
+          "Load",
+          "批处理"
+        ]
+      },
+      {
+        "term": "批处理ETL",
+        "definition": "按计划或数据批次集中执行抽取、转换和加载的ETL运行方式。",
+        "mechanism": "调度器触发任务，读取一个时间窗口或文件批次，在资源允许时集中转换并提交目标。",
+        "boundary": "批处理强调执行节奏，不代表所有ETL都必须离线；微批、流式转换和连续加载可具有不同延迟模型。",
+        "relatedConcepts": [
+          "调度",
+          "批次窗口",
+          "离线计算",
+          "微批"
+        ]
+      },
+      {
+        "term": "ELT",
+        "definition": "Extract、Load、Transform，即先把数据加载到目标计算平台，再利用目标平台完成转换。",
+        "mechanism": "来源数据先进入云仓库或湖仓，SQL或计算引擎随后执行清洗、建模和聚合。",
+        "boundary": "ELT与ETL主要差在转换位置和顺序，二者都服务数据整合；产品常同时支持，不能据名称简单互斥。",
+        "relatedConcepts": [
+          "下推计算",
+          "云数据仓库",
+          "湖仓",
+          "ETL"
+        ]
+      },
+      {
+        "term": "CDC",
+        "definition": "Change Data Capture，识别来源数据自上次处理后发生的插入、更新和删除变化。",
+        "mechanism": "常通过解析数据库事务日志生成变更事件，再把事件复制或送入下游转换和加载链路。",
+        "boundary": "CDC解决增量变化捕获，不天然完成复杂业务转换；它可作为ETL、复制或实时管道的输入机制。",
+        "relatedConcepts": [
+          "事务日志",
+          "增量数据",
+          "变更事件",
+          "低延迟"
+        ]
+      },
+      {
+        "term": "事务复制",
+        "definition": "按照来源事务变化把数据持续复制到一个或多个目标，并尽量保持顺序与一致性的机制。",
+        "mechanism": "捕获已提交日志记录，形成可传输事件，在目标按顺序应用并维护检查点。",
+        "boundary": "复制以忠实传递变化为核心，复杂清洗和业务建模可能由后续组件承担；不能仅因有加载动作就等同完整ETL。",
+        "relatedConcepts": [
+          "CDC",
+          "检查点",
+          "事务顺序",
+          "灾备"
+        ]
+      },
+      {
+        "term": "连续转换与加载",
+        "definition": "数据到达后持续执行转换并加载到目标的低延迟处理模式，Oracle文档使用CTL描述相关GoldenGate管道。",
+        "mechanism": "变更事件或数据流持续进入处理节点，经过映射、过滤或富化后立即写入目标。",
+        "boundary": "CTL不是ETL这一通用缩写的简单同义替换；产品实现、状态管理和一致性语义必须按具体文档核对。",
+        "relatedConcepts": [
+          "流处理",
+          "持续集成",
+          "实时加载",
+          "事件驱动"
+        ]
+      },
+      {
+        "term": "数据管道与编排",
+        "definition": "连接数据来源、处理步骤和目标，并管理依赖、调度、重试、监控及交付的工作流结构。",
+        "mechanism": "将摄取、转换、质量检查、加载和通知组织为有向依赖图，按事件或计划触发执行。",
+        "boundary": "管道是组织和运行形态，可承载ETL、ELT、CDC或流处理；它本身不规定每一步采用哪种数据处理语义。",
+        "relatedConcepts": [
+          "工作流",
+          "依赖图",
+          "调度",
+          "可观测性"
+        ]
+      },
+      {
+        "term": "Informatica",
+        "definition": "提供数据集成与工程产品的平台厂商；当前官方Cloud Data Integration页面直接列出ETL、ELT、复制和CDC。",
+        "mechanism": "通过连接器、映射与执行环境把来源数据抽取、转换或复制到云端和本地目标。",
+        "boundary": "Informatica是产品族名称，不同模块、许可和版本能力不同；本题只需确认A具备直接ETL定位。",
+        "relatedConcepts": [
+          "Cloud Data Integration",
+          "映射",
+          "ETL",
+          "CDC"
+        ]
+      },
+      {
+        "term": "Oracle GoldenGate",
+        "definition": "Oracle的数据复制与整合平台，核心定位覆盖CDC、事务复制、数据摄取和连续转换加载。",
+        "mechanism": "从来源捕获事务变化，经传输、路由或转换后在目标应用；平台产品族还可结合Data Transforms执行批量ETL/ELT。",
+        "boundary": "不能把GoldenGate平台、OCI GoldenGate和Data Transforms的全部能力无条件归给单一基础组件，也不宜只称传统批ETL。",
+        "relatedConcepts": [
+          "Extract",
+          "Replicat",
+          "CDC",
+          "Data Transforms"
+        ]
+      },
+      {
+        "term": "Kettle与Pentaho Data Integration",
+        "definition": "Kettle是Pentaho Data Integration产品谱系的常见历史名称；Pentaho当前文档主要使用PDI。",
+        "mechanism": "Transformation组织数据处理步骤，Job编排转换、条件和其他作业项，完成抽取、转换、加载与工作流控制。",
+        "boundary": "名称、界面和组件会随版本演进；PDI被官方直接称为ETL工具，只证明C成立，不证明其他产品不具ETL能力。",
+        "relatedConcepts": [
+          "PDI",
+          "Transformation",
+          "Job",
+          "Pentaho"
+        ]
+      },
+      {
+        "term": "DataPipeline 5.7",
+        "definition": "官方文档定位的数据融合产品，面向异构节点的实时增量捕获、实时同步与批量数据处理。",
+        "mechanism": "采集引擎解析日志和获取增量数据，加载引擎清洗、融合数据并实时加载到目的地，平台同时管理批量任务。",
+        "boundary": "它具有ETL类动作和批量能力，但证据更直接支持实时数据融合定位；是否称经典离线ETL工具应按版本和场景限定。",
+        "relatedConcepts": [
+          "实时同步",
+          "批量任务",
+          "数据融合",
+          "加载引擎"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "partially-correct",
+        "reason": "Informatica官方产品页直接写明通过ETL、ELT等方式整合数据，并把高性能ELT/ETL、复制和CDC列为数据集成能力。A完全满足题干宽泛的存在性描述；标为partially-correct仅表示本题没有可判唯一项，而不是A的产品事实只成立一半。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "partially-correct",
+        "reason": "Oracle GoldenGate官方核心定位偏CDC、事务复制和连续转换加载，并明确称为复制与整合数据的方案；26ai平台还列出OCI GoldenGate Data Transforms中的批量ETL/ELT。B落入数据整合范围，但将裸称GoldenGate无条件等同传统批ETL工具会混淆产品族与组件。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "partially-correct",
+        "reason": "Pentaho官方直接把PDI称为robust ETL tool并说明可用于integrate data，Kettle又是该产品谱系的常见名称，所以C的产品事实明确成立。但A也有直接ETL证据，C不能在当前题干下成为唯一正确项。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "partially-correct",
+        "reason": "DataPipeline 5.7官方定位为数据融合产品，统一管理实时同步与批量处理，加载引擎还执行清洗、融合和加载。D属于宽泛数据整合工具并覆盖ETL类动作；是否严格称传统ETL工具仍需版本、模块和场景限定。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "数据整合目标与ETL模式的上下位关系",
+      "ETL与ELT的处理顺序和执行位置",
+      "批处理、微批与流式处理的延迟模型",
+      "CDC的事务日志捕获机制",
+      "事务复制与复杂业务转换的职责边界",
+      "连续转换加载与事件驱动管道",
+      "数据管道的调度、依赖、重试和监控",
+      "产品核心定位与产品族能力的区别",
+      "Kettle与Pentaho Data Integration名称演进",
+      "GoldenGate平台、OCI服务与Data Transforms边界",
+      "DataPipeline实时同步与批量任务能力",
+      "单选题唯一性、完整谓词和版本限定"
+    ],
+    "commonPitfalls": [
+      "看到题源答案C就停止核验，忽略A同样被厂商明确放在ETL与数据集成范围。",
+      "把“典型ETL工具”误当“唯一能做ETL的工具”，以产品印象替代题干排他条件。",
+      "把数据整合与ETL写成完全同义词，忽略ELT、CDC、复制、流式处理和虚拟化等其他模式。",
+      "反向把CDC与ETL写成互斥集合；CDC事件完全可以成为后续转换和加载管道的输入。",
+      "把产品族全部能力归给任一单独组件，尤其混淆GoldenGate基础复制能力与OCI Data Transforms。",
+      "只按历史品牌名判断，不核对Kettle、PDI及当前产品文档的名称与版本边界。",
+      "把出现“清洗、融合、加载”三个动作就直接等同完整传统ETL，忽略执行节奏、转换位置和产品定位。",
+      "把能够管理批量任务解释为只能做批处理，忽略DataPipeline同页还强调实时增量捕获与同步。",
+      "把“可用于数据整合”的存在性命题当成四选一互斥命题，没有检查是否至少两个选项同时成立。",
+      "用市场分类或个人经验取代官方产品文档，导致对当前版本能力作过时判断。",
+      "重写题目时只加“常用”或“主流”等主观词，仍然没有形成可验证、可排他的判据。",
+      "为了保住历史答案而过度收窄ETL定义，却没有在题干中明确写出传统离线批处理、Pentaho谱系或Transformation与Job。"
+    ],
+    "memoryAid": "先定集合，再判产品：数据整合是大目标，ETL是常见路径；A与C都有直接ETL证据，B与D也在整合边界。没有版本、模块或独有特征，单选就不能锁C。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q065-evidence-01",
+      "sourceId": "informatica-cloud-data-integration-etl-q065",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.informatica.com/products/cloud-data-integration.html.html.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Cloud Data Integration"
+      },
+      "excerpt": "Integrate data on virtually any cloud with ETL, ELT, Spark or a fully managed serverless option.",
+      "excerptSha256": "sha256:09f66dd0a74d70abf91ae7e32d8613a669954b67dfe9dc41c3e297f0d690870e",
+      "sourceArtifactSha256": "sha256:1e701a8bbbc3682f801ba59971469f6d259259e6d415ede8af0868f7e888de12",
+      "localRelativePath": "data/ai-trainer-content/questions/q065/evidence/informatica-cloud-data-integration.html",
+      "retrievedAt": "2026-07-15T22:24:20+08:00",
+      "usageBoundary": "用于证明Informatica当前数据集成产品明确支持ETL与ELT；不代表所有历史模块、许可和执行环境都具备完全相同能力。",
+      "supportsClaims": [
+        "A属于具有直接ETL定位的数据整合产品",
+        "ETL并非Kettle或PDI独占",
+        "A与C至少造成单选多解"
+      ]
+    },
+    {
+      "evidenceId": "q065-evidence-02",
+      "sourceId": "informatica-cloud-data-integration-etl-q065",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.informatica.com/products/cloud-data-integration.html.html.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Feed cloud data warehouses and lakes"
+      },
+      "excerpt": "Ingest data with high-performance ELT/ETL, data replication or change data capture.",
+      "excerptSha256": "sha256:0877b8117ea30134700ec47c6b972199446cefde8e1a6f9f4dc550762e156249",
+      "sourceArtifactSha256": "sha256:1e701a8bbbc3682f801ba59971469f6d259259e6d415ede8af0868f7e888de12",
+      "localRelativePath": "data/ai-trainer-content/questions/q065/evidence/informatica-cloud-data-integration.html",
+      "retrievedAt": "2026-07-15T22:24:20+08:00",
+      "usageBoundary": "用于展示同一Informatica产品平台可并列提供ELT/ETL、复制和CDC；能力并列不表示这些术语或执行机制完全同义。",
+      "supportsClaims": [
+        "现代数据整合平台可组合多种模式",
+        "ETL与CDC不必互斥",
+        "按单一产品标签排他会失真"
+      ]
+    },
+    {
+      "evidenceId": "q065-evidence-03",
+      "sourceId": "informatica-data-integration-patterns-q065",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://www.informatica.com/resources/articles/what-is-data-integration.html.html.html.html.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "What is data integration?"
+      },
+      "excerpt": "Data integration is the process of combining data from different sources into a single, unified view.",
+      "excerptSha256": "sha256:f245dd8beebe541d9165b31fdd05c00527f9112294c05863d095cd5f71054dc6",
+      "sourceArtifactSha256": "sha256:c286e73682ddcae07329fa9016fea708b2910c55b0d68ecdc068d3ab27686e3e",
+      "localRelativePath": "data/ai-trainer-content/questions/q065/evidence/informatica-data-integration-patterns.html",
+      "retrievedAt": "2026-07-15T22:24:20+08:00",
+      "usageBoundary": "用于建立数据整合的上位目标口径；该厂商解释不是跨行业强制标准，也不限定实现只能采用ETL。",
+      "supportsClaims": [
+        "数据整合是组合不同来源数据的过程",
+        "题干的数据整合范围宽于单一工具类别",
+        "应先明确集合再比较产品"
+      ]
+    },
+    {
+      "evidenceId": "q065-evidence-04",
+      "sourceId": "informatica-data-integration-patterns-q065",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://www.informatica.com/resources/articles/what-is-data-integration.html.html.html.html.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Data integration patterns"
+      },
+      "excerpt": "is the most common pattern. However, relatively new patterns are gaining momentum as",
+      "excerptSha256": "sha256:17c5a2e394825c86d4424a63feab185d38087641ec1e7dbd275e9888b8d3be04",
+      "sourceArtifactSha256": "sha256:c286e73682ddcae07329fa9016fea708b2910c55b0d68ecdc068d3ab27686e3e",
+      "localRelativePath": "data/ai-trainer-content/questions/q065/evidence/informatica-data-integration-patterns.html",
+      "retrievedAt": "2026-07-15T22:24:20+08:00",
+      "usageBoundary": "用于说明ETL是数据整合的常见模式而非全部模式；most common是厂商文章判断，不用于断言所有行业和场景的使用占比。",
+      "supportsClaims": [
+        "ETL是数据整合模式之一",
+        "数据整合与ETL不是完全等同集合",
+        "宽泛题干需要补充模式或能力限定"
+      ]
+    },
+    {
+      "evidenceId": "q065-evidence-05",
+      "sourceId": "oracle-goldengate-26-data-integration-q065",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.oracle.com/en/database/goldengate/core/26/coredoc/overview-oracle-goldengate.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "About Oracle GoldenGate"
+      },
+      "excerpt": "The Oracle GoldenGate platform excels at change data capture (CDC),\n      transactional data replication, data ingestion, data pipelines for continuous transformation\n      and loading (CTL), and a wide variety of analytics on streaming data.",
+      "excerptSha256": "sha256:796b923949ac2a70132056dc5fa8df2ff16ba60d339a3432205c67be5ab8c334",
+      "sourceArtifactSha256": "sha256:4cba09a904aa9bdb352dc3177c8911e3878e4c28bbec6fa632b2ccb201cf4760",
+      "localRelativePath": "data/ai-trainer-content/questions/q065/evidence/oracle-goldengate-26-overview.html",
+      "retrievedAt": "2026-07-15T22:24:20+08:00",
+      "usageBoundary": "用于核验GoldenGate平台的核心CDC、复制和连续转换加载定位；不能把平台能力简化为经典离线批ETL，也不能把它排除出数据整合。",
+      "supportsClaims": [
+        "B核心定位偏CDC与事务复制",
+        "GoldenGate包含连续转换加载管道",
+        "数据整合产品能力存在交叠"
+      ]
+    },
+    {
+      "evidenceId": "q065-evidence-06",
+      "sourceId": "oracle-goldengate-26-data-integration-q065",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.oracle.com/en/database/goldengate/core/26/coredoc/overview-oracle-goldengate.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Data integration styles"
+      },
+      "excerpt": "Bulk ETL/ELT with Data Transforms in OCI\n                                                  GoldenGate",
+      "excerptSha256": "sha256:34af34a4c5178f20cd51e20eaa7ee11cbd8beda5070823e73c1c8e94f40b85a8",
+      "sourceArtifactSha256": "sha256:4cba09a904aa9bdb352dc3177c8911e3878e4c28bbec6fa632b2ccb201cf4760",
+      "localRelativePath": "data/ai-trainer-content/questions/q065/evidence/oracle-goldengate-26-overview.html",
+      "retrievedAt": "2026-07-15T22:24:20+08:00",
+      "usageBoundary": "用于证明OCI GoldenGate产品范围明确包含Data Transforms的批量ETL/ELT；不能据此断言每个GoldenGate基础组件本身都等同传统ETL工具。",
+      "supportsClaims": [
+        "GoldenGate产品族包含批量ETL或ELT能力",
+        "产品族与组件必须区分",
+        "B不能凭狭义标签直接排除"
+      ]
+    },
+    {
+      "evidenceId": "q065-evidence-07",
+      "sourceId": "oracle-goldengate-26-data-integration-q065",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.oracle.com/en/database/goldengate/core/26/coredoc/overview-oracle-goldengate.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Overview of Oracle GoldenGate"
+      },
+      "excerpt": "Oracle GoldenGate is Oracle’s solution to replicate and integrate data.",
+      "excerptSha256": "sha256:6282ffad242c2f7b4be05a1f78970d1a504cae0c44acd836ad30ee11fc594b41",
+      "sourceArtifactSha256": "sha256:4cba09a904aa9bdb352dc3177c8911e3878e4c28bbec6fa632b2ccb201cf4760",
+      "localRelativePath": "data/ai-trainer-content/questions/q065/evidence/oracle-goldengate-26-overview.html",
+      "retrievedAt": "2026-07-15T22:24:20+08:00",
+      "usageBoundary": "用于确认Oracle把GoldenGate称为复制并整合数据的方案；该句不单独证明其核心是传统批处理ETL。",
+      "supportsClaims": [
+        "B属于宽泛数据整合方案",
+        "复制是GoldenGate明确定位",
+        "题干的数据整合条件不能排除B"
+      ]
+    },
+    {
+      "evidenceId": "q065-evidence-08",
+      "sourceId": "pentaho-pdi-etl-workflows-q065",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-try-pdia/archive-flattened-pages/pentaho-data-integration-workflows.md",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Pentaho Data Integration workflows"
+      },
+      "excerpt": "Pentaho Data Integration is a robust extract, transform, and load (ETL) tool that you can use to integrate, manipulate, and visualize your data.",
+      "excerptSha256": "sha256:2d64619a5d87c09344772657ac45e4afcdd64d961671c5ebecd1d69807793c1e",
+      "sourceArtifactSha256": "sha256:3b3e1b93e4875f488426b9b46b4c2dac3d422b6fd28d06a1c05e3768a80343f6",
+      "localRelativePath": "data/ai-trainer-content/questions/q065/evidence/pentaho-pdi-workflows.md",
+      "retrievedAt": "2026-07-15T22:24:20+08:00",
+      "usageBoundary": "用于直接证明PDI是可用于整合数据的ETL工具；Kettle是常见历史名称，文档不证明C在所有含ETL能力的产品中具有排他性。",
+      "supportsClaims": [
+        "C的ETL工具定位成立",
+        "PDI可用于数据整合",
+        "C成立不等于C唯一"
+      ]
+    },
+    {
+      "evidenceId": "q065-evidence-09",
+      "sourceId": "datapipeline-57-data-fusion-q065",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.datapipeline.com/grkdugcx0lcvcsdi/okaitzxbfvfs7q8c/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "1.1 产品概览"
+      },
+      "excerpt": "DataPipeline 数据融合产品致力于为用户提供企业级数据融合解决方案，为用户提供统一的平台，同时管理异构数据节点的实时同步与批量数据处理任务，采用分布式集群化部署方式，可水平垂直线性扩展，保证数据流转稳定高效，让客户专注数据价值释放。",
+      "excerptSha256": "sha256:6117fde018dd259b7e505459999cdf082dcb82269d026b93578c36db0d746175",
+      "sourceArtifactSha256": "sha256:2a8e6c256e418bd391c83d6de60ea107363cc213c32fc7c63957b51af2cd8ff4",
+      "localRelativePath": "data/ai-trainer-content/questions/q065/evidence/datapipeline-57-product-overview.html",
+      "retrievedAt": "2026-07-15T22:24:20+08:00",
+      "usageBoundary": "用于确认DataPipeline 5.7属于数据融合平台并同时管理实时与批量任务；不把批量任务存在等同为只做传统离线ETL。",
+      "supportsClaims": [
+        "D属于宽泛数据整合或融合产品",
+        "D同时覆盖实时同步与批量处理",
+        "题干缺少版本和模式限定"
+      ]
+    },
+    {
+      "evidenceId": "q065-evidence-10",
+      "sourceId": "datapipeline-57-data-fusion-q065",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.datapipeline.com/grkdugcx0lcvcsdi/okaitzxbfvfs7q8c/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "数据加载引擎"
+      },
+      "excerpt": "数据加载引擎：执行数据融合任务的核心引擎。负责清洗、融合不同类型数据节点实时增量数据，并实时加载到数据目的地。",
+      "excerptSha256": "sha256:afe8083281b133057cc85a61562c2c591d760c892cacf9c419186576b5050cba",
+      "sourceArtifactSha256": "sha256:2a8e6c256e418bd391c83d6de60ea107363cc213c32fc7c63957b51af2cd8ff4",
+      "localRelativePath": "data/ai-trainer-content/questions/q065/evidence/datapipeline-57-product-overview.html",
+      "retrievedAt": "2026-07-15T22:24:20+08:00",
+      "usageBoundary": "用于证明D执行清洗、融合和加载等ETL类动作；这些动作发生在实时增量链路，不足以把产品无条件改称经典批ETL工具。",
+      "supportsClaims": [
+        "D具有转换清洗与加载能力",
+        "ETL类动作可出现在实时融合产品中",
+        "产品定位需要结合执行模式"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "数据整合与ETL的集合关系",
+        "teachingPurpose": "先把数据整合放在上位容器，再展示ETL、CDC、连续加载和管道编排的交叠，防止把目标与单一模式混同。",
+        "visualElement": "顶部Data Integration大容器内放置四个部分重叠的彩色集合，底部用贯穿箭头连接数据产生、流动、转换、存储与消费。"
+      },
+      {
+        "concept": "批处理ETL、CDC与连续加载机制",
+        "teachingPurpose": "用流程方向说明三类机制分别关注抽取转换加载、事务变化捕获复制和低延迟连续处理。",
+        "visualElement": "ETL区显示抽取到转换到加载，CDC区显示数据库日志到变更事件，CTL区显示流线、齿轮与持续加载箭头。"
+      },
+      {
+        "concept": "四个产品的定位强度",
+        "teachingPurpose": "区分直接ETL工具、平台包含ETL能力、CDC复制核心和实时批量融合，避免用单一标签抹平产品族边界。",
+        "visualElement": "中部A至D四张卡片分别列出Informatica、GoldenGate、Kettle/PDI和DataPipeline 5.7的核心能力与边界。"
+      },
+      {
+        "concept": "A与C同时成立",
+        "teachingPurpose": "用并列证据直接展示单选唯一性失败，而不是依据历史答案给C加唯一勾选。",
+        "visualElement": "底部题干审计的绿色分支明确写A与C均有直接ETL定位，卡片C标注可成立但不是唯一。"
+      },
+      {
+        "concept": "宽泛题干与可判重写",
+        "teachingPurpose": "说明B、D落入数据整合边界后为什么泛化题干更不充分，并给出补充产品谱系或独有能力的修题方向。",
+        "visualElement": "橙色分支连接B、D宽泛边界，最终汇入红色结论框，并以方法论步骤提示先定集合、再判产品、看充分性。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.informatica.com/products/cloud-data-integration.html.html.html",
+          "decision": "rejected",
+          "reason": "官方产品页可证明Informatica含ETL/ELT、复制和CDC，但没有跨四个选项的数据整合集合关系与单选充分性图。"
+        },
+        {
+          "sourceUrl": "https://docs.oracle.com/en/database/goldengate/core/26/coredoc/overview-oracle-goldengate.html",
+          "decision": "rejected",
+          "reason": "Oracle官方概览覆盖CDC、CTL和批量ETL/ELT的产品族边界，但页面没有A至D产品比较和题干审计结构。"
+        },
+        {
+          "sourceUrl": "https://docs.pentaho.com/pdia-try-pdia/about-pentaho-workflows/pentaho-data-integration-workflows",
+          "decision": "rejected",
+          "reason": "Pentaho官方文档直接定义PDI为ETL工具，适合作事实证据，但不能解释A也成立以及B、D进入宽泛数据整合范围。"
+        },
+        {
+          "sourceUrl": "https://docs.datapipeline.com/grkdugcx0lcvcsdi/okaitzxbfvfs7q8c/",
+          "decision": "rejected",
+          "reason": "DataPipeline官方产品架构图聚焦自身实时数据融合组件，不能独立呈现ETL、CDC、管道集合和四产品定位比较。"
+        }
+      ],
+      "rejectionSummary": "四个厂商官方来源分别提供产品事实，但没有单一现成图同时表达数据整合上位集合、批处理ETL、CDC、CTL、管道编排、A至D定位及单选条件不足；因此保留官方页面作证据，并用内置imagegen生成原创机制板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q065/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q065/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:591536c8af2259b79beb65510af513be5f71fd6bfbd2c6d2869a70415a48465e",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "structure",
+        "comparison",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q065-teaching.webp",
+    "publishedWebpSha256": "sha256:6705641a09cd52e392da4eb8074079e608dc202e8f6960186365bc6f93d7a62b",
+    "instructionalSummary": "1600×1000横版教学板先用Data Integration大容器展示批处理ETL/ELT、CDC事务复制、连续转换加载和数据管道编排的交叠集合，再用四张卡片对比Informatica、Oracle GoldenGate、Kettle/PDI和DataPipeline 5.7。底部题干审计分成A与C均有直接ETL定位、B与D进入宽泛数据整合边界两路，汇入“单选条件不足，不能唯一选C”的结论。原尺寸目检确认主标题、集合标签、产品名称、关键能力、分叉箭头和歧义结论均可辨，C没有被画成唯一正确项。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "封存盲答与作者分析的 inputContentHash 均为 sha256:69a8eeedfd8f3cfd2e75f58aba558896a7c50c713075532ccdac45cd52dcd808，输入承诺一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "封存盲答、作者分析、全部证据编号和教学图路径均指向第 65 题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者为 author:q065-etl-tool-boundary-20260715，复核者为 reviewer:q065-independent-blind，身份分离且与封存盲答中的复核者一致。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "作者逐项覆盖 Informatica、Oracle GoldenGate、Kettle/PDI 与 DataPipeline 5.7，并区分直接 ETL 定位、CDC 与复制核心、产品族 ETL 能力以及实时与批量融合边界。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "数据整合、ETL、批处理 ETL、ELT、CDC、事务复制、连续转换加载、管道编排及四个产品均具有定义或定位、机制、边界和关联概念。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "10 条证据的 sourceId、HTTPS URL、章节、工件路径、工件哈希和 catalog 映射均可回溯；修复后的 q065-evidence-04、q065-evidence-05、q065-evidence-06 已保留原始 HTML 中的换行和空格，全部 excerpt 均为对应工件的逐字连续片段。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "五个官方工件的实际内容支持作者的核心边界：Informatica 明确以 ETL/ELT 整合数据，PDI 被直接称为 ETL 工具，GoldenGate 偏 CDC、事务复制和连续加载且产品族含批量 ETL/ELT，DataPipeline 5.7 覆盖实时同步、批量处理、清洗、融合与加载。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "教学图把数据整合置于上位集合，分别绑定批处理 ETL/ELT、CDC/事务复制、CTL/流处理、数据管道编排以及 A 至 D 产品定位和题干充分性审计。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "PNG 源图和正式 WebP 均存在且为 1600×1000；实算 SHA-256 分别为 sha256:591536c8af2259b79beb65510af513be5f71fd6bfbd2c6d2869a70415a48465e 与 sha256:6705641a09cd52e392da4eb8074079e608dc202e8f6960186365bc6f93d7a62b，与分析登记一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "原尺寸目检确认集合、箭头、四产品卡片和结论清晰；图中明确把 A、C 标为直接 ETL 定位，把 B、D 放在宽泛数据整合边界，没有把 GoldenGate 或 DataPipeline 无条件画成传统批处理 ETL 工具，也没有把 C 画成唯一答案。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "题源原答案保留为 C；封存独立答案、作者 proposedAnswer 和 gradingAnswer 均为 null，作者 status 为 ambiguous，本复核按歧义规则记录 answerComparison=ambiguous，没有静默选择单项。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者完整保留 originalAnswer=C，并在歧义状态下设置 correction.required=false、newAnswer=null、reason=null、evidenceIds 为空；未把题目歧义伪装成从 C 改到另一单项。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "分析、封存盲答、证据引用和教学图登记未包含敏感凭据、仓库外绝对路径、可执行 HTML 或不受控外部写入。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:c55f107fe3788131ef8af02184fbcc42179adcf28b2a0c51f4a3ae51702fde70",
+    "independentAnswerContentHash": "sha256:01f9624a9fc4815c999d050af351600fe7f81f70024e9c35e8830a2109a1bc55",
+    "reviewContentHash": "sha256:2ef4a6c78ba1cfe0eb227dedd26caa7be5dca5e384062222c53b3724162243be",
+    "reviewedContentHash": "sha256:c55f107fe3788131ef8af02184fbcc42179adcf28b2a0c51f4a3ae51702fde70",
+    "adjudicationContentHash": "sha256:01fe1055a30a8c066ea86b6fabd3f83de583da8370b9eb10b9d733bdefa2d92e"
+  },
+  "resolvedAt": "2026-07-15T23:34:14+08:00"
+}

@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 107,
+  "inputContentHash": "sha256:77a0c93db139543dfc5b5a6941d7eb9797268ac9d182d4cce529f59a4a84ee80",
+  "authorAgent": "author:q107-qualification-test-traceability-20260716",
+  "reviewerAgent": "reviewer:q107-zero-contact-blind-20260716",
+  "reviewedContentHash": "sha256:21b8c76c03e24a13826b490e1151c5751ebabad9eb71001249f5133f7f1ac002",
+  "independentAnswerDocumentHash": "sha256:f92833bb3774c4686b4cdcbb35d762d0e9e55aa843611e61a1e04a1c4651e23d",
+  "independentAnswer": "B",
+  "authorProposedAnswer": "B",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "analysis 与预封存独立答案均登记 sha256:77a0c93d…ee80，与第107题锁定 input.json 的题干、单选题型、A 至 D 四项和原答案 B 完整一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "输入、analysis、独立答案、10 条 evidence、6 个本地证据工件及 PNG/WebP 教学资产均一致指向第107题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者为 author:q107-qualification-test-traceability-20260716，复核者为 reviewer:q107-zero-contact-blind-20260716；独立答案在读取作者材料前以高置信度预封存为 B，作者与复核者身份及阶段分离。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "分析逐项区分 A 一致性关系、B 合格性测试正式规范、C 可靠性质量属性和 D 正确性质量判断。只有 B 能与题干末尾的‘测试规范’组合成承载测试用例的生命周期文档名称。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "软件需求规格说明、软件合格性测试规范、测试用例、测试过程、预期结果、通过/失败准则、双向追踪、追踪矩阵、测试结果/测试报告、测试分析报告、可靠性与正确性均给出职责、时序或边界；没有把关系属性、质量属性和正式文档混写。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "10 条 evidence 均可在 6 个国家标准题录、政府数据项说明、NASA 工程手册或 NIST 指南的本地必要摘录中定位。片段 SHA-256、工件 SHA-256、source catalog 路径/哈希/landingPageUrl、授权用途及图片资产哈希已逐项独立核对，10/10 全部一致。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "DLA 官方 Software Test Description 明确该执行前文档用于 qualification testing 并包含测试准备、测试用例和测试过程；其公开规范摘录与 NASA SWE-072 共同支持需求与测试用例双向追踪。DLA Software Test Report、NASA 测试分析报告指南和 NIST 文档生命周期指南分别界定执行后结果记录、后续分析以及上游可行性研究，足以支撑完整追踪链和选项边界。英文 STD 仅用于职责交叉核对，analysis 没有宣称其与中文规范逐字同名。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书上半部按 SRS→B 软件合格性测试规范→测试执行→测试结果/测试报告→测试分析报告排列；规范节点内含 TC-01 至 TC-03、前置条件、输入、步骤、预期结果和通过/失败准则。下半部 REQ×TC 矩阵同时呈现正向覆盖、反向来源、漏测需求和无来源用例，所有图形都对应 analysis 的教学概念绑定。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "源 PNG 与发布 WebP 实测均为 1600×1000；PNG 哈希 147003c0…9cd3、WebP 哈希 c3dd475d…422c 与 analysis 登记值逐字一致，提示词、源图和发布图均存在。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "板书箭头时序准确：可行性研究仅作为需求阶段上游，SRS 定义待验证内容，测试用例在执行前的合格性测试规范中定义，执行后才记录实际结果、PASS/FAIL、异常和日志，最后由分析报告提炼发现、风险与纠正措施。双向矩阵没有把需求直接等同于测试结果；A、C、D 分别标为关系或质量概念，只有 B 被标为正式测试规范。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "预封存独立答案、作者 proposedAnswer、gradingAnswer、各选项结论、核心解析和板书底部结论均为 B；没有多选暗示或答案表示冲突。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "原答案 B 被完整记录并由两阶段复核确认；correction.required=false、originalAnswer=B、newAnswer=B，未发生静默改答。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "材料仅包含公开标准题录、政府或航天机构技术资料、规范化仓库相对路径、教学术语和板书说明；未发现凭据、个人数据、脚本注入、非 HTTPS 证据或越界路径。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "B",
+    "reason": "独立答案与作者结论一致，B 是唯一能够补成题干所指正式生命周期文档的选项。软件需求规格说明中的每项需求应能正向追踪到合格性测试规范中的测试用例，每个测试用例也应反向追踪到需求来源；该规范在执行前定义前置条件、输入、步骤、预期结果和判定准则。测试执行之后才形成测试结果/测试报告，再由测试分析报告提炼发现、风险和纠正措施。A 是被确保的一致性关系，C 是可测试的可靠性质量属性，D 是需求或结果的正确性判断，三者都不是这里的测试规范类别。10 条证据、完整板书语义和两种图片资产均通过逐项复核，可批准答案 B。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-16T05:00:03.1346554+08:00"
+}

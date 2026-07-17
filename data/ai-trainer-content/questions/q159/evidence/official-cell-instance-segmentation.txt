@@ -1,0 +1,17 @@
+[10x Genomics｜Nucleus and Cell Segmentation Algorithms]
+来源：https://www.10xgenomics.com/support/software/xenium-onboard-analysis/latest/algorithms-overview/segmentation
+
+The goal of cell segmentation is to approximate boundaries between cells so that transcripts can be assigned to cells.
+
+If cell boundaries overlap during expansion, they are resolved using an algorithm that is conceptually similar to Voronoi tessellation.
+
+Nucleus and cell boundary polygons are also provided in the outputs.
+
+[Cellpose｜Outputs]
+来源：https://cellpose.readthedocs.io/en/latest/outputs.html
+
+All pixels which converge to the same point are assigned the same label in the masks output, of size (Lz x) Ly x Lx (0 = NO ROI; 1,2,… = ROI labels).
+
+masks : each pixel in the image is assigned to an ROI (0 = NO ROI; 1,2,… = ROI labels)
+
+outlines : outlines of ROIs (0 = NO outline; 1,2,… = outline labels)

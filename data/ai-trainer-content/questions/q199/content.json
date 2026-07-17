@@ -1,0 +1,335 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 199,
+  "inputContentHash": "sha256:84654110e74271cf004960e954aed629c37dfd94c39a31e5bb942f3ce2f4bd57",
+  "authorAgent": "author:q199-processor-word-length",
+  "reviewerAgent": "reviewer:q199-blind",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "B",
+  "authorAnswer": "B",
+  "reviewerAnswer": "B",
+  "finalAnswer": "B",
+  "gradingAnswer": "B",
+  "correction": {
+    "required": false,
+    "originalAnswer": "B",
+    "newAnswer": "B",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "计算机系统基础",
+    "knowledgePoint": "处理器字长",
+    "secondaryChapter": "寄存器、ALU、总线与地址宽度",
+    "difficulty": "容易",
+    "tags": [
+      "32位处理器",
+      "机器字长",
+      "寄存器宽度",
+      "ALU",
+      "XLEN",
+      "数据总线",
+      "地址宽度",
+      "指令长度"
+    ]
+  },
+  "explanation": {
+    "examPoint": "理解处理器位数的教材口径是机器字长，并与主频、容量、接口数、总线宽度、地址宽度和指令编码长度分层。",
+    "reasoningSteps": [
+      "基础教材将机器字长定义为处理器一次能完成二进制运算的位数，通常由通用整数寄存器和基本整数运算通路宽度体现。",
+      "在一个典型32位整数数据通路中，两个32位寄存器把bit 31到bit 0送入32位ALU，结果仍写入32位寄存器，这就是字长的结构含义。",
+      "现代RISC-V规范把XLEN定义为整数寄存器的位宽，RV32的XLEN为32，这与教材定义相互印证。",
+      "速度由时钟频率、IPC、存储等待和程序特性等共同决定；同为32位的处理器可以有完全不同的性能。",
+      "内存个数、容量与可寻址空间不是同一概念；接口数只描述I/O配置，也不会由处理器字长直接给出。",
+      "字长与数据总线、地址位和指令编码可能相关但不必相等，例如32位ISA可以有16位压缩指令和不同宽度的外部总线。"
+    ],
+    "terminology": [
+      {
+        "term": "机器字长",
+        "definition": "处理器一次能够自然完成基本二进制运算的数据位数，传统教材也称处理机字长。",
+        "mechanism": "由通用整数寄存器、ALU及相关数据通路的基本宽度体现；32位通路一次处理32个二进制位。",
+        "boundary": "这是基础课程的架构指标，不等于某款芯片所有内部和外部部件都严格32位。",
+        "relatedConcepts": [
+          "word length",
+          "整数寄存器",
+          "ALU",
+          "运算精度",
+          "数据通路"
+        ]
+      },
+      {
+        "term": "XLEN",
+        "definition": "RISC-V规范中整数寄存器以位计的宽度，典型值为32或64。",
+        "mechanism": "基本整数指令对XLEN位寄存器值进行计算，RV32I和RV64I据此区分。",
+        "boundary": "XLEN是RISC-V术语；其他ISA可能采用不同命名和模式切换规则。",
+        "relatedConcepts": [
+          "RISC-V",
+          "RV32I",
+          "RV64I",
+          "register width",
+          "ISA"
+        ]
+      },
+      {
+        "term": "数据总线与地址宽度",
+        "definition": "数据总线宽度描述一次传输的数据线数量；地址宽度描述可编码地址的位数或有效地址范围。",
+        "mechanism": "总线通过分拍、突发或多通道传输，地址翻译和实现限制又会缩小有效地址位。",
+        "boundary": "二者与字长有关但并非恒等；不能从‘32位CPU’推导所有总线和地址都正好32位。",
+        "relatedConcepts": [
+          "data bus",
+          "address bus",
+          "虚拟地址",
+          "物理地址",
+          "有效地址位"
+        ]
+      },
+      {
+        "term": "主频与IPC",
+        "definition": "主频是每秒时钟周期数，IPC是平均每周期退休的指令数，二者共同影响执行性能。",
+        "mechanism": "流水线、乱序执行、缓存命中和指令组合都会改变每条程序的实际时间。",
+        "boundary": "字长说明数据宽度，不直接等于GHz、每秒指令数或程序速度。",
+        "relatedConcepts": [
+          "clock frequency",
+          "IPC",
+          "CPI",
+          "执行时间",
+          "微架构"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "速度要看主频、IPC和存储等因素；32位不是速度数值。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "correct",
+        "reason": "教材直接用32位、64位举例定义机器字长，即一次完成二进制运算的位数。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "内存条个数、存储容量和地址空间都是其他指标，不能由处理器的32位名称直接确定。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "USB、PCIe等接口的数量和类型属于I/O配置，不是处理器字长。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "整数数据通路",
+      "通用寄存器",
+      "ALU并行位宽",
+      "机器字与存储字",
+      "ISA与微架构",
+      "地址空间",
+      "数据总线",
+      "压缩指令",
+      "主频、IPC与CPI"
+    ],
+    "commonPitfalls": [
+      "把32位误认为32 GHz或每秒32条指令。",
+      "把字长与可安装内存条个数、容量直接绑定。",
+      "声称32位处理器的地址总线、数据总线和所有指令必然都是32位。",
+      "把32位数据类型、32位ISA模式和芯片内部所有执行单元混为一谈。"
+    ],
+    "memoryAid": "处理器前面的32/64先看一次算多少位——这是字长；速度看GHz/IPC，容量看字节，接口看I/O。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q199-evidence-01",
+      "sourceId": "tup-computer-architecture-design-word-length-q199",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 31,
+        "sectionTitle": "印刷页20，1.4.3 基本性能指标—处理机字长（机器字长）"
+      },
+      "excerpt": "处理机字长(机器字长)指处理机一次能够完成二进制运算的位数，标志着运算精度，如32 位、64位；机器字长与系统数据总线宽度有一定的相关性，但并非完全相同。",
+      "excerptSha256": "sha256:ed91bacaf83f9c6e7557c2471fcbb18ea44fbacc478a31c3e12fdc286a5e82e9",
+      "sourceArtifactSha256": "sha256:bdcb623d21baba16d7517f3d8cb5c1562f29900345491223f5ce6e4081172fa9",
+      "localRelativePath": "data/ai-trainer-content/questions/q199/evidence/tup-computer-architecture-design-ch1.pdf",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "直接支持基础教材字长定义；课件也明确总线宽度相关但不完全相同。",
+      "supportsClaims": [
+        "B字长",
+        "机器字长是一次运算的位数",
+        "字长不等于数据总线宽度"
+      ]
+    },
+    {
+      "evidenceId": "q199-evidence-02",
+      "sourceId": "riscv-xlen-q199",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.riscv.org/reference/isa/v20240411/unpriv/intro.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "1.3 RISC-V ISA Overview"
+      },
+      "excerpt": "We use the term XLEN to refer to the width of an integer register in bits (either 32 or 64).",
+      "excerptSha256": "sha256:3ac07b9c8dadcda24882aaaae27cc99a7a29d0d553216838cf18f972d165cc5c",
+      "sourceArtifactSha256": "sha256:3db3df5ddcd957b158f1498dafbe248bc8ff0c25f1ab511d56d2a62ccb3d34c3",
+      "localRelativePath": "data/ai-trainer-content/questions/q199/evidence/processor-word-length.txt",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "用现代ISA说明整数寄存器宽度；不把RISC-V具体地址空间规则外推到所有架构。",
+      "supportsClaims": [
+        "32位与整数寄存器/基本运算宽度相关",
+        "B的现代术语映射"
+      ]
+    },
+    {
+      "evidenceId": "q199-evidence-03",
+      "sourceId": "riscv-xlen-q199",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://docs.riscv.org/reference/isa/v20240411/unpriv/intro.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "1.5 Base Instruction-Length Encoding"
+      },
+      "excerpt": "The standard compressed ISA extension described in Chapter 26 reduces code size by providing compressed 16-bit instructions.",
+      "excerptSha256": "sha256:e593220abaa364069670948f809c2094b423344a87fd69ceb78afd820c6b05c4",
+      "sourceArtifactSha256": "sha256:3db3df5ddcd957b158f1498dafbe248bc8ff0c25f1ab511d56d2a62ccb3d34c3",
+      "localRelativePath": "data/ai-trainer-content/questions/q199/evidence/processor-word-length.txt",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "用于说明处理器位数不等于所有指令编码长度；压缩扩展不是所有32位ISA都具备。",
+      "supportsClaims": [
+        "字长与指令编码宽度可不同",
+        "相关指标不能互换"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "hybrid",
+    "conceptBindings": [
+      {
+        "concept": "课件定义",
+        "teachingPurpose": "直接圈出机器字长、一次运算位数和总线边界。",
+        "visualElement": "左上原课件页、红圈和题干32指向机器字长的箭头。"
+      },
+      {
+        "concept": "32位数据通路",
+        "teachingPurpose": "把抽象字长落到寄存器、位线和ALU。",
+        "visualElement": "两个32位寄存器、32条位线、32位ALU与结果寄存器的加法流程。"
+      },
+      {
+        "concept": "相关不相同",
+        "teachingPurpose": "避免把字长与指令、总线和地址位混同。",
+        "visualElement": "16位压缩指令、64/128位数据总线和不同有效地址位的边界框。"
+      },
+      {
+        "concept": "四个选项指标",
+        "teachingPurpose": "按单位和机制排除速度、内存个数与接口数。",
+        "visualElement": "字长、速度、内存、接口四仪表及A-D结论卡。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.tup.tsinghua.edu.cn/",
+          "decision": "selected",
+          "reason": "仓库留存的出版社课件PDF页序31直接给出处理机字长定义及其与数据总线不完全相同的边界。"
+        },
+        {
+          "sourceUrl": "https://docs.riscv.org/reference/isa/v20240411/unpriv/intro.html",
+          "decision": "selected",
+          "reason": "官方ISA以XLEN给出整数寄存器位宽，并提供16位压缩指令边界。"
+        }
+      ],
+      "rejectionSummary": "选用仓库课件原页并圈注，再加入32位寄存器—ALU数据通路、现代XLEN术语和选项边界。"
+    },
+    "coursewareSource": {
+      "evidenceId": "q199-evidence-01",
+      "sourceId": "tup-computer-architecture-design-word-length-q199",
+      "pageNumber": 31,
+      "cropSourcePath": "data/ai-trainer-content/questions/q199/visuals/courseware-source.png",
+      "cropSourceSha256": "sha256:4d1a6f32dc857b7d302e4c24d5d9b2e5b21aee4ae4a6e2ad98cbbae8262bed2d"
+    },
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q199/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q199/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:cbaf62a0f2752d457b6b8ddbf69012803e62d3f46003360f186ed6dcb4f33c7f",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "data-relationship",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q199-teaching.webp",
+    "publishedWebpSha256": "sha256:881e81dece4c7952a9bd9b9f53a5292dedce2fab611fdae8c7783901e7f31ba2",
+    "instructionalSummary": "保留机器字长课件原文并圈重点，用32位寄存器—ALU—结果通路和不同指标边界说明B。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "正式500题库、封存盲答与分析均绑定第199题输入哈希。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "题号、32位处理器题干、四项和历史B一致。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者、盲答、课件检索和写后复核身份分离。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "速度、字长、内存个数和接口数均按独立技术指标解释。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "机器字长、XLEN、总线/地址宽度及主频IPC均含定义、机制和边界。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "出版社课件原PDF、页序、裁剪图、RISC-V规范和各SHA-256可追溯。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "课件直接定义处理机字长；RISC-V直接定义XLEN并给出压缩指令边界。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "图绑定课件圈注、32位寄存器—ALU通路、现代术语和四项差异。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "1600×1000原课件裁剪、混合图、提示词、WebP和哈希一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "十六进制加法正确；写后复核指出的绝对不等号已改为‘相关但不必相等’。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "历史、盲答、作者、复核和计分答案均为B。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "原答案B经独立复核保留，没有答案修正。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "课件只截取必要短页段用于教学，不含凭据、恶意代码或敏感路径。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:e5a624c6f69d2782e44bb0cdb6c18d496b1e863be852e58e7b1a71ad676d0071",
+    "independentAnswerContentHash": "sha256:224f68229841961f9b6262989730f74c3a7f63fb5920e5a479017b30baf2403e",
+    "reviewContentHash": "sha256:a198dea9270010aee6a1350757b22da8ad8cda7f25b4a7899559d89850fb922b",
+    "reviewedContentHash": "sha256:e5a624c6f69d2782e44bb0cdb6c18d496b1e863be852e58e7b1a71ad676d0071",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-17T15:12:00+08:00"
+}

@@ -1,0 +1,305 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 210,
+  "inputContentHash": "sha256:ed6b5e9c4782a4cfd76657dd6607e18c91a4cee0b714ebe9a75b6735f031ac40",
+  "authorAgent": "author:q210-binary-internal-representation",
+  "reviewerAgent": "reviewer:q210-blind",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "C",
+  "authorAnswer": "C",
+  "reviewerAnswer": "C",
+  "finalAnswer": "C",
+  "gradingAnswer": "C",
+  "correction": {
+    "required": false,
+    "originalAnswer": "C",
+    "newAnswer": "C",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "计算机数据表示",
+    "knowledgePoint": "二进制位与数据编码",
+    "secondaryChapter": "物理两稳态、字节与进制换算",
+    "difficulty": "容易",
+    "tags": [
+      "二进制",
+      "bit",
+      "byte",
+      "数据编码",
+      "进制",
+      "物理状态",
+      "十六进制"
+    ]
+  },
+  "explanation": {
+    "examPoint": "从物理两稳态到逻辑bit，再到字节和具体数据编码，区分内部位模式与人类进制写法。",
+    "reasoningSteps": [
+      "经典数字电路容易可靠地区分两种稳定状态，例如低/高电平、电容无/有电荷或磁化方向相反。",
+      "这两个物理状态映射成逻辑0和1；单个0或1叫bit，是最小的二进制信息单位。",
+      "多个bit组合成位串，通常8 bit组成1 byte；位串本身没有固定语义，必须结合编码或数据类型解释。",
+      "例如01000001按ASCII解释为字符A，00001101按无符号整数解释为13，RGB像素、音频采样和机器指令也各有自己的编码规则。",
+      "同一数值255可写成二进制11111111、十六进制FF、十进制255或八进制377；这些只是不同记数法，没有改变内部位模式。",
+      "所以题目问内部表示形式时选C二进制，不能因为调试器常显示十六进制就选D。"
+    ],
+    "terminology": [
+      {
+        "term": "bit（二进制位）",
+        "definition": "取值为0或1的二进制数字，是数字信息的基本单位。",
+        "mechanism": "由两种可区分的物理状态实现，并参与逻辑运算、传输和存储。",
+        "boundary": "bit值只有两种，但一组bit可按不同编码表示完全不同的语义。",
+        "relatedConcepts": [
+          "binary digit",
+          "logic level",
+          "Boolean",
+          "entropy"
+        ]
+      },
+      {
+        "term": "byte（字节）",
+        "definition": "现代通用计算系统中通常由8个bit组成的存储和寻址单位。",
+        "mechanism": "8位可形成256种位模式，用于字符、整数分量、指令字段等。",
+        "boundary": "一个字符不一定占一个字节，例如UTF-8中文字符常占多个字节。",
+        "relatedConcepts": [
+          "octet",
+          "addressing",
+          "UTF-8",
+          "word"
+        ]
+      },
+      {
+        "term": "数据编码",
+        "definition": "规定位串与字符、数字、像素、声音或指令语义之间映射的规则。",
+        "mechanism": "写入时把语义对象编码为位串，读取时按相同格式解码。",
+        "boundary": "没有格式上下文时，01000001既可解释为65，也可解释为字符A或某个标志位集合。",
+        "relatedConcepts": [
+          "ASCII",
+          "Unicode",
+          "two's complement",
+          "RGB",
+          "instruction set"
+        ]
+      },
+      {
+        "term": "进制记数法",
+        "definition": "用固定基数和一组数字符号书写数值的方法。",
+        "mechanism": "二、八、十、十六进制通过位权换算表示同一数值。",
+        "boundary": "十六进制便于人类紧凑查看二进制，不意味着硬件内部存在0—F十六种基本状态。",
+        "relatedConcepts": [
+          "radix",
+          "place value",
+          "hexadecimal",
+          "octal"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "八进制把每3个二进制位压缩成一个数字，主要用于人类书写和历史系统显示。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "十进制符合日常计数习惯，但数字电路的基本物理状态不是0—9十种。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "correct",
+        "reason": "计算机用0/1 bit编码、存储和处理信息，符合NIST定义与数字电路机制。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "十六进制每一位恰好表示4 bit，便于调试显示，但底层仍是二进制位串。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "逻辑电平",
+      "布尔代数",
+      "字节",
+      "机器字",
+      "ASCII",
+      "Unicode",
+      "补码",
+      "RGB编码",
+      "十六进制换算",
+      "端序"
+    ],
+    "commonPitfalls": [
+      "看到内存地址和机器码常写成十六进制就误选D。",
+      "把bit和byte混为同一单位。",
+      "认为一个字节必然等于一个字符。",
+      "把位模式本身当成有唯一语义。",
+      "忽略量子计算的qubit不属于题目经典计算机口径。"
+    ],
+    "memoryAid": "硬件两状态映射0/1，bit组成byte，编码赋予语义；八十十六只是不同写法，所以选C。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q210-evidence-01",
+      "sourceId": "nist-bit-glossary-q210",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://csrc.nist.gov/glossary/term/bit",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Definitions"
+      },
+      "excerpt": "A binary digit: 0 or 1.",
+      "excerptSha256": "sha256:43da1a895feb2b2494fefe68932c91d4be1e262efbdf872801ec4fbb71f7412b",
+      "sourceArtifactSha256": "sha256:ce671184461af3d0288a7418fad709f7589350af5403d1fbb666577964b6e9d8",
+      "localRelativePath": "data/ai-trainer-content/questions/q210/evidence/binary-internal-representation.txt",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "用于bit的标准定义；不把bit的物理实现限定为某一种器件。",
+      "supportsClaims": [
+        "bit只取0或1",
+        "C二进制对应基本信息单位"
+      ]
+    },
+    {
+      "evidenceId": "q210-evidence-02",
+      "sourceId": "nist-digital-computer-bits-q210",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.nist.gov/quantum-information-science/quantum-computing-explained",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "What is a computer?"
+      },
+      "excerpt": "All of these digital computers encode and process information using “bits.” Bits are “binary digits” that encode information — text, graphics and so on — as 1s and 0s.",
+      "excerptSha256": "sha256:3ce79323e7b72ef136c4f3f7a6759ba9f43f3612f2e27a184fcf2f50b957d290",
+      "sourceArtifactSha256": "sha256:ce671184461af3d0288a7418fad709f7589350af5403d1fbb666577964b6e9d8",
+      "localRelativePath": "data/ai-trainer-content/questions/q210/evidence/binary-internal-representation.txt",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "用于经典数字计算机；不把量子计算机的qubit简化为普通二进制bit。",
+      "supportsClaims": [
+        "文本和图形等均以0/1位串编码",
+        "其它进制只是外部表示"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "物理两稳态",
+        "teachingPurpose": "把高低电平和存储状态映射到0/1。",
+        "visualElement": "开关、电平、SRAM/DRAM两状态与bit卡。"
+      },
+      {
+        "concept": "位串到语义",
+        "teachingPurpose": "理解编码规则决定字符、整数、像素、声音和指令。",
+        "visualElement": "8 bit字节与五类数据编码箭头。"
+      },
+      {
+        "concept": "进制等价",
+        "teachingPurpose": "排除八、十、十六进制干扰。",
+        "visualElement": "255的四种进制环形换算和按位分组对照。"
+      },
+      {
+        "concept": "唯一答案",
+        "teachingPurpose": "从内部状态而非显示格式判断。",
+        "visualElement": "A-D卡仅C绿色勾。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://csrc.nist.gov/glossary/term/bit",
+          "decision": "rejected",
+          "reason": "标准定义准确但没有从物理器件到多类数据编码的教学流程。"
+        },
+        {
+          "sourceUrl": "https://www.nist.gov/quantum-information-science/quantum-computing-explained",
+          "decision": "rejected",
+          "reason": "文章说明bits编码信息，但没有四种进制和字节语义同屏对照。"
+        }
+      ],
+      "rejectionSummary": "权威资料用于事实定义，另生成物理两稳态、bit/byte、数据编码与进制换算板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q210/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q210/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:fd763eddbe345cd865be7764bbbde9145385fb24015c4da95663f617972568ce",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "data-relationship",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q210-teaching.webp",
+    "publishedWebpSha256": "sha256:3a89fcacab8563349e1ff81d1c44966bf36da832639f3f0857d10447ca3f2273",
+    "instructionalSummary": "用物理两稳态、bit到byte、多类数据编码和255的四进制换算证明C。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "正式500题库、封存盲答与分析均绑定第210题输入哈希。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "题号、计算机内部表示题干、四项和历史C一致。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者、盲答、NIST资料检索与写后复核身份分离。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "图形、声音、视频和二进制按内容形态与内部编码层级逐项核验。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "比特、二进制数字、编码与数字媒体均含定义、机制和边界。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "NIST术语表和量子计算科普页均有URL、定位、短摘录及SHA-256。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "NIST直接定义bit为0或1，并说明数字计算机把文本和图形编码成1与0。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书绑定输入信息、编码器、比特序列、存储与解码流程。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "1600×1000源PNG、提示词、WebP及声明哈希一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "图明确媒体类型不是共同底层表示，C二进制才是统一内部表示。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "历史、盲答、作者、复核和计分答案均为C。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "原答案C保留，没有答案修正。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "仅展示通用计算机编码知识，不含敏感数据或可执行内容。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:8b50aa442aeed0eaa3490efdd2dfe680b8c99a74fb0dadbfc2732d37eef12dae",
+    "independentAnswerContentHash": "sha256:31d1a01271128a268dd772cade04da3bae8ba602389871398a5480f7296d8eb2",
+    "reviewContentHash": "sha256:1416ca8e783502e66cca2446f33d691d0e78d5d037d1c3cf532e4117f7f6d091",
+    "reviewedContentHash": "sha256:8b50aa442aeed0eaa3490efdd2dfe680b8c99a74fb0dadbfc2732d37eef12dae",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-17T18:30:00+08:00"
+}

@@ -1,0 +1,27 @@
+第204题证据包：图像前处理不是单一固定动作
+
+来源1：Google Machine Learning Crash Course — Numerical data: Scrubbing
+URL：https://developers.google.com/machine-learning/crash-course/numerical-data/scrubbing
+定位：Common data problems
+摘录：You can write a program or script to detect any of the following problems: Omitted values; Duplicate examples; Out-of-range feature values.
+核验说明：重复样本是正式的数据质量问题，查重/去重可以属于机器学习数据准备；但该文档不把去重定义为图像前处理的唯一动作。
+
+来源2：IBM — What is Image Recognition?
+URL：https://www.ibm.com/think/topics/image-recognition
+定位：Image recognition with traditional machine learning / Normalization
+摘录：Preprocessing also includes resizing images, converting them to grayscale ... or removing noise.
+核验说明：图像预处理明确可包含尺寸缩放、灰度化和去噪，因此B“尺寸处理”同样是合理的图像前处理操作。
+
+来源3：Adobe — Advanced cropping, resizing, resampling
+URL：https://helpx.adobe.com/cn/photoshop/kb/advanced-cropping-resizing-resampling.html
+定位：Image size, dimension and resolution boundary
+摘录：Pixel dimensions measure the total number of pixels along an image’s width and height.
+核验说明：像素尺寸是宽×高；分辨率通常是单位长度的像素密度ppi，二者相关但不等同。改变像素宽高属于重采样；仅修改打印ppi可以不改变像素数据。
+
+来源4：IBM — What Is Data Labeling?
+URL：https://www.ibm.com/think/topics/data-labeling
+定位：What is data labeling?
+摘录：Data labeling, or data annotation, is part of the preprocessing stage when developing a machine learning model.
+核验说明：在广义ML流程中标注属于数据预处理阶段；但题干使用“图像前处理对图像进行”，课程通常把直接改变像素/样本集合的处理与后续标注任务区分。
+
+结论边界：历史答案A“查重处理”保留；一手资料同时证明A去重、B尺寸缩放乃至广义D标注都可进入不同层级的preprocessing。题干没有限定“标注前的数据清洗”或“本教材流程中的首步”，单选不具有排他性；不改成盲审C，严格计分置空。

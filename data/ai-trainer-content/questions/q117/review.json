@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 117,
+  "inputContentHash": "sha256:70fd88cf113ace8d85fae8102515b10ef9d9569d0704885ec9bdaca7f0ae7f36",
+  "authorAgent": "author:q117-tensorflow-performance-advantages-20260716",
+  "reviewerAgent": "reviewer:q117-zero-contact-blind-20260716",
+  "reviewedContentHash": "sha256:64a4486a3166646381a9fbde643486a6c99a9d1a3a1dafd4ea2a11136d536f2a",
+  "independentAnswerDocumentHash": "sha256:e9e19654bb25c0363e771bc378507d9134a80246581bcd1b2320d47c8c398647",
+  "independentAnswer": "B",
+  "authorProposedAnswer": "B",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "不可变输入、作者分析与封存盲答均声明同一输入哈希 sha256:70fd88cf113ace8d85fae8102515b10ef9d9569d0704885ec9bdaca7f0ae7f36；题号、单选题型、题干与 A 至 D 四个选项一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "不可变输入、作者分析、封存盲答、十二条证据、提示词、PNG 源图、发布 WebP 与本复核文档均绑定第 117 题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份 author:q117-tensorflow-performance-advantages-20260716 与复核者身份 reviewer:q117-zero-contact-blind-20260716 不同；复核者在读取作者分析前已封存独立答案 B、high 置信度及零接触声明。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A 灵活性低、B 高性能数值计算、C 不可移植性、D 不能部署在网页均有逐项分析。官方基础与图执行指南直接支持 B；官方多层抽象、计算图跨环境能力和 TensorFlow.js 浏览器运行路径分别反证 A、C、D，因此 B 是唯一正确项。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "高性能数值计算、tf.Tensor、计算图与 tf.function、自动微分、加速器与设备放置、API 抽象层与 eager execution、可移植性与 SavedModel、TensorFlow.js、Retracing 与性能瓶颈均给出定义、机制、边界和关联概念；准确区分框架能力与无条件提速、图可移植性与零转换、浏览器部署与原样运行 Python。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "十二条证据均关联 source catalog 中六个有效 sourceId，具有 TensorFlow 官方 HTTPS 地址、网页章节定位、连续短摘录、摘录哈希、本地工件哈希、检索时间、用途边界和支持主张。已逐条复算十二个 excerptSha256、六个本地证据工件 SHA-256，并核对 source catalog 的路径及 artifactSha256，全部一致。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "TensorFlow 官方基础指南直接把多维数组数值计算、GPU/分布式处理和自动微分列为平台能力，并把 GPU 快速执行限定为正确配置；官方产品页支持多层抽象、eager 灵活性、Functional/Subclassing 复杂拓扑以及服务器、边缘和 Web 部署；图执行指南支持 Python 外可移植性、通常更好性能、编译优化、并行与多设备；TensorFlow.js 页面直接支持浏览器/Node.js 运行和 Python 模型转换；分布式训练指南支持多 GPU、多机器和 TPU；tf.function 指南支持频繁 retracing 变慢。作者保留条件和转换边界，证据完整支持 B 及全部排除项。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "正式板书完整绑定张量数值计算、前向与反向梯度流、图优化和算子调度、CPU/GPU/TPU/多设备执行、API 抽象层、SavedModel 跨环境分支、TensorFlow.js 转换链、性能瓶颈和四选项辨析；流程、结构、对比、实体、数据关系与箭头均可见。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "提示词、PNG 源图和发布 WebP 均存在且可解码；两图均为 1600×1000。PNG 实算哈希为 sha256:0dfa58ac9d7c73fab7d6e7ac31071ae3add5d57f33e4adc0934b3b943d409fdb，WebP 实算哈希为 sha256:16017970eeb079723f650acc7b1e0906846b9459470055918c99e03bdcc8bf6c，与作者分析一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "已按原始分辨率逐字核对 PNG 与 WebP：主流程用张量、MatMul/Conv/ReLU/Loss、自动微分、图优化/算子调度、CPU/GPU/TPU/多设备和训练/推理构成性能链，前向数据流与反向梯度流方向清楚；灵活性区按需求连接 Keras、Eager、Functional/Subclassing；可移植区从 SavedModel/图包分支到服务器、移动/边缘和嵌入式；网页区明确包含 Python 模型、模型转换、TensorFlow.js、浏览器和 Node.js。边界区明确算子硬件匹配、I/O、retracing 与 Web 兼容检查，四个选项中仅 B 绿色打勾，未发现乱码、错误箭头或重复正确标记。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "原答案、作者 proposedAnswer、作者 gradingAnswer、B 项解析、推理结论、记忆链、板书结论与封存独立答案均指向 B，answerComparison 为 agrees。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者记录 correction.required=false、originalAnswer=B、newAnswer=B；原答案与封存独立判断一致。高性能依赖正确配置、算子/硬件匹配、图追踪与数据管线，不是对每个工作负载的绝对保证，但条件性边界不改变 B 是框架明确优势，因此不涉及答案更正或第三方裁决。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "分析、证据、提示词和视觉说明仅使用 TensorFlow 官方公开资料、普通教学文本与仓库相对资产路径；未发现 HTML 脚本、敏感凭据、Cookie、密钥、父目录跳转、危险 URL 或可执行注入。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "B",
+    "reason": "封存盲答与作者分析独立一致选择 B。TensorFlow 官方基础指南直接把多维数组数值计算、GPU/分布式处理和自动微分列为平台能力，并说明正确配置后可用 GPU 很快执行操作；图执行指南进一步支持通常更好的性能、编译优化、并行与多设备执行，因此高性能数值计算是明确优势。官方产品页的多层抽象与 eager/Functional/Subclassing 能力反证 A，图执行和 SavedModel 的跨环境能力反证 C，TensorFlow.js 在浏览器和 Node.js 运行及模型转换路径直接反证 D。作者同时保留了算子、设备、I/O、retracing 和 Web 兼容性等条件，没有把能力夸大为无条件提速。十二条官方证据、六个证据工件、source catalog、作者分析哈希及两张正式图资产均复算一致，无未解决问题。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-16T08:10:58.2380646+08:00"
+}

@@ -1,0 +1,20 @@
+Source: TensorFlow Core, “TensorFlow basics”
+Publisher: TensorFlow
+URL: https://www.tensorflow.org/guide/basics
+Status: Current official TensorFlow guide
+Retrieved: 2026-07-16
+
+[Verbatim evidence — platform and numeric computation]
+TensorFlow is an end-to-end platform for machine learning. It supports the following:
+
+Multidimensional-array based numeric computation (similar to NumPy.)
+
+Automatic differentiation
+
+Model construction, training, and export
+
+[Verbatim evidence — mutable state]
+Normal tf.Tensor objects are immutable. To store model weights (or other mutable state) in TensorFlow use a tf.Variable.
+
+[Use boundary]
+The platform and numeric-computation statements support options A and B at their broad educational level. The state sentence distinguishes immutable Tensor values from Variable-held mutable state; it does not claim that every TensorFlow program must build or train a model.

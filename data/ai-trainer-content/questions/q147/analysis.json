@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 147,
+  "inputContentHash": "sha256:35b119495e2def88f72d666e3491872af355de0cf0195f75d4a66d0e30c8dc1c",
+  "authorAgent": "author:q147-quality-inspector",
+  "classification": {
+    "chapter": "人工智能训练师综合知识",
+    "knowledgePoint": "综合基础题",
+    "secondaryChapter": null,
+    "difficulty": "中等",
+    "tags": ["人工智能训练师初赛", "质量检验", "岗位职责"]
+  },
+  "answerDecision": {
+    "originalAnswer": "C",
+    "proposedAnswer": "C",
+    "gradingAnswer": "C",
+    "status": "confirmed",
+    "reason": "质量检验员是四个选项中唯一直接以检查、记录证据和作符合性判定为岗位职责的人员。技术工人只有在另有培训、授权和能力证明时才可能自检或协作，题干未提供该条件。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "C",
+      "newAnswer": "C",
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "识别质量检验的直接责任岗位：质量检验员需具备胜任能力，以规范和证据作专业判断并形成符合性结论。",
+    "reasoningSteps": [
+      "质量检验不是普通观察，而是对照标准、法规、合同或内部规范检查对象，并产生符合/不符合结论。",
+      "执行人员需要理解标准、识别缺陷、记录证据和解释边界案例，因此胜任能力、公正性和一致操作比岗位是否接触产品更关键。",
+      "四项中只有“质量检验员”直接对应检验、证据记录和符合性判定职责，所以常规单选选C。",
+      "技术工人可能在组织程序授权后执行自检或协作检查，但这属于附加情境，不能把泛称“技术工人”当成本题默认检验岗位。"
+    ],
+    "terminology": [
+      {
+        "term": "质量检验员",
+        "definition": "依据规定要求检查产品、过程或数据，记录客观证据并作符合性判定的岗位人员。",
+        "mechanism": "接收待检对象和验收准则，实施观察、测量或试验，解释结果，决定放行、返工、隔离或升级复核。",
+        "boundary": "岗位名称本身不替代能力证明；具体组织仍应规定资格、授权范围、独立性和复核机制。",
+        "relatedConcepts": ["检验员", "授权", "不合格处置", "质量记录"]
+      },
+      {
+        "term": "胜任能力（competence）",
+        "definition": "应用知识、经验和技能以获得预期检验结果的能力。",
+        "mechanism": "人员需掌握标准与方法、识别典型缺陷，并把证据解释为一致且可追溯的结论。",
+        "boundary": "从事生产或接触数据不自动证明胜任；培训、评价、授权和持续监督需要形成记录。",
+        "relatedConcepts": ["知识", "经验", "解释技能", "人员资格"]
+      },
+      {
+        "term": "自检与专职检验",
+        "definition": "自检由作业人员检查自己的工作，专职检验由明确承担质量检验职责的人员实施。",
+        "mechanism": "自检可快速发现过程问题，专职检验提供相对独立的符合性把关，两者可在质量体系中互补。",
+        "boundary": "技术工人参与自检必须有程序、培训和授权；题干未给这些限定时，不能与质量检验员岗位等同。",
+        "relatedConcepts": ["过程检验", "最终检验", "独立性", "交叉复核"]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "前台员工通常承担接待、登记和信息传递，岗位名称不指向技术检查或符合性判定职责。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "partially-correct",
+        "reason": "技术工人在经过培训、授权并符合程序要求时可以自检或协作；但泛称并不等于专职质量检验员，当前题干无该条件。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "correct",
+        "reason": "质量检验员直接负责按要求检查对象、记录证据、运用专业判断并形成符合性结论，是本题唯一最佳答案。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "企业行政人员通常承担组织和文书事务，除非另有技术资格与授权，否则不承担检验及符合性判定。"
+      }
+    ],
+    "relatedKnowledgePoints": ["检验人员胜任能力", "检验公正性", "质量记录", "自检与专检", "不合格品控制", "数据标注复核"],
+    "commonPitfalls": [
+      "把“参与”无限扩大为任何接触过数据或产品的人；考试语境考的是直接质量检验职责。",
+      "把技术工人能自检理解为所有技术工人天然属于质量检验人员，忽略培训、授权和独立性条件。",
+      "只看岗位名称而不看胜任能力、规范、证据和可追溯记录。",
+      "把行政审批或文书流转误认为技术上的符合性判定。"
+    ],
+    "memoryAid": "检验问主责，先找质检员；技术工人能协作，前提是培训授权。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q147-evidence-01",
+      "sourceId": "iso-17020-inspection-bodies-q147",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.iso.org/standard/17020",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "What is ISO/IEC 17020?"},
+      "excerpt": "ISO/IEC 17020 specifies the requirements for the competence, impartiality and consistent operation of inspection bodies.",
+      "excerptSha256": "sha256:e099fed7d5eee2d2be366ed5625418f04a8dc0c121e1179751cfc3cdc7194904",
+      "sourceArtifactSha256": "sha256:ef63ead201fdeb497a8e5dd5b6ea429d89ff23ad43b45416ef3a93170e2cc508",
+      "localRelativePath": "data/ai-trainer-content/questions/q147/evidence/official-inspector-role.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "从检验机构层面支持胜任、公正和一致运行；不直接规定企业内部中文岗位名称。",
+      "supportsClaims": ["检验活动需要胜任能力、公正性和一致运行"]
+    },
+    {
+      "evidenceId": "q147-evidence-02",
+      "sourceId": "iso-17020-inspection-bodies-q147",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.iso.org/standard/17020",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "What is ISO/IEC 17020?"},
+      "excerpt": "Inspection is the examination of an item such as materials, products, installations, plants, processes, work procedures or services, and the determination of their conformity with requirements.",
+      "excerptSha256": "sha256:8b078431d7df3ad9c69ca1e32b40a1645cbab4bc21cb53fa3ab7847eb6488f2f",
+      "sourceArtifactSha256": "sha256:ef63ead201fdeb497a8e5dd5b6ea429d89ff23ad43b45416ef3a93170e2cc508",
+      "localRelativePath": "data/ai-trainer-content/questions/q147/evidence/official-inspector-role.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持检验包括检查和符合性决定；岗位映射是根据四个选项作出的合理推断。",
+      "supportsClaims": ["检验人员需要实施检查并作符合性判定"]
+    },
+    {
+      "evidenceId": "q147-evidence-03",
+      "sourceId": "iso-casco-inspector-competence-q147",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://casco.iso.org/files/live/sites/cascoregulators/files/PDF/annex%205%20-%20Conformity%20assessment%20techniques%20-%20Inspection.pdf",
+      "locator": {"kind": "page", "pageNumber": 1, "sectionTitle": "Professional judgement"},
+      "excerpt": "This underlines the fact that the competence of inspection bodies is highly dependent on the knowledge, experience and interpretive skills of the inspection bodies’ personnel.",
+      "excerptSha256": "sha256:21ffdcaf494c7b0d755ff1acda48194ecac8212d37a83fa860220c1a9f0b0c02",
+      "sourceArtifactSha256": "sha256:ef63ead201fdeb497a8e5dd5b6ea429d89ff23ad43b45416ef3a93170e2cc508",
+      "localRelativePath": "data/ai-trainer-content/questions/q147/evidence/official-inspector-role.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持检验人员需要知识、经验和解释技能；不证明任何岗位未经授权即具备资格。",
+      "supportsClaims": ["专业判断依赖检验人员的知识、经验和解释技能"]
+    },
+    {
+      "evidenceId": "q147-evidence-04",
+      "sourceId": "iso-casco-inspector-competence-q147",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://casco.iso.org/files/live/sites/cascoregulators/files/PDF/annex%205%20-%20Conformity%20assessment%20techniques%20-%20Inspection.pdf",
+      "locator": {"kind": "page", "pageNumber": 1, "sectionTitle": "Inspector qualification"},
+      "excerpt": "For some types of inspections there may be specified requirements for the qualifications and experience of the inspectors involved.",
+      "excerptSha256": "sha256:1b93930ab2a1e25044c958b295a2ebaaf71075edee50b18ec996c83780999cee",
+      "sourceArtifactSha256": "sha256:ef63ead201fdeb497a8e5dd5b6ea429d89ff23ad43b45416ef3a93170e2cc508",
+      "localRelativePath": "data/ai-trainer-content/questions/q147/evidence/official-inspector-role.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "说明部分检验要求检验员资格和经验；不外推为所有组织使用完全相同的岗位认证。",
+      "supportsClaims": ["检验职责可能附带明确资格与经验要求"]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "检验任务链",
+        "teachingPurpose": "展示从对象和依据到质检员判断、符合性结论与处置的完整职责。",
+        "visualElement": "左侧来料/数据/过程沿箭头经过规范、检查测量和质检员，最终分叉放行或返工隔离。"
+      },
+      {
+        "concept": "检验人员胜任能力",
+        "teachingPurpose": "解释为什么质量检验员不是简单岗位标签，而需知识、经验和解释技能驱动专业判断。",
+        "visualElement": "中部胜任能力三角汇入professional judgement，再连接可靠、一致、可追溯结果。"
+      },
+      {
+        "concept": "岗位边界",
+        "teachingPurpose": "区分质量检验员主责与技术工人条件性自检/协作，以及前台、行政的非技术职责。",
+        "visualElement": "右侧岗位比较表和底部培训+授权+能力证明条件分支。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.iso.org/standard/17020",
+          "decision": "rejected",
+          "reason": "ISO公开页提供标准范围和检验机构要求，但没有本题四岗位对比、数据标注质检实例和授权条件流程图。"
+        }
+      ],
+      "rejectionSummary": "用ISO材料核验职责与能力边界，专用板书补足岗位比较、数据质检实例和条件参与决策。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q147/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q147/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:7460807c83276b9577b7840386badad5cad6694c56c0621e273e939c0226831e",
+      "requiredStructures": ["flow", "process", "comparison", "relationships", "arrows"]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q147-teaching.webp",
+    "publishedWebpSha256": "sha256:eaa68fe1106bf4a29cf5e02f8647ed2fa02170d5a050e8d012c680d1daa2f876",
+    "instructionalSummary": "板书呈现检验任务链、胜任能力三角、数据标注缺陷实例和四岗位职责边界，突出C并保留技术工人授权自检条件。"
+  },
+  "createdAt": "2026-07-16T00:00:00Z"
+}

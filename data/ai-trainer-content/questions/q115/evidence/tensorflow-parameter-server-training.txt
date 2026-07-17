@@ -1,0 +1,16 @@
+Source: Parameter server training with ParameterServerStrategy
+Publisher: TensorFlow
+URL: https://www.tensorflow.org/tutorials/distribute/parameter_server_training?hl=en
+Retrieved: 2026-07-16T07:34:11.1251859+08:00
+
+Overview
+Parameter server training is a common data-parallel method to scale up model training on multiple machines.
+A parameter server training cluster consists of workers and parameter servers.
+Variables are created on parameter servers and they are read and updated by workers in each step.
+By default, workers read and update these variables independently without synchronizing with each other.
+This is why sometimes parameter server-style training is called asynchronous training.
+
+Cluster roles
+When using parameter server training, it is recommended to have: One coordinator job (which has the job name chief) Multiple worker jobs (job name worker) Multiple parameter server jobs (job name ps) The coordinator creates resources, dispatches training tasks, writes checkpoints, and deals with task failures.
+The ClusterCoordinator object then dispatches the execution of these training steps to remote workers.
+

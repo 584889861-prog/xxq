@@ -1,0 +1,336 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 183,
+  "inputContentHash": "sha256:d181deb80682d3d3655563af4a9eb7ae270b43a8024d65f47872df9907336668",
+  "authorAgent": "author:q183-gradient-optimizer-family",
+  "reviewerAgent": "reviewer:q183-blind",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "A",
+  "authorAnswer": "A",
+  "reviewerAnswer": "A",
+  "finalAnswer": "A",
+  "gradingAnswer": "A",
+  "correction": {
+    "required": false,
+    "originalAnswer": "A",
+    "newAnswer": "A",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "大模型训练与优化",
+    "knowledgePoint": "梯度下降与优化器家族",
+    "secondaryChapter": "深度学习训练闭环",
+    "difficulty": "容易",
+    "tags": [
+      "梯度下降",
+      "SGD",
+      "Adam",
+      "反向传播",
+      "学习率"
+    ]
+  },
+  "explanation": {
+    "examPoint": "识别大模型训练的梯度优化闭环，并区分优化算法与模型类别。",
+    "reasoningSteps": [
+      "训练先用当前参数θ做前向传播并计算损失L(θ)。",
+      "反向传播通过链式法则得到梯度∇θL，它指出损失对各参数的局部变化率。",
+      "基础更新式θ←θ−η∇θL沿负梯度方向调整参数；η是控制步长的学习率。",
+      "Batch GD、SGD和mini-batch SGD主要区别是每次用多少样本估计梯度。",
+      "Adam、AdamW在一阶梯度基础上加入动量、自适应尺度及权重衰减处理，工程上常用于大模型，但仍属于梯度优化范畴。",
+      "B、C、D不是当前选项中与损失反向传播闭环相匹配的常见大模型优化器，所以选择A。"
+    ],
+    "terminology": [
+      {
+        "term": "梯度下降",
+        "definition": "利用目标函数梯度迭代更新参数以降低损失的一阶优化方法家族。",
+        "mechanism": "在局部一阶近似下沿负梯度方向更新θ；基本式为θₜ₊₁=θₜ−η∇θL。",
+        "boundary": "非凸深度网络中不保证到达全局最优，效果依赖学习率、初始化、批量和数值稳定性。",
+        "relatedConcepts": [
+          "损失函数",
+          "学习率",
+          "局部最优",
+          "一阶优化"
+        ]
+      },
+      {
+        "term": "反向传播",
+        "definition": "高效计算复合神经网络对参数梯度的算法。",
+        "mechanism": "按计算图反向应用链式法则，把输出误差传到各层参数。",
+        "boundary": "反向传播负责求梯度，优化器负责用梯度更新参数，两者不可混为同一个步骤。",
+        "relatedConcepts": [
+          "链式法则",
+          "自动微分",
+          "计算图",
+          "梯度"
+        ]
+      },
+      {
+        "term": "随机梯度下降",
+        "definition": "用单样本或小批量样本估计总体梯度并更新参数的方法。",
+        "mechanism": "mini-batch降低单次计算成本并引入随机噪声，循环遍历数据。",
+        "boundary": "严格术语中SGD可指单样本；工程语境常把mini-batch方法也简称SGD。",
+        "relatedConcepts": [
+          "mini-batch",
+          "epoch",
+          "梯度噪声",
+          "动量"
+        ]
+      },
+      {
+        "term": "Adam/AdamW",
+        "definition": "结合动量与梯度平方移动平均的自适应一阶优化器；AdamW把权重衰减与梯度更新解耦。",
+        "mechanism": "按参数维护一阶矩与二阶矩估计，形成逐参数自适应步长。",
+        "boundary": "仍需要反向传播得到梯度；AdamW并非完全脱离梯度下降的另一类模型。",
+        "relatedConcepts": [
+          "动量",
+          "自适应学习率",
+          "权重衰减",
+          "一阶矩"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "correct",
+        "reason": "梯度下降及其SGD、Adam/AdamW变体构成深度模型训练的常用优化家族。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "遗传算法是基于种群、交叉与变异的演化搜索；可用于特殊优化，但不是主流大模型反向传播训练方法。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "线性回归是预测模型/任务，训练它可以使用梯度下降，但它本身不是优化器。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "支持向量机是监督学习模型家族，经典求解依赖二次规划或其他优化器，不能把模型名当优化算法。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "损失函数",
+      "计算图",
+      "链式法则",
+      "mini-batch",
+      "学习率调度",
+      "梯度裁剪",
+      "混合精度训练",
+      "权重衰减"
+    ],
+    "commonPitfalls": [
+      "把反向传播与梯度下降当作同一个概念。",
+      "认为实际使用Adam就意味着A错误；题目用的是算法家族层级。",
+      "把线性回归、支持向量机等模型名称当成优化器。",
+      "误以为负梯度更新每一步都保证找到全局最优。"
+    ],
+    "memoryAid": "前向算损失，反向求梯度，优化器沿梯度更新；四项中只有A属于这个训练算法家族。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q183-evidence-01",
+      "sourceId": "deep-learning-book-optimization-q183",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.deeplearningbook.org/contents/optimization.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "8.1.1 Empirical Risk Minimization"
+      },
+      "excerpt": "The most effective modern optimization algorithms are based on gradient descent.",
+      "excerptSha256": "sha256:e46a8180e41de01c2173879f4c2f85deb85f8b700dd4331383d6dd848e8b47b9",
+      "sourceArtifactSha256": "sha256:73f2b452edf2ad37c76f1b69b44ea34af71160d45c7e43819527e914fd56d743",
+      "localRelativePath": "data/ai-trainer-content/questions/q183/evidence/deep-model-optimization.txt",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "支持梯度下降为现代优化基础；不把它限定为全批量基本形式。",
+      "supportsClaims": [
+        "大模型训练常用梯度优化家族",
+        "A是正确算法类别"
+      ]
+    },
+    {
+      "evidenceId": "q183-evidence-02",
+      "sourceId": "adam-paper-q183",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://arxiv.org/abs/1412.6980",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Abstract"
+      },
+      "excerpt": "We propose Adam, a method for efficient stochastic optimization that only requires first-order gradients.",
+      "excerptSha256": "sha256:76ba8311a0cde518782650bcd2d351930a541ce31ae90538e6e1571b9809d900",
+      "sourceArtifactSha256": "sha256:73f2b452edf2ad37c76f1b69b44ea34af71160d45c7e43819527e914fd56d743",
+      "localRelativePath": "data/ai-trainer-content/questions/q183/evidence/deep-model-optimization.txt",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "证明Adam使用一阶梯度；Adam具体更新不等同最基础GD公式。",
+      "supportsClaims": [
+        "Adam是梯度型优化器",
+        "工程变体不改变A的家族判断"
+      ]
+    },
+    {
+      "evidenceId": "q183-evidence-03",
+      "sourceId": "deep-learning-book-optimization-q183",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://www.deeplearningbook.org/contents/optimization.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "8.1.3 Batch and Minibatch Algorithms"
+      },
+      "excerpt": "The canonical example of a stochastic method is stochastic gradient descent.",
+      "excerptSha256": "sha256:49e070e5652f6072a1280fefe01069567b25c1545e7cb903dfd99490d2fb87ae",
+      "sourceArtifactSha256": "sha256:73f2b452edf2ad37c76f1b69b44ea34af71160d45c7e43819527e914fd56d743",
+      "localRelativePath": "data/ai-trainer-content/questions/q183/evidence/deep-model-optimization.txt",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "说明随机/小批量方法关系；批量大小命名在工程语境有弹性。",
+      "supportsClaims": [
+        "SGD属于梯度下降家族",
+        "mini-batch用于梯度估计"
+      ]
+    },
+    {
+      "evidenceId": "q183-evidence-04",
+      "sourceId": "adamw-paper-q183",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://arxiv.org/abs/1711.05101",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Abstract"
+      },
+      "excerpt": "decoupling the weight decay from the optimization steps taken w.r.t. the loss function.",
+      "excerptSha256": "sha256:ed44efc36eef0e384437d52070eaa660c738104ff59196fd42c49355e2e9cb93",
+      "sourceArtifactSha256": "sha256:73f2b452edf2ad37c76f1b69b44ea34af71160d45c7e43819527e914fd56d743",
+      "localRelativePath": "data/ai-trainer-content/questions/q183/evidence/deep-model-optimization.txt",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "只支持AdamW的解耦权重衰减边界；AdamW仍使用损失梯度。",
+      "supportsClaims": [
+        "AdamW与Adam的权重衰减处理不同",
+        "AdamW仍属梯度优化器"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "训练闭环",
+        "teachingPurpose": "串联前向、损失、反向、优化与下一批数据。",
+        "visualElement": "闭合箭头流程图。"
+      },
+      {
+        "concept": "梯度更新机制",
+        "teachingPurpose": "用公式和损失曲线解释学习率、负梯度与局部边界。",
+        "visualElement": "θ更新式与三种步长轨迹。"
+      },
+      {
+        "concept": "算法家族和选项区别",
+        "teachingPurpose": "把SGD/Adam放回梯度家族，并区分算法、搜索方法与模型。",
+        "visualElement": "关系树与A-D四卡。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.deeplearningbook.org/contents/optimization.html",
+          "decision": "rejected",
+          "reason": "公开教材是长篇文字与公式，不能单屏覆盖训练闭环和四选项边界。"
+        },
+        {
+          "sourceUrl": "https://arxiv.org/pdf/1412.6980",
+          "decision": "rejected",
+          "reason": "论文算法表聚焦Adam细节，不适合作为本题家族层级板书。"
+        }
+      ],
+      "rejectionSummary": "权威教材和原论文用于事实证据，另生成单屏横版训练闭环板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q183/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q183/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:f847f1fa64d424de29cfe2695ddf58c82ad7eda9c27e8777a7e9ceaed377017c",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "data-relationship",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q183-teaching.webp",
+    "publishedWebpSha256": "sha256:50832df74aa8d548f7cd242825e5aab0bcbbc8e287377b8dd6406eb7a7e0cca7",
+    "instructionalSummary": "用完整训练闭环、负梯度公式、SGD/Adam家族树和四选项卡确认A。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "分析与封存盲答均绑定正式500题库第183题输入哈希；旧1337题库同号题不参与。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "题号、题干、选项和历史答案A与正式500题输入一致。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者、盲审、资料检索和写后独立审校身份分离。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "梯度下降、遗传算法、线性回归和支持向量机均按算法/模型层级逐项核验。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "梯度下降、反向传播、SGD和Adam/AdamW均具定义、机制、边界与关联知识。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "Deep Learning Book、Adam及AdamW原论文含URL、定位、摘录和SHA-256。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "证据直接支持梯度下降基础、SGD随机方法、Adam一阶梯度及AdamW解耦权重衰减。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书把训练闭环、参数更新公式、损失曲线、优化器家族和四选项绑定。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "1600×1000源图、提示词、WebP及哈希完整。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "独立审校确认更新式、步长边界、Adam仍用梯度及模型/优化器区别准确。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "历史答案、作者判断、封存盲答、写后审校和计分答案均为A。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "无需纠错，原答案与计分答案均为A。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "无注入、凭据、隐私或不安全链接。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:bb526950241eeb8c2afabb17765223870f957a93d7d9c0df970297ff4243fd98",
+    "independentAnswerContentHash": "sha256:b4f2cf17a6f2fc87786d07a5417687e1bdb27197e6b122ba8eeb8112cbcc8d4c",
+    "reviewContentHash": "sha256:87108a0d5fe81ecf1ab908fba9a96e6fdd5294bfb021e85a2ed1d87781d54c28",
+    "reviewedContentHash": "sha256:bb526950241eeb8c2afabb17765223870f957a93d7d9c0df970297ff4243fd98",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-17T07:10:00+08:00"
+}

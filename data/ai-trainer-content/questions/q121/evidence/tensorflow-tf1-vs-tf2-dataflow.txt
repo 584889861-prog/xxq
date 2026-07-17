@@ -1,0 +1,20 @@
+Source: TensorFlow Core, “TensorFlow 1.x vs TensorFlow 2 — Behaviors and APIs”
+Publisher: TensorFlow
+URL: https://www.tensorflow.org/guide/migrate/tf1_vs_tf2
+Status: Current official TensorFlow migration guide
+Retrieved: 2026-07-16
+
+[Verbatim evidence — TF2 default and graph route]
+Prefers functions over sessions and integrates better with the Python runtime with Eager execution enabled by default along with tf.function that provides automatic control dependencies for graphs and compilation.
+
+[Verbatim evidence — TF1 and TF2 execution]
+TF1.x required you to manually stitch together an abstract syntax tree (the graph) by making tf.* API calls and then manually compile the abstract syntax tree by passing a set of output tensors and input tensors to a session.run call. TF2 executes eagerly (like Python normally does) and makes graphs and sessions feel like implementation details.
+
+[Verbatim evidence — tf.function graph execution]
+In TF2, you can decorate a Python function using tf.function to mark it for JIT compilation so that TensorFlow runs it as a single graph.
+
+[Verbatim evidence — automatic ordering]
+One notable byproduct of eager execution is that tf.control_dependencies is no longer required, as all lines of code execute in order (within a tf.function, code with side effects executes in the order written).
+
+[Use boundary]
+This guide preserves the version boundary. The producer-output-to-consumer-input dataflow remains the graph abstraction, but TF1 exposes Graph/Session explicitly while TF2 defaults to eager execution and normally reaches graph execution through tf.function with automatic ordering.

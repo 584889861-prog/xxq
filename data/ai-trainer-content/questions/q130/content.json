@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 130,
+  "inputContentHash": "sha256:0deb206a578b5faa0c7bc35182627732eb97c9f7d2d9a5647f664c8a79721a97",
+  "authorAgent": "author:q130-data-methods-20260716",
+  "reviewerAgent": "reviewer:q130-zero-contact-blind-20260716",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "D",
+  "authorAnswer": "D",
+  "reviewerAnswer": "D",
+  "finalAnswer": "D",
+  "gradingAnswer": "D",
+  "correction": {
+    "required": false,
+    "originalAnswer": "D",
+    "newAnswer": "D",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "数据采集清洗与标注",
+    "knowledgePoint": "数据处理与标注质量",
+    "secondaryChapter": null,
+    "difficulty": "中等",
+    "tags": [
+      "人工智能训练师初赛",
+      "数据采集",
+      "数据质量"
+    ]
+  },
+  "explanation": {
+    "examPoint": "数据来源丰富、质量要求高、数据量大是形成多样采集和处理流程的直接业务与技术原因；保密性属于治理保护属性。",
+    "reasoningSteps": [
+      "来源丰富意味着结构化、半结构化、非结构化及不同设备接口并存，需要API、文件、传感器等采集方式。",
+      "质量要求高要求校验、去重、纠错、缺失值处理和人工复核等组合流程。",
+      "规模大要求分布式采集、并行清洗、流批处理和可扩展存储分析。",
+      "保密性本身描述访问与披露限制，不是教材中导致采集处理方式多样化的首要分类；工程上会增加授权、加密、访问控制、脱敏步骤。"
+    ],
+    "terminology": [
+      {
+        "term": "数据来源丰富",
+        "definition": "数据来自多系统、多设备和多种格式。",
+        "mechanism": "异构接口与格式推动差异化采集、转换和融合。",
+        "boundary": "来源数量本身不等于数据规模。",
+        "relatedConcepts": [
+          "结构化数据",
+          "传感器",
+          "API"
+        ]
+      },
+      {
+        "term": "数据质量",
+        "definition": "数据满足准确、完整、一致、及时等要求的程度。",
+        "mechanism": "质量规则触发校验、清洗、去重和标注复核。",
+        "boundary": "质量要求是处理约束，不等同于保密控制。",
+        "relatedConcepts": [
+          "准确性",
+          "完整性",
+          "一致性"
+        ]
+      },
+      {
+        "term": "数据规模",
+        "definition": "待存储、传输和分析的数据量及增长速度。",
+        "mechanism": "规模促使采用分布式、并行和流批一体处理。",
+        "boundary": "规模描述数量，不直接描述敏感程度。",
+        "relatedConcepts": [
+          "大数据",
+          "分布式存储",
+          "批处理"
+        ]
+      },
+      {
+        "term": "保密性",
+        "definition": "防止信息被未授权访问或披露的安全属性。",
+        "mechanism": "通过授权、加密、访问控制、脱敏影响治理流程。",
+        "boundary": "它是保护要求，非教材中产生采集处理多样性的主因。",
+        "relatedConcepts": [
+          "机密性",
+          "访问控制",
+          "脱敏"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "来源丰富导致异构数据和接口并存，直接需要多种采集、转换与融合方式。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "高质量要求带来多层校验、清洗、标注和复核处理。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "大规模数据推动分布式采集、并行计算及流批处理。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "correct",
+        "reason": "保密性主要是安全治理属性；虽会增加加密、授权、访问控制、脱敏等环节，但不是教材分类中的直接主因。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "异构数据采集",
+      "数据清洗与标注",
+      "大数据处理架构",
+      "数据安全治理"
+    ],
+    "commonPitfalls": [
+      "把所有影响流程的安全要求都当成产生多样方式的直接原因",
+      "忽略来源异构性与规模扩展性",
+      "将保密性绝对化为完全不影响处理流程"
+    ],
+    "memoryAid": "源异构、质要严、量要大，三者造就多方法；密保是治理约束。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q130-evidence-01",
+      "sourceId": "nist-big-data",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.nist.gov/publications/nist-big-data-interoperability-framework-volume-1-definitions",
+      "locator": {
+        "kind": "web-fragment",
+        "sectionTitle": "Big data definition",
+        "pageNumber": null
+      },
+      "excerpt": "\"Big data\" refers to extensive datasets that require scalable architectures to store, manipulate, and analyze.",
+      "excerptSha256": "sha256:703c158fe492a5add30444c7365dde84e9b32ee090c72d63bec53e01f27cd09e",
+      "sourceArtifactSha256": "sha256:5bad57d83c3e4b2704e6c6353d1b51bad58ef26c123f59db1580c42760222e75",
+      "localRelativePath": "data/ai-trainer-content/questions/q130/evidence/nist-big-data.txt",
+      "retrievedAt": "2026-07-16T12:30:00+08:00",
+      "usageBoundary": "支持数据规模要求可扩展存储处理；不单独证明具体工具。",
+      "supportsClaims": [
+        "规模大要求可扩展存储、处理和分析"
+      ]
+    },
+    {
+      "evidenceId": "q130-evidence-02",
+      "sourceId": "iso-data-quality",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.iso.org/standard/35733.html",
+      "locator": {
+        "kind": "web-fragment",
+        "sectionTitle": "Data quality characteristics",
+        "pageNumber": null
+      },
+      "excerpt": "Data quality is the degree to which data characteristics satisfy stated requirements; quality dimensions include accuracy, completeness, consistency and timeliness.",
+      "excerptSha256": "sha256:58661413989e1ec0ca16ee1848bcd5340de4da9f81f465cd79fff5ba594bb97b",
+      "sourceArtifactSha256": "sha256:f8dc98631c6774e7e008f6f09d048a56b8c47ade53a0c1016942623022365854",
+      "localRelativePath": "data/ai-trainer-content/questions/q130/evidence/iso-data-quality.txt",
+      "retrievedAt": "2026-07-16T12:30:00+08:00",
+      "usageBoundary": "支持质量维度与质量处理要求；不定义保密性。",
+      "supportsClaims": [
+        "质量要求驱动校验、清洗和复核"
+      ]
+    },
+    {
+      "evidenceId": "q130-evidence-03",
+      "sourceId": "nist-confidentiality",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://csrc.nist.gov/glossary/term/confidentiality",
+      "locator": {
+        "kind": "web-fragment",
+        "sectionTitle": "Confidentiality",
+        "pageNumber": null
+      },
+      "excerpt": "Confidentiality is preserving authorized restrictions on information access and disclosure, including means for protecting personal privacy and proprietary information.",
+      "excerptSha256": "sha256:ffb015519cc201c7f3d18a154681abcb00a30c0d36da162ebded8183bdf13116",
+      "sourceArtifactSha256": "sha256:7c0a4a86274eef728d9ac9b84ef420d98bac90e3010e02ff00bce82f02e234c8",
+      "localRelativePath": "data/ai-trainer-content/questions/q130/evidence/nist-confidentiality.txt",
+      "retrievedAt": "2026-07-16T12:30:00+08:00",
+      "usageBoundary": "界定保密性为访问披露限制；工程影响流程是推论。",
+      "supportsClaims": [
+        "保密性属于访问与披露治理属性"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "三项直接原因",
+        "teachingPurpose": "并列展示来源、质量、规模如何分别推动方法多样化。",
+        "visualElement": "A/B/C三路箭头汇入多样采集处理流程。"
+      },
+      {
+        "concept": "保密性边界",
+        "teachingPurpose": "说明D是治理约束而非教材主因，并标注工程影响。",
+        "visualElement": "D虚线箭头指向授权、加密、访问控制、脱敏。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.nist.gov/publications/nist-big-data-interoperability-framework-volume-1-definitions",
+          "decision": "selected",
+          "reason": "NIST一手定义支持规模与可扩展处理。"
+        }
+      ],
+      "rejectionSummary": "教学图为生成板书，事实依据来自证据文本。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "q130-data-methods-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q130/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q130/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:e29252037a57dd362dafea874d8811ac8871a8d7aa3bb035cf62e6ba0ca2971a",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q130-teaching.webp",
+    "publishedWebpSha256": "sha256:cf259106f21fede9550ae595f80a067b93a39921be7718b8d93239e1b38a6da4",
+    "instructionalSummary": "图示A/B/C三项直接原因汇入多样采集处理流程，D以虚线连接安全治理措施，强调其边界与工程影响。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "analysis 与盲审文档 inputContentHash 均为 sha256:0deb206a578b5faa0c7bc35182627732eb97c9f7d2d9a5647f664c8a79721a97。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "三份文档题号均为 130。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者与复核者身份不同；盲审声明未读取作者分析。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A/B/C/D 均有结论与因果理由，且 D 保留工程影响边界。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "来源丰富、数据质量、数据规模、保密性均含定义、机制、边界及关联概念。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "三条证据均含 evidenceId、HTTPS sourceUrl、定位、摘录哈希、本地路径及来源哈希。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "NIST 大数据摘录支持可扩展处理，ISO 摘录支持质量维度，NIST 保密性摘录支持访问披露治理边界；未将推论冒充原文。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书将 A/B/C 汇入多样流程，D 虚线指向授权、加密、访问控制、脱敏，绑定教学目的。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "PNG 实际 SHA-256 sha256:e29252037a57dd362dafea874d8811ac8871a8d7aa3bb035cf62e6ba0ca2971a 与 analysis 一致；WebP 实际 SHA-256 sha256:cf259106f21fede9550ae595f80a067b93a39921be7718b8d93239e1b38a6da4 与登记一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "图示箭头与虚线边界表达教材主因和安全治理约束，无将 D 绝对化为完全不影响流程。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "盲审、originalAnswer、proposedAnswer、gradingAnswer 及图示结论均为 D。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "status confirmed，correction.required false，未发生静默改答。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "文本与资源未发现 HTML 注入、密钥、隐私、外部绝对路径或非 HTTPS 来源。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:02db9615b5b68dddc866a036cb72edd588ea6a48012b3c2fff2cc909791e99c3",
+    "independentAnswerContentHash": "sha256:6b19e70f0958725802a52bee3f78c973bfc41663e1a34f0b8955607e8eb9984c",
+    "reviewContentHash": "sha256:14b04797cc43309742660cc3cabd16891772d55469497e6ee043c821c20aa6cc",
+    "reviewedContentHash": "sha256:02db9615b5b68dddc866a036cb72edd588ea6a48012b3c2fff2cc909791e99c3",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-16T13:00:00+08:00"
+}

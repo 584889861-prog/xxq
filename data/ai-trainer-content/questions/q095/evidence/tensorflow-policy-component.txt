@@ -1,0 +1,12 @@
+Source: TensorFlow Agents, Policies
+URL: https://www.tensorflow.org/agents/tutorials/3_policies_tutorial
+
+In Reinforcement Learning terminology, policies map an observation from the environment to an action or a distribution over actions.
+
+Agents can contain one or more policies for different purposes, e.g. a main policy that is being trained for deployment, and a noisy policy for data collection.
+
+The most important method is action(time_step) which maps a time_step containing an observation from the environment to a PolicyStep named tuple containing the following attributes:
+
+action: The action to be applied to the environment.
+state: The state of the policy (e.g. RNN state) to be fed into the next call to action.
+info: Optional side information such as action log probabilities.

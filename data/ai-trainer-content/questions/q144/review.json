@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 144,
+  "inputContentHash": "sha256:d19a863f27552e8b08765aac50d7a8c5e07931d84bd1f8bbe19661e1ce64e255",
+  "authorAgent": "author:q144-imputation-methods",
+  "reviewerAgent": "reviewer:q144-zero-contact-20260716",
+  "reviewedContentHash": "sha256:e072889dae6bac85ca06239904a0b8cf9349f3bfd0f2cb83be167540057ab5c2",
+  "independentAnswerDocumentHash": "sha256:5c47f48381308fb1ace323e29c2c113f70018ef5f3411c88a13533e64be2e7b6",
+  "independentAnswer": "D",
+  "authorProposedAnswer": "D",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "analysis inputContentHash与盲审输入一致。"},
+    "questionNumberMatches": {"passed": true, "notes": "题号及封存文档均为144。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "作者与零接触盲审身份分离，封存声明未读取作者材料。"},
+    "optionCoverageComplete": {"passed": true, "notes": "A统计量、B固定值、C最近邻均为常用插补方法，D汇总正确。"},
+    "terminologyComplete": {"passed": true, "notes": "插补、统计量插补及KNN插补均给出定义、机制和边界。"},
+    "evidenceTraceable": {"passed": true, "notes": "三条官方证据含URL、定位、逐字摘录及哈希。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "SimpleImputer支持统计量/常量，KNNImputer支持最近邻，NIST界定插补。"},
+    "visualConceptBound": {"passed": true, "notes": "板书绑定三类插补流程、比较区及训练集拟合防泄漏。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "登记源PNG哈希sha256:1c4c70f43a6fab182d349837882a0f62ee6987f56a614d6a2deea5525541aa07与WebP哈希sha256:7af8841e92ff375ed2631ed5474173da3361d43f305a45e74ac9c87e62583cea。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "三条箭头路径及方法边界表达准确。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "盲答、作者答案、计分答案均为D。"},
+    "correctionAuditComplete": {"passed": true, "notes": "analysis标记confirmed且无需改答案。"},
+    "noUnsafeContent": {"passed": true, "notes": "无不安全或敏感内容。"}
+  },
+  "findings": [
+    {"severity": "minor", "code": "QUESTION_TYPO_NEAREST_NEIGHBOR", "message": "选项C题面写作‘最近临插补’，规范术语应为‘最近邻插补’；不影响D的唯一评分。", "requiredAction": "若题库可编辑，建议更正错字；保留历史题面审计记录。"}
+  ],
+  "verdict": {"status": "approved", "gradingAnswer": "D", "reason": "独立盲答与作者答案一致；A、B、C均有官方证据支持为常用插补方法，D正确。C项‘最近临’为不影响评分的文字错误。", "requiredActions": []},
+  "reviewedAt": "2026-07-16T19:30:00+08:00"
+}

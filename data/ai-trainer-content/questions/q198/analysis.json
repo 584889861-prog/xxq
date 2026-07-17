@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 198,
+  "inputContentHash": "sha256:8019bbf79b9e4c0c7223a9ebfe287fa8f0516ec638734b63ab9a26e46f995b04",
+  "authorAgent": "author:q198-memory-storage-hierarchy",
+  "classification": {
+    "chapter": "计算机系统基础",
+    "knowledgePoint": "内存与外存的存取速度",
+    "secondaryChapter": "存储层次、延迟与带宽",
+    "difficulty": "容易",
+    "tags": ["内存", "外存", "DRAM", "SSD", "HDD", "存储层次", "访问延迟", "带宽", "缓存"]
+  },
+  "answerDecision": {
+    "originalAnswer": "C",
+    "proposedAnswer": "C",
+    "gradingAnswer": "C",
+    "status": "confirmed",
+    "reason": "计算机系统课程资料把DRAM主存置于SSD/HDD外存之上的更快层级，并给出约60 ns、60 µs和4—13 ms的代表性访问延迟，跨越约千倍到十万倍数量级。因此题目按同机典型存储层次比较时，C“内存快”是唯一最佳答案。缓存、顺序吞吐和特殊持久内存会影响具体测量，但不改变本题比较的介质层级。",
+    "correction": {"required": false, "originalAnswer": "C", "newAnswer": "C", "reason": null, "evidenceIds": []}
+  },
+  "explanation": {
+    "examPoint": "按典型存储层次比较主存与二级存储的访问延迟，并区分介质速度、缓存命中、延迟和带宽。",
+    "reasoningSteps": [
+      "CPU执行中的数据必须先位于寄存器或缓存；缓存未命中后才访问DRAM主存，若页面不在主存则由操作系统从SSD/HDD外存装页。",
+      "Brown课程的代表值为L3约4 ns、DRAM约60 ns、SSD约60 µs、HDD约4—13 ms；从ns到µs再到ms，每级相差多个数量级。",
+      "DRAM由电子电路随机访问并直接连接内存控制器；SSD还经过I/O协议、控制器、地址映射和NAND页访问；HDD还增加机械寻道与盘片旋转。",
+      "缓存命中时CPU读到的是上层缓存中的数据副本，不是直接访问外存，因此不能据此声称外存介质与内存一样快。",
+      "延迟衡量单次请求等待多久，带宽衡量单位时间传输多少数据；顺序SSD带宽很高，也不能与随机DRAM延迟混成同一指标。",
+      "题干采用基础教材的典型层级语境，而不是要求枚举所有特殊设备，所以排除A、B、D，选C。"
+    ],
+    "terminology": [
+      {
+        "term": "内存（主存）",
+        "definition": "CPU可经内存控制器直接寻址、用于保存正在运行程序和数据的主存储器，现代通用计算机通常使用DRAM。",
+        "mechanism": "DRAM单元以电容电荷表示位，需要周期刷新；行缓冲、通道和控制器共同完成读写。",
+        "boundary": "题目的内存指主存层级，不把CPU寄存器和缓存与DRAM混成同一介质。",
+        "relatedConcepts": ["DRAM", "内存控制器", "刷新", "行缓冲", "易失性"]
+      },
+      {
+        "term": "外存（辅助存储）",
+        "definition": "用于长期保存程序和数据、通常经I/O子系统访问的非易失性存储，如SSD和HDD。",
+        "mechanism": "SSD由控制器把逻辑块映射到NAND页；HDD通过磁头寻道和盘片旋转定位扇区。",
+        "boundary": "外存容量通常更大且断电保留，但这些性质不等于访问更快。",
+        "relatedConcepts": ["SSD", "HDD", "NAND Flash", "块设备", "持久化"]
+      },
+      {
+        "term": "访问延迟",
+        "definition": "从发出读写请求到首个所需数据可用或写入完成所等待的时间。",
+        "mechanism": "由介质、控制器、协议、排队、定位和缓存命中情况共同决定。",
+        "boundary": "延迟不是每秒可传输的数据总量，不能与带宽单位直接比较。",
+        "relatedConcepts": ["latency", "随机访问", "首字节时间", "排队", "数量级"]
+      },
+      {
+        "term": "带宽与缓存",
+        "definition": "带宽是单位时间内传输的数据量；缓存是保存慢速层数据副本的小型快速存储。",
+        "mechanism": "局部性提高缓存命中率，批量和顺序访问可提高有效吞吐。",
+        "boundary": "命中上层副本只缩短本次访问路径，不会改变下层SSD/HDD介质自身的延迟。",
+        "relatedConcepts": ["throughput", "cache hit", "cache miss", "局部性", "预取"]
+      }
+    ],
+    "optionAnalyses": [
+      {"optionKey": "A", "conclusion": "incorrect", "reason": "若题目讨论特殊持久内存、缓存状态或具体基准，确实需看条件；但本题明确采用同机典型内存/外存层级口径，结论确定。"},
+      {"optionKey": "B", "conclusion": "incorrect", "reason": "DRAM、SSD和HDD的代表访问延迟分别处于ns、µs和ms量级，并非一样快。"},
+      {"optionKey": "C", "conclusion": "correct", "reason": "主存更靠近CPU、电子访问路径更短，典型访问延迟显著低于SSD和HDD外存。"},
+      {"optionKey": "D", "conclusion": "incorrect", "reason": "外存以容量、成本和持久化换取更长访问路径，典型存取速度方向与D相反。"}
+    ],
+    "relatedKnowledgePoints": ["寄存器—缓存—主存—外存层次", "局部性原理", "缺页与换入", "随机访问与顺序访问", "延迟与吞吐", "易失性与持久化", "NVMe", "NAND闪存", "机械寻道"],
+    "commonPitfalls": [
+      "把文件已经进入页缓存后的内存读取误当成外存本身的速度。",
+      "拿SSD顺序吞吐量与DRAM单次随机访问延迟直接比较。",
+      "把容量更大或断电保留误解为速度更快。",
+      "把课程代表值当成所有硬件型号不变的固定参数。"
+    ],
+    "memoryAid": "越靠近CPU越快、越小、越贵；主存用ns，SSD常到µs，HDD常到ms，所以选内存快。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q198-evidence-01",
+      "sourceId": "brown-storage-hierarchy-q198",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://cs.brown.edu/courses/csci0300/2021/notes/l09.html",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "The Storage Hierarchy"},
+      "excerpt": "harddisk and flash/SSD are also much slower to access than memory.",
+      "excerptSha256": "sha256:3942010bd6cfcd9253268f868642848213d65ed3029dc99295a2848cb4f05d6f",
+      "sourceArtifactSha256": "sha256:61f6f325863049db91f63f5f7a156df9f86bdcb3d7a47d7d13a1f5668e480fd7",
+      "localRelativePath": "data/ai-trainer-content/questions/q198/evidence/memory-versus-secondary-storage.txt",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "直接支持典型主存比SSD/HDD更快；不把课程代表值当成具体产品承诺。",
+      "supportsClaims": ["C内存快", "B和D错误"]
+    },
+    {
+      "evidenceId": "q198-evidence-02",
+      "sourceId": "brown-storage-hierarchy-q198",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://cs.brown.edu/courses/csci0300/2021/notes/l09.html",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "Typical capacity, latency, and throughput"},
+      "excerpt": "DRAM (main memory) 8 GB 60 ns 100 GB/sec; SSD (stable storage) 512 GB 60 µs 550 MB/sec; Hard disk 2–5 TB 4–13 ms 1 MB/sec 200 MB/sec",
+      "excerptSha256": "sha256:60e3d64c2d1488b120c1ea6a3196c55ed7815bb284a107c7bc06a2c16f3c9cf9",
+      "sourceArtifactSha256": "sha256:61f6f325863049db91f63f5f7a156df9f86bdcb3d7a47d7d13a1f5668e480fd7",
+      "localRelativePath": "data/ai-trainer-content/questions/q198/evidence/memory-versus-secondary-storage.txt",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "数值只表达代表数量级；设备、访问模式与队列会改变实测。",
+      "supportsClaims": ["DRAM、SSD、HDD跨越多个延迟数量级", "延迟与吞吐需分开"]
+    },
+    {
+      "evidenceId": "q198-evidence-03",
+      "sourceId": "brown-storage-hierarchy-q198",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://cs.brown.edu/courses/csci0300/2021/notes/l09.html",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "S2: Caching and the Storage Hierarchy"},
+      "excerpt": "a cache is a small amount of fast storage used to speed up access to larger, slower storage.",
+      "excerptSha256": "sha256:3b91ac450ffefea552839a472a5c163ac191176f56e67c8bea5c69c847e72198",
+      "sourceArtifactSha256": "sha256:61f6f325863049db91f63f5f7a156df9f86bdcb3d7a47d7d13a1f5668e480fd7",
+      "localRelativePath": "data/ai-trainer-content/questions/q198/evidence/memory-versus-secondary-storage.txt",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "解释缓存是慢层数据副本，不能把缓存命中归为外存介质访问。",
+      "supportsClaims": ["缓存命中不改变外存介质速度", "存储层次由快小到慢大"]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {"concept": "真实访问路径", "teachingPurpose": "看清命中、未命中和缺页时CPU实际经过哪些层。", "visualElement": "CPU—L1/L2/L3—DRAM—NVMe SSD—HDD箭头流程及换页回路。"},
+      {"concept": "介质机制", "teachingPurpose": "理解速度差来自电子、控制器和机械路径。", "visualElement": "SRAM、DRAM、NAND控制器与HDD磁头盘片结构简图。"},
+      {"concept": "数量级", "teachingPurpose": "把ns、µs、ms放到一条对数时间尺上比较。", "visualElement": "4 ns、60 ns、60 µs、4—13 ms刻度与代表值提示。"},
+      {"concept": "延迟和带宽边界", "teachingPurpose": "防止跨指标误比。", "visualElement": "随机小读首字节等待与连续大文件吞吐双流程。"}
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {"sourceUrl": "https://cs.brown.edu/courses/csci0300/2021/notes/l09.html", "decision": "rejected", "reason": "课程页有表格和层级图，但不能在单屏同时展示缺页路径、四种介质结构、延迟/带宽区别和选项边界。"},
+        {"sourceUrl": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c14/c14s1/", "decision": "rejected", "reason": "课件支持层次概念，但缺少本题所需的一屏机制与选项对照。"}
+      ],
+      "rejectionSummary": "高校课程用于证据，另生成含真实数据路径、介质结构、对数时间尺和指标边界的横版板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q198/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q198/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:7998763df28216da5e4b3a96bc668f1511fa445be48ae69f4668f30993923053",
+      "requiredStructures": ["flow", "process", "comparison", "data-relationship", "relationships", "arrows"]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q198-teaching.webp",
+    "publishedWebpSha256": "sha256:040cf8061bf3ec499e6749e31ddbcf04d246e9ac7f923cb99ace6dc16e4d75cc",
+    "instructionalSummary": "用CPU到外存的真实分层路径、介质剖面和ns/µs/ms时间尺说明C，并单独拆开延迟与带宽。"
+  },
+  "createdAt": "2026-07-17T00:00:00Z"
+}

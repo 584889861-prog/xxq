@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 126,
+  "inputContentHash": "sha256:efd8e06c565a6e77483c5c2c3f47d538534dc93b14387f4640a562d1490cb94a",
+  "authorAgent": "author:q126-tensorflow-execution-20260716",
+  "reviewerAgent": "reviewer:q126-zero-contact-blind-20260716",
+  "reviewedContentHash": "sha256:b25e3406c798f2e4aebf6a1b5ed6c418c4d2998f60b5cd43ee4afadaf324a1cd",
+  "independentAnswerDocumentHash": "sha256:aca8c4e7cc92c54b0b5e11fb88e291dfe3157767b684b98dc4096714d004fffb",
+  "independentAnswer": "B",
+  "authorProposedAnswer": "B",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "analysis与独立答案均记录同一inputContentHash。"},
+    "questionNumberMatches": {"passed": true, "notes": "题号均为126。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "作者与复核者身份不同。"},
+    "optionCoverageComplete": {"passed": true, "notes": "A-D逐项覆盖；B仅在TF1静态图教材语境下成立。"},
+    "terminologyComplete": {"passed": true, "notes": "Graph、Session、eager、tf.function、tf.distribute及多语言API均给出边界。"},
+    "evidenceTraceable": {"passed": true, "notes": "5份官方证据均有URL、摘录与哈希；本地哈希与analysis记录一致。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "官方证据分别支持TF1/TF2执行边界、tracing、分布式、Apache2.0和多语言API。"},
+    "visualConceptBound": {"passed": true, "notes": "板书绑定TF1长回路、TF2 eager/tf.function、A/C/D能力和选项对比。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "teaching-source.png哈希sha256:c108d5fa6da56cacd9830fd473ba6353545db8b00e703ddab58a9f60be4d50be；WebP哈希sha256:a900b594a61a2cb4ede6f0c473eeb5b8873b58bed268284eb420555e8c5ed6bd；尺寸1600x1000。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "视觉流程与版本边界语义一致，未把B绝对化到TF2。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "独立答案、analysis原始/建议/评分答案均为B。"},
+    "correctionAuditComplete": {"passed": true, "notes": "confirmed且无需纠错。"},
+    "noUnsafeContent": {"passed": true, "notes": "未发现敏感信息或不安全内容。"}
+  },
+  "findings": [],
+  "verdict": {"status": "approved", "gradingAnswer": "B", "reason": "B的‘难以快速修改’只适用于TF1 Graph+Session静态图/图模式教材语境；TF2默认eager改善反馈，tf.function仍有tracing边界。A为Apache2.0开源，C为tf.distribute分布式能力，D为官方多语言API。", "requiredActions": []},
+  "reviewedAt": "2026-07-16T12:00:00+08:00"
+}

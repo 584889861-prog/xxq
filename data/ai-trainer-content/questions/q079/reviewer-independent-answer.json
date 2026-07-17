@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 79,
+  "inputContentHash": "sha256:291f6340f1983de37980fa6eb852d1ede51d8b54a51bfd2ecab08a705ca3c6cb",
+  "reviewerAgent": "reviewer:q079-fresh-blind-20260716",
+  "reviewStage": "blind-independent-answer",
+  "independentAnswer": "C",
+  "confidence": "medium",
+  "rationale": "按经典 ETL 的三个顶层阶段，抽取、转换、装载分别对应 A、B、D，C 清洗通常被归入转换阶段，因此若题目只考顶层阶段名称，预期选 C。但题干使用更宽泛的‘数据整合过程’，清洗本身也是数据整合中的常见活动，并非严格不属于该过程；在未限定‘独立顶层阶段’的情况下，C 只是教材预期，答案不具严格唯一性。",
+  "uncertaintyReasons": [
+    "题干没有把‘数据整合过程’限定为 ETL 的三个顶层阶段。",
+    "数据清洗通常属于数据转换或数据准备活动，也实际发生在数据整合过程中。"
+  ],
+  "blindReviewDeclaration": {
+    "allowedInputs": [
+      "question",
+      "questionType",
+      "options"
+    ],
+    "authorAnalysisRead": false,
+    "authorIdentityKnown": false
+  },
+  "createdAt": "2026-07-16T01:13:21.000+08:00"
+}

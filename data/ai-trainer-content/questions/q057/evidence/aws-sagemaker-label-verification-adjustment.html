@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+    <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>Label verification and adjustment - Amazon SageMaker AI</title><meta name="viewport" content="width=device-width,initial-scale=1" /><meta name="assets_root" content="/assets" /><meta name="target_state" content="sms-verification-data" /><meta name="default_state" content="sms-verification-data" /><link rel="icon" type="image/ico" href="/assets/images/favicon.ico" /><link rel="shortcut icon" type="image/ico" href="/assets/images/favicon.ico" /><link rel="canonical" href="https://docs.aws.amazon.com/sagemaker/latest/dg/sms-verification-data.html" /><meta name="description" content="Learn about how to validate labels on a dataset and how to have workers adjust previous labels with Amazon SageMaker Ground Truth." /><meta name="deployment_region" content="IAD" /><meta name="product" content="Amazon SageMaker AI" /><meta name="guide" content="Developer Guide" /><meta name="abstract" content="Use SageMaker AI to build, train, and host machine learning models in AWS." /><meta name="guide-locale" content="en_us" /><meta name="tocs" content="toc-contents.json" /><link rel="canonical" href="https://docs.aws.amazon.com/sagemaker/latest/dg/sms-verification-data.html" /><link rel="alternate" href="https://docs.aws.amazon.com/id_id/sagemaker/latest/dg/sms-verification-data.html" hreflang="id-id" /><link rel="alternate" href="https://docs.aws.amazon.com/id_id/sagemaker/latest/dg/sms-verification-data.html" hreflang="id" /><link rel="alternate" href="https://docs.aws.amazon.com/de_de/sagemaker/latest/dg/sms-verification-data.html" hreflang="de-de" /><link rel="alternate" href="https://docs.aws.amazon.com/de_de/sagemaker/latest/dg/sms-verification-data.html" hreflang="de" /><link rel="alternate" href="https://docs.aws.amazon.com/sagemaker/latest/dg/sms-verification-data.html" hreflang="en-us" /><link rel="alternate" href="https://docs.aws.amazon.com/sagemaker/latest/dg/sms-verification-data.html" hreflang="en" /><link rel="alternate" href="https://docs.aws.amazon.com/es_es/sagemaker/latest/dg/sms-verification-data.html" hreflang="es-es" /><link rel="alternate" href="https://docs.aws.amazon.com/es_es/sagemaker/latest/dg/sms-verification-data.html" hreflang="es" /><link rel="alternate" href="https://docs.aws.amazon.com/fr_fr/sagemaker/latest/dg/sms-verification-data.html" hreflang="fr-fr" /><link rel="alternate" href="https://docs.aws.amazon.com/fr_fr/sagemaker/latest/dg/sms-verification-data.html" hreflang="fr" /><link rel="alternate" href="https://docs.aws.amazon.com/it_it/sagemaker/latest/dg/sms-verification-data.html" hreflang="it-it" /><link rel="alternate" href="https://docs.aws.amazon.com/it_it/sagemaker/latest/dg/sms-verification-data.html" hreflang="it" /><link rel="alternate" href="https://docs.aws.amazon.com/ja_jp/sagemaker/latest/dg/sms-verification-data.html" hreflang="ja-jp" /><link rel="alternate" href="https://docs.aws.amazon.com/ja_jp/sagemaker/latest/dg/sms-verification-data.html" hreflang="ja" /><link rel="alternate" href="https://docs.aws.amazon.com/ko_kr/sagemaker/latest/dg/sms-verification-data.html" hreflang="ko-kr" /><link rel="alternate" href="https://docs.aws.amazon.com/ko_kr/sagemaker/latest/dg/sms-verification-data.html" hreflang="ko" /><link rel="alternate" href="https://docs.aws.amazon.com/pt_br/sagemaker/latest/dg/sms-verification-data.html" hreflang="pt-br" /><link rel="alternate" href="https://docs.aws.amazon.com/pt_br/sagemaker/latest/dg/sms-verification-data.html" hreflang="pt" /><link rel="alternate" href="https://docs.aws.amazon.com/zh_cn/sagemaker/latest/dg/sms-verification-data.html" hreflang="zh-cn" /><link rel="alternate" href="https://docs.aws.amazon.com/zh_tw/sagemaker/latest/dg/sms-verification-data.html" hreflang="zh-tw" /><link rel="alternate" href="https://docs.aws.amazon.com/sagemaker/latest/dg/sms-verification-data.html" hreflang="x-default" /><meta name="feedback-item" content="SageMaker" /><meta name="this_doc_product" content="Amazon SageMaker AI" /><meta name="this_doc_guide" content="Developer Guide" /><head xmlns="http://www.w3.org/1999/xhtml"> <script defer="" src="/assets/r/awsdocs-doc-page.2.0.0.js"></script><link href="/assets/r/awsdocs-doc-page.2.0.0.css" rel="stylesheet"/></head>
+<script defer="" id="awsc-panorama-bundle" type="text/javascript" src="https://prod.pa.cdn.uis.awsstatic.com/panorama-nav-init.js" data-config="{'appEntity':'aws-documentation','region':'us-east-1','service':'sagemaker'}"></script><meta id="panorama-serviceSubSection" value="Developer Guide" /><meta id="panorama-serviceConsolePage" value="Label verification and adjustment" /></head><body class="awsdocs awsui"><div class="awsdocs-container"><p><a href="sms-verification-data.md">View a markdown version of this page</a></p><awsdocs-header></awsdocs-header><awsui-app-layout id="app-layout" class="awsui-util-no-gutters" ng-controller="ContentController as $ctrl" header-selector="awsdocs-header" navigation-hide="false" navigation-width="$ctrl.navWidth" navigation-open="$ctrl.navOpen" navigation-change="$ctrl.onNavChange($event)" tools-hide="$ctrl.hideTools" tools-width="$ctrl.toolsWidth" tools-open="$ctrl.toolsOpen" tools-change="$ctrl.onToolsChange($event)"><div id="guide-toc" dom-region="navigation"><awsdocs-toc></awsdocs-toc></div><div id="main-column" dom-region="content" tabindex="-1"><awsdocs-view class="awsdocs-view"><div id="awsdocs-content"><head><title>Label verification and adjustment - Amazon SageMaker AI</title><meta name="pdf" content="/pdfs/sagemaker/latest/dg/sagemaker-dg.pdf#sms-verification-data" /><meta name="rss" content="amazon-sagemaker-release-notes.rss" /><meta name="forums" content="https://repost.aws/tags/TAT80swPyVRPKPcA0rsJYPuA" /><meta name="feedback" content="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=SageMaker&amp;topic_url=https://docs.aws.amazon.com/en_us/sagemaker/latest/dg/sms-verification-data.html" /><meta name="feedback-yes" content="feedbackyes.html?topic_url=https://docs.aws.amazon.com/en_us/sagemaker/latest/dg/sms-verification-data.html" /><meta name="feedback-no" content="feedbackno.html?topic_url=https://docs.aws.amazon.com/en_us/sagemaker/latest/dg/sms-verification-data.html" /><meta name="keywords" content="SageMaker,Amazon SageMaker,machine learning,notebook instance,data labeling,video annotation,image classification,text labeling,human in the loop,Amazon SageMaker Ground Truth,validate dataset,adjust labels" /><link rel="alternate" type="text/markdown" href="sms-verification-data.md" title="Markdown version" /><script type="application/ld+json">
+{
+    "@context" : "https://schema.org",
+    "@type" : "BreadcrumbList",
+    "itemListElement" : [
+      {
+        "@type" : "ListItem",
+        "position" : 1,
+        "name" : "AWS",
+        "item" : "https://aws.amazon.com"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 2,
+        "name" : "Amazon SageMaker",
+        "item" : "https://docs.aws.amazon.com/sagemaker/index.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 3,
+        "name" : "Developer Guide",
+        "item" : "https://docs.aws.amazon.com/sagemaker/latest/dg"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 4,
+        "name" : "Data labeling with a human-in-the-loop",
+        "item" : "https://docs.aws.amazon.com/sagemaker/latest/dg/data-label.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 5,
+        "name" : "Training data labeling using humans with Amazon SageMaker Ground Truth",
+        "item" : "https://docs.aws.amazon.com/sagemaker/latest/dg/sms.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 6,
+        "name" : "Label verification and adjustment",
+        "item" : "https://docs.aws.amazon.com/sagemaker/latest/dg/sms.html"
+      }
+    ]
+}
+</script></head><body><div id="main"><div style="display: none"><a href="/pdfs/sagemaker/latest/dg/sagemaker-dg.pdf#sms-verification-data" target="_blank" rel="noopener noreferrer" title="Open PDF"></a></div><div id="breadcrumbs" class="breadcrumb"><a href="/index.html">Documentation</a><a href="/sagemaker/index.html">Amazon SageMaker</a><a href="whatis.html">Developer Guide</a></div><div id="page-toc-src"><a href="#sms-data-verify-cautions">Cautions and considerations</a></div><div id="main-content" class="awsui-util-container"><div id="main-col-body"><awsdocs-language-banner data-service="$ctrl.pageService"></awsdocs-language-banner><h1 class="topictitle" id="sms-verification-data">Label verification and adjustment</h1><div class="awsdocs-page-header-container"><awsdocs-page-header></awsdocs-page-header><awsdocs-filter-selector id="awsdocs-filter-selector"></awsdocs-filter-selector></div><div class="awsdocs-note"><div class="awsdocs-note-title"><awsui-icon name="status-info" variant="link"></awsui-icon><h6>Note</h6></div><div class="awsdocs-note-text"><p>After careful consideration, we have made the decision to close new customer access to AWS Ground Truth, effective 7/30/26. 
+            Existing customers can continue to use the service as normal. AWS continues to invest in security and availability improvements for
+             Ground Truth, but we do not plan to introduce new features.</p></div></div><p>When the labels on a dataset need to be validated, Amazon SageMaker Ground Truth provides functionality to
+        have workers verify that labels are correct or to adjust previous labels. These types of
+        jobs fall into two distinct categories:</p><div class="itemizedlist">
+          
+          
+     <ul class="itemizedlist"><li class="listitem">
+             <p><em>Label verification </em>— Workers indicate
+                if the existing labels are correct, or rate their quality, and can add comments to
+                explain their reasoning. Workers will not be able to modify or adjust labels. </p>
+            <p>If you create a 3D point cloud or video frame label adjustment or verification
+                job, you can choose to make label category attributes (not supported for 3D point
+                cloud semantic segmentation) and frame attributes editable by workers. </p>
+         </li><li class="listitem">
+             <p><em>Label adjustment </em>— Workers adjust prior
+                annotations and, if applicable, label category and frame attributes to correct them. </p>
+         </li></ul></div><p>The following Ground Truth <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/sms-task-types.html">built-in task types</a> support adjustment and
+         verification labeling jobs:</p><div class="itemizedlist">
+          
+          
+          
+          
+     <ul class="itemizedlist"><li class="listitem">
+             <p>Bounding box</p>
+         </li><li class="listitem">
+             <p>Semantic segmentation </p>
+         </li><li class="listitem">
+             <p>3D point cloud object detection, 3D point cloud object tracking, and 3D point
+                 cloud semantic segmentation</p>
+         </li><li class="listitem">
+             <p>All video frame object detection and video frame object tracking task types
+                 — bounding box, polyline, polygon and keypoint</p>
+         </li></ul></div><div class="awsdocs-note awsdocs-tip"><div class="awsdocs-note-title"><awsui-icon name="status-info" variant="link"></awsui-icon><h6>Tip</h6></div><div class="awsdocs-note-text"><p>For 3D point cloud and video frame labeling verification jobs, it is recommended that
+             you add new label category attributes or frame attributes to the labeling job. Workers
+             can use these attribute to verify individual labels or the entire frame. To learn more
+             about label category and frame attributes, see <a href="./sms-point-cloud-general-information.html#sms-point-cloud-worker-task-ui">Worker user interface (UI)</a> for 3D point cloud and <a href="./sms-video-overview.html#sms-video-worker-task-ui">Worker user interface (UI)</a> for
+             video frame. </p></div></div><p>You can start a label verification and adjustment jobs using the SageMaker AI console or the API. </p>
+         <h2 id="sms-data-verify-cautions">Cautions and considerations</h2>
+         <p>To get expected behavior when creating a label verification or adjustment job,
+             carefully verify your input data. </p>
+         <div class="itemizedlist">
+              
+              
+              
+         <ul class="itemizedlist"><li class="listitem">
+                 <p>If you are using image data, verify that your manifest file contains
+                     hexadecimal RGB color information. </p>
+             </li><li class="listitem">
+                 <p>To save money on processing costs, filter your data to ensure you are not
+                     including unwanted objects in your labeling job input manifest.</p>
+             </li><li class="listitem">
+                 <p>Add required Amazon S3 permissions to ensure your input data is processed
+                     correctly. </p>
+             </li></ul></div>
+         <p>When you create an adjustment or verification labeling job using the Ground Truth API, you
+             <em>must</em> use a different
+             <code class="code">LabelAttributeName</code> than the original labeling job.</p>
+          
+             <h3 id="sms-data-verify-color-info">Color information requirements for semantic segmentation jobs</h3>
+             <p>To properly reproduce color information in verification or adjustment tasks, the
+                 tool requires hexadecimal RGB color information in the manifest (for example,
+                 #FFFFFF for white). When you set up  a Semantic Segmentation verification or
+                 adjustment job, the tool examines the manifest to determine if this information is
+                 present. If it can't find it,Amazon SageMaker Ground Truth displays an error message and the ends job
+                 setup.</p>
+             <p>In prior iterations of the Semantic Segmentation tool, category color information
+                 wasn't output in hexadecimal RGB format to the output manifest. That feature was
+                 introduced to the output manifest at the same time the verification and adjustment
+                 workflows were introduced. Therefore, older output manifests aren't compatible with
+                 this new workflow.</p>
+          
+          
+             <h3 id="sms-data-verify-filter">Filter your data before starting the job</h3>
+             <p>Amazon SageMaker Ground Truth processes all objects in your input manifest. If you have a partially
+                 labeled data set, you might want to create a custom manifest using an <a href="https://docs.aws.amazon.com/AmazonS3/latest/dev/selecting-content-from-objects.html">Amazon S3 Select query</a> on your input manifest. Unlabeled objects
+                 individually fail, but they don't cause the job to fail, and they might incur
+                 processing costs. Filtering out objects you don't want verified  reduces your
+                 costs.</p>
+             <p>If you create a verification job using the console, you can use the filtering
+                 tools provided there. If you create jobs using the API, make filtering your data
+                 part of your workflow where needed.</p>
+          
+     <div class="highlights"><h6>Topics</h6><ul><li><p><a href="./sms-data-verify-adjust-prereq.html">Requirements to create verification and adjustment labeling jobs</a></p></li><li><p><a href="./sms-data-verify-start-console.html">Create a label verification job (console)</a></p></li><li><p><a href="./sms-data-adjust-start-console.html">Create a label adjustment job (console)</a></p></li><li><p><a href="./sms-data-verify-start-api.html">Start a label verification or adjustment job (API)</a></p></li><li><p><a href="./sms-data-verify-manifest.html">Label verification and adjustment data in the output manifest</a></p></li></ul></div><awsdocs-copyright class="copyright-print"></awsdocs-copyright><awsdocs-thumb-feedback right-edge="{{$ctrl.thumbFeedbackRightEdge}}"></awsdocs-thumb-feedback></div><noscript><div><div><div><div id="js_error_message"><p><img src="https://d1ge0kk1l5kms0.cloudfront.net/images/G/01/webservices/console/warning.png" alt="Warning" /> <strong>Javascript is disabled or is unavailable in your browser.</strong></p><p>To use the Amazon Web Services Documentation, Javascript must be enabled. Please refer to your browser's Help pages for instructions.</p></div></div></div></div></noscript><div id="main-col-footer" class="awsui-util-font-size-0"><div id="doc-conventions"><a target="_top" href="/general/latest/gr/docconventions.html">Document Conventions</a></div><div class="prev-next"><div id="previous" class="prev-link" accesskey="p" href="./sms-point-cloud-worker-instructions-object-tracking.html">3D point cloud object tracking</div><div id="next" class="next-link" accesskey="n" href="./sms-data-verify-adjust-prereq.html">Requirements to create verification and adjustment labeling jobs</div></div></div><awsdocs-page-utilities></awsdocs-page-utilities></div><div id="quick-feedback-yes" style="display: none;"><div class="title">Did this page help you? - Yes</div><div class="content"><p>Thanks for letting us know we're doing a good job!</p><p>If you've got a moment, please tell us what we did right so we can do more of it.</p><p><awsui-button id="fblink" rel="noopener noreferrer" target="_blank" text="Feedback" click="linkClick($event)" href="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=SageMaker&amp;topic_url=https://docs.aws.amazon.com/en_us/sagemaker/latest/dg/sms-verification-data.html"></awsui-button></p></div></div><div id="quick-feedback-no" style="display: none;"><div class="title">Did this page help you? - No</div><div class="content"><p>Thanks for letting us know this page needs work. We're sorry we let you down.</p><p>If you've got a moment, please tell us how we can make the documentation better.</p><p><awsui-button id="fblink" rel="noopener noreferrer" target="_blank" text="Feedback" click="linkClick($event)" href="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=SageMaker&amp;topic_url=https://docs.aws.amazon.com/en_us/sagemaker/latest/dg/sms-verification-data.html"></awsui-button></p></div></div></div></body></div></awsdocs-view><div class="page-loading-indicator" id="page-loading-indicator"><awsui-spinner size="large"></awsui-spinner></div></div><div id="tools-panel" dom-region="tools"><awsdocs-tools-panel id="awsdocs-tools-panel"></awsdocs-tools-panel></div></awsui-app-layout><awsdocs-cookie-banner class="doc-cookie-banner"></awsdocs-cookie-banner></div></body></html>

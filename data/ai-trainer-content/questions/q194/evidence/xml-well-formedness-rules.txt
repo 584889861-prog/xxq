@@ -1,0 +1,31 @@
+Question 194 evidence pack — XML case, quotes, root, and closing syntax
+Retrieved: 2026-07-17T00:00:00Z
+
+[1] W3C. Extensible Markup Language (XML) 1.0 (Fifth Edition).
+Landing page: https://www.w3.org/TR/xml/
+
+Case matching — Terminology, “match”:
+Excerpt: Two strings or names being compared are identical. No case folding is performed.
+Use: XML names are case-sensitive. A start-tag named Note does not match an end-tag named note. Therefore option B “不区分大小写字母” is false.
+
+Root/document element — Section 2.1:
+Excerpt: There is exactly one element, called the root, or document element, no part of which appears in the content of any other element.
+Use: A well-formed XML document has exactly one document/root element, supporting option C.
+
+Attribute quoting — Section 2.3 and productions 9–10:
+Excerpt: Literal data is any quoted string not containing the quotation mark used as a delimiter for that string.
+Excerpt: AttValue ::= '"' ([^<&"] | Reference)* '"' | "'" ([^<&'] | Reference)* "'"
+Use: An attribute value is delimited by matching single or double quotation marks, supporting option A in ordinary XML source syntax.
+
+End and empty-element syntax — Section 3.1:
+Excerpt: The end of every element that begins with a start-tag MUST be marked by an end-tag containing a name that echoes the element's type as given in the start-tag.
+Excerpt: The representation of an empty element is either a start-tag immediately followed by an end-tag, or an empty-element tag.
+Excerpt: Examples of empty elements: <br></br> and <br/>.
+Use boundary: Every non-empty element and every element written with a separate start-tag needs a matching end-tag. An empty element may close itself with /> and does not need a separate end-tag. Thus D is true only when “有关闭标签” includes normal matching end-tags or self-closing empty-element syntax; it must not be taught as “every element always has a separate </name> tag.”
+
+Question-specific synthesis:
+- B is the unique false rule under the standard introductory interpretation; XML tag and attribute names are case-sensitive.
+- A and C are normative well-formedness properties.
+- D needs the empty-element qualification. Normal elements have matching closing tags; empty elements can use a self-closing tag. The option is not used to claim a separate end-tag is mandatory for every element.
+- The question wording “哪一个不是真的” is colloquial; a clearer revision is “下列关于格式良好的XML文档的说法，错误的是”。
+

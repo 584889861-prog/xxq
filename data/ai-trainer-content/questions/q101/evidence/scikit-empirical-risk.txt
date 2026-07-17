@@ -1,0 +1,12 @@
+Title: 1.5. Stochastic Gradient Descent
+Publisher: scikit-learn
+URL: https://scikit-learn.org/stable/modules/sgd.html
+Section: 1.5.8. Mathematical formulation
+Retrieved: 2026-07-16T04:01:38.9911526+08:00
+
+Given training examples (x_i, y_i), the goal is to learn a scoring function f(x)=w^T x+b.
+
+To find the model parameters, scikit-learn minimizes the regularized training error:
+E(w,b) = (1/n) sum_i L(y_i, f(x_i)) + alpha R(w).
+
+L is a loss function that measures model misfit; R is a regularization term that penalizes model complexity.

@@ -1,0 +1,21 @@
+PASCAL VOC2010《Annotation Guidelines》逐字摘录：
+
+Mark the bounding box of the visible area of the object (not the estimated total extent of the object).
+
+Bounding box should contain all visible pixels, except where the bounding box would have to be made excessively large to include a few additional pixels (<5%) e.g. a car aerial.
+
+Segment within 5 pixels. Labelled pixels MUST be the object;
+
+This may involve labelling pixels outside the bounding box.
+
+Microsoft COCO论文逐字摘录：
+
+An object’s spatial location can be defined coarsely using a bounding box or with a precise pixel-level segmentation.
+
+The location of an object is typically represented by a bounding box, Fig. 1(b).
+
+来源：
+https://www.robots.ox.ac.uk/~vgg/projects/pascal/VOC/voc2010/guidelines.html
+https://www.microsoft.com/en-us/research/wp-content/uploads/2014/09/LinECCV14coco.pdf
+
+证据边界：VOC指南要求bounding box覆盖目标的可见区域和可见像素，遮挡与截断要按规则标记；由此可把框表示为可见目标的最左、最右、最上、最下坐标。COCO论文区分bounding box的粗粒度位置与pixel-level segmentation的精确位置。原题“最边缘像素点”略宽泛：标框只需用四方向极值确定矩形边界，不是给每个轮廓像素上色；若任务要求贴合不规则轮廓，应使用区域或实例分割。

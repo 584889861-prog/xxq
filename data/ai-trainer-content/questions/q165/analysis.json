@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 165,
+  "inputContentHash": "sha256:003ea4668395a01f7e545f0891a8a85d292c8ee2005934049b217842249c9640",
+  "authorAgent": "author:q165-linear-mapping-task-boundary",
+  "classification": {
+    "chapter": "机器学习基础",
+    "knowledgePoint": "PCA线性映射与任务算法区别",
+    "secondaryChapter": "特征降维",
+    "difficulty": "中等",
+    "tags": ["PCA", "线性映射", "聚类", "KNN"]
+  },
+  "answerDecision": {
+    "originalAnswer": "A",
+    "proposedAnswer": "A",
+    "gradingAnswer": "A",
+    "status": "confirmed",
+    "reason": "主成分分析学习固定投影矩阵并把输入映射到低维主成分坐标，是标准线性映射；聚类、归类/分类和KNN的主要输出是簇或类别标签，不是固定线性坐标变换。",
+    "correction": {"required": false, "originalAnswer": "A", "newAnswer": "A", "reason": null, "evidenceIds": []}
+  },
+  "explanation": {
+    "examPoint": "按算法的主要输入输出判别：PCA输出新坐标z=Wᵀx；聚类、分类和KNN输出簇或类别，因此只有A是题干所指常见线性映射方法。",
+    "reasoningSteps": [
+      "线性映射对每个样本应用同一个矩阵W，形式为z=Wᵀx；加上中心化后仍是仿射预处理加线性投影。",
+      "PCA对中心化数据做SVD或协方差特征分解，选取最大方差方向组成W，并把高维样本投影到低维主成分空间。",
+      "官方PCA API直接使用linear dimensionality reduction和project to a lower dimensional space，和题干完全对应。",
+      "聚类分析面向无标签数据寻找相似样本群组，核心输出是簇标签或簇结构，而不是统一的线性坐标映射。",
+      "归类分析在此通常指分类任务，其核心是预测类别；线性分类器可能使用线性判别函数，但“分类分析”不是一种特定映射方法。",
+      "KNN依据邻近样本投票给出类别，官方API直接称nearest neighbors vote；它既不学习固定投影矩阵，也不是线性模型。",
+      "因此A主成分分析是唯一与题干层级和机制一致的选项。"
+    ],
+    "terminology": [
+      {
+        "term": "线性映射",
+        "definition": "把输入向量通过固定矩阵变换为新坐标的映射，满足加法和数乘结构。",
+        "mechanism": "对所有样本统一计算z=Wᵀx；降维时W把D维映射到d维且d<D。",
+        "boundary": "分类器使用线性打分函数不等于‘分类分析’本身就是线性映射方法；需看题目所在降维语境。",
+        "relatedConcepts": ["投影矩阵", "线性子空间", "仿射变换", "坐标变换"]
+      },
+      {
+        "term": "主成分分析（PCA）",
+        "definition": "寻找解释数据方差最多的正交方向，并把样本投影到这些方向的无监督方法。",
+        "mechanism": "中心化X，做SVD或协方差分解，取前k个特征方向组成W并输出Z=XW。",
+        "boundary": "PCA最大化方差，不使用标签，也不保证主成分最适合类别分离。",
+        "relatedConcepts": ["SVD", "解释方差", "主成分", "无监督降维"]
+      },
+      {
+        "term": "聚类",
+        "definition": "在无标签数据中按相似度发现样本群组的无监督任务。",
+        "mechanism": "用距离、密度、概率或图结构形成簇，并为样本分配簇标签。",
+        "boundary": "某些聚类算法内部用矩阵运算，但主要任务不是把所有样本投影到固定线性子空间。",
+        "relatedConcepts": ["K-means", "DBSCAN", "簇标签", "无监督学习"]
+      },
+      {
+        "term": "KNN",
+        "definition": "K近邻方法，根据查询点附近k个训练样本的标签进行投票或数值聚合。",
+        "mechanism": "计算距离、选最近邻、对分类标签多数投票或对回归值求平均。",
+        "boundary": "KNN是基于实例的非参数方法，不学习固定的线性投影矩阵。",
+        "relatedConcepts": ["距离度量", "多数投票", "惰性学习", "邻域"]
+      }
+    ],
+    "optionAnalyses": [
+      {"optionKey": "A", "conclusion": "correct", "reason": "PCA把样本通过固定矩阵投影到主成分空间，官方API明确称其为线性降维。"},
+      {"optionKey": "B", "conclusion": "incorrect", "reason": "聚类分析解决无标签分组，输出簇结构/标签；它是任务类别，不是指定的线性映射方法。"},
+      {"optionKey": "C", "conclusion": "incorrect", "reason": "归类/分类分析的目标是预测类别；即使某些分类器有线性边界，该泛称也不等于线性映射算法。"},
+      {"optionKey": "D", "conclusion": "incorrect", "reason": "KNN按邻居投票输出类别，不学习z=Wᵀx形式的固定线性投影。"}
+    ],
+    "relatedKnowledgePoints": ["协方差矩阵", "特征值分解", "SVD", "K-means", "监督与无监督学习", "分类边界", "距离度量"],
+    "commonPitfalls": [
+      "把所有使用矩阵计算的算法都称为线性映射。",
+      "只看算法能否输出二维图，而不看它是否学习固定线性投影。",
+      "把线性分类器的线性决策函数扩大成‘分类分析就是线性映射’。",
+      "把KNN名称中的K与K维投影混淆。"
+    ],
+    "memoryAid": "PCA给新坐标，聚类/分类/KNN给标签；坐标映射选A。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q165-evidence-01",
+      "sourceId": "sklearn-pca-q165",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.PCA.html",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "PCA"},
+      "excerpt": "Linear dimensionality reduction using Singular Value Decomposition of the data to project it to a lower dimensional space.",
+      "excerptSha256": "sha256:c3ba6d128212cadab8f2f8b4abeac41bc15ec3e9e87a9f57001192d42e8aacbc",
+      "sourceArtifactSha256": "sha256:d3d07facad977b9daa1244c98fce0879529fa7e24b1d7fcfafb0589504c7cf1c",
+      "localRelativePath": "data/ai-trainer-content/questions/q165/evidence/official-pca-linear-mapping.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "直接支持PCA是线性低维投影；不把PCA视为分类器。",
+      "supportsClaims": ["PCA是常见线性映射方法", "PCA利用SVD投影到低维空间"]
+    },
+    {
+      "evidenceId": "q165-evidence-02",
+      "sourceId": "sklearn-clustering-q165",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/modules/clustering.html",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "2.3 Clustering"},
+      "excerpt": "Clustering of unlabeled data can be performed with the module sklearn.cluster.",
+      "excerptSha256": "sha256:b2459dd7767075fb176ddb9bbe0f6ecf04def8f9e12be666907ebbd86b710c71",
+      "sourceArtifactSha256": "sha256:d3d07facad977b9daa1244c98fce0879529fa7e24b1d7fcfafb0589504c7cf1c",
+      "localRelativePath": "data/ai-trainer-content/questions/q165/evidence/official-pca-linear-mapping.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持聚类是无标签数据任务；不同聚类算法的数学机制可不同。",
+      "supportsClaims": ["聚类分析是分组任务而非特定线性映射"]
+    },
+    {
+      "evidenceId": "q165-evidence-03",
+      "sourceId": "sklearn-knn-q165",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/modules/generated/sklearn.neighbors.KNeighborsClassifier.html",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "KNeighborsClassifier"},
+      "excerpt": "Classifier implementing the k-nearest neighbors vote.",
+      "excerptSha256": "sha256:fdab1a98ef149b6e9b0c0195b8725353fed3ceb1253b440c4489d691c6c5e12e",
+      "sourceArtifactSha256": "sha256:d3d07facad977b9daa1244c98fce0879529fa7e24b1d7fcfafb0589504c7cf1c",
+      "localRelativePath": "data/ai-trainer-content/questions/q165/evidence/official-pca-linear-mapping.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持KNN分类依赖邻居投票；不排除在预处理后特征空间使用KNN。",
+      "supportsClaims": ["KNN是邻域投票分类器而非固定线性映射"]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {"concept": "PCA线性投影", "teachingPurpose": "用矩阵、SVD和点云主轴展示z=Wᵀx。", "visualElement": "数据矩阵、中心化、投影矩阵和3维到2维点云。"},
+      {"concept": "映射与任务层级", "teachingPurpose": "区分坐标变换、聚类、分类与邻域投票。", "visualElement": "方法树和不同输出类型。"},
+      {"concept": "四项机制", "teachingPurpose": "逐项展示矩阵投影、簇、决策边界和KNN邻域。", "visualElement": "右侧A-D机制卡和勾叉。"}
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {"sourceUrl": "https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.PCA.html", "decision": "rejected", "reason": "API准确但缺少与聚类、分类和KNN输出类型的一体化图。"},
+        {"sourceUrl": "https://scikit-learn.org/stable/modules/clustering.html", "decision": "rejected", "reason": "聚类示例不覆盖PCA矩阵投影与四选项边界。"}
+      ],
+      "rejectionSummary": "使用官方文档核验机制，生成横版白板对照新坐标输出和类别/簇标签输出。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q165/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q165/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:184183ad9c00d7a18cb44fa57630e042ea97aaa8886c9ceadc7385c39bbb3001",
+      "requiredStructures": ["flow", "process", "comparison", "data-relationship", "relationships", "arrows"]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q165-teaching.webp",
+    "publishedWebpSha256": "sha256:71910e11a2fb7b282893ac75a6424249dc9986ec728a10c9c0a836447223b529",
+    "instructionalSummary": "横版板书用PCA矩阵投影与聚类、分类、KNN输出对照解释为什么A是线性映射。"
+  },
+  "createdAt": "2026-07-16T00:00:00Z"
+}

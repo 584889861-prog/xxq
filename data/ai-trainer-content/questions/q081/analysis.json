@@ -1,0 +1,451 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 81,
+  "inputContentHash": "sha256:e18e88b457c19c2e1275a112859eaeee5ec2b85d5104616a03fa2785323cc427",
+  "authorAgent": "author:q081-transformation-settings-research",
+  "classification": {
+    "chapter": "人工智能训练师综合知识",
+    "knowledgePoint": "PDI 转换工程属性与步骤函数层级",
+    "secondaryChapter": "Transformation Properties 与步骤配置",
+    "difficulty": "中等",
+    "tags": [
+      "人工智能训练师初赛",
+      "PDI",
+      "转换工程设置",
+      "Transformation Properties",
+      "步骤函数"
+    ]
+  },
+  "answerDecision": {
+    "originalAnswer": "D",
+    "proposedAnswer": "D",
+    "gradingAnswer": "D",
+    "status": "confirmed",
+    "reason": "Pentaho PDI 10.2 官方 Transformation Properties 文档将 Transformation、Parameters、Logging 明列为转换属性页签，并分别给出 Transformation name、可跨该转换全部步骤共享的 Parameter，以及日志连接、表和写入方式等配置。官方步骤参考则把函数放在 Calculator 的 Calculation 配置或 Modified Java Script Value 的 functions pane 中，用于当前步骤的字段计算或脚本表达式。由此，A、B、C 均属于转换工程级属性设置，D 属于步骤级数据处理逻辑；在题目所指的工程设置层级上，D 是唯一描述不正确的选项。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "D",
+      "newAnswer": "D",
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "本题考查能否区分 PDI 转换工程的全局属性设置与转换内部单个步骤的数据处理配置。判断关键不是函数能否出现在转换中，而是它是否属于 Transformation Properties 的工程级设置项。",
+    "reasoningSteps": [
+      "先确定题干语境：‘对转换工作进行设置’对应 PDI 的 Transformation Properties，而不是泛指设计转换时会做的一切操作。",
+      "再核对工程级属性：官方属性页明确包含 Transformation、Parameters、Logging 三个页签；名称在 Transformation 页签，参数在 Parameters 页签，日志采集在 Logging 页签。",
+      "然后核对函数所在层级：Calculator 是画布上的步骤，预定义函数在该步骤的 Calculation 列选择；Modified Java Script Value 也是步骤，其 functions pane 向脚本提供 Transform Functions。",
+      "最后按层级排除：A、B、C 是转换工程级元数据或运行配置，D 是步骤级局部表达式能力，所以 D 唯一不属于题干限定的工程设置。"
+    ],
+    "terminology": [
+      {
+        "term": "Transformation Properties",
+        "definition": "描述一个 PDI 转换并配置其整体行为的一组属性。",
+        "mechanism": "通过属性对话框中的多个页签集中管理转换名称、参数、日志及其他转换级设置。",
+        "boundary": "它描述转换整体，不等同于某个画布步骤内部的字段计算、脚本或表达式配置。",
+        "relatedConcepts": [
+          "Transformation tab",
+          "Parameters tab",
+          "Logging tab"
+        ]
+      },
+      {
+        "term": "Transformation name",
+        "definition": "Transformation 页签中的转换名称字段。",
+        "mechanism": "用于标识转换；官方文档还指出保存到资源库时该字段为必填。",
+        "boundary": "这里的名称是转换工程的元数据，不是画布上某个 Step name。",
+        "relatedConcepts": [
+          "工程名称",
+          "Transformation tab",
+          "Step name"
+        ]
+      },
+      {
+        "term": "Parameter",
+        "definition": "在单个转换中定义的本地变量，可供该转换内所有步骤共享。",
+        "mechanism": "在 Parameters 页签中设置参数名、默认值和描述，运行时可为一次执行提供具体值。",
+        "boundary": "参数不是输入字段重命名，也不是某个脚本步骤内部的 JavaScript 变量；运行时覆盖值也不等于永久改写原定义。",
+        "relatedConcepts": [
+          "命名参数",
+          "默认值",
+          "运行时参数"
+        ]
+      },
+      {
+        "term": "Logging",
+        "definition": "Transformation Properties 中用于配置日志捕获方式和存放位置的页签。",
+        "mechanism": "可配置日志数据库连接、表结构与表名、写入间隔、保留或大小限制以及记录字段。",
+        "boundary": "这是转换级运行记录配置，不是业务步骤对某个字段执行的计算函数。",
+        "relatedConcepts": [
+          "日志连接",
+          "日志表",
+          "日志字段"
+        ]
+      },
+      {
+        "term": "Step function",
+        "definition": "配置在 Calculator 或脚本类步骤中的局部函数，用来计算、创建或修改字段。",
+        "mechanism": "Calculator 从 Calculation 配置选择预定义函数；脚本步骤从 functions pane 插入 Transform Functions 并构建表达式。",
+        "boundary": "函数可以用于转换内部，但其存在不使它成为 Transformation Properties 的工程级属性页签或元数据。",
+        "relatedConcepts": [
+          "Calculator",
+          "Modified Java Script Value",
+          "Expression"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "题目要求选择描述不正确项。官方 Transformation 页签直接包含 Transformation name，因此‘设置转换工程的名称’属于转换工程级属性设置，不应选 A。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "官方 Parameters 页签用于添加参数，参数具有名称、默认值、描述，并可供一个转换内所有步骤共享；命名参数属于工程级配置，不应选 B。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "官方 Logging 页签用于配置日志如何以及在哪里捕获，包括连接和日志表等项目；日志属于转换工程级设置，不应选 C。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "correct",
+        "reason": "函数在 PDI 中通常由 Calculator 或脚本步骤用于字段计算与表达式处理，属于步骤级局部逻辑，不是 Transformation Properties 的工程级设置项，因此 D 是题目要求的唯一不正确描述。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "PDI 转换与步骤的层级关系",
+      "Transformation Properties 页签",
+      "转换参数的定义与运行时覆盖",
+      "转换日志配置",
+      "Calculator 与脚本步骤函数"
+    ],
+    "commonPitfalls": [
+      "把‘转换过程中可以使用函数’偷换成‘函数属于转换工程属性设置’；前者可能成立，后者不成立。",
+      "把 Transformation name 与 Step name 混为一谈；一个标识整个转换，另一个标识画布上的单个步骤。",
+      "把命名参数误解成字段重命名；PDI 参数是转换级本地变量，可跨步骤共享。",
+      "忽略题干的否定问法，误选实际属于工程设置的 A、B 或 C。"
+    ],
+    "memoryAid": "先看层级：名称、参数、日志进 Properties；函数跟着 Step 处理字段。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q081-evidence-01",
+      "sourceId": "pentaho-transformation-properties-q081",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/10.2-data-integration/data-integration-perspective-in-the-pdi-client/work-with-transformations-cp/configure-transformation-properties.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Configure transformation properties"
+      },
+      "excerpt": "Transformation properties are a collection of properties that describe the transformation and configure its behavior. You can use transformation properties to customize the processing of your data to achieve the desired output.",
+      "excerptSha256": "sha256:b49dad22437de28985f8a851a85dcbf5d8b19b8c98a878cda041b118ff14746e",
+      "sourceArtifactSha256": "sha256:67dfb3a2102b6ccc0c939a5283df82cce1e27eec6a8f99f05d3a04834ccd2b2c",
+      "localRelativePath": "data/ai-trainer-content/questions/q081/evidence/pentaho-configure-transformation-properties.md",
+      "retrievedAt": "2026-07-16T01:26:58+08:00",
+      "usageBoundary": "用于界定 Transformation Properties 是描述转换并配置整体行为的属性集合；不据此推断每个具体页签的字段。",
+      "supportsClaims": [
+        "题干中的转换工程设置可按 Transformation Properties 的整体层级理解。"
+      ]
+    },
+    {
+      "evidenceId": "q081-evidence-02",
+      "sourceId": "pentaho-transformation-properties-q081",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/10.2-data-integration/data-integration-perspective-in-the-pdi-client/work-with-transformations-cp/configure-transformation-properties.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Transformation properties tabs"
+      },
+      "excerpt": "* [Transformation tab](#transformation-tab)\n* [Parameters tab](#parameters-tab)\n* [Logging tab](#logging-tab)",
+      "excerptSha256": "sha256:129bda7b546a1e57649062177153149e20bfefafab5e801d336f78390df1f572",
+      "sourceArtifactSha256": "sha256:67dfb3a2102b6ccc0c939a5283df82cce1e27eec6a8f99f05d3a04834ccd2b2c",
+      "localRelativePath": "data/ai-trainer-content/questions/q081/evidence/pentaho-configure-transformation-properties.md",
+      "retrievedAt": "2026-07-16T01:26:58+08:00",
+      "usageBoundary": "仅证明 Transformation、Parameters、Logging 被官方列为属性页签；摘录未穷举同页的其他页签。",
+      "supportsClaims": [
+        "A、B、C 对应的三个配置域都位于 Transformation Properties。",
+        "官方属性页签列表不以 Functions 作为与三者并列的工程设置域。"
+      ]
+    },
+    {
+      "evidenceId": "q081-evidence-03",
+      "sourceId": "pentaho-transformation-properties-q081",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/10.2-data-integration/data-integration-perspective-in-the-pdi-client/work-with-transformations-cp/configure-transformation-properties.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Transformation tab"
+      },
+      "excerpt": "| Transformation name     | The name of the transformation. This field is required to save the settings to a repository. |",
+      "excerptSha256": "sha256:76b0c6d05a844123f0af19ffd6d95235bcfff80733490575bb9078cc00aceb98",
+      "sourceArtifactSha256": "sha256:67dfb3a2102b6ccc0c939a5283df82cce1e27eec6a8f99f05d3a04834ccd2b2c",
+      "localRelativePath": "data/ai-trainer-content/questions/q081/evidence/pentaho-configure-transformation-properties.md",
+      "retrievedAt": "2026-07-16T01:26:58+08:00",
+      "usageBoundary": "用于核验转换名称字段；不把 Transformation name 外推为画布步骤的 Step name。",
+      "supportsClaims": [
+        "设置转换工程名称属于 Transformation 页签的工程级元数据。",
+        "A 是正确的工程设置描述。"
+      ]
+    },
+    {
+      "evidenceId": "q081-evidence-04",
+      "sourceId": "pentaho-transformation-properties-q081",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/10.2-data-integration/data-integration-perspective-in-the-pdi-client/work-with-transformations-cp/configure-transformation-properties.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Parameters tab"
+      },
+      "excerpt": "Use the **Parameters** tab to add parameters to customize your transformation.",
+      "excerptSha256": "sha256:aca1a956b232895f0c47722c574cdfb94fa41b27266f203d61f5f2c1ee4a8abb",
+      "sourceArtifactSha256": "sha256:67dfb3a2102b6ccc0c939a5283df82cce1e27eec6a8f99f05d3a04834ccd2b2c",
+      "localRelativePath": "data/ai-trainer-content/questions/q081/evidence/pentaho-configure-transformation-properties.md",
+      "retrievedAt": "2026-07-16T01:26:58+08:00",
+      "usageBoundary": "用于证明参数在转换属性中定义；不说明某次运行覆盖参数值的持久性。",
+      "supportsClaims": [
+        "命名参数属于转换工程级设置。",
+        "B 是正确的工程设置描述。"
+      ]
+    },
+    {
+      "evidenceId": "q081-evidence-05",
+      "sourceId": "pentaho-transformation-properties-q081",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/10.2-data-integration/data-integration-perspective-in-the-pdi-client/work-with-transformations-cp/configure-transformation-properties.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Parameters tab fields"
+      },
+      "excerpt": "| Parameter     | Acts as a local variable that can be shared across all steps in an individual transformation. |",
+      "excerptSha256": "sha256:d57af2f74e81cd3bbc25692519c260a19c47732593d2961fdd6104e7f339d359",
+      "sourceArtifactSha256": "sha256:67dfb3a2102b6ccc0c939a5283df82cce1e27eec6a8f99f05d3a04834ccd2b2c",
+      "localRelativePath": "data/ai-trainer-content/questions/q081/evidence/pentaho-configure-transformation-properties.md",
+      "retrievedAt": "2026-07-16T01:26:58+08:00",
+      "usageBoundary": "参数的共享范围限定为单个转换内的全部步骤，不等同于跨所有转换的全局变量。",
+      "supportsClaims": [
+        "PDI 参数是转换级本地变量。",
+        "参数可跨该转换的步骤共享，因此层级高于单一步骤函数。"
+      ]
+    },
+    {
+      "evidenceId": "q081-evidence-06",
+      "sourceId": "pentaho-transformation-properties-q081",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/10.2-data-integration/data-integration-perspective-in-the-pdi-client/work-with-transformations-cp/configure-transformation-properties.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Logging tab"
+      },
+      "excerpt": "Use the **Logging** tab to configure how and where logging information is captured.",
+      "excerptSha256": "sha256:bff32db901ad256219206cff408f512f2f8cafbb91950ac925019cb7ce6a8e7c",
+      "sourceArtifactSha256": "sha256:67dfb3a2102b6ccc0c939a5283df82cce1e27eec6a8f99f05d3a04834ccd2b2c",
+      "localRelativePath": "data/ai-trainer-content/questions/q081/evidence/pentaho-configure-transformation-properties.md",
+      "retrievedAt": "2026-07-16T01:26:58+08:00",
+      "usageBoundary": "用于确认日志捕获方式和位置属于转换属性；不代表所有应用级日志都在此页签配置。",
+      "supportsClaims": [
+        "日志属于 Transformation Properties 的工程级设置。",
+        "C 是正确的工程设置描述。"
+      ]
+    },
+    {
+      "evidenceId": "q081-evidence-07",
+      "sourceId": "pentaho-transformation-properties-q081",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/10.2-data-integration/data-integration-perspective-in-the-pdi-client/work-with-transformations-cp/configure-transformation-properties.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Logging tab properties"
+      },
+      "excerpt": "Specify the database connection you are using for logging. You can configure a new connection by clicking **New**.",
+      "excerptSha256": "sha256:fb5492e91dda64c3e9219c2b54f3d390f6d50d3907757e021c6ca127a5e27045",
+      "sourceArtifactSha256": "sha256:67dfb3a2102b6ccc0c939a5283df82cce1e27eec6a8f99f05d3a04834ccd2b2c",
+      "localRelativePath": "data/ai-trainer-content/questions/q081/evidence/pentaho-configure-transformation-properties.md",
+      "retrievedAt": "2026-07-16T01:26:58+08:00",
+      "usageBoundary": "作为 Logging 页签具体字段示例，仅证明日志数据库连接配置，不据此覆盖文件日志等其他日志类型。",
+      "supportsClaims": [
+        "Logging 页签包含可操作的转换级日志连接配置。"
+      ]
+    },
+    {
+      "evidenceId": "q081-evidence-08",
+      "sourceId": "pentaho-transformation-parameters-runtime-q081",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/10.2-data-integration/data-integration-perspective-in-the-pdi-client/work-with-transformations-cp/run-your-transformation/parameters-and-variables.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Run Options"
+      },
+      "excerpt": "A parameter is a local variable. The parameters you define while creating your transformation are shown in the table under the **Parameters** tab.",
+      "excerptSha256": "sha256:fea1d171e46fbbc3e13b50d046309a62d8183b2bffe2aa93c5d7b02f59a18044",
+      "sourceArtifactSha256": "sha256:3aeadf091a690272f556c2c515c3a9b1580fea9de7d6e6bfaa0ec115d6f9f1c7",
+      "localRelativePath": "data/ai-trainer-content/questions/q081/evidence/pentaho-transformation-parameters-variables.md",
+      "retrievedAt": "2026-07-16T01:26:58+08:00",
+      "usageBoundary": "用于交叉核验参数在创建转换时定义并在 Parameters 表中呈现；不把参数、变量和命令行参数视为同义词。",
+      "supportsClaims": [
+        "参数定义属于转换创建和工程配置阶段。",
+        "B 所指命名参数不是步骤函数。"
+      ]
+    },
+    {
+      "evidenceId": "q081-evidence-09",
+      "sourceId": "pentaho-calculator-functions-step-q081",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview/calculator.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Calculator"
+      },
+      "excerpt": "The **Calculator** step provides predefined functions that you can run on input field values. Use Calculator as a quick alternative to custom JavaScript for common calculations.",
+      "excerptSha256": "sha256:8222974440ae0a4c46ccebe1964bb879b49573943cba7c670e23b88a6b77ff66",
+      "sourceArtifactSha256": "sha256:776b321c6e43c4b069ddcea49e19986efca9a546cc33cd9533ea98a18effc3d5",
+      "localRelativePath": "data/ai-trainer-content/questions/q081/evidence/pentaho-calculator-step.md",
+      "retrievedAt": "2026-07-16T01:26:58+08:00",
+      "usageBoundary": "Calculator 是函数使用的代表步骤；不据此声称 PDI 的所有函数都只能位于 Calculator。",
+      "supportsClaims": [
+        "预定义函数作用于输入字段并由 Calculator 步骤提供。",
+        "函数属于步骤级字段处理能力。"
+      ]
+    },
+    {
+      "evidenceId": "q081-evidence-10",
+      "sourceId": "pentaho-calculator-functions-step-q081",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview/calculator.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Options"
+      },
+      "excerpt": "Select the calculator function to use in the transformation.",
+      "excerptSha256": "sha256:dc69dda238d75763718dfd17adf3e011cbb2e0bae7cfb35fcf4a08140e76d0c9",
+      "sourceArtifactSha256": "sha256:776b321c6e43c4b069ddcea49e19986efca9a546cc33cd9533ea98a18effc3d5",
+      "localRelativePath": "data/ai-trainer-content/questions/q081/evidence/pentaho-calculator-step.md",
+      "retrievedAt": "2026-07-16T01:26:58+08:00",
+      "usageBoundary": "该短摘录位于 Calculator 的 Calculation 字段说明中，必须与 Calculator 步骤上下文合并理解。",
+      "supportsClaims": [
+        "函数是在 Calculator 步骤配置中选择的局部处理逻辑。"
+      ]
+    },
+    {
+      "evidenceId": "q081-evidence-11",
+      "sourceId": "pentaho-modified-javascript-functions-q081",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview/modified-java-script-value.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Modified Java Script Value"
+      },
+      "excerpt": "The **Modified Java Script Value** step provides a user interface for building JavaScript expressions you can use to create or modify fields.",
+      "excerptSha256": "sha256:94ca197039820d3b9c6842ac833697691a0af72ff14b0b43522faa287f526155",
+      "sourceArtifactSha256": "sha256:f3d55d4fce193d4c80740d22c3b2d26d754a477bcc0baa8ec02b79a7af7236dc",
+      "localRelativePath": "data/ai-trainer-content/questions/q081/evidence/pentaho-modified-javascript-step.md",
+      "retrievedAt": "2026-07-16T01:26:58+08:00",
+      "usageBoundary": "用于说明脚本表达式位于 Modified Java Script Value 步骤并处理字段；不把 JavaScript 表达式等同于转换参数。",
+      "supportsClaims": [
+        "脚本函数和表达式属于步骤级字段处理。",
+        "函数可以用于转换内部，但不是工程级属性。"
+      ]
+    },
+    {
+      "evidenceId": "q081-evidence-12",
+      "sourceId": "pentaho-modified-javascript-functions-q081",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview/modified-java-script-value.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Java script functions pane"
+      },
+      "excerpt": "* **Transform Functions**: built-in helper functions (implemented in Java) with sample scripts.",
+      "excerptSha256": "sha256:8216a1be12244f3d26b5d924f41cf85fb767ebdba4e43d0e20d7a81497c43fd8",
+      "sourceArtifactSha256": "sha256:f3d55d4fce193d4c80740d22c3b2d26d754a477bcc0baa8ec02b79a7af7236dc",
+      "localRelativePath": "data/ai-trainer-content/questions/q081/evidence/pentaho-modified-javascript-step.md",
+      "retrievedAt": "2026-07-16T01:26:58+08:00",
+      "usageBoundary": "仅证明脚本步骤的 functions pane 提供 Transform Functions；不将这些函数外推为 Transformation Properties 页签。",
+      "supportsClaims": [
+        "函数可作为脚本步骤中的内建辅助能力。",
+        "D 对应的是步骤级局部逻辑。"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "转换与配置层级",
+        "teachingPurpose": "先建立工程级与步骤级两个层级，避免仅凭‘函数也能用于转换’作答。",
+        "visualElement": "顶层 PDI Transformation 分叉到青色 Transformation Properties 和橙色 Step / Expression，两侧以箭头表达父子关系。"
+      },
+      {
+        "concept": "A、B、C 的工程级归属",
+        "teachingPurpose": "把名称、参数、日志分别映射到官方属性页签及具体配置字段。",
+        "visualElement": "左侧三列卡片依次显示 Transformation tab、Parameters tab、Logging tab，并列出名称、默认值、连接和表等关键字段。"
+      },
+      {
+        "concept": "D 的步骤级边界",
+        "teachingPurpose": "说明函数不是完全不能出现在转换中，而是位于具体步骤的局部数据处理配置。",
+        "visualElement": "右侧输入字段到 Calculator / Script Step 再到输出字段的箭头链，并把 D 函数连接到步骤节点。"
+      },
+      {
+        "concept": "四选项对比结论",
+        "teachingPurpose": "把否定问法转化为清晰的层级归属比较，突出 D 的唯一性。",
+        "visualElement": "底部 A、B、C 青色工程设置卡与 D 橙色非工程级属性卡并排，结论条明确标出答案 D。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/10.2-data-integration/data-integration-perspective-in-the-pdi-client/work-with-transformations-cp/configure-transformation-properties",
+          "decision": "rejected",
+          "reason": "官方属性页适合核验名称、参数和日志，但页面截图按页签分散，不能在一张图上呈现工程级与步骤级函数的完整层级对比。"
+        },
+        {
+          "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview/calculator",
+          "decision": "rejected",
+          "reason": "Calculator 官方页只覆盖函数步骤配置，缺少 Transformation Properties 与 A、B、C 的并列关系。"
+        },
+        {
+          "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview/modified-java-script-value",
+          "decision": "rejected",
+          "reason": "脚本步骤官方页能证明 functions pane 的局部性，但不能单独承担四选项工程层级比较。"
+        }
+      ],
+      "rejectionSummary": "没有单张官方图同时覆盖 Transformation Properties 的名称、参数、日志和步骤函数边界，因此基于已核验的官方文字证据生成一张横版层级板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q081/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q081/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:efec3c7fdc4d2818bd25eddf0d831144df1a67fb1a617481f80ba460f8df8592",
+      "requiredStructures": [
+        "hierarchy",
+        "structure",
+        "comparison",
+        "relationships",
+        "flow",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q081-teaching.webp",
+    "publishedWebpSha256": "sha256:c77f547bea0231a198d9640206676450ff55c1cef74517d92cdd08b20cb8e3aa",
+    "instructionalSummary": "1600×1000 横版板书从 PDI Transformation 根节点分出工程级属性和步骤级表达式两支：左侧把 A 名称、B 参数、C 日志映射到对应属性页签，右侧展示字段经过 Calculator 或 Script Step 使用函数的局部流程；底部四卡对比明确 D 不属于工程级属性。"
+  },
+  "createdAt": "2026-07-16T01:36:58+08:00"
+}

@@ -1,0 +1,12 @@
+Source: Better performance with tf.function
+Publisher: TensorFlow
+URL: https://www.tensorflow.org/guide/function?hl=en
+Retrieved: 2026-07-16T07:52:21.1782360+08:00
+
+Eager and graph trade-off
+The user interface is intuitive and flexible (running one-off operations is much easier and faster), but this can come at the expense of performance and deployability.
+
+Controlling retracing
+If your tf.function retraces a new graph for every call, you'll find that your code executes more slowly than if you didn't use tf.function.
+Retracing, which is when your tf.function creates more than one trace, helps ensure that TensorFlow generates correct graphs for each set of inputs.
+

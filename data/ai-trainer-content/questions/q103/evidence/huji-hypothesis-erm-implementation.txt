@@ -1,0 +1,15 @@
+Source: Understanding Machine Learning: From Theory to Algorithms
+Authors: Shai Shalev-Shwartz; Shai Ben-David
+Publisher: Cambridge University Press; author-hosted at Hebrew University of Jerusalem
+URL: https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/understanding-machine-learning-theory-algorithms.pdf
+Locator: PDF physical pages 35–36 and 103, sections 2.3 “Empirical Risk Minimization with Inductive Bias” and 8.2.1 “Finite Classes”
+Retrieved: 2026-07-16T06:26:23.9631144+08:00
+
+Exact excerpts:
+1. The learner should choose in advance (before seeing the data) a set of predictors. This set is called a hypothesis class and is denoted by H. Each h ∈ H is a function mapping from X to Y.
+2. For a given class H, and a training sample, S, the ERM_H learner uses the ERM rule to choose a predictor h ∈ H, with the lowest possible error over S.
+3. ERM_H(S) ∈ argmin_{h∈H} L_S(h)
+4. A straightforward approach for implementing the ERM rule over a finite hypothesis class is to perform an exhaustive search. That is, for each h ∈ H we calculate the empirical risk, L_S(h), and return a hypothesis that minimizes the empirical risk.
+
+Transcription note: PDF 的断行、下标和 argmin 分行公式已规范为连续 plain Unicode；引文措辞未作改写。
+Use boundary: 用于说明假设空间由预测函数组成、ERM 是按训练误差选择预测器的准则，并且同一准则可由穷举搜索这种具体算法实现。穷举搜索只是有限假设类上的一种实现，不代表实际统计学习都采用穷举，也不保证训练误差最小即可避免过拟合。

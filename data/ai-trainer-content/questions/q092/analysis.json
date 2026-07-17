@@ -1,0 +1,466 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 92,
+  "inputContentHash": "sha256:1e50794bec8ebddba6c4d5c8b00002e136017ff8c615f25690a8ae16a6fcf6b3",
+  "authorAgent": "author:q092-semi-supervised-algorithm-boundary-20260716",
+  "classification": {
+    "chapter": "机器学习与深度学习",
+    "knowledgePoint": "半监督学习算法边界",
+    "secondaryChapter": "普通算法与半监督变体的命名限定",
+    "difficulty": "中等",
+    "tags": [
+      "半监督学习",
+      "自训练",
+      "Co-training",
+      "DBSCAN",
+      "SVM",
+      "S3VM",
+      "伪标签",
+      "密度聚类",
+      "最大间隔",
+      "题目歧义"
+    ]
+  },
+  "answerDecision": {
+    "originalAnswer": "D",
+    "proposedAnswer": null,
+    "gradingAnswer": null,
+    "status": "ambiguous",
+    "reason": "原答案 D 有直接依据：未加限定词的 SVM 通常指普通监督学习方法，使用训练样本 X 与类别标签 y，不能因为另有 S3VM/TSVM 这种半监督变体就把普通 SVM 自动解释为半监督。可是 B 同样直接满足题干：DBSCAN 是基于密度扩展簇的无监督聚类，不属于半监督学习。A 自训练通过迭代伪标注未标记数据形成半监督分类器；C 若按题库常见含义解释为 Co-training，则是两个视图上的分类器迭代交换未标记样本标签的半监督方法。因此当前单选题有 B、D 两个成立选项，原答案 D 可解释但不唯一；不能机械改成唯一 B，也不能在单选数据结构中强行写入 BD。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "D",
+      "newAnswer": null,
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "本题不是只背算法名称，而是判断训练信号和名称限定：自训练、Co-training 明确利用有标签与无标签样本，属于半监督；DBSCAN 不使用类别标签 y，属于无监督聚类；未加限定词的普通 SVM 使用有标签样本做最大间隔学习，属于监督学习。S3VM/TSVM 是另有专名的半监督变体，不能反向改写普通 SVM 的默认含义。",
+    "reasoningSteps": [
+      "先抓题干中的否定条件：要找的是‘不属于半监督学习’，只要一个方法属于纯无监督或普通监督，它就会命中；这是排除式单选，最终还必须检查唯一性。",
+      "判断 A 自训练：它以一个监督分类器为基础，先用有标签样本训练，再给未标记样本预测伪标签，将满足置信阈值的样本加入训练集并迭代重训。未标记数据实际参与学习，因此 A 是典型半监督方法。",
+      "判断 C 联合训练：在该组选项语境中应按 Co-training/协同训练理解。它在两个不同视图上训练分类器，并迭代交换对未标记样本产生的高置信标签，属于半监督方法。",
+      "判断 B DBSCAN：它按局部密度寻找核心样本并沿密度可达关系扩展簇，训练接口中的类别标签 y 不参与拟合。聚类算法本质上属于无监督学习，因此 B 明确不属于半监督。",
+      "判断 D 普通 SVM：标准 SVM 被定义为监督学习方法，分类时输入训练样本 X 和类别标签 y，并寻找最大间隔超平面。未加限定词的 SVM 不是半监督算法，所以 D 也命中题干。",
+      "处理容易混淆的特殊变体：S3VM/TSVM 会让有标签与无标签样本共同影响间隔目标，是半监督支持向量机；它有明确限定词、数据契约和非凸优化性质，不能与普通 SVM 混为同义词。",
+      "回到单选唯一性：A、C 不命中，B、D 同时命中。原答案 D 不是事实错误，但遗漏了同样成立的 B，因此当前题面不具备唯一计分答案。",
+      "修题时必须保留语义闭环：若要唯一 D，可把 B 换成 Label Propagation；若要唯一 B，可把 D 改为 S3VM/TSVM；也可改为多选并将 B、D 共同设为答案。C 最好同时写成‘协同训练（Co-training）’，消除‘联合训练’的泛化歧义。"
+    ],
+    "terminology": [
+      {
+        "term": "半监督学习",
+        "definition": "同时利用少量有标签样本和较多无标签样本进行学习的范式。",
+        "mechanism": "模型从标签提供的监督信号出发，再通过伪标签、一致性、图结构或间隔约束等机制吸收无标签数据中的结构。",
+        "boundary": "同时存在有标签与无标签数据还不够，未标记数据必须实际影响训练目标或参数；只在训练后对无标签数据做预测仍是普通监督学习。",
+        "relatedConcepts": ["监督学习", "无监督学习", "伪标签", "标签传播"]
+      },
+      {
+        "term": "有标签数据 L",
+        "definition": "每个训练样本同时包含特征 x 与已知目标 y 的集合，常记为 L={(x,y)}。",
+        "mechanism": "标签 y 提供分类或回归的直接监督信号，用于计算损失并约束决策边界。",
+        "boundary": "聚类输出的簇编号是算法结果，不等同于训练前提供的真实类别标签 y。",
+        "relatedConcepts": ["类别标签", "训练集", "监督损失"]
+      },
+      {
+        "term": "无标签数据 U",
+        "definition": "只有输入特征 x、没有已知目标 y 的样本集合，常记为 U={x}。",
+        "mechanism": "半监督方法通过数据分布、相似关系或模型高置信预测让 U 参与训练。",
+        "boundary": "无标签数据既可用于半监督学习，也可单独用于无监督学习；数据是否无标签不能独自决定算法范式。",
+        "relatedConcepts": ["半监督学习", "聚类", "数据分布"]
+      },
+      {
+        "term": "伪标签",
+        "definition": "模型为原本无标签的样本生成的临时预测标签。",
+        "mechanism": "自训练按置信度筛选伪标签，将选中的样本并入有标签集后重新拟合模型。",
+        "boundary": "伪标签不是人工确认的真值；早期错误会被后续迭代放大，因此通常需要阈值、校准或一致性约束。",
+        "relatedConcepts": ["自训练", "置信度", "确认偏差"]
+      },
+      {
+        "term": "自训练（Self-training）",
+        "definition": "用模型自己的高置信预测逐步扩充训练标签的半监督元学习过程。",
+        "mechanism": "以 L 训练基础分类器，对 U 生成伪标签，筛选并加入 L，再循环训练，直至没有新样本或达到迭代上限。",
+        "boundary": "基础分类器本身可以是监督算法；只有进入伪标注循环并让 U 参与后，整个 Self-training 包装才是半监督方法。",
+        "relatedConcepts": ["伪标签", "基础估计器", "置信阈值"]
+      },
+      {
+        "term": "协同训练（Co-training）",
+        "definition": "在同一对象的两个不同视图上训练分类器并相互补充未标记样本标签的半监督方法。",
+        "mechanism": "分类器 f1、f2 分别基于 View 1、View 2 学习，再把各自高置信预测提供给对方并迭代更新。",
+        "boundary": "经典 Co-training 依赖具有互补信息的视图及相应假设；‘联合训练’若只是泛指同时优化多个模型，不一定属于 Co-training。",
+        "relatedConcepts": ["多视图学习", "伪标签", "条件独立"]
+      },
+      {
+        "term": "视图（View）",
+        "definition": "描述同一实例的一组特征表示，例如网页正文与链接信息。",
+        "mechanism": "不同视图上的分类器可从各自信息中选取高置信样本，并向另一个视图提供补充监督信号。",
+        "boundary": "视图不是随意把同一特征复制两份；若两个视图高度重复且错误相关，协同训练的互补收益会减弱。",
+        "relatedConcepts": ["多模态", "特征表示", "Co-training"]
+      },
+      {
+        "term": "DBSCAN",
+        "definition": "Density-Based Spatial Clustering of Applications with Noise，一种基于密度的聚类算法。",
+        "mechanism": "算法寻找高密度区域中的核心点，通过密度可达关系扩展簇，并把不能归入簇的样本标为噪声。",
+        "boundary": "DBSCAN 输出的 labels_ 是簇归属，不是训练所用类别真值；标准 DBSCAN 不使用类别标签 y，属于无监督学习。",
+        "relatedConcepts": ["密度聚类", "核心点", "边界点", "噪声点"]
+      },
+      {
+        "term": "核心点、边界点与噪声点",
+        "definition": "DBSCAN 根据 ε 邻域内样本数量划分的三类点。核心点邻域足够密集，边界点可达核心簇但自身不够密集，噪声点暂不属于任何簇。",
+        "mechanism": "从核心点出发不断连接密度可达样本形成簇，边界点被吸收，剩余离群样本标为噪声。",
+        "boundary": "噪声标签 -1 是聚类结果标记，不代表已知的监督类别。",
+        "relatedConcepts": ["ε 邻域", "min_samples", "密度可达"]
+      },
+      {
+        "term": "支持向量机（SVM）",
+        "definition": "一组以间隔最大化为核心的监督学习方法，可用于分类、回归和异常检测。",
+        "mechanism": "在分类问题中，SVM 使用带类别标签的样本寻找使两侧最近样本距离最大的分离超平面，最近的关键样本称支持向量。",
+        "boundary": "题目只写 SVM 时通常指普通监督 SVM；若要表达半监督变体，应明确写 S3VM 或 TSVM。",
+        "relatedConcepts": ["超平面", "支持向量", "核函数", "间隔"]
+      },
+      {
+        "term": "最大间隔与支持向量",
+        "definition": "最大间隔是让决策超平面与最近训练样本之间距离尽可能大的原则；决定该边界的最近样本是支持向量。",
+        "mechanism": "优化目标在分类误差与间隔宽度之间权衡，支持向量直接决定决策函数。",
+        "boundary": "最大间隔思想既可出现在普通 SVM，也可扩展到 S3VM；是否利用未标记样本才是本题的范式边界。",
+        "relatedConcepts": ["决策边界", "泛化", "软间隔"]
+      },
+      {
+        "term": "S3VM/TSVM",
+        "definition": "Semi-Supervised SVM 或 Transductive SVM，明确利用有标签与无标签样本的半监督最大间隔变体。",
+        "mechanism": "除拟合 L 中的已知类别外，还让 U 的预测分配和低密度分隔影响间隔目标。",
+        "boundary": "S3VM/TSVM 与未加限定词的普通 SVM 不是同义词，且其优化通常比普通 SVM 更复杂并可能是非凸的。",
+        "relatedConcepts": ["半监督分类", "低密度分隔", "非凸优化"]
+      },
+      {
+        "term": "算法名称限定词",
+        "definition": "用于明确一个算法具体范式、目标或数据条件的修饰语，例如 ordinary、semi-supervised、transductive。",
+        "mechanism": "限定词改变算法所用数据和目标函数，从而改变其监督信号归类。",
+        "boundary": "不能因为某算法族存在特殊半监督变体，就把不带限定词的基础名称自动解释为该变体。",
+        "relatedConcepts": ["SVM", "S3VM", "术语消歧"]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "自训练正是半监督方法：监督基础分类器对无标签样本产生伪标签，满足阈值的样本加入训练集并迭代重训。题干问‘不属于半监督’，所以 A 不应被选。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "partially-correct",
+        "reason": "DBSCAN 根据密度寻找核心样本并扩展簇，类别标签 y 不参与训练；官方示例也明确把聚类算法归为无监督学习。因此 B 独立满足‘不属于半监督’。标为部分正确不是事实不确定，而是因为本题被设为单选且 D 也同时成立，B 无法成为唯一计分答案。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "若按该组选项语境把‘联合训练’解释为 Co-training/协同训练，它通过两个视图上的分类器迭代交换未标记样本标签，是公认的半监督方法，因此不命中题干。为避免泛称歧义，题面宜写全‘协同训练（Co-training）’。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "partially-correct",
+        "reason": "未加限定词的普通 SVM 使用样本 X 和类别标签 y 学习最大间隔边界，属于监督学习，因而也满足‘不属于半监督’。S3VM/TSVM 是另有专名的半监督变体，不能用它覆盖普通 SVM。D 与原答案一致，但因 B 同时成立而不具唯一性。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "监督、无监督与半监督的训练信号",
+      "Self-training 伪标签循环",
+      "Co-training 多视图假设",
+      "DBSCAN 密度可达与噪声",
+      "SVM 最大间隔与支持向量",
+      "S3VM/TSVM 的低密度分隔",
+      "基础算法与特殊变体的命名边界",
+      "单选题唯一性审查"
+    ],
+    "commonPitfalls": [
+      "只核对原答案 D，不继续检查其他选项。否定式单选必须在判定一个命中项后继续做唯一性检查，本题 B 也明确命中。",
+      "把 DBSCAN 的簇编号 labels_ 当成监督标签。它是聚类后的输出，不是训练前提供并参与损失计算的类别 y。",
+      "看到 S3VM 属于半监督，就把所有 SVM 都归入半监督。普通 SVM 与 S3VM/TSVM 的输入数据和优化目标不同，限定词不能省略。",
+      "把基础分类器属于监督与 Self-training 整体属于半监督看成矛盾。监督分类器被伪标签循环包装后，未标记数据开始影响训练，整体范式已经改变。",
+      "把‘联合训练’理解成任意联合优化。此处只有按 Co-training/协同训练解释才有明确半监督含义，题面最好补全中英文专名。",
+      "为了得到唯一答案而把原答案改成 B。当前事实支持的是 B、D 并存，应修题或改多选，而不是换一个仍不唯一的单选答案。"
+    ],
+    "memoryAid": "看数据怎么进模型：自训练是‘自己贴标签再循环’，Co-training 是‘两个视图互相贴标签’，DBSCAN 是‘不看 y 按密度抱团’，普通 SVM 是‘看 y 拉最大间隔线’；只有写成 S3VM/TSVM，未标记点才进入 SVM 的半监督变体。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q092-evidence-01",
+      "sourceId": "scikit-self-training-q092",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/modules/generated/sklearn.semi_supervised.SelfTrainingClassifier.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "SelfTrainingClassifier"
+      },
+      "excerpt": "Self-training classifier.",
+      "excerptSha256": "sha256:0c7264a8a2760df39f6353ea7147d34268256e9dbc85544f300bb13ae47da188",
+      "sourceArtifactSha256": "sha256:ba5fb101bb53fc42ca445e5f12b56e54fa8a3d9f3a0490177a7b88f9a9ccedec",
+      "localRelativePath": "data/ai-trainer-content/questions/q092/evidence/scikit-self-training.txt",
+      "retrievedAt": "2026-07-16T03:07:01.2864378+08:00",
+      "usageBoundary": "用于直接确认 Self-training 的算法名称与分类器身份；具体半监督机制由下一条证据补足。",
+      "supportsClaims": [
+        "A 指向 Self-training 方法。"
+      ]
+    },
+    {
+      "evidenceId": "q092-evidence-02",
+      "sourceId": "scikit-self-training-q092",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/modules/generated/sklearn.semi_supervised.SelfTrainingClassifier.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "SelfTrainingClassifier"
+      },
+      "excerpt": "This metaestimator allows a given supervised classifier to function as a semi-supervised classifier, allowing it to learn from unlabeled data. It does this by iteratively predicting pseudo-labels for the unlabeled data and adding them to the training set.",
+      "excerptSha256": "sha256:0ad37f052ba52b1c944b7a34ce456cd98dc4e1c3c61889844473363159b4815e",
+      "sourceArtifactSha256": "sha256:ba5fb101bb53fc42ca445e5f12b56e54fa8a3d9f3a0490177a7b88f9a9ccedec",
+      "localRelativePath": "data/ai-trainer-content/questions/q092/evidence/scikit-self-training.txt",
+      "retrievedAt": "2026-07-16T03:07:01.2864378+08:00",
+      "usageBoundary": "用于说明监督基础分类器只有经过自训练包装并迭代使用未标记数据后，整体才成为半监督分类器。",
+      "supportsClaims": [
+        "A 属于半监督学习。",
+        "自训练通过伪标签循环利用无标签数据。",
+        "基础分类器与整个元估计器可属于不同范式层级。"
+      ]
+    },
+    {
+      "evidenceId": "q092-evidence-03",
+      "sourceId": "scikit-dbscan-unsupervised-q092",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/auto_examples/cluster/plot_dbscan.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Demo of DBSCAN clustering algorithm"
+      },
+      "excerpt": "DBSCAN (Density-Based Spatial Clustering of Applications with Noise) finds core samples in regions of high density and expands clusters from them. This algorithm is good for data which contains clusters of similar density.",
+      "excerptSha256": "sha256:d7d609eda056f8df6f07e3cb1cf6bbe395b9baa202e143f187290f065140783a",
+      "sourceArtifactSha256": "sha256:6a6c814d9de76bc5313dc42840844259a71d542b4919a1029e0547c8d197cefc",
+      "localRelativePath": "data/ai-trainer-content/questions/q092/evidence/scikit-dbscan-unsupervised.txt",
+      "retrievedAt": "2026-07-16T03:07:01.2864378+08:00",
+      "usageBoundary": "用于定义 DBSCAN 的高密度核心样本与簇扩展机制；不把相近密度说成算法适用的必要条件。",
+      "supportsClaims": [
+        "DBSCAN 是基于密度的聚类算法。",
+        "DBSCAN 从核心点沿密度关系扩展簇。"
+      ]
+    },
+    {
+      "evidenceId": "q092-evidence-04",
+      "sourceId": "scikit-dbscan-unsupervised-q092",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/auto_examples/cluster/plot_dbscan.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Compute DBSCAN"
+      },
+      "excerpt": "Clustering algorithms are fundamentally unsupervised learning methods.",
+      "excerptSha256": "sha256:c02e91515d783c5a6920a8580d46050bf57b2e63b7004750516c02a1ce63728d",
+      "sourceArtifactSha256": "sha256:6a6c814d9de76bc5313dc42840844259a71d542b4919a1029e0547c8d197cefc",
+      "localRelativePath": "data/ai-trainer-content/questions/q092/evidence/scikit-dbscan-unsupervised.txt",
+      "retrievedAt": "2026-07-16T03:07:01.2864378+08:00",
+      "usageBoundary": "用于确认标准聚类的无监督属性；不否认存在约束聚类、半监督聚类等带额外监督信号的专门变体。",
+      "supportsClaims": [
+        "标准 DBSCAN 属于无监督学习。",
+        "B 满足‘不属于半监督’。"
+      ]
+    },
+    {
+      "evidenceId": "q092-evidence-05",
+      "sourceId": "pmlr-co-training-q092",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://proceedings.mlr.press/v70/ma17b.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Abstract"
+      },
+      "excerpt": "Co-training is a well-known semi-supervised learning approach which trains classifiers on two different views and exchanges labels of unlabeled instances in an iterative way.",
+      "excerptSha256": "sha256:696f1b2fd2c56d20bab8138460b3300365487119a144d1dd2560fbbdf4d9b93b",
+      "sourceArtifactSha256": "sha256:215c4bf2c4dfe41ae24df90742d995358218429c63abfc84787963cc2aa9f70f",
+      "localRelativePath": "data/ai-trainer-content/questions/q092/evidence/pmlr-co-training.txt",
+      "retrievedAt": "2026-07-16T03:07:01.2864378+08:00",
+      "usageBoundary": "用于把题目中的‘联合训练’按 Co-training/协同训练解释，并界定其两视图迭代交换标签机制；不把任意联合训练过程都视为 Co-training。",
+      "supportsClaims": [
+        "Co-training 属于半监督学习。",
+        "Co-training 使用两个不同视图。",
+        "Co-training 迭代交换未标记实例的标签。"
+      ]
+    },
+    {
+      "evidenceId": "q092-evidence-06",
+      "sourceId": "scikit-svm-supervised-q092",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/modules/svm.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "1.4. Support Vector Machines"
+      },
+      "excerpt": "Support vector machines (SVMs) are a set of supervised learning methods used for classification, regression and outliers detection.",
+      "excerptSha256": "sha256:0a68c8720f12d2dfbcce3d792a39d3419bb48fc27e77aa43d13afc5b5cc575b1",
+      "sourceArtifactSha256": "sha256:4a14f8071b2885286bb9d10cb64c515d1601e5967c8749be0a973cc47ad39d4c",
+      "localRelativePath": "data/ai-trainer-content/questions/q092/evidence/scikit-svm-supervised.txt",
+      "retrievedAt": "2026-07-16T03:07:01.2864378+08:00",
+      "usageBoundary": "用于确认未加限定词的普通 SVM 默认属于监督学习方法；不将这一定义外推到明确命名的 S3VM/TSVM。",
+      "supportsClaims": [
+        "普通 SVM 属于监督学习。",
+        "D 满足‘不属于半监督’。"
+      ]
+    },
+    {
+      "evidenceId": "q092-evidence-07",
+      "sourceId": "scikit-svm-supervised-q092",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/modules/svm.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "1.4.1. Classification"
+      },
+      "excerpt": "As other classifiers, SVC, NuSVC and LinearSVC take as input two arrays: an array X holding the training samples, and an array y of class labels.",
+      "excerptSha256": "sha256:517ea5c2901b80aa4e3ddae0a70f9b7bdfed1bded7df661dee5a10d3a12fa0c9",
+      "sourceArtifactSha256": "sha256:4a14f8071b2885286bb9d10cb64c515d1601e5967c8749be0a973cc47ad39d4c",
+      "localRelativePath": "data/ai-trainer-content/questions/q092/evidence/scikit-svm-supervised.txt",
+      "retrievedAt": "2026-07-16T03:07:01.2864378+08:00",
+      "usageBoundary": "用于说明普通 SVM 分类的输入包含类别标签 y；SVM 还包括回归等任务，此摘录只描述分类实现。",
+      "supportsClaims": [
+        "普通 SVM 分类依赖有标签训练样本。",
+        "聚类簇编号与 SVM 训练标签 y 的角色不同。"
+      ]
+    },
+    {
+      "evidenceId": "q092-evidence-08",
+      "sourceId": "jmlr-s3vm-boundary-q092",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://jmlr.org/papers/v9/chapelle08a.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Abstract"
+      },
+      "excerpt": "Semi-Supervised Support Vector Machines (S3VMs) are based on applying the margin maximization principle to both labeled and unlabeled examples.",
+      "excerptSha256": "sha256:e3fdc210a703fdcbd8ce5146a35c80945a1ee62bd463fdca70053245d74a0395",
+      "sourceArtifactSha256": "sha256:c72814be818ee3536db6ddc4d22f7f03f1beead4361e66280eb0cf8aac9dc81e",
+      "localRelativePath": "data/ai-trainer-content/questions/q092/evidence/jmlr-s3vm-boundary.txt",
+      "retrievedAt": "2026-07-16T03:07:01.2864378+08:00",
+      "usageBoundary": "用于定义 S3VM 的有标签与无标签样本共同参与间隔最大化；不据此把不带 S3 前缀的普通 SVM 归入半监督。",
+      "supportsClaims": [
+        "S3VM 是半监督支持向量机。",
+        "S3VM 同时利用有标签与无标签样本。",
+        "普通 SVM 与 S3VM 需要术语区分。"
+      ]
+    },
+    {
+      "evidenceId": "q092-evidence-09",
+      "sourceId": "jmlr-s3vm-boundary-q092",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://jmlr.org/papers/v9/chapelle08a.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Abstract"
+      },
+      "excerpt": "Unlike SVMs, their formulation leads to a non-convex optimization problem.",
+      "excerptSha256": "sha256:abf4cfd2b4b319eb686791df8b1702a644f81ef24cc699ba72891e887409f73b",
+      "sourceArtifactSha256": "sha256:c72814be818ee3536db6ddc4d22f7f03f1beead4361e66280eb0cf8aac9dc81e",
+      "localRelativePath": "data/ai-trainer-content/questions/q092/evidence/jmlr-s3vm-boundary.txt",
+      "retrievedAt": "2026-07-16T03:07:01.2864378+08:00",
+      "usageBoundary": "用于证明论文明确把 S3VM 的目标与普通 SVM 区分，并指出非凸性质；不同 S3VM 求解器的具体复杂度不由该短摘录穷尽。",
+      "supportsClaims": [
+        "S3VM 与普通 SVM 不是可无条件互换的同义词。",
+        "半监督变体的优化目标具有额外复杂性。"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "半监督训练信号",
+        "teachingPurpose": "先统一展示有标签集合 L 与无标签集合 U，避免只按算法名称猜分类。",
+        "visualElement": "顶部用带正负类别的彩色圆点表示 L，用灰色空心点表示 U，并把数据流分入四条算法路径。"
+      },
+      {
+        "concept": "Self-training 伪标签循环",
+        "teachingPurpose": "展示监督基础分类器为何经过伪标签迭代后成为半监督整体，并提示误差累积。",
+        "visualElement": "左上用训练、预测、置信筛选、加入 L、重训五步闭环和被赋予正负伪标签的灰点表示。"
+      },
+      {
+        "concept": "Co-training 双视图交换",
+        "teachingPurpose": "把 C 的‘联合训练’落到可验证的 Co-training 机制，而不是泛化为任意联合优化。",
+        "visualElement": "中上把同一样本拆成 View 1 与 View 2，两个分类器用交叉箭头交换高置信未标记样本标签。"
+      },
+      {
+        "concept": "DBSCAN 无监督密度聚类",
+        "teachingPurpose": "让学习者看到 DBSCAN 不使用类别 y，而是靠 ε 邻域、核心点与密度可达形成簇。",
+        "visualElement": "左下画两个密度簇、核心点邻域圆、边界点、噪声叉和密度扩展箭头。"
+      },
+      {
+        "concept": "普通 SVM 与 S3VM 限定词边界",
+        "teachingPurpose": "通过输入和决策边界对比，阻止把特殊半监督变体反向套到普通 SVM。",
+        "visualElement": "中下并排画普通 SVM 的有标签点与最大间隔超平面，以及 S3VM/TSVM 中未标记点共同影响间隔的分支，中间以不等号隔开。"
+      },
+      {
+        "concept": "双命中与修题路径",
+        "teachingPurpose": "完成否定式单选的唯一性复核，并给出不篡改事实的三种修题方案。",
+        "visualElement": "右侧表格同等标出 B、D 命中题干，底部菱形判断汇入无唯一答案结论，再分出替换 B、改写 D、改多选三个出口。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://scikit-learn.org/stable/modules/generated/sklearn.semi_supervised.SelfTrainingClassifier.html",
+          "decision": "rejected",
+          "reason": "官方 API 给出自训练的权威文字机制，但页面没有与 Co-training、DBSCAN、普通 SVM 和 S3VM 同屏比较的教学图。"
+        },
+        {
+          "sourceUrl": "https://scikit-learn.org/stable/auto_examples/cluster/plot_dbscan.html",
+          "decision": "rejected",
+          "reason": "官方示例有 DBSCAN 聚类结果图，但只覆盖密度簇和噪声，无法解释四选项与单选唯一性。"
+        },
+        {
+          "sourceUrl": "https://proceedings.mlr.press/v70/ma17b.html",
+          "decision": "rejected",
+          "reason": "PMLR 论文能验证 Co-training 的两视图交换机制，但落地页没有适合本题一屏复习的算法边界板书。"
+        },
+        {
+          "sourceUrl": "https://scikit-learn.org/stable/modules/svm.html",
+          "decision": "rejected",
+          "reason": "官方指南含 SVM 最大间隔说明与示意，但不能单独呈现普通 SVM 和 S3VM 的限定词差别及 B、D 双命中。"
+        },
+        {
+          "sourceUrl": "https://jmlr.org/papers/v9/chapelle08a.html",
+          "decision": "rejected",
+          "reason": "JMLR 摘要可权威区分 S3VM 与普通 SVM，现成页面却没有四算法数据流和修题出口。"
+        }
+      ],
+      "rejectionSummary": "官方文档与同行评审论文分别覆盖了自训练、Co-training、DBSCAN、SVM 和 S3VM 的事实边界，但没有一张现成课件能同时画出 L/U 数据流、四种算法机制、普通 SVM 与半监督变体的限定词差异及 B、D 双命中。因此根据这些证据生成 1600×1000 横版科学板书，并保留提示词、原始 PNG 和发布 WebP 供复核。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "q092-semi-supervised-boundary-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q092/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q092/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:5b8688a4e612ddf54070ad0157f688d2712ca5c9dc7d63fb1d4650e973062d99",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "structure",
+        "hierarchy",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q092-teaching.webp",
+    "publishedWebpSha256": "sha256:66796f9111cdfc4f1c4f05dd45f574768b2561c45bcbf8ac4efd76943debd99f",
+    "instructionalSummary": "板书先用有标签 L 与无标签 U 统一算法输入，再分别展开 Self-training 的伪标签闭环、Co-training 的双视图交换、DBSCAN 的密度簇扩展和普通 SVM 的最大间隔；旁边以 S3VM/TSVM 分支强调限定词改变数据契约，右侧与底部完成 B、D 双命中和三种修题路径。"
+  },
+  "createdAt": "2026-07-16T03:07:01.2864378+08:00"
+}

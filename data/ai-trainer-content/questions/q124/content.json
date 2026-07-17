@@ -1,0 +1,344 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 124,
+  "inputContentHash": "sha256:29585a613c573027f791d36d5b931aa33318eca9d0b4b238188688cafc08f1b3",
+  "authorAgent": "author:q124-tensorflow-install-20260716",
+  "reviewerAgent": "reviewer:q124-zero-contact-blind-20260716",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "B",
+  "authorAnswer": "B",
+  "reviewerAnswer": "B",
+  "finalAnswer": "B",
+  "gradingAnswer": "B",
+  "correction": {
+    "required": false,
+    "originalAnswer": "B",
+    "newAnswer": "B",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "计算机与网络基础",
+    "knowledgePoint": "TensorFlow 安装与环境兼容",
+    "secondaryChapter": null,
+    "difficulty": "中等",
+    "tags": [
+      "TensorFlow",
+      "Python",
+      "GPU",
+      "CPU",
+      "venv",
+      "wheel",
+      "容器"
+    ]
+  },
+  "explanation": {
+    "examPoint": "TensorFlow 安装取决于 Python、操作系统、架构与 wheel 兼容性；CPU、GPU、容器和多机部署均有官方路径。",
+    "reasoningSteps": [
+      "官方推荐 pip 与 venv 创建隔离环境。",
+      "CPU 与 GPU 按平台使用不同安装路径。",
+      "Python 版本和 64 位平台必须匹配支持矩阵。",
+      "不同解释器或 ABI 应分别使用兼容环境，不能在同一环境任意混装。",
+      "官方提供 Docker 镜像，故可在多台兼容主机部署。"
+    ],
+    "terminology": [
+      {
+        "term": "venv",
+        "definition": "Python 标准库中的虚拟环境机制。",
+        "mechanism": "为每个项目创建独立解释器与 site-packages。",
+        "boundary": "隔离依赖，不会消除操作系统或架构兼容要求。",
+        "relatedConcepts": [
+          "pip",
+          "wheel",
+          "Python"
+        ]
+      },
+      {
+        "term": "wheel",
+        "definition": "Python 预构建分发包，带有解释器 ABI 与平台标签。",
+        "mechanism": "pip 根据 Python、OS 和架构标签选择可安装文件。",
+        "boundary": "标签不匹配时不能视为同一环境可混装。",
+        "relatedConcepts": [
+          "ABI",
+          "pip",
+          "架构"
+        ]
+      },
+      {
+        "term": "CPU/GPU 安装路径",
+        "definition": "TensorFlow 针对 CPU 或 GPU 平台提供不同依赖路径。",
+        "mechanism": "CPU 使用 tensorflow-cpu 或 tensorflow；Linux/WSL2 GPU 使用 tensorflow[and-cuda]。",
+        "boundary": "macOS 无官方 GPU 支持，原生 Windows GPU 支持止于 2.10。",
+        "relatedConcepts": [
+          "CUDA",
+          "平台矩阵",
+          "tensorflow-cpu"
+        ]
+      },
+      {
+        "term": "Docker 部署",
+        "definition": "使用官方 TensorFlow 容器镜像封装运行环境。",
+        "mechanism": "容器固定用户态依赖，GPU 构建还需主机 NVIDIA 驱动。",
+        "boundary": "容器隔离不替代主机驱动和硬件要求。",
+        "relatedConcepts": [
+          "镜像",
+          "NVIDIA driver",
+          "多机"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "TensorFlow 提供 CPU 安装路径，不要求必须有 GPU。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "correct",
+        "reason": "可为不同 Python 版本分别创建 venv 并安装对应兼容 wheel。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "官方支持矩阵列出多个 Python 3.x 版本，需按版本匹配而非绝对禁止。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "官方提供 Docker 镜像，可在多台兼容主机或容器部署。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "TensorFlow pip 安装",
+      "Python 支持矩阵",
+      "虚拟环境隔离",
+      "GPU/CUDA 兼容",
+      "Docker 部署"
+    ],
+    "commonPitfalls": [
+      "把同时安装误解为同一环境混装",
+      "忽略 Python ABI、平台和架构标签",
+      "把 GPU 支持当作 TensorFlow 安装前提"
+    ],
+    "memoryAid": "先匹配 Python/平台 wheel，再用各自 venv；CPU、GPU、Docker 分路径。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q124-evidence-01",
+      "sourceId": "tf-pip",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/install/pip",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "venv and pip"
+      },
+      "excerpt": "The venv module is part of Python’s standard library and is the officially recommended way to create virtual environments.",
+      "excerptSha256": "sha256:5423319c07a69dfb2df35d1b8fdc6f2683759fc03177a376cfabaa488c35c1bb",
+      "sourceArtifactSha256": "sha256:0a1b59c1165531bc792dcc54f4dc4a54f46f329291a3749780ce759d3d129bbd",
+      "localRelativePath": "data/ai-trainer-content/questions/q124/evidence/tf-install-pip.md",
+      "retrievedAt": "2026-07-16T10:00:00+08:00",
+      "usageBoundary": "仅支持 venv 官方推荐及隔离环境事实。",
+      "supportsClaims": [
+        "venv 官方推荐",
+        "不同环境应隔离"
+      ]
+    },
+    {
+      "evidenceId": "q124-evidence-02",
+      "sourceId": "tf-install",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/install",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "supported systems"
+      },
+      "excerpt": "TensorFlow is tested and supported on the following 64-bit systems",
+      "excerptSha256": "sha256:39927c6400527d3e5b362600381ea4e432f530b0da7c7fc466bbbc126deabb32",
+      "sourceArtifactSha256": "sha256:c695aab6d0b28a30d6a37500f81ec0cb21891aa24e43fdbce74182dfcb2a4caa",
+      "localRelativePath": "data/ai-trainer-content/questions/q124/evidence/tf-supported-systems.md",
+      "retrievedAt": "2026-07-16T10:00:00+08:00",
+      "usageBoundary": "支持矩阵随版本变化，安装前需核对 Python/OS/架构。",
+      "supportsClaims": [
+        "需匹配 64 位支持系统",
+        "Python/平台兼容边界"
+      ]
+    },
+    {
+      "evidenceId": "q124-evidence-03",
+      "sourceId": "tf-pip",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/install/pip",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "platform support"
+      },
+      "excerpt": "Currently there is no official GPU support for running TensorFlow on MacOS.",
+      "excerptSha256": "sha256:5a4f836aaa190aceaa08b57bf4e8d2a7a3e0444098d492d7deda46f2f91ac852",
+      "sourceArtifactSha256": "sha256:c849a21f95712fa06a9c5cafb048de0554d71aec0a379daf054871cb00608f22",
+      "localRelativePath": "data/ai-trainer-content/questions/q124/evidence/tf-platform-matrix.md",
+      "retrievedAt": "2026-07-16T10:00:00+08:00",
+      "usageBoundary": "仅说明 macOS GPU 边界，不推导 CPU 不可安装。",
+      "supportsClaims": [
+        "GPU 非安装前提",
+        "平台 GPU 兼容矩阵"
+      ]
+    },
+    {
+      "evidenceId": "q124-evidence-04",
+      "sourceId": "tf-install",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/install",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Docker container"
+      },
+      "excerpt": "Run TensorFlow in a Docker container",
+      "excerptSha256": "sha256:31a76b73ad155429a91c7e3528efb8e53a2df7ec3980be54822a50870dae4ade",
+      "sourceArtifactSha256": "sha256:1376de32ebe5a7c5e23e503027d0ab2c92ab8b5c065d96c91f3ef2e58ad83c2a",
+      "localRelativePath": "data/ai-trainer-content/questions/q124/evidence/tf-deployment-topology.md",
+      "retrievedAt": "2026-07-16T10:00:00+08:00",
+      "usageBoundary": "支持容器和多机部署，不代表任意主机硬件均兼容。",
+      "supportsClaims": [
+        "官方 Docker 路径",
+        "多机部署可行"
+      ]
+    },
+    {
+      "evidenceId": "q124-evidence-05",
+      "sourceId": "tf-pip",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/install/pip",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "virtual environment"
+      },
+      "excerpt": "Create a virtual environment with venv",
+      "excerptSha256": "sha256:5b697dc2c5c154b4f945471d80e1e70a0ff4673f71219fe4b9ec33a9f2be2243",
+      "sourceArtifactSha256": "sha256:da44d4062422d4f93dc18c7ac3916cc60f7c82fee4e7a28b4fb5f3546ea448b9",
+      "localRelativePath": "data/ai-trainer-content/questions/q124/evidence/tf-wheel-venv.md",
+      "retrievedAt": "2026-07-16T10:00:00+08:00",
+      "usageBoundary": "结合 wheel/ABI 兼容规则理解隔离安装，不宣称同一环境可混装。",
+      "supportsClaims": [
+        "隔离安装步骤",
+        "wheel 兼容边界"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "CPU/GPU 安装分叉",
+        "teachingPurpose": "展示 GPU 不是安装前提及平台边界。",
+        "visualElement": "左侧分叉为 CPU 与 GPU 路径并标注 macOS/Windows 限制。"
+      },
+      {
+        "concept": "Python wheel 与 venv 隔离",
+        "teachingPurpose": "说明不同解释器需匹配 wheel 并隔离。",
+        "visualElement": "中央矩阵连接 Python 版本、OS/架构与独立 venv。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.tensorflow.org/install",
+          "decision": "rejected",
+          "reason": "官方安装页为文字文档，未覆盖本题全部选项关系。"
+        },
+        {
+          "sourceUrl": "https://www.tensorflow.org/install/pip",
+          "decision": "rejected",
+          "reason": "官方 pip 页无同时呈现多机、容器和兼容矩阵的教学图。"
+        }
+      ],
+      "rejectionSummary": "未找到覆盖全部考点的现成官方图，使用生成板书组织事实；图不作为事实来源。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "q124-tensorflow-install-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q124/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q124/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:87050c4a301e0d38f4f10326f206429c86790afbb7fa3f115974455db2ba2636",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "structure",
+        "comparison",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q124-teaching.webp",
+    "publishedWebpSha256": "sha256:25bdef99c89114e261580ba177d475f4ec39b2f6f76697f6e5ed7c4aac6817f6",
+    "instructionalSummary": "板书展示 CPU/GPU 分叉、Python/OS/架构兼容矩阵、venv 隔离及多机 Docker 部署边界。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "输入哈希一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "题号一致。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者与盲审代理身份分离。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A-D均核对。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "venv、wheel、ABI、平台矩阵及容器边界已覆盖。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "五份TensorFlow官方证据含URL与哈希。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "证据直接支持CPU/GPU、Python、隔离及Docker结论。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书含流程、分叉、矩阵、隔离与箭头。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "PNG sha256:87050c4a301e0d38f4f10326f206429c86790afbb7fa3f115974455db2ba2636; WebP sha256:25bdef99c89114e261580ba177d475f4ec39b2f6f76697f6e5ed7c4aac6817f6"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "板书未将GPU误作安装前提。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "独立答案与作者答案均为B。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "无需纠错。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "无不安全内容。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:4dd24c3ee47491ce396d7b06ff268031aa783c35e7e26c057fd3000b62c31e07",
+    "independentAnswerContentHash": "sha256:be69eefa46d92e390e3c2cec2126875722ca2665d08f9ecc1fa3ccbe7e8f1ff6",
+    "reviewContentHash": "sha256:33aa8cfd3562ebd27a4bca79c69f158e983f4ac565e68680b72c2918db9d5973",
+    "reviewedContentHash": "sha256:4dd24c3ee47491ce396d7b06ff268031aa783c35e7e26c057fd3000b62c31e07",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-16T10:30:00+08:00"
+}

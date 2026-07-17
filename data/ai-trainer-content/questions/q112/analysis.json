@@ -1,0 +1,583 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 112,
+  "inputContentHash": "sha256:f88714568f2e7e8c1ed9bd76ce1c810711b65fbab74caf434c8a3797077e4108",
+  "authorAgent": "author:q112-tensorflow-dataflow-20260716",
+  "classification": {
+    "chapter": "机器学习与深度学习",
+    "knowledgePoint": "TensorFlow 的数据流计算模型",
+    "secondaryChapter": "张量、运算节点、计算图与 eager/graph 执行",
+    "difficulty": "中等",
+    "tags": [
+      "TensorFlow",
+      "数据流编程",
+      "数据流图",
+      "计算图",
+      "张量",
+      "Operation",
+      "eager execution",
+      "graph execution",
+      "tf.function",
+      "C API"
+    ]
+  },
+  "answerDecision": {
+    "originalAnswer": "A",
+    "proposedAnswer": "A",
+    "gradingAnswer": "A",
+    "status": "confirmed",
+    "reason": "TensorFlow 官方系统论文引用页明确说明，TensorFlow 使用 dataflow graphs 表示计算、共享状态及改变状态的运算。官方 tf.Graph API 又把 tf.Operation 定位为计算单元，把 tf.Tensor 定位为在运算之间流动的数据单元；tf.Operation 接收张量输入并产生张量输出。这正对应 A 数据流编程。现代 TensorFlow 2 默认 eager execution，但官方指南说明 tf.function 会捕获 TensorFlow 运算、构建并执行图，因此 eager 是用户侧的立即求值入口，不否定 TensorFlow 的数据流图计算表示。B 文本流编程没有对应这种 Op—Tensor 图语义；C 编译语言是语言/翻译方式类别，不是 TensorFlow 的计算模型；D C 语言只是 TensorFlow 提供 API 和语言绑定的一种入口，官方 C 文档也把它定位为 C API，而非系统的符号计算基础。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "A",
+      "newAnswer": "A",
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "识别 TensorFlow 的数据流计算表示，并区分计算图范式、数据对象、执行模式和实现/API 语言。",
+    "reasoningSteps": [
+      "先抓题干中心语：它问 TensorFlow 的符号数学系统‘基于什么’，是在问计算表示或编程模型，不是在问文件内容类型或某个 API 使用的语言。",
+      "TensorFlow 官方系统论文摘要直接写明，TensorFlow 使用 dataflow graphs 表示计算、共享状态和改变状态的运算，因此答案方向首先锁定数据流。",
+      "在计算图中，节点不是一段文本，而是 tf.Operation 计算单元；边上传递的也不是源代码行，而是 tf.Tensor 数据单元和相应依赖关系。",
+      "张量是具有形状和统一 dtype 的多维数组。输入张量进入 Op 节点，节点完成 MatMul、Add 等变换，再产生输出张量。",
+      "多个 Op 与 Tensor 连接成计算图/数据流图：例如 x 和 W 流入 MatMul 产生 z，z 与 b 流入 Add 产生 y，最终执行得到结果。",
+      "题干使用‘符号数学系统’是对图式计算的概括：图执行时，运算可以先被捕获为图结构，再由运行时按数据与依赖关系执行，而不是每写一行 Python 就必须立即完成所有计算。",
+      "但要补上版本边界：TensorFlow 2 默认开启 eager execution，普通运算通常立即求值，便于交互、调试和逐步观察结果。",
+      "进入 tf.function 后，TensorFlow 会 tracing 普通函数，把其中的 TensorFlow 运算捕获进 tf.Graph，并默认按图执行；因此 graph 模型仍存在，只是推荐入口与 TensorFlow 1 的手工 Session/Graph 工作流不同。",
+      "排除 B：文本流描述文字或文本记录的逐步处理，而 TensorFlow 官方定义的核心对象是张量和运算节点；即使张量 dtype 可以是 string，数据内容是文本也不会把计算模型改名为文本流编程。",
+      "排除 C：编译语言是对程序语言或其翻译执行方式的描述。tf.function 的 tracing、图优化或可选编译属于执行机制，不能把 TensorFlow 这个机器学习平台本身改称一种编译语言。",
+      "排除 D：TensorFlow 确实提供 C API，并可用它构建其他语言绑定；但 API 语言回答‘如何调用’，数据流图回答‘如何表示计算’，二者抽象层级不同。",
+      "完成单选检查：只有 A 能同时解释 dataflow graph、Op 节点、Tensor 边及图执行；B、C、D 分别错在把内容类型、语言类别或接口语言当成计算表示范式。"
+    ],
+    "terminology": [
+      {
+        "term": "TensorFlow",
+        "definition": "面向机器学习等数值计算的开源平台，其系统架构用数据流图表示计算、状态及相关运算。",
+        "mechanism": "开发者通过张量和运算表达计算，运行时可立即执行运算，也可把运算捕获为图后优化和执行。",
+        "boundary": "TensorFlow 不是一种编程语言；它提供 Python、C 等接口，并包含 eager 与 graph 等执行路径。",
+        "relatedConcepts": [
+          "机器学习框架",
+          "数值计算",
+          "运行时",
+          "API"
+        ]
+      },
+      {
+        "term": "数据流编程",
+        "definition": "用数据在运算之间的流动及依赖关系来组织计算的编程/计算表示范式。",
+        "mechanism": "运算节点消费输入数据并产生输出数据，输出继续流向下游节点，连接关系形成可执行图。",
+        "boundary": "数据流不是简单的数据读取管道，也不限定数据必须是数值；关键是数据对象与计算节点之间的依赖关系。",
+        "relatedConcepts": [
+          "数据流图",
+          "依赖边",
+          "节点",
+          "执行调度"
+        ]
+      },
+      {
+        "term": "张量（tf.Tensor）",
+        "definition": "由单一已知数据类型元素组成的多维数组，是 TensorFlow 程序中被传递和操作的核心数据对象。",
+        "mechanism": "张量携带值、dtype 和 shape，作为 Op 的输入或输出沿计算依赖传递。",
+        "boundary": "张量不是计算节点，也不等同计算图；一个张量可以承载数值、布尔值或字符串等内容。",
+        "relatedConcepts": [
+          "dtype",
+          "shape",
+          "输入",
+          "输出"
+        ]
+      },
+      {
+        "term": "运算节点（tf.Operation）",
+        "definition": "计算图中对张量执行计算的节点，可接收零个或多个张量并产生零个或多个张量。",
+        "mechanism": "MatMul、Add 等 Op 按定义读取输入张量，完成具体变换并把结果作为输出张量交给下游。",
+        "boundary": "Op 是图中的计算单元，不是张量本身；控制依赖和副作用还可能带来不直接承载数据的关系。",
+        "relatedConcepts": [
+          "MatMul",
+          "Add",
+          "输入张量",
+          "输出张量"
+        ]
+      },
+      {
+        "term": "计算图/数据流图（tf.Graph）",
+        "definition": "由运算单元、张量数据单元及其依赖关系构成的 TensorFlow 计算表示。",
+        "mechanism": "图记录哪些 Op 需要哪些 Tensor、会生成哪些 Tensor，运行时据此选择和执行产生目标结果所需的计算。",
+        "boundary": "不应机械地把所有 TensorFlow 图都称为简单无环图；控制流、状态和函数会形成更丰富的图语义。TensorFlow 2 也不推荐回到所有代码手工创建低层 Graph 的旧工作流。",
+        "relatedConcepts": [
+          "GraphDef",
+          "依赖关系",
+          "运行时",
+          "图优化"
+        ]
+      },
+      {
+        "term": "符号计算表示",
+        "definition": "先用张量占位/规格、运算和连接关系描述要完成的计算，再在适当阶段对该表示求值或执行。",
+        "mechanism": "tf.function tracing 时捕获 TensorFlow 运算并形成 tf.Graph，图随后可重复执行。",
+        "boundary": "这是图执行语境下的描述；eager execution 中具体张量运算通常立即求值，不能把 TensorFlow 2 全部行为都说成纯静态符号求值。",
+        "relatedConcepts": [
+          "tracing",
+          "ConcreteFunction",
+          "图执行",
+          "立即求值"
+        ]
+      },
+      {
+        "term": "Eager execution",
+        "definition": "调用 TensorFlow 运算时通常立即执行并返回具体结果的执行方式，是 TensorFlow 2 的默认模式。",
+        "mechanism": "Python 控制流和调试体验接近普通命令式代码，单步运算完成后即可观察 EagerTensor 值。",
+        "boundary": "默认 eager 不表示 TensorFlow 放弃计算图；tf.function、部分 tf.data 转换和兼容模式会进入不同执行上下文。",
+        "relatedConcepts": [
+          "立即求值",
+          "EagerTensor",
+          "调试",
+          "命令式执行"
+        ]
+      },
+      {
+        "term": "Graph execution 与 tf.function",
+        "definition": "通过 tf.function 将普通函数中的 TensorFlow 运算捕获为图，并运行该图的执行方式。",
+        "mechanism": "tracing 阶段根据输入签名建立 tf.Graph；执行阶段运行捕获的运算，可复用图并获得优化、部署或跨设备执行能力。",
+        "boundary": "Python 副作用、Python 对象和输入签名可能触发不同 tracing 行为；图执行不保证与 eager 在所有副作用和错误时机上完全相同。",
+        "relatedConcepts": [
+          "tf.function",
+          "tracing",
+          "输入签名",
+          "ConcreteFunction"
+        ]
+      },
+      {
+        "term": "编程语言与计算模型",
+        "definition": "编程语言规定语法、类型和程序表达方式；计算模型说明计算对象如何组织、依赖和执行。",
+        "mechanism": "Python 或 C API 可建立同类 TensorFlow 张量和运算，而运行时仍按数据流图语义表示相关计算。",
+        "boundary": "一种语言可以支持多种计算模型，一个计算模型也可以由多种语言接口表达；两者不能互相替换。",
+        "relatedConcepts": [
+          "Python",
+          "C",
+          "API",
+          "数据流图"
+        ]
+      },
+      {
+        "term": "TensorFlow C API",
+        "definition": "TensorFlow 提供的 C 语言接口，可用于直接调用库或构建其他语言绑定。",
+        "mechanism": "C 程序通过头文件和共享库调用 TensorFlow 运行时功能。",
+        "boundary": "C API 是接入层，不是 TensorFlow 计算表示的上位名称；有 C API 不能推出题干答案是 C 语言。",
+        "relatedConcepts": [
+          "语言绑定",
+          "libtensorflow",
+          "头文件",
+          "共享库"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "correct",
+        "reason": "TensorFlow 官方明确用 dataflow graphs 表示计算；图中的 Op 是计算单元，Tensor 是在 Op 之间流动的数据单元，因此数据流编程完整匹配题干。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "TensorFlow 的‘流’指张量数据和依赖在运算节点之间的流动，不是文本行或字符的流转。即使张量可采用字符串 dtype，也不会把计算范式变成文本流编程。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "编译语言描述语言或翻译执行方式，而 TensorFlow 是计算平台/库。tf.function tracing 或图优化属于执行机制，不能把 TensorFlow 归类为一种编译语言。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "TensorFlow 提供 C API，但官方把它定位为构建其他语言绑定的接口。C 回答调用语言，数据流图回答计算表示，题干所问的是后者。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "TensorFlow dataflow graph",
+      "张量的 dtype 与 shape",
+      "Operation 的输入输出",
+      "计算图的节点与边",
+      "eager execution",
+      "graph execution",
+      "tf.function tracing",
+      "ConcreteFunction 与输入签名",
+      "TensorFlow 1 与 TensorFlow 2 的执行入口差异",
+      "C API 与多语言绑定",
+      "程序语言与计算模型的抽象层级",
+      "图执行中的 Python 副作用边界"
+    ],
+    "commonPitfalls": [
+      "看到 TensorFlow 名称中的 Flow 就理解成文本或文件顺序流。这里流动的是张量数据及计算依赖。",
+      "把 Tensor 当作节点。Tensor 是数据单元，Op 才是执行计算的节点。",
+      "把计算图简化成神经网络结构图。计算图描述具体运算与张量依赖，范围比网络层示意图更底层。",
+      "认为 TensorFlow 2 默认 eager 就不再有图。tf.function 仍会 tracing 并执行 tf.Graph。",
+      "反过来认为 TensorFlow 2 所有运算都必须先手工建静态图。普通代码默认 eager，直接使用低层 Graph/Session 是 TensorFlow 1 风格。",
+      "把 tf.function 称为一种编译语言。它是将函数捕获成图的 API/转换机制，不是一门独立语言。",
+      "因为底层实现或接口涉及 C/C++ 就选择 C 语言。实现语言和计算表示是不同层级。",
+      "把 string Tensor 当成文本流编程的证据。数据元素的 dtype 不改变图中 Op—Tensor 的数据流结构。",
+      "假定 eager 与 graph 在 Python print、列表修改、异常时机等副作用上完全一致。图只捕获 TensorFlow 可表示的运算和受支持副作用。"
+    ],
+    "memoryAid": "看图不看语言：Tensor 是流动的数据，Op 是计算节点，连起来是数据流图；所以选 A 数据流编程。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q112-evidence-01",
+      "sourceId": "tensorflow-dataflow-model-q112",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/about/bib",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "TensorFlow: A System for Large-Scale Machine Learning — Abstract"
+      },
+      "excerpt": "TensorFlow uses dataflow graphs to represent computation, shared state, and the operations that mutate that state.",
+      "excerptSha256": "sha256:6546b18023096998ba5c5aa801ab3fbea3543f7b8b988ab621077b4324fb8660",
+      "sourceArtifactSha256": "sha256:99d9ff474b1ea6bdea1ecccbe26cbe766129dcda82127a330b7d4c3a030207f2",
+      "localRelativePath": "data/ai-trainer-content/questions/q112/evidence/tensorflow-dataflow-model.txt",
+      "retrievedAt": "2026-07-16T06:54:22.0485059+08:00",
+      "usageBoundary": "用于直接确认 TensorFlow 的 dataflow graph 计算表示；论文摘要是系统架构概述，需结合 TensorFlow 2 eager/graph 双模式说明当前入口。",
+      "supportsClaims": [
+        "TensorFlow 使用数据流图表示计算",
+        "A 数据流编程直接匹配官方架构表述",
+        "数据流图是系统计算模型而非接口语言"
+      ]
+    },
+    {
+      "evidenceId": "q112-evidence-02",
+      "sourceId": "tensorflow-graph-api-q112",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/api_docs/python/tf/Graph",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "tf.Graph — class description"
+      },
+      "excerpt": "tf.Operation objects, which represent units of computation",
+      "excerptSha256": "sha256:389806ec8c0d30d8682159f01938f1c9be53126e4d63ac42d935d5c442b2f1f8",
+      "sourceArtifactSha256": "sha256:b6b43a4339d3f0cd924f966991ab295586befb7d8671b5919adb78db9631b6dc",
+      "localRelativePath": "data/ai-trainer-content/questions/q112/evidence/tensorflow-graph-api.txt",
+      "retrievedAt": "2026-07-16T06:54:22.0485059+08:00",
+      "usageBoundary": "用于定义图中 Operation 的计算单元角色；不把这一短语扩大为所有控制依赖和副作用的完整定义。",
+      "supportsClaims": [
+        "Operation 是计算图中的计算单元",
+        "数据流图的节点执行运算",
+        "B 文本流不符合节点角色"
+      ]
+    },
+    {
+      "evidenceId": "q112-evidence-03",
+      "sourceId": "tensorflow-graph-api-q112",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/api_docs/python/tf/Graph",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "tf.Graph — class description"
+      },
+      "excerpt": "tf.Tensor objects, which represent the units of data that flow between operations.",
+      "excerptSha256": "sha256:5a170717d271427bc1d4c8fdbdb36d46db8f9307a99d48141bc15ec2d452a689",
+      "sourceArtifactSha256": "sha256:b6b43a4339d3f0cd924f966991ab295586befb7d8671b5919adb78db9631b6dc",
+      "localRelativePath": "data/ai-trainer-content/questions/q112/evidence/tensorflow-graph-api.txt",
+      "retrievedAt": "2026-07-16T06:54:22.0485059+08:00",
+      "usageBoundary": "用于定义 Tensor 在运算间流动的数据单元角色；数据边之外还可能存在控制依赖，不把图限制为只有一种边。",
+      "supportsClaims": [
+        "Tensor 是在 Operation 之间流动的数据单元",
+        "TensorFlow 的 flow 是张量数据流",
+        "A 能解释图的边语义"
+      ]
+    },
+    {
+      "evidenceId": "q112-evidence-04",
+      "sourceId": "tensorflow-operation-api-q112",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/api_docs/python/tf/Operation",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "tf.Operation — class description"
+      },
+      "excerpt": "takes zero or more Tensor objects as input, and produces zero or more Tensor objects as output.",
+      "excerptSha256": "sha256:c7b2d57157820cd1ae8b00b9d54fb6af54ffd252aa6b2e3563631f1b2c87f775",
+      "sourceArtifactSha256": "sha256:7449e43a22f31317a9f64baac46aae6500e016a0d4087a39f2c4e61ce4e3af70",
+      "localRelativePath": "data/ai-trainer-content/questions/q112/evidence/tensorflow-operation-api.txt",
+      "retrievedAt": "2026-07-16T06:54:22.0485059+08:00",
+      "usageBoundary": "用于说明 Op 的张量输入输出机制；零输入或零输出是合法边界，不要求每个节点与板书示例完全相同。",
+      "supportsClaims": [
+        "Op 接收张量输入并产生张量输出",
+        "张量通过 Op 完成数据变换",
+        "板书 MatMul 和 Add 数据流合理"
+      ]
+    },
+    {
+      "evidenceId": "q112-evidence-05",
+      "sourceId": "tensorflow-tensor-api-q112",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/api_docs/python/tf/Tensor",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "tf.Tensor — class description"
+      },
+      "excerpt": "A tf.Tensor represents a multidimensional array of elements.",
+      "excerptSha256": "sha256:a3d266f611bcdff6e10a46dcdd3f8a69e197c83a4e66f95179265980d9d514e3",
+      "sourceArtifactSha256": "sha256:c9e07758f364f01edf703987b9255162bd7efab24d16636b1e83893b132f152f",
+      "localRelativePath": "data/ai-trainer-content/questions/q112/evidence/tensorflow-tensor-api.txt",
+      "retrievedAt": "2026-07-16T06:54:22.0485059+08:00",
+      "usageBoundary": "用于张量的多维数组定义；不把密集 Tensor 定义扩大到 RaggedTensor、SparseTensor 等所有专用表示。",
+      "supportsClaims": [
+        "张量是多维数组",
+        "张量是数据对象而非编程语言",
+        "图中箭头可标记张量"
+      ]
+    },
+    {
+      "evidenceId": "q112-evidence-06",
+      "sourceId": "tensorflow-tensor-api-q112",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/api_docs/python/tf/Tensor",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "tf.Tensor — dtype description"
+      },
+      "excerpt": "All elements are of a single known data type.",
+      "excerptSha256": "sha256:fafda3c7ef5c52d59f8decd304fc13a5f8fb83964b6d4b60269e44d5bd3bd7b8",
+      "sourceArtifactSha256": "sha256:c9e07758f364f01edf703987b9255162bd7efab24d16636b1e83893b132f152f",
+      "localRelativePath": "data/ai-trainer-content/questions/q112/evidence/tensorflow-tensor-api.txt",
+      "retrievedAt": "2026-07-16T06:54:22.0485059+08:00",
+      "usageBoundary": "用于说明单个张量具有统一 dtype；不同张量可以具有不同 dtype，字符串 dtype 也不改变数据流编程范式。",
+      "supportsClaims": [
+        "单个张量元素具有统一 dtype",
+        "文本只是可能的数据内容类型",
+        "B 不能由 string Tensor 推出"
+      ]
+    },
+    {
+      "evidenceId": "q112-evidence-07",
+      "sourceId": "tensorflow-tensor-api-q112",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/api_docs/python/tf/Tensor",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "tf.Tensor — execution modes"
+      },
+      "excerpt": "TensorFlow supports eager execution and graph execution.",
+      "excerptSha256": "sha256:285ca22926a120cd192975f94ebf6daa425af591c621fb2f3d04e722df53b562",
+      "sourceArtifactSha256": "sha256:c9e07758f364f01edf703987b9255162bd7efab24d16636b1e83893b132f152f",
+      "localRelativePath": "data/ai-trainer-content/questions/q112/evidence/tensorflow-tensor-api.txt",
+      "retrievedAt": "2026-07-16T06:54:22.0485059+08:00",
+      "usageBoundary": "用于确认两种执行方式并存；不宣称 eager 与 graph 的 Python 副作用、异常时机或性能完全相同。",
+      "supportsClaims": [
+        "TensorFlow 同时支持 eager 和 graph execution",
+        "现代边界不能只写纯静态图",
+        "执行模式不改变 A 的系统计算表示判定"
+      ]
+    },
+    {
+      "evidenceId": "q112-evidence-08",
+      "sourceId": "tensorflow-eager-api-q112",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/api_docs/python/tf/executing_eagerly",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "tf.executing_eagerly — description"
+      },
+      "excerpt": "Eager execution is enabled by default",
+      "excerptSha256": "sha256:2f734f4aa268e4c666ee935ec3584593cec190e28e963a212b66c31e3e4f787a",
+      "sourceArtifactSha256": "sha256:767e06b63651ce4dcdcd63003cb02dc3e310084831c6c7c231ac84e4b57e379a",
+      "localRelativePath": "data/ai-trainer-content/questions/q112/evidence/tensorflow-eager-api.txt",
+      "retrievedAt": "2026-07-16T06:54:22.0485059+08:00",
+      "usageBoundary": "用于 TensorFlow 2 的默认执行入口；官方页面列出 tf.function、tf.data 和兼容 API 等例外，因此只作默认情况描述。",
+      "supportsClaims": [
+        "TensorFlow 2 通常默认 eager execution",
+        "普通运算可立即求值",
+        "不能把所有当前代码说成手工静态图"
+      ]
+    },
+    {
+      "evidenceId": "q112-evidence-09",
+      "sourceId": "tensorflow-intro-graphs-q112",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/guide/intro_to_graphs",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Taking advantage of graphs"
+      },
+      "excerpt": "You create and run a graph in TensorFlow by using tf.function",
+      "excerptSha256": "sha256:0ce1469d2d00ec24b59a49366f08d603a3d65fd61cdf443871bec0c686f28727",
+      "sourceArtifactSha256": "sha256:4bada930584b31ec55d4ff46682903aabda521fca3811d94ce5245dc81b5d8e4",
+      "localRelativePath": "data/ai-trainer-content/questions/q112/evidence/tensorflow-intro-graphs.txt",
+      "retrievedAt": "2026-07-16T06:54:22.0485059+08:00",
+      "usageBoundary": "用于 TensorFlow 2 推荐图入口；tf.function 可根据输入类型/签名建立多个图，不把它简化为永远只有一个固定图。",
+      "supportsClaims": [
+        "tf.function 用于创建和运行 TensorFlow 图",
+        "TensorFlow 2 仍保留图执行",
+        "现代入口不同于 TensorFlow 1 直接 Graph/Session 工作流"
+      ]
+    },
+    {
+      "evidenceId": "q112-evidence-10",
+      "sourceId": "tensorflow-intro-graphs-q112",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/guide/intro_to_graphs",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Graph execution vs. eager execution"
+      },
+      "excerpt": "By default, tf.function executes its code as a graph",
+      "excerptSha256": "sha256:4a20b8eebb9d1405f62d0f88f289c92fd94e7757832a2c4521a5dd9ed13c8048",
+      "sourceArtifactSha256": "sha256:4bada930584b31ec55d4ff46682903aabda521fca3811d94ce5245dc81b5d8e4",
+      "localRelativePath": "data/ai-trainer-content/questions/q112/evidence/tensorflow-intro-graphs.txt",
+      "retrievedAt": "2026-07-16T06:54:22.0485059+08:00",
+      "usageBoundary": "用于 tf.function 的默认图执行行为；run_functions_eagerly 可切换行为，故不写成不可变规则。",
+      "supportsClaims": [
+        "tf.function 默认按图执行",
+        "graph execution 与 eager execution 可比较和切换",
+        "图模型是当前 TensorFlow 的有效执行路径"
+      ]
+    },
+    {
+      "evidenceId": "q112-evidence-11",
+      "sourceId": "tensorflow-function-tracing-q112",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/guide/function",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Tracing — What is tracing?"
+      },
+      "excerpt": "all TensorFlow operations (like adding two Tensors) are deferred",
+      "excerptSha256": "sha256:224865588571d25e4435dbc0f2655af0a71d1122acc9ba2b087347aaf3becf02",
+      "sourceArtifactSha256": "sha256:f87293123beee16c492884f8c5781d7e63c654069d8d8f290427c3321dd37b81",
+      "localRelativePath": "data/ai-trainer-content/questions/q112/evidence/tensorflow-function-tracing.txt",
+      "retrievedAt": "2026-07-16T06:54:22.0485059+08:00",
+      "usageBoundary": "用于 tracing 阶段捕获和延后 TensorFlow 运算；Python 副作用、对象和重跟踪规则需要另行处理，不在该短摘录中穷举。",
+      "supportsClaims": [
+        "tf.function tracing 会延后 TensorFlow 运算",
+        "运算可被捕获进计算图",
+        "符号图描述与 eager 立即求值存在阶段差异"
+      ]
+    },
+    {
+      "evidenceId": "q112-evidence-12",
+      "sourceId": "tensorflow-c-api-q112",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/install/lang_c",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Install TensorFlow for C — introduction"
+      },
+      "excerpt": "TensorFlow provides a C API that can be used to build bindings for other languages.",
+      "excerptSha256": "sha256:556aea8e66667563da8d402c372638e55656d3cbce31d6b8a043dc0926373e8c",
+      "sourceArtifactSha256": "sha256:2a89c49eb3535445ae4206d4a0b33e81736c7151408cc4183912c77e006500ab",
+      "localRelativePath": "data/ai-trainer-content/questions/q112/evidence/tensorflow-c-api.txt",
+      "retrievedAt": "2026-07-16T06:54:22.0485059+08:00",
+      "usageBoundary": "用于排除 D；只说明 C API 与语言绑定用途，不据此断言 TensorFlow 全部底层实现语言。",
+      "supportsClaims": [
+        "TensorFlow 提供 C API",
+        "C 是调用/绑定入口而非计算模型名称",
+        "D 与题干抽象层级不匹配"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "张量数据流主链",
+        "teachingPurpose": "把抽象的 dataflow graph 落到可跟随的张量输入、运算和输出路径。",
+        "visualElement": "输入张量x与参数张量W共同进入MatMul，输出张量z与偏置张量b共同进入Add，再由张量y指向执行/结果。"
+      },
+      {
+        "concept": "Operation 节点",
+        "teachingPurpose": "区分执行计算的节点与承载数据的张量。",
+        "visualElement": "MatMul和Add使用琥珀色节点卡片，旁边定义运算Op为接收张量、计算、输出张量。"
+      },
+      {
+        "concept": "Tensor 数据单元",
+        "teachingPurpose": "说明图中流动对象不是文本或源代码，而是具有dtype的多维数组。",
+        "visualElement": "输入、参数、偏置、z、y均用青色标注为张量，下方写统一dtype的多维数组。"
+      },
+      {
+        "concept": "计算图/数据流图边界",
+        "teachingPurpose": "把节点、张量和依赖边作为同一计算表示整体观察。",
+        "visualElement": "紫色圆角括号框住MatMul、Add及连接箭头，并标注计算图/数据流图。"
+      },
+      {
+        "concept": "Eager execution",
+        "teachingPurpose": "防止把历史符号图表述误解为TensorFlow 2所有代码必须先手工建图。",
+        "visualElement": "左侧模式卡写TensorFlow 2默认运算立即求值，并画张量→Op→立即得到结果。"
+      },
+      {
+        "concept": "Graph execution 与 tf.function",
+        "teachingPurpose": "说明现代图入口、tracing和执行阶段仍保留数据流图模型。",
+        "visualElement": "右侧模式卡写tf.function：Tracing捕获运算→构图→执行，并注明图模型仍在、入口与TF1不同。"
+      },
+      {
+        "concept": "四选项角色定位",
+        "teachingPurpose": "逐项区分计算表示、文本内容、语言类别和API语言。",
+        "visualElement": "底部四张等宽卡分别映射A数据流编程、B文本流编程、C编译语言、D C语言，只有A使用绿色边框、勾和正确标签。"
+      },
+      {
+        "concept": "单选结论",
+        "teachingPurpose": "用题干所问计算表示范式回扣唯一答案。",
+        "visualElement": "底部中央写题干问计算表示范式，因此选A数据流编程。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.tensorflow.org/about/bib",
+          "decision": "rejected",
+          "reason": "官方引用页直接核定dataflow graph系统模型，但页面只有论文摘要，没有张量、Op节点、双执行模式和四选项的一体化教学图。"
+        },
+        {
+          "sourceUrl": "https://www.tensorflow.org/api_docs/python/tf/Graph",
+          "decision": "rejected",
+          "reason": "tf.Graph API准确给出Operation和Tensor职责，但页面是长篇接口文档，缺少适合本题单屏讲解的完整数据流和选项对照。"
+        },
+        {
+          "sourceUrl": "https://www.tensorflow.org/guide/intro_to_graphs",
+          "decision": "rejected",
+          "reason": "官方指南包含多段代码和示例图，适合深入学习tf.function，却没有同时呈现题目四项及C API边界。"
+        },
+        {
+          "sourceUrl": "https://www.tensorflow.org/install/lang_c",
+          "decision": "rejected",
+          "reason": "C安装页能证明C是API和绑定入口，但没有Tensor/Op数据流或eager/graph执行模式关系图。"
+        }
+      ],
+      "rejectionSummary": "TensorFlow 官方页面分别提供系统dataflow模型、Graph/Tensor/Operation定义、eager/graph边界和C API用途，但没有一张现成图同时呈现张量→Op节点→计算图→执行结果、两种执行模式与四项定位。因此根据核验事实生成1600×1000横版板书，并保留提示词、源PNG和发布WebP供复核。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q112/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q112/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:5242544ed173009bee6ec577815c3687afcad531806ddff82c146535c17f7260",
+      "requiredStructures": [
+        "flow",
+        "hierarchy",
+        "comparison",
+        "process",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q112-teaching.webp",
+    "publishedWebpSha256": "sha256:07505ce6ee43ea03830fc17d0303c07ab6234a6d05d93e6c9915fb15c1612a68",
+    "instructionalSummary": "板书以x、W、b三个张量经MatMul和Add运算节点产生y并执行为主链，紫色边界把节点、张量和依赖箭头整体标成计算图/数据流图；下方并列TensorFlow 2默认eager立即求值和tf.function tracing后图执行两种模式，底部四项把数据流计算模型与文本内容、语言类别、C API逐一分开，仅标记A正确。"
+  },
+  "createdAt": "2026-07-16T07:05:23.0331662+08:00"
+}

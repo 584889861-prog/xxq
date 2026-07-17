@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 119,
+  "inputContentHash": "sha256:a63363175175d71466dce01df2d41d58a3778557fa6879221b2c5f33246631ac",
+  "reviewerAgent": "reviewer:q119-zero-contact-blind-20260716",
+  "reviewStage": "blind-independent-answer",
+  "independentAnswer": "C",
+  "confidence": "high",
+  "rationale": "TensorFlow 的图执行和经典编程模型用计算图来表达计算；文本、数字和图片都只是可能的数据或呈现形式，不是组织运算及依赖关系的计算结构，因此 C 是唯一匹配题干的选项。",
+  "uncertaintyReasons": [
+    "TensorFlow 2 默认采用 eager execution 作为普通代码入口，不能把所有现代执行都机械描述为用户先手工构图；但 tf.function 等图执行路径仍用计算图表达计算，这一版本边界不影响本题选项唯一性。"
+  ],
+  "blindReviewDeclaration": {
+    "authorAnalysisRead": false,
+    "authorIdentityKnown": false,
+    "allowedInputs": [
+      "question",
+      "questionType",
+      "options"
+    ]
+  },
+  "createdAt": "2026-07-16T07:31:51.6857409+08:00"
+}

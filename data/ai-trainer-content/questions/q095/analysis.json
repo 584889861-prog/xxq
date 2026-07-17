@@ -1,0 +1,457 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 95,
+  "inputContentHash": "sha256:8fc2d0e0866d3626487bfb263c4cfb5a8d044a6f65ef3eb18c87996086f85318",
+  "authorAgent": "author:q095-agent-policy-boundary-20260716",
+  "classification": {
+    "chapter": "机器学习与深度学习",
+    "knowledgePoint": "强化学习智能体的策略组件",
+    "secondaryChapter": "智能体内部要素与环境边界",
+    "difficulty": "容易",
+    "tags": [
+      "强化学习",
+      "智能体",
+      "环境",
+      "策略",
+      "价值函数",
+      "环境模型",
+      "随机策略",
+      "动作分布",
+      "时间步",
+      "期望回报",
+      "概念层级"
+    ]
+  },
+  "answerDecision": {
+    "originalAnswer": "C",
+    "proposedAnswer": "C",
+    "gradingAnswer": "C",
+    "status": "confirmed",
+    "reason": "在强化学习框架中，智能体是学习与决策一侧，环境是问题与动力学一侧；智能体依据策略把当前状态或观测映射为动作或动作分布，并通过学习改进策略以最大化期望回报。官方框架文档还明确说明 agent 可包含一个或多个 policy，因此 C 是直接、稳定的智能体内部决策要素。A 时间只是交互步骤 t、t+1、t+2 的索引；B 环境与智能体是并列交互主体，不在智能体内部；D 分布是概率表示，可作为随机策略输出或环境转移模型 P(s'|s,a) 的形式，却不是与策略同层级的固定组件名。题干把‘由’误写成‘有’，存在语病但不改变四项层级，也不造成答案不唯一，所以确认 C。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "C",
+      "newAnswer": "C",
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "本题考查智能体内部决策要素与强化学习系统其他概念的层级。策略是智能体‘怎样行动’的规则；环境是外部交互对象，时间是序列索引，分布是概率表达形式。不能把强化学习系统中出现的所有名词都当作智能体组成。",
+    "reasoningSteps": [
+      "先修正阅读而不篡改题面：‘智能体有以下部分组成’按语义应读作‘智能体由以下部分组成’。该语病不改变 A 至 D 的名词含义。",
+      "建立最外层边界：强化学习框架有两个主要交互主体——agent 与 environment。环境表示待解决的问题和动力学，agent 表示学习与决策算法；二者连续交互，但 environment 不是 agent 的内部部分。",
+      "跟踪一次交互：在时间步 t，环境提供当前观测 o_t 或状态信息；智能体依据策略 π 选择动作 a_t；环境执行动作后返回奖励 r_{t+1} 和下一观测 o_{t+1}。",
+      "锁定 C 策略：策略把状态或观测映射为动作。确定性策略可写 π(s)=a，随机策略可写 π(a|s)，后者输出动作概率分布。策略直接规定智能体在当前信息下怎样行动。",
+      "确认组件层级：TensorFlow Agents 明确写出 agents can contain one or more policies；Google 术语表也把 agent 定义为使用 policy 最大化环境状态转移所得期望回报的实体。因此 C 不只是相关概念，而是四项中唯一直接属于智能体的决策要素。",
+      "排除 A 时间：t 是环境—智能体循环中的步骤索引，用于区分当前和下一次观测、动作、奖励。时间组织过程，但不是位于智能体边界内的学习或决策模块。",
+      "排除 B 环境：环境持有状态、转移规律和奖励机制，并接收动作、返回后果。agent 与 environment 合成强化学习系统，不能因二者互相作用就说环境组成了智能体。",
+      "排除 D 分布：随机策略可输出 over actions 的分布，环境转移也可由 P(s_{t+1}|s_t,a_t) 描述。‘分布’说明不确定性的数学表示，没有指出是策略、转移、奖励还是初始状态分布，因此不是固定组件名。",
+      "补充但不干扰答案：经典教材在 agent/environment 之外还讨论策略、奖励信号、价值函数和可选环境模型等 RL system subelements；具体 agent 常实现策略，也可能维护价值估计或环境模型。模型是可选，奖励则由环境反馈，不能把四项全部硬塞进 agent。",
+      "区分策略与价值：策略负责选择动作；价值函数 V(s) 或 Q(s,a) 估计长期回报，用于评价和改进策略。价值函数重要但没有出现在本题选项中，也不是所有策略表示都必须显式暴露价值函数。",
+      "区分策略与模型：模型预测环境如何转移和给出奖励，planning agent 可利用模型提前评估动作后果；model-free agent 则不必维护显式环境模型，所以模型属于可选实现。",
+      "完成唯一性检查：A 是过程索引，B 是外部系统另一侧，D 是可用于多个对象的概率表示，只有 C 是明确、稳定的 agent 行动规则。因此原答案 C 唯一且无需修正。"
+    ],
+    "terminology": [
+      {
+        "term": "智能体（Agent）",
+        "definition": "在强化学习中接收环境信息、选择动作并通过学习改进决策以提高期望回报的实体。",
+        "mechanism": "智能体用策略把当前观测或内部信息映射为动作，并依据交互经验更新策略、价值估计或可选模型。",
+        "boundary": "智能体是学习与决策侧，不等于环境；软件控制器同样可以是智能体，不要求具有物理身体。",
+        "relatedConcepts": ["环境", "策略", "动作", "回报"]
+      },
+      {
+        "term": "环境（Environment）",
+        "definition": "智能体之外、接收动作并产生状态转移、观测与奖励的系统。",
+        "mechanism": "在 a_t 作用后，环境按动力学从 s_t 转移到 s_{t+1}，向智能体返回 r_{t+1} 和 o_{t+1}。",
+        "boundary": "环境与智能体共同构成强化学习交互系统，但环境是外部问题侧，不是智能体内部组成。",
+        "relatedConcepts": ["状态转移", "观测", "奖励", "动力学"]
+      },
+      {
+        "term": "策略（Policy）",
+        "definition": "规定智能体在给定状态或观测下选择什么动作的决策规则。",
+        "mechanism": "确定性策略直接给出 a=π(s)，随机策略给出条件分布 π(a|s)，再按该分布选择动作。",
+        "boundary": "策略是规则本身，不等于某一个动作、某次概率值、价值函数或环境模型。",
+        "relatedConcepts": ["确定性策略", "随机策略", "动作选择", "策略优化"]
+      },
+      {
+        "term": "确定性策略",
+        "definition": "对每个输入状态或观测直接指定一个动作的策略。",
+        "mechanism": "常写为 π(s)=a，同一输入在策略不变时产生同一动作。",
+        "boundary": "确定性只描述动作选择规则；环境转移仍可能随机，执行结果不一定确定。",
+        "relatedConcepts": ["贪心策略", "动作映射", "随机环境"]
+      },
+      {
+        "term": "随机策略",
+        "definition": "对每个状态或观测输出动作概率分布的策略。",
+        "mechanism": "常写为 π(a|s)，智能体按照各动作概率采样，可用于探索或处理多解决策。",
+        "boundary": "动作分布是随机策略的输出表示，不代表‘分布’本身就是另一个固定智能体组件。",
+        "relatedConcepts": ["动作分布", "探索", "概率策略"]
+      },
+      {
+        "term": "价值函数",
+        "definition": "估计从某状态或状态—动作对出发能够获得的长期回报期望。",
+        "mechanism": "V(s) 评价状态，Q(s,a) 评价状态—动作对；学习算法可据此比较动作并改进策略。",
+        "boundary": "价值函数回答‘长期有多好’，策略回答‘现在怎样行动’；有些策略方法显式学习价值，有些实现不显式维护价值函数。",
+        "relatedConcepts": ["状态价值", "动作价值", "回报", "Bellman 方程"]
+      },
+      {
+        "term": "环境模型",
+        "definition": "对环境转移和奖励规律的内部预测表示。",
+        "mechanism": "模型可近似 P(s'|s,a) 与 R(s,a,s')，供智能体规划、模拟或预测动作后果。",
+        "boundary": "模型是可选的；model-free 强化学习无需显式建立环境模型，真实环境本身也不等于智能体维护的模型。",
+        "relatedConcepts": ["模型式强化学习", "无模型学习", "规划", "动力学"]
+      },
+      {
+        "term": "奖励信号",
+        "definition": "环境对某次状态—动作—转移给出的即时数值反馈。",
+        "mechanism": "奖励进入回报累计和学习更新，帮助智能体判断行为后果并改进策略。",
+        "boundary": "奖励描述即时好坏，不等于长期价值；它由环境反馈，不应画成智能体自行生成的内部目标值。",
+        "relatedConcepts": ["奖励函数", "回报", "价值函数"]
+      },
+      {
+        "term": "时间步",
+        "definition": "序贯交互中标记当前决策位置的离散索引，常记为 t。",
+        "mechanism": "t、t+1 把 o_t、a_t、r_{t+1}、o_{t+1} 按因果顺序组织成轨迹。",
+        "boundary": "时间步是过程坐标，不是策略、价值网络或学习器那样的智能体内部模块。",
+        "relatedConcepts": ["轨迹", "序贯决策", "回合"]
+      },
+      {
+        "term": "概率分布",
+        "definition": "描述随机变量各可能取值及其概率的数学对象。",
+        "mechanism": "随机策略用 π(a|s) 描述动作分布，随机环境用 P(s'|s,a) 描述后继状态分布。",
+        "boundary": "‘分布’没有指明随机变量和条件，属于表示层概念，不能作为一个固定的智能体组成名称。",
+        "relatedConcepts": ["动作分布", "转移分布", "随机性"]
+      },
+      {
+        "term": "观测与状态",
+        "definition": "状态描述环境当前配置，观测是智能体此刻可以获得的信息。",
+        "mechanism": "策略通常接收观测；完全可观测问题中观测可与状态重合，部分可观测时智能体只能看到状态的一部分。",
+        "boundary": "环境状态与策略内部 RNN state 不是同一概念，不能因都写 state 就混用。",
+        "relatedConcepts": ["部分可观测性", "策略输入", "内部记忆"]
+      },
+      {
+        "term": "期望回报最大化",
+        "definition": "在策略与环境随机性下，使未来累计奖励的期望值尽可能大的强化学习目标。",
+        "mechanism": "训练调整 π，使 J(π)=E[G] 上升；价值函数可为这种长期目标提供估计。",
+        "boundary": "最大化期望回报不保证每条实际轨迹都获得相同结果，也不等于逐步只选即时奖励最大的动作。",
+        "relatedConcepts": ["策略优化", "累计回报", "探索与利用"]
+      },
+      {
+        "term": "强化学习系统要素",
+        "definition": "用于描述完整强化学习问题与算法的概念集合，包括 agent、environment 以及策略、奖励、价值和可选模型等子要素。",
+        "mechanism": "这些要素共同定义谁决策、外部如何响应、用什么反馈评价以及如何估计长期后果。",
+        "boundary": "系统要素不等于全部位于 agent 内部；环境和奖励反馈有清晰外部来源，模型又是可选实现。",
+        "relatedConcepts": ["系统边界", "智能体实现", "环境模型"]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "时间 t 是智能体—环境交互步骤的索引，用来组织当前观测、动作、奖励和下一观测；它描述过程顺序，不是智能体内部的学习或决策组件。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "环境是强化学习框架中与智能体并列的另一主要主体，接收动作并产生转移、奖励和观测。二者共同组成系统，但环境不组成智能体。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "correct",
+        "reason": "策略把状态或观测映射为动作或动作分布，直接定义智能体怎样行动；官方框架明确说明 agent 可包含一个或多个 policy，因此 C 是唯一稳定命中项。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "分布是概率表示：随机策略可输出动作分布，环境模型可描述后继状态分布。未限定的‘分布’不指向某个固定智能体模块，不能与策略并列为组件名称。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "智能体—环境交互闭环",
+      "确定性策略与随机策略",
+      "观测到动作的策略映射",
+      "状态价值与动作价值",
+      "奖励信号与长期价值的区别",
+      "模型式与无模型强化学习",
+      "状态转移分布与动作分布",
+      "时间步、轨迹与回合",
+      "强化学习系统要素与实现边界",
+      "期望回报最大化"
+    ],
+    "commonPitfalls": [
+      "把环境当作智能体内部组件。环境与 agent 是交互框架的两侧，环境接收动作并返回奖励与观测。",
+      "把‘系统中存在’等同于‘智能体由它组成’。时间、环境和分布都可出现在强化学习描述中，但层级不同。",
+      "把随机策略输出的动作分布单独视为与策略并列的组件。分布只是策略的一种输出形式。",
+      "忽略分布还可描述环境转移。P(s'|s,a) 属于动力学侧，进一步说明‘分布’本身没有固定组件归属。",
+      "把价值函数与策略混为一谈。策略选择动作，价值函数评价长期后果并可辅助策略改进。",
+      "认为所有智能体都必须有显式环境模型。model-free 方法直接从经验学习价值或策略，模型是可选的。",
+      "把奖励信号画成 agent 自己生成。奖励来自环境反馈；智能体使用它更新内部估计。",
+      "因题干把‘由’写成‘有’就判为无答案。该语病影响流畅性，但四个选项的层级仍支持唯一 C。"
+    ],
+    "memoryAid": "谁决定动作？策略。环境在外面回应，时间只给步骤编号，分布只是概率写法。Agent 看观测，用 π 选动作；价值评长期，模型可有可无。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q095-evidence-01",
+      "sourceId": "tensorflow-agent-environment-q095",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/agents/tutorials/0_intro_rl",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "Introduction"},
+      "excerpt": "The two main components are the environment, which represents the problem to be solved, and the agent, which represents the learning algorithm.",
+      "excerptSha256": "sha256:98c9ba3b991298ebfc586e9572d84fb5dcdaf7563bcba2cbd6ad3801c9ac14bd",
+      "sourceArtifactSha256": "sha256:84bbdfbab24c12178ccf51c8a6378e8c8453e207a327eeb64852a00a511d566d",
+      "localRelativePath": "data/ai-trainer-content/questions/q095/evidence/tensorflow-agent-environment.txt",
+      "retrievedAt": "2026-07-16T04:18:34.2899016+08:00",
+      "usageBoundary": "用于区分强化学习框架中的 agent 与 environment 两个主体；main components 是系统层级，不表示 environment 在 agent 内部。",
+      "supportsClaims": ["B 环境与智能体并列", "环境是问题侧而非智能体组成", "强化学习系统边界"]
+    },
+    {
+      "evidenceId": "q095-evidence-02",
+      "sourceId": "tensorflow-agent-environment-q095",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/agents/tutorials/0_intro_rl",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "Introduction"},
+      "excerpt": "At each time step, the agent takes an action on the environment based on its policy π(a_t|s_t), where s_t is the current observation from the environment, and receives a reward r_{t+1} and the next observation s_{t+1} from the environment.",
+      "excerptSha256": "sha256:9d7016092c28134dde1ee3695fe4ed45967e256b73c906f631b0956743d15f40",
+      "sourceArtifactSha256": "sha256:84bbdfbab24c12178ccf51c8a6378e8c8453e207a327eeb64852a00a511d566d",
+      "localRelativePath": "data/ai-trainer-content/questions/q095/evidence/tensorflow-agent-environment.txt",
+      "retrievedAt": "2026-07-16T04:18:34.2899016+08:00",
+      "usageBoundary": "用于一次交互的方向、时间索引与策略行动关系；教程把 observation 记为 s，不据此无条件等同完整环境状态。",
+      "supportsClaims": ["C 策略决定动作", "A 时间是交互索引", "环境返回奖励和下一观测", "图中主循环方向"]
+    },
+    {
+      "evidenceId": "q095-evidence-03",
+      "sourceId": "tensorflow-policy-component-q095",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/agents/tutorials/3_policies_tutorial",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "Introduction"},
+      "excerpt": "In Reinforcement Learning terminology, policies map an observation from the environment to an action or a distribution over actions.",
+      "excerptSha256": "sha256:410395252abacbf4c1f63c5c88c95912be16c10757267a26f3782e161d7c3310",
+      "sourceArtifactSha256": "sha256:a83fbf42de34d38aaeb92f1401445fc47efe66268dcf9ce48534bb354fcfcb65",
+      "localRelativePath": "data/ai-trainer-content/questions/q095/evidence/tensorflow-policy-component.txt",
+      "retrievedAt": "2026-07-16T04:18:34.2899016+08:00",
+      "usageBoundary": "用于策略的观测到动作/动作分布映射；action distribution 是随机策略输出，不是与 policy 同层级的独立必需组件。",
+      "supportsClaims": ["C 是行动规则", "确定性与随机策略表示", "D 分布只是可能输出形式"]
+    },
+    {
+      "evidenceId": "q095-evidence-04",
+      "sourceId": "tensorflow-policy-component-q095",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/agents/tutorials/3_policies_tutorial",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "Introduction"},
+      "excerpt": "Agents can contain one or more policies for different purposes, e.g. a main policy that is being trained for deployment, and a noisy policy for data collection.",
+      "excerptSha256": "sha256:d24716cd09af63dfe920608973a2f9015e539b963e7ff53fbc29af83d822cfc7",
+      "sourceArtifactSha256": "sha256:a83fbf42de34d38aaeb92f1401445fc47efe66268dcf9ce48534bb354fcfcb65",
+      "localRelativePath": "data/ai-trainer-content/questions/q095/evidence/tensorflow-policy-component.txt",
+      "retrievedAt": "2026-07-16T04:18:34.2899016+08:00",
+      "usageBoundary": "用于直接确认 agent 可包含 policy；具体框架区分部署策略与采集策略，不要求所有理论表述都必须实现两个策略对象。",
+      "supportsClaims": ["C 是智能体可包含的内部决策组件", "C 不是仅与智能体松散相关的外部概念"]
+    },
+    {
+      "evidenceId": "q095-evidence-05",
+      "sourceId": "sutton-rl-system-elements-q095",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://incompleteideas.net/book/RLbook2020.pdf",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "1.3 Elements of Reinforcement Learning"},
+      "excerpt": "Beyond the agent and the environment, one can identify four main subelements of a reinforcement learning system: a policy, a reward signal, a value function, and, optionally, a model of the environment.",
+      "excerptSha256": "sha256:52c67c361952e7f0a4c9e4338990c3bed747a91112ad6ee8f75b8cc36f49d863",
+      "sourceArtifactSha256": "sha256:fdc259f8a1987d4799c5d5a69251278923d2595a87c393871d70d176af8725da",
+      "localRelativePath": "data/ai-trainer-content/questions/q095/evidence/sutton-rl-system-elements.txt",
+      "retrievedAt": "2026-07-16T04:18:34.2899016+08:00",
+      "usageBoundary": "用于完整 RL system 的经典子要素；原文明确说 beyond agent and environment 且 model optional，不能把全部要素无条件宣称为每个 agent 的内部必需组件。",
+      "supportsClaims": ["策略、奖励、价值与可选模型是重要关联概念", "模型不是所有系统必需", "系统要素与智能体实现需分层"]
+    },
+    {
+      "evidenceId": "q095-evidence-06",
+      "sourceId": "sutton-rl-system-elements-q095",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://incompleteideas.net/book/RLbook2020.pdf",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "1.3 Elements of Reinforcement Learning"},
+      "excerpt": "A policy defines the learning agent’s way of behaving at a given time.",
+      "excerptSha256": "sha256:ffc0a04f688423e42e231739849dd9a592204ec637df043f68c7b70c4fce5450",
+      "sourceArtifactSha256": "sha256:fdc259f8a1987d4799c5d5a69251278923d2595a87c393871d70d176af8725da",
+      "localRelativePath": "data/ai-trainer-content/questions/q095/evidence/sutton-rl-system-elements.txt",
+      "retrievedAt": "2026-07-16T04:18:34.2899016+08:00",
+      "usageBoundary": "用于策略与学习智能体行为的直接关系；at a given time 说明策略在某时刻规定行为，不表示‘时间’本身成为组件。",
+      "supportsClaims": ["C 直接定义智能体怎样行动", "A 时间与策略的层级不同"]
+    },
+    {
+      "evidenceId": "q095-evidence-07",
+      "sourceId": "sutton-rl-system-elements-q095",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://incompleteideas.net/book/RLbook2020.pdf",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "1.3 Elements of Reinforcement Learning"},
+      "excerpt": "Whereas a reward signal indicates what is good in an immediate sense, a value function specifies what is good in the long run.",
+      "excerptSha256": "sha256:e4df23546dccd58d9644f7f929c7d09b5f764e4e73df81c95d791e5b13e116bc",
+      "sourceArtifactSha256": "sha256:fdc259f8a1987d4799c5d5a69251278923d2595a87c393871d70d176af8725da",
+      "localRelativePath": "data/ai-trainer-content/questions/q095/evidence/sutton-rl-system-elements.txt",
+      "retrievedAt": "2026-07-16T04:18:34.2899016+08:00",
+      "usageBoundary": "用于补充奖励与价值函数边界；该知识解释图中辅助模块，不改变四个真实选项的答案。",
+      "supportsClaims": ["价值函数评估长期后果", "奖励信号与价值函数不同", "价值可帮助策略改进"]
+    },
+    {
+      "evidenceId": "q095-evidence-08",
+      "sourceId": "google-agent-policy-boundary-q095",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://developers.google.com/machine-learning/glossary/agent",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "agent"},
+      "excerpt": "In reinforcement learning, an agent is the entity that uses a policy to maximize the expected return gained from transitioning between states of the environment.",
+      "excerptSha256": "sha256:2e92aaf85f70b57d6e1d4980e9792a4109cb2578b8f305452d514d95190df2df",
+      "sourceArtifactSha256": "sha256:87ec6e884d11fe2e50e918e6f809e78310bf21f8b1a68894392274b0e04a7009",
+      "localRelativePath": "data/ai-trainer-content/questions/q095/evidence/google-agent-policy-boundary.txt",
+      "retrievedAt": "2026-07-16T04:18:34.2899016+08:00",
+      "usageBoundary": "用于独立确认 agent 使用 policy 最大化 expected return；仅采用页面中明确标记 reinforcement learning 的含义，不混入生成式 AI agent 定义。",
+      "supportsClaims": ["C 是智能体的核心决策规则", "策略目标关联期望回报", "环境状态是外部交互背景"]
+    },
+    {
+      "evidenceId": "q095-evidence-09",
+      "sourceId": "berkeley-policy-value-q095",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://inst.eecs.berkeley.edu/~cs188/textbook/mdp/solve.html",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "4.2 Solving Markov Decision Processes"},
+      "excerpt": "Solving a Markov decision process, on the other hand, means finding an optimal policy π*: S → A, a function mapping each state s ∈ S to an action a ∈ A.",
+      "excerptSha256": "sha256:013d10d32b72bcd35b4e0c7a1be75d00f9d183d8b2fe5b06d25134d39cd35d9f",
+      "sourceArtifactSha256": "sha256:7e0c2eeaffc4cf7a9e39603d3b76727ebe36e889d1e01c96e5fb0dfc8ffa1333",
+      "localRelativePath": "data/ai-trainer-content/questions/q095/evidence/berkeley-policy-value.txt",
+      "retrievedAt": "2026-07-16T04:18:34.2899016+08:00",
+      "usageBoundary": "用于确定性策略的 S→A 基础定义；随机策略可输出动作分布，不能用该简式排除随机策略。",
+      "supportsClaims": ["策略是状态到动作的映射", "C 定义行动规则", "图中确定性策略表示"]
+    },
+    {
+      "evidenceId": "q095-evidence-10",
+      "sourceId": "berkeley-policy-value-q095",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://inst.eecs.berkeley.edu/~cs188/textbook/mdp/solve.html",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "4.2 Solving Markov Decision Processes"},
+      "excerpt": "An explicit policy π defines a reflex agent - given a state s, an agent at s implementing π will select a = π(s) as the appropriate action to make without considering future consequences of its actions.",
+      "excerptSha256": "sha256:ddcc4f98d115bf84ee79e81afc3076df7d41a7555bc1b18c5d34e392d0fef5ed",
+      "sourceArtifactSha256": "sha256:7e0c2eeaffc4cf7a9e39603d3b76727ebe36e889d1e01c96e5fb0dfc8ffa1333",
+      "localRelativePath": "data/ai-trainer-content/questions/q095/evidence/berkeley-policy-value.txt",
+      "retrievedAt": "2026-07-16T04:18:34.2899016+08:00",
+      "usageBoundary": "用于策略如何直接定义简单 agent 行为；planning agent 还可借助价值或模型思考后果，不能把 reflex 说成全部 agent。",
+      "supportsClaims": ["C 与智能体行为直接绑定", "策略不是外部环境或时间索引"]
+    },
+    {
+      "evidenceId": "q095-evidence-11",
+      "sourceId": "berkeley-agent-environment-model-q095",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://inst.eecs.berkeley.edu/~cs188/textbook/search/agents.html",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "1.1 Agents"},
+      "excerpt": "Rational agents exist in an environment, which is specific to the given instantiation of the agent. Agents use sensors to interact with the environment and act on it using actuators.",
+      "excerptSha256": "sha256:b4d2866031f4bec82e95b0a37c5fa78da64254844bdb323c441db9a9855bf5bc",
+      "sourceArtifactSha256": "sha256:eda8e3736a730556bb4b0e6dd809e847ee54c585cb99b81fd453cd9717eb3706",
+      "localRelativePath": "data/ai-trainer-content/questions/q095/evidence/berkeley-agent-environment-model.txt",
+      "retrievedAt": "2026-07-16T04:18:34.2899016+08:00",
+      "usageBoundary": "用于 agent 存在于并交互于 environment 的边界；传感器/执行器是一般理性 agent 描述，不要求抽象软件 agent 有物理器件。",
+      "supportsClaims": ["B 环境在智能体之外", "agent 和 environment 合作构成世界", "图中两个边界框分离"]
+    },
+    {
+      "evidenceId": "q095-evidence-12",
+      "sourceId": "berkeley-agent-environment-model-q095",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://inst.eecs.berkeley.edu/~cs188/textbook/search/agents.html",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "1.1 Agents"},
+      "excerpt": "Planning agents maintain a model of the world and use this model to simulate performing various actions.",
+      "excerptSha256": "sha256:d0e2c407c2eca7a8e3200a94161437a95a6a20306fe44fbe0ddc7be600cb985f",
+      "sourceArtifactSha256": "sha256:eda8e3736a730556bb4b0e6dd809e847ee54c585cb99b81fd453cd9717eb3706",
+      "localRelativePath": "data/ai-trainer-content/questions/q095/evidence/berkeley-agent-environment-model.txt",
+      "retrievedAt": "2026-07-16T04:18:34.2899016+08:00",
+      "usageBoundary": "用于解释内部模型如何支持 planning agent；只说明一类 agent 可维护模型，不能推出所有强化学习 agent 必有显式模型。",
+      "supportsClaims": ["环境模型是可能的智能体内部资源", "模型帮助预测动作后果", "模型是关联概念而非本题答案"]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "智能体—环境边界",
+        "teachingPurpose": "把学习决策侧与问题动力学侧画成并列主体，直接排除环境是智能体内部组成的误读。",
+        "visualElement": "上半部用紫色 Agent 大框与青绿色 Environment 大框分离，动作箭头向右，奖励与下一观测箭头向左。"
+      },
+      {
+        "concept": "策略作为内部决策规则",
+        "teachingPurpose": "显示 C 如何从观测产生动作，并成为四项中唯一直接位于 Agent 内部的选项。",
+        "visualElement": "Agent 框内部最高层紫色核心框写 C 策略 Policy、观测 o_t→动作 a_t 和决定怎样行动。"
+      },
+      {
+        "concept": "价值函数与可选模型",
+        "teachingPurpose": "补足智能体实现常见关联要素，同时避免把它们误说成每个智能体都必有或本题真实选项。",
+        "visualElement": "策略下方并列价值函数 V/Q 与虚线可选环境模型 P̂/R̂，学习更新框以虚线连接三者。"
+      },
+      {
+        "concept": "时间的过程层级",
+        "teachingPurpose": "说明 A 只给交互事件排序，不构成学习器模块。",
+        "visualElement": "Agent 框外下方画 t→t+1→t+2 时间轴，黄色条写交互步骤索引、不是智能体组成。"
+      },
+      {
+        "concept": "确定性与随机策略",
+        "teachingPurpose": "解释策略既可直接输出动作，也可输出动作分布，从而精确排除 D 的层级混淆。",
+        "visualElement": "右上分别画 π(s)=a 的单箭头和 π(a|s) 的概率柱状分布，下方注明分布还可描述环境转移。"
+      },
+      {
+        "concept": "四选项层级审查",
+        "teachingPurpose": "统一比较 A 时间、B 环境、C 策略、D 分布的位置与角色并完成唯一性检查。",
+        "visualElement": "左下四行表逐项写过程索引、系统另一侧、Agent 行动规则、概率表示，仅 C 高亮并带勾。"
+      },
+      {
+        "concept": "系统要素与实现边界",
+        "teachingPurpose": "以经典教材术语解释策略、奖励、价值、模型之间关系，避免把系统子要素全部视为 Agent 必需内部件。",
+        "visualElement": "右下提示框分两层写经典 RL 系统常讨论的四项及具体 Agent 可含策略、价值、可选模型，奖励由环境反馈。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.tensorflow.org/agents/tutorials/0_intro_rl",
+          "decision": "rejected",
+          "reason": "官方导论含 agent—environment 交互图和策略公式，但不能同时解释价值/模型层级、A 时间、D 分布与四选项唯一性。"
+        },
+        {
+          "sourceUrl": "https://www.tensorflow.org/agents/tutorials/3_policies_tutorial",
+          "decision": "rejected",
+          "reason": "官方策略教程准确说明 observation 到 action/distribution 映射和 agent 可含 policy，却没有本题四个选项的系统边界板书。"
+        },
+        {
+          "sourceUrl": "https://incompleteideas.net/book/RLbook2020.pdf",
+          "decision": "rejected",
+          "reason": "经典教材权威给出策略、奖励、价值、可选模型等系统子要素，但现成书页不适合一屏展示真实 A 至 D 与 Agent 边界。"
+        },
+        {
+          "sourceUrl": "https://developers.google.com/machine-learning/glossary/agent",
+          "decision": "rejected",
+          "reason": "官方术语表能确认 agent 使用 policy 最大化 expected return，但缺少价值函数、可选模型和两种策略表示的关系图。"
+        },
+        {
+          "sourceUrl": "https://inst.eecs.berkeley.edu/~cs188/textbook/mdp/solve.html",
+          "decision": "rejected",
+          "reason": "官方课程页准确解释策略 S→A、agent 行为和状态价值，现成内容无法承担四选项层级与 environment 外部边界的完整视觉复核。"
+        }
+      ],
+      "rejectionSummary": "官方框架、经典教材、官方术语表和大学课程分别提供了 agent/environment、policy、value、model、time step 与 action distribution 的权威边界，但没有一张现成课件能把 Agent 内部结构、外部环境、两种策略表示和 A 至 D 层级审查放在同一横屏。因此依据这些证据生成 1600×1000 科学板书，并保留提示词、源 PNG 与发布 WebP 供二阶段逐字复核。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "q095-agent-policy-boundary-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q095/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q095/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:cdeae76347c24c9f578c40e5d463e92f366fc7947e45cc5a918735be414bab92",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "structure",
+        "hierarchy",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q095-teaching.webp",
+    "publishedWebpSha256": "sha256:9c0df787f640314e21ab5888c4366ae1b7021281ac1f1821ce62420a295ceee8",
+    "instructionalSummary": "板书把 Agent 与 Environment 画成并列边界：策略在 Agent 内将观测映射为动作，价值函数评估长期回报，可选模型预测转移与奖励；环境接收动作并反馈奖励和下一观测。右上用确定性和随机策略说明分布只是输出或动力学表示，时间轴把 A 限定为过程索引；底部四项表只高亮 C，并用系统要素提示框区分经典术语与具体实现。"
+  },
+  "createdAt": "2026-07-16T04:26:44.7376885+08:00"
+}

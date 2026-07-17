@@ -1,0 +1,17 @@
+Source: Martín Abadi et al., “TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems”
+Publisher: TensorFlow / Google Research
+URL: https://www.tensorflow.org/static/extras/tensorflow-whitepaper2015.pdf
+Status: Official TensorFlow whitepaper (2015)
+Retrieved: 2026-07-16
+
+[Verbatim evidence — computation representation]
+A TensorFlow computation is described by a directed graph, which is composed of a set of nodes. The graph represents a dataflow computation.
+
+[Verbatim evidence — Operation nodes and Tensor edges]
+In a TensorFlow graph, each node has zero or more inputs and zero or more outputs, and represents the instantiation of an operation. Values that flow along normal edges in the graph (from outputs to inputs) are tensors.
+
+[Verbatim evidence — control dependencies]
+Special edges, called control dependencies, can also exist in the graph: no data flows along such edges, but they indicate that the source node for the control dependence must finish executing before the destination node for the control dependence starts executing.
+
+[Use boundary]
+The whitepaper directly matches the question’s classic wording and defines the original graph model. It predates TensorFlow 2, so current eager execution and tf.function boundaries are established separately with current official documentation.

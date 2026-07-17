@@ -1,0 +1,14 @@
+Source: scikit-learn, Clustering — BIRCH
+URL: https://scikit-learn.org/stable/modules/clustering.html#birch
+Retrieved: 2026-07-16T03:46:53.5898571+08:00
+Section: 2.3.10. BIRCH
+
+The Birch builds a tree called the Clustering Feature Tree (CFT) for the given data.
+
+The data is essentially lossy compressed to a set of Clustering Feature nodes (CF Nodes).
+
+The CF Subclusters hold the necessary information for clustering which prevents the need to hold the entire input data in memory.
+
+The BIRCH algorithm has two parameters, the threshold and the branching factor.
+
+This algorithm can be viewed as an instance of a data reduction method, since it reduces the input data to a set of subclusters which are obtained directly from the leaves of the CFT.

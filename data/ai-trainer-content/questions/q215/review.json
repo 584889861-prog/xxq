@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 215,
+  "inputContentHash": "sha256:2066f3b3e90cac275b358027f1feb1f3cf44cfcde5732524bc76dc96627b24fd",
+  "authorAgent": "author:q215-distributed-parallelism-correction",
+  "reviewerAgent": "reviewer:q215-blind",
+  "reviewedContentHash": "sha256:cdbbbfd0c286b7b1e0c2726244d632c248ce2a4ebd9379d475bc6d16fb5d14de",
+  "independentAnswerDocumentHash": "sha256:963728bd98151a32cf7dd23251654ed8a38fd5699407aa32245136ebd557cce1",
+  "independentAnswer": "D",
+  "authorProposedAnswer": "D",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "正式500题库、封存盲答与分析均绑定第215题输入哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "题号、分布式深度学习并行类型题干、四项和历史B一致。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "作者、盲答、NVIDIA/PyTorch资料与写后复核身份分离。"},
+    "optionCoverageComplete": {"passed": true, "notes": "模型并行、数据并行、混合并行和键盘并行按是否定义计算切分机制逐项核验。"},
+    "terminologyComplete": {"passed": true, "notes": "DP、TP/PP、混合并行和输入设备伪概念均含定义与边界。"},
+    "evidenceTraceable": {"passed": true, "notes": "NVIDIA与PyTorch官方资料均有URL、章节、短摘录和SHA-256。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "官方资料直接证明A、B、C为正式并行策略；D‘键盘并行’没有数据、模型或任务切分机制。"},
+    "visualConceptBound": {"passed": true, "notes": "板书以切数据、切模型、组合切分和键盘输入设备四路对比呈现。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "1600×1000源PNG、提示词、WebP和声明哈希一致。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "图把D‘键盘并行’标为输入设备拼词，不把它误写成任何内存优化技术。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "盲答、作者、复核和计分答案均为D；历史B单独留作待裁决原答案。"},
+    "correctionAuditComplete": {"passed": true, "notes": "原答案B、新答案D、修正原因及q215-evidence-01至04均已登记；仍需独立裁决。"},
+    "noUnsafeContent": {"passed": true, "notes": "仅展示通用分布式训练架构，不含生产拓扑、凭据或内部端点。"}
+  },
+  "findings": [
+    {"code": "SOURCE_ANSWER_CONTRADICTS_OFFICIAL_TAXONOMY", "message": "原答案B是NVIDIA和PyTorch明确支持的数据并行正式类型，无法满足‘不属于’。", "severity": "minor", "requiredAction": "进入第三方裁决，保留B→D的证据链和纠错记录。"}
+  ],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "D",
+    "reason": "NVIDIA明确列出数据并行、张量/流水线模型并行及其组合，PyTorch也提供DistributedDataParallel；D‘键盘并行’只是输入设备词汇，没有定义计算切分机制，因此作者与盲答一致选择D。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-17T18:35:00+08:00"
+}

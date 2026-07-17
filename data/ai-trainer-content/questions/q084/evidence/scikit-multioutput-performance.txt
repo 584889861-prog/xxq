@@ -1,0 +1,18 @@
+Source: scikit-learn developers
+Title: MultiOutputClassifier
+Canonical URL: https://scikit-learn.org/stable/modules/generated/sklearn.multioutput.MultiOutputClassifier.html
+Retrieved: 2026-07-16T02:06:47.255+08:00
+
+Section: MultiOutputClassifier
+
+This strategy consists of fitting one classifier per target.
+
+The number of jobs to run in parallel. fit, predict and partial_fit (if supported by the passed estimator) will be parallelized for each target.
+
+When individual estimators are fast to train or predict, using n_jobs > 1 can result in slower performance due to the parallelism overhead.
+
+Attribute: estimators_
+
+Estimators used for predictions: a list of n_output estimators.
+
+Use boundary: The excerpts directly support output-target count and per-target parallelism as performance factors for this multi-output strategy. They do not imply that every supervised algorithm constructs one separate estimator per output.

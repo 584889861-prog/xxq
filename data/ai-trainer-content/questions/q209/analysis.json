@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 209,
+  "inputContentHash": "sha256:2fd06dc7fed600de614e99048d96673950becb6529e719a3c021d1660674f77e",
+  "authorAgent": "author:q209-flv-container-extension",
+  "classification": {
+    "chapter": "多媒体数据基础",
+    "knowledgePoint": "FLV扩展名、容器、轨道与编解码器",
+    "secondaryChapter": "视频文件的封装与解封装",
+    "difficulty": "中等",
+    "tags": ["FLV", "视频文件", "容器", "Codec", "Demux", "音视频同步", "扩展名"]
+  },
+  "answerDecision": {
+    "originalAnswer": "B",
+    "proposedAnswer": "B",
+    "gradingAnswer": "B",
+    "status": "confirmed",
+    "reason": "Adobe明确说明FLV文件是以.flv为扩展名保存的视频，并将其定义为可保存、同步视频流和音频流且包含元数据的容器文件。按题目给出的基础文件类型，B视频文件唯一匹配。专业边界是FLV属于多媒体容器，不是H.264、VP6、MP3等codec；容器中可含音频，不代表应选只描述单一音频的A。",
+    "correction": {"required": false, "originalAnswer": "B", "newAnswer": "B", "reason": null, "evidenceIds": []}
+  },
+  "explanation": {
+    "examPoint": "先按扩展名识别文件大类，再把容器、轨道和codec分层：.flv是Flash Video视频容器文件的扩展名。",
+    "reasoningSteps": [
+      "文件名lesson.flv中的.flv是扩展名，它提示文件采用FLV容器结构，基础文件分类归入视频文件。",
+      "FLV容器按时间戳组织Header、Metadata、Video Tag和Audio Tag，使视频画面与声音能够同步播放。",
+      "播放时解封装器demux先从容器拆出视频轨、音频轨和元数据，再分别送给对应解码器。",
+      "容器规定轨道组织、时间戳和元数据结构；codec负责对某一路音视频进行压缩和解压，二者不能画等号。",
+      "FLV可以同时含视频与音频，所以A‘语音文件’只描述其中可能存在的一条音频轨，不能代表整个容器；C文本和D静态图像都不匹配。",
+      "因此考试选B；更专业的完整表述是‘以.flv为扩展名的Flash Video多媒体容器文件’。"
+    ],
+    "terminology": [
+      {"term": "文件扩展名", "definition": "文件名末尾用于提示格式或关联应用的后缀，例如.flv。", "mechanism": "操作系统和软件可据后缀选择解析器，但真正格式仍应由文件签名和结构验证。", "boundary": "改后缀不会自动转码，也不能保证文件内容真实有效。", "relatedConcepts": ["suffix", "MIME type", "magic bytes", "file format"]},
+      {"term": "多媒体容器", "definition": "把视频、音频、字幕或元数据等多条媒体流按统一结构和时间轴封装在一个文件中。", "mechanism": "容器记录轨道类型、数据块、时间戳和索引，播放器据此解封装并同步。", "boundary": "容器不等于具体压缩算法，同一容器可支持多种codec。", "relatedConcepts": ["container", "track", "timestamp", "mux", "demux"]},
+      {"term": "Codec（编解码器）", "definition": "负责把原始音视频压缩成码流或把码流还原为可播放样本的算法与实现。", "mechanism": "视频和音频轨分别交给H.264、VP6、MP3、AAC等匹配的解码器。", "boundary": "FLV是容器名，不是视频codec；容器与编码格式必须分层描述。", "relatedConcepts": ["encode", "decode", "H.264", "VP6", "MP3"]},
+      {"term": "解封装与同步", "definition": "从容器中拆出各轨道，并按时间戳协调它们的播放时间。", "mechanism": "demux读取Tag和timestamp，把视频包、音频包与元数据分别投递到后续组件。", "boundary": "解封装不等于解码；拆出压缩包后仍需codec解压。", "relatedConcepts": ["demultiplexing", "PTS", "DTS", "A/V sync", "metadata"]}
+    ],
+    "optionAnalyses": [
+      {"optionKey": "A", "conclusion": "incorrect", "reason": "FLV容器可含音频轨，但整体常规分类是视频容器文件，不能用单一语音文件概括。"},
+      {"optionKey": "B", "conclusion": "correct", "reason": "Adobe直接称FLV files are videos saved with a .FLV extension，基础分类应选视频文件。"},
+      {"optionKey": "C", "conclusion": "incorrect", "reason": "元数据字段不等于纯文本文件；FLV主体结构是二进制多媒体容器。"},
+      {"optionKey": "D", "conclusion": "incorrect", "reason": "视频帧由连续图像组成不代表容器是静态图像文件，时间轴和音视频轨是关键区别。"}
+    ],
+    "relatedKnowledgePoints": ["封装与解封装", "音视频轨", "时间戳", "音画同步", "视频Codec", "音频Codec", "MIME类型", "文件签名", "转码", "Flash Player生命周期"],
+    "commonPitfalls": ["把FLV当成H.264或VP6编码器。", "看到容器含音频就把它归为语音文件。", "直接改扩展名当作完成格式转换。", "把视频帧与静态图像文件混为同一文件类型。", "把Flash Player停用误解为FLV结构定义消失。"],
+    "memoryAid": ".flv看容器层：盒子装视频、音频和元数据；考试归视频文件选B，盒子本身不是codec。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q209-evidence-01",
+      "sourceId": "adobe-flv-file-q209",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.adobe.com/creativecloud/file-types/video/container/flv.html",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "What is a FLV file?"},
+      "excerpt": "FLV files are videos saved with a .FLV file extension.",
+      "excerptSha256": "sha256:6fa8b904a696a37f94c8ec6c0b27c2a9e94b7ea07290646cc72314dab6558d24",
+      "sourceArtifactSha256": "sha256:bc45fec4539d8c945a8b5fd5c1538b4bbd7a75b5daeca447a9f021488b39c2ed",
+      "localRelativePath": "data/ai-trainer-content/questions/q209/evidence/flv-container-extension-boundary.txt",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "用于基础文件类型和扩展名判断；不以扩展名替代对损坏或伪装文件的内容验证。",
+      "supportsClaims": [".flv是视频文件常见扩展名", "B与题干直接对应"]
+    },
+    {
+      "evidenceId": "q209-evidence-02",
+      "sourceId": "adobe-flv-file-q209",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.adobe.com/creativecloud/file-types/video/container/flv.html",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "What is a FLV file?"},
+      "excerpt": "As a container file, FLV stores and plays synchronized video and audio streams. It also contains metadata.",
+      "excerptSha256": "sha256:4d48b22ed8a134c6c247bd5da9698b932103a8befe57535e14b8308151b3e4b5",
+      "sourceArtifactSha256": "sha256:bc45fec4539d8c945a8b5fd5c1538b4bbd7a75b5daeca447a9f021488b39c2ed",
+      "localRelativePath": "data/ai-trainer-content/questions/q209/evidence/flv-container-extension-boundary.txt",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "用于解释容器内音视频流和元数据；不推断每个FLV文件都必须同时含所有轨道。",
+      "supportsClaims": ["FLV是容器而非单一轨道", "A只描述音频不完整"]
+    },
+    {
+      "evidenceId": "q209-evidence-03",
+      "sourceId": "adobe-container-codec-q209",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://www.adobe.com/creativecloud/file-types/video/container.html",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "What is a video container? / container vs codec"},
+      "excerpt": "the container format file stores multiple media streams such as video, audio, subtitles, and metadata in one place.",
+      "excerptSha256": "sha256:b669f80ba6ff66fe01b0825d7c5dfde31cc4b74fc6b32aa397313675c173213e",
+      "sourceArtifactSha256": "sha256:bc45fec4539d8c945a8b5fd5c1538b4bbd7a75b5daeca447a9f021488b39c2ed",
+      "localRelativePath": "data/ai-trainer-content/questions/q209/evidence/flv-container-extension-boundary.txt",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "用于容器与codec的通用分层，不声称Adobe列出的编码组合穷尽FLV规范。",
+      "supportsClaims": ["容器组织多条媒体流", "FLV不能与某种codec画等号"]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {"concept": "FLV容器剖面", "teachingPurpose": "看见Header、Metadata和音视频Tag如何按时间排列。", "visualElement": "lesson.flv文件盒子内0/40/80ms的视频和音频数据块。"},
+      {"concept": "Demux与Codec", "teachingPurpose": "分清拆轨和解码两类动作。", "visualElement": "容器经解封装器分成视频、音频、元数据并进入不同处理器。"},
+      {"concept": "三层结构", "teachingPurpose": "建立扩展名/容器、轨道、编码的层级。", "visualElement": ".flv/FLV、video/audio/metadata和H.264/VP6/MP3对照表。"},
+      {"concept": "基础文件分类", "teachingPurpose": "解释为什么含音频仍选B。", "visualElement": "A-D卡与B绿色勾、其余边界说明。"}
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {"sourceUrl": "https://www.adobe.com/creativecloud/file-types/video/container/flv.html", "decision": "rejected", "reason": "官方页面可证明扩展名和容器定义，但不能同屏展示时间戳、demux与codec分工。"},
+        {"sourceUrl": "https://www.adobe.com/creativecloud/file-types/video/container.html", "decision": "rejected", "reason": "容器通用介绍没有针对题目四项和FLV历史边界的中文教学图。"}
+      ],
+      "rejectionSummary": "官方页面用于答案与容器边界，另生成FLV数据块、时间戳同步、解封装/解码分工和三层结构板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q209/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q209/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:60aca88040647f5dd7b241389912322b4f4911fafc680ad340826f17e701e5b2",
+      "requiredStructures": ["flow", "process", "comparison", "data-relationship", "relationships", "arrows"]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q209-teaching.webp",
+    "publishedWebpSha256": "sha256:58082583c17c8d6d95223866b739ffc4cac04c5cb94bb897fbe096dee3aa903a",
+    "instructionalSummary": "用FLV容器剖面、时间戳同步、解封装/解码分工和扩展名—轨道—codec三层结构确认B。"
+  },
+  "createdAt": "2026-07-17T00:00:00Z"
+}

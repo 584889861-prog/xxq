@@ -1,0 +1,454 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 109,
+  "inputContentHash": "sha256:b0ba78c7cbed676daf235cf38a4632c79779fb68fb7e27c920ee97462d8c9977",
+  "authorAgent": "author:q109-reasonableness-data-check-20260716",
+  "classification": {
+    "chapter": "数据分析与质量保障",
+    "knowledgePoint": "数据合理性检查的步骤与边界",
+    "secondaryChapter": "变量识别、关系建模与数据集验证",
+    "difficulty": "容易",
+    "tags": [
+      "数据合理性",
+      "数据质量",
+      "变量识别",
+      "变量关系",
+      "项目目标",
+      "数据验证",
+      "验证规则",
+      "网络安全",
+      "概念层级",
+      "术语边界"
+    ]
+  },
+  "answerDecision": {
+    "originalAnswer": "C",
+    "proposedAnswer": "C",
+    "gradingAnswer": "C",
+    "status": "confirmed",
+    "reason": "题干中的‘合理测试’不是已核得的统一标准术语，不能把 A、B、D 武断地宣称为某一标准逐字规定的固定三步法；但在数据检查语境和本题选项层级下仍有唯一最佳答案。A‘识别变量’用于明确字段、类型、单位、取值范围及其业务含义；B‘确定变量与项目的关系’把变量连接到目标、响应、解释因素和业务规则；D‘验证数据集’依据预设测试检查数据是否可接受，三者都是作用于数据分析对象的动宾式过程动作，并可形成‘理解变量→建立关系→检查数据’的连贯工作链。C‘网络安全’则是保护网络、系统和数据的领域或横切关注面；它可能约束数据项目，但不是这条数据合理性检查链中的一个同层级步骤。因此 C 唯一不属于基本步骤。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "C",
+      "newAnswer": "C",
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "本题考查数据合理性检查中‘步骤’与‘领域关注面’的层级区分。关键不是背诵一个来源不明的固定清单，而是判断哪些选项是在对变量和数据集执行检查，哪个选项只是另一个专业领域的名称。",
+    "reasoningSteps": [
+      "先识别题型：题干问‘不属于’，需要从四项中找出唯一异类，而不是选择最重要或最常见的概念。",
+      "先做术语审慎检查：公开权威资料中，reasonableness check、sanity check、data validation 等术语的范围会随审计、统计、软件和业务场景变化；本题‘合理测试’没有给出标准、行业或定义，因此不应声称存在一套全球统一的逐字三步法。",
+      "再看语法层级：A、B、D 都是‘动词＋对象’的操作表达，分别作用于变量、变量与项目的联系、以及数据集；C 只是一个专业领域名词。",
+      "解释 A 的角色：开始分析前需要知道数据有哪些变量、各自表示什么、属于何种类型、使用什么单位、允许什么取值，并识别缺失、异常或编码问题。",
+      "解释 B 的角色：变量不是孤立字段，需要说明它与项目问题、目标指标、响应变量、解释变量或业务规则的关系，才能决定后续怎样检查和分析。",
+      "避免把关系误作因果：确定‘关系’可以包含业务映射、相关、依赖或假设路径；仅凭相关图形不能自动证明因果，仍要结合设计、时间顺序和领域知识。",
+      "解释 D 的角色：NIST 将数据验证定义为依据预设测试及其结果判断数据或数据收集过程是否可接受，因此‘验证数据集’本身是明确的过程动作。",
+      "检查 D 是否与 A、B 同层级：D 的对象更大、表述也更概括，但它仍是数据工作流中的动作；验证会使用 A 得到的变量定义和 B 得到的关系规则，所以可作为后续综合步骤。",
+      "定位 C：NIST CSF 把网络安全组织为 Govern、Identify、Protect、Detect、Respond、Recover 的独立风险管理生命周期，说明网络安全是领域或横切约束，而不是变量识别—关系建模—数据验证链中的一个步骤。",
+      "逐项归类后，A、B、D 构成同一数据检查过程，C 位于流程外；即使题干术语不够规范，C 仍是唯一在语法、对象和抽象层级上同时不同的选项。"
+    ],
+    "terminology": [
+      {
+        "term": "合理性检查（reasonableness check）",
+        "definition": "依据业务常识、预期范围、字段间关系或参照数据，判断数据组合和分析结果是否明显不合常理的检查。",
+        "mechanism": "先明确检查对象与预期，再用范围、分布、比例、趋势、字段依赖或外部基准产生异常标记，最后调查异常原因。",
+        "boundary": "它通常用于发现可疑项而不是直接证明数据正确；不同行业采用的具体规则不同，本题没有给出足以锁定唯一标准清单的来源。",
+        "relatedConcepts": [
+          "健全性检查",
+          "业务规则",
+          "异常检测",
+          "数据验证"
+        ]
+      },
+      {
+        "term": "识别变量",
+        "definition": "列明数据集中与问题有关的字段或属性，并说明每个变量的含义、角色和表示方式。",
+        "mechanism": "通过数据字典、元数据和抽样查看，记录变量名、类型、单位、允许值、缺失码、时间空间粒度及可能角色。",
+        "boundary": "识别变量不等于已经证明变量之间存在关系，也不等于变量都适合项目；它只建立后续分析所需的对象清单和语义。",
+        "relatedConcepts": [
+          "数据字典",
+          "字段类型",
+          "测量尺度",
+          "元数据"
+        ]
+      },
+      {
+        "term": "解释变量与响应变量",
+        "definition": "解释变量用于描述或预测变化，响应变量表示项目希望解释、比较或预测的结果。",
+        "mechanism": "依据项目问题和分析设计分配变量角色，再检查解释变量与响应变量的匹配、时间顺序和可用测量范围。",
+        "boundary": "变量角色由问题和设计决定，同一个字段在不同项目中可能承担不同角色；‘解释’不必然意味着因果。",
+        "relatedConcepts": [
+          "自变量",
+          "因变量",
+          "特征",
+          "目标变量"
+        ]
+      },
+      {
+        "term": "变量—项目关系",
+        "definition": "说明某变量怎样支持项目目标、业务指标、假设、约束或决策的语义映射。",
+        "mechanism": "把变量连接到项目问题，标明输入、输出、控制、分层、标识或质量规则，并记录为什么需要该变量。",
+        "boundary": "项目关系不只指统计相关系数；即使两个变量高度相关，也可能都与项目目标无关或受到第三因素影响。",
+        "relatedConcepts": [
+          "业务目标",
+          "指标映射",
+          "假设",
+          "概念模型"
+        ]
+      },
+      {
+        "term": "变量关系",
+        "definition": "两个或多个变量在取值、分布、业务约束或变化模式上的联系。",
+        "mechanism": "可用交叉表、散点图、相关系数、条件规则或领域模型观察关系的方向、强度、形态和异常点。",
+        "boundary": "相关、依赖和因果不是同义词；非线性关系可能被简单线性相关遗漏，错误匹配的数据也可能制造虚假关系。",
+        "relatedConcepts": [
+          "相关",
+          "依赖",
+          "散点图",
+          "因果关系"
+        ]
+      },
+      {
+        "term": "数据验证",
+        "definition": "按预先定义的测试及其结果，判断数据或数据收集过程是否达到可接受条件的过程。",
+        "mechanism": "把数据与类型、格式、范围、必填、唯一性、跨字段一致性和业务规则比较，并记录通过、失败或需人工复核。",
+        "boundary": "验证证明数据满足已定义规则，不保证数据完整反映现实；规则本身错误或覆盖不足时，数据可以‘通过验证’但仍不适用。",
+        "relatedConcepts": [
+          "验证规则",
+          "有效性",
+          "一致性",
+          "质量门禁"
+        ]
+      },
+      {
+        "term": "数据集验证",
+        "definition": "从整体用途出发，对数据集内容、文档、质量、适用性及其中数据对象进行验证和核查。",
+        "mechanism": "结合字段级规则、跨记录检查、抽样复核、预期结果、来源文档和独立验证，建立对整个数据集的置信度。",
+        "boundary": "它比单字段格式检查更宽，可贯穿数据集生命周期；具体检查深度取决于用途、风险和数据来源。",
+        "relatedConcepts": [
+          "数据质量",
+          "适用性",
+          "独立验证",
+          "数据生命周期"
+        ]
+      },
+      {
+        "term": "合理性与有效性",
+        "definition": "合理性关注数值或组合是否符合预期和常识，有效性关注数据是否满足预定义的格式、范围或允许值。",
+        "mechanism": "有效性规则可以自动拒绝明确非法值；合理性规则常把极端但可能真实的值标记为待调查，而非立即删除。",
+        "boundary": "两者会重叠但不等同：格式完全有效的数据仍可能业务上不合理，超出常见范围的数据也未必事实错误。",
+        "relatedConcepts": [
+          "范围检查",
+          "业务合理性",
+          "异常值",
+          "人工复核"
+        ]
+      },
+      {
+        "term": "网络安全",
+        "definition": "围绕网络、系统、资产和数据的威胁、保护、检测、响应与恢复开展的风险管理和技术实践领域。",
+        "mechanism": "通过治理、身份与访问控制、网络防护、持续监测、事件响应和恢复等活动降低网络安全风险。",
+        "boundary": "网络安全可以是任何数据项目必须满足的横切约束，也可以成为专门项目的主题；但领域名称本身不是通用数据合理性检查的一项操作步骤。",
+        "relatedConcepts": [
+          "风险管理",
+          "访问控制",
+          "安全监测",
+          "事件响应"
+        ]
+      },
+      {
+        "term": "概念层级",
+        "definition": "选项在抽象程度和语义角色上的位置，例如过程步骤、方法、产物、质量属性或专业领域。",
+        "mechanism": "先比较选项语法和对象，再检查它们是否回答同一个问题、处在同一工作流位置并能以同一方式替换。",
+        "boundary": "层级不同不总能单独决定答案，但在单选异类题中，如果三个选项同为过程动作而一个是领域名词，通常构成强唯一性证据。",
+        "relatedConcepts": [
+          "上位概念",
+          "过程步骤",
+          "领域",
+          "选项一致性"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "‘识别变量’是在数据分析和合理性检查开始时明确检查对象的操作。变量的含义、类型、单位、取值范围和分布决定哪些值或组合值得怀疑，因此 A 与基本步骤语境一致。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "‘确定变量与项目的关系’把字段连接到项目目标、响应、解释因素或业务规则。EPA 的权威分析指南也把理解变量关系作为有意义分析的重要前提，因此 B 属于数据检查链的建模与语义阶段。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "correct",
+        "reason": "‘网络安全’是保护网络、系统和数据的专业领域或横切关注面。它可以约束数据项目，但不是对变量或数据集执行的同层级检查动作；与 A、B、D 相比，C 在语法、对象和抽象层级上均唯一不同。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "NIST 明确定义数据验证是按预设测试判断数据是否可接受的过程，并指出数据集整体及其中对象可在生命周期中接受独立验证和核查，所以‘验证数据集’属于后续综合检查步骤。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "数据字典与变量语义",
+      "变量类型、单位与允许范围",
+      "解释变量和响应变量",
+      "项目目标与指标映射",
+      "散点图与变量关系",
+      "相关关系与因果关系边界",
+      "字段级和跨字段验证规则",
+      "数据集适用性与置信度",
+      "合理性检查与异常复核",
+      "网络安全风险管理生命周期",
+      "横切关注面与过程步骤",
+      "单选题的概念层级判断"
+    ],
+    "commonPitfalls": [
+      "把‘网络安全很重要’误当成‘网络安全属于该步骤链’。重要性不能替代概念归属，横切约束也不自动成为每个流程的一步。",
+      "认为 A 只是列字段名，没有分析价值。若不明确类型、单位、允许值和业务含义，后续范围检查和关系判断没有可靠基础。",
+      "把 B 狭义理解成只计算相关系数。变量与项目的关系还包括目标映射、业务规则、输入输出角色和概念路径。",
+      "看到 D 的范围比 A、B 大就把 D 排除。D 虽是综合动作，但仍属于数据流程，并且使用前两步形成的规则和关系。",
+      "把‘通过验证’等同于‘完全真实且适用’。验证只说明满足已定义规则，仍需检查规则覆盖、来源、偏差和用途适配。",
+      "把异常值直接删除。合理性检查先标记可疑项，极端值可能是真实事件，应结合来源、业务解释和复核证据处理。",
+      "把统计相关写成因果关系。散点图和相关系数能揭示联系，但不能单独排除混杂、反向关系和错误匹配。",
+      "声称‘合理测试’有一套来源明确、放之四海皆准的固定三步法。本题没有给出规范来源，应如实承认术语不充分，并依靠同层级选项关系判唯一答案。"
+    ],
+    "memoryAid": "三步都在‘动数据’：先认变量，再连目标，最后验数据；‘网络安全’是罩在项目外层的领域约束，不是这条检查链的一步。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q109-evidence-01",
+      "sourceId": "epa-exploratory-data-analysis-q109",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://www.epa.gov/caddis/exploratory-data-analysis",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Overview"
+      },
+      "excerpt": "Exploratory Data Analysis (EDA) is an analysis approach that identifies general patterns in the data. These patterns include outliers and features of the data that might be unexpected.",
+      "excerptSha256": "sha256:edf4ef9f2dcb8506d45b279d243adb7319048b67ad331e750513c47796c1ed2a",
+      "sourceArtifactSha256": "sha256:a77e91f22fe3849bd76cad6f90a42a447dbeb3c6a6aa09304b85e3309c6c7c4b",
+      "localRelativePath": "data/ai-trainer-content/questions/q109/evidence/epa-exploratory-data-analysis.txt",
+      "retrievedAt": "2026-07-16T05:45:45.6670729+08:00",
+      "usageBoundary": "用于把识别模式、异常和数据特征定位为数据分析活动；不据此宣称 EPA 定义了名为‘合理测试’的固定三步法。",
+      "supportsClaims": [
+        "A 识别变量属于理解数据的过程动作",
+        "合理性检查会关注异常和未预期特征"
+      ]
+    },
+    {
+      "evidenceId": "q109-evidence-02",
+      "sourceId": "epa-exploratory-data-analysis-q109",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.epa.gov/caddis/exploratory-data-analysis",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Overview"
+      },
+      "excerpt": "EDA is an important first step in any data analysis. Understanding where outliers occur and how variables are related can help one design statistical analyses that yield meaningful results.",
+      "excerptSha256": "sha256:b89e4fa69dfbe713816610b6671b1ed27e5f6c48ae2916ecfcca0b216e1f0841",
+      "sourceArtifactSha256": "sha256:a77e91f22fe3849bd76cad6f90a42a447dbeb3c6a6aa09304b85e3309c6c7c4b",
+      "localRelativePath": "data/ai-trainer-content/questions/q109/evidence/epa-exploratory-data-analysis.txt",
+      "retrievedAt": "2026-07-16T05:45:45.6670729+08:00",
+      "usageBoundary": "用于证明理解变量关系和异常是设计有意义分析的重要前提；变量关系仍不自动等于因果关系。",
+      "supportsClaims": [
+        "B 变量关系属于数据分析链",
+        "关系识别会影响后续分析设计"
+      ]
+    },
+    {
+      "evidenceId": "q109-evidence-03",
+      "sourceId": "epa-exploratory-data-analysis-q109",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://www.epa.gov/caddis/exploratory-data-analysis",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Scatterplots"
+      },
+      "excerpt": "Scatterplots are a useful first step in any analysis because they help visualize relationships and identify possible issues (e.g., outliers) that can influence subsequent statistical analyses.",
+      "excerptSha256": "sha256:fb974d9f9eaf9fb62c2e6355d365a3d3bfe122e6cf1f206e241297775ee1dbd3",
+      "sourceArtifactSha256": "sha256:a77e91f22fe3849bd76cad6f90a42a447dbeb3c6a6aa09304b85e3309c6c7c4b",
+      "localRelativePath": "data/ai-trainer-content/questions/q109/evidence/epa-exploratory-data-analysis.txt",
+      "retrievedAt": "2026-07-16T05:45:45.6670729+08:00",
+      "usageBoundary": "用于说明变量关系和数据问题可以在同一探索步骤中可视化；散点图只观察两个变量且不能单独证明因果。",
+      "supportsClaims": [
+        "识别变量关系是可执行分析动作",
+        "异常点会影响后续分析"
+      ]
+    },
+    {
+      "evidenceId": "q109-evidence-04",
+      "sourceId": "nist-data-validation-q109",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://csrc.nist.gov/glossary/term/data_validation",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Definitions"
+      },
+      "excerpt": "The process of determining that data or a process for collecting data is acceptable according to a predefined set of tests and the results of those tests.",
+      "excerptSha256": "sha256:5efca4403dc911dbf1162478e5131a7f9850de0e5b86365283400cfc12df1b8e",
+      "sourceArtifactSha256": "sha256:2d87d2dc5fbffecb4273a01209b2b1240f2d2692d70d7b42abae09d9facef47e",
+      "localRelativePath": "data/ai-trainer-content/questions/q109/evidence/nist-data-validation.txt",
+      "retrievedAt": "2026-07-16T05:45:45.6670729+08:00",
+      "usageBoundary": "用于确认数据验证是依据预设测试判断可接受性的过程；具体规则应按数据用途和领域另行定义。",
+      "supportsClaims": [
+        "D 验证数据集属于过程动作",
+        "验证需要规则和结果"
+      ]
+    },
+    {
+      "evidenceId": "q109-evidence-05",
+      "sourceId": "nist-dataset-development-q109",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.nist.gov/document/guidelines-dataset-developmentoct2022",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 12,
+        "sectionTitle": "Establish Confidence Level for an Existing Dataset"
+      },
+      "excerpt": "That said, independent validation and verification of both the dataset as a whole and the artifacts contained within might be necessary throughout the lifecycle of the dataset.",
+      "excerptSha256": "sha256:63fd30806e22e43c53e8183d0d5279d2921bc974a496e81cc286e8b7702e571f",
+      "sourceArtifactSha256": "sha256:53617a47387aab1c7a8c39476628774b54b2b98e614c0dcd80169180fae1d64d",
+      "localRelativePath": "data/ai-trainer-content/questions/q109/evidence/nist-guidelines-dataset-development.txt",
+      "retrievedAt": "2026-07-16T05:45:45.6670729+08:00",
+      "usageBoundary": "指南面向数字取证数据集，用于确认数据集整体及其中对象可接受测试、验证与核查；不把该行业指南扩张为所有场景的固定步骤顺序。",
+      "supportsClaims": [
+        "D 与 A、B 同属数据工作动作层",
+        "数据集验证可贯穿生命周期"
+      ]
+    },
+    {
+      "evidenceId": "q109-evidence-06",
+      "sourceId": "nist-csf2-q109",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.nist.gov/news-events/news/2024/02/nist-releases-version-20-landmark-cybersecurity-framework",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "NIST Releases Version 2.0 of Landmark Cybersecurity Framework"
+      },
+      "excerpt": "The National Institute of Standards and Technology (NIST) has updated the widely used Cybersecurity Framework (CSF), its landmark guidance document for reducing cybersecurity risk.",
+      "excerptSha256": "sha256:965b8e3929182d334e1e871e75de0b4d6ee8b2fd8991cfc903747aff17a8df35",
+      "sourceArtifactSha256": "sha256:e6829fe0ad826127fdefdf8a997278143f395544f92b0eef5ff297cfdfae60bb",
+      "localRelativePath": "data/ai-trainer-content/questions/q109/evidence/nist-cybersecurity-framework-2.txt",
+      "retrievedAt": "2026-07-16T05:45:45.6670729+08:00",
+      "usageBoundary": "用于把网络安全定位为降低网络安全风险的独立框架领域；不能由此否认网络安全对数据项目的重要约束作用。",
+      "supportsClaims": [
+        "C 是网络安全领域名称",
+        "C 不是数据验证动作的同义表达"
+      ]
+    },
+    {
+      "evidenceId": "q109-evidence-07",
+      "sourceId": "nist-csf2-q109",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://www.nist.gov/news-events/news/2024/02/nist-releases-version-20-landmark-cybersecurity-framework",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "CSF 2.0 Core Functions"
+      },
+      "excerpt": "The framework’s core is now organized around six key functions: Identify, Protect, Detect, Respond and Recover, along with CSF 2.0’s newly added Govern function.",
+      "excerptSha256": "sha256:08ae51c8e61d874c7e12f654b81206a3269f7816135b03d36969aeb519e60f9c",
+      "sourceArtifactSha256": "sha256:e6829fe0ad826127fdefdf8a997278143f395544f92b0eef5ff297cfdfae60bb",
+      "localRelativePath": "data/ai-trainer-content/questions/q109/evidence/nist-cybersecurity-framework-2.txt",
+      "retrievedAt": "2026-07-16T05:45:45.6670729+08:00",
+      "usageBoundary": "用于展示网络安全自身具有完整的风险管理生命周期，因而在本题应放在领域/横切关注面层级；CSF 功能不作为本题 A、B、D 的替代流程。",
+      "supportsClaims": [
+        "网络安全是独立风险管理生命周期",
+        "C 与 A、B、D 不在同一概念层级"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "识别变量",
+        "teachingPurpose": "把 A 具体化为字段、类型、单位和取值范围的对象识别，避免把它理解成只看列名。",
+        "visualElement": "左侧步骤①用数据表和四项变量属性展示识别对象。"
+      },
+      {
+        "concept": "变量—项目关系",
+        "teachingPurpose": "把 B 具体化为变量与项目目标、方向、强度和业务逻辑的连接。",
+        "visualElement": "中间步骤②用‘变量↔项目目标’、散点图和关系箭头表现关系建模。"
+      },
+      {
+        "concept": "验证数据集",
+        "teachingPurpose": "把 D 表现为预设规则、执行检查和记录结果的综合过程。",
+        "visualElement": "右侧步骤③用带勾选的数据表和‘完整性・有效性・一致性’展示验证输出。"
+      },
+      {
+        "concept": "连续数据检查链",
+        "teachingPurpose": "说明 A、B、D 虽抽象程度略有差异，但都可按先理解、再建模、后验证的过程连接。",
+        "visualElement": "三张青绿色步骤卡由左向右粗箭头连接。"
+      },
+      {
+        "concept": "网络安全的层级边界",
+        "teachingPurpose": "防止因网络安全重要而把它误判为数据合理性检查步骤。",
+        "visualElement": "右上红色虚线框把‘网络安全’放入领域/横切关注面，并用红叉保持在三步流程之外。"
+      },
+      {
+        "concept": "四选项映射与术语边界",
+        "teachingPurpose": "逐项对照真实选项，同时如实提醒‘合理测试’不是统一标准名称。",
+        "visualElement": "底部四行映射中 A、B、D 对应步骤①②③，C 对应领域关注面；右下提示框说明按数据检查语境与层级判断。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.epa.gov/caddis/exploratory-data-analysis",
+          "decision": "rejected",
+          "reason": "EPA 页面权威说明变量分布、变量关系、散点图和异常，但页面插图未同时呈现数据集验证、网络安全层级和四个中文选项。"
+        },
+        {
+          "sourceUrl": "https://csrc.nist.gov/glossary/term/data_validation",
+          "decision": "rejected",
+          "reason": "NIST 术语页能逐字核证数据验证定义，但只有文字定义，不能承担 A→B→D 流程教学图。"
+        },
+        {
+          "sourceUrl": "https://www.nist.gov/document/guidelines-dataset-developmentoct2022",
+          "decision": "rejected",
+          "reason": "NIST 数据集指南包含数据集整体验证和生命周期信息，但其长篇 PDF 没有针对本题概念层级的单张图。"
+        },
+        {
+          "sourceUrl": "https://www.nist.gov/news-events/news/2024/02/nist-releases-version-20-landmark-cybersecurity-framework",
+          "decision": "rejected",
+          "reason": "NIST CSF 页面可证明网络安全有独立风险管理生命周期，却不展示变量识别、变量—项目关系和数据集验证。"
+        }
+      ],
+      "rejectionSummary": "官方资料分别核证了变量探索、关系分析、数据验证、数据集生命周期和网络安全领域边界，但没有一张现成图同时表现 A→B→D 三步链、C 的流程外层级、四个真实选项和术语不规范提示。因此依据权威定义生成专用 1600×1000 横版板书，并保留完整提示词、源 PNG 与发布 WebP 供逐字和视觉复核。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q109/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q109/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:c5ac61561b2b21c2aee14b7b8a215f377e22eebc866bab0af466e95e97f8c844",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "structure",
+        "hierarchy",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q109-teaching.webp",
+    "publishedWebpSha256": "sha256:d4caf7c4ec5d73187a1788c5202aebf52b54f52face56aea65210486598a563d",
+    "instructionalSummary": "板书用三张卡片展示 A 识别变量→B 确定变量与项目的关系→D 验证数据集：先明确字段、类型、单位和范围，再把变量连接到项目目标并观察方向、强度和业务逻辑，最后按预设规则检查完整性、有效性和一致性。C 网络安全被单独置于领域/横切关注面框中，以红叉标明不属于三步链；底部逐项映射四个选项，并提醒‘合理测试’不是统一标准名称。"
+  },
+  "createdAt": "2026-07-16T05:45:45.6670729+08:00"
+}

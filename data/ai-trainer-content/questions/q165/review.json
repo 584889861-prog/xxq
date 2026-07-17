@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 165,
+  "inputContentHash": "sha256:003ea4668395a01f7e545f0891a8a85d292c8ee2005934049b217842249c9640",
+  "authorAgent": "author:q165-linear-mapping-task-boundary",
+  "reviewerAgent": "reviewer:q165-blind",
+  "reviewedContentHash": "sha256:e1f95da1f054922c6c835b22a7d07342e5c05e47285cb611aede90cb8fb63921",
+  "independentAnswerDocumentHash": "sha256:a2f37ebec5913848597ae9cc8e2c55b579b745d43f7e26eb995f1e84dff9bc8e",
+  "independentAnswer": "A",
+  "authorProposedAnswer": "A",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "分析和封存盲答均绑定第165题输入哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "题号与q165目录一致。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "作者与盲审者身份分离，盲审只使用题干、题型和选项。"},
+    "optionCoverageComplete": {"passed": true, "notes": "PCA、聚类、分类和KNN均按输入输出及任务层级逐项区分。"},
+    "terminologyComplete": {"passed": true, "notes": "线性映射、PCA、聚类、分类和KNN具备定义、机制、边界与关联概念。"},
+    "evidenceTraceable": {"passed": true, "notes": "scikit-learn官方PCA、聚类和KNN文档含URL、章节、逐字摘录和哈希。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "官方文档直接支持PCA执行线性降维，而其他选项描述分组或预测任务。"},
+    "visualConceptBound": {"passed": true, "notes": "板书绑定矩阵投影、降维前后坐标及四个选项的任务边界。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "1600×1000源图、提示词和发布WebP路径及SHA-256完整。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "图中XW线性投影与聚类、分类、KNN输出标签的对比准确。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "原答案、作者答案、盲审答案和计分答案均为A。"},
+    "correctionAuditComplete": {"passed": true, "notes": "无需纠错，原新答案均为A。"},
+    "noUnsafeContent": {"passed": true, "notes": "未发现HTML注入、凭据、隐私或不安全链接。"}
+  },
+  "findings": [],
+  "verdict": {"status": "approved", "gradingAnswer": "A", "reason": "盲审与作者一致，PCA作为线性降维映射及其与聚类、分类、KNN的任务边界证据充分。", "requiredActions": []},
+  "reviewedAt": "2026-07-17T02:10:00+08:00"
+}

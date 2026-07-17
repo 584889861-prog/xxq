@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 163,
+  "inputContentHash": "sha256:e51161d897e9fc5490bfb44bf04a11a6c6f3940a484718778854da6a7ef712e2",
+  "authorAgent": "author:q163-linear-projection-family",
+  "reviewerAgent": "reviewer:q163-blind",
+  "reviewedContentHash": "sha256:d4feda08124221cbfa2785ebd2c897c44b316a321444aff11769617a4ddadc40",
+  "independentAnswerDocumentHash": "sha256:22f271b94346ce3b2c796dbc24fabccd46013456b9029f4176cf24ffe046b826",
+  "independentAnswer": "A",
+  "authorProposedAnswer": "A",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "分析和封存盲答均绑定第163题输入哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "题号与q163目录一致。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "作者与盲审者身份分离，盲审只使用题干、题型和选项。"},
+    "optionCoverageComplete": {"passed": true, "notes": "PCA、KPCA、KFDA和LLE均按全局线性、核化和流形机制分析。"},
+    "terminologyComplete": {"passed": true, "notes": "线性映射、PCA、LDA、核方法和LLE具备定义、机制、边界及关联概念。"},
+    "evidenceTraceable": {"passed": true, "notes": "scikit-learn官方PCA、LDA、KernelPCA和LLE文档含URL、章节、逐字摘录和哈希。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "官方文档直接把PCA/LDA定位为线性投影，把KPCA/LLE定位为非线性降维。"},
+    "visualConceptBound": {"passed": true, "notes": "板书绑定全局投影、监督性、核矩阵、流形和四项分类。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "1600×1000源图、提示词和发布WebP路径及SHA-256完整。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "图中x→Wᵀx、PCA最大方差、LDA类别分离及LLE局部/全局边界准确。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "原答案、作者答案、盲审答案和计分答案均为A。"},
+    "correctionAuditComplete": {"passed": true, "notes": "无需纠错，原新答案均为A。"},
+    "noUnsafeContent": {"passed": true, "notes": "未发现HTML注入、凭据、隐私或不安全链接。"}
+  },
+  "findings": [],
+  "verdict": {"status": "approved", "gradingAnswer": "A", "reason": "盲审与作者一致，PCA/LDA线性投影及其与核/流形方法的边界证据充分。", "requiredActions": []},
+  "reviewedAt": "2026-07-17T01:15:00+08:00"
+}

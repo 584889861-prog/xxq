@@ -1,0 +1,359 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 173,
+  "inputContentHash": "sha256:a6ecbe64616f1f782d0389385c274d4fa14098ec176ad00e6392fdd41a5815ab",
+  "authorAgent": "author:q173-data-mining-first-step-scope",
+  "reviewerAgent": "reviewer:q173-blind",
+  "adjudicatorAgent": "adjudicator:q173-independent-audit",
+  "status": "ambiguous",
+  "originalAnswer": "C",
+  "authorAnswer": null,
+  "reviewerAnswer": "C",
+  "finalAnswer": null,
+  "gradingAnswer": null,
+  "correction": {
+    "required": false,
+    "originalAnswer": "C",
+    "newAnswer": null,
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "数据挖掘与项目流程",
+    "knowledgePoint": "业务理解与数据准备顺序",
+    "secondaryChapter": "CRISP-DM",
+    "difficulty": "中等",
+    "tags": [
+      "业务理解",
+      "数据理解",
+      "数据清洗",
+      "特征工程",
+      "建模评估",
+      "歧义题"
+    ]
+  },
+  "explanation": {
+    "examPoint": "完整数据挖掘项目先定义业务问题和成功标准，再理解数据、准备数据、建模、评估与部署；识别题干遗漏真正第一步。",
+    "reasoningSteps": [
+      "业务理解/定义问题先回答要解决什么业务问题、为何需要数据挖掘、成功指标是什么以及结果如何被使用。",
+      "数据理解阶段收集数据，检查字段含义、来源、关系、分布和质量，判断数据是否能支撑业务目标。",
+      "数据准备才包含整合、清洗、缺失处理、异常处理、转换和特征工程；数据清洗C不是完整项目第一步。",
+      "特征工程B属于数据准备内部或其后续动作，通常需要先理解并清洗数据；模型训练A发生在准备好训练数据之后。",
+      "结果评估D发生在模型建立后，并可能把项目反馈回业务理解、数据理解或数据准备重新迭代。",
+      "若题干改成‘给定四项中最先进行’或‘进入数据准备后的第一项’，C可以成立；当前问‘项目通常第一步’，四项无正确答案。"
+    ],
+    "terminology": [
+      {
+        "term": "业务理解",
+        "definition": "把业务目标、约束、利益相关者需求和成功标准转化为可执行数据挖掘问题的阶段。",
+        "mechanism": "访谈利益相关者，定义问题范围、目标变量、评价指标、成本和落地路径。",
+        "boundary": "业务理解不是只写一句需求；它决定后续收集什么数据、建什么模型以及何为有效结果。",
+        "relatedConcepts": [
+          "问题定义",
+          "业务目标",
+          "成功指标",
+          "利益相关者"
+        ]
+      },
+      {
+        "term": "数据理解",
+        "definition": "收集并探索数据结构、含义、关系、分布和质量的阶段。",
+        "mechanism": "数据盘点、描述统计、可视化、字段语义核验、异常与缺失模式分析。",
+        "boundary": "数据理解先决定问题在哪里，再制定清洗策略；不应在不了解数据时机械删除异常。",
+        "relatedConcepts": [
+          "数据探索",
+          "数据画像",
+          "字段语义",
+          "质量评估"
+        ]
+      },
+      {
+        "term": "数据准备",
+        "definition": "把原始数据转为可用于建模的数据集的阶段。",
+        "mechanism": "选择、整合、清洗、转换、编码、采样和特征构造，并记录可复现流水线。",
+        "boundary": "数据准备通常迭代且耗时，但在完整项目中仍晚于业务与数据理解。",
+        "relatedConcepts": [
+          "数据清洗",
+          "特征工程",
+          "数据转换",
+          "训练集"
+        ]
+      },
+      {
+        "term": "CRISP-DM",
+        "definition": "跨行业数据挖掘标准流程，常用阶段为业务理解、数据理解、数据准备、建模、评估和部署。",
+        "mechanism": "阶段之间通过反馈循环迭代，评估不满足目标时返回前序阶段重新定义或准备。",
+        "boundary": "它不是严格一次性瀑布流程；不同组织可调整名称，但业务问题定义先于清洗和建模。",
+        "relatedConcepts": [
+          "生命周期",
+          "迭代",
+          "建模",
+          "评估",
+          "部署"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "模型训练要在问题定义、数据理解、清洗与特征准备之后进行，不是项目第一步。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "特征工程属于数据准备的一部分或后续动作，必须基于业务目标和已理解的数据开展。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "partially-correct",
+        "reason": "C在给定四项中通常最早，且进入数据准备后常先处理质量问题；但官方完整流程首步是业务理解/定义问题，所以C不满足原题绝对表述。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "结果评估发生在建模之后，用来检查模型与业务目标并触发迭代，显然不是第一步。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "问题定义",
+      "业务目标",
+      "数据理解",
+      "数据清洗",
+      "特征工程",
+      "模型训练",
+      "模型评估",
+      "部署",
+      "迭代反馈"
+    ],
+    "commonPitfalls": [
+      "把机器学习代码流水线的第一条处理语句等同于完整数据挖掘项目第一步。",
+      "看到四项中C最早就忽略题干没有写‘在给定选项中’或‘进入数据准备后’。",
+      "认为数据清洗一定早于数据理解；清洗规则必须依赖字段语义和质量探索。",
+      "把CRISP-DM理解为只能单向执行，忽略评估到前序阶段的反馈循环。"
+    ],
+    "memoryAid": "先问业务问题，再看懂数据；然后清洗和特征，接着训练、评估、部署。少了业务理解，就不是完整第一步。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q173-evidence-01",
+      "sourceId": "ibm-crisp-dm-q173",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.ibm.com/docs/en/ws-and-kc?topic=modeler-mining-data-in-spss",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Business understanding"
+      },
+      "excerpt": "During this phase, try to gain as much insight as possible into the business goals for data mining.",
+      "excerptSha256": "sha256:66ffbba6b85f3445684f6c593aea485ac7fbc81eeeb083620cb6350f18262704",
+      "sourceArtifactSha256": "sha256:97f7b654f161cf8d353fbcd0983b647565b6ca11944595b0fe962839e084766c",
+      "localRelativePath": "data/ai-trainer-content/questions/q173/evidence/official-data-mining-process.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持CRISP-DM业务理解首阶段；阶段图注虽省略该项，正文阶段清单明确列出。",
+      "supportsClaims": [
+        "完整数据挖掘项目先理解业务目标",
+        "四项遗漏真正第一阶段"
+      ]
+    },
+    {
+      "evidenceId": "q173-evidence-02",
+      "sourceId": "ibm-crisp-dm-q173",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.ibm.com/docs/en/ws-and-kc?topic=modeler-mining-data-in-spss",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Data understanding"
+      },
+      "excerpt": "You need to collect and understand your data before you build flows in SPSS Modeler.",
+      "excerptSha256": "sha256:bfb9ee5500164ba831c91eb7f44e9788504b2b07f5f7aa35298ab3aeefba3803",
+      "sourceArtifactSha256": "sha256:97f7b654f161cf8d353fbcd0983b647565b6ca11944595b0fe962839e084766c",
+      "localRelativePath": "data/ai-trainer-content/questions/q173/evidence/official-data-mining-process.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持数据理解先于SPSS建模流，不把特定产品界面当作全部项目流程。",
+      "supportsClaims": [
+        "数据理解先于清洗、特征与建模"
+      ]
+    },
+    {
+      "evidenceId": "q173-evidence-03",
+      "sourceId": "ibm-crisp-dm-q173",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.ibm.com/docs/en/ws-and-kc?topic=modeler-mining-data-in-spss",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Data preparation"
+      },
+      "excerpt": "You need to prepare your data before you train models in SPSS Modeler.",
+      "excerptSha256": "sha256:e87b4edfc546fb8cba3cce7d22ba3f09dc836d12113063f2c91f922f22de458d",
+      "sourceArtifactSha256": "sha256:97f7b654f161cf8d353fbcd0983b647565b6ca11944595b0fe962839e084766c",
+      "localRelativePath": "data/ai-trainer-content/questions/q173/evidence/official-data-mining-process.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持清洗/特征准备先于训练；不支持数据准备是完整项目第一步。",
+      "supportsClaims": [
+        "C/B先于A",
+        "数据准备不是首阶段"
+      ]
+    },
+    {
+      "evidenceId": "q173-evidence-04",
+      "sourceId": "microsoft-data-mining-process-q173",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://learn.microsoft.com/en-us/analysis-services/data-mining/data-mining-concepts?view=asallproducts-allversions",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Defining the Problem"
+      },
+      "excerpt": "The first step in the data mining process is to clearly define the problem, and consider ways that data can be utilized to provide an answer to the problem.",
+      "excerptSha256": "sha256:2b0551d2ea764dd4381a660560b388d81b586d76b224be5569cf9d0386d06c58",
+      "sourceArtifactSha256": "sha256:97f7b654f161cf8d353fbcd0983b647565b6ca11944595b0fe962839e084766c",
+      "localRelativePath": "data/ai-trainer-content/questions/q173/evidence/official-data-mining-process.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "直接定义完整流程第一步；具体术语可与CRISP-DM业务理解对应。",
+      "supportsClaims": [
+        "定义问题才是数据挖掘第一步",
+        "四个选项无真正第一步"
+      ]
+    },
+    {
+      "evidenceId": "q173-evidence-05",
+      "sourceId": "microsoft-data-mining-process-q173",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://learn.microsoft.com/en-us/analysis-services/data-mining/data-mining-concepts?view=asallproducts-allversions",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Preparing Data"
+      },
+      "excerpt": "The second step in the data mining process is to consolidate and clean the data that was identified in the Defining the Problem step.",
+      "excerptSha256": "sha256:c52dbc5f86203ef4fe196ad572b1df5d12caebf764f3ff2d7820291d85e7bf1d",
+      "sourceArtifactSha256": "sha256:97f7b654f161cf8d353fbcd0983b647565b6ca11944595b0fe962839e084766c",
+      "localRelativePath": "data/ai-trainer-content/questions/q173/evidence/official-data-mining-process.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "Microsoft流程把清洗列为第二步；不同流程会把探索和准备细分，但不会把清洗置于问题定义之前。",
+      "supportsClaims": [
+        "数据清洗不是完整项目第一步",
+        "C只能在缩小范围后成立"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "完整项目循环",
+        "teachingPurpose": "展示业务理解到部署的六阶段及评估反馈。",
+        "visualElement": "左上CRISP-DM环形箭头流程。"
+      },
+      {
+        "concept": "权威首步",
+        "teachingPurpose": "并列IBM与Microsoft对业务理解/定义问题优先的表达。",
+        "visualElement": "右上两行权威流程对照框。"
+      },
+      {
+        "concept": "选项范围缺口",
+        "teachingPurpose": "让学习者看到C在四项中最早，但真正第一步位于选择范围外。",
+        "visualElement": "下方缺失步骤卡、C-B-A-D时间线和歧义结论。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.ibm.com/docs/en/ws-and-kc?topic=modeler-mining-data-in-spss",
+          "decision": "rejected",
+          "reason": "IBM页面阶段图注仅展示五个产品内阶段并省略Business understanding，单独截图易造成误解。"
+        },
+        {
+          "sourceUrl": "https://learn.microsoft.com/en-us/analysis-services/data-mining/data-mining-concepts?view=asallproducts-allversions",
+          "decision": "rejected",
+          "reason": "Microsoft旧流程图无法同时圈出CRISP-DM、四选项相对顺序和历史答案保留。"
+        }
+      ],
+      "rejectionSummary": "官方页面提供流程和图示但各自口径不完整，生成横版板书把两个官方流程、选项时间线和歧义裁决放入同一图。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q173/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q173/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:0e728ba774e853b89e31061c8552d5efa91624af8f3de596d240a92f7986f061",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "data-relationship",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q173-teaching.webp",
+    "publishedWebpSha256": "sha256:4fc30713a467ab66235ae9b11a7b3d54506b88c2d027a1968317225a668a8084",
+    "instructionalSummary": "用完整迭代流程和四选项时间线证明真正第一步缺失；C只在缩小为数据准备阶段时成立，因此保留历史答案但停止计分。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "分析和封存盲答均绑定第173题输入哈希。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "题号与q173目录一致。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者、盲审和第三方写后裁决身份分离；盲审选择给定选项中相对较早的C并记录范围前提。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "模型训练、特征工程、数据清洗和模型评估均按完整数据挖掘流程顺序逐项分析。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "业务理解、数据理解、数据准备、特征工程和模型评估均具备定义、机制、边界与关联概念。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "IBM CRISP-DM与Microsoft官方流程含URL、网页章节、逐字摘录和SHA-256。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "IBM把业务理解列为第一阶段；Microsoft明确称定义问题为first step、清洗数据为second step，均否定C是完整项目真正第一步。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书展示真实前置阶段、给定四项相对顺序以及题干缺失范围导致的歧义。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "1600×1000源图、提示词和发布WebP路径及SHA-256完整。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "图中业务理解/定义问题位于数据清洗之前，并明确历史C保留但停止计分。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "历史C和盲审C被保留；作者、复核与计分答案按歧义置空。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "未宣布答案纠错；历史C与题目缺失正确选项的裁决均完整记录。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "未发现HTML注入、凭据、隐私或不安全链接。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:353ef0b8c18b77e9f77331ee84f9b37c525d47188762b038f24fdd4f6395f183",
+    "independentAnswerContentHash": "sha256:49bf1338b90432211c757cb0511f623fb796467dc367121713621d0ac89b9997",
+    "reviewContentHash": "sha256:6c9beeeffba931474651994a1d5e010ca8d22d9ab2505c0364dd0db4b0f6d814",
+    "reviewedContentHash": "sha256:353ef0b8c18b77e9f77331ee84f9b37c525d47188762b038f24fdd4f6395f183",
+    "adjudicationContentHash": "sha256:a9ba6afd11495e0f68d85974c0859747f50c1eb829bd2ac1ecef3c7a57650989"
+  },
+  "resolvedAt": "2026-07-16T19:38:00.000Z"
+}

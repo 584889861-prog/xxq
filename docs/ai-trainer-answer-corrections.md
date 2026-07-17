@@ -2,6 +2,39 @@
 
 本文件只列出完成作者、独立复核和第三方裁决审计的正式修正。疑义题不作为答案修正。
 
+## 第 131 题
+
+- 题目：在对一些实时数据进行处理时，可使用（ ）技术下的交互式数据分析系统完成。
+- 原答案：A
+- 修正答案：B
+- 修正原因：官方Apache Beam/Dataflow证据明确：无界PCollection来自持续更新源，必须采用流式管道并在数据到达时处理；窗口、watermark和触发器支持连续输出。批处理对有界输入要等全部输入处理后才输出，微批只是按时间片成批执行的近实时折中，仍非连续流处理。C线下采集、D线上采集描述数据获取入口，采集后可采用任一计算范式，不能作为本题答案。
+- 证据：q131-evidence-01｜Introduction to graphs and tf.function｜Streaming pipelines；q131-evidence-02｜TensorFlow 1.x vs TensorFlow 2 — Behaviors and APIs｜Basic batch and streaming processing concepts
+- 三角色：author:q131-stream-processing-20260716 / reviewer:q131-zero-contact-blind-20260716 / adjudicator:q131-independent-third-party-20260716
+- 输入哈希：sha256:76d66d9d36e0dfc68572046fcda4715493ebe81ef211c36fc6bfbd07801fbd20
+- 内容哈希：sha256:052c85979f0ba98f482beb15b76f75c69f13889df14be5f153ecc9e52d3b2d2a
+
+## 第 152 题
+
+- 题目：语音标注是标注员不断对语音信息进行（ ）。
+- 原答案：A
+- 修正答案：B
+- 修正原因：阿里云PAI明确将Audio segmentation定义为利用波形图把音频分割成多段并匹配不同标签；NIST将Speaker Segmentation与Speech-to-Text Transcription列为独立任务，并要求识别不同说话人的语音时间区域。题干询问语音标注员持续进行的操作，只有B“分割”直接对应按时间边界形成片段并标注；A“翻译”是跨语言转换，故原答案A应纠正为B。
+- 证据：q152-evidence-02｜阿里云PAI——语音类标注任务类型数据格式｜音频分割；q152-evidence-04｜NIST SP 500-257——The Rich Transcription 2004 Spring Meeting Recognition Evaluation｜第 1 页（Abstract）；q152-evidence-06｜NIST SP 500-257——The Rich Transcription 2004 Spring Meeting Recognition Evaluation｜第 2 页（3.1 Speaker Segmentation Tasks）
+- 三角色：author:q152-audio-segmentation-correction / reviewer:q152-blind-review / adjudicator:q152-third-party
+- 输入哈希：sha256:eefa882b06d92d5168e2d1ab35322ac864a66574fa128ce311957b6314380c76
+- 内容哈希：sha256:d1afb5113e837be1e1d83e143b212a5a6f7843430866f454cc0ec330d4ac349e
+
+## 第 215 题
+
+- 题目：下面不属于分布式并行计算的类型有（ ）。
+- 原答案：B
+- 修正答案：D
+- 修正原因：NVIDIA Megatron官方指南明确把数据并行定义为复制模型并拆分batch，把张量并行定义为跨GPU切分模型层，并说明这些方式可组合；PyTorch也正式提供DistributedDataParallel。因此B显然属于分布式深度学习并行类型，不能作为‘不属于’的答案。D‘键盘并行’没有定义任何计算切分机制，原答案B应纠正为D。
+- 证据：q215-evidence-01｜Megatron Core Parallelism Strategies Guide｜Data Parallelism (DP)；q215-evidence-02｜Megatron Core Parallelism Strategies Guide｜Tensor Parallelism (TP)；q215-evidence-03｜Megatron Core Parallelism Strategies Guide｜Tensor Parallelism — When to Use；q215-evidence-04｜DistributedDataParallel API Reference｜Class summary
+- 三角色：author:q215-distributed-parallelism-correction / reviewer:q215-blind / adjudicator:q215-official-parallelism-taxonomy
+- 输入哈希：sha256:2066f3b3e90cac275b358027f1feb1f3cf44cfcde5732524bc76dc96627b24fd
+- 内容哈希：sha256:00f7dfd1bb2cfe5c325a89b7aca54e6e796d189f899c0f9edaae93585dc6a02b
+
 ## 第 318 题
 
 - 题目：将分布的、异构数据源中的数据抽取至临时中间层后，进行（ ）等操作，最后将数 据加载到目标数据库或数据文件。以下选项是正确的。

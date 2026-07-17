@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 192,
+  "inputContentHash": "sha256:fa5de8e2c41ced7efbec541e9bff6546b5c244b2abd86033ebe0fbc4f8d65142",
+  "authorAgent": "author:q192-inductive-specific-to-general",
+  "reviewerAgent": "reviewer:q192-blind",
+  "reviewedContentHash": "sha256:1201915901ec533935bdf677de383756c700e0ac8bf8743e4206706e7023ad58",
+  "independentAnswerDocumentHash": "sha256:5bc967a9b2014db21f13e72c24c0b4c54468d1a6eddf29646547c51cbc4d0665",
+  "independentAnswer": "B", "authorProposedAnswer": "B", "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "分析与封存盲答均绑定正式500题库第192题输入哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "题号、归纳推理题干、四个方向选项和历史答案B与正式输入一致。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "作者、盲审、来源检索和写后独立审校身份分离。"},
+    "optionCoverageComplete": {"passed": true, "notes": "一般到个别、个别到一般、个别到个别和一般到一般均按推理类型核验。"},
+    "terminologyComplete": {"passed": true, "notes": "归纳、演绎、强归纳和溯因均具定义、机制、边界与关联知识。"},
+    "evidenceTraceable": {"passed": true, "notes": "OpenStax生物学与哲学教材含URL、章节定位、逐字摘录和SHA-256。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "教材直接给出观察到一般结论和Instance_n到Generalization形式，并支持概率性边界。"},
+    "visualConceptBound": {"passed": true, "notes": "板书把样本汇聚、白乌鸦反例、强弱天平、四种方向和完全归纳边界绑定。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "1600×1000源图、提示词、WebP及哈希完整一致。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "独立审校确认B绿勾、A演绎、C类比、D排除及概率/必然对比准确。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "历史答案、作者判断、盲审、写后审校和计分答案均为B。"},
+    "correctionAuditComplete": {"passed": true, "notes": "无需纠错，原答案与计分答案均为B。"},
+    "noUnsafeContent": {"passed": true, "notes": "无提示注入、凭据、隐私或不安全链接。"}
+  },
+  "findings": [{"code": "INDUCTION_SCOPE_CAVEAT", "message": "现代哲学教材也讨论过去到未来及由既有一般化预测具体实例的广义归纳；‘个别到一般’是本题枚举归纳的教材口径。", "severity": "minor", "requiredAction": "保留正文课程口径限定；不要把方向口诀宣称为归纳全部类型的充分必要定义。"}],
+  "verdict": {"status": "approved", "gradingAnswer": "B", "reason": "本题按标准入门枚举归纳分类，多个个别观察概括一般结论，B唯一符合选项意图且边界已充分说明。", "requiredActions": []},
+  "reviewedAt": "2026-07-17T10:10:00+08:00"
+}

@@ -1,0 +1,683 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 93,
+  "inputContentHash": "sha256:be9f0fecef07842c496c2e770a4a2f9e9b6ccaf89c3741fba463c9301580217b",
+  "authorAgent": "author:q093-temporal-difference-learning-20260716",
+  "reviewerAgent": "reviewer:q093-zero-contact-20260716",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "C",
+  "authorAnswer": "C",
+  "reviewerAnswer": "C",
+  "finalAnswer": "C",
+  "gradingAnswer": "C",
+  "correction": {
+    "required": false,
+    "originalAnswer": "C",
+    "newAnswer": "C",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "机器学习与深度学习",
+    "knowledgePoint": "强化学习中的时序差分学习",
+    "secondaryChapter": "TD 目标、自举与 Monte Carlo/动态规划关系",
+    "difficulty": "中等",
+    "tags": [
+      "强化学习",
+      "时序差分",
+      "TD(0)",
+      "价值函数",
+      "TD 目标",
+      "TD 误差",
+      "自举",
+      "Monte Carlo",
+      "动态规划",
+      "朴素贝叶斯",
+      "AdaBoost",
+      "Co-training"
+    ]
+  },
+  "explanation": {
+    "examPoint": "本题考查按训练反馈结构识别算法范式。TD 的识别锚点不是名称里有‘时间’，而是一次环境转移后，用‘观察到的即时奖励 + 折扣后的后继价值估计’自举更新当前价值；这与监督分类的标签误差、集成权重更新和半监督的未标记数据利用均不同。",
+    "reasoningSteps": [
+      "先锁定强化学习的数据单元：在时间 t，智能体处于 S_t，按策略选择 A_t；环境执行动作后返回 R_{t+1} 和 S_{t+1}。奖励是动作后果产生的即时反馈，而不是训练样本预先附带的类别标签。",
+      "写出 TD(0) 的一步目标：target_t=R_{t+1}+γV(S_{t+1})。R_{t+1} 已由本次交互观察到；V(S_{t+1}) 是学习器当前对后继状态未来回报的估计，并非已经知道的真实未来总回报。",
+      "由目标减去旧估计得到 TD 误差：δ_t=R_{t+1}+γV(S_{t+1})-V(S_t)。若 δ_t 为正，说明当前价值估计相对一步证据偏低；若为负，则相对偏高。",
+      "按学习率更新：V(S_t)←V(S_t)+αδ_t。α 控制本次新证据进入估计的幅度；γ 控制未来价值相对即时奖励的权重。若 S_{t+1} 是终止状态，通常约定 V(S_{t+1})=0。",
+      "识别自举：TD 目标中含有尚在学习的 V(S_{t+1})，即用一个估计更新另一个估计。它无需等待整回合结束，走一步即可在线、增量地修正价值。",
+      "与 Monte Carlo 对照：二者都能直接从采样经验学习而不要求已知环境动力学模型；但 MC 通常等到回合结束取得完整采样回报 G_t，目标不依赖当前的 V(S_{t+1})，因此不做一步自举。",
+      "与动态规划对照：DP 已知转移与奖励模型，通常对所有可能后继状态按概率求期望并使用后继价值自举；TD 保留自举思想，却只使用实际遇到的一次转移，且不需要预先知道 T、R。",
+      "保留算法边界：基础 TD(0) 可用于给定策略的状态价值评估，并不等于单独保证找到最优策略。Sarsa 和 Q-learning 把 TD 思想扩展到动作价值控制，前者使用实际后继动作，后者使用后继动作价值最大值。",
+      "逐项判定 A：朴素贝叶斯从带类别 y 的训练数据学习先验和类条件分布，在给定类别时假设特征条件独立；它没有环境动作、奖励和后继状态价值更新，因此是监督分类而非强化学习。",
+      "逐项判定 B：AdaBoost 迭代组合弱分类器，并提高先前错分样本的权重。错分依据真实标签 y 计算，这种加权反馈不是环境奖励，也不形成状态转移闭环，因此仍属监督集成学习。",
+      "逐项判定 D：‘联合训练’是泛称；在该题库算法选项语境中按 Co-training/协同训练解释。Co-training 让两个视图上的分类器利用无标签数据并交换高置信标签，属于半监督学习，不属于强化学习。",
+      "四项完成统一复核：A、B 依赖监督标签，D 依赖有标签/无标签与多视图协作，只有 C 使用环境转移中的奖励和后继估计进行价值更新，所以确认 C 为唯一答案。"
+    ],
+    "terminology": [
+      {
+        "term": "时序差分学习（TD）",
+        "definition": "在强化学习中用相邻时间步预测之差来更新价值估计的方法族。",
+        "mechanism": "从真实转移获得 R_{t+1} 与 S_{t+1}，以奖励加折扣后继价值构成目标，再把目标与 V(S_t) 的差用于增量更新。",
+        "boundary": "TD 是方法族而非单一控制算法；基础 TD(0) 常用于策略评估，Sarsa、Q-learning 等才把 TD 目标用于控制。",
+        "relatedConcepts": [
+          "强化学习",
+          "价值函数",
+          "TD 误差",
+          "自举"
+        ]
+      },
+      {
+        "term": "奖励 R_{t+1}",
+        "definition": "环境在动作 A_t 作用并发生转移后返回的即时数值反馈。",
+        "mechanism": "它直接进入 TD 目标，表示此次状态—动作—后继状态的即时后果。",
+        "boundary": "奖励不是类别标签，也不是完整长期回报；同一动作在不同状态下可得到不同奖励。",
+        "relatedConcepts": [
+          "奖励函数",
+          "回报",
+          "信用分配"
+        ]
+      },
+      {
+        "term": "状态价值 V(S)",
+        "definition": "从状态 S 出发并继续遵循某策略时，未来回报期望的估计。",
+        "mechanism": "TD 用当前 V(S_{t+1}) 近似后继状态的剩余长期价值，并逐步修正 V(S_t)。",
+        "boundary": "V(S) 是在策略和环境分布下的期望估计，不等于某一次轨迹必然取得的实际回报。",
+        "relatedConcepts": [
+          "价值函数",
+          "策略评估",
+          "动作价值 Q"
+        ]
+      },
+      {
+        "term": "TD 目标",
+        "definition": "TD(0) 用于校正当前价值的一步目标，写为 R_{t+1}+γV(S_{t+1})。",
+        "mechanism": "已观察即时奖励负责锚定现实后果，折扣后继估计负责补充尚未发生的未来回报。",
+        "boundary": "它不是完整真实回报；后继项仍是当前估计，因此会带来偏差但允许即时更新。",
+        "relatedConcepts": [
+          "Bellman 目标",
+          "自举",
+          "后继状态"
+        ]
+      },
+      {
+        "term": "TD 误差 δ_t",
+        "definition": "一步 TD 目标与当前价值估计之差。",
+        "mechanism": "δ_t=R_{t+1}+γV(S_{t+1})-V(S_t)，其符号和大小决定本次更新方向与修正幅度。",
+        "boundary": "TD 误差不是分类错分率，也不是整段轨迹总损失；它针对当前一步价值一致性。",
+        "relatedConcepts": [
+          "预测误差",
+          "价值更新",
+          "Bellman 残差"
+        ]
+      },
+      {
+        "term": "自举（Bootstrapping）",
+        "definition": "用一个正在学习的估计值来更新另一个估计值的机制。",
+        "mechanism": "TD 用 V(S_{t+1}) 参与 V(S_t) 的目标，使学习不必等待最终结果。",
+        "boundary": "自举不同于 bootstrap 重采样统计法；此处特指价值估计之间的递推更新。",
+        "relatedConcepts": [
+          "动态规划",
+          "TD 目标",
+          "递推估计"
+        ]
+      },
+      {
+        "term": "学习率 α",
+        "definition": "控制新 TD 误差对旧价值估计影响强度的步长参数。",
+        "mechanism": "更新量为 αδ_t；α 较大时响应快但波动可能更大，较小时更稳定但适应较慢。",
+        "boundary": "α 不是折扣因子；它控制‘学多快’，不定义未来奖励的重要程度。",
+        "relatedConcepts": [
+          "步长",
+          "随机近似",
+          "收敛"
+        ]
+      },
+      {
+        "term": "折扣因子 γ",
+        "definition": "控制后继及更远未来价值相对即时奖励权重的参数。",
+        "mechanism": "在 TD(0) 目标中把 V(S_{t+1}) 乘以 γ；γ 越接近 1，越重视长期后果。",
+        "boundary": "γ 不是学习率，也不是固定奖励；终止状态的后继价值通常直接取 0。",
+        "relatedConcepts": [
+          "回报",
+          "时间偏好",
+          "终止状态"
+        ]
+      },
+      {
+        "term": "无模型学习（Model-free）",
+        "definition": "不要求预先知道或显式使用环境转移函数 T 与奖励函数 R 的学习方式。",
+        "mechanism": "TD 直接利用交互产生的转移样本更新 V 或 Q，而不先枚举完整环境模型。",
+        "boundary": "无模型不等于没有环境规律，也不等于算法不使用状态转移样本。",
+        "relatedConcepts": [
+          "模型式强化学习",
+          "动态规划",
+          "经验采样"
+        ]
+      },
+      {
+        "term": "Monte Carlo 方法",
+        "definition": "用采样得到的完整回报作为价值学习目标的方法。",
+        "mechanism": "通常等待回合终止得到 G_t，再用 G_t-V(S_t) 修正价值，不需要环境模型。",
+        "boundary": "标准回合式 MC 不从 V(S_{t+1}) 一步自举；这与能逐步更新的 TD(0) 不同。",
+        "relatedConcepts": [
+          "完整回报",
+          "采样",
+          "无模型学习"
+        ]
+      },
+      {
+        "term": "动态规划（DP）",
+        "definition": "在已知环境模型时，利用 Bellman 递推计算价值或策略的一类规划方法。",
+        "mechanism": "根据 T、R 对可能后继状态求期望，并用后继价值估计更新当前价值。",
+        "boundary": "DP 的典型备份使用模型期望；TD 则只用实际采到的一条转移且无需预先知道 T、R。",
+        "relatedConcepts": [
+          "Bellman 方程",
+          "价值迭代",
+          "策略迭代"
+        ]
+      },
+      {
+        "term": "Sarsa",
+        "definition": "使用实际后继动作 A_{t+1} 构成 TD 目标的在策略动作价值控制方法。",
+        "mechanism": "目标为 R_{t+1}+γQ(S_{t+1},A_{t+1})，行为策略与被评估、改进的策略一致。",
+        "boundary": "Sarsa 是 TD 控制扩展，不应与只更新状态价值的基础 TD(0) 直接等同。",
+        "relatedConcepts": [
+          "在策略学习",
+          "动作价值",
+          "探索策略"
+        ]
+      },
+      {
+        "term": "Q-learning",
+        "definition": "用后继状态最大动作价值构成目标的离策略 TD 控制方法。",
+        "mechanism": "目标为 R_{t+1}+γmax_a Q(S_{t+1},a)，可在探索行为下学习贪心目标策略。",
+        "boundary": "max 只出现在 Q-learning 控制目标；不能把它误写进给定策略下的 TD(0) 状态价值公式。",
+        "relatedConcepts": [
+          "离策略学习",
+          "动作价值",
+          "贪心策略"
+        ]
+      },
+      {
+        "term": "朴素贝叶斯",
+        "definition": "基于贝叶斯定理并假设给定类别时各特征条件独立的监督分类方法。",
+        "mechanism": "从带标签数据估计类别先验和类条件特征分布，再比较各类别后验概率。",
+        "boundary": "它的 class variable 是监督类别 y，不是环境奖励或后继状态，因此 A 不属于强化学习。",
+        "relatedConcepts": [
+          "贝叶斯定理",
+          "条件独立",
+          "概率分类"
+        ]
+      },
+      {
+        "term": "AdaBoost",
+        "definition": "迭代组合多个弱学习器、逐轮关注困难样本的监督集成学习方法。",
+        "mechanism": "根据前一轮对真实标签的错分调整样本权重，再训练后续分类器并加权投票。",
+        "boundary": "样本加权是标签误差驱动，不是 agent—environment 奖励反馈；B 仍属监督学习。",
+        "relatedConcepts": [
+          "Boosting",
+          "弱学习器",
+          "样本权重",
+          "集成学习"
+        ]
+      },
+      {
+        "term": "Co-training（协同训练）",
+        "definition": "两个视图上的分类器利用未标记样本相互提供高置信标签的半监督学习范式。",
+        "mechanism": "不同视图分别训练模型，再迭代交换对无标签样本的高置信预测以扩充监督集。",
+        "boundary": "‘联合训练’是泛称；本题只有按 Co-training 术语解释时才有明确半监督含义，不能把任意联合优化都等同于 Co-training。",
+        "relatedConcepts": [
+          "半监督学习",
+          "多视图学习",
+          "伪标签"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "朴素贝叶斯是监督概率分类方法：从类别 y 学习先验与类条件分布，并使用给定类别下的特征条件独立假设。它不从环境动作后的奖励和后继状态更新价值，因此不属于强化学习。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "AdaBoost 是监督集成学习：根据真实标签识别错分样本、调整样本权重，再组合多个弱分类器。这里的错分反馈依赖 y，不是环境奖励，也没有状态转移闭环。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "correct",
+        "reason": "时序差分法从 (S_t,A_t,R_{t+1},S_{t+1}) 经验中，以 R_{t+1}+γV(S_{t+1}) 自举更新 V(S_t)，是典型的在线、增量、无模型强化学习方法，因此唯一命中题干。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "在该组选项语境中，‘联合训练’应按 Co-training/协同训练理解：两个视图利用无标签数据相互补充监督信号，属于半监督学习。该中文词本身是泛称，但不是标准强化学习算法名，不能因此与 TD 并列为正确项。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "马尔可夫奖励过程与马尔可夫决策过程",
+      "策略评估与控制的区别",
+      "Bellman 递推与一步备份",
+      "即时奖励、回报与价值函数",
+      "TD 目标、TD 误差与随机近似",
+      "自举和完整采样回报的区别",
+      "动态规划、Monte Carlo 与 TD 的方法谱系",
+      "Sarsa 的在策略控制",
+      "Q-learning 的离策略控制",
+      "监督标签与环境奖励的信号边界",
+      "半监督 Co-training 的双视图机制"
+    ],
+    "commonPitfalls": [
+      "只看到‘时序’就选择 C。真正依据必须是奖励加后继价值的一步自举更新；普通时间序列预测并不因此属于强化学习。",
+      "把 R_{t+1} 当作监督标签。奖励由动作及其环境后果产生，类别标签则通常随静态样本预先给出。",
+      "把 V(S_{t+1}) 当成已经实现的真实未来总回报。它只是当前估计，所以 TD 目标本身含估计偏差。",
+      "忘记终止状态边界。若后继是终止状态，通常令 V(S_{t+1})=0，目标只剩该步观察奖励。",
+      "混淆 α 与 γ。α 决定本次修正步长，γ 决定未来价值相对即时奖励的权重。",
+      "认为 TD 必须等回合结束。等待完整 G_t 是典型 Monte Carlo 做法；TD(0) 每经历一步即可更新。",
+      "认为 TD 与动态规划完全相同。二者都自举，但 DP 通常使用已知模型对所有后继求期望，TD 使用实际采样的一次转移。",
+      "把基础 TD(0) 直接说成最优控制算法。TD(0) 可用于策略评估；Sarsa、Q-learning 才给出典型 TD 控制目标。",
+      "把 AdaBoost 的错分加权当成奖励学习。它仍由真实标签 y 计算分类误差，不涉及动作改变环境。",
+      "把‘联合训练’泛化成任意多个模型一起训练。此题语境按 Co-training 解释；更严谨的题面应写‘协同训练（Co-training）’。"
+    ],
+    "memoryAid": "一次转移就纠偏：现实奖励 R_{t+1} + 后继估计 γV(S_{t+1}) − 当前估计 V(S_t)。像 MC 一样从经验采样、无需模型；像 DP 一样用后继估计自举。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q093-evidence-01",
+      "sourceId": "berkeley-cs188-td-learning-q093",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://inst.eecs.berkeley.edu/~cs188/textbook/rl/mfl.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Temporal Difference Learning"
+      },
+      "excerpt": "Temporal difference learning (TD learning) uses the idea of learning from every experience, rather than simply keeping track of total rewards and number of times states are visited and learning at the end as direct evaluation does.",
+      "excerptSha256": "sha256:07f812e29feaa3eb29ac9d4db5b17723fd5f82d591dd95545bc9cf1540571319",
+      "sourceArtifactSha256": "sha256:e7e5c2ab5d32dbf88075260485a46ddb5e688acaf100cd4998951f9d7223bcf0",
+      "localRelativePath": "data/ai-trainer-content/questions/q093/evidence/berkeley-cs188-td-learning.txt",
+      "retrievedAt": "2026-07-16T03:49:22.8590541+08:00",
+      "usageBoundary": "用于确认 TD 从每次经验学习而非等到末尾；不把 every experience 外推为所有 TD 变体都只能使用一步目标。",
+      "supportsClaims": [
+        "C 是强化学习中的 TD 方法",
+        "TD 可以逐步在线更新"
+      ]
+    },
+    {
+      "evidenceId": "q093-evidence-02",
+      "sourceId": "berkeley-cs188-td-learning-q093",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://inst.eecs.berkeley.edu/~cs188/textbook/rl/mfl.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Temporal Difference Learning"
+      },
+      "excerpt": "sample = R(s, pi(s), s') + gamma V^pi(s')",
+      "excerptSha256": "sha256:9bf08553f81d3eeec368b788f8f260a8a3ca4ca14616842dbe6525314cea00c6",
+      "sourceArtifactSha256": "sha256:e7e5c2ab5d32dbf88075260485a46ddb5e688acaf100cd4998951f9d7223bcf0",
+      "localRelativePath": "data/ai-trainer-content/questions/q093/evidence/berkeley-cs188-td-learning.txt",
+      "retrievedAt": "2026-07-16T03:49:22.8590541+08:00",
+      "usageBoundary": "用于核对一步 TD 目标的奖励与折扣后继价值结构；pi(s) 表示给定策略所选动作。",
+      "supportsClaims": [
+        "TD 目标包含即时奖励",
+        "TD 目标从后继价值自举",
+        "板书目标公式方向正确"
+      ]
+    },
+    {
+      "evidenceId": "q093-evidence-03",
+      "sourceId": "berkeley-cs188-td-learning-q093",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://inst.eecs.berkeley.edu/~cs188/textbook/rl/mfl.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Temporal Difference Learning"
+      },
+      "excerpt": "V^pi(s) <- (1-alpha)V^pi(s) + alpha * sample.",
+      "excerptSha256": "sha256:61eb131dce820dd9ba566d44bc8aaf1c2ed55a6cfe1d4260344225bfbb5acbf1",
+      "sourceArtifactSha256": "sha256:e7e5c2ab5d32dbf88075260485a46ddb5e688acaf100cd4998951f9d7223bcf0",
+      "localRelativePath": "data/ai-trainer-content/questions/q093/evidence/berkeley-cs188-td-learning.txt",
+      "retrievedAt": "2026-07-16T03:49:22.8590541+08:00",
+      "usageBoundary": "用于核对指数移动平均形式的价值更新；它与 V(s)←V(s)+α[target−V(s)] 代数等价。",
+      "supportsClaims": [
+        "α 控制新样本进入价值估计的权重",
+        "TD 误差形式更新正确"
+      ]
+    },
+    {
+      "evidenceId": "q093-evidence-04",
+      "sourceId": "berkeley-cs188-td-learning-q093",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://inst.eecs.berkeley.edu/~cs188/textbook/rl/mfl.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Temporal Difference Learning"
+      },
+      "excerpt": "TD learns at every step from the iteratively updated estimate V^pi(s') instead of waiting until the end of the episode.",
+      "excerptSha256": "sha256:7949acf4b63a8dea7028da7f0aecfca759cf7bd8c3162bb6eb73968bc3ad8d54",
+      "sourceArtifactSha256": "sha256:e7e5c2ab5d32dbf88075260485a46ddb5e688acaf100cd4998951f9d7223bcf0",
+      "localRelativePath": "data/ai-trainer-content/questions/q093/evidence/berkeley-cs188-td-learning.txt",
+      "retrievedAt": "2026-07-16T03:49:22.8590541+08:00",
+      "usageBoundary": "用于界定逐步更新与后继估计自举；不把 episode 边界要求外推到所有持续任务。",
+      "supportsClaims": [
+        "TD 不必等待回合结束",
+        "V(S_{t+1}) 是迭代更新中的当前估计"
+      ]
+    },
+    {
+      "evidenceId": "q093-evidence-05",
+      "sourceId": "berkeley-cs188-rl-summary-q093",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://inst.eecs.berkeley.edu/~cs188/textbook/rl/summary.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Summary"
+      },
+      "excerpt": "The key difference from value iteration and policy iteration is that, in reinforcement learning, the transition function T and reward function R are not known in advance.",
+      "excerptSha256": "sha256:3b1d183fe5b3895a3de9d2eaac0e2faf9e312fe94c9cd302ecf89efba9c8dd6f",
+      "sourceArtifactSha256": "sha256:d491a523ef85008b2d03666a79a62e25baf7fc2b7e2a849ccf94de8c14e03866",
+      "localRelativePath": "data/ai-trainer-content/questions/q093/evidence/berkeley-cs188-rl-summary.txt",
+      "retrievedAt": "2026-07-16T03:49:22.8590541+08:00",
+      "usageBoundary": "用于本课程口径下对比 RL 与已知模型的价值/策略迭代；不否认模型式强化学习可从经验学习近似模型。",
+      "supportsClaims": [
+        "TD 与动态规划在模型可用性上不同",
+        "强化学习可在未知 T、R 时从交互学习"
+      ]
+    },
+    {
+      "evidenceId": "q093-evidence-06",
+      "sourceId": "berkeley-cs188-rl-summary-q093",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://inst.eecs.berkeley.edu/~cs188/textbook/rl/summary.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Summary"
+      },
+      "excerpt": "Model-free methods avoid explicitly estimating T and R, and instead directly estimate values or Q-values.",
+      "excerptSha256": "sha256:4aa4cf2cbf799b44e213214e76ff5efc79a2669e4416a2671d0067ef6a29d464",
+      "sourceArtifactSha256": "sha256:d491a523ef85008b2d03666a79a62e25baf7fc2b7e2a849ccf94de8c14e03866",
+      "localRelativePath": "data/ai-trainer-content/questions/q093/evidence/berkeley-cs188-rl-summary.txt",
+      "retrievedAt": "2026-07-16T03:49:22.8590541+08:00",
+      "usageBoundary": "用于定义 model-free；不把‘不显式估计 T、R’说成完全不观察奖励或转移。",
+      "supportsClaims": [
+        "TD 可直接估计 V 或 Q",
+        "无模型学习仍使用实际转移经验"
+      ]
+    },
+    {
+      "evidenceId": "q093-evidence-07",
+      "sourceId": "sutton-td-mc-dp-q093",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://incompleteideas.net/publications.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Publication abstract on temporal-difference learning"
+      },
+      "excerpt": "Temporal difference (TD) learning is an important approach in reinforcement learning, as it combines ideas from dynamic programming and Monte Carlo methods in a way that allows for online and incremental model-free learning.",
+      "excerptSha256": "sha256:dfa1724db58bd3e9a448be90de5897ec13e3026f4a43880c9b179854ed965349",
+      "sourceArtifactSha256": "sha256:36ed7db20532ec01f10404605c5396e124cce828c2e526b0459a21b8219cc7ad",
+      "localRelativePath": "data/ai-trainer-content/questions/q093/evidence/sutton-td-mc-dp-relation.txt",
+      "retrievedAt": "2026-07-16T03:49:22.8590541+08:00",
+      "usageBoundary": "用于建立 TD 结合 MC 与 DP 思想的总体关系；具体三者的采样、期望和自举差异仍由课程机制逐项解释。",
+      "supportsClaims": [
+        "TD 属于强化学习",
+        "TD 结合 Monte Carlo 与动态规划思想",
+        "TD 支持在线增量无模型学习"
+      ]
+    },
+    {
+      "evidenceId": "q093-evidence-08",
+      "sourceId": "scikit-naive-bayes-q093",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/modules/naive_bayes.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "1.9. Naive Bayes"
+      },
+      "excerpt": "Naive Bayes methods are a set of supervised learning algorithms based on applying Bayes' theorem with the \"naive\" assumption of conditional independence between every pair of features given the value of the class variable.",
+      "excerptSha256": "sha256:62917fb28c7127e2dcc4da486b5f330e79da405833e37246a54a2ba24b3ba880",
+      "sourceArtifactSha256": "sha256:b80c8c165638f68f0cd8a4969624b9b1fdaa9a3b08ecdb95a76d92abe9321e66",
+      "localRelativePath": "data/ai-trainer-content/questions/q093/evidence/scikit-naive-bayes-supervised.txt",
+      "retrievedAt": "2026-07-16T03:49:22.8590541+08:00",
+      "usageBoundary": "用于确认标准朴素贝叶斯分类的监督归属和条件独立假设；不外推到所有贝叶斯概率建模。",
+      "supportsClaims": [
+        "A 属于监督学习",
+        "A 使用类别变量而非环境奖励",
+        "A 不属于强化学习"
+      ]
+    },
+    {
+      "evidenceId": "q093-evidence-09",
+      "sourceId": "scikit-adaboost-q093",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.AdaBoostClassifier.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "AdaBoostClassifier"
+      },
+      "excerpt": "An AdaBoost classifier is a meta-estimator that begins by fitting a classifier on the original dataset and then fits additional copies of the classifier on the same dataset where the weights of incorrectly classified instances are adjusted",
+      "excerptSha256": "sha256:66797d7af0e29e86079c0cb74697db7eb43543e74d6e9cb48787f32522f4b6be",
+      "sourceArtifactSha256": "sha256:725375c50b3763e8a79630405e28c600eb6f8a127c370d6e39eb404cd32d9a18",
+      "localRelativePath": "data/ai-trainer-content/questions/q093/evidence/scikit-adaboost-supervised.txt",
+      "retrievedAt": "2026-07-16T03:49:22.8590541+08:00",
+      "usageBoundary": "用于说明 AdaBoost 的迭代拟合和错分样本加权机制；不把 difficult cases 解释成环境中的高奖励或低奖励状态。",
+      "supportsClaims": [
+        "B 是 boosting 元估计器",
+        "B 根据错分调整样本权重"
+      ]
+    },
+    {
+      "evidenceId": "q093-evidence-10",
+      "sourceId": "scikit-adaboost-q093",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.AdaBoostClassifier.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "fit"
+      },
+      "excerpt": "The fit interface is fit(X, y, sample_weight=None), where y contains the target values.",
+      "excerptSha256": "sha256:72a4554862c6fa7713fcce291d441d384dbf00f6cd82e4e6c8799e5e2a7486a1",
+      "sourceArtifactSha256": "sha256:725375c50b3763e8a79630405e28c600eb6f8a127c370d6e39eb404cd32d9a18",
+      "localRelativePath": "data/ai-trainer-content/questions/q093/evidence/scikit-adaboost-supervised.txt",
+      "retrievedAt": "2026-07-16T03:49:22.8590541+08:00",
+      "usageBoundary": "用于确认 AdaBoostClassifier 的监督目标 y；fit 接口是工程证据，不把特定库 API 当作算法唯一实现。",
+      "supportsClaims": [
+        "B 使用监督目标 y",
+        "B 的错分反馈不同于环境奖励",
+        "B 不属于强化学习"
+      ]
+    },
+    {
+      "evidenceId": "q093-evidence-11",
+      "sourceId": "pmlr-co-training-q093",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://proceedings.mlr.press/v29/Wang13b.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Abstract"
+      },
+      "excerpt": "Co-training is a famous semi-supervised learning paradigm exploiting unlabeled data with two views.",
+      "excerptSha256": "sha256:06fcb5bab9cf1a72054e8694053427e2995d32aeae39c2cd5276690068f1d7f4",
+      "sourceArtifactSha256": "sha256:fd1ec1f60474bd48f10f5dc3aa96b70d1fd0e85706f5c28928b8b156e5df1a1d",
+      "localRelativePath": "data/ai-trainer-content/questions/q093/evidence/pmlr-co-training-semi-supervised.txt",
+      "retrievedAt": "2026-07-16T03:49:22.8590541+08:00",
+      "usageBoundary": "用于在本题语境中把 D 按 Co-training 解释并界定为双视图半监督学习；不把泛称‘联合训练’的所有用法都等同于 Co-training。",
+      "supportsClaims": [
+        "D 按 Co-training 理解属于半监督学习",
+        "Co-training 使用两个视图与无标签数据",
+        "D 不属于强化学习"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "一步环境转移",
+        "teachingPurpose": "把 TD 的输入还原为真实交互经验，突出奖励与类别标签的区别。",
+        "visualElement": "左栏用智能体、策略、动作、环境、奖励和后继状态组成闭环，并在下方展开 S_t→A_t→R_{t+1}→S_{t+1} 时间轴。"
+      },
+      {
+        "concept": "TD 目标、误差与更新",
+        "teachingPurpose": "让学习者逐步看清观察量、估计量和修正量，而不是只背一条公式。",
+        "visualElement": "中栏用三个编号框依次写 target_t、δ_t 和 V(S_t) 更新式，并用箭头连接，旁注 γ、α 与后继估计边界。"
+      },
+      {
+        "concept": "终止状态边界",
+        "teachingPurpose": "避免把不存在的终止后未来价值继续计入目标。",
+        "visualElement": "左下以终点旗和 V(terminal)=0 明确回合结束边界。"
+      },
+      {
+        "concept": "自举的可视化",
+        "teachingPurpose": "展示 TD 如何用当前估计修正旧估计，并说明其在线增量性质。",
+        "visualElement": "中下用旧值刻度、δ_t 修正箭头和新值刻度表现价值移动，并列出 online、model-free、bootstrap。"
+      },
+      {
+        "concept": "四选项范式定位",
+        "teachingPurpose": "按训练信号统一比较 A 至 D，证明 C 唯一属于强化学习。",
+        "visualElement": "右上四张卡分别画朴素贝叶斯概率网、AdaBoost 弱分类器串联、TD 状态转移和 Co-training 双视图交换，只给 C 绿色勾。"
+      },
+      {
+        "concept": "TD、MC 与 DP 方法谱系",
+        "teachingPurpose": "解释 TD 为何同时继承经验采样与自举思想，并厘清是否需要模型、何时更新。",
+        "visualElement": "右下三列表格比较模型依赖、信息来源、更新时机、是否自举和后继处理，表下用双桥箭头连接 TD 像 MC 与 TD 像 DP。"
+      },
+      {
+        "concept": "策略评估与控制扩展",
+        "teachingPurpose": "阻止把基础 TD(0) 夸大为必然直接求最优策略，并建立 Sarsa/Q-learning 邻接知识。",
+        "visualElement": "中下边界说明写 TD(0) 可做给定策略价值评估，右下并列 Sarsa 在策略目标与 Q-learning 离策略最大化目标。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://inst.eecs.berkeley.edu/~cs188/textbook/rl/mfl.html",
+          "decision": "rejected",
+          "reason": "官方课程页准确给出 TD 一步目标和更新，但现成页面不能在同一横版中同时展示四组选项范式与 MC/DP 对照。"
+        },
+        {
+          "sourceUrl": "https://inst.eecs.berkeley.edu/~cs188/textbook/rl/summary.html",
+          "decision": "rejected",
+          "reason": "官方总结适合核对 model-free 与强化学习边界，但没有奖励—后继估计—TD 误差的逐框流程图。"
+        },
+        {
+          "sourceUrl": "https://incompleteideas.net/publications.html",
+          "decision": "rejected",
+          "reason": "作者出版物页能验证 TD 结合 MC 与 DP 思想，却不是面向本题四选项的一屏教学图。"
+        },
+        {
+          "sourceUrl": "https://scikit-learn.org/stable/modules/naive_bayes.html",
+          "decision": "rejected",
+          "reason": "官方文档可定义朴素贝叶斯监督属性，但不能单独完成 AdaBoost、TD 与 Co-training 的统一对照。"
+        },
+        {
+          "sourceUrl": "https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.AdaBoostClassifier.html",
+          "decision": "rejected",
+          "reason": "官方 API 能核对错分加权和目标 y，但现成页面缺少强化学习交互与 TD 公式图。"
+        },
+        {
+          "sourceUrl": "https://proceedings.mlr.press/v29/Wang13b.html",
+          "decision": "rejected",
+          "reason": "PMLR 摘要能确认 Co-training 的双视图半监督属性，落地页没有本题所需的四算法机制地图。"
+        }
+      ],
+      "rejectionSummary": "检索到的官方课程、框架文档、作者出版物页和同行评审论文分别覆盖 TD、MC/DP 关系及三个干扰项，但没有一张现成课件能把一步环境转移、TD 三公式、终止边界、四选项范式和 DP/MC/TD 比较放进同一横屏。因此依据这些证据生成 1600×1000 科学板书，并保存提示词、源 PNG 与发布 WebP 供独立复核。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q093/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q093/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:6c2e68aa83914ae5e0f3e4db8f45e25ba905fb2c3c2a87a7beb2c80c8c72ce2c",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "structure",
+        "hierarchy",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q093-teaching.webp",
+    "publishedWebpSha256": "sha256:e1a83e8667d5e05484e64dfb883dbdca0f1ec008f76e7bb47f1c417b48fa9607",
+    "instructionalSummary": "板书左侧画一次真实环境转移与终止边界，中部把 TD 目标、TD 误差和价值更新拆成三步并以刻度演示自举纠偏；右上按监督、监督集成、强化、半监督定位四个选项，右下用同一表格比较 DP、MC、TD，再以 Sarsa 和 Q-learning 补足从策略评估到控制的邻接关系。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "analysis 与封存盲答均登记 inputContentHash sha256:be9f0fecef07842c496c2e770a4a2f9e9b6ccaf89c3741fba463c9301580217b；题号、单选题型、题干及 A 至 D 四项对应同一锁定输入。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "analysis、封存盲答、11 条 evidence、6 个 q093 source-catalog 来源以及 PNG/WebP 教学资产均一致指向第093题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者为 author:q093-temporal-difference-learning-20260716，复核者为 reviewer:q093-zero-contact-20260716；复核者在读取作者材料前已封存独立答案 C，盲答文件声明 authorAnalysisRead=false、authorIdentityKnown=false，阶段与身份隔离成立。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "分析逐项覆盖 A 朴素贝叶斯、B AdaBoost、C 时序差分法、D 联合训练；A 被定位为监督概率分类，B 为标签错分驱动的监督集成，C 为强化学习价值更新，D 在题库语境下按 Co-training 定位为双视图半监督学习。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "TD、奖励、状态价值、TD 目标、TD 误差、自举、α、γ、无模型学习、MC、DP、Sarsa、Q-learning 及三个干扰项均包含定义、机制、边界与关联概念；基础 TD(0) 的策略评估边界和控制扩展得到明确区分。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "11 条摘录均在 6 个本地官方课程、作者出版物、官方框架或同行评审工件中逐字命中；摘录 SHA-256、工件 SHA-256、catalog 路径、evidenceUse 授权和 sourceId 绑定均已独立复算一致。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "Berkeley CS188 课程直接支撑逐经验学习、一步 TD 目标、移动平均更新、后继估计自举及 model-free 边界；Sutton 出版物摘要明确 TD 属于强化学习并结合 MC 与 DP 思想。scikit-learn 证实朴素贝叶斯的监督与条件独立属性、AdaBoost 的错分加权和目标 y；PMLR 证实 Co-training 是利用无标签数据与两个视图的半监督范式。证据充分支持 C 唯一命中。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书左侧以一次真实转移绑定状态、动作、奖励与后继状态，中栏按目标—误差—更新三步呈现 TD(0)，右上按真实 A 至 D 定位算法范式，右下用同表对照 DP、MC、TD 并补充 Sarsa/Q-learning 控制目标。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "源 PNG 与发布 WebP 均实测为 1600×1000；实际哈希分别为 sha256:6c2e68aa83914ae5e0f3e4db8f45e25ba905fb2c3c2a87a7beb2c80c8c72ce2c 和 sha256:e1a83e8667d5e05484e64dfb883dbdca0f1c417b48fa9607，与 analysis 登记一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "PNG 与 WebP 逐字一致且公式正确：target_t=R_{t+1}+γV(S_{t+1})，δ_t=R_{t+1}+γV(S_{t+1})−V(S_t)，V(S_t)←V(S_t)+αδ_t，终止状态 V=0；Sarsa 使用实际 A_{t+1}，Q-learning 使用 max_a。MC 被标为等待完整回报且不自举，DP 被标为依赖 T、R 并对后继求期望，TD 被标为单步采样、自举和无模型。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "封存盲答、author proposedAnswer、gradingAnswer、optionAnalysis 和教学图唯一勾选均为 C；analysis.status=confirmed。奖励被清楚界定为动作后果的即时反馈而非类别标签，文字、证据和视觉没有出现答案漂移。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "原答案、建议答案与计分答案均为 C；correction.required=false、originalAnswer=C、newAnswer=C、reason=null、evidenceIds 为空，确认流程没有静默修正或遗漏依据。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "材料只包含公开课程、官方框架、作者出版物和同行评审技术资料，以及规范化仓库相对路径与机器学习教学内容；未发现凭据、敏感地址、HTML 注入、脚本载荷或越界引用。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:e9074a73574beed062c3c7967669c187aa5b5d0ee4d31ed6c92e4d95f24a69ed",
+    "independentAnswerContentHash": "sha256:fc536526797ae2119db44b90438369877246ddab3bd70d62b1ccd07e4e3e1d82",
+    "reviewContentHash": "sha256:effd38a81705913a1495f1ce6c2bcda95af9aa4398070c4e05a58c2a53376b7a",
+    "reviewedContentHash": "sha256:e9074a73574beed062c3c7967669c187aa5b5d0ee4d31ed6c92e4d95f24a69ed",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-15T20:14:12.8789282Z"
+}

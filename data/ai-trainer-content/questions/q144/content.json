@@ -1,0 +1,283 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 144,
+  "inputContentHash": "sha256:d19a863f27552e8b08765aac50d7a8c5e07931d84bd1f8bbe19661e1ce64e255",
+  "authorAgent": "author:q144-imputation-methods",
+  "reviewerAgent": "reviewer:q144-zero-contact-20260716",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "D",
+  "authorAnswer": "D",
+  "reviewerAnswer": "D",
+  "finalAnswer": "D",
+  "gradingAnswer": "D",
+  "correction": {
+    "required": false,
+    "originalAnswer": "D",
+    "newAnswer": "D",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "人工智能训练师综合知识",
+    "knowledgePoint": "综合基础题",
+    "secondaryChapter": null,
+    "difficulty": "中等",
+    "tags": [
+      "人工智能训练师初赛",
+      "缺失值插补"
+    ]
+  },
+  "explanation": {
+    "examPoint": "识别三类常用缺失值插补：列统计量、固定常量和基于近邻样本的KNN插补；A、B、C均成立，所以选D。",
+    "reasoningSteps": [
+      "先抓题干中的“数据插补”：目标是为缺失或不可用的数据项填入替代值，而不是删除样本或改变标签。",
+      "A项按列的均值、中位数或众数填补，B项用0、未知或其他业务常量填补，二者都属于SimpleImputer覆盖的单变量方法。",
+      "C项原文“最近临”不是规范术语；结合插补语境应读作“最近邻”，即用具有该特征值的k个近邻估计缺失特征。",
+      "三个具体方法均成立，单选题应选择概括三者的D；实际建模仍需按变量类型、缺失机制和验证结果选方法。"
+    ],
+    "terminology": [
+      {
+        "term": "数据插补（imputation）",
+        "definition": "为缺失、未知或不可用的数据项填入替代值的处理过程。",
+        "mechanism": "替代值可来自列统计量、业务常量、相似样本或预测模型。",
+        "boundary": "插补值是估计或约定值，不等于恢复真实值；插补器应只在训练集拟合，避免验证集和测试集信息泄漏。",
+        "relatedConcepts": [
+          "缺失值",
+          "MCAR",
+          "MAR",
+          "MNAR",
+          "数据泄漏"
+        ]
+      },
+      {
+        "term": "统计量插补",
+        "definition": "使用某一列的均值、中位数或众数填补该列缺失值。",
+        "mechanism": "均值适合近似对称的数值特征；中位数对偏态和离群值更稳健；众数可用于数值或分类特征。",
+        "boundary": "单次统计量填补会压缩方差并可能改变变量关系，不能只因实现简单就默认使用。",
+        "relatedConcepts": [
+          "均值",
+          "中位数",
+          "众数",
+          "离群值"
+        ]
+      },
+      {
+        "term": "KNN插补",
+        "definition": "利用k个最近邻样本在目标特征上的已知值估计缺失值。",
+        "mechanism": "先按可比较特征计算距离，再对近邻值做均匀或按距离加权的平均。",
+        "boundary": "结果受特征尺度、距离度量、k值、高维稀疏性和缺失模式影响；分类变量还需使用适合的聚合规则。",
+        "relatedConcepts": [
+          "k近邻",
+          "距离度量",
+          "特征缩放",
+          "维度灾难"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "correct",
+        "reason": "均值、中位数和众数都是常用的单变量统计量插补策略，适用边界分别受变量类型、偏态和离群值影响。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "correct",
+        "reason": "用固定常量填补是标准策略，可使用0、约定数值或“未知”等类别；常量必须具有业务语义并检查分布偏移。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "correct",
+        "reason": "按明显错字修读为“最近邻插补”；KNNImputer确实使用k近邻方法填充缺失值。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "correct",
+        "reason": "A、B、C均为常用插补方法，因此本单选题选择汇总项D。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "缺失机制MCAR/MAR/MNAR",
+      "训练集拟合",
+      "多重插补",
+      "缺失指示器",
+      "插补后分布检查"
+    ],
+    "commonPitfalls": [
+      "把C项“最近临”当成一种新方法；它应按上下文校勘为“最近邻”，但原题文本仍保留用于历史审计。",
+      "在划分训练、验证、测试数据之前计算统计量或近邻，造成数据泄漏。",
+      "把插补值当成真实观测而不检查方差、分布和模型敏感性。",
+      "忽略固定值可能与真实取值冲突，也忽略KNN对尺度和高维距离的敏感性。"
+    ],
+    "memoryAid": "统计量、固定值、找近邻，三种都能补缺失；本题三项都对，选D。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q144-evidence-01",
+      "sourceId": "scikit-learn-simpleimputer",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/modules/generated/sklearn.impute.SimpleImputer.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "SimpleImputer"
+      },
+      "excerpt": "Replace missing values using a descriptive statistic (e.g. mean, median, or most frequent) along each column, or using a constant value.",
+      "excerptSha256": "sha256:79e3aedac045a05e12fea78a11ed039ca507c2a7363db30ca3f87dfcb7171366",
+      "sourceArtifactSha256": "sha256:3ee42cef212d92ed3603f86209b6e63a02015b304d308d04597f6089999bad20",
+      "localRelativePath": "data/ai-trainer-content/questions/q144/evidence/official-imputation-methods.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "直接支持统计量和固定值均为插补策略；不说明这些策略对任意数据集都合适。",
+      "supportsClaims": [
+        "均值、中位数、众数和常量均可用于缺失值插补"
+      ]
+    },
+    {
+      "evidenceId": "q144-evidence-02",
+      "sourceId": "scikit-learn-knnimputer",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/modules/impute.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Nearest neighbors imputation"
+      },
+      "excerpt": "The KNNImputer class provides imputation for filling in missing values using the k-Nearest Neighbors approach.",
+      "excerptSha256": "sha256:85ac2fe4a456ded1d994cf1a17926f631f0880dc3f1cf8f042568b4f1e1f96af",
+      "sourceArtifactSha256": "sha256:3ee42cef212d92ed3603f86209b6e63a02015b304d308d04597f6089999bad20",
+      "localRelativePath": "data/ai-trainer-content/questions/q144/evidence/official-imputation-methods.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持最近邻是缺失值插补方法；原题错字按语境校勘，不改写历史题目。",
+      "supportsClaims": [
+        "KNN利用近邻值填补缺失特征",
+        "C项应理解为最近邻插补"
+      ]
+    },
+    {
+      "evidenceId": "q144-evidence-03",
+      "sourceId": "nist-imputation-glossary",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://csrc.nist.gov/glossary/term/imputation",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Imputation"
+      },
+      "excerpt": "A procedure for entering a value for a specific data item where the response is missing or unusable.",
+      "excerptSha256": "sha256:fbca43e116818dd305799c6e837bfa0b94db609453516b9f851b18d247075fe7",
+      "sourceArtifactSha256": "sha256:3ee42cef212d92ed3603f86209b6e63a02015b304d308d04597f6089999bad20",
+      "localRelativePath": "data/ai-trainer-content/questions/q144/evidence/official-imputation-methods.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "用于界定插补的基本含义；不把替代值视为已恢复的真实观测。",
+      "supportsClaims": [
+        "插补为缺失或不可用的数据项填入替代值"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "三类插补路线",
+        "teachingPurpose": "把统计量、固定值和KNN三种方法从含缺失值的数据表连接到填补结果。",
+        "visualElement": "左侧缺失数据表分出三条箭头路径，分别经过统计量、常量和近邻计算后汇入完整数据表。"
+      },
+      {
+        "concept": "方法边界与选择",
+        "teachingPurpose": "避免只背方法名，理解变量类型、异常值、尺度和数据泄漏约束。",
+        "visualElement": "右侧对比区展示各方法的输入条件、优势和风险，底部给出只在训练集拟合的流程。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://scikit-learn.org/stable/modules/impute.html",
+          "decision": "rejected",
+          "reason": "官方文档提供定义和API说明，但没有覆盖本题三类方法、四选项关系及防泄漏流程的中文板书图。"
+        }
+      ],
+      "rejectionSummary": "以官方文档核验事实，使用专用板书图呈现方法流程、选项汇总关系和适用边界。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q144/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q144/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:1c4c70f43a6fab182d349837882a0f62ee6987f56a614d6a2deea5525541aa07",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q144-teaching.webp",
+    "publishedWebpSha256": "sha256:7af8841e92ff375ed2631ed5474173da3361d43f305a45e74ac9c87e62583cea",
+    "instructionalSummary": "板书从缺失数据表分解统计量、固定值和KNN三条插补路径，比较适用边界并强调训练集拟合防泄漏。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "analysis inputContentHash与盲审输入一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "题号及封存文档均为144。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者与零接触盲审身份分离，封存声明未读取作者材料。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A统计量、B固定值、C最近邻均为常用插补方法，D汇总正确。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "插补、统计量插补及KNN插补均给出定义、机制和边界。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "三条官方证据含URL、定位、逐字摘录及哈希。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "SimpleImputer支持统计量/常量，KNNImputer支持最近邻，NIST界定插补。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书绑定三类插补流程、比较区及训练集拟合防泄漏。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "登记源PNG哈希sha256:1c4c70f43a6fab182d349837882a0f62ee6987f56a614d6a2deea5525541aa07与WebP哈希sha256:7af8841e92ff375ed2631ed5474173da3361d43f305a45e74ac9c87e62583cea。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "三条箭头路径及方法边界表达准确。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "盲答、作者答案、计分答案均为D。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "analysis标记confirmed且无需改答案。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "无不安全或敏感内容。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:e072889dae6bac85ca06239904a0b8cf9349f3bfd0f2cb83be167540057ab5c2",
+    "independentAnswerContentHash": "sha256:5c47f48381308fb1ace323e29c2c113f70018ef5f3411c88a13533e64be2e7b6",
+    "reviewContentHash": "sha256:5421900deafd04bd5d9ec3e9adffaf412431ba188424e6d9fb74428b355cc411",
+    "reviewedContentHash": "sha256:e072889dae6bac85ca06239904a0b8cf9349f3bfd0f2cb83be167540057ab5c2",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-16T19:30:00+08:00"
+}

@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 211,
+  "inputContentHash": "sha256:b42bdedd10c678764cc5508cf91a9a13171d021714ef463b4457acde2690e957",
+  "authorAgent": "author:q211-data-preprocessing-stages",
+  "classification": {
+    "chapter": "数据挖掘与机器学习流程",
+    "knowledgePoint": "数据预处理的集成、变换与规约",
+    "secondaryChapter": "维度规约与数值/数量规约",
+    "difficulty": "中等",
+    "tags": ["数据预处理", "数据集成", "数据变换", "维度规约", "数值规约", "PCA", "数据挖掘流程"]
+  },
+  "answerDecision": {
+    "originalAnswer": "C",
+    "proposedAnswer": "C",
+    "gradingAnswer": "C",
+    "status": "confirmed",
+    "reason": "Cambridge出版社的数据预处理章节直接列出data cleaning、integration、transformation和reduction；MIT课程把集成定义为合并多源原始数据，经典数据挖掘教材又把dimensionality reduction与numerosity reduction作为规约方法。题干列出的集成、变换、维度规约、数值规约均发生在挖掘建模前，属于通用数据预处理，因此C唯一正确。",
+    "correction": {"required": false, "originalAnswer": "C", "newAnswer": "C", "reason": null, "evidenceIds": []}
+  },
+  "explanation": {
+    "examPoint": "识别数据挖掘流程层级：先把原始多源数据清洗、集成、变换和规约成可用数据集，再执行具体挖掘任务。",
+    "reasoningSteps": [
+      "数据集成把CSV、数据库和JSON等异构来源通过ID映射、schema对齐与实体消歧合并成统一视图。",
+      "数据变换统一单位、日期和数据类型，可做标准化、归一化、类别编码或对数变换，使变量可比较或可计算。",
+      "维度规约减少特征列或表示维数，例如特征选择、PCA和低维嵌入，目标是保留主要信息并降低计算和过拟合风险。",
+      "数值/数量规约用抽样、聚合、直方图、聚类原型或参数模型形成更紧凑的数据表示，减少行数或数值描述复杂度。",
+      "处理后仍需隔离train/dev/test，任何根据全量数据拟合的均值、主成分或特征选择都可能造成数据泄漏。",
+      "频繁模式、分类预测和数据流挖掘使用预处理后的数据产生模式或预测，属于后续挖掘任务，所以选择C。"
+    ],
+    "terminology": [
+      {"term": "数据集成", "definition": "把多个异构来源的数据合并为一致、可关联的数据视图。", "mechanism": "通过schema映射、主键/实体匹配、单位统一和冲突解决完成融合。", "boundary": "简单拼接不等于正确集成；重复实体和字段语义冲突必须处理。", "relatedConcepts": ["schema matching", "entity resolution", "join", "master data"]},
+      {"term": "数据变换", "definition": "把数据的尺度、格式、类型或表示转换成适合分析的形式。", "mechanism": "常见操作包括归一化、标准化、离散化、one-hot、日期解析和单位换算。", "boundary": "变换参数必须只在训练数据上拟合，再应用到验证和测试数据。", "relatedConcepts": ["normalization", "standardization", "encoding", "feature engineering"]},
+      {"term": "维度规约", "definition": "减少特征数或表示维度，同时尽量保留有效信息。", "mechanism": "可选择少量原始特征，或用PCA等方法投影到低维空间。", "boundary": "降维可能损失可解释性和少数类信号，不能只看维数越低越好。", "relatedConcepts": ["feature selection", "PCA", "projection", "curse of dimensionality"]},
+      {"term": "数值/数量规约", "definition": "用较少的样本、区间、原型或模型近似原始数据规模与数值分布。", "mechanism": "抽样、聚合、直方图、聚类原型或参数模型都可形成紧凑表示。", "boundary": "规约不是随意删数据，必须评估信息损失、偏差和长尾覆盖。", "relatedConcepts": ["numerosity reduction", "sampling", "aggregation", "histogram", "prototype"]}
+    ],
+    "optionAnalyses": [
+      {"optionKey": "A", "conclusion": "incorrect", "reason": "频繁模式挖掘在准备好的交易或事件数据中寻找共现模式，是后续算法任务。"},
+      {"optionKey": "B", "conclusion": "incorrect", "reason": "分类和预测利用特征学习标签或数值映射，依赖而不是替代前面的预处理。"},
+      {"optionKey": "C", "conclusion": "correct", "reason": "集成、变换、维度规约和数值规约均是权威教材列出的数据预处理组成。"},
+      {"optionKey": "D", "conclusion": "incorrect", "reason": "数据流挖掘处理持续到达的数据，仍需自己的在线预处理，但不是题干这些步骤的上位名称。"}
+    ],
+    "relatedKnowledgePoints": ["数据清洗", "Schema对齐", "实体消歧", "标准化", "One-hot", "特征选择", "PCA", "抽样", "聚合", "数据泄漏"],
+    "commonPitfalls": ["把预处理和具体挖掘算法混为同一阶段。", "直接拼接多源表而忽略实体和单位冲突。", "在全量数据上拟合标准化或PCA造成泄漏。", "把维度规约只理解为删行。", "规约后不检查少数类和长尾信息是否丢失。"],
+    "memoryAid": "原始数据先集成、再变换、再规约，产出可挖掘数据；模式、分类和流挖掘在后面，所以选C。"
+  },
+  "evidence": [
+    {"evidenceId": "q211-evidence-01", "sourceId": "cambridge-data-preprocessing-q211", "evidenceUse": "answer-fact", "sourceUrl": "https://www.cambridge.org/core/books/abs/data-mining-and-data-warehousing/data-preprocessing/9E68037A7A8D0E5032B57E2AF1485C12", "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "Chapter 4 abstract"}, "excerpt": "data cleaning, data integration, data transformation and data reduction", "excerptSha256": "sha256:527905e54b61e9fb85ef98567773bcc9df88ae26797dcb5f4a9a760db91e007c", "sourceArtifactSha256": "sha256:d03916fb6501c2dbb7bdc1512dbd2879dfe4c0d7c4bd36c509ec4070bc9a91c8", "localRelativePath": "data/ai-trainer-content/questions/q211/evidence/data-preprocessing-stages.txt", "retrievedAt": "2026-07-17T00:00:00Z", "usageBoundary": "用于预处理阶段分类；章节摘要不规定所有项目必须采用固定顺序。", "supportsClaims": ["集成、变换和规约属于数据预处理", "C是上位流程名称"]},
+    {"evidenceId": "q211-evidence-02", "sourceId": "mit-data-preprocessing-q211", "evidenceUse": "answer-fact", "sourceUrl": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+HST.953x+3T2020/courseware/e1d2de6025b742a68bb0ca2da4106eb9/3e77a6ffffae4a73aecd1ec7f268855e/", "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "Introduction / Data integration"}, "excerpt": "Data integration combines raw data from heterogeneous and separate sources.", "excerptSha256": "sha256:cd8c03dc38f8b8f7570653fd9e11b79d25f56a5c70b829fd4068d193688c4c77", "sourceArtifactSha256": "sha256:d03916fb6501c2dbb7bdc1512dbd2879dfe4c0d7c4bd36c509ec4070bc9a91c8", "localRelativePath": "data/ai-trainer-content/questions/q211/evidence/data-preprocessing-stages.txt", "retrievedAt": "2026-07-17T00:00:00Z", "usageBoundary": "用于多源集成定义；医疗课程示例不限制其它行业的数据源。", "supportsClaims": ["数据集成处理多源异构原始数据", "集成发生在分析建模前"]},
+    {"evidenceId": "q211-evidence-03", "sourceId": "han-data-reduction-q211", "evidenceUse": "curriculum-scope", "sourceUrl": "https://myweb.sabanciuniv.edu/rdehkharghani/files/2016/02/The-Morgan-Kaufmann-Series-in-Data-Management-Systems-Jiawei-Han-Micheline-Kamber-Jian-Pei-Data-Mining.-Concepts-and-Techniques-3rd-Edition-Morgan-Kaufmann-2011.pdf", "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "Chapter 3, Section 3.4 Data Reduction"}, "excerpt": "Dimensionality reduction and numerosity reduction techniques ... forms of data compression.", "excerptSha256": "sha256:4beb586230de84d756ee06273a0bc361beb65ea09155916ad79ba84ca6871b0f", "sourceArtifactSha256": "sha256:d03916fb6501c2dbb7bdc1512dbd2879dfe4c0d7c4bd36c509ec4070bc9a91c8", "localRelativePath": "data/ai-trainer-content/questions/q211/evidence/data-preprocessing-stages.txt", "retrievedAt": "2026-07-17T00:00:00Z", "usageBoundary": "用于经典数据挖掘术语对应；题干‘数值规约’按numerosity reduction课程译法理解。", "supportsClaims": ["维度规约与数量规约是数据规约类型", "题干术语对应经典预处理章节"]}
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {"concept": "多源集成", "teachingPurpose": "看见ID、schema、单位和重复实体如何对齐。", "visualElement": "CSV、SQL、JSON到统一宽表的映射流程。"},
+      {"concept": "数据变换", "teachingPurpose": "把单位、日期、类别和尺度转换落实到字段。", "visualElement": "厘米转米、日期转时间戳、one-hot和Z-score。"},
+      {"concept": "两类规约", "teachingPurpose": "区分降列与降行/紧凑表示。", "visualElement": "PCA/特征选择矩阵和抽样/聚类/模型矩阵形状变化。"},
+      {"concept": "流程层级", "teachingPurpose": "把预处理与后续挖掘任务分开。", "visualElement": "七步管线和三类后续任务分叉。"}
+    ],
+    "retrievalDecision": {"searched": true, "candidates": [{"sourceUrl": "https://www.cambridge.org/core/books/abs/data-mining-and-data-warehousing/data-preprocessing/9E68037A7A8D0E5032B57E2AF1485C12", "decision": "rejected", "reason": "出版社摘要证明阶段分类，但没有多源表、矩阵形状和后续任务关系图。"}, {"sourceUrl": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+HST.953x+3T2020/courseware/e1d2de6025b742a68bb0ca2da4106eb9/3e77a6ffffae4a73aecd1ec7f268855e/", "decision": "rejected", "reason": "课程页面覆盖概念但不能同屏展示四项选项与数据泄漏边界。"}], "rejectionSummary": "权威课程用于证据，另生成多源集成、字段变换、矩阵规约和后续挖掘分叉板书。"},
+    "coursewareSource": null,
+    "generatedSource": {"promptVersion": "ai-board-v1", "promptRelativePath": "data/ai-trainer-content/questions/q211/visuals/prompt-v1.txt", "sourceAssetPath": "data/ai-trainer-content/questions/q211/visuals/teaching-source.png", "sourceAssetSha256": "sha256:09a4447df6333109579aed1cdc872adf63cdcedd1025781730b870471b7b6969", "requiredStructures": ["flow", "process", "comparison", "data-relationship", "relationships", "arrows"]},
+    "publishedWebpPath": "data/raw/images/ai-trainer-q211-teaching.webp",
+    "publishedWebpSha256": "sha256:1bf6b4d1489f0f1fadef02bb847870fc83105986282307947a0ff783379c05ee",
+    "instructionalSummary": "用多源表集成、字段变换、维度/数量规约矩阵和后续任务分叉确认C。"
+  },
+  "createdAt": "2026-07-17T00:00:00Z"
+}

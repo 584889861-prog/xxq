@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 202,
+  "inputContentHash": "sha256:c021b8b7cc7e9148cf1370395d7051f3437e6ef893a0350ae4aef822dd3dbfdf",
+  "authorAgent": "author:q202-closed-region-topology",
+  "reviewerAgent": "reviewer:q202-blind",
+  "reviewedContentHash": "sha256:a132f605108c558e8deac9b460301d9803fe7be49dc1cfc3c3e0af103d83060c",
+  "independentAnswerDocumentHash": "sha256:36047d04e1cf101f86def43b47e213349bfc9d078071ed3d6f3747c2b003f554",
+  "independentAnswer": "B",
+  "authorProposedAnswer": "B",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "正式500题库、封存盲答与分析均绑定第202题输入哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "题号、闭区域题干、四个组合与历史B一致。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "作者、盲答、出版社课件核验、工具文档核验和写后复核身份分离。"},
+    "optionCoverageComplete": {"passed": true, "notes": "线、开放/闭合曲线、点和多边形均按内部可判定性解释。"},
+    "terminologyComplete": {"passed": true, "notes": "闭区域、多边形、闭合曲线、polyline和点标注均含定义、机制与边界。"},
+    "evidenceTraceable": {"passed": true, "notes": "清华大学出版社PDF原页和CVAT官方教学均含URL、页码/章节、摘录与SHA-256。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "课件支持课程分类，CVAT直接区分闭合polygon与开放polyline。"},
+    "visualConceptBound": {"passed": true, "notes": "图绑定课件圈注、四种几何、拓扑流程与A-D组合。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "原课件裁片、1600×1000混合板书、提示词、WebP和哈希一致。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "开放线/曲线不填充，闭合曲线/多边形围出内部，并醒目注明B的闭合限定。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "历史、盲答、作者、复核和计分答案均为B。"},
+    "correctionAuditComplete": {"passed": true, "notes": "原答案B保留；题干措辞边界已记录，不构成答案修正。"},
+    "noUnsafeContent": {"passed": true, "notes": "内容为公开课件和静态几何示意，不含隐私或可执行载荷。"}
+  },
+  "findings": [
+    {
+      "code": "CURVE_REQUIRES_CLOSED_CONTOUR",
+      "message": "题干只写‘曲线’而未写‘闭合曲线’，普通开放曲线不能构成闭区域。",
+      "severity": "minor",
+      "requiredAction": "解析和板书持续保留‘按闭合曲线理解’的限定；未来修题时把B改写为‘闭合曲线标注和多边形标注’。"
+    }
+  ],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "B",
+    "reason": "按课程命题意图，B中的曲线指闭合曲线轮廓，与多边形都能围成内部；普通线和点不能。措辞不严谨已显式限定。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-17T16:22:00+08:00"
+}

@@ -1,0 +1,18 @@
+Source: Better performance with tf.function
+Publisher: TensorFlow
+URL: https://www.tensorflow.org/guide/function
+Retrieved: 2026-07-16T08:43:50.7924693+08:00
+
+What is tracing?
+tf.function bridges this gap by separating your code in two stages:
+1) In the first stage, referred to as "tracing", tf.function creates a new tf.Graph. Python code runs normally, but all TensorFlow operations (like adding two Tensors) are deferred: they are captured by the tf.Graph and not run.
+2) In the second stage, a tf.Graph which contains everything that was deferred in the first stage is run. This stage is much faster than the tracing stage.
+
+Trace reuse
+Note that if you repeatedly call a tf.function with the same argument type, TensorFlow will skip the tracing stage and reuse a previously traced graph, as the generated graph would be identical.
+
+Terminology
+A tf.Graph is the raw, language-agnostic, portable representation of a TensorFlow computation.
+Tracing is the process through which new tf.Graphs are generated from Python code.
+Each traced tf.Graph has a corresponding ConcreteFunction.
+

@@ -1,0 +1,8 @@
+{
+  "questionId":"q123",
+  "sources":[
+    {"id":"tf-install","title":"Install TensorFlow 2","url":"https://www.tensorflow.org/install","publisher":"TensorFlow","accessed":"2026-07-16","evidence":["Install TensorFlow with Python's pip package manager.","Official packages available for Ubuntu, Windows, and macOS.","docker pull tensorflow/tensorflow:latest"]},
+    {"id":"tf-pip","title":"Install TensorFlow with pip","url":"https://www.tensorflow.org/install/pip","publisher":"TensorFlow","accessed":"2026-07-16","evidence":["The venv module is part of Python’s standard library and is the officially recommended way to create virtual environments.","pip is recommended since TensorFlow is only officially released to PyPI.","Do not install TensorFlow with conda.","Python 3.9–3.12; macOS has no official GPU support; Windows native GPU support is <2.11"]},
+    {"id":"tf-source","title":"Build from source","url":"https://www.tensorflow.org/install/source","publisher":"TensorFlow","accessed":"2026-07-16","evidence":["Docker development images contain source and dependencies.","GPU Docker requires NVIDIA driver and is Linux-only"]}
+  ]
+}

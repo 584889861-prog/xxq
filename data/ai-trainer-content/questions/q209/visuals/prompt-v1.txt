@@ -1,0 +1,9 @@
+生成一张1600×1000横版中文教学板书，主题“.flv：视频文件扩展名背后的容器结构”。白底、蓝黑结构线、绿色正确层级、橙色轨道、红色常见误区；必须画容器剖面、时间戳同步、demux和codec分工，不要只写文字。
+
+左侧画文件名lesson.flv，箭头拆成“扩展名.flv→Flash Video容器”。画容器盒子内部按时间顺序排列Header、Metadata、Video Tag、Audio Tag、Video Tag、Audio Tag，并标出timestamp 0ms、40ms、80ms让音视频同步。
+
+中部画demux流程：FLV容器→解封装器→视频轨交给H.264/H.263/VP6解码器→画面帧；音频轨交给MP3/AAC解码器→波形/扬声器；metadata进入标题/时长信息。用粗箭头说明container组织，codec压缩/解压。
+
+右侧画三层对照表：扩展名/容器（.flv/FLV）、轨道（video/audio/metadata）、编码（VP6/H.264/MP3等）；画红叉“FLV=视频codec”。再画历史时间轴：2003网页流媒体常用→2020 Flash Player停用→现在较少使用但仍是FLV容器。
+
+底部A-D卡：A语音文件—只有音频概括不全；B视频文件—绿色勾，基础分类；C文本文件—红叉；D图像文件—静态图像，不符。结论：“考试选B；专业表述是含视频/音频/元数据的Flash Video容器。”无人物、无装饰、无流水账。

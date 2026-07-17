@@ -1,0 +1,31 @@
+第197题证据包：文本编码层级与 FLV 多媒体容器
+
+检索时间：2026-07-17T00:00:00Z
+使用边界：教材可把 Unicode 泛称为文本编码体系；严格术语中 Unicode 是字符编码标准/字符集与码点体系，UTF-8 才是具体 encoding form。
+
+[Unicode Consortium — Technical Introduction]
+URL: https://www.unicode.org/standard/principles.html
+定位：Encoding Forms；Assigning Character Codes
+短摘录：The Unicode Standard defines three encoding forms that allow the same data to be transmitted.
+核验事实：Unicode 给字符分配唯一数值/码点，并定义 UTF-8、UTF-16、UTF-32 三种编码形式；UTF-8 把 Unicode 字符变成变长字节序列，ASCII 范围保持相同字节值。
+
+[RFC 3629 — UTF-8]
+URL: https://www.rfc-editor.org/rfc/rfc3629.html
+定位：Introduction；UTF-8 definition
+短摘录：characters from the U+0000..U+10FFFF range are encoded using sequences of 1 to 4 octets.
+核验事实：UTF-8 用 1–4 个八位组表示码点；U+0000 至 U+007F 对应 00 至 7F。U+20AC 按三字节模板编码为 E2 82 AC。
+
+[RFC 20 — ASCII]
+URL: https://www.rfc-editor.org/rfc/rfc20.html
+定位：Scope；Character Representation and Code Identification
+短摘录：standard 7-bit ASCII embedded in an 8 bit byte
+核验事实：ASCII 是用于信息交换的 coded character set，标准字符表示为 7 bit；不要把常见 8-bit 存储单元误说成 ASCII 本身有 256 个标准字符。
+
+[Adobe — FLV files]
+URL: https://www.adobe.com/creativecloud/file-types/video/container/flv.html
+定位：What is a FLV file?
+短摘录：As a container file, FLV stores and plays synchronized video and audio streams.
+核验事实：FLV 是 Flash Video 多媒体容器，可含视频、音频和元数据；H.264/H.263、MP3 等是容器内编解码格式。FLV 不参与字符到码点再到文本字节的映射。
+
+[综合裁决]
+C 是唯一最佳。A ASCII 是文本字符编码；B Unicode 在考试口径属于文本编码标准/体系；D UTF-8 是具体文本编码形式；C FLV 跨到了多媒体容器层。应同时提醒“Unicode 不等于 UTF-8”和“容器不等于编解码器”。

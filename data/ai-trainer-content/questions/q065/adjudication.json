@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 65,
+  "inputContentHash": "sha256:69a8eeedfd8f3cfd2e75f58aba558896a7c50c713075532ccdac45cd52dcd808",
+  "authorAgent": "author:q065-etl-tool-boundary-20260715",
+  "reviewerAgent": "reviewer:q065-independent-blind",
+  "adjudicatorAgent": "adjudicator:q065-etl-tool-scope-20260715",
+  "analysisContentHash": "sha256:c55f107fe3788131ef8af02184fbcc42179adcf28b2a0c51f4a3ae51702fde70",
+  "reviewContentHash": "sha256:2ef4a6c78ba1cfe0eb227dedd26caa7be5dca5e384062222c53b3724162243be",
+  "issueSummary": "题库历史答案为C，但题干只说“使用ETL工具进行数据整合”，没有给出厂商谱系、具体产品、版本、模块、运行模式或独有能力。争议首先是A与C能否同时满足这一存在性描述：Informatica官方Cloud Data Integration页面直接写明以ETL、ELT等方式整合数据，并把高性能ELT/ETL列为摄取能力；Pentaho官方则直接把PDI称为可用于整合数据的ETL工具。两者已经足以使单选多解。其次是B与D的边界：Oracle GoldenGate核心定位是CDC、事务复制和连续转换加载，但GoldenGate产品族又明确包含OCI Data Transforms的批量ETL/ELT；DataPipeline 5.7核心定位是实时数据融合，同时管理批量处理并执行清洗、融合和加载。B、D不能无条件归类为传统离线批ETL工具，却都落入宽泛数据整合与ETL类能力的交叠区，不能用狭义标签反证C唯一。",
+  "competingAnswers": [
+    {
+      "role": "source",
+      "answer": "C",
+      "rationale": "历史题库把Kettle作为答案，Pentaho官方也直接把PDI定义为可用于整合数据的ETL工具，因此C具有明确的课程命题意图和产品事实基础；但该事实只证明C成立，不证明C排他。"
+    },
+    {
+      "role": "author",
+      "answer": null,
+      "rationale": "作者认为A与C均有官方直接ETL定位，已破坏单选唯一性；B与D又分别处于CDC或复制平台、实时与批量数据融合的能力交叠边界。题干缺少完整谓词、版本和排他条件，所以建议不提供评分答案。"
+    },
+    {
+      "role": "reviewer",
+      "answer": null,
+      "rationale": "封存盲答在未读取作者分析时独立指出Kettle和Informatica至少同时成立，并认为GoldenGate与DataPipeline还存在产品族和术语口径不确定性，因此直接把独立答案置空；正式复核在核验官方证据后维持该结论。"
+    }
+  ],
+  "decision": {
+    "status": "ambiguous",
+    "originalAnswer": "C",
+    "finalAnswer": null,
+    "gradingAnswer": null,
+    "correction": {
+      "required": false,
+      "originalAnswer": "C",
+      "newAnswer": null,
+      "reason": null,
+      "evidenceIds": []
+    },
+    "rationale": "裁决维持歧义并暂停本题单选计分。第一，A有直接且当前的厂商依据：q065-evidence-01明确写Informatica以ETL、ELT等方式整合数据，q065-evidence-02又把高性能ELT/ETL、复制和CDC并列为同一数据集成产品的能力。第二，C同样明确成立：q065-evidence-08直接把Pentaho Data Integration称为可用于integrate data的ETL tool；Kettle是该产品谱系的历史常用名称。题干只是“使用ETL工具进行数据整合”的存在性描述，没有任何条件能在A与C之间建立排他关系，因此至少两项正确已经足以判为多解。第三，B的证据要求保留产品族边界：q065-evidence-05与07把GoldenGate核心放在CDC、事务复制、连续转换加载和数据整合，q065-evidence-06则明确列出OCI GoldenGate中Data Transforms的批量ETL/ELT；这说明B属于宽泛数据整合平台且平台层含ETL/ELT能力，但不能据此把每个基础GoldenGate组件都称为传统批ETL工具。第四，D也不能简单二分：q065-evidence-09确认DataPipeline 5.7同时管理实时同步与批量数据处理，q065-evidence-10确认其执行清洗、融合和加载；这些是ETL类动作，但官方直接定位仍是实时数据融合，题干又没有版本和产品全称。B、D的边界不会恢复C的唯一性，反而说明现代数据整合产品的能力集合交叠。历史答案C应保留为可能的命题意图，不应改判A、B或D；correction.required=false，因为裁决不是把C纠正为另一单项，而是认定原题缺少唯一评分条件。教学图准确呈现A、C的直接ETL证据以及B、D的宽泛整合边界，未发现与本裁决冲突的视觉语义。"
+  },
+  "adjudicationGates": {
+    "agentIdentitySeparated": true,
+    "evidenceSufficient": true,
+    "questionHasUniqueAnswer": false,
+    "correctionAuditComplete": true
+  },
+  "resolvedAt": "2026-07-15T23:34:14+08:00"
+}

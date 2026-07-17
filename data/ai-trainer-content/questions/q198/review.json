@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 198,
+  "inputContentHash": "sha256:8019bbf79b9e4c0c7223a9ebfe287fa8f0516ec638734b63ab9a26e46f995b04",
+  "authorAgent": "author:q198-memory-storage-hierarchy",
+  "reviewerAgent": "reviewer:q198-blind",
+  "reviewedContentHash": "sha256:adc0f959680b82c4073196b6d399e6d3181bbc870fda89e7554aa8d6f91f97e5",
+  "independentAnswerDocumentHash": "sha256:782f5f8e6f89b1618d72f1462306016417595eb3941deb3621c93841804e1acc",
+  "independentAnswer": "C",
+  "authorProposedAnswer": "C",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "正式500题库、封存盲答和分析均绑定第198题输入哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "题号、内存/外存速度题干、四个选项和历史C一致。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "作者、盲答、资料研究和写后复核身份分离。"},
+    "optionCoverageComplete": {"passed": true, "notes": "A-D均按基础教材典型层次和指标边界解释。"},
+    "terminologyComplete": {"passed": true, "notes": "主存、外存、延迟、带宽和缓存均含定义、机制与边界。"},
+    "evidenceTraceable": {"passed": true, "notes": "Brown课程URL、章节、短摘录、证据包和SHA-256可追溯。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "课程直接称SSD/HDD慢于memory并给出ns/µs/ms代表延迟。"},
+    "visualConceptBound": {"passed": true, "notes": "图绑定访问路径、介质结构、对数时间尺和延迟/带宽区别。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "1600×1000源PNG、提示词、WebP和声明哈希一致。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "复看确认NVMe SSD标注为闪存；代表数值、缺页路径与选项结论准确。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "历史、盲答、作者、复核和计分答案均为C。"},
+    "correctionAuditComplete": {"passed": true, "notes": "原答案C经独立复核保留，没有答案修正。"},
+    "noUnsafeContent": {"passed": true, "notes": "内容为静态体系结构教学，不含可执行载荷、凭据或内部地址。"}
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "C",
+    "reason": "按基础教材同机典型主存与SSD/HDD外存、以访问延迟比较，内存处于更快层级；缓存和带宽边界已明确限定。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-17T15:10:00+08:00"
+}

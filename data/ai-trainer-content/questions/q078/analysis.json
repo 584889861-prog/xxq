@@ -1,0 +1,409 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 78,
+  "inputContentHash": "sha256:6782661ab5b9542c02a2d3745058b1cd211ad589df436385e64545410b9018c6",
+  "authorAgent": "author:q078-integration-boundary-20260716",
+  "classification": {
+    "chapter": "数据集成",
+    "knowledgePoint": "数据整合解决方案的角色边界",
+    "secondaryChapter": "数据获取、物理整合与逻辑整合",
+    "difficulty": "中等",
+    "tags": [
+      "数据爬虫",
+      "ETL",
+      "数据仓库",
+      "数据虚拟化",
+      "数据整合",
+      "架构分层"
+    ]
+  },
+  "answerDecision": {
+    "originalAnswer": "A",
+    "proposedAnswer": "A",
+    "gradingAnswer": "A",
+    "status": "confirmed",
+    "reason": "在按主要职责识别解决方案类别的标准单选题语境下，A 是唯一可靠答案。数据爬虫首先解决网页等来源的数据获取和结构化抽取；它的管道可以继续清洗、校验、持久化，也能给整合流程供数，但参与整合链路不等于其产品类别就是多源数据整合解决方案。ETL 工具明确组合、转换并装载多源数据；数据仓库承担多源汇聚和一致化；数据虚拟化通过抽象层提供跨源整合视图，因此 B、C、D 均属于数据整合方案或其核心架构形态。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "A",
+      "newAnswer": "A",
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "本题考查数据处理链路中的主职责分类。判断时不要只看一个组件是否能出现在整合工程里，而要看它主要解决的是获取、转换汇聚、统一存储还是跨源统一访问。",
+    "reasoningSteps": [
+      "先识别题干是否定式单选：需要找出不属于数据整合解决方案的选项。",
+      "把数据爬虫放回获取层：其核心目标是从网页等非结构化来源抓取并提取结构化数据，输出可供后续系统使用的数据。",
+      "保留能力边界：爬虫的 Item Pipeline 可以清洗、校验和持久化，因此不能说爬虫完全不处理数据；但这些局部能力没有改变它以数据获取为主的类别。",
+      "核对 ETL：ETL 将多个来源的数据抽取、转换、合并并装载到目标仓库，是典型的物理数据整合过程。",
+      "核对数据仓库：数据仓库汇聚多个来源，并把异构数据置于一致格式，是整合后的集中存储与分析基础。",
+      "核对数据虚拟化：它不必物理搬移数据，而是通过抽象层形成跨源整合视图，属于逻辑数据整合方法。",
+      "因此只有 A 的主要职责不属于数据整合解决方案；A 能参与整合链路这一事实不破坏单选唯一性。"
+    ],
+    "terminology": [
+      {
+        "term": "数据整合",
+        "definition": "把来自多个来源的数据以物理汇聚或逻辑统一视图的方式组合起来，使其能够按一致语义被使用。",
+        "mechanism": "常见机制包括抽取、转换、格式统一、装载、集中存储和跨源查询抽象。",
+        "boundary": "并非所有进入整合链路的上游组件都属于数据整合解决方案；应按组件的主要目标分类。",
+        "relatedConcepts": ["ETL", "数据仓库", "数据虚拟化"]
+      },
+      {
+        "term": "数据获取层",
+        "definition": "从外部来源取得原始数据或可交换数据的上游环节。",
+        "mechanism": "可通过网页抓取、接口调用、文件采集、日志采集或数据库抽取获得数据。",
+        "boundary": "获取层可以做必要解析和局部清洗，但其主目标通常不是完成多源语义统一。",
+        "relatedConcepts": ["数据爬虫", "数据源", "结构化抽取"]
+      },
+      {
+        "term": "数据爬虫",
+        "definition": "按规则获取网页响应并从中提取所需数据的软件组件或程序。",
+        "mechanism": "下载网页、解析响应、抽取字段，并可通过条目管道继续清洗、校验或持久化。",
+        "boundary": "它可作为整合链路的数据入口，但仅凭抓取、局部处理或落库能力，不能把数据爬虫等同为标准的多源数据整合解决方案。",
+        "relatedConcepts": ["网页抓取", "Item Pipeline", "数据获取层"]
+      },
+      {
+        "term": "ETL",
+        "definition": "抽取、转换、装载的组合过程，用于把来源数据处理后送入目标系统。",
+        "mechanism": "从一个或多个来源抽取数据，在暂存或处理阶段执行转换与合并，再装载到数据仓库等目标。",
+        "boundary": "ETL 强调物理移动和落地；若只建立不搬移数据的统一访问视图，则更接近数据虚拟化。",
+        "relatedConcepts": ["抽取", "转换", "装载", "物理整合"]
+      },
+      {
+        "term": "数据仓库",
+        "definition": "为分析负载服务、可汇聚多个来源数据的集中式数据存储环境。",
+        "mechanism": "接收经抽取和转换的数据，统一异构来源的格式并保留可分析的集成数据。",
+        "boundary": "数据仓库是整合型目标与架构核心，不代表仓库自身单独完成所有采集、转换和质量治理。",
+        "relatedConcepts": ["集中存储", "一致格式", "历史分析"]
+      },
+      {
+        "term": "数据虚拟化",
+        "definition": "通过软件抽象层为分散数据源提供整合视图的逻辑数据整合方法。",
+        "mechanism": "在数据保留于源系统的情况下建立统一访问层，并按需把跨源结果呈现给使用方。",
+        "boundary": "它通常不要求先把全部数据物理抽取、转换和装载，但仍需处理源连接、语义映射、权限与查询性能。",
+        "relatedConcepts": ["逻辑整合", "统一视图", "按需访问"]
+      },
+      {
+        "term": "物理数据整合",
+        "definition": "把数据从源系统复制、转换并落地到集中目标的整合方式。",
+        "mechanism": "通过批量或流式管道执行抽取、转换、合并和装载。",
+        "boundary": "物理整合与逻辑整合可以并存；是否搬移数据是重要区别，但不是选择技术的唯一标准。",
+        "relatedConcepts": ["ETL", "数据仓库", "数据管道"]
+      },
+      {
+        "term": "逻辑数据整合",
+        "definition": "不以预先集中复制全部数据为前提，通过抽象层向使用方呈现统一数据视图。",
+        "mechanism": "连接多个源，映射字段和语义，在查询时路由请求并组合结果。",
+        "boundary": "逻辑统一不等于没有整合工作，也不保证所有查询场景都优于物理落地方案。",
+        "relatedConcepts": ["数据虚拟化", "跨源查询", "统一访问"]
+      },
+      {
+        "term": "主职责分类",
+        "definition": "按照技术或产品首先要解决的核心问题，而不是按其能否出现在某条工程链路中进行归类。",
+        "mechanism": "比较输入、关键处理、主要输出和典型使用目标，判断组件位于获取、整合、存储或访问层。",
+        "boundary": "实际产品常跨越多个层次，考试分类需要用题干给出的通用名词和典型职责判断，并说明交叉能力。",
+        "relatedConcepts": ["架构分层", "能力边界", "单选唯一性"]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "correct",
+        "reason": "数据爬虫的典型主职责是获取网页并抽取结构化数据，位于整合链路的上游获取层。它可以通过管道做清洗、校验和持久化，也可以给 ETL、仓库或虚拟化层供数，但这种参与关系不足以把“数据爬虫”这一通用类别认定为数据整合解决方案，所以它符合题干的“不属于”。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "ETL 工具将多个来源的数据抽取、转换、合并并装载到目标系统，直接承担物理数据整合过程，因此属于数据整合解决方案。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "数据仓库用于汇聚多个来源，并把异构数据组织成一致格式以支持分析，是数据整合后的集中目标与整合架构核心，因而不能选。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "数据虚拟化通过抽象层在不预先物理搬移全部数据的情况下形成跨源整合视图，属于逻辑数据整合方法，因而不能选。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "数据采集与数据整合的区别",
+      "ETL 的抽取转换装载流程",
+      "数据仓库的多源汇聚与一致化",
+      "数据虚拟化的逻辑整合",
+      "物理整合与逻辑整合",
+      "参与链路与方案类别的区别"
+    ],
+    "commonPitfalls": [
+      "看到爬虫能输出结构化数据或写数据库，就把它直接归为多源数据整合方案；这混淆了上游获取能力和整合主职责。",
+      "把数据仓库只理解成普通存储，忽略其汇聚多源数据并形成一致格式的整合目标。",
+      "认为不搬移数据就不属于整合；数据虚拟化提供的统一视图本身就是逻辑整合。",
+      "用绝对表述说爬虫完全不做清洗、校验或持久化；Scrapy 的 Item Pipeline 明确可以承担这些任务。"
+    ],
+    "memoryAid": "先问主职责：爬虫先取数，ETL 做转换汇聚，仓库存整合结果，虚拟化给统一视图。口诀是“爬虫取，ETL 整，仓库存，虚拟看”；本题否定式单选取 A。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q078-evidence-01",
+      "sourceId": "scrapy-items-role-q078",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.scrapy.org/en/latest/topics/items.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Items introduction"
+      },
+      "excerpt": "The main goal in scraping is to extract structured data from unstructured\nsources, typically, web pages.",
+      "excerptSha256": "sha256:5f06516f3715f04f28ca683dccd1532838a9301793584de64692b9627d787be6",
+      "sourceArtifactSha256": "sha256:cc1730c84ba77945f1a0b9f1f42e86886de08b4179e791d16bf54ae85776456f",
+      "localRelativePath": "data/ai-trainer-content/questions/q078/evidence/scrapy-items.rst.txt",
+      "retrievedAt": "2026-07-15T17:03:16.378Z",
+      "usageBoundary": "用于界定网页抓取的主要目标是从网页等非结构化来源提取结构化数据；不据此否认爬虫输出可以进入后续整合流程。",
+      "supportsClaims": [
+        "数据爬虫的典型主职责是网页数据获取与结构化抽取。",
+        "A 应首先归入上游获取层。"
+      ]
+    },
+    {
+      "evidenceId": "q078-evidence-02",
+      "sourceId": "scrapy-architecture-role-q078",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.scrapy.org/en/latest/topics/architecture.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Downloader"
+      },
+      "excerpt": "The Downloader is responsible for fetching web pages and feeding them to the\nengine which, in turn, feeds them to the spiders.",
+      "excerptSha256": "sha256:57ed3c0e829659fd3e6d605a5f92fa36065297946ec39b34e0ca942a5e559ef9",
+      "sourceArtifactSha256": "sha256:e7e71f1088bf65a292c0b77cadd3d78e43b7c1152a824bd808f9fa8eba2bb360",
+      "localRelativePath": "data/ai-trainer-content/questions/q078/evidence/scrapy-architecture.rst.txt",
+      "retrievedAt": "2026-07-15T17:03:16.378Z",
+      "usageBoundary": "用于确认爬虫架构从获取网页开始；不把具体框架组件名称泛化为所有爬虫实现必须完全相同。",
+      "supportsClaims": [
+        "爬虫的获取层负责抓取网页。",
+        "A 的链路位置先于整合层。"
+      ]
+    },
+    {
+      "evidenceId": "q078-evidence-03",
+      "sourceId": "scrapy-architecture-role-q078",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.scrapy.org/en/latest/topics/architecture.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Item Pipeline"
+      },
+      "excerpt": "The Item Pipeline is responsible for processing the items once they have been\nextracted (or scraped) by the spiders. Typical tasks include cleansing,\nvalidation and persistence (like storing the item in a database).",
+      "excerptSha256": "sha256:70bea4fdd9d6e0737bbb65ce67dad79631bf084ef5e6a904e0d70544997cada7",
+      "sourceArtifactSha256": "sha256:e7e71f1088bf65a292c0b77cadd3d78e43b7c1152a824bd808f9fa8eba2bb360",
+      "localRelativePath": "data/ai-trainer-content/questions/q078/evidence/scrapy-architecture.rst.txt",
+      "retrievedAt": "2026-07-15T17:03:16.378Z",
+      "usageBoundary": "用于保留能力交叉的限定：爬虫条目管道可清洗、校验和持久化；不因此把局部处理能力扩大为标准多源整合方案。",
+      "supportsClaims": [
+        "不能绝对化地说爬虫完全不处理或不落库。",
+        "爬虫可参与整合链路，但参与链路不等于方案类别相同。"
+      ]
+    },
+    {
+      "evidenceId": "q078-evidence-04",
+      "sourceId": "aws-etl-virtualization-q078",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://aws.amazon.com/what-is/etl/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "What is ETL"
+      },
+      "excerpt": "Extract, transform, and load (ETL) is the process of combining data from multiple sources into a large, central repository called a data warehouse.",
+      "excerptSha256": "sha256:468d73c563ef1cac5b107053bd9738527d2b05a42872199696820409f21d88be",
+      "sourceArtifactSha256": "sha256:eb79a20de6bec5c8a55fc5a6280d7c780157dbdc1a9affaa2e69e5777c8553b2",
+      "localRelativePath": "data/ai-trainer-content/questions/q078/evidence/aws-etl-data-virtualization.html.txt",
+      "retrievedAt": "2026-07-15T17:03:16.378Z",
+      "usageBoundary": "用于证明 ETL 直接组合多个来源并面向数据仓库；该概括不限定 ETL 只能批量运行。",
+      "supportsClaims": [
+        "B 属于数据整合解决方案。",
+        "ETL 的目标包含多源组合与集中装载。"
+      ]
+    },
+    {
+      "evidenceId": "q078-evidence-05",
+      "sourceId": "aws-etl-virtualization-q078",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://aws.amazon.com/what-is/etl/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Data transformation"
+      },
+      "excerpt": "In data transformation, extract, transform, and load (ETL) tools transform and consolidate the raw data in the staging area to prepare it for the target data warehouse.",
+      "excerptSha256": "sha256:a2fe998e999f05a9c41b748035a9665804bdac7dea522b89add1658a80c2d913",
+      "sourceArtifactSha256": "sha256:eb79a20de6bec5c8a55fc5a6280d7c780157dbdc1a9affaa2e69e5777c8553b2",
+      "localRelativePath": "data/ai-trainer-content/questions/q078/evidence/aws-etl-data-virtualization.html.txt",
+      "retrievedAt": "2026-07-15T17:03:16.378Z",
+      "usageBoundary": "用于确认 ETL 工具的转换与合并职责；不把暂存区视为所有 ETL 产品的强制实现细节。",
+      "supportsClaims": [
+        "ETL 工具执行转换和合并。",
+        "B 的主要职责位于整合层。"
+      ]
+    },
+    {
+      "evidenceId": "q078-evidence-06",
+      "sourceId": "aws-etl-virtualization-q078",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://aws.amazon.com/what-is/etl/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Data virtualization"
+      },
+      "excerpt": "Data virtualization uses a software abstraction layer to create an integrated data view without physically extracting, transforming, or loading the data.",
+      "excerptSha256": "sha256:80d0e1ebe3e7a6ba8d9bc6f1b84c8378899cf5ee86c5d5a0d310df0bab6d39fe",
+      "sourceArtifactSha256": "sha256:eb79a20de6bec5c8a55fc5a6280d7c780157dbdc1a9affaa2e69e5777c8553b2",
+      "localRelativePath": "data/ai-trainer-content/questions/q078/evidence/aws-etl-data-virtualization.html.txt",
+      "retrievedAt": "2026-07-15T17:03:16.378Z",
+      "usageBoundary": "用于证明数据虚拟化通过抽象层形成整合视图且不要求先物理搬移数据；不表示其没有连接、映射和治理成本。",
+      "supportsClaims": [
+        "D 属于逻辑数据整合。",
+        "不物理搬移数据不等于不做数据整合。"
+      ]
+    },
+    {
+      "evidenceId": "q078-evidence-07",
+      "sourceId": "aws-etl-virtualization-q078",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://aws.amazon.com/what-is/etl/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "ETL versus data virtualization"
+      },
+      "excerpt": "While you can use data virtualization alongside extract, transform, and load (ETL), it is increasingly seen as an alternative to ETL and other physical data integration methods.",
+      "excerptSha256": "sha256:6d34ccc544579011120c8a90330b5026f983a8495eed3b9728e4b9045470eb76",
+      "sourceArtifactSha256": "sha256:eb79a20de6bec5c8a55fc5a6280d7c780157dbdc1a9affaa2e69e5777c8553b2",
+      "localRelativePath": "data/ai-trainer-content/questions/q078/evidence/aws-etl-data-virtualization.html.txt",
+      "retrievedAt": "2026-07-15T17:03:16.378Z",
+      "usageBoundary": "用于课程层面的物理整合与逻辑整合对照；不宣称数据虚拟化在所有业务中都优于 ETL。",
+      "supportsClaims": [
+        "数据虚拟化被明确置于数据整合方法的比较框架。",
+        "D 不可能成为题干要求的唯一排除项。"
+      ]
+    },
+    {
+      "evidenceId": "q078-evidence-08",
+      "sourceId": "oracle-data-warehouse-integration-q078",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.oracle.com/en/database/oracle/oracle-database/19/dwhsg/introduction-data-warehouse-concepts.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "What is a Data Warehouse"
+      },
+      "excerpt": "Data warehouses separate analysis workload from transaction workload and enable an organization to consolidate data from several sources.",
+      "excerptSha256": "sha256:de064a2bff3ba2a88adbe620b339ee9a31a5c0353307593a2428d994ad545f7c",
+      "sourceArtifactSha256": "sha256:a727c20aef5b6a74672fb03cd254d2e1e59b79e670256fa881742280c37926e6",
+      "localRelativePath": "data/ai-trainer-content/questions/q078/evidence/oracle-data-warehouse.html.txt",
+      "retrievedAt": "2026-07-15T17:03:16.378Z",
+      "usageBoundary": "用于证明数据仓库能够整合多个来源并分离分析负载；不表示仓库独自承担全部上游处理。",
+      "supportsClaims": [
+        "C 具有多源数据整合目标。",
+        "数据仓库不是与整合无关的普通存储。"
+      ]
+    },
+    {
+      "evidenceId": "q078-evidence-09",
+      "sourceId": "oracle-data-warehouse-integration-q078",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.oracle.com/en/database/oracle/oracle-database/19/dwhsg/introduction-data-warehouse-concepts.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Data Integration"
+      },
+      "excerpt": "Data warehouses must put data from disparate sources into a consistent format.",
+      "excerptSha256": "sha256:7c216b0ad141e96877ef01c7868f246e2ff067499473f2d7ecf5e0e762b0557c",
+      "sourceArtifactSha256": "sha256:a727c20aef5b6a74672fb03cd254d2e1e59b79e670256fa881742280c37926e6",
+      "localRelativePath": "data/ai-trainer-content/questions/q078/evidence/oracle-data-warehouse.html.txt",
+      "retrievedAt": "2026-07-15T17:03:16.378Z",
+      "usageBoundary": "用于证明数据仓库需要把异构来源数据置于一致格式；不把一致格式简化为只做字符编码转换。",
+      "supportsClaims": [
+        "数据仓库承担异构来源的一致化。",
+        "C 属于整合架构。"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "获取组件与整合方案的边界",
+        "teachingPurpose": "用架构层次避免把任何能供数的组件都归为数据整合解决方案。",
+        "visualElement": "A 数据爬虫被放在橙红色获取层卡片中；其右侧同一分叉节点分别进入物理整合与逻辑整合路径，卡片注明可参与链路但主职责是获取。"
+      },
+      {
+        "concept": "ETL 的物理整合流程",
+        "teachingPurpose": "呈现多源抽取、转换统一和装载的连续过程。",
+        "visualElement": "分叉节点的上方物理整合路径进入 B 卡片，卡内以箭头串联多源抽取、转换统一和装载，再由 B 箭头指向 C 数据仓库。"
+      },
+      {
+        "concept": "数据仓库的整合型目标",
+        "teachingPurpose": "说明仓库不仅存储，还承接多源汇聚、一致格式和历史分析。",
+        "visualElement": "物理整合路径清晰画为 B ETL 工具指向 C 数据仓库，C 卡片标注多源汇聚、一致格式和历史分析。"
+      },
+      {
+        "concept": "数据虚拟化的逻辑整合",
+        "teachingPurpose": "说明不物理搬移数据仍可形成统一视图，并明确数据虚拟化可与 ETL 并用或作为替代逻辑路径。",
+        "visualElement": "A 后的同一分叉节点沿下方逻辑整合路径直接进入 D 数据虚拟化，再指向统一视图和按需访问；图中没有 B 指向 D 的强制箭头。"
+      },
+      {
+        "concept": "四选项角色对比",
+        "teachingPurpose": "把否定式题干与每个选项的主角色直接对应，突出唯一答案 A。",
+        "visualElement": "底部四张对比卡把 A 标为获取组件和本题不属于，B、C、D 以青绿色勾号标为属于。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://docs.scrapy.org/en/latest/topics/architecture.html",
+          "decision": "rejected",
+          "reason": "官方架构页能证明爬虫组件职责，但没有同时比较 ETL、数据仓库和数据虚拟化，无法单图支撑四选项边界。"
+        },
+        {
+          "sourceUrl": "https://aws.amazon.com/what-is/etl/",
+          "decision": "rejected",
+          "reason": "官方页面文字可同时支持 ETL 与数据虚拟化定义，但未提供包含爬虫获取层和数据仓库角色的可直接复用四项教学图。"
+        },
+        {
+          "sourceUrl": "https://docs.oracle.com/en/database/oracle/oracle-database/19/dwhsg/introduction-data-warehouse-concepts.html",
+          "decision": "rejected",
+          "reason": "官方文档可证明数据仓库的多源汇聚与一致化，但其图示不覆盖本题四个选项及否定式判断。"
+        }
+      ],
+      "rejectionSummary": "权威候选均只覆盖部分概念，不能在一张图中准确表达获取层、物理整合、整合型仓库、逻辑整合以及“参与链路不等于方案类别”的核心辨析，因此采用原创生成板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "integration-branches-v2",
+      "promptRelativePath": "data/ai-trainer-content/questions/q078/visuals/prompt-v2.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q078/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:09a7b0ae723e2482021ac4b0764ea798d1cefeb9358c206872d9bcfafba96125",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "structure",
+        "comparison",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q078-teaching.webp",
+    "publishedWebpSha256": "sha256:9f94b55ddfce2f6bb7ed13b4779339583e64c22819afe48a9fc17c54e3ef0522",
+    "instructionalSummary": "1600×1000 横版板书先展示数据源经 A 数据爬虫完成获取，再从同一节点并列分出两条路径：物理整合路径 B ETL 工具指向 C 数据仓库，逻辑整合路径 D 数据虚拟化指向统一视图和按需访问。图中明确 D 可与 ETL 并用或作为替代逻辑路径，并移除任何 B 指向 D 的固定下游箭头；下方四卡对比和结论条继续强化 A 的唯一性及爬虫可参与链路但主职责是获取的边界。"
+  },
+  "createdAt": "2026-07-15T17:12:00.000Z"
+}

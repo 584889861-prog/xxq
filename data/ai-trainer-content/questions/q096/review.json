@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 96,
+  "inputContentHash": "sha256:786adb1635def987c126375c34c6c5229d2523fee0d894d6eaf93edf7664b304",
+  "authorAgent": "author:q096-statistical-learning-model-boundary-20260716",
+  "reviewerAgent": "reviewer:q096-zero-contact-blind-20260716",
+  "reviewedContentHash": "sha256:683e197f753b674920a16eca83884d398fee2aa5473ab14beb80798a70687ba9",
+  "independentAnswerDocumentHash": "sha256:6a6779b0e9f818311ba26c4d16dcd19a5268c002a328829d4a06d15de3bd36c3",
+  "independentAnswer": "C",
+  "authorProposedAnswer": "C",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "不可变输入、作者分析和封存盲答均声明同一输入哈希 sha256:786adb1635def987c126375c34c6c5229d2523fee0d894d6eaf93edf7664b304；题号、题型、题干、A 至 D 选项及原答案 C 一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "不可变输入、作者分析、封存盲答、十条证据、提示词、PNG 源图、发布 WebP 和本复核文档均绑定第 096 题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份 author:q096-statistical-learning-model-boundary-20260716 与复核者身份 reviewer:q096-zero-contact-blind-20260716 不同；复核者在读取作者分析前已封存独立答案 C、high 置信度及零接触声明。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A 数字、B 文字、C 模型、D 图片均有逐项分析。A/B/D 被准确定位为数据取值、模态或表示载体，C 被定位为统计学习首先确定类型并最终获得的学习对象。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "统计学习、模型、假设、假设空间、评价准则、学习算法、经验风险最小化、泛化、数据模态及参数与模型表示均包含定义、机制、边界和关联概念，覆盖题目所需层级区分。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "十条证据均关联 source catalog 中四个有效 sourceId，具有官方 HTTPS 地址、页码或章节定位、必要摘录、摘录哈希、本地工件哈希、检索时间、用途边界和支持主张。逐字复核修复后的 q096-evidence-03、05、06、10：清华样章完整保留独立同分布、假设空间、评价准则及最优模型链；Stanford 原文完整保留 “good” 引号、hypothesis 句、we’re 和 functions/hypotheses；Google 原文完整保留 new 后的 never-before-seen 括注。十个摘录哈希、四个证据工件哈希与 source catalog 的 artifactSha256 全部复算匹配。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "尽管四条摘录存在未标注文字归一化或删节，原始官方资料仍明确支持全部关键主张。清华大学出版社样章直接给出“学习什么样的模型和如何学习模型”，并区分数字、文字、图像等数据形态；Stanford CS229 定义训练集到假设函数及 H 中的经验风险选择；Google 官方术语表把模型界定为参数与结构的整体并说明由输入数据训练模型。核心答案与概念链没有事实错误。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "六组概念绑定均有正式图对应：数字、文字、图片作为训练数据 D；假设空间 H 内的曲线、决策树和神经网络候选；风险 R(h) 比较与 argmin；模型、策略、算法三要素；A/B/D 与 C 的层级对照；最终模型对新样本产生预测。requiredStructures 要求的流程、过程、结构、层级、比较、实体、关系、数据关系和箭头均可见。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "提示词、PNG 源图和发布 WebP 均存在且可解码；PNG 与 WebP 均为 1600×1000、sRGB、无透明通道。PNG 实算哈希为 sha256:9e8389f44b4b240895af82be9ea3b81b1d5f2cd878be5ee04b067e9ef4deb8b1，WebP 实算哈希为 sha256:5565b253275295057cec3cd0c39c5c97ba5bd882375701e213c1d456e1f1e11b，与作者声明一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "已按原始分辨率逐字目视核对 PNG 与 WebP：训练数据进入假设空间，候选模型接受评价准则比较，算法求解 h*，最终模型用于新样本预测；h1 曲线、h2 决策树、h3 神经网络均处于 H 内；模型、策略、算法职责正确；A/B/D 仅作数据模态并标错，C 模型标为唯一学习对象。图中文字、公式、箭头、边界均无乱码或概念错误。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "原答案、作者 proposedAnswer、作者 gradingAnswer、C 项解析、推理结论、记忆内容、板书结论和封存独立答案均指向 C，answerComparison 为 agrees。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者记录 correction.required=false、originalAnswer=C、newAnswer=C；原答案与独立判断一致，且官方教材原句直接支持 C，因此不涉及计分答案变更或第三方答案裁决。此前证据摘录完整性问题已修复并复算全链哈希。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "分析、证据、提示词和视觉说明只使用公开教育资料、普通教学文本及仓库相对资产路径；未发现 HTML 脚本、敏感凭据、Cookie、密钥、父目录跳转、危险 URL 或可执行注入。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "C",
+    "reason": "封存盲答与作者分析独立一致选择 C，答案、选项层级、术语和正式图均正确。清华大学出版社官方样章直接说明统计学习总目标包括“学习什么样的模型”，同时把数字、文字和图像列为数据形态，因此 C 唯一。修复后的四条证据摘录已与官方原始页面逐字连续一致，excerpt、工件、source catalog 与 analysis 内容哈希全链复算通过，不再存在未解决问题。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-16T05:32:57.6981334+08:00"
+}

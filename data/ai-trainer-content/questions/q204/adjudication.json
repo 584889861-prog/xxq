@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 204,
+  "inputContentHash": "sha256:8f6d942df40ecddadd9ec124d4612a3a4b524e7519c6eb304289c0e97fcd02f2",
+  "authorAgent": "author:q204-image-preprocessing-scope",
+  "reviewerAgent": "reviewer:q204-blind",
+  "adjudicatorAgent": "adjudicator:q204-independent-scope-audit",
+  "analysisContentHash": "sha256:7a75e177dddd20bbc5116c76cf529dd3c331d3dea2f3b48e5c0856d2690a7abc",
+  "reviewContentHash": "sha256:864e57ae961b7ad7d4793aa33da72984a8eca8643cd8569e3fbc9ec3d20c148b",
+  "issueSummary": "历史题库选择A查重，封存盲答选择C分辨率；写后证据又直接证明B尺寸处理属于图像预处理，并显示D可处于广义ML预处理阶段。题干没有限定处理层级和术语定义。",
+  "competingAnswers": [
+    {"role": "source", "answer": "A", "rationale": "历史题库按标注前数据清洗流程，把查重处理视为图像前处理。"},
+    {"role": "author", "answer": null, "rationale": "A、B和条件化C均有直接技术依据，D在广义数据准备口径也可能成立，单选不排他。"},
+    {"role": "reviewer", "answer": "C", "rationale": "封存盲答在未读作者分析时按统一图像输入规范选择分辨率处理，但该词可能指像素尺寸或PPI。"}
+  ],
+  "decision": {
+    "status": "ambiguous",
+    "originalAnswer": "A",
+    "finalAnswer": null,
+    "gradingAnswer": null,
+    "correction": {"required": false, "originalAnswer": "A", "newAnswer": null, "reason": null, "evidenceIds": []},
+    "rationale": "Google官方课程支持重复样本清洗，IBM官方资料直接把resize列入图像preprocessing，Adobe说明像素尺寸与分辨率/PPI不是稳定同义词，IBM又把标注列入广义ML preprocessing。A作为历史口径保留；盲答C没有足够条件取代A，B也不能被判错，故不改答并停止唯一计分。"
+  },
+  "adjudicationGates": {
+    "agentIdentitySeparated": true,
+    "evidenceSufficient": true,
+    "questionHasUniqueAnswer": false,
+    "correctionAuditComplete": true
+  },
+  "resolvedAt": "2026-07-17T17:32:00+08:00"
+}

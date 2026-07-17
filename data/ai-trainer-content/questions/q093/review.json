@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 93,
+  "inputContentHash": "sha256:be9f0fecef07842c496c2e770a4a2f9e9b6ccaf89c3741fba463c9301580217b",
+  "authorAgent": "author:q093-temporal-difference-learning-20260716",
+  "reviewerAgent": "reviewer:q093-zero-contact-20260716",
+  "reviewedContentHash": "sha256:e9074a73574beed062c3c7967669c187aa5b5d0ee4d31ed6c92e4d95f24a69ed",
+  "independentAnswerDocumentHash": "sha256:fc536526797ae2119db44b90438369877246ddab3bd70d62b1ccd07e4e3e1d82",
+  "independentAnswer": "C",
+  "authorProposedAnswer": "C",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "analysis 与封存盲答均登记 inputContentHash sha256:be9f0fecef07842c496c2e770a4a2f9e9b6ccaf89c3741fba463c9301580217b；题号、单选题型、题干及 A 至 D 四项对应同一锁定输入。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "analysis、封存盲答、11 条 evidence、6 个 q093 source-catalog 来源以及 PNG/WebP 教学资产均一致指向第093题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者为 author:q093-temporal-difference-learning-20260716，复核者为 reviewer:q093-zero-contact-20260716；复核者在读取作者材料前已封存独立答案 C，盲答文件声明 authorAnalysisRead=false、authorIdentityKnown=false，阶段与身份隔离成立。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "分析逐项覆盖 A 朴素贝叶斯、B AdaBoost、C 时序差分法、D 联合训练；A 被定位为监督概率分类，B 为标签错分驱动的监督集成，C 为强化学习价值更新，D 在题库语境下按 Co-training 定位为双视图半监督学习。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "TD、奖励、状态价值、TD 目标、TD 误差、自举、α、γ、无模型学习、MC、DP、Sarsa、Q-learning 及三个干扰项均包含定义、机制、边界与关联概念；基础 TD(0) 的策略评估边界和控制扩展得到明确区分。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "11 条摘录均在 6 个本地官方课程、作者出版物、官方框架或同行评审工件中逐字命中；摘录 SHA-256、工件 SHA-256、catalog 路径、evidenceUse 授权和 sourceId 绑定均已独立复算一致。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "Berkeley CS188 课程直接支撑逐经验学习、一步 TD 目标、移动平均更新、后继估计自举及 model-free 边界；Sutton 出版物摘要明确 TD 属于强化学习并结合 MC 与 DP 思想。scikit-learn 证实朴素贝叶斯的监督与条件独立属性、AdaBoost 的错分加权和目标 y；PMLR 证实 Co-training 是利用无标签数据与两个视图的半监督范式。证据充分支持 C 唯一命中。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书左侧以一次真实转移绑定状态、动作、奖励与后继状态，中栏按目标—误差—更新三步呈现 TD(0)，右上按真实 A 至 D 定位算法范式，右下用同表对照 DP、MC、TD 并补充 Sarsa/Q-learning 控制目标。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "源 PNG 与发布 WebP 均实测为 1600×1000；实际哈希分别为 sha256:6c2e68aa83914ae5e0f3e4db8f45e25ba905fb2c3c2a87a7beb2c80c8c72ce2c 和 sha256:e1a83e8667d5e05484e64dfb883dbdca0f1c417b48fa9607，与 analysis 登记一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "PNG 与 WebP 逐字一致且公式正确：target_t=R_{t+1}+γV(S_{t+1})，δ_t=R_{t+1}+γV(S_{t+1})−V(S_t)，V(S_t)←V(S_t)+αδ_t，终止状态 V=0；Sarsa 使用实际 A_{t+1}，Q-learning 使用 max_a。MC 被标为等待完整回报且不自举，DP 被标为依赖 T、R 并对后继求期望，TD 被标为单步采样、自举和无模型。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "封存盲答、author proposedAnswer、gradingAnswer、optionAnalysis 和教学图唯一勾选均为 C；analysis.status=confirmed。奖励被清楚界定为动作后果的即时反馈而非类别标签，文字、证据和视觉没有出现答案漂移。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "原答案、建议答案与计分答案均为 C；correction.required=false、originalAnswer=C、newAnswer=C、reason=null、evidenceIds 为空，确认流程没有静默修正或遗漏依据。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "材料只包含公开课程、官方框架、作者出版物和同行评审技术资料，以及规范化仓库相对路径与机器学习教学内容；未发现凭据、敏感地址、HTML 注入、脚本载荷或越界引用。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "C",
+    "reason": "独立盲答 C 与作者 C 一致。TD(0) 使用一次环境转移中的 R_{t+1} 与后继价值估计构造一步目标，以 TD 误差在线自举更新当前价值，是强化学习的核心方法；A 朴素贝叶斯和 B AdaBoost 分别是监督概率分类与监督集成方法，D 在本题语境下按 Co-training 理解为双视图半监督学习。作者还准确限定了奖励不是类别标签、TD 像 MC 一样从实际经验采样且无模型、像 DP 一样使用后继估计自举，并区分了基础策略评估与 Sarsa/Q-learning 控制。11 条证据、文字分析、1600×1000 PNG/WebP 和全部公式相互一致，因此批准计分答案 C。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-15T20:14:12.8789282Z"
+}

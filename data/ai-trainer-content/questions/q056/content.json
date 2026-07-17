@@ -1,0 +1,587 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 56,
+  "inputContentHash": "sha256:70eb99d306aa9f07a3ae55fe095720e720a5fb256426c6f0d503f77e5d1e6ae3",
+  "authorAgent": "author:q056-acoustic-quantities-boundary-20260715",
+  "reviewerAgent": "reviewer:q056-zero-contact-blind",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "B",
+  "authorAnswer": "B",
+  "reviewerAnswer": "B",
+  "finalAnswer": "B",
+  "gradingAnswer": "B",
+  "correction": {
+    "required": false,
+    "originalAnswer": "B",
+    "newAnswer": "B",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "人工智能训练师综合知识",
+    "knowledgePoint": "声学基础概念",
+    "secondaryChapter": "波动与声学",
+    "difficulty": "中等",
+    "tags": [
+      "声速与介质",
+      "波速公式",
+      "频率与波长",
+      "振幅"
+    ]
+  },
+  "explanation": {
+    "examPoint": "先用波动关系 v=fλ 区分传播速度、源频率、波长和振幅，再根据“同一介质条件固定”与“跨介质”两种边界判断比例关系，避免把四个互有关联但物理含义不同的量混为一谈。",
+    "reasoningSteps": [
+      "第一步先认量。声速 v 描述扰动在介质中的传播快慢；频率 f 描述单位时间振动次数；波长 λ 是相邻同相位点的空间距离；振幅 A 是相对平衡位置的最大位移。四个量的定义不同，不能仅凭“都与声有关”互换。",
+      "第二步审查 A。OpenStax 指出，介质中的声速由介质的刚性或气体可压缩性与密度共同决定，并明确给定介质中的声速受温度影响。因此“声速与传播介质和温度有关”是基础声学层面的正确概括；具体增减方向和公式仍取决于介质与状态。",
+      "第三步写出核心式 v=fλ。这里 f 是声波频率，通常由发声物体的振动频率驱动；λ 是该频率的声波在当前介质中形成的空间周期。式子是三量约束，不等于任取两个量都自动构成固定比例。",
+      "第四步补上 B 缺失的边界。在同一介质、温度等条件固定时，v 近似不变，λ=v/f，所以 f 增大时 λ 减小。B 声称波长与发声频率成正比，方向恰好与这一基础考查条件相反，故为错误项。",
+      "第五步检查跨介质情形。声音从空气进入水等另一介质时，声速可以改变；受同一声源持续驱动时，频率通常不变，于是波长随声速改变。这个情形说明必须先确定介质与温度再讨论 λ，而不是把固定介质下的反比关系外推成任意跨介质比例。",
+      "第六步审查 C。振幅的标准几何定义是从平衡或静止位置到最大位移的位置距离。对于空气声波，可以描述介质质点位移振幅；也常用声压振幅表征压力起伏，但二者不是同一个物理量。题干的“振动物体离开平衡位置的最大距离”符合位移振幅定义。",
+      "第七步审查 D。振幅不是固定常量：增大声源输入能量可改变初始振幅，传播中的几何扩散、吸收和阻尼又可使振幅随距离减小。振幅可变不意味着声速或频率必然随之改变。",
+      "最终逐项得到 A 正确、B 错误、C 正确、D 正确，故单选答案为 B。教学时应采用“先定介质和温度求 v，再用 λ=v/f；振幅单独看最大位移与能量”的判断顺序。"
+    ],
+    "terminology": [
+      {
+        "term": "声波",
+        "definition": "声波是机械扰动在具有弹性和惯性的介质中传播形成的波；在气体中通常表现为压缩与稀疏沿传播方向移动。",
+        "mechanism": "声源振动使邻近介质质点偏离平衡状态，质点间的弹性作用把扰动传给相邻区域，而质点本身主要在平衡位置附近往复运动。",
+        "boundary": "声波传播需要介质，不能像电磁波那样在真空中传播；传播的是扰动和能量，不是介质质点整体从声源移动到听者。",
+        "relatedConcepts": [
+          "机械波",
+          "纵波",
+          "压缩与稀疏",
+          "介质质点"
+        ]
+      },
+      {
+        "term": "传播介质",
+        "definition": "传播介质是承载机械扰动的物质环境，例如空气、水或固体。介质的弹性、可压缩性、密度和状态共同影响声速。",
+        "mechanism": "更强的恢复作用有利于更快传递扰动，较大的惯性则会抵抗状态变化；声速由这些性质的组合而非单一材料名称决定。",
+        "boundary": "不能只背“固体一定快于液体、液体一定快于气体”作为无条件定律；具体材料、温度、压力、相态和传播模式都会影响数值。",
+        "relatedConcepts": [
+          "弹性模量",
+          "可压缩性",
+          "密度",
+          "相态"
+        ]
+      },
+      {
+        "term": "声速 v",
+        "definition": "声速 v 是声波相位或扰动在指定介质和状态条件下的传播速度，单位通常为米每秒。",
+        "mechanism": "介质恢复力和惯性决定扰动传递速率；在给定介质中，温度改变材料状态，因此也会改变声速。",
+        "boundary": "基础题中可在同一均匀介质、温度不变且色散可忽略时把 v 视为常量；换介质、换温度或进入明显色散条件后必须重新判断。",
+        "relatedConcepts": [
+          "波速",
+          "介质性质",
+          "温度",
+          "色散"
+        ]
+      },
+      {
+        "term": "频率 f",
+        "definition": "频率 f 是每秒完成的振动或波动周期数，单位为赫兹；1 Hz 表示每秒 1 个周期。",
+        "mechanism": "稳定声源以某一频率振动，会驱动周围介质形成同频周期扰动，因此声波频率通常与声源振动频率相同。",
+        "boundary": "频率由源的时间节律决定，不应与声波在介质中的传播速度混淆；在普通静止介质边界处频率通常连续，发生多普勒效应时观察频率还与相对运动有关。",
+        "relatedConcepts": [
+          "周期",
+          "赫兹",
+          "音高",
+          "多普勒效应"
+        ]
+      },
+      {
+        "term": "波长 λ",
+        "definition": "波长 λ 是传播方向上相邻两个同相位点之间的距离，例如两个相邻压缩中心或正弦示意图的相邻波峰距离。",
+        "mechanism": "一个周期 T 内波传播的距离就是 λ，因此 λ=vT；又因 f=1/T，可得 λ=v/f。",
+        "boundary": "波长不是声源物体的几何长度；同一频率进入声速不同的介质后会形成不同波长。",
+        "relatedConcepts": [
+          "空间周期",
+          "相位",
+          "周期 T",
+          "同相位点"
+        ]
+      },
+      {
+        "term": "波动关系 v=fλ",
+        "definition": "v=fλ 是周期波中传播速度、频率与波长的基本关系，也可改写为 λ=v/f。",
+        "mechanism": "每经过一个时间周期 T，波形沿传播方向前进一个波长 λ，所以 v=λ/T；代入 f=1/T 即得到 v=fλ。",
+        "boundary": "公式约束三个量，但比例结论需要控制第三个量。只有 v 固定时才能说 λ 与 f 成反比；只有 f 固定时才能说 λ 与 v 成正比。",
+        "relatedConcepts": [
+          "控制变量",
+          "正比",
+          "反比",
+          "空间与时间周期"
+        ]
+      },
+      {
+        "term": "振幅 A",
+        "definition": "振幅 A 是振动物体或介质质点相对于平衡位置所能达到的最大位移的绝对值。",
+        "mechanism": "声源输入能量改变可改变初始振幅；波传播时，几何扩散、介质吸收和阻尼会使可观测振幅逐渐衰减。",
+        "boundary": "振幅是最大位移而不是波峰到波谷的总距离，后者为 2A；振幅变化也不等于频率变化。",
+        "relatedConcepts": [
+          "平衡位置",
+          "最大位移",
+          "能量",
+          "衰减"
+        ]
+      },
+      {
+        "term": "位移振幅与声压振幅",
+        "definition": "位移振幅描述介质质点往复运动的最大位移；声压振幅描述声压相对静压的最大变化量。两者都可描述声波强弱，但单位和物理含义不同。",
+        "mechanism": "质点位移造成局部压缩和稀疏，从而产生声压起伏；在指定介质、频率和波形条件下二者可建立关系。",
+        "boundary": "题目 C 明确说“振动物体离开平衡位置的最大距离”，对应位移振幅；不能把它直接写成分贝，也不能把主观响度当作振幅定义。",
+        "relatedConcepts": [
+          "声压",
+          "介质质点",
+          "声强",
+          "响度"
+        ]
+      },
+      {
+        "term": "衰减与阻尼",
+        "definition": "衰减是波在传播中振幅或强度随距离减小的现象；阻尼是系统因耗散作用使振动能量减少的机制。",
+        "mechanism": "能量向更大面积扩散、被介质吸收或转化为热等形式，都会使远处的振幅小于近处。",
+        "boundary": "振幅减小并不自动表示频率降低；线性、静止介质中，传播衰减通常主要改变振幅而保留驱动频率。",
+        "relatedConcepts": [
+          "几何扩散",
+          "吸收",
+          "能量耗散",
+          "传播距离"
+        ]
+      },
+      {
+        "term": "跨介质频率连续",
+        "definition": "声波由同一稳定声源驱动并穿过静止介质边界时，边界两侧的频率通常保持为源频率。",
+        "mechanism": "边界必须以同一时间节律响应持续到来的振动；介质改变会改变传播速度，v=fλ 于是要求波长相应改变。",
+        "boundary": "这里说“通常”是基础边界模型；移动边界、非线性频率转换或时变介质等特殊情形需要另行分析。",
+        "relatedConcepts": [
+          "介质边界",
+          "透射波",
+          "反射波",
+          "波长变化"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "correct",
+        "reason": "介质的刚性或可压缩性与密度共同决定声速；OpenStax 还明确指出给定介质中的声速受温度影响。A 只说“有关”而未声称所有介质都遵循同一线性增减公式，作为基础概念表述成立。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "稳定声源的振动频率就是声波频率，且 v=fλ。在同一介质和温度等条件固定时 v 近似恒定，所以 λ=v/f，频率越高、波长越短，是反比而非正比。跨介质时通常是 f 不变、v 与 λ 随介质改变，同样不能支持该无条件正比断言。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "correct",
+        "reason": "OpenStax 把振幅定义为静止或平衡位置到最大位移位置的距离，正对应 C。需要注意从波峰到波谷的总距离为 2A，而空气声波还可另用声压振幅描述压力起伏。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "correct",
+        "reason": "振幅取决于波携带的能量，并可随声源激励改变；传播中能量扩散、吸收和阻尼会使振幅随距离减小。因此振幅当然可变化，但这种变化不等于频率、波长或声速必然同步改变。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "机械波需要介质",
+      "声速由弹性与惯性共同决定",
+      "周期与频率互为倒数",
+      "波速公式 v=fλ",
+      "控制变量与比例关系",
+      "跨介质时频率通常连续",
+      "位移振幅与声压振幅",
+      "声波能量与传播衰减",
+      "频率与音高的联系",
+      "振幅、声强与响度的区别"
+    ],
+    "commonPitfalls": [
+      "看到 v=fλ 就直接把 f 与 λ 判断为正比，忽略比例判断必须先固定第三个量；固定 v 时二者实际成反比。",
+      "把“声源频率提高”误画成声速提高。同一非色散介质、温度不变时，频率变化主要由波长反向补偿，声速近似不变。",
+      "跨介质后认为频率也跟着声速改变。由同一稳定声源驱动时，频率通常保持，改变的是声速和波长。",
+      "把振幅写成波峰到波谷的距离；振幅是平衡线到峰或谷的最大距离，峰谷总高是 2A。",
+      "把振幅、声强、分贝和主观响度当成同一个量。它们有关联，但定义、单位以及人耳感知机制不同。",
+      "把空气中温度升高通常声速增大的经验无条件外推到所有材料、所有相态和所有温区；A 只要求认识“有关”，不要求统一方向公式。"
+    ],
+    "memoryAid": "口诀：先介质、再温度，定下 v；同介质里 f 越高，λ 越短；跨界时 f 通常守住，v 变则 λ 变；A 只量平衡线到最远点。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q056-evidence-01",
+      "sourceId": "openstax-college-physics-2e-sound-speed",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://openstax.org/books/college-physics-2e/pages/17-2-speed-of-sound-frequency-and-wavelength",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Speed of Sound, Frequency, and Wavelength"
+      },
+      "excerpt": "The speed of sound in a medium is determined by a combination of the medium’s rigidity (or compressibility in gases) and its density.",
+      "excerptSha256": "sha256:25c6796d1ed6381ba08ac1ebb91b8bf2f314f330f11583b80342849df65942e9",
+      "sourceArtifactSha256": "sha256:4405966aa3fe247b7cb1ad90959b738cf336091a3b9cd89cbdce5f183dbb1d14",
+      "localRelativePath": "data/ai-trainer-content/questions/q056/evidence/openstax-college-physics-2e-17-2.html",
+      "retrievedAt": "2026-07-15T19:59:14+08:00",
+      "usageBoundary": "OpenStax 同行评审开放教材用于基础声学关系；该句证明介质性质决定声速，不把气体可压缩性表述机械套用于全部固体传播模式。",
+      "supportsClaims": [
+        "声速与传播介质的物理性质有关。",
+        "A 的介质条件部分成立。"
+      ]
+    },
+    {
+      "evidenceId": "q056-evidence-02",
+      "sourceId": "openstax-college-physics-2e-sound-speed",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://openstax.org/books/college-physics-2e/pages/17-2-speed-of-sound-frequency-and-wavelength",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Speed of Sound"
+      },
+      "excerpt": "The speed of sound is affected by temperature in a given medium.",
+      "excerptSha256": "sha256:f36d2948505622e951060a0b6ed75829e8910cbafec739f69ea41359b9fe2865",
+      "sourceArtifactSha256": "sha256:4405966aa3fe247b7cb1ad90959b738cf336091a3b9cd89cbdce5f183dbb1d14",
+      "localRelativePath": "data/ai-trainer-content/questions/q056/evidence/openstax-college-physics-2e-17-2.html",
+      "retrievedAt": "2026-07-15T19:59:14+08:00",
+      "usageBoundary": "该句仅证明给定介质中的温度会影响声速；具体函数、方向和适用温区必须按介质模型确定。",
+      "supportsClaims": [
+        "声速与温度有关。",
+        "A 的温度条件部分成立。"
+      ]
+    },
+    {
+      "evidenceId": "q056-evidence-03",
+      "sourceId": "openstax-college-physics-2e-sound-speed",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://openstax.org/books/college-physics-2e/pages/17-2-speed-of-sound-frequency-and-wavelength",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Speed of Sound, Frequency, and Wavelength"
+      },
+      "excerpt": "The relationship of the speed of sound, its frequency, and wavelength is the same as for all waves: v_w = fλ.",
+      "excerptSha256": "sha256:cc24f93fbdb18655557a37d255720e520782e84464efc8ae7aa9aec21cb32d9d",
+      "sourceArtifactSha256": "sha256:4405966aa3fe247b7cb1ad90959b738cf336091a3b9cd89cbdce5f183dbb1d14",
+      "localRelativePath": "data/ai-trainer-content/questions/q056/evidence/openstax-college-physics-2e-17-2.html",
+      "retrievedAt": "2026-07-15T19:59:14+08:00",
+      "usageBoundary": "摘录中的 v_w 是教材对声波波速的记号；用于周期声波基本关系，不把相速度与群速度在强色散介质中的差异省略后外推。",
+      "supportsClaims": [
+        "声速、频率和波长满足 v=fλ。",
+        "必须固定第三个量后才能判断另两个量的比例。"
+      ]
+    },
+    {
+      "evidenceId": "q056-evidence-04",
+      "sourceId": "openstax-college-physics-2e-sound-speed",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://openstax.org/books/college-physics-2e/pages/17-2-speed-of-sound-frequency-and-wavelength",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Speed of Sound, Frequency, and Wavelength"
+      },
+      "excerpt": "The frequency is the same as that of the source and is the number of waves that pass a point per unit time.",
+      "excerptSha256": "sha256:96a32ac3ffd907e9c3d5ae5058563058d76501168d221a0357b041a31db6b4fb",
+      "sourceArtifactSha256": "sha256:4405966aa3fe247b7cb1ad90959b738cf336091a3b9cd89cbdce5f183dbb1d14",
+      "localRelativePath": "data/ai-trainer-content/questions/q056/evidence/openstax-college-physics-2e-17-2.html",
+      "retrievedAt": "2026-07-15T19:59:14+08:00",
+      "usageBoundary": "用于稳定周期声源驱动的基础情形；存在相对运动、频率转换或非线性时需要增加相应模型。",
+      "supportsClaims": [
+        "题干中的发声物体振动频率可作为声波频率 f。",
+        "频率描述单位时间通过的周期数。"
+      ]
+    },
+    {
+      "evidenceId": "q056-evidence-05",
+      "sourceId": "openstax-college-physics-2e-sound-speed",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://openstax.org/books/college-physics-2e/pages/17-2-speed-of-sound-frequency-and-wavelength",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Speed of Sound, Frequency, and Wavelength"
+      },
+      "excerpt": "In a given medium under fixed conditions, v_w is constant; the higher the frequency, the smaller the wavelength.",
+      "excerptSha256": "sha256:8db9976b7ef5bb11a4310382df75d81198d5c79164333b195c199b96cab12cdc",
+      "sourceArtifactSha256": "sha256:4405966aa3fe247b7cb1ad90959b738cf336091a3b9cd89cbdce5f183dbb1d14",
+      "localRelativePath": "data/ai-trainer-content/questions/q056/evidence/openstax-college-physics-2e-17-2.html",
+      "retrievedAt": "2026-07-15T19:59:14+08:00",
+      "usageBoundary": "比例结论严格限定于给定介质和固定条件，不能外推到介质、温度或传播模式同时变化的比较。",
+      "supportsClaims": [
+        "固定传播条件时频率越高、波长越短。",
+        "B 把反向关系说成正比，结论错误。"
+      ]
+    },
+    {
+      "evidenceId": "q056-evidence-06",
+      "sourceId": "openstax-college-physics-2e-sound-speed",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://openstax.org/books/college-physics-2e/pages/17-2-speed-of-sound-frequency-and-wavelength",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Changing Speed and Wavelength"
+      },
+      "excerpt": "The speed of sound can change when sound travels from one medium to another. However, the frequency usually remains the same because it is like a driven oscillation and has the frequency of the original source.",
+      "excerptSha256": "sha256:264da5a80debc176a65de012339ae6cc39650315a0d092c42abee4a12a595592",
+      "sourceArtifactSha256": "sha256:4405966aa3fe247b7cb1ad90959b738cf336091a3b9cd89cbdce5f183dbb1d14",
+      "localRelativePath": "data/ai-trainer-content/questions/q056/evidence/openstax-college-physics-2e-17-2.html",
+      "retrievedAt": "2026-07-15T19:59:14+08:00",
+      "usageBoundary": "描述静止边界和稳定源的通常情形；“通常”不覆盖移动边界、时变介质或非线性频率转换。",
+      "supportsClaims": [
+        "跨介质时声速可变而频率通常保持源频率。",
+        "介质变化不能支持 B 的无条件正比说法。"
+      ]
+    },
+    {
+      "evidenceId": "q056-evidence-07",
+      "sourceId": "openstax-college-physics-2e-sound-speed",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://openstax.org/books/college-physics-2e/pages/17-2-speed-of-sound-frequency-and-wavelength",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Changing Speed and Wavelength"
+      },
+      "excerpt": "If v_w changes and f remains the same, then the wavelength λ must change.",
+      "excerptSha256": "sha256:8d4b11852074360d7a8ca3c24cf4350cf4d1f698fa7b9d964060712ce4754fef",
+      "sourceArtifactSha256": "sha256:4405966aa3fe247b7cb1ad90959b738cf336091a3b9cd89cbdce5f183dbb1d14",
+      "localRelativePath": "data/ai-trainer-content/questions/q056/evidence/openstax-college-physics-2e-17-2.html",
+      "retrievedAt": "2026-07-15T19:59:14+08:00",
+      "usageBoundary": "用于同频跨介质比较；只说明波长随波速改变，不主张所有介质中的波速排序都由一种简化规则决定。",
+      "supportsClaims": [
+        "频率固定时波长与声速同向改变。",
+        "教学图中水中声速较空气大时应画更长波长。"
+      ]
+    },
+    {
+      "evidenceId": "q056-evidence-08",
+      "sourceId": "openstax-physics-wave-properties",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://openstax.org/books/physics/pages/13-2-wave-properties-speed-amplitude-frequency-and-period",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Wave Properties: Speed, Amplitude, Frequency, and Period"
+      },
+      "excerpt": "Its amplitude X is the distance between the resting position and the maximum displacement—either the crest or the trough—of the wave.",
+      "excerptSha256": "sha256:4fe0e2ef22d28698c690a6133452b7badb09ff10dafe449d750f43fe5f6b3064",
+      "sourceArtifactSha256": "sha256:ca568a095c68da48e100adb8d604316bc853d63f4cefbde0fea34a5445a78666",
+      "localRelativePath": "data/ai-trainer-content/questions/q056/evidence/openstax-physics-13-2.html",
+      "retrievedAt": "2026-07-15T19:59:14+08:00",
+      "usageBoundary": "页面用横波图说明一般波动振幅；用于几何定义，不把横波波峰形状误当成空气纵向声波质点真实轨迹。",
+      "supportsClaims": [
+        "振幅是平衡位置到最大位移位置的距离。",
+        "C 的定义正确。"
+      ]
+    },
+    {
+      "evidenceId": "q056-evidence-09",
+      "sourceId": "openstax-physics-wave-properties",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://openstax.org/books/physics/pages/13-2-wave-properties-speed-amplitude-frequency-and-period",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Wave Properties: Speed, Amplitude, Frequency, and Period"
+      },
+      "excerpt": "The amplitude X is completely independent of the speed of propagation v_w and depends only on the amount of energy in the wave.",
+      "excerptSha256": "sha256:1815722a6803d1c6c1a20b35abf823072bdcfe4cb465d1fb69f2345f7d0921d0",
+      "sourceArtifactSha256": "sha256:ca568a095c68da48e100adb8d604316bc853d63f4cefbde0fea34a5445a78666",
+      "localRelativePath": "data/ai-trainer-content/questions/q056/evidence/openstax-physics-13-2.html",
+      "retrievedAt": "2026-07-15T19:59:14+08:00",
+      "usageBoundary": "这是教材在线性基础波模型中的表述；用于区分振幅、传播速度和波能，不外推为所有非线性系统的完整能量定律。",
+      "supportsClaims": [
+        "振幅可随波能量改变。",
+        "振幅变化与声速变化不是同一概念。"
+      ]
+    },
+    {
+      "evidenceId": "q056-evidence-10",
+      "sourceId": "openstax-college-physics-2e-sound-amplitude",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://openstax.org/books/college-physics-2e/pages/17-1-sound",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Sound"
+      },
+      "excerpt": "The amplitude of a sound wave decreases with distance from its source, because the energy of the wave is spread over a larger and larger area.",
+      "excerptSha256": "sha256:6ca574afa2c7e5b4cdc7a80e08aaaf578822182c90b4dfa2009ee29fd135133b",
+      "sourceArtifactSha256": "sha256:24867e82b73c451039968538cb8645041ce0b0f613ee8d4e3a1a243b22c023eb",
+      "localRelativePath": "data/ai-trainer-content/questions/q056/evidence/openstax-college-physics-2e-17-1.html",
+      "retrievedAt": "2026-07-15T19:59:14+08:00",
+      "usageBoundary": "该句说明自由传播中的几何扩散机制；真实环境还可能有吸收、反射、聚焦和导波，不能据此假设任何场景都单调衰减。",
+      "supportsClaims": [
+        "声波振幅可随传播距离减小。",
+        "D 的振幅可变化表述正确。"
+      ]
+    },
+    {
+      "evidenceId": "q056-evidence-11",
+      "sourceId": "noaa-ocean-service-sound-travel",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://oceanservice.noaa.gov/facts/sound.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "How does sound travel in water?"
+      },
+      "excerpt": "As the whale’s sound waves travel through the water, their speed decreases with increasing depth (as the temperature drops), causing the sound waves to refract downward.",
+      "excerptSha256": "sha256:d4003d362e46d4b1dfa0ad525616a5252311cf01c9b5833893685636653af589",
+      "sourceArtifactSha256": "sha256:c29c8e0e74a6bd9d984ce8fcbf5a7e7f9c2fa60af93b9e04609c4453d6e01269",
+      "localRelativePath": "data/ai-trainer-content/questions/q056/evidence/noaa-ocean-sound.html",
+      "retrievedAt": "2026-07-15T19:59:14+08:00",
+      "usageBoundary": "NOAA 页面讨论海洋中温度、压力和深度共同作用的实际情形；该句仅作为温度影响声速的政府科学材料交叉印证，不把深海趋势简化为单一温度函数。",
+      "supportsClaims": [
+        "实际水体中的声速随环境状态改变。",
+        "温度是影响声速的因素之一。"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "声速、频率、波长和振幅的独立几何定义",
+        "teachingPurpose": "把四个常混概念放进同一波形，但用传播箭头、周期数量和从平衡线到波峰的距离分别编码，先建立量纲和物理含义。",
+        "visualElement": "左上以音叉驱动正弦波，横向箭头标传播速度 v，相邻波峰间标 λ，平衡线到波峰标 A，源旁标频率 f，并用公式框连接 v=fλ 与 λ=v/f。"
+      },
+      {
+        "concept": "固定介质时频率与波长成反比",
+        "teachingPurpose": "直接纠正 B 的“正比”说法，不只给结论，而是用同长度空气管内真实周期数和峰间距展示 f 增、λ 减。",
+        "visualElement": "中上两根同介质空气管分别画低频少周期长波长和高频多周期短波长，速度箭头等长，并以 f↑→λ↓ 和“反比，不是正比”收束。"
+      },
+      {
+        "concept": "介质与温度决定声速",
+        "teachingPurpose": "解释 A 成立的机制边界，并提醒先确定传播条件再使用波速公式。",
+        "visualElement": "右上用空气、水和金属实体及长度递增的传播箭头比较介质差异；冷暖温度计配同频波形，冷空气画短 λ 多周期，暖空气画长 λ 少周期。"
+      },
+      {
+        "concept": "跨介质时频率通常不变",
+        "teachingPurpose": "区分固定介质的 f—λ 反比与固定频率的 v—λ 同向关系，防止把比例结论跨边界滥用。",
+        "visualElement": "空气—水界面两侧由同一节拍器驱动；空气侧 v 低、波峰紧密、λ 短，水侧 v 高、波峰稀疏、λ 长，并明确 f 不变。"
+      },
+      {
+        "concept": "振幅是最大位移且可以变化",
+        "teachingPurpose": "同时解释 C 的定义和 D 的可变性，并把振幅与频率、传播速度分离。",
+        "visualElement": "左下在同一平衡线上并列小振幅和大振幅波，能量旋钮使 A 增大；声波远离扬声器后逐渐变小，表示扩散和衰减。"
+      },
+      {
+        "concept": "A 至 D 选项差异",
+        "teachingPurpose": "让四项各自回到图形证据，避免解析变成只重复题干的流水账。",
+        "visualElement": "右下 A-D 矩阵中，A 连接介质与温度计，B 连接同介质低高频波，C 连接平衡线到峰值的 A，D 连接能量旋钮和大小波；A、C、D 为绿勾，B 为红叉。"
+      },
+      {
+        "concept": "声学比例判断流程",
+        "teachingPurpose": "提供可迁移的解题顺序，未来遇到频率、介质或温度组合题时能先检查控制变量。",
+        "visualElement": "底部流程从先定介质与温度、确定 v、再用 λ=v/f，最后单独判断振幅最大位移和能量，箭头终点给出错误项 B。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://openstax.org/books/college-physics-2e/pages/17-2-speed-of-sound-frequency-and-wavelength",
+          "decision": "rejected",
+          "reason": "OpenStax 页面包含波长—频率和跨介质示意，事实与图形均权威，但没有一张图同时覆盖介质、温度、位移振幅、传播衰减及 A-D 选项映射；直接拼接页面插图还会割裂控制变量边界。"
+        },
+        {
+          "sourceUrl": "https://openstax.org/books/physics/pages/13-2-wave-properties-speed-amplitude-frequency-and-period",
+          "decision": "rejected",
+          "reason": "该页的振幅与波长横波图适合定义核验，却不能单独表达空气声波的介质依赖、同频跨界波长变化和四选项区别，且横波形状可能被误读成空气质点轨迹。"
+        },
+        {
+          "sourceUrl": "https://oceanservice.noaa.gov/facts/sound.html",
+          "decision": "rejected",
+          "reason": "NOAA 页面能交叉验证水中声速随温度、压力和深度改变，但海洋折射案例只覆盖 A 的一个实际情境，无法承担 v=fλ、振幅定义和 A-D 全项教学。"
+        }
+      ],
+      "rejectionSummary": "已优先检查 OpenStax 同行评审开放教材和 NOAA 官方科学页面。现有权威图分别覆盖波长—频率、振幅或海洋声速，没有单一合法可复用图同时呈现同介质控制变量、跨介质频率连续、温度方向、振幅定义与衰减以及 A-D 选项差异。因此用内置 imagegen 的 ai-board-v2 生成原创板书，并在目视复核发现首版把温度与空气—水界面的波长方向画反后执行定点重绘，最终波形周期数与公式一致。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v2",
+      "promptRelativePath": "data/ai-trainer-content/questions/q056/visuals/prompt-v2.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q056/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:dc7e9404889a037f20ab79a7c9197e99527e6abc325ceeb3710482b213d646f8",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "structure",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q056-teaching.webp",
+    "publishedWebpSha256": "sha256:1306eb58546decd640ac2e8e8f01f11e433e21e875269799a123f7b549ae8092",
+    "instructionalSummary": "1600×1000 横版科学板书以五块高密度区域讲清声学四量。左上音叉和正弦波直接标出 v、f、λ、A 与 v=fλ；中上同一空气管用少周期长波长和多周期短波长表现固定 v 时 f 与 λ 反比。右上用空气、水、金属与冷暖温度计说明介质和温度改变 v，并以同一节拍器驱动的空气—水界面画出空气 v 低、λ 短，水中 v 高、λ 长。左下把最大位移、能量旋钮和传播衰减联到振幅可变；右下 A-D 矩阵逐项配图，底部流程总结先定介质与温度、再定 v 和 λ、振幅单独判断。内置 imagegen 首版经原图目视复核发现两处同频波长方向错误，v2 已定点重绘；最终 PNG 与 WebP 均为 1600×1000，文字可读、关系箭头清楚、无水印和裁切。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "锁定input、analysis及不可改写的封存盲答均登记同一inputContentHash sha256:70eb99d306aa9f07a3ae55fe095720e720a5fb256426c6f0d503f77e5d1e6ae3；题干、A至D选项键值、顺序及历史原答案B一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "input、analysis、封存盲答、q056-evidence-01至11、v2提示词、PNG源图及正式WebP均绑定第56题；证据主题、资产内容和固定相对路径一致，未发现跨题材料。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份author:q056-acoustic-quantities-boundary-20260715与复核身份reviewer:q056-zero-contact-blind相互分离；reviewerAgent完全匹配sealed中的实际身份。独立答案B在读取作者分析、历史答案和证据前形成并封存，本阶段未改写封存文件。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "作者完整审查A至D：A由介质性质与温度影响声速的证据支持；B在同介质固定条件下由λ=v/f直接反证，跨介质边界也不能支持无条件正比；C准确对应平衡位置到最大位移的振幅定义；D由能量改变和传播衰减证明振幅可变。四项结论互斥且唯一错误项为B。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "十个术语条目均含定义、机制、边界和关联概念，覆盖声波、传播介质、声速v、频率f、波长λ、v=fλ、振幅A、位移/声压振幅、衰减与阻尼、跨介质频率连续；同介质近似、色散、多普勒和特殊边界均有适当限制。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "11条证据均有稳定evidenceId、sourceId、官方或同行评审开放教材HTTPS来源、网页章节、逐字摘录、excerptSha256、工件哈希、本地路径、获取时间、用途边界和supportsClaims。11/11摘录哈希及4/4本地HTML工件哈希复算一致；4个sourceId在source-catalog中各唯一出现一次，目录路径、工件哈希和answer-fact授权全部匹配。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "OpenStax第17.2节直接说明声速由介质刚性/可压缩性与密度共同决定、给定介质温度影响声速、v=fλ、声波频率与声源一致、固定条件下频率越高波长越短，以及跨介质声速改变而频率通常保持；第13.2节直接定义振幅并区分振幅、传播速度与波能；第17.1节说明声波振幅随距离因能量扩散而减小。NOAA海洋材料独立交叉印证温度影响水中声速。证据完整支持A、B、C、D及所用边界，没有超出用途声明。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "七项conceptBindings均可在v2板书中定位：音叉波形标出v、f、λ、A与公式；同介质低频/高频管展示f增λ减；介质实体和冷暖空气展示v差异；空气—水界面展示同频跨界；小/大振幅及传播衰减展示C、D；A-D矩阵逐项映射；底部给出先定介质和温度、再定v并使用λ=v/f、振幅单独判断的流程。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "prompt-v2、PNG源图和正式WebP均存在并可正常解码；两图均为1600×1000、sRGB三通道。PNG实算哈希为sha256:dc7e9404889a037f20ab79a7c9197e99527e6abc325ceeb3710482b213d646f8，WebP实算哈希为sha256:1306eb58546decd640ac2e8e8f01f11e433e21e875269799a123f7b549ae8092，与analysis登记完全一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "逐项目视PNG和WebP确认：同介质低频波周期少、λ长，高频波周期多、λ短且v箭头相同；冷空气同频时v低、λ短，暖空气v高、λ长；空气—水跨界频率保持同一节拍，空气侧v低、λ短，水侧v高、λ长。振幅从平衡线量到最大位移，能量旋钮和传播衰减正确表达A可变。A/C/D为绿勾、B为红叉，底部结论为错误项B；无乱码、波长方向反转或错误选项映射。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "封存独立答案、作者originalAnswer、proposedAnswer、gradingAnswer及视觉结论均为B；作者status=confirmed，本复核answerComparison=agrees、verdict.gradingAnswer=B，不存在答案差异或静默改答。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者correction.required=false，originalAnswer与newAnswer均为B，reason为null且evidenceIds为空；这是对历史答案的确认，不属于答案纠正。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "input、analysis、封存盲答、提示词、证据与资产登记仅使用纯文本、公开HTTPS地址及仓库相对路径；未发现HTML注入、父目录跳转、仓库外绝对路径、密钥、Cookie、内部地址、个人敏感信息或危险执行指令。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:ea89f0f7633d749b5aa25aff71751ce5f0e34334d657a6efc789559309719aa4",
+    "independentAnswerContentHash": "sha256:1f3ac346694893bed21e99eaf344afeb5d0050684048440de8c5fcef9b6fa77b",
+    "reviewContentHash": "sha256:99679b5929449889d9fb4f9734dbe26cc0f33a0e6aa8d3010b761c00c5c4b183",
+    "reviewedContentHash": "sha256:ea89f0f7633d749b5aa25aff71751ce5f0e34334d657a6efc789559309719aa4",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-15T12:16:45.7808183Z"
+}

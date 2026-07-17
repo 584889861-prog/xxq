@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 194,
+  "inputContentHash": "sha256:b18172ad9d08df83de7f9fb58a6ffbdc18a99e30273fdc9a227dfc7e7a122adc",
+  "authorAgent": "author:q194-xml-wellformedness-rules",
+  "classification": {"chapter": "数据格式与标注基础", "knowledgePoint": "XML良构性规则", "secondaryChapter": "大小写、属性引号、根元素与空元素", "difficulty": "容易", "tags": ["XML", "良构", "大小写敏感", "属性引号", "根元素", "结束标签", "自闭合"]},
+  "answerDecision": {
+    "originalAnswer": "B", "proposedAnswer": null, "gradingAnswer": null, "status": "ambiguous",
+    "reason": "W3C XML 1.0明确规定名称比较不执行case folding，因此B‘不区分大小写字母’确定为假，符合历史答案。A的属性引号和C的单根规则有规范直接支持。问题在D‘有关闭标签’没有定义‘关闭标签’：若泛指元素必须完整关闭，自闭合empty-element tag也完成关闭，D可视为真；若字面指独立end-tag，则最小良构文档root/及任意自闭合空元素都没有独立结束标签，D也为假。B与D不能在所有合理解释下排他，故保留历史B作为命题意图，不改答，也不计分。",
+    "correction": {"required": false, "originalAnswer": "B", "newAnswer": null, "reason": null, "evidenceIds": []}
+  },
+  "explanation": {
+    "examPoint": "逐项判断格式良好XML的大小写、属性引号、单根元素和关闭/自闭合规则。",
+    "reasoningSteps": [
+      "XML名称匹配要求字符完全相同，不做大小写折叠；Note开始标签不能由note结束标签关闭。",
+      "属性值语法由匹配的双引号或单引号分隔，未加引号的id=b1不是良构XML属性写法。",
+      "完整XML文档恰有一个文档元素/根元素，其它元素必须嵌套在该根的后代树中。",
+      "普通非空元素以开始标签进入，必须用名称完全匹配的结束标签关闭，并且嵌套顺序不能交叉。",
+      "空元素既可写成开始标签紧接结束标签，也可用斜杠结尾的自闭合标签；自闭合已经完成关闭，不是漏写。",
+      "B的陈述与规范直接相反；D若指完整关闭可包含自闭合，若指独立结束标签则被root/反例击穿。原题未定义术语，B/D不能严格排他。"
+    ],
+    "terminology": [
+      {"term": "大小写敏感", "definition": "名称中的大写和小写字符被视为不同字符，比较时不自动折叠。", "mechanism": "解析器要求开始/结束标签的元素类型名称完全相同。", "boundary": "不要把HTML解析器的宽松行为套到XML；某些应用层值是否区分大小写由应用另定。", "relatedConcepts": ["case folding", "名称匹配", "Note与note", "HTML"]},
+      {"term": "良构XML", "definition": "满足XML语法和全部well-formedness constraints的文档。", "mechanism": "解析器检查单根、正确嵌套、名称匹配、属性语法及字符/实体规则。", "boundary": "良构不等于符合DTD/XSD业务模式；后者属于有效性验证。", "relatedConcepts": ["well-formed", "valid XML", "DTD", "XSD"]},
+      {"term": "根元素", "definition": "XML文档中唯一不位于其他元素内容内的文档元素。", "mechanism": "根元素作为元素树顶点，所有其它元素通过children关系可达。", "boundary": "XML声明、注释和处理指令可出现在根外，但不能出现两个并列文档元素。", "relatedConcepts": ["document element", "元素树", "父子关系", "单根"]},
+      {"term": "空元素标签", "definition": "用斜杠结束、同时表示元素开始与关闭的无内容元素语法。", "mechanism": "name/形式与name开始后立即使用匹配结束标签表示的空内容在元素层面等价。", "boundary": "只能用于无内容元素；自闭合不意味着XML允许普通开始标签永不关闭。", "relatedConcepts": ["EmptyElemTag", "self-closing", "end-tag", "空内容"]}
+    ],
+    "optionAnalyses": [
+      {"optionKey": "A", "conclusion": "incorrect", "reason": "A是正确规则而非本题答案：XML属性值必须由匹配的单引号或双引号分隔。"},
+      {"optionKey": "B", "conclusion": "partially-correct", "reason": "B确定是不真实陈述，也是历史答案：XML名称严格区分大小写，开始和结束标签名称必须完全匹配。"},
+      {"optionKey": "C", "conclusion": "incorrect", "reason": "C是正确规则而非本题答案：格式良好的XML文档恰有一个根/文档元素。"},
+      {"optionKey": "D", "conclusion": "partially-correct", "reason": "D按‘元素必须完整关闭’理解可为真；若‘关闭标签’特指独立end-tag，则自闭合空元素使D也为假，造成单选歧义。"}
+    ],
+    "relatedKnowledgePoints": ["XML声明", "名称匹配", "正确嵌套", "属性值", "根元素", "空元素", "DTD", "XSD", "well-formed与valid", "HTML与XML区别"],
+    "commonPitfalls": ["把HTML标签大小写习惯套到XML。", "认为单引号不能包XML属性值。", "把‘完整关闭’与‘必须有独立结束标签’混为一谈。", "把自闭合空元素误判为缺少关闭。", "允许多个并列顶层元素或交叉嵌套。"],
+    "memoryAid": "历史B确实为假，但D的‘关闭标签’没说是end-tag还是自闭合；严格审题B/D不唯一，修订前不计分。"
+  },
+  "evidence": [
+    {"evidenceId": "q194-evidence-01", "sourceId": "w3c-xml-wellformed-q194", "evidenceUse": "answer-fact", "sourceUrl": "https://www.w3.org/TR/xml/", "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "1.2 Terminology — match"}, "excerpt": "Two strings or names being compared are identical. No case folding is performed.", "excerptSha256": "sha256:c9ae58c948fb2c64378f6aa31e4a76d864aca8947d6b31fcbb6ff6829d612ef5", "sourceArtifactSha256": "sha256:21ba3de8b1d83f47c1e21da81b21d28fbe61f6a591ee2878e6f07d336d8eaefc", "localRelativePath": "data/ai-trainer-content/questions/q194/evidence/xml-well-formedness-rules.txt", "retrievedAt": "2026-07-17T00:00:00Z", "usageBoundary": "直接约束XML名称匹配；应用数据值的大小写语义可另行定义。", "supportsClaims": ["B陈述为假", "XML标签名称区分大小写"]},
+    {"evidenceId": "q194-evidence-02", "sourceId": "w3c-xml-wellformed-q194", "evidenceUse": "answer-fact", "sourceUrl": "https://www.w3.org/TR/xml/", "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "2.1 Well-Formed XML Documents"}, "excerpt": "There is exactly one element, called the root, or document element, no part of which appears in the content of any other element.", "excerptSha256": "sha256:2d66b3904fa6a7b0fb0b9311dab5d82692c46fb0eebc81a5a051258a2e2f53e5", "sourceArtifactSha256": "sha256:21ba3de8b1d83f47c1e21da81b21d28fbe61f6a591ee2878e6f07d336d8eaefc", "localRelativePath": "data/ai-trainer-content/questions/q194/evidence/xml-well-formedness-rules.txt", "retrievedAt": "2026-07-17T00:00:00Z", "usageBoundary": "根外可有规范允许的Misc信息，但不能有第二个文档元素。", "supportsClaims": ["C为正确规则", "XML文档只有一个根元素"]},
+    {"evidenceId": "q194-evidence-03", "sourceId": "w3c-xml-wellformed-q194", "evidenceUse": "answer-fact", "sourceUrl": "https://www.w3.org/TR/xml/", "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "3.1 Start-Tags, End-Tags, and Empty-Element Tags"}, "excerpt": "The end of every element that begins with a start-tag MUST be marked by an end-tag containing a name that echoes the element's type as given in the start-tag.", "excerptSha256": "sha256:1cbca57a14e0872f8bb17a78f5ec8b56d0f661d560806c330cb932bd8e786cba", "sourceArtifactSha256": "sha256:21ba3de8b1d83f47c1e21da81b21d28fbe61f6a591ee2878e6f07d336d8eaefc", "localRelativePath": "data/ai-trainer-content/questions/q194/evidence/xml-well-formedness-rules.txt", "retrievedAt": "2026-07-17T00:00:00Z", "usageBoundary": "只针对以独立start-tag开始的元素；empty-element tag自带关闭语义。", "supportsClaims": ["普通元素需匹配结束标签", "D有规范依据但需限定"]},
+    {"evidenceId": "q194-evidence-04", "sourceId": "w3c-xml-wellformed-q194", "evidenceUse": "curriculum-scope", "sourceUrl": "https://www.w3.org/TR/xml/", "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "3.1 Tags for Empty Elements"}, "excerpt": "The representation of an empty element is either a start-tag immediately followed by an end-tag, or an empty-element tag.", "excerptSha256": "sha256:fbe08f7bb69c5a019359d6d1b55cdff8ef82a9adc0765f52dcb6dd5b4fac5beb", "sourceArtifactSha256": "sha256:21ba3de8b1d83f47c1e21da81b21d28fbe61f6a591ee2878e6f07d336d8eaefc", "localRelativePath": "data/ai-trainer-content/questions/q194/evidence/xml-well-formedness-rules.txt", "retrievedAt": "2026-07-17T00:00:00Z", "usageBoundary": "说明D不能解释为每个元素都必须单独写end-tag。", "supportsClaims": ["空元素可自闭合", "自闭合完成关闭语义"]}
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {"concept": "四项良构性规则", "teachingPurpose": "用正确/错误源片段逐项判定A-D。", "visualElement": "属性引号、Note/note、单根树、普通/空元素四块。"},
+      {"concept": "大小写敏感", "teachingPurpose": "直观看出B陈述与名称匹配规则相反。", "visualElement": "Note/Note绿色与Note/note红色字符圈。"},
+      {"concept": "关闭语法边界", "teachingPurpose": "避免把D讲成所有元素都需独立结束标签。", "visualElement": "title普通标签、br成对与br自闭合等价箭头。"}
+    ],
+    "retrievalDecision": {"searched": true, "candidates": [{"sourceUrl": "https://www.w3.org/TR/xml/", "decision": "rejected", "reason": "规范规则分散在多个章节，无法单屏对应四个中文选项和错误示例。"}], "rejectionSummary": "W3C规范用于逐项证据，另生成横版良构/错误片段、单根树和关闭边界板书。"},
+    "coursewareSource": null,
+    "generatedSource": {"promptVersion": "ai-board-v1", "promptRelativePath": "data/ai-trainer-content/questions/q194/visuals/prompt-v1.txt", "sourceAssetPath": "data/ai-trainer-content/questions/q194/visuals/teaching-source.png", "sourceAssetSha256": "sha256:acd92f9e0e9e7e6422266405965a99ba6b4e79a286cbbb2477fa12e4df879e24", "requiredStructures": ["flow", "process", "comparison", "data-relationship", "relationships", "arrows"]},
+    "publishedWebpPath": "data/raw/images/ai-trainer-q194-teaching.webp", "publishedWebpSha256": "sha256:cc3069f7462e7546f7a3134c61015f042a56f4912a9881960aeb3d890b21500c", "instructionalSummary": "用四块规范示例、大小写反例、单根树和root/自闭合反例说明历史B与D字面无法排他。"
+  },
+  "createdAt": "2026-07-17T00:00:00Z"
+}

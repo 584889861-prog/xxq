@@ -1,0 +1,8 @@
+Use case: scientific-educational
+Asset type: 人工智能刷题解析板书图
+Primary request: 生成一张 1600×1000 横版中文手绘白板教学图，主题是“TensorFlow 的优势：TensorBoard 可视化”。用于单选题解析，唯一答案 A。必须以数据流、仪表盘结构和选项对比讲解，不是文字海报。
+Scene/backdrop: 温暖白色实体白板，深蓝马克笔主线；绿色仅高亮A，红色标B/C/D的错误绝对化，橙色标平台/语言版本边界。
+Composition/framing: 左侧画训练可视化数据流：模型训练 → summary/log events → 日志目录 → TensorBoard dashboard。中央画六块仪表盘小窗：Scalars(loss/accuracy曲线)、Graphs(Operation/Tensor计算图)、Histograms(权重分布)、Projector(Embedding降维点云)、Images/Text/Audio、Profiler(时间线与瓶颈)。右侧画三行事实矩阵：开源=Apache 2.0；语言生态=Python/C++稳定API并有Java/Go/JavaScript等边界；平台=Linux/macOS/Windows/WSL2/Android/Browser，但GPU支持随版本与平台变化。下部四张选项卡：A“可视化功能良好”绿色正确；B“支持的语言单一”红色错误；C“不开源”红色错误；D“不能跨平台使用”红色错误。
+Required structures: 训练→日志→TensorBoard流程箭头；六类可视化面板；计算图节点边；标量曲线、直方图、embedding点云、Profiler时间线；开源/语言/平台对比矩阵；四项区别与边界。
+Text (verbatim): “TensorFlow 的优势：TensorBoard 可视化”, “训练”, “Summary / Event Logs”, “TensorBoard Dashboard”, “Scalars”, “Graphs”, “Histograms”, “Projector / Embeddings”, “Images / Text / Audio”, “Profiler”, “Apache License 2.0”, “Python / C++”, “Java / Go / JavaScript”, “Linux / macOS / Windows / WSL2”, “A 可视化功能良好”, “B 支持的语言单一”, “C 不开源”, “D 不能跨平台使用”, “正确答案 A”, “边界：API稳定性和GPU支持因语言、版本、平台而异”。
+Constraints: 图形与流程面积大于文字；仪表盘必须像真实教学示意而不是六个文字框；仅A绿色高亮和对勾，B/C/D红叉；不得把“跨平台”写成所有硬件都同等支持；不得把多语言写成API完全同等；无人物、无Logo、无水印。

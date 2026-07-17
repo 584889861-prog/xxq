@@ -1,0 +1,14 @@
+Source: NVIDIA
+Title: NCCL Environment Variables
+Canonical URL: https://docs.nvidia.com/deeplearning/nccl/archives/nccl_2251/user-guide/docs/env.html
+Retrieved: 2026-07-16T02:06:47.255+08:00
+
+Section: NCCL_SOCKET_NTHREADS
+
+Increasing this value may increase the socket transport performance, at the cost of a higher CPU usage.
+
+Section: NCCL_NSOCKS_PERTHREAD
+
+In environments where per-socket speed is limited, setting this variable larger than 1 may improve the network performance.
+
+Use boundary: The excerpts show that socket-transport implementation and tuning can affect distributed communication performance. They do not make the bare label “TCP protocol” an independently quantified variable, nor do they apply to computations that never use network transport.

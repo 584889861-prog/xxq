@@ -1,0 +1,8 @@
+Use case: scientific-educational
+Asset type: 人工智能刷题解析板书图
+Primary request: 生成一张 1600×1000 横版中文手绘白板教学图，主题是“TensorBoard 是可视化工具”。用于单选题“TensorBoard 是一个（ ）软件”，唯一答案 C。必须用输入输出流程、仪表盘示意和类别对比解释，不是文字海报。
+Scene/backdrop: 温暖白色实体白板，深蓝主线；绿色仅高亮C，红色标A/B/D类别不匹配，橙色说明版本/职责边界。
+Composition/framing: 左侧画数据流：模型训练/评估 → tf.summary 或 Keras TensorBoard Callback → Event Logs → TensorBoard 读取日志 → 浏览器Dashboard。中央画五个真实教学面板：Scalars(loss/accuracy曲线)、Graphs(Operation/Tensor节点边)、Histograms/Distributions(权重分布)、Projector/Embeddings(高维点云降维)、Profiler(CPU/GPU时间线与瓶颈)。右侧画“它是 / 它不是”职责对比：是实验度量、可视化、诊断；不是ETL/统计建模的数据分析软件，不是模式识别算法/训练器，不是网络安全软件，不直接更新模型权重。底部四项A数据分析、B模式识别、C可视化、D网络安全，只有C绿色对勾。
+Required structures: summary日志管道；Event Logs文件夹；五类Dashboard实物示意；Operation/Tensor计算图；职责边界对比；TF1 summary/Session与TF2即时写日志的小时间线；四项区别。
+Text (verbatim): “TensorBoard 是可视化工具”, “训练 / 评估”, “tf.summary / Keras Callback”, “Event Logs”, “TensorBoard Dashboard”, “Scalars”, “Graphs”, “Histograms / Distributions”, “Projector / Embeddings”, “Profiler”, “观察 → 诊断 → 改进决策”, “不直接训练模型或更新权重”, “A 数据分析”, “B 模式识别”, “C 可视化”, “D 网络安全”, “正确答案 C”, “看见并测量，不直接学习”。
+Constraints: 图形与流程面积大于文字；Dashboard面板必须画曲线、图节点、直方图、点云和时间线；仅C绿色高亮，A/B/D红叉；不要把TensorBoard画成优化器或分类器；无人物、无Logo、无水印。

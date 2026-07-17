@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 211,
+  "inputContentHash": "sha256:b42bdedd10c678764cc5508cf91a9a13171d021714ef463b4457acde2690e957",
+  "authorAgent": "author:q211-data-preprocessing-stages",
+  "reviewerAgent": "reviewer:q211-blind",
+  "reviewedContentHash": "sha256:c87305c8a57f19c4d70fc0b7930c8c0f5d1ec79d47aba6bf5a12604efb00f024",
+  "independentAnswerDocumentHash": "sha256:f7bac3ac447f014d12b41d7345add4c9956f14b9ab5c98bfe45db644046068f3",
+  "independentAnswer": "C",
+  "authorProposedAnswer": "C",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "正式500题库、封存盲答与分析均绑定第211题输入哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "题号、预处理步骤题干、四项和历史C一致。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "作者、盲答、Cambridge/MIT/教材资料与写后复核身份分离。"},
+    "optionCoverageComplete": {"passed": true, "notes": "数据清洗、集成、归约和数值化按目标与处理对象逐项核验。"},
+    "terminologyComplete": {"passed": true, "notes": "清洗、集成、降维/数量归约与数值编码均含定义和关联流程。"},
+    "evidenceTraceable": {"passed": true, "notes": "Cambridge、MIT及大学镜像教材均有URL、定位、短摘录与SHA-256。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "多份课程与教材材料把数据归约列为标准预处理步骤，并细分降维和数量归约。"},
+    "visualConceptBound": {"passed": true, "notes": "板书绑定清洗—集成—归约—变换管线及四项边界。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "1600×1000源PNG、提示词、WebP和声明哈希一致。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "图把C数量/维度归约放在预处理主链，并将数值化标为变换方法而非本题标准阶段名称。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "历史、盲答、作者、复核和计分答案均为C。"},
+    "correctionAuditComplete": {"passed": true, "notes": "原答案C保留，没有答案修正。"},
+    "noUnsafeContent": {"passed": true, "notes": "仅展示通用数据准备流程，不含敏感数据。"}
+  },
+  "findings": [
+    {"code": "NUMEROSITY_TRANSLATION_BOUNDARY", "message": "题目中的‘数据数量归约’应理解为data reduction中的numerosity reduction，不能误读成把类别翻译为数字。", "severity": "minor", "requiredAction": "解析持续区分样本/表示规模缩减与数值编码。"}
+  ],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "C",
+    "reason": "课程与教材资料把data reduction列为标准预处理步骤，并明确包括dimensionality与numerosity reduction；A、B也是标准阶段，D更接近变换/编码方法，因此按题干唯一选择C。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-17T18:31:00+08:00"
+}

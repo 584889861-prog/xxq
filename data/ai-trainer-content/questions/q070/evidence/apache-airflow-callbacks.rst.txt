@@ -1,0 +1,19 @@
+Callback Types
+--------------
+
+``on_success_callback``                     Invoked when the :ref:`Dag succeeds <dag-run:dag-run-status>`           Dag or Task
+                                            or :ref:`task succeeds <concepts:task-instances>`.
+
+``on_failure_callback``                     Invoked when the :ref:`Dag fails <dag-run:dag-run-status>`              Dag or Task
+                                            or task :ref:`fails <concepts:task-instances>`.
+
+Using Notifiers
+^^^^^^^^^^^^^^^
+
+In the following example, failures in ``task1`` call the ``task_failure_alert`` function, and success at Dag level calls the ``dag_success_alert`` function.
+
+For example, you can use it with ``on_success_callback`` or ``on_failure_callback`` to send notifications based
+on the status of a task or a Dag run.
+
+        on_success_callback=MyNotifier(message="Success!"),
+        on_failure_callback=MyNotifier(message="Failure!"),

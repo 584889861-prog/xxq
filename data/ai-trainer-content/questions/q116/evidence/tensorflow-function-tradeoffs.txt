@@ -1,0 +1,15 @@
+来源：TensorFlow 官方文档
+标题：Better performance with tf.function
+URL：https://www.tensorflow.org/guide/function
+检索日期：2026-07-16T07:47:34.1280519+08:00
+
+必要摘录：
+The user interface is intuitive and flexible
+This will help you create performant and portable models
+a tf.Graph cannot represent all the things that you'd write in an eager TensorFlow program.
+tracing is an expensive operation!
+tf.function has a few limitations by design
+Side effects, like printing, appending to lists, and mutating globals, can behave unexpectedly inside a tf.function
+
+核验说明：
+TensorFlow 官方 tf.function 指南把 eager 界面称为直观、灵活，把图转换与高性能、可移植模型联系起来；同时明确说明图不能表示所有 eager Python 程序、追踪可能昂贵，Python 副作用存在语义限制。摘录用于解释“灵活性”是执行模式和语义层面的权衡：TensorFlow 整体并非低灵活性，但图化和部署有具体约束。

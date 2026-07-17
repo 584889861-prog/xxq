@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 166,
+  "inputContentHash": "sha256:b74de63c1f348e372acfe813fef975445f36e7c9d0637332a0963b858579d191",
+  "authorAgent": "author:q166-aggregation-transformation-construction",
+  "classification": {
+    "chapter": "机器学习基础",
+    "knowledgePoint": "聚合与转换特征构造",
+    "secondaryChapter": "特征工程",
+    "difficulty": "中等",
+    "tags": ["特征构造", "分组聚合", "特征转换", "课程术语"]
+  },
+  "answerDecision": {
+    "originalAnswer": "B",
+    "proposedAnswer": "B",
+    "gradingAnswer": "B",
+    "status": "confirmed",
+    "reason": "找到与题干术语完全对应的特征工程课件：第13页标题为聚合特征构造，第14页标题为转换特征构造，并分别说明分组统计与特征本身变换，因此B是课程口径下唯一并列项。",
+    "correction": {"required": false, "originalAnswer": "B", "newAnswer": "B", "reason": null, "evidenceIds": []}
+  },
+  "explanation": {
+    "examPoint": "按新特征产生机制二分：把多行/多表记录按实体和时间窗口汇总，属于聚合特征构造；对单个或多个已有特征应用函数、组合或编码，属于转换特征构造。",
+    "reasoningSteps": [
+      "课件第13页把聚合特征构造定义为对多个特征进行分组聚合，常见输入来自同一表或多表联立。",
+      "聚合依赖一对多关系：例如一个用户对应多条交易，先按user_id或时间窗分组，再计算sum、mean、count、max等统计量，输出每个实体一行的新特征。",
+      "课件第14页明确用‘相对于聚合特征构造’引出转换特征构造，说明二者正是题干所要求的并列分类。",
+      "转换对特征本身做函数或组合，例如log(x)、x1/x2、单价×销量、多项式项和排名编码，输出新的特征列。",
+      "聚类是一类无监督分组算法，虽然也有‘分组’动作，但它学习样本簇，不是该课件二分中的构造方式。",
+      "拟合描述模型从数据估计参数的过程；最优描述评价结果，二者都不与转换构成同层级分类。",
+      "所以B聚合特征构造与转换特征构造并列，答案唯一。"
+    ],
+    "terminology": [
+      {
+        "term": "特征构造",
+        "definition": "根据原始字段、业务关系或数学变换创建模型可用新特征的过程。",
+        "mechanism": "通过分组汇总、函数变换、组合、比例、编码或时间窗口等生成新列。",
+        "boundary": "构造是创建新表示；它不同于只从已有列中挑选子集的特征选择。",
+        "relatedConcepts": ["特征工程", "派生变量", "业务规则", "训练-推理一致性"]
+      },
+      {
+        "term": "聚合特征构造",
+        "definition": "把同一实体、组或时间窗口下的多条观测汇总为统计特征。",
+        "mechanism": "利用一对多关联进行group by，再计算计数、求和、均值、极值、方差、频数等。",
+        "boundary": "聚合必须明确实体键、时间窗口和截止时间；把未来记录汇入会造成时间泄漏。",
+        "relatedConcepts": ["group by", "一对多", "窗口统计", "实体粒度"]
+      },
+      {
+        "term": "转换特征构造",
+        "definition": "对单一或多个已有特征应用函数或组合，得到新的特征。",
+        "mechanism": "使用幂/log/绝对值、线性或多项式组合、比例、排名编码和逻辑运算等。",
+        "boundary": "转换规则必须可在推理时复现；涉及数据分布参数的变换应只在训练集拟合。",
+        "relatedConcepts": ["log变换", "多项式特征", "比例特征", "编码"]
+      },
+      {
+        "term": "拟合",
+        "definition": "根据训练数据估计模型或变换器参数的过程。",
+        "mechanism": "优化损失函数或统计参数，使模型能够在新样本上执行预测或变换。",
+        "boundary": "拟合是生命周期动作，不是本课件中与聚合/转换并列的特征构造方式。",
+        "relatedConcepts": ["fit", "参数估计", "训练集", "过拟合"]
+      }
+    ],
+    "optionAnalyses": [
+      {"optionKey": "A", "conclusion": "incorrect", "reason": "聚类通过相似性学习样本簇；它不是课件按构造方式给出的并列类别，不能替代聚合。"},
+      {"optionKey": "B", "conclusion": "correct", "reason": "课件连续两页分别以‘聚合特征构造’和‘转换特征构造’为标题，并用分组统计与特征变换直接对照。"},
+      {"optionKey": "C", "conclusion": "incorrect", "reason": "拟合是估计模型/变换参数的训练过程，不是与转换特征构造同层级的课程分类。"},
+      {"optionKey": "D", "conclusion": "incorrect", "reason": "最优是根据指标评价后的性质或结果，没有描述新特征如何生成，不能构成方式分类。"}
+    ],
+    "relatedKnowledgePoints": ["实体粒度", "一对多关联", "时间窗口", "分组统计", "log变换", "比例特征", "排名编码", "时间泄漏"],
+    "commonPitfalls": [
+      "把聚合中的分组与聚类算法混为一谈。",
+      "忽略聚合后的输出粒度，导致一名用户仍有多行而无法作为模型样本。",
+      "计算聚合特征时使用预测时点之后的数据，造成未来信息泄漏。",
+      "把fit过程或‘最优’评价词误当作特征构造机制。"
+    ],
+    "memoryAid": "多行按键汇总叫聚合，已有列做函数叫转换；题干两半就是聚合+转换。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q166-evidence-01",
+      "sourceId": "huang-feature-engineering-courseware-q166",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://ml-evalue-1306507920.cos.ap-chengdu.myqcloud.com/evalue/%E7%89%B9%E5%BE%81%E5%B7%A5%E7%A8%8B.pdf",
+      "locator": {"kind": "page", "pageNumber": 13, "sectionTitle": "聚合特征构造"},
+      "excerpt": "聚合特征构造主要通过对多个特征的分组聚合实现，这些特征通常来自同一张表或者多张表的联立。",
+      "excerptSha256": "sha256:92fd69feecf116b3e58c7cd6afc0ad3405cffa052ab165ab3d6ee1c165badd62",
+      "sourceArtifactSha256": "sha256:f799b834e25077e3ad5ca047e3e49e4ae279397ea3e2e73511b2e258a8d5c114",
+      "localRelativePath": "data/ai-trainer-content/questions/q166/evidence/feature-engineering-courseware.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "直接支持聚合特征构造课程术语；该二分法不排除其他教材采用更细分类。",
+      "supportsClaims": ["聚合特征构造是题干并列项", "聚合可跨同表或多表生成特征"]
+    },
+    {
+      "evidenceId": "q166-evidence-02",
+      "sourceId": "huang-feature-engineering-courseware-q166",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://ml-evalue-1306507920.cos.ap-chengdu.myqcloud.com/evalue/%E7%89%B9%E5%BE%81%E5%B7%A5%E7%A8%8B.pdf",
+      "locator": {"kind": "page", "pageNumber": 13, "sectionTitle": "聚合特征构造"},
+      "excerpt": "聚合特征构造使用一对多的关联来对观测值分组，然后计算统计量。",
+      "excerptSha256": "sha256:28d3c05e23e07efe81387a8da0e0633c4637b6707271bbf33149ab6b364a751f",
+      "sourceArtifactSha256": "sha256:f799b834e25077e3ad5ca047e3e49e4ae279397ea3e2e73511b2e258a8d5c114",
+      "localRelativePath": "data/ai-trainer-content/questions/q166/evidence/feature-engineering-courseware.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持一对多分组统计机制；具体主键和窗口由业务定义。",
+      "supportsClaims": ["聚合特征构造依赖分组和统计量"]
+    },
+    {
+      "evidenceId": "q166-evidence-03",
+      "sourceId": "huang-feature-engineering-courseware-q166",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://ml-evalue-1306507920.cos.ap-chengdu.myqcloud.com/evalue/%E7%89%B9%E5%BE%81%E5%B7%A5%E7%A8%8B.pdf",
+      "locator": {"kind": "page", "pageNumber": 14, "sectionTitle": "转换特征构造"},
+      "excerpt": "相对于聚合特征构造依赖于多个特征的分组统计，通常依赖于对于特征本身的变换。转换特征构造使用单一特征或多个特征进行变换后的结果作为新的特征。",
+      "excerptSha256": "sha256:98514a13fa126edd9a9cba5c7273e2fc0c8717e719bee0ce10c8528a6daaeff0",
+      "sourceArtifactSha256": "sha256:f799b834e25077e3ad5ca047e3e49e4ae279397ea3e2e73511b2e258a8d5c114",
+      "localRelativePath": "data/ai-trainer-content/questions/q166/evidence/feature-engineering-courseware.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "直接把转换与聚合对照；不要求转换只能使用单一特征。",
+      "supportsClaims": ["聚合与转换构成课件并列方式", "转换把已有特征变为新特征"]
+    },
+    {
+      "evidenceId": "q166-evidence-04",
+      "sourceId": "miit-training-standard-q166",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://www.miiteec.org.cn/ueditor/php/upload/file/20230116/1673838915622221.pdf",
+      "locator": {"kind": "page", "pageNumber": 6, "sectionTitle": "数据挖掘—数据处理"},
+      "excerpt": "能使用 Python 对数据进行建立索引、数据选取、排序、分组聚合、数据转换、统计分析等操作。",
+      "excerptSha256": "sha256:520cb6d5201c31f704444447889c176adc352f54db0d38bcd071f71b5992755d",
+      "sourceArtifactSha256": "sha256:f799b834e25077e3ad5ca047e3e49e4ae279397ea3e2e73511b2e258a8d5c114",
+      "localRelativePath": "data/ai-trainer-content/questions/q166/evidence/feature-engineering-courseware.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持课程能力范围包含分组聚合与数据转换；不直接规定题目的二分术语。",
+      "supportsClaims": ["聚合与转换均属于数据处理课程能力范围"]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "hybrid",
+    "conceptBindings": [
+      {"concept": "聚合课件原义", "teachingPurpose": "圈出分组聚合、一对多和统计量。", "visualElement": "左半第13页原课件、红圈及交易表group by流程。"},
+      {"concept": "转换课件原义", "teachingPurpose": "圈出特征本身变换和常见函数/组合。", "visualElement": "右半第14页原课件、橙圈及销售额/利润率示例。"},
+      {"concept": "四选项层级", "teachingPurpose": "区分聚类、聚合、拟合和最优的任务/过程/结果层级。", "visualElement": "底部A-D机制卡和聚合+转换结论。"}
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {"sourceUrl": "https://ml-evalue-1306507920.cos.ap-chengdu.myqcloud.com/evalue/%E7%89%B9%E5%BE%81%E5%B7%A5%E7%A8%8B.pdf", "decision": "selected", "reason": "第13、14页标题与题干术语完全一致，并提供分组统计和变换方法定义。"},
+        {"sourceUrl": "https://www.miiteec.org.cn/ueditor/php/upload/file/20230116/1673838915622221.pdf", "decision": "rejected", "reason": "官方课程标准确认教学范围，但没有聚合与转换并列的图文定义。"}
+      ],
+      "rejectionSummary": "选用精确匹配课件页，并生成圈注与机制示例；官方课程标准仅作为教学范围旁证。"
+    },
+    "coursewareSource": {
+      "evidenceId": "q166-evidence-01",
+      "sourceId": "huang-feature-engineering-courseware-q166",
+      "pageNumber": 13,
+      "cropSourcePath": "data/ai-trainer-content/questions/q166/visuals/courseware-source.png",
+      "cropSourceSha256": "sha256:dab84a022d8d44c690abd9199e196db3d399a4bbc9aeff5f9407a2c18460610e"
+    },
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q166/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q166/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:2f1b66a2c91a94887d03d452e6fc7c1869fc2e5ce5bc5977d34745dc59bc8d1b",
+      "requiredStructures": ["flow", "process", "comparison", "data-relationship", "relationships", "arrows"]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q166-teaching.webp",
+    "publishedWebpSha256": "sha256:982b9678839b2f1b4293756f72ce9cf972cc2fc3b116ca1f9e772c092fe82502",
+    "instructionalSummary": "使用第13、14页课件原文并圈出分组统计与特征变换，配合交易表、销售额和选项层级形成双页横版解析。"
+  },
+  "createdAt": "2026-07-16T00:00:00Z"
+}

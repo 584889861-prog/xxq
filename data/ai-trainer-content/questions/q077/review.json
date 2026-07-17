@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 77,
+  "inputContentHash": "sha256:30c65473db5516d12860190bd91a1b4b093912fddab5c4402172f7566fe3fc12",
+  "authorAgent": "author:q077-etl-transformation-20260716",
+  "reviewerAgent": "reviewer:q077-fresh-blind-20260716",
+  "reviewedContentHash": "sha256:5c22033f8e651a097679228192b8fd9a64a1e35ef60484d7d5f694ee25cb2ab2",
+  "independentAnswerDocumentHash": "sha256:f4db817a0730ceb4e05d55e0e3324e85eb1b1b1f3187f9c162d00486b2700d04",
+  "independentAnswer": "C",
+  "authorProposedAnswer": "C",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "作者分析与封存盲答登记了相同的 inputContentHash，均对应第077题输入快照。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "作者分析、封存盲答、7 条证据编号和全部本地资产均归属于第077题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者为 author:q077-etl-transformation-20260716，复核者为 reviewer:q077-fresh-blind-20260716，身份明确分离。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A、B、C、D 四个选项均有独立结论，并分别核对 EAI、ECL、ETL 与未展开的 EIL。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "解析完整区分 ETL 三阶段、数据集成、EAI 应用连接、ECL 语言属性、EII 信息集成以及 EIL 的缩写边界。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "7 条证据均能追溯到来源目录中的 Microsoft、IBM、HPCC Systems 和 Oracle 四个官方工件；本地工件、摘录和目录哈希全部一致。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "Microsoft 与 Oracle 直接支持 ETL 及 Transform 阶段；IBM 支持 EAI 的应用连接主职责及可选数据转换能力；HPCC 支持 ECL 的声明式编程语言属性；Oracle 还确认相邻标准术语为 EII。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书把技术谱系、ETL 三阶段、Transform 操作、四选项角色及“主要用于”的判定链逐一绑定。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "PNG 源图与发布 WebP 均为 1600×1000，文件格式、路径和 SHA-256 与作者分析登记值一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "板书准确高亮 ETL 的 Transform 阶段，保留 EAI 可做转换但不是以转换为主、ECL 可编程处理但属于语言、EIL 未定义且不能冒充 EII 的边界。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "封存盲答、作者 proposedAnswer、gradingAnswer、C 选项结论、记忆提示和教学图均一致指向 C。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者确认原答案 C，无需纠错；correction.required 为 false，originalAnswer 与 newAnswer 均为 C，原因和证据列表符合未纠错状态。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "分析与证据路径均限制在规范目录，来源为公开 HTTPS 地址，未发现脚本注入、敏感信息或越界引用。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "C",
+    "reason": "封存盲答与作者分析一致，且 7 条官方证据形成完整排他链。ETL 的 Transform 是按业务规则修改数据的明确核心阶段，直接对应题干的“主要用于数据转换”；EAI 的首要职责是连接应用和系统，尽管枢纽可能附带 data conversion；ECL 是声明式、数据中心型编程语言，不是 ETL 流程名称；EIL 在题目中没有展开式，官方相邻数据集成术语为 EII，不能凭字母相似替代。C 因而是稳定且唯一的计分答案。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-15T17:22:53.292Z"
+}

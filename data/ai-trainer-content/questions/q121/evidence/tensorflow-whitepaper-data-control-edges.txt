@@ -1,0 +1,18 @@
+Source: “TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems”
+Publisher: TensorFlow / Google Research
+URL: https://www.tensorflow.org/static/extras/tensorflow-whitepaper2015.pdf
+Status: Official TensorFlow technical whitepaper
+Publication date: 2015-11-09
+Retrieved: 2026-07-16
+
+[Verbatim evidence — node endpoints]
+In a TensorFlow graph, each node has zero or more inputs and zero or more outputs, and represents the instantiation of an operation.
+
+[Verbatim evidence — normal data edge]
+Values that flow along normal edges in the graph (from outputs to inputs) are tensors, arbitrary dimensionality arrays where the underlying element type is specified or inferred at graph-construction time.
+
+[Verbatim evidence — control dependency]
+Special edges, called control dependencies, can also exist in the graph: no data flows along such edges, but they indicate that the source node for the control dependence must finish executing before the destination node for the control dependence starts executing.
+
+[Use boundary]
+The whitepaper gives the clearest architecture-level direction: normal edges carry tensors from an upstream output to a downstream input, while control edges carry no data. It describes the graph model introduced with TensorFlow; current TensorFlow 2 execution boundaries must be read together with current documentation.

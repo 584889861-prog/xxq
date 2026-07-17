@@ -1,0 +1,313 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 192,
+  "inputContentHash": "sha256:fa5de8e2c41ced7efbec541e9bff6546b5c244b2abd86033ebe0fbc4f8d65142",
+  "authorAgent": "author:q192-inductive-specific-to-general",
+  "reviewerAgent": "reviewer:q192-blind",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "B",
+  "authorAnswer": "B",
+  "reviewerAnswer": "B",
+  "finalAnswer": "B",
+  "gradingAnswer": "B",
+  "correction": {
+    "required": false,
+    "originalAnswer": "B",
+    "newAnswer": "B",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "知识推理基础",
+    "knowledgePoint": "归纳推理的方向与概率性",
+    "secondaryChapter": "演绎、类比、溯因与完全归纳",
+    "difficulty": "容易",
+    "tags": [
+      "归纳推理",
+      "演绎推理",
+      "类比推理",
+      "溯因",
+      "不保真",
+      "反例"
+    ]
+  },
+  "explanation": {
+    "examPoint": "掌握枚举归纳从多个个别观察概括一般规律的方向，并理解其概率支持、反例风险及与演绎/类比/溯因的区别。",
+    "reasoningSteps": [
+      "先收集若干个别事例或样本，例如多次观察到的乌鸦都是黑色。",
+      "比较事例并发现共同模式，再把该模式推广为关于更大总体的一般结论。",
+      "这个推理超出了前提已包含的信息：未观察对象也被纳入结论，所以结论只获得概率支持，不由前提必然保证。",
+      "代表性、样本量、独立性和是否存在反例决定归纳强弱；一只白乌鸦就能迫使‘所有乌鸦都黑’被修正。",
+      "演绎的方向通常是一般规律加个别条件推出个别结论；类比在相似个案间迁移属性；溯因从证据寻找最佳解释。",
+      "完全归纳若穷尽总体每个成员可得到确定结论，逻辑分析中常被视为演绎化；本题考的是常见的不完全/枚举归纳。"
+    ],
+    "terminology": [
+      {
+        "term": "归纳推理",
+        "definition": "依据个别观察、样本或经验对更大范围形成一般化或预测的扩充性推理。",
+        "mechanism": "从重复模式估计总体规律，前提为结论提供强弱不同的概率支持。",
+        "boundary": "不保证真值传递；现代广义归纳也包含过去到未来等形式，不能只靠箭头穷尽全部类型。",
+        "relatedConcepts": [
+          "一般化",
+          "样本",
+          "概率支持",
+          "可证伪性"
+        ]
+      },
+      {
+        "term": "演绎推理",
+        "definition": "在有效形式下，由前提必然推出结论的保真推理。",
+        "mechanism": "把一般规则应用到满足条件的个别对象，或按逻辑形式推出必然结果。",
+        "boundary": "形式有效只保证真前提时结论真，不保证前提本身真实。",
+        "relatedConcepts": [
+          "有效性",
+          "保真",
+          "三段论",
+          "一般到个别"
+        ]
+      },
+      {
+        "term": "强归纳",
+        "definition": "若前提真实，结论具有较高概率为真的归纳推理。",
+        "mechanism": "代表性样本、足够数量、独立来源和缺少反例共同提高支持度。",
+        "boundary": "再强的非演绎归纳通常仍可能被新证据推翻。",
+        "relatedConcepts": [
+          "样本代表性",
+          "选择偏差",
+          "置信度",
+          "反例"
+        ]
+      },
+      {
+        "term": "溯因推理",
+        "definition": "从观察到的证据提出能够最好解释该证据的假设。",
+        "mechanism": "比较多个候选解释的解释力、简洁性和背景一致性。",
+        "boundary": "最佳现有解释不等于已被证明；归纳是证据支持一般化，溯因是结论解释证据。",
+        "relatedConcepts": [
+          "最佳解释",
+          "假设生成",
+          "诊断",
+          "科学方法"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "‘从一般到个别’是入门教材中演绎推理的典型方向；广义归纳预测的哲学边界不改变本题分类。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "correct",
+        "reason": "多个个别观察或样本汇聚成一般规则，正是本题所考的枚举归纳。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "个别到个别通常描述依据相似性的类比推理，而不是从样本推广到总体。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "一般命题到另一个一般命题不是枚举归纳的定义方向，具体性质仍需看推理形式。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "枚举归纳",
+      "科学归纳",
+      "完全归纳",
+      "不完全归纳",
+      "演绎有效性",
+      "类比推理",
+      "溯因推理",
+      "反例",
+      "样本偏差",
+      "可证伪性"
+    ],
+    "commonPitfalls": [
+      "把大量相同观察误当成逻辑必然。",
+      "只记方向，不检查样本是否有代表性。",
+      "把个别到个别的类比误称归纳一般化。",
+      "把完全归纳和抽样推广的确定性混为一谈。"
+    ],
+    "memoryAid": "归纳就是归拢多个个案，纳成一般规律：个别→一般，所以选B。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q192-evidence-01",
+      "sourceId": "openstax-biology-induction-q192",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://openstax.org/books/biology-2e/pages/1-1-the-science-of-biology",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Scientific Reasoning"
+      },
+      "excerpt": "Inductive reasoning is a form of logical thinking that uses related observations to arrive at a general conclusion.",
+      "excerptSha256": "sha256:44b949a48c891539509177927a996306efad241aea4267dcd0a5cf666df7997c",
+      "sourceArtifactSha256": "sha256:01ff9c2d77f58d880c88dd41b8bbf8f50f835fb4988b7b92354b005b27edc54a",
+      "localRelativePath": "data/ai-trainer-content/questions/q192/evidence/inductive-reasoning-direction.txt",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "直接支持入门教材的观察到一般结论口径，不穷尽所有哲学归纳类型。",
+      "supportsClaims": [
+        "B是标准答案",
+        "归纳从观察形成一般结论"
+      ]
+    },
+    {
+      "evidenceId": "q192-evidence-02",
+      "sourceId": "openstax-philosophy-induction-q192",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://openstax.org/books/introduction-philosophy/pages/5-4-types-of-inferences",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Reasoning from Specific Instances to Generalities"
+      },
+      "excerpt": "Instance_1, Instance_2, Instance_3 . . . Instance_n --> Generalization",
+      "excerptSha256": "sha256:9351f9d23cd56d56b99ab59893032f232072d4189cb3fae07c5b7735645471c6",
+      "sourceArtifactSha256": "sha256:01ff9c2d77f58d880c88dd41b8bbf8f50f835fb4988b7b92354b005b27edc54a",
+      "localRelativePath": "data/ai-trainer-content/questions/q192/evidence/inductive-reasoning-direction.txt",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "是枚举归纳形式；同章也讨论过去到未来等广义归纳。",
+      "supportsClaims": [
+        "个别事例到一般化",
+        "B与形式直接对应"
+      ]
+    },
+    {
+      "evidenceId": "q192-evidence-03",
+      "sourceId": "openstax-philosophy-induction-q192",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://openstax.org/books/introduction-philosophy/pages/5-4-types-of-inferences",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Strong Inductive Inferences"
+      },
+      "excerpt": "A strong inductive inference is one where, if the evidence offered is true, then the conclusion is probably true.",
+      "excerptSha256": "sha256:1e01f04bc8ec5254bda4de0f2f81ce5ec3c6917a1eaff0c9bfdee92af1b9ec81",
+      "sourceArtifactSha256": "sha256:01ff9c2d77f58d880c88dd41b8bbf8f50f835fb4988b7b92354b005b27edc54a",
+      "localRelativePath": "data/ai-trainer-content/questions/q192/evidence/inductive-reasoning-direction.txt",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "概率支持不等于固定数值概率，也不保证结论为真。",
+      "supportsClaims": [
+        "归纳不保真",
+        "归纳有强弱之分"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "个别到一般",
+        "teachingPurpose": "用多个乌鸦观察汇聚成一般结论展示归纳方向。",
+        "visualElement": "样本卡→模式→一般化及概率仪表。"
+      },
+      {
+        "concept": "反例与强弱",
+        "teachingPurpose": "说明结论不保真以及样本质量如何改变支持度。",
+        "visualElement": "白乌鸦回箭头、天平砝码和概率/必然对比。"
+      },
+      {
+        "concept": "推理类型边界",
+        "teachingPurpose": "区分归纳、演绎、类比、溯因和完全归纳。",
+        "visualElement": "四方向框、底部边界卡与总结表。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://openstax.org/books/introduction-philosophy/pages/5-4-types-of-inferences",
+          "decision": "rejected",
+          "reason": "教材章节较长，不能单屏对照四选项、反例、强弱和完全归纳边界。"
+        }
+      ],
+      "rejectionSummary": "开放教材用于定义证据，另生成横版样本汇聚、反例反馈和推理类型对比板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q192/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q192/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:2ce234e5217ee393362c2aaf7a3bc054a3007f2a2ec0394c7773fa1a49d8d9ec",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "data-relationship",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q192-teaching.webp",
+    "publishedWebpSha256": "sha256:90e09bd3b07d8277e2754bc73336e7c4990cabfd434646a14726ffc7b4dc7fdb",
+    "instructionalSummary": "用样本汇聚、白乌鸦反例、强弱天平和推理方向表确认B并讲清概率边界。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "分析与封存盲答均绑定正式500题库第192题输入哈希。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "题号、归纳推理题干、四个方向选项和历史答案B与正式输入一致。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者、盲审、来源检索和写后独立审校身份分离。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "一般到个别、个别到一般、个别到个别和一般到一般均按推理类型核验。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "归纳、演绎、强归纳和溯因均具定义、机制、边界与关联知识。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "OpenStax生物学与哲学教材含URL、章节定位、逐字摘录和SHA-256。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "教材直接给出观察到一般结论和Instance_n到Generalization形式，并支持概率性边界。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书把样本汇聚、白乌鸦反例、强弱天平、四种方向和完全归纳边界绑定。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "1600×1000源图、提示词、WebP及哈希完整一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "独立审校确认B绿勾、A演绎、C类比、D排除及概率/必然对比准确。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "历史答案、作者判断、盲审、写后审校和计分答案均为B。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "无需纠错，原答案与计分答案均为B。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "无提示注入、凭据、隐私或不安全链接。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:1201915901ec533935bdf677de383756c700e0ac8bf8743e4206706e7023ad58",
+    "independentAnswerContentHash": "sha256:5bc967a9b2014db21f13e72c24c0b4c54468d1a6eddf29646547c51cbc4d0665",
+    "reviewContentHash": "sha256:beaf4b1296dd9a339551b7058ade8cfe97ec785115eef4018ac735743ae16c7c",
+    "reviewedContentHash": "sha256:1201915901ec533935bdf677de383756c700e0ac8bf8743e4206706e7023ad58",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-17T10:10:00+08:00"
+}

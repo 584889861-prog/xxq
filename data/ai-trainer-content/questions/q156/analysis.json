@@ -1,0 +1,236 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 156,
+  "inputContentHash": "sha256:4d3d990cd88cc4e9b742bf0fd806a2ba768cb40fc76298c2d80ba07841290e41",
+  "authorAgent": "author:q156-labeling-efficiency",
+  "classification": {
+    "chapter": "数据采集清洗与标注",
+    "knowledgePoint": "数据处理与标注质量",
+    "secondaryChapter": null,
+    "difficulty": "中等",
+    "tags": ["人工智能训练师初赛", "数据标注效率", "质量控制"]
+  },
+  "answerDecision": {
+    "originalAnswer": "A",
+    "proposedAnswer": "A",
+    "gradingAnswer": "A",
+    "status": "confirmed",
+    "reason": "国家数据局资料明确提出构建高效的数据标注生态、解决效率低下痛点，并用效率、成本、工时、准确率和返工率共同衡量产业成效；因此行业共性目标是高效，而不是只强调快捷、简单或所有任务实时。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "A",
+      "newAnswer": "A",
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "理解数据标注行业的效率目标：在质量标准约束下，通过规范、工具、人机协同和质控闭环，提高单位时间与单位资源产出的有效标签，并同步改善成本和交付周期。",
+    "reasoningSteps": [
+      "先识别题干所问的是整个行业注重的共性维度，而不是某个软件的使用体验或某类在线任务的时延指标。",
+      "国家数据局把效率低下列为产业痛点，并直接提出构建高效的数据标注新生态、确保任务高质高效推进，所以A有官方政策与案例依据。",
+      "高效不能只看标注条数；准确率、一致性、返工率、人工工时、成本和交付周期共同决定有效产出，错标很多的快速操作并不高效。",
+      "自动框选、预训练模型、质量看板和返工闭环分别改善初始产出、人工校正量、过程监测和缺陷修复，形成可持续的效率提升机制。",
+      "B快捷只描述快或便捷，C简单描述任务复杂度，D实时描述响应时延；三者都是局部属性，均不能概括数据标注行业的综合目标。"
+    ],
+    "terminology": [
+      {
+        "term": "标注效率",
+        "definition": "在给定时间、人员、算力和成本条件下，产出满足质量规范的有效标签或合格数据集的能力。",
+        "mechanism": "通过任务分级、标准化工作流、预标注、人工复核、抽检与返工闭环，提高一次通过率和单位资源有效产出。",
+        "boundary": "不能只用每小时点击数衡量；如果准确率和一致性下降、返工增加，表面速度更快仍可能导致总效率降低。",
+        "relatedConcepts": ["有效产出", "单位工时", "一次通过率", "交付周期", "成本"]
+      },
+      {
+        "term": "高质量数据集",
+        "definition": "标签在准确性、完整性、一致性、代表性和可追溯性等方面满足模型训练及评测需求的数据集合。",
+        "mechanism": "把标注规范、样例、人员培训、过程抽检、指标看板和问题回流连接成质量保障体系。",
+        "boundary": "数据量大或交付快不自动等于高质量；标签口径不一致会把噪声传递给模型。",
+        "relatedConcepts": ["准确率", "一致性", "完整性", "可追溯性", "标签噪声"]
+      },
+      {
+        "term": "人机协同标注",
+        "definition": "模型或规则系统先生成候选标签，人工完成校正、补充、难例处理和质量确认的工作模式。",
+        "mechanism": "预标注减少重复劳动，人工把判断资源集中到低置信度样本和边界案例，复核结果又可用于更新规则或模型。",
+        "boundary": "自动框选不是取消人工质检；预标注偏差可能造成锚定效应，仍需抽检、置信度阈值和异常回流。",
+        "relatedConcepts": ["预标注", "自动框选", "置信度", "主动学习", "人工复核"]
+      },
+      {
+        "term": "数据质量看板",
+        "definition": "持续汇总准确率、一致性、返工率、进度和人员/任务分布等指标的过程监测界面。",
+        "mechanism": "将质量从交付末端抽检前移到全流程动态监测，异常指标触发定位、复核和返工。",
+        "boundary": "看板负责暴露信号，不替代正确的抽样设计、标准定义和根因分析；指标本身也需防止被片面优化。",
+        "relatedConcepts": ["动态评估", "质量门禁", "异常预警", "返工率", "过程控制"]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "correct",
+        "reason": "高效是综合产业目标，要求在质量约束下提升有效产出、降低成本与返工并缩短交付周期；国家数据局资料直接使用“高效”“高质高效”表述。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "快捷侧重操作速度或使用便利，未包含准确性、一致性、成本和返工等约束；快捷可能是提高效率的手段，但不是完整行业目标。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "简单描述任务复杂度。医学影像、自动驾驶、小语种和多模态标注往往需要专业知识与复杂规则，行业要优化复杂流程，而不是假定任务简单。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "实时是从输入到标签输出的时延要求，只适用于部分在线学习或流式场景；多数训练数据集按批次生产和验收，行业共性并非全部实时。"
+      }
+    ],
+    "relatedKnowledgePoints": ["高质量数据集", "数据标注工作流", "预标注", "自动框选", "动态质量评估", "返工闭环", "标注成本", "任务分级"],
+    "commonPitfalls": [
+      "把高效缩减为做得快，忽略错标带来的复核、返工和模型损失。",
+      "看到自动标注就认为可以取消人工复核，忽略低置信度样本和系统性偏差。",
+      "把部分在线业务需要实时响应，扩大成所有标注项目都必须实时。",
+      "只看标注数量，不同时观察准确率、一致性、返工率、成本和交付周期。"
+    ],
+    "memoryAid": "高效看“量、质、钱、时”：有效量要上升，质量要守住，成本与返工要下降，交付要缩短。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q156-evidence-01",
+      "sourceId": "nda-labeling-case-21-q156",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.nda.gov.cn/sjj/zhuanti/sjbz/0528/20250528203816560852825_pc.html",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "一、案例背景"},
+      "excerpt": "上海人工智能创新中心针对数据标注行业普遍存在的管理粗放、效率低下、专业工具匮乏及人才短缺等痛点，以小语种语料处理为突破口，开展全链路技术攻关。",
+      "excerptSha256": "sha256:d95e77a4eadbf150400670571e60cda3a30e55922e6226174b027b24cd09b7e5",
+      "sourceArtifactSha256": "sha256:dbd36883d901851cf7b0e8d6d732a62f5ba56079258f21a1e2d690109df011a4",
+      "localRelativePath": "data/ai-trainer-content/questions/q156/evidence/official-labeling-efficiency.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持效率低下是数据标注产业痛点；案例背景不代表每个机构的痛点程度相同。",
+      "supportsClaims": ["数据标注行业重视效率改进"]
+    },
+    {
+      "evidenceId": "q156-evidence-02",
+      "sourceId": "nda-labeling-case-21-q156",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.nda.gov.cn/sjj/zhuanti/sjbz/0528/20250528203816560852825_pc.html",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "三、应用成效"},
+      "excerpt": "目前，长视频标注任务由1000人天缩短至500人天，费用由80万元减少至20万元，提升效率50%，降低成本70%，小语种视觉问答对数据集构建周期缩短4万人天，费用节省约2000万元。",
+      "excerptSha256": "sha256:2384099e37c6ee34412f6e372a669f01d3d1007cee77f682100540b440184b2c",
+      "sourceArtifactSha256": "sha256:dbd36883d901851cf7b0e8d6d732a62f5ba56079258f21a1e2d690109df011a4",
+      "localRelativePath": "data/ai-trainer-content/questions/q156/evidence/official-labeling-efficiency.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "数值仅描述该案例成效，不外推为所有项目固定提升幅度；用于说明效率与工时、成本和周期联动。",
+      "supportsClaims": ["标注效率需要结合人工工时、成本与构建周期衡量"]
+    },
+    {
+      "evidenceId": "q156-evidence-03",
+      "sourceId": "nda-labeling-case-21-q156",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.nda.gov.cn/sjj/zhuanti/sjbz/0528/20250528203816560852825_pc.html",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "四、亮点与经验"},
+      "excerpt": "通过工作流规范及任务分级分类管理办法，灵活调动内外部资源，通过合作共建，确保标注任务高质高效推进的同时，也促进了标注人才的培养等。",
+      "excerptSha256": "sha256:9e6d4ab6b889dd9eb261cf8d46cb3fa1be2cf22e79d48d287e8c341746cc8a3b",
+      "sourceArtifactSha256": "sha256:dbd36883d901851cf7b0e8d6d732a62f5ba56079258f21a1e2d690109df011a4",
+      "localRelativePath": "data/ai-trainer-content/questions/q156/evidence/official-labeling-efficiency.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持工作流和任务管理服务于高质高效推进；不把该案例管理办法视为唯一方案。",
+      "supportsClaims": ["数据标注追求高质高效", "规范和任务分级是效率机制"]
+    },
+    {
+      "evidenceId": "q156-evidence-04",
+      "sourceId": "nda-labeling-intelligent-interpretation-q156",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://www.nda.gov.cn/sjj/zwgk/zjjd/0820/20250820114916653256291_pc.html",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "数据标注产业智能化"},
+      "excerpt": "预训练模型的应用显著提升了基础标注效率；其次，质量控制从人工抽检向动态评估体系转变，通过数据质量看板实现全流程监测。",
+      "excerptSha256": "sha256:47a61b5e133f5b080f8e94f19edab8ae76c17d96dfda6874a879f846b416b20a",
+      "sourceArtifactSha256": "sha256:dbd36883d901851cf7b0e8d6d732a62f5ba56079258f21a1e2d690109df011a4",
+      "localRelativePath": "data/ai-trainer-content/questions/q156/evidence/official-labeling-efficiency.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持预训练模型与质量看板的效率和质控作用；不保证所有数据类型采用同一种模型或看板指标。",
+      "supportsClaims": ["预标注可提升基础标注效率", "质量看板支持全流程动态监测"]
+    },
+    {
+      "evidenceId": "q156-evidence-05",
+      "sourceId": "nda-labeling-intelligent-interpretation-q156",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.nda.gov.cn/sjj/zwgk/zjjd/0820/20250820114916653256291_pc.html",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "数据标注产业智能化"},
+      "excerpt": "数据标注产业智能化聚焦技术层面的革新，旨在通过关键技术攻关和工具研发，提升数据标注的效率与精准度。",
+      "excerptSha256": "sha256:4fc95d6363805090e859b22a676f90f2dcb7c7e2e6f0fcf8241df8d0ef381930",
+      "sourceArtifactSha256": "sha256:dbd36883d901851cf7b0e8d6d732a62f5ba56079258f21a1e2d690109df011a4",
+      "localRelativePath": "data/ai-trainer-content/questions/q156/evidence/official-labeling-efficiency.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "直接支持产业同时提升效率与精准度；不把效率等同于单一速度指标。",
+      "supportsClaims": ["高效需要与精准度共同优化"]
+    },
+    {
+      "evidenceId": "q156-evidence-06",
+      "sourceId": "nda-labeling-case-23-q156",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.nda.gov.cn/sjj/ywpd/szkjyjcss/0530/20250530102119860821602_pc.html",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "三、应用成效"},
+      "excerpt": "基于YOLOv5开发的图像标注工具，实现目标物体自动框选效率提升30%；基于BERT+CRF融合算法开发的文本标注工具，实现小语种关键词提取，准确率达92%。",
+      "excerptSha256": "sha256:09b7b925c0f83e304026eb0f72efbbac1dbd0c42b350319e680123a39e418842",
+      "sourceArtifactSha256": "sha256:dbd36883d901851cf7b0e8d6d732a62f5ba56079258f21a1e2d690109df011a4",
+      "localRelativePath": "data/ai-trainer-content/questions/q156/evidence/official-labeling-efficiency.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "该30%和92%是具体案例指标，不外推为通用基准；用于展示自动工具同时关联效率与准确率。",
+      "supportsClaims": ["自动框选可提升标注效率", "效率改进需要结合准确率观察"]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "人机协同标注闭环",
+        "teachingPurpose": "展示规范、人员和AI工具如何经过预标注、校正、抽检、返工形成合格数据集。",
+        "visualElement": "左侧多源投入汇入五阶段标注流水线，橙色返工箭头回到人工校正。"
+      },
+      {
+        "concept": "高效的多指标定义",
+        "teachingPurpose": "把高效拆为有效产出、准确一致、返工成本和交付周期四个可监测维度。",
+        "visualElement": "中部四个仪表盘围绕定义框，并用蓝色箭头连接。"
+      },
+      {
+        "concept": "高效与快捷、简单、实时的边界",
+        "teachingPurpose": "用不同图标和连接范围说明只有高效覆盖整个行业目标。",
+        "visualElement": "右侧A-D四张选项卡，A连接四维仪表盘，B/C/D分别只连接秒表、台阶和波形。"
+      },
+      {
+        "concept": "工具、看板与返工的量化关系",
+        "teachingPurpose": "展示自动框选提高有效产出，质量看板触发异常定位并减少返工。",
+        "visualElement": "底部自动框选前后柱状图、质量看板、动态监测和返工下降闭环。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.nda.gov.cn/sjj/zhuanti/sjbz/0528/20250528203816560852825_pc.html",
+          "decision": "rejected",
+          "reason": "官方案例提供成效数据和工作流描述，但没有同时解释高效四维指标与四个选项边界的教学图。"
+        },
+        {
+          "sourceUrl": "https://www.nda.gov.cn/sjj/zwgk/zjjd/0820/20250820114916653256291_pc.html",
+          "decision": "rejected",
+          "reason": "官方解读阐明预训练模型和质量看板作用，但页面插图不足以构成完整的标注闭环和选项对比。"
+        }
+      ],
+      "rejectionSummary": "保留国家数据局原文作为证据，生成横版白板整合投入、流程、四维指标、质量闭环和选项边界。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q156/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q156/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:bdf139f9963e919a2c2e751e9e7653e260ef6ce865ceb3d9aa106d0c375b46d1",
+      "requiredStructures": ["flow", "process", "comparison", "data-relationship", "relationships", "arrows"]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q156-teaching.webp",
+    "publishedWebpSha256": "sha256:fc06511f4bce2bcb7c3bba1fa78f8fc102204da330df5561c4b3781c593a66bd",
+    "instructionalSummary": "横版板书用完整标注闭环、四维效率仪表盘、A-D边界和官方案例量化关系解释为何选高效。"
+  },
+  "createdAt": "2026-07-16T00:00:00Z"
+}

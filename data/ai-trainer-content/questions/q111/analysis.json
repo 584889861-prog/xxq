@@ -1,0 +1,512 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 111,
+  "inputContentHash": "sha256:fe637b49431d2a48879954fc60921c1c288675b7e07885b0957406e1e181c121",
+  "authorAgent": "author:q111-software-environment-stack-20260716",
+  "classification": {
+    "chapter": "计算机与网络基础",
+    "knowledgePoint": "软件环境的组成与运行栈边界",
+    "secondaryChapter": "操作系统、数据库、中间件、依赖与应用软件",
+    "difficulty": "中等",
+    "tags": [
+      "计算机基础",
+      "软件环境",
+      "运行环境",
+      "操作系统",
+      "数据库",
+      "中间件",
+      "应用软件",
+      "数据",
+      "模型",
+      "算法"
+    ]
+  },
+  "answerDecision": {
+    "originalAnswer": "A",
+    "proposedAnswer": "A",
+    "gradingAnswer": "A",
+    "status": "confirmed",
+    "reason": "题干询问的是被测软件运行时，由操作系统、数据库及其他应用软件共同组成的环境集合。深圳市政府公报公开办法把软件环境明确列为操作系统、数据库系统、应用软件，并与主机、服务器等硬件环境分开；国家保密局技术资料也把操作系统、数据库和应用软件归入软件资源；苏州市政府采购文件的“软件环境”和“应用软件开发和运行环境要求”进一步列出操作系统、数据库管理系统、中间件和开发工具。因此上位名称是 A 软件环境。B 数据是被存储、传输或处理的信息表示；C 模型是根据信息系统输入产生输出的组件；D 算法是明确的计算过程或规则。后三者可被软件环境存储、承载或执行，但都不是题干所列软件条件集合。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "A",
+      "newAnswer": "A",
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "识别软件环境的上位概念，并区分运行条件集合与数据内容、模型组件、算法过程。",
+    "reasoningSteps": [
+      "先抓题干中心语：它问的是‘构成的环境’，不是某个输入、输出、规则或单一软件组件。",
+      "再看枚举项：操作系统、数据库和其他应用软件都是可安装、配置、版本化的软件条件，具有同一抽象层级。",
+      "官方政府文件直接把软件环境列为操作系统、数据库系统、应用软件，和硬件环境中的主机、服务器分开，因此题干所列组合的上位名称是软件环境。",
+      "在运行栈中，硬件提供 CPU、内存、磁盘和网络等物理基础；操作系统位于硬件之上，为其他程序提供平台和公共服务。",
+      "数据库软件、中间件、运行时、依赖库及共存应用位于操作系统之上，为被测软件提供存储、通信、执行或外部服务条件。",
+      "被测软件本身是运行对象。严格画边界时，软件环境括住它依赖或共存的软件条件，不应把被测对象自己当成环境集合的上位名称。",
+      "环境的具体组成会随系统形态变化：桌面应用可能依赖驱动和运行库，Web 系统可能依赖数据库、中间件、Web 服务器和外部服务；但都属于运行所需软件条件。",
+      "排除 B：NIST 将数据描述为信息的特定或形式化表示。数据由数据库存储、由应用处理，是内容或输入，不是软件组件集合。",
+      "排除 C：NIST 将人工智能模型描述为根据信息系统输入产生输出的组件。模型文件可以在数据库或文件系统中保存，并由应用加载，但模型不是操作系统、数据库和应用软件的统称。",
+      "排除 D：NIST 将算法描述为明确规定的计算过程或规则。算法说明如何计算，可由程序实现和执行，但不是程序运行所依赖的软件平台集合。",
+      "注意数据库的词义边界：日常表达有时用‘数据库’指数据集合，有时指数据库管理系统；题干与官方软件环境清单中的语境指可安装配置的数据库软件/数据库系统。",
+      "完成单选检查：A 能完整概括题干列举项；B、C、D 分别是信息内容、系统组件和计算方法，概念角色均不匹配。"
+    ],
+    "terminology": [
+      {
+        "term": "软件环境",
+        "definition": "被测软件运行时所依赖或与其共存的软件条件集合，例如操作系统、数据库管理系统、中间件、运行时、依赖库及其他应用软件。",
+        "mechanism": "这些软件层共同提供进程执行、资源抽象、数据存取、通信、接口和外部服务，使被测软件能够启动并按预期工作。",
+        "boundary": "软件环境不是单指操作系统，也不等同全部运行环境；若讨论完整运行环境，通常还需考虑硬件、网络、配置、数据和外部基础设施。",
+        "relatedConcepts": ["运行环境", "系统软件", "依赖", "部署配置"]
+      },
+      {
+        "term": "操作系统",
+        "definition": "管理计算机硬件资源并为其他程序提供软件平台、公共服务和执行环境的软件集合。",
+        "mechanism": "它调度处理器和内存，管理文件与设备，并向数据库、中间件和应用提供系统调用与基础接口。",
+        "boundary": "操作系统属于软件环境的重要基础层，但单独一个操作系统不能概括题干同时列出的数据库和其他应用软件。",
+        "relatedConcepts": ["硬件资源", "系统调用", "进程", "文件系统"]
+      },
+      {
+        "term": "数据库软件",
+        "definition": "为数据定义、存储、查询、事务和管理提供服务的数据库管理系统或相关数据库平台软件。",
+        "mechanism": "被测软件通过驱动、协议或接口访问数据库服务，数据库版本、配置和扩展会影响运行行为。",
+        "boundary": "数据库软件是程序；数据库中的记录是数据。题干把数据库列在软件条件中，应按数据库系统/管理软件理解，而非仅指数据集合。",
+        "relatedConcepts": ["DBMS", "数据库", "事务", "驱动"]
+      },
+      {
+        "term": "中间件、运行时与依赖库",
+        "definition": "位于操作系统与业务应用之间，为应用提供执行、通信、容器、框架或复用功能的软件层。",
+        "mechanism": "它们解析和执行代码、提供网络与消息服务、管理生命周期或暴露 API，是许多应用可运行的直接依赖。",
+        "boundary": "不是每个应用都必须包含同样的中间件或运行时；软件环境应按被测对象的实际依赖确定。",
+        "relatedConcepts": ["应用服务器", "JVM", "运行库", "消息队列"]
+      },
+      {
+        "term": "数据",
+        "definition": "适合存储、传输、解释或处理的信息表示。",
+        "mechanism": "数据作为输入、状态或输出被数据库、文件系统和应用软件读写与处理。",
+        "boundary": "数据会影响软件运行结果，也可能是完整测试/运行环境的一部分，但它不是题干所列操作系统、数据库软件和应用软件的上位名称。",
+        "relatedConcepts": ["信息", "记录", "输入", "输出"]
+      },
+      {
+        "term": "模型",
+        "definition": "在人工智能语境中，使用计算、统计或机器学习技术从给定输入产生输出的信息系统组件。",
+        "mechanism": "应用加载模型参数，按模型结构和计算过程完成预测、分类、生成或评分。",
+        "boundary": "模型可被软件环境存储和执行，也可作为应用的一部分部署；它不是运行栈全部软件条件的集合。",
+        "relatedConcepts": ["模型参数", "推理", "输入", "预测输出"]
+      },
+      {
+        "term": "算法",
+        "definition": "为得到规定结果而明确给出的计算过程、规则或步骤集合。",
+        "mechanism": "算法由程序实现，在操作系统、运行时和其他依赖提供的环境中执行，对输入进行处理并产生结果。",
+        "boundary": "算法是方法层概念，不等于承载实现程序运行的操作系统、数据库和其他应用软件。",
+        "relatedConcepts": ["程序", "步骤", "计算过程", "实现"]
+      },
+      {
+        "term": "硬件环境",
+        "definition": "承载软件运行的物理设备与资源条件，例如处理器、内存、磁盘、网络设备和服务器。",
+        "mechanism": "硬件提供计算、存储和通信能力，操作系统在其上管理资源并向软件栈提供抽象。",
+        "boundary": "硬件是完整运行环境的基础，但题干明确枚举的是软件组件，故本题答案是软件环境而不是硬件环境。",
+        "relatedConcepts": ["CPU", "内存", "存储", "网络"]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "correct",
+        "reason": "操作系统、数据库系统和其他应用软件都是被测软件运行所依赖或共存的软件条件。深圳市政府公报把这三类逐项列在软件环境下，因此 A 完整匹配题干。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "数据是被存储、传输、解释或处理的信息表示。它可以位于数据库中并成为软件输入，但不能概括操作系统、数据库软件和应用软件这一组件集合。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "模型是从输入产生输出的信息系统组件或表示。它可由应用加载并在软件环境中执行，但不是操作系统、数据库和其他应用软件的统称。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "算法是明确的计算过程、规则或步骤，描述如何处理输入。算法可被程序实现，却不是承载程序运行的软件条件集合。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "硬件环境与软件环境的分层",
+      "操作系统作为应用执行平台",
+      "数据库管理系统与数据库数据的区别",
+      "中间件、运行时和依赖库",
+      "被测软件与环境的边界",
+      "运行环境与部署配置",
+      "数据、模型、算法的概念角色",
+      "应用软件与系统软件",
+      "版本兼容性与依赖管理",
+      "外部服务对软件运行的影响"
+    ],
+    "commonPitfalls": [
+      "看到数据库就选数据。数据库软件负责管理数据，但软件环境清单中的‘数据库’指数据库系统或管理软件。",
+      "把模型当作整个运行环境。模型只是被加载或调用的组件，仍需应用、运行时、操作系统等承载。",
+      "把算法和程序混为一谈。算法是方法和步骤，程序是算法的一种具体实现，环境则承载程序运行。",
+      "把软件环境仅理解为操作系统。操作系统是基础层，数据库、中间件、依赖和共存应用也可能属于软件环境。",
+      "把硬件算入本题的软件环境。硬件属于完整运行环境的物理基础，但题干的上位类别限定为软件组件集合。",
+      "把被测软件自身放进环境括号。教学上应把运行对象与其依赖条件分开，便于分析依赖和兼容性。",
+      "认为所有软件环境组成固定不变。具体组件随架构、平台和部署方式变化，定义抓的是‘运行所依赖和共存的软件条件’。",
+      "忽略版本和配置。即使组件名称相同，不同版本、补丁、驱动和配置也可能形成不同软件环境。"
+    ],
+    "memoryAid": "看词性和角色：操作系统、数据库、应用软件都是‘软件条件’，合起来就是软件环境；数据是内容，模型是组件，算法是步骤。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q111-evidence-01",
+      "sourceId": "shenzhen-software-environment-components-q111",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.sz.gov.cn/zfgb/2003/gb352/content/post_5015604.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "附录二 归档电子文件元数据表，第30项应用环境"
+      },
+      "excerpt": "文件创建时的软件环境（操作系统、数据库系统、应用软件的型号、版本等）",
+      "excerptSha256": "sha256:336cecd69675a350e890f36f6305c2451d0b4e1236cc1d43d04fe1aed6aa7a97",
+      "sourceArtifactSha256": "sha256:06c38fc6507deb22b930169ec888e5d07299f83be607bfc2f97d41716299f49b",
+      "localRelativePath": "data/ai-trainer-content/questions/q111/evidence/shenzhen-software-environment-components.txt",
+      "retrievedAt": "2026-07-16T06:22:18.6597271+08:00",
+      "usageBoundary": "用于直接确认软件环境的三类组件；该办法语境是电子文件归档元数据，不把型号、版本登记规则扩展为所有软件环境定义。",
+      "supportsClaims": [
+        "软件环境包括操作系统",
+        "软件环境包括数据库系统",
+        "软件环境包括应用软件",
+        "A 与官方清单直接一致"
+      ]
+    },
+    {
+      "evidenceId": "q111-evidence-02",
+      "sourceId": "shenzhen-software-environment-components-q111",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.sz.gov.cn/zfgb/2003/gb352/content/post_5015604.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "附录二 归档电子文件元数据表，第30项应用环境"
+      },
+      "excerpt": "文件创建时的硬件环境（主机、网络服务器型号、制造厂商等）",
+      "excerptSha256": "sha256:8450876a82599d698001dbd99f35295d178c8d1536e66db890e6ea167c508bb3",
+      "sourceArtifactSha256": "sha256:06c38fc6507deb22b930169ec888e5d07299f83be607bfc2f97d41716299f49b",
+      "localRelativePath": "data/ai-trainer-content/questions/q111/evidence/shenzhen-software-environment-components.txt",
+      "retrievedAt": "2026-07-16T06:22:18.6597271+08:00",
+      "usageBoundary": "用于区分硬件与软件环境；主机和服务器只是该文件给出的硬件示例，不构成硬件环境的穷举。",
+      "supportsClaims": [
+        "硬件环境与软件环境分列",
+        "硬件是运行物理基础",
+        "板书括号不应包含硬件层"
+      ]
+    },
+    {
+      "evidenceId": "q111-evidence-03",
+      "sourceId": "shenzhen-software-environment-components-q111",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.sz.gov.cn/zfgb/2003/gb352/content/post_5015604.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "附录四 专用软、硬件设备登记表"
+      },
+      "excerpt": "软件环境（软件型号、版本等）\n操作系统\n数据库系统\n应用软件",
+      "excerptSha256": "sha256:f2800474462fbeb31eeb39a8bc59cb810b17f7fb5246d78aedf84f8d360e6ce2",
+      "sourceArtifactSha256": "sha256:06c38fc6507deb22b930169ec888e5d07299f83be607bfc2f97d41716299f49b",
+      "localRelativePath": "data/ai-trainer-content/questions/q111/evidence/shenzhen-software-environment-components.txt",
+      "retrievedAt": "2026-07-16T06:22:18.6597271+08:00",
+      "usageBoundary": "用于复核清单层级；登记表字段顺序用于概念归类，不表示所有软件环境只有这三项。",
+      "supportsClaims": [
+        "操作系统、数据库系统、应用软件共同隶属软件环境",
+        "软件环境是题干枚举项的上位概念",
+        "A 是唯一完整概括"
+      ]
+    },
+    {
+      "evidenceId": "q111-evidence-04",
+      "sourceId": "gjbmj-openstack-software-resources-q111",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.gjbmj.gov.cn/n1/2024/1107/c411145-40355735.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "2.1 设计与规划——物理资源"
+      },
+      "excerpt": "物理资源方面，通过服务器、计算机、网络设备、存储系统等组成物理网络，并按需进行基础配置。",
+      "excerptSha256": "sha256:c47556d750bf0ce93f4206803678923aa7942e87b8a38d2411fd6343322944ae",
+      "sourceArtifactSha256": "sha256:345545b8f74c07ab60fdbdbd91658e87a4b71ef6e6ba075d9414dc43baaf484f",
+      "localRelativePath": "data/ai-trainer-content/questions/q111/evidence/gjbmj-openstack-software-resources.txt",
+      "retrievedAt": "2026-07-16T06:22:18.6597271+08:00",
+      "usageBoundary": "用于物理层示例；桌面云的具体网络和存储资源布局不作为一般软件环境的必要条件。",
+      "supportsClaims": [
+        "服务器、计算机、网络设备和存储属于物理资源",
+        "硬件层与软件层应分开",
+        "板书的层级边界有官方实例支持"
+      ]
+    },
+    {
+      "evidenceId": "q111-evidence-05",
+      "sourceId": "gjbmj-openstack-software-resources-q111",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.gjbmj.gov.cn/n1/2024/1107/c411145-40355735.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "2.1 设计与规划——软件资源"
+      },
+      "excerpt": "软件资源方面，按需在虚拟机中安装不同类型操作系统、数据库、应用软件、安全防护产品等。",
+      "excerptSha256": "sha256:1450b3de5f5232cd9caa62ceceac979f164af3d0bea0d7857a090774a7579e49",
+      "sourceArtifactSha256": "sha256:345545b8f74c07ab60fdbdbd91658e87a4b71ef6e6ba075d9414dc43baaf484f",
+      "localRelativePath": "data/ai-trainer-content/questions/q111/evidence/gjbmj-openstack-software-resources.txt",
+      "retrievedAt": "2026-07-16T06:22:18.6597271+08:00",
+      "usageBoundary": "用于交叉确认软件资源清单；虚拟机只是该文章的部署载体，并非软件环境定义的必要前提。",
+      "supportsClaims": [
+        "操作系统、数据库和应用软件同属软件资源",
+        "题干枚举项具有共同类别",
+        "A 软件环境符合运行资源语境"
+      ]
+    },
+    {
+      "evidenceId": "q111-evidence-06",
+      "sourceId": "suzhou-software-runtime-environment-q111",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://czju.suzhou.gov.cn/zfcg/html/project/1b44eff9e8cb493b874993263b7d6e57.shtml",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "2.7.4 软件环境"
+      },
+      "excerpt": "软件结构上采用 B/S 或 C/S 结构，涉及到服务器操作系统、数据库管理系统、服务器端开发工具、客户端操作系统以及客户端开发工具。",
+      "excerptSha256": "sha256:7e113d15a6cec6a6749182f5eadf51f899d13458c40d26bd4a460f9ac47d62b7",
+      "sourceArtifactSha256": "sha256:2b357e2db98e433679897761c9c233bc138be0f8919f617041acb9a54b73d15d",
+      "localRelativePath": "data/ai-trainer-content/questions/q111/evidence/suzhou-software-runtime-environment.txt",
+      "retrievedAt": "2026-07-16T06:22:18.6597271+08:00",
+      "usageBoundary": "用于软件环境组件实例；B/S 或 C/S 是项目架构约束，不是识别软件环境这一概念的必要条件。",
+      "supportsClaims": [
+        "软件环境包含操作系统和数据库管理系统",
+        "开发工具也可成为软件环境条件",
+        "软件环境组成随应用架构扩展"
+      ]
+    },
+    {
+      "evidenceId": "q111-evidence-07",
+      "sourceId": "suzhou-software-runtime-environment-q111",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://czju.suzhou.gov.cn/zfcg/html/project/1b44eff9e8cb493b874993263b7d6e57.shtml",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "2.7.5 应用软件开发和运行环境要求"
+      },
+      "excerpt": "软件结构上采用 B/S 或 C/S 结构，涉及到服务器操作系统、数据库管理系统、中间件、服务器端开发工具、客户端操作系统以及客户端开发工具。",
+      "excerptSha256": "sha256:c7d8070436b8fc4c44abd611313331acd79d690286178d1e7632cc823196a090",
+      "sourceArtifactSha256": "sha256:2b357e2db98e433679897761c9c233bc138be0f8919f617041acb9a54b73d15d",
+      "localRelativePath": "data/ai-trainer-content/questions/q111/evidence/suzhou-software-runtime-environment.txt",
+      "retrievedAt": "2026-07-16T06:22:18.6597271+08:00",
+      "usageBoundary": "用于说明中间件属于应用软件运行环境；具体产品和客户端/服务器工具清单不作通用强制要求。",
+      "supportsClaims": [
+        "应用软件运行环境包含操作系统、数据库和中间件",
+        "板书第2至5层的软件栈结构合理",
+        "题干列举并非数据、模型或算法分类"
+      ]
+    },
+    {
+      "evidenceId": "q111-evidence-08",
+      "sourceId": "nist-operating-system-q111",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://csrc.nist.gov/glossary/term/operating_system",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Definitions — source NIST SP 800-86"
+      },
+      "excerpt": "A program that runs on a computer and provides a software platform on which other programs can run.",
+      "excerptSha256": "sha256:d2e689062d62809f3876bc027a5570f3be03cf06fb3f424a6f982fdd0902fc30",
+      "sourceArtifactSha256": "sha256:190e27899459d8475c7e4221c059809cffd3246d3f61af56cf3384abbba32e50",
+      "localRelativePath": "data/ai-trainer-content/questions/q111/evidence/nist-operating-system.txt",
+      "retrievedAt": "2026-07-16T06:22:18.6597271+08:00",
+      "usageBoundary": "用于操作系统的软件平台角色；该定义不表示所有运行环境只需操作系统一个组件。",
+      "supportsClaims": [
+        "操作系统是其他程序运行的软件平台",
+        "操作系统位于被测应用下方",
+        "操作系统属于软件运行条件"
+      ]
+    },
+    {
+      "evidenceId": "q111-evidence-09",
+      "sourceId": "nist-operating-system-q111",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://csrc.nist.gov/glossary/term/operating_system",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Definitions — source NIST SP 800-152"
+      },
+      "excerpt": "A collection of software that manages computer hardware resources and provides common services for computer programs.",
+      "excerptSha256": "sha256:649dc4f22fc9726bbfa47eb8058bb0ea2fc051414a468119b9b2044441a4ff3a",
+      "sourceArtifactSha256": "sha256:190e27899459d8475c7e4221c059809cffd3246d3f61af56cf3384abbba32e50",
+      "localRelativePath": "data/ai-trainer-content/questions/q111/evidence/nist-operating-system.txt",
+      "retrievedAt": "2026-07-16T06:22:18.6597271+08:00",
+      "usageBoundary": "用于硬件/软件层之间的作用机制；NIST 定义不穷举每种操作系统服务。",
+      "supportsClaims": [
+        "操作系统管理硬件资源",
+        "操作系统向应用提供公共服务",
+        "板书中硬件位于操作系统下方"
+      ]
+    },
+    {
+      "evidenceId": "q111-evidence-10",
+      "sourceId": "nist-data-q111",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://csrc.nist.gov/glossary/term/data",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Definitions — source NIST SP 800-188"
+      },
+      "excerpt": "Re-interpretable representation of information in a formalized manner suitable for communication, interpretation, or processing.",
+      "excerptSha256": "sha256:17e12e2414930b25441ed64e740b65e2cd6dab8cd1242af44e1fbf65f9086a27",
+      "sourceArtifactSha256": "sha256:77f3e3682417825c57ccaef8d47cced876017e69a033edb1fd6f902283a0be6b",
+      "localRelativePath": "data/ai-trainer-content/questions/q111/evidence/nist-data.txt",
+      "retrievedAt": "2026-07-16T06:22:18.6597271+08:00",
+      "usageBoundary": "用于排除 B；数据在完整运行场景中可能影响行为，但其信息表示角色不等于软件组件集合。",
+      "supportsClaims": [
+        "数据是信息表示",
+        "数据是被存储或处理的内容",
+        "B 不能概括题干列出的软件"
+      ]
+    },
+    {
+      "evidenceId": "q111-evidence-11",
+      "sourceId": "nist-ai-model-q111",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://csrc.nist.gov/glossary/term/artificial_intelligence_model",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Definitions — source NIST SP 800-218A"
+      },
+      "excerpt": "A component of an information system that implements AI technology and uses computational, statistical, or machine-learning techniques to produce outputs from a given set of inputs.",
+      "excerptSha256": "sha256:d1d328c69bd17b888d6b5e3797118739913afed95e9d36997f3b7f79b2edab00",
+      "sourceArtifactSha256": "sha256:f04c338c182dc5dbf80930ab70a1d1a8d509212aa5a45db3b742a59c53fd207d",
+      "localRelativePath": "data/ai-trainer-content/questions/q111/evidence/nist-ai-model.txt",
+      "retrievedAt": "2026-07-16T06:22:18.6597271+08:00",
+      "usageBoundary": "用于排除 C；定义特指人工智能模型，不覆盖数据模型、系统模型等其他模型含义。",
+      "supportsClaims": [
+        "AI 模型是信息系统组件",
+        "模型从输入产生输出",
+        "模型可在环境中运行但不等于环境集合"
+      ]
+    },
+    {
+      "evidenceId": "q111-evidence-12",
+      "sourceId": "nist-algorithm-q111",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://csrc.nist.gov/glossary/term/algorithm",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Definitions — NIST Special Publications"
+      },
+      "excerpt": "A clearly specified mathematical process for computation; a set of rules that, if followed, will give a prescribed result.",
+      "excerptSha256": "sha256:08cf3278d0464db2ae10226201d5ac2e6cacc3130263ff38e830c330a0126cf5",
+      "sourceArtifactSha256": "sha256:472ca68415a74959912b998d830a3df9df339a231aa7190617c861980bbcc79d",
+      "localRelativePath": "data/ai-trainer-content/questions/q111/evidence/nist-algorithm.txt",
+      "retrievedAt": "2026-07-16T06:22:18.6597271+08:00",
+      "usageBoundary": "用于排除 D；该定义描述算法的过程与规则角色，不限制算法必须采用特定程序语言或运行平台。",
+      "supportsClaims": [
+        "算法是计算过程或规则",
+        "算法描述如何得到结果",
+        "D 不是软件运行条件集合"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "运行栈完整层级",
+        "teachingPurpose": "把物理基础、软件环境和被测对象放到同一张层级图中，避免把相邻层级混为一谈。",
+        "visualElement": "左侧自下而上依次绘制硬件、操作系统、数据库软件、中间件/运行时/依赖库、其他应用软件/外部服务、被测软件六层，并用向上箭头连接。"
+      },
+      {
+        "concept": "软件环境边界",
+        "teachingPurpose": "准确显示题干所问环境集合覆盖哪些软件条件。",
+        "visualElement": "青色括号只覆盖第2至5层，标注软件环境：运行所依赖和共存的软件条件；硬件和被测软件均在括号外。"
+      },
+      {
+        "concept": "硬件与被测对象排除",
+        "teachingPurpose": "说明硬件是物理基础、被测软件是运行对象，两者都不属于本题软件条件集合的括号范围。",
+        "visualElement": "第1层旁用琥珀色标注物理基础、不属于本题的软件环境；第6层旁标注运行对象、不是环境集合本身。"
+      },
+      {
+        "concept": "数据的内容角色",
+        "teachingPurpose": "把数据定位为被存储或处理的信息，而不是软件环境的上位概念。",
+        "visualElement": "右上用数据→被测软件在软件环境中运行→输出的箭头流程展示数据在运行链中的位置。"
+      },
+      {
+        "concept": "模型与算法职责",
+        "teachingPurpose": "分别用输入输出组件和计算规则解释两个干扰项。",
+        "visualElement": "右侧两个独立灰色卡片写模型和算法定义，并以虚线指向被测软件，标注可被软件调用但不等于环境集合。"
+      },
+      {
+        "concept": "四选项映射",
+        "teachingPurpose": "在同一视觉层级逐项对照环境、内容、组件和方法。",
+        "visualElement": "底部四张等宽选项卡分别映射 A 软件环境、B 数据、C 模型、D 算法，只有 A 使用绿色边框、勾和正确标签。"
+      },
+      {
+        "concept": "单选结论",
+        "teachingPurpose": "以题干所问‘运行条件集合’回扣概念角色，形成可记忆判断句。",
+        "visualElement": "底部中央写题干问的是运行条件集合，因此选 A 软件环境。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.sz.gov.cn/zfgb/2003/gb352/content/post_5015604.html",
+          "decision": "rejected",
+          "reason": "深圳政府公报能直接核定操作系统、数据库系统、应用软件属于软件环境，但页面是归档管理办法和登记表，没有完整运行栈、箭头关系或四选项教学对照。"
+        },
+        {
+          "sourceUrl": "https://www.gjbmj.gov.cn/n1/2024/1107/c411145-40355735.html",
+          "decision": "rejected",
+          "reason": "国家保密局文章区分物理资源和软件资源，但原图聚焦 OpenStack 桌面云拓扑，不适合直接解释本题数据、模型、算法三个干扰项。"
+        },
+        {
+          "sourceUrl": "https://czju.suzhou.gov.cn/zfcg/html/project/1b44eff9e8cb493b874993263b7d6e57.shtml",
+          "decision": "rejected",
+          "reason": "苏州政府采购文件列出软件环境与运行环境组件，但页面是长文本技术要求，不是一张清楚划出硬件、环境和被测对象边界的教学图。"
+        },
+        {
+          "sourceUrl": "https://csrc.nist.gov/glossary/term/operating_system",
+          "decision": "rejected",
+          "reason": "NIST 术语页适合核定操作系统的平台角色，但没有数据库、中间件、其他应用、数据、模型和算法的综合关系图。"
+        }
+      ],
+      "rejectionSummary": "权威页面分别提供软件环境清单、物理/软件资源边界及数据、模型、算法定义，但没有一张现成图同时呈现硬件→操作系统→数据库→中间件/依赖→其他应用→被测软件的完整层级、软件环境括号、输入输出关系和四选项映射。因此依据核验后的事实生成 1600×1000 横版板书，并保留完整提示词、源 PNG 和发布 WebP 供复核。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q111/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q111/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:9905d3471361430e0951db74b04df123c4e66505958431a5d7ecab1490a3048b",
+      "requiredStructures": [
+        "hierarchy",
+        "comparison",
+        "flow",
+        "process",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q111-teaching.webp",
+    "publishedWebpSha256": "sha256:082000ec76f1d746e4a3e2973cffc11a1d5d49f52fab9343f6841e26e9c2ebfc",
+    "instructionalSummary": "板书用六层运行栈划出软件环境的准确边界：硬件在下方作为物理基础，被测软件在上方作为运行对象，操作系统、数据库、中间件/运行时/依赖和其他应用位于软件环境括号内。右侧再把数据定位为信息内容，把模型定位为输入到输出的组件，把算法定位为计算规则；底部四选项只标记 A 正确。"
+  },
+  "createdAt": "2026-07-16T06:30:42.2330760+08:00"
+}

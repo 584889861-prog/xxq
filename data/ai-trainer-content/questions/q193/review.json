@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 193,
+  "inputContentHash": "sha256:ade423873319b12f2f95a4d11a7ec17680da000cad1aa9421c2411a650b77715",
+  "authorAgent": "author:q193-xml-elements-and-tags",
+  "reviewerAgent": "reviewer:q193-blind",
+  "reviewedContentHash": "sha256:3e2e44d5fec2c98563f5dd4e38296f6dd4fc89d460d243559f71ae5edec94e6a",
+  "independentAnswerDocumentHash": "sha256:3d2046b592c387be4c1f147a7af94e4df550938f2cdecac304fc04f9055fa177",
+  "independentAnswer": "B", "authorProposedAnswer": "B", "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "分析与封存盲答均绑定正式500题库第193题输入哈希；旧1337同号题已明确排除。"},
+    "questionNumberMatches": {"passed": true, "notes": "题号、XML题干、属性/标签对/键值对/逗号字符串选项和历史B与正式输入一致。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "作者、盲审、来源检索、修图和修订后独立审校身份分离。"},
+    "optionCoverageComplete": {"passed": true, "notes": "属性、标签对、JSON式键值和CSV式逗号分隔均逐项核验。"},
+    "terminologyComplete": {"passed": true, "notes": "XML元素、开始/结束标签、属性和空元素均具定义、机制、边界与关联知识。"},
+    "evidenceTraceable": {"passed": true, "notes": "W3C XML 1.0与XML Infoset含URL、章节定位、逐字摘录和SHA-256。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "规范直接支持元素标签边界、自闭合例外及多类信息项，足以确认B为选项中最优而非完整定义。"},
+    "visualConceptBound": {"passed": true, "notes": "板书把XML源码、树、属性、文本、空元素、XMLDecl/PI和XML/JSON/CSV对比绑定。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "修订后的1600×1000源图、提示词、WebP及哈希完整一致。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "独立复核确认XML声明明确不是PI，真正PI示例、树结构、A-D键和格式对比均准确。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "历史答案、作者判断、盲审、修订后审校和计分答案均为B。"},
+    "correctionAuditComplete": {"passed": true, "notes": "无需答案纠错；图中XMLDecl/PI概念错误已在正式复核前修正。"},
+    "noUnsafeContent": {"passed": true, "notes": "示例为静态教学文本，无执行脚本、注入、凭据或隐私数据。"}
+  },
+  "findings": [],
+  "verdict": {"status": "approved", "gradingAnswer": "B", "reason": "XML以嵌套元素和标签表达层次；虽然标签对是简化且有自闭合例外，仍是A-D中唯一最佳答案。", "requiredActions": []},
+  "reviewedAt": "2026-07-17T10:11:00+08:00"
+}

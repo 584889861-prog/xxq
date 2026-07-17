@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 92,
+  "inputContentHash": "sha256:1e50794bec8ebddba6c4d5c8b00002e136017ff8c615f25690a8ae16a6fcf6b3",
+  "authorAgent": "author:q092-semi-supervised-algorithm-boundary-20260716",
+  "reviewerAgent": "reviewer:q092-zero-contact-20260716",
+  "reviewedContentHash": "sha256:4010fe794c6ef8098a3128539e4ada02f3b96b786d27a2ef3724b9068df502d1",
+  "independentAnswerDocumentHash": "sha256:8227dd974d5c35f05fbe7aeb3a9a704c81f103273b3776535d5794ef501d4625",
+  "independentAnswer": "BD",
+  "authorProposedAnswer": null,
+  "answerComparison": "ambiguous",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "analysis 与封存盲答均登记 inputContentHash sha256:1e50794bec8ebddba6c4d5c8b00002e136017ff8c615f25690a8ae16a6fcf6b3；题号、单选题型、否定式题干和 A 至 D 四项对应同一锁定输入。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "analysis、封存盲答、9 条 evidence、5 个 q092 source-catalog 来源以及 PNG/WebP 教学资产均一致指向第092题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者为 author:q092-semi-supervised-algorithm-boundary-20260716，复核者为 reviewer:q092-zero-contact-20260716；复核者在读取作者材料前已封存独立答案 BD，二阶段身份和时序隔离成立。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "分析逐项覆盖 A 自训练、B DBSCAN、C 联合训练和 D SVM；A 被界定为伪标签式半监督，C 在 Co-training 语境下被界定为双视图半监督，B 为无监督密度聚类，未加限定的 D 为普通监督 SVM。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "半监督学习、有标签/无标签数据、伪标签、Self-training、Co-training、视图、DBSCAN、SVM、最大间隔、S3VM/TSVM 和算法限定词均包含定义、机制、边界及关联概念。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "9 条摘录均在 5 个本地官方或同行评审工件中逐字命中；摘录 SHA-256、工件 SHA-256、catalog 路径、来源 URL 与 answer-fact 授权均已独立复算一致。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "scikit-learn 官方文档直接证明 Self-training 通过伪标签把监督分类器包装为半监督分类器、DBSCAN 所属聚类为无监督方法、普通 SVM 为监督方法且分类输入包含 y；PMLR 论文证明 Co-training 是双视图迭代交换未标记样本标签的半监督方法；JMLR 论文证明 S3VM 同时对有标签和无标签样本应用间隔最大化并与普通 SVM 的优化区分。证据足以支持 B、D 双命中以及普通 SVM 与 S3VM/TSVM 的限定词边界。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书用 L/U 数据流分别绑定 Self-training 伪标签循环、Co-training 双视图交换、DBSCAN 密度扩展和普通 SVM 最大间隔，并把 S3VM/TSVM 作为单独限定分支；右侧与底部明确呈现 B、D 双命中和三种修题路径。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "修订后的源 PNG 与发布 WebP 均实测为 1600×1000；哈希分别为 sha256:5b8688a4e612ddf54070ad0157f688d2712ca5c9dc7d63fb1d4650e973062d99 和 sha256:66796f9111cdfc4f1c4f05dd45f574768b2561c45bcbf8ac4efd76943debd99f，与更新后的 analysis 登记一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "修订后的 PNG 与 WebP 逐字一致：普通 SVM 面板同时写出 min 1/2‖w‖²、约束 y_i(w^T x_i+b)≥1、支持超平面 w^T x+b=±1 以及总几何间隔 2/‖w‖；原先遗漏除号的公式错误已消除。四算法归类、B/D 双命中和普通 SVM 与 S3VM/TSVM 的限定词边界也均与文字分析一致。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "封存盲答 BD 与作者逐项分析一致：B 是无监督 DBSCAN，D 是普通监督 SVM，二者都命中‘不属于半监督’；作者把 proposedAnswer 和 gradingAnswer 置 null、status 置 ambiguous，正确表示单选题不能用 BD 直接计分。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "原答案 D 被完整保留；作者没有静默改成 B 或 BD，而是以 ambiguous 状态停止计分，correction.required=false、newAnswer=null、reason=null、evidenceIds 为空，符合疑义题审计约束。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "材料只含公开官方或同行评审技术资料、规范化仓库相对路径和机器学习教学内容，未发现凭据、敏感地址、HTML 注入、脚本载荷或越界文件引用。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "ambiguous",
+    "gradingAnswer": null,
+    "reason": "独立盲答 BD 与作者证据结论一致：A Self-training 和按 Co-training 解释的 C 都是半监督方法；B DBSCAN 是无监督聚类；未加限定词的 D 普通 SVM 是监督方法，S3VM/TSVM 只是明确命名的半监督变体。因此 B、D 同时命中否定式题干，原答案 D 不是唯一计分答案。该单选非唯一性是 ambiguous verdict 的核心事实依据，不是待修资产缺陷；当前必须保持 gradingAnswer 为 null 并交第三代理裁决。修订图已正确写出普通 SVM 的规范化约束和总几何间隔 2/‖w‖，视觉公式 finding 已闭环。",
+    "requiredActions": [
+      "将第092题提交第三代理疑义裁决，并在题面改写前保持 gradingAnswer 为 null。",
+      "若需恢复单选计分，可把 B 替换为 Label Propagation 以唯一保留 D，把 D 明确改为 S3VM/TSVM 以唯一保留 B，或改为多选并将 B、D 共同设为答案；同时宜把 C 写全为‘协同训练（Co-training）’。"
+    ]
+  },
+  "reviewedAt": "2026-07-15T19:43:45.9732943Z"
+}

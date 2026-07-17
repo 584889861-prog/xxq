@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 176,
+  "inputContentHash": "sha256:c755aa4d26fa12a988351ba98fb61d5dc4111d96d89bbfca910f53897e1301ab",
+  "authorAgent": "author:q176-recall-confusion-matrix-denominator",
+  "reviewerAgent": "reviewer:q176-blind",
+  "reviewedContentHash": "sha256:3842a1be2ad98e9557b2778f8538c3c0ae5775b65bf11445044b9421a69ff71e",
+  "independentAnswerDocumentHash": "sha256:fc66671d75bf7a1d46ba14c75ef02f621efa80d4378dc5ff94eb091864ee26a7",
+  "independentAnswer": "C",
+  "authorProposedAnswer": "C",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "分析和封存盲答均绑定第176题输入哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "题号与q176目录一致。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "作者、盲审、资料检索和写后审校身份分离。"},
+    "optionCoverageComplete": {"passed": true, "notes": "Precision、MAE、Recall和epoch均以公式或过程逐项覆盖。"},
+    "terminologyComplete": {"passed": true, "notes": "Recall、Precision、混淆矩阵、FN和epoch均具备定义、机制、边界与关联概念。"},
+    "evidenceTraceable": {"passed": true, "notes": "scikit-learn与Keras官方资料含URL、章节、逐字摘录和SHA-256。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "官方资料直接给出Recall与Precision公式，并支持epoch训练轮次语义。"},
+    "visualConceptBound": {"passed": true, "notes": "板书以混淆矩阵行列圈选、两个分母、受控FP对比、FN风险和四项卡完成解释。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "重绘后的1600×1000源图、提示词和发布WebP路径及SHA-256完整。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "独立审校发现阈值措辞绝对化，已改为固定TP/FN只改FP的受控对比，并明确实际调阈值可能改变Recall；公式与数值复核通过。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "历史答案、作者答案、盲审答案和计分答案均为C。"},
+    "correctionAuditComplete": {"passed": true, "notes": "无需纠错，原新答案均为C。"},
+    "noUnsafeContent": {"passed": true, "notes": "未发现HTML注入、凭据、隐私或不安全链接。"}
+  },
+  "findings": [],
+  "verdict": {"status": "approved", "gradingAnswer": "C", "reason": "盲审与作者一致；写后审校修正阈值边界后，混淆矩阵、公式、数值、选项与证据均准确。", "requiredActions": []},
+  "reviewedAt": "2026-07-17T04:14:00+08:00"
+}

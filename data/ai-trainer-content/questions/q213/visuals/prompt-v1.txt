@@ -1,0 +1,9 @@
+生成一张1600×1000横版中文教学板书，主题“CSV：逗号是分隔符，双引号是字段限定符”。白底、蓝黑语法结构、绿色逗号、橙色双引号与转义、红色错误解析；必须画逐字符解析状态和含逗号/换行/引号的实例。
+
+左侧画普通CSV表和原文两种视图：name,city,note 换行 Alice,Beijing,hello；用绿色竖线标出COMMA=%x2C如何分出三列，CRLF如何结束记录。
+
+中部画三个特殊字段："Beijing, China"内含逗号但仍是一列；"line1↵line2"内含换行；"He said ""Hi"""内含双引号转义。画解析器状态机：字段外→遇逗号结束字段；遇DQUOTE进入quoted field；quoted内两个引号还原一个；closing quote后逗号结束。
+
+右侧画RFC 4180 ABNF关系：record = field *(COMMA field)，escaped = DQUOTE*(... )DQUOTE；对比TSV用Tab、分号变体是其他方言，不改变本题标准CSV。
+
+底部A-D：A逗号绿色勾；B句号、C单引号红叉；D双引号标注“限定/转义，不是字段分隔”。无人物、无装饰、无流水账。

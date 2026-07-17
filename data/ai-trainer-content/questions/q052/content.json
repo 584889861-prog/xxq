@@ -1,0 +1,569 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 52,
+  "inputContentHash": "sha256:2b4bc5bc36066ce0d665efa19612d1eab03846f6455442aa615300c4d5ba9529",
+  "authorAgent": "author:q052-3d-bbox-projection-audit-20260715",
+  "reviewerAgent": "reviewer:q052-strict-blind",
+  "adjudicatorAgent": "adjudicator:q052-3d-projection-20260715",
+  "status": "ambiguous",
+  "originalAnswer": "B",
+  "authorAnswer": null,
+  "reviewerAnswer": "B",
+  "finalAnswer": null,
+  "gradingAnswer": null,
+  "correction": {
+    "required": false,
+    "originalAnswer": "B",
+    "newAnswer": null,
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "数据采集清洗与标注",
+    "knowledgePoint": "数据处理与标注质量",
+    "secondaryChapter": "计算机视觉三维目标标注",
+    "difficulty": "困难",
+    "tags": [
+      "3D包围框",
+      "相机投影",
+      "朝向标注",
+      "单目深度歧义",
+      "题干审计"
+    ]
+  },
+  "explanation": {
+    "examPoint": "区分有向 3D 包围框实际记录的中心、尺寸、朝向，与二维投影或反投影能够提供的几何约束；识别单目二维框不能独立确定唯一三维长方体的深度与尺度歧义。",
+    "reasoningSteps": [
+      "先把“3D 包围框”具体化。工程数据集通常不是只画一个看起来有立体感的线框，而是保存中心位置 T=(x,y,z)、三个尺寸 D=(w,l,h) 和旋转 R；nuScenes 分别使用 translation、size、rotation，NVIDIA 的 KITTI 格式分别使用 3D dimension、location 和 rotation_y。任何选项都应对照这些字段审查。",
+      "审查 A。相机坐标系中的 z 是沿光轴的前向坐标，常被口语化称为深度；在其他坐标系中也可将 3D 框中心转换到相机坐标系后读取 z，或计算框中心到相机的欧氏距离。因此 3D 标注能表达目标的深度信息，但必须知道坐标系和相机位姿，不能把任意全局坐标的 z 无条件叫作相机深度。",
+      "审查 B。有向 3D 框把旋转作为独立参数。道路场景常只评估或存储 yaw，完整三维姿态也可用四元数表示；nuScenes 的 rotation 是 w、x、y、z 四元数，KITTI 的 rotation_y 是绕相机 Y 轴的角度。所以“没有解决方向”不是一般 3D 包围框的正确描述。",
+      "审查 D。中心坐标直接给出三维空间位置，宽、长、高给出空间尺度，三者相乘可形成轴对齐于框自身坐标轴的包围体积 w×l×h。体积是尺寸的派生量，不一定作为数据集单独字段保存；这不影响 3D 框区分位置与尺度特征。",
+      "再看正向投影。已知对象坐标中的 3D 角点、框姿态 R、平移 T 与相机内参 K，可用 x=K[R|T]X 将八个角点投到图像，再取投影外接矩形。这个方向是从完整 3D 参数到 2D 观测，信息会压缩。",
+      "反向不能简单倒放。Stanford 讲义中的透视关系依赖 x/z、y/z 比值：把一个三维点沿相机射线按同一比例放远，像素坐标保持不变。二维框四边最多限定若干射线或一个视锥，同一视锥中可以放置近处小框、远处大框以及多种朝向的框，因此二维框单独不能唯一给出深度、尺寸和旋转。",
+      "CVPR 2017 的单目 3D 框方法印证了这一边界：网络先估计 3D 朝向和尺寸，再把二维检测框作为投影几何约束，用这些量恢复平移和完整 3D 框。论文所说的是“多类信息联合求解”，不是“把一个 2D 矩形向后挤出就得到唯一长方体”。",
+      "据此处理单选歧义。按题库意图，B 是预期错误项；按严格技术语义，C 也遗漏了决定唯一解的必要信息。作者稿不能替出题人补齐 C 的条件后仍宣称原题唯一，所以 proposedAnswer 与 gradingAnswer 置空，原答案 B 只作为历史记录。"
+    ],
+    "terminology": [
+      {
+        "term": "3D 包围框",
+        "definition": "3D 包围框是用三维位置、三维尺寸和空间朝向近似包住目标的长方体标注，常用中心、宽长高和旋转来参数化。",
+        "mechanism": "由中心 T、尺寸 D 和旋转 R 可在框自身坐标系生成八个角点，再变换到传感器或世界坐标系，用于三维检测、跟踪、距离评估和碰撞分析。",
+        "boundary": "“3D”指标签位于三维坐标系，不等于标签必然来自单张 RGB 图像；激光雷达、多视图、双目或人工融合标注都可产生 3D 框。",
+        "relatedConcepts": [
+          "中心坐标",
+          "宽长高",
+          "旋转矩阵",
+          "八个角点"
+        ]
+      },
+      {
+        "term": "有向包围框",
+        "definition": "有向包围框允许框相对参考坐标轴旋转，与固定平行于坐标轴的轴对齐包围框相区别。",
+        "mechanism": "旋转参数先确定框自身三条轴在参考坐标系中的方向，再将半宽、半长、半高沿这些轴展开，得到八个角点。",
+        "boundary": "道路数据集中常只允许绕重力轴的 yaw；这仍然是有向框，但不代表已经表示任意 roll 和 pitch。",
+        "relatedConcepts": [
+          "yaw",
+          "轴对齐包围框",
+          "姿态",
+          "主方向"
+        ]
+      },
+      {
+        "term": "平移与中心位置",
+        "definition": "平移 T=(tx,ty,tz) 描述框中心从参考坐标系原点到目标中心的三维位移。",
+        "mechanism": "三维角点先按框的朝向旋转，再加上 T 移到相机、车辆或全局坐标系中的目标位置。",
+        "boundary": "同一组数值只有在坐标系定义一致时才有意义；全局坐标、车体坐标、激光雷达坐标和相机坐标不能直接混用。",
+        "relatedConcepts": [
+          "坐标变换",
+          "外参",
+          "中心点",
+          "齐次坐标"
+        ]
+      },
+      {
+        "term": "深度",
+        "definition": "在针孔相机语境中，深度通常指点在相机坐标系光轴方向上的 z 坐标；有时也泛指目标到相机的距离。",
+        "mechanism": "透视投影用 x/z、y/z 比值决定像素位置，z 越大，在真实尺寸相同的情况下投影通常越小。",
+        "boundary": "光轴深度 z 与欧氏距离 sqrt(x²+y²+z²) 不是同一个量；全局坐标系的 z 还可能表示高度而非相机前向深度。",
+        "relatedConcepts": [
+          "光轴",
+          "距离",
+          "单目深度",
+          "尺度"
+        ]
+      },
+      {
+        "term": "尺寸与包围体积",
+        "definition": "尺寸 D=(w,l,h) 表示目标包围长方体沿框自身三条轴的宽、长、高，包围体积可由 w×l×h 推导。",
+        "mechanism": "尺寸的一半与正负号组合生成八个局部角点，经过旋转和平移后构成最终三维框。",
+        "boundary": "包围体积是几何外包体积，不等于物体材料的真实体积；数据模式可能只保存尺寸而不单独保存体积字段。",
+        "relatedConcepts": [
+          "尺度先验",
+          "三维 IoU",
+          "八角点",
+          "占用空间"
+        ]
+      },
+      {
+        "term": "yaw 与四元数",
+        "definition": "yaw 是绕指定竖直轴的航向角；四元数用四个分量表示三维旋转，可覆盖 yaw、pitch、roll 的组合。",
+        "mechanism": "yaw 可直接形成单轴旋转矩阵；单位四元数可转换为旋转矩阵并作用于框的局部角点。",
+        "boundary": "四元数的四个分量不是四个独立角度，且 q 与 -q 表示同一旋转；不同数据集的竖直轴和正方向可能不同。",
+        "relatedConcepts": [
+          "rotation_y",
+          "姿态角",
+          "旋转矩阵",
+          "坐标约定"
+        ]
+      },
+      {
+        "term": "相机内参与外参",
+        "definition": "内参 K 描述焦距、主点等相机内部成像参数；外参 R、T 描述世界或传感器坐标到相机坐标的旋转和平移。",
+        "mechanism": "三维点先经外参进入相机坐标系，再由内参投到像素平面，形成常写作 x=K[R|T]X 的投影链。",
+        "boundary": "目标框自身的朝向和位置与相机外参不是同一组量；未标定相机时，像素与三维射线之间也缺少稳定对应。",
+        "relatedConcepts": [
+          "相机标定",
+          "投影矩阵",
+          "焦距",
+          "主点"
+        ]
+      },
+      {
+        "term": "透视投影",
+        "definition": "透视投影把相机前方三维点映射到二维成像平面，是从 R3 到 R2 的降维映射。",
+        "mechanism": "归一化像平面坐标由 X/Z 与 Y/Z 决定，再乘焦距并加主点偏移得到像素坐标。",
+        "boundary": "投影不是普通可逆矩阵运算；降维丢失沿视线的尺度信息，不能只凭一个像点恢复唯一三维点。",
+        "relatedConcepts": [
+          "针孔相机",
+          "齐次坐标",
+          "成像平面",
+          "信息降维"
+        ]
+      },
+      {
+        "term": "反投影射线与视锥",
+        "definition": "像点在已标定相机中反投影为从光心出发的一条三维射线；二维框的多个边界像点共同形成截锥形可行区域。",
+        "mechanism": "用 K 的逆变换得到相机坐标中的射线方向，再乘任意正深度得到射线上的三维候选点。",
+        "boundary": "反投影得到的是候选集合而非唯一距离；只有再给深度、已知平面、尺寸、姿态、点云或多视图对应等约束，才能收缩解集。",
+        "relatedConcepts": [
+          "相机光心",
+          "射线",
+          "视锥",
+          "深度歧义"
+        ]
+      },
+      {
+        "term": "单目尺度歧义",
+        "definition": "单目尺度歧义指一张透视图像通常不能同时唯一确定物体的真实尺寸与到相机的距离。",
+        "mechanism": "将三维坐标 X、Y、Z 同乘一个正比例，X/Z 和 Y/Z 不变，因此近处小物体与远处大物体可产生相同的理想投影。",
+        "boundary": "神经网络可以利用类别尺寸统计、纹理、地面和遮挡等先验预测深度，但那是加入学习先验后的估计，不会使几何投影本身变成一一映射。",
+        "relatedConcepts": [
+          "先验",
+          "单目 3D 检测",
+          "尺度恢复",
+          "多视图几何"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "correct",
+        "reason": "常见 3D 框保存中心位置 x、y、z，转换到相机坐标后 z 可表达光轴深度，也可由中心坐标计算到相机的距离。边界是必须先说明坐标系；在全局或车体坐标中，第三个分量未必就是相机前向深度。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "nuScenes 的 sample_annotation 明确保存 rotation 四元数，NVIDIA 的 KITTI 格式明确保存 rotation_y。标准有向 3D 包围框正是通过 yaw、旋转矩阵或四元数解决目标方向表达，所以 B 与正式数据格式直接冲突，是历史答案预期选择。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "partially-correct",
+        "reason": "二维检测框确实能对三维框的投影提供边界约束，单目 3D 检测方法也会利用这种约束；但把它写成“将二维边界框向后投影到三维长方体”会误导为唯一逆变换。二维框只形成射线或视锥，完整求解还需相机标定、深度或平移、尺寸、朝向以及可能的点云、多视图或学习先验。由于题干未写这些前提，C 不能无保留判真。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "correct",
+        "reason": "中心位置给出目标在三维坐标系中的位置，宽、长、高给出空间尺度，并可推导包围体积；朝向又决定这些尺寸轴的空间指向。因此 3D 框确实允许系统区分位置和体积相关特征，只需注意包围体积不等同真实物体体积。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "2D 与 3D 包围框参数差异",
+      "针孔相机模型与透视除法",
+      "相机内外参与坐标变换",
+      "单目尺度和深度歧义",
+      "有向框的 yaw 与四元数",
+      "投影约束下的三维平移恢复",
+      "激光雷达与多视图对深度的补充",
+      "标注格式中的位置、尺寸、旋转字段"
+    ],
+    "commonPitfalls": [
+      "把屏幕上画出的斜线立方体当成 3D 标注，却不检查底层标签是否真正保存中心、尺寸和旋转。",
+      "把相机坐标 z、到相机的欧氏距离和世界坐标高度混称为“深度”，导致 A 的适用边界被忽略。",
+      "只记住 3D 框比 2D 框多一个深度，忘记朝向是有向 3D 框的独立核心参数。",
+      "把 x=K[R|T]X 当作可直接求逆的方阵公式，忽略从三维到二维发生了降维和齐次尺度归一化。",
+      "认为二维框四个边界提供四个数就足以恢复长方体，忽略深度、尺寸、朝向、角点对应关系与相机参数共同构成未知量。",
+      "看到神经网络能从单张图预测 3D 框，就误认为单目几何没有歧义；模型利用的是数据先验和统计估计，不是获得了投影的唯一逆。",
+      "把宽长高相乘得到的包围体积写成物体真实体积；框内通常包含空气和背景，只是近似占用空间。"
+    ],
+    "memoryAid": "记住“中尺向，投约束”：3D 框先看中心 T、尺寸 D、朝向 R；3D 到 2D 是投影，2D 回 3D 只有射线或视锥约束。B 忘了“向”，C 忘了“约束”，所以原单选需暂停计分。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q052-evidence-01",
+      "sourceId": "nuscenes-devkit-schema-3d-box",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://github.com/nutonomy/nuscenes-devkit/blob/master/docs/schema_nuscenes.md",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "sample_annotation — translation"
+      },
+      "excerpt": "\"translation\": float [3] -- Bounding box location in meters as center_x, center_y, center_z.",
+      "excerptSha256": "sha256:96e840ebc837b527cc6cac8c2cff64a6ccbafc4c047e828ee2c1b912070c1bc3",
+      "sourceArtifactSha256": "sha256:07b34570d0df3e8d75dd2c9f1b8251275a16fd4b83ac7d0ec2db9334d2325385",
+      "localRelativePath": "data/ai-trainer-content/questions/q052/evidence/nuscenes-schema.md",
+      "retrievedAt": "2026-07-15T19:02:37+08:00",
+      "usageBoundary": "nuScenes 官方 devkit 的数据库模式直接定义标注中心字段；该位置位于全局坐标系，只有通过标定与位姿转换到相机坐标后，center_z 才能直接解释为相机光轴深度。",
+      "supportsClaims": [
+        "3D 包围框记录 center_x、center_y、center_z 三维位置。",
+        "A 的深度表达能力建立在已知坐标系及必要坐标变换之上。",
+        "D 所述三维位置是标注的直接字段。"
+      ]
+    },
+    {
+      "evidenceId": "q052-evidence-02",
+      "sourceId": "nuscenes-devkit-schema-3d-box",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://github.com/nutonomy/nuscenes-devkit/blob/master/docs/schema_nuscenes.md",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "sample_annotation — size"
+      },
+      "excerpt": "\"size\": float [3] -- Bounding box size in meters as width, length, height.",
+      "excerptSha256": "sha256:62c27f1c425211758d7b99865f9bb6bb941aa7b72a9ef909dba9e79710abb509",
+      "sourceArtifactSha256": "sha256:07b34570d0df3e8d75dd2c9f1b8251275a16fd4b83ac7d0ec2db9334d2325385",
+      "localRelativePath": "data/ai-trainer-content/questions/q052/evidence/nuscenes-schema.md",
+      "retrievedAt": "2026-07-15T19:02:37+08:00",
+      "usageBoundary": "模式给出的是以米计的包围框宽、长、高；三者可计算包围长方体体积，但不能据此声称等于目标材料的真实体积。",
+      "supportsClaims": [
+        "3D 框包含宽、长、高三个空间尺寸。",
+        "D 的体积相关特征可由尺寸字段派生。"
+      ]
+    },
+    {
+      "evidenceId": "q052-evidence-03",
+      "sourceId": "nuscenes-devkit-schema-3d-box",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://github.com/nutonomy/nuscenes-devkit/blob/master/docs/schema_nuscenes.md",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "sample_annotation — rotation"
+      },
+      "excerpt": "\"rotation\": float [4] -- Bounding box orientation as quaternion: w, x, y, z.",
+      "excerptSha256": "sha256:feba5c81adecbc3ae96082b19f5afc99293bf10894c6dfc86eaca026cd9e50f5",
+      "sourceArtifactSha256": "sha256:07b34570d0df3e8d75dd2c9f1b8251275a16fd4b83ac7d0ec2db9334d2325385",
+      "localRelativePath": "data/ai-trainer-content/questions/q052/evidence/nuscenes-schema.md",
+      "retrievedAt": "2026-07-15T19:02:37+08:00",
+      "usageBoundary": "四元数是 nuScenes 的旋转表示，不把四个分量误读成四个欧拉角；具体朝向仍取决于 nuScenes 的全局坐标约定。",
+      "supportsClaims": [
+        "nuScenes 的 3D 框明确保存朝向。",
+        "B 的“没有解决物体方向”与正式 3D 标注模式冲突。"
+      ]
+    },
+    {
+      "evidenceId": "q052-evidence-04",
+      "sourceId": "nuscenes-devkit-schema-3d-box",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://github.com/nutonomy/nuscenes-devkit/blob/master/docs/schema_nuscenes.md",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "calibrated_sensor"
+      },
+      "excerpt": "\"camera_intrinsic\": float [3, 3] -- Intrinsic camera calibration. Empty for sensors that are not cameras.",
+      "excerptSha256": "sha256:be1f523c3e35239977e51ed4eb9abd4abd1d6b2c693041b0002050799338d42b",
+      "sourceArtifactSha256": "sha256:07b34570d0df3e8d75dd2c9f1b8251275a16fd4b83ac7d0ec2db9334d2325385",
+      "localRelativePath": "data/ai-trainer-content/questions/q052/evidence/nuscenes-schema.md",
+      "retrievedAt": "2026-07-15T19:02:37+08:00",
+      "usageBoundary": "相机内参是建立三维射线与像素对应的必要标定数据之一；这一字段不代表仅凭内参和二维框就能恢复唯一三维目标。",
+      "supportsClaims": [
+        "二维图像与三维坐标建立几何关系需要相机标定。",
+        "C 遗漏了至少相机内参这一类前提。"
+      ]
+    },
+    {
+      "evidenceId": "q052-evidence-05",
+      "sourceId": "nvidia-tlt-kitti-object-format",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.nvidia.com/metropolis/TLT/archive/tlt-30/text/object_detection/dataset_format.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "KITTI data format — 3-D dimension"
+      },
+      "excerpt": "3-D dimension Height, width, length of the object (in meters)",
+      "excerptSha256": "sha256:030fac689751064aa1e7f58aad31ab8ca5452101e3ce877d9924b106bfdfbf85",
+      "sourceArtifactSha256": "sha256:12bbd0bd12cf596e8b5a18b98d3a4def3b139e81a60564b468a5fd7d7a93ab0e",
+      "localRelativePath": "data/ai-trainer-content/questions/q052/evidence/nvidia-tlt-object-detection-dataset-format.html",
+      "retrievedAt": "2026-07-15T19:02:37+08:00",
+      "usageBoundary": "NVIDIA 文档说明其训练工具采用 KITTI 标签字段；该格式例证了常见 3D 检测标签语义，不把某个工具版本的字段顺序提升为所有数据集的唯一标准。",
+      "supportsClaims": [
+        "KITTI 格式用高度、宽度、长度表示目标三维尺寸。",
+        "D 的尺度或体积相关信息不是只凭二维框宽高得到。"
+      ]
+    },
+    {
+      "evidenceId": "q052-evidence-06",
+      "sourceId": "nvidia-tlt-kitti-object-format",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.nvidia.com/metropolis/TLT/archive/tlt-30/text/object_detection/dataset_format.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "KITTI data format — Rotation_y"
+      },
+      "excerpt": "Rotation_y Rotation ry around the Y-axis in camera coordinates",
+      "excerptSha256": "sha256:ab2548f00e4de4c729ffcf55fc8d38e9e86bc87532245c5df6367f5b7924e683",
+      "sourceArtifactSha256": "sha256:12bbd0bd12cf596e8b5a18b98d3a4def3b139e81a60564b468a5fd7d7a93ab0e",
+      "localRelativePath": "data/ai-trainer-content/questions/q052/evidence/nvidia-tlt-object-detection-dataset-format.html",
+      "retrievedAt": "2026-07-15T19:02:37+08:00",
+      "usageBoundary": "rotation_y 是 KITTI 相机坐标约定中的单轴方向参数，不等同任意坐标系的完整三自由度姿态；但足以反驳 3D 框完全不解决方向。",
+      "supportsClaims": [
+        "KITTI 3D 标签包含绕 Y 轴的方向字段。",
+        "B 在第二个官方格式例证下仍不成立。"
+      ]
+    },
+    {
+      "evidenceId": "q052-evidence-07",
+      "sourceId": "mousavian-cvpr-2017-3d-bounding-box",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://openaccess.thecvf.com/content_cvpr_2017/papers/Mousavian_3D_Bounding_Box_CVPR_2017_paper.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 2,
+        "sectionTitle": "Introduction"
+      },
+      "excerpt": "Given estimated orientation and dimensions and the constraint that the projection of the 3D bounding box ﬁts tightly into the 2D detection window, we recover the translation and the object’s 3D bounding box.",
+      "excerptSha256": "sha256:347e8ba4fb0fda0ca7fdca406fefdcb77f908007d0e0fe27312cd4d281da46ad",
+      "sourceArtifactSha256": "sha256:95d37df439604b94c32548560d4264c13033c6573507c9081b9194dbbf7bb72c",
+      "localRelativePath": "data/ai-trainer-content/questions/q052/evidence/mousavian-3d-bounding-box-cvpr-2017.pdf",
+      "retrievedAt": "2026-07-15T19:02:37+08:00",
+      "usageBoundary": "论文描述的是特定单目 3D 检测方法：先估计朝向和尺寸，再结合二维框的投影贴合约束恢复平移；不能把方法的学习先验和类别条件删去后，改写成二维框存在唯一几何逆。",
+      "supportsClaims": [
+        "二维检测框为三维恢复提供投影约束而非全部参数。",
+        "完整 3D 框恢复还联合使用朝向、尺寸和平移。",
+        "C 的字面表述遗漏关键前提。"
+      ]
+    },
+    {
+      "evidenceId": "q052-evidence-08",
+      "sourceId": "mousavian-cvpr-2017-3d-bounding-box",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://openaccess.thecvf.com/content_cvpr_2017/papers/Mousavian_3D_Bounding_Box_CVPR_2017_paper.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 3,
+        "sectionTitle": "3. Geometric Reasoning in 3D"
+      },
+      "excerpt": "The 3D bounding box is described by its center T = [ tx, t y, t z]T , dimensions D = [ dx, d y, d z], and orientation R(θ, φ, α ) , here paramaterized by the azimuth, elevation and roll angles.",
+      "excerptSha256": "sha256:2d2835bb3de07471594c06f6b30d33cf30d3f152de536075d959177599110442",
+      "sourceArtifactSha256": "sha256:95d37df439604b94c32548560d4264c13033c6573507c9081b9194dbbf7bb72c",
+      "localRelativePath": "data/ai-trainer-content/questions/q052/evidence/mousavian-3d-bounding-box-cvpr-2017.pdf",
+      "retrievedAt": "2026-07-15T19:02:37+08:00",
+      "usageBoundary": "论文采用中心、三维尺寸和三角姿态参数描述框；不同数据集可能限制 pitch、roll 或改用四元数，但位置、尺度、朝向三类量仍是本题审查核心。",
+      "supportsClaims": [
+        "完整 3D 框同时包含中心、尺寸和朝向。",
+        "A、B、D 应分别联系位置深度、旋转和尺寸字段判断。"
+      ]
+    },
+    {
+      "evidenceId": "q052-evidence-09",
+      "sourceId": "stanford-cs231a-camera-models",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://web.stanford.edu/class/cs231a/course_notes/01-camera-models.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 6,
+        "sectionTitle": "4. Going to digital image space"
+      },
+      "excerpt": "As discussed earlier, a point P in 3D space can be mapped (or projected) into a 2D point P′ in the image plane Π′. This R3→ R2 mapping is referred to as a projective transformation.",
+      "excerptSha256": "sha256:2d4a2fe14acaac585b3f3e8a3189f932434ae1b7d00f00982d24bfdc6d2e11e1",
+      "sourceArtifactSha256": "sha256:20cdbcc912b5c7400f492af6a35cfaa3bf3dce7c6748ac46dd236ef415480eef",
+      "localRelativePath": "data/ai-trainer-content/questions/q052/evidence/stanford-cs231a-camera-models.pdf",
+      "retrievedAt": "2026-07-15T19:02:37+08:00",
+      "usageBoundary": "Stanford 课程讲义用于说明针孔相机从三维到二维的映射方向和降维性质；该句本身不规定目标类别先验或具体 3D 检测算法。",
+      "supportsClaims": [
+        "透视成像是从三维点到二维点的投影。",
+        "把二维观测直接写成唯一三维长方体需要额外可逆性条件。"
+      ]
+    },
+    {
+      "evidenceId": "q052-evidence-10",
+      "sourceId": "stanford-cs231a-camera-models",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://web.stanford.edu/class/cs231a/course_notes/01-camera-models.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 7,
+        "sectionTitle": "4.1.1 Introduction to the Camera Matrix Model — Equation 4"
+      },
+      "excerpt": "However, from Equation 4, we see that this projection P→ P′ is not linear, as the opera- tion divides one of the input parameters (namely z).",
+      "excerptSha256": "sha256:369b9ace1990954e98df23af3dcd7a0fcd9c022568cfeb80c3a8f0e8d25bdb09",
+      "sourceArtifactSha256": "sha256:20cdbcc912b5c7400f492af6a35cfaa3bf3dce7c6748ac46dd236ef415480eef",
+      "localRelativePath": "data/ai-trainer-content/questions/q052/evidence/stanford-cs231a-camera-models.pdf",
+      "retrievedAt": "2026-07-15T19:02:37+08:00",
+      "usageBoundary": "讲义公式显示像素坐标包含除以 z 的透视归一化；由此推得沿同一射线同比缩放 X、Y、Z 时像点不变，是本作者基于公式作出的几何推论，不把讲义未明说的话伪装成直接引文。",
+      "supportsClaims": [
+        "透视除法使二维像点不保留唯一深度。",
+        "近处小框和远处大框可能共享相同理想投影。",
+        "C 所述反投影需要深度或尺度等额外约束。"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "3D 框的中心、尺寸与朝向",
+        "teachingPurpose": "把 A、B、D 涉及的字段绑定到同一个实体长方体，避免只背选项文字。",
+        "visualElement": "左侧车辆框配相机坐标轴、中心 T=(x,y,z)、深度 z 虚线、w/l/h 三条尺寸箭头和绕竖直轴的 yaw/quaternion 弧线。"
+      },
+      {
+        "concept": "完整正向投影链",
+        "teachingPurpose": "说明已知 3D 角点、姿态、平移与相机内参时如何得到 2D 投影，建立 C 所省略变量的来源。",
+        "visualElement": "中央上方用相机光心、成像平面、八个 3D 角点、投影线和 s[u,v,1]=K[R|t][X,Y,Z,1] 公式组成 3D→2D 流程。"
+      },
+      {
+        "concept": "二维反投影的深度与尺度歧义",
+        "teachingPurpose": "直接展示同一二维框不对应唯一三维长方体。",
+        "visualElement": "中央下方从同一 2D 框四角发出视锥射线，沿射线分别放置近处小框和远处大框，并用红框标出“2D 框 ≠ 唯一 3D 框”。"
+      },
+      {
+        "concept": "三维求解所需补充约束",
+        "teachingPurpose": "把“不能唯一”转化为可操作的建模知识，而非停留在否定结论。",
+        "visualElement": "五把彩色钥匙分别代表相机标定、深度/平移、尺寸先验、朝向先验、点云或多视图，箭头共同汇入 3D 框求解器。"
+      },
+      {
+        "concept": "A 至 D 逐项区别",
+        "teachingPurpose": "让每个选项与几何对象一一绑定，明确 B 的硬错误和 C 的缺条件。",
+        "visualElement": "右侧四行矩阵：A 深度 z 与 D 位置尺寸为绿勾，B 无方向为 yaw 反证红叉，C 唯一反投影由视锥和问号反证。"
+      },
+      {
+        "concept": "教材意图与严格语义分层",
+        "teachingPurpose": "保留历史答案的可理解来源，同时明确作者为何暂停计分。",
+        "visualElement": "底部红色审查条让“教材意图：B 错”和“严格字面：C 也不完整”双向汇入“单选题有歧义，暂停计分”。"
+      },
+      {
+        "concept": "唯一计分改写",
+        "teachingPurpose": "给后续题库修订提供两条不会混淆答案的明确路径。",
+        "visualElement": "右下两个绿色改写框分别补正 B 的朝向定义，以及为 C 补上标定、深度、尺寸与朝向约束。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://github.com/nutonomy/nuscenes-devkit/blob/master/docs/schema_nuscenes.md",
+          "decision": "rejected",
+          "reason": "官方模式能精确定义 translation、size、rotation 和相机内参，但只有字段文本，不能独立展示投影视锥、近远尺度歧义和四项对比。"
+        },
+        {
+          "sourceUrl": "https://openaccess.thecvf.com/content_cvpr_2017/papers/Mousavian_3D_Bounding_Box_CVPR_2017_paper.pdf",
+          "decision": "rejected",
+          "reason": "论文图能展示 3D 角点到 2D 边界的若干对应，却不覆盖 nuScenes/KITTI 字段、同一视锥内的近远框和原题 A 至 D 审查，直接截取无法形成完整教学闭环。"
+        },
+        {
+          "sourceUrl": "https://web.stanford.edu/class/cs231a/course_notes/01-camera-models.pdf",
+          "decision": "rejected",
+          "reason": "Stanford 课件提供相机投影公式和标定定义，但没有面向本题的 3D 框参数实体、朝向格式和四选项辨析，需要重新组织为板书。"
+        }
+      ],
+      "rejectionSummary": "检索到的官方模式、同行评议论文与大学课程讲义分别覆盖字段、三维恢复方法和相机投影，但没有一张可直接复用的图同时呈现中心尺寸朝向、正向投影、反投影视锥、近远框、五类求解约束、四选项和歧义修订。为避免把多张异构截图堆成流水账，采用统一坐标和箭头关系的生成板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q052/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q052/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:0faf50833583b2ae87c204d41dcb8f85b41023d8dd86cb816cd3271b68038fe1",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "structure",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q052-teaching.webp",
+    "publishedWebpSha256": "sha256:8d28f611eb100c0c8c43f91a0e2eab03dba239b5e9e7b30927db435bf3db14d7",
+    "instructionalSummary": "板书先以同一车辆长方体标出中心、深度、尺寸和朝向，再用相机光心、成像平面与八角点画出完整正向投影；反向部分让近处小框与远处大框共用同一二维框，直观证明二维框只形成视锥而非唯一三维解。五把约束钥匙给出实际求解条件，右侧矩阵逐项处理 A 至 D，底部把历史 B 口径与严格 C 缺条件汇成暂停计分，并提供两条唯一化改写。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "按第52题题干、A至D顺序选项和历史原答案B重新计算得到sha256:2b4bc5bc36066ce0d665efa19612d1eab03846f6455442aa615300c4d5ba9529，与input、analysis及封存盲答登记完全一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "input、analysis、封存盲答、q052-evidence-01至10、提示词、PNG源图和正式WebP均绑定第52题；题干、四个选项的键、文字和顺序一致，没有跨题复用证据路径或教学图。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份author:q052-3d-bbox-projection-audit-20260715与复核身份reviewer:q052-strict-blind相互分离；reviewerAgent完全匹配不可改写的封存盲答实际身份。独立B在读取作者分析、证据和历史答案前形成并封存。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "作者完整审查A至D：A把深度限定到相机坐标z或可计算距离，B用yaw或四元数反证“没有方向”，C区分二维框投影约束与唯一三维恢复，D区分中心位置、宽长高和派生包围体积。每项均给出结论、机制和适用边界。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "10个术语条目均含定义、机制、边界和关联概念，覆盖3D包围框、有向框、中心平移、深度、尺寸体积、yaw与四元数、相机内外参、透视投影、反投影射线与视锥、单目尺度歧义。坐标系、光轴深度与欧氏距离、包围体积与真实体积、yaw与完整姿态的区别均准确。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "10条证据均含稳定evidenceId、sourceId、HTTPS来源、章节或PDF物理页码、摘录、获取时间、用途边界和本地路径。逐条复算10个摘录哈希及4份唯一工件哈希全部匹配；nuScenes 4条模式摘录因schema纯文本约束去除原Markdown中的尖括号，字段、类型和说明与第142至144行及第35行对应；NVIDIA表格经可见文本核对，CVPR论文第2、3页和Stanford讲义第6、7、9页经pypdf提取核对。source-catalog中4个sourceId各唯一出现一次且目录哈希、路径一致。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "nuScenes的translation、size、rotation四元数与camera_intrinsic支持位置、尺寸、朝向和标定前提；NVIDIA的三维尺寸与rotation_y从第二个工程格式确认B确实错误；CVPR论文明确先估计朝向和尺寸，再以二维框投影贴合约束恢复平移；Stanford讲义证明投影是R3到R2并包含除以z的透视归一化。四源共同支持A、B、D的技术内核，也充分支持C遗漏唯一恢复所需约束。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书逐项可定位位置、深度、尺寸、朝向、3D八角点、相机K[R|t]、2D成像框、反投影视锥、近处小框、远处大框、五类补充约束、A至D矩阵和底部题目审查结论。7项conceptBindings均对应实质图元和箭头关系，不是文字堆叠。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "prompt-v1存在；PNG源图与正式WebP均为1600×1000、sRGB三通道并可正常解码。实算哈希分别为sha256:0faf50833583b2ae87c204d41dcb8f85b41023d8dd86cb816cd3271b68038fe1和sha256:8d28f611eb100c0c8c43f91a0e2eab03dba239b5e9e7b30927db435bf3db14d7，与analysis登记一致；两图逐像素PSNR约35.45 dB，发布压缩未改变教学语义。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "逐项目视检查确认：左侧相机坐标轴、T=(x,y,z)、深度z、w/l/h及绕竖直轴yaw或quaternion标注清楚；正向链由相机光心、成像平面、K[R|t]和八角点投影组成；反向链从同一2D框形成视锥并放置近小框与远大框，准确表达非唯一性；五把约束钥匙箭头汇入求解器。右侧A、D为绿勾，B为朝向反证红叉，C为缺约束问号和红叉；底部把教材意图B错与严格字面C不完整汇入暂停计分，未把独立B偷换成当前唯一计分答案。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "input历史原答案和封存独立答案均为B；作者originalAnswer保留B，但status=ambiguous、proposedAnswer=null、gradingAnswer=null。本复核确认B在常见有向3D框定义下确实错误，同时确认C字面也不完整，因此answerComparison=ambiguous、verdict.gradingAnswer=null，差异被显式记录而非静默改答。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者没有把单选歧义包装成答案纠正：correction.required=false、originalAnswer=B、newAnswer=null、reason=null且evidenceIds为空。历史B和独立B均保留审计，当前普通计分暂停，后续需第三方裁决。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "input、analysis、封存盲答、提示词、证据和资产登记使用纯文本、公开HTTPS地址及仓库相对路径；未发现HTML注入、父目录跳转、仓库外绝对路径、密钥、Cookie、内部地址、个人敏感信息或危险执行指令。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:7c83b737268e2b495cd618c7c75cceeb5ec3edc5c4194bf11f29b34ffc6625f0",
+    "independentAnswerContentHash": "sha256:638e97d61f839379dab2054b637cdfa48fb6d23512b6a422f922ba5ce3dd4aab",
+    "reviewContentHash": "sha256:5ebe2b6bfab4dcffcb03f7c10d5178cd2b1f04a232f058050d25d8f997df6496",
+    "reviewedContentHash": "sha256:7c83b737268e2b495cd618c7c75cceeb5ec3edc5c4194bf11f29b34ffc6625f0",
+    "adjudicationContentHash": "sha256:75099c94d4a325058648bd6d5c13a4b493344804129592a3e23b2cb307928823"
+  },
+  "resolvedAt": "2026-07-15T19:24:02.584+08:00"
+}

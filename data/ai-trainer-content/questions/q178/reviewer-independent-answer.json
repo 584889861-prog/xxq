@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 178,
+  "inputContentHash": "sha256:61606fbda17d70cba697ff462e8405a9a0602eb517e960613da08e380001888d",
+  "reviewerAgent": "reviewer:q178-blind",
+  "reviewStage": "blind-independent-answer",
+  "independentAnswer": "C",
+  "confidence": "medium",
+  "rationale": "梯度消失在循环神经网络中尤为常见，长时间步反向传播会导致梯度指数衰减；CNN和Autoencoder也可能在深层或不当激活下出现，但不是题目通常指向的典型结构，DenseNet的密集连接反而有助缓解。",
+  "uncertaintyReasons": [
+    "若泛指所有使用sigmoid或tanh的深层网络，CNN和Autoencoder也可能发生；题目依赖‘典型’口径。"
+  ],
+  "blindReviewDeclaration": {
+    "allowedInputs": [
+      "question",
+      "questionType",
+      "options"
+    ],
+    "authorAnalysisRead": false,
+    "authorIdentityKnown": false
+  },
+  "createdAt": "2026-07-16T00:00:00Z"
+}

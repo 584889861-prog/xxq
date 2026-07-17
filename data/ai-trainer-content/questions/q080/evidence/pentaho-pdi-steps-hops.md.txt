@@ -1,0 +1,22 @@
+Source: Pentaho Data Integration 11.0, Basic concepts of ETL in PDI
+Canonical URL: https://docs.pentaho.com/pdia-data-integration/basic-concepts-of-pdi
+Artifact URL: https://docs.pentaho.com/pdia-data-integration/basic-concepts-of-pdi.md
+Retrieved: 2026-07-16
+
+PDI uses a workflow metaphor as building blocks for transforming your data and other tasks. Workflows are built using steps or entries as you create transformations and jobs. Each step or entry is joined by a hop which passes the flow of data from one item to the next.
+
+A transformation is a network of logical tasks called steps. Transformations are essentially data flows.
+
+The transformation is, in essence, a directed graph of a logical set of data transformation configurations.
+
+The two main components associated with transformations are steps and hops:
+
+Steps are the building blocks of a transformation, for example a text file input or a table output.
+
+You can add a step by dragging it from the Design tab onto the canvas, or by double-clicking the step.
+
+Hops are data pathways that connect steps together and allow schema metadata to pass from one step to another.
+
+The data stream flows through steps to the various steps in a transformation. Hops are represented in Spoon as arrows. Hops allow data to be passed from step to step, and also determine the direction and flow of data through the steps.
+
+Loops are not allowed in transformations because Spoon depends heavily on the previous steps to determine the field values that are passed from one step to another.

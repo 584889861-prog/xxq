@@ -1,0 +1,422 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 77,
+  "inputContentHash": "sha256:30c65473db5516d12860190bd91a1b4b093912fddab5c4402172f7566fe3fc12",
+  "authorAgent": "author:q077-etl-transformation-20260716",
+  "classification": {
+    "chapter": "数据集成与处理",
+    "knowledgePoint": "ETL 数据转换与集成术语辨析",
+    "secondaryChapter": "Extract-Transform-Load",
+    "difficulty": "容易",
+    "tags": [
+      "ETL",
+      "数据转换",
+      "数据集成",
+      "EAI",
+      "ECL",
+      "EII",
+      "术语辨析"
+    ]
+  },
+  "answerDecision": {
+    "originalAnswer": "C",
+    "proposedAnswer": "C",
+    "gradingAnswer": "C",
+    "status": "confirmed",
+    "reason": "题干问的是在数据整合中主要用于数据转换的技术。ETL 的全称即 Extract、Transform、Load，Transform 是流程中按业务规则修改数据的明确阶段；官方定义还列出过滤、排序、聚合、连接、清洗、去重和校验等典型转换操作。EAI 的主分类是连接异构应用和系统，ECL 是声明式数据编程语言，而 EIL 在题目中没有展开式，且不能与官方材料中的 EII 混同。因此 C 是唯一与题干主要用于和数据转换同时直接匹配的选项，原答案无需修正。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "C",
+      "newAnswer": "C",
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "本题考查数据集成术语的角色分类，关键不是判断某项技术能否附带完成数据转换，而是识别哪一个缩写把转换作为命名流程中的核心阶段。ETL 明确由提取、转换、装载组成，故应选 C。",
+    "reasoningSteps": [
+      "先圈出题干限定词主要用于。它要求判断技术的核心定位，而不是罗列某个平台可能拥有的全部能力。",
+      "展开 ETL：Extract 从异构来源取数，Transform 按目标规则修改和统一数据，Load 把处理后的数据写入目标存储。题干中的数据转换直接对应第二阶段。",
+      "再核对 Transform 的操作内容：过滤、排序、聚合、连接、清洗、去重、校验以及字段映射都属于典型转换，这与题干语义完全一致。",
+      "排除 EAI：它首先解决应用与系统之间的连接和业务流程协同。EAI 枢纽可能带有 data conversion，但可能包含转换不等于主要用于数据转换。",
+      "排除 ECL：它是声明式、数据中心型编程语言，可以编写数据处理逻辑，却不是 Extract-Transform-Load 这一数据集成过程的名称。",
+      "处理 EIL：题目没有给出其展开式；在本题相邻的数据集成语境中，官方材料明确出现的是 EII。不能靠相似字母把未定义缩写推定为主要的数据转换技术。",
+      "综合核心角色、缩写展开和流程结构，只有 C 同时满足标准术语、数据集成过程、以 Transform 为明确阶段三个条件。"
+    ],
+    "terminology": [
+      {
+        "term": "ETL",
+        "definition": "Extract、Transform、Load 的缩写，是把不同来源的数据提取出来，经过转换后装载到统一目标数据存储的数据集成过程。",
+        "mechanism": "数据按提取、转换、装载的阶段流动；转换引擎依据业务规则把源数据变成目标系统可接受的结构、格式和值。",
+        "boundary": "ETL 是流程范式，不等同于某一种编程语言或单一软件产品；具体工具可以不同，但三阶段语义保持一致。",
+        "relatedConcepts": ["数据集成", "数据管道", "数据仓库", "ELT"]
+      },
+      {
+        "term": "Extract",
+        "definition": "ETL 的提取阶段，从数据库、文件、接口或其他异构来源读取所需数据。",
+        "mechanism": "连接源系统并按批次或增量规则获取数据，通常先进入暂存区或后续转换环节。",
+        "boundary": "提取解决的是取到数据，不等于已经完成质量清洗、业务计算或目标结构统一。",
+        "relatedConcepts": ["数据源", "增量抽取", "暂存区"]
+      },
+      {
+        "term": "Transform",
+        "definition": "ETL 的转换阶段，依据业务规则修改、规范化、组合或验证数据。",
+        "mechanism": "对字段和值执行过滤、排序、聚合、连接、映射、清洗、去重和校验，使数据符合目标模型和质量要求。",
+        "boundary": "转换不仅是格式转换，也包括语义映射、质量治理和计算；它与只读取数据或只写入目标库不同。",
+        "relatedConcepts": ["业务规则", "字段映射", "数据清洗", "数据质量"]
+      },
+      {
+        "term": "Load",
+        "definition": "ETL 的装载阶段，把转换后的数据写入目标数据库、数据仓库或其他统一存储。",
+        "mechanism": "按照全量、增量、追加或更新策略，把结果持久化到目标表或数据集。",
+        "boundary": "装载的核心是写入目标，不代表源数据在此阶段才开始被转换。",
+        "relatedConcepts": ["目标数据源", "数据仓库", "批量装载"]
+      },
+      {
+        "term": "数据集成",
+        "definition": "把来自不同来源、结构或系统的数据组合成可统一访问、分析或交换的数据集合与过程。",
+        "mechanism": "可通过物理移动和转换、应用连接、虚拟化访问等方式解决来源差异与数据孤岛。",
+        "boundary": "数据集成是上位概念，ETL、EAI 和 EII 关注的对象与机制不同，不能仅因都涉及数据就互相替代。",
+        "relatedConcepts": ["ETL", "EAI", "EII", "数据孤岛"]
+      },
+      {
+        "term": "业务规则",
+        "definition": "组织对数据如何计算、筛选、映射、校验和使用的明确约束。",
+        "mechanism": "转换引擎把规则实现为条件判断、计算表达式、字典映射、质量阈值或校验逻辑。",
+        "boundary": "业务规则描述应当怎样处理数据，不等同于源字段的物理存储格式。",
+        "relatedConcepts": ["Transform", "数据校验", "字段映射"]
+      },
+      {
+        "term": "字段映射",
+        "definition": "建立源数据字段与目标数据字段之间的对应关系，并按需要转换名称、类型、编码或取值。",
+        "mechanism": "例如把多个源系统中的 customer_id、cust_no 对应到统一客户编号，并执行类型或码表转换。",
+        "boundary": "映射是转换的典型操作之一，但完整的 Transform 还可能包括清洗、连接、聚合和校验。",
+        "relatedConcepts": ["数据模型", "模式转换", "码表"]
+      },
+      {
+        "term": "数据清洗",
+        "definition": "识别并修正缺失、错误、不一致或不符合规范的数据，以提升可用性和质量。",
+        "mechanism": "常见操作包括格式标准化、异常处理、缺失值处理、去重和合法性检查。",
+        "boundary": "清洗侧重质量问题；聚合或跨表连接也属于转换，但不一定是清洗。",
+        "relatedConcepts": ["数据质量", "去重", "数据校验"]
+      },
+      {
+        "term": "EAI",
+        "definition": "Enterprise Application Integration，企业应用集成，主要连接不同系统和软件应用以交换信息并协调业务流程。",
+        "mechanism": "通常借助 API、中间件、消息机制或企业服务总线进行路由、治理、认证、监控和系统间交换。",
+        "boundary": "EAI 组件可以包含 data conversion，但其核心分类是应用和系统连接，不能因此替代题干所指的 ETL 转换流程。",
+        "relatedConcepts": ["API", "中间件", "企业服务总线", "应用集成"]
+      },
+      {
+        "term": "中间件与企业服务总线",
+        "definition": "位于应用之间、负责通信和集成协调的软件层；企业服务总线是常见的中心枢纽形态。",
+        "mechanism": "可执行消息路由、协议适配、治理、认证、监控，有时也进行数据格式转换。",
+        "boundary": "具备格式转换功能不意味着其主要目的变成批量数据转换；应按应用集成的整体职责判断。",
+        "relatedConcepts": ["EAI", "消息路由", "协议适配"]
+      },
+      {
+        "term": "ECL",
+        "definition": "Enterprise Control Language，是 HPCC Systems 使用的声明式、数据中心型编程语言，面向大规模数据管理和查询处理。",
+        "mechanism": "开发者以声明式表达描述数据处理结果，由平台规划和执行相应的数据操作。",
+        "boundary": "ECL 是实现数据处理逻辑的语言；ETL 是数据从来源到目标的集成流程，两者不处于同一分类层级。",
+        "relatedConcepts": ["声明式语言", "数据管理", "查询处理"]
+      },
+      {
+        "term": "声明式语言",
+        "definition": "主要描述期望得到什么结果，而不是逐条指定底层如何执行的语言范式。",
+        "mechanism": "运行平台根据声明推导执行计划，从而完成查询、计算或数据处理任务。",
+        "boundary": "声明式是语言表达方式，不是判断某项数据集成技术是否属于 ETL 的依据。",
+        "relatedConcepts": ["ECL", "查询优化", "执行计划"]
+      },
+      {
+        "term": "EII",
+        "definition": "Enterprise Information Integration，企业信息集成，是官方材料中与 EAI、ETL 相邻出现的数据集成术语。",
+        "mechanism": "强调跨数据源的信息访问和整合，在不同产品或架构中可采用联邦查询、虚拟视图等实现。",
+        "boundary": "本题选项写的是 EIL 而不是 EII；字母相似不能代替准确展开和定义，也不能据此把 D 判为 ETL 的同义词。",
+        "relatedConcepts": ["数据集成", "联邦查询", "数据虚拟化"]
+      },
+      {
+        "term": "EIL 术语边界",
+        "definition": "EIL 在本题中只有三个字母，没有给出英文展开式、产品名称或采用的标准，因此语义不足。",
+        "mechanism": "缩写可能跨领域重名，可靠判断必须结合明确展开式、权威定义和上下文；本题没有这些条件。",
+        "boundary": "只能说 D 在本题语境中不能唯一识别为主要数据转换技术，不能扩大成 EIL 在所有领域都不存在。",
+        "relatedConcepts": ["EII", "缩写消歧", "术语规范"]
+      },
+      {
+        "term": "ETL 与 ELT",
+        "definition": "ETL 在装载前转换数据；ELT 则先提取并装载，再利用目标平台的计算能力进行转换。",
+        "mechanism": "两者都包含提取、转换和装载语义，但 Transform 与 Load 的执行顺序及主要计算位置不同。",
+        "boundary": "本题选项没有 ELT；引入该概念仅用于理解 ETL 的流程顺序，不改变 C 的判断。",
+        "relatedConcepts": ["ETL", "数据仓库", "目标平台计算"]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "EAI 的全称是 Enterprise Application Integration，主职责是连接异构系统和软件应用，并借助 API 或中间件协调交换和业务流程。其中心枢纽可能包含 data conversion，但附带的转换能力不改变 EAI 的应用集成主分类，故不符合主要用于数据转换。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "ECL 是 Enterprise Control Language，是声明式、数据中心型编程语言。它可以表达大规模数据管理和处理逻辑，也可被用来实现转换，但语言不是标准的提取、转换、装载流程名称，因此不能替代 ETL。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "correct",
+        "reason": "ETL 明确由 Extract、Transform、Load 组成。Transform 阶段按业务规则修改数据，典型操作包括过滤、排序、聚合、连接、清洗、去重和校验，直接命中题干中的数据转换。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "题目未给出 EIL 的展开式或定义。在相邻数据集成语境中，Oracle 官方材料明确使用的是 EII，即 Enterprise Information Integration。不能把相似缩写自动视为同一术语，更不能据此把未定义的 EIL 判断为主要数据转换技术。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "ETL 三阶段顺序",
+      "ETL 与 ELT 的差别",
+      "数据清洗与字段映射",
+      "EAI 的应用连接职责",
+      "编程语言与流程范式的区别",
+      "EII 与数据虚拟化",
+      "缩写术语消歧"
+    ],
+    "commonPitfalls": [
+      "把能做转换误判成主要用于转换。EAI 中间件可以转换消息格式，但它主要解决应用连接和交互。",
+      "只看三个字母相似而不展开缩写。ECL 是语言，ETL 是流程，分类层级完全不同。",
+      "把 EIL 自动改读成 EII。题目没有给出 EIL 的定义时，只能按证据排除，不能私自替换选项。",
+      "把 ETL 中的 Transform 缩小为改文件格式。转换还包括清洗、映射、连接、聚合、去重和校验。",
+      "混淆 ETL 与 ELT 的顺序。ETL 是先 Transform 再 Load，ELT 是先 Load 再在目标平台 Transform。"
+    ],
+    "memoryAid": "看到主要用于数据转换，先展开缩写：E-T-L 中间的 T 就是 Transform。记成取出来 E、改明白 T、装进去 L；EAI 连应用，ECL 是语言，未定义 EIL 不靠猜。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q077-evidence-01",
+      "sourceId": "microsoft-azure-etl-transform-q077",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/etl",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Extract, transform, load (ETL) process"
+      },
+      "excerpt": "Extract, transform, load (ETL) is a data integration process that consolidates data from diverse sources into a unified data store. During the transformation phase, data is modified according to business rules using a specialized engine.",
+      "excerptSha256": "sha256:c8bb597f408a8f081b4bd01215079fbdffaf53249daa3fe706e3ad6d86f9daa1",
+      "sourceArtifactSha256": "sha256:cbfb30a1f75eb1b6866c8bb1777d9479a447706b2049d4cd8bc22ebd97c96dfc",
+      "localRelativePath": "data/ai-trainer-content/questions/q077/evidence/microsoft-etl-transform.txt",
+      "retrievedAt": "2026-07-16T00:42:00+08:00",
+      "usageBoundary": "用于证明 ETL 是数据集成过程且 Transform 是按业务规则修改数据的明确阶段；不用于断言 ETL 是唯一可能执行转换的软件形态。",
+      "supportsClaims": [
+        "ETL 是数据集成过程。",
+        "Transform 阶段按业务规则修改数据。",
+        "C 与题干中的数据转换直接对应。"
+      ]
+    },
+    {
+      "evidenceId": "q077-evidence-02",
+      "sourceId": "microsoft-azure-etl-transform-q077",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/etl",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Data transformation operations"
+      },
+      "excerpt": "The data transformation that takes place usually involves various operations, such as filtering, sorting, aggregating, joining data, cleaning data, deduplicating, and validating data.",
+      "excerptSha256": "sha256:015d07460ebbed53e58c5afa0df319398b5831a41ee474e64acad2d924b3a325",
+      "sourceArtifactSha256": "sha256:cbfb30a1f75eb1b6866c8bb1777d9479a447706b2049d4cd8bc22ebd97c96dfc",
+      "localRelativePath": "data/ai-trainer-content/questions/q077/evidence/microsoft-etl-transform.txt",
+      "retrievedAt": "2026-07-16T00:42:00+08:00",
+      "usageBoundary": "用于界定 Transform 的典型操作范围；该列表是通常涉及的操作，不解释为穷尽所有转换方式。",
+      "supportsClaims": [
+        "过滤、排序、聚合和连接属于典型数据转换。",
+        "清洗、去重和校验属于典型数据转换。"
+      ]
+    },
+    {
+      "evidenceId": "q077-evidence-03",
+      "sourceId": "ibm-enterprise-application-integration-q077",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.ibm.com/think/topics/enterprise-application-integration",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Enterprise application integration, defined"
+      },
+      "excerpt": "Enterprise application integration (EAI) is the process of connecting disparate systems and software applications—often using APIs and middleware—to improve scalability, minimize data silos and streamline business processes.",
+      "excerptSha256": "sha256:b24efb16155f3fe028ae403e14b7982cb588f5849c6e33655a1a8b7ba99613cc",
+      "sourceArtifactSha256": "sha256:e5fbef2951aaffb129d880e9c569f58aeec97468a5dbd3fca92dda7acec09315",
+      "localRelativePath": "data/ai-trainer-content/questions/q077/evidence/ibm-enterprise-application-integration.txt",
+      "retrievedAt": "2026-07-16T00:42:00+08:00",
+      "usageBoundary": "用于界定 EAI 的核心角色是连接系统和应用；不据此否认 EAI 产品可能带有数据转换功能。",
+      "supportsClaims": [
+        "EAI 主要连接异构系统和软件应用。",
+        "EAI 常借助 API 和中间件。",
+        "A 的主分类不是专门的数据转换流程。"
+      ]
+    },
+    {
+      "evidenceId": "q077-evidence-04",
+      "sourceId": "ibm-enterprise-application-integration-q077",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://www.ibm.com/think/topics/enterprise-application-integration",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Hub and spoke integration"
+      },
+      "excerpt": "Often, the central hub takes the form of an enterprise service bus, a higher-level middleware solution that directs and manages data exchanges. The hub's responsibilities might include routing, governance, authentication, monitoring and data conversion.",
+      "excerptSha256": "sha256:a9264ed85d742468ce8e09f4e5005559270fe4b0f6c681f1c09cac64c333cefc",
+      "sourceArtifactSha256": "sha256:e5fbef2951aaffb129d880e9c569f58aeec97468a5dbd3fca92dda7acec09315",
+      "localRelativePath": "data/ai-trainer-content/questions/q077/evidence/ibm-enterprise-application-integration.txt",
+      "retrievedAt": "2026-07-16T00:42:00+08:00",
+      "usageBoundary": "用于保留 EAI 能力边界：枢纽可能做数据转换；恰因原文使用 might include，不能把可选能力改写成 EAI 的唯一或首要定义。",
+      "supportsClaims": [
+        "EAI 枢纽可能包含数据转换。",
+        "具备数据转换能力不等于主要用于数据转换。"
+      ]
+    },
+    {
+      "evidenceId": "q077-evidence-05",
+      "sourceId": "hpcc-ecl-language-q077",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://cdn.hpccsystems.com/presentations/worldcomp2012Keynote.pdf",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Enterprise Control Language (ECL)"
+      },
+      "excerpt": "An easy to use, declarative data-centric programming language optimized for large-scale data management and query processing.",
+      "excerptSha256": "sha256:f3ff17b879563d947bee6c5d94a2b7036eddd673a7985229bb702f35b5d329e1",
+      "sourceArtifactSha256": "sha256:ec1064fe46931c2a78e462e76f72348873ccac1273ef0a2b33ca8e87ed204ee4",
+      "localRelativePath": "data/ai-trainer-content/questions/q077/evidence/hpcc-ecl-language.txt",
+      "retrievedAt": "2026-07-16T00:42:00+08:00",
+      "usageBoundary": "用于识别 ECL 的语言类别；不用于断言 ECL 无法实现数据转换逻辑。",
+      "supportsClaims": [
+        "ECL 是声明式、数据中心型编程语言。",
+        "编程语言与 ETL 流程不属于同一分类层级。",
+        "B 不是题干所指的标准数据转换流程。"
+      ]
+    },
+    {
+      "evidenceId": "q077-evidence-06",
+      "sourceId": "oracle-etl-eii-terminology-q077",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.oracle.com/cd/E18867_01/5.0.x/5.0.3/CoreProducts/Primer.pdf",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "The eTL Integrator Product Description"
+      },
+      "excerpt": "Extraction Transform and Load (ETL) is a data integration technology that extracts data from several heterogeneous data sources, transforms the data, then loads the data in a uniform format into a target data source.",
+      "excerptSha256": "sha256:704819859cd9b55ca9f34830a7d701745b69ea8103745096a5824b180f33b129",
+      "sourceArtifactSha256": "sha256:8a0dcbd88700ccb7f5090ff6057413793b81c4d58ce77fe20068e30f1b799307",
+      "localRelativePath": "data/ai-trainer-content/questions/q077/evidence/oracle-etl-eii-terminology.txt",
+      "retrievedAt": "2026-07-16T00:42:00+08:00",
+      "usageBoundary": "用于交叉核验 ETL 从异构来源提取、转换并统一装载的三阶段定义；不用于为该旧产品的其他功能背书。",
+      "supportsClaims": [
+        "ETL 的三阶段是提取、转换、装载。",
+        "ETL 面向异构来源并将结果以统一格式写入目标。",
+        "C 是数据转换技术的标准答案。"
+      ]
+    },
+    {
+      "evidenceId": "q077-evidence-07",
+      "sourceId": "oracle-etl-eii-terminology-q077",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://docs.oracle.com/cd/E18867_01/5.0.x/5.0.3/CoreProducts/Primer.pdf",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "ICAN suite integration domains"
+      },
+      "excerpt": "The ICAN suite unifies the domains of eAI (eBusiness and Application Integration), and Enterprise Information Integration (EII).",
+      "excerptSha256": "sha256:a30b35c539585bca759d43ee649fd7779832ce541cc6faae8652e7c52dd27be3",
+      "sourceArtifactSha256": "sha256:8a0dcbd88700ccb7f5090ff6057413793b81c4d58ce77fe20068e30f1b799307",
+      "localRelativePath": "data/ai-trainer-content/questions/q077/evidence/oracle-etl-eii-terminology.txt",
+      "retrievedAt": "2026-07-16T00:42:00+08:00",
+      "usageBoundary": "仅用于说明本题相邻数据集成语境中的官方缩写是 EII；不能据此推导 EIL 在所有行业或产品中都不存在。",
+      "supportsClaims": [
+        "Enterprise Information Integration 的缩写是 EII。",
+        "D 的 EIL 不能在无展开式时与 EII 混同。"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "数据集成技术谱系",
+        "teachingPurpose": "先把流程、应用集成、编程语言和信息集成放到不同类别中，避免只凭缩写外形作答。",
+        "visualElement": "左侧用分层谱系图区分 ETL、EAI、ECL、EII，并单独标注 EIL 在本题中未定义。"
+      },
+      {
+        "concept": "ETL 三阶段",
+        "teachingPurpose": "把题干的数据转换准确定位到 ETL 的中间阶段，建立缩写和流程动作的一一对应。",
+        "visualElement": "中央以 Extract 指向 Transform 再指向 Load 的粗箭头流程，Transform 齿轮放大并高亮。"
+      },
+      {
+        "concept": "Transform 典型操作",
+        "teachingPurpose": "说明转换不是抽象口号，而是一组可识别的数据处理动作。",
+        "visualElement": "Transform 区域环绕展示过滤、清洗、映射、连接、去重、校验六类操作。"
+      },
+      {
+        "concept": "四个选项的角色差异",
+        "teachingPurpose": "同时呈现每个选项的正确类别与排除原因，特别保留 EAI 可能有转换能力但非主要定位的边界。",
+        "visualElement": "右侧 A、B、C、D 对比卡分别写应用连接、编程语言、唯一匹配、未定义缩写，C 使用绿色对勾突出。"
+      },
+      {
+        "concept": "主要用于的判定规则",
+        "teachingPurpose": "训练先看核心定位、再看可选能力的考试判断方法。",
+        "visualElement": "底部判定链用箭头连接展开缩写、辨认类别、匹配核心阶段，终点标出唯一 C。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/etl",
+          "decision": "rejected",
+          "reason": "官方页面适合提供 ETL 定义和单一流程图，但没有同时展示 EAI、ECL、EII/EIL 的类别边界，不能独立完成四选项教学。"
+        },
+        {
+          "sourceUrl": "https://www.ibm.com/think/topics/enterprise-application-integration",
+          "decision": "rejected",
+          "reason": "官方页面聚焦 EAI 架构和应用连接，缺少 ETL 三阶段以及 ECL、EII/EIL 对比，不适合作为本题完整板书。"
+        },
+        {
+          "sourceUrl": "https://cdn.hpccsystems.com/presentations/worldcomp2012Keynote.pdf",
+          "decision": "rejected",
+          "reason": "官方演示材料能够定义 ECL，但页面只解释编程语言，无法呈现题目需要的数据集成技术谱系和选项决策流程。"
+        },
+        {
+          "sourceUrl": "https://docs.oracle.com/cd/E18867_01/5.0.x/5.0.3/CoreProducts/Primer.pdf",
+          "decision": "rejected",
+          "reason": "官方文档可以交叉核验 ETL 和 EII 术语，但产品图较旧且没有围绕四个选项组织，直接裁切会造成信息密度低和认知跳跃。"
+        }
+      ],
+      "rejectionSummary": "已检索到的权威资料分别覆盖 ETL、EAI、ECL 或 EII，但没有一张图同时表现技术谱系、ETL 三阶段、Transform 操作和四选项边界。因此采用权威文字证据约束内容后生成横版板书，并保留原始生成图和发布资产供复核。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "q077-etl-spectrum-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q077/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q077/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:cd9e594831222bf3c930404fa74a49c354c01529292977efe7aad0d2c22bae46",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "structure",
+        "hierarchy",
+        "comparison",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q077-teaching.webp",
+    "publishedWebpSha256": "sha256:fe4af564011ebf595c3356d30d086466bd60ffac184ae1cb8357738fba9ce7e4",
+    "instructionalSummary": "横版板书先用谱系图把 ETL 流程、EAI 应用连接、ECL 编程语言和 EII 信息集成分层，再将 ETL 的 Transform 阶段放大为过滤、清洗、映射、连接、去重、校验六个动作；右侧逐项对比 A 至 D，底部给出按缩写展开、类别和核心阶段判断唯一 C 的路径。"
+  },
+  "createdAt": "2026-07-16T01:07:24.821+08:00"
+}

@@ -1,0 +1,19 @@
+第215题证据包：数据并行、模型并行与混合并行
+
+来源1：NVIDIA Megatron Core — Parallelism Strategies Guide
+URL：https://docs.nvidia.com/megatron-core/developer-guide/latest/user-guide/parallelism-guide.html
+定位：Overview / Data Parallelism / Tensor Parallelism / Pipeline Parallelism
+摘录1：Replicate the model across GPUs and split the batch.
+摘录2：Split individual model layers across GPUs.
+摘录3：Usually combined with DP and PP
+核验说明：数据并行复制模型、拆分batch；模型并行把层内张量或模型深度拆到不同GPU；多个维度可以组合成混合并行。
+
+来源2：PyTorch — DistributedDataParallel
+URL：https://docs.pytorch.org/docs/stable/generated/torch.nn.parallel.DistributedDataParallel.html
+定位：Class summary
+摘录：Implement distributed data parallelism that is based on torch.distributed package at module level.
+核验说明：数据并行是正式的分布式训练策略，不可能是“不属于”的选项。
+
+选项边界：A模型并行、B数据并行、C混合并行均是正式类型；D“键盘并行”不是按数据、模型或任务切分的计算策略。
+
+结论：原答案B错误，应修正为D。修正原因是题干带“不属于”，而B有官方框架直接定义。

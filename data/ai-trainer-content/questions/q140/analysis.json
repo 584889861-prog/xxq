@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 140,
+  "inputContentHash": "sha256:d14f8ed493471ae2c506aafbac9990352f6bbd5fc2dcf635671e447a25a8a285",
+  "authorAgent": "author:q140-content-author",
+  "classification": {"chapter":"人工智能训练师综合知识","knowledgePoint":"综合基础题","secondaryChapter":null,"difficulty":"中等","tags":["人工智能训练师初赛"]},
+  "answerDecision": {"originalAnswer":"A","proposedAnswer":"A","gradingAnswer":"A","status":"confirmed","reason":"GB/T 4883-1985将异常值定义为明显偏离所属样本其余观测值的个别值，题干空格对应‘观测值’。","correction":{"required":false,"originalAnswer":"A","newAnswer":"A","reason":null,"evidenceIds":[]}},
+  "explanation": {
+    "examPoint":"异常值的标准定义及观测值、测量值等术语边界；识别异常不等于错误。",
+    "reasoningSteps":["题干询问异常值偏离所属样本的哪类值。","GB/T 4883-1985原文明确为偏离所属样本的其余观测值，因此选A。","‘观测值’是统计样本中实际记录的观测结果；‘测量值’强调测量过程取得的数值，范围较窄。","‘重复值’和‘更新值’不是该标准定义中的比较对象。","IQR、Z-score、MAD是识别异常的常见稳健或参数方法；被标记为异常仅表示相对样本模式偏离，不自动意味着记录错误。"],
+    "terminology":[{"term":"异常值（异常观测值）","definition":"样本中的个别值，其数值明显偏离所属样本的其余观测值。","mechanism":"依据样本分布和离群判据识别偏离点。","boundary":"异常是统计上的偏离，需结合数据产生过程判断是否为错误、特殊事件或真实极端值。","relatedConcepts":["IQR","Z-score","MAD","离群点"]},{"term":"观测值","definition":"对研究对象进行观测后记录的样本数值。","mechanism":"构成统计分析样本并与其他观测值比较。","boundary":"不限定必须由仪器测量，可包含计数、分类编码等观测结果。","relatedConcepts":["样本","测量值"]},{"term":"IQR/Z-score/MAD","definition":"分别基于四分位距、标准差标准化、 median绝对偏差的异常识别方法。","mechanism":"IQR常以Q1−1.5IQR与Q3+1.5IQR为围栏；Z-score衡量距均值的标准差数；MAD衡量距中位数的稳健偏差。","boundary":"这些是判别工具，不改变‘异常值’定义，也不直接判定数据录入错误。","relatedConcepts":["四分位数","均值","中位数"]}],
+    "optionAnalyses":[{"optionKey":"A","conclusion":"correct","reason":"标准定义中的固定术语是‘其余观测值’，空格应填观测值。"},{"optionKey":"B","conclusion":"incorrect","reason":"测量值仅指测量过程所得数值，不能替代标准定义中的样本观测值。"},{"optionKey":"C","conclusion":"incorrect","reason":"重复值表示相同记录或重复观测，不是异常值定义中的偏离参照。"},{"optionKey":"D","conclusion":"incorrect","reason":"更新值不是统计异常值的标准术语，也无样本偏离含义。"}],
+    "relatedKnowledgePoints":["异常值检测","数据质量与错误诊断","稳健统计"],
+    "commonPitfalls":["把测量值误当作观测值，忽略统计标准原文术语。","把异常直接等同于错误；应核查采集、录入和业务背景。","混淆识别方法（IQR、Z-score、MAD）与异常值定义。","忽略题目沿用GB/T 4883-1985旧措辞而以2008版文字差异否定答案。"],
+    "memoryAid":"异常值=偏离所属样本其余观测值；判异常不等于判错误。"
+  },
+  "evidence":[{"evidenceId":"q140-evidence-01","sourceId":"gb-t-4883-1985","evidenceUse":"answer-fact","sourceUrl":"https://img.antpedia.com/standard/pdf/A41/1702/GB4883-1985.pdf","locator":{"kind":"page","sectionTitle":"1.4 异常值定义","pageNumber":1},"excerpt":"异常值(或异常观测值)是指样本中的个别值，其数值明显偏离它（或它们）所属样本的其余观测值。","excerptSha256":"sha256:5fcf2eca0fba016b1c72f41ad1c282f04d95dec15350f7c1fbbce027a3cdc6d3","sourceArtifactSha256":"sha256:5c30b2ae89726eda028b5620a8aad7b9e9468bc006986b80bae601b4d99d06e8","localRelativePath":"data/ai-trainer-content/questions/q140/evidence/gb-t-4883-1985-definition.txt","retrievedAt":"2026-07-16T18:00:00+08:00","usageBoundary":"支持题干空格对应观测值；1985版已被2008版替代，本题只沿用旧版定义措辞。","supportsClaims":["异常值定义中的参照对象是其余观测值","题目答案为A"]}],
+  "visualExplanation":{"sourceType":"generated-board","conceptBindings":[{"concept":"异常值定义","teachingPurpose":"突出个别观测值偏离样本其余观测值。","visualElement":"样本点群中单个远离点以红色标注，旁注‘观测值’。"},{"concept":"判别方法","teachingPurpose":"区分定义与识别工具。","visualElement":"IQR、Z-score、MAD三栏连接到同一异常点，并标注‘异常不等于错误’。"}],"retrievalDecision":{"searched":true,"candidates":[{"sourceUrl":"https://img.antpedia.com/standard/pdf/A41/1702/GB4883-1985.pdf","decision":"rejected","reason":"标准扫描件适合核对原句，但没有覆盖选项辨析和检测后核查流程的可复用教学图。"}],"rejectionSummary":"标准原文用于证据核验，教学层次由专用板书补足。"},"coursewareSource":null,"generatedSource":{"promptVersion":"ai-board-v1","promptRelativePath":"data/ai-trainer-content/questions/q140/visuals/prompt-v1.txt","sourceAssetPath":"data/ai-trainer-content/questions/q140/visuals/teaching-source.png","sourceAssetSha256":"sha256:c5f91d69d4fdd2d17f0b0867ede1025d8c2c9dca194bedc445a01153e2eaf209","requiredStructures":["flow","process","comparison","data-relationship","arrows"]},"publishedWebpPath":"data/raw/images/ai-trainer-q140-teaching.webp","publishedWebpSha256":"sha256:4247facf2dff8f75635ee6646f43cb6e5fd736462ef0d502198f465d2f4f360b","instructionalSummary":"板书以数据序列、散点图和箱线图解释同一样本中的偏离关系，列出IQR、Z-score、MAD并强调异常与错误的边界。"},
+  "createdAt":"2026-07-16T18:00:00+08:00"
+}

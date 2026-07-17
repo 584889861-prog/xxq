@@ -1,0 +1,424 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 68,
+  "inputContentHash": "sha256:19b52f95123a81d7f23f2e581bfcfb3658efd202a5d7f94d9f2718b6dc7b4505",
+  "authorAgent": "author:root/q049-strict-blind",
+  "reviewerAgent": "reviewer:q068-generate-rows-output-blind-20260715",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "D",
+  "authorAnswer": "D",
+  "reviewerAnswer": "D",
+  "finalAnswer": "D",
+  "gradingAnswer": "D",
+  "correction": {
+    "required": false,
+    "originalAnswer": "D",
+    "newAnswer": "D",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "数据采集、清洗与转换",
+    "knowledgePoint": "PDI Generate Rows 的行数与字段配置",
+    "secondaryChapter": "静态字段、null 与空字符串边界",
+    "difficulty": "中等",
+    "tags": [
+      "PDI",
+      "Kettle",
+      "Generate Rows",
+      "行生成器",
+      "Limit",
+      "静态字段",
+      "null",
+      "空字符串"
+    ]
+  },
+  "explanation": {
+    "examPoint": "考查 Kettle/PDI 的 Generate Rows 输入步骤究竟按数量生成什么数据单元，并区分行数配置、行内字段结构、字段数据类型以及 null 与空字符串。",
+    "reasoningSteps": [
+      "先锁定官方定义：Generate rows 输出 specified number of rows，题干中的“一定数量”直接对应 rows，而不是列、字段或数字。",
+      "再看数量配置：Limit 指定要生成的最大行数，所以数量参数作用于行记录的个数。",
+      "默认情况下生成的行为空；配置静态字段后，每个输出行可以包含由 Name、Type、Value 等列定义的字段结构和值。字段是行的内部组成，不是 Limit 的计数对象。",
+      "Number 出现在可用字段类型列表中，也可以作为某个字段值的语义，但它不是 Generate Rows 输出的数据结构单位。",
+      "空值还需分层：当字段值为 null 时，Set empty string? 选择 N 会保留 null，选择 Y 才把 null 替换为空字符串；“默认行为空”不能机械等同为所有字段都是空字符串。",
+      "Never stop generating rows 是实时场景的持续生成选项，会改变是否存在固定终点，但不会改变输出单位仍为行，因此不影响 D 的唯一性。"
+    ],
+    "terminology": [
+      {
+        "term": "Generate Rows",
+        "definition": "PDI 中用于按配置产生行记录的输入步骤，可生成固定数量的行，也可在实时场景持续生成行。",
+        "mechanism": "常规模式读取 Limit，并按 Fields 表定义的字段元数据和静态值构造输出记录，再把这些记录发送到下游步骤。",
+        "boundary": "它生成的是行，不是随机数据发生器；启用持续生成选项后不再以固定终点停止，但数据单元仍是行。",
+        "relatedConcepts": [
+          "输入步骤",
+          "行流",
+          "静态测试数据",
+          "实时轮询"
+        ]
+      },
+      {
+        "term": "行（Row）",
+        "definition": "一行是一条完整记录，由零个或多个字段组成，是 PDI 步骤之间传递数据的基本单位。",
+        "mechanism": "Generate Rows 每执行一次行构造就产生一条记录；固定模式重复到 Limit 指定的数量。",
+        "boundary": "默认空行描述的是记录内容为空或未配置静态字段，不表示输出单位不存在，也不等于生成列或字段。",
+        "relatedConcepts": [
+          "记录",
+          "row stream",
+          "Limit",
+          "下游步骤"
+        ]
+      },
+      {
+        "term": "字段（Field）与列（Column）",
+        "definition": "字段是行内的命名属性；列常用于表示所有行共享的某个纵向结构位置，二者都描述记录结构。",
+        "mechanism": "Fields 配置表通过 Name、Type、Format、Length、Precision、Value 等列定义输出行包含哪些字段及其元数据和值。",
+        "boundary": "Fields 配置表有多个配置列，不代表步骤按 Limit 生成列；字段和列是行内结构，而行才是被计数生成的记录单位。",
+        "relatedConcepts": [
+          "字段名",
+          "字段类型",
+          "字段值",
+          "记录结构"
+        ]
+      },
+      {
+        "term": "Limit 与持续生成",
+        "definition": "Limit 指定固定模式下要生成的最大行数；Never stop generating rows 允许步骤持续产生行。",
+        "mechanism": "固定模式达到 Limit 后停止；持续模式按配置的间隔继续输出，可用于周期轮询等实时场景。",
+        "boundary": "Limit 不是字段数量或数字字段的值；持续生成只改变停止条件，不改变输出结构单位。",
+        "relatedConcepts": [
+          "最大行数",
+          "Never stop generating rows",
+          "时间间隔",
+          "流式场景"
+        ]
+      },
+      {
+        "term": "null、空字符串与静态常量",
+        "definition": "null 表示没有值，空字符串表示长度为零的字符串，静态常量则是为生成行预先配置的固定字段值。",
+        "mechanism": "Set empty string? 选择 N 时保留 null，选择 Y 时把 null 替换为空字符串；配置 Value 后，生成的行可以携带相同静态值。",
+        "boundary": "null 与空字符串语义不同；默认行为空也不能推导出所有字段都是空字符串，更不能推导出每行会产生随机数字。",
+        "relatedConcepts": [
+          "Set empty string?",
+          "Value",
+          "空值",
+          "常量字段"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "列描述多条记录共享的纵向结构位置，Fields 配置表也以列展示字段属性，但 Limit 控制的不是列数，官方定义明确说输出指定数量的 rows。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "字段是每一行内部的命名属性。步骤可以为输出行配置多个静态字段，但配置多少字段与生成多少行是两个独立维度，题干询问的是生成数量的数据单元。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "Number 是 Fields 表支持的数据类型之一，也可能是字段值的类别；它既不是记录结构单位，也不是 Generate Rows 按 Limit 生成的对象。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "correct",
+        "reason": "官方文档直接说明 Generate rows 输出指定数量的 rows，Limit 指定要生成的最大行数；默认行为空，也可包含静态字段，因此 D 与题干定义完全对应。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "PDI 输入步骤与下游行流",
+      "Limit 行数配置",
+      "Fields 字段元数据配置",
+      "静态测试数据生成",
+      "null 与空字符串语义",
+      "持续生成与实时轮询"
+    ],
+    "commonPitfalls": [
+      "看到 Fields 配置表就误选字段；Fields 决定每行长什么样，Limit 决定生成多少行。",
+      "把表格中的配置列误当输出列数量；Name、Type、Value 等只是描述字段属性的界面列。",
+      "看到 Number 类型就误选数字；Number 是字段类型，不是步骤的输出结构单位。",
+      "把默认空行理解为空字符串；null 只有在 Set empty string? 选择 Y 时才被替换为零长度字符串。",
+      "忽略持续生成选项并绝对化固定行数；持续模式没有固定终点，但仍逐条输出行。"
+    ],
+    "memoryAid": "Limit 数行，Fields 填行；Number 是类型，null 不等于空字符串。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q068-evidence-01",
+      "sourceId": "pentaho-pdi-generate-rows-q068",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview/generate-rows.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Generate rows"
+      },
+      "excerpt": "The **Generate rows** step outputs a specified number of rows. By default, the rows are empty, but they can include static fields.",
+      "excerptSha256": "sha256:901193498fb400bb134735ad493625fde508ea78021e9a5978d485ddb43a24fd",
+      "sourceArtifactSha256": "sha256:ce1278cea031ce31de35fd69ef939e54199f0ef3c3ef952c2ff769dccb5ca3e2",
+      "localRelativePath": "data/ai-trainer-content/questions/q068/evidence/pentaho-generate-rows.md",
+      "retrievedAt": "2026-07-15T23:09:05+08:00",
+      "usageBoundary": "用于直接确认输出单位、默认空行和可选静态字段；empty 只描述默认行内容，不能据此断言所有字段都是空字符串。",
+      "supportsClaims": [
+        "Generate Rows 输出指定数量的行。",
+        "默认生成的行为空。",
+        "生成行可以包含静态字段。",
+        "D 与官方定义直接对应。"
+      ]
+    },
+    {
+      "evidenceId": "q068-evidence-02",
+      "sourceId": "pentaho-pdi-generate-rows-q068",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview/generate-rows.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Generate rows"
+      },
+      "excerpt": "You can use this step to generate a fixed number of rows for testing purposes.",
+      "excerptSha256": "sha256:d590d704e65e8ffe1c082faceb8b070086dd2dbbd599a2b3e1b6830bb725614f",
+      "sourceArtifactSha256": "sha256:ce1278cea031ce31de35fd69ef939e54199f0ef3c3ef952c2ff769dccb5ca3e2",
+      "localRelativePath": "data/ai-trainer-content/questions/q068/evidence/pentaho-generate-rows.md",
+      "retrievedAt": "2026-07-15T23:09:05+08:00",
+      "usageBoundary": "用于说明固定数量行常用于测试；测试用途是示例，不表示该步骤只能在测试场景使用。",
+      "supportsClaims": [
+        "该步骤可以生成固定数量的行。",
+        "行数与测试数据生成场景相关。"
+      ]
+    },
+    {
+      "evidenceId": "q068-evidence-03",
+      "sourceId": "pentaho-pdi-generate-rows-q068",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview/generate-rows.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Generate rows"
+      },
+      "excerpt": "You can also use the step to generate one row as a starting point for your transformation (for example, a row that contains field values used to parameterize SQL).",
+      "excerptSha256": "sha256:80b8dc7e9d1365b5f7f8fb12312c96b5c31089d9c0f13c554ebd2210b38b7c17",
+      "sourceArtifactSha256": "sha256:ce1278cea031ce31de35fd69ef939e54199f0ef3c3ef952c2ff769dccb5ca3e2",
+      "localRelativePath": "data/ai-trainer-content/questions/q068/evidence/pentaho-generate-rows.md",
+      "retrievedAt": "2026-07-15T23:09:05+08:00",
+      "usageBoundary": "用于说明一条行记录可以包含多个字段值并作为转换起点；SQL 参数化只是示例，不属于本题必要配置。",
+      "supportsClaims": [
+        "一行可以包含多个字段值。",
+        "字段属于行内部。",
+        "行与字段不是同一层级。"
+      ]
+    },
+    {
+      "evidenceId": "q068-evidence-04",
+      "sourceId": "pentaho-pdi-generate-rows-q068",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview/generate-rows.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Options"
+      },
+      "excerpt": "Specify the maximum number of rows to generate.",
+      "excerptSha256": "sha256:494aeec2485afd91b77667c0a7ee4cd440c849f9a7b8eb19e4fefca73f0582bf",
+      "sourceArtifactSha256": "sha256:ce1278cea031ce31de35fd69ef939e54199f0ef3c3ef952c2ff769dccb5ca3e2",
+      "localRelativePath": "data/ai-trainer-content/questions/q068/evidence/pentaho-generate-rows.md",
+      "retrievedAt": "2026-07-15T23:09:05+08:00",
+      "usageBoundary": "用于解释 Limit 控制最大生成行数；不把最大值误写成字段数量、字段值或持续模式的停止保证。",
+      "supportsClaims": [
+        "Limit 的计数对象是行。",
+        "固定模式的数量上限作用于输出记录数。"
+      ]
+    },
+    {
+      "evidenceId": "q068-evidence-05",
+      "sourceId": "pentaho-pdi-generate-rows-q068",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview/generate-rows.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Options"
+      },
+      "excerpt": "Select to keep generating rows. This can be useful for real-time use cases such as recurring polling.",
+      "excerptSha256": "sha256:3ebe89a4c9a63551f77437561885cd6f2f80b14e9685604e329f9a8ffa1497ae",
+      "sourceArtifactSha256": "sha256:ce1278cea031ce31de35fd69ef939e54199f0ef3c3ef952c2ff769dccb5ca3e2",
+      "localRelativePath": "data/ai-trainer-content/questions/q068/evidence/pentaho-generate-rows.md",
+      "retrievedAt": "2026-07-15T23:09:05+08:00",
+      "usageBoundary": "用于保留 Never stop generating rows 的持续模式边界；该模式改变停止条件，但输出单位仍是 rows。",
+      "supportsClaims": [
+        "Generate Rows 支持持续生成。",
+        "实时轮询是持续模式的适用示例。",
+        "持续模式不改变行这一输出单位。"
+      ]
+    },
+    {
+      "evidenceId": "q068-evidence-06",
+      "sourceId": "pentaho-pdi-generate-rows-q068",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview/generate-rows.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Fields"
+      },
+      "excerpt": "The Generate rows step includes the following columns to configure the structure and values of the rows you generate.",
+      "excerptSha256": "sha256:041e92f1f3d6e27a33061f84219081d57e33aa18246c8089882d13dcaebc77b0",
+      "sourceArtifactSha256": "sha256:ce1278cea031ce31de35fd69ef939e54199f0ef3c3ef952c2ff769dccb5ca3e2",
+      "localRelativePath": "data/ai-trainer-content/questions/q068/evidence/pentaho-generate-rows.md",
+      "retrievedAt": "2026-07-15T23:09:05+08:00",
+      "usageBoundary": "用于区分配置表的列与输出记录：这些列配置生成行的结构和值，并不表示步骤生成一定数量的列。",
+      "supportsClaims": [
+        "Fields 配置定义生成行的结构和值。",
+        "列和字段属于行结构层。",
+        "A、B 不能替代行作为数量单位。"
+      ]
+    },
+    {
+      "evidenceId": "q068-evidence-07",
+      "sourceId": "pentaho-pdi-generate-rows-q068",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview/generate-rows.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Fields"
+      },
+      "excerpt": "Select **Y** to replace null values with empty strings, or **N** to keep null values.",
+      "excerptSha256": "sha256:948f92be9a5f4e9cdd02348e8b16bf4b76eea6f0e735653442fe7ef55c00b7b8",
+      "sourceArtifactSha256": "sha256:ce1278cea031ce31de35fd69ef939e54199f0ef3c3ef952c2ff769dccb5ca3e2",
+      "localRelativePath": "data/ai-trainer-content/questions/q068/evidence/pentaho-generate-rows.md",
+      "retrievedAt": "2026-07-15T23:09:05+08:00",
+      "usageBoundary": "用于区分 null 与空字符串；Y 和 N 是字段空值转换选项，不能据此把题干的默认空行理解为固定生成空字符串。",
+      "supportsClaims": [
+        "null 可以被保留或转换为空字符串。",
+        "null 与空字符串不是同一值。",
+        "空值设置属于字段内容边界。"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "配置到 N 行输出",
+        "teachingPurpose": "用单一路径展示 Limit 和 Fields 如何进入行生成器并得到 N 条输出记录，直接锁定 D。",
+        "visualElement": "顶部以配置面板、Generate Rows 模块、四张 Row 卡片和青色粗箭头构成主流程。"
+      },
+      {
+        "concept": "行数与字段结构分离",
+        "teachingPurpose": "让学习者区分 Limit 控制多少行与 Fields 定义每行有什么字段，排除列和字段选项。",
+        "visualElement": "左侧配置表与右侧四条同结构记录并列，中央说明 Limit 控制行数、Fields 定义每行结构和值。"
+      },
+      {
+        "concept": "默认空行与静态常量",
+        "teachingPurpose": "说明未配置静态字段时产生空行，配置后产生结构和值相同的行，避免误解为随机数字。",
+        "visualElement": "中下默认与常量卡分别画 N 个空行和携带 DEMO、null、空字符串的相同行。"
+      },
+      {
+        "concept": "null 与空字符串边界",
+        "teachingPurpose": "呈现 Set empty string? 的 Y/N 语义，阻止把 null 与零长度字符串混同。",
+        "visualElement": "中下右侧用两条设置分支对比保留 null 与替换为空字符串。"
+      },
+      {
+        "concept": "四选项层级区别",
+        "teachingPurpose": "把行、列、字段和数字放在同一对比区，明确只有行是生成数量单位。",
+        "visualElement": "底部 A 至 D 四张卡分别解释 Column、Field、Number、Row，D 使用绿色对勾。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview/generate-rows",
+          "decision": "rejected",
+          "reason": "官方页面提供定义、选项表和字段表，但没有一张同时展示配置到 N 行输出、行列字段区别以及 null 与空字符串边界的统一教学图。"
+        }
+      ],
+      "rejectionSummary": "官方 Generate Rows 页面已作为事实证据，但现成页面以文字和配置表为主，无法直接承担四选项层级和数据流关系教学，因此基于官方事实生成原创横版板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "pdi-generate-rows-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q068/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q068/visuals/generated-board-v1.png",
+      "sourceAssetSha256": "sha256:131c34c52394df5c7fc1ff8b5753fbb72c376d41b08db00ab60728df6cc19821",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "structure",
+        "comparison",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q068-teaching.webp",
+    "publishedWebpSha256": "sha256:df6eef746778c71b3ddd37678527269ff0ca2433d710afabdd5fa3c079b73d89",
+    "instructionalSummary": "横版板书用 Limit=N=4 和 Fields 表驱动 Generate Rows，输出四条具有相同字段结构和值的 Row 卡片；中部补充默认空行、静态常量、null 与空字符串转换，底部逐项排除列、字段和数字，并保留持续生成模式仍以行为单位的边界。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "作者分析与封存盲答的 inputContentHash 均为 sha256:19b52f95123a81d7f23f2e581bfcfb3658efd202a5d7f94d9f2718b6dc7b4505。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "作者分析、封存盲答和本次复核均对应第 68 题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者为 author:root/q049-strict-blind，复核者为封存盲答者 reviewer:q068-generate-rows-output-blind-20260715，角色与身份分离。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A至D均有独立分析：列与字段属于行内结构，Number是字段类型或值类别，只有Row是Generate Rows按数量生成的数据单元。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "Generate Rows、行、字段与列、Limit与持续生成、null与空字符串均包含定义、机制、边界及关联概念。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "7条证据均能在已登记的Pentaho Generate rows官方Markdown工件中逐字连续定位；excerpt哈希、工件哈希、sourceId、目录哈希与路径、官方URL、available状态和证据用途全部匹配。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "官方定义直接说明输出指定数量的rows、默认空行可含静态字段；Limit控制最大行数；Fields配置生成行的结构和值；Set empty string?区分保留null与替换为空字符串；Never stop generating rows只改变持续条件。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书绑定配置到N行输出、行数与字段结构分离、默认空行与静态常量、null与空字符串边界以及四选项层级区别，覆盖全部教学目的。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "生成源图为1600×1000 PNG，源图哈希sha256:131c34c52394df5c7fc1ff8b5753fbb72c376d41b08db00ab60728df6cc19821；发布WebP哈希sha256:df6eef746778c71b3ddd37678527269ff0ca2433d710afabdd5fa3c079b73d89，均与作者分析登记一致，提示词文件存在。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "目视复核确认Limit=N=4经Generate Rows输出4条Row；Fields只定义每行Name、Type和Value；null与空字符串的Y/N分支清晰；底部明确持续生成时输出单位仍为行，未把固定Limit绝对化到Never stop模式。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "来源答案、作者原答案、作者建议答案、作者评分答案与封存盲答均为D，复核比较状态为agrees。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者状态为confirmed，correction.required为false，originalAnswer与newAnswer均为D，reason为null且evidenceIds为空，纠错审计完整一致。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "分析、证据和视觉引用均为纯文本、安全项目相对路径及公开HTTPS来源；未发现HTML注入、越界路径或敏感信息。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:023731913466a60da31c63ecbf45b0a028a7c314a9c4de8e63ebe2fafd6efb0a",
+    "independentAnswerContentHash": "sha256:cc9bf84ea870d665b97a4183c627d71400a50c9dd1d931fbaa5a42950bc9a15c",
+    "reviewContentHash": "sha256:77d3be2d25813db7479803264295b29f1875db20597f6856e775c51e3f29b655",
+    "reviewedContentHash": "sha256:023731913466a60da31c63ecbf45b0a028a7c314a9c4de8e63ebe2fafd6efb0a",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-15T23:25:58+08:00"
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 58,
+  "inputContentHash": "sha256:5bb7fbf7ac3a5f770e793db362bcd9f6e5357df89a2758b19bdd799dd722bf52",
+  "reviewerAgent": "reviewer:q058-zero-contact-blind",
+  "reviewStage": "blind-independent-answer",
+  "independentAnswer": "D",
+  "confidence": "high",
+  "rationale": "视频由连续帧和时间关系构成，数据结构通常比单幅图像复杂；跨帧信息可以补充运动、上下文和目标身份线索，也可利用先前帧识别当前帧中被部分遮挡的对象，因此A、B、C都符合视频相对图像的常见特点。视频标注除了单帧空间定位，还要处理帧间一致性、跟踪、时序事件和更大的数据量，通常不会比图像标注更容易，所以说图像标注难度更高的D错误。",
+  "uncertaintyReasons": [],
+  "blindReviewDeclaration": {
+    "authorAnalysisRead": false,
+    "authorIdentityKnown": false,
+    "allowedInputs": [
+      "question",
+      "questionType",
+      "options"
+    ]
+  },
+  "createdAt": "2026-07-15T20:48:09.634+08:00"
+}

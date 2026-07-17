@@ -1,0 +1,350 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 176,
+  "inputContentHash": "sha256:c755aa4d26fa12a988351ba98fb61d5dc4111d96d89bbfca910f53897e1301ab",
+  "authorAgent": "author:q176-recall-confusion-matrix-denominator",
+  "reviewerAgent": "reviewer:q176-blind",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "C",
+  "authorAnswer": "C",
+  "reviewerAnswer": "C",
+  "finalAnswer": "C",
+  "gradingAnswer": "C",
+  "correction": {
+    "required": false,
+    "originalAnswer": "C",
+    "newAnswer": "C",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "机器学习与深度学习",
+    "knowledgePoint": "分类模型评价指标",
+    "secondaryChapter": "混淆矩阵与Precision-Recall",
+    "difficulty": "中等",
+    "tags": [
+      "Recall",
+      "Precision",
+      "混淆矩阵",
+      "TP",
+      "FN",
+      "分类评估"
+    ]
+  },
+  "explanation": {
+    "examPoint": "从混淆矩阵分母辨别Recall与Precision：Recall看真实正类集合，Precision看预测正类集合。",
+    "reasoningSteps": [
+      "先把真实正类分成两部分：预测正确的TP与被漏掉的FN，因此真实正类总数为TP+FN。",
+      "Recall=TP/(TP+FN)，回答‘所有真正正类中，模型找回多少’，所以中文常称召回率、灵敏度或真正率。",
+      "被预测为正的样本由TP与FP组成，TP/(TP+FP)回答‘报出来的正类有多准’，这是Precision，对应A。",
+      "预测误差绝对值均值是MAE，主要作为回归损失或误差指标；模型训练轮数是epoch，均不属于召回率定义。",
+      "在TP与FN保持不变、只改变FP的受控对比中，Precision会变而Recall不变；真实调整阈值通常也会改变TP/FN，因此Recall可能随之变化。",
+      "多分类时可逐类计算Recall，再用macro、micro或weighted汇总；无真实正类时分母为0，必须明确工具的zero_division策略。"
+    ],
+    "terminology": [
+      {
+        "term": "召回率",
+        "definition": "真实正类中被正确预测为正类的比例，Recall=TP/(TP+FN)。",
+        "mechanism": "把真实正类全集作为分母，漏掉一个正类会增加FN并降低召回。",
+        "boundary": "高召回不等于低误报；把更多样本判正可能同时提高FP。",
+        "relatedConcepts": [
+          "灵敏度",
+          "真正率",
+          "漏报率",
+          "TPR"
+        ]
+      },
+      {
+        "term": "精确率",
+        "definition": "所有预测为正的样本中真实为正的比例，Precision=TP/(TP+FP)。",
+        "mechanism": "把预测正类集合做分母，误报FP增加会降低精确率。",
+        "boundary": "中文‘准确率’有时被误用；Accuracy是全体样本预测正确比例，另有定义。",
+        "relatedConcepts": [
+          "查准率",
+          "阳性预测值",
+          "误报",
+          "PR曲线"
+        ]
+      },
+      {
+        "term": "混淆矩阵",
+        "definition": "按真实类别与预测类别交叉统计TP、FN、FP、TN的表格。",
+        "mechanism": "行列分别表示实际与预测，四格可导出Recall、Precision、Specificity和Accuracy。",
+        "boundary": "先确认库的行列约定与正类标签，避免把FP、FN交换。",
+        "relatedConcepts": [
+          "TP",
+          "FN",
+          "FP",
+          "TN"
+        ]
+      },
+      {
+        "term": "假负例",
+        "definition": "真实为正但被预测为负的样本FN，也称漏报。",
+        "mechanism": "FN进入Recall分母但不进入分子，因此FN越多Recall越低。",
+        "boundary": "医疗筛查、安全告警等任务常高度关注FN，但阈值选择仍需权衡FP成本。",
+        "relatedConcepts": [
+          "漏诊",
+          "漏报率",
+          "阈值",
+          "代价敏感学习"
+        ]
+      },
+      {
+        "term": "epoch",
+        "definition": "训练过程对整个训练数据完成一次遍历的计数单位。",
+        "mechanism": "多个batch完成后构成一个epoch，影响优化迭代次数。",
+        "boundary": "epoch是训练过程概念，不是分类预测质量指标。",
+        "relatedConcepts": [
+          "batch",
+          "iteration",
+          "早停",
+          "学习曲线"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "‘被预测为正’确定分母TP+FP，所述比例是Precision，不是Recall。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "误差绝对值的均值是MAE=平均|y−ŷ|，通常用于回归误差。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "correct",
+        "reason": "真实正类总数是TP+FN，被识别出来的是TP，比例正是Recall。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "训练轮数描述epoch或迭代过程，不是分类评估指标。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "Precision",
+      "F1-score",
+      "Specificity",
+      "Accuracy",
+      "ROC-AUC",
+      "PR-AUC",
+      "分类阈值",
+      "macro/micro平均",
+      "zero_division"
+    ],
+    "commonPitfalls": [
+      "只背中文名不看分母；用‘真实正类’与‘预测正类’两个集合定位最可靠。",
+      "把Precision翻成准确率并与Accuracy混淆。",
+      "认为Recall提高必然意味着模型全面变好；降低阈值可能以更多FP为代价。",
+      "类别极不平衡时只看Accuracy，掩盖正类几乎全部漏掉的问题。"
+    ],
+    "memoryAid": "Recall看Real：分母是真实正类TP+FN；Precision看Predicted：分母是预测正类TP+FP。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q176-evidence-01",
+      "sourceId": "sklearn-recall-score-q176",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.recall_score.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "recall_score"
+      },
+      "excerpt": "The recall is the ratio tp / (tp + fn) where tp is the number of true positives and fn the number of false negatives.",
+      "excerptSha256": "sha256:093a39971e6e35e787a7aae85f3295d0999b8df3f9f3118f967f24d002b76d8d",
+      "sourceArtifactSha256": "sha256:39f0983192196ac8b6d799114a7da64c01f3c95a661ffc591815b7aaf604deb4",
+      "localRelativePath": "data/ai-trainer-content/questions/q176/evidence/scikit-learn-recall.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "适用于以指定pos_label定义正类的二分类；多分类汇总还取决于average参数。",
+      "supportsClaims": [
+        "Recall公式为TP除以TP加FN",
+        "C对应公式"
+      ]
+    },
+    {
+      "evidenceId": "q176-evidence-02",
+      "sourceId": "sklearn-recall-score-q176",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.recall_score.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "recall_score"
+      },
+      "excerpt": "The recall is intuitively the ability of the classifier to find all the positive samples.",
+      "excerptSha256": "sha256:99b29524ed1f8d3cfcfb880a36f1029d309eb144d9649b4e0aeb5eb6f9927ebb",
+      "sourceArtifactSha256": "sha256:39f0983192196ac8b6d799114a7da64c01f3c95a661ffc591815b7aaf604deb4",
+      "localRelativePath": "data/ai-trainer-content/questions/q176/evidence/scikit-learn-recall.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "直观表述中的positive samples指按任务定义的真实正类。",
+      "supportsClaims": [
+        "Recall强调找全正类",
+        "FN是Recall关注的漏报"
+      ]
+    },
+    {
+      "evidenceId": "q176-evidence-03",
+      "sourceId": "sklearn-precision-recall-q176",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/auto_examples/model_selection/plot_precision_recall.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Precision-Recall"
+      },
+      "excerpt": "Precision (P) is defined as the number of true positives (T_p) over the number of true positives plus the number of false positives (F_p).",
+      "excerptSha256": "sha256:8ad21b213ea5a73a06ed20d4b4d3291083dfadec552b21fe50b215e681d435fe",
+      "sourceArtifactSha256": "sha256:39f0983192196ac8b6d799114a7da64c01f3c95a661ffc591815b7aaf604deb4",
+      "localRelativePath": "data/ai-trainer-content/questions/q176/evidence/scikit-learn-recall.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "用于区分A与C；不把Precision等同整体Accuracy。",
+      "supportsClaims": [
+        "A定义的是Precision",
+        "Precision分母为TP加FP"
+      ]
+    },
+    {
+      "evidenceId": "q176-evidence-04",
+      "sourceId": "keras-epoch-faq-q176",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://keras.io/getting_started/faq/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "What do sample, batch, and epoch mean?"
+      },
+      "excerpt": "Epoch: an arbitrary cutoff, generally defined as \"one pass over the entire dataset\"",
+      "excerptSha256": "sha256:74aa7449fa0de332ab011a799ef1308d34bee842193219246666c41312d31aac",
+      "sourceArtifactSha256": "sha256:39f0983192196ac8b6d799114a7da64c01f3c95a661ffc591815b7aaf604deb4",
+      "localRelativePath": "data/ai-trainer-content/questions/q176/evidence/scikit-learn-recall.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "说明epoch的训练过程语义，用于排除D；不同框架在无限数据流下可人为定义epoch边界。",
+      "supportsClaims": [
+        "训练轮数对应epoch",
+        "D不是Recall"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "混淆矩阵",
+        "teachingPurpose": "从真实/预测两轴定位TP、FN、FP、TN。",
+        "visualElement": "左侧2×2矩阵与真实正类行、预测正类列的双色圈选。"
+      },
+      {
+        "concept": "分母辨析",
+        "teachingPurpose": "直观看出Recall与Precision只有分母集合不同。",
+        "visualElement": "TP/(TP+FN)和TP/(TP+FP)两条箭头及FP变化实验。"
+      },
+      {
+        "concept": "选项边界",
+        "teachingPurpose": "把Precision、MAE、Recall和epoch分别归类。",
+        "visualElement": "底部A-D卡、公式、回归散点和训练轮次示意。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.recall_score.html",
+          "decision": "rejected",
+          "reason": "官方API有精确公式与参数边界，但没有混淆矩阵分母圈选的单屏教学图。"
+        },
+        {
+          "sourceUrl": "https://scikit-learn.org/stable/auto_examples/model_selection/plot_precision_recall.html",
+          "decision": "rejected",
+          "reason": "示例重点是PR曲线，不能直接解释四个选项及FN风险。"
+        }
+      ],
+      "rejectionSummary": "官方资料能核验公式但不提供符合本题四选项的混淆矩阵综合板书，因此生成横版图。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q176/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q176/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:8e49618490f04104a06af7c838bb492cc28a0a2337d77a290b02504f19ae7190",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "data-relationship",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q176-teaching.webp",
+    "publishedWebpSha256": "sha256:c947311539047c94f498bd5f6f0ad4c0077e5a1333a78ba0721fc5dfd656e274",
+    "instructionalSummary": "用混淆矩阵真实正类行与预测正类列锁定两个分母，再以FP变化实验和四选项卡区分Recall、Precision、MAE与epoch。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "分析和封存盲答均绑定第176题输入哈希。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "题号与q176目录一致。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者、盲审、资料检索和写后审校身份分离。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "Precision、MAE、Recall和epoch均以公式或过程逐项覆盖。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "Recall、Precision、混淆矩阵、FN和epoch均具备定义、机制、边界与关联概念。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "scikit-learn与Keras官方资料含URL、章节、逐字摘录和SHA-256。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "官方资料直接给出Recall与Precision公式，并支持epoch训练轮次语义。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书以混淆矩阵行列圈选、两个分母、受控FP对比、FN风险和四项卡完成解释。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "重绘后的1600×1000源图、提示词和发布WebP路径及SHA-256完整。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "独立审校发现阈值措辞绝对化，已改为固定TP/FN只改FP的受控对比，并明确实际调阈值可能改变Recall；公式与数值复核通过。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "历史答案、作者答案、盲审答案和计分答案均为C。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "无需纠错，原新答案均为C。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "未发现HTML注入、凭据、隐私或不安全链接。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:3842a1be2ad98e9557b2778f8538c3c0ae5775b65bf11445044b9421a69ff71e",
+    "independentAnswerContentHash": "sha256:fc66671d75bf7a1d46ba14c75ef02f621efa80d4378dc5ff94eb091864ee26a7",
+    "reviewContentHash": "sha256:231deb5e65c571b9870892bb5fd72e64b908dd30dc588730148428b99260c210",
+    "reviewedContentHash": "sha256:3842a1be2ad98e9557b2778f8538c3c0ae5775b65bf11445044b9421a69ff71e",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-17T04:14:00+08:00"
+}

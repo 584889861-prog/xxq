@@ -1,0 +1,40 @@
+Create one original 1600×1000 landscape classroom whiteboard teaching diagram in Chinese. It must look like a real teacher's neat marker board: warm off-white board, dark navy handwritten headings, blue structural lines, teal process arrows, orange emphasis, green correct answer, muted red incorrect boundaries. Dense but highly legible, balanced whitespace, no photo, no decorative mascot, no corporate logo, no TensorFlow logo, no watermark. Every box must communicate a relationship through diagrams, arrows, device icons, batches, model blocks, gradients or stage timelines; do not make a poster made only of paragraphs.
+
+Exact main title: “TensorFlow 分布式计算：多个设备一起完成任务”
+
+Top definition strip, with three small device drawings (GPU, networked server, TPU) feeding a large green result box:
+“多个 GPU / 多台机器 / TPU 协同” → “分布式计算（A）”
+Add a small caution note: “跨平台 ≠ 必然分布式；多设备/多节点协同才是判断依据”
+
+Main left panel, occupying about 55% width, title: “路径一：同步数据并行” and subtitle “MultiWorkerMirroredStrategy”. Draw a coordinator/strategy box labeled “集群配置 TF_CONFIG” sending work to three clearly separate worker columns:
+- “Worker 0 / GPU 0”, “Worker 1 / GPU 1”, “Worker 2 / GPU 2”
+- above them split one global batch into “数据分片 0”, “数据分片 1”, “数据分片 2”
+- inside every worker draw the same small neural-network block labeled “同一模型副本”
+- below each worker produce “梯度 g0”, “梯度 g1”, “梯度 g2”
+- three thick arrows converge into a central circular node labeled “Collective All-Reduce / 梯度聚合”
+- arrows return the same “同步参数” to all three model replicas
+- add one concise formula-like note: “同模型 + 不同数据分片 + 每步同步梯度”
+
+Main right upper panel, title: “路径二：参数服务器架构” and subtitle “ParameterServerStrategy”. Draw a distinct architecture, not merged with the All-Reduce panel:
+- top box “Coordinator / 调度训练任务”
+- arrows to “Worker A” and “Worker B”, each computing gradients
+- workers read/update two stacked storage boxes “Parameter Server 0” and “Parameter Server 1”, each containing variable blocks θ1, θ2
+- add labels “变量集中保存/分片”, “远程 worker 执行”, and “默认可异步更新”
+
+Middle-right comparison strip with two side-by-side concept cards:
+1. “数据并行” with a full model copied on three devices and different batch slices. Exact definition: “样本分片；每台设备保存模型副本”
+2. “模型并行” with one large model visibly cut into three connected layer blocks on three devices. Exact definition: “模型变量/计算分片到不同设备” and a small tag “DTensor Mesh + Layout”
+Use arrows to show both are lower-level schemes under the large umbrella label “分布式训练”.
+
+Bottom-left mini timeline card, title: “流水线不是上位答案”. Draw Stage 1 preprocessing for step s+1 overlapping on a time axis with Stage 2 model execution for step s. Exact note: “流水线：相邻阶段重叠；可以参与分布式系统，但不等于多节点协同的总称”
+
+Bottom full-width four option cards, equal size and clearly separated:
+- “A 分布式计算” in green with a large check mark and caption “多设备/多机器协同”
+- “B 垂直式计算” muted red with X and caption “不是此处官方分类”
+- “C 单独计算” muted red with X and caption “无跨节点协同”
+- “D 流水式计算” muted red with X and caption “只描述阶段重叠”
+
+At the very bottom add a compact memory chain with icons and arrows:
+“分数据/模型 → 多 Worker/GPU 计算 → 同步聚合或参数服务器更新 → 得到同一训练结果”
+
+Important semantic constraints: Do not show a central coordinator as the gradient aggregator for MultiWorkerMirroredStrategy; the All-Reduce node is a collective synchronization mechanism. Keep the ParameterServerStrategy branch visually separate. Do not imply model parallelism is the default behavior of MultiWorkerMirroredStrategy. Do not imply every distributed job is a pipeline. Only option A is green/correct; B, C and D must be visibly incorrect. Chinese typography must be clear and correctly spelled.

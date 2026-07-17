@@ -1,0 +1,54 @@
+Use case: scientific-educational
+Asset type: Chinese machine-learning classroom board
+Primary request: create a polished 1600×1000 landscape teaching board that answers which concept measures model prediction quality “on average.”
+Audience: vocational AI trainer exam learners; the board must be readable at a glance and mathematically correct.
+Scene/backdrop: warm off-white classroom board with a subtle paper grain, navy and teal ink, restrained amber highlights, clean margins.
+Style/medium: crisp hand-drawn scientific infographic, vector-like lines, consistent rounded cards, readable Chinese typography, no decorative characters.
+Composition/framing: 1600×1000 landscape. Top title band. Main upper two-thirds is a left-to-right causal chain. Bottom third is a four-card A–D option locator. Generous whitespace; formulas are large and centered.
+
+Required main chain:
+1. Start with one labeled sample pair in a blue card: "单个样本 (xᵢ, yᵢ)".
+2. Arrow to a decision-function card: "决策函数 f" and "ŷᵢ = f(xᵢ)". Add a small note: "产生预测".
+3. Arrow to a loss-function card: "单样本损失" and "L(yᵢ, f(xᵢ))". Add a small note: "一次预测的好坏".
+4. Arrow to a training-set-average card: "经验风险" and "Rₑₘₚ(f) = (1/n) Σᵢ L(yᵢ, f(xᵢ))". Add a small note: "训练集上可计算的平均".
+5. From a separate cloud/card above labeled "真实数据分布 P(X,Y)", draw a downward expectation arrow labeled "取期望 E" into a prominent teal destination card: "风险函数" and "R(f) = E₍X,Y₎~P [L(Y, f(X))]". Add the exact highlighted conclusion: "平均意义下模型预测的好坏".
+6. Connect the empirical-risk card toward the risk-function card with a dashed arrow labeled "用样本平均估计分布期望". Make clear that empirical risk is a finite-sample proxy while risk is the population-average target.
+
+Required option locator, four equal cards across the bottom:
+- "A 决策函数" / "输入 → 预测" / amber × / "不是平均度量"
+- "B 风险函数" / "分布上的期望损失" / large green ✓ / "平均意义下"
+- "C 损失函数" / "单个样本或一次预测" / amber × / "尚未求平均"
+- "D 输入函数" / "不是本题评价概念" / gray × / "不度量预测好坏"
+
+Text (render verbatim, no extra characters):
+"平均意义下，谁度量模型预测的好坏？"
+"单个样本 (xᵢ, yᵢ)"
+"决策函数 f"
+"ŷᵢ = f(xᵢ)"
+"产生预测"
+"单样本损失"
+"L(yᵢ, f(xᵢ))"
+"一次预测的好坏"
+"经验风险"
+"Rₑₘₚ(f) = (1/n) Σᵢ L(yᵢ, f(xᵢ))"
+"训练集上可计算的平均"
+"真实数据分布 P(X,Y)"
+"取期望 E"
+"风险函数"
+"R(f) = E₍X,Y₎~P [L(Y, f(X))]"
+"平均意义下模型预测的好坏"
+"用样本平均估计分布期望"
+"A 决策函数"
+"输入 → 预测"
+"不是平均度量"
+"B 风险函数"
+"分布上的期望损失"
+"平均意义下"
+"C 损失函数"
+"单个样本或一次预测"
+"尚未求平均"
+"D 输入函数"
+"不是本题评价概念"
+"不度量预测好坏"
+
+Constraints: mathematically correct; use clear arrows and hierarchy; only B receives a green check; no logos, no watermark, no tiny footnotes, no pseudo-text, no misspelled formulas, no 3D effects, no gradients that reduce readability.

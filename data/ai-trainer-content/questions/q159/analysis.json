@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 159,
+  "inputContentHash": "sha256:758aefe72696f566094668afad1d58f41bf1fe3d9cdf7a379fcf99849814472b",
+  "authorAgent": "author:q159-cell-instance-annotation",
+  "classification": {
+    "chapter": "数据采集清洗与标注",
+    "knowledgePoint": "细胞实例分割标注规则",
+    "secondaryChapter": "图像分割与质量控制",
+    "difficulty": "中等",
+    "tags": ["人工智能训练师初赛", "细胞标注", "实例分割", "边界处理"]
+  },
+  "answerDecision": {
+    "originalAnswer": "D",
+    "proposedAnswer": "D",
+    "gradingAnswer": "D",
+    "status": "confirmed",
+    "reason": "细胞实例标注要求每个细胞拥有独立实例标签和轮廓；重叠边界也要分解为不同对象。D只标一个会把真实的多个实例变成一个标签，造成漏标或合并实例，直接破坏计数与实例掩膜，因此不属于标注规则。",
+    "correction": {"required": false, "originalAnswer": "D", "newAnswer": "D", "reason": null, "evidenceIds": []}
+  },
+  "explanation": {
+    "examPoint": "用实例分割语义判断规则：一个细胞对应一个实例ID；完整、边缘和重叠目标都应按统一项目规范处理，不能无规则漏标或合并。",
+    "reasoningSteps": [
+      "先确认任务是细胞实例级标注，而不是只把所有细胞像素涂成同一语义类别；实例任务还要区分同类对象身份。",
+      "实例掩膜通常以0表示背景、1/2/3等正整数表示不同ROI；不同细胞必须能在掩膜和轮廓输出中被分别识别。",
+      "完整细胞逐个加标签是实例标注的基本完整性要求，因此A属于规则。",
+      "触及图像边缘的细胞必须被处理：项目可以规定标可见部分、标记truncated或明确ignore，但同一数据集必须采用一致口径，因此B属于规则。",
+      "重叠不等于同一个实例。边界相交时应依据形态或项目规则分开轮廓；官方算法文档也会在边界重叠时执行消解，因此C属于规则。",
+      "D只标其中一个或合并为一个轮廓，会把真实数量2变成标签数量1，形成漏标、合并实例和错误训练信号，所以D是不属于规则的一项。"
+    ],
+    "terminology": [
+      {
+        "term": "实例分割",
+        "definition": "同时判断像素类别并区分同类别中每一个对象身份的图像分割任务。",
+        "mechanism": "为每个对象生成独立掩膜、轮廓或实例ID，使模型能够定位、计数和分别描述对象。",
+        "boundary": "不同实例即使同属“细胞”类别也不能共用同一个ID；这与只输出类别像素的语义分割不同。",
+        "relatedConcepts": ["实例ID", "ROI", "掩膜", "轮廓", "对象检测"]
+      },
+      {
+        "term": "实例掩膜",
+        "definition": "与原图空间对齐的标签数组，背景通常为0，每个对象使用独立正整数标签。",
+        "mechanism": "同一标签值的像素构成一个ROI，不同标签值把相邻或重叠细胞区分成不同训练目标。",
+        "boundary": "标签数值大小本身通常没有类别顺序意义；关键是同一实例内部一致、不同实例互异。",
+        "relatedConcepts": ["label mask", "像素标签", "ROI labels", "连通域"]
+      },
+      {
+        "term": "截断目标",
+        "definition": "目标有一部分超出图像边界，只能观察到可见区域的实例。",
+        "mechanism": "规范可要求勾勒可见部分、附加truncated属性，或在满足阈值时标为ignore，并在全数据集保持一致。",
+        "boundary": "具体处理方式依项目目的和可见比例而变，但“明确处理”不等于随意漏掉。",
+        "relatedConcepts": ["truncated", "ignore region", "可见比例", "边界一致性"]
+      },
+      {
+        "term": "重叠消解",
+        "definition": "当两个或更多实例边界相交或遮挡时，推断并分别记录各自轮廓和身份的过程。",
+        "mechanism": "结合可见边界、细胞核、形态先验或分水岭/Voronoi类方法，将交叠区域分配给不同实例。",
+        "boundary": "不可见部分的推断尺度由标注规范决定；不能为了省事把多个实例合并或只留一个。",
+        "relatedConcepts": ["遮挡", "轮廓", "Voronoi", "分水岭", "合并实例"]
+      }
+    ],
+    "optionAnalyses": [
+      {"optionKey": "A", "conclusion": "incorrect", "reason": "逐细胞建立独立标签/实例ID是实例标注的核心完整性规则，能支持单体计数、轮廓学习和质量追踪。"},
+      {"optionKey": "B", "conclusion": "incorrect", "reason": "边缘细胞必须按项目统一规则处理；可以标可见部分、标记截断或明确忽略，但不能无规则遗漏，故属于规则范围。"},
+      {"optionKey": "C", "conclusion": "incorrect", "reason": "重叠细胞仍是不同实例，需要分别记录轮廓或实例ID；边界相交时要消解，而不是合并。"},
+      {"optionKey": "D", "conclusion": "correct", "reason": "重叠时只标一个会漏掉其余实例，或把多个对象合并为一个标签，使实例计数、掩膜和模型监督全部失真，因此不属于正确规则。"}
+    ],
+    "relatedKnowledgePoints": ["语义分割", "实例分割", "目标检测", "ROI", "分水岭算法", "截断目标", "遮挡处理", "漏标与合并错误"],
+    "commonPitfalls": [
+      "把语义分割“同类同色”规则误用于实例分割，导致相邻细胞共用ID。",
+      "看到细胞重叠就把交叠区域合并，忽略真实对象数量。",
+      "把边缘细胞一律漏掉；正确做法是按项目规则统一标可见、截断或ignore。",
+      "只检查轮廓是否闭合，不检查实例数是否与图中真实细胞数一致。"
+    ],
+    "memoryAid": "一细胞一ID；边缘有规则，重叠要拆开，只标一个就是漏标。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q159-evidence-01",
+      "sourceId": "10x-xenium-cell-segmentation-q159",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://www.10xgenomics.com/support/software/xenium-onboard-analysis/latest/algorithms-overview/segmentation",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "Nucleus and Cell Segmentation Algorithms"},
+      "excerpt": "The goal of cell segmentation is to approximate boundaries between cells so that transcripts can be assigned to cells.",
+      "excerptSha256": "sha256:989dfd77a818cbadabc9a2631dbbbbee7ac75d149482c9090d89102e2622dbff",
+      "sourceArtifactSha256": "sha256:6d06e9d5001d62623387586b8217fe0c7aa672cd4bf28c95fb9c02d66e875689",
+      "localRelativePath": "data/ai-trainer-content/questions/q159/evidence/official-cell-instance-segmentation.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持细胞分割需要近似细胞之间的边界；该产品的下游转录本分配不是所有细胞标注项目的唯一目的。",
+      "supportsClaims": ["细胞之间需要可区分的边界"]
+    },
+    {
+      "evidenceId": "q159-evidence-02",
+      "sourceId": "10x-xenium-cell-segmentation-q159",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.10xgenomics.com/support/software/xenium-onboard-analysis/latest/algorithms-overview/segmentation",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "Nuclear expansion"},
+      "excerpt": "If cell boundaries overlap during expansion, they are resolved using an algorithm that is conceptually similar to Voronoi tessellation.",
+      "excerptSha256": "sha256:08b113d649531f997d8a69d171592cfedd9247cad4d47cb0c0d1b5aedb56af61",
+      "sourceArtifactSha256": "sha256:6d06e9d5001d62623387586b8217fe0c7aa672cd4bf28c95fb9c02d66e875689",
+      "localRelativePath": "data/ai-trainer-content/questions/q159/evidence/official-cell-instance-segmentation.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持重叠边界需要消解；Voronoi仅是该算法的概念实现，不规定人工标注必须使用同一算法。",
+      "supportsClaims": ["重叠细胞边界应被分别处理而非只保留一个"]
+    },
+    {
+      "evidenceId": "q159-evidence-03",
+      "sourceId": "10x-xenium-cell-segmentation-q159",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.10xgenomics.com/support/software/xenium-onboard-analysis/latest/algorithms-overview/segmentation",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "Segmentation mask and polygon outputs"},
+      "excerpt": "Nucleus and cell boundary polygons are also provided in the outputs.",
+      "excerptSha256": "sha256:698e0c68f437076da0a593d68467f7115596475e3a75453c4a4e563946b63bd4",
+      "sourceArtifactSha256": "sha256:6d06e9d5001d62623387586b8217fe0c7aa672cd4bf28c95fb9c02d66e875689",
+      "localRelativePath": "data/ai-trainer-content/questions/q159/evidence/official-cell-instance-segmentation.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持输出包含细胞边界多边形；具体格式和维度属于Xenium实现。",
+      "supportsClaims": ["细胞实例可由独立边界多边形表示"]
+    },
+    {
+      "evidenceId": "q159-evidence-04",
+      "sourceId": "cellpose-outputs-q159",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://cellpose.readthedocs.io/en/latest/outputs.html",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "in a notebook"},
+      "excerpt": "All pixels which converge to the same point are assigned the same label in the masks output, of size (Lz x) Ly x Lx (0 = NO ROI; 1,2,… = ROI labels).",
+      "excerptSha256": "sha256:2302c2ba762f0078a3452681fc50a309f4b77a476f84b4d7d77559b24aa0e7e1",
+      "sourceArtifactSha256": "sha256:6d06e9d5001d62623387586b8217fe0c7aa672cd4bf28c95fb9c02d66e875689",
+      "localRelativePath": "data/ai-trainer-content/questions/q159/evidence/official-cell-instance-segmentation.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持掩膜用不同正整数表示ROI；Cellpose聚合机制不等于所有人工标注软件的实现。",
+      "supportsClaims": ["实例掩膜以独立标签区分ROI"]
+    },
+    {
+      "evidenceId": "q159-evidence-05",
+      "sourceId": "cellpose-outputs-q159",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://cellpose.readthedocs.io/en/latest/outputs.html",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "_seg.npy output"},
+      "excerpt": "masks : each pixel in the image is assigned to an ROI (0 = NO ROI; 1,2,… = ROI labels)",
+      "excerptSha256": "sha256:03fddbced7f7dbe9ed00b85032405e58e566cf3668dd2c2453dd434607558c45",
+      "sourceArtifactSha256": "sha256:6d06e9d5001d62623387586b8217fe0c7aa672cd4bf28c95fb9c02d66e875689",
+      "localRelativePath": "data/ai-trainer-content/questions/q159/evidence/official-cell-instance-segmentation.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持ROI标签编码；不规定边缘实例的具体纳入阈值。",
+      "supportsClaims": ["不同细胞实例需要可区分的ROI标签"]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {"concept": "一细胞一实例ID", "teachingPurpose": "通过三个完整细胞及标签矩阵说明不同对象使用不同正整数。", "visualElement": "左上三细胞彩色轮廓、ID=1/2/3和实例掩膜矩阵。"},
+      {"concept": "边缘截断目标的一致处理", "teachingPurpose": "展示可见部分、truncated和ignore三种项目规则的共同边界。", "visualElement": "左中截断细胞和三张规则卡汇入同一项目保持一致。"},
+      {"concept": "重叠实例消解", "teachingPurpose": "对比两个独立轮廓与合并/漏标错误，直观看出D的后果。", "visualElement": "中部蓝紫重叠细胞、两个实例掩膜和红叉错误分支。"},
+      {"concept": "语义分割与实例分割区别", "teachingPurpose": "解释同类同色不等于同一实例，本题关注实例级规则。", "visualElement": "右侧同类绿色语义掩膜与多色实例ID对比。"},
+      {"concept": "实例漏标的训练影响", "teachingPurpose": "用真实2个、标签1个的计数变化说明漏标破坏监督信号。", "visualElement": "底部质检流程和计数2→1示例。"}
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {"sourceUrl": "https://www.10xgenomics.com/support/software/xenium-onboard-analysis/latest/algorithms-overview/segmentation", "decision": "rejected", "reason": "官方页面含算法示例图，但不能同时讲解人工标注的边缘规则、四选项和漏标质检流程。"},
+        {"sourceUrl": "https://cellpose.readthedocs.io/en/latest/outputs.html", "decision": "rejected", "reason": "官方输出文档解释ROI标签编码，但缺少重叠只标一个的错误对照和选项边界。"}
+      ],
+      "rejectionSummary": "以官方实例掩膜与边界资料核验概念，生成横版白板整合完整、边缘、重叠、分割类型和质检。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q159/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q159/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:642cf46ab6d1245b1d023fcd248299e6412fd3d1503822b1305440cefaa7bcc2",
+      "requiredStructures": ["flow", "process", "comparison", "data-relationship", "relationships", "arrows"]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q159-teaching.webp",
+    "publishedWebpSha256": "sha256:0aec1418681c83f468ab314bfd0a6f50c67a176ee45b1e9094bfdc41da4b73c0",
+    "instructionalSummary": "横版板书用实例ID、边缘规则、重叠掩膜、语义/实例分割对比和计数错误解释为什么选D。"
+  },
+  "createdAt": "2026-07-16T00:00:00Z"
+}

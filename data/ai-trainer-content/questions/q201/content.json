@@ -1,0 +1,325 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 201,
+  "inputContentHash": "sha256:9927fbe8cb41f2a448f02de3afc4ee5decdc2bba5288be629bf485d67a332a0b",
+  "authorAgent": "author:q201-imagenet-scale-boundary",
+  "reviewerAgent": "reviewer:q201-blind",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "C",
+  "authorAnswer": "C",
+  "reviewerAnswer": "C",
+  "finalAnswer": "C",
+  "gradingAnswer": "C",
+  "correction": {
+    "required": false,
+    "originalAnswer": "C",
+    "newAnswer": "C",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "计算机视觉数据集",
+    "knowledgePoint": "ImageNet规模与ILSVRC子集边界",
+    "secondaryChapter": "数据集版本、子集和数量级",
+    "difficulty": "中等",
+    "tags": [
+      "ImageNet",
+      "ILSVRC",
+      "synset",
+      "数据集子集",
+      "数量级",
+      "科学计数法",
+      "计算机视觉"
+    ]
+  },
+  "explanation": {
+    "examPoint": "先辨认题干对象是ImageNet全量项目还是ILSVRC竞赛子集，再用科学计数法判定图像数量级。",
+    "reasoningSteps": [
+      "ImageNet是按WordNet synset组织的大规模图像数据库，项目全量与某个竞赛任务使用的子集不是同一个统计对象。",
+      "官方下载页统计14,197,122张图像和21,841个synset；14,197,122约等于1.42×10^7，落在千万量级。",
+      "ILSVRC分类任务从ImageNet抽取1000个类别和约120万张训练图像；1.2×10^6属于百万量级，解释了B的迷惑性。",
+      "2009年论文早期版本约320万张，后续项目持续增加类别和图像，所以具体数字依赖版本，但当前全量仍落在10^7数量级。",
+      "选项只比较数量级：10^4是万、10^6是百万、10^7是千万、10^8是亿；全量项目应选C。",
+      "若题干改成‘ILSVRC分类训练集’，答案才会转为B；做题不能把常用训练子集的数字移植给母数据集。"
+    ],
+    "terminology": [
+      {
+        "term": "ImageNet",
+        "definition": "按WordNet概念层级组织并为大量概念收集标注图像的计算机视觉数据库项目。",
+        "mechanism": "每个概念节点关联一个synset，图像按概念收集、清洗并形成可供研究使用的数据集合。",
+        "boundary": "ImageNet项目全量不等于任何一届ILSVRC的训练、验证或测试子集。",
+        "relatedConcepts": [
+          "WordNet",
+          "synset",
+          "图像分类",
+          "数据集版本",
+          "层级标签"
+        ]
+      },
+      {
+        "term": "Synset",
+        "definition": "WordNet中表达同一概念的一组同义词及其概念节点。",
+        "mechanism": "ImageNet以synset作为类别索引，把同一视觉概念的图像归到对应节点。",
+        "boundary": "synset数量不是图像数量；一个synset通常关联多张图像。",
+        "relatedConcepts": [
+          "semantic hierarchy",
+          "class label",
+          "WordNet ID",
+          "n01440764"
+        ]
+      },
+      {
+        "term": "ILSVRC",
+        "definition": "ImageNet Large Scale Visual Recognition Challenge，使用ImageNet特定子集组织的大规模视觉识别竞赛。",
+        "mechanism": "竞赛按任务选定类别、训练集、验证集和测试集，并统一评测分类或检测结果。",
+        "boundary": "常见的1000类、约120万训练图像是分类竞赛子集参数，不是ImageNet全量规模。",
+        "relatedConcepts": [
+          "ImageNet-1K",
+          "train split",
+          "validation set",
+          "top-1",
+          "top-5"
+        ]
+      },
+      {
+        "term": "数量级",
+        "definition": "用10的幂表示数值大致规模的比较方法。",
+        "mechanism": "先把数写成a×10^n且1≤a<10，再根据指数n对应万、百万、千万或亿。",
+        "boundary": "数量级题不要求死记最后一位；但不能跨越10倍边界或混用不同统计对象。",
+        "relatedConcepts": [
+          "scientific notation",
+          "10^6",
+          "10^7",
+          "scale",
+          "order of magnitude"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "万张约10^4，比ImageNet全量约1.42×10^7小三个数量级。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "百万张与ILSVRC 1000类训练子集约120万张相符，但题干问的是ImageNet项目全量。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "correct",
+        "reason": "官方下载页约1419.7万张，即1.42×10^7，属于千万量级。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "亿张从10^8开始，比当前官方全量统计高一个数量级。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "WordNet概念层级",
+      "ImageNet-1K",
+      "训练/验证/测试划分",
+      "数据集版本漂移",
+      "科学计数法",
+      "数量级估算",
+      "类别数与样本数",
+      "benchmark子集"
+    ],
+    "commonPitfalls": [
+      "把ImageNet-1K或ILSVRC训练集简称ImageNet后，误把120万当作项目全量。",
+      "只记住某篇论文或某一年快照的精确数字，忽略版本变化。",
+      "把21,841个synset误读成图像数量。",
+      "不写科学计数法，凭‘很多’直接猜亿级。"
+    ],
+    "memoryAid": "先问全量还是子集：ImageNet全量约1.4×10^7选千万；ILSVRC子集约1.2×10^6才选百万。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q201-evidence-01",
+      "sourceId": "imagenet-download-statistics-q201",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.image-net.org/download.php",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Download ImageNet Data"
+      },
+      "excerpt": "14,197,122 images, 21841 synsets indexed.",
+      "excerptSha256": "sha256:c73fc1f9d61b29a0946a2108706a7016db92025001b353b64c9335b1e5c192c1",
+      "sourceArtifactSha256": "sha256:f02daafb9e3770c08221c7c577e590201d93e69c7f07c285efc98344906d7494",
+      "localRelativePath": "data/ai-trainer-content/questions/q201/evidence/imagenet-scale-and-ilsvrc-boundary.txt",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "统计值属于官方下载页当前索引快照；未来可能变化，结论只使用其10^7数量级。",
+      "supportsClaims": [
+        "ImageNet全量约1419.7万张",
+        "C是当前项目全量数量级"
+      ]
+    },
+    {
+      "evidenceId": "q201-evidence-02",
+      "sourceId": "imagenet-ilsvrc2013-dataset-q201",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.image-net.org/challenges/LSVRC/2013/",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Dataset / Classification task"
+      },
+      "excerpt": "The training data is a subset of ImageNet containing the 1000 categories and 1.2 million images.",
+      "excerptSha256": "sha256:5723c7208618f3ceb8d63b7113f295943a64405036563b6cdd88075f4f1e33dc",
+      "sourceArtifactSha256": "sha256:f02daafb9e3770c08221c7c577e590201d93e69c7f07c285efc98344906d7494",
+      "localRelativePath": "data/ai-trainer-content/questions/q201/evidence/imagenet-scale-and-ilsvrc-boundary.txt",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "1.2 million只用于ILSVRC 2013分类训练子集，不能外推为ImageNet项目全量。",
+      "supportsClaims": [
+        "B对应常见竞赛子集",
+        "ILSVRC是ImageNet子集"
+      ]
+    },
+    {
+      "evidenceId": "q201-evidence-03",
+      "sourceId": "imagenet-cvpr2009-q201",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://doi.org/10.1109/CVPR.2009.5206848",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Abstract / early release statistics"
+      },
+      "excerpt": "The current version of ImageNet consists of 12 subtrees with 3.2 million cleanly labeled images spread over 5247 categories.",
+      "excerptSha256": "sha256:65cfa3a5d2ab678c00ac72fd2385ed4e90271952a3744247690ba9f8d1f598ab",
+      "sourceArtifactSha256": "sha256:f02daafb9e3770c08221c7c577e590201d93e69c7f07c285efc98344906d7494",
+      "localRelativePath": "data/ai-trainer-content/questions/q201/evidence/imagenet-scale-and-ilsvrc-boundary.txt",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "早期论文快照用于说明版本演进，不拿3.2M覆盖当前官方索引统计。",
+      "supportsClaims": [
+        "ImageNet规模随版本扩充",
+        "精确数字需要时间边界"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "全量与子集",
+        "teachingPurpose": "先识别统计对象，避免把benchmark子集当母数据集。",
+        "visualElement": "ImageNet大集合与嵌套ILSVRC 2013小集合。"
+      },
+      {
+        "concept": "数量级换算",
+        "teachingPurpose": "把精确数字转成选项所需的10次幂。",
+        "visualElement": "14,197,122→1.4197×10^7与1.2M→1.2×10^6箭头。"
+      },
+      {
+        "concept": "版本变化",
+        "teachingPurpose": "理解精确规模不是永恒常数。",
+        "visualElement": "2009约3.2M到当前约14.2M的时间轴。"
+      },
+      {
+        "concept": "选项边界",
+        "teachingPurpose": "直观看出万、百万、千万和亿的阶梯差。",
+        "visualElement": "10^4、10^6、10^7、10^8阶梯及A-D卡。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.image-net.org/download.php",
+          "decision": "rejected",
+          "reason": "官方下载页提供全量统计，但没有解释ILSVRC子集和数量级换算。"
+        },
+        {
+          "sourceUrl": "https://www.image-net.org/challenges/LSVRC/2013/",
+          "decision": "rejected",
+          "reason": "竞赛页提供1.2M子集事实，但没有全量集合、版本轴和四个数量级的同屏对照。"
+        }
+      ],
+      "rejectionSummary": "官方页面用于证据，另生成全量/子集集合图、版本轴、数量级阶梯和做题流程板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q201/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q201/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:0519bfaac38c2b8afd7a940411005d0393bbfca0f687ce80a4924fa1769293f6",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "data-relationship",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q201-teaching.webp",
+    "publishedWebpSha256": "sha256:6d38390eaa9e42942276a4f8d20b55b196bc1f508a26bb462d992478cc03071a",
+    "instructionalSummary": "用ImageNet全量集合、ILSVRC子集、版本轴和10次幂阶梯说明C，并解释B为何容易误选。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "正式500题库、封存盲答与分析均绑定第201题输入哈希。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "题号、ImageNet规模题干、四个数量级和历史C一致。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者、盲答、来源检索和写后复核身份分离。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "万、百万、千万和亿均用10次幂及对象边界解释。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "ImageNet、synset、ILSVRC与数量级均含定义、机制和边界。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "ImageNet官方下载页、ILSVRC官方页和CVPR论文均有URL、定位、短摘录与SHA-256。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "官方统计直接支持全量约14.2M，竞赛页直接证明1.2M是子集。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "图绑定全量/子集集合、科学计数法、版本轴和数量级阶梯。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "1600×1000源PNG、提示词、WebP和声明哈希一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "14,197,122与1.2M的指数、集合嵌套和A-D数量级均准确；复核发现的旧年份标签已改为核验于2026-07。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "历史、盲答、作者、复核和计分答案均为C。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "原答案C经独立复核保留，没有答案修正。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "只展示公开数据集统计与示意缩略图，不含凭据或个人敏感数据。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:10e23a04733ef1c977d8f29844c9c9ece72da278dca3f32c0e59d546dea98783",
+    "independentAnswerContentHash": "sha256:c802db127f38b2b8584eab30c7b746f99b6a0e0c11594643a34a11888b51aa81",
+    "reviewContentHash": "sha256:08f0612160c95a264b2eb00b45c6d0378cf4b13106881d708e9376c61ec68897",
+    "reviewedContentHash": "sha256:10e23a04733ef1c977d8f29844c9c9ece72da278dca3f32c0e59d546dea98783",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-17T16:20:00+08:00"
+}

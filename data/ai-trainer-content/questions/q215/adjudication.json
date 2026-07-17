@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 215,
+  "inputContentHash": "sha256:2066f3b3e90cac275b358027f1feb1f3cf44cfcde5732524bc76dc96627b24fd",
+  "authorAgent": "author:q215-distributed-parallelism-correction",
+  "reviewerAgent": "reviewer:q215-blind",
+  "adjudicatorAgent": "adjudicator:q215-official-parallelism-taxonomy",
+  "analysisContentHash": "sha256:cdbbbfd0c286b7b1e0c2726244d632c248ce2a4ebd9379d475bc6d16fb5d14de",
+  "reviewContentHash": "sha256:8b6cb6585d26615e56c91b6240b13a2cc52412e0c5acb67b3db3213dd2e12162",
+  "issueSummary": "原始题库答案为B‘数据并行’，作者分析与封存盲答均选择D‘键盘并行’；需依据NVIDIA和PyTorch官方资料裁决标准分布式训练并行类型并完成B到D纠错审计。",
+  "competingAnswers": [
+    {
+      "role": "source",
+      "answer": "B",
+      "rationale": "正式题库记录原答案为B‘数据并行’。"
+    },
+    {
+      "role": "author",
+      "answer": "D",
+      "rationale": "NVIDIA明确把数据并行、张量/流水线模型并行及组合并行作为正式策略；D‘键盘并行’没有定义任何数据、模型或任务切分机制。"
+    },
+    {
+      "role": "reviewer",
+      "answer": "D",
+      "rationale": "盲审未读取作者分析，独立判断A、B、C均属于常见分布式训练并行方式，只有D不属于标准类型。"
+    }
+  ],
+  "decision": {
+    "status": "corrected",
+    "originalAnswer": "B",
+    "finalAnswer": "D",
+    "gradingAnswer": "D",
+    "correction": {
+      "required": true,
+      "originalAnswer": "B",
+      "newAnswer": "D",
+      "reason": "NVIDIA Megatron官方指南明确把数据并行定义为复制模型并拆分batch，把张量并行定义为跨GPU切分模型层，并说明这些方式可组合；PyTorch也正式提供DistributedDataParallel。因此B显然属于分布式深度学习并行类型，不能作为‘不属于’的答案。D‘键盘并行’没有定义任何计算切分机制，原答案B应纠正为D。",
+      "evidenceIds": ["q215-evidence-01", "q215-evidence-02", "q215-evidence-03", "q215-evidence-04"]
+    },
+    "rationale": "来源B与作者、盲审D冲突。两家官方文档直接证明数据并行属于正式框架能力，并同时支持模型切分与多维组合；D‘键盘并行’只是输入设备词汇，没有数据、模型、任务或通信切分机制，不是与A、B、C并列的训练并行类型。唯一答案门禁通过，裁决为D并计分。"
+  },
+  "adjudicationGates": {
+    "agentIdentitySeparated": true,
+    "evidenceSufficient": true,
+    "questionHasUniqueAnswer": true,
+    "correctionAuditComplete": true
+  },
+  "resolvedAt": "2026-07-17T18:37:00+08:00"
+}

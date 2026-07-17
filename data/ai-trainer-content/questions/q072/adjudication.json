@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 72,
+  "inputContentHash": "sha256:0b208d1d0c59252044914e943d5c6047c530a1ebf8acb86a5e3b9cec7eab4105",
+  "authorAgent": "author:q072-strict-blind",
+  "reviewerAgent": "reviewer:q072-etl-orchestration-blind-20260715",
+  "adjudicatorAgent": "adjudicator:q072-etl-orchestration-third-party-20260716",
+  "analysisContentHash": "sha256:23c183f288e2f94580b2960b65cf806020c85386cbc7abb048afe1a580f63367",
+  "reviewContentHash": "sha256:92c96d12d1a7d46fb44c4a0ad76f1c7fbfcf2874b0f1660836c00f4dc9cc780d",
+  "issueSummary": "历史答案把 D“任务依赖关系”标为唯一不正确项，但 Pentaho 官方把 dependencies 直接列为 ETL Job 协调对象，并说明 Job hop 决定后继任务的执行顺序与条件；Airflow 官方进一步说明任务依赖构成 DAG structure。与此同时，A 任务流程、B 时间调度和 C 调用转换任务也分别有官方工作流、调度与 Transformation job entry 文档支持。争议不是应把 D 改为哪一个新单项答案，而是题干缺少能在四个成立项中唯一排除一项的限定。",
+  "competingAnswers": [
+    {
+      "role": "source",
+      "answer": "D",
+      "rationale": "题库历史记录将 D 作为参考答案，但未提供课程定义或产品边界。官方工件显示 dependencies 是 Job 和 DAG 的组成，因此历史 D 缺乏事实支持。"
+    },
+    {
+      "role": "author",
+      "answer": null,
+      "rationale": "作者认为 A、B、C、D 均对应 ETL 作业编排的真实能力，题干没有限定产品、必需性、创建阶段或运行阶段，无法产生唯一不正确项。"
+    },
+    {
+      "role": "reviewer",
+      "answer": null,
+      "rationale": "复核者的封存盲答与证据复核均无法唯一作答；复核确认四项均有官方支持，并特别确认 D 是 DAG 核心结构。"
+    }
+  ],
+  "decision": {
+    "status": "ambiguous",
+    "originalAnswer": "D",
+    "finalAnswer": null,
+    "gradingAnswer": null,
+    "correction": {
+      "required": false,
+      "originalAnswer": "D",
+      "newAnswer": null,
+      "reason": null,
+      "evidenceIds": []
+    },
+    "rationale": "第三方逐项核验四份官方工件后，A、B、C、D 均可成立。A：Pentaho 以 workflow 组织 transformations 和 jobs，并说明 Job 聚合功能形成完整过程。B：Pentaho 明确支持 transformation 或 job 按指定时间运行，并可配置单次或周期调度；它不必存在于每个作业中，但题干并未询问“必需结构”，不能把可选偷换为错误。C：Pentaho Transformation job entry 明确在 Job 内运行既有 transformation，连接作业编排与 ETL 处理。D：Pentaho 将 dependencies 写入 Job 定义，Job hop 规定执行顺序和条件；Airflow 还明确声明任务依赖构成 DAG structure，因此 D 反而是 DAG 核心。题干“通过建立（ ）”与部分选项语法不顺，只能证明题面层级混杂，不能推翻专业事实或导出新的唯一答案。故维持歧义，finalAnswer 与 gradingAnswer 均为 null；历史 D 被否定不构成答案修正，因为没有可替代的唯一新答案。"
+  },
+  "adjudicationGates": {
+    "agentIdentitySeparated": true,
+    "evidenceSufficient": true,
+    "questionHasUniqueAnswer": false,
+    "correctionAuditComplete": true
+  },
+  "resolvedAt": "2026-07-16T00:40:58+08:00"
+}

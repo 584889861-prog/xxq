@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 207,
+  "inputContentHash": "sha256:6d50af691b4d062e2f9b2a78699a0c4c4cae2ed43136b4e041b83837b8531f03",
+  "authorAgent": "author:q207-business-card-ocr-pattern-recognition",
+  "classification": {
+    "chapter": "计算机视觉与模式识别",
+    "knowledgePoint": "名片OCR的识别与结构化流程",
+    "secondaryChapter": "图像预处理、文字检测、序列识别与字段解析",
+    "difficulty": "中等",
+    "tags": ["OCR", "模式识别", "文字检测", "字符识别", "版面分析", "字段解析", "名片识别"]
+  },
+  "answerDecision": {
+    "originalAnswer": "A",
+    "proposedAnswer": "A",
+    "gradingAnswer": "A",
+    "status": "confirmed",
+    "reason": "IBM把OCR定义为把文字图像转换为机器可读格式，并明确说明字符可通过模式识别与模板或特征比较来识别；名片OCR研究还把文字/图形分离和倾斜校正列为识别前处理。题干的关键输出是可保存的文字信息，核心技术是从像素中的字符模式得到编码文本，因此A最准确。B是生成方向，C是检索，D只改善图像质量而不产生字符语义。",
+    "correction": {"required": false, "originalAnswer": "A", "newAnswer": "A", "reason": null, "evidenceIds": []}
+  },
+  "explanation": {
+    "examPoint": "看输入输出方向：名片图像经过OCR从像素模式变成机器可读字符，核心属于模式识别。",
+    "reasoningSteps": [
+      "手机先获得倾斜、带背景和噪声的名片图像，四角检测、透视校正、灰度化、二值化与去噪负责把它变成更稳定的识别输入。",
+      "文字检测定位姓名、电话、邮箱等文本行或字符区域，解决‘文字在哪里’，但还没有读出具体字符。",
+      "字符或序列识别模型利用笔画、交点、闭环以及上下文序列特征，把像素块映射为Unicode字符，这一步是OCR的模式识别核心。",
+      "版面分析、正则规则或NLP再把识别文本解析成姓名、电话和邮箱字段，最后写入联系人；字段解析与OCR识别不能混为一步。",
+      "文字合成是从字符或语义生成字形/语音，方向与OCR相反；图像搜索返回相似图像，图像还原改善像素，都不直接输出名片文字。",
+      "所以按‘图像中的字符模式→编码文本’这一主要变换确认A。"
+    ],
+    "terminology": [
+      {"term": "OCR（光学字符识别）", "definition": "把扫描件、照片或视频帧中的文字图像转换为机器可读字符的技术。", "mechanism": "图像预处理后先检测文字区域，再用字符分类或序列模型解码为Unicode文本。", "boundary": "OCR输出字符，不自动保证姓名、电话等业务字段已经正确归类。", "relatedConcepts": ["text detection", "text recognition", "Unicode", "CTC", "Transformer"]},
+      {"term": "模式识别", "definition": "从观测数据中提取稳定特征，并把样本映射到类别、符号或结构的过程。", "mechanism": "传统方法匹配模板或手工特征，现代方法由CNN/Transformer学习视觉与序列表示。", "boundary": "模式识别是上位能力；OCR是其面向文字图像的典型应用。", "relatedConcepts": ["feature", "template matching", "classification", "sequence recognition"]},
+      {"term": "文字检测与文字识别", "definition": "检测回答文字在哪里，识别回答这些区域写了什么。", "mechanism": "检测器输出框或多边形，识别器把裁剪区域解码为字符序列。", "boundary": "框得准不等于读得对；二者需要分别评估召回率、字符准确率和编辑距离。", "relatedConcepts": ["bounding box", "text line", "character accuracy", "edit distance"]},
+      {"term": "版面与字段解析", "definition": "根据空间位置、格式和语义把OCR文本组织成姓名、电话、邮箱等结构化字段。", "mechanism": "使用阅读顺序、正则表达式、命名实体识别或表单键值配对。", "boundary": "它消费OCR结果，但不是‘把像素读成字符’本身。", "relatedConcepts": ["layout analysis", "NER", "regular expression", "key-value extraction"]}
+    ],
+    "optionAnalyses": [
+      {"optionKey": "A", "conclusion": "correct", "reason": "OCR把名片字符的视觉模式识别成机器可读文本，是题干最主要的技术。"},
+      {"optionKey": "B", "conclusion": "incorrect", "reason": "文字合成从符号或语言内容生成字形、语音，输入输出方向与名片OCR相反。"},
+      {"optionKey": "C", "conclusion": "incorrect", "reason": "图像搜索以图找图或按语义检索图片，不负责把字符像素转成编码文本。"},
+      {"optionKey": "D", "conclusion": "incorrect", "reason": "图像还原可去噪、去模糊或校正透视，只改善输入质量，不能独立读出字符语义。"}
+    ],
+    "relatedKnowledgePoints": ["透视校正", "二值化", "文字检测", "字符识别", "序列识别", "CTC", "Unicode", "版面分析", "命名实体识别", "结构化抽取"],
+    "commonPitfalls": ["把OCR等同于拍照或去噪。", "把文字检测框误当成已经完成字符识别。", "忽略文字合成与文字识别的方向相反。", "认为OCR会天然正确解析所有联系人字段。", "用真实名片或个人信息做演示数据。"],
+    "memoryAid": "看箭头：名片像素→字符编码是OCR/模式识别；字符→字形或语音才是文字合成。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q207-evidence-01",
+      "sourceId": "ibm-ocr-pattern-recognition-q207",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.ibm.com/think/topics/optical-character-recognition",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "What is OCR? / How does OCR work?"},
+      "excerpt": "OCR ... convert images of text into a machine-readable format.",
+      "excerptSha256": "sha256:b52aa30ef48e9609d1d212176a1430c06d5a30433a2caa3fb589feed91eae36c",
+      "sourceArtifactSha256": "sha256:a0cdfec62614f5f4514aa42cb761cd2a1f2a1bf0599fe4ab8be8ae795009c29f",
+      "localRelativePath": "data/ai-trainer-content/questions/q207/evidence/business-card-ocr-pattern-recognition.txt",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "用于OCR输入输出定义；不把IBM页面的特定实现当作所有OCR系统唯一架构。",
+      "supportsClaims": ["名片图像转机器可读文字属于OCR", "A模式识别对应题干主要技术"]
+    },
+    {
+      "evidenceId": "q207-evidence-02",
+      "sourceId": "ibm-ocr-pattern-recognition-q207",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.ibm.com/think/topics/optical-character-recognition",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "Pattern recognition"},
+      "excerpt": "Pattern recognition ... recognize characters by comparison to a template in the scanned document or image file.",
+      "excerptSha256": "sha256:641144396a5bb4bf1628585aae84309e1d50aae8fcc961b7c3af1b7bad45974f",
+      "sourceArtifactSha256": "sha256:a0cdfec62614f5f4514aa42cb761cd2a1f2a1bf0599fe4ab8be8ae795009c29f",
+      "localRelativePath": "data/ai-trainer-content/questions/q207/evidence/business-card-ocr-pattern-recognition.txt",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "模板比较用于解释模式识别原理；现代OCR也可使用端到端深度序列模型。",
+      "supportsClaims": ["OCR核心包含字符模式识别", "B/C/D不描述该识别变换"]
+    },
+    {
+      "evidenceId": "q207-evidence-03",
+      "sourceId": "business-card-ocr-paper-q207",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://arxiv.org/abs/1002.4006",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "Abstract"},
+      "excerpt": "text/graphics separation and skew correction are important preprocessing steps in an OCR based business card reader.",
+      "excerptSha256": "sha256:963c578d8fc5040f11d1182bcd0da38393d12d359f1e2e4e1139aae1ace9a7ef",
+      "sourceArtifactSha256": "sha256:a0cdfec62614f5f4514aa42cb761cd2a1f2a1bf0599fe4ab8be8ae795009c29f",
+      "localRelativePath": "data/ai-trainer-content/questions/q207/evidence/business-card-ocr-pattern-recognition.txt",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "用于名片OCR预处理流程，不把该论文的移动设备实现视作当前唯一方案。",
+      "supportsClaims": ["名片OCR需要文字图形分离与倾斜校正", "图像还原只是识别前处理而非最终技术"]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {"concept": "名片图像预处理", "teachingPurpose": "看见透视、噪声和倾斜如何被校正。", "visualElement": "虚构名片从拍照到四角检测、透视校正、灰度二值化和去噪的小图流程。"},
+      {"concept": "检测与识别", "teachingPurpose": "分清定位文字和读出字符。", "visualElement": "文本框、字符笔画特征、CNN/Transformer与Unicode输出的连续箭头。"},
+      {"concept": "字段结构化", "teachingPurpose": "理解OCR与联系人字段解析的边界。", "visualElement": "识别文本到姓名/电话/邮箱实体再到通讯录卡片。"},
+      {"concept": "四项输入输出", "teachingPurpose": "用方向和输出类型排除B/C/D。", "visualElement": "模式识别、文字合成、图像搜索、图像还原的并列路径卡。"}
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {"sourceUrl": "https://www.ibm.com/think/topics/optical-character-recognition", "decision": "rejected", "reason": "官方页面可证明OCR和模式识别，但没有中文名片端到端字段流程。"},
+        {"sourceUrl": "https://arxiv.org/abs/1002.4006", "decision": "rejected", "reason": "论文支持名片预处理，不提供适合刷题同屏对比四个选项的板书图。"}
+      ],
+      "rejectionSummary": "一手资料用于定义和流程证据，另生成名片预处理、文字检测/识别、字段解析和选项方向对照板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q207/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q207/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:58c890c43ed31f4c5da10efd24def113540a49ad42dddfcf219c0fb6264311b0",
+      "requiredStructures": ["flow", "process", "comparison", "data-relationship", "relationships", "arrows"]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q207-teaching.webp",
+    "publishedWebpSha256": "sha256:7a5c97337d99dc417bcd6e7c770b21966670a61a4ecc5034357790f498b1b972",
+    "instructionalSummary": "用虚构名片的透视校正、文字检测、序列识别和字段解析流程证明OCR属于模式识别，并按输入输出区分其余选项。"
+  },
+  "createdAt": "2026-07-17T00:00:00Z"
+}

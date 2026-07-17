@@ -1,0 +1,508 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 59,
+  "inputContentHash": "sha256:7869eddb5d9e0f3ca1b6ba111fc3e1e4b3d839cf79d11cb34642cb16046a9803",
+  "authorAgent": "author:q059-video-annotation-human-automation-boundary-20260715",
+  "classification": {
+    "chapter": "数据采集清洗与标注",
+    "knowledgePoint": "视频标注方式与质量评估",
+    "secondaryChapter": "数据处理与标注质量",
+    "difficulty": "中等",
+    "tags": [
+      "视频标注",
+      "自动预标注",
+      "人在回路",
+      "标注质量",
+      "绝对化表述"
+    ]
+  },
+  "answerDecision": {
+    "originalAnswer": "C",
+    "proposedAnswer": "C",
+    "gradingAnswer": "C",
+    "status": "confirmed",
+    "reason": "历史答案 C 正确。AWS 官方文档把视频剪辑分类和视频帧标注列为视频标注任务，并说明标注数据可用于训练模型，因此 A、B 在题目的基础语境下成立。CVAT 官方文档同时提供自动预标注和跨帧跟踪；WACV 2023 同行评审论文展示了人工选择样本、自动传播标注的闭环，因此 D 成立。C 使用“准确度一定高于”这一无条件全称断言，但人工会受疲劳、主观边界、规范理解和标注者间不一致影响，自动工具则受模型、数据域、遮挡、阈值与任务难度影响；两者必须在同一任务、数据和指标下评估。视频实证还出现自动系统与人工互标相近的协议一致率，足以否定“人工一定更高”。故错误项唯一为 C，不修正原答案。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "C",
+      "newAnswer": "C",
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "本题不考简单记忆“人工好还是机器好”，而考视频标注的对象、标注数据的用途、人机协同方式以及质量结论的适用边界。抓住 C 中的“准确度一定高于”：没有给出任务、数据域、标注规范、人员或模型、质量指标和复核协议时，不能建立普遍排序。",
+    "reasoningSteps": [
+      "第一步确定“视频标注”范围。标注对象既可以是完整视频剪辑或镜头级类别，也可以是抽取的视频帧及跨帧目标。空间维度可标边界框、掩码、关键点；时间维度可标动作区间、事件、轨迹和跨帧身份。因此 A 所说“对视频剪辑进行标注”属于视频标注的一种常见形式，并未排斥帧级或轨迹级任务。",
+      "第二步审查 B 的典型数据链路。原始视频经剪辑或抽帧、制定规范、人工或自动标注、质检和修正后，形成版本化标注数据。AWS 官方文档明确说明可把标注数据输出用于训练模型，所以 B 在监督学习语境下成立；更严格地说，标注数据还可按数据划分协议用于验证和测试，不能把“用于训练”理解成唯一用途。",
+      "第三步识别 C 的量词错误。“人工视频标注的准确度一定高于自动化标注工具”同时省略了比较对象和评价协议，并用“一定”声称所有任务、所有数据、所有人员与工具都满足同一排序。只要存在一个自动系统与人工相当或更优的合规反例，该全称命题就不成立。",
+      "第四步拆解人工标注误差。人工擅长处理语义歧义、罕见情形和规范外边界，但也会产生疲劳漏标、主观边界差异、类别理解不一致和跨帧身份切换。同行评审研究指出单标注者方案可能产生不准确，说明“人工”本身不是准确度保证；训练、双人复核、争议仲裁和互标一致性才是质量控制手段。",
+      "第五步拆解自动标注误差。自动预标注和跟踪可在大量相似帧上保持速度与形式一致性，但会受训练数据覆盖、数据域偏移、遮挡、运动模糊、边界漂移、类别混淆与置信度阈值影响。模型在清晰常见样本上可能很准，在低置信度或分布外样本上则需要人工复核，因此不能反向断言自动化始终更高。",
+      "第六步用可测指标代替身份判断。检测框可用 IoU、精确率、召回率或 F1；分割可用 mIoU、Dice 和边界 IoU；类别或时间区间可用一致率、Cohen's κ、F1 等。比较人工与自动必须固定同一任务、同一数据、同一标注规范、同一金标准或复核集和同一指标，否则“谁更准确”没有可比性。",
+      "第七步审查 D。CVAT 支持模型自动预标注和视频序列跟踪，WACV 的人在回路方案让人工选择或标注高价值样本，再由模型把标注传播到整段视频并迭代到质量满足。实际工程常用自动工具处理规模化重复工作，把低置信度、遮挡、漂移和抽检样本交给人工，再把修正结果回流，因此 D 正确。",
+      "最终逐项得到 A 正确、B 正确、C 错误、D 正确，答案为 C。可迁移判断顺序是：先界定任务和标注粒度，再确定数据用途；遇到“人工一定更准”或“自动一定更准”先检查绝对量词，最后用统一复核集和指标验证，并采用按置信度分流的人机协同闭环。"
+    ],
+    "terminology": [
+      {
+        "term": "视频剪辑标注",
+        "definition": "视频剪辑标注以完整视频、镜头或时间片段为单位赋予类别或属性，例如动作类别、场景类型、是否发生某事件。",
+        "mechanism": "标注者观看连续画面，根据预先定义的类别体系对整段或指定区间作判断，输出片段起止时间及标签。",
+        "boundary": "它只是视频标注的一种粒度；视频标注还包括逐帧框、掩码、关键点和轨迹，不能把 A 理解为只允许剪辑级分类。",
+        "relatedConcepts": [
+          "镜头切分",
+          "动作识别",
+          "事件检测",
+          "时间区间"
+        ]
+      },
+      {
+        "term": "视频帧标注",
+        "definition": "视频帧标注是在从视频提取的静态帧上标记对象类别、边界框、分割掩码、关键点或其他空间属性。",
+        "mechanism": "视频被解码为有顺序和时间戳的帧，标注工具在关键帧或全部帧上创建空间标记，并可利用插值或跟踪补全中间帧。",
+        "boundary": "单帧标记若不维护时间顺序和对象身份，只能提供空间信息；跨帧任务还需轨迹、时间区间或身份连续性。",
+        "relatedConcepts": [
+          "抽帧",
+          "边界框",
+          "语义分割",
+          "关键点"
+        ]
+      },
+      {
+        "term": "时空标注",
+        "definition": "时空标注同时描述对象在每一帧中的空间位置以及其在时间轴上的持续、变化和关联。",
+        "mechanism": "通过时间戳、区间、轨迹 ID 和跨帧几何标记，把同一对象或事件在连续帧中的状态连接起来。",
+        "boundary": "空间框相同不代表身份相同；出现遮挡、出画再入画或镜头切换时，需要明确重识别和轨迹终止规则。",
+        "relatedConcepts": [
+          "时间戳",
+          "轨迹 ID",
+          "目标跟踪",
+          "时序一致性"
+        ]
+      },
+      {
+        "term": "标注数据集",
+        "definition": "标注数据集是样本及其标签、标注格式、版本、来源和必要质量信息的组合，用于模型开发和评估。",
+        "mechanism": "原始视频经过任务定义、标注、复核、格式转换和版本管理后，按主体、场景或时间等规则划分为训练、验证与测试部分。",
+        "boundary": "“标注后用于训练”是典型用途而非唯一用途；验证集用于调参，测试集用于最终评估，三者应避免主体或相邻帧泄漏。",
+        "relatedConcepts": [
+          "训练集",
+          "验证集",
+          "测试集",
+          "数据版本"
+        ]
+      },
+      {
+        "term": "自动预标注",
+        "definition": "自动预标注是让预训练模型或规则先为未标注样本生成候选标签，再由人工接受、修正或拒绝。",
+        "mechanism": "模型输出类别、框、掩码或关键点及置信度；工作流根据阈值和抽检规则分流，高风险样本进入人工复核。",
+        "boundary": "预标注不是最终真值，也不等于无人监管；模型版本、阈值、数据域和人工修订记录必须可追溯。",
+        "relatedConcepts": [
+          "预训练模型",
+          "置信度",
+          "阈值",
+          "人工复核"
+        ]
+      },
+      {
+        "term": "视频目标跟踪",
+        "definition": "视频目标跟踪是在连续帧中定位同一对象并维持稳定身份标识的过程。",
+        "mechanism": "跟踪器利用外观、运动和时序信息从初始化帧向后预测对象位置，标注工具可据此自动传播框或掩码。",
+        "boundary": "遮挡、交叉、快速运动、运动模糊和出画重入会导致漂移或 ID 切换；传播结果仍需抽检和关键帧纠正。",
+        "relatedConcepts": [
+          "轨迹",
+          "插值",
+          "遮挡",
+          "身份切换"
+        ]
+      },
+      {
+        "term": "人在回路",
+        "definition": "人在回路是把人工判断嵌入自动化流程，让模型处理规模化候选生成，让人工处理不确定、困难或高风险样本并反馈修正。",
+        "mechanism": "模型预标注后按置信度、异常规则和抽样策略分流；人工修正进入数据版本，必要时更新模型或规则并重新运行。",
+        "boundary": "它不是简单把人工和自动结果拼接；必须规定触发复核的条件、争议仲裁、版本追踪和最终责任主体。",
+        "relatedConcepts": [
+          "主动学习",
+          "不确定性采样",
+          "质量门禁",
+          "反馈闭环"
+        ]
+      },
+      {
+        "term": "标注准确度",
+        "definition": "标注准确度表示标签相对于定义好的金标准或复核结论的符合程度，需要用与任务匹配的指标量化。",
+        "mechanism": "在固定数据和规范上，将候选标注与独立复核集逐项比较，计算类别、位置、边界、时间区间或轨迹层面的误差。",
+        "boundary": "没有金标准、任务粒度和指标时，不能仅按“人工”或“自动”身份判断高低；高平均分也可能掩盖罕见类和边界错误。",
+        "relatedConcepts": [
+          "金标准",
+          "IoU",
+          "F1",
+          "误差分析"
+        ]
+      },
+      {
+        "term": "标注者间一致性",
+        "definition": "标注者间一致性衡量不同人工标注者面对同一数据和规范时给出相同或相近标签的程度。",
+        "mechanism": "可计算百分比一致率、Cohen's κ 等指标，并对分歧样本由第三方专家或既定规则仲裁。",
+        "boundary": "一致性高不必然等于事实正确，多个标注者可能共同误解规范；一致性低则提示任务歧义、培训不足或边界规则不清。",
+        "relatedConcepts": [
+          "互标",
+          "Cohen's κ",
+          "仲裁",
+          "标注规范"
+        ]
+      },
+      {
+        "term": "数据域偏移",
+        "definition": "数据域偏移是模型应用数据与其训练或验证数据在场景、设备、光照、视角、对象或标签分布上的差异。",
+        "mechanism": "模型依赖训练分布形成的特征规律；当输入分布改变，原有置信度与错误率关系可能失效，导致漏检、误检或边界漂移。",
+        "boundary": "在一个数据集上表现优良的自动工具不能无验证地外推到另一现场；应做目标域抽检、阈值校准和持续监控。",
+        "relatedConcepts": [
+          "分布外样本",
+          "泛化",
+          "阈值校准",
+          "持续监控"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "correct",
+        "reason": "AWS 把视频剪辑分类列为内置视频标注任务，也把视频帧标注列为另一类任务。A 描述了以视频剪辑或片段为单位赋标签的过程，属于视频标注的真实子类型；其不足只是没有穷举帧级、轨迹级和时空标注，并不构成错误。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "correct",
+        "reason": "官方文档明确说明标注数据输出可用于训练模型。在监督式视频分类、检测、跟踪和分割中，标签提供学习目标，所以 B 符合典型流程。边界是标注数据还可按严格划分用于验证和测试，且必须防止相邻帧或同一主体泄漏。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "“一定高于”是无条件全称断言。人工会有疲劳、主观边界和互标不一致；自动工具会有域偏移、遮挡和阈值误差，质量取决于具体任务与评估协议。研究中自动视频注释与人工编码达到 88% 协议一致率，接近人工互标的 90%，已经构成反例；故不能按身份预设人工必胜。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "correct",
+        "reason": "CVAT 支持自动预标注和跨帧跟踪，WACV 的人在回路方案由人工标注被选中的样本，再由模型传播到整段视频。工程上可让自动工具批量生成候选或跟踪轨迹，把低置信度、遮挡、漂移和抽检样本交给人工复核并回流修正，因此人机结合是可行且常见的方式。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "剪辑级、帧级与轨迹级标注粒度",
+      "空间标注与时间标注的区别",
+      "边界框、掩码、关键点和轨迹 ID",
+      "标注数据的训练、验证与测试划分",
+      "自动预标注与关键帧传播",
+      "置信度阈值和人工复核分流",
+      "IoU、F1、mIoU 与边界 IoU",
+      "标注者间一致性和争议仲裁",
+      "域偏移、遮挡与跟踪漂移",
+      "人在回路与主动学习",
+      "数据版本、审计日志和质量门禁"
+    ],
+    "commonPitfalls": [
+      "把“视频标注”只理解为给整个视频选一个类别，忽略逐帧目标、分割掩码、关键点、动作区间和跨帧轨迹也属于视频标注。",
+      "把 B 的“用于训练”误读为标注数据只能用于训练；规范流程还会划分验证集和测试集，并防止同一视频相邻帧跨集合泄漏。",
+      "看到“人工”就默认是金标准。人工标签只有在规范、培训、互标、抽检和仲裁到位时才更接近可靠参考，单人标注也会不准确。",
+      "看到“自动化”就认为完全无人参与。自动预标注通常需要阈值分流、抽样质检和困难样本人工复核，特别是遮挡、模糊和域偏移场景。",
+      "用不同任务或不同指标直接比较人工和自动，例如拿人工框的 IoU 与自动分类准确率比较；必须固定同一任务、数据、金标准和指标。",
+      "只看总体平均准确度，忽略小类别、关键安全事件、目标边界和 ID 切换。不同错误的业务代价不同，应分层分析。",
+      "把模型置信度当作真实正确概率。未经目标域校准时，高置信度也可能错误，阈值只能作为复核分流信号而非真值。",
+      "忽略“一定、始终、完全、必然”等绝对词。题目未给严格条件时，这些词往往把局部经验偷换成普遍定律。"
+    ],
+    "memoryAid": "口诀：视频标注看时空，数据典型供训练；人工机器都能错，同题同数同指标；高置信抽检、低置信人审，协同闭环比争“谁一定更准”更可靠。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q059-evidence-01",
+      "sourceId": "aws-sagemaker-ground-truth-video-labeling",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms-video.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Videos and video frame labeling"
+      },
+      "excerpt": "You can use Ground Truth to classify videos and annotate video frames (still images extracted from videos) using one of the three built-in video task types.",
+      "excerptSha256": "sha256:a22f3fe60d599b42f178101dee4311e123665b3a18b352a008777e094b82fd1f",
+      "sourceArtifactSha256": "sha256:acc690feb4a418080903897951cf1da19dfd410e41489f313e38efe3d60281b9",
+      "localRelativePath": "data/ai-trainer-content/questions/q059/evidence/aws-ground-truth-video-labeling.html",
+      "retrievedAt": "2026-07-15T21:17:00+08:00",
+      "usageBoundary": "AWS 官方页面用于确认视频剪辑分类和视频帧标注都属于视频标注任务；不把该服务的三种内置任务当作视频标注全部可能类型。",
+      "supportsClaims": [
+        "视频标注既可面向视频剪辑，也可面向抽取的视频帧。",
+        "A 描述的是视频标注的一种真实粒度。"
+      ]
+    },
+    {
+      "evidenceId": "q059-evidence-02",
+      "sourceId": "aws-sagemaker-ground-truth-video-labeling",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms-video.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Video clip classification"
+      },
+      "excerpt": "Video clip classification – Enable workers to classify videos into categories you specify.",
+      "excerptSha256": "sha256:ff7bc6d0e0b253eb3775645341b7cb5788881da2c3e4a74fd61b1434da201e19",
+      "sourceArtifactSha256": "sha256:acc690feb4a418080903897951cf1da19dfd410e41489f313e38efe3d60281b9",
+      "localRelativePath": "data/ai-trainer-content/questions/q059/evidence/aws-ground-truth-video-labeling.html",
+      "retrievedAt": "2026-07-15T21:17:00+08:00",
+      "usageBoundary": "该摘录只证明剪辑级分类是视频标注任务；不能据此排除检测、分割、关键点、时间区间和轨迹等其他形式。",
+      "supportsClaims": [
+        "对视频剪辑赋类别是视频标注。",
+        "A 成立但不是穷举定义。"
+      ]
+    },
+    {
+      "evidenceId": "q059-evidence-03",
+      "sourceId": "aws-sagemaker-ground-truth-training-datasets",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Use Amazon SageMaker Ground Truth to Label Data"
+      },
+      "excerpt": "You can use the labeled dataset output from Ground Truth to train your own models.",
+      "excerptSha256": "sha256:74b11442650dafbdaea31f5762dfd98aca1ed199475715c7b80257a452ad1c5f",
+      "sourceArtifactSha256": "sha256:51bc6a3113c3b958d2d89aed6fb990bc14c1291ab16c32f82457432d461a5962",
+      "localRelativePath": "data/ai-trainer-content/questions/q059/evidence/aws-ground-truth-training-datasets.html",
+      "retrievedAt": "2026-07-15T21:17:00+08:00",
+      "usageBoundary": "AWS 官方文档确认标注数据可用于模型训练；“可用于”不等于唯一用途，实际还需按协议划分验证集与测试集。",
+      "supportsClaims": [
+        "标注数据可作为模型训练数据。",
+        "B 的典型用途表述成立。"
+      ]
+    },
+    {
+      "evidenceId": "q059-evidence-04",
+      "sourceId": "cvat-automatic-annotation",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.cvat.ai/docs/annotation/auto-annotation/automatic-annotation/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Automatic annotation"
+      },
+      "excerpt": "Automatic annotation in CVAT is a tool that you can use to automatically pre-annotate your data with pre-trained models.",
+      "excerptSha256": "sha256:b9c0295569c321d4db91ab2f169189b2e4c86e14378504788b09f331cac2f7bf",
+      "sourceArtifactSha256": "sha256:2d79b3c5a6e243e56afd711ae0b069e58c6b57c30981db88c2e23224049687e8",
+      "localRelativePath": "data/ai-trainer-content/questions/q059/evidence/cvat-automatic-annotation.html",
+      "retrievedAt": "2026-07-15T21:17:00+08:00",
+      "usageBoundary": "CVAT 官方文档用于证明预训练模型可生成自动预标注；预标注仍是候选结果，质量需按任务阈值与复核规则验证。",
+      "supportsClaims": [
+        "视频或图像标注流程可使用自动预标注工具。",
+        "D 的自动工具部分具有真实产品工作流依据。"
+      ]
+    },
+    {
+      "evidenceId": "q059-evidence-05",
+      "sourceId": "cvat-ai-tools-trackers",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.cvat.ai/docs/annotation/auto-annotation/ai-tools/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Trackers"
+      },
+      "excerpt": "Use trackers to identify and label objects in a video or image sequence that are moving or changing over time.",
+      "excerptSha256": "sha256:70d17d8e30cc4d963dce02ca07de94b70db6a53051e46bdc724744f8bec207d0",
+      "sourceArtifactSha256": "sha256:975b050de3eb63a6d30588c0fab94bfbe3ebaa86ae6cfe1aa4895664d50d8529",
+      "localRelativePath": "data/ai-trainer-content/questions/q059/evidence/cvat-ai-tools-trackers.html",
+      "retrievedAt": "2026-07-15T21:17:00+08:00",
+      "usageBoundary": "该段说明跟踪器适用于视频或图像序列中的运动和变化对象；不保证遮挡、快速运动和域偏移条件下自动传播始终正确。",
+      "supportsClaims": [
+        "视频标注包含跨帧目标跟踪。",
+        "自动工具可承担跨帧重复标注工作。"
+      ]
+    },
+    {
+      "evidenceId": "q059-evidence-06",
+      "sourceId": "cvat-ai-tools-trackers",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.cvat.ai/docs/annotation/auto-annotation/ai-tools/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "AI tools: annotate with trackers"
+      },
+      "excerpt": "All annotated objects will be automatically tracked.",
+      "excerptSha256": "sha256:abd5cf21f294260005104560935bd67601659d742ad31b8464586814025fd7dd",
+      "sourceArtifactSha256": "sha256:975b050de3eb63a6d30588c0fab94bfbe3ebaa86ae6cfe1aa4895664d50d8529",
+      "localRelativePath": "data/ai-trainer-content/questions/q059/evidence/cvat-ai-tools-trackers.html",
+      "retrievedAt": "2026-07-15T21:17:00+08:00",
+      "usageBoundary": "这是工具操作语境下对已初始化对象的自动跟踪，不是对任意视频、任意对象的无条件准确性保证。",
+      "supportsClaims": [
+        "人工初始化后可由工具自动传播轨迹。",
+        "人工与自动工具可组合完成视频标注。"
+      ]
+    },
+    {
+      "evidenceId": "q059-evidence-07",
+      "sourceId": "cvf-wacv2023-human-loop-video-auto-annotation",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://openaccess.thecvf.com/content/WACV2023/html/Qiao_Human-in-the-Loop_Video_Semantic_Segmentation_Auto-Annotation_WACV_2023_paper.html",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 1,
+        "sectionTitle": "Abstract"
+      },
+      "excerpt": "Our method alternates between active sample selection and test-time fine-tuning algorithms until annotation quality is satisfied.",
+      "excerptSha256": "sha256:e35e7d81ee673e09e5f7dd324adca343708fc4ef9894a2d306e2f03dfec2ef24",
+      "sourceArtifactSha256": "sha256:db561ec8be383aff7992fb5f1eaac195f341616f8f2d8f6ccdb6d6393f00dfbc",
+      "localRelativePath": "data/ai-trainer-content/questions/q059/evidence/qiao-wacv2023-human-in-loop-video-auto-annotation.pdf",
+      "retrievedAt": "2026-07-15T21:17:00+08:00",
+      "usageBoundary": "WACV 2023 同行评审论文展示特定视频语义分割方案的质量闭环；用于证明人在回路可行，不把其数据集结果外推为所有视频任务的统一性能。",
+      "supportsClaims": [
+        "视频自动标注可以把人工选择与模型适配迭代结合。",
+        "人机协同应以质量满足为停止条件。"
+      ]
+    },
+    {
+      "evidenceId": "q059-evidence-08",
+      "sourceId": "cvf-wacv2023-human-loop-video-auto-annotation",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://openaccess.thecvf.com/content/WACV2023/html/Qiao_Human-in-the-Loop_Video_Semantic_Segmentation_Auto-Annotation_WACV_2023_paper.html",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 1,
+        "sectionTitle": "Abstract"
+      },
+      "excerpt": "Further, the test-time fine-tuning algorithm propagates the manual annotations of selected samples to the entire video.",
+      "excerptSha256": "sha256:2de8258b024c7a100ca5dc31ce9910bf4f22cd8566ece988ad00b067370cfe1d",
+      "sourceArtifactSha256": "sha256:db561ec8be383aff7992fb5f1eaac195f341616f8f2d8f6ccdb6d6393f00dfbc",
+      "localRelativePath": "data/ai-trainer-content/questions/q059/evidence/qiao-wacv2023-human-in-loop-video-auto-annotation.pdf",
+      "retrievedAt": "2026-07-15T21:17:00+08:00",
+      "usageBoundary": "该句证明人工标注样本可与自动传播组成同一流程；传播质量仍依赖任务、模型、样本选择和质检，不能视为全自动真值。",
+      "supportsClaims": [
+        "人工标注可作为自动传播的高价值种子。",
+        "D 的人机结合方式有同行评审研究实例。"
+      ]
+    },
+    {
+      "evidenceId": "q059-evidence-09",
+      "sourceId": "pmc-video-annotation-best-practice",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12799097/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Abstract"
+      },
+      "excerpt": "the single-annotator approach may yield inaccuracies.",
+      "excerptSha256": "sha256:e29423483e85b322494507c2510ebb604839921faa9ab16123d47b8dad2a48e2",
+      "sourceArtifactSha256": "sha256:2b62fe010985094e7354bc74effc36cfffb0ae47aa44533d8713c985db7f419a",
+      "localRelativePath": "data/ai-trainer-content/questions/q059/evidence/pmc-video-annotation-best-practice.html",
+      "retrievedAt": "2026-07-15T21:17:00+08:00",
+      "usageBoundary": "同行评审研究讨论人体活动识别视频的人工标注协议；用于证明单人手工标注也可能不准确，不把特定 κ 数值直接外推到所有视频任务。",
+      "supportsClaims": [
+        "人工标注并不天然等于无误差金标准。",
+        "C 的“人工准确度一定更高”缺乏普遍成立条件。"
+      ]
+    },
+    {
+      "evidenceId": "q059-evidence-10",
+      "sourceId": "pmc-icatcher-video-annotation",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12944545/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Abstract"
+      },
+      "excerpt": "agreement between human-coded and iCatcher+-annotated video-data is excellent (88%) and comparable to intercoder agreement among human coders (90%)",
+      "excerptSha256": "sha256:c9ae69c7c650898b01e5bc651515a183d9daead7726611ffd9e83b12c7d02718",
+      "sourceArtifactSha256": "sha256:611f52ed57b55f33b7e2aec5a2e1d42239b352a0010d7720d9e8e2ad560ceda4",
+      "localRelativePath": "data/ai-trainer-content/questions/q059/evidence/pmc-icatcher-video-annotation.html",
+      "retrievedAt": "2026-07-15T21:17:00+08:00",
+      "usageBoundary": "该研究比较 12 月龄婴儿注视视频的特定自动工具与受训人工编码者；它提供反例以否定“人工一定更高”，不证明自动工具在其他任务始终等于或优于人工。",
+      "supportsClaims": [
+        "特定视频任务中自动标注可达到接近人工互标的一致水平。",
+        "人工对自动不存在无条件固定的准确度排序。"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "视频标注的空间与时间结构",
+        "teachingPurpose": "把“标注视频剪辑”展开成剪辑、帧、框、掩码、关键点、动作区间和轨迹，避免把 A 背成狭窄定义。",
+        "visualElement": "顶部六帧同一车辆按 0.5 秒推进，ID=17 保持连续；单帧标出框、掩码和关键点，跨帧括号标出动作区间、事件与轨迹。"
+      },
+      {
+        "concept": "标注数据生命周期和用途边界",
+        "teachingPurpose": "说明 B 成立的因果链，并补充标注数据还可按协议划分为验证和测试用途。",
+        "visualElement": "左中从原始视频、剪辑抽帧、标注规范、人工关键帧和自动预标注，到置信度质检、人工修正、版本化数据集和模型训练；数据集分支指向训练、验证、测试。"
+      },
+      {
+        "concept": "人工与自动没有固定准确度赢家",
+        "teachingPurpose": "用可观察错误和统一评价协议解释 C 错在绝对量词，而不是用另一句绝对口号替代。",
+        "visualElement": "右中同一遮挡帧展示两名人工的边界差异、自动模型的边界漂移和域偏移，中央水平天平连接同任务、同数据、同指标，底部配 IoU、混淆矩阵和红色“人工一定高于自动”叉号。"
+      },
+      {
+        "concept": "人在回路的人机协同闭环",
+        "teachingPurpose": "把 D 画成可执行工作流，展示自动化规模和人工纠错如何互补。",
+        "visualElement": "左下模型预标注并传播轨迹后按置信度分流，高置信进入抽检，低置信、遮挡和漂移送人工复核；错误边界被修正并回流模型或规则，后续帧恢复稳定。"
+      },
+      {
+        "concept": "A 至 D 选项区别",
+        "teachingPurpose": "让每项回到独立结构证据，避免解析只重复参考答案。",
+        "visualElement": "右下 A-D 四卡分别配胶片、数据集到神经网络、水平天平和人机闭环；A、B、D 为绿勾，C 为红叉且圈出“一定”。"
+      },
+      {
+        "concept": "可迁移的视频标注质量判断流程",
+        "teachingPurpose": "提供遇到新工具、新任务时的统一验收方法，不凭人工或自动身份下结论。",
+        "visualElement": "最底部依次画定义任务与规范、选金标准或复核集、选 IoU/F1/一致率、同条件对比、阈值分流、留存审计记录。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms-video.html",
+          "decision": "rejected",
+          "reason": "AWS 官方页能确认剪辑分类和视频帧标注的任务范围，但页面没有一张图同时呈现时空标注结构、数据集用途、人机误差来源和质量复核闭环。"
+        },
+        {
+          "sourceUrl": "https://docs.cvat.ai/docs/annotation/auto-annotation/ai-tools/",
+          "decision": "rejected",
+          "reason": "CVAT 官方操作页提供预标注与跟踪界面事实，截图偏产品步骤，无法独立解释人工误差、域偏移、统一指标比较和 A-D 四项边界。"
+        },
+        {
+          "sourceUrl": "https://openaccess.thecvf.com/content/WACV2023/html/Qiao_Human-in-the-Loop_Video_Semantic_Segmentation_Auto-Annotation_WACV_2023_paper.html",
+          "decision": "rejected",
+          "reason": "WACV 论文图适合解释特定语义分割算法，但不覆盖剪辑分类、训练验证测试用途、人工标注不一致和本题四个选项；直接复用会把特定方法误写成通用视频标注流程。"
+        },
+        {
+          "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12799097/",
+          "decision": "rejected",
+          "reason": "论文图能比较单标注者、复核和金标准协议，却不包含自动预标注、跟踪传播、域偏移与四选项映射，单图无法承担完整教学。"
+        }
+      ],
+      "rejectionSummary": "已优先检索 AWS 与 CVAT 官方文档、WACV 同行评审论文及 PubMed Central 视频标注研究。现有合法资料分别覆盖任务定义、产品工作流、人机算法或人工质控，没有单一图能够在同一页准确表达连续帧时空结构、训练用途边界、人工和自动双方误差、统一质量指标、置信度分流以及 A-D 选项差异。因此使用内置 imagegen 默认模式生成原创科学板书，生成后以原分辨率目视检查轨迹 ID、帧顺序、分流箭头、指标含义和 C 的否定方向。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q059/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q059/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:5e17f1108ad02b36bb0b5dea09552614b10a7fd31429638e176089247e6651c4",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "structure",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q059-teaching.webp",
+    "publishedWebpSha256": "sha256:e51dc56cb7debc71e1a99c697aa4b8367b18ac7c9526954e01bdbd3922c63c68",
+    "instructionalSummary": "1600×1000 横版科学板书顶部用六个连续真实场景帧展示同一车辆 ID=17 的框、掩码、关键点和轨迹，把空间标注与时间标注放在同一时间轴。左中数据生命周期从原始视频流向剪辑抽帧、规范、人工关键帧加自动预标注、置信度质检、人工修正、版本化数据集和模型训练，并把数据集分到训练、验证、测试。右中以人工标注者边界差异、自动模型在遮挡和域偏移时的漂移、水平天平、IoU 和混淆矩阵说明准确度必须同条件测量；红色圈出 C 的“一定”。左下完整呈现高置信抽检、低置信人工复核、错误边界纠正和结果回流的人在回路；右下 A-D 判别卡和最底部统一质量流程便于迁移。图片由内置 imagegen 默认模式生成，经原图目视复核后缩放为 PNG 与 WebP，均为 1600×1000，无裁切、水印和方向性错误。"
+  },
+  "createdAt": "2026-07-15T21:17:00+08:00"
+}

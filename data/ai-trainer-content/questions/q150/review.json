@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 150,
+  "inputContentHash": "sha256:23341f744ad90041fba2ab697ae7e2749616d591d5ad348d3eb7a996d42e3dd7",
+  "authorAgent": "author:q150-image-annotation-method",
+  "reviewerAgent": "reviewer:q150-zero-contact-20260716",
+  "reviewedContentHash": "sha256:21590afdcaf55621202ef7584300a6755e3fa2efee5a71f345c36b321ffa1d14",
+  "independentAnswerDocumentHash": "sha256:bbd9bb562bfb72c1aec8efd6df5ad83ecd94d4fc83d43131d17fa335e3517f7a",
+  "independentAnswer": "A",
+  "authorProposedAnswer": "A",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "analysis 与封存盲审输入哈希一致。"},
+    "questionNumberMatches": {"passed": true, "notes": "题号、分析、盲答及复核文档均为150。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "作者与reviewer身份分离；盲答声明作者内容读取为false。"},
+    "optionCoverageComplete": {"passed": true, "notes": "四个选项均有边界分析；A为静态二维目标检测的具体方法，B为上位媒体类别，C为空间坐标字段/特定场景术语，D为时序标注。"},
+    "terminologyComplete": {"passed": true, "notes": "标框方法、bbox坐标字段、空间/视频/3D边界均有定义。"},
+    "evidenceTraceable": {"passed": true, "notes": "AWS与CVAT证据含来源、定位、摘录哈希及本地证据文件。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "AWS明确annotation含bounding box及像素坐标；CVAT明确COCO用于目标检测并支持Bounding Boxes。"},
+    "visualConceptBound": {"passed": true, "notes": "视觉绑定覆盖标框到COCO训练流程、方法与字段区分及静态/视频/3D比较。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "源图和发布WebP均存在，哈希与analysis登记一致。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "图示将坐标置于bbox字段而非独立方法，并正确区分视频时间轴和3D空间标注。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "封存独立答案、作者答案及计分答案均为A。"},
+    "correctionAuditComplete": {"passed": true, "notes": "原答案A已确认，无需纠错。"},
+    "noUnsafeContent": {"passed": true, "notes": "未发现敏感信息或不安全内容。"}
+  },
+  "findings": [],
+  "verdict": {"status": "approved", "gradingAnswer": "A", "reason": "盲审与作者答案一致；AWS/CVAT证据支持标框及bbox坐标语义，视觉资产完整。C与bbox坐标存在概念交集但在常规静态图像方法语境下不足以造成实质歧义，已明确方法与字段边界。", "requiredActions": []},
+  "reviewedAt": "2026-07-16T20:25:00+08:00"
+}

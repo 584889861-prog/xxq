@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 95,
+  "inputContentHash": "sha256:8fc2d0e0866d3626487bfb263c4cfb5a8d044a6f65ef3eb18c87996086f85318",
+  "authorAgent": "author:q095-agent-policy-boundary-20260716",
+  "reviewerAgent": "reviewer:q095-zero-contact-blind-20260716",
+  "reviewedContentHash": "sha256:31a7f1ac49db44574876bdf9a345bbc59cd4ea174f5fff7f76363323a79c1c77",
+  "independentAnswerDocumentHash": "sha256:8318ae51b3ac0457939a4e32ef05a91a79a2bf8ed0873f04fb78bdd7e4bff463",
+  "independentAnswer": "C",
+  "authorProposedAnswer": "C",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "不可变输入、作者分析和封存盲答均声明同一输入哈希 sha256:8fc2d0e0866d3626487bfb263c4cfb5a8d044a6f65ef3eb18c87996086f85318；题号、题型、题干、A 至 D 选项及原答案 C 与输入工件一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "不可变输入、作者分析、封存盲答、十二条证据、提示词、PNG 源图、发布 WebP 和本复核文档均绑定第 095 题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份 author:q095-agent-policy-boundary-20260716 与复核者身份 reviewer:q095-zero-contact-blind-20260716 不同；复核者在接触作者分析前已封存独立答案 C、high 置信度及零接触声明。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A 时间、B 环境、C 策略、D 分布均有逐项结论和层级理由：A 是交互步骤索引，B 是与智能体交互的外部问题侧，C 是行动决策规则，D 是可用于随机策略输出或环境转移的概率表示。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "智能体、环境、策略、确定性策略、随机策略、价值函数、环境模型、奖励信号、时间步、概率分布、观测与状态、期望回报及系统要素均给出定义、机制、边界和关联概念，覆盖本题所需概念层级及常见混淆。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "十二条证据全部关联 source catalog 中六个有效 sourceId，具有官方或作者托管 HTTPS 地址、章节定位、必要短摘录、摘录哈希、本地工件哈希、检索时间和用途边界。逐条复算后，十二个摘录哈希均匹配并逐字存在于本地工件，六个本地工件哈希也均与分析及 source catalog 声明一致。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "TensorFlow Agents 官方导论明确把 environment 与 agent 列为两个主要主体，并说明每个 time step 由 agent 根据 policy 采取 action；Policies 教程直接说明 policy 将 observation 映射到 action 或 action distribution，且 agent 可包含一个或多个 policy。Sutton 与 Barto 教材、Google 官方术语表和 Berkeley CS188 课程对 policy、value、model、expected return 及 agent/environment 边界形成独立交叉支持，未发现证据越权泛化。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "七组概念绑定均在正式图中有对应元素：Agent 与 Environment 分框、Agent 内的 C 策略、价值函数和虚线可选模型、外置时间轴、确定性与随机策略对照、A 至 D 层级表、系统要素与具体 Agent 实现边界。requiredStructures 所要求的流程、过程、结构、层级、比较、实体、关系、数据关系和箭头均可见。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "提示词、PNG 源图和发布 WebP 均存在且可读取；PNG 与 WebP 均为 1600×1000、sRGB、无透明通道。PNG 实算哈希为 sha256:cdeae76347c24c9f578c40e5d463e92f366fc7947e45cc5a918735be414bab92，WebP 实算哈希为 sha256:9c0df787f640314e21ab5888c4366ae1b7021281ac1f1821ce62420a295ceee8，均与作者分析一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "已按原始分辨率逐字目视核对 PNG 与 WebP：观测进入 Agent，策略产生动作并作用于 Environment，Environment 返回奖励和下一观测；价值函数用于长期回报估计，环境模型明确标为可选；π(s)=a 与 π(a|s) 表示正确；时间轴在 Agent 外，四选项表仅高亮 C。图中文字、箭头、公式、边界和底部“有/由”语病提示均与解析一致，无乱码、错误连线或错误答案泄漏。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "原答案、作者 proposedAnswer、作者 gradingAnswer、C 项解析、推理结论、记忆口诀、板书结论和封存独立答案均指向 C；盲答与作者答案一致，answerComparison 为 agrees。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者明确记录 correction.required=false、originalAnswer=C、newAnswer=C，并解释题干把“由”误写成“有”只影响语法流畅性，不改变 A 至 D 的概念层级或唯一答案，因此无需计分答案纠错或第三方裁决。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "分析、证据、提示词和视觉说明只使用公开技术资料、普通教学文本及仓库相对资产路径；未发现 HTML 脚本、敏感凭据、Cookie、密钥、父目录跳转、危险 URL 或可执行注入。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "C",
+    "reason": "封存盲答与作者分析独立一致选择 C，且所有内容、证据和视觉质量门禁均通过。强化学习框架中，agent 与 environment 是交互两侧；policy 把当前观测或状态映射为动作或动作分布，是四项中唯一直接、稳定属于智能体决策侧的要素。时间只标记交互步骤，环境是外部问题与动力学侧，未限定的分布只是可服务于策略或转移模型的概率表示。题干“有以下部分组成”应读作“由以下部分组成”，该语病不改变选项含义和答案唯一性。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-16T04:54:15.8430947+08:00"
+}

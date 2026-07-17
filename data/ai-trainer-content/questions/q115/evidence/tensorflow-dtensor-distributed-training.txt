@@ -1,0 +1,13 @@
+Source: Distributed training with DTensors
+Publisher: TensorFlow
+URL: https://www.tensorflow.org/tutorials/distribute/dtensor_ml_tutorial?hl=en
+Retrieved: 2026-07-16T07:34:11.1251859+08:00
+
+Distributed schemes
+The example demonstrates three distributed training schemes: Data Parallel training, where the training samples are sharded (partitioned) to devices.
+Model Parallel training, where the model variables are sharded to devices.
+Spatial Parallel training, where the features of input data are sharded to devices (also known as Spatial Partitioning).
+
+Execution mechanism
+DTensor expands TensorFlow through single-program multi-data (SPMD) expansion of regular TensorFlow Ops according to the dtensor.Layout attributes of their input Tensor and variables.
+

@@ -1,0 +1,448 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 94,
+  "inputContentHash": "sha256:aa6f61b440f6281df8d88721a5dd6d8f3961d31f7b4eecdfb85823c09371593d",
+  "authorAgent": "author:q094-reinforcement-learning-loop-20260716",
+  "classification": {
+    "chapter": "机器学习与深度学习",
+    "knowledgePoint": "强化学习交互闭环",
+    "secondaryChapter": "策略、奖励与长期回报",
+    "difficulty": "容易",
+    "tags": [
+      "强化学习",
+      "智能体",
+      "环境",
+      "状态",
+      "观测",
+      "动作",
+      "奖励",
+      "回报",
+      "策略",
+      "学习范式"
+    ]
+  },
+  "answerDecision": {
+    "originalAnswer": "C",
+    "proposedAnswer": "C",
+    "gradingAnswer": "C",
+    "status": "confirmed",
+    "reason": "题干同时给出了强化学习的三项决定性特征：智能体与环境持续交互、通过经验学习策略、以回报最大化或达成序贯目标为目标。强化学习中，智能体依据策略从当前观测选择动作，环境执行动作后转移并返回即时奖励与下一观测；策略优化关注跨多个时间步的累计回报，而不只是某一步奖励。A 无监督学习主要从通常无标签的数据中发现结构，B 监督学习从特征及对应标签学习映射，D 半监督学习联合使用有标签与无标签样本；三者都不以 agent—environment 动作反馈闭环作为基础定义。因此 C 是唯一符合题干的选项。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "C",
+      "newAnswer": "C",
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "本题考查按训练反馈结构识别强化学习。看到‘智能体—环境交互—策略—回报最大化’这条完整链路，应锁定强化学习；不能仅凭‘学习’或‘目标’等泛化词判断。",
+    "reasoningSteps": [
+      "先提取题干中的角色：存在智能体和环境，说明问题不是只对一个静态数据集拟合输入输出，而是包含决策者与外部系统。",
+      "再提取时间结构：智能体在每个时间步接收观测，根据策略选择动作；环境应用动作后发生状态转移，并返回奖励和下一观测，形成可重复的闭环。",
+      "区分状态与观测：状态描述环境的完整配置；观测是智能体可获得的那部分信息。在完全可观测问题中二者可重合，在部分可观测问题中观测只是状态的一部分。",
+      "明确策略含义：策略不是某一个固定动作，而是把当前观测或状态映射为动作或动作分布的决策规则，常记为 π(a|o) 或 π(a|s)。",
+      "区分奖励与回报：奖励 r 是某次状态—动作—转移产生的即时数值反馈；回报 G 是从当前时刻开始的未来奖励累计，通常用折扣因子 γ 调整延迟奖励权重。",
+      "理解优化目标：强化学习不是贪图每一步的最大即时奖励，而是改进策略，使期望累计回报 E[G] 最大；延迟奖励和动作对后续状态的影响使它成为序贯决策问题。",
+      "逐项排除 A：无监督学习通常在无标签数据中寻找簇、表示或分布结构，没有题干所述动作作用于环境并返回奖励的核心闭环。",
+      "逐项排除 B：监督学习利用特征和对应标签计算预测误差，标签是训练样本的目标值，不等于环境根据动作后果给出的奖励。",
+      "逐项排除 D：半监督学习把部分有标签样本与无标签样本共同用于训练，关键边界是标签可用性，而不是智能体通过动作改变后续观测并追求累计回报。",
+      "四项对照后，只有 C 同时满足角色、交互、反馈、策略和目标五个条件，因此确认原答案 C。"
+    ],
+    "terminology": [
+      {
+        "term": "强化学习",
+        "definition": "智能体通过与环境交互获得经验，并学习能够提高期望累计回报的策略的学习范式。",
+        "mechanism": "在每个时间步，智能体观察环境、选择动作，环境返回奖励与下一观测；算法利用这些转移更新策略或价值估计。",
+        "boundary": "强化学习的核心不是是否使用神经网络，而是动作会影响后续状态和反馈、目标是序贯决策下的回报；监督或自监督辅助损失不改变这一核心闭环。",
+        "relatedConcepts": ["马尔可夫决策过程", "策略", "价值函数", "探索与利用"]
+      },
+      {
+        "term": "智能体（Agent）",
+        "definition": "在强化学习问题中接收信息、选择动作并通过学习改进决策规则的实体。",
+        "mechanism": "智能体用策略把当前观测映射为动作，并依据交互轨迹中的奖励与转移更新策略或价值。",
+        "boundary": "智能体是决策与学习的一侧，不等同于环境，也不必是具有人形外观的机器人；软件控制器同样可以是智能体。",
+        "relatedConcepts": ["环境", "策略", "动作", "轨迹"]
+      },
+      {
+        "term": "环境（Environment）",
+        "definition": "智能体之外、接收动作并产生状态转移、观测和奖励的外部系统。",
+        "mechanism": "环境在动作 a_t 作用后从当前状态转移到后继状态，并向智能体返回 r_{t+1} 与 o_{t+1}。",
+        "boundary": "环境不是静态标签表；同一动作的结果可以取决于当前状态并带有随机性。",
+        "relatedConcepts": ["状态转移", "观测", "奖励", "动力学"]
+      },
+      {
+        "term": "状态（State）",
+        "definition": "描述环境当前完整配置、足以表征决策情境的信息。",
+        "mechanism": "状态与动作共同决定后继状态和奖励的分布，在马尔可夫建模中用 s_t 表示当前决策上下文。",
+        "boundary": "状态是建模层面的环境信息，不保证能被智能体完整看见；部分可观测问题中不能把状态与观测无条件等同。",
+        "relatedConcepts": ["观测", "马尔可夫性", "状态转移"]
+      },
+      {
+        "term": "观测（Observation）",
+        "definition": "环境在某个时间步提供给智能体、可用于选择动作的信息。",
+        "mechanism": "智能体把 o_t 输入策略得到动作；环境执行动作后返回新的 o_{t+1}。",
+        "boundary": "观测可能等于完整状态，也可能只是状态的可见部分、含噪测量或历史摘要；是否完全可观测取决于问题设置。",
+        "relatedConcepts": ["状态", "传感器", "部分可观测性", "策略输入"]
+      },
+      {
+        "term": "动作（Action）",
+        "definition": "智能体在当前决策点施加于环境的选择。",
+        "mechanism": "策略从动作空间中选择 a_t，环境据此转移并返回后果。",
+        "boundary": "动作不是标签预测的同义词；在强化学习中它会进入环境并影响未来观测、奖励与可达状态。",
+        "relatedConcepts": ["动作空间", "控制", "状态转移", "策略"]
+      },
+      {
+        "term": "策略（Policy）",
+        "definition": "把状态或观测映射到动作或动作概率分布的决策规则。",
+        "mechanism": "确定性策略直接输出动作，随机策略输出 π(a|s) 或 π(a|o)，训练过程调整其参数以提高期望回报。",
+        "boundary": "策略不是单个动作，也不是奖励函数；奖励评价后果，策略负责选择动作。",
+        "relatedConcepts": ["确定性策略", "随机策略", "探索", "策略优化"]
+      },
+      {
+        "term": "奖励（Reward）",
+        "definition": "环境对某次状态、动作及其转移给出的即时数值反馈。",
+        "mechanism": "r_{t+1} 进入回报累计并用于更新价值或策略，正负号和大小由任务设计决定。",
+        "boundary": "奖励是某一步反馈，不等于整段轨迹的回报，也不等于监督学习样本随附的类别标签。",
+        "relatedConcepts": ["奖励函数", "即时反馈", "信用分配"]
+      },
+      {
+        "term": "回报（Return）",
+        "definition": "从当前时间步开始、沿某策略获得的未来奖励累计。",
+        "mechanism": "常写为 G_t=r_{t+1}+γr_{t+2}+γ²r_{t+3}+…，通过 γ 调节较远奖励的权重。",
+        "boundary": "回报聚合多个时间步，不能与一个即时奖励混用；在有限时域、无限时域和平均奖励设置中具体定义可以不同。",
+        "relatedConcepts": ["折扣因子", "长期目标", "价值函数"]
+      },
+      {
+        "term": "折扣因子（Discount Factor）",
+        "definition": "控制未来奖励相对于即时奖励权重的参数，通常记为 γ。",
+        "mechanism": "第 k 步后的奖励按 γ 的幂衰减，使延迟程度进入回报计算并可帮助无限时域求和。",
+        "boundary": "γ 不是学习率，也不是奖励本身；γ=0 只关注最近奖励，而 γ 接近 1 更重视长期后果。",
+        "relatedConcepts": ["回报", "延迟奖励", "时间偏好"]
+      },
+      {
+        "term": "监督学习",
+        "definition": "从输入特征及其对应目标标签中学习预测映射的范式。",
+        "mechanism": "模型比较预测与已知 y，利用分类或回归损失更新参数。",
+        "boundary": "静态标签为样本提供正确目标；它不要求预测动作进入环境并改变下一条训练数据，因此不同于强化学习交互反馈。",
+        "relatedConcepts": ["标签", "分类", "回归", "监督损失"]
+      },
+      {
+        "term": "无监督学习",
+        "definition": "在通常没有目标标签的数据中发现结构、表示或分布规律的范式。",
+        "mechanism": "算法可依据相似性、密度、重构或生成目标形成簇、低维表示或数据模型。",
+        "boundary": "无标签不等于有环境奖励；无监督学习本身没有题干中的动作—环境—回报目标。",
+        "relatedConcepts": ["聚类", "降维", "表示学习", "无标签数据"]
+      },
+      {
+        "term": "半监督学习",
+        "definition": "在同一训练问题中联合利用有标签与无标签样本的范式。",
+        "mechanism": "常通过伪标签、标签传播或一致性约束让无标签数据影响模型。",
+        "boundary": "半监督的分类依据是训练样本标签只对部分数据可用；它不由 agent—environment 动作反馈闭环定义。",
+        "relatedConcepts": ["有标签数据", "无标签数据", "伪标签", "标签传播"]
+      },
+      {
+        "term": "期望回报最大化",
+        "definition": "在环境随机性与策略随机性下，选择使累计回报期望值最大的策略目标。",
+        "mechanism": "优化 J(π)=E[G]，使动作不仅考虑即时奖励，还考虑对后继状态和未来奖励的影响。",
+        "boundary": "目标是期望回报而非保证每条轨迹都取得相同结果；最大化即时奖励也不一定最大化长期回报。",
+        "relatedConcepts": ["策略优化", "价值函数", "风险", "延迟奖励"]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "无监督学习通常用没有目标标签的数据发现簇、表示或分布结构。它不以智能体选择动作、环境返回奖励和下一观测、策略追求累计回报为基础定义，因此不符合题干完整链路。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "监督学习利用特征 X 与对应标签 y 计算预测误差。标签是静态训练样本的目标，而题干描述的是动作作用于环境后获得奖励并更新策略的序贯反馈，二者信号结构不同。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "correct",
+        "reason": "强化学习正是智能体依据策略与环境持续交互、由动作获得奖励与后继观测，并通过改进策略最大化长期累计回报的框架，逐字对应题干。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "半监督学习的核心是训练数据中部分样本有标签、部分样本无标签，并让二者共同参与学习；题干没有描述这种标签比例，而是明确描述交互、策略与回报目标。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "马尔可夫决策过程的状态—动作—转移—奖励结构",
+      "完全可观测与部分可观测问题",
+      "确定性策略与随机策略",
+      "即时奖励与折扣累计回报",
+      "价值函数与状态—动作价值函数",
+      "探索与利用权衡",
+      "监督标签与环境奖励的区别",
+      "四种基础学习范式的训练信号边界"
+    ],
+    "commonPitfalls": [
+      "把 reward 和 return 当成同义词。奖励是一时刻的数值反馈，回报是从当前时刻开始的多步奖励累计。",
+      "把 observation 无条件等同于完整 state。部分可观测环境中，智能体只能看到状态的一部分或含噪测量。",
+      "把 policy 理解成一个固定动作。策略是状态或观测到动作或动作分布的映射。",
+      "把奖励当作监督标签。标签通常随静态样本给出正确目标，奖励则依赖智能体动作及环境转移的后果。",
+      "认为每一步都选即时奖励最大动作就必然最优。动作会改变未来状态，短期最优可能损害长期回报。",
+      "只看到‘实现目标’就选择监督学习。真正的识别锚点是智能体、环境交互、策略和回报最大化同时出现。",
+      "按模型结构判断范式。神经网络可用于监督、无监督、半监督或强化学习，范式取决于训练信号与交互结构。"
+    ],
+    "memoryAid": "五词锁定：智能体看观测，策略选动作；环境给奖励和新观测；多步奖励累成回报，目标是让期望回报最大。出现‘交互—策略—回报’闭环，选强化学习。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q094-evidence-01",
+      "sourceId": "tensorflow-rl-introduction-q094",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/agents/tutorials/0_intro_rl",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "Introduction"},
+      "excerpt": "Reinforcement learning (RL) is a general framework where agents learn to perform actions in an environment so as to maximize a reward.",
+      "excerptSha256": "sha256:138eae9b3548b02170b219bc6753c0c11ef500043004248bb78da87260f5c9cd",
+      "sourceArtifactSha256": "sha256:be02e5ea2eda5273d93ff9e82ec19635bc6e95b62a8bb592d8226bb6f2d28977",
+      "localRelativePath": "data/ai-trainer-content/questions/q094/evidence/tensorflow-rl-introduction.txt",
+      "retrievedAt": "2026-07-16T03:29:23.0381573+08:00",
+      "usageBoundary": "用于直接确认强化学习的环境动作与奖励最大化定义；不把奖励最大化缩减成只贪图单步即时奖励。",
+      "supportsClaims": ["C 属于强化学习", "题干中的动作、环境和目标与强化学习定义一致"]
+    },
+    {
+      "evidenceId": "q094-evidence-02",
+      "sourceId": "tensorflow-rl-introduction-q094",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/agents/tutorials/0_intro_rl",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "Introduction"},
+      "excerpt": "The two main components are the environment, which represents the problem to be solved, and the agent, which represents the learning algorithm.",
+      "excerptSha256": "sha256:98c9ba3b991298ebfc586e9572d84fb5dcdaf7563bcba2cbd6ad3801c9ac14bd",
+      "sourceArtifactSha256": "sha256:be02e5ea2eda5273d93ff9e82ec19635bc6e95b62a8bb592d8226bb6f2d28977",
+      "localRelativePath": "data/ai-trainer-content/questions/q094/evidence/tensorflow-rl-introduction.txt",
+      "retrievedAt": "2026-07-16T03:29:23.0381573+08:00",
+      "usageBoundary": "用于界定智能体与环境的角色；不把具体框架类名当作一般理论必要条件。",
+      "supportsClaims": ["强化学习包含智能体和环境两个主要角色", "题干角色结构指向 C"]
+    },
+    {
+      "evidenceId": "q094-evidence-03",
+      "sourceId": "tensorflow-rl-introduction-q094",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/agents/tutorials/0_intro_rl",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "Introduction"},
+      "excerpt": "The agent and environment continuously interact with each other.",
+      "excerptSha256": "sha256:87b08968c5b70e64a4f329dc1fbe8748dd9c54aef1ea7f5ca088ca44efda2b1c",
+      "sourceArtifactSha256": "sha256:be02e5ea2eda5273d93ff9e82ec19635bc6e95b62a8bb592d8226bb6f2d28977",
+      "localRelativePath": "data/ai-trainer-content/questions/q094/evidence/tensorflow-rl-introduction.txt",
+      "retrievedAt": "2026-07-16T03:29:23.0381573+08:00",
+      "usageBoundary": "用于确认交互是持续闭环而不是一次性静态推断；不要求所有应用都具有无限时间步。",
+      "supportsClaims": ["智能体与环境构成交互闭环", "题干不是静态数据拟合描述"]
+    },
+    {
+      "evidenceId": "q094-evidence-04",
+      "sourceId": "tensorflow-rl-introduction-q094",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/agents/tutorials/0_intro_rl",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "Introduction"},
+      "excerpt": "The goal is to improve the policy so as to maximize the sum of rewards (return).",
+      "excerptSha256": "sha256:3bace0ab71cca5acb06f3245b31d34669f7f0d5e6d3083e1934e1e4fb8bb0b25",
+      "sourceArtifactSha256": "sha256:be02e5ea2eda5273d93ff9e82ec19635bc6e95b62a8bb592d8226bb6f2d28977",
+      "localRelativePath": "data/ai-trainer-content/questions/q094/evidence/tensorflow-rl-introduction.txt",
+      "retrievedAt": "2026-07-16T03:29:23.0381573+08:00",
+      "usageBoundary": "用于确认策略改进与累计回报最大化目标；sum of rewards 是回报，不与单步奖励混用。",
+      "supportsClaims": ["强化学习学习策略", "目标是最大化回报", "C 逐字对应题干"]
+    },
+    {
+      "evidenceId": "q094-evidence-05",
+      "sourceId": "tensorflow-rl-introduction-q094",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/agents/tutorials/0_intro_rl",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "Introduction"},
+      "excerpt": "It is important to distinguish between the state of the environment and the observation, which is the part of the environment state that the agent can see.",
+      "excerptSha256": "sha256:99a01cf0b306422837229cd652546fdeb34a35464bb9eb8b111f18ac47f2f361",
+      "sourceArtifactSha256": "sha256:be02e5ea2eda5273d93ff9e82ec19635bc6e95b62a8bb592d8226bb6f2d28977",
+      "localRelativePath": "data/ai-trainer-content/questions/q094/evidence/tensorflow-rl-introduction.txt",
+      "retrievedAt": "2026-07-16T03:29:23.0381573+08:00",
+      "usageBoundary": "用于区分环境完整状态与智能体可见观测；完全可观测问题中二者可以重合。",
+      "supportsClaims": ["观测可能只是状态的一部分", "state 与 observation 不能无条件等同"]
+    },
+    {
+      "evidenceId": "q094-evidence-06",
+      "sourceId": "tensorflow-rl-policies-q094",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/agents/tutorials/3_policies_tutorial",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "Introduction"},
+      "excerpt": "In Reinforcement Learning terminology, policies map an observation from the environment to an action or a distribution over actions.",
+      "excerptSha256": "sha256:410395252abacbf4c1f63c5c88c95912be16c10757267a26f3782e161d7c3310",
+      "sourceArtifactSha256": "sha256:d0031da68529e5d8a27b5090354f650058f51e3caa256592e7c2a799e4c821dd",
+      "localRelativePath": "data/ai-trainer-content/questions/q094/evidence/tensorflow-rl-policies.txt",
+      "retrievedAt": "2026-07-16T03:29:23.0381573+08:00",
+      "usageBoundary": "用于定义策略的观测到动作映射；策略既可确定也可输出动作分布，不限定具体模型结构。",
+      "supportsClaims": ["策略把观测映射为动作或动作分布", "策略不等于单个固定动作"]
+    },
+    {
+      "evidenceId": "q094-evidence-07",
+      "sourceId": "tensorflow-rl-environments-q094",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/agents/tutorials/2_environments_tutorial",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "Introduction"},
+      "excerpt": "The action is applied to the environment and the environment returns a reward and a new observation.",
+      "excerptSha256": "sha256:64e314bbc96bfd3df2e4d2d2cd1195a2caa3fe9bd7c130fb030425142021f009",
+      "sourceArtifactSha256": "sha256:e1c861710751f34697da865a4fe32bb095c1b9371ebe34d37c9119ae47092b50",
+      "localRelativePath": "data/ai-trainer-content/questions/q094/evidence/tensorflow-rl-environments.txt",
+      "retrievedAt": "2026-07-16T03:29:23.0381573+08:00",
+      "usageBoundary": "用于确认动作、环境、奖励和新观测的方向；框架 step 接口只是这一一般关系的工程表现。",
+      "supportsClaims": ["动作作用于环境", "环境返回奖励与下一观测", "图中交互闭环方向"]
+    },
+    {
+      "evidenceId": "q094-evidence-08",
+      "sourceId": "tensorflow-rl-environments-q094",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/agents/tutorials/2_environments_tutorial",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "Python Environments"},
+      "excerpt": "observation: This is the part of the environment state that the agent can observe to choose its actions at the next step.",
+      "excerptSha256": "sha256:0934517ea2e41f5635e7b9bb0bdb7baa959ee775e4b58d854420f6132db11d37",
+      "sourceArtifactSha256": "sha256:e1c861710751f34697da865a4fe32bb095c1b9371ebe34d37c9119ae47092b50",
+      "localRelativePath": "data/ai-trainer-content/questions/q094/evidence/tensorflow-rl-environments.txt",
+      "retrievedAt": "2026-07-16T03:29:23.0381573+08:00",
+      "usageBoundary": "用于说明观测是状态的智能体可见部分并用于下一步选择；不要求实现中的字段名必须为 observation。",
+      "supportsClaims": ["观测是策略选动作的信息", "观测与状态的包含边界"]
+    },
+    {
+      "evidenceId": "q094-evidence-09",
+      "sourceId": "google-ml-four-paradigms-q094",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://developers.google.com/machine-learning/glossary",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "supervised machine learning"},
+      "excerpt": "Training a model from features and their corresponding labels.",
+      "excerptSha256": "sha256:4a16d70905e4d565e8df23f2a88b5d093d65c55df436f29a14fd100ec68dad1e",
+      "sourceArtifactSha256": "sha256:9c1308485f889a0ab8f633d9437c625f36e5f4c0a83a34ededbb1dfe297a12f1",
+      "localRelativePath": "data/ai-trainer-content/questions/q094/evidence/google-ml-four-paradigms.txt",
+      "retrievedAt": "2026-07-16T03:29:23.0381573+08:00",
+      "usageBoundary": "用于监督学习的基础训练信号定义；不把监督学习限定为某一种模型或算法。",
+      "supportsClaims": ["B 使用特征与对应标签", "监督标签不同于环境奖励"]
+    },
+    {
+      "evidenceId": "q094-evidence-10",
+      "sourceId": "google-ml-four-paradigms-q094",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://developers.google.com/machine-learning/glossary",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "unsupervised machine learning"},
+      "excerpt": "Training a model to find patterns in a dataset, typically an unlabeled dataset.",
+      "excerptSha256": "sha256:b967937b218c22f37b332f52e3c51a1d06ce1f7e357a3c9504e17704ab8d7fd4",
+      "sourceArtifactSha256": "sha256:9c1308485f889a0ab8f633d9437c625f36e5f4c0a83a34ededbb1dfe297a12f1",
+      "localRelativePath": "data/ai-trainer-content/questions/q094/evidence/google-ml-four-paradigms.txt",
+      "retrievedAt": "2026-07-16T03:29:23.0381573+08:00",
+      "usageBoundary": "用于无监督学习的典型数据和目标；typically 表示不是把所有无监督技术排他限定为聚类。",
+      "supportsClaims": ["A 通常从无标签数据发现模式", "A 不具备环境奖励闭环"]
+    },
+    {
+      "evidenceId": "q094-evidence-11",
+      "sourceId": "google-ml-four-paradigms-q094",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://developers.google.com/machine-learning/glossary",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "semi-supervised learning"},
+      "excerpt": "Training a model on data where some of the training examples have labels but others don't.",
+      "excerptSha256": "sha256:49863c4fa342fdf31a346ff2ffb764c68b729c226a04f983a3ab0f7456d54d31",
+      "sourceArtifactSha256": "sha256:9c1308485f889a0ab8f633d9437c625f36e5f4c0a83a34ededbb1dfe297a12f1",
+      "localRelativePath": "data/ai-trainer-content/questions/q094/evidence/google-ml-four-paradigms.txt",
+      "retrievedAt": "2026-07-16T03:29:23.0381573+08:00",
+      "usageBoundary": "用于半监督学习的标签可用性边界；不把所有同时包含有标签与无标签数据的流程自动归为半监督，未标记数据需参与训练。",
+      "supportsClaims": ["D 联合使用有标签与无标签训练样本", "D 的基础定义不含动作奖励闭环"]
+    },
+    {
+      "evidenceId": "q094-evidence-12",
+      "sourceId": "google-ml-four-paradigms-q094",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://developers.google.com/machine-learning/glossary",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "reinforcement learning (RL)"},
+      "excerpt": "A family of algorithms that learn an optimal policy, whose goal is to maximize return when interacting with an environment.",
+      "excerptSha256": "sha256:defb638e2d00272734ebca0a2543340b1653af3f6e4139ec47b1fd8521da4625",
+      "sourceArtifactSha256": "sha256:9c1308485f889a0ab8f633d9437c625f36e5f4c0a83a34ededbb1dfe297a12f1",
+      "localRelativePath": "data/ai-trainer-content/questions/q094/evidence/google-ml-four-paradigms.txt",
+      "retrievedAt": "2026-07-16T03:29:23.0381573+08:00",
+      "usageBoundary": "用于以统一术语再次确认最优策略、回报和环境交互三要素；不把 optimal 理解为每次实际轨迹都获得最大结果。",
+      "supportsClaims": ["C 是唯一与题干完整匹配的范式", "强化学习目标是环境交互中的回报最大化"]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "智能体—环境交互闭环",
+        "teachingPurpose": "把题干中的交互过程还原为有方向的逐时间步序贯决策，形成强化学习识别锚点。",
+        "visualElement": "上半部用智能体、环境、橙色动作箭头与青绿色观测/奖励回程箭头组成闭合循环。"
+      },
+      {
+        "concept": "状态与观测边界",
+        "teachingPurpose": "说明智能体可见信息可能只是环境完整状态的一部分，避免把 state 与 observation 无条件等同。",
+        "visualElement": "右上角用大状态圆包住较小观测圆，并分别标注环境完整配置和智能体可见部分。"
+      },
+      {
+        "concept": "策略映射",
+        "teachingPurpose": "展示策略负责从当前观测选择动作，而不是一个固定动作或奖励函数。",
+        "visualElement": "智能体框内明确写策略 π(a|o)，其输出通过动作 a_t 箭头进入环境。"
+      },
+      {
+        "concept": "奖励与回报累计",
+        "teachingPurpose": "区分单步 r 与多步 G，并解释延迟奖励如何进入长期目标。",
+        "visualElement": "中下时间轴列出 r_{t+1}、r_{t+2}、r_{t+3}，连接到折扣回报公式和即时奖励不等于长期回报警示。"
+      },
+      {
+        "concept": "期望回报最大化",
+        "teachingPurpose": "把题干的回报最大化落到策略目标函数，而非逐步贪心。",
+        "visualElement": "回报公式旁写目标 max J(π)=E[G_t]，并以紫色与策略区域建立视觉一致性。"
+      },
+      {
+        "concept": "四种学习范式边界",
+        "teachingPurpose": "用训练信号统一对照 A 至 D，证明 C 唯一同时具备交互、奖励和策略。",
+        "visualElement": "底部四卡分别显示无监督的 X、监督的 X+y、强化的交互奖励、半监督的少量 X+y 与大量 X；只有 C 有紫色描边与勾号。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.tensorflow.org/agents/tutorials/0_intro_rl",
+          "decision": "rejected",
+          "reason": "官方教程包含 agent—environment 交互图，但不能在同一横版画面中同时承担 state/observation 边界、折扣回报公式与 A 至 D 四范式比较。"
+        },
+        {
+          "sourceUrl": "https://www.tensorflow.org/agents/tutorials/2_environments_tutorial",
+          "decision": "rejected",
+          "reason": "官方环境教程能验证 TimeStep 与交互方向，但现成页面以代码和接口为主，不具备四选项统一教学图。"
+        },
+        {
+          "sourceUrl": "https://www.tensorflow.org/agents/tutorials/3_policies_tutorial",
+          "decision": "rejected",
+          "reason": "官方策略教程准确说明观测到动作映射，但没有把长期回报目标和四种学习范式放入同一关系图。"
+        },
+        {
+          "sourceUrl": "https://developers.google.com/machine-learning/glossary",
+          "decision": "rejected",
+          "reason": "官方术语表可核证四范式、reward 与 return，但缺少能够逐步展示闭环和回报累计的单张课程图。"
+        }
+      ],
+      "rejectionSummary": "官方教程与术语表分别提供了强化学习闭环、策略、环境接口和四范式定义，但没有一张现成图能同时呈现 agent—environment 交互、state/observation 包含关系、即时奖励到折扣回报的累计、目标函数及四个真实选项。因此依据这些证据生成专用 1600×1000 横版科学板书，并保存提示词、源 PNG 与发布 WebP 供二阶段逐字复核。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q094/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q094/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:63baef1557c609e6679d0e3c3d71c2722f1d126237f668dceeec06e906d207f1",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "structure",
+        "hierarchy",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q094-teaching.webp",
+    "publishedWebpSha256": "sha256:3d4bdae2ebb7d2054453354b778910fe48e8d06409d50f44ba8358f4d3c7353d",
+    "instructionalSummary": "板书以智能体—环境闭环为主体：策略 π(a|o) 从观测选择动作，环境返回奖励和下一观测；右侧用包含关系区分状态与观测，中部用时间轴将即时奖励累计为折扣回报并给出期望回报最大化目标，底部按训练信号对照四范式并唯一高亮 C 强化学习。"
+  },
+  "createdAt": "2026-07-16T03:38:35.4553113+08:00"
+}

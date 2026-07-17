@@ -1,0 +1,606 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 62,
+  "inputContentHash": "sha256:91bc392c0a2eedb9228596800e68fbe9573d540ab6bb81361d78b772103d8707",
+  "authorAgent": "author:q062-kettle-fault-localization-20260715",
+  "classification": {
+    "chapter": "人工智能训练师综合知识",
+    "knowledgePoint": "ETL运行日志与故障定位",
+    "secondaryChapter": "Pentaho Data Integration运行监控与失败处置边界",
+    "difficulty": "中等",
+    "tags": [
+      "Kettle",
+      "Pentaho Data Integration",
+      "日志",
+      "时间戳",
+      "执行ID",
+      "错误堆栈",
+      "步骤指标",
+      "后处理",
+      "过程监控",
+      "失败分支",
+      "告警",
+      "版本边界"
+    ]
+  },
+  "answerDecision": {
+    "originalAnswer": "A",
+    "proposedAnswer": "A",
+    "gradingAnswer": "A",
+    "status": "confirmed",
+    "reason": "原答案A可以确认。Pentaho官方排障总览明确建议把 logging 作为排查转换、作业、数据库连接和服务器组件的初始方法；官方PDI日志文档进一步表明日志记录由 DateTimeStamp、LogThreshold、ThreadID、Filepath 和 Message 等字段构成。因此，日志是承载执行过程、错误及关联上下文的主要证据，时间戳只是其中用于排序和关联的字段；架构是系统层排查范围，配置是可能的故障原因或修复对象，二者都不等同于首要定位记录。题干后半句需要教学限定：若指失败后由人员被动查看日志，确实偏向后处理，预警时效取决于采集、规则与通知链路；但当前Pentaho文档同时提供执行中周期反馈、步骤指标、失败跳线、Abort和错误邮件等可配置能力，不能把“缺少过程预警”解释成所有版本和部署都没有运行中监控或失败处置。该措辞缺陷不改变空格的唯一最佳答案，故维持A且不修正历史答案。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "A",
+      "newAnswer": "A",
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "本题考查ETL故障定位中的证据层次，而不是泛问哪一层可能出错。日志记录某次转换或作业在何时、以何级别、由哪个执行实例、在哪个步骤产生了什么消息；步骤指标再补充各步骤读入、写出、错误数和吞吐。时间戳是日志字段，配置与架构是由日志和指标指向后继续核查的原因层。所谓后处理只适用于失败后被动查日志的工作流；是否有过程预警取决于运行中采集、阈值或失败规则和通知处置是否配置，不能作为当前PDI产品的无条件结论。",
+    "reasoningSteps": [
+      "第一步识别句法。空格位于“依赖（ ）定位故障问题”中，四个选项要比较谁是直接承载故障证据的主要机制；后面的“属于后处理、缺少过程预警”是对某种使用方式的评价，不应反过来把可能原因层误当成证据载体。",
+      "第二步建立产品与版本口径。题干使用Kettle这一常用旧称，而当前Pentaho官方资料主要使用Pentaho Data Integration或PDI。分析沿用同一ETL产品谱系的转换、作业和日志语境，但不把某个旧版Spoon界面、文件路径或默认配置机械外推到全部PDI版本与部署。",
+      "第三步确认A的主机制。Pentaho官方排障总览把logging列为排查转换、作业、数据库连接与服务器组件的初始方法；PDI日志文档也直接说明转换和作业日志可用于排障。因此日志不是背景信息，而是官方推荐的第一条证据主线。",
+      "第四步拆解日志如何定位。日志中的时间、级别、执行ID或线程ID、作业或转换路径、步骤名、消息和异常堆栈可以先关联到一次执行，再锁定失败步骤，最后读取数据库连接拒绝、字段类型不符、文件缺失等直接错误；单独一个字段通常不足以完成完整定位。",
+      "第五步判断B。DateTimeStamp能还原事件顺序、对齐外部系统和确定故障窗口，但官方字段表把它列在log entry内部。没有执行ID、步骤、级别和消息时，同一秒内可能有多次并发执行，时间戳不能独立说明哪一步为什么失败。",
+      "第六步判断C。架构描述组件、网络、节点、资源和依赖关系，回答“系统由什么组成、故障可能在哪一层”；它能帮助缩小排查范围，却不会自动记录某次执行的错误事件。通常要先由日志、指标或链路数据指向数据库、网络或服务器层，再核查架构。",
+      "第七步判断D。配置包含连接地址、凭据、变量、日志级别、缓冲区和阈值等参数，既可能制造故障，也可能是修复对象；但配置文件本身通常说明“系统应如何运行”，不等于“这次运行实际发生了什么”。故D不能替代日志成为首要定位资料。",
+      "第八步解释“后处理”的合理内核。若工作流是任务失败后才由人员打开日志、搜索ERROR并手工关联时间和步骤，定位动作发生在错误之后，属于反应式复盘；这种方式的发现时延至少包含日志落盘、人员查看和人工研判时间。",
+      "第九步审计“缺少过程预警”的绝对化。当前Pentaho文档说明转换可在执行中写入周期反馈、监控每步指标，作业可沿错误或false结果进入失败分支并发送错误日志，Abort步骤还能按错误条件停止处理。这些是可配置能力，不代表每个部署已启用，但足以否定“PDI普遍没有过程监控或失败处置”的无条件理解。",
+      "第十步形成完整工作流。可靠链路应是“ETL执行→结构化日志与步骤指标→按时间和执行ID关联→锁定失败步骤→结合异常栈核查配置、数据或架构根因→修复与复跑”；若要求及时预警，再增加“运行中采集→阈值或失败规则→告警通知→自动或人工处置”。",
+      "第十一步检查唯一性。A得到官方排障建议和日志字段机制的直接支持；B只是A内部字段，C和D是后续排查的上下文或对象。虽然题干后半句存在版本和配置边界，四项中仍只有A能补入空格并形成行业通顺、机制准确的主要结论。",
+      "第十二步给出可判重写。建议改为：“在Pentaho Data Integration中，执行后首先用于查看错误级别、执行ID、步骤路径和错误消息，以定位转换或作业故障的资料是（ ）。A 日志 B 时间戳 C 系统架构 D 配置文件。”另设判断题考查：“只依赖人工事后查日志通常是反应式排障；运行中是否预警取决于监控、规则与通知链路配置。”这样答案与产品能力边界互不混淆。"
+    ],
+    "terminology": [
+      {
+        "term": "Kettle与Pentaho Data Integration（PDI）",
+        "definition": "题库中Kettle通常指Pentaho数据集成产品谱系及其ETL转换、作业运行语境；当前官方文档主要使用Pentaho Data Integration或PDI名称。",
+        "mechanism": "PDI用转换组织数据处理步骤，用作业协调转换、条件、资源和通知；执行过程可产生日志、步骤指标和结果状态。",
+        "boundary": "名称、Spoon或Pipeline Designer界面、目录路径、默认日志格式和监控能力会随版本、部署方式与配置变化；答题可识别产品谱系，但实施时必须核对实际版本。",
+        "relatedConcepts": [
+          "ETL",
+          "转换",
+          "作业",
+          "Spoon",
+          "Pipeline Designer"
+        ]
+      },
+      {
+        "term": "日志",
+        "definition": "软件在运行期间按事件写出的时间、级别、执行上下文和消息记录，是回答“发生了什么”的可观测性资料。",
+        "mechanism": "转换或作业执行时把开始、结束、步骤状态、警告、错误和异常写入控制台、文件或日志表；排障者按时间与执行ID聚合，再沿步骤和消息定位。",
+        "boundary": "日志是首要证据而非万能答案；日志级别过低、上下文缺失、时钟不一致、轮转丢失或敏感信息脱敏不当都会降低可诊断性。",
+        "relatedConcepts": [
+          "可观测性",
+          "日志事件",
+          "结构化日志",
+          "检索",
+          "保留策略"
+        ]
+      },
+      {
+        "term": "日志级别",
+        "definition": "用于表示事件严重度和输出详细程度的分类，如ERROR、WARN、INFO、DEBUG或TRACE；PDI日志级别会映射到Log4j2级别。",
+        "mechanism": "运行时按阈值过滤事件，ERROR聚焦失败，DEBUG或ROWLEVEL提供更多细节；排障时结合严重度与步骤上下文缩小范围。",
+        "boundary": "级别越详细并非越好；高流量下DEBUG或逐行日志会增加I/O、存储和敏感数据暴露风险，生产环境应按需、限时开启并设置轮转。",
+        "relatedConcepts": [
+          "ERROR",
+          "WARN",
+          "DEBUG",
+          "Log4j2",
+          "日志阈值"
+        ]
+      },
+      {
+        "term": "时间戳",
+        "definition": "记录日志事件发生或写入时刻的字段，用于排序、限定故障窗口和跨系统时间关联。",
+        "mechanism": "把同一时间段内的ETL日志、数据库日志和基础设施事件放在共同时间轴上，观察失败前后的顺序和延迟。",
+        "boundary": "时间戳不是独立故障定位机制；时区、时钟漂移、并发和批量写入会造成歧义，必须结合执行ID、步骤名、级别和消息。",
+        "relatedConcepts": [
+          "DateTimeStamp",
+          "时区",
+          "时钟同步",
+          "事件顺序",
+          "故障窗口"
+        ]
+      },
+      {
+        "term": "执行ID或ThreadID",
+        "definition": "标识一次转换或作业执行实例的关联键，用来区分同一任务的并发、重试和多次运行。",
+        "mechanism": "检索时先按执行ID聚合该次运行的日志，再按步骤和时间排序；这能避免把其他批次的正常或错误事件混入当前故障链。",
+        "boundary": "不同组件未必共享同一种ID；跨系统追踪需要显式传播关联ID，不能只靠相似时间猜测同一请求。",
+        "relatedConcepts": [
+          "ThreadID",
+          "UUID",
+          "关联ID",
+          "并发执行",
+          "重试"
+        ]
+      },
+      {
+        "term": "错误消息与异常堆栈",
+        "definition": "错误消息描述失败现象或直接原因，异常堆栈记录异常类型、调用位置和原因链，是日志中定位代码或组件路径的重要内容。",
+        "mechanism": "先读顶层异常类型和消息，再沿Caused by原因链找到更底层异常，并用首个业务相关栈帧对应到PDI步骤、驱动或连接组件。",
+        "boundary": "并非所有部署都会完整输出堆栈；日志格式、脱敏和级别可能截断内容。堆栈显示发生位置，不必然等于根因所在层，仍需复现实验和外部证据。",
+        "relatedConcepts": [
+          "Throwable",
+          "stack trace",
+          "Caused by",
+          "SQL异常",
+          "根因分析"
+        ]
+      },
+      {
+        "term": "步骤指标",
+        "definition": "按转换步骤汇总的读入、写出、错误数、处理速度等运行统计，用于判断数据在哪一步停滞、丢失或失败。",
+        "mechanism": "比较相邻步骤的输入输出和错误计数：例如上游读入12345而写库步骤写出0、错误1，可把排查重点放到写库步骤及其连接。",
+        "boundary": "指标能指出异常位置和规模，但通常不给出完整错误原因；它要与日志消息、异常栈和业务数据样本联合解释。",
+        "relatedConcepts": [
+          "Step Metrics",
+          "读入行数",
+          "写出行数",
+          "错误计数",
+          "吞吐量"
+        ]
+      },
+      {
+        "term": "配置",
+        "definition": "控制系统如何连接、执行、记录和重试的参数集合，例如地址、凭据、变量、日志级别、阈值和缓冲区。",
+        "mechanism": "日志或指标指向连接拒绝、权限错误、变量为空或资源阈值后，排障者核查对应配置并通过受控复跑验证修复。",
+        "boundary": "配置是可能原因和修复对象，不是本次执行事实本身；直接盲改配置会引入新故障，凭据等敏感值也不得写入日志或教学截图。",
+        "relatedConcepts": [
+          "连接参数",
+          "凭据",
+          "环境变量",
+          "日志配置",
+          "阈值"
+        ]
+      },
+      {
+        "term": "架构",
+        "definition": "系统组件、节点、网络、存储、依赖和数据流之间的组织关系，用于理解故障域与影响范围。",
+        "mechanism": "在日志指向数据库、远端服务、服务器或资源瓶颈后，用架构图确定依赖链、边界、冗余和可能受影响的上下游。",
+        "boundary": "架构图通常是相对静态的设计资料，不会自动记录一次运行的实际错误；过期架构图还可能误导定位，必须与运行证据校验。",
+        "relatedConcepts": [
+          "组件拓扑",
+          "依赖关系",
+          "网络路径",
+          "故障域",
+          "资源瓶颈"
+        ]
+      },
+      {
+        "term": "后处理式排障",
+        "definition": "故障已经发生并结束或造成影响后，再由人员检索日志、还原过程和修复的反应式工作方式。",
+        "mechanism": "任务失败后打开日志，筛选ERROR，按时间和执行ID聚合，定位步骤与原因，再修改数据、配置或环境并复跑。",
+        "boundary": "“使用日志”不天然等于“只能后处理”；同一日志流也可被实时采集和规则引擎消费。后处理与否取决于消费时机和处置链，而不是日志这一数据类型。",
+        "relatedConcepts": [
+          "反应式排障",
+          "事后复盘",
+          "平均发现时间",
+          "平均修复时间",
+          "复跑"
+        ]
+      },
+      {
+        "term": "运行中监控与过程预警",
+        "definition": "任务执行期间持续采集日志或指标，并在满足错误、阈值或失败状态规则时及时产生通知或处置动作。",
+        "mechanism": "周期反馈和步骤指标进入监控，失败分支或阈值规则触发告警，随后发送邮件、停止转换、隔离数据或通知值守人员。",
+        "boundary": "有运行数据不等于有告警；完整链路至少需要采集、规则、通知和责任人或自动处置。文档说明可配置能力，不证明任何特定部署已经启用。",
+        "relatedConcepts": [
+          "周期反馈",
+          "阈值",
+          "告警规则",
+          "通知",
+          "处置闭环"
+        ]
+      },
+      {
+        "term": "失败分支与Abort",
+        "definition": "作业或转换在错误条件出现时转入专门路径，发送通知、记录错误或停止处理的控制机制。",
+        "mechanism": "作业跳线可按false或错误结果进入失败节点；Abort步骤可在达到错误阈值时停止转换、记录错误和导致中止的行。",
+        "boundary": "这是需要设计和配置的执行控制，不是日志自动附带的普遍行为；阈值设置不当可能造成过早中止、告警风暴或漏报。",
+        "relatedConcepts": [
+          "job hop",
+          "error handling",
+          "Abort threshold",
+          "错误邮件",
+          "自动处置"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "correct",
+        "reason": "Pentaho官方排障总览明确建议首先使用logging监控转换、作业、数据库连接和服务器操作，PDI日志文档也说明转换与作业日志可用于排障。日志能同时承载时间、级别、执行ID、路径、步骤、消息和异常，是定位某次失败的主要证据主线，因此A是唯一最佳答案。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "时间戳能排序和跨系统关联事件，但Pentaho官方字段表把DateTimeStamp列为log entry的一个字段。它必须与ThreadID、步骤、级别和Message配合；并发执行、时区或时钟漂移下，仅凭时间戳不能确认哪个实例在哪一步为何失败。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "架构有助于理解组件依赖、网络路径和故障域，适合在日志或指标指向某一系统层后继续排查。但架构本身通常是设计或拓扑资料，不记录一次ETL执行的错误事实，不能替代日志作为题干所问的主要定位机制。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "配置可能是根因，例如错误的数据库地址、凭据、变量或日志阈值，也可能是修复对象；它描述系统应如何运行，而非本次运行实际发生了什么。应先由日志和指标提供证据，再核查对应配置，因此D不是空格的答案。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "Kettle与Pentaho Data Integration名称及版本边界",
+      "日志事件、级别和输出目标",
+      "DateTimeStamp、ThreadID、Filepath和Message",
+      "关联ID与并发执行隔离",
+      "错误消息、异常类型和Caused by原因链",
+      "步骤读写行数、错误计数与吞吐指标",
+      "日志证据与配置根因的区别",
+      "架构拓扑、依赖链和故障域",
+      "事后复盘与运行中监控",
+      "作业失败跳线、Abort和错误邮件",
+      "采集、规则、通知和处置闭环",
+      "日志性能、轮转、保留与敏感信息脱敏"
+    ],
+    "commonPitfalls": [
+      "看到“定位”就选择时间戳。时间只能给出先后和窗口，必须结合执行ID、步骤与错误消息才能形成定位链。",
+      "把可能根因当成定位资料。配置确实常出错，但应由日志、指标或复现证据指向具体参数后再修改。",
+      "把架构图当作运行记录。架构图帮助理解依赖和故障域，却不会证明某次写库步骤出现了连接拒绝。",
+      "只搜索ERROR而不按执行ID隔离并发批次，导致把其他任务或重试的日志拼入当前故障链。",
+      "只看顶层错误消息，不沿异常堆栈和Caused by原因链寻找底层数据库、网络或数据类型异常。",
+      "看到步骤错误数就直接断言根因。步骤指标能锁定位置和规模，但根因仍需日志消息、数据样本和环境证据。",
+      "把“依赖日志”理解成“日志必然在执行结束后才可用”。日志可以流式采集，后处理取决于何时消费和是否触发规则。",
+      "反向把旧式被动查日志描述成当前PDI绝对缺陷，忽略当前文档中的运行中反馈、步骤监控和失败处置能力。",
+      "不核对Kettle或PDI版本，直接照搬文件路径、Spoon界面、日志级别映射或默认启用状态。",
+      "为排障长期开启逐行或DEBUG日志，造成I/O压力、存储膨胀并可能记录敏感业务数据。",
+      "把数据库凭据、连接串或完整业务行写进教学日志示例；示例应脱敏，生产日志也要限制敏感字段。",
+      "告警只配置通知而没有责任人、去重、升级和处置步骤，导致告警风暴或无人响应。"
+    ],
+    "memoryAid": "日志回答“这次运行发生了什么”，时间戳只回答“何时”，架构回答“系统怎么连”，配置回答“应该怎么跑”。先用日志和步骤指标锁定执行与步骤，再查配置、数据或架构根因；被动看日志偏事后，但运行中预警取决于采集、规则、通知和处置是否配置。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q062-evidence-01",
+      "sourceId": "pentaho-troubleshooting-logging-q062",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-admin/troubleshooting-overview-cp",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Troubleshoot the Pentaho system"
+      },
+      "excerpt": "As a best practice, your initial approach for troubleshooting components within Pentaho should be to use logging to monitor operations within transformations, jobs, database connections, and the server.",
+      "excerptSha256": "sha256:ac75c12964e9211874b1748679de35af5a81cff828665b97b8e39e4d519231b7",
+      "sourceArtifactSha256": "sha256:5f0bf3b901dc3fc26cbbaaee6ace373283ea2ecbf5f3f195d1e97b82e1019399",
+      "localRelativePath": "data/ai-trainer-content/questions/q062/evidence/pentaho-troubleshooting-overview.md",
+      "retrievedAt": "2026-07-15T21:46:33+08:00",
+      "usageBoundary": "用于证明Pentaho官方把日志列为排障初始方法；initial approach不表示日志是所有根因或无需再查配置、数据和架构。",
+      "supportsClaims": [
+        "A日志是故障定位的首要资料",
+        "日志适用于转换、作业和数据库连接等多层操作",
+        "首要证据与后续根因排查应区分"
+      ]
+    },
+    {
+      "evidenceId": "q062-evidence-02",
+      "sourceId": "pentaho-pdi-logging-q062",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-admin/optimize-the-pentaho-system/monitoring-system-performance/pdi-logging",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "PDI logging"
+      },
+      "excerpt": "You can troubleshoot issues without having to examine the comprehensive log of server executions using PDI logging. PDI logging contains transformation and job logs for both PDI client and Pentaho Server executions, which are separate from the comprehensive logging data.",
+      "excerptSha256": "sha256:74085e0a4b843e1aa0d9614f39a9ac8c9f6210e6950a9d3521819e97852afc83",
+      "sourceArtifactSha256": "sha256:9d4f3c725b6f073a0a5d6e86ce02a795ad7bb57633da2f3a65c8e831915f35b4",
+      "localRelativePath": "data/ai-trainer-content/questions/q062/evidence/pentaho-pdi-logging.md",
+      "retrievedAt": "2026-07-15T21:46:33+08:00",
+      "usageBoundary": "用于确认PDI转换与作业日志的排障用途；客户端、服务器和综合日志是不同范围，不能把一个日志文件视为全部系统证据。",
+      "supportsClaims": [
+        "PDI日志直接用于故障排查",
+        "转换与作业均有执行日志",
+        "日志范围随执行环境而不同"
+      ]
+    },
+    {
+      "evidenceId": "q062-evidence-03",
+      "sourceId": "pentaho-pdi-logging-q062",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-admin/optimize-the-pentaho-system/monitoring-system-performance/pdi-logging",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Use the log file"
+      },
+      "excerpt": "| DateTimeStamp | Date and time of the log                           |",
+      "excerptSha256": "sha256:068219d7821c5e7695d8eaddc86f978461a12e5bcffb2613783aeb83aba06550",
+      "sourceArtifactSha256": "sha256:9d4f3c725b6f073a0a5d6e86ce02a795ad7bb57633da2f3a65c8e831915f35b4",
+      "localRelativePath": "data/ai-trainer-content/questions/q062/evidence/pentaho-pdi-logging.md",
+      "retrievedAt": "2026-07-15T21:46:33+08:00",
+      "usageBoundary": "用于证明DateTimeStamp是日志条目的内部字段；该字段可排序和限定窗口，但不单独证明失败步骤与原因。",
+      "supportsClaims": [
+        "B时间戳属于日志字段",
+        "时间戳主要承担时间关联",
+        "B不能替代A的完整定位机制"
+      ]
+    },
+    {
+      "evidenceId": "q062-evidence-04",
+      "sourceId": "pentaho-pdi-logging-q062",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-admin/optimize-the-pentaho-system/monitoring-system-performance/pdi-logging",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Use the log file"
+      },
+      "excerpt": "| ThreadID      | Unique key for the job or transformation execution |",
+      "excerptSha256": "sha256:01db3b0457a9c24e7070d6380bcbcccd026924ed6029694bdb745d334aada3b7",
+      "sourceArtifactSha256": "sha256:9d4f3c725b6f073a0a5d6e86ce02a795ad7bb57633da2f3a65c8e831915f35b4",
+      "localRelativePath": "data/ai-trainer-content/questions/q062/evidence/pentaho-pdi-logging.md",
+      "retrievedAt": "2026-07-15T21:46:33+08:00",
+      "usageBoundary": "用于证明ThreadID是作业或转换一次执行的唯一键；跨产品组件是否共享同一键仍取决于实际关联设计。",
+      "supportsClaims": [
+        "执行ID用于隔离一次作业或转换运行",
+        "完整定位需要时间与执行上下文共同参与",
+        "并发排障不能只靠时间戳"
+      ]
+    },
+    {
+      "evidenceId": "q062-evidence-05",
+      "sourceId": "pentaho-working-transformations-observability-q062",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pipeline-designer/working-with-transformations",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Working with transformations"
+      },
+      "excerpt": "Create, configure, and run transformations to perform ETL tasks in Pipeline Designer. After you run a transformation, review logs and step metrics to validate results and troubleshoot issues.",
+      "excerptSha256": "sha256:a10f4ca2fd446fd8632fe0cd739bfb765ffcac41f386e84484aabd84bc291ce5",
+      "sourceArtifactSha256": "sha256:7b569c9b0223404e8b189bf8ba61c1d9e7b93e86c839c18d60483de567dbd349",
+      "localRelativePath": "data/ai-trainer-content/questions/q062/evidence/pentaho-working-with-transformations.md",
+      "retrievedAt": "2026-07-15T21:46:33+08:00",
+      "usageBoundary": "用于证明转换执行后可联合日志和步骤指标排障；这里支持题干“后处理”的合理场景，但不证明监控只能发生在执行后。",
+      "supportsClaims": [
+        "日志和步骤指标可用于执行后排障",
+        "被动查看日志属于反应式复盘",
+        "日志与指标应联合使用"
+      ]
+    },
+    {
+      "evidenceId": "q062-evidence-06",
+      "sourceId": "pentaho-working-transformations-observability-q062",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pipeline-designer/working-with-transformations",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Configure transformation properties"
+      },
+      "excerpt": "| Show a feedback row in transformation steps?   | Adds periodic feedback entries to the log during execution. Default is enabled.                                                        |",
+      "excerptSha256": "sha256:8ce3f65f93db89e57597eec72566b12f84b46bc73f29ef5664856e41caf43cdc",
+      "sourceArtifactSha256": "sha256:7b569c9b0223404e8b189bf8ba61c1d9e7b93e86c839c18d60483de567dbd349",
+      "localRelativePath": "data/ai-trainer-content/questions/q062/evidence/pentaho-working-with-transformations.md",
+      "retrievedAt": "2026-07-15T21:46:33+08:00",
+      "usageBoundary": "用于证明当前文档存在执行中的周期反馈；反馈日志本身不等于告警通知，仍需规则与通知链路才能称为过程预警。",
+      "supportsClaims": [
+        "日志可在转换执行期间持续产生",
+        "依赖日志不必然等于纯事后处理",
+        "过程预警还需要消费与触发机制"
+      ]
+    },
+    {
+      "evidenceId": "q062-evidence-07",
+      "sourceId": "pentaho-working-transformations-observability-q062",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pipeline-designer/working-with-transformations",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Step metrics"
+      },
+      "excerpt": "The **Step Metrics** tab shows per-step statistics, including rows read and written, errors, and processing speed (rows per second). Steps that caused a failure are highlighted in red.",
+      "excerptSha256": "sha256:312869189362a505197510b1ee397c597564d14eecee79e8384ea21720a00912",
+      "sourceArtifactSha256": "sha256:7b569c9b0223404e8b189bf8ba61c1d9e7b93e86c839c18d60483de567dbd349",
+      "localRelativePath": "data/ai-trainer-content/questions/q062/evidence/pentaho-working-with-transformations.md",
+      "retrievedAt": "2026-07-15T21:46:33+08:00",
+      "usageBoundary": "用于说明步骤指标能锁定失败步骤和影响规模；指标不包含完整根因，仍需与日志消息、异常和环境证据结合。",
+      "supportsClaims": [
+        "步骤指标补充日志的定位能力",
+        "读写行数、错误数和速度可用于排障",
+        "失败步骤可通过指标突出显示"
+      ]
+    },
+    {
+      "evidenceId": "q062-evidence-08",
+      "sourceId": "pentaho-basic-etl-error-routing-q062",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/basic-concepts-of-pdi",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Jobs"
+      },
+      "excerpt": "e-mailing an error log if a transformation fails.",
+      "excerptSha256": "sha256:2d7a7e992e0eee6cc1ed04dd458c49aaee3856c7d2ee3e31f19dddb9075b2824",
+      "sourceArtifactSha256": "sha256:519ab53ad2c46fcd7159ac0e40cfe7a438f3f3a8f7932f685349ed4dd9442c24",
+      "localRelativePath": "data/ai-trainer-content/questions/q062/evidence/pentaho-basic-concepts.md",
+      "retrievedAt": "2026-07-15T21:46:33+08:00",
+      "usageBoundary": "用于证明PDI作业可在转换失败时编排错误日志邮件；这是可配置示例，不代表邮件天然自动开启或满足所有告警时效要求。",
+      "supportsClaims": [
+        "PDI作业可配置失败通知",
+        "缺少过程预警不能写成产品绝对能力缺失",
+        "通知需要工作流显式编排"
+      ]
+    },
+    {
+      "evidenceId": "q062-evidence-09",
+      "sourceId": "pentaho-basic-etl-error-routing-q062",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/basic-concepts-of-pdi",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Job hops"
+      },
+      "excerpt": "| **Follow when result is false** | Specifies that the next job entry will only be executed when the result of the originating job entry was false, meaning unsuccessful execution, file not found, table not found, error(s) occurred, and so on |",
+      "excerptSha256": "sha256:79922149006ae8aa3083d407644ab207da319f0ce6c1b7d672bb922ccb9f6cc3",
+      "sourceArtifactSha256": "sha256:519ab53ad2c46fcd7159ac0e40cfe7a438f3f3a8f7932f685349ed4dd9442c24",
+      "localRelativePath": "data/ai-trainer-content/questions/q062/evidence/pentaho-basic-concepts.md",
+      "retrievedAt": "2026-07-15T21:46:33+08:00",
+      "usageBoundary": "用于证明作业可按失败或错误结果进入专门分支；分支中的具体告警、回滚或隔离动作仍需项目设计。",
+      "supportsClaims": [
+        "PDI作业支持失败结果路由",
+        "运行错误可触发专门处置路径",
+        "失败处置能力与日志定位角色不同"
+      ]
+    },
+    {
+      "evidenceId": "q062-evidence-10",
+      "sourceId": "pentaho-abort-error-handling-q062",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview/abort",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Abort"
+      },
+      "excerpt": "The **Abort** step stops a transformation based on incoming rows. This step is commonly used for error handling—for example, to stop processing after Abort detects an error condition in the data.",
+      "excerptSha256": "sha256:ba2a4ef1097a8cb9ddac1752300b4339c3b67df0a3e3550c76146ae98bf6e203",
+      "sourceArtifactSha256": "sha256:d8373e2466883b291bcd01aee1487f8f6218cf2df00db670268e3d5915e6f472",
+      "localRelativePath": "data/ai-trainer-content/questions/q062/evidence/pentaho-abort.md",
+      "retrievedAt": "2026-07-15T21:46:33+08:00",
+      "usageBoundary": "用于证明转换可按错误条件在运行中停止；Abort必须显式加入流程并设置阈值，不能推断所有PDI错误都会自动中止。",
+      "supportsClaims": [
+        "PDI存在可配置的运行中错误处置",
+        "Abort与日志分别承担控制和证据角色",
+        "题干过程预警描述需要版本与配置限定"
+      ]
+    },
+    {
+      "evidenceId": "q062-evidence-11",
+      "sourceId": "pentaho-academy-logging-q062",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://academy.pentaho.com/pentaho-data-integration/data-integration/enterprise-solution/logging/logging",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Logging"
+      },
+      "excerpt": "When executing a job or transformation from within the Spoon development environment, a \"Logging\" tab is available, showing any log messages that have been generated. Any error messages are shown with red text, to easily identify the cause of any errors in the file.",
+      "excerptSha256": "sha256:83d1e65fcdfc12e31e94c961eb6224d2be2e476636a7189227fd0bc8f5060758",
+      "sourceArtifactSha256": "sha256:d8ff79b2541cf05b70a9e5f474ce0bb17883a0d56e65cb1fd2bf8fff9048edfe",
+      "localRelativePath": "data/ai-trainer-content/questions/q062/evidence/pentaho-academy-logging.md",
+      "retrievedAt": "2026-07-15T21:46:33+08:00",
+      "usageBoundary": "用于确认厂商课程把Logging页签和错误消息识别作为教学内容；Spoon界面和显示样式具有版本边界，不作为所有当前界面的固定描述。",
+      "supportsClaims": [
+        "权威课程使用日志消息理解作业或转换运行",
+        "错误消息用于识别错误原因",
+        "A符合PDI课程教学语境"
+      ]
+    },
+    {
+      "evidenceId": "q062-evidence-12",
+      "sourceId": "apache-log4j-pattern-layout-q062",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://logging.apache.org/log4j/2.x/manual/pattern-layout.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Exception stack trace"
+      },
+      "excerpt": "In this mode, the exception stack trace will be rendered according to the configuration provided.",
+      "excerptSha256": "sha256:b8827ec1c28241ae87e3a39011ef3493dcc1b41a45d6a7311325ef334a38d386",
+      "sourceArtifactSha256": "sha256:e8beedc408865b1a688a54f469f4da3ab13bd4de95cad6aaf8ea885a7280f23d",
+      "localRelativePath": "data/ai-trainer-content/questions/q062/evidence/apache-log4j-pattern-layout.html",
+      "retrievedAt": "2026-07-15T21:46:33+08:00",
+      "usageBoundary": "用于说明PDI文档所使用的Log4j2可按配置渲染异常堆栈；实际PDI部署是否完整记录堆栈取决于pattern、级别与异常传播。",
+      "supportsClaims": [
+        "异常堆栈可作为日志中的定位内容",
+        "堆栈输出受日志配置控制",
+        "错误消息与原因链应共同分析"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "ETL执行到日志事件",
+        "teachingPurpose": "用具体的读入、清洗、字段计算和写库失败流程说明日志来自实际步骤执行，而不是静态配置或架构图。",
+        "visualElement": "顶部输入数据经多个转换步骤到加载目标，写入数据库节点红色失败，粗箭头下接产生日志事件。"
+      },
+      {
+        "concept": "日志字段与异常堆栈定位机制",
+        "teachingPurpose": "拆出时间戳、级别、执行ID、步骤名、错误消息和异常栈的不同作用，直观说明B只是A的一部分。",
+        "visualElement": "中央结构化日志表按字段分栏，彩色引线分别连接按时间关联、锁定一次执行、定位失败步骤和读取直接原因，旁侧显示SQLException原因链。"
+      },
+      {
+        "concept": "日志与步骤指标联合定位",
+        "teachingPurpose": "展示错误文本和每步读写、错误数、吞吐统计如何共同把故障范围缩到写库步骤。",
+        "visualElement": "步骤指标表突出写入数据库读入12345、写出0、错误1，经错误日志加步骤指标箭头汇入定位故障放大镜。"
+      },
+      {
+        "concept": "执行后复盘与运行中处置边界",
+        "teachingPurpose": "保留题干后处理的合理内核，同时明确当前PDI可配置的运行中反馈、失败分支、Abort和邮件通知。",
+        "visualElement": "右侧上下两条时间通道分别呈现查看日志到修复，以及周期反馈到阈值、失败分支或邮件告警，界限说明置于两者下方。"
+      },
+      {
+        "concept": "A至D证据层次比较",
+        "teachingPurpose": "让学习者把主要证据载体、日志内部字段、系统排查范围和可能原因或修复对象分开。",
+        "visualElement": "底部四张卡片中A日志以绿色边框和勾选突出，B时间戳、C架构、D配置用中性色标注各自边界。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://docs.pentaho.com/pdia-admin/troubleshooting-overview-cp",
+          "decision": "rejected",
+          "reason": "官方排障总览直接给出日志优先的文字依据，但没有日志字段、步骤指标、错误堆栈、运行中处置和A至D边界的统一机制图。"
+        },
+        {
+          "sourceUrl": "https://docs.pentaho.com/pdia-admin/optimize-the-pentaho-system/monitoring-system-performance/pdi-logging",
+          "decision": "rejected",
+          "reason": "PDI日志页提供字段表和配置示例，适合作为事实证据，但页面截图或表格不能独立解释配置、架构与日志之间的证据层次。"
+        },
+        {
+          "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pipeline-designer/working-with-transformations",
+          "decision": "rejected",
+          "reason": "当前转换文档覆盖日志、步骤指标和周期反馈，仍缺少从ETL失败到定位、根因核查、告警处置的端到端教学关系图。"
+        },
+        {
+          "sourceUrl": "https://academy.pentaho.com/pentaho-data-integration/data-integration/enterprise-solution/logging/logging",
+          "decision": "rejected",
+          "reason": "Pentaho Academy课程页权威且贴合教学范围，但以课程文字和界面操作为主，无法直接承载A至D单选审计与版本边界。"
+        }
+      ],
+      "rejectionSummary": "权威来源分别提供日志首要性、字段结构、执行后步骤指标、运行中反馈、失败分支和课程口径，但没有单一现成图同时呈现ETL执行、错误日志、异常栈、步骤指标、定位链、过程告警和A至D证据边界；因此保留原始来源作事实证据，并使用内置imagegen生成原创机制教学板。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q062/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q062/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:079823b2b73c0f7ca61391cf5da8297ba42cff6c6a8591f9331eea6e0217f664",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q062-teaching.webp",
+    "publishedWebpSha256": "sha256:82f1efe59f57e5fc79ef6ee6df5cbdc9649076cbb5e380f8a998adbdbb2b5e52",
+    "instructionalSummary": "1600×1000横版教学板从输入、转换到写库失败，向下展开结构化日志、异常栈和步骤指标；时间戳、执行ID、步骤名和错误消息分别连接到关联、隔离、定位和读因动作，写库步骤以写出0、错误1突出。右侧把执行后查看日志与运行中周期反馈、失败分支、Abort和邮件告警分成两条通道；底部A至D卡片把日志、时间戳、架构和配置的角色分开。原尺寸目检确认流程箭头、分支、表格、边界说明和中文标签均可辨，A以绿色唯一突出。"
+  },
+  "createdAt": "2026-07-15T21:46:33+08:00"
+}

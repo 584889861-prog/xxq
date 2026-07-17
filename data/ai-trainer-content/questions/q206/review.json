@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 206,
+  "inputContentHash": "sha256:30ee20d25b23b0a096f3aecd2ca6ce5f95f91a307ead43215a6b600503fe6e01",
+  "authorAgent": "author:q206-interactive-segmentation-refinement",
+  "reviewerAgent": "reviewer:q206-blind",
+  "reviewedContentHash": "sha256:6431d9bae99c720fde5ac0e3d6b8452a300a9eec2b88654af3a4c3601b531199",
+  "independentAnswerDocumentHash": "sha256:ee4e2c712314d9b90180aa387c7ad513de738a7edfb251fb69d8a6257c500eb1",
+  "independentAnswer": "B",
+  "authorProposedAnswer": "B",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "正式500题库、封存盲答与分析均绑定第206题输入哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "题号、机器分割后的交互步骤、四项和历史B一致。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "作者、盲答、Label Studio/CVAT来源和写后复核身份分离。"},
+    "optionCoverageComplete": {"passed": true, "notes": "机器标注、人工修边筛选、人工审核和自动识别逐项比较。"},
+    "terminologyComplete": {"passed": true, "notes": "预标注、交互式分割、人工修边和筛选质检均含定义、机制与边界。"},
+    "evidenceTraceable": {"passed": true, "notes": "Label Studio和CVAT官方资料均含URL、章节、短摘录与SHA-256。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "官方文档直接描述预测供review/correction/refine及自动预标注阶段。"},
+    "visualConceptBound": {"passed": true, "notes": "图绑定粗mask、正负点与画笔修边、筛选分支和质量回流。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "1600×1000源PNG、提示词、WebP和声明哈希一致。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "图未把机器预测当真值，并完整展示人工修正和接受/拒绝。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "历史、盲答、作者、复核和计分答案均为B。"},
+    "correctionAuditComplete": {"passed": true, "notes": "原答案B保留，没有答案修正。"},
+    "noUnsafeContent": {"passed": true, "notes": "板书使用通用街景与车辆示意，不含敏感数据。"}
+  },
+  "findings": [],
+  "verdict": {"status": "approved", "gradingAnswer": "B", "reason": "题干已有机器智能分割，官方工具链把预测定位为供人工review、correction和refine的预标注；B同时覆盖分割边界修正和候选筛选。", "requiredActions": []},
+  "reviewedAt": "2026-07-17T17:24:00+08:00"
+}

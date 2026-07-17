@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 209,
+  "inputContentHash": "sha256:2fd06dc7fed600de614e99048d96673950becb6529e719a3c021d1660674f77e",
+  "authorAgent": "author:q209-flv-container-extension",
+  "reviewerAgent": "reviewer:q209-blind",
+  "reviewedContentHash": "sha256:303a2a68be40456f342f6961317d0322748ad7f9bb89bb31e87acacde72b1695",
+  "independentAnswerDocumentHash": "sha256:cb507a5d07b8a939b86f24d9b7e51fea640d39e27dda686fce10bc54bf4d37bd",
+  "independentAnswer": "B",
+  "authorProposedAnswer": "B",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "正式500题库、封存盲答与分析均绑定第209题输入哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "题号、FLV后缀题干、四项和历史B一致。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "作者、盲答、Adobe文件类型来源和写后复核身份分离。"},
+    "optionCoverageComplete": {"passed": true, "notes": "语音、视频、文本和图像文件按容器整体与轨道边界逐项核验。"},
+    "terminologyComplete": {"passed": true, "notes": "扩展名、容器、codec和解封装/同步均含定义、机制与边界。"},
+    "evidenceTraceable": {"passed": true, "notes": "Adobe FLV和容器资料均含URL、章节、短摘录与SHA-256。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "Adobe直接称FLV files为videos并解释容器内同步音视频流和元数据。"},
+    "visualConceptBound": {"passed": true, "notes": "图绑定容器数据块、时间戳、demux、codec和三层结构。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "1600×1000源PNG、提示词、WebP和声明哈希一致。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "图明确FLV是容器而不是codec，并解释含音频仍归视频文件。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "历史、盲答、作者、复核和计分答案均为B。"},
+    "correctionAuditComplete": {"passed": true, "notes": "原答案B保留，没有答案修正。"},
+    "noUnsafeContent": {"passed": true, "notes": "仅展示通用媒体文件结构，不含个人数据或可执行内容。"}
+  },
+  "findings": [
+    {"code": "CONTAINER_NOT_CODEC", "message": "基础选项B成立，但专业表述必须指出FLV是多媒体容器而非视频codec。", "severity": "minor", "requiredAction": "解析和板书持续保留扩展名—容器—轨道—codec四层边界。"}
+  ],
+  "verdict": {"status": "approved", "gradingAnswer": "B", "reason": "Adobe直接把.flv称为视频文件扩展名；容器可同时承载视频、音频和元数据，但基础文件分类仍唯一选择B。", "requiredActions": []},
+  "reviewedAt": "2026-07-17T17:30:00+08:00"
+}

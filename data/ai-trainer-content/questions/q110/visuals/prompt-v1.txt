@@ -1,0 +1,55 @@
+Use case: scientific-educational
+Asset type: Chinese software-testing classroom board
+Primary request: create a polished 1600×1000 landscape teaching board explaining how an unsuitable test environment can distort test results, and why this fill-in question expects D “正确性” while modern testing terminology also recognizes reliability as a related but different dimension.
+Audience: vocational AI trainer exam learners; scan-friendly, mathematically and technically disciplined.
+Scene/backdrop: warm off-white classroom board with subtle paper grain, dark navy outlines, teal for the target path, amber/red for deviations, restrained gray for secondary properties.
+Style/medium: crisp hand-drawn scientific infographic, vector-like lines, consistent rounded cards, readable Chinese typography, no decorative characters.
+Composition/framing: exact 1600×1000 landscape. Title band at top. Upper two-thirds contains the main causal chain. Bottom third contains four equal option cards. Generous whitespace and strong hierarchy.
+
+Required main causal chain, left to right:
+1. A teal reference card labeled “真实目标环境” with three small rows: “版本 / 配置 / 数据”.
+2. Below or beside it, an amber card labeled “测试环境” with visibly different rows: “版本偏差 / 配置偏差 / 数据偏差”. Draw a comparison bracket labeled “环境不适合”.
+3. Arrow from the mismatched test environment into a three-stage execution strip: “输入” → “执行” → “观测”. Each stage must be a separate rounded node.
+4. Arrow to a red result card: “结果偏差” with two branches: “假失败” and “漏缺陷”.
+5. Arrow to a final red conclusion card: “错误结论” with “通过 / 不通过判断失真”.
+6. A dashed teal reference arrow from “真实目标环境” toward the execution strip labeled “高保真才可代表目标环境”.
+7. A compact highlighted statement under the chain: “固定句式：测试结果的真实性和正确性” and a large green “D 正确性 ✓”.
+
+Required bottom option comparison, four equal cards:
+- “A 一致性” / “不同记录或多次运行是否相符” / “相关，但不是固定缺词” / amber ×
+- “B 合格性” / “依据结果作出的符合性结论” / “是下游判定” / amber ×
+- “C 可靠性” / “结果是否稳定、可信、可复现” / “现代术语相关，非本题原句” / gray △
+- “D 正确性” / “观测是否符合实际与预期” / “本题固定答案” / large green ✓
+
+Text (render verbatim, no extra characters):
+“测试环境不适合，结果为什么会失真？”
+“真实目标环境”
+“版本 / 配置 / 数据”
+“测试环境”
+“版本偏差 / 配置偏差 / 数据偏差”
+“环境不适合”
+“输入”
+“执行”
+“观测”
+“结果偏差”
+“假失败”
+“漏缺陷”
+“错误结论”
+“通过 / 不通过判断失真”
+“高保真才可代表目标环境”
+“固定句式：测试结果的真实性和正确性”
+“D 正确性 ✓”
+“A 一致性”
+“不同记录或多次运行是否相符”
+“相关，但不是固定缺词”
+“B 合格性”
+“依据结果作出的符合性结论”
+“是下游判定”
+“C 可靠性”
+“结果是否稳定、可信、可复现”
+“现代术语相关，非本题原句”
+“D 正确性”
+“观测是否符合实际与预期”
+“本题固定答案”
+
+Constraints: the causal direction must be unambiguous; only D receives a green check; C receives a neutral gray triangle, not a wrong red cross; no logos, no watermark, no tiny footnotes, no pseudo-text, no misspelled Chinese, no repeated option cards, no 3D effects, no decorative icons unrelated to testing.

@@ -1,0 +1,311 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 205,
+  "inputContentHash": "sha256:20d0b4fb077a1d891e23fc44cf40c24267e52f3186cd7190988f1988b2b5211f",
+  "authorAgent": "author:q205-open-region-line-annotation",
+  "reviewerAgent": "reviewer:q205-blind",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "D",
+  "authorAnswer": "D",
+  "reviewerAnswer": "D",
+  "finalAnswer": "D",
+  "gradingAnswer": "D",
+  "correction": {
+    "required": false,
+    "originalAnswer": "D",
+    "newAnswer": "D",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "图像数据标注",
+    "knowledgePoint": "开区域与线标注",
+    "secondaryChapter": "上位类型、几何形状与闭合边界",
+    "difficulty": "中等",
+    "tags": [
+      "开区域",
+      "线标注",
+      "Polyline",
+      "开放曲线",
+      "多边形",
+      "框标注",
+      "拓扑"
+    ]
+  },
+  "explanation": {
+    "examPoint": "按标注类型的分类层级判断：线标注是开放路径的上位类型，直线、折线和开放曲线是其具体形状。",
+    "reasoningSteps": [
+      "开区域在本题课程中指起点与终点不相接、没有封闭内部的轮廓或路径。",
+      "线标注可由直线、折线或曲线构成，常用于道路、车道、路线、细长边界等不能用框表达的目标。",
+      "CVAT的polyline不要求closed contour，输出的是路径或边界而不是可填充区域，直接符合开区域特征。",
+      "多边形完成时末点连接首点，矩形框四边闭合，二者都有内部，因此B、C属于闭区域。",
+      "曲线可以开放也可以闭合；A只描述几何外形，且是线标注的子类，不如D这个上位类型稳定。",
+      "所以按课程分类确认D；做题时关键不是线直或曲，而是边界是否闭合以及选项是否处于同一层级。"
+    ],
+    "terminology": [
+      {
+        "term": "开区域",
+        "definition": "边界起点和终点不闭合、没有由该边界围出的二维内部的路径型标注。",
+        "mechanism": "工具依次记录顶点并连接相邻点，但完成时不连接末点与首点。",
+        "boundary": "开区域并非数学拓扑中的所有开集；这里是数据标注课程的路径/轮廓分类术语。",
+        "relatedConcepts": [
+          "open path",
+          "polyline",
+          "start point",
+          "end point",
+          "boundary"
+        ]
+      },
+      {
+        "term": "线标注",
+        "definition": "用直线、折线、曲线或样条描绘细长目标、轨迹或边界的标注类型。",
+        "mechanism": "按顺序落点形成一维路径，可记录类别、方向、宽度等附加属性。",
+        "boundary": "未闭合线没有内部mask；若工具强制闭合并填充，就进入区域/多边形语义。",
+        "relatedConcepts": [
+          "line annotation",
+          "spline",
+          "lane",
+          "route",
+          "centerline"
+        ]
+      },
+      {
+        "term": "曲线的开放与闭合",
+        "definition": "曲线只描述轨迹形状；起终点是否重合决定它开放还是闭合。",
+        "mechanism": "开放曲线用于路径，闭合曲线可围出区域并栅格化为mask。",
+        "boundary": "不能因为线条弯曲就判断它属于开区域。",
+        "relatedConcepts": [
+          "open curve",
+          "closed curve",
+          "contour",
+          "spline"
+        ]
+      },
+      {
+        "term": "多边形和框",
+        "definition": "多边形由首尾闭合的有序边围成，框是矩形或旋转矩形的特例。",
+        "mechanism": "闭合边界定义内部，可用于目标检测框或实例分割轮廓。",
+        "boundary": "多边形边界虽由线段组成，但其标注对象是闭合区域，不等同于开放polyline。",
+        "relatedConcepts": [
+          "polygon",
+          "bounding box",
+          "ROI",
+          "mask",
+          "closed contour"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "partially-correct",
+        "reason": "开放曲线可作为开区域实例，但曲线也可能闭合，且A只是D线标注的几何子类。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "多边形要求末点回到首点并围成内部，属于闭区域。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "矩形框四边闭合并定义内部ROI，不是开放路径。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "correct",
+        "reason": "线标注是课程中的上位类型，包含直线、折线和开放曲线，通常不要求闭合。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "Polyline与Polygon",
+      "道路中心线",
+      "车道线标注",
+      "关键点序列",
+      "闭合轮廓",
+      "区域填充",
+      "框标注",
+      "样条曲线",
+      "拓扑边界"
+    ],
+    "commonPitfalls": [
+      "把‘曲线’直接等同于开放曲线。",
+      "把多边形由线段组成误判成线标注。",
+      "只看外形直曲，不看起终点和内部。",
+      "忽略选项的上位类型与子类层级。"
+    ],
+    "memoryAid": "开区域看线标注：线可直可曲，重点是起终点不闭合；题目要上位类型选D。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q205-evidence-01",
+      "sourceId": "tup-big-data-annotation-courseware-q205",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/091274-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 14,
+        "sectionTitle": "PDF物理页14（书内印刷页93）—第5章 图像数据标注—4.线和样条线"
+      },
+      "excerpt": "线标注包含直线和曲线，主要用于描绘图像的各个部分。",
+      "excerptSha256": "sha256:1c3ff1d9e580fe2a9e3cdbc4ab26ad6b9f625aafcd2cdb28190e1edd91e774cd",
+      "sourceArtifactSha256": "sha256:f5184acdd371baf7ad7296719fa73b033d32fa9a9e177f5fbb1a4be3ad41aacb",
+      "localRelativePath": "data/ai-trainer-content/questions/q205/evidence/tup-big-data-annotation-sample.pdf",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "课件直接支持线标注是包含直线/曲线的上位类型；是否开放仍需结合闭合判据。",
+      "supportsClaims": [
+        "D是课程上位类型",
+        "A是线标注的形状子类"
+      ]
+    },
+    {
+      "evidenceId": "q205-evidence-02",
+      "sourceId": "cvat-polygon-polyline-q205",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.cvat.ai/academy/polygon-and-polyline-annotation",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Polyline annotation"
+      },
+      "excerpt": "Polylines don't require a closed contour and are used to annotate paths or boundaries rather than areas.",
+      "excerptSha256": "sha256:1f2233957ace350fb86426af8f45d94c5a2539abfc0a2548b27efb662882ada0",
+      "sourceArtifactSha256": "sha256:e910ed35baa0e08c0aff430156d71208162cf3f3809afa6624029d507ef8832e",
+      "localRelativePath": "data/ai-trainer-content/questions/q205/evidence/open-region-line-annotation-boundary.txt",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "CVAT术语用于开放polyline与闭合polygon边界，不规定本题中文命名。",
+      "supportsClaims": [
+        "线标注不要求闭合",
+        "开放线用于路径或边界而非区域"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "hybrid",
+    "conceptBindings": [
+      {
+        "concept": "课件上位类型",
+        "teachingPurpose": "直接圈出线标注包含直线和曲线。",
+        "visualElement": "出版社第93页原课件与红色圈注。"
+      },
+      {
+        "concept": "开放/闭合几何",
+        "teachingPurpose": "用内部填充与起终点判断区域类型。",
+        "visualElement": "开放直线/折线/曲线和闭合曲线/多边形/框对照。"
+      },
+      {
+        "concept": "分类层级",
+        "teachingPurpose": "分清线标注与曲线子类。",
+        "visualElement": "区域/轮廓标注分类树。"
+      },
+      {
+        "concept": "选项边界",
+        "teachingPurpose": "解释A为什么有实例合理性但D更完整。",
+        "visualElement": "A-D卡与D绿色勾。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/091274-01.pdf",
+          "decision": "selected",
+          "reason": "出版社样章原页直接给出线标注包含直线和曲线，并有道路场景。"
+        },
+        {
+          "sourceUrl": "https://www.cvat.ai/academy/polygon-and-polyline-annotation",
+          "decision": "selected",
+          "reason": "官方工具资料明确polyline不要求闭合且用于路径/边界。"
+        }
+      ],
+      "rejectionSummary": "选用出版社原页圈注，并补画开放/闭合几何、分类树和四项层级。"
+    },
+    "coursewareSource": {
+      "evidenceId": "q205-evidence-01",
+      "sourceId": "tup-big-data-annotation-courseware-q205",
+      "pageNumber": 14,
+      "cropSourcePath": "data/ai-trainer-content/questions/q205/visuals/courseware-source.png",
+      "cropSourceSha256": "sha256:2d2685e68faca6b61ca4c18f7a09f67d28a141baa4b63e4eb02a85980131d13e"
+    },
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q205/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q205/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:06a4307a923cfda7b1968805eb4bbe1ef20cd5550b45efcaf7ef234731dd4bd5",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "data-relationship",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q205-teaching.webp",
+    "publishedWebpSha256": "sha256:a25666a6fde2e5ed2c2548a74e5bf3befc5a124ba8ee6bca19156fcc9894cc64",
+    "instructionalSummary": "圈注课件原页并用分类树说明线标注是开放路径上位类型，D优于只描述曲线子类的A。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "正式500题库、封存盲答与分析均绑定第205题输入哈希。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "题号、开区域题干、四项和历史D一致。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者、盲答、出版社课件、工具文档和写后复核身份分离。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "曲线、多边形、框和线标注按上位类型与闭合性逐项核验。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "开区域、线标注、开放/闭合曲线和闭区域均含定义、机制与边界。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "清华大学出版社PDF原页和CVAT文档含URL、页码/章节、短摘录与SHA-256；课件定位同时标明PDF物理页14和书内印刷页93。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "课件直接证明线标注包含直线和曲线，CVAT直接证明polyline不要求闭合。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "图绑定课件圈注、开放/闭合几何、分类树和四项层级。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "原课件裁片、1600×1000混合板书、提示词、WebP和哈希一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "图明确A是可能开放的子类而D是课程上位类型。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "历史、盲答、作者、复核和计分答案均为D。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "原答案D保留，没有答案修正。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "内容为公开课件和几何示意，不含个人或敏感数据。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:54119db6ce792a445d5e6a6edd11156d8ccab9c5cdf4b326030b99e8f49cc1de",
+    "independentAnswerContentHash": "sha256:fb5e2c4bdc08fdea65462280f23339072d98c7c5f0710454698b67c4b6b7fe8c",
+    "reviewContentHash": "sha256:fc85e8abf22a6bebf836574e50361e8b2be0f2c6a9ee9e6ceb82b4c28ce12677",
+    "reviewedContentHash": "sha256:54119db6ce792a445d5e6a6edd11156d8ccab9c5cdf4b326030b99e8f49cc1de",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-17T17:22:00+08:00"
+}

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 79,
+  "inputContentHash": "sha256:291f6340f1983de37980fa6eb852d1ede51d8b54a51bfd2ecab08a705ca3c6cb",
+  "authorAgent": "author:q079-etl-cleaning-hierarchy-20260716",
+  "reviewerAgent": "reviewer:q079-fresh-blind-20260716",
+  "adjudicatorAgent": "adjudicator:q079-third-party-cleaning-scope-20260716",
+  "analysisContentHash": "sha256:c10c059e53ddfa87da683c7f205c01b3663f14238a835aab7d4480602090cbde",
+  "reviewContentHash": "sha256:08106cc9d7bb8bf0754d520b5286bc12dc24c12a0bf07329d119090e9182f028",
+  "issueSummary": "争议在于题干是否把判断范围限定为 ETL 的三个顶层阶段。A 抽取、B 转换、D 装载分别对应 Extract、Transform、Load；若问题是‘哪项不是 ETL 顶层阶段’，C 清洗作为 Transform 的子活动可以唯一成立。但当前题干问的是‘不属于数据整合过程’，判断集合覆盖阶段及其内部活动。Microsoft 和 AWS 均把 cleaning 或 cleansing 放在 transformation 内，AWS 还直接把 cleanse 列入数据整合工具与数据汇聚活动，IBM 则明确给出 transformation 属于 data integration 且包含 data cleaning 的嵌套关系。因此子活动层级不能推出过程外归属，四项均可属于数据整合过程。",
+  "competingAnswers": [
+    {
+      "role": "source",
+      "answer": "C",
+      "rationale": "历史答案 C 可由 ETL 三个顶层阶段的记忆口径解释：抽取、转换、装载是三个并列阶段，清洗不是第四个并列阶段。但当前题面没有写明‘顶层阶段’，因此该口径不能排除清洗作为过程内部活动。"
+    },
+    {
+      "role": "author",
+      "answer": null,
+      "rationale": "作者依据 Microsoft、AWS、IBM 官方资料，将清洗定位为 Transform 内部活动并确认其属于数据整合过程，故把题目判为 ambiguous，不设置 proposedAnswer 或 gradingAnswer。"
+    },
+    {
+      "role": "reviewer",
+      "answer": "C",
+      "rationale": "封存盲答以中等置信度选择 C，理由是 C 不是 ETL 顶层阶段；同时盲答已明确指出当前‘数据整合过程’口径更宽，清洗实际发生在该过程中，因此 C 不具严格唯一性。复核据此将最终对照判为 ambiguous，gradingAnswer 置为 null。"
+    }
+  ],
+  "decision": {
+    "status": "ambiguous",
+    "originalAnswer": "C",
+    "finalAnswer": null,
+    "gradingAnswer": null,
+    "correction": {
+      "required": false,
+      "originalAnswer": "C",
+      "newAnswer": null,
+      "reason": null,
+      "evidenceIds": []
+    },
+    "rationale": "裁定维持歧义。第一，ETL 的顶层结构确实是 Extract、Transform、Load，所以 A、B、D 是同层级阶段，C 清洗不是第四个顶层阶段；仅在题干明确询问‘非 ETL 顶层阶段’时，C 才能成为唯一答案。第二，当前题干使用的是上位且更宽的‘数据整合过程’，不能把顶层阶段列表当作完整活动集合。Microsoft 官方把 cleaning data 列为 transformation 的常见操作；AWS 的 ETL 资料既列出三阶段，也在 Transform 语境下定义 data cleansing，证明清洗嵌套在过程内部。第三，AWS 数据集成资料直接说明 data consolidation 会 extract、cleanse、store，并称 AWS Glue 数据集成工具可以 extract、cleanse、consolidate；IBM 进一步明确 data transformation 是 data integration process 的关键部分，且 transformation includes data cleaning。由此形成数据整合包含转换、转换包含清洗的直接层级链。第四，教学图也准确区分了‘顶层阶段’与‘整体过程成员’两个判断维度，没有提供把清洗排除到过程之外的依据。故按原题文字，A、B、C、D 均属于数据整合过程，没有严格唯一的‘不属于’项。原答案 C 作为窄口径教材预期保留，不构成从 C 改到其他选项的答案纠错，finalAnswer 与 gradingAnswer 均为 null，correction.required 为 false。"
+  },
+  "adjudicationGates": {
+    "agentIdentitySeparated": true,
+    "evidenceSufficient": true,
+    "questionHasUniqueAnswer": false,
+    "correctionAuditComplete": true
+  },
+  "resolvedAt": "2026-07-16T01:51:58.358+08:00"
+}

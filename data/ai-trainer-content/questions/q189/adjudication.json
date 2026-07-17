@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 189,
+  "inputContentHash": "sha256:148a87bcd701e84a2c9e3cc1db86f80a6a5a31af3576ae70e753238fd22401bb",
+  "authorAgent": "author:q189-cnn-depth-architecture-boundary",
+  "reviewerAgent": "reviewer:q189-blind",
+  "adjudicatorAgent": "adjudicator:q189-independent-depth-architecture-audit",
+  "analysisContentHash": "sha256:acfea2cb0a43505be746d70aca53424fa86344b69b63b23c9c4e451fe788cef1",
+  "reviewContentHash": "sha256:8da95d2c33bc304e14abe6cf124e57d482bdde3a46e39e0353268ffde388ebb9",
+  "issueSummary": "历史题库和盲审按具体参数口径选择B网络深度，但盲审主动指出C网络结构也会影响性能。作者与写后独立审校确认C是包含B及宽度、卷积核、连接拓扑等因素的上位概念，题干没有给出可使B/C排他的限定。",
+  "competingAnswers": [
+    {"role": "source", "answer": "B", "rationale": "历史题库把网络深度登记为关键参数，符合常见教材想考层数的命题意图。"},
+    {"role": "author", "answer": null, "rationale": "B是具体架构超参数，但C作为包含B的整体架构同样影响算法，原题严格单选不唯一。"},
+    {"role": "reviewer", "answer": "B", "rationale": "盲审在未读作者材料时选择B，同时以中等置信度记录C也可能被接受且题干缺少上下文。"}
+  ],
+  "decision": {
+    "status": "ambiguous",
+    "originalAnswer": "B",
+    "finalAnswer": null,
+    "gradingAnswer": null,
+    "correction": {"required": false, "originalAnswer": "B", "newAnswer": null, "reason": null, "evidenceIds": []},
+    "rationale": "VGG与ResNet直接支持深度影响准确率、表示和优化，因此B不是错误；但网络结构C包含深度、宽度、卷积核、步幅、池化、归一化和连接拓扑，这些同样是关键影响因素。题干没有写‘具体可量化参数’或‘架构超参数之一’，B与C不能科学上排他。保留历史B仅表示命题意图，不改成C，也不计分。"
+  },
+  "adjudicationGates": {"agentIdentitySeparated": true, "evidenceSufficient": true, "questionHasUniqueAnswer": false, "correctionAuditComplete": true},
+  "resolvedAt": "2026-07-17T09:35:00+08:00"
+}

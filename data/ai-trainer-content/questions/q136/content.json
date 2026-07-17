@@ -1,0 +1,280 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 136,
+  "inputContentHash": "sha256:d97a416ed272a2b708b0c2acf154d747aed9801242837c9c4809f0e44151488f",
+  "authorAgent": "author:q136-content-20260716",
+  "reviewerAgent": "reviewer:q136-zero-contact-blind-20260716",
+  "adjudicatorAgent": "adjudicator:q136-third-party-20260716",
+  "status": "ambiguous",
+  "originalAnswer": "C",
+  "authorAnswer": null,
+  "reviewerAnswer": "C",
+  "finalAnswer": null,
+  "gradingAnswer": null,
+  "correction": {
+    "required": false,
+    "originalAnswer": "C",
+    "newAnswer": null,
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "数据采集清洗与标注",
+    "knowledgePoint": "数据处理与标注质量",
+    "secondaryChapter": null,
+    "difficulty": "中等",
+    "tags": [
+      "人工智能训练师初赛",
+      "数据预处理",
+      "数据标注",
+      "术语边界",
+      "歧义判定"
+    ]
+  },
+  "explanation": {
+    "examPoint": "辨析狭义数据预处理与广义训练数据准备的边界，识别人工标注和标签编码的区别。",
+    "reasoningSteps": [
+      "狭义流程先清洗缺失、重复和异常数据。",
+      "数据合并/集成把多个来源按键或模式对齐，形成统一数据集。",
+      "数据变换执行缩放、编码、离散化等映射。",
+      "人工标注由人或标注团队为原始样本添加语义标签，是监督学习数据生产；已有标签的encoding/binarization只是机器执行的特征变换。",
+      "IBM将labeling/annotation纳入广义preprocessing stage，而传统教材常把标注单列，因此题干未限定范围时不能唯一排除C。"
+    ],
+    "terminology": [
+      {
+        "term": "数据清洗",
+        "definition": "发现并处理缺失、重复、错误或异常记录。",
+        "mechanism": "校验、去重、填补、纠错或删除。",
+        "boundary": "不负责为无标签样本创造语义类别。",
+        "relatedConcepts": [
+          "missing values",
+          "outlier"
+        ]
+      },
+      {
+        "term": "数据合并",
+        "definition": "将多个来源数据集整合为一致数据集。",
+        "mechanism": "按键连接、模式对齐和冲突消解。",
+        "boundary": "需处理重复实体、字段冲突和主键缺失。",
+        "relatedConcepts": [
+          "data integration",
+          "join"
+        ]
+      },
+      {
+        "term": "数据变换",
+        "definition": "把数据映射为适合分析或建模的表示。",
+        "mechanism": "缩放、标准化、编码、离散化或函数映射。",
+        "boundary": "对已有字段做机械映射，不产生人工语义判断。",
+        "relatedConcepts": [
+          "encoding",
+          "normalization"
+        ]
+      },
+      {
+        "term": "数据标注",
+        "definition": "为原始样本添加供模型学习的语义标签或边界框。",
+        "mechanism": "人工或规则/模型辅助审核后写入label字段。",
+        "boundary": "是标签生产与质量控制；不等同于对已有标签做数值编码。",
+        "relatedConcepts": [
+          "annotation",
+          "ground truth"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "数据清洗是狭义和广义预处理都包含的步骤。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "数据合并/集成是典型预处理步骤。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "partially-correct",
+        "reason": "狭义教材分类将人工标注独立于预处理，但IBM广义定义把labeling纳入预处理；范围未限定故不能唯一排除。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "数据变换是预处理核心步骤，包括缩放、编码等。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "数据清洗",
+      "数据集成",
+      "特征变换",
+      "人工标注与质量控制",
+      "监督学习训练数据"
+    ],
+    "commonPitfalls": [
+      "把人工标注与标签编码混为一谈",
+      "忽略广义预处理定义",
+      "把数据合并误认为建模步骤",
+      "只按原答案而不检查题干范围"
+    ],
+    "memoryAid": "清洗修质量，合并统一来源，变换改表示，标注造语义标签；是否把标注算预处理取决于定义范围。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q136-evidence-01",
+      "sourceId": "ibm-data-preprocessing",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.ibm.com/think/topics/data-preprocessing",
+      "locator": {
+        "kind": "web-fragment",
+        "sectionTitle": "Data preprocessing and data labeling",
+        "pageNumber": null
+      },
+      "excerpt": "Data preprocessing is the process of transforming raw data into a format that can be used for analysis and machine learning. It can include data cleaning, data integration, data transformation and data reduction.",
+      "excerptSha256": "sha256:9fe87cb9338f65172b060f4b4f0b330dbfa5d49d02cb3a03423a9633883fe467",
+      "sourceArtifactSha256": "sha256:5b4c5a546471c34eac0aa3d8e6b87988ac0e85ab16f30460e1d24d8cc47f41af",
+      "localRelativePath": "data/ai-trainer-content/questions/q136/evidence/ibm-openstax-preprocessing.txt",
+      "retrievedAt": "2026-07-16T16:45:00+08:00",
+      "usageBoundary": "支持清洗、合并/集成、变换属于典型预处理。",
+      "supportsClaims": [
+        "A/B/D属于狭义预处理"
+      ]
+    },
+    {
+      "evidenceId": "q136-evidence-02",
+      "sourceId": "ibm-data-labeling",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.ibm.com/topics/data-labeling",
+      "locator": {
+        "kind": "web-fragment",
+        "sectionTitle": "Data labeling definition",
+        "pageNumber": null
+      },
+      "excerpt": "Data labeling is the process of identifying raw data and adding one or more labels to provide context so that a machine learning model can learn from it.",
+      "excerptSha256": "sha256:0e064ed2e0f8f2d7d684a93324fea2f72b5bc9cdf5c2e366baa97a98d1d486a5",
+      "sourceArtifactSha256": "sha256:5b4c5a546471c34eac0aa3d8e6b87988ac0e85ab16f30460e1d24d8cc47f41af",
+      "localRelativePath": "data/ai-trainer-content/questions/q136/evidence/ibm-openstax-preprocessing.txt",
+      "retrievedAt": "2026-07-16T16:45:00+08:00",
+      "usageBoundary": "支持广义训练数据准备中标注是为原始数据添加语义标签；与编码不同。",
+      "supportsClaims": [
+        "人工标注定义",
+        "标注与编码边界"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "狭义预处理四步边界",
+        "teachingPurpose": "对比清洗、合并、变换与人工标注的位置。",
+        "visualElement": "流程箭头从原始数据经A/B/D到模型输入，C以人工标签分支显示。"
+      },
+      {
+        "concept": "广义定义歧义",
+        "teachingPurpose": "展示IBM广义定义将标注纳入预处理。",
+        "visualElement": "重叠集合框和ambiguous/null结论卡。"
+      },
+      {
+        "concept": "标注与编码",
+        "teachingPurpose": "避免把人工语义标签和已有标签数值编码混淆。",
+        "visualElement": "人工审核图标与编码器箭头分列。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.ibm.com/think/topics/data-preprocessing",
+          "decision": "selected",
+          "reason": "IBM预处理定义。"
+        },
+        {
+          "sourceUrl": "https://www.ibm.com/topics/data-labeling",
+          "decision": "selected",
+          "reason": "IBM标注定义。"
+        }
+      ],
+      "rejectionSummary": "使用已准备教学图，未采用外部图片。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "q136-preprocessing-labeling-boundary-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q136/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q136/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:6c6dc0385c5553520c306550feef859e7ac2d82854c09a49c69caf5128eef926",
+      "requiredStructures": [
+        "comparison",
+        "process",
+        "entities",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q136-teaching.webp",
+    "publishedWebpSha256": "sha256:089bfc038796805b87e998c67690edbed9146ba0b9680975c7d1a383fbbc186f",
+    "instructionalSummary": "图示狭义预处理A清洗/B合并/D变换与C人工标注分支，并用IBM广义定义重叠框解释题干未限定范围时的ambiguous/null。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "analysis and sealed blind answer inputContentHash match."
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "All documents identify question 136."
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "Author and reviewer identities are distinct."
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "Analysis explicitly covers A-D and the annotation versus label encoding boundary."
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "Cleaning, integration, transformation and human annotation are defined with boundaries."
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "IBM/OpenStax text includes source URL, local path and SHA-256 metadata; PNG/WebP hashes verified."
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "Evidence supports A/B/D as preprocessing and separately defines labeling, exposing scope ambiguity."
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "Bindings cover narrow A/B/D flow, C annotation branch, broad-definition overlap, and encoding distinction."
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "teaching-source.png and published WebP SHA-256 values match analysis metadata."
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "Visual specification represents both narrow and broad preprocessing semantics."
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "Blind C is valid under narrow taxonomy; author records unresolved broad-scope ambiguity with null grading answer."
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "No correction required; ambiguity explicitly documented."
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "Educational data-preprocessing content only."
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:d6f09f3c357b5a6d941d4e76cd40f7531169eaf42981119bfc1a4562dfe19bd9",
+    "independentAnswerContentHash": "sha256:79cb400e12177af00469ce06f25672b5aba5e47ec730e37ca8d837c7a512be4a",
+    "reviewContentHash": "sha256:543e0c343cb6b42f22eac2f9d90d9f80adeec45b8c8e58b37f815b999e8dcace",
+    "reviewedContentHash": "sha256:d6f09f3c357b5a6d941d4e76cd40f7531169eaf42981119bfc1a4562dfe19bd9",
+    "adjudicationContentHash": "sha256:44c9bc17e4b0009967faac6e64f000ed50ecbdcfdb87bcefec9cdbad825fd4dc"
+  },
+  "resolvedAt": "2026-07-16T18:00:00+08:00"
+}

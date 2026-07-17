@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 72,
+  "inputContentHash": "sha256:0b208d1d0c59252044914e943d5c6047c530a1ebf8acb86a5e3b9cec7eab4105",
+  "reviewerAgent": "reviewer:q072-etl-orchestration-blind-20260715",
+  "reviewStage": "blind-independent-answer",
+  "independentAnswer": null,
+  "confidence": "low",
+  "rationale": "题干要求从任务流程、时间调度、调用转换任务和任务依赖关系中找出一个不正确项，但这四项都可能属于ETL作业的编排、调度或执行管理：作业可建立任务流程和依赖关系，可按时间调度，也可调用具体转换任务。题干没有限定产品、组件层级或排除判据，因此无法唯一确定某个选项不正确。",
+  "uncertaintyReasons": [
+    "四个选项在常见ETL作业编排语境下都可能成立。",
+    "题干把建立、调度、调用和依赖关系压缩到同一语法槽中，语义层级不一致。",
+    "缺少具体ETL产品或课程定义，无法据此唯一排除某一项。"
+  ],
+  "blindReviewDeclaration": {
+    "authorAnalysisRead": false,
+    "authorIdentityKnown": false,
+    "allowedInputs": [
+      "question",
+      "questionType",
+      "options"
+    ]
+  },
+  "createdAt": "2026-07-15T23:35:00+08:00"
+}
