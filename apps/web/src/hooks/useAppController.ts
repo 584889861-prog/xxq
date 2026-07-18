@@ -1,5 +1,5 @@
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ApiRequestError,
   apiRequest,
@@ -22,6 +22,11 @@ import {
   resolveDefaultQuestionBankId,
   resolveProductConfig,
 } from '../utils/productConfig';
+import {
+  beginScopedRequest,
+  isScopedRequestCurrent,
+  RequestGenerationTracker,
+} from '../utils/requestGeneration';
 import { useAppFeedback } from './useAppFeedback';
 
 export { resolveDefaultQuestionBank, resolveDefaultQuestionBankId } from '../utils/productConfig';
@@ -55,6 +60,7 @@ interface BootstrapAppSnapshot {
 }
 
 interface BootstrapAppRuntimeCache {
+  generation: number;
   promise: Promise<BootstrapAppSnapshot> | null;
   snapshot: BootstrapAppSnapshot | null;
   fetchedAt: number;
@@ -62,6 +68,7 @@ interface BootstrapAppRuntimeCache {
 }
 
 interface DashboardSnapshotRuntimeCache {
+  generation: number;
   promise: Promise<DashboardSnapshot> | null;
   snapshot: DashboardSnapshot | null;
   fetchedAt: number;
@@ -77,14 +84,17 @@ declare global {
 const BOOTSTRAP_SNAPSHOT_STALE_MS = 30_000;
 const BOOTSTRAP_RETRY_COOLDOWN_MS = 5_000;
 const DASHBOARD_SNAPSHOT_STALE_MS = 8_000;
+const INITIAL_RUNTIME_CACHE_GENERATION = 0;
 
 const fallbackBootstrapCache: BootstrapAppRuntimeCache = {
+  generation: INITIAL_RUNTIME_CACHE_GENERATION,
   promise: null,
   snapshot: null,
   fetchedAt: 0,
   requestedAt: 0,
 };
 const fallbackDashboardCache: DashboardSnapshotRuntimeCache = {
+  generation: INITIAL_RUNTIME_CACHE_GENERATION,
   promise: null,
   snapshot: null,
   fetchedAt: 0,
@@ -92,6 +102,18 @@ const fallbackDashboardCache: DashboardSnapshotRuntimeCache = {
 
 export function useAppController({ onViewChange }: UseAppControllerOptions = {}) {
   const { message } = useAppFeedback();
+  const userSessionRequestTrackerRef = useRef<RequestGenerationTracker | null>(null);
+  const practiceRequestTrackerRef = useRef<RequestGenerationTracker | null>(null);
+  const examRequestTrackerRef = useRef<RequestGenerationTracker | null>(null);
+  const dashboardRequestTrackerRef = useRef<RequestGenerationTracker | null>(null);
+  userSessionRequestTrackerRef.current ??= new RequestGenerationTracker();
+  practiceRequestTrackerRef.current ??= new RequestGenerationTracker();
+  examRequestTrackerRef.current ??= new RequestGenerationTracker();
+  dashboardRequestTrackerRef.current ??= new RequestGenerationTracker();
+  const userSessionRequestTracker = userSessionRequestTrackerRef.current;
+  const practiceRequestTracker = practiceRequestTrackerRef.current;
+  const examRequestTracker = examRequestTrackerRef.current;
+  const dashboardRequestTracker = dashboardRequestTrackerRef.current;
   const [user, setUser] = useState<User | null>(null);
   const [stats, setStats] = useState<StatsOverview | null>(null);
   const [categories, setCategories] = useState<CategoryResponse | null>(null);
@@ -119,11 +141,12 @@ export function useAppController({ onViewChange }: UseAppControllerOptions = {})
 
   useEffect(() => {
     let isDisposed = false;
+    const bootstrapUserSessionGeneration = userSessionRequestTracker.getCurrentGeneration();
 
     async function bootstrapApp() {
       try {
         const snapshot = await getBootstrapAppSnapshot();
-        if (!isDisposed) {
+        if (!isDisposed && userSessionRequestTracker.isCurrent(bootstrapUserSessionGeneration)) {
           setPublicConfig(snapshot.publicConfig);
           setPublicConfigErrorMessage(snapshot.publicConfigErrorMessage);
           setProfileSettings(snapshot.profileSettings);
@@ -133,11 +156,11 @@ export function useAppController({ onViewChange }: UseAppControllerOptions = {})
         }
       } catch (error) {
         console.error('Bootstrap application failed', error);
-        if (!isDisposed) {
+        if (!isDisposed && userSessionRequestTracker.isCurrent(bootstrapUserSessionGeneration)) {
           setErrorMessage(error instanceof Error ? error.message : '初始化失败，请稍后重试');
         }
       } finally {
-        if (!isDisposed) {
+        if (!isDisposed && userSessionRequestTracker.isCurrent(bootstrapUserSessionGeneration)) {
           setIsLoading(false);
         }
       }
@@ -151,19 +174,32 @@ export function useAppController({ onViewChange }: UseAppControllerOptions = {})
   }, []);
 
   async function refreshDashboard(options: DashboardRefreshOptions = { force: true }) {
-    const resolvedPublicConfig = publicConfig ?? resolveProductConfig(await apiRequest<unknown>('/api/config')).config;
-    if (!publicConfig) {
-      setPublicConfig(resolvedPublicConfig);
+    const requestGeneration = beginScopedRequest(userSessionRequestTracker, dashboardRequestTracker);
+    try {
+      const resolvedPublicConfig = publicConfig ?? resolveProductConfig(await apiRequest<unknown>('/api/config')).config;
+      if (!isScopedRequestCurrent(requestGeneration, userSessionRequestTracker, dashboardRequestTracker)) {
+        return;
+      }
+      if (!publicConfig) {
+        setPublicConfig(resolvedPublicConfig);
+      }
+      const dashboardSnapshot = await getDashboardSnapshot(options, resolvedPublicConfig);
+      if (!isScopedRequestCurrent(requestGeneration, userSessionRequestTracker, dashboardRequestTracker)) {
+        return;
+      }
+      setStats(dashboardSnapshot.stats);
+      setCategories(dashboardSnapshot.categories);
+    } catch (error) {
+      if (isScopedRequestCurrent(requestGeneration, userSessionRequestTracker, dashboardRequestTracker)) {
+        throw error;
+      }
     }
-    const dashboardSnapshot = await getDashboardSnapshot(options, resolvedPublicConfig);
-    setStats(dashboardSnapshot.stats);
-    setCategories(dashboardSnapshot.categories);
   }
 
   async function handleLogin(username: string, password: string) {
+    const loginUserSessionGeneration = clearSessionState('', null);
     setErrorMessage('');
     setIsLoading(true);
-    resetBootstrapAppSnapshot();
     try {
       await completeLoginSession({
         authenticate: () => apiRequest<{ user: User }>('/api/auth/login', {
@@ -174,6 +210,9 @@ export function useAppController({ onViewChange }: UseAppControllerOptions = {})
         loadProfileSettings: () => apiRequest<{ settings: UserProfileSettings }>('/api/profile/settings'),
         loadDashboard: (resolvedPublicConfig) => getDashboardSnapshot({ force: true }, resolvedPublicConfig),
         publish: (snapshot) => {
+          if (!userSessionRequestTracker.isCurrent(loginUserSessionGeneration)) {
+            return;
+          }
           setPublicConfig(snapshot.publicConfig);
           setPublicConfigErrorMessage('');
           setProfileSettings(snapshot.profileSettings);
@@ -182,16 +221,26 @@ export function useAppController({ onViewChange }: UseAppControllerOptions = {})
           setUser(snapshot.user);
         },
       });
+    } catch (error) {
+      if (userSessionRequestTracker.isCurrent(loginUserSessionGeneration)) {
+        throw error;
+      }
     } finally {
-      setIsLoading(false);
+      if (userSessionRequestTracker.isCurrent(loginUserSessionGeneration)) {
+        setIsLoading(false);
+      }
     }
   }
 
   async function retryPublicConfig() {
+    const requestGeneration = beginScopedRequest(userSessionRequestTracker, dashboardRequestTracker);
     setIsLoading(true);
     clearClientJsonRequestCache();
     try {
       const resolvedPublicConfig = resolveProductConfig(await apiRequest<unknown>('/api/config')).config;
+      if (!isScopedRequestCurrent(requestGeneration, userSessionRequestTracker, dashboardRequestTracker)) {
+        return;
+      }
       setPublicConfig(resolvedPublicConfig);
       setPublicConfigErrorMessage('');
       if (user) {
@@ -199,6 +248,9 @@ export function useAppController({ onViewChange }: UseAppControllerOptions = {})
           apiRequest<{ settings: UserProfileSettings }>('/api/profile/settings'),
           getDashboardSnapshot({ force: true }, resolvedPublicConfig),
         ]);
+        if (!isScopedRequestCurrent(requestGeneration, userSessionRequestTracker, dashboardRequestTracker)) {
+          return;
+        }
         if (profileSettingsResult.status === 'fulfilled') {
           setProfileSettings(profileSettingsResult.value.settings);
         }
@@ -210,16 +262,19 @@ export function useAppController({ onViewChange }: UseAppControllerOptions = {})
         }
       }
     } catch (error) {
-      setPublicConfig(null);
-      setPublicConfigErrorMessage(getErrorMessage(error, '人工智能训练师题库配置加载失败'));
+      if (isScopedRequestCurrent(requestGeneration, userSessionRequestTracker, dashboardRequestTracker)) {
+        setPublicConfig(null);
+        setPublicConfigErrorMessage(getErrorMessage(error, '人工智能训练师题库配置加载失败'));
+      }
     } finally {
-      setIsLoading(false);
+      if (isScopedRequestCurrent(requestGeneration, userSessionRequestTracker, dashboardRequestTracker)) {
+        setIsLoading(false);
+      }
     }
   }
 
   async function handleLogout() {
     setMobileMenuOpen(false);
-    clearClientJsonRequestCache();
     clearSessionState('', null);
     try {
       await apiRequest('/api/auth/logout', { method: 'POST' });
@@ -231,7 +286,8 @@ export function useAppController({ onViewChange }: UseAppControllerOptions = {})
     }
   }
 
-  function clearSessionState(nextErrorMessage = '', nextViewName: ViewName | null = 'dashboard') {
+  function clearSessionState(nextErrorMessage = '', nextViewName: ViewName | null = 'dashboard'): number {
+    const nextUserSessionGeneration = userSessionRequestTracker.advanceGeneration();
     resetBootstrapAppSnapshot();
     setUser(null);
     setPracticeState(null);
@@ -239,11 +295,15 @@ export function useAppController({ onViewChange }: UseAppControllerOptions = {})
     setStats(null);
     setCategories(null);
     setProfileSettings(null);
+    setIsStartingPractice(false);
+    setPendingPracticeTitle('');
+    setPendingPracticeView(null);
     setMobileMenuOpen(false);
     setErrorMessage(nextErrorMessage);
     if (nextViewName) {
       onViewChange?.(nextViewName);
     }
+    return nextUserSessionGeneration;
   }
 
   function openView(viewName: ViewName) {
@@ -252,10 +312,15 @@ export function useAppController({ onViewChange }: UseAppControllerOptions = {})
   }
 
   function clearPracticeState() {
+    practiceRequestTracker.advanceGeneration();
     setPracticeState(null);
+    setIsStartingPractice(false);
+    setPendingPracticeTitle('');
+    setPendingPracticeView(null);
   }
 
   async function startPractice(mode: PracticeMode, title: string, extra: Record<string, unknown> = {}, runMode: PracticeRunMode = 'normal') {
+    const requestGeneration = beginScopedRequest(userSessionRequestTracker, practiceRequestTracker);
     setErrorMessage('');
     setMobileMenuOpen(false);
     let viewName: ViewName = 'practice';
@@ -279,29 +344,51 @@ export function useAppController({ onViewChange }: UseAppControllerOptions = {})
         method: 'POST',
         body: JSON.stringify({ mode, limit: defaultPracticeLimit, ...extra }),
       });
+      if (!isScopedRequestCurrent(requestGeneration, userSessionRequestTracker, practiceRequestTracker)) {
+        return;
+      }
       const questions = response.questions ?? await fetchPracticeSessionQuestions(response.session.id);
+      if (!isScopedRequestCurrent(requestGeneration, userSessionRequestTracker, practiceRequestTracker)) {
+        return;
+      }
       setPracticeState({ session: response.session, questions, title, runMode });
+    } catch (error) {
+      if (isScopedRequestCurrent(requestGeneration, userSessionRequestTracker, practiceRequestTracker)) {
+        throw error;
+      }
     } finally {
-      setIsStartingPractice(false);
-      setPendingPracticeTitle('');
-      setPendingPracticeView(null);
+      if (isScopedRequestCurrent(requestGeneration, userSessionRequestTracker, practiceRequestTracker)) {
+        setIsStartingPractice(false);
+        setPendingPracticeTitle('');
+        setPendingPracticeView(null);
+      }
     }
   }
 
   async function startExam(options: ExamStartOptions = {}) {
+    const requestGeneration = beginScopedRequest(userSessionRequestTracker, examRequestTracker);
     setErrorMessage('');
     setMobileMenuOpen(false);
-    const response = await apiRequest<{ exam: ExamSession; questions: StudyQuestion[] }>('/api/exams', {
-      method: 'POST',
-      body: JSON.stringify({
-        questionCount: options.questionCount ?? profileSettings?.defaultExamQuestionCount ?? EXAM_CONSTANTS.DEFAULT_QUESTION_COUNT,
-        durationMinutes: options.durationMinutes ?? profileSettings?.defaultExamDurationMinutes ?? EXAM_CONSTANTS.DEFAULT_DURATION_MINUTES,
-        questionTypes: options.questionTypes,
-        questionTypePoints: options.questionTypePoints,
-      }),
-    });
-    setExamState({ exam: response.exam, questions: response.questions, report: null });
-    onViewChange?.('exam');
+    try {
+      const response = await apiRequest<{ exam: ExamSession; questions: StudyQuestion[] }>('/api/exams', {
+        method: 'POST',
+        body: JSON.stringify({
+          questionCount: options.questionCount ?? profileSettings?.defaultExamQuestionCount ?? EXAM_CONSTANTS.DEFAULT_QUESTION_COUNT,
+          durationMinutes: options.durationMinutes ?? profileSettings?.defaultExamDurationMinutes ?? EXAM_CONSTANTS.DEFAULT_DURATION_MINUTES,
+          questionTypes: options.questionTypes,
+          questionTypePoints: options.questionTypePoints,
+        }),
+      });
+      if (!isScopedRequestCurrent(requestGeneration, userSessionRequestTracker, examRequestTracker)) {
+        return;
+      }
+      setExamState({ exam: response.exam, questions: response.questions, report: null });
+      onViewChange?.('exam');
+    } catch (error) {
+      if (isScopedRequestCurrent(requestGeneration, userSessionRequestTracker, examRequestTracker)) {
+        throw error;
+      }
+    }
   }
 
   async function activateNavigation(viewName: ViewName) {
@@ -314,13 +401,13 @@ export function useAppController({ onViewChange }: UseAppControllerOptions = {})
     }
 
     if (viewName === 'wrong') {
-      setPracticeState(null);
+      clearPracticeState();
       openView(viewName);
       return;
     }
 
     if (viewName === 'favorite') {
-      setPracticeState(null);
+      clearPracticeState();
       openView(viewName);
       return;
     }
@@ -380,16 +467,23 @@ function getBootstrapAppSnapshot(): Promise<BootstrapAppSnapshot> {
     return cache.promise;
   }
   if (!cache.promise) {
+    const cacheGeneration = cache.generation;
     cache.requestedAt = now;
-    cache.promise = fetchBootstrapAppSnapshot()
+    let requestPromise: Promise<BootstrapAppSnapshot>;
+    requestPromise = fetchBootstrapAppSnapshot()
       .then((snapshot) => {
-        cache.snapshot = snapshot;
-        cache.fetchedAt = Date.now();
+        if (cache.generation === cacheGeneration) {
+          cache.snapshot = snapshot;
+          cache.fetchedAt = Date.now();
+        }
         return snapshot;
       })
       .finally(() => {
-        cache.promise = null;
+        if (cache.generation === cacheGeneration && cache.promise === requestPromise) {
+          cache.promise = null;
+        }
       });
+    cache.promise = requestPromise;
   }
   return cache.promise;
 }
@@ -495,16 +589,23 @@ function getDashboardSnapshot(
     return cache.promise;
   }
 
-  cache.promise = fetchDashboardSnapshotFromApi(publicConfig)
+  const cacheGeneration = cache.generation;
+  let requestPromise: Promise<DashboardSnapshot>;
+  requestPromise = fetchDashboardSnapshotFromApi(publicConfig)
     .then((snapshot) => {
-      cache.snapshot = snapshot;
-      cache.fetchedAt = Date.now();
+      if (cache.generation === cacheGeneration) {
+        cache.snapshot = snapshot;
+        cache.fetchedAt = Date.now();
+      }
       return snapshot;
     })
     .finally(() => {
-      cache.promise = null;
+      if (cache.generation === cacheGeneration && cache.promise === requestPromise) {
+        cache.promise = null;
+      }
     });
-  return cache.promise;
+  cache.promise = requestPromise;
+  return requestPromise;
 }
 
 async function fetchDashboardSnapshotFromApi(publicConfig: PublicAppConfig): Promise<DashboardSnapshot> {
@@ -519,12 +620,14 @@ async function fetchDashboardSnapshotFromApi(publicConfig: PublicAppConfig): Pro
 function resetBootstrapAppSnapshot(): void {
   clearClientJsonRequestCache();
   const bootstrapCache = getBootstrapCache();
+  bootstrapCache.generation += 1;
   bootstrapCache.promise = null;
   bootstrapCache.snapshot = null;
   bootstrapCache.fetchedAt = 0;
   bootstrapCache.requestedAt = 0;
 
   const dashboardCache = getDashboardCache();
+  dashboardCache.generation += 1;
   dashboardCache.promise = null;
   dashboardCache.snapshot = null;
   dashboardCache.fetchedAt = 0;
@@ -541,6 +644,7 @@ function getBootstrapCache(): BootstrapAppRuntimeCache {
     return fallbackBootstrapCache;
   }
   window.__xqqStudyBootstrapCache__ ??= {
+    generation: INITIAL_RUNTIME_CACHE_GENERATION,
     promise: null,
     snapshot: null,
     fetchedAt: 0,
@@ -554,6 +658,7 @@ function getDashboardCache(): DashboardSnapshotRuntimeCache {
     return fallbackDashboardCache;
   }
   window.__xqqStudyDashboardCache__ ??= {
+    generation: INITIAL_RUNTIME_CACHE_GENERATION,
     promise: null,
     snapshot: null,
     fetchedAt: 0,
