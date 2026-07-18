@@ -259,7 +259,7 @@ function assertQuestionPublicationState(
     && review.adjudicatorAgent !== review.authorAgent
     && review.adjudicatorAgent !== review.reviewerAgent;
   const confirmedByAgreement = answerDecision.sourceAnswer === answerDecision.independentAnswer
-    && review.adjudicatorAgent === null;
+    && (review.adjudicatorAgent === null || hasIndependentAdjudicator);
   const confirmedByAdjudication = answerDecision.sourceAnswer !== answerDecision.independentAnswer
     && hasIndependentAdjudicator;
   const hasPublishableAnswerDecision = answerDecision.status === 'confirmed'

@@ -384,6 +384,29 @@ describe('structured question explanation index', () => {
     expect(() => loadFixtureIndex(conflictedRoleFixture)).toThrow(/not approved/u);
   });
 
+  it('accepts an agreed original answer after an independent best-answer adjudication', () => {
+    const fixture = createFixture();
+    const compiledQuestion = fixture.document.questions[0]!;
+    compiledQuestion.review.adjudicatorAgent = 'adjudicator:q001-best-answer';
+    fixture.writeDocument();
+
+    const index = loadFixtureIndex(fixture);
+
+    expect(index.get(EXPECTED_EXAM_ID, 1)?.answerDecision).toEqual(expect.objectContaining({
+      sourceAnswer: 'A',
+      gradingAnswer: 'A',
+      status: 'confirmed',
+    }));
+
+    const conflictedRoleFixture = createFixture();
+    conflictedRoleFixture.document.questions[0]!.review.adjudicatorAgent = (
+      conflictedRoleFixture.document.questions[0]!.review.authorAgent
+    );
+    conflictedRoleFixture.writeDocument();
+
+    expect(() => loadFixtureIndex(conflictedRoleFixture)).toThrow(/not approved/u);
+  });
+
   it('validates and publishes a well-formed ambiguous question without a grading answer', () => {
     const fixture = createFixture();
     const compiledQuestion = fixture.document.questions[0]!;
