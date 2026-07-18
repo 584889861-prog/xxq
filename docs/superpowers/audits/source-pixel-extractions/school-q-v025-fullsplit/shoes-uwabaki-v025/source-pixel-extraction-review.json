@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "batchId": "shoes-uwabaki-v025",
+  "slot": "shoes",
+  "itemId": "uwabaki",
+  "status": "approved-for-production-copy",
+  "reviewedAt": "2026-07-09T10:50:37.1305769+08:00",
+  "reviewer": "codex-local-source-pixel-split + Photoshop Source-Pixel Workbench",
+  "visualEvidence": {
+    "reviewedContactSheetPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v025-fullsplit/school-q-v025-fullsplit-contact.png",
+    "sourcePattern": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-{pose}.png",
+    "anchorRepairReportPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v025-fullsplit/source-pixel-anchor-repair-v025/source-pixel-anchor-repair-report.json"
+  },
+  "semanticChecks": {
+    "noSkinRemnants": true,
+    "noNonTargetSlotContamination": true
+  },
+  "decision": {
+    "productionCopyAllowed": true,
+    "reason": "v025 layer is copied from regenerated school-q source pixels at identical coordinates; no repaint, resize, coordinate shift, CSS repair, inpainting, or hidden rear garment inference."
+  },
+  "summary": {
+    "batchId": "shoes-uwabaki-v025",
+    "slot": "shoes",
+    "itemId": "uwabaki",
+    "auditDirectory": "docs/superpowers/audits/source-pixel-extractions/school-q-v025-fullsplit/shoes-uwabaki-v025",
+    "productionDirectory": "apps/web/public/live2d/study-companion/layers-production/shoes/uwabaki",
+    "poses": {
+      "idle": {
+        "layerPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v025-fullsplit/shoes-uwabaki-v025/layers/q-companion-idle.png",
+        "productionPath": "apps/web/public/live2d/study-companion/layers-production/shoes/uwabaki/q-companion-idle.png",
+        "reportPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v025-fullsplit/shoes-uwabaki-v025/reports/q-companion-idle.json",
+        "visibleBBox": [
+          431,
+          881,
+          585,
+          955
+        ],
+        "visibleAlphaPixels": 1528,
+        "mismatchedPixelCount": 0,
+        "visibleWhereSourceTransparentPixelCount": 0,
+        "remainingDominantGreenPixels": 3
+      },
+      "correct": {
+        "layerPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v025-fullsplit/shoes-uwabaki-v025/layers/q-companion-correct.png",
+        "productionPath": "apps/web/public/live2d/study-companion/layers-production/shoes/uwabaki/q-companion-correct.png",
+        "reportPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v025-fullsplit/shoes-uwabaki-v025/reports/q-companion-correct.json",
+        "visibleBBox": [
+          420,
+          875,
+          573,
+          956
+        ],
+        "visibleAlphaPixels": 2608,
+        "mismatchedPixelCount": 0,
+        "visibleWhereSourceTransparentPixelCount": 0,
+        "remainingDominantGreenPixels": 2
+      },
+      "cheer": {
+        "layerPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v025-fullsplit/shoes-uwabaki-v025/layers/q-companion-cheer.png",
+        "productionPath": "apps/web/public/live2d/study-companion/layers-production/shoes/uwabaki/q-companion-cheer.png",
+        "reportPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v025-fullsplit/shoes-uwabaki-v025/reports/q-companion-cheer.json",
+        "visibleBBox": [
+          443,
+          875,
+          610,
+          959
+        ],
+        "visibleAlphaPixels": 2764,
+        "mismatchedPixelCount": 0,
+        "visibleWhereSourceTransparentPixelCount": 0,
+        "remainingDominantGreenPixels": 4
+      },
+      "thinking": {
+        "layerPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v025-fullsplit/shoes-uwabaki-v025/layers/q-companion-thinking.png",
+        "productionPath": "apps/web/public/live2d/study-companion/layers-production/shoes/uwabaki/q-companion-thinking.png",
+        "reportPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v025-fullsplit/shoes-uwabaki-v025/reports/q-companion-thinking.json",
+        "visibleBBox": [
+          425,
+          875,
+          574,
+          963
+        ],
+        "visibleAlphaPixels": 1744,
+        "mismatchedPixelCount": 0,
+        "visibleWhereSourceTransparentPixelCount": 0,
+        "remainingDominantGreenPixels": 2
+      }
+    }
+  }
+}

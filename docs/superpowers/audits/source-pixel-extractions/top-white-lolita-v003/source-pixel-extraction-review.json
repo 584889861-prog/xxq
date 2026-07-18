@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-07-08T21:58:00.000Z",
+  "batchId": "top-white-lolita-v003",
+  "itemId": "white-lolita",
+  "slot": "top",
+  "status": "approved-for-production-copy",
+  "productionCopyAllowed": true,
+  "sourceVisibleFragmentAllowed": false,
+  "fitGateStatus": "pass",
+  "semanticGateStatus": "pass",
+  "sourcePixelAnchorCoverageGateStatus": "pass",
+  "sourcePixelDeletionGateStatus": "pass",
+  "checkedPoses": [
+    "idle",
+    "correct",
+    "cheer",
+    "thinking"
+  ],
+  "reviewedContactSheetPath": "docs/superpowers/audits/source-pixel-extractions/top-white-lolita-v003/contact-sheet.png",
+  "darkContactSheetPath": "docs/superpowers/audits/source-pixel-extractions/top-white-lolita-v003/contact-sheet-dark.png",
+  "semanticChecks": {
+    "sourcePixelsOnly": "pass",
+    "noSkinRemnants": "pass",
+    "noPinkHairRemnants": "pass",
+    "noSkirtSlotContamination": "pass",
+    "frontFacingTop": "pass",
+    "noBackNecklineVisible": "pass",
+    "noRearSleeveOpeningVisible": "pass"
+  },
+  "reviewEvidence": {
+    "sourcePixelPolicy": "same-coordinate source pixels only; guide alpha mask only limits deletion/selection and never supplies color; no repaint, resize, coordinate shift, CSS repair, or generated hidden garment structure",
+    "fitResultPath": "docs/superpowers/audits/source-pixel-extractions/top-white-lolita-v003/fit-result.json",
+    "contactSheetPath": "docs/superpowers/audits/source-pixel-extractions/top-white-lolita-v003/contact-sheet.png",
+    "darkContactSheetPath": "docs/superpowers/audits/source-pixel-extractions/top-white-lolita-v003/contact-sheet-dark.png",
+    "compositePreviewPath": "docs/superpowers/audits/source-pixel-extractions/top-white-lolita-v003/composite-preview.png"
+  },
+  "blockingFindings": [],
+  "reviewer": "codex-source-pixel-audit",
+  "reviewNotes": "Approved for source-pixel production copy after v003 restored neck-anchor coverage using alpha-only guide masks while preserving source RGBA at identical coordinates. Contact sheet inspection found no visible body, skin, status icon, skirt, rear neckline, rear sleeve opening, repaint, or generated garment pixels in the top layer."
+}

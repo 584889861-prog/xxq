@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-07-09T02:02:00.000+08:00",
+  "batchId": "legwear-white-sport-socks-v018",
+  "slot": "legwear",
+  "itemId": "white-sport-socks",
+  "partRole": "white-sport-socks",
+  "status": "pass",
+  "poseCount": 4,
+  "sourcePattern": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-{pose}.png",
+  "outputDirectory": "docs/superpowers/audits/source-pixel-extractions/school-q-v018-fullsplit/legwear-white-sport-socks-v018",
+  "outputLayers": {
+    "idle": "docs/superpowers/audits/source-pixel-extractions/school-q-v018-fullsplit/legwear-white-sport-socks-v018/layers/q-companion-idle.png",
+    "correct": "docs/superpowers/audits/source-pixel-extractions/school-q-v018-fullsplit/legwear-white-sport-socks-v018/layers/q-companion-correct.png",
+    "cheer": "docs/superpowers/audits/source-pixel-extractions/school-q-v018-fullsplit/legwear-white-sport-socks-v018/layers/q-companion-cheer.png",
+    "thinking": "docs/superpowers/audits/source-pixel-extractions/school-q-v018-fullsplit/legwear-white-sport-socks-v018/layers/q-companion-thinking.png"
+  },
+  "extractionReports": {
+    "idle": "docs/superpowers/audits/source-pixel-extractions/school-q-v018-fullsplit/legwear-white-sport-socks-v018/reports/q-companion-idle.json",
+    "correct": "docs/superpowers/audits/source-pixel-extractions/school-q-v018-fullsplit/legwear-white-sport-socks-v018/reports/q-companion-correct.json",
+    "cheer": "docs/superpowers/audits/source-pixel-extractions/school-q-v018-fullsplit/legwear-white-sport-socks-v018/reports/q-companion-cheer.json",
+    "thinking": "docs/superpowers/audits/source-pixel-extractions/school-q-v018-fullsplit/legwear-white-sport-socks-v018/reports/q-companion-thinking.json"
+  },
+  "reviewPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v018-fullsplit/legwear-white-sport-socks-v018/source-pixel-extraction-review.json",
+  "sourcePixelPreserving": true,
+  "productionCopyAllowed": true,
+  "fitResult": {
+    "status": "pass",
+    "visibleBBoxes": {
+      "idle": {
+        "minX": 431,
+        "minY": 715,
+        "maxX": 578,
+        "maxY": 889
+      },
+      "correct": {
+        "minX": 416,
+        "minY": 710,
+        "maxX": 586,
+        "maxY": 894
+      },
+      "cheer": {
+        "minX": 473,
+        "minY": 715,
+        "maxX": 668,
+        "maxY": 899
+      },
+      "thinking": {
+        "minX": 444,
+        "minY": 710,
+        "maxX": 616,
+        "maxY": 894
+      }
+    },
+    "visibleAlphaPixels": {
+      "idle": 8607,
+      "correct": 8814,
+      "cheer": 9397,
+      "thinking": 8006
+    }
+  },
+  "semanticGate": {
+    "status": "pass",
+    "checks": {
+      "visualRatioReview": "pass",
+      "alphaChromaResidue": "pass",
+      "noCssRepair": "pass",
+      "sourcePixelsOnly": "pass",
+      "noGeneratedLayerPixels": "pass",
+      "noVisibleBackCollarOrBackSleeve": "pass",
+      "targetSlotOnly": "pass"
+    }
+  },
+  "reviewGate": {
+    "status": "pass",
+    "productionCopyAllowed": true,
+    "decision": {
+      "status": "approved-for-production-copy",
+      "reason": "school-q source images were deleted and replaced by a newly generated full-outfit source sheet with corrected body proportions; v018 removes visible chroma residue, then keeps only same-coordinate source pixels and removes non-target person/body pixels."
+    }
+  },
+  "sourcePixelDeletionGate": {
+    "status": "pass",
+    "mismatchedPixelCount": 0,
+    "visibleWhereSourceTransparentPixelCount": 0,
+    "matchReports": {
+      "idle": "docs/superpowers/audits/source-pixel-extractions/school-q-v018-fullsplit/legwear-white-sport-socks-v018/reports/q-companion-idle-source-pixel-match.json",
+      "correct": "docs/superpowers/audits/source-pixel-extractions/school-q-v018-fullsplit/legwear-white-sport-socks-v018/reports/q-companion-correct-source-pixel-match.json",
+      "cheer": "docs/superpowers/audits/source-pixel-extractions/school-q-v018-fullsplit/legwear-white-sport-socks-v018/reports/q-companion-cheer-source-pixel-match.json",
+      "thinking": "docs/superpowers/audits/source-pixel-extractions/school-q-v018-fullsplit/legwear-white-sport-socks-v018/reports/q-companion-thinking-source-pixel-match.json"
+    }
+  },
+  "sourcePixelAnchorCoverageGate": {
+    "status": "pass",
+    "missingAnchorCount": 0
+  },
+  "contactSheetPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v018-fullsplit/school-q-v018-fullsplit-contact.png"
+}

@@ -1,5 +1,5 @@
 
-import { type CSSProperties, type ReactNode, type RefObject, type TouchEvent, useEffect, useMemo, useRef, useState } from 'react';
+import { type CSSProperties, type ReactNode, type RefObject, type TouchEvent, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
   BookOutlined,
@@ -2534,7 +2534,7 @@ function resetPracticeViewportScrollPosition(): void {
   }
 }
 
-function scrollElementIntoContainerView(element: HTMLElement, container: HTMLElement): void {
+export function centerElementInContainerView(element: HTMLElement, container: HTMLElement): void {
   const containerBounds = container.getBoundingClientRect();
   const elementBounds = element.getBoundingClientRect();
   const elementOffsetTop = elementBounds.top - containerBounds.top + container.scrollTop;
@@ -2542,14 +2542,6 @@ function scrollElementIntoContainerView(element: HTMLElement, container: HTMLEle
     PRACTICE_VIEWPORT_SCROLL_RESET_POSITION,
     elementOffsetTop - ((container.clientHeight - element.clientHeight) / QUESTION_NAVIGATION_SCROLL_CENTER_DIVISOR),
   );
-  const visibleTop = container.scrollTop;
-  const visibleBottom = visibleTop + container.clientHeight;
-  const elementBottom = elementOffsetTop + element.clientHeight;
-
-  if (elementOffsetTop >= visibleTop && elementBottom <= visibleBottom) {
-    return;
-  }
-
   container.scrollTo({
     top: targetScrollTop,
     left: PRACTICE_VIEWPORT_SCROLL_RESET_POSITION,
@@ -2810,6 +2802,7 @@ function PracticeNavigationPanel({
 }) {
   const currentDesktopQuestionButtonRef = useRef<HTMLButtonElement | null>(null);
   const questionNumberCardRef = useRef<HTMLDivElement | null>(null);
+  const currentFilteredQuestionPosition = filteredQuestionNavigationItems.findIndex((item) => item.index === currentIndex);
   const activeFilterSummary = createActiveFilterSummary(
     activeChapterFilter,
     activeTypeFilters,
@@ -2818,12 +2811,12 @@ function PracticeNavigationPanel({
     questionSearchKeyword,
   );
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!currentDesktopQuestionButtonRef.current || !questionNumberCardRef.current) {
       return;
     }
-    scrollElementIntoContainerView(currentDesktopQuestionButtonRef.current, questionNumberCardRef.current);
-  }, [currentIndex, filteredQuestionNavigationItems]);
+    centerElementInContainerView(currentDesktopQuestionButtonRef.current, questionNumberCardRef.current);
+  }, [currentFilteredQuestionPosition, currentIndex]);
 
   return (
     <div className="practiceNavigatorPanel">

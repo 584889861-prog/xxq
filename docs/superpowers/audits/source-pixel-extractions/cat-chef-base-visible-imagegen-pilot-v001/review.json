@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "candidateId": "cat-chef-base-visible-imagegen-pilot-v001",
+  "generatedAt": "2026-07-09T03:52:47.091Z",
+  "sourcePose": "apps/web/public/live2d/study-companion/outfits/cat-chef/q-companion-cheer.png",
+  "candidatePath": "docs/superpowers/audits/source-pixel-extractions/cat-chef-base-visible-imagegen-pilot-v001/cat-chef-base-visible-imagegen-pilot-cheer.png",
+  "status": "rejected-regenerate",
+  "intendedUse": "safe same-pose base-visible candidate only; not production",
+  "imageMetadata": {
+    "width": 1254,
+    "height": 1254,
+    "hasAlpha": false
+  },
+  "blockers": [
+    "canvas-size-mismatch: generated image is not native 1024x1024",
+    "pose-mismatch: generated candidate changed cat-chef cake/mitten action to generic waving base pose",
+    "source-identity-drift: generated candidate is not a direct same-pose edit of the cat-chef source",
+    "background-not-flat-chroma-key: green background contains lighting variation",
+    "not-suitable-for-source-matched-base-visible/cat-chef"
+  ],
+  "decision": "Do not chroma-key, copy to runtime, or use as baseImagePattern. Continue with source-pixel fullsplit from existing cat-chef outfit sources or a true image-to-image editor that preserves pose exactly."
+}

@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "batchId": "top-cat-chef-v004",
+  "status": "approved-for-production-copy",
+  "productionCopyAllowed": true,
+  "fitGateStatus": "pass",
+  "semanticGateStatus": "pass",
+  "sourcePixelDeletionGateStatus": "pass",
+  "sourcePixelAnchorCoverageGateStatus": "pass",
+  "checkedPoses": [
+    "idle",
+    "correct",
+    "cheer",
+    "thinking"
+  ],
+  "reviewedContactSheetPath": "docs/superpowers/audits/source-pixel-extractions/top-cat-chef-v004/contact-sheet.png",
+  "semanticChecks": {
+    "sourceVisibleFragmentsOnly": "pass",
+    "noNonSourcePixelAddition": "pass",
+    "frontFacingTop": "pass",
+    "noBackNecklineVisible": "pass",
+    "noBackCollarVisible": "pass",
+    "noRearSleeveOpeningVisible": "pass",
+    "noBackSleeveCuffVisible": "pass",
+    "noGarmentBacksideCompletion": "pass",
+    "transparentOpeningCutouts": "pass",
+    "noInpaintedOpeningFabric": "pass",
+    "noSkinRemnants": "pass",
+    "noBottomSlotContamination": "pass"
+  },
+  "reviewEvidence": {
+    "sourcePixelPolicy": "same-coordinate source pixels only from cat-chef full outfit source; no repaint, resize, coordinate shift, CSS repair, inpainting, garment completion, or non-source color fill",
+    "fitResultPath": "docs/superpowers/audits/source-pixel-extractions/top-cat-chef-v004/fit-result.json",
+    "contactSheetPath": "docs/superpowers/audits/source-pixel-extractions/top-cat-chef-v004/contact-sheet.png",
+    "checkerPreviewPath": "docs/superpowers/audits/source-pixel-extractions/top-cat-chef-v004/checker-preview.png",
+    "sourcePattern": "apps/web/public/live2d/study-companion/outfits/cat-chef/q-companion-{pose}.png"
+  },
+  "reviewNotes": [
+    "The layer keeps the visible front blouse, sleeves, neck bow, cuffs, buttons, shoulder trim, and waist clothing pixels already present in the full cat-chef source poses.",
+    "The recipe excludes the cake plate, oven mitts, lower apron skirt area, skin-colored arm and hand regions, pink hair/tail colors, status marks, and disconnected tiny fragments.",
+    "The remaining central neckline and bow pixels are source-visible front-facing garment pixels, not generated back collar or rear sleeve structure."
+  ],
+  "blockingFindings": []
+}

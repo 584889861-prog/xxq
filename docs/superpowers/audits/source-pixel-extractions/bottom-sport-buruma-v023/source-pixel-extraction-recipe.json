@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "batchId": "bottom-sport-buruma-v023",
+  "slot": "bottom",
+  "itemId": "sport-buruma",
+  "partRole": "red-sport-buruma",
+  "sourcePattern": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-{pose}.png",
+  "outputDirectory": "docs/superpowers/audits/source-pixel-extractions/bottom-sport-buruma-v023",
+  "minimumConnectedComponentAlphaPixels": 24,
+  "allowedBBoxes": {
+    "idle": "360,515,675,660",
+    "correct": "360,515,690,660",
+    "cheer": "345,510,722,665",
+    "thinking": "360,515,700,665"
+  },
+  "includeBBoxes": {
+    "idle": [
+      "370,520,665,650"
+    ],
+    "correct": [
+      "370,520,680,650"
+    ],
+    "cheer": [
+      "350,515,722,655"
+    ],
+    "thinking": [
+      "365,520,695,655"
+    ]
+  },
+  "excludeBBoxes": {
+    "idle": [
+      "350,490,700,540",
+      "360,640,680,720"
+    ],
+    "correct": [
+      "350,490,705,540",
+      "360,640,695,720"
+    ],
+    "cheer": [
+      "340,490,740,535",
+      "672,535,735,665",
+      "345,645,735,720"
+    ],
+    "thinking": [
+      "350,490,705,540",
+      "360,645,700,720",
+      "0,0,381,1024"
+    ]
+  },
+  "keepConnectedBBoxes": {
+    "idle": [
+      "410,540,620,635"
+    ],
+    "correct": [
+      "410,540,635,635"
+    ],
+    "cheer": [
+      "390,535,665,640"
+    ],
+    "thinking": [
+      "400,540,660,640"
+    ]
+  },
+  "includeRgbRanges": [
+    "buruma-red-main:120,255,0,120,0,135",
+    "buruma-dark-red-line:70,190,0,90,0,100"
+  ],
+  "includeRgbRangeBBoxes": [
+    "buruma-white-edge-trim:205,255,205,255,205,255@345,555,735,665",
+    "buruma-soft-highlight:190,255,80,175,80,175@345,515,735,665"
+  ],
+  "excludeRgbRanges": [
+    "semantic-skin-broad:205,255,135,245,105,235",
+    "pink-hair:210,255,80,205,110,235"
+  ],
+  "semanticForbiddenColorRegions": [
+    {
+      "code": "top-slot-contamination",
+      "applicableSlots": [
+        "bottom"
+      ],
+      "rgbRange": "shirt-white:205,255,205,255,205,255",
+      "maxVisiblePixels": 16,
+      "regions": {
+        "idle": "350,500,700,545",
+        "correct": "350,500,705,545",
+        "cheer": "340,500,740,545",
+        "thinking": "350,500,705,545"
+      }
+    },
+    {
+      "code": "skin-leg-contamination",
+      "applicableSlots": [
+        "bottom"
+      ],
+      "rgbRange": "skin:205,255,135,245,105,235",
+      "maxVisiblePixels": 8,
+      "regions": {
+        "idle": "360,600,675,700",
+        "correct": "360,600,690,700",
+        "cheer": "345,600,735,700",
+        "thinking": "360,600,700,700"
+      }
+    }
+  ],
+  "requiredReviewSemanticChecks": [
+    "noSkinRemnants",
+    "noTopSlotContamination",
+    "noLegwearContamination",
+    "noInventedHiddenFabric"
+  ]
+}

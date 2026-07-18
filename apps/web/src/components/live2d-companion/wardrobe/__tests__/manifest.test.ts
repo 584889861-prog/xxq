@@ -115,6 +115,38 @@ describe('wardrobe manifest parser', () => {
     expect(manifest.items.find((item) => item.id === 'blocked-production-top')?.approvalStatus).toBe('blocked');
   });
 
+  it('accepts imagegen draft sources and locked outfit approval metadata in schema version 2', () => {
+    const manifest = normalizeWardrobeManifest({
+      ...VALID_WARDROBE_MANIFEST_FIXTURE,
+      items: [
+        {
+          id: 'imagegen-draft-top',
+          slot: 'top',
+          label: '生图草稿上衣',
+          sourceMode: 'imagegen-layer',
+          approvalStatus: 'draft',
+          approvedForMixAndMatch: false,
+          parts: [],
+        },
+        {
+          id: 'locked-top',
+          slot: 'top',
+          label: '套装限定上衣',
+          sourceMode: 'production-png',
+          approvalStatus: 'approved',
+          approvedForMixAndMatch: false,
+          approvedForLockedOutfit: true,
+          sourceMatchedSetId: 'cat-chef-v011-fullsplit',
+          baseImagePattern: '/live2d/study-companion/base-visible/cat-chef/q-companion-base-visible-{pose}.png',
+          parts: [],
+        },
+      ],
+    });
+
+    expect(manifest.items.map((item) => item.id)).toEqual(['imagegen-draft-top', 'locked-top']);
+    expect(manifest.items[1]?.approvedForLockedOutfit).toBe(true);
+  });
+
   it('converts legacy schema version 1 manifests into draft-only runtime manifests', () => {
     const legacyManifestDocument = {
       schemaVersion: 1,
@@ -247,6 +279,49 @@ describe('wardrobe manifest parser', () => {
     ]);
   });
 
+  it('preserves legacy schema version 1 approved production PNG items for locked outfit rendering', () => {
+    const manifest = normalizeWardrobeManifestDocument({
+      schemaVersion: 1,
+      canvas: { width: 1024, height: 1024 },
+      poses: ['idle', 'correct', 'cheer', 'thinking'],
+      masks: [{ id: 'body-front' }],
+      items: [
+        {
+          id: 'legacy-locked-top',
+          slot: 'top',
+          label: '旧版套装限定上衣',
+          sourceMode: 'production-png',
+          approvalStatus: 'approved',
+          approvedForMixAndMatch: false,
+          approvedForLockedOutfit: true,
+          sourceMatchedSetId: 'cat-chef-v011-fullsplit',
+          baseImagePattern: '/live2d/study-companion/base-visible/cat-chef/q-companion-base-visible-{pose}.png',
+          requires: ['legacy-locked-bottom'],
+          parts: [
+            {
+              id: 'top',
+              drawOrder: 500,
+              maskId: 'body-front',
+              imagePattern: '/live2d/study-companion/layers-production/top/legacy-locked/q-companion-{pose}.png',
+            },
+          ],
+        },
+      ],
+    });
+
+    expect(manifest.items[0]).toMatchObject({
+      id: 'legacy-locked-top',
+      sourceMode: 'production-png',
+      approvalStatus: 'approved',
+      approvedForMixAndMatch: false,
+      approvedForLockedOutfit: true,
+      sourceMatchedSetId: 'cat-chef-v011-fullsplit',
+      baseImagePattern: '/live2d/study-companion/base-visible/cat-chef/q-companion-base-visible-{pose}.png',
+      requires: ['legacy-locked-bottom'],
+    });
+    expect(filterApprovedWardrobeItems(manifest)).toEqual([]);
+  });
+
   it('downgrades malformed legacy production PNG items instead of approving empty runtime layers', () => {
     const manifest = normalizeWardrobeManifestDocument({
       schemaVersion: 1,
@@ -369,6 +444,23 @@ describe('wardrobe manifest parser', () => {
         ],
       }),
     ).toThrow(/blockedReason must be a string/u);
+    expect(() =>
+      normalizeWardrobeManifest({
+        ...VALID_WARDROBE_MANIFEST_FIXTURE,
+        items: [
+          {
+            id: 'broken-locked',
+            slot: 'top',
+            label: '坏套装项',
+            sourceMode: 'production-png',
+            approvalStatus: 'approved',
+            approvedForMixAndMatch: false,
+            approvedForLockedOutfit: 'yes',
+            parts: [],
+          },
+        ],
+      }),
+    ).toThrow(/approvedForLockedOutfit must be a boolean/u);
   });
 
   it('keeps invalid asset path errors free of sensitive input details', () => {

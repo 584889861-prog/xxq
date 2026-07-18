@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "batchId": "top-white-lolita-v003",
+  "slot": "top",
+  "itemId": "white-lolita",
+  "partRole": "white-lolita-blouse",
+  "sourcePattern": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-{pose}.png",
+  "outputDirectory": "docs/superpowers/audits/source-pixel-extractions/top-white-lolita-v003",
+  "guideAlphaMaskPattern": "docs/superpowers/audits/source-pixel-extractions/top-white-lolita-v003/guide-alpha-masks/q-companion-{pose}.png",
+  "guideAlphaThreshold": 1,
+  "minimumConnectedComponentAlphaPixels": 24,
+  "allowedBBoxes": {
+    "idle": "320,300,705,610",
+    "correct": "320,300,705,610",
+    "cheer": "300,285,735,610",
+    "thinking": "335,300,700,610"
+  },
+  "includeBBoxes": {
+    "idle": [
+      "340,320,685,585"
+    ],
+    "correct": [
+      "340,320,685,585"
+    ],
+    "cheer": [
+      "315,310,720,585"
+    ],
+    "thinking": [
+      "350,320,685,585"
+    ]
+  },
+  "excludeBBoxes": {
+    "idle": [
+      "330,570,700,650"
+    ],
+    "correct": [
+      "330,570,700,650"
+    ],
+    "cheer": [
+      "310,570,735,650"
+    ],
+    "thinking": [
+      "340,570,700,650"
+    ]
+  },
+  "keepConnectedBBoxes": {
+    "idle": [
+      "410,390,620,560",
+      "455,340,570,400"
+    ],
+    "correct": [
+      "410,390,620,560",
+      "455,335,570,405"
+    ],
+    "cheer": [
+      "390,380,650,560",
+      "445,330,585,405"
+    ],
+    "thinking": [
+      "405,390,620,560",
+      "455,335,570,405"
+    ]
+  },
+  "includeRgbRanges": [
+    "source-visible-colors:0,255,0,255,0,255"
+  ],
+  "excludeRgbRanges": [
+    "semantic-skin-broad:205,255,135,245,105,235",
+    "pink-hair:210,255,80,205,110,235"
+  ],
+  "semanticForbiddenColorRegions": [
+    {
+      "code": "pink-hair-contamination",
+      "applicableSlots": [
+        "top"
+      ],
+      "rgbRange": "pink-contamination:210,255,80,205,110,235",
+      "maxVisiblePixels": 8,
+      "regions": {
+        "idle": "300,80,730,365",
+        "correct": "300,80,730,365",
+        "cheer": "290,80,760,350",
+        "thinking": "320,80,720,365"
+      }
+    },
+    {
+      "code": "bottom-slot-contamination",
+      "applicableSlots": [
+        "top"
+      ],
+      "rgbRange": "skirt-cream:165,255,130,235,115,230",
+      "maxVisiblePixels": 24,
+      "regions": {
+        "idle": "330,560,710,690",
+        "correct": "330,560,710,690",
+        "cheer": "310,560,740,690",
+        "thinking": "340,560,710,690"
+      }
+    }
+  ],
+  "requiredReviewSemanticChecks": [
+    "sourcePixelsOnly",
+    "noSkinRemnants",
+    "noPinkHairRemnants",
+    "noSkirtSlotContamination",
+    "frontFacingTop",
+    "noBackNecklineVisible",
+    "noRearSleeveOpeningVisible"
+  ]
+}

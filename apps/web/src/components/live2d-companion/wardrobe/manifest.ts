@@ -17,7 +17,7 @@ const REMOTE_ASSET_URL_PATTERN = /^[a-z][a-z\d+.-]*:\/\//iu;
 const PROTOCOL_RELATIVE_ASSET_PATH_PREFIX = '//';
 const TRAVERSAL_PATH_SEGMENT = '..';
 const FORBIDDEN_ASSET_PATH_CHAR_PATTERN = /[:\s?#]/u;
-const WARDROBE_SOURCE_MODES = new Set(['draft', 'production-png', 'cubism-source']);
+const WARDROBE_SOURCE_MODES = new Set(['draft', 'imagegen-layer', 'production-png', 'cubism-source']);
 const WARDROBE_APPROVAL_STATUSES = new Set(['draft', 'reviewing', 'approved', 'rejected', 'blocked']);
 const REQUIRED_WARDROBE_ARRAY_PROPERTIES = [
   'slots',
@@ -198,7 +198,14 @@ function validateWardrobeItem(wardrobeItem: Record<string, unknown>, itemIndex: 
     throw new Error(`wardrobe manifest items[${itemIndex}].approvedForMixAndMatch must be a boolean`);
   }
 
-  for (const optionalItemStringProperty of ['baseImagePattern', 'blockedReason'] as const) {
+  if (
+    wardrobeItem.approvedForLockedOutfit !== undefined
+    && typeof wardrobeItem.approvedForLockedOutfit !== 'boolean'
+  ) {
+    throw new Error(`wardrobe manifest items[${itemIndex}].approvedForLockedOutfit must be a boolean`);
+  }
+
+  for (const optionalItemStringProperty of ['baseImagePattern', 'blockedReason', 'sourceMatchedSetId'] as const) {
     if (
       wardrobeItem[optionalItemStringProperty] !== undefined
       && !isNonEmptyString(wardrobeItem[optionalItemStringProperty])
@@ -353,20 +360,26 @@ function convertLegacyWardrobeItemToRuntimeItem(legacyItem: Record<string, unkno
     && legacyItem.approvalStatus === APPROVED_WARDROBE_STATUS
     && legacyItem.approvedForMixAndMatch === true
     && hasOnlyProductionLayerParts(legacyItem.parts);
+  const isApprovedLockedProductionItem =
+    legacyItem.sourceMode === APPROVED_WARDROBE_SOURCE_MODE
+    && legacyItem.approvalStatus === APPROVED_WARDROBE_STATUS
+    && legacyItem.approvedForLockedOutfit === true
+    && hasOnlyProductionLayerParts(legacyItem.parts);
 
   return {
     id: readLegacyString(legacyItem.id, 'legacy-item'),
     slot: readLegacyString(legacyItem.slot, 'legacy-slot'),
     label: readLegacyString(legacyItem.label, '旧版草稿'),
-    sourceMode: isBlockedProductionPlaceholder || isApprovedProductionItem
+    sourceMode: isBlockedProductionPlaceholder || isApprovedProductionItem || isApprovedLockedProductionItem
       ? APPROVED_WARDROBE_SOURCE_MODE
       : DRAFT_WARDROBE_SOURCE_MODE,
-    approvalStatus: isApprovedProductionItem
+    approvalStatus: isApprovedProductionItem || isApprovedLockedProductionItem
       ? APPROVED_WARDROBE_STATUS
       : isBlockedProductionPlaceholder
         ? BLOCKED_WARDROBE_STATUS
         : DRAFT_WARDROBE_STATUS,
     approvedForMixAndMatch: isApprovedProductionItem,
+    approvedForLockedOutfit: isApprovedLockedProductionItem ? true : undefined,
     baseImagePattern: isNonEmptyString(legacyItem.baseImagePattern) ? legacyItem.baseImagePattern : undefined,
     blockedReason: isBlockedProductionPlaceholder
       ? readLegacyString(legacyItem.blockedReason, MISSING_PRODUCTION_PNG_REASON)
@@ -377,6 +390,7 @@ function convertLegacyWardrobeItemToRuntimeItem(legacyItem: Record<string, unkno
       : [],
     replacesSlots: readLegacyOptionalStringArray(legacyItem.replacesSlots),
     requires: readLegacyOptionalStringArray(legacyItem.requires),
+    sourceMatchedSetId: isNonEmptyString(legacyItem.sourceMatchedSetId) ? legacyItem.sourceMatchedSetId : undefined,
   };
 }
 

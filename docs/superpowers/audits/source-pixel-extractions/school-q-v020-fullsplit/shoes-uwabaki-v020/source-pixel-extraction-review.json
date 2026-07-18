@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "batchId": "shoes-uwabaki-v020",
+  "slot": "shoes",
+  "itemId": "uwabaki",
+  "status": "approved-for-production-copy",
+  "reviewedAt": "2026-07-09T03:55:00+08:00",
+  "reviewer": "codex-local-source-pixel-split",
+  "visualEvidence": {
+    "reviewedContactSheetPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v020-fullsplit/school-q-v020-fullsplit-contact.png",
+    "checkerContactSheetPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v020-fullsplit/school-q-v020-fullsplit-checker-contact.png",
+    "sourcePattern": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-{pose}.png"
+  },
+  "semanticChecks": {
+    "sourceVisibleFragmentsOnly": true,
+    "noNonSourcePixelAddition": true,
+    "frontFacingTop": true,
+    "noBackNecklineVisible": true,
+    "noBackCollarVisible": true,
+    "noRearSleeveOpeningVisible": true,
+    "noBackSleeveCuffVisible": true,
+    "noGarmentBacksideCompletion": true,
+    "transparentOpeningCutouts": true,
+    "noInpaintedOpeningFabric": true,
+    "noSkinRemnants": true,
+    "noBottomSlotContamination": true,
+    "noNonTargetSlotContamination": true
+  },
+  "decision": {
+    "productionCopyAllowed": true,
+    "reason": "v020 layer is copied from regenerated school-q source pixels at identical coordinates; no repaint, resize, coordinate shift, or CSS repair."
+  },
+  "summary": {
+    "batchId": "shoes-uwabaki-v020",
+    "slot": "shoes",
+    "itemId": "uwabaki",
+    "auditDirectory": "docs/superpowers/audits/source-pixel-extractions/school-q-v020-fullsplit/shoes-uwabaki-v020",
+    "productionDirectory": "apps/web/public/live2d/study-companion/layers-production/shoes/uwabaki",
+    "poses": {
+      "idle": {
+        "layerPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v020-fullsplit/shoes-uwabaki-v020/layers/q-companion-idle.png",
+        "productionPath": "apps/web/public/live2d/study-companion/layers-production/shoes/uwabaki/q-companion-idle.png",
+        "reportPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v020-fullsplit/shoes-uwabaki-v020/reports/q-companion-idle.json",
+        "sha256": "sha256:cf5e27b079bc7dcd95aaa47f179b9adc9a50cf78af418bd8b414920458e66f67",
+        "visibleBBox": [
+          427,
+          844,
+          578,
+          968
+        ],
+        "visibleAlphaPixels": 11265,
+        "mismatchedPixelCount": 0,
+        "visibleWhereSourceTransparentPixelCount": 0,
+        "remainingDominantGreenPixels": 0
+      },
+      "correct": {
+        "layerPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v020-fullsplit/shoes-uwabaki-v020/layers/q-companion-correct.png",
+        "productionPath": "apps/web/public/live2d/study-companion/layers-production/shoes/uwabaki/q-companion-correct.png",
+        "reportPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v020-fullsplit/shoes-uwabaki-v020/reports/q-companion-correct.json",
+        "sha256": "sha256:cf6d382bf368574a32248161ef567e5b4024bd4dffff74584468b872680dc667",
+        "visibleBBox": [
+          421,
+          844,
+          572,
+          968
+        ],
+        "visibleAlphaPixels": 11311,
+        "mismatchedPixelCount": 0,
+        "visibleWhereSourceTransparentPixelCount": 0,
+        "remainingDominantGreenPixels": 0
+      },
+      "cheer": {
+        "layerPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v020-fullsplit/shoes-uwabaki-v020/layers/q-companion-cheer.png",
+        "productionPath": "apps/web/public/live2d/study-companion/layers-production/shoes/uwabaki/q-companion-cheer.png",
+        "reportPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v020-fullsplit/shoes-uwabaki-v020/reports/q-companion-cheer.json",
+        "sha256": "sha256:bc0787d102ee8d345d9f29a85dd963ea7009e5aa3b3562b5d0a0daaf13a20950",
+        "visibleBBox": [
+          468,
+          847,
+          618,
+          968
+        ],
+        "visibleAlphaPixels": 11340,
+        "mismatchedPixelCount": 0,
+        "visibleWhereSourceTransparentPixelCount": 0,
+        "remainingDominantGreenPixels": 0
+      },
+      "thinking": {
+        "layerPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v020-fullsplit/shoes-uwabaki-v020/layers/q-companion-thinking.png",
+        "productionPath": "apps/web/public/live2d/study-companion/layers-production/shoes/uwabaki/q-companion-thinking.png",
+        "reportPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v020-fullsplit/shoes-uwabaki-v020/reports/q-companion-thinking.json",
+        "sha256": "sha256:6b711a0d89cd2e8b7101e764ecef1eaf374d46ab37a490d040195b9e14fc2565",
+        "visibleBBox": [
+          429,
+          844,
+          580,
+          968
+        ],
+        "visibleAlphaPixels": 11261,
+        "mismatchedPixelCount": 0,
+        "visibleWhereSourceTransparentPixelCount": 0,
+        "remainingDominantGreenPixels": 0
+      }
+    },
+    "status": "pass",
+    "productionCopyAllowed": true,
+    "sourcePixelPreserving": true,
+    "reviewPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v020-fullsplit/shoes-uwabaki-v020/source-pixel-extraction-review.json",
+    "contactSheetPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v020-fullsplit/school-q-v020-fullsplit-contact.png"
+  }
+}

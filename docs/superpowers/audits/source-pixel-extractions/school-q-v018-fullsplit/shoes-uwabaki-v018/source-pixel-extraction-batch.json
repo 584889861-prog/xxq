@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-07-09T02:02:00.000+08:00",
+  "batchId": "shoes-uwabaki-v018",
+  "slot": "shoes",
+  "itemId": "uwabaki",
+  "partRole": "white-uwabaki-shoes",
+  "status": "pass",
+  "poseCount": 4,
+  "sourcePattern": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-{pose}.png",
+  "outputDirectory": "docs/superpowers/audits/source-pixel-extractions/school-q-v018-fullsplit/shoes-uwabaki-v018",
+  "outputLayers": {
+    "idle": "docs/superpowers/audits/source-pixel-extractions/school-q-v018-fullsplit/shoes-uwabaki-v018/layers/q-companion-idle.png",
+    "correct": "docs/superpowers/audits/source-pixel-extractions/school-q-v018-fullsplit/shoes-uwabaki-v018/layers/q-companion-correct.png",
+    "cheer": "docs/superpowers/audits/source-pixel-extractions/school-q-v018-fullsplit/shoes-uwabaki-v018/layers/q-companion-cheer.png",
+    "thinking": "docs/superpowers/audits/source-pixel-extractions/school-q-v018-fullsplit/shoes-uwabaki-v018/layers/q-companion-thinking.png"
+  },
+  "extractionReports": {
+    "idle": "docs/superpowers/audits/source-pixel-extractions/school-q-v018-fullsplit/shoes-uwabaki-v018/reports/q-companion-idle.json",
+    "correct": "docs/superpowers/audits/source-pixel-extractions/school-q-v018-fullsplit/shoes-uwabaki-v018/reports/q-companion-correct.json",
+    "cheer": "docs/superpowers/audits/source-pixel-extractions/school-q-v018-fullsplit/shoes-uwabaki-v018/reports/q-companion-cheer.json",
+    "thinking": "docs/superpowers/audits/source-pixel-extractions/school-q-v018-fullsplit/shoes-uwabaki-v018/reports/q-companion-thinking.json"
+  },
+  "reviewPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v018-fullsplit/shoes-uwabaki-v018/source-pixel-extraction-review.json",
+  "sourcePixelPreserving": true,
+  "productionCopyAllowed": true,
+  "fitResult": {
+    "status": "pass",
+    "visibleBBoxes": {
+      "idle": {
+        "minX": 434,
+        "minY": 850,
+        "maxX": 574,
+        "maxY": 965
+      },
+      "correct": {
+        "minX": 426,
+        "minY": 845,
+        "maxX": 587,
+        "maxY": 965
+      },
+      "cheer": {
+        "minX": 480,
+        "minY": 840,
+        "maxX": 664,
+        "maxY": 966
+      },
+      "thinking": {
+        "minX": 458,
+        "minY": 845,
+        "maxX": 617,
+        "maxY": 966
+      }
+    },
+    "visibleAlphaPixels": {
+      "idle": 9943,
+      "correct": 10857,
+      "cheer": 5689,
+      "thinking": 10901
+    }
+  },
+  "semanticGate": {
+    "status": "pass",
+    "checks": {
+      "visualRatioReview": "pass",
+      "alphaChromaResidue": "pass",
+      "noCssRepair": "pass",
+      "sourcePixelsOnly": "pass",
+      "noGeneratedLayerPixels": "pass",
+      "noVisibleBackCollarOrBackSleeve": "pass",
+      "targetSlotOnly": "pass"
+    }
+  },
+  "reviewGate": {
+    "status": "pass",
+    "productionCopyAllowed": true,
+    "decision": {
+      "status": "approved-for-production-copy",
+      "reason": "school-q source images were deleted and replaced by a newly generated full-outfit source sheet with corrected body proportions; v018 removes visible chroma residue, then keeps only same-coordinate source pixels and removes non-target person/body pixels."
+    }
+  },
+  "sourcePixelDeletionGate": {
+    "status": "pass",
+    "mismatchedPixelCount": 0,
+    "visibleWhereSourceTransparentPixelCount": 0,
+    "matchReports": {
+      "idle": "docs/superpowers/audits/source-pixel-extractions/school-q-v018-fullsplit/shoes-uwabaki-v018/reports/q-companion-idle-source-pixel-match.json",
+      "correct": "docs/superpowers/audits/source-pixel-extractions/school-q-v018-fullsplit/shoes-uwabaki-v018/reports/q-companion-correct-source-pixel-match.json",
+      "cheer": "docs/superpowers/audits/source-pixel-extractions/school-q-v018-fullsplit/shoes-uwabaki-v018/reports/q-companion-cheer-source-pixel-match.json",
+      "thinking": "docs/superpowers/audits/source-pixel-extractions/school-q-v018-fullsplit/shoes-uwabaki-v018/reports/q-companion-thinking-source-pixel-match.json"
+    }
+  },
+  "sourcePixelAnchorCoverageGate": {
+    "status": "pass",
+    "missingAnchorCount": 0
+  },
+  "contactSheetPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v018-fullsplit/school-q-v018-fullsplit-contact.png"
+}

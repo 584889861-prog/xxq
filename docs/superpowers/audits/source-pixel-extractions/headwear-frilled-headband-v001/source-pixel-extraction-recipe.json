@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "batchId": "headwear-frilled-headband-v001",
+  "slot": "headwear",
+  "itemId": "frilled-headband",
+  "partRole": "frilled-headband",
+  "sourcePattern": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-{pose}.png",
+  "outputDirectory": "docs/superpowers/audits/source-pixel-extractions/headwear-frilled-headband-v001",
+  "guideAlphaMaskPattern": "apps/web/public/live2d/study-companion/layers/headwear/frilled-headband/q-companion-{pose}.png",
+  "guideAlphaThreshold": 1,
+  "minimumConnectedComponentAlphaPixels": 16,
+  "poses": [
+    "idle",
+    "correct",
+    "cheer",
+    "thinking"
+  ],
+  "allowedBBoxes": {
+    "idle": "330,35,660,205",
+    "correct": "310,35,660,205",
+    "cheer": "320,35,720,205",
+    "thinking": "300,35,620,205"
+  },
+  "includeBBoxes": {
+    "idle": [
+      "330,35,660,205"
+    ],
+    "correct": [
+      "310,35,660,205"
+    ],
+    "cheer": [
+      "320,35,720,205"
+    ],
+    "thinking": [
+      "300,35,620,205"
+    ]
+  },
+  "keepConnectedBBoxes": {
+    "idle": [
+      "360,55,625,170"
+    ],
+    "correct": [
+      "340,55,625,170"
+    ],
+    "cheer": [
+      "355,55,685,170"
+    ],
+    "thinking": [
+      "330,55,585,170"
+    ]
+  },
+  "includeRgbRanges": [
+    "source-visible-colors:0,255,0,255,0,255"
+  ],
+  "excludeRgbRangeBBoxes": {
+    "idle": [
+      "pink-hair-under-headband:210,255,80,205,110,235@330,130,660,205"
+    ],
+    "correct": [
+      "pink-hair-under-headband:210,255,80,205,110,235@310,130,660,205"
+    ],
+    "cheer": [
+      "pink-hair-under-headband:210,255,80,205,110,235@320,130,720,205"
+    ],
+    "thinking": [
+      "pink-hair-under-headband:210,255,80,205,110,235@300,130,620,205"
+    ]
+  },
+  "semanticForbiddenColorRegions": [
+    {
+      "code": "hair-contamination",
+      "applicableSlots": [
+        "headwear"
+      ],
+      "rgbRange": "pink-hair:210,255,80,205,110,235",
+      "maxVisiblePixels": 24,
+      "regions": {
+        "idle": "330,35,660,205",
+        "correct": "310,35,660,205",
+        "cheer": "320,35,720,205",
+        "thinking": "300,35,620,205"
+      }
+    }
+  ],
+  "requiredReviewSemanticChecks": [
+    "sourcePixelsOnly",
+    "headbandOnlyPixels",
+    "noPinkHairRemnants",
+    "noSkinRemnants",
+    "noFaceOrGlassesContamination",
+    "noInventedHiddenAccessory",
+    "transparentHairOcclusionPreserved"
+  ]
+}

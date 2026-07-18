@@ -1,0 +1,108 @@
+{
+  "operation": "source-pixel-anchor-repair-v025",
+  "sourcePixelPolicy": "copy same-coordinate pixels from v025 source only",
+  "poses": {
+    "idle": {
+      "topRepairs": [],
+      "legwearRepairs": [],
+      "recompositionMismatchPixelCount": 0,
+      "recompositionVisibleMismatchPixelCount": 0,
+      "topBBox": [
+        377,
+        309,
+        648,
+        585
+      ],
+      "legwearBBox": [
+        431,
+        747,
+        584,
+        852
+      ]
+    },
+    "correct": {
+      "topRepairs": [
+        {
+          "anchor": "neck",
+          "consideredSourceClothPixels": 4077,
+          "addedOrRefreshedPixels": 3167
+        }
+      ],
+      "legwearRepairs": [
+        {
+          "anchor": "ankleRight",
+          "consideredSourceSockPixels": 3822,
+          "addedOrRefreshedPixels": 3804
+        }
+      ],
+      "recompositionMismatchPixelCount": 0,
+      "recompositionVisibleMismatchPixelCount": 0,
+      "topBBox": [
+        377,
+        335,
+        646,
+        586
+      ],
+      "legwearBBox": [
+        423,
+        794,
+        639,
+        903
+      ]
+    },
+    "cheer": {
+      "topRepairs": [],
+      "legwearRepairs": [],
+      "recompositionMismatchPixelCount": 0,
+      "recompositionVisibleMismatchPixelCount": 0,
+      "topBBox": [
+        394,
+        309,
+        664,
+        622
+      ],
+      "legwearBBox": [
+        443,
+        788,
+        609,
+        845
+      ]
+    },
+    "thinking": {
+      "topRepairs": [
+        {
+          "anchor": "shoulderLeft",
+          "consideredSourceClothPixels": 7396,
+          "addedOrRefreshedPixels": 6810
+        }
+      ],
+      "legwearRepairs": [
+        {
+          "anchor": "ankleLeft",
+          "consideredSourceSockPixels": 3950,
+          "addedOrRefreshedPixels": 3424
+        },
+        {
+          "anchor": "ankleRight",
+          "consideredSourceSockPixels": 5060,
+          "addedOrRefreshedPixels": 4453
+        }
+      ],
+      "recompositionMismatchPixelCount": 0,
+      "recompositionVisibleMismatchPixelCount": 0,
+      "topBBox": [
+        414,
+        341,
+        638,
+        567
+      ],
+      "legwearBBox": [
+        397,
+        785,
+        638,
+        903
+      ]
+    }
+  },
+  "disjointOwnershipRepair": "Reassigned overlapping repaired sock pixels away from shoes where needed so layer alpha ownership is disjoint and recomposition remains exact."
+}

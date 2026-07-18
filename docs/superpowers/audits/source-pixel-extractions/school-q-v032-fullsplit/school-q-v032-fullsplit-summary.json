@@ -1,0 +1,610 @@
+{
+  "schemaVersion": 1,
+  "batchId": "school-q-v032-fullsplit",
+  "operation": "source-pixel-mask-delete-from-v032-source-with-connected-slot-color-region-filters",
+  "sourcePattern": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q-v032/q-companion-{pose}.png",
+  "sourcePixelPolicy": {
+    "repaintAllowed": false,
+    "resizeAllowed": false,
+    "coordinateShiftAllowed": false,
+    "cssRepairAllowed": false,
+    "sourceGeneration": "built-in imagegen 2x2 chroma-key source sheet, split, chroma-key removed, normalized to canonical 1024 pose PNGs",
+    "slotFilters": "slot-specific connected-component filters seeded on visible garment regions; skin, hair, face, red glasses, and bow are excluded even when color-adjacent to wardrobe hues",
+    "baseVisiblePolicy": "source pixels minus claimed clothing pixels"
+  },
+  "slots": {
+    "school-q": {
+      "slot": "top",
+      "itemId": "school-q",
+      "drawOrder": 500,
+      "outputDirectory": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/top-school-q-v032",
+      "sourcePixelRecipePath": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/top-school-q-v032/source-pixel-extraction-recipe.json",
+      "productionDirectory": "apps/web/public/live2d/study-companion/layers-production/top/school-q",
+      "sourcePixelPreserving": true,
+      "productionCopyAllowed": true,
+      "layers": {
+        "idle": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/top-school-q-v032/layers/q-companion-idle.png",
+        "correct": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/top-school-q-v032/layers/q-companion-correct.png",
+        "cheer": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/top-school-q-v032/layers/q-companion-cheer.png",
+        "thinking": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/top-school-q-v032/layers/q-companion-thinking.png"
+      },
+      "reports": {
+        "idle": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/top-school-q-v032/reports/q-companion-idle.json",
+        "correct": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/top-school-q-v032/reports/q-companion-correct.json",
+        "cheer": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/top-school-q-v032/reports/q-companion-cheer.json",
+        "thinking": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/top-school-q-v032/reports/q-companion-thinking.json"
+      }
+    },
+    "sport-buruma": {
+      "slot": "bottom",
+      "itemId": "sport-buruma",
+      "drawOrder": 600,
+      "outputDirectory": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/bottom-sport-buruma-v032",
+      "sourcePixelRecipePath": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/bottom-sport-buruma-v032/source-pixel-extraction-recipe.json",
+      "productionDirectory": "apps/web/public/live2d/study-companion/layers-production/bottom/sport-buruma",
+      "sourcePixelPreserving": true,
+      "productionCopyAllowed": true,
+      "layers": {
+        "idle": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/bottom-sport-buruma-v032/layers/q-companion-idle.png",
+        "correct": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/bottom-sport-buruma-v032/layers/q-companion-correct.png",
+        "cheer": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/bottom-sport-buruma-v032/layers/q-companion-cheer.png",
+        "thinking": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/bottom-sport-buruma-v032/layers/q-companion-thinking.png"
+      },
+      "reports": {
+        "idle": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/bottom-sport-buruma-v032/reports/q-companion-idle.json",
+        "correct": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/bottom-sport-buruma-v032/reports/q-companion-correct.json",
+        "cheer": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/bottom-sport-buruma-v032/reports/q-companion-cheer.json",
+        "thinking": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/bottom-sport-buruma-v032/reports/q-companion-thinking.json"
+      }
+    },
+    "white-sport-socks": {
+      "slot": "legwear",
+      "itemId": "white-sport-socks",
+      "drawOrder": 300,
+      "outputDirectory": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/legwear-white-sport-socks-v032",
+      "sourcePixelRecipePath": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/legwear-white-sport-socks-v032/source-pixel-extraction-recipe.json",
+      "productionDirectory": "apps/web/public/live2d/study-companion/layers-production/legwear/white-sport-socks",
+      "sourcePixelPreserving": true,
+      "productionCopyAllowed": true,
+      "layers": {
+        "idle": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/legwear-white-sport-socks-v032/layers/q-companion-idle.png",
+        "correct": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/legwear-white-sport-socks-v032/layers/q-companion-correct.png",
+        "cheer": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/legwear-white-sport-socks-v032/layers/q-companion-cheer.png",
+        "thinking": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/legwear-white-sport-socks-v032/layers/q-companion-thinking.png"
+      },
+      "reports": {
+        "idle": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/legwear-white-sport-socks-v032/reports/q-companion-idle.json",
+        "correct": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/legwear-white-sport-socks-v032/reports/q-companion-correct.json",
+        "cheer": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/legwear-white-sport-socks-v032/reports/q-companion-cheer.json",
+        "thinking": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/legwear-white-sport-socks-v032/reports/q-companion-thinking.json"
+      }
+    },
+    "uwabaki": {
+      "slot": "shoes",
+      "itemId": "uwabaki",
+      "drawOrder": 700,
+      "outputDirectory": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/shoes-uwabaki-v032",
+      "sourcePixelRecipePath": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/shoes-uwabaki-v032/source-pixel-extraction-recipe.json",
+      "productionDirectory": "apps/web/public/live2d/study-companion/layers-production/shoes/uwabaki",
+      "sourcePixelPreserving": true,
+      "productionCopyAllowed": true,
+      "layers": {
+        "idle": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/shoes-uwabaki-v032/layers/q-companion-idle.png",
+        "correct": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/shoes-uwabaki-v032/layers/q-companion-correct.png",
+        "cheer": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/shoes-uwabaki-v032/layers/q-companion-cheer.png",
+        "thinking": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/shoes-uwabaki-v032/layers/q-companion-thinking.png"
+      },
+      "reports": {
+        "idle": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/shoes-uwabaki-v032/reports/q-companion-idle.json",
+        "correct": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/shoes-uwabaki-v032/reports/q-companion-correct.json",
+        "cheer": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/shoes-uwabaki-v032/reports/q-companion-cheer.json",
+        "thinking": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/shoes-uwabaki-v032/reports/q-companion-thinking.json"
+      }
+    }
+  },
+  "poses": {
+    "idle": {
+      "sourcePath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q-v032/q-companion-idle.png",
+      "sourceSha256": "sha256:0b6c5512a5545cbc118a670c6655f141bec0f9e9fc1a0a1849bc293e1a5b8281",
+      "sourceBBox": [
+        305,
+        24,
+        718,
+        953
+      ],
+      "regionBoxes": {
+        "candidate": {
+          "top": [
+            338,
+            229,
+            686,
+            619
+          ],
+          "bottom": [
+            363,
+            470,
+            661,
+            656
+          ],
+          "legwear": [
+            388,
+            638,
+            636,
+            880
+          ],
+          "shoes": [
+            380,
+            805,
+            644,
+            954
+          ]
+        },
+        "seed": {
+          "top": [
+            388,
+            294,
+            636,
+            563
+          ],
+          "bottom": [
+            388,
+            508,
+            636,
+            647
+          ],
+          "legwear": [
+            404,
+            694,
+            620,
+            861
+          ],
+          "shoes": [
+            396,
+            833,
+            628,
+            954
+          ]
+        }
+      },
+      "baseVisiblePath": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/base-visible/q-companion-base-visible-idle.png",
+      "runtimeBaseVisiblePath": "apps/web/public/live2d/study-companion/base-visible/school-q/q-companion-base-visible-idle.png",
+      "baseVisibleSha256": "sha256:6c7616ff402caeefa1268b48b48bdcbbdd809d02e876b31bed4accdfae344cea",
+      "compositePath": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/production-composites/q-companion-idle-production-recomposed.png",
+      "mismatchPixelCount": 0,
+      "alphaMismatchPixelCount": 0,
+      "maxChannelDelta": 0,
+      "layers": {
+        "school-q": {
+          "slot": "top",
+          "layerPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/top-school-q-v032/layers/q-companion-idle.png",
+          "productionPath": "apps/web/public/live2d/study-companion/layers-production/top/school-q/q-companion-idle.png",
+          "reportPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/top-school-q-v032/reports/q-companion-idle.json",
+          "visibleAlphaPixels": 46365,
+          "bbox": [
+            385,
+            291,
+            639,
+            539
+          ]
+        },
+        "sport-buruma": {
+          "slot": "bottom",
+          "layerPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/bottom-sport-buruma-v032/layers/q-companion-idle.png",
+          "productionPath": "apps/web/public/live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-idle.png",
+          "reportPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/bottom-sport-buruma-v032/reports/q-companion-idle.json",
+          "visibleAlphaPixels": 14905,
+          "bbox": [
+            394,
+            508,
+            610,
+            638
+          ]
+        },
+        "white-sport-socks": {
+          "slot": "legwear",
+          "layerPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/legwear-white-sport-socks-v032/layers/q-companion-idle.png",
+          "productionPath": "apps/web/public/live2d/study-companion/layers-production/legwear/white-sport-socks/q-companion-idle.png",
+          "reportPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/legwear-white-sport-socks-v032/reports/q-companion-idle.json",
+          "visibleAlphaPixels": 6992,
+          "bbox": [
+            420,
+            691,
+            596,
+            828
+          ]
+        },
+        "uwabaki": {
+          "slot": "shoes",
+          "layerPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/shoes-uwabaki-v032/layers/q-companion-idle.png",
+          "productionPath": "apps/web/public/live2d/study-companion/layers-production/shoes/uwabaki/q-companion-idle.png",
+          "reportPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/shoes-uwabaki-v032/reports/q-companion-idle.json",
+          "visibleAlphaPixels": 12589,
+          "bbox": [
+            430,
+            829,
+            589,
+            953
+          ]
+        }
+      }
+    },
+    "correct": {
+      "sourcePath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q-v032/q-companion-correct.png",
+      "sourceSha256": "sha256:b53e5ca8251cfa8268cedf7017a100cd4ebef13d17fee942d101d453996ce4d4",
+      "sourceBBox": [
+        316,
+        24,
+        707,
+        953
+      ],
+      "regionBoxes": {
+        "candidate": {
+          "top": [
+            347,
+            229,
+            677,
+            619
+          ],
+          "bottom": [
+            371,
+            470,
+            653,
+            656
+          ],
+          "legwear": [
+            394,
+            638,
+            630,
+            880
+          ],
+          "shoes": [
+            387,
+            805,
+            637,
+            954
+          ]
+        },
+        "seed": {
+          "top": [
+            394,
+            294,
+            630,
+            563
+          ],
+          "bottom": [
+            394,
+            508,
+            630,
+            647
+          ],
+          "legwear": [
+            410,
+            694,
+            614,
+            861
+          ],
+          "shoes": [
+            402,
+            833,
+            622,
+            954
+          ]
+        }
+      },
+      "baseVisiblePath": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/base-visible/q-companion-base-visible-correct.png",
+      "runtimeBaseVisiblePath": "apps/web/public/live2d/study-companion/base-visible/school-q/q-companion-base-visible-correct.png",
+      "baseVisibleSha256": "sha256:bcfbaa1ba80ddaaf0b235ed3eed0e42fbfa1c143b8e17f76cf8d3be24a7f45a8",
+      "compositePath": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/production-composites/q-companion-correct-production-recomposed.png",
+      "mismatchPixelCount": 0,
+      "alphaMismatchPixelCount": 0,
+      "maxChannelDelta": 0,
+      "layers": {
+        "school-q": {
+          "slot": "top",
+          "layerPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/top-school-q-v032/layers/q-companion-correct.png",
+          "productionPath": "apps/web/public/live2d/study-companion/layers-production/top/school-q/q-companion-correct.png",
+          "reportPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/top-school-q-v032/reports/q-companion-correct.json",
+          "visibleAlphaPixels": 44775,
+          "bbox": [
+            391,
+            291,
+            633,
+            544
+          ]
+        },
+        "sport-buruma": {
+          "slot": "bottom",
+          "layerPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/bottom-sport-buruma-v032/layers/q-companion-correct.png",
+          "productionPath": "apps/web/public/live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-correct.png",
+          "reportPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/bottom-sport-buruma-v032/reports/q-companion-correct.json",
+          "visibleAlphaPixels": 15062,
+          "bbox": [
+            392,
+            515,
+            603,
+            650
+          ]
+        },
+        "white-sport-socks": {
+          "slot": "legwear",
+          "layerPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/legwear-white-sport-socks-v032/layers/q-companion-correct.png",
+          "productionPath": "apps/web/public/live2d/study-companion/layers-production/legwear/white-sport-socks/q-companion-correct.png",
+          "reportPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/legwear-white-sport-socks-v032/reports/q-companion-correct.json",
+          "visibleAlphaPixels": 6890,
+          "bbox": [
+            412,
+            691,
+            587,
+            831
+          ]
+        },
+        "uwabaki": {
+          "slot": "shoes",
+          "layerPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/shoes-uwabaki-v032/layers/q-companion-correct.png",
+          "productionPath": "apps/web/public/live2d/study-companion/layers-production/shoes/uwabaki/q-companion-correct.png",
+          "reportPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/shoes-uwabaki-v032/reports/q-companion-correct.json",
+          "visibleAlphaPixels": 12477,
+          "bbox": [
+            423,
+            829,
+            580,
+            953
+          ]
+        }
+      }
+    },
+    "cheer": {
+      "sourcePath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q-v032/q-companion-cheer.png",
+      "sourceSha256": "sha256:855390709788389d2cd57df22b3cff91fb3c6e6b498d57cd6c8c88fd1ffd5f61",
+      "sourceBBox": [
+        286,
+        24,
+        737,
+        953
+      ],
+      "regionBoxes": {
+        "candidate": {
+          "top": [
+            322,
+            229,
+            702,
+            619
+          ],
+          "bottom": [
+            349,
+            470,
+            675,
+            656
+          ],
+          "legwear": [
+            376,
+            638,
+            648,
+            880
+          ],
+          "shoes": [
+            367,
+            805,
+            657,
+            954
+          ]
+        },
+        "seed": {
+          "top": [
+            376,
+            294,
+            648,
+            563
+          ],
+          "bottom": [
+            376,
+            508,
+            648,
+            647
+          ],
+          "legwear": [
+            394,
+            694,
+            630,
+            861
+          ],
+          "shoes": [
+            385,
+            833,
+            639,
+            954
+          ]
+        }
+      },
+      "baseVisiblePath": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/base-visible/q-companion-base-visible-cheer.png",
+      "runtimeBaseVisiblePath": "apps/web/public/live2d/study-companion/base-visible/school-q/q-companion-base-visible-cheer.png",
+      "baseVisibleSha256": "sha256:90176a9a9891a7d3ab8f3d74da901541e7475b37d0df2bab5ce8a5408af592e1",
+      "compositePath": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/production-composites/q-companion-cheer-production-recomposed.png",
+      "mismatchPixelCount": 0,
+      "alphaMismatchPixelCount": 0,
+      "maxChannelDelta": 0,
+      "layers": {
+        "school-q": {
+          "slot": "top",
+          "layerPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/top-school-q-v032/layers/q-companion-cheer.png",
+          "productionPath": "apps/web/public/live2d/study-companion/layers-production/top/school-q/q-companion-cheer.png",
+          "reportPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/top-school-q-v032/reports/q-companion-cheer.json",
+          "visibleAlphaPixels": 44136,
+          "bbox": [
+            380,
+            291,
+            651,
+            529
+          ]
+        },
+        "sport-buruma": {
+          "slot": "bottom",
+          "layerPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/bottom-sport-buruma-v032/layers/q-companion-cheer.png",
+          "productionPath": "apps/web/public/live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-cheer.png",
+          "reportPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/bottom-sport-buruma-v032/reports/q-companion-cheer.json",
+          "visibleAlphaPixels": 15221,
+          "bbox": [
+            411,
+            505,
+            646,
+            630
+          ]
+        },
+        "white-sport-socks": {
+          "slot": "legwear",
+          "layerPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/legwear-white-sport-socks-v032/layers/q-companion-cheer.png",
+          "productionPath": "apps/web/public/live2d/study-companion/layers-production/legwear/white-sport-socks/q-companion-cheer.png",
+          "reportPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/legwear-white-sport-socks-v032/reports/q-companion-cheer.json",
+          "visibleAlphaPixels": 7250,
+          "bbox": [
+            434,
+            691,
+            611,
+            828
+          ]
+        },
+        "uwabaki": {
+          "slot": "shoes",
+          "layerPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/shoes-uwabaki-v032/layers/q-companion-cheer.png",
+          "productionPath": "apps/web/public/live2d/study-companion/layers-production/shoes/uwabaki/q-companion-cheer.png",
+          "reportPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/shoes-uwabaki-v032/reports/q-companion-cheer.json",
+          "visibleAlphaPixels": 12769,
+          "bbox": [
+            443,
+            829,
+            603,
+            953
+          ]
+        }
+      }
+    },
+    "thinking": {
+      "sourcePath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q-v032/q-companion-thinking.png",
+      "sourceSha256": "sha256:31437aff82ec6d0ffcc2aff246dddaff2d62c68c2467dbc5610daf30d287450c",
+      "sourceBBox": [
+        342,
+        24,
+        681,
+        953
+      ],
+      "regionBoxes": {
+        "candidate": {
+          "top": [
+            369,
+            229,
+            655,
+            619
+          ],
+          "bottom": [
+            390,
+            470,
+            634,
+            656
+          ],
+          "legwear": [
+            410,
+            638,
+            614,
+            880
+          ],
+          "shoes": [
+            403,
+            805,
+            621,
+            954
+          ]
+        },
+        "seed": {
+          "top": [
+            410,
+            294,
+            614,
+            563
+          ],
+          "bottom": [
+            410,
+            508,
+            614,
+            647
+          ],
+          "legwear": [
+            424,
+            694,
+            600,
+            861
+          ],
+          "shoes": [
+            417,
+            833,
+            607,
+            954
+          ]
+        }
+      },
+      "baseVisiblePath": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/base-visible/q-companion-base-visible-thinking.png",
+      "runtimeBaseVisiblePath": "apps/web/public/live2d/study-companion/base-visible/school-q/q-companion-base-visible-thinking.png",
+      "baseVisibleSha256": "sha256:a0f01b3f963103a790f134160392ae42cd349d993bbf27177ca36aa2a7a61841",
+      "compositePath": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/production-composites/q-companion-thinking-production-recomposed.png",
+      "mismatchPixelCount": 0,
+      "alphaMismatchPixelCount": 0,
+      "maxChannelDelta": 0,
+      "layers": {
+        "school-q": {
+          "slot": "top",
+          "layerPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/top-school-q-v032/layers/q-companion-thinking.png",
+          "productionPath": "apps/web/public/live2d/study-companion/layers-production/top/school-q/q-companion-thinking.png",
+          "reportPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/top-school-q-v032/reports/q-companion-thinking.json",
+          "visibleAlphaPixels": 36537,
+          "bbox": [
+            407,
+            291,
+            617,
+            556
+          ]
+        },
+        "sport-buruma": {
+          "slot": "bottom",
+          "layerPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/bottom-sport-buruma-v032/layers/q-companion-thinking.png",
+          "productionPath": "apps/web/public/live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-thinking.png",
+          "reportPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/bottom-sport-buruma-v032/reports/q-companion-thinking.json",
+          "visibleAlphaPixels": 12765,
+          "bbox": [
+            407,
+            508,
+            614,
+            644
+          ]
+        },
+        "white-sport-socks": {
+          "slot": "legwear",
+          "layerPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/legwear-white-sport-socks-v032/layers/q-companion-thinking.png",
+          "productionPath": "apps/web/public/live2d/study-companion/layers-production/legwear/white-sport-socks/q-companion-thinking.png",
+          "reportPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/legwear-white-sport-socks-v032/reports/q-companion-thinking.json",
+          "visibleAlphaPixels": 6080,
+          "bbox": [
+            421,
+            691,
+            573,
+            831
+          ]
+        },
+        "uwabaki": {
+          "slot": "shoes",
+          "layerPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/shoes-uwabaki-v032/layers/q-companion-thinking.png",
+          "productionPath": "apps/web/public/live2d/study-companion/layers-production/shoes/uwabaki/q-companion-thinking.png",
+          "reportPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/shoes-uwabaki-v032/reports/q-companion-thinking.json",
+          "visibleAlphaPixels": 12516,
+          "bbox": [
+            413,
+            829,
+            567,
+            953
+          ]
+        }
+      }
+    }
+  },
+  "contactSheetPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/school-q-v032-fullsplit-contact.png",
+  "contactSheetSha256": "sha256:b173c0cf45b484c02cf2795a22f1cf0f30f1fc5c776206b0c6663f68baeae5a7",
+  "productionRecompositionReportPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/school-q-v032-production-recomposition-report.json"
+}

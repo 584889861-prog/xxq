@@ -187,6 +187,11 @@ def main() -> int:
         for raw_rule in args.exclude_rgb_range_bbox
     ]
     include_ranges, exclude_ranges = resolve_rgb_ranges(args)
+    guide_alpha_mask_path = (
+        resolve_project_path(project_root, args.guide_alpha_mask, "guide-alpha-mask")
+        if args.guide_alpha_mask
+        else None
+    )
     report = extract_source_pixel_layer(
         allowed_bbox=allowed_bbox,
         exclude_bboxes=exclude_bboxes,
@@ -198,6 +203,8 @@ def main() -> int:
         keep_connected_bboxes=keep_connected_bboxes,
         minimum_connected_component_alpha_pixels=args.min_connected_component_alpha_pixels,
         exclude_ranges=exclude_ranges,
+        guide_alpha_mask_path=guide_alpha_mask_path,
+        guide_alpha_threshold=args.guide_alpha_threshold,
         include_ranges=include_ranges,
         item_id=args.item,
         output_path=output_path,
@@ -235,6 +242,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--exclude-rgb-range", action="append", default=[])
     parser.add_argument("--include-rgb-range-bbox", action="append", default=[])
     parser.add_argument("--exclude-rgb-range-bbox", action="append", default=[])
+    parser.add_argument("--guide-alpha-mask", default=None)
+    parser.add_argument("--guide-alpha-threshold", type=int, default=1)
     parser.add_argument(
         "--min-connected-component-alpha-pixels",
         type=int,
@@ -260,6 +269,8 @@ def extract_source_pixel_layer(
     keep_connected_bboxes: list[BoundingBox],
     minimum_connected_component_alpha_pixels: int,
     exclude_ranges: list[RgbRange],
+    guide_alpha_mask_path: Path | None,
+    guide_alpha_threshold: int,
     include_ranges: list[RgbRange],
     item_id: str | None,
     output_path: Path,
@@ -268,7 +279,19 @@ def extract_source_pixel_layer(
     slot: str | None,
     source_path: Path,
 ) -> dict:
+    if guide_alpha_threshold < 0 or guide_alpha_threshold > 255:
+        raise ValueError("--guide-alpha-threshold must be between 0 and 255")
+
     source_image = Image.open(source_path).convert("RGBA")
+    guide_alpha_pixels = None
+    guide_alpha_mask_sha256 = None
+    if guide_alpha_mask_path is not None:
+        guide_alpha_mask_image = Image.open(guide_alpha_mask_path).convert("RGBA")
+        if guide_alpha_mask_image.size != source_image.size:
+            raise ValueError("--guide-alpha-mask must use the same canvas size as source")
+        guide_alpha_pixels = guide_alpha_mask_image.load()
+        guide_alpha_mask_sha256 = create_sha256(guide_alpha_mask_path)
+
     output_image = Image.new("RGBA", source_image.size, (0, 0, 0, 0))
     source_pixels = source_image.load()
     output_pixels = output_image.load()
@@ -280,6 +303,7 @@ def extract_source_pixel_layer(
     for y in range(source_image.height):
         for x in range(source_image.width):
             source_pixel = source_pixels[x, y]
+            guide_alpha = guide_alpha_pixels[x, y][3] if guide_alpha_pixels is not None else None
             if should_keep_pixel(
                 x,
                 y,
@@ -293,6 +317,8 @@ def extract_source_pixel_layer(
                 include_range_bbox_rules,
                 include_ranges,
                 exclude_ranges,
+                guide_alpha,
+                guide_alpha_threshold,
             ):
                 candidate_mask[y * source_image.width + x] = 1
                 candidate_alpha_pixels += 1
@@ -355,6 +381,10 @@ def extract_source_pixel_layer(
             keep_connected_bbox.to_json()
             for keep_connected_bbox in keep_connected_bboxes
         ],
+        "guideAlphaMaskPath": normalize_path(guide_alpha_mask_path) if guide_alpha_mask_path else None,
+        "guideAlphaMaskSha256": guide_alpha_mask_sha256,
+        "guideAlphaThreshold": guide_alpha_threshold,
+        "guideAlphaMaskRequired": guide_alpha_mask_path is not None,
         "includeRgbRangeBBoxes": [
             include_range_bbox_rule.to_json()
             for include_range_bbox_rule in include_range_bbox_rules
@@ -393,6 +423,8 @@ def should_keep_pixel(
     include_range_bbox_rules: list[RgbRangeBoundingBoxRule],
     include_ranges: list[RgbRange],
     exclude_ranges: list[RgbRange],
+    guide_alpha: int | None,
+    guide_alpha_threshold: int,
 ) -> bool:
     if pixel[3] <= 0:
         return False
@@ -410,6 +442,9 @@ def should_keep_pixel(
         return False
 
     if any(exclude_polygon.contains(x, y) for exclude_polygon in exclude_polygons):
+        return False
+
+    if guide_alpha is not None and guide_alpha < guide_alpha_threshold:
         return False
 
     if not (

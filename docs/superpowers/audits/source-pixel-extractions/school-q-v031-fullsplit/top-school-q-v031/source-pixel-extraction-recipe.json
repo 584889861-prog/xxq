@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "batchId": "top-school-q-v031",
+  "slot": "top",
+  "itemId": "school-q",
+  "sourcePattern": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q-v031/q-companion-{pose}.png",
+  "outputDirectory": "docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit/top-school-q-v031",
+  "operation": "delete-non-target-pixels-from-full-outfit-source",
+  "sourcePixelPolicy": {
+    "repaintAllowed": false,
+    "resizeAllowed": false,
+    "coordinateShiftAllowed": false,
+    "cssRepairAllowed": false,
+    "maskOutputIsFullCanvas": true,
+    "photoshopWorkbenchOperation": "source-pixel-mask-delete"
+  },
+  "requiredPoses": [
+    "idle",
+    "correct",
+    "cheer",
+    "thinking"
+  ],
+  "productionDirectory": "apps/web/public/live2d/study-companion/layers-production/top/school-q"
+}
