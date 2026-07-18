@@ -1,0 +1,21 @@
+第206题证据包：模型预分割后的人工作业
+
+来源1：Label Studio 官方文档 — Predictions and pre-annotations
+URL：https://labelstud.io/guide/predictions.html
+定位：Import predictions / Interactive pre-annotations
+摘录：Predictions ... can be imported into Label Studio for review and correction.
+核验说明：模型输出是待审查、待修正的预测，不等于直接成为高质量真值标签。
+
+来源2：Label Studio 官方文档 — Machine learning integration
+URL：https://labelstud.io/guide/ml
+定位：Smart tools / Interactive pre-annotations
+摘录：suggested annotations ... annotator can accept, reject, or refine.
+核验说明：交互式图像分割由模型生成建议，人工执行接受、拒绝或修边；与B“人工修边和筛选”直接对应。
+
+来源3：CVAT 官方文档 — Automatic Annotation Overview
+URL：https://docs.cvat.ai/docs/annotation/auto-annotation/automatic-annotation/
+定位：Overview / Running Automatic annotation
+摘录：automatically pre-annotate your data with pre-trained models.
+核验说明：机器智能分割/预标注是题干已完成的前半段；阈值过滤、mask转polygon和ROI只是机器阶段配置，不能重复填到空格。
+
+结论：模型先产生mask/轮廓，人工再修边、接受/拒绝和筛选，最后质检入库，B最精确。C“人工审核”过宽，没表达修边；A、D重复题干已有的机器阶段。

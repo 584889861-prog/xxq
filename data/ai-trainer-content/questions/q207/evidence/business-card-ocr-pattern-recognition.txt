@@ -1,0 +1,18 @@
+第207题证据包：名片拍照提字的OCR与模式识别
+
+来源1：IBM — What Is Optical Character Recognition (OCR)?
+URL：https://www.ibm.com/think/topics/optical-character-recognition
+定位：What is OCR? / How does OCR work?
+摘录1：OCR ... convert images of text into a machine-readable format.
+摘录2：Pattern recognition ... recognize characters by comparison to a template in the scanned document or image file.
+核验说明：名片照片中的字符形状经过模式/特征识别后转成机器可读文本，直接支持A模式识别。
+
+来源2：Bukhari et al., Text/Graphics Separation and Skew Correction of Text Regions of Business Card Images for Mobile Devices
+URL：https://arxiv.org/abs/1002.4006
+定位：Abstract
+摘录：text/graphics separation and skew correction are important preprocessing steps in an OCR based business card reader.
+核验说明：手机名片OCR还需版面分析、文字区域分离、倾斜校正和后处理，不能把“拍照即文字”理解为简单复制像素。
+
+流程边界：拍照→裁剪/去噪/透视与倾斜校正→文字区域检测→字符或序列识别→姓名/电话/邮箱字段解析→保存联系人。文字合成是生成语音/字形，图像搜索是检索相似图，图像还原改善像素而不输出字符语义。
+
+结论：A模式识别；OCR是计算机视觉和模式识别的典型应用。

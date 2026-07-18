@@ -1,0 +1,599 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 102,
+  "inputContentHash": "sha256:ee85f619fecb27c54f8754f95e276004941b23b17527efc2500f1c86be464d27",
+  "authorAgent": "author:q102-statistical-learning-optimization-algorithm-20260716",
+  "reviewerAgent": "reviewer:q102-zero-contact-blind-20260716",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "C",
+  "authorAnswer": "C",
+  "reviewerAnswer": "C",
+  "finalAnswer": "C",
+  "gradingAnswer": "C",
+  "correction": {
+    "required": false,
+    "originalAnswer": "C",
+    "newAnswer": "C",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "机器学习与深度学习",
+    "knowledgePoint": "统计学习算法与最优化求解",
+    "secondaryChapter": "输入、输出、算法、函数与最优解的职责边界",
+    "difficulty": "容易",
+    "tags": [
+      "统计学习",
+      "最优化问题",
+      "学习算法",
+      "目标函数",
+      "优化变量",
+      "模型参数",
+      "输入输出",
+      "经验风险最小化",
+      "迭代求解",
+      "模型选择"
+    ]
+  },
+  "explanation": {
+    "examPoint": "本题考查统计学习流程中的角色分工：函数与准则把学习目标形式化为最优化问题，算法负责执行求解，输入提供数据与问题参数，输出承载求得的模型或参数。",
+    "reasoningSteps": [
+      "先识别题干的语法中心：空格后接‘成为求解最优化问题的算法’，所填概念必须本身能够表示一套可执行的求解步骤，而不能只是被处理的数据、处理结果或数学表达式。",
+      "统计学习从训练数据 S 出发，在假设空间 H 中依据评价准则选择模型。常见参数化写法是 θ*=arg min_θ J(θ)，其中 J(θ) 描述要最小化的目标，θ 是优化变量，θ* 是期望得到的解。",
+      "最优化问题只规定‘求什么’：优化变量、目标函数以及可能的约束。它不会仅凭一条函数表达式自动产生计算结果，还需要求解程序。",
+      "算法规定‘怎么求’：从输入和可能的初始状态出发，按有限或可迭代的规则计算候选解，直到满足终止条件或得到可接受结果。梯度下降、坐标下降、牛顿法和内点法都是不同语境中的求解算法实例。",
+      "在经验风险最小化中，学习算法从函数类 H 中选取经验风险较小的假设 ĥ；这把‘最小化问题’与‘算法进行选择’直接连接起来。",
+      "清华大学出版社教材进一步明确：给定训练数据、假设空间和评价准则后，最优模型的选取由算法实现；模型的假设空间、模型选择准则和模型学习算法共同构成统计学习方法。",
+      "排除 A：输入是训练集、初始值或问题参数等被算法接收的对象。输入可以定义具体问题实例，却不会因被称为输入就变成求解步骤。",
+      "排除 B：输出是算法执行后的结果，可表现为最优参数、已学习的预测器或对新样本的预测。它位于求解过程之后，不负责产生自身。",
+      "排除 D：函数可表示目标函数 J(θ)、损失函数或模型 f_θ(x)。目标函数刻画优劣，模型函数进行映射；它们是问题描述或候选对象，不等于执行求解的算法。",
+      "检查边界：有些简单最优化问题存在闭式解，不一定都要画成多轮梯度迭代；但求得闭式解的计算规则仍属于求解方法/算法。本题问角色而非具体算法类型。",
+      "检查术语歧义：‘统计学习的算法’既可包含优化求解本身，也可包含围绕数据、模型选择和停止条件的更完整学习过程；在题干固定表述中，它承担将最优化问题求解为模型的职责。",
+      "完成唯一性检查：四项中只有 C 同时满足‘可执行过程’与‘求解最优化问题’两个条件，故答案唯一。"
+    ],
+    "terminology": [
+      {
+        "term": "统计学习方法",
+        "definition": "基于训练数据，在给定假设空间和评价准则下选择能够进行预测或分析的模型的方法体系。",
+        "mechanism": "训练数据定义观察到的问题实例，假设空间给出候选模型，评价准则比较候选模型，学习算法完成模型选择。",
+        "boundary": "统计学习方法不等于单一优化公式；模型、策略/准则和算法是相互关联但职责不同的组成部分。",
+        "relatedConcepts": [
+          "训练数据",
+          "假设空间",
+          "评价准则",
+          "模型学习算法"
+        ]
+      },
+      {
+        "term": "最优化问题",
+        "definition": "在变量的允许范围内寻找使目标函数最小或最大的解的问题，常写为 θ*=arg min_θ J(θ)。",
+        "mechanism": "用优化变量、目标函数和约束描述候选解与优劣关系，再交给适当算法求解。",
+        "boundary": "问题描述回答‘求什么’，不自动等同于求解过程；非凸问题还可能只能保证局部解、近似解或驻点。",
+        "relatedConcepts": [
+          "目标函数",
+          "优化变量",
+          "约束",
+          "最优解"
+        ]
+      },
+      {
+        "term": "学习算法",
+        "definition": "接收训练数据和问题设定，按明确计算规则选择模型或参数并产生学习结果的过程。",
+        "mechanism": "算法可通过迭代更新、搜索、分解或闭式计算等方式，在候选空间中求取满足评价目标的解。",
+        "boundary": "算法不等同于某一个函数表达式，也不意味着只有梯度下降；不同目标、约束和模型需要不同求解算法。",
+        "relatedConcepts": [
+          "经验风险最小化",
+          "梯度下降",
+          "内点法",
+          "模型选择"
+        ]
+      },
+      {
+        "term": "输入",
+        "definition": "算法开始执行时接收的数据与问题信息，例如训练集、超参数、初始值或约束参数。",
+        "mechanism": "输入确定具体学习任务或优化实例，算法读取并据此计算中间状态与结果。",
+        "boundary": "输入是被处理对象，不是处理规则；训练数据本身不能替代模型选择算法。",
+        "relatedConcepts": [
+          "训练集",
+          "问题参数",
+          "初始值",
+          "超参数"
+        ]
+      },
+      {
+        "term": "输出",
+        "definition": "算法执行后产生的结果，在训练阶段常为模型参数或预测器，在推理阶段可为具体预测值。",
+        "mechanism": "学习算法从输入训练集计算 θ* 或 ĥ，所得模型再对新输入 x 产生预测 ŷ。",
+        "boundary": "训练算法输出的模型与模型对单个样本输出的预测是两个层级；二者都不是执行求解的算法本身。",
+        "relatedConcepts": [
+          "模型参数",
+          "预测器",
+          "最优解",
+          "预测值"
+        ]
+      },
+      {
+        "term": "目标函数",
+        "definition": "给候选变量或模型赋予标量评价的函数，统计学习中常由损失、经验风险和正则项构成。",
+        "mechanism": "算法比较不同 θ 对应的 J(θ)，并寻找使目标值尽可能小或大的候选解。",
+        "boundary": "目标函数刻画优劣，不规定完整求解步骤；同一个目标函数可由多种算法求解。",
+        "relatedConcepts": [
+          "损失函数",
+          "经验风险",
+          "正则化",
+          "评价准则"
+        ]
+      },
+      {
+        "term": "优化变量与最优解",
+        "definition": "优化变量是算法能够调整的未知量，最优解是在可行域内取得最优目标值的变量取值。",
+        "mechanism": "算法从候选 θ 或初始 θ₀ 出发，经计算得到 θ* 或满足误差容限的近似解。",
+        "boundary": "θ 是被更新的对象，θ* 是求解结果；二者都不等同于更新规则或算法。",
+        "relatedConcepts": [
+          "模型参数",
+          "可行域",
+          "局部最优",
+          "近似解"
+        ]
+      },
+      {
+        "term": "迭代求解",
+        "definition": "由当前状态按更新规则生成下一状态，反复执行直到满足停止条件的一类算法机制。",
+        "mechanism": "例如梯度下降按 θ_{t+1}=θ_t−η∇J(θ_t) 更新参数，逐步降低目标函数值。",
+        "boundary": "迭代是常见机制而非所有问题的唯一方式；闭式求解、离散搜索和其他数值方法也可构成算法。",
+        "relatedConcepts": [
+          "更新规则",
+          "停止条件",
+          "收敛",
+          "梯度下降"
+        ]
+      },
+      {
+        "term": "经验风险最小化",
+        "definition": "在候选假设类中选取训练样本平均损失较小假设的学习原则。",
+        "mechanism": "把训练数据上的经验风险写成目标，由学习算法在 H 或参数空间中求取 ĥ 或 θ̂。",
+        "boundary": "它是连接统计学习与最优化的基础实例；实际学习还可能加入正则化、约束或不同代理目标。",
+        "relatedConcepts": [
+          "经验风险",
+          "假设类",
+          "训练误差",
+          "结构风险最小化"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "输入是训练数据、初始值或问题参数等被算法接收的对象，它定义问题实例，但不是执行求解的步骤。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "输出是算法执行后得到的参数、模型或预测结果，处于求解链的结果端，不能充当产生结果的求解算法。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "correct",
+        "reason": "统计学习算法按计算规则在候选模型或参数空间中求解评价准则所形成的最优化问题，并输出所选模型或参数。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "函数可刻画目标 J(θ) 或模型映射 f_θ(x)，回答‘评价什么’或‘如何映射’，但不等于执行求解的算法过程。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "统计学习方法的模型—策略—算法三要素",
+      "训练数据与假设空间",
+      "评价准则与目标函数",
+      "θ*=arg min_θ J(θ)",
+      "经验风险最小化",
+      "学习算法的输入与输出",
+      "优化变量与最优解",
+      "迭代算法与停止条件",
+      "闭式解与数值求解",
+      "局部最优、全局最优与近似解"
+    ],
+    "commonPitfalls": [
+      "看到训练从数据开始就选 A。训练数据只是输入，真正把数据和目标转化为参数更新或模型选择的是算法。",
+      "把模型或参数当成求解者。模型/参数是候选对象或学习结果，算法才是选择或更新它们的过程。",
+      "把目标函数 J(θ) 当成算法。函数说明不同 θ 的评价值，算法说明如何根据这些信息找到较优 θ。",
+      "认为只有写出梯度下降公式才算算法。闭式求解、搜索、牛顿法、坐标下降和内点法等也都是求解方法。",
+      "把 arg min 表达式本身当成可执行程序。arg min 定义所求解，具体计算仍需依据问题结构选择算法。",
+      "混淆训练输出与推理输出。训练输出通常是参数或预测器，预测器再对新输入产生具体预测。",
+      "默认任意算法都能得到全局最优。非凸目标、停止容限与计算资源可能使算法只得到局部、近似或可接受解。",
+      "忽略算法与目标函数的匹配。可微性、凸性、约束和数据规模会影响应选择的算法与性能。",
+      "把统计学习算法缩窄成纯优化器。完整学习算法还可包括采样、正则化、模型选择和停止规则，但其核心求解职责仍属于算法。"
+    ],
+    "memoryAid": "输入给材料，函数定目标，算法来求解，输出交结果。题干问‘成为求解最优化问题的算法’，锁定 C 算法。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q102-evidence-01",
+      "sourceId": "tup-statistical-learning-method-q102",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/081329-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 3,
+        "sectionTitle": "4. 统计学习的方法"
+      },
+      "excerpt": "统计学习方法可以概括如下：从给定的、有限的、用于学习的训练数据（training data）集合出发，假设数据是独立同分布产生的；并且假设要学习的模型属于某个函数的集合，称为假设空间（hypothesis space）；应用某个评价准则（evaluation criterion），从假设空间中选取一个最优模型，使它对已知的训练数据及未知的测试数据（test data）在给定的评价准则下有最优的预测；最优模型的选取由算法实现。",
+      "excerptSha256": "sha256:690a33611dd50db855f72057094bfaea2283c8bacbe4a144470d5c8111f7076c",
+      "sourceArtifactSha256": "sha256:abf2906010f025bcce0641cd430adedc12747160e19c9ca98c8c53fd847a5e59",
+      "localRelativePath": "data/ai-trainer-content/questions/q102/evidence/tup-statistical-learning-method.txt",
+      "retrievedAt": "2026-07-16T06:08:53.6916125+08:00",
+      "usageBoundary": "用于统计学习流程及算法实现最优模型选择的直接表述；不据此断言所有问题均为凸优化或只能使用一种算法。",
+      "supportsClaims": [
+        "C 算法负责实现最优模型选择",
+        "A 训练数据位于算法输入端",
+        "D 函数集合属于假设空间而非求解过程"
+      ]
+    },
+    {
+      "evidenceId": "q102-evidence-02",
+      "sourceId": "tup-statistical-learning-method-q102",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/081329-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 3,
+        "sectionTitle": "4. 统计学习的方法"
+      },
+      "excerpt": "这样，统计学习方法包括模型的假设空间、模型选择的准则以及模型学习的算法。",
+      "excerptSha256": "sha256:496925a8585a77e9b32cb0f7ee83f3cd91726777e689fc176a373ef167ca37a6",
+      "sourceArtifactSha256": "sha256:abf2906010f025bcce0641cd430adedc12747160e19c9ca98c8c53fd847a5e59",
+      "localRelativePath": "data/ai-trainer-content/questions/q102/evidence/tup-statistical-learning-method.txt",
+      "retrievedAt": "2026-07-16T06:08:53.6916125+08:00",
+      "usageBoundary": "用于区分假设空间、选择准则和学习算法三种职责；不把三者相互等同。",
+      "supportsClaims": [
+        "统计学习方法包含模型、准则与算法",
+        "算法与函数集合职责不同",
+        "学习算法是方法体系的独立组成"
+      ]
+    },
+    {
+      "evidenceId": "q102-evidence-03",
+      "sourceId": "stanford-cs229-erm-algorithm-q102",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://cs229.stanford.edu/notes2022fall/main_notes.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 117,
+        "sectionTitle": "Empirical risk minimization"
+      },
+      "excerpt": "We call this process empirical risk minimization (ERM), and the resulting hypothesis output by the learning algorithm is ĥ = h_{θ̂}.",
+      "excerptSha256": "sha256:61b8558732b4fd71b757b2b30befd4d386c1454bf781913804e4488b78345d6c",
+      "sourceArtifactSha256": "sha256:321605eb34088303788fbe2031dd3518461fbb1e50e961e6e67514a0f2653657",
+      "localRelativePath": "data/ai-trainer-content/questions/q102/evidence/stanford-cs229-erm-algorithm.txt",
+      "retrievedAt": "2026-07-16T06:08:53.6916125+08:00",
+      "usageBoundary": "用于说明算法输出所选假设；ERM 是基础实例，不代表所有学习算法都只最小化未加正则的训练误差。",
+      "supportsClaims": [
+        "B 所选假设属于算法输出",
+        "C 学习算法执行 ERM 过程",
+        "算法与输出假设不同"
+      ]
+    },
+    {
+      "evidenceId": "q102-evidence-04",
+      "sourceId": "stanford-cs229-erm-algorithm-q102",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://cs229.stanford.edu/notes2022fall/main_notes.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 118,
+        "sectionTitle": "Empirical risk minimization over H"
+      },
+      "excerpt": "Empirical risk minimization can now be thought of as a minimization over the class of functions H, in which the learning algorithm picks the hypothesis:",
+      "excerptSha256": "sha256:9f84e9ca38bfb4f109001ac004ec8073b10bb9afdfca5d5b241c223f38bdbd31",
+      "sourceArtifactSha256": "sha256:321605eb34088303788fbe2031dd3518461fbb1e50e961e6e67514a0f2653657",
+      "localRelativePath": "data/ai-trainer-content/questions/q102/evidence/stanford-cs229-erm-algorithm.txt",
+      "retrievedAt": "2026-07-16T06:08:53.6916125+08:00",
+      "usageBoundary": "用于连接函数类上的最小化与算法选取假设；不把函数类 H 本身说成算法。",
+      "supportsClaims": [
+        "最小化问题由学习算法执行选择",
+        "D 函数类是候选空间而非求解过程",
+        "C 与求解职责直接对应"
+      ]
+    },
+    {
+      "evidenceId": "q102-evidence-05",
+      "sourceId": "stanford-cs229-erm-algorithm-q102",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://cs229.stanford.edu/notes2022fall/main_notes.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 118,
+        "sectionTitle": "ERM arg min equation"
+      },
+      "excerpt": "ĥ = arg min_{h∈H} ε̂(h)",
+      "excerptSha256": "sha256:7af377a75a4254d1880223bee53581a984289f7f7c264f83f602a6938a3537ed",
+      "sourceArtifactSha256": "sha256:321605eb34088303788fbe2031dd3518461fbb1e50e961e6e67514a0f2653657",
+      "localRelativePath": "data/ai-trainer-content/questions/q102/evidence/stanford-cs229-erm-algorithm.txt",
+      "retrievedAt": "2026-07-16T06:08:53.6916125+08:00",
+      "usageBoundary": "公式用于展示统计学习目标的最优化形式；arg min 定义所求假设，具体求解仍需算法。",
+      "supportsClaims": [
+        "统计学习可写成最优化问题",
+        "目标函数与求解算法需区分",
+        "ĥ 是选择结果"
+      ]
+    },
+    {
+      "evidenceId": "q102-evidence-06",
+      "sourceId": "huji-learning-algorithm-input-output-q102",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/understanding-machine-learning-theory-algorithms.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 34,
+        "sectionTitle": "2.3 A More General Learning Model"
+      },
+      "excerpt": "As mentioned earlier, a learning algorithm receives as input a training set S, sampled from an unknown distribution D and labeled by some target function f, and should output a predictor h_S : X → Y (the subscript S emphasizes the fact that the output predictor depends on S).",
+      "excerptSha256": "sha256:5a9865db4cf67ff9e201e8cf7336c2adeeb1f3f84cb99b98c488af2ba25c8886",
+      "sourceArtifactSha256": "sha256:f622b8630ddfd76eb307b3f963a7b5f4ee1f83f535e4cf422034f7eb5a4828b1",
+      "localRelativePath": "data/ai-trainer-content/questions/q102/evidence/huji-learning-algorithm-input-output.txt",
+      "retrievedAt": "2026-07-16T06:08:53.6916125+08:00",
+      "usageBoundary": "用于监督学习语境中的输入/算法/输出分工；预测器输出不等于对单个新样本的具体预测值。",
+      "supportsClaims": [
+        "A 训练集是算法输入",
+        "B 预测器是算法输出",
+        "C 算法位于输入与输出之间"
+      ]
+    },
+    {
+      "evidenceId": "q102-evidence-07",
+      "sourceId": "huji-learning-algorithm-input-output-q102",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/understanding-machine-learning-theory-algorithms.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 34,
+        "sectionTitle": "2.3 A More General Learning Model"
+      },
+      "excerpt": "The goal of the algorithm is to find h_S that minimizes the error with respect to the unknown D and f.",
+      "excerptSha256": "sha256:a40853204c1e8a6ab4d1fbe97a3299d006168ada0609c1183c768a0d7023c07c",
+      "sourceArtifactSha256": "sha256:f622b8630ddfd76eb307b3f963a7b5f4ee1f83f535e4cf422034f7eb5a4828b1",
+      "localRelativePath": "data/ai-trainer-content/questions/q102/evidence/huji-learning-algorithm-input-output.txt",
+      "retrievedAt": "2026-07-16T06:08:53.6916125+08:00",
+      "usageBoundary": "用于说明算法承担寻找低误差预测器的目标；未知分布下的真实误差通常不能直接精确计算。",
+      "supportsClaims": [
+        "算法负责寻找满足评价目标的预测器",
+        "输出预测器是被寻找的对象",
+        "C 承担求解职责"
+      ]
+    },
+    {
+      "evidenceId": "q102-evidence-08",
+      "sourceId": "stanford-boyd-optimization-roles-q102",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 14,
+        "sectionTitle": "1.1 Mathematical optimization"
+      },
+      "excerpt": "Here the vector x = (x_1, . . . , x_n) is the optimization variable of the problem, the function f_0 : R^n → R is the objective function",
+      "excerptSha256": "sha256:48171bba31239ebfb1ee4da586975324fe47262a4860d11bcb136fa578e129aa",
+      "sourceArtifactSha256": "sha256:d4b9d4695c6eb41c9e581f2be393a4dfa2c85798279389d841468451145f6d1f",
+      "localRelativePath": "data/ai-trainer-content/questions/q102/evidence/stanford-boyd-optimization-roles.txt",
+      "retrievedAt": "2026-07-16T06:08:53.6916125+08:00",
+      "usageBoundary": "用于区分优化变量与目标函数；该短句在 objective function 处截断，不包含后续约束函数定义。",
+      "supportsClaims": [
+        "D 函数可作为目标函数",
+        "优化变量是被求解对象",
+        "函数与算法职责不同"
+      ]
+    },
+    {
+      "evidenceId": "q102-evidence-09",
+      "sourceId": "stanford-boyd-optimization-roles-q102",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 14,
+        "sectionTitle": "1.1 Mathematical optimization"
+      },
+      "excerpt": "A vector x^⋆ is called optimal, or a solution of the problem (1.1), if it has the smallest objective value among all vectors that satisfy the constraints.",
+      "excerptSha256": "sha256:b9b3cabeff5457f80be6a7193df9b3632b003d9ad9c0c440616c970c6e9a6f40",
+      "sourceArtifactSha256": "sha256:d4b9d4695c6eb41c9e581f2be393a4dfa2c85798279389d841468451145f6d1f",
+      "localRelativePath": "data/ai-trainer-content/questions/q102/evidence/stanford-boyd-optimization-roles.txt",
+      "retrievedAt": "2026-07-16T06:08:53.6916125+08:00",
+      "usageBoundary": "用于说明最优解是优化问题结果；只适用于存在满足条件解的语境，不保证任意算法都能找到该解。",
+      "supportsClaims": [
+        "B 最优参数或解属于结果",
+        "最优解与求解算法不同",
+        "目标值定义解的优劣"
+      ]
+    },
+    {
+      "evidenceId": "q102-evidence-10",
+      "sourceId": "stanford-boyd-optimization-roles-q102",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 20,
+        "sectionTitle": "1.3.1 Solving convex optimization problems"
+      },
+      "excerpt": "There is in general no analytical formula for the solution of convex optimization problems, but (as with linear programming problems) there are very effective methods for solving them.",
+      "excerptSha256": "sha256:a4f4f0f9a051cb980c3053e553a8705eb75b8580da5fc6dc5193833b330ee909",
+      "sourceArtifactSha256": "sha256:d4b9d4695c6eb41c9e581f2be393a4dfa2c85798279389d841468451145f6d1f",
+      "localRelativePath": "data/ai-trainer-content/questions/q102/evidence/stanford-boyd-optimization-roles.txt",
+      "retrievedAt": "2026-07-16T06:08:53.6916125+08:00",
+      "usageBoundary": "用于凸优化中方法承担求解职责的概括；不外推为所有非凸统计学习问题都有高效或全局收敛方法。",
+      "supportsClaims": [
+        "求解问题需要方法或算法",
+        "函数表达式不等于求解方法",
+        "C 与求解职责一致"
+      ]
+    },
+    {
+      "evidenceId": "q102-evidence-11",
+      "sourceId": "stanford-boyd-optimization-roles-q102",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 21,
+        "sectionTitle": "1.3.1 Solving convex optimization problems"
+      },
+      "excerpt": "We will see that interior-point methods can solve the problem (1.8) in a number of steps or iterations that is almost always in the range between 10 and 100.",
+      "excerptSha256": "sha256:b582df39888cff796b368e7b6ec41dd776c174ffe01110944745e81d0aec2cbc",
+      "sourceArtifactSha256": "sha256:d4b9d4695c6eb41c9e581f2be393a4dfa2c85798279389d841468451145f6d1f",
+      "localRelativePath": "data/ai-trainer-content/questions/q102/evidence/stanford-boyd-optimization-roles.txt",
+      "retrievedAt": "2026-07-16T06:08:53.6916125+08:00",
+      "usageBoundary": "用于说明算法可通过步骤或迭代求解；次数范围只针对教材所述凸优化内点法语境，不用于概括所有算法。",
+      "supportsClaims": [
+        "算法包含可执行步骤或迭代",
+        "板书迭代轨迹具有教学依据",
+        "梯度下降只是算法实例之一"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "建模目标与输入",
+        "teachingPurpose": "先定位训练数据、假设空间与评价准则，避免把输入误认为求解过程。",
+        "visualElement": "左侧建模目标卡片显示训练样本表、假设空间 H、评价准则和‘输入与问题设定’。"
+      },
+      {
+        "concept": "最优化问题的组成",
+        "teachingPurpose": "把目标函数、优化变量和最优解分开标注，说明函数刻画问题而不是执行求解。",
+        "visualElement": "橙色卡片展示 θ*=arg min_θ J(θ)，逐项标注 J(θ)、θ 与 θ* 的角色。"
+      },
+      {
+        "concept": "算法执行求解",
+        "teachingPurpose": "突出 C 是从问题描述通往解的可执行过程。",
+        "visualElement": "青绿色焦点卡片用 θ₀→θ₁→θ₂→…→θ* 表示算法按规则推进，并配置绿色勾。"
+      },
+      {
+        "concept": "迭代算法只是实例",
+        "teachingPurpose": "提供可计算更新式，同时避免误导为所有学习算法都是梯度下降。",
+        "visualElement": "虚线框写 θ_{t+1}=θ_t−η∇J(θ_t)，紧邻‘仅为示例，不代表所有算法’。"
+      },
+      {
+        "concept": "参数、模型与预测输出",
+        "teachingPurpose": "区分训练算法的输出模型与模型对新输入产生的预测。",
+        "visualElement": "右侧卡片依次显示学习结果 θ*、模型 f_{θ*}(x) 以及新输入 x→预测 ŷ。"
+      },
+      {
+        "concept": "四选项职责定位",
+        "teachingPurpose": "在同一视觉层级完成输入、输出、算法和函数的唯一性检查。",
+        "visualElement": "底部 A 至 D 四卡分别标注被算法接收、由算法产生、执行步骤求解、描述目标，仅 C 显示绿色勾。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/081329-01.pdf",
+          "decision": "rejected",
+          "reason": "出版社样章提供最直接的文字定义，但书页没有把最优化公式、算法迭代、模型输出与 A 至 D 选项放在同一教学画面。"
+        },
+        {
+          "sourceUrl": "https://cs229.stanford.edu/notes2022fall/main_notes.pdf",
+          "decision": "rejected",
+          "reason": "CS229 讲义给出 ERM 与学习算法选取假设的公式，但现成页面是英文连续教材排版，不能一屏呈现中文角色辨析。"
+        },
+        {
+          "sourceUrl": "https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/understanding-machine-learning-theory-algorithms.pdf",
+          "decision": "rejected",
+          "reason": "教材清楚区分训练集输入与预测器输出，却没有在同一页画出目标函数、迭代求解和最优参数的流程。"
+        },
+        {
+          "sourceUrl": "https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf",
+          "decision": "rejected",
+          "reason": "优化教材能核对变量、函数、解和求解方法，但其页内公式与文字分散，且不针对本题四个中文选项组织。"
+        }
+      ],
+      "rejectionSummary": "权威资料分别覆盖统计学习方法、ERM、算法输入输出和优化求解角色，却没有一张现成课件同时呈现中文考试语境、四段学习流程和四项职责对照。因此依据核验后的概念与公式生成 1600×1000 横版板书，并保存提示词、源 PNG 和发布 WebP 供复核。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "q102-statistical-learning-optimization-algorithm-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q102/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q102/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:81aae2231de72e82327518d79b4f2f85e818cbeb0c21f1f8dc6ace9a31e7fcd6",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "hierarchy",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q102-teaching.webp",
+    "publishedWebpSha256": "sha256:79bae98aa6ca359b56e2f27f854dd168b18ee7ac16d6764bbf6cf9019af7469a",
+    "instructionalSummary": "板书从训练数据、假设空间和评价准则开始，把建模目标表述成 θ*=arg min_θ J(θ)，再用算法迭代轨迹连接到最优参数、已学习模型和预测输出。底部四卡明确输入被接收、输出被产生、函数刻画目标、算法执行求解，仅 C 带绿色勾。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "不可变题干、A至D选项及原答案均与输入快照一致，inputContentHash为sha256:ee85f619fecb27c54f8754f95e276004941b23b17527efc2500f1c86be464d27，作者分析和封存盲答均绑定同一输入。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "输入快照、封存盲答、作者分析、十一条证据、视觉说明、PNG与WebP资产及本复核文档均绑定第102题，证据ID、目录和发布文件名题号一致。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份author:q102-statistical-learning-optimization-algorithm-20260716与复核者身份reviewer:q102-zero-contact-blind-20260716不同；复核者在作者内容开放前已独立封存答案C和high置信度，随后才开展二阶段复核。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A输入、B输出、C算法、D函数四项均有独立职责和排除理由。输入是训练数据或问题数据，输出是参数、模型或预测器，函数是目标或模型映射，只有算法承担执行步骤并求得最优化解的角色。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "统计学习、最优化问题、目标函数、优化变量、最优解、假设空间、经验风险最小化、学习算法、迭代求解、闭式解与搜索方法等术语均给出定义、机制和边界；作者明确说明并非所有求解算法都必须迭代。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "十一条证据均登记sourceId、公开HTTPS地址、定位、逐字短摘录、摘录SHA-256、本地工件SHA-256、检索时间、用途边界和支持主张。按项目UTF-8、NFC与换行规范复算，十一条摘录哈希、四个本地证据工件哈希、工件内逐字存在性、source catalog路径和用途授权全部一致。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "清华大学出版社教材样章直接写明最优模型的选取由算法实现，并把假设空间、选择准则和学习算法列为不同组成。Stanford CS229把经验风险最小化写成函数类H上的arg min，并说明学习算法选取且输出假设；Understanding Machine Learning明确区分训练集输入、算法和预测器输出；Boyd凸优化教材区分优化变量、目标函数、最优解与用于求解的有效方法。十一条证据共同支持C并约束A、B、D的层级边界。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "视觉内容覆盖训练数据、假设空间与评价准则形成问题，目标函数J与优化变量θ构成最优化表达式，算法从初值执行步骤得到θ星，以及学习模型对新输入产生预测的完整链路；A至D四项职责均在图中落位。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "提示词、PNG源图和正式WebP均存在且可正常解码。PNG与WebP实测均为1600×1000；PNG哈希sha256:81aae2231de72e82327518d79b4f2f85e818cbeb0c21f1f8dc6ace9a31e7fcd6，WebP哈希sha256:79bae98aa6ca359b56e2f27f854dd168b18ee7ac16d6764bbf6cf9019af7469a，与作者声明完全一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "已目视核对源PNG和发布WebP：板书先展示训练数据、假设空间与评价准则，再写出θ星等于arg min J(θ)，随后以θ0到θ1到θ2再到θ星表示算法求解，最后输出学习模型并用于预测。梯度下降公式被明确标为示例而非所有算法；底部只有C算法以绿色勾选，A输入、B输出、D函数均为灰色排除，公式、箭头和层级语义准确。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "原答案、作者proposedAnswer、作者gradingAnswer、核心结论、逐项分析、口诀、教学图和封存独立答案均指向C；作者状态为confirmed，本复核answerComparison为agrees，不存在答案漂移。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者保留originalAnswer=C，correction.required为false，newAnswer=C，reason为null且evidenceIds为空；二阶段复核确认原答案无需修正。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "作者分析、证据、提示词和视觉说明仅引用公开HTTPS来源及仓库相对路径；未发现脚本注入、敏感凭据、密钥、Cookie、父目录跳转、不安全URL或其他危险操作建议。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:ca800ad9d6be6faaf8797439e9b5399e22b6a05d09e0dcaaef34880eef0b416f",
+    "independentAnswerContentHash": "sha256:7439876e2a9b1ba172b51ac5b2b70aea56ef82b4bd22928ea9350642fae9912c",
+    "reviewContentHash": "sha256:51c00cdc9c7571c7559949e538bff7590b425cfba829199d590a286524e15d57",
+    "reviewedContentHash": "sha256:ca800ad9d6be6faaf8797439e9b5399e22b6a05d09e0dcaaef34880eef0b416f",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-16T06:25:24.9686156+08:00"
+}

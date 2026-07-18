@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 215,
+  "inputContentHash": "sha256:2066f3b3e90cac275b358027f1feb1f3cf44cfcde5732524bc76dc96627b24fd",
+  "authorAgent": "author:q215-distributed-parallelism-correction",
+  "classification": {
+    "chapter": "分布式机器学习",
+    "knowledgePoint": "数据并行、模型并行与混合并行",
+    "secondaryChapter": "批次切分、模型切分和通信拓扑",
+    "difficulty": "中等",
+    "tags": ["分布式训练", "数据并行", "模型并行", "混合并行", "Tensor Parallel", "Pipeline Parallel", "All-Reduce", "答案纠错"]
+  },
+  "answerDecision": {
+    "originalAnswer": "B",
+    "proposedAnswer": "D",
+    "gradingAnswer": "D",
+    "status": "corrected",
+    "reason": "NVIDIA官方并行指南明确列出Data Parallelism并说明复制模型、拆分batch，同时定义Tensor Parallelism拆分单层、Pipeline Parallelism按深度拆层，且这些策略通常组合使用；PyTorch也直接提供DistributedDataParallel。因此A模型并行、B数据并行、C混合并行均是正式类型。D‘键盘并行’只是输入设备拼词，不是计算任务划分策略。题干问‘不属于’，原答案B与官方定义直接冲突，应修正为D。",
+    "correction": {"required": true, "originalAnswer": "B", "newAnswer": "D", "reason": "数据并行由NVIDIA和PyTorch官方文档直接定义，不能作为‘不属于’项；模型并行和混合并行也都是正式策略，只有‘键盘并行’不是数据、模型或任务的计算切分方式。", "evidenceIds": ["q215-evidence-01", "q215-evidence-02", "q215-evidence-03", "q215-evidence-04"]}
+  },
+  "explanation": {
+    "examPoint": "先识别题干否定词‘不属于’，再按切分对象判断数据并行、模型并行和混合并行，排除伪概念键盘并行。",
+    "reasoningSteps": [
+      "数据并行在多个设备上复制完整模型，把一个batch切成子批次，各设备独立前反向后用All-Reduce等方式同步梯度。",
+      "模型并行在单设备放不下模型时切分模型本身；Tensor Parallel拆分单层矩阵计算，Pipeline Parallel按网络深度分配不同层。",
+      "混合并行同时使用两个或更多切分维度，例如DP×TP×PP，让数据批次和模型分片在二维或多维设备网格上协同。",
+      "A、B、C分别对应模型、数据和组合策略，都是NVIDIA大模型训练指南中的真实机制。",
+      "键盘是输入设备，‘键盘并行’没有定义数据分片、模型分片、任务调度或通信同步，不是分布式计算类型。",
+      "题干包含‘不属于’，因此选择D；原答案B漏读否定词且与PyTorch DistributedDataParallel的正式定义冲突。"
+    ],
+    "terminology": [
+      {"term": "数据并行（DP）", "definition": "复制完整模型并把训练样本批次分给多个工作设备的并行方式。", "mechanism": "各设备计算本地梯度，再通过All-Reduce或参数服务器聚合并保持参数一致。", "boundary": "模型副本仍需能放入单个设备；通信量和全局batch会影响扩展效率。", "relatedConcepts": ["DDP", "batch sharding", "gradient synchronization", "All-Reduce"]},
+      {"term": "模型并行（MP）", "definition": "把模型参数、层或单层张量计算切分到多个设备。", "mechanism": "Tensor Parallel切矩阵维度，Pipeline Parallel按层深度切阶段并传递激活。", "boundary": "模型并行会引入激活/张量通信和流水线气泡，不等同于简单复制模型。", "relatedConcepts": ["tensor parallel", "pipeline parallel", "model sharding", "activation communication"]},
+      {"term": "混合并行", "definition": "同时组合数据、张量、流水线、上下文或专家等多个并行维度。", "mechanism": "设备组织成多维进程网格，每一维承担不同切分和通信组。", "boundary": "组合越多配置和通信越复杂，需要保证进程组、全局batch和参数状态一致。", "relatedConcepts": ["hybrid parallel", "process mesh", "DP×TP×PP", "topology"]},
+      {"term": "All-Reduce", "definition": "把多个进程的张量按和、平均等操作归约，再把结果分发给所有参与者的集合通信。", "mechanism": "DDP常用它聚合梯度，使各模型副本更新一致。", "boundary": "All-Reduce是通信原语而不是并行类型，网络带宽和拓扑会限制性能。", "relatedConcepts": ["collective communication", "NCCL", "gradient", "bandwidth"]}
+    ],
+    "optionAnalyses": [
+      {"optionKey": "A", "conclusion": "incorrect", "reason": "题目问不属于；模型并行是正式类型，包含张量并行和流水线并行。"},
+      {"optionKey": "B", "conclusion": "incorrect", "reason": "数据并行由NVIDIA和PyTorch官方直接定义，是最常见的分布式训练策略之一，原答案选B错误。"},
+      {"optionKey": "C", "conclusion": "incorrect", "reason": "混合并行把DP与TP/PP等组合，官方指南明确支持策略组合。"},
+      {"optionKey": "D", "conclusion": "correct", "reason": "键盘并行不是对数据、模型或任务的计算切分，没有分布式训练机制。"}
+    ],
+    "relatedKnowledgePoints": ["DistributedDataParallel", "Tensor Parallel", "Pipeline Parallel", "FSDP", "All-Reduce", "参数服务器", "进程网格", "Micro-batch", "流水线气泡", "通信开销"],
+    "commonPitfalls": ["漏看题干中的‘不属于’否定词。", "把数据并行误认为单机多线程。", "把模型副本复制误叫模型并行。", "认为混合并行只允许DP+一种MP。", "只看GPU数量不检查通信组和全局batch语义。"],
+    "memoryAid": "DP切数据、MP切模型、Hybrid两者组合；键盘不切计算，所以原B改D。"
+  },
+  "evidence": [
+    {"evidenceId": "q215-evidence-01", "sourceId": "nvidia-megatron-parallelism-q215", "evidenceUse": "answer-fact", "sourceUrl": "https://docs.nvidia.com/megatron-core/developer-guide/latest/user-guide/parallelism-guide.html", "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "Data Parallelism (DP)"}, "excerpt": "Replicate the model across GPUs and split the batch.", "excerptSha256": "sha256:48fc3529935c447c93c1110835ba70c93b040ca48cead5f6807b28a8685d4373", "sourceArtifactSha256": "sha256:147278f72207eaced5df24ad8112db743fe6cca82536174fb875242d19d24418", "localRelativePath": "data/ai-trainer-content/questions/q215/evidence/distributed-parallelism-strategies.txt", "retrievedAt": "2026-07-17T00:00:00Z", "usageBoundary": "用于大模型训练中的数据并行机制；具体梯度同步实现可因框架策略而异。", "supportsClaims": ["B数据并行是正式类型", "数据并行复制模型并拆分batch"]},
+    {"evidenceId": "q215-evidence-02", "sourceId": "nvidia-megatron-parallelism-q215", "evidenceUse": "answer-fact", "sourceUrl": "https://docs.nvidia.com/megatron-core/developer-guide/latest/user-guide/parallelism-guide.html", "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "Tensor Parallelism (TP)"}, "excerpt": "Split individual model layers across GPUs.", "excerptSha256": "sha256:19dbdca96e40937807c826af9264e900080fd9e992215ee5a0d008a514bea7bb", "sourceArtifactSha256": "sha256:147278f72207eaced5df24ad8112db743fe6cca82536174fb875242d19d24418", "localRelativePath": "data/ai-trainer-content/questions/q215/evidence/distributed-parallelism-strategies.txt", "retrievedAt": "2026-07-17T00:00:00Z", "usageBoundary": "Tensor Parallel是模型并行的一种，不代表模型并行只有层内切分。", "supportsClaims": ["A模型并行是正式类型", "模型切分与数据切分不同"]},
+    {"evidenceId": "q215-evidence-03", "sourceId": "nvidia-megatron-parallelism-q215", "evidenceUse": "answer-fact", "sourceUrl": "https://docs.nvidia.com/megatron-core/developer-guide/latest/user-guide/parallelism-guide.html", "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "Tensor Parallelism — When to Use"}, "excerpt": "Usually combined with DP and PP", "excerptSha256": "sha256:d7783790f21b12250f48ba0e6dab08683c3a812118798c073cdd6626eb8034e6", "sourceArtifactSha256": "sha256:147278f72207eaced5df24ad8112db743fe6cca82536174fb875242d19d24418", "localRelativePath": "data/ai-trainer-content/questions/q215/evidence/distributed-parallelism-strategies.txt", "retrievedAt": "2026-07-17T00:00:00Z", "usageBoundary": "用于证明组合策略存在；混合并行不限定只能DP+TP+PP三种。", "supportsClaims": ["C混合并行是正式类型", "多种并行维度可组合"]},
+    {"evidenceId": "q215-evidence-04", "sourceId": "pytorch-ddp-q215", "evidenceUse": "answer-fact", "sourceUrl": "https://docs.pytorch.org/docs/stable/generated/torch.nn.parallel.DistributedDataParallel.html", "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "Class summary"}, "excerpt": "Implement distributed data parallelism that is based on torch.distributed package at module level.", "excerptSha256": "sha256:6d23e1022d3e6e54e67499d95c279434155771df5efd4d2536b2faf16c4b891a", "sourceArtifactSha256": "sha256:147278f72207eaced5df24ad8112db743fe6cca82536174fb875242d19d24418", "localRelativePath": "data/ai-trainer-content/questions/q215/evidence/distributed-parallelism-strategies.txt", "retrievedAt": "2026-07-17T00:00:00Z", "usageBoundary": "用于交叉验证数据并行是正式框架能力；不把PyTorch API细节外推到所有框架。", "supportsClaims": ["原答案B与官方API冲突", "修正为D有独立一手证据"]}
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {"concept": "数据并行", "teachingPurpose": "看见模型复制、batch切分和梯度同步。", "visualElement": "四GPU模型副本、B0—B3与All-Reduce。"},
+      {"concept": "模型并行", "teachingPurpose": "区分张量切分和流水线切层。", "visualElement": "矩阵分片、Layer1—8和micro-batch时序。"},
+      {"concept": "混合并行", "teachingPurpose": "理解DP×MP多维进程网格。", "visualElement": "二维GPU网格与数据/模型同时切分。"},
+      {"concept": "答案纠错", "teachingPurpose": "醒目标出否定词和B→D证据。", "visualElement": "A/B/C正式类型、D键盘红叉和原答案修正条。"}
+    ],
+    "retrievalDecision": {"searched": true, "candidates": [{"sourceUrl": "https://docs.nvidia.com/megatron-core/developer-guide/latest/user-guide/parallelism-guide.html", "decision": "rejected", "reason": "官方指南定义完整，但网页表格和代码不能替代DP、TP、PP、混合网格的统一教学拓扑。"}, {"sourceUrl": "https://docs.pytorch.org/docs/stable/generated/torch.nn.parallel.DistributedDataParallel.html", "decision": "rejected", "reason": "API直接证明B是正式策略，但没有四选项和B→D纠错图。"}], "rejectionSummary": "官方文档用于纠错证据，另生成GPU节点、batch/模型分片、通信和混合网格板书。"},
+    "coursewareSource": null,
+    "generatedSource": {"promptVersion": "ai-board-v1", "promptRelativePath": "data/ai-trainer-content/questions/q215/visuals/prompt-v1.txt", "sourceAssetPath": "data/ai-trainer-content/questions/q215/visuals/teaching-source.png", "sourceAssetSha256": "sha256:cf83381be656b942cccdfec25d4088a1335df3aa9e992dfaa10003b44276501f", "requiredStructures": ["flow", "process", "comparison", "data-relationship", "relationships", "arrows"]},
+    "publishedWebpPath": "data/raw/images/ai-trainer-q215-teaching.webp",
+    "publishedWebpSha256": "sha256:2de7669df4b214233f29007e3acf43401a81d6e5725179aad6f28ac50305b259",
+    "instructionalSummary": "用DP模型复制与梯度同步、TP/PP模型切分和DP×MP网格证明A/B/C均正式，原B修正为D。"
+  },
+  "createdAt": "2026-07-17T00:00:00Z"
+}

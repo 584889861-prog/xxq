@@ -1,0 +1,467 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 28,
+  "inputContentHash": "sha256:7aed4a1f67d34e9851bd65a2ede6eedfb5071de651aee947b48c9ac253406c54",
+  "authorAgent": "author:codex-q028-20260714",
+  "reviewerAgent": "reviewer:codex-q028-strict-blind",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "C",
+  "authorAnswer": "C",
+  "reviewerAnswer": "C",
+  "finalAnswer": "C",
+  "gradingAnswer": "C",
+  "correction": {
+    "required": false,
+    "originalAnswer": "C",
+    "newAnswer": "C",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "计算机与网络基础",
+    "knowledgePoint": "计算机故障的时间行为分类",
+    "secondaryChapter": "永久性、间歇性与瞬时性故障",
+    "difficulty": "中等",
+    "tags": [
+      "人工智能训练师初赛",
+      "计算机故障",
+      "容错计算",
+      "永久性故障",
+      "间歇性故障",
+      "瞬时性故障",
+      "软件故障"
+    ]
+  },
+  "explanation": {
+    "examPoint": "根据故障随时间的持续方式区分永久性、间歇性和瞬时性，并识别软件故障属于来源或设计缺陷维度；抓住“短暂后消失”和“是否反复”两个判别轴。",
+    "reasoningSteps": [
+      "先读题干的限定词而不是先看选项。“短暂故障”说明题目在问故障持续时间；“偶然原因”在这里指临时部件异常或外部干扰，不是要求计算一个统计概率。",
+      "把选项按分类维度拆开。A永久性、B间歇性、C瞬时性都在描述时间行为；D软件故障描述缺陷位于程序、过程或数据定义，属于来源或设计维度，先排除D。",
+      "核对瞬时性故障的定义。JPL报告明确把它描述为持续时间有限、由临时部件异常或外部干扰引起；诱因消退后，受影响部件可以恢复正常而不必发生永久物理损坏。这与题干“偶然原因引起的短暂故障”正面吻合。",
+      "再检查B为什么不是近义答案。间歇性故障的底层问题仍可能存在，只是在故障活动与故障休眠状态间切换；表面上会出现、消失、再出现，识别信号是同一问题反复复现，而不仅是某次持续时间很短。",
+      "检查A。永久性故障由不可逆部件失效或稳定缺陷造成，出现后会持续，通常要修复、替换或隔离故障部件才能恢复；它与“短暂后消失”方向相反。",
+      "检查D。软件故障是程序步骤、处理过程或数据定义中的缺陷，可能长期潜伏，在特定输入下被激活，并造成一次或多次错误；它可以呈现不同的激活规律，不能用“软件”一词回答本题的时间表现。",
+      "补上真实诊断边界。一次短暂异常结束时，工程师尚不能凭未来信息立即断定它永不复现；若后续同一故障在活动和休眠间反复，则应改判间歇性。考试题给的是定义性描述，不是在线诊断的首发时刻。",
+      "做唯一性核对：A要求持续不退，B要求消失后再现，D回答来源；只有C同时满足临时原因、有限持续和随后恢复，故确认原答案C。"
+    ],
+    "terminology": [
+      {
+        "term": "故障、错误与失效",
+        "definition": "故障是导致系统内部状态偏离的原因；错误是系统内部状态中不正确的部分；失效是交付给用户的服务偏离正确服务的外部事件。",
+        "mechanism": "故障被特定输入、状态或环境条件激活后产生错误；错误若传播到服务接口且没有被检测、屏蔽或恢复，就表现为可观察的失效。",
+        "boundary": "三者不是同义词。一个故障可以长期潜伏而尚未产生错误，一个错误也可能被纠错码或冗余机制屏蔽而不形成失效；题目口语中的“故障表现”应结合这一因果链理解。",
+        "relatedConcepts": [
+          "fault",
+          "error",
+          "failure",
+          "故障激活",
+          "错误传播",
+          "服务偏离"
+        ]
+      },
+      {
+        "term": "永久性故障",
+        "definition": "永久性故障是出现后持续存在的故障，其原因不会自行消失，通常来自不可逆的部件失效、稳定损坏或持续性缺陷。",
+        "mechanism": "故障部件持续把系统推入错误状态；重复执行同一操作通常仍会遇到问题，需要修复、更换、隔离或重构故障资源才能恢复可靠运行。",
+        "boundary": "“永久”不是说永远无法处理，而是说在没有维修或替换等外部干预时不会自行恢复。短时重启后表面正常也不能自动证明底层永久故障已消失。",
+        "relatedConcepts": [
+          "不可逆失效",
+          "稳定故障",
+          "维修",
+          "替换",
+          "故障隔离"
+        ]
+      },
+      {
+        "term": "间歇性故障",
+        "definition": "间歇性故障是同一底层故障在活动和休眠状态间切换，导致异常出现、消失并再次出现的时间行为。",
+        "mechanism": "边缘参数、接触不良、老化、热敏感、时序裕量不足或特定状态组合可使故障时而被激活、时而暂不影响输出，因此形成多个分离的故障脉冲。",
+        "boundary": "一次短暂异常不能单凭长度就证明是间歇性；必须观察到同一问题复现或有证据表明底层缺陷仍在。间歇性故障在休眠期看似正常，但不等于故障已被清除。",
+        "relatedConcepts": [
+          "故障活动",
+          "故障休眠",
+          "复现",
+          "边缘参数",
+          "接触不良",
+          "时序裕量"
+        ]
+      },
+      {
+        "term": "瞬时性故障",
+        "definition": "瞬时性故障是持续时间有限、在临时诱因消退后自行消失的故障，常对应英文transient fault，也可称瞬态故障。",
+        "mechanism": "短时电源扰动、电磁干扰、辐射粒子导致的位翻转或临时部件异常可在有限时间内改变电路或状态；扰动结束后，硬件本体通常仍可继续使用。",
+        "boundary": "“瞬时”不等于持续时间为零，也不保证没有后果；它仍可能损坏数据、触发错误或造成服务失效。若同一底层问题反复激活，应转向间歇性诊断。",
+        "relatedConcepts": [
+          "transient fault",
+          "瞬态故障",
+          "外部干扰",
+          "电源抖动",
+          "电磁干扰",
+          "位翻转"
+        ]
+      },
+      {
+        "term": "软件故障",
+        "definition": "软件故障是软件规格、程序步骤、处理过程或数据定义中的缺陷，常被称为bug；缺陷在被执行到相关路径时才可能产生错误。",
+        "mechanism": "特定输入、状态或调用顺序触发错误代码路径，内部状态偏离预期，并可能传播为崩溃、错误结果、遗漏响应或时序异常。修复通常需要修改软件或规格。",
+        "boundary": "软件故障回答缺陷来自哪里，不规定它在时间上一定永久、间歇或瞬时。代码缺陷可以长期潜伏、按输入反复激活，也可能只在一次特殊组合下显现；因此D与A至C不是同一分类轴。",
+        "relatedConcepts": [
+          "设计故障",
+          "程序缺陷",
+          "bug",
+          "触发条件",
+          "潜伏故障",
+          "补丁"
+        ]
+      },
+      {
+        "term": "故障活动态与休眠态",
+        "definition": "活动态表示故障当前能够诱发错误，休眠态表示底层故障仍存在但当前条件下暂未影响系统输出。",
+        "mechanism": "间歇性故障可从活动态转入休眠态，再因温度、电压、振动、时序或状态变化回到活动态；监测到这种重复切换是区分间歇性与一次瞬时性的关键。",
+        "boundary": "休眠态不是正常无故障态。瞬时故障消失后可回到无故障状态，而间歇性故障休眠时仍保留再次激活的底层原因；图上应使用循环箭头而不是一次性返回箭头。",
+        "relatedConcepts": [
+          "active state",
+          "benign state",
+          "状态转换",
+          "复现监测",
+          "故障诊断"
+        ]
+      },
+      {
+        "term": "重试与恢复",
+        "definition": "重试是在恢复到可用初始状态后，用同一资源重新执行操作；恢复是把系统从错误或失效状态带回可接受服务状态的一组机制。",
+        "mechanism": "若瞬时诱因已经消退，重试可能成功；永久性故障下同资源重试通常继续失败；间歇性故障可能暂时重试成功，却因后续复现再次失败。",
+        "boundary": "一次重试成功只能说明当前错误已消失，不能单独证明底层故障是瞬时性。诊断还要结合复现次数、时间间隔、日志、环境状态和部件测试。",
+        "relatedConcepts": [
+          "retry",
+          "rollback",
+          "restart",
+          "错误恢复",
+          "在线诊断",
+          "日志监测"
+        ]
+      },
+      {
+        "term": "软错误",
+        "definition": "软错误通常指未造成永久硬件损伤、可通过重写状态或重新执行消除的错误现象，常由瞬时硬件故障触发。",
+        "mechanism": "辐射粒子或电气噪声可临时翻转存储位，硬件单元没有物理损坏，但数据状态已经错误；纠错码、校验、刷新或重算可恢复正确状态。",
+        "boundary": "软错误不是软件错误。前者的“软”强调非永久物理损伤，后者的“软件”强调缺陷来源于程序；中文语境中两者最容易因字面相近而混淆。",
+        "relatedConcepts": [
+          "soft error",
+          "单粒子翻转",
+          "ECC",
+          "校验",
+          "状态恢复"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "永久性故障出现后持续存在，通常需要修复、更换或隔离故障部件；它对应时间轴上一直延伸的故障区间，与题干“偶然原因引起的短暂故障”相反。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "间歇性故障会在活动和休眠间循环，同一问题表现为出现、消失、再出现。某个活动片段也可能很短，但核心判据是复现；题干只给出偶发短暂并未给出反复，因此不能选B。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "correct",
+        "reason": "瞬时性故障由临时部件异常或外部干扰引起，持续时间有限，诱因消失后系统可恢复正常；这与“偶然原因引起的短暂故障”完全一致。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "软件故障是程序步骤、过程或数据定义中的缺陷，描述故障来源而不是固定时间表现。软件缺陷可能潜伏或按条件反复激活，不能仅凭“短暂”归为D。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "故障是原因、错误是内部状态、失效是外部服务偏离",
+      "故障可按持续时间、来源、范围和确定性等多个正交维度分类",
+      "永久性故障不干预就持续，恢复通常依赖维修、替换或隔离",
+      "间歇性故障在活动态与休眠态之间反复切换",
+      "瞬时性故障持续时间有限，可由临时部件异常或外部干扰触发",
+      "一次短暂异常与会复现的间歇性故障需要通过时间序列监测区分",
+      "软件故障属于设计或来源维度，不等同某一种时间行为",
+      "瞬时故障可能引发软错误，但软错误不等于软件错误",
+      "重试成功有利于恢复，却不足以单独完成故障分类",
+      "ECC、校验、冗余和回滚可阻止错误传播为服务失效"
+    ],
+    "commonPitfalls": [
+      "看到“偶然”就选间歇性。偶然描述诱因或一次发生，间歇性的决定性特征是同一故障消失后还会再出现。",
+      "只看单个故障片段很短就断定B或C。工程诊断必须观察后续是否复现；定义题则根据题干是否写出反复来判。",
+      "把“瞬时”理解成持续时间为零或完全无影响。瞬时故障有有限持续时间，仍可能产生错误、破坏数据甚至造成一次服务失效。",
+      "认为永久性故障永远不可修。永久指不经干预不会自行消失，维修、更换或隔离后系统仍可恢复。",
+      "把软件故障当成与永久、间歇、瞬时互斥的第四种时间类型。D回答来源；同一个软件缺陷还可以按激活时间表现继续描述。",
+      "混淆软错误和软件错误。软错误通常由瞬时硬件扰动造成且无永久物理损伤，软件错误来自程序或规格缺陷。",
+      "把重启或重试成功当成瞬时故障的充分证明。间歇性故障进入休眠态时也可能暂时恢复，仍需日志和复现监测。",
+      "忽略题目措辞略显宽泛。“偶然原因”应结合“短暂故障”解释为临时诱因；更严谨题干应补充诱因消退后恢复且不反复。"
+    ],
+    "memoryAid": "记“一短、一复、一长、一来源”：短暂后自退选C瞬时；消失又再来选B间歇；一直不退选A永久；程序步骤或数据定义缺陷选D软件。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q028-evidence-01",
+      "sourceId": "nasa-cr-175920-retry-fault-characterization",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://ntrs.nasa.gov/api/citations/19850020331/downloads/19850020331.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 3,
+        "sectionTitle": "1. Introduction"
+      },
+      "excerpt": "Transient faults die within a certain time of their generation, intermittent faults cycle between being active and inactive, and permanent faults are permanent.",
+      "excerptSha256": "sha256:c298a9958fef9713faea005136a82f9f21c44486a9a9727b939c0e2efdc76f58",
+      "sourceArtifactSha256": "sha256:1d35977307a55d0dc5e33144491bb6a5c902c8a2e6a59ca0b3b439f36b4177fd",
+      "localRelativePath": "data/ai-trainer-content/questions/q028/evidence/nasa-fault-characterization-retry.pdf",
+      "retrievedAt": "2026-07-14T17:59:06+08:00",
+      "usageBoundary": "用于直接并列瞬时、间歇和永久三类故障的时间行为；原件为历史扫描，摘录已对照物理第3页原图修正OCR拼写，不把论文后续概率分布假设引入本题基础定义。",
+      "supportsClaims": [
+        "瞬时故障在一定时间后消失。",
+        "间歇性故障在活动与非活动间循环。",
+        "永久性故障持续存在。",
+        "A、B、C属于时间行为分类。"
+      ]
+    },
+    {
+      "evidenceId": "q028-evidence-02",
+      "sourceId": "nasa-cr-175920-retry-fault-characterization",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://ntrs.nasa.gov/api/citations/19850020331/downloads/19850020331.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 6,
+        "sectionTitle": "2. Basic Model of Faults"
+      },
+      "excerpt": "The unit may move back to F when this intermittent fault recurs -- this is referred to as the reappearance of the intermittent fault.",
+      "excerptSha256": "sha256:344203aaddc87ab61b0c0e11d44351d2f824f69b7c4795dd4f3e67e970196ccc",
+      "sourceArtifactSha256": "sha256:1d35977307a55d0dc5e33144491bb6a5c902c8a2e6a59ca0b3b439f36b4177fd",
+      "localRelativePath": "data/ai-trainer-content/questions/q028/evidence/nasa-fault-characterization-retry.pdf",
+      "retrievedAt": "2026-07-14T17:59:06+08:00",
+      "usageBoundary": "用于把间歇性故障的复现落实为故障活动态再次出现，并支撑板书中的循环箭头；状态字母取自论文模型，只作为时间行为示意，不要求学习者记忆符号。",
+      "supportsClaims": [
+        "间歇性故障的关键是同一故障重新出现。",
+        "间歇性故障需要活动态和休眠态的循环模型。",
+        "一个短暂片段不能单独证明故障是间歇性的。"
+      ]
+    },
+    {
+      "evidenceId": "q028-evidence-03",
+      "sourceId": "nasa-jpl-80-73-fault-tolerant-computer-study",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://ntrs.nasa.gov/api/citations/19810010149/downloads/19810010149.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 30,
+        "sectionTitle": "2.1.2 Classes of Physical Faults"
+      },
+      "excerpt": "Transient faults are faults of limited duration, caused either by temporary malfunctions of components or by external interference.",
+      "excerptSha256": "sha256:55386162c3187bd2409a90915894392022a9732a39dfb667e7fb65cc15d087d1",
+      "sourceArtifactSha256": "sha256:f4913c1e64116daf26f70b73d2f5a01c46353c8ffd66612867ac5cca649dffa7",
+      "localRelativePath": "data/ai-trainer-content/questions/q028/evidence/nasa-conceptual-framework-fault-tolerance.pdf",
+      "retrievedAt": "2026-07-14T17:59:06+08:00",
+      "usageBoundary": "用于直接核对题干“偶然原因”和“短暂故障”对应临时部件异常或外部干扰造成的有限持续故障；历史报告示例不作为现代瞬时故障诱因的穷尽列表。",
+      "supportsClaims": [
+        "瞬时性故障持续时间有限。",
+        "瞬时性故障可由临时部件异常引起。",
+        "瞬时性故障可由外部干扰引起。",
+        "C项与题干两个核心限定同时吻合。"
+      ]
+    },
+    {
+      "evidenceId": "q028-evidence-04",
+      "sourceId": "cmu-sei-architecture-fault-modeling-2016",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://insights.sei.cmu.edu/documents/1264/2016_005_001_464390.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 20,
+        "sectionTitle": "1.4 Terms and Concepts"
+      },
+      "excerpt": "Fault is defined as ... a manifestation of an error in software ... an incorrect step, process, or data definition in a computer program.",
+      "excerptSha256": "sha256:b8630385ca09fc8fef23a87c74b9a66ba2b14009fcf0c4a5ca0178a9cd4c70b6",
+      "sourceArtifactSha256": "sha256:27df5397b482a81c7c0ace2f24f63ddefb2b6fb314aacb4b22b2aa142838d4c9",
+      "localRelativePath": "data/ai-trainer-content/questions/q028/evidence/sei-architecture-fault-modeling.pdf",
+      "retrievedAt": "2026-07-14T17:59:06+08:00",
+      "usageBoundary": "用于定义软件故障与程序步骤、过程或数据定义缺陷的关系并排除D；摘录用省略号缩短同一页定义，不把EMV2专用建模语法当作本题考试要求。",
+      "supportsClaims": [
+        "软件故障可以是程序中的错误步骤、过程或数据定义。",
+        "D项描述缺陷来源或设计维度。",
+        "软件故障与A、B、C的时间表现不是同一分类轴。"
+      ]
+    },
+    {
+      "evidenceId": "q028-evidence-05",
+      "sourceId": "pace-cs865-fault-tolerance-lecture",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://csis.pace.edu/~marchese/CS865/Lectures/Chap8/New8/Chapter8.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Types of Faults"
+      },
+      "excerpt": "Transient Fault – appears once, then disappears. Intermittent Fault – occurs, vanishes, reappears; but: follows no real pattern.",
+      "excerptSha256": "sha256:5bd34706e69742adb034b09a4a8069b08c476ad66ef0ec6d3a80d3204d43355d",
+      "sourceArtifactSha256": "sha256:dabb317766cc60302167fd7906f7ccae36e400e0afa2db8e887a16e43eafa0ee",
+      "localRelativePath": "data/ai-trainer-content/questions/q028/evidence/pace-fault-tolerance-lecture.html",
+      "retrievedAt": "2026-07-14T17:59:06+08:00",
+      "usageBoundary": "用于交叉核对高校课程中瞬时一次出现后消失与间歇消失后再现的基础教学口径；页面主要是文字讲义，核心答案仍由NASA和CMU/SEI正式材料支撑。",
+      "supportsClaims": [
+        "基础课程把瞬时故障概括为一次出现后消失。",
+        "基础课程把间歇性故障概括为出现、消失并再现。",
+        "解析应把一次短脉冲和重复脉冲画成不同时间波形。"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "故障、错误与失效因果链",
+        "teachingPurpose": "先纠正常见术语混用，让学习者知道题目分类的是故障原因随时间的表现，而不是把故障、错误和失效当作同一个词。",
+        "visualElement": "顶部用粗箭头串联故障原因、内部错误状态和外部服务失效，三者按因果方向排列。"
+      },
+      {
+        "concept": "永久性、间歇性、瞬时性三条时间波形",
+        "teachingPurpose": "把三类故障最关键的持续行为放到同一时间尺度比较，避免只背术语。",
+        "visualElement": "左中部共用向右时间轴：A从正常进入一直延伸的红色故障带，B出现多个相隔的红色脉冲，C只有一个短脉冲后回到蓝色正常线，并用青绿色框突出C。"
+      },
+      {
+        "concept": "三类状态转换",
+        "teachingPurpose": "解释波形背后的状态机制，特别区分间歇性休眠与瞬时性真正消失。",
+        "visualElement": "中部把永久画成正常到持续故障再经修复恢复，把间歇画成故障活动与故障休眠双向循环，把瞬时画成正常到短暂故障再单向返回正常。"
+      },
+      {
+        "concept": "瞬时故障的临时诱因",
+        "teachingPurpose": "把题干抽象的“偶然原因”落实为可理解的临时物理扰动，同时说明故障可有后果但通常没有永久硬件损伤。",
+        "visualElement": "左下实体区画短时电源抖动波形、闪电形电磁干扰和粒子撞击存储位翻转，经箭头汇入一个短故障脉冲，再指向恢复正常。"
+      },
+      {
+        "concept": "A至D选项区别",
+        "teachingPurpose": "同时比较持续、反复、短暂和来源四个关键词，使排除过程一眼可见。",
+        "visualElement": "右栏逐行写A持续存在且不是短暂、B消失后再现要看反复、C偶发短时随后恢复并打勾、D程序步骤或数据定义缺陷且按来源分类。"
+      },
+      {
+        "concept": "首次观察的诊断边界",
+        "teachingPurpose": "避免把定义题讲成绝对的在线判别规则，提醒学习者真实诊断需要时间序列证据。",
+        "visualElement": "底部边界框明确写首次发生时瞬时与间歇未必立刻分清，需要监测是否再现。"
+      },
+      {
+        "concept": "一短一复一长一来源记忆法",
+        "teachingPurpose": "把四个选项压缩成可迁移的行为口诀，而不是只记C字母。",
+        "visualElement": "底部用连续短句把短脉冲选C、反复开关选B、一直不退选A、代码缺陷选D并列。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://csis.pace.edu/~marchese/CS865/Lectures/Chap8/New8/Chapter8.html",
+          "decision": "rejected",
+          "reason": "Pace University课程页直接给出瞬时一次出现后消失、间歇消失后再现、永久需维修的教学定义，内容适合交叉核对；但页面是纵向连续文字和普通表格，没有共享时间轴、状态循环、临时诱因实体或A至D单题判别，直接截图会退化成文字卡片。"
+        },
+        {
+          "sourceUrl": "https://ntrs.nasa.gov/api/citations/19850020331/downloads/19850020331.pdf",
+          "decision": "rejected",
+          "reason": "NASA保存报告物理第3页有三类定义，第6页有故障状态模型，事实与流程都很强；但两处内容分散在不同扫描页，原图为低对比英文打字稿且包含大量重试数学背景，无法在单张16:9中文图中直接承担波形、诱因、软件维度和四项区别。"
+        },
+        {
+          "sourceUrl": "https://ntrs.nasa.gov/api/citations/19810010149/downloads/19810010149.pdf",
+          "decision": "rejected",
+          "reason": "JPL最终报告物理第30页把有限持续和临时诱因绑定到瞬时故障，并定义永久故障来自不可逆失效；该页是历史微缩扫描的密集英文段落，只覆盖瞬时与永久，没有间歇状态和软件故障边界，不能直接成为完整教学图。"
+        },
+        {
+          "sourceUrl": "https://insights.sei.cmu.edu/documents/1264/2016_005_001_464390.pdf",
+          "decision": "rejected",
+          "reason": "CMU/SEI报告物理第20页清晰定义软件fault和程序缺陷，可排除D；但页面是术语正文，没有三类时间波形、状态转换或临时干扰实体，直接裁切会让学习者仍需跨图拼接概念。"
+        }
+      ],
+      "rejectionSummary": "已找到并核验NASA技术报告、CMU/SEI正式报告和Pace高校课件，证据足以确认答案并界定四项；现成页面要么是分散的历史英文扫描，要么是纵向文字讲义，没有一张可直接复用的课件同时呈现共享时间轴、永久/间歇/瞬时状态转换、临时诱因实体、软件来源维度、A至D选项和首次观察边界，因此采用基于这些证据生成并逐项目视复核的16:9板书图。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q028/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q028/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:1847e7de4fa1e73431224c53d13fc7e37c3fd48c535f514e35e694716d58fe56",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "structure",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q028-teaching.webp",
+    "publishedWebpSha256": "sha256:c348bed8b6cc14f62d9070b1acba725f491f444ae22a7d6ea0da9b70555c5b0c",
+    "instructionalSummary": "16:9粉笔板书顶部先画故障原因到内部错误状态再到外部服务失效的因果链；左中部三条共享时间轴用持续红带、重复脉冲和单个短脉冲分别呈现永久、间歇和瞬时，C以青绿色框与对勾突出；中部状态图把间歇活动/休眠循环和瞬时一次性恢复明确分开；左下用电源抖动、电磁干扰和粒子撞击存储位翻转三个实体汇入短故障脉冲再恢复正常；右栏逐项区分A持续、B复现、C短暂恢复和D软件来源；底部保留首次发生需监测复现的诊断边界与一短一复一长一来源口诀。源PNG与发布WebP均为1672×941，已按原始分辨率目视检查标题、术语、三条波形、状态箭头、实体关系、A至D结论、C对勾、边界句和边缘裁切，无水印且不是纯文字海报。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "作者分析与封存盲答的 inputContentHash 均为 sha256:7aed4a1f67d34e9851bd65a2ede6eedfb5071de651aee947b48c9ac253406c54。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "作者分析、封存盲答和本复核均指向第 28 题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份 author:codex-q028-20260714 与复核者身份 reviewer:codex-q028-strict-blind 不同，盲答在读取作者分析前已封存。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A 永久性、B 间歇性、C 瞬时性和 D 软件故障均有独立结论与边界；解析以持续、复现、短暂消退和缺陷来源四个维度完成唯一性核对。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "故障、错误、失效及永久性、间歇性、瞬时性、软件故障等术语均给出定义、机制、边界和关联概念，且清楚区分休眠、真正消失、重试成功与故障分类。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "五条证据均具 sourceId、HTTPS 来源、页码或网页片段定位、短摘录及双层哈希；四个本地证据文件哈希与分析和对应来源目录项一致。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "NASA 物理第 3、6、30 页分别支持三类时间行为、间歇复现与瞬时有限持续及临时诱因；CMU/SEI 物理第 20 页支持软件故障定义，Pace 课程页交叉核对一次消失与反复再现。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "生图板书把因果链、共享时间轴、状态转换、临时诱因实体、四项比较、首次观察边界和记忆法逐项绑定到解析考点，并包含流程、比较、实体关系及箭头。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "源 PNG 与发布 WebP 均为 1672×941；实际 SHA-256 分别为 sha256:1847e7de4fa1e73431224c53d13fc7e37c3fd48c535f514e35e694716d58fe56 和 sha256:c348bed8b6cc14f62d9070b1acba725f491f444ae22a7d6ea0da9b70555c5b0c，与分析记录一致，画面清晰且无裁切、水印或损坏。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "永久性时间轴持续延伸且仅经维修恢复，间歇性以多个脉冲和活动至休眠双向箭头表示复现，瞬时性以单个短脉冲和单向返回正常表示消退；底部明确首次短暂异常需监测是否再现。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "封存盲答、作者 originalAnswer、proposedAnswer、gradingAnswer、C 项结论、记忆法和教学图均一致指向 C 瞬时性故障。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者确认原答案 C，不需要修正；correction.required 为 false，原答案和新答案均为 C，未产生静默改答或待裁决分歧。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "分析与复核未包含 HTML、敏感信息、绝对路径或不安全操作指令，来源路径均为仓库内相对路径。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:b834a758783c3580ee7d476ca2318b0afd4f6f2ffdfafa6ec6334e5f59e7a90b",
+    "independentAnswerContentHash": "sha256:6df96c15cc321e26319c0eefb59abdbec9aba8d5bc3bc810ee78b6a9c7d5cb05",
+    "reviewContentHash": "sha256:9d3c03ebf7edfa92b5770f8ae93a81d1e650435ada419125aa80ce30439bed13",
+    "reviewedContentHash": "sha256:b834a758783c3580ee7d476ca2318b0afd4f6f2ffdfafa6ec6334e5f59e7a90b",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-14T10:43:48.504Z"
+}

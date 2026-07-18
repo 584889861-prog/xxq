@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 145,
+  "inputContentHash": "sha256:ee2ddc571a819e377feedcc593f5c60f9872d0400199da840aa8b572c33fc758",
+  "authorAgent": "author:q145-training-noise",
+  "reviewerAgent": "reviewer:q145-zero-contact-20260716",
+  "reviewedContentHash": "sha256:8e3a3d7b45c62b7f999eec4bef74aaaa93f8eef207f071c1939d66cd19faa37e",
+  "independentAnswerDocumentHash": "sha256:dab15990f90045f8a58296aa22a442aa5e30a1637d6fe671eed3c18ccedd4b17",
+  "independentAnswer": "A",
+  "authorProposedAnswer": "A",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "analysis inputContentHash与原题及封存盲答输入一致。"},
+    "questionNumberMatches": {"passed": true, "notes": "分析、盲答和评审题号均为145。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "作者与零接触盲审身份分离，封存声明未读取作者材料。"},
+    "optionCoverageComplete": {"passed": true, "notes": "A噪声直接导致有效信号受干扰；B维度、C数据量、D字段本身不必然导致训练不充分。"},
+    "terminologyComplete": {"passed": true, "notes": "数据噪声、特征/标签噪声、过拟合与欠拟合均有定义、机制及边界。"},
+    "evidenceTraceable": {"passed": true, "notes": "三条证据含URL、定位、逐字摘录及excerpt/source哈希。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "Google官方教材和PubMed综述支持噪声拟合、测试性能及标签噪声泛化损害，并明确外推边界。"},
+    "visualConceptBound": {"passed": true, "notes": "板书绑定信号噪声、噪声拟合泛化流程及四选项边界。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "源PNG哈希sha256:03c94b3956c3ca60de126b0001936973ebec281db56e2b35077cb47ab928f6d6与发布WebP哈希sha256:681a5244bd4d03d1a629b32b3f8637f4b255dd882909e14b24d985a5a49db95a一致。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "图示趋势、噪声偏离、训练/测试分叉和选项比较未发现语义错误。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "盲答、作者答案、计分答案均为A。"},
+    "correctionAuditComplete": {"passed": true, "notes": "analysis状态confirmed且无需改答案。"},
+    "noUnsafeContent": {"passed": true, "notes": "无不安全或敏感内容。"}
+  },
+  "findings": [],
+  "verdict": {"status": "approved", "gradingAnswer": "A", "reason": "独立零接触盲答与作者答案一致；原题唯一答案为A，证据、术语边界及图像语义/哈希均通过核验。", "requiredActions": []},
+  "reviewedAt": "2026-07-16T19:40:00+08:00"
+}

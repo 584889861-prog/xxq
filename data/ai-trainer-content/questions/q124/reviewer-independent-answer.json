@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 124,
+  "inputContentHash": "sha256:29585a613c573027f791d36d5b931aa33318eca9d0b4b238188688cafc08f1b3",
+  "reviewerAgent": "reviewer:q124-zero-contact-blind-20260716",
+  "reviewStage": "blind-independent-answer",
+  "independentAnswer": "B",
+  "confidence": "high",
+  "rationale": "TensorFlow 官方安装资料同时列出 CPU 安装路径和多个受支持 Python 版本的发行包；借助彼此隔离的虚拟环境，可以针对不同受支持的 Python 版本分别安装 TensorFlow，因此 B 正确。A 错在把 GPU 当成安装前提，C 错在把 Python 2.x 当成唯一版本，D 错在把安装数量限制为一台计算机；三项的“只能”均不成立。",
+  "uncertaintyReasons": [
+    "B 必须理解为在多个相互隔离且各自处于当前 TensorFlow 支持矩阵内的 Python 环境中分别安装，不表示任意 Python 版本都兼容，也不表示同一个环境同时运行多个 Python 解释器。"
+  ],
+  "blindReviewDeclaration": {
+    "authorAnalysisRead": false,
+    "authorIdentityKnown": false,
+    "allowedInputs": [
+      "question",
+      "questionType",
+      "options"
+    ]
+  },
+  "createdAt": "2026-07-16T07:52:19.7869780+08:00"
+}

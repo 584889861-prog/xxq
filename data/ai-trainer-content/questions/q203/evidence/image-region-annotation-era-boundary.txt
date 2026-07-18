@@ -1,0 +1,29 @@
+第203题证据包：图像区域标注的教材历史口径与现代工作流
+
+来源1：电子工业出版社《数据标注工程——概念、方法、工具与案例》官方图书页
+URL：https://cbjj.phei.com.cn/module/goods/wssd_content.jsp?bookid=57527
+定位：官方目录，第3章“图像数据标注”，3.4 图像区域标注（第69页）；出版时间2021年
+摘录：第3章 图像数据标注；3.4 图像区域标注 69。
+核验说明：公开页只能确认题干属于2021年教材章节，不能看到第69页逐字正文，因而只能作为课程时代与章节定位，不能伪称它直接证明A。
+
+来源2：CVAT 官方文档 — Automatic Annotation Overview
+URL：https://docs.cvat.ai/docs/annotation/auto-annotation/automatic-annotation/
+定位：Overview
+摘录：Automatic annotation in CVAT is a tool that you can use to automatically pre-annotate your data with pre-trained models.
+核验说明：现代工具能用预训练模型自动生成预标注，并支持掩码转多边形、阈值及ROI；“现在主要是手动”已不能脱离年代和场景作为普遍事实。
+
+来源3：Label Studio 官方文档 — Machine Learning Integration
+URL：https://labelstud.io/guide/ml
+定位：Pre-annotations/predictions、Interactive pre-annotations、Smart tools
+摘录1：To automatically pre-label data with predictions, ... enable Annotation > Use predictions to prelabel tasks.
+摘录2：Smart tools can automatically detect and suggest annotations for objects in images, which annotators can then review and refine.
+摘录3：suggested annotations ... annotator can accept, reject, or refine.
+核验说明：常见现代流程是“模型建议/预标注 + 人工接受、拒绝、修正”，既包含自动步骤，也包含人工复核，通常更接近半自动/人机协同；但这不能推出所有项目都以C为唯一答案。
+
+来源4：Kirillov et al., Segment Anything, ICCV 2023
+URL：https://openaccess.thecvf.com/content/ICCV2023/html/Kirillov_Segment_Anything_ICCV_2023_paper.html
+定位：Abstract
+摘录：The model is designed and trained to be promptable, so it can transfer zero-shot to new image distributions and tasks.
+核验说明：提示式分割降低了区域轮廓生成的人工作业量，进一步说明“现在”的答案会随工具能力与项目约束变化。
+
+结论边界：题库原答案A可作为2021教材/传统项目口径保留历史记录；面向2026开放语义，手动、自动和半自动并非互斥且缺少项目规模、模型可用性、精度与审核要求，题目没有唯一可验证答案。正式内容应标记时效歧义，不擅自把A改成C。

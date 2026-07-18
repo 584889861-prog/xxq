@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 484,
+  "inputContentHash": "sha256:47dde084b9bc45bd6df5f251e83bf703a40eb5c936ba6f629c35f8ef1348057b",
+  "authorAgent": "author:q484-ai-definition-boundaries",
+  "reviewerAgent": "reviewer:q484_sensibility_art_blind_20260714",
+  "reviewedContentHash": "sha256:854458d47a15ccded84da581a2486c880f91ec7ed7f0fc7faedeaa3461b9aa10",
+  "independentAnswerDocumentHash": "sha256:23105d3d5edf5a23e86319df21f7db77be5523b6acc3f20c24386abf58326ef2",
+  "independentAnswer": "B",
+  "authorProposedAnswer": "B",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "按当前锁定题干、A/B选项和原答案A复算输入哈希为sha256:47dde084b9bc45bd6df5f251e83bf703a40eb5c936ba6f629c35f8ef1348057b，与输入、作者分析和封存盲答完全一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "输入、作者分析、封存盲答、八条正式证据、视觉说明和本复核文档的题号均为484，目录与题号一致。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份author:q484-ai-definition-boundaries与复核者身份reviewer:q484_sensibility_art_blind_20260714不同；复核者在读取作者分析前已独立封存答案B和high置信度。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A正确与B错误两个判断选项均有逐项分析。A被判为以局部代整体并混淆感知与感性；B则以人工智能学科、人工智能系统多类输出、能力链及子领域边界共同支持，没有遗漏任一选项。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "人工智能、人工智能系统、模拟、感知、感性、认知、行为或决策与控制、情感计算、计算创造力、生成式人工智能、子集与整体共十一组术语均包含定义、机制、边界及关联知识点。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "八条正式证据均包含sourceId、HTTPS地址、定位、短摘录、摘录SHA-256、检索时间、用途边界和支持主张，八个摘录哈希复算全部匹配。来源目录中竞赛通知为unverified且仅允许question-provenance，其余答案事实或课程范围来源均为available并允许相应用途。GB/T 41867-2022、人工智能训练师职业标准和计算创造力论文的已核验PDF哈希分别为sha256:a55584fed654fa1e1c76585a865dc765967037d76c04d1c68d1158f5832f0b37、sha256:7e710003bac84968eab93b7dfe8307affdd67d1ee0f56d6bcfc1f21b4a6ce8c7、sha256:e4748c67ce2101115c071529d83093c59b4161c988c0fd9d5fef11b883c9f778，与目录记录一致。原始题库PDF缺失是单独的题面来源风险，不影响现有答案事实证据的可回溯性。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "GB/T 41867-2022直接给出人工智能学科和人工智能系统定义，明确内容、预测、推荐、决策为并列输出；OECD与UNESCO补充多类输出及推理、学习、感知、预测、规划、控制能力；计算创造力论文明确其为AI子领域，MIT资料把情感计算限定为与情绪相关的计算。职业标准只作课程范围背景。证据共同支持当前题干应判B，且没有把子领域或外在行为相似越界写成机器具有主观感性。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "六组概念绑定分别落到人工智能学科与系统定义链、目标到多类输出的工程闭环、感知到认知再到决策行为的能力链、感知不等于感性、情感计算或计算创造力或生成式AI的子集关系、存在性命题与整体定义差异及A到B纠错。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "提示词、PNG源图和正式WebP均存在且可正常解码。PNG实测哈希为sha256:faf876d1e3c3f8aa636cd10c9a453263246ace288fdff75c24345ae98e0a96de，WebP实测哈希为sha256:2589a7c9765d33f71e5f643811ed5311e400d1f29ebd02c0c8b2fa1197c727b2，均与作者声明一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "已目视核对源图和发布图：艺术图像仅挂在内容输出的小分支，预测、推荐和决策保持并列；感知、认知、决策行为链与感性明确分开；情感计算、计算创造力和生成式AI均位于AI大集合内部。图中完整保留原答案A、建议答案B、定义过窄与术语错位原因，并注明原始PDF若证明转录有误需重做输入审计。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "原答案为A，作者proposedAnswer为B且状态为corrected，封存盲答也为B，因此answerComparison记为agrees。由于A到B属于正式纠错，本复核不直接让新计分答案生效，verdict保持needs-adjudication且gradingAnswer为null，等待第三代理裁决。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者纠错审计完整保留originalAnswer=A、newAnswer=B、定义过窄与感知或感性术语错位原因，并关联国家标准、多类AI输出、能力范围、计算创造力子领域和情感计算边界证据。纠错链完整，但按工作流仍需第三代理裁决后生效。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "正式分析、证据、提示词和视觉说明仅使用公开HTTPS来源及仓库相对资产路径，未发现HTML脚本、敏感凭据、密钥、Cookie、危险URL或可执行注入。"
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "code": "ORIGINAL_QUESTION_ARTIFACT_UNAVAILABLE",
+      "message": "仓库没有原始题库PDF工件及其SHA-256，现有竞赛通知也只确认竞赛与技术文件发布背景，不能证明第484题当前文字“感性和艺术”一定是原文而非OCR或二次转录结果。该风险限制题面来源追溯，但不改变当前已锁定输入的字面判定，也不削弱独立答案B与作者答案B的一致性。",
+      "requiredAction": "后续取得原始PDF时，核对登记的第63页、源题号113及原答案；若题面文字不同，必须重新生成inputContentHash并从作者分析开始重跑审计。在原件出现前保留此来源风险记录，不据此恢复A或把当前锁定文本降为疑义。"
+    }
+  ],
+  "verdict": {
+    "status": "needs-adjudication",
+    "gradingAnswer": null,
+    "reason": "封存盲答与作者分析独立一致选择B，且内容、证据和视觉质量门禁全部通过。当前题干使用“人工智能是……”作整体定义，却只给出人类感性和艺术两个局部方向。GB/T 41867-2022把人工智能界定为人工智能系统相关机制和应用的研究与开发，并把AI系统描述为面向目标产生内容、预测、推荐或决策等输出的工程系统；艺术只是内容输出的可能子类。UNESCO列出的推理、学习、感知、预测、规划和控制进一步证明题干遗漏大量AI能力。“感知”是处理环境信号的技术能力，不等于情绪、直觉或审美语境的“感性”；MIT情感计算与Colton、Wiggins计算创造力资料又分别表明情绪处理和创造系统是特定研究方向，不能反推AI整体定义。故在当前锁定文本下，原答案A改为B具有高置信度事实依据。原始题库PDF缺失只意味着不能排除未来发现转录错误；若原文不同，应产生新输入哈希重新审计，而不是改变当前输入的判定。尽管作者与复核者答案一致，A到B仍是计分答案纠错，必须由身份独立的第三代理裁决后才能生效，因此本阶段保持gradingAnswer=null。",
+    "requiredActions": [
+      "由与作者、复核者身份均不同的第三方代理裁决原答案A改为B；若认可，应在裁决中完整保留原答案、新答案、纠错原因和证据，并将B设为最终计分答案。裁决前保持gradingAnswer为null。",
+      "保留原始题库PDF缺失的来源风险；日后取得原件且发现题面不同，按新题干重新生成输入哈希并重跑全流程。"
+    ]
+  },
+  "reviewedAt": "2026-07-14T04:52:02.0829611+08:00"
+}

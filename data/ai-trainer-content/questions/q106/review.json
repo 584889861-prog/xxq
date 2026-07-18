@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 106,
+  "inputContentHash": "sha256:ac0bdcbaef0e137d3d8a6cb5e3ad54266719026b90cf1829ee0afed6788aa612",
+  "authorAgent": "author:q106-dataset-record-terminology-20260716",
+  "reviewerAgent": "reviewer:q106-zero-contact-20260716",
+  "reviewedContentHash": "sha256:4ca50aa2ff5d4714db922d4b6eae9da38628071dd2525b33b31a4660be944842",
+  "independentAnswerDocumentHash": "sha256:b34124b6d3a331cb0f3a20266af346f2bd51a6058158e76552424ba09c71236e",
+  "independentAnswer": null,
+  "authorProposedAnswer": null,
+  "answerComparison": "ambiguous",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "不可变输入、作者分析与封存盲答均声明同一输入哈希 sha256:ac0bdcbaef0e137d3d8a6cb5e3ad54266719026b90cf1829ee0afed6788aa612；题号、单选题型、题干、A 至 D 四个选项及历史原答案 A 一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "不可变输入、作者分析、封存盲答、十二条证据、提示词、PNG 源图、发布 WebP 与本复核文档均绑定第 106 题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份 author:q106-dataset-record-terminology-20260716 与复核者身份 reviewer:q106-zero-contact-20260716 不同；复核者在读取作者分析前已封存 independentAnswer=null、high 置信度及零接触声明。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A 特征、B 数字、C 图片、D 视频均有逐项分析。A 是属性、列或特征向量元素，B 是值或编码，C/D 是数据模态或样本组件；正确的行级术语样本、实例、示例或观测没有出现在选项中，因此四项均不能成为唯一正确答案。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "数据集、样本/实例/示例/观测、特征、特征向量、标签、数据模态、记录与行均给出定义、机制、边界和关联概念；准确区分行级条目、列级属性、单元格值、可选标签和内容模态，也说明 sample 在统计学与机器学习中的语境差异。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "十二条证据均关联 source catalog 中五个有效 sourceId，具有 scikit-learn、Google for Developers、TensorFlow 和 PyTorch 官方 HTTPS 地址、章节定位、连续短摘录、摘录哈希、本地工件哈希、检索时间、用途边界和支持主张。已逐条复算十二个 excerptSha256、五个本地证据工件 SHA-256，并核对 source catalog 的路径及 artifactSha256，全部一致。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "scikit-learn 官方术语表把单个特征向量称为 sample，并列出 instance、data point、observation 同义表达，同时明确样本是行、特征是列或向量元素；Google 官方术语表把 example 定义为一行特征值及可选标签，并把 feature vector 定义为构成 example 的特征值数组；Google 入门材料把 example 类比为电子表格单行；TensorFlow 说明 Dataset element 可由一个或多个组件组成，图片与标签可共同构成 training example；PyTorch 说明 Dataset 保存 samples 及标签，图片只是 example 的组成。证据直接支持 null 与 ambiguous，未支持 A。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "正式板书完整绑定对象/事件到特征提取、特征向量、可选标签、单个样本及数据集的流程，行与列的粒度差异，数据集—样本—特征向量—特征的嵌套层级，数字/图片/视频的模态边界，四项均错误及两条修题路径；流程、层级、比较、实体、数据关系与箭头均可见。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "提示词、PNG 源图和发布 WebP 均存在且可解码；两图均为 1600×1000。PNG 实算哈希为 sha256:9bd09ba47f7fd22ebf3101fbd0332f9a6c8ab3dab2564fd43a98a348fe91c2f7，WebP 实算哈希为 sha256:00307889f9146fcf839ed5967773892256c193b8d25a87077a9b4a1a7803bb05，与作者分析一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "已按原始分辨率逐字核对 PNG 与 WebP：顶部明确写出现有选项无唯一正确答案、缺少样本/实例/示例；主流程把一个完整 x 与可选 y 组合为样本，并把多条样本堆叠成 Dataset；表格把整行括为一条记录/样本，把整列括为特征；数字、图片、视频都流向样本内容/组件。A、B、C、D 四卡全部使用红色叉号，没有绿色勾、绿色卡或任何现有字母被突出为正确项；修题区明确建议新增样本选项或改问某个属性。未发现乱码、错误箭头或强行标答案字母。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "输入如实保留历史原答案 A；作者将 proposedAnswer 与 gradingAnswer 置为 null 并标记 ambiguous，封存独立答案也是 null。推理结论、四项解析、记忆口诀、视觉顶部边界、四个红叉和修题建议均保持当前四项无正确答案，没有静默改成 A 或另一字母，因此 answerComparison 为 ambiguous。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者保留 originalAnswer=A，同时记录 correction.required=false、newAnswer=null、reason=null、evidenceIds=[]，因为当前状态是选项缺失导致的疑义而非已确认的新字母答案。若把 A 改为样本/实例/示例或改写题干，都会改变锁定输入，必须重新计算 inputContentHash 并重跑完整流程。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "分析、证据、提示词和视觉说明仅使用官方公开资料、普通教学文本与仓库相对资产路径；未发现 HTML 脚本、敏感凭据、Cookie、密钥、父目录跳转、危险 URL、仓库外绝对路径或可执行注入。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "ambiguous",
+    "gradingAnswer": null,
+    "reason": "封存盲答与作者分析独立一致认为当前四项无唯一正确答案。官方术语资料把数据矩阵的一行称为 sample、instance、data point、observation 或 example；feature 则是描述样本的属性、特征向量元素或数据矩阵的一列。数字是值或编码，图片和视频是数据模态或样本组件，也都不是一条记录的通用角色名称。因此历史原答案 A 混淆行级样本与列级特征，不能继续计分；当前必须保持 gradingAnswer=null 和 ambiguous。十二条官方证据、五个证据工件、source catalog、作者分析哈希及两张正式图资产均复算一致，图中 A/B/C/D 全部红叉且没有强行高亮任何字母，无内容返工 finding。",
+    "requiredActions": [
+      "由未参与作者写作和本次两阶段复核的第三名独立代理完成最终裁决；裁决前保持 gradingAnswer=null，并将第 106 题排除普通计分。",
+      "若保留原题语义，应新增或替换为“样本（实例/示例）”选项；若保留 A“特征”为答案，则必须把题干改为询问描述对象的某个属性。",
+      "任何题干或选项修订都会改变锁定输入，必须重新计算 inputContentHash，并重跑作者分析、零接触盲答、正式复核和裁决流程。"
+    ]
+  },
+  "reviewedAt": "2026-07-16T08:37:13.4533990+08:00"
+}

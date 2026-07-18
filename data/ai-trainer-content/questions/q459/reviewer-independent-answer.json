@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 459,
+  "inputContentHash": "sha256:2d152740cbe2e0bc6a63cb9119ec81b1c525499bc94b2f45bc9c65087523c231",
+  "reviewerAgent": "reviewer:q459_blind_20260714",
+  "reviewStage": "blind-independent-answer",
+  "independentAnswer": null,
+  "confidence": "low",
+  "rationale": "Embedding层的标准作用是把离散索引映射为固定维度的稠密向量；这些数值通常是学习得到的特征表示，并不天然具有类别logit或类别概率的语义。对于单个对象，该向量可以不经过额外特征提取而直接送入Linear或Dense分类头，因此若“直接用于分类任务”是指作为分类器的输入特征，A可以成立；但分类头仍负责把embedding维度映射到类别维度。对于逐token分类，Embedding输出保留序列轴，可对每个token的向量应用共享分类头，得到逐token类别logit；这仍不是原始Embedding向量自身完成分类，并且很多任务还需要上下文编码器。对于整段序列分类，Embedding通常输出形如批次、序列长度、embedding维度的张量，需要池化、序列编码或选取汇聚位置形成样本级表示，再接分类头；TensorFlow官方文本分类教程正是Embedding后接GlobalAveragePooling1D和Dense sigmoid。分类损失通常要求每个样本或token具有类别数维度的logit或概率，而Embedding的output_dim由表示空间决定，未必等于类别数。只有在特别设计为类别数维、按分类目标训练并明确把其坐标解释为logit时，原始向量才可能直接充当分类输出，但这不是普通Embedding层的固有语义。题干未说明分类粒度，也未说明“直接”是否允许分类头，因而无法唯一判定A或B。",
+  "uncertaintyReasons": [
+    "“直接用于”可能表示直接作为分类器输入特征，也可能表示无需分类头即可作为最终类别输出，两种语义结论相反。",
+    "题干未区分单对象分类、逐token分类和整段序列分类，三者对输出形状与聚合步骤的要求不同。",
+    "题干未给出Embedding输出维度、类别数、激活函数、损失函数或类别坐标语义，无法把表示向量认定为logit或概率。",
+    "题干未说明是否允许Linear或Dense分类头、池化层或上下文编码器，因此不能确定A所称的“直接”包含哪些处理。"
+  ],
+  "blindReviewDeclaration": {
+    "authorAnalysisRead": false,
+    "authorIdentityKnown": false,
+    "allowedInputs": [
+      "question",
+      "questionType",
+      "options"
+    ]
+  },
+  "createdAt": "2026-07-14T03:02:48.713+08:00"
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 154,
+  "inputContentHash": "sha256:6ca395e78a2a3252e4eed527ecc8079061cec7ef2c976c0b14f3260e50287aac",
+  "authorAgent": "author:q154-labelimg-python-stack",
+  "reviewerAgent": "reviewer:q154-blind-review",
+  "reviewedContentHash": "sha256:434d9b2b65d897db3a2891a239d8c443e2a519d78356da2ccb35e1bd8da5047f",
+  "independentAnswerDocumentHash": "sha256:6ea8c4344e678e84210d3419a52d4da072feb5d72ba17dbc14f172ba4ac1c020",
+  "independentAnswer": "D",
+  "authorProposedAnswer": "D",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "analysis与封存盲审文档输入哈希一致。"},
+    "questionNumberMatches": {"passed": true, "notes": "题号154与q154目录一致。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "作者与复核者身份不同，盲审声明两项author均为false。"},
+    "optionCoverageComplete": {"passed": true, "notes": "A Java、B C++、C C、D Python四项均有分析且D正确。"},
+    "terminologyComplete": {"passed": true, "notes": "LabelImg、Python应用层、Qt/PyQt、lxml与标注格式均给出定义、机制、边界及关联概念。"},
+    "evidenceTraceable": {"passed": true, "notes": "5条官方仓库证据均含evidenceId、HTTPS来源、定位、摘录哈希。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "官方README直接支持Python实现、Qt界面、PyQt5依赖及python3 labelImg.py入口。"},
+    "visualConceptBound": {"passed": true, "notes": "板书绑定界面、Python/PyQt/Qt/lxml分层、运行到格式流程及四选项边界。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "提示词、PNG源图和发布WebP均已登记哈希与尺寸。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "图示层次与箭头准确表达Python应用经PyQt使用Qt并输出多种标注格式。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "独立答案、作者答案、原答案、计分答案均为D。"},
+    "correctionAuditComplete": {"passed": true, "notes": "confirmed且无需纠错，原新答案均为D。"},
+    "noUnsafeContent": {"passed": true, "notes": "文本与资产未发现HTML、密钥、隐私或不安全链接。"}
+  },
+  "findings": [],
+  "verdict": {"status": "approved", "gradingAnswer": "D", "reason": "盲审答案与作者答案一致；证据、术语层次、四选项判别、板书语义及资产完整性均通过。", "requiredActions": []},
+  "reviewedAt": "2026-07-16T22:10:00+08:00"
+}

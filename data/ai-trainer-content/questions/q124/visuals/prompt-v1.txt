@@ -1,0 +1,8 @@
+Use case: scientific-educational
+Asset type: 人工智能刷题解析板书图
+Primary request: 生成一张 1600×1000 横版中文手绘白板教学图，主题是“TensorFlow 安装边界：硬件、Python版本与隔离环境”。用于单选题解析，答案 B，但必须明确 B 的适用边界。必须有流程图、兼容矩阵、时间轴和选项对比，不是文字海报。
+Scene/backdrop: 温暖白色实体白板，深蓝马克笔主线，绿色仅用于正确选项 B，红色用于错误的绝对化断言，橙色用于兼容性警告。
+Composition/framing: 左上画安装决策树：选择 TensorFlow 版本 → 查 Python/OS/架构 wheel 兼容矩阵 → 为不同 Python 解释器分别创建 venv → pip 安装对应 TensorFlow → CPU 或 GPU 验证。右上画硬件分叉：CPU 可运行；GPU 需要平台与 CUDA/驱动条件；一台或多台机器均可部署。中央画“多环境并存”结构：Python 3.10→venv A→TF版本A，Python 3.11→venv B→TF版本B，互相隔离；注明同一环境不是任意版本混装。右侧画版本时间轴：早期 Python 2.7 支持 → 现代 TensorFlow 使用受支持的 Python 3.x，具体版本随TensorFlow变化。下部四个选项卡：A“只能在 GPU 下安装”红色错误；B“可在不同版本 Python 上同时安装”绿色正确并加橙色边界“分别在兼容的隔离环境中”；C“只能在 Python 2.x 下安装”红色错误；D“只能安装在一台计算机上”红色错误。
+Required structures: TensorFlow版本×Python×OS/架构×CPU/GPU兼容矩阵；多个venv隔离盒子；CPU/GPU分叉；单机/多机/容器部署分支；版本时间轴；绝对词“只能”陷阱；安装与验证流程箭头。
+Text (verbatim): “TensorFlow 安装边界：硬件、Python版本与隔离环境”, “查兼容矩阵”, “创建隔离环境”, “pip install tensorflow”, “CPU 验证”, “GPU 验证”, “Python 3.10 → venv A → TensorFlow A”, “Python 3.11 → venv B → TensorFlow B”, “同一环境不能任意混装”, “A 只能在 GPU 下安装”, “B 可在不同版本 Python 上同时安装”, “分别在受支持的隔离环境中”, “C 只能在 Python 2.x 下安装”, “D 只能安装在一台计算机上”, “正确答案 B（有边界）”。
+Constraints: 所有中文清晰可读；流程和图形面积大于文字；兼容矩阵只放少量示例，不承诺任意Python版本；仅B绿色高亮和对勾，A/C/D红色叉；不要把GPU画成安装前提；不要写死会快速过期的完整版本表；无人物、无Logo、无水印。

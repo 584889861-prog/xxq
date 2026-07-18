@@ -1,0 +1,632 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 116,
+  "inputContentHash": "sha256:56265fa97935ae75bbd8091a47a7a8fd68f60d1d1707947bdd98a43c0e515e79",
+  "authorAgent": "author:q116-tensorflow-advantages-tradeoffs-20260716",
+  "reviewerAgent": "reviewer:q116-zero-contact-blind-20260716",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "A",
+  "authorAnswer": "A",
+  "reviewerAnswer": "A",
+  "finalAnswer": "A",
+  "gradingAnswer": "A",
+  "correction": {
+    "required": false,
+    "originalAnswer": "A",
+    "newAnswer": "A",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "机器学习与深度学习",
+    "knowledgePoint": "TensorFlow 的优势、局限与跨平台部署",
+    "secondaryChapter": "执行模式、数值计算、语言 API 与模型可移植性",
+    "difficulty": "中等",
+    "tags": [
+      "TensorFlow",
+      "高性能数值计算",
+      "可移植性",
+      "多语言 API",
+      "Eager Execution",
+      "Graph Execution",
+      "tf.function",
+      "SavedModel",
+      "部署",
+      "技术权衡"
+    ]
+  },
+  "explanation": {
+    "examPoint": "本题考查否定式单选题中的优势识别，并要求把平台级优势与条件性局限分开。作答时先锁定‘不属于’这一否定词，再分别验证数值性能、可移植性和多语言生态，最后用 eager 与 graph 的权衡解释为什么 A 是答案但不能被扩写成对整个 TensorFlow 的绝对评价。",
+    "reasoningSteps": [
+      "先处理题目逻辑：题干问‘不属于优点’，因此要选唯一的负面或不成立表述，而不是选择自己最熟悉的优势。",
+      "核对平台定义：TensorFlow 官方基础指南把它定义为端到端机器学习平台，说明选项应从平台提供的计算、模型与部署能力来判断。",
+      "判断 B：官方指南把多维数组数值计算列为基础能力，并说明正确配置后可用 GPU 很快执行操作，因此高性能数值计算可归为优势。",
+      "为 B 加条件：图执行通常带来更好性能，也能并行和跨设备高效运行，但官方用 tends to，并说明具体加速取决于计算类型；优势不是无条件性能承诺。",
+      "判断 C：官方图执行指南说明图可以脱离 Python 环境保存、运行和恢复，适用于移动应用、嵌入式设备和后端服务器，直接支持可移植性。",
+      "进一步验证 C：SavedModel 包含训练参数与计算，无需原始建模代码即可运行，并可用于 TFLite、TensorFlow.js、TensorFlow Serving 或 TensorFlow Hub，形成跨目标部署链。",
+      "判断 D：TensorFlow 官方 API 总览明确写出存在多种语言 API，可用于构建和执行 TensorFlow 图，因此‘支持多种语言’可作为生态和集成优势。",
+      "为 D 加边界：官方同时说明 Python API 最完整、最易用，非 Python API 不受同等 API 稳定性承诺覆盖；多语言支持不等于功能、维护状态和稳定性完全对等。",
+      "判断 A 的字面语义：‘灵活性低’本身是负面描述，不可能与 B、C、D 一样作为优势；官方还把 eager 界面称为直观、灵活，并称图具有很大的灵活性。",
+      "解释 A 的技术歧义：tf.function 图不能表示 eager Python 程序中的全部内容，追踪和重追踪可能有开销，Python 副作用可能表现异常，因此图模式确实有语义限制。",
+      "区分整体和局部：平台通过 eager 模式提供开发便利与灵活性，通过 graph 模式换取性能与部署能力；某一执行模式的约束不能直接扩展为整个 TensorFlow 的‘灵活性低’。",
+      "结论：按题目要求选 A；记忆时使用‘B 计算、C 部署、D 语言是优势，A 是笼统负面项’，同时保留性能、兼容性和图语义均有条件的专业边界。"
+    ],
+    "terminology": [
+      {
+        "term": "TensorFlow",
+        "definition": "一个端到端机器学习平台，提供张量数值计算、自动微分、模型构建训练、导出与多目标运行能力。",
+        "mechanism": "开发阶段可以用 eager 逐操作执行，也可以通过 tf.function 构建 TensorFlow 图；模型和计算可导出为 SavedModel，再接入服务端、移动/嵌入式或 Web 运行环境。",
+        "boundary": "平台能力不代表所有算子、设备、语言 API 和导出目标完全等价；具体性能、兼容性、安全性与稳定性仍需按版本和工作负载验证。",
+        "relatedConcepts": [
+          "张量",
+          "自动微分",
+          "Keras",
+          "tf.function",
+          "SavedModel"
+        ]
+      },
+      {
+        "term": "高性能数值计算",
+        "definition": "利用多维数组运算、优化后的算子、计算图和加速硬件高效执行数学计算的能力。",
+        "mechanism": "TensorFlow 把计算表示为张量操作，图优化可做常量折叠、公共子表达式消除和设备并行，CPU、GPU、TPU 等执行后端承担具体算子。",
+        "boundary": "高性能是条件性优势。小计算可能受调用和追踪开销支配，无 GPU 实现的算子可能回退到 CPU，不能把框架能力等同为每个程序必然更快。",
+        "relatedConcepts": [
+          "GPU",
+          "TPU",
+          "Grappler",
+          "并行执行",
+          "算子内核"
+        ]
+      },
+      {
+        "term": "Eager Execution",
+        "definition": "TensorFlow 操作由 Python 逐操作立即执行并返回结果的执行方式，是 TensorFlow 2 的默认交互模式。",
+        "mechanism": "每次调用直接运行相应操作，便于检查中间值、使用调试器和编写符合直觉的控制逻辑。",
+        "boundary": "eager 更直观、灵活，但频繁跨 Python 边界可能影响性能，也不能直接提供与图执行相同的可部署性。",
+        "relatedConcepts": [
+          "即时执行",
+          "Python 调试",
+          "tf.function",
+          "Graph Execution"
+        ]
+      },
+      {
+        "term": "Graph Execution",
+        "definition": "把张量操作及数据依赖表示为可保存、优化和执行的 TensorFlow 计算图。",
+        "mechanism": "编译器和运行时可分析图结构、优化节点、并行独立子图并把计算分配到多个设备；图还能在没有 Python 解释器的环境运行。",
+        "boundary": "图执行不能原样表达全部 Python 语义，控制流、对象状态和副作用需要遵守 TensorFlow 图规则或经 AutoGraph 转换。",
+        "relatedConcepts": [
+          "tf.Graph",
+          "图优化",
+          "设备放置",
+          "可移植性",
+          "SavedModel"
+        ]
+      },
+      {
+        "term": "tf.function",
+        "definition": "把 Python 函数中的 TensorFlow 操作追踪为与 Python 运行时相对独立的数据流图的转换工具。",
+        "mechanism": "首次遇到某组输入类型和形状时进行 tracing，生成并缓存 ConcreteFunction；后续匹配调用复用图执行以获得性能和部署收益。",
+        "boundary": "它不是任意 Python 程序编译器。输入签名变化可能触发重追踪，外部可变对象、列表追加和普通 print 等 Python 副作用可能不按逐次调用执行。",
+        "relatedConcepts": [
+          "Tracing",
+          "ConcreteFunction",
+          "AutoGraph",
+          "input_signature",
+          "Python 副作用"
+        ]
+      },
+      {
+        "term": "Retracing",
+        "definition": "tf.function 因遇到现有图无法处理的新输入类型、形状或 Python 参数而重新生成图的过程。",
+        "mechanism": "TensorFlow 为新的函数签名创建和缓存另一个 ConcreteFunction，以保持对应输入的执行正确性。",
+        "boundary": "重追踪有建立图的成本；它不等同于模型重新训练。频繁重追踪可能降低性能，可通过稳定输入签名、张量参数等方式控制。",
+        "relatedConcepts": [
+          "Tracing",
+          "输入签名",
+          "缓存",
+          "性能开销",
+          "多态函数"
+        ]
+      },
+      {
+        "term": "可移植性",
+        "definition": "同一模型或计算表示经过导出后能在不同语言运行时、设备或部署环境中执行的能力。",
+        "mechanism": "TensorFlow 图保存计算结构，SavedModel 保存计算、参数和签名；相应工具链再把模型接入 Serving、移动/嵌入式或 Web 环境。",
+        "boundary": "可移植不等于零成本迁移。目标运行时需要支持模型算子、数据类型和版本，自定义算子、资源和预处理逻辑可能需要额外适配。",
+        "relatedConcepts": [
+          "SavedModel",
+          "TensorFlow Serving",
+          "TFLite",
+          "TensorFlow.js",
+          "模型导出"
+        ]
+      },
+      {
+        "term": "SavedModel",
+        "definition": "包含训练参数与 TensorFlow 计算程序的模型交换和部署格式。",
+        "mechanism": "格式保存变量、计算图、签名和必要资源，使运行方无需原始建模代码即可按已导出的接口执行模型。",
+        "boundary": "SavedModel 是模型程序而非纯数据，加载不可信模型存在安全风险；Keras 新工作流的保存格式选择还需遵循当前官方指南。",
+        "relatedConcepts": [
+          "模型签名",
+          "变量",
+          "TensorFlow Serving",
+          "模型安全",
+          "模型序列化"
+        ]
+      },
+      {
+        "term": "多语言 API",
+        "definition": "TensorFlow 为多种编程语言提供构建或执行计算图的接口，包括官方页面列出的 Python、JavaScript、C++ 和 Java。",
+        "mechanism": "不同语言通过其 API 或绑定调用 TensorFlow 运行时、加载图或集成部署服务，从而降低与既有系统的语言边界。",
+        "boundary": "支持层级不相同：Python API 最完整；非 Python API 的稳定性承诺、功能覆盖和更新节奏可能不同，社区绑定与已归档绑定也不能等同为官方同等级支持。",
+        "relatedConcepts": [
+          "Python API",
+          "TensorFlow.js",
+          "C++ API",
+          "Java API",
+          "API 稳定性"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "correct",
+        "reason": "题目要求选不属于优点的表述。‘灵活性低’是唯一笼统负面项，而且官方把 eager 界面称为直观、灵活，把图描述为具有很大的灵活性。图模式确有 Python 语义、追踪和副作用限制，但那是具体权衡，不能把整个 TensorFlow 归纳为低灵活性，因此 A 是考试答案。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "TensorFlow 官方基础指南列出多维数组数值计算，并说明可利用 GPU 快速执行操作；图执行还能优化、并行并高效利用多个设备。因此 B 属于优势。性能提升依赖算子、规模、硬件和追踪行为，不能解读成所有程序都更快。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "官方说明图执行支持 Python 之外的可移植性，图可保存、运行和恢复；SavedModel 又能在不依赖原始建模代码的情况下连接 TFLite、TensorFlow.js 和 TensorFlow Serving 等目标。因此 C 属于优势，但仍需要目标算子、版本和运行时兼容。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "官方 API 总览明确说明 TensorFlow 提供多种语言 API，并列出 Python、JavaScript、C++、Java，因此 D 可以作为集成生态优势。边界是 Python 最完整，其他语言 API 不受同等稳定性承诺覆盖，‘支持’不等于功能完全对等。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "TensorFlow 的端到端机器学习平台定位",
+      "张量数值计算与硬件加速",
+      "eager 与 graph 两种执行语义",
+      "Grappler 图优化与多设备并行",
+      "tf.function 追踪、缓存与重追踪",
+      "SavedModel 的计算、参数和签名",
+      "TensorFlow Serving、移动/嵌入式与 Web 部署",
+      "Python、JavaScript、C++、Java API",
+      "API 完整度、成熟度和稳定性承诺",
+      "平台优势与条件性局限的区分"
+    ],
+    "commonPitfalls": [
+      "忽略题干中的‘不属于’，误选自己最熟悉的 TensorFlow 优点。否定式题目应先把判断条件反转。",
+      "把‘高性能’理解为无条件更快。官方明确使用 tends to，并指出追踪、重追踪和小计算开销可能削弱收益。",
+      "把可移植性理解成模型文件复制后在所有平台立即可用。自定义算子、运行时版本、数据预处理和设备支持仍需核对。",
+      "看到多语言列表就认为所有 API 完全等价。官方明确说明 Python 最完整，非 Python API 不受同等稳定性承诺覆盖。",
+      "把 tf.function 的 Python 语义限制扩大为 TensorFlow 整体低灵活性。eager 和 graph 是不同执行模式，分别强调开发便利与性能部署。",
+      "把 retracing 与重新训练混淆。重追踪是在新函数签名下重新建立图，不是重新学习模型权重。",
+      "忽略模型安全。SavedModel 包含可执行计算，官方提示 TensorFlow 模型是代码，不应加载不可信模型。"
+    ],
+    "memoryAid": "先看否定词：B 是计算快，C 是部署广，D 是语言多；A‘灵活性低’不是优点。再记边界：Eager 偏直观灵活，Graph 偏性能部署，语言和平台并非完全等价。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q116-evidence-01",
+      "sourceId": "tensorflow-basics-performance-q116",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/guide/basics",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "TensorFlow basics — platform definition"
+      },
+      "excerpt": "TensorFlow is an end-to-end platform for machine learning.",
+      "excerptSha256": "sha256:1b18524f359d3a19dbabbc4b9dacfc888eccf46c07da05c09442fe663187318c",
+      "sourceArtifactSha256": "sha256:9540889ab2ae3998c1a98773b6e19f6774bbc31261500bef6acc4f858980f18a",
+      "localRelativePath": "data/ai-trainer-content/questions/q116/evidence/tensorflow-basics-performance.txt",
+      "retrievedAt": "2026-07-16T07:47:34.1280519+08:00",
+      "usageBoundary": "用于 TensorFlow 的平台级定义；端到端不表示所有业务开发、治理和部署工作完全自动化。",
+      "supportsClaims": [
+        "TensorFlow 是机器学习平台",
+        "选项应按平台能力判断",
+        "优势与局限需要在同一平台范围比较"
+      ]
+    },
+    {
+      "evidenceId": "q116-evidence-02",
+      "sourceId": "tensorflow-basics-performance-q116",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/guide/basics",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "TensorFlow basics — supported capabilities"
+      },
+      "excerpt": "Multidimensional-array based numeric computation",
+      "excerptSha256": "sha256:98c945729881ba2a83a8ad0aeba45779b9bb759457e3424a3484ecaa3ec0e19d",
+      "sourceArtifactSha256": "sha256:9540889ab2ae3998c1a98773b6e19f6774bbc31261500bef6acc4f858980f18a",
+      "localRelativePath": "data/ai-trainer-content/questions/q116/evidence/tensorflow-basics-performance.txt",
+      "retrievedAt": "2026-07-16T07:47:34.1280519+08:00",
+      "usageBoundary": "用于多维数组数值计算能力；不单凭此短句声称所有数值计算都具有相同性能。",
+      "supportsClaims": [
+        "TensorFlow 以多维数组为数值计算基础",
+        "B 高性能数值计算有能力层依据",
+        "张量是核心数据表示"
+      ]
+    },
+    {
+      "evidenceId": "q116-evidence-03",
+      "sourceId": "tensorflow-basics-performance-q116",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/guide/basics",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Tensors — accelerator hardware"
+      },
+      "excerpt": "TensorFlow can use accelerator hardware like GPUs to execute operations very quickly.",
+      "excerptSha256": "sha256:f888053dab63ceb35083ddb5fca7d9ee58d177945a4521d5d687c0621e7ebe3c",
+      "sourceArtifactSha256": "sha256:9540889ab2ae3998c1a98773b6e19f6774bbc31261500bef6acc4f858980f18a",
+      "localRelativePath": "data/ai-trainer-content/questions/q116/evidence/tensorflow-basics-performance.txt",
+      "retrievedAt": "2026-07-16T07:47:34.1280519+08:00",
+      "usageBoundary": "用于 GPU 加速能力；原文上下文要求 properly configured，不保证无 GPU 内核的算子或所有工作负载都加速。",
+      "supportsClaims": [
+        "TensorFlow 可利用 GPU 等加速硬件",
+        "B 可以归为平台优势",
+        "高性能依赖正确配置和后端支持"
+      ]
+    },
+    {
+      "evidenceId": "q116-evidence-04",
+      "sourceId": "tensorflow-graphs-portability-flexibility-q116",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/guide/intro_to_graphs",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "What are graphs?"
+      },
+      "excerpt": "graph execution enables portability outside Python and tends to offer better performance.",
+      "excerptSha256": "sha256:c8c2401a2d29a3c661354dee7006db6c123bcdc889b0129b519b8a1ad32fd1da",
+      "sourceArtifactSha256": "sha256:e3b5f7e322616a3c9f49cfbf0111d636c58157abf1883c987ad96be702dc6948",
+      "localRelativePath": "data/ai-trainer-content/questions/q116/evidence/tensorflow-graphs-portability-flexibility.txt",
+      "retrievedAt": "2026-07-16T07:47:34.1280519+08:00",
+      "usageBoundary": "用于图执行的可移植性和通常性能收益；tends to 明确表示并非所有计算都必然加速。",
+      "supportsClaims": [
+        "图执行支持 Python 之外的可移植性",
+        "图执行通常改善性能",
+        "B、C 都可归为优势"
+      ]
+    },
+    {
+      "evidenceId": "q116-evidence-05",
+      "sourceId": "tensorflow-graphs-portability-flexibility-q116",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/guide/intro_to_graphs",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "The benefits of graphs"
+      },
+      "excerpt": "With a graph, you have a great deal of flexibility.",
+      "excerptSha256": "sha256:6938f95926be7e9a968e709b25e2d8fc7ddc17342070f8a8ad71a6f956866d20",
+      "sourceArtifactSha256": "sha256:e3b5f7e322616a3c9f49cfbf0111d636c58157abf1883c987ad96be702dc6948",
+      "localRelativePath": "data/ai-trainer-content/questions/q116/evidence/tensorflow-graphs-portability-flexibility.txt",
+      "retrievedAt": "2026-07-16T07:47:34.1280519+08:00",
+      "usageBoundary": "用于反驳把 TensorFlow 整体概括为低灵活性；该灵活性主要指图可用于多种非 Python 环境，不否认图语义有约束。",
+      "supportsClaims": [
+        "官方把图的跨环境使用描述为很大灵活性",
+        "A 不是优势项",
+        "灵活性需要结合执行模式解释"
+      ]
+    },
+    {
+      "evidenceId": "q116-evidence-06",
+      "sourceId": "tensorflow-graphs-portability-flexibility-q116",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/guide/intro_to_graphs",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "The benefits of graphs — environments"
+      },
+      "excerpt": "mobile applications, embedded devices, and backend servers.",
+      "excerptSha256": "sha256:47a2394a0cebeecb097f9110c5ab5b51e757e03910216c6ed13e46e58cb3f4c6",
+      "sourceArtifactSha256": "sha256:e3b5f7e322616a3c9f49cfbf0111d636c58157abf1883c987ad96be702dc6948",
+      "localRelativePath": "data/ai-trainer-content/questions/q116/evidence/tensorflow-graphs-portability-flexibility.txt",
+      "retrievedAt": "2026-07-16T07:47:34.1280519+08:00",
+      "usageBoundary": "用于官方列举的部署环境；列举不表示同一个二进制无需转换即可覆盖所有目标。",
+      "supportsClaims": [
+        "图可用于移动应用",
+        "图可用于嵌入式设备和后端服务器",
+        "C 可移植性有跨平台实例"
+      ]
+    },
+    {
+      "evidenceId": "q116-evidence-08",
+      "sourceId": "tensorflow-api-languages-q116",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/api_docs",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "API Documentation — language overview"
+      },
+      "excerpt": "TensorFlow has APIs available in several languages both for constructing and executing a TensorFlow graph.\nThe Python API is at present the most complete and the easiest to use\nthe APIs in languages other than Python are not yet covered by the API stability promises.",
+      "excerptSha256": "sha256:f8b98d0f8e31ba947e410d8081a62f559a9e53383fb5075e78053ec19642236b",
+      "sourceArtifactSha256": "sha256:34c4566746fb2bfdec8ac2aec2811181e293057d201594d20cced03e772aaa36",
+      "localRelativePath": "data/ai-trainer-content/questions/q116/evidence/tensorflow-api-languages.txt",
+      "retrievedAt": "2026-07-16T07:47:34.1280519+08:00",
+      "usageBoundary": "用于 TensorFlow 存在多语言 API，并限定 Python 最完整、非 Python API 稳定性承诺不同；不把官方、社区和归档绑定混为同一级别支持。",
+      "supportsClaims": [
+        "TensorFlow 支持多种语言 API",
+        "Python API 最完整，多语言能力并不完全对等",
+        "D 可归为生态优势但需附带稳定性边界"
+      ]
+    },
+    {
+      "evidenceId": "q116-evidence-11",
+      "sourceId": "tensorflow-savedmodel-deployment-q116",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://www.tensorflow.org/guide/saved_model",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Using the SavedModel format — definition"
+      },
+      "excerpt": "It does not require the original model building code to run, which makes it useful for sharing or deploying with TFLite, TensorFlow.js, TensorFlow Serving, or TensorFlow Hub.",
+      "excerptSha256": "sha256:318eebee5a9e8f3ac6b39ebeab257885460458ca5df5530740f71e89fc8c212b",
+      "sourceArtifactSha256": "sha256:2085a0a65b1df0a5ef2b6a444487f85dc5ac3b892ffcdcfb093e034927704447",
+      "localRelativePath": "data/ai-trainer-content/questions/q116/evidence/tensorflow-savedmodel-deployment.txt",
+      "retrievedAt": "2026-07-16T07:47:34.1280519+08:00",
+      "usageBoundary": "用于 SavedModel 无需原始建模代码运行及多种部署目标；仍需兼容的运行时、受支持算子和安全检查。",
+      "supportsClaims": [
+        "SavedModel 可脱离原始建模代码运行",
+        "模型可接入移动、Web 和服务端工具链",
+        "SavedModel 部署能力支持 C 可移植性"
+      ]
+    },
+    {
+      "evidenceId": "q116-evidence-13",
+      "sourceId": "tensorflow-function-tradeoffs-q116",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/guide/function",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Better performance with tf.function — eager mode"
+      },
+      "excerpt": "The user interface is intuitive and flexible",
+      "excerptSha256": "sha256:cc7a424ddfcaa3b60203f556a20b22be00a3519d20ee4a143307d83c52fdd0ba",
+      "sourceArtifactSha256": "sha256:31985cf8a2646dd83ad1db48547162e278f8a564074e6c3d42365631b86de517",
+      "localRelativePath": "data/ai-trainer-content/questions/q116/evidence/tensorflow-function-tradeoffs.txt",
+      "retrievedAt": "2026-07-16T07:47:34.1280519+08:00",
+      "usageBoundary": "用于 TensorFlow 2 eager 用户界面的直观和灵活；后续原文同时说明可能牺牲性能和可部署性。",
+      "supportsClaims": [
+        "eager 模式强调直观与灵活",
+        "A 不能概括 TensorFlow 整体",
+        "执行模式存在灵活性与性能权衡"
+      ]
+    },
+    {
+      "evidenceId": "q116-evidence-14",
+      "sourceId": "tensorflow-function-tradeoffs-q116",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/guide/function",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Better performance with tf.function — transformation goal"
+      },
+      "excerpt": "This will help you create performant and portable models",
+      "excerptSha256": "sha256:fa6798d5862ec8c4b94cf1b67ac392338827bb019e6050f07a6866ece61adbfa",
+      "sourceArtifactSha256": "sha256:31985cf8a2646dd83ad1db48547162e278f8a564074e6c3d42365631b86de517",
+      "localRelativePath": "data/ai-trainer-content/questions/q116/evidence/tensorflow-function-tradeoffs.txt",
+      "retrievedAt": "2026-07-16T07:47:34.1280519+08:00",
+      "usageBoundary": "用于 tf.function 生成性能和可移植模型的目标；不保证每个函数在每种输入下都更快。",
+      "supportsClaims": [
+        "tf.function 服务于性能目标",
+        "tf.function 服务于模型可移植性",
+        "B、C 有同一机制支撑"
+      ]
+    },
+    {
+      "evidenceId": "q116-evidence-15",
+      "sourceId": "tensorflow-function-tradeoffs-q116",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://www.tensorflow.org/guide/function",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Tracing — graph representation boundary"
+      },
+      "excerpt": "a tf.Graph cannot represent all the things that you'd write in an eager TensorFlow program.",
+      "excerptSha256": "sha256:19b12ab1b43904a99d1a1c1b7481203c8586993ef8ff1c0888aae47db81bd290",
+      "sourceArtifactSha256": "sha256:31985cf8a2646dd83ad1db48547162e278f8a564074e6c3d42365631b86de517",
+      "localRelativePath": "data/ai-trainer-content/questions/q116/evidence/tensorflow-function-tradeoffs.txt",
+      "retrievedAt": "2026-07-16T07:47:34.1280519+08:00",
+      "usageBoundary": "用于图不能表示全部 eager Python 语义的边界；该约束属于 tf.function 图模式，不能扩大为 TensorFlow 整体低灵活性。",
+      "supportsClaims": [
+        "Graph 模式有 Python 表示边界",
+        "灵活性需要按执行模式解释",
+        "A 的负面措辞存在局部技术背景但过度概括"
+      ]
+    },
+    {
+      "evidenceId": "q116-evidence-16",
+      "sourceId": "tensorflow-function-tradeoffs-q116",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://www.tensorflow.org/guide/function",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Controlling retracing and Limitations"
+      },
+      "excerpt": "tracing is an expensive operation!\ntf.function has a few limitations by design\nSide effects, like printing, appending to lists, and mutating globals, can behave unexpectedly inside a tf.function",
+      "excerptSha256": "sha256:83244c2f1f5dadc019cfc21edde6b059e291543d6f7076229cdd52b438c8be57",
+      "sourceArtifactSha256": "sha256:31985cf8a2646dd83ad1db48547162e278f8a564074e6c3d42365631b86de517",
+      "localRelativePath": "data/ai-trainer-content/questions/q116/evidence/tensorflow-function-tradeoffs.txt",
+      "retrievedAt": "2026-07-16T07:47:34.1280519+08:00",
+      "usageBoundary": "用于追踪开销、tf.function 设计限制和 Python 副作用；不是说缓存图的正常执行都昂贵，也不能把局部限制扩大为平台整体低灵活性。",
+      "supportsClaims": [
+        "追踪和频繁重追踪存在建立图成本",
+        "tf.function 存在设计性限制",
+        "Python 副作用可能表现异常但不改变 A 的考试判断"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "TensorFlow 的平台定义",
+        "teachingPurpose": "先建立判断范围，避免只从单个 API 或部署工具推断整个框架。",
+        "visualElement": "顶部用张量矩阵流入计算节点的图形连接‘端到端机器学习平台’短定义。"
+      },
+      {
+        "concept": "高性能数值计算",
+        "teachingPurpose": "把 B 落到多维数组、图优化、加速器和多设备执行机制。",
+        "visualElement": "左侧优势第1卡使用矩阵、CPU、GPU、TPU 和并行箭头，并标注图优化、加速器、多设备。"
+      },
+      {
+        "concept": "可移植性与部署流程",
+        "teachingPurpose": "把抽象的 C 转换为从开发到多目标运行的可追踪路径。",
+        "visualElement": "中央 Python / Eager → tf.function 图 → SavedModel 后分叉到服务端、移动/嵌入式和 Web / TensorFlow.js。"
+      },
+      {
+        "concept": "多语言 API",
+        "teachingPurpose": "说明 D 的优势依据，同时避免误解成语言能力完全对等。",
+        "visualElement": "左侧优势第3卡列出 Python、JavaScript、C++、Java，并用‘成熟度不同’小标签限定。"
+      },
+      {
+        "concept": "Eager 与 Graph 的权衡",
+        "teachingPurpose": "用执行模式层级解释灵活性不是单一高低值。",
+        "visualElement": "中央天平左侧写 Eager：直观、灵活，右侧写 Graph：性能、部署。"
+      },
+      {
+        "concept": "tf.function 的具体局限",
+        "teachingPurpose": "保留图不能表示全部 Python 语义、重追踪开销和非 Python API 差异等专业边界。",
+        "visualElement": "右侧三个橙色警示卡分别呈现 Python 语义、Retracing 和 API 稳定性/完整度限制。"
+      },
+      {
+        "concept": "四选项辨析",
+        "teachingPurpose": "让学习者按否定式题干逐项排除 B、C、D，选择唯一非优点。",
+        "visualElement": "底部四张等宽卡中，B、C、D 是灰蓝优势卡，只有 A 灵活性低带绿色边框、对勾和正确答案标签。"
+      },
+      {
+        "concept": "整体结论与边界",
+        "teachingPurpose": "既给出考试答案，又防止形成 TensorFlow 绝对低灵活性的错误概念。",
+        "visualElement": "底部结论条写‘选 A；TensorFlow 整体强调灵活性，但具体图模式存在约束。’"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.tensorflow.org/guide/intro_to_graphs",
+          "decision": "rejected",
+          "reason": "官方图执行指南能逐字核验性能、灵活性和部署环境，但现有单图只解释计算图，没有同时呈现多语言成熟度、SavedModel 三端部署和四选项。"
+        },
+        {
+          "sourceUrl": "https://www.tensorflow.org/guide/saved_model",
+          "decision": "rejected",
+          "reason": "SavedModel 官方文档适合核验模型内容和部署目标，但没有面向本题的优势—局限对照及否定式选项辨析图。"
+        },
+        {
+          "sourceUrl": "https://www.tensorflow.org/guide/function",
+          "decision": "rejected",
+          "reason": "tf.function 官方指南详细解释 eager、graph、追踪和 Python 副作用，内容分散在多个章节，缺少一张可直接复习四个选项的综合课件。"
+        }
+      ],
+      "rejectionSummary": "官方资料可以分别证明定义、性能、可移植性、多语言与局限，但没有单张官方课件同时覆盖优势—局限天平、跨平台部署流程和四选项。依据官方证据生成以图解和短标签为主的统一板书；生成图仅用于教学解释，不作为事实证据。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "q116-tensorflow-advantages-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q116/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q116/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:6e4b20aaf6bea4bc1617e1ac02155f7bb0c954454ea39a922f070b923bd1e03f",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "structure",
+        "hierarchy",
+        "comparison",
+        "entities",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q116-teaching.webp",
+    "publishedWebpSha256": "sha256:e69399519c4c02147a2df0d9f1f2634eea5500228c25eddf73b68cd0d44662f3",
+    "instructionalSummary": "1600×1000 横版板书以平台定义为起点，左侧用图标说明高性能数值计算、可移植性和多语言 API，中央用天平比较 Eager 灵活性与 Graph 性能部署，并把 Python/Eager → tf.function 图 → SavedModel 分流到服务端、移动/嵌入式和 Web；右侧保留 Python 语义、Retracing 和非 Python API 的限制，底部仅高亮 A。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "不可变输入、作者分析与封存盲答均声明同一输入哈希 sha256:56265fa97935ae75bbd8091a47a7a8fd68f60d1d1707947bdd98a43c0e515e79；题号、单选题型、题干与 A 至 D 四个选项一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "不可变输入、作者分析、封存盲答、十二条证据、提示词、PNG 源图、发布 WebP 与本复核文档均绑定第 116 题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份 author:q116-tensorflow-advantages-tradeoffs-20260716 与复核者身份 reviewer:q116-zero-contact-blind-20260716 不同；复核者在读取作者分析前已封存独立答案 A、high 置信度及零接触声明。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A 灵活性低、B 高性能数值计算、C 可移植性、D 支持多种语言均有逐项分析。官方基础、图执行、SavedModel 与 API 文档分别支持 B、C、D 是优势；A 是唯一笼统负面项，因此按否定式题干应选 A。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "TensorFlow、高性能数值计算、Eager Execution、Graph Execution、tf.function、Retracing、可移植性、SavedModel 与多语言 API 均给出定义、机制、边界和关联概念；准确区分平台整体灵活性与图模式限制、能力上限与实际性能、跨目标部署与零成本迁移、多语言可用与能力完全对等。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "十二条证据均关联 source catalog 中五个有效 sourceId，具有 TensorFlow 官方 HTTPS 地址、网页章节定位、连续短摘录、摘录哈希、本地工件哈希、检索时间、用途边界和支持主张。已逐条复算十二个 excerptSha256、五个本地证据工件 SHA-256，并核对 source catalog 的路径及 artifactSha256，全部一致。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "TensorFlow 官方基础指南直接支持多维数组数值计算，并把 GPU 快速执行限定为正确配置后的能力；图执行指南直接支持 Python 之外的可移植性、通常更好的性能、图优化与多目标运行环境；API 总览支持多种语言，同时明确 Python 最完整、非 Python API 不受同等稳定性承诺覆盖；SavedModel 指南支持无需原始建模代码运行及多目标部署；tf.function 指南支持图表示、追踪成本和 Python 副作用限制。作者保留了 properly configured、tends to 等条件，证据完整支持 A 及全部排除边界。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "正式板书完整绑定平台定义、高性能数值计算、可移植性、多语言 API、Python/Eager 到 tf.function 图再到 SavedModel 的多目标部署流程、Eager 与 Graph 权衡、三类具体限制及四选项辨析；流程、层级、实体、关系与箭头均可见。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "提示词、PNG 源图和发布 WebP 均存在且可解码；两图均为 1600×1000。PNG 实算哈希为 sha256:6e4b20aaf6bea4bc1617e1ac02155f7bb0c954454ea39a922f070b923bd1e03f，WebP 实算哈希为 sha256:e69399519c4c02147a2df0d9f1f2634eea5500228c25eddf73b68cd0d44662f3，与作者分析一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "已按原始分辨率逐字核对 PNG 与 WebP：优势区把高性能数值计算落到图优化、加速器和多设备，把可移植性落到可保存图及服务端、移动/嵌入式、Web 目标，把多语言 API 限定为成熟度不同；中央天平区分 Eager 的直观灵活与 Graph 的性能部署，右侧明确图不能表示全部 Python 语义、Retracing 有开销以及非 Python API 稳定性和完整度不同。四个选项中仅 A 绿色打勾，未发现乱码、错误箭头或重复正确标记。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "原答案、作者 proposedAnswer、作者 gradingAnswer、A 项解析、推理结论、记忆口诀、板书结论与封存独立答案均指向 A，answerComparison 为 agrees。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者记录 correction.required=false、originalAnswer=A、newAnswer=A；原答案与封存独立判断一致。图模式确有 Python 语义、追踪和副作用限制，但官方同时说明 eager 界面灵活、图具有很大的灵活性，这些局部权衡不足以把 TensorFlow 平台整体概括为‘灵活性低’，因此不涉及答案更正或第三方裁决。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "分析、证据、提示词和视觉说明仅使用 TensorFlow 官方公开资料、普通教学文本与仓库相对资产路径；未发现 HTML 脚本、敏感凭据、Cookie、密钥、父目录跳转、危险 URL 或可执行注入。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:165ad0aa338e9cb6d862c89edba590c903b0a8ae220a8d2500076aef4a9e3d6f",
+    "independentAnswerContentHash": "sha256:6576fa3d33da223561961abaf73110fa63ddd7c3563b1cba6082c80d3c4da8f7",
+    "reviewContentHash": "sha256:a037e030978ed60d61e859d947e34996fdb911e405ed69c0a2c259dc613cc00c",
+    "reviewedContentHash": "sha256:165ad0aa338e9cb6d862c89edba590c903b0a8ae220a8d2500076aef4a9e3d6f",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-16T08:08:07.0807230+08:00"
+}

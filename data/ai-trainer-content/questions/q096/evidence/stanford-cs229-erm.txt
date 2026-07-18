@@ -1,0 +1,13 @@
+Title: CS229 Lecture Notes — Learning Theory
+Publisher: Stanford University
+URL: https://cs229.stanford.edu/summer2023/cs229-notes4.pdf
+Sections: Empirical risk minimization; Hypothesis class
+Retrieved: 2026-07-16T04:38:22.5679839+08:00
+
+We define the hypothesis class H used by a learning algorithm to be the set of all classifiers considered by it.
+
+Empirical risk minimization can be thought of as a minimization over the class of functions H, in which the learning algorithm picks the hypothesis:
+
+h_hat = arg min_(h in H) empirical_error(h).
+
+For a finite hypothesis class H, empirical risk minimization selects whichever function has the smallest training error.

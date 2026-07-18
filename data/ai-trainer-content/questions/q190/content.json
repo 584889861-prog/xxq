@@ -1,0 +1,318 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 190,
+  "inputContentHash": "sha256:c7dcdf486a2f6e5666219c9380dde2b08610929e6b18ec23b8ec5e61106434e4",
+  "authorAgent": "author:q190-deep-learning-composite-mapping",
+  "reviewerAgent": "reviewer:q190-blind",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "B",
+  "authorAnswer": "B",
+  "reviewerAnswer": "B",
+  "finalAnswer": "B",
+  "gradingAnswer": "B",
+  "correction": {
+    "required": false,
+    "originalAnswer": "B",
+    "newAnswer": "B",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "深度学习基础",
+    "knowledgePoint": "多层复合映射与表征学习",
+    "secondaryChapter": "函数逼近、训练与推断",
+    "difficulty": "容易",
+    "tags": [
+      "深度学习",
+      "映射",
+      "函数逼近",
+      "表征学习",
+      "复合函数",
+      "反向传播"
+    ]
+  },
+  "explanation": {
+    "examPoint": "把深度学习理解为从数据中学习参数化多层复合映射，并区分表征学习、训练、推断和具体应用。",
+    "reasoningSteps": [
+      "单层可写成h=φ(Wx+b)，多层网络把这些简单非线性函数嵌套为fθ=fL∘…∘f1。",
+      "输入x经过逐层变换得到中间表示h1、h2等，常呈现从低级局部模式到高级语义的层级抽象。",
+      "训练阶段用样本计算预测ŷ=fθ(x)和损失L(ŷ,y)，再通过反向传播与优化算法更新θ。",
+      "推断阶段固定θ，只执行已学习的映射；因此‘推理’可能描述使用阶段，却不是训练深度模型的统一本质。",
+      "映射输出可以是类别、连续值、排序分数、生成样本参数或表示向量，所以不能把深度学习缩窄为‘识别机制’。",
+      "在本题教材口径和四个选项中，B最准确；更严谨的完整说法是‘学习参数化的层级表示与复合函数/分布变换’。"
+    ],
+    "terminology": [
+      {
+        "term": "映射",
+        "definition": "把定义域中的输入按某种关系变换到输出空间的函数关系。",
+        "mechanism": "神经网络用参数θ定义fθ(x)，训练通过数据选择能降低目标损失的参数。",
+        "boundary": "映射不只指监督分类；也可输出表示、概率分布参数或生成结果。",
+        "relatedConcepts": [
+          "函数",
+          "输入空间",
+          "输出空间",
+          "参数化模型"
+        ]
+      },
+      {
+        "term": "复合函数",
+        "definition": "把前一函数输出作为后一函数输入而形成的嵌套函数。",
+        "mechanism": "f3(f2(f1(x)))对应多层网络的数据流，每层学习一个变换。",
+        "boundary": "层数增加不自动保证更好，需要可优化结构、足够数据和正则化。",
+        "relatedConcepts": [
+          "网络层",
+          "非线性激活",
+          "计算图",
+          "深度"
+        ]
+      },
+      {
+        "term": "表征学习",
+        "definition": "由数据自动学习适合后续任务的中间特征或表示。",
+        "mechanism": "损失信号驱动隐藏层把原始输入转成更可分、更紧凑或更有语义的表示。",
+        "boundary": "中间特征不一定可被人类直接解释；无监督和自监督也可学习表征。",
+        "relatedConcepts": [
+          "特征学习",
+          "嵌入",
+          "层级表示",
+          "迁移学习"
+        ]
+      },
+      {
+        "term": "函数逼近",
+        "definition": "用可调参数模型近似未知目标函数或数据关系。",
+        "mechanism": "根据有限样本最小化经验损失，并通过正则化等手段追求未见样本上的泛化。",
+        "boundary": "训练集拟合好不等于学到真实因果机制，也不保证分布外泛化。",
+        "relatedConcepts": [
+          "损失函数",
+          "优化",
+          "泛化",
+          "万能逼近"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "推理可指固定参数后的使用阶段或符号规则推理，不能概括深度学习从数据训练模型的统一机制。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "correct",
+        "reason": "深度网络通过多层函数复合学习输入到输出/表示的参数化映射，教材与课程原句直接支持。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "识别/分类只是输出任务之一，回归、生成、预测和表征学习同样属于深度学习。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "模拟人脑或现实过程是类比或应用目标，未说明多层函数由数据和损失学习的核心机制。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "多层感知机",
+      "计算图",
+      "激活函数",
+      "损失函数",
+      "反向传播",
+      "梯度下降",
+      "自监督学习",
+      "生成模型",
+      "概率建模",
+      "泛化"
+    ],
+    "commonPitfalls": [
+      "把映射只理解为分类标签映射。",
+      "把训练和推断混成同一阶段。",
+      "把神经网络类比成人脑等同于数学定义。",
+      "只背‘映射’两个字，不理解多层复合、表征和参数优化。"
+    ],
+    "memoryAid": "层层函数串起来，数据和损失把参数学出来：深度学习在本题中就是学习复合映射，所以选B。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q190-evidence-01",
+      "sourceId": "deep-learning-book-mapping-q190",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.deeplearningbook.org/contents/mlp.html",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 164,
+        "sectionTitle": "Chapter 6 opening"
+      },
+      "excerpt": "A feedforward network defines a mapping y = f(x; θ) and learns the value of the parameters θ that result in the best function approximation.",
+      "excerptSha256": "sha256:40dd2bc6a9ed14922c7d0787228cca0cdc142b330e4351c6a874ea16c754d8ad",
+      "sourceArtifactSha256": "sha256:e866891874d05b6c77f5318948f8760a272e3763e81a1754e1945113e0eb38f7",
+      "localRelativePath": "data/ai-trainer-content/questions/q190/evidence/deep-learning-as-mapping.txt",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "直接支持前馈深度网络；不穷尽所有概率生成模型表述。",
+      "supportsClaims": [
+        "深度网络定义参数化映射",
+        "训练学习参数θ"
+      ]
+    },
+    {
+      "evidenceId": "q190-evidence-02",
+      "sourceId": "deep-learning-book-intro-q190",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://www.deeplearningbook.org/contents/intro.html",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 5,
+        "sectionTitle": "Chapter 1 Introduction"
+      },
+      "excerpt": "A multilayer perceptron is just a mathematical function mapping some set of input values to output values. The function is formed by composing many simpler functions.",
+      "excerptSha256": "sha256:1949c5d354b5f636d51a2689eadefce72746df2951fb3f3704aeb43c78d141ef",
+      "sourceArtifactSha256": "sha256:e866891874d05b6c77f5318948f8760a272e3763e81a1754e1945113e0eb38f7",
+      "localRelativePath": "data/ai-trainer-content/questions/q190/evidence/deep-learning-as-mapping.txt",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "支持多层感知机的函数复合解释，不把所有AI能力缩减为监督分类。",
+      "supportsClaims": [
+        "复杂映射由简单函数复合",
+        "层级表示来自逐层变换"
+      ]
+    },
+    {
+      "evidenceId": "q190-evidence-03",
+      "sourceId": "ustc-function-approximation-q190",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://staff.ustc.edu.cn/~lgliu/Resources/DL/What_is_DeepLearning.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "8.10 深度人工神经网络的局限：保持结构的映射"
+      },
+      "excerpt": "我们从数学上理解了深度人工神经网络本质上是表达不同维数空间之间的一个映射（函数）。",
+      "excerptSha256": "sha256:dbfc079beb5c1f16b85df46e5ed4e5317c43196b0580fc3984468995cd8b4247",
+      "sourceArtifactSha256": "sha256:e866891874d05b6c77f5318948f8760a272e3763e81a1754e1945113e0eb38f7",
+      "localRelativePath": "data/ai-trainer-content/questions/q190/evidence/deep-learning-as-mapping.txt",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "明确匹配中文课程口径；它是函数逼近视角而非唯一哲学定义。",
+      "supportsClaims": [
+        "B与题干用词直接对应",
+        "映射也可称函数"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "多层复合映射",
+        "teachingPurpose": "把抽象的映射画成可追踪的层级函数和多任务输出。",
+        "visualElement": "x→h1→h2→h3→ŷ、复合函数公式及分类/回归/生成分支。"
+      },
+      {
+        "concept": "训练与推断",
+        "teachingPurpose": "说明参数如何学得以及固定参数后的使用区别。",
+        "visualElement": "损失—反向传播—更新θ闭环和固定θ推断流程。"
+      },
+      {
+        "concept": "四选项边界",
+        "teachingPurpose": "解释B为何覆盖核心，A/C/D为何只是阶段、应用或类比。",
+        "visualElement": "选项区别矩阵和术语关联图。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.deeplearningbook.org/contents/intro.html",
+          "decision": "rejected",
+          "reason": "教材页面内容很长，不能单屏呈现中文选项、训练闭环和多任务输出。"
+        },
+        {
+          "sourceUrl": "https://staff.ustc.edu.cn/~lgliu/Resources/DL/What_is_DeepLearning.html",
+          "decision": "rejected",
+          "reason": "课程长页面不能直接作为题目解析图，且不含四选项对照。"
+        }
+      ],
+      "rejectionSummary": "公开教材和课程用于证据，另生成横版复合函数、训练闭环和选项矩阵板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q190/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q190/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:34399922dff5c0c1f87556d834af4852a31c0378f68e534970fbd82509023809",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "data-relationship",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q190-teaching.webp",
+    "publishedWebpSha256": "sha256:e1188be9e171f7bc9c0a27cbca470c74ed7acd47e388aee5f0dd75284b305e6f",
+    "instructionalSummary": "用多层函数链、训练闭环、多任务输出与选项矩阵说明B及其科学边界。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "分析与封存盲答均绑定正式500题库第190题输入哈希。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "题号、深度学习实质题干、四选项和历史答案B与正式输入一致。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者、盲审、来源检索与写后独立审校身份分离。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "推理、映射、识别和模拟四种表述均按数学机制和应用范围逐项核验。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "映射、复合函数、表征学习和函数逼近均具定义、机制、边界与关联知识。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "Deep Learning Book第1/6章与中科大课程含URL、页/节定位、逐字摘录和SHA-256。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "教材直接定义参数化映射和函数复合，中文课程原句直接匹配‘本质—映射’口径。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书把多层函数链、层级表示、训练闭环、固定参数推断、多任务输出和选项矩阵绑定。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "1600×1000源图、提示词、WebP及哈希完整一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "独立审校确认复合映射、损失反传、固定θ推断与分类/回归/生成分支无误。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "历史答案、作者判断、盲审、写后审校和计分答案均为B。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "无需纠错，原答案与计分答案均为B。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "无提示注入、凭据、隐私或不安全链接。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:8c01e82f8499636aad074ef94ef71fd7e0de834b3dd5f47fb0304fea16b0cf8a",
+    "independentAnswerContentHash": "sha256:25ebc0395229f9dc93c0bbbf97031dc0f801e87e2e85219cc0e7346ee62cd93f",
+    "reviewContentHash": "sha256:080dd998aacacbf434e6e53a1ac24b5dcf41d6322d23b0d8316a2eb0437842c5",
+    "reviewedContentHash": "sha256:8c01e82f8499636aad074ef94ef71fd7e0de834b3dd5f47fb0304fea16b0cf8a",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-17T09:31:00+08:00"
+}

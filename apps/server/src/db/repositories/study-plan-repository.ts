@@ -1,7 +1,7 @@
-import type { StudyPlan, TodayStudyTask, UpsertStudyPlanInput } from '../repository.js';
+import type { QuestionBankScope, StudyPlan, TodayStudyTask, UpsertStudyPlanInput } from '../repository.js';
 
 export interface StudyPlanRepository {
-  upsertStudyPlan(userId: number, input: UpsertStudyPlanInput): Promise<StudyPlan>;
-  getStudyPlan(userId: number): Promise<StudyPlan | null>;
-  getTodayStudyTask(userId: number): Promise<TodayStudyTask>;
+  upsertStudyPlan(userId: number, input: UpsertStudyPlanInput, scope: QuestionBankScope): Promise<StudyPlan>;
+  getStudyPlan(userId: number, scope: QuestionBankScope): Promise<StudyPlan | null>;
+  getTodayStudyTask(userId: number, scope: QuestionBankScope): Promise<TodayStudyTask>;
 }

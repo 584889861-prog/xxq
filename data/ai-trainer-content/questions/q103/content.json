@@ -1,0 +1,625 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 103,
+  "inputContentHash": "sha256:0fb1af2a0ee544539268f1b63b4112f601758d8348d91b78af7ee4dc0fcb8dc1",
+  "authorAgent": "author:q103-statistical-learning-model-strategy-algorithm-20260716",
+  "reviewerAgent": "reviewer:q103-zero-contact-blind-20260716",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "A",
+  "authorAnswer": "A",
+  "reviewerAnswer": "A",
+  "finalAnswer": "A",
+  "gradingAnswer": "A",
+  "correction": {
+    "required": false,
+    "originalAnswer": "A",
+    "newAnswer": "A",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "机器学习与深度学习",
+    "knowledgePoint": "统计学习方法的模型、策略和算法三要素",
+    "secondaryChapter": "假设空间、选择准则、求解实现与表示形式的职责边界",
+    "difficulty": "容易",
+    "tags": [
+      "统计学习",
+      "模型",
+      "假设空间",
+      "策略",
+      "评价准则",
+      "算法",
+      "经验风险最小化",
+      "函数",
+      "模型选择",
+      "三要素"
+    ]
+  },
+  "explanation": {
+    "examPoint": "本题考查统计学习方法的经典三要素及其分工：模型规定候选范围，策略定义选择标准，算法实现求解；同时要求把方法要素与函数表示、数值取值和文字数据区分开。",
+    "reasoningSteps": [
+      "先识别题干结构：空格与‘模型、策略’并列，所填词应当是统计学习方法在同一抽象层级上的组成要素，而不能只是模型的表示形式、计算中的一个取值或数据载体。",
+      "模型要素回答‘从哪里选’。在监督学习中，候选模型组成假设空间 H；单个候选 h 可以是从输入到输出的函数，也可以由条件概率分布表示。",
+      "策略要素回答‘什么叫好’。它规定模型选择的评价准则，例如最小化经验风险、结构风险或带正则项的目标，使不同候选模型可以比较。",
+      "算法要素回答‘具体怎么求’。它把模型空间和选择准则变成可执行步骤，可采用搜索、迭代、数值优化、动态规划或闭式计算等实现。",
+      "清华大学出版社教材直接把统计学习方法的三要素简称为模型、策略和算法，并逐项写明确定模型集合、确定选择准则、实现求解最优模型的算法。",
+      "Hebrew University 作者托管教材把 H 定义为预测器集合、每个 h 定义为 X 到 Y 的函数；这说明函数可以构成模型表示，但函数一词并不取代模型要素。",
+      "同一教材以 ERM 为例：ERM 规则规定选择训练误差最低的预测器，而穷举搜索只是实现该规则的一种算法。这清楚区分了‘选择准则’与‘求解实现’。",
+      "排除 B：函数可表示候选模型 h、决策函数 f 或目标函数 R，但它属于数学表示或对象，不是教材三要素中与模型、策略并列的第三名称。",
+      "排除 C：数值可以是模型参数、损失值、风险值或计算结果，是算法处理或产生的取值，不是方法体系的组成角色。",
+      "排除 D：文字可以是训练数据的一种类型，也可以承载规则说明或文档描述；它不承担模型范围、选择准则或求解实现的职责。",
+      "检查边界：三要素在概念上可以画成候选范围→评价标准→求解实现的依赖流程，但实际方法设计会相互制约，不一定是时间上彼此独立的三个阶段。",
+      "完成唯一性检查：四项中只有 A 是教材明确列出的第三要素，并且能承担实现求解最优模型的职责，因此答案唯一。"
+    ],
+    "terminology": [
+      {
+        "term": "统计学习方法",
+        "definition": "基于数据，在给定候选模型范围、模型选择准则和求解过程下学习模型并用于预测或分析的方法体系。",
+        "mechanism": "训练数据提供经验信息，模型规定候选空间，策略评价候选，算法执行选择，最终模型处理新数据。",
+        "boundary": "统计学习方法不等同于某一个模型公式或某一个优化器；同名模型也可能因策略或算法不同形成不同方法。",
+        "relatedConcepts": [
+          "训练数据",
+          "模型",
+          "策略",
+          "算法"
+        ]
+      },
+      {
+        "term": "模型",
+        "definition": "统计学习中描述输入输出关系、数据分布或潜在结构的候选数学对象；作为方法要素时通常指模型族或假设空间。",
+        "mechanism": "模型把可学习对象限制在 H 中，算法最终从中选出一个 h*，再由 h* 对新输入进行预测或分析。",
+        "boundary": "模型不等同于单一参数值；在不同方法中可表示为决策函数、条件概率分布或其他结构。",
+        "relatedConcepts": [
+          "假设空间",
+          "预测器",
+          "决策函数",
+          "概率模型"
+        ]
+      },
+      {
+        "term": "假设空间",
+        "definition": "所有允许候选模型组成的集合，常记为 H；它规定学习系统可以搜索的范围。",
+        "mechanism": "每个 h∈H 是一个候选预测器，策略在 H 上比较候选，算法在 H 中实施选择或优化。",
+        "boundary": "H 可以有限也可以无限；限制 H 会引入归纳偏置，过宽或过窄都可能影响学习效果。",
+        "relatedConcepts": [
+          "模型族",
+          "函数类",
+          "归纳偏置",
+          "搜索空间"
+        ]
+      },
+      {
+        "term": "策略",
+        "definition": "统计学习三要素中的模型选择准则，规定如何评价候选模型以及何者更优。",
+        "mechanism": "常把损失、经验风险、正则化或其他评价量组合成优化目标，如选择使 R(h) 较小的 h。",
+        "boundary": "这里的策略是 strategy/criterion，不等同日常行动计划，也不同于强化学习中把状态映射到动作的 policy 专门概念。",
+        "relatedConcepts": [
+          "评价准则",
+          "经验风险",
+          "结构风险",
+          "正则化"
+        ]
+      },
+      {
+        "term": "评价准则",
+        "definition": "把候选模型的拟合、复杂度或任务效果转化为可比较目标的规则。",
+        "mechanism": "例如 R(h) 给每个候选模型一个风险值，策略规定选择 argmin_{h∈H} R(h) 或满足其他约束的模型。",
+        "boundary": "一个标量函数可承载评价准则，但函数公式本身与选择原则的语义、适用范围和求解方式仍需区分。",
+        "relatedConcepts": [
+          "损失函数",
+          "风险函数",
+          "目标函数",
+          "模型选择"
+        ]
+      },
+      {
+        "term": "算法",
+        "definition": "实现模型学习和最优模型求解的一组明确、可执行的计算规则或步骤。",
+        "mechanism": "算法接收数据、模型空间与准则，通过搜索、更新、分解或直接计算得到最终模型或参数。",
+        "boundary": "算法不等同于策略；同一选择准则可由多种算法实现，不同算法在效率、精度、稳定性和收敛保证上可能不同。",
+        "relatedConcepts": [
+          "搜索",
+          "迭代优化",
+          "数值计算",
+          "计算复杂度"
+        ]
+      },
+      {
+        "term": "经验风险最小化",
+        "definition": "在候选假设类中选择训练样本平均损失较小模型的选择原则。",
+        "mechanism": "把经验风险 L_S(h) 作为评价量，目标写成从 H 中选择使 L_S(h) 最小的 h。",
+        "boundary": "ERM 是策略/学习规则的典型实例，不是所有统计学习策略的唯一形式；直接最小训练误差还可能过拟合。",
+        "relatedConcepts": [
+          "训练误差",
+          "损失函数",
+          "过拟合",
+          "结构风险最小化"
+        ]
+      },
+      {
+        "term": "最终模型",
+        "definition": "学习算法按照选择准则从候选空间中选出的模型 h* 或其参数化表示。",
+        "mechanism": "训练阶段由算法输出 h*，预测阶段再计算 h*(x) 或相应条件概率得到新样本输出。",
+        "boundary": "最终模型是算法结果，不是算法本身；它在训练分布上的最优也不保证部署分布上永远最优。",
+        "relatedConcepts": [
+          "学习结果",
+          "模型参数",
+          "预测",
+          "泛化"
+        ]
+      },
+      {
+        "term": "函数",
+        "definition": "把一个定义域中的输入映射到值域输出的数学对象，可用于表示决策模型、损失、风险或更新关系。",
+        "mechanism": "候选模型可以写成 h:X→Y，评价目标可以写成 R(h)，算法会计算或利用这些函数。",
+        "boundary": "函数是数学表示或对象类别，不是统计学习三要素中的第三项；模型还可由概率分布等形式表示。",
+        "relatedConcepts": [
+          "决策函数",
+          "目标函数",
+          "损失函数",
+          "映射"
+        ]
+      },
+      {
+        "term": "数值",
+        "definition": "参数、损失、风险、梯度、预测或中间计算的具体取值。",
+        "mechanism": "算法读取和更新数值，策略根据目标数值比较候选，最终输出参数或预测数值。",
+        "boundary": "数值回答‘是多少’，不定义候选范围、优劣标准或求解规则，因此不是方法要素。",
+        "relatedConcepts": [
+          "参数值",
+          "损失值",
+          "风险值",
+          "计算结果"
+        ]
+      },
+      {
+        "term": "文字",
+        "definition": "自然语言字符构成的数据类型或用于表达知识、标签、规则与说明的载体。",
+        "mechanism": "文字可作为训练数据输入，经分词、编码或表示学习转化后由模型处理，也可用于记录算法说明。",
+        "boundary": "数据内容或说明载体不等于学习方法的结构角色；处理文本的方法仍需要模型、策略和算法。",
+        "relatedConcepts": [
+          "文本数据",
+          "自然语言处理",
+          "标签",
+          "文档"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "correct",
+        "reason": "算法是统计学习方法的第三要素，负责把模型选择准则实现为可执行的求解过程，并从假设空间中得到最终模型。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "函数可表示单个候选模型、损失或目标，是数学对象或表示形式；教材三要素中的并列项是模型、策略、算法，而不是模型、策略、函数。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "数值是参数、风险、损失或计算结果的具体取值，被策略比较或被算法处理，但不承担方法组成角色。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "文字可以是训练数据类型或规则说明载体，不规定候选模型、选择准则或求解实现，因此不是统计学习三要素。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "统计学习方法三要素",
+      "模型族与假设空间 H",
+      "决策函数与条件概率分布",
+      "策略与模型选择准则",
+      "损失函数、风险函数与目标函数",
+      "经验风险最小化",
+      "算法与策略的实现关系",
+      "搜索、迭代和数值优化",
+      "最终模型与预测阶段",
+      "归纳偏置与过拟合",
+      "表示形式、取值和方法要素的层级区别"
+    ],
+    "commonPitfalls": [
+      "看到模型常写成 f(x) 就选择 B 函数。函数只是模型或目标的一种表示，三要素名称仍是模型、策略、算法。",
+      "把策略理解为具体操作步骤。策略规定什么模型更好，算法才规定如何通过计算找到它。",
+      "把算法等同于某一个优化器。梯度下降只是实例，搜索、闭式计算、动态规划和其他数值方法也可实现学习。",
+      "把单个模型 h 与假设空间 H 混为一谈。方法要素中的模型通常包含候选模型族，算法最终选出其中一个。",
+      "认为同一模型和策略必然只有一种算法。相同目标可以有多种实现，它们在效率、近似精度和稳定性上可能不同。",
+      "认为最小化训练误差一定得到最好模型。经验风险最小化可能过拟合，策略常需正则化、验证或其他约束。",
+      "把数值计算中的大量数字误作方法要素。参数值和损失值是对象或结果，不是定义职责的抽象组成。",
+      "把文字训练数据当作学习方法组成。无论输入是文字、图像还是数值，方法仍需模型、策略和算法。",
+      "把三要素流程理解成严格时间顺序。实际设计中模型结构影响可用策略与算法，算法能力也可能反过来约束模型选择。",
+      "忽略统计学习语境中的‘策略’与强化学习 policy 的术语差异，导致把模型选择准则误解成动作策略。"
+    ],
+    "memoryAid": "模型给范围，策略定标准，算法来实现。题干已给模型、策略，第三要素锁定 A 算法。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q103-evidence-01",
+      "sourceId": "tup-statistical-learning-three-elements-q103",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/081329-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 3,
+        "sectionTitle": "4. 统计学习的方法"
+      },
+      "excerpt": "统计学习方法包括模型的假设空间、模型选择的准则以及模型学习的算法。称其为统计学习方法的三要素，简称为模型（model）、策略（strategy）和算法（algorithm）。",
+      "excerptSha256": "sha256:1a9a48948164cb75e692567a44a4911daf8285f95f993cfbd8bbeeeb21ac2069",
+      "sourceArtifactSha256": "sha256:7b6149a922ce28402a022603e92a92737dd6ca6a4d9659020fd75ab54c134006",
+      "localRelativePath": "data/ai-trainer-content/questions/q103/evidence/tup-statistical-learning-three-elements.txt",
+      "retrievedAt": "2026-07-16T06:26:23.9631144+08:00",
+      "usageBoundary": "用于三要素的直接定义；不把监督学习三要素表述扩大为所有机器学习范式中每个术语都具有完全相同含义。",
+      "supportsClaims": [
+        "A 算法是统计学习方法三要素之一",
+        "三要素是模型、策略和算法",
+        "B、C、D 不是第三要素名称"
+      ]
+    },
+    {
+      "evidenceId": "q103-evidence-02",
+      "sourceId": "tup-statistical-learning-three-elements-q103",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/081329-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 4,
+        "sectionTitle": "实现统计学习方法的步骤（2）"
+      },
+      "excerpt": "（2）确定包含所有可能的模型的假设空间，即学习模型的集合；",
+      "excerptSha256": "sha256:bb02375e024ea8db295089d54328015e46c57ebf469a95d0dffdde2352689a34",
+      "sourceArtifactSha256": "sha256:7b6149a922ce28402a022603e92a92737dd6ca6a4d9659020fd75ab54c134006",
+      "localRelativePath": "data/ai-trainer-content/questions/q103/evidence/tup-statistical-learning-three-elements.txt",
+      "retrievedAt": "2026-07-16T06:26:23.9631144+08:00",
+      "usageBoundary": "用于模型要素与假设空间的对应；不把假设空间限制为有限集合。",
+      "supportsClaims": [
+        "模型规定候选范围",
+        "假设空间包含所有可能模型",
+        "模型回答从哪里选"
+      ]
+    },
+    {
+      "evidenceId": "q103-evidence-03",
+      "sourceId": "tup-statistical-learning-three-elements-q103",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/081329-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 4,
+        "sectionTitle": "实现统计学习方法的步骤（3）"
+      },
+      "excerpt": "（3）确定模型选择的准则，即学习的策略；",
+      "excerptSha256": "sha256:385f82f32e373025b14b778d3290ad58d3d707e64de3f7ec53d9f62474b3c73f",
+      "sourceArtifactSha256": "sha256:7b6149a922ce28402a022603e92a92737dd6ca6a4d9659020fd75ab54c134006",
+      "localRelativePath": "data/ai-trainer-content/questions/q103/evidence/tup-statistical-learning-three-elements.txt",
+      "retrievedAt": "2026-07-16T06:26:23.9631144+08:00",
+      "usageBoundary": "用于策略与选择准则的直接对应；不把策略限定为经验风险最小化这一种形式。",
+      "supportsClaims": [
+        "策略定义模型选择准则",
+        "策略回答什么叫好",
+        "策略与算法职责不同"
+      ]
+    },
+    {
+      "evidenceId": "q103-evidence-04",
+      "sourceId": "tup-statistical-learning-three-elements-q103",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/081329-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 4,
+        "sectionTitle": "实现统计学习方法的步骤（4）"
+      },
+      "excerpt": "（4）实现求解最优模型的算法，即学习的算法；",
+      "excerptSha256": "sha256:c8e7875e3a689108d329de18edbed815932608496406dea599917007b5f65319",
+      "sourceArtifactSha256": "sha256:7b6149a922ce28402a022603e92a92737dd6ca6a4d9659020fd75ab54c134006",
+      "localRelativePath": "data/ai-trainer-content/questions/q103/evidence/tup-statistical-learning-three-elements.txt",
+      "retrievedAt": "2026-07-16T06:26:23.9631144+08:00",
+      "usageBoundary": "用于算法的求解职责；不把算法限定为某个具体优化器或迭代形式。",
+      "supportsClaims": [
+        "A 算法实现求解最优模型",
+        "算法回答具体怎么求",
+        "算法是三要素中的第三项"
+      ]
+    },
+    {
+      "evidenceId": "q103-evidence-05",
+      "sourceId": "tup-statistical-learning-three-elements-q103",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/081329-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 6,
+        "sectionTitle": "1.2.1 监督学习——假设空间"
+      },
+      "excerpt": "模型属于由输入空间到输出空间的映射的集合，这个集合就是假设空间（hypothesis space）。假设空间的确定意味着学习的范围的确定。",
+      "excerptSha256": "sha256:4d84049a28450330623c8bdbaa427f214acb3e99a63398c31494942272be1cdb",
+      "sourceArtifactSha256": "sha256:7b6149a922ce28402a022603e92a92737dd6ca6a4d9659020fd75ab54c134006",
+      "localRelativePath": "data/ai-trainer-content/questions/q103/evidence/tup-statistical-learning-three-elements.txt",
+      "retrievedAt": "2026-07-16T06:26:23.9631144+08:00",
+      "usageBoundary": "用于假设空间确定学习范围；映射集合表述针对监督学习，其他任务的模型对象可有不同结构。",
+      "supportsClaims": [
+        "模型要素通常指候选模型集合",
+        "假设空间限定学习范围",
+        "函数可位于模型集合中"
+      ]
+    },
+    {
+      "evidenceId": "q103-evidence-06",
+      "sourceId": "tup-statistical-learning-three-elements-q103",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/081329-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 6,
+        "sectionTitle": "1.2.1 监督学习——模型表示"
+      },
+      "excerpt": "监督学习的模型可以是概率模型或非概率模型，由条件概率分布 P(Y|X) 或决策函数（decision function）Y = f(X) 表示，随具体学习方法而定。",
+      "excerptSha256": "sha256:31ed121252488bc631d9ef351b28e61615eabf9dd4e31b725306b0f312b55e0d",
+      "sourceArtifactSha256": "sha256:7b6149a922ce28402a022603e92a92737dd6ca6a4d9659020fd75ab54c134006",
+      "localRelativePath": "data/ai-trainer-content/questions/q103/evidence/tup-statistical-learning-three-elements.txt",
+      "retrievedAt": "2026-07-16T06:26:23.9631144+08:00",
+      "usageBoundary": "用于说明函数是模型的一种表示而非独立第三要素；不把全部模型限定为确定性决策函数。",
+      "supportsClaims": [
+        "B 函数可表示某个模型",
+        "模型还可由条件概率分布表示",
+        "表示形式与三要素名称需区分"
+      ]
+    },
+    {
+      "evidenceId": "q103-evidence-07",
+      "sourceId": "huji-hypothesis-erm-implementation-q103",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/understanding-machine-learning-theory-algorithms.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 35,
+        "sectionTitle": "2.3 Empirical Risk Minimization with Inductive Bias"
+      },
+      "excerpt": "The learner should choose in advance (before seeing the data) a set of predictors. This set is called a hypothesis class and is denoted by H. Each h ∈ H is a function mapping from X to Y.",
+      "excerptSha256": "sha256:5de5869332ec41b9a24890f471d0c838c24eb1eef1ff7b06e03a62c4320451d4",
+      "sourceArtifactSha256": "sha256:74f74380c51088894346d07045afb1f0bf765debb1e29127263f2c94ccbeb8b9",
+      "localRelativePath": "data/ai-trainer-content/questions/q103/evidence/huji-hypothesis-erm-implementation.txt",
+      "retrievedAt": "2026-07-16T06:26:23.9631144+08:00",
+      "usageBoundary": "用于预测器集合与单个函数的层级区分；监督学习 X→Y 表示不覆盖所有无监督或生成模型形式。",
+      "supportsClaims": [
+        "H 是候选预测器集合",
+        "单个 h 是函数",
+        "B 函数属于模型表示层"
+      ]
+    },
+    {
+      "evidenceId": "q103-evidence-08",
+      "sourceId": "huji-hypothesis-erm-implementation-q103",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/understanding-machine-learning-theory-algorithms.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 36,
+        "sectionTitle": "2.3 Empirical Risk Minimization with Inductive Bias"
+      },
+      "excerpt": "For a given class H, and a training sample, S, the ERM_H learner uses the ERM rule to choose a predictor h ∈ H, with the lowest possible error over S.",
+      "excerptSha256": "sha256:ed3873cf222c79d942534a293266b82cfe340529c366d0528b3be95483d5cfa4",
+      "sourceArtifactSha256": "sha256:74f74380c51088894346d07045afb1f0bf765debb1e29127263f2c94ccbeb8b9",
+      "localRelativePath": "data/ai-trainer-content/questions/q103/evidence/huji-hypothesis-erm-implementation.txt",
+      "retrievedAt": "2026-07-16T06:26:23.9631144+08:00",
+      "usageBoundary": "用于 ERM 选择准则实例；训练误差最低不保证真实风险最低，不能忽略过拟合。",
+      "supportsClaims": [
+        "策略在 H 中定义何者更优",
+        "ERM 选择训练误差较小预测器",
+        "候选空间与选择准则相互配合"
+      ]
+    },
+    {
+      "evidenceId": "q103-evidence-09",
+      "sourceId": "huji-hypothesis-erm-implementation-q103",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/understanding-machine-learning-theory-algorithms.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 103,
+        "sectionTitle": "8.2.1 Finite Classes"
+      },
+      "excerpt": "A straightforward approach for implementing the ERM rule over a finite hypothesis class is to perform an exhaustive search. That is, for each h ∈ H we calculate the empirical risk, L_S(h), and return a hypothesis that minimizes the empirical risk.",
+      "excerptSha256": "sha256:2e7f92fc7d7e1a7863f1745d0f7b0ac6a153596d8b7aeb421efcba426a65a3f7",
+      "sourceArtifactSha256": "sha256:74f74380c51088894346d07045afb1f0bf765debb1e29127263f2c94ccbeb8b9",
+      "localRelativePath": "data/ai-trainer-content/questions/q103/evidence/huji-hypothesis-erm-implementation.txt",
+      "retrievedAt": "2026-07-16T06:26:23.9631144+08:00",
+      "usageBoundary": "用于策略与算法实现的区分；穷举只适合某些有限假设类，不代表全部学习算法。",
+      "supportsClaims": [
+        "算法可实现既定 ERM 规则",
+        "同一准则需要具体计算过程",
+        "A 算法承担实现职责"
+      ]
+    },
+    {
+      "evidenceId": "q103-evidence-10",
+      "sourceId": "stanford-cs229-function-class-algorithm-q103",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://cs229.stanford.edu/notes2022fall/main_notes.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 117,
+        "sectionTitle": "Empirical risk minimization"
+      },
+      "excerpt": "We call this process empirical risk minimization (ERM), and the resulting hypothesis output by the learning algorithm is ĥ = h_{θ̂}.",
+      "excerptSha256": "sha256:61b8558732b4fd71b757b2b30befd4d386c1454bf781913804e4488b78345d6c",
+      "sourceArtifactSha256": "sha256:0c4b126d256f21eff8531e785bb96c0c970249a8226c8f6dd9d2fd4e66183b5c",
+      "localRelativePath": "data/ai-trainer-content/questions/q103/evidence/stanford-cs229-function-class-algorithm.txt",
+      "retrievedAt": "2026-07-16T06:26:23.9631144+08:00",
+      "usageBoundary": "用于算法输出最终假设的关系；ERM 是基础实例，不宣称所有方法都采用这一策略。",
+      "supportsClaims": [
+        "算法输出所选最终模型",
+        "最终假设与学习算法不同",
+        "模型—策略—算法—结果链成立"
+      ]
+    },
+    {
+      "evidenceId": "q103-evidence-11",
+      "sourceId": "stanford-cs229-function-class-algorithm-q103",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://cs229.stanford.edu/notes2022fall/main_notes.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 118,
+        "sectionTitle": "Empirical risk minimization over H"
+      },
+      "excerpt": "Empirical risk minimization can now be thought of as a minimization over the class of functions H, in which the learning algorithm picks the hypothesis:",
+      "excerptSha256": "sha256:9f84e9ca38bfb4f109001ac004ec8073b10bb9afdfca5d5b241c223f38bdbd31",
+      "sourceArtifactSha256": "sha256:0c4b126d256f21eff8531e785bb96c0c970249a8226c8f6dd9d2fd4e66183b5c",
+      "localRelativePath": "data/ai-trainer-content/questions/q103/evidence/stanford-cs229-function-class-algorithm.txt",
+      "retrievedAt": "2026-07-16T06:26:23.9631144+08:00",
+      "usageBoundary": "用于函数类、最小化策略和算法动作的关系；不把函数类本身说成求解算法。",
+      "supportsClaims": [
+        "H 是被最小化搜索的函数类",
+        "学习算法负责选取假设",
+        "B 函数与 A 算法职责不同"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "统计学习方法三要素",
+        "teachingPurpose": "在首屏建立模型、策略、算法的并列组成关系，直接回应题干固定搭配。",
+        "visualElement": "标题下方以大号公式写‘统计学习方法 = 模型 + 策略 + 算法’，三词分别使用深蓝、橙色和青绿色。"
+      },
+      {
+        "concept": "模型与假设空间",
+        "teachingPurpose": "说明模型要素规定候选范围，并把单个函数与模型集合分层。",
+        "visualElement": "第一卡展示 H={h | h:X→Y}、所有可能模型的集合及‘从哪里选’，底部注明模型可由函数或概率分布表示。"
+      },
+      {
+        "concept": "策略与选择准则",
+        "teachingPurpose": "把策略定位为优劣标准，而不是具体求解动作。",
+        "visualElement": "第二卡展示选择风险更小模型、h*=arg min_h R(h)、损失/风险/正则化可组成准则及‘什么叫好’。"
+      },
+      {
+        "concept": "算法与求解实现",
+        "teachingPurpose": "突出 A 执行搜索、迭代或数值计算，把策略变成可执行步骤。",
+        "visualElement": "第三卡以搜索/迭代/数值计算和 h₀→h₁→h₂→…→h* 表示求解过程，并配置绿色勾。"
+      },
+      {
+        "concept": "最终模型与预测",
+        "teachingPurpose": "区分算法过程与算法选出的模型结果。",
+        "visualElement": "紫色结果卡显示 h*∈H、新输入 x→预测 ŷ=h*(x)，并写算法按策略从模型集合中选出。"
+      },
+      {
+        "concept": "三要素的依赖关系",
+        "teachingPurpose": "用候选范围—评价目标—求解实现解释三者如何共同构成学习方法。",
+        "visualElement": "主流程箭头和下方关系句写模型规定候选范围、策略定义评价目标、算法把选择准则变成可执行步骤。"
+      },
+      {
+        "concept": "A 至 D 选项映射",
+        "teachingPurpose": "在同一视觉层级完成算法、函数、数值和文字的唯一性检查。",
+        "visualElement": "底部四卡分别写求解过程、表示形式、取值、数据/说明载体，仅 A 算法显示绿色勾。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/081329-01.pdf",
+          "decision": "rejected",
+          "reason": "出版社样章逐字给出三要素和实施步骤，但教材页面是连续文字，未在一屏中同时展示四个选项及函数、数值、文字的层级映射。"
+        },
+        {
+          "sourceUrl": "https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/understanding-machine-learning-theory-algorithms.pdf",
+          "decision": "rejected",
+          "reason": "作者托管教材能清楚分开假设类、ERM规则和穷举实现，但现成英文书页无法兼顾中文考试语境与四项辨析。"
+        },
+        {
+          "sourceUrl": "https://cs229.stanford.edu/notes2022fall/main_notes.pdf",
+          "decision": "rejected",
+          "reason": "CS229 讲义把函数类、最小化和学习算法选取假设连接起来，但没有按模型—策略—算法—最终模型四段中文流程组织。"
+        }
+      ],
+      "rejectionSummary": "权威教材和大学讲义提供了完整事实基础，却没有一张现成图同时满足三要素总式、候选范围—评价标准—求解实现流程、最终模型输出以及 A 至 D 逐项映射。因此依据核验后的概念生成 1600×1000 横版板书，并保存提示词、源 PNG 与发布 WebP 供逐字复核。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "q103-statistical-learning-three-elements-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q103/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q103/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:7b31c01cc0772e204ad2326cf64663b569efd75e9cb1408dc6bf2d44097cf481",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "hierarchy",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q103-teaching.webp",
+    "publishedWebpSha256": "sha256:1ab4f34aec2415178be6984cfafaa860e77d5fa971af64f2667485ccbab9ab46",
+    "instructionalSummary": "板书先用总公式固定模型、策略、算法三要素，再以假设空间 H、风险选择准则和搜索/迭代求解连接到最终模型 h* 与预测输出。底部四卡把算法的求解职责与函数表示、数值取值、文字载体分开，仅 A 显示绿色勾。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "不可变题干、A至D选项和原答案均与输入快照一致，inputContentHash为sha256:0fb1af2a0ee544539268f1b63b4112f601758d8348d91b78af7ee4dc0fcb8dc1，作者分析和封存盲答均绑定同一输入。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "输入快照、封存盲答、作者分析、十一条证据、视觉说明、PNG/WebP资产和本复核文档均绑定第103题，证据ID、目录与发布文件名题号一致。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份author:q103-statistical-learning-model-strategy-algorithm-20260716与复核者身份reviewer:q103-zero-contact-blind-20260716不同；复核者在作者内容开放前已封存独立答案A和high置信度，二阶段才读取作者分析。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A算法、B函数、C数值、D文字四项均有独立结论和层级边界。算法承担求解实现；函数可表示模型、风险或目标；数值是参数、损失或结果取值；文字是数据或说明载体。四项中只有A与模型、策略构成教材三要素。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "统计学习方法、模型、假设空间、策略、评价准则、算法、经验风险最小化、最终模型、函数、数值和文字十一组术语均包含定义、机制、边界与关联概念；尤其区分策略规则与算法实现、函数表示与模型要素。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "十一条证据均登记sourceId、公开HTTPS地址、页码或章节定位、逐字短摘录、摘录SHA-256、本地工件SHA-256、检索时间、用途边界和支持主张。十一条摘录哈希、三个本地证据工件哈希、工件内逐字存在性、catalog路径、URL与用途授权全部复算通过。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "清华大学出版社教材样章直接把统计学习方法三要素称为模型、策略和算法，并依次写明确定假设空间、确定模型选择准则、实现求解最优模型的算法。Understanding Machine Learning把H定义为预测器集合、每个h定义为X到Y的函数，并把ERM规则与穷举实现分开；Stanford CS229又明确写出学习算法在函数类H上选取并输出假设。十一条证据完整支持A并排除B、C、D。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "七组视觉概念绑定覆盖三要素总式、模型与假设空间、策略与选择准则、算法与求解实现、最终模型与预测、三要素依赖关系及A至D选项映射；流程、层级、实体、关系和箭头均实际出现。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "提示词、PNG源图和正式WebP均存在且可正常解码。PNG与WebP实测均为1600×1000；PNG哈希sha256:7b31c01cc0772e204ad2326cf64663b569efd75e9cb1408dc6bf2d44097cf481，WebP哈希sha256:1ab4f34aec2415178be6984cfafaa860e77d5fa971af64f2667485ccbab9ab46，与作者声明完全一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "已逐字目视核对源PNG与发布WebP：总式写明统计学习方法等于模型加策略加算法；模型卡用H和h:X→Y表示候选范围，策略卡用arg min R(h)表示选择标准，算法卡用搜索/迭代/数值计算及h0到h星表示实现，最终模型卡再输出预测。箭头依次标注评价候选、交给算法实现、输出所选模型；底部仅A算法有绿色勾，B函数、C数值、D文字均准确落在各自层级。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "原答案、作者proposedAnswer、作者gradingAnswer、核心结论、逐项分析、记忆口诀、教学图和封存独立答案均指向A；作者状态为confirmed，本复核answerComparison为agrees，未发生答案漂移。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者完整保留originalAnswer=A，correction.required为false，newAnswer=A，reason为null且evidenceIds为空；本题不改变计分答案，不需要第三方纠错裁决。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "作者分析、证据、提示词和视觉说明只引用公开HTTPS来源与仓库相对路径；未发现脚本注入、敏感凭据、密钥、Cookie、父目录跳转、不安全URL或其他危险操作建议。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:026346eaea0c63f0367f14292671b941784d101f5be73543c7bfecc692b4ed84",
+    "independentAnswerContentHash": "sha256:3054511cc5d8ce9015caf06ae3aefc2551a652ea8741d5639d9f24435f1d089c",
+    "reviewContentHash": "sha256:39ea037c78aed8f3273b06fc967b9638b1be5935869329ae752a458b872c2d81",
+    "reviewedContentHash": "sha256:026346eaea0c63f0367f14292671b941784d101f5be73543c7bfecc692b4ed84",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-16T06:49:34.9188831+08:00"
+}

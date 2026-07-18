@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 4,
+  "inputContentHash": "sha256:7aec933e91fb6d501a4e097d67a1df2411973a33504c55de650c7cdc268cf40f",
+  "authorAgent": "author:q004-craftsman-quality-research",
+  "reviewerAgent": "reviewer:blind-q004-fresh",
+  "reviewedContentHash": "sha256:06f47f183e115745757554445deac867c7590f0da810d98b6e9b0ecb377fefef",
+  "independentAnswerDocumentHash": "sha256:b3e752a39ff516011403a4bbdd59bdb6f8d43d8cb39841eb3ca651b760e4723f",
+  "independentAnswer": "B",
+  "authorProposedAnswer": "B",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "作者分析、盲答文件和不可变输入均声明 sha256:7aec933e91fb6d501a4e097d67a1df2411973a33504c55de650c7cdc268cf40f；仓库 computeInputContentHash 对当前输入复算结果相同。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "输入、作者分析、盲答文件和本复核文件的 questionNumber 均为 4，文件目录对应 q004。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者为 author:q004-craftsman-quality-research，复核者为 reviewer:blind-q004-fresh；身份、前缀和值均不同，独立盲答已在读取作者分析前封存。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "optionAnalyses 完整覆盖 A、B、C、D。A按事业、集体、社会或他人的付出对象排除，B按精益求精品质的上位归属确认，C按多人共同任务与配合排除，D按岗位职责态度与质量整体概念的层级差异排除。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "8 个术语均包含 definition、mechanism、boundary 和 relatedConcepts，覆盖工匠精神、精益求精品质、质量改进闭环、偏差收敛、爱岗敬业、团结协作、乐于奉献及三种精神的区别。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "7 条证据均有稳定 evidenceId、sourceId、HTTPS URL、页码或章节定位、逐字短摘录、excerptSha256、retrievedAt、usageBoundary 和 supportsClaims；7/7 摘录哈希复算一致。未保存外部二进制的 sourceArtifactSha256 与 localRelativePath 均为 null。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "q004-evidence-01 逐字确认工匠精神包含精益求精的品质精神，evidence-02 用官方讲话确认精益求精属于工匠精神，evidence-04 支持整体与职业、品质、团队等维度关系，evidence-03、05支持协作对象及四类职业品质分列。题源 evidence-00 和课程范围 evidence-06 均严格限界，未承担B的计分结论。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "7 项 conceptBindings 均有清晰可见实体对应：目标与当前结果叠图、标准测量偏差改进复测五节点回环、三轮偏差收敛、合格到精品阶梯、工匠精神四项内涵轮、A至D对象卡及相关不等同的实虚线关系。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "generated-board 使用 ai-board-v1，prompt、PNG 源图和正式 WebP 均为仓库相对路径且文件存在。PNG 与 WebP 同为 1672×941；实算哈希分别等于 sha256:6cc2c3bab60bfe736a9002bc01fe99890b1f9dafd0b6d267d661988ffca9515a 和 sha256:54ba37df90bbc291895fa118cfec4f7a0f70974d3d7daa5808164e8babe4e5f7。requiredStructures 含 arrows，并含 flow、process、comparison、entities、relationships 等多种非箭头结构。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "源 PNG 与发布 WebP 视觉内容一致。闭环从复测返回标准，收敛图显示误差带逐轮变窄但未虚构数值或绝对零误差；B以绿色实线突出，C和D仅作相关不等同的虚线关系，A、C、D保持积极中性。质量闭环被正确呈现为教学机制而非权威讲话逐字定义。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "原答案、盲答 independentAnswer、作者 proposedAnswer、作者 gradingAnswer、选项分析、记忆提示、板书答案和本复核 gradingAnswer 均为 B，没有答案分歧或静默换答。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者状态为 confirmed；correction.required=false，originalAnswer 与 newAnswer 均为 B，纠错原因为空且 evidenceIds 为空，符合原答案无需修正的审计契约。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "作者内容、证据、提示词和资产记录未包含 HTML 标签、绝对路径、父目录跳转、密钥、Cookie、内部地址或敏感个人信息；证据 URL 均使用 HTTPS，教学图无品牌、水印、二维码、危险内容或对积极品质的羞辱表达。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "B",
+    "reason": "独立盲答、作者答案和原计分答案一致为 B。人社部门公开职业指导资料逐字确认工匠精神包含“精益求精的品质精神”，官方讲话亦将精益求精列入工匠精神内涵；A、C、D分别侧重付出对象、多人共同任务和岗位职责态度，可能与高质量工作相关，但不是题干短语所问的整体归属类别。质量闭环、偏差收敛、来源用途边界和视觉绑定均通过复核，原始500题PDF缺失不影响当前锁定题面下的唯一答案，无需裁决。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-13T22:12:53.993Z"
+}

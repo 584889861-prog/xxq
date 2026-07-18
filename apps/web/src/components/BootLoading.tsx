@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 
 const MIN_BOOT_LOADING_PROGRESS = 0;
 const MAX_BOOT_LOADING_PROGRESS = 100;
-const DEFAULT_BOOT_LOADING_TEXT = '正在加载题库';
+const DEFAULT_BOOT_LOADING_TEXT = '正在加载人工智能训练师题库';
 
 export const BOOT_LOADING_PROGRESS = {
   routeModule: 64,
@@ -26,7 +26,7 @@ export function BootLoading({
 
   return (
     <div className="appBootLoading" role="status" aria-live="polite">
-      <div className="appBootLoadingMark">HCIP</div>
+      <div className="appBootLoadingMark">AI TRAINER</div>
       <div className="appBootLoadingText">{text}</div>
       <div
         className="appBootLoadingBar"

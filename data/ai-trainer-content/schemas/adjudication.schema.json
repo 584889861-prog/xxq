@@ -1,0 +1,364 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yvzhu.cn/schemas/ai-trainer-content/v1/adjudication.schema.json",
+  "title": "AI Trainer Third-party Adjudication",
+  "description": "A third agent resolves answer or content disputes after authoring and independent review.",
+  "type": "object",
+  "additionalProperties": false,
+  "x-distinctProperties": [
+    [
+      "authorAgent",
+      "reviewerAgent",
+      "adjudicatorAgent"
+    ]
+  ],
+  "required": [
+    "schemaVersion",
+    "questionNumber",
+    "inputContentHash",
+    "authorAgent",
+    "reviewerAgent",
+    "adjudicatorAgent",
+    "analysisContentHash",
+    "reviewContentHash",
+    "issueSummary",
+    "competingAnswers",
+    "decision",
+    "adjudicationGates",
+    "resolvedAt"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "questionNumber": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 500
+    },
+    "inputContentHash": {
+      "$ref": "#/$defs/sha256"
+    },
+    "authorAgent": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/agentIdentity"
+        },
+        {
+          "pattern": "^author:"
+        }
+      ]
+    },
+    "reviewerAgent": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/agentIdentity"
+        },
+        {
+          "pattern": "^reviewer:"
+        }
+      ]
+    },
+    "adjudicatorAgent": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/agentIdentity"
+        },
+        {
+          "pattern": "^adjudicator:"
+        }
+      ]
+    },
+    "analysisContentHash": {
+      "$ref": "#/$defs/sha256"
+    },
+    "reviewContentHash": {
+      "$ref": "#/$defs/sha256"
+    },
+    "issueSummary": {
+      "$ref": "#/$defs/plainText"
+    },
+    "competingAnswers": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 3,
+      "items": {
+        "$ref": "#/$defs/competingAnswer"
+      }
+    },
+    "decision": {
+      "$ref": "#/$defs/decision"
+    },
+    "adjudicationGates": {
+      "$ref": "#/$defs/adjudicationGates"
+    },
+    "resolvedAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "agentIdentity": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 160,
+      "pattern": "^[a-z]+:[a-z0-9][a-z0-9._/-]*$"
+    },
+    "plainText": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2400,
+      "pattern": "^(?![\\s\\S]*<[^>]+>)[\\s\\S]+$"
+    },
+    "answerValue": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 10,
+      "pattern": "^[A-Z]+$"
+    },
+    "nullableAnswerValue": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/answerValue"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "evidenceId": {
+      "type": "string",
+      "pattern": "^q[0-9]{3}-evidence-[0-9]{2}$"
+    },
+    "competingAnswer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "role",
+        "answer",
+        "rationale"
+      ],
+      "properties": {
+        "role": {
+          "enum": [
+            "source",
+            "author",
+            "reviewer"
+          ]
+        },
+        "answer": {
+          "$ref": "#/$defs/nullableAnswerValue"
+        },
+        "rationale": {
+          "$ref": "#/$defs/plainText"
+        }
+      }
+    },
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "originalAnswer",
+        "finalAnswer",
+        "gradingAnswer",
+        "correction",
+        "rationale"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "approved",
+            "corrected",
+            "ambiguous"
+          ]
+        },
+        "originalAnswer": {
+          "$ref": "#/$defs/answerValue"
+        },
+        "finalAnswer": {
+          "$ref": "#/$defs/nullableAnswerValue"
+        },
+        "gradingAnswer": {
+          "$ref": "#/$defs/nullableAnswerValue"
+        },
+        "correction": {
+          "$ref": "#/$defs/correctionAudit"
+        },
+        "rationale": {
+          "$ref": "#/$defs/plainText"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "ambiguous"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "finalAnswer": {
+                "type": "null"
+              },
+              "gradingAnswer": {
+                "type": "null"
+              },
+              "correction": {
+                "properties": {
+                  "required": {
+                    "const": false
+                  },
+                  "newAnswer": {
+                    "type": "null"
+                  }
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "finalAnswer": {
+                "$ref": "#/$defs/answerValue"
+              },
+              "gradingAnswer": {
+                "$ref": "#/$defs/answerValue"
+              }
+            },
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "corrected"
+                }
+              },
+              "required": [
+                "status"
+              ]
+            },
+            "then": {
+              "properties": {
+                "correction": {
+                  "properties": {
+                    "required": {
+                      "const": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "correctionAudit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "required",
+        "originalAnswer",
+        "newAnswer",
+        "reason",
+        "evidenceIds"
+      ],
+      "properties": {
+        "required": {
+          "type": "boolean"
+        },
+        "originalAnswer": {
+          "$ref": "#/$defs/answerValue"
+        },
+        "newAnswer": {
+          "$ref": "#/$defs/nullableAnswerValue"
+        },
+        "reason": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/plainText"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidenceIds": {
+          "type": "array",
+          "maxItems": 12,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/evidenceId"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "required": {
+                "const": true
+              }
+            },
+            "required": [
+              "required"
+            ]
+          },
+          "then": {
+            "properties": {
+              "newAnswer": {
+                "$ref": "#/$defs/answerValue"
+              },
+              "reason": {
+                "$ref": "#/$defs/plainText"
+              },
+              "evidenceIds": {
+                "minItems": 1
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "reason": {
+                "type": "null"
+              },
+              "evidenceIds": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "adjudicationGates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "agentIdentitySeparated",
+        "evidenceSufficient",
+        "questionHasUniqueAnswer",
+        "correctionAuditComplete"
+      ],
+      "properties": {
+        "agentIdentitySeparated": {
+          "const": true
+        },
+        "evidenceSufficient": {
+          "type": "boolean"
+        },
+        "questionHasUniqueAnswer": {
+          "type": "boolean"
+        },
+        "correctionAuditComplete": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

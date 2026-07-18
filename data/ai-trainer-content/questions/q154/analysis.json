@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 154,
+  "inputContentHash": "sha256:6ca395e78a2a3252e4eed527ecc8079061cec7ef2c976c0b14f3260e50287aac",
+  "authorAgent": "author:q154-labelimg-python-stack",
+  "classification": {
+    "chapter": "数据采集清洗与标注",
+    "knowledgePoint": "图像标注工具技术栈",
+    "secondaryChapter": null,
+    "difficulty": "中等",
+    "tags": ["人工智能训练师初赛", "LabelImg", "Python"]
+  },
+  "answerDecision": {
+    "originalAnswer": "D",
+    "proposedAnswer": "D",
+    "gradingAnswer": "D",
+    "status": "confirmed",
+    "reason": "LabelImg官方仓库README明确写明项目使用Python编写，并使用Qt提供图形界面；题目问项目开发语言而非GUI框架的底层语言，因此选D。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "D",
+      "newAnswer": "D",
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "区分项目主要实现语言、Python到Qt的绑定、GUI框架和XML依赖库：LabelImg由Python编写，Qt只负责图形界面，因此选D。",
+    "reasoningSteps": [
+      "先识别题干实体：历史题面写作“Labellmg”，结合语境和四选项可确定规范项目名是LabelImg；拼写问题不改变所问工具。",
+      "官方README给出直接事实：LabelImg is written in Python；这比从图标、安装方式或Qt技术栈反推更可靠。",
+      "同一句把Qt限定为graphical interface用途，PyQt则是Python调用Qt的绑定层；Qt常见C++底层实现不能推出LabelImg用C++开发。",
+      "仓库运行入口python3 labelImg.py、Python/PyQt5/lxml依赖及PASCAL VOC XML、YOLO、CreateML输出进一步与Python应用栈一致，因此D唯一。"
+    ],
+    "terminology": [
+      {
+        "term": "LabelImg",
+        "definition": "用于图像目标检测数据标注的开源图形工具，可绘制矩形框并保存类别与坐标。",
+        "mechanism": "用户打开图像、绘制边界框、选择类别，工具将对象名称和框坐标写入PASCAL VOC XML或其他受支持格式。",
+        "boundary": "官方仓库已归档且不再积极开发；这不改变其历史实现语言。题面“Labellmg”应理解为LabelImg拼写误差。",
+        "relatedConcepts": ["目标检测", "边界框", "开源工具", "数据标注"]
+      },
+      {
+        "term": "Python应用层",
+        "definition": "以Python源文件实现业务逻辑、界面协调和文件读写的项目主体，本项目入口为labelImg.py。",
+        "mechanism": "Python代码响应用户操作，通过PyQt调用界面控件，并调用XML库保存或读取标注。",
+        "boundary": "Python是实现语言，不等于运行时使用的所有库都由Python编写；依赖库底层语言不能替代项目主体语言判断。",
+        "relatedConcepts": ["labelImg.py", "解释器", "应用逻辑", "包依赖"]
+      },
+      {
+        "term": "Qt与PyQt",
+        "definition": "Qt是跨平台GUI框架，PyQt是把Qt控件、信号槽和事件API暴露给Python的绑定。",
+        "mechanism": "LabelImg的Python代码通过PyQt创建窗口、按钮、画布与事件循环，Qt在更低层执行界面渲染。",
+        "boundary": "Qt常见实现与生态使用C++，但框架底层语言不等于调用它的应用开发语言；本题不能因此选B。",
+        "relatedConcepts": ["GUI框架", "PyQt5", "信号槽", "事件循环"]
+      },
+      {
+        "term": "lxml与标注格式",
+        "definition": "lxml是Python的XML处理库；PASCAL VOC XML、YOLO TXT和CreateML是LabelImg支持的标注输出形式。",
+        "mechanism": "XML中保存文件名、对象类别和bndbox坐标，训练管线再读取这些结构化监督信息。",
+        "boundary": "lxml是依赖库而非开发语言；数据格式也不决定应用必须使用何种语言实现。",
+        "relatedConcepts": ["XML", "PASCAL VOC", "YOLO", "CreateML"]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "官方README没有把LabelImg描述为Java应用，仓库入口和安装运行方式均指向Python。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "C++常与Qt底层框架相关，但LabelImg通过Python/PyQt使用Qt；不能把框架实现语言当成应用主要开发语言。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "C不是官方README声明的项目实现语言，也没有对应的LabelImg主入口；底层库可能含C代码不改变主体判断。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "correct",
+        "reason": "官方README直接写明“It is written in Python”，且运行入口为labelImg.py，完全对应题干。"
+      }
+    ],
+    "relatedKnowledgePoints": ["Python项目入口", "PyQt绑定", "Qt事件循环", "PASCAL VOC XML", "YOLO标注格式", "开源仓库归档"],
+    "commonPitfalls": [
+      "看到Qt就选择C++，混淆应用层语言与GUI框架底层实现。",
+      "把PyQt或lxml依赖库当作独立开发语言。",
+      "只凭仓库语言统计猜答案，不读取README中的直接声明。",
+      "因为题面写成Labellmg就认为是另一款工具；应保留历史题面并在解析中说明规范名称。"
+    ],
+    "memoryAid": "Python写逻辑，PyQt绑Qt，Qt画界面，lxml存XML。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q154-evidence-01",
+      "sourceId": "labelimg-official-repository-q154",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://github.com/HumanSignal/labelImg",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "About LabelImg"},
+      "excerpt": "LabelImg is a graphical image annotation tool.",
+      "excerptSha256": "sha256:9431775a5048a0d0f2c1c035ea4fc60b75aaa1762a74ca3502622be4e72c6a5b",
+      "sourceArtifactSha256": "sha256:fed432be431417bcec12c11b6875751a856cff23c77faeee821571a6044f92db",
+      "localRelativePath": "data/ai-trainer-content/questions/q154/evidence/official-labelimg-language.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持规范项目名和图像标注工具定位；不证明所有图像标注工具都使用相同技术栈。",
+      "supportsClaims": ["题面所指工具是LabelImg", "LabelImg用于图像标注"]
+    },
+    {
+      "evidenceId": "q154-evidence-02",
+      "sourceId": "labelimg-official-repository-q154",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://github.com/HumanSignal/labelImg",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "About LabelImg"},
+      "excerpt": "It is written in Python and uses Qt for its graphical interface.",
+      "excerptSha256": "sha256:839faf88fc3b3a948515fcd429c39647027f1dc21ab01816b6bdb175bf765f99",
+      "sourceArtifactSha256": "sha256:fed432be431417bcec12c11b6875751a856cff23c77faeee821571a6044f92db",
+      "localRelativePath": "data/ai-trainer-content/questions/q154/evidence/official-labelimg-language.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "直接支持Python是实现语言、Qt是GUI框架；不把Qt底层语言计作LabelImg应用语言。",
+      "supportsClaims": ["LabelImg使用Python编写", "LabelImg使用Qt提供图形界面"]
+    },
+    {
+      "evidenceId": "q154-evidence-03",
+      "sourceId": "labelimg-official-repository-q154",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://github.com/HumanSignal/labelImg",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "About LabelImg"},
+      "excerpt": "Annotations are saved as XML files in PASCAL VOC format, the format used by ImageNet. Besides, it also supports YOLO and CreateML formats.",
+      "excerptSha256": "sha256:30d303edc1249b4accf3e5c234c81de23bf77a093951746951b221485745b1c0",
+      "sourceArtifactSha256": "sha256:fed432be431417bcec12c11b6875751a856cff23c77faeee821571a6044f92db",
+      "localRelativePath": "data/ai-trainer-content/questions/q154/evidence/official-labelimg-language.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持板书的数据格式流；格式支持不直接决定开发语言。",
+      "supportsClaims": ["LabelImg可输出PASCAL VOC XML、YOLO和CreateML格式"]
+    },
+    {
+      "evidenceId": "q154-evidence-04",
+      "sourceId": "labelimg-official-repository-q154",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://github.com/HumanSignal/labelImg",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "Build from source"},
+      "excerpt": "Python 3 or above and PyQt5 are strongly recommended.",
+      "excerptSha256": "sha256:efefdae9c703627f4ad901792281726a5cee31d41f1c17bce60d383f0af4addc",
+      "sourceArtifactSha256": "sha256:fed432be431417bcec12c11b6875751a856cff23c77faeee821571a6044f92db",
+      "localRelativePath": "data/ai-trainer-content/questions/q154/evidence/official-labelimg-language.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持Python与PyQt的项目依赖关系；版本建议来自归档项目历史README。",
+      "supportsClaims": ["LabelImg应用层使用Python并通过PyQt连接Qt"]
+    },
+    {
+      "evidenceId": "q154-evidence-05",
+      "sourceId": "labelimg-official-repository-q154",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://github.com/HumanSignal/labelImg",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "Ubuntu Linux — Python 3 + Qt5"},
+      "excerpt": "python3 labelImg.py",
+      "excerptSha256": "sha256:6da0b05c946a5ee3bf0fcca40b4162291704e07ec5842a734fd4d163c96d272d",
+      "sourceArtifactSha256": "sha256:fed432be431417bcec12c11b6875751a856cff23c77faeee821571a6044f92db",
+      "localRelativePath": "data/ai-trainer-content/questions/q154/evidence/official-labelimg-language.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持Python脚本是运行入口；命令示例不代表所有安装方式。",
+      "supportsClaims": ["LabelImg主入口是Python脚本"]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "LabelImg界面与Python仓库结构",
+        "teachingPurpose": "把实际图像框选界面连接到labelImg.py和Python源文件，建立工具与实现层的对应。",
+        "visualElement": "左侧标注界面线框、猫的矩形框和仓库文件树通过箭头相连。"
+      },
+      {
+        "concept": "Python、PyQt、Qt与lxml分层",
+        "teachingPurpose": "区分应用开发语言、绑定层、GUI框架和XML依赖，避免误选C++。",
+        "visualElement": "中部Python应用层向下连接PyQt5和Qt，旁路连接lxml与PASCAL VOC XML。"
+      },
+      {
+        "concept": "从运行入口到标注格式",
+        "teachingPurpose": "展示Python命令启动、绘框和保存XML/YOLO/CreateML的完整使用链。",
+        "visualElement": "底部安装、python labelImg.py、打开图像、绘制框和多格式文件由粗箭头串联。"
+      },
+      {
+        "concept": "四种语言选项边界",
+        "teachingPurpose": "说明Java、C++、C与Python的角色差异，并把README直接证据绑定到D。",
+        "visualElement": "右侧四卡片以代码/框架图标和勾叉逐项对照。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://github.com/HumanSignal/labelImg",
+          "decision": "rejected",
+          "reason": "官方仓库有界面截图、README与代码树，但没有一张同时解释Python/PyQt/Qt/lxml层次、四选项和数据格式流的中文教学图。"
+        }
+      ],
+      "rejectionSummary": "以官方README核验直接事实后，生成专用横版白板把工具界面、技术栈、运行入口和选项区别组织在同一张图中。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q154/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q154/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:7c20ff972816d82034f5083207febea22782a92936f19315b10b07c867824ed0",
+      "requiredStructures": ["flow", "process", "structure", "comparison", "data-relationship", "relationships", "arrows"]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q154-teaching.webp",
+    "publishedWebpSha256": "sha256:0726e75f4b0263b5b28d80a0a1d0d1f87f193ab19b50ee4aa8e8d46f2406c481",
+    "instructionalSummary": "板书用标注界面、仓库文件树、Python/PyQt/Qt/lxml分层和格式输出链说明LabelImg的开发语言是Python。"
+  },
+  "createdAt": "2026-07-16T00:00:00Z"
+}

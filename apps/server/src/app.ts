@@ -6,6 +6,7 @@ import helmet from 'helmet';
 import session from 'express-session';
 import path from 'node:path';
 import {
+  ACTIVE_PRODUCT_CONTEXT,
   MEMORY_AID_KINDS,
   PRACTICE_LAUNCH_PROFILES,
   type PublicAppConfig,
@@ -15,7 +16,6 @@ import {
   EXAM_CONSTANTS,
   EXAM_QUESTION_TYPE_POINT_LIMITS,
   PRACTICE_LIMITS,
-  QUESTION_BANK_CONSTANTS,
   QUESTION_BANK_OPTIONS,
   QUESTION_TYPE_VALUES,
   STUDY_PLAN_CONSTANTS,
@@ -46,8 +46,9 @@ const JSON_BODY_LIMIT = '1mb';
 const QUESTION_IMAGE_CACHE_MAX_AGE = '30d';
 const PRIVATE_API_CACHE_CONTROL = 'no-store, max-age=0';
 const PUBLIC_APP_CONFIG: PublicAppConfig = {
+  product: ACTIVE_PRODUCT_CONTEXT,
   practice: {
-    totalQuestions: QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS,
+    totalQuestions: ACTIVE_PRODUCT_CONTEXT.totalQuestions,
     questionBanks: QUESTION_BANK_OPTIONS,
     defaultBatchSize: PRACTICE_LIMITS.DEFAULT_BATCH_SIZE,
     wrongFavoriteMax: PRACTICE_LIMITS.WRONG_FAVORITE_MAX,
@@ -118,8 +119,10 @@ export function createApp(input: CreateAppInput): express.Express {
     },
   }));
 
-  if (input.questionImagesDir) {
-    app.use('/question-images', express.static(path.resolve(input.questionImagesDir), {
+  const questionImageDirectories = input.questionImageDirs
+    ?? (input.questionImagesDir ? [input.questionImagesDir] : []);
+  for (const questionImageDirectory of questionImageDirectories) {
+    app.use('/question-images', express.static(path.resolve(questionImageDirectory), {
       index: false,
       immutable: true,
       maxAge: QUESTION_IMAGE_CACHE_MAX_AGE,

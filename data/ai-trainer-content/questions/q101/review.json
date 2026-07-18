@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 101,
+  "inputContentHash": "sha256:bd0ebe5a00105b7af1dec50adfe80686c950a3874e61c05d6d7badbc7f6e9d65",
+  "authorAgent": "author:q101-loss-function-hierarchy-20260716",
+  "reviewerAgent": "reviewer:q101-zero-contact-blind-20260716",
+  "reviewedContentHash": "sha256:a25eb8a9c72751d3ee7adf6c8bb0ae6b1b4b5e33bffdb3d43ab1d07550bd4647",
+  "independentAnswerDocumentHash": "sha256:13f3c9985d7419311b01968d79fdaf078bd54181d488fd7fd6f068af1864ac3f",
+  "independentAnswer": "A",
+  "authorProposedAnswer": "A",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "analysis 与预封存独立答案均登记 sha256:bd0ebe5a…9d65，与第101题锁定 input.json 的题干、单选题型及 A 至 D 四项完整一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "输入、analysis、独立答案、6 条 evidence、4 个本地证据工件及 PNG/WebP 教学资产均一致指向第101题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者为 author:q101-loss-function-hierarchy-20260716，复核者为 reviewer:q101-zero-contact-blind-20260716；独立答案在读取作者材料前以高置信度封存为 A，作者与复核者身份及阶段严格分离。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "分析逐项覆盖 A 输入函数、B 对数损失、C 损失函数上位类别和 D 平方损失。既按职责区分数据供给与预测评价，也处理了 C 与 B/D 不同概念层级造成的干扰。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "损失函数、输入函数、对数损失、平方损失、经验风险、期望风险及上位概念与实例均给出定义、机制、边界和关联概念；单样本损失、训练集平均与总体分布期望没有混写。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "6 条 evidence 均可在 4 个本地官方或大学课程工件中定位；第05、06条仅因本地必要摘录的公式前换行而需进行空白规范化，文字与公式连续内容一致。摘录 SHA-256、工件 SHA-256、source catalog 路径、landingPageUrl、授权用途及资产哈希均已独立核对。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "Google 官方术语表直接将 Log Loss 和 squared/L2 loss 定义为损失函数，并说明损失用于比较预测与标签；TensorFlow 官方教程把 input function 定位为向 Estimator 提供 features 与 label 的数据来源；scikit-learn 公式明确训练目标由样本损失平均与正则项组成；Stanford 课程讲义定义总体分布上的期望风险。证据完整支撑答案 A 和风险层级。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书确实呈现 X→f(x)→ŷ→单样本损失→经验风险→期望风险的主链，配有平方损失抛物线、正确类别概率上的负对数曲线，以及 C 上位容器包含 B、D 的概念层级；A 也被单独放在损失家族之外。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "修订后的源 PNG 与发布 WebP 实测均为 1600×1000；PNG 哈希 42442b2e…2a4a、WebP 哈希 4c299e48…c0f1 与 analysis 新登记值逐字一致，提示词、源图和发布图均存在。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "修订板书的唯一模型主流程为 X→f(x)→ŷ→ℓ(y,ŷ)：X 单独进入模型，真实标签 y 沿下方独立线路完全绕过模型与预测框，仅以向上箭头进入单样本损失节点并与 ŷ 首次汇合。单样本损失之后才分出 ℓ₁ 至 ℓₙ 并汇聚训练集平均的经验风险，再连接总体分布期望风险；平方损失抛物线、−log p 下降曲线及 C 包含 B/D 的上位关系均准确。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "预封存独立答案、作者 proposedAnswer、gradingAnswer、各选项结论和教学板书底部结论均为 A。C 被明确处理为包含 B/D 的上位类别而非第二个非损失项，答案表示一致。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "原答案 A 被完整记录并由两阶段复核确认；correction.required=false、originalAnswer=A、newAnswer=A，未发生静默改答。当前要求修订的是教学图的连线语义，不是题库答案。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "材料仅包含公开官方技术资料、大学课程讲义、规范化仓库相对路径、数学公式与教学说明；未发现凭据、个人数据、脚本注入、非 HTTPS 证据或越界文件引用。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "A",
+    "reason": "独立答案与作者结论一致，A 是唯一明确不属于损失函数的选项：输入函数负责供给 features 与 labels，B、D 是具体损失实例，C 是包含这些实例的上位类别。对数损失、平方损失、经验风险和期望风险的文字、公式与证据均准确。修订后的教学板书已消除原 y→预测 ŷ 的标签泄漏箭头：现在只有 X 经 f(x) 产生 ŷ，真实标签 y 绕过模型并只在 ℓ(y,ŷ) 与预测汇合，之后才形成经验风险与期望风险层级。PNG/WebP 内容、尺寸与 analysis 新哈希一致，原 finding 已完整关闭，可批准答案 A。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-16T04:33:47.0073691+08:00"
+}

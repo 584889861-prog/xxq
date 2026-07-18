@@ -1,10 +1,39 @@
 import request from 'supertest';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { COURSEWARE_CHAPTERS } from '@xqq-study/shared';
 import { createApp } from '../src/app.js';
 import { createMemoryRepository } from '../src/db/memory-repository.js';
 import { buildForgettingReminderPlan, buildGeneratedStudyPlanPreview, buildStudyCatchUpPlan, buildStudySprintPlan, createFutureLocalDateKey } from '../src/db/study-loop.js';
+import { buildLearningCenterResponse } from '../src/learning-center/learning-center.js';
 import type { Question } from '../src/core/types.js';
+
+const ACTIVE_AI_QUESTION_BANK_EXAM_ID = 2026070501;
+const ACTIVE_AI_QUESTION_BANK_DATABASE_ID = 2;
+const HISTORICAL_HCIP_QUESTION_BANK_EXAM_ID = 1337;
+const HISTORICAL_HCIP_QUESTION_BANK_DATABASE_ID = 1;
+const ACTIVE_AI_QUESTION_BANK_SCOPE = {
+  questionBankExamId: ACTIVE_AI_QUESTION_BANK_EXAM_ID,
+} as const;
+const AI_TRAINER_LEARNING_TOPIC_FIXTURES = [
+  { topicName: '职业道德与法律法规', knowledgePoint: '职业道德' },
+  { topicName: '人工智能训练师综合知识', knowledgePoint: '人工智能基础' },
+  { topicName: '计算机与网络基础', knowledgePoint: '计算机基础' },
+  { topicName: '机器学习与深度学习', knowledgePoint: '监督学习' },
+  { topicName: '数据采集清洗与标注', knowledgePoint: '数据清洗' },
+  { topicName: 'AI 产品运营与培训', knowledgePoint: '产品运营' },
+  { topicName: '大模型与智能体应用', knowledgePoint: '智能体应用' },
+] as const;
+const COMPILED_AI_TRAINER_EVIDENCE_SUMMARY_FIXTURE = [{
+  chapter: '机器学习与深度学习',
+  knowledgePoint: '监督学习',
+  evidence: [{
+    documentName: 'AI 内容编译证据摘要 q098',
+    sourceType: 'pdf' as const,
+    unitType: 'page' as const,
+    unitNumber: 98,
+    snippet: '编译后的已复核证据摘要。',
+  }],
+}] as const;
 
 const TEST_QUESTIONS: Question[] = [
   {
@@ -79,6 +108,28 @@ function createDateKeyFromToday(daysFromToday: number): string {
   return createFutureLocalDateKey(daysFromToday);
 }
 
+const HISTORICAL_HCIP_TEST_QUESTIONS: Question[] = [
+  createTestQuestion({ questionNumber: 901, type: '单选' }),
+];
+
+async function createAmbiguityTestRepository() {
+  const ambiguityRepository = await createMemoryRepository({
+    username: 'admin',
+    password: 'secret-pass',
+    questionBanks: [{
+      examId: ACTIVE_AI_QUESTION_BANK_EXAM_ID,
+      questions: [
+        createTestQuestion({ questionNumber: 10, type: '单选' }),
+        createTestQuestion({ questionNumber: 11, type: '单选' }),
+        createTestQuestion({ questionNumber: 12, type: '单选' }),
+      ],
+    }],
+  });
+  await ambiguityRepository.updateQuestion({ questionId: 11, tags: ['疑义待确认'] });
+  await ambiguityRepository.updateQuestion({ questionId: 12, tags: ['疑义待裁决'] });
+  return ambiguityRepository;
+}
+
 describe('api', () => {
   let repository: Awaited<ReturnType<typeof createMemoryRepository>>;
 
@@ -86,7 +137,16 @@ describe('api', () => {
     repository = await createMemoryRepository({
       username: 'admin',
       password: 'secret-pass',
-      questions: TEST_QUESTIONS
+      questionBanks: [
+        {
+          examId: ACTIVE_AI_QUESTION_BANK_EXAM_ID,
+          questions: TEST_QUESTIONS,
+        },
+        {
+          examId: HISTORICAL_HCIP_QUESTION_BANK_EXAM_ID,
+          questions: HISTORICAL_HCIP_TEST_QUESTIONS,
+        },
+      ],
     });
   });
 
@@ -109,8 +169,18 @@ describe('api', () => {
     const response = await request(app).get('/api/config').expect(200);
 
     expect(response.body.questionBank).toBeUndefined();
-    expect(response.body.practice.totalQuestions).toBe(910);
-    expect(response.body.practice.maxBatchSize).toBe(910);
+    expect(response.body.product).toEqual({
+      key: 'ai-trainer',
+      brandName: '人工智能训练师刷题',
+      shortName: '人工智能训练师',
+      examName: '人工智能训练师初赛理论',
+      questionBankExamId: 2026070501,
+      totalQuestions: 500,
+    });
+    expect(response.body.practice.totalQuestions).toBe(500);
+    expect(response.body.practice.maxBatchSize).toBe(500);
+    expect(response.body.practice.questionBanks.map((questionBank: { examId: number }) => questionBank.examId)).toEqual([2026070501]);
+    expect(response.body.practice.modes.map((mode: { key: string }) => mode.key)).not.toContain('practice-ai-trainer');
     expect(response.body.practice.modes.map((mode: { mode: string }) => mode.mode)).toContain('cramPack');
     expect(response.body.practice.modes.find((mode: { key: string }) => mode.key === 'recite-memory')).toEqual(expect.objectContaining({
       mode: 'sequential',
@@ -121,64 +191,411 @@ describe('api', () => {
     expect(response.body.exam.maxDurationMinutes).toBe(600);
     expect(response.body.studyPlan.defaultDailyGoal).toBe(60);
     expect(response.body.ai.memoryAidKinds).toEqual(expect.arrayContaining(['mnemonic', 'cheatSheet']));
-    expect(JSON.stringify(response.body)).not.toContain('secret');
+    const serializedPublicConfig = JSON.stringify(response.body);
+    expect(serializedPublicConfig).not.toContain('secret');
+    expect(serializedPublicConfig).not.toMatch(/910|1337|HCIP/iu);
+    expect(serializedPublicConfig).not.toMatch(/model|api[_-]?key|base[_-]?url|upstream|token|password|credential|endpoint|provider|internalHost/iu);
   });
 
-  it('returns a courseware-backed learning center for targeted memorization', async () => {
+  it('keeps every default user workflow inside the active AI trainer bank', async () => {
+    const activePracticeSession = await repository.createPracticeSession({
+      userId: 1,
+      mode: 'sequential',
+      questionBankExamId: ACTIVE_AI_QUESTION_BANK_EXAM_ID,
+      limit: 2,
+    });
+    await repository.recordPracticeAnswer({
+      userId: 1,
+      sessionId: activePracticeSession.id,
+      questionId: 1,
+      answers: ['A'],
+      elapsedSeconds: 8,
+      ...ACTIVE_AI_QUESTION_BANK_SCOPE,
+    });
+    await repository.recordPracticeAnswer({
+      userId: 1,
+      sessionId: activePracticeSession.id,
+      questionId: 1,
+      answers: ['B'],
+      elapsedSeconds: 8,
+      ...ACTIVE_AI_QUESTION_BANK_SCOPE,
+    });
+    await repository.recordPracticeAnswer({
+      userId: 1,
+      sessionId: activePracticeSession.id,
+      questionId: 2,
+      answers: ['C'],
+      elapsedSeconds: 9,
+      ...ACTIVE_AI_QUESTION_BANK_SCOPE,
+    });
+    await repository.updateQuestionState({
+      userId: 1,
+      questionId: 2,
+      questionBankExamId: ACTIVE_AI_QUESTION_BANK_EXAM_ID,
+      isFavorite: true,
+    });
+
+    const historicalPracticeSession = await repository.createPracticeSession({
+      userId: 1,
+      mode: 'sequential',
+      questionBankExamId: HISTORICAL_HCIP_QUESTION_BANK_EXAM_ID,
+      limit: 1,
+    });
+    const historicalQuestionId = historicalPracticeSession.questionIds[0]!;
+    await repository.recordPracticeAnswer({
+      userId: 1,
+      sessionId: historicalPracticeSession.id,
+      questionId: historicalQuestionId,
+      answers: ['B'],
+      elapsedSeconds: 10,
+      questionBankExamId: HISTORICAL_HCIP_QUESTION_BANK_EXAM_ID,
+    });
+    await repository.updateQuestionState({
+      userId: 1,
+      questionId: historicalQuestionId,
+      questionBankExamId: HISTORICAL_HCIP_QUESTION_BANK_EXAM_ID,
+      isFavorite: true,
+    });
+
+    const app = createApp({ repository, sessionSecret: 'test-session-secret' });
+    const agent = request.agent(app);
+    await agent.post('/api/auth/login').send({ username: 'admin', password: 'secret-pass' }).expect(200);
+
+    const configResponse = await agent.get('/api/config').expect(200);
+    expect(configResponse.body.practice.questionBanks.map((bank: { examId: number }) => bank.examId)).toEqual([
+      ACTIVE_AI_QUESTION_BANK_EXAM_ID,
+    ]);
+
+    const practiceResponse = await agent.post('/api/practice/sessions').send({ mode: 'sequential', limit: 20 }).expect(200);
+    expect(practiceResponse.body.questions).not.toHaveLength(0);
+    expect(practiceResponse.body.questions.every((question: { questionBankExamId: number }) => (
+      question.questionBankExamId === ACTIVE_AI_QUESTION_BANK_EXAM_ID
+    ))).toBe(true);
+
+    const searchResponse = await agent.get('/api/questions?limit=20').expect(200);
+    expect(searchResponse.body.questions).toHaveLength(TEST_QUESTIONS.length);
+    expect(searchResponse.body.questions.every((question: { questionBankExamId: number }) => (
+      question.questionBankExamId === ACTIVE_AI_QUESTION_BANK_EXAM_ID
+    ))).toBe(true);
+
+    const categoriesResponse = await agent
+      .get(`/api/banks/${ACTIVE_AI_QUESTION_BANK_DATABASE_ID}/categories`)
+      .expect(200);
+    expect(categoriesResponse.body.chapters.reduce((questionCount: number, chapter: { questionCount: number }) => (
+      questionCount + chapter.questionCount
+    ), 0)).toBe(TEST_QUESTIONS.length);
+
+    const examResponse = await agent.post('/api/exams').send({ questionCount: 10, durationMinutes: 30 }).expect(200);
+    expect(examResponse.body.questions).not.toHaveLength(0);
+    expect(examResponse.body.questions.every((question: { questionBankExamId: number }) => (
+      question.questionBankExamId === ACTIVE_AI_QUESTION_BANK_EXAM_ID
+    ))).toBe(true);
+
+    const statsResponse = await agent.get('/api/stats/overview').expect(200);
+    expect(statsResponse.body).toEqual(expect.objectContaining({
+      totalAnswered: 3,
+      answeredQuestionCount: 2,
+      correctAnswerCount: 1,
+      historicalWrongAnswerCount: 2,
+      unresolvedWrongCount: 1,
+      wrongCount: 1,
+      favoriteCount: 1,
+      todayAnswered: 3,
+    }));
+
+    const wrongBookSummaryResponse = await agent.get('/api/wrong-book/summary').expect(200);
+    expect(wrongBookSummaryResponse.body.totalWrongCount).toBe(2);
+    const wrongBookQuestionsResponse = await agent.get('/api/wrong-book/questions?category=all').expect(200);
+    expect(wrongBookQuestionsResponse.body.questions).toHaveLength(2);
+    for (const wrongBookQuestion of wrongBookQuestionsResponse.body.questions as Array<{ questionId: number }>) {
+      const detailResponse = await agent.get(`/api/wrong-book/questions/${wrongBookQuestion.questionId}`).expect(200);
+      expect(detailResponse.body.detail.question.questionBankExamId).toBe(ACTIVE_AI_QUESTION_BANK_EXAM_ID);
+    }
+
+    const favoritePracticeResponse = await agent.post('/api/practice/sessions').send({ mode: 'favorite' }).expect(200);
+    expect(favoritePracticeResponse.body.questions).toHaveLength(1);
+    expect(favoritePracticeResponse.body.questions[0].questionBankExamId).toBe(ACTIVE_AI_QUESTION_BANK_EXAM_ID);
+
+    const learningCenterResponse = await agent.get('/api/learning-center').expect(200);
+    expect(learningCenterResponse.body.overview.totalQuestionCount).toBe(TEST_QUESTIONS.length);
+
+    const todayStudyTaskResponse = await agent.get('/api/study-plan/today').expect(200);
+    expect(todayStudyTaskResponse.body.task.goalProgress.totalQuestions).toBe(TEST_QUESTIONS.length);
+    expect(todayStudyTaskResponse.body.task.todayAnsweredCount).toBe(3);
+    expect(todayStudyTaskResponse.body.task.wrongCount).toBe(1);
+
+    await agent
+      .post('/api/practice/sessions')
+      .send({ mode: 'sequential', questionBankExamId: HISTORICAL_HCIP_QUESTION_BANK_EXAM_ID, limit: 1 })
+      .expect(400);
+  });
+
+  it('does not expose HCIP-only or legacy mixed practice sessions through the active AI API', async () => {
+    const historicalPracticeSession = await repository.createPracticeSession({
+      userId: 1,
+      mode: 'sequential',
+      questionBankExamId: HISTORICAL_HCIP_QUESTION_BANK_EXAM_ID,
+      limit: 1,
+    });
+    const mixedPracticeSession = await repository.createPracticeSession({
+      userId: 1,
+      mode: 'sequential',
+      questionBankExamId: ACTIVE_AI_QUESTION_BANK_EXAM_ID,
+      limit: 1,
+    });
+    mixedPracticeSession.questionIds.push(historicalPracticeSession.questionIds[0]!);
+
+    const app = createApp({ repository, sessionSecret: 'test-session-secret' });
+    const agent = request.agent(app);
+    await agent.post('/api/auth/login').send({ username: 'admin', password: 'secret-pass' }).expect(200);
+
+    await agent.get(`/api/practice/sessions/${historicalPracticeSession.id}/questions`).expect(404);
+    await agent.get(`/api/practice/sessions/${mixedPracticeSession.id}/questions`).expect(404);
+
+    expect(await repository.getPracticeSession(1, historicalPracticeSession.id, ACTIVE_AI_QUESTION_BANK_SCOPE)).toBeNull();
+    expect(await repository.getPracticeQuestions(1, mixedPracticeSession.id, ACTIVE_AI_QUESTION_BANK_SCOPE)).toEqual([]);
+  });
+
+  it('does not record answers for HCIP-only or legacy mixed sessions through the active AI API', async () => {
+    const historicalPracticeSession = await repository.createPracticeSession({
+      userId: 1,
+      mode: 'sequential',
+      questionBankExamId: HISTORICAL_HCIP_QUESTION_BANK_EXAM_ID,
+      limit: 1,
+    });
+    const mixedPracticeSession = await repository.createPracticeSession({
+      userId: 1,
+      mode: 'sequential',
+      questionBankExamId: ACTIVE_AI_QUESTION_BANK_EXAM_ID,
+      limit: 1,
+    });
+    mixedPracticeSession.questionIds.push(historicalPracticeSession.questionIds[0]!);
+
     const app = createApp({ repository, sessionSecret: 'test-session-secret' });
     const agent = request.agent(app);
     await agent.post('/api/auth/login').send({ username: 'admin', password: 'secret-pass' }).expect(200);
 
     await agent
-      .post('/api/practice/sessions')
-      .send({ mode: 'knowledge', knowledgePoint: 'IPSec核心概念', limit: 1 })
-      .expect(200);
+      .post(`/api/practice/sessions/${historicalPracticeSession.id}/answers`)
+      .send({ questionId: historicalPracticeSession.questionIds[0], answers: ['A'], elapsedSeconds: 8 })
+      .expect(400);
     await agent
-      .post('/api/practice/sessions/1/answers')
-      .send({ questionId: 1, answers: ['A'], elapsedSeconds: 8 })
-      .expect(200);
-    await agent
-      .patch('/api/questions/2/state')
-      .send({ mastery: '掌握' })
-      .expect(200);
+      .post(`/api/practice/sessions/${mixedPracticeSession.id}/answers`)
+      .send({ questionId: mixedPracticeSession.questionIds[0], answers: ['A'], elapsedSeconds: 8 })
+      .expect(400);
+
+    await expect(repository.recordPracticeAnswer({
+      userId: 1,
+      sessionId: historicalPracticeSession.id,
+      questionId: historicalPracticeSession.questionIds[0]!,
+      answers: ['A'],
+      elapsedSeconds: 8,
+      ...ACTIVE_AI_QUESTION_BANK_SCOPE,
+    })).rejects.toThrow('Question is not part of this practice session');
+    await expect(repository.recordPracticeAnswer({
+      userId: 1,
+      sessionId: mixedPracticeSession.id,
+      questionId: mixedPracticeSession.questionIds[0]!,
+      answers: ['A'],
+      elapsedSeconds: 8,
+      ...ACTIVE_AI_QUESTION_BANK_SCOPE,
+    })).rejects.toThrow('Question is not part of this practice session');
+  });
+
+  it('resets only active AI practice progress and preserves HCIP history', async () => {
+    const activePracticeSession = await repository.createPracticeSession({
+      userId: 1,
+      mode: 'sequential',
+      questionBankExamId: ACTIVE_AI_QUESTION_BANK_EXAM_ID,
+      limit: 1,
+    });
+    await repository.recordPracticeAnswer({
+      userId: 1,
+      sessionId: activePracticeSession.id,
+      questionId: activePracticeSession.questionIds[0]!,
+      answers: ['__wrong__'],
+      elapsedSeconds: 8,
+      ...ACTIVE_AI_QUESTION_BANK_SCOPE,
+    });
+
+    const historicalPracticeSession = await repository.createPracticeSession({
+      userId: 1,
+      mode: 'sequential',
+      questionBankExamId: HISTORICAL_HCIP_QUESTION_BANK_EXAM_ID,
+      limit: 1,
+    });
+    const historicalQuestionId = historicalPracticeSession.questionIds[0]!;
+    await repository.recordPracticeAnswer({
+      userId: 1,
+      sessionId: historicalPracticeSession.id,
+      questionId: historicalQuestionId,
+      answers: ['__wrong__'],
+      elapsedSeconds: 9,
+      questionBankExamId: HISTORICAL_HCIP_QUESTION_BANK_EXAM_ID,
+    });
+    await repository.updateQuestionState({
+      userId: 1,
+      questionId: historicalQuestionId,
+      questionBankExamId: HISTORICAL_HCIP_QUESTION_BANK_EXAM_ID,
+      isFavorite: true,
+    });
+
+    const app = createApp({ repository, sessionSecret: 'test-session-secret' });
+    const agent = request.agent(app);
+    await agent.post('/api/auth/login').send({ username: 'admin', password: 'secret-pass' }).expect(200);
+    await agent.delete('/api/practice/progress').expect(200);
+
+    expect(await repository.getPracticeSession(1, activePracticeSession.id, ACTIVE_AI_QUESTION_BANK_SCOPE)).toBeNull();
+    expect(await repository.getPracticeSession(1, historicalPracticeSession.id, {
+      questionBankExamId: HISTORICAL_HCIP_QUESTION_BANK_EXAM_ID,
+    })).not.toBeNull();
+    const historicalStats = await repository.getStats(1, {
+      questionBankExamId: HISTORICAL_HCIP_QUESTION_BANK_EXAM_ID,
+    });
+    expect(historicalStats).toEqual(expect.objectContaining({
+      totalAnswered: 1,
+      historicalWrongAnswerCount: 1,
+      unresolvedWrongCount: 1,
+      favoriteCount: 1,
+    }));
+  });
+
+  it('removes only AI questions from legacy mixed practice sessions during reset', async () => {
+    const historicalPracticeSession = await repository.createPracticeSession({
+      userId: 1,
+      mode: 'sequential',
+      questionBankExamId: HISTORICAL_HCIP_QUESTION_BANK_EXAM_ID,
+      limit: 1,
+    });
+    const historicalQuestionId = historicalPracticeSession.questionIds[0]!;
+    const mixedPracticeSession = await repository.createPracticeSession({
+      userId: 1,
+      mode: 'random',
+      questionBankExamId: ACTIVE_AI_QUESTION_BANK_EXAM_ID,
+      limit: 2,
+    });
+    mixedPracticeSession.questionIds.push(historicalQuestionId);
+    const originalMixedSessionMetadata = {
+      id: mixedPracticeSession.id,
+      mode: mixedPracticeSession.mode,
+      createdAt: mixedPracticeSession.createdAt,
+    };
+
+    const app = createApp({ repository, sessionSecret: 'test-session-secret' });
+    const agent = request.agent(app);
+    await agent.post('/api/auth/login').send({ username: 'admin', password: 'secret-pass' }).expect(200);
+    await agent.delete('/api/practice/progress').expect(200);
+
+    const preservedMixedSession = await repository.getPracticeSession(1, mixedPracticeSession.id, {
+      questionBankExamId: HISTORICAL_HCIP_QUESTION_BANK_EXAM_ID,
+    });
+    expect(preservedMixedSession).toEqual({
+      ...originalMixedSessionMetadata,
+      questionIds: [historicalQuestionId],
+    });
+  });
+
+  it('excludes both ambiguity labels from scored practice and exams', async () => {
+    const ambiguityRepository = await createAmbiguityTestRepository();
+    const app = createApp({ repository: ambiguityRepository, sessionSecret: 'test-session-secret' });
+    const agent = request.agent(app);
+    await agent.post('/api/auth/login').send({ username: 'admin', password: 'secret-pass' }).expect(200);
+
+    const practiceResponse = await agent.post('/api/practice/sessions').send({ mode: 'sequential', limit: 20 }).expect(200);
+    expect(practiceResponse.body.questions.map((question: { questionNumber: number }) => question.questionNumber)).toEqual([10]);
+
+    const examResponse = await agent.post('/api/exams').send({ questionCount: 10, durationMinutes: 30 }).expect(200);
+    expect(examResponse.body.questions.map((question: { questionNumber: number }) => question.questionNumber)).toEqual([10]);
+  });
+
+  it('keeps ambiguous questions available to targeted search', async () => {
+    const ambiguityRepository = await createAmbiguityTestRepository();
+    const app = createApp({ repository: ambiguityRepository, sessionSecret: 'test-session-secret' });
+    const agent = request.agent(app);
+    await agent.post('/api/auth/login').send({ username: 'admin', password: 'secret-pass' }).expect(200);
+
+    const pendingResponse = await agent.get('/api/questions?tag=疑义待确认').expect(200);
+    expect(pendingResponse.body.questions.map((question: { questionNumber: number }) => question.questionNumber)).toEqual([11]);
+    const adjudicationResponse = await agent.get('/api/questions?tag=疑义待裁决').expect(200);
+    expect(adjudicationResponse.body.questions.map((question: { questionNumber: number }) => question.questionNumber)).toEqual([12]);
+  });
+
+  it('returns an AI trainer learning center without historical courseware', async () => {
+    const learningCenterRepository = await createMemoryRepository({
+      username: 'admin',
+      password: 'secret-pass',
+      questionBanks: [
+        {
+          examId: ACTIVE_AI_QUESTION_BANK_EXAM_ID,
+          questions: AI_TRAINER_LEARNING_TOPIC_FIXTURES.map((_, topicIndex) => createTestQuestion({
+            questionNumber: topicIndex + 1,
+            type: '单选',
+          })),
+        },
+        {
+          examId: HISTORICAL_HCIP_QUESTION_BANK_EXAM_ID,
+          questions: HISTORICAL_HCIP_TEST_QUESTIONS,
+        },
+      ],
+    });
+    for (const [topicIndex, topicFixture] of AI_TRAINER_LEARNING_TOPIC_FIXTURES.entries()) {
+      await learningCenterRepository.updateQuestion({
+        questionId: topicIndex + 1,
+        chapter: topicFixture.topicName,
+        knowledgePoint: topicFixture.knowledgePoint,
+      });
+    }
+
+    const app = createApp({ repository: learningCenterRepository, sessionSecret: 'test-session-secret' });
+    const agent = request.agent(app);
+    await agent.post('/api/auth/login').send({ username: 'admin', password: 'secret-pass' }).expect(200);
 
     const response = await agent.get('/api/learning-center').expect(200);
+    const serializedLearningCenter = JSON.stringify(response.body);
 
     expect(response.body.overview).toEqual(expect.objectContaining({
-      totalQuestionCount: 2,
-      totalKnowledgePointCount: 2,
-      weakKnowledgePointCount: 1,
-      masteredKnowledgePointCount: 1,
+      totalQuestionCount: AI_TRAINER_LEARNING_TOPIC_FIXTURES.length,
+      totalKnowledgePointCount: AI_TRAINER_LEARNING_TOPIC_FIXTURES.length,
     }));
     expect(response.body.sourceSummary).toEqual(expect.objectContaining({
-      coursewareDocumentCount: expect.any(Number),
-      coursewareUnitCount: expect.any(Number),
-      versionSourceName: 'HCIP-Security V4.0 版本说明.pdf',
+      coursewareDocumentCount: 1,
+      coursewareUnitCount: 5,
+      versionSourceName: '人工智能训练师国家职业技能标准（2021年版）',
     }));
-    expect(response.body.topics).toEqual(expect.arrayContaining([
-      expect.objectContaining({
-        topicName: 'IPSec VPN 技术与应用',
-        examWeightPercent: 13,
-      }),
-    ]));
-    expect(response.body.knowledgePoints[0]).toEqual(expect.objectContaining({
-      knowledgePoint: 'IPSec核心概念',
-      chapter: 'IPSec VPN 技术与应用',
-      examWeightPercent: 13,
-      questionCount: 1,
-      weakQuestionCount: 1,
-      action: {
-        mode: 'knowledge',
-        runMode: 'memorize',
-        extra: { knowledgePoint: 'IPSec核心概念', skipMastered: true, limit: 20 },
-      },
-    }));
+    expect(response.body.topics.map((topic: { topicName: string }) => topic.topicName)).toEqual(
+      AI_TRAINER_LEARNING_TOPIC_FIXTURES.map((topic) => topic.topicName)
+    );
+    expect(response.body.knowledgePoints).toHaveLength(AI_TRAINER_LEARNING_TOPIC_FIXTURES.length);
+    expect(response.body.knowledgePoints.every((knowledgePoint: { coursewareEvidence: unknown[] }) => (
+      knowledgePoint.coursewareEvidence.length > 0
+    ))).toBe(true);
     expect(response.body.knowledgePoints[0].coursewareEvidence[0]).toEqual(expect.objectContaining({
-      documentName: expect.any(String),
+      documentName: expect.stringContaining('人工智能训练师国家职业技能标准'),
       unitType: expect.stringMatching(/slide|page/),
       snippet: expect.any(String),
     }));
-    expect(JSON.stringify(response.body)).not.toContain('D:\\');
+    expect(serializedLearningCenter).not.toMatch(/HCIP|1337|防火墙|USG/iu);
+    expect(serializedLearningCenter).not.toContain('D:\\');
+  });
+
+  it('prefers compiled AI evidence summaries when they are available', () => {
+    const response = buildLearningCenterResponse([{
+      chapter: '机器学习与深度学习',
+      knowledgePoint: '监督学习',
+      questionNumber: 98,
+      answeredCount: 0,
+      correctCount: 0,
+      mastery: null,
+      wrongCount: 0,
+    }], COMPILED_AI_TRAINER_EVIDENCE_SUMMARY_FIXTURE);
+
+    expect(response.knowledgePoints[0]?.coursewareEvidence).toEqual(
+      COMPILED_AI_TRAINER_EVIDENCE_SUMMARY_FIXTURE[0].evidence
+    );
+    expect(response.sourceSummary).toEqual(expect.objectContaining({
+      coursewareDocumentCount: 1,
+      coursewareUnitCount: 1,
+    }));
   });
 
   it('returns chapter categories in courseware order', async () => {
@@ -609,11 +1026,10 @@ describe('api', () => {
 
     await agent.delete('/api/practice/progress').expect(200);
 
-    const clearedPracticeQuestionsResponse = await agent.get(`/api/practice/sessions/${practiceSessionId}/questions`).expect(200);
+    await agent.get(`/api/practice/sessions/${practiceSessionId}/questions`).expect(404);
     const statsAfterResetResponse = await agent.get('/api/stats/overview').expect(200);
     const wrongSessionResponse = await agent.post('/api/practice/sessions').send({ mode: 'wrong', limit: 10 }).expect(200);
 
-    expect(clearedPracticeQuestionsResponse.body.questions).toHaveLength(0);
     expect(statsAfterResetResponse.body.totalAnswered).toBe(1);
     expect(statsAfterResetResponse.body.correctAnswerCount).toBe(0);
     expect(statsAfterResetResponse.body.historicalWrongAnswerCount).toBe(1);
@@ -875,7 +1291,7 @@ describe('api', () => {
     const todayResponse = await agent.get('/api/study-plan/today').expect(200);
 
     expect(planResponse.body.plan.dailyGoal).toBe(60);
-    expect(planResponse.body.plan.examName).toBe('HCIP-Security');
+    expect(planResponse.body.plan.examName).toBe('人工智能训练师初赛理论');
     expect(planResponse.body.plan.totalQuestions).toBe(TEST_QUESTIONS.length);
     expect(planResponse.body.plan.generatedPlan.dailyNewQuestions).toBeGreaterThan(0);
     expect(planResponse.body.plan.targetScore).toBe(88);
@@ -897,7 +1313,7 @@ describe('api', () => {
     expect(todayResponse.body.task.cramPackCount).toBeGreaterThanOrEqual(0);
     expect(todayResponse.body.task.todayAnsweredCount).toBe(0);
     expect(todayResponse.body.task.yesterdayAnsweredCount).toBe(0);
-    expect(todayResponse.body.task.examName).toBe('HCIP-Security');
+    expect(todayResponse.body.task.examName).toBe('人工智能训练师初赛理论');
     expect(todayResponse.body.task.targetScore).toBe(88);
     expect(todayResponse.body.task.dailyTasks.map((item: { taskType: string }) => item.taskType)).toEqual([
       'REVIEW',
@@ -923,6 +1339,42 @@ describe('api', () => {
     expect(todayResponse.body.task.catchUpPlan.adjustedNewQuestionGoal).toBe(2);
   });
 
+  it('scopes study plans away from historical HCIP data', async () => {
+    await repository.upsertStudyPlan(1, {
+      examName: 'HCIP-Security',
+      questionBankId: HISTORICAL_HCIP_QUESTION_BANK_DATABASE_ID,
+      examDate: createDateKeyFromToday(30),
+      dailyGoal: 30,
+      targetScore: 85,
+    }, {
+      questionBankExamId: HISTORICAL_HCIP_QUESTION_BANK_EXAM_ID,
+    });
+    const app = createApp({ repository, sessionSecret: 'test-session-secret' });
+    const agent = request.agent(app);
+    await agent.post('/api/auth/login').send({ username: 'admin', password: 'secret-pass' }).expect(200);
+
+    const response = await agent.get('/api/study-plan').expect(200);
+
+    expect(response.body.plan).toBeNull();
+  });
+
+  it('scopes study plans by rejecting cross-bank upserts', async () => {
+    const app = createApp({ repository, sessionSecret: 'test-session-secret' });
+    const agent = request.agent(app);
+    await agent.post('/api/auth/login').send({ username: 'admin', password: 'secret-pass' }).expect(200);
+
+    await agent
+      .put('/api/study-plan')
+      .send({
+        examName: 'HCIP-Security',
+        questionBankId: HISTORICAL_HCIP_QUESTION_BANK_DATABASE_ID,
+        examDate: createDateKeyFromToday(30),
+        dailyGoal: 30,
+        targetScore: 85,
+      })
+      .expect(400);
+  });
+
   it('generates a structured exam goal plan from target settings', async () => {
     const app = createApp({ repository, sessionSecret: 'test-session-secret' });
     const agent = request.agent(app);
@@ -932,7 +1384,7 @@ describe('api', () => {
       .put('/api/study-plan')
       .send({
         examName: 'HCIP-Security',
-        questionBankId: 1,
+        questionBankId: ACTIVE_AI_QUESTION_BANK_DATABASE_ID,
         examDate: createDateKeyFromToday(30),
         totalQuestions: 900,
         targetScore: 85,
@@ -1207,6 +1659,177 @@ describe('api', () => {
     expect(interactionResponse.body.comments[0].content).toContain('VRRP');
   });
 
+  it('rejects historical question IDs before invoking any AI question assistant', async () => {
+    const historicalPracticeSession = await repository.createPracticeSession({
+      userId: 1,
+      mode: 'sequential',
+      questionBankExamId: HISTORICAL_HCIP_QUESTION_BANK_EXAM_ID,
+      limit: 1,
+    });
+    const historicalQuestionId = historicalPracticeSession.questionIds[0]!;
+    const explainQuestion = vi.fn(async () => '不应调用');
+    const createSimilarQuestion = vi.fn(async () => ({
+      question: '不应调用',
+      referenceAnswer: 'A',
+      explanation: '不应调用',
+    }));
+    const createMemoryAid = vi.fn(async () => '不应调用');
+    const app = createApp({
+      repository,
+      sessionSecret: 'test-session-secret',
+      aiAssistant: {
+        explainQuestion,
+        createSimilarQuestion,
+        summarizeChapter: async () => '章节总结',
+        createMemoryAid,
+      },
+    });
+    const agent = request.agent(app);
+    await agent.post('/api/auth/login').send({ username: 'admin', password: 'secret-pass' }).expect(200);
+
+    await agent.post('/api/ai/explain').send({ questionId: historicalQuestionId }).expect(404);
+    await agent.post('/api/ai/similar').send({ questionId: historicalQuestionId }).expect(404);
+    await agent.post('/api/ai/memory').send({ questionId: historicalQuestionId, kind: 'mnemonic' }).expect(404);
+
+    expect(explainQuestion).not.toHaveBeenCalled();
+    expect(createSimilarQuestion).not.toHaveBeenCalled();
+    expect(createMemoryAid).not.toHaveBeenCalled();
+  });
+
+  it('rejects polluted chapter and mistake collections before provider or streaming fallback selection', async () => {
+    const historicalPracticeSession = await repository.createPracticeSession({
+      userId: 1,
+      mode: 'sequential',
+      questionBankExamId: HISTORICAL_HCIP_QUESTION_BANK_EXAM_ID,
+      limit: 1,
+    });
+    const historicalQuestion = await repository.getQuestion(
+      1,
+      historicalPracticeSession.questionIds[0]!,
+      { questionBankExamId: HISTORICAL_HCIP_QUESTION_BANK_EXAM_ID },
+    );
+    expect(historicalQuestion).not.toBeNull();
+    vi.spyOn(repository, 'searchQuestions').mockResolvedValue([historicalQuestion!]);
+    const summarizeChapter = vi.fn(async () => '不应调用');
+    const streamSummarizeChapter = vi.fn(async function* () {
+      yield '不应调用';
+    });
+    const analyzeMistakes = vi.fn(async () => '不应调用');
+    const streamAnalyzeMistakes = vi.fn(async function* () {
+      yield '不应调用';
+    });
+    const app = createApp({
+      repository,
+      sessionSecret: 'test-session-secret',
+      aiAssistant: {
+        explainQuestion: async () => '讲解',
+        createSimilarQuestion: async () => ({ question: '类似题', referenceAnswer: 'A', explanation: '解析' }),
+        summarizeChapter,
+        streamSummarizeChapter,
+        analyzeMistakes,
+        streamAnalyzeMistakes,
+      },
+    });
+    const agent = request.agent(app);
+    await agent.post('/api/auth/login').send({ username: 'admin', password: 'secret-pass' }).expect(200);
+
+    await agent.post('/api/ai/summary').send({ chapter: '机器学习与深度学习' }).expect(404);
+    await agent.post('/api/ai/summary/stream').send({ chapter: '机器学习与深度学习' }).expect(404);
+    await agent.post('/api/ai/mistakes').send({}).expect(404);
+    await agent.post('/api/ai/mistakes/stream').send({}).expect(404);
+
+    expect(summarizeChapter).not.toHaveBeenCalled();
+    expect(streamSummarizeChapter).not.toHaveBeenCalled();
+    expect(analyzeMistakes).not.toHaveBeenCalled();
+    expect(streamAnalyzeMistakes).not.toHaveBeenCalled();
+  });
+
+  it('injects the active AI question bank scope into collection and planning assistants', async () => {
+    const summaryScopes: Array<number | undefined> = [];
+    const summaryQuestionCounts: number[] = [];
+    const mistakeScopes: Array<number | undefined> = [];
+    const studyPlanScopes: Array<number | undefined> = [];
+    vi.spyOn(repository, 'searchQuestions')
+      .mockResolvedValueOnce([])
+      .mockResolvedValueOnce([]);
+    const app = createApp({
+      repository,
+      sessionSecret: 'test-session-secret',
+      aiAssistant: {
+        explainQuestion: async () => '讲解',
+        createSimilarQuestion: async () => ({ question: '类似题', referenceAnswer: 'A', explanation: '解析' }),
+        async summarizeChapter(_chapter, questions, questionBankExamId) {
+          summaryScopes.push(questionBankExamId);
+          summaryQuestionCounts.push(questions.length);
+          return '章节总结';
+        },
+        async *streamSummarizeChapter(_chapter, questions, questionBankExamId) {
+          summaryScopes.push(questionBankExamId);
+          summaryQuestionCounts.push(questions.length);
+          yield '流式章节总结';
+        },
+        async analyzeMistakes(input) {
+          mistakeScopes.push(input.questionBankExamId);
+          return '错因分析';
+        },
+        async *streamAnalyzeMistakes(input) {
+          mistakeScopes.push(input.questionBankExamId);
+          yield '流式错因分析';
+        },
+        async generateStudyPlan(input) {
+          studyPlanScopes.push(input.questionBankExamId);
+          return '学习计划';
+        },
+        async *streamGenerateStudyPlan(input) {
+          studyPlanScopes.push(input.questionBankExamId);
+          yield '流式学习计划';
+        },
+      },
+    });
+    const agent = request.agent(app);
+    await agent.post('/api/auth/login').send({ username: 'admin', password: 'secret-pass' }).expect(200);
+    const planInput = { remainingDays: 20, dailyHours: 2, totalQuestions: 500, targetScore: 85 };
+
+    await agent.post('/api/ai/summary').send({ chapter: '机器学习与深度学习' }).expect(200);
+    await agent.post('/api/ai/summary/stream').send({ chapter: '机器学习与深度学习' }).expect(200);
+    await agent.post('/api/ai/mistakes').send({}).expect(200);
+    await agent.post('/api/ai/mistakes/stream').send({}).expect(200);
+    await agent.post('/api/ai/study-plan').send(planInput).expect(200);
+    await agent.post('/api/ai/study-plan/stream').send(planInput).expect(200);
+
+    expect(summaryScopes).toEqual([ACTIVE_AI_QUESTION_BANK_EXAM_ID, ACTIVE_AI_QUESTION_BANK_EXAM_ID]);
+    expect(summaryQuestionCounts).toEqual([0, 0]);
+    expect(mistakeScopes).toEqual([ACTIVE_AI_QUESTION_BANK_EXAM_ID, ACTIVE_AI_QUESTION_BANK_EXAM_ID]);
+    expect(studyPlanScopes).toEqual([ACTIVE_AI_QUESTION_BANK_EXAM_ID, ACTIVE_AI_QUESTION_BANK_EXAM_ID]);
+  });
+
+  it('rejects historical and unknown summary chapters before repository, assistant, or fallback selection', async () => {
+    const searchQuestions = vi.spyOn(repository, 'searchQuestions');
+    const summarizeChapter = vi.fn(async () => '不应调用');
+    const streamSummarizeChapter = vi.fn(async function* () {
+      yield '不应调用';
+    });
+    const app = createApp({
+      repository,
+      sessionSecret: 'test-session-secret',
+      aiAssistant: {
+        explainQuestion: async () => '讲解',
+        createSimilarQuestion: async () => ({ question: '类似题', referenceAnswer: 'A', explanation: '解析' }),
+        summarizeChapter,
+        streamSummarizeChapter,
+      },
+    });
+    const agent = request.agent(app);
+    await agent.post('/api/auth/login').send({ username: 'admin', password: 'secret-pass' }).expect(200);
+
+    await agent.post('/api/ai/summary').send({ chapter: 'IPSec VPN 技术与应用' }).expect(400);
+    await agent.post('/api/ai/summary/stream').send({ chapter: '不存在的人工智能章节' }).expect(400);
+
+    expect(searchQuestions).not.toHaveBeenCalled();
+    expect(summarizeChapter).not.toHaveBeenCalled();
+    expect(streamSummarizeChapter).not.toHaveBeenCalled();
+  });
+
   it('returns local AI study assistance without external credentials', async () => {
     const app = createApp({ repository, sessionSecret: 'test-session-secret' });
     const agent = request.agent(app);
@@ -1214,7 +1837,7 @@ describe('api', () => {
 
     const explainResponse = await agent.post('/api/ai/explain').send({ questionId: 1, prompt: '为什么选 B？' }).expect(200);
     const similarResponse = await agent.post('/api/ai/similar').send({ questionId: 1 }).expect(200);
-    const summaryResponse = await agent.post('/api/ai/summary').send({ chapter: 'IPSec VPN 技术与应用' }).expect(200);
+    const summaryResponse = await agent.post('/api/ai/summary').send({ chapter: '机器学习与深度学习' }).expect(200);
     const memoryResponse = await agent.post('/api/ai/memory').send({ questionId: 1, kind: 'mnemonic' }).expect(200);
     const mistakesResponse = await agent.post('/api/ai/mistakes').send({}).expect(200);
     const planResponse = await agent
@@ -1289,7 +1912,7 @@ describe('api', () => {
 
     const explainResponse = await agent.post('/api/ai/explain').send({ questionId: 1 }).expect(200);
     const similarResponse = await agent.post('/api/ai/similar').send({ questionId: 1 }).expect(200);
-    const summaryResponse = await agent.post('/api/ai/summary').send({ chapter: 'IPSec VPN 技术与应用' }).expect(200);
+    const summaryResponse = await agent.post('/api/ai/summary').send({ chapter: '机器学习与深度学习' }).expect(200);
     const memoryResponse = await agent.post('/api/ai/memory').send({ questionId: 1, kind: 'mnemonic' }).expect(200);
     const mistakesResponse = await agent.post('/api/ai/mistakes').send({}).expect(200);
     const planResponse = await agent

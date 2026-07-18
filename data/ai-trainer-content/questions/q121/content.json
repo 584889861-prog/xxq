@@ -1,0 +1,597 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 121,
+  "inputContentHash": "sha256:b4066fdddf4859aebed8122723fb3270ec7d96650acdac9b2e3c345082f502f3",
+  "authorAgent": "author:q121-tensorflow-op-dataflow-20260716",
+  "reviewerAgent": "reviewer:q121-zero-contact-blind-20260716",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "B",
+  "authorAnswer": "B",
+  "reviewerAnswer": "B",
+  "finalAnswer": "B",
+  "gradingAnswer": "B",
+  "correction": {
+    "required": false,
+    "originalAnswer": "B",
+    "newAnswer": "B",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "深度学习框架 TensorFlow",
+    "knowledgePoint": "计算图中 Operation 输出 Tensor 的数据传递",
+    "secondaryChapter": "producer/consumer、数据依赖与控制依赖",
+    "difficulty": "中等",
+    "tags": [
+      "TensorFlow",
+      "计算图",
+      "Operation",
+      "Tensor",
+      "producer",
+      "consumer",
+      "数据依赖",
+      "控制依赖",
+      "TF1",
+      "TF2"
+    ]
+  },
+  "explanation": {
+    "examPoint": "本题考查 TensorFlow 计算图的数据流方向：Operation 是计算节点，Tensor 是节点间传递的数据；上游 producer 产生输出 Tensor，下游 consumer 把它接到输入端。还要能区分承载数值的数据依赖与只规定执行顺序的控制依赖，并保留 TF1 显式图与 TF2 eager/tf.function 的版本边界。",
+    "reasoningSteps": [
+      "先把题干的“源 op”解释为相对于某条下游数据边的上游 Operation，也就是某个 Tensor 的 producer；它不是一个独立的 TensorFlow 类名，也不必完全没有输入。",
+      "核对 Operation 的接口方向。官方定义 Operation 接收零个或多个 Tensor 作为 input，并产生零个或多个 Tensor 作为 output，所以“输入”和“输出”是相对于当前 op 明确区分的两个端点。",
+      "用官方 MatMul 示例具体化：c = tf.matmul(a, b) 时，MatMul Operation 消费 a、b，产生 c。若 Add 或 ReLU 继续使用 c，c 就是 MatMul 的输出，也是下游 op 的输入。",
+      "核对图中普通边的方向。官方白皮书写明 normal edges 的值从 outputs 流向 inputs，且这些值是 tensors；这与题干“被传递给其它 op 做运算”直接对应。",
+      "建立 producer/consumer 关系：producer 是产生该 Tensor 的上游 op，consumer 是把同一 Tensor 当作输入的下游 op；一个输出 Tensor 可以扇出给多个 consumer。",
+      "排除 A。源 op 的输入来自图输入、常量或更上游 Operation；它是源 op 所消费的对象。题干问的是源 op 向其它 op 提供什么，因此方向相反。",
+      "排除 C 和 D。“分析”“识别”是自然语言中的活动或任务名称，不是 tf.Tensor，也不是 Operation 数据输出端的标准对象，无法沿普通数据边被下游算子消费。",
+      "区分数据依赖和控制依赖。普通实线边传递 Tensor 值并形成数据依赖；控制边不传数据，只要求源控制节点先完成、目标节点后开始，所以不能把控制依赖当作本题所问的传值。",
+      "保留版本边界。TF1.x 通常显式构建 Graph 并用 Session.run 驱动依赖执行；TF2 默认 eager 立即执行，在 tf.function 中则运行单个图。不同入口不改变图表示内部输出到输入的数据流语义。",
+      "最终检查唯一性：B 与官方 outputs-to-inputs 逐字一致；A 方向相反，C、D 类型层级错误，因此 B 是唯一可计分答案。"
+    ],
+    "terminology": [
+      {
+        "term": "Operation（op）",
+        "definition": "TensorFlow 计算图中执行计算的节点，可接收零个或多个 Tensor 输入，并产生零个或多个 Tensor 输出。",
+        "mechanism": "Operation 由算子构造器创建，例如 MatMul 消费 a、b 并产生 c；下游节点再把 c 作为输入继续计算。",
+        "boundary": "Operation 是计算节点，不等于 Tensor 值；某个 op 是否叫“源”取决于观察的边和拓扑位置。",
+        "relatedConcepts": [
+          "算子",
+          "节点",
+          "inputs",
+          "outputs",
+          "kernel"
+        ]
+      },
+      {
+        "term": "Tensor",
+        "definition": "具有确定数据类型和形状的数据对象；在图执行语境中，它是 Operation 之间普通边所承载的数据单元。",
+        "mechanism": "上游 Operation 产生 Tensor，下游 Operation 将同一 Tensor 接到输入端，由依赖关系决定必要的计算顺序。",
+        "boundary": "Tensor 可以是 eager 模式下可立即观察的值，也可以是图追踪阶段的符号对象；它不是图节点本身。",
+        "relatedConcepts": [
+          "dtype",
+          "shape",
+          "符号张量",
+          "数据边",
+          "值"
+        ]
+      },
+      {
+        "term": "源 op / producer",
+        "definition": "相对于某个 Tensor 而言，负责产生该 Tensor 的上游 Operation。",
+        "mechanism": "producer 的某个 output endpoint 连接到一个或多个下游 consumer 的 input endpoint，形成数据流扇出。",
+        "boundary": "“源 op”是本题使用的拓扑角色，不是 TensorFlow 官方提供的特殊 Operation 子类；producer 自己仍可能有输入。",
+        "relatedConcepts": [
+          "上游",
+          "output endpoint",
+          "扇出",
+          "数据源节点",
+          "依赖图"
+        ]
+      },
+      {
+        "term": "消费 op / consumer",
+        "definition": "把某个 Tensor 接到自身输入端并继续进行计算的下游 Operation。",
+        "mechanism": "consumer 的 inputs 记录数据输入；执行该 consumer 前，运行时必须先获得产生这些输入的上游结果。",
+        "boundary": "consumer 是相对于某个 Tensor 的关系角色；同一个 op 可以消费上游 Tensor，同时又产生新 Tensor 给更下游的 op。",
+        "relatedConcepts": [
+          "下游",
+          "input endpoint",
+          "依赖闭包",
+          "拓扑顺序",
+          "数据消费"
+        ]
+      },
+      {
+        "term": "数据依赖",
+        "definition": "下游 Operation 的输入需要上游 Operation 输出 Tensor 所形成的依赖关系。",
+        "mechanism": "普通有向边承载 Tensor，方向为 producer.outputs 到 consumer.inputs；运行时先完成所需上游计算，再执行下游。",
+        "boundary": "数据依赖同时包含值传递和必要的先后关系，不等于仅规定顺序的控制依赖。",
+        "relatedConcepts": [
+          "普通边",
+          "Tensor 流",
+          "前驱节点",
+          "拓扑排序",
+          "依赖执行"
+        ]
+      },
+      {
+        "term": "控制依赖",
+        "definition": "不传递 Tensor 数据，只要求某个 Operation 在另一个 Operation 开始前完成的执行顺序约束。",
+        "mechanism": "控制输入指向目标 Operation，运行时确保控制前驱已完成；可用于副作用顺序或显式同步。",
+        "boundary": "控制边没有数据 payload，不能回答题干“什么被传递给其它 op 做运算”；TF2 eager/tf.function 多数场景使用自动控制依赖。",
+        "relatedConcepts": [
+          "control_inputs",
+          "happens-before",
+          "副作用",
+          "同步",
+          "自动控制依赖"
+        ]
+      },
+      {
+        "term": "TF1 Graph/Session 与 TF2 Eager/tf.function",
+        "definition": "TF1.x 主要显式构图并通过 Session.run 执行；TF2 默认 eager 立即执行，也可用 tf.function 获得图执行。",
+        "mechanism": "TF1 由 fetches 反向确定所需依赖；TF2 eager 按 Python 调用立即求值，tf.function 则追踪并运行计算图。",
+        "boundary": "版本差异改变用户如何进入执行路径，不改变图内普通数据边由 Operation 输出 Tensor 连接下游输入的结构语义。",
+        "relatedConcepts": [
+          "tf.Graph",
+          "Session.run",
+          "Eager",
+          "tf.function",
+          "graph execution"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "输入是当前源 op 从图输入、常量或更上游 op 接收的数据。题干问当前源 op 传给其它 op 的对象，应该看它产生的 outputs；A 把消费方向误当成生产方向。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "correct",
+        "reason": "官方定义 Operation 产生 Tensor outputs，普通边上的 Tensor 又从 outputs 流向下游 inputs。源 op 的输出 Tensor 正是其它 consumer op 用于继续运算的输入，因此 B 与接口和图方向都严格一致。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "“分析”可以描述开发或诊断活动，但它不是 tf.Tensor、Operation 输出端点或图中普通数据边承载的对象，无法被下游 op 当作数据输入。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "“识别”可以是模型任务目标，但不是 Operation 在计算图中传递的数据对象。识别结果若要进入下游计算，也必须先被表示为某个输出 Tensor，而不是传递“识别”这个动作。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "Operation 的 inputs 与 outputs",
+      "Tensor 的 dtype 与 shape",
+      "producer 与 consumer",
+      "一对多 Tensor 扇出",
+      "普通数据边与控制边",
+      "数据依赖和拓扑执行",
+      "控制依赖与副作用顺序",
+      "TF1 Graph/Session",
+      "TF2 eager execution",
+      "tf.function graph execution",
+      "依赖闭包与目标驱动执行"
+    ],
+    "commonPitfalls": [
+      "看到“源 op”就误以为它一定没有输入。源只是相对下游关系的角色；MatMul 作为某条边的 producer 仍可消费 a、b。",
+      "把源 op 的输入选为答案。输入是它从上游拿到的，输出才是它产生并交给下游的结果。",
+      "把 Operation 和 Tensor 混为一谈。Operation 是计算节点，Tensor 是节点间普通边承载的数据。",
+      "认为输出只能给一个下游 op。一个 Tensor 可以扇出，被多个 consumer 同时作为输入引用。",
+      "把控制依赖理解为传递一个特殊 Tensor。控制边不传数据，只约束先后；普通数据边才从输出到输入传 Tensor。",
+      "把“识别”当成可直接在图中流动的任务对象。任务结果若供下游使用，仍必须落到 Tensor 表示。",
+      "套用 TF1 的 Session 语法描述全部 TF2。TF2 默认 eager，tf.function 才是常见图执行入口，但图内数据方向不变。",
+      "认为 TF2 默认 eager 就没有 producer/consumer 关系。当前题明确限定构建图；在 tf.function 等图路径中关系依然成立。"
+    ],
+    "memoryAid": "记住一条箭头：producer.outputs → Tensor → consumer.inputs。谁产生谁是上游，谁接着算谁是下游；实线传值，虚线控制顺序。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q121-evidence-01",
+      "sourceId": "tensorflow-operation-input-output-q121",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/api_docs/python/tf/Operation",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "tf.Operation definition"
+      },
+      "excerpt": "An Operation is a node in a tf.Graph that takes zero or more Tensor objects as input, and produces zero or more Tensor objects as output.",
+      "excerptSha256": "sha256:46db06929fb9e80399225efa1d5eec356b4256b5a9a86d5568bf45a6ef664725",
+      "sourceArtifactSha256": "sha256:1b352c4c397047b006343977714a9b686b9e86605ca2273657cf6da0a1fca789",
+      "localRelativePath": "data/ai-trainer-content/questions/q121/evidence/tensorflow-operation-input-output.txt",
+      "retrievedAt": "2026-07-16T09:05:06.2822972+08:00",
+      "usageBoundary": "直接用于当前 op 的输入输出定义；source op 是相对拓扑角色，不能推导为特殊 Operation 类型。",
+      "supportsClaims": [
+        "Operation 接收零个或多个 Tensor 输入",
+        "Operation 产生零个或多个 Tensor 输出",
+        "B 对应当前源 op 向下游提供的端点"
+      ]
+    },
+    {
+      "evidenceId": "q121-evidence-02",
+      "sourceId": "tensorflow-operation-input-output-q121",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/api_docs/python/tf/Operation",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "tf.Operation MatMul example"
+      },
+      "excerpt": "For example, within a tf.function, c = tf.matmul(a, b) creates an Operation of type \"MatMul\" that takes tensors a and b as input, and produces c as output.",
+      "excerptSha256": "sha256:536334868dd74817dfeb4e43a31a11b4c89d36ba1882093021ba61202464ec0c",
+      "sourceArtifactSha256": "sha256:1b352c4c397047b006343977714a9b686b9e86605ca2273657cf6da0a1fca789",
+      "localRelativePath": "data/ai-trainer-content/questions/q121/evidence/tensorflow-operation-input-output.txt",
+      "retrievedAt": "2026-07-16T09:05:06.2822972+08:00",
+      "usageBoundary": "作为 producer/consumer 的具体示例；c 是该例输出，不表示所有 Operation 都只有一个输出。",
+      "supportsClaims": [
+        "MatMul 消费 a、b",
+        "MatMul 产生 c",
+        "输出 Tensor 可成为下游输入"
+      ]
+    },
+    {
+      "evidenceId": "q121-evidence-03",
+      "sourceId": "tensorflow-operation-input-output-q121",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/api_docs/python/tf/Operation",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "tf.Operation attributes — inputs"
+      },
+      "excerpt": "The sequence of Tensor objects representing the data inputs of this op.",
+      "excerptSha256": "sha256:286ec0878297aca52699a99424d15da67c71c176f9a32572888bf69a63b28af1",
+      "sourceArtifactSha256": "sha256:1b352c4c397047b006343977714a9b686b9e86605ca2273657cf6da0a1fca789",
+      "localRelativePath": "data/ai-trainer-content/questions/q121/evidence/tensorflow-operation-input-output.txt",
+      "retrievedAt": "2026-07-16T09:05:06.2822972+08:00",
+      "usageBoundary": "说明下游 consumer.inputs 的数据类型；不把控制输入混入普通 data inputs。",
+      "supportsClaims": [
+        "下游 Operation 以 Tensor 作为数据输入",
+        "源 op 输出可接到其它 op 的 inputs",
+        "A 输入属于当前 op 的消费侧"
+      ]
+    },
+    {
+      "evidenceId": "q121-evidence-04",
+      "sourceId": "tensorflow-operation-input-output-q121",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/api_docs/python/tf/Operation",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "tf.Operation.run"
+      },
+      "excerpt": "Calling this method will execute all preceding operations that produce the inputs needed for this operation.",
+      "excerptSha256": "sha256:04c638070d2a51f5bedb705192ae552c3f29c9585bebda582a953417e4910c47",
+      "sourceArtifactSha256": "sha256:1b352c4c397047b006343977714a9b686b9e86605ca2273657cf6da0a1fca789",
+      "localRelativePath": "data/ai-trainer-content/questions/q121/evidence/tensorflow-operation-input-output.txt",
+      "retrievedAt": "2026-07-16T09:05:06.2822972+08:00",
+      "usageBoundary": "用于 TF1/Session 风格的依赖执行说明；现代 TF2 用户代码通常不直接调用 Operation.run。",
+      "supportsClaims": [
+        "下游执行需要先得到必要输入",
+        "上游 Operation 产生下游所需输入",
+        "数据依赖决定前驱执行"
+      ]
+    },
+    {
+      "evidenceId": "q121-evidence-05",
+      "sourceId": "tensorflow-graph-dataflow-q121",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/guide/intro_to_graphs",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "What are graphs?"
+      },
+      "excerpt": "Graphs are data structures that contain a set of tf.Operation objects, which represent units of computation; and tf.Tensor objects, which represent the units of data that flow between operations.",
+      "excerptSha256": "sha256:9a04213796ec754ce80758d63952c8577b2c8a2aa4722ed2eecf7842ef38d549",
+      "sourceArtifactSha256": "sha256:e19fafc8e71714b6bf5d698e8afdee5efc8bde9c3732982af25f325afd2d431c",
+      "localRelativePath": "data/ai-trainer-content/questions/q121/evidence/tensorflow-graph-dataflow.txt",
+      "retrievedAt": "2026-07-16T09:05:06.2822972+08:00",
+      "usageBoundary": "用于 Operation 计算节点与 Tensor 数据单元的层级区分；不把 Tensor 本身误称为 Operation。",
+      "supportsClaims": [
+        "Operation 是计算单元",
+        "Tensor 是操作之间流动的数据单元",
+        "C、D 不是图中传递的数据对象"
+      ]
+    },
+    {
+      "evidenceId": "q121-evidence-06",
+      "sourceId": "tensorflow-graph-dataflow-q121",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://www.tensorflow.org/guide/intro_to_graphs",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Introduction"
+      },
+      "excerpt": "This is a big-picture overview that covers how tf.function allows you to switch from eager execution to graph execution.",
+      "excerptSha256": "sha256:4b8b49220a03ec3d156f44e9898c9e2f7ed886d29a4755244210d1177b8e3117",
+      "sourceArtifactSha256": "sha256:e19fafc8e71714b6bf5d698e8afdee5efc8bde9c3732982af25f325afd2d431c",
+      "localRelativePath": "data/ai-trainer-content/questions/q121/evidence/tensorflow-graph-dataflow.txt",
+      "retrievedAt": "2026-07-16T09:05:06.2822972+08:00",
+      "usageBoundary": "仅用于现代 TF2 的 eager/graph 执行边界；不改变本题明确构图语境中的数据流方向。",
+      "supportsClaims": [
+        "TF2 可从 eager 切换到 graph execution",
+        "tf.function 是现代图路径",
+        "题干图语义需要与默认 eager 区分"
+      ]
+    },
+    {
+      "evidenceId": "q121-evidence-07",
+      "sourceId": "tensorflow-whitepaper-data-control-edges-q121",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/static/extras/tensorflow-whitepaper2015.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 2,
+        "sectionTitle": "Programming Model and Basic Concepts — node endpoints"
+      },
+      "excerpt": "In a TensorFlow graph, each node has zero or more inputs and zero or more outputs, and represents the instantiation of an operation.",
+      "excerptSha256": "sha256:816bdeca9482dbdffccf5158cb27e3b71c35545e663a8c99e15312608d9a5869",
+      "sourceArtifactSha256": "sha256:a0f1dcb1e888093b8a15b57e1b578df2f71f83c3ef6be601b46067e37f82755f",
+      "localRelativePath": "data/ai-trainer-content/questions/q121/evidence/tensorflow-whitepaper-data-control-edges.txt",
+      "retrievedAt": "2026-07-16T09:05:06.2822972+08:00",
+      "usageBoundary": "架构层节点端点说明；文献早于 TF2，当前用户入口由现行迁移指南限定。",
+      "supportsClaims": [
+        "节点可有零个或多个输入输出",
+        "节点实例化 Operation",
+        "源 op 不必完全没有输入"
+      ]
+    },
+    {
+      "evidenceId": "q121-evidence-08",
+      "sourceId": "tensorflow-whitepaper-data-control-edges-q121",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/static/extras/tensorflow-whitepaper2015.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 2,
+        "sectionTitle": "Programming Model and Basic Concepts — normal edges"
+      },
+      "excerpt": "Values that flow along normal edges in the graph (from outputs to inputs) are tensors, arbitrary dimensionality arrays where the underlying element type is specified or inferred at graph-construction time.",
+      "excerptSha256": "sha256:5eb47556ea1351a391ac842f5cf2cf0c9cea11a4f727346a9f8fcc399b576162",
+      "sourceArtifactSha256": "sha256:a0f1dcb1e888093b8a15b57e1b578df2f71f83c3ef6be601b46067e37f82755f",
+      "localRelativePath": "data/ai-trainer-content/questions/q121/evidence/tensorflow-whitepaper-data-control-edges.txt",
+      "retrievedAt": "2026-07-16T09:05:06.2822972+08:00",
+      "usageBoundary": "本题最直接的方向证据；普通边传递 Tensor，不涵盖不传数据的控制边。",
+      "supportsClaims": [
+        "普通边从 outputs 指向 inputs",
+        "沿普通边流动的值是 Tensor",
+        "B 输出是唯一答案"
+      ]
+    },
+    {
+      "evidenceId": "q121-evidence-09",
+      "sourceId": "tensorflow-whitepaper-data-control-edges-q121",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/static/extras/tensorflow-whitepaper2015.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 2,
+        "sectionTitle": "Programming Model and Basic Concepts — control dependencies"
+      },
+      "excerpt": "Special edges, called control dependencies, can also exist in the graph: no data flows along such edges, but they indicate that the source node for the control dependence must finish executing before the destination node for the control dependence starts executing.",
+      "excerptSha256": "sha256:aed38385d673f68add1d197e8ed5c9fee8028f600539903d4b190c4b3ac46c52",
+      "sourceArtifactSha256": "sha256:a0f1dcb1e888093b8a15b57e1b578df2f71f83c3ef6be601b46067e37f82755f",
+      "localRelativePath": "data/ai-trainer-content/questions/q121/evidence/tensorflow-whitepaper-data-control-edges.txt",
+      "retrievedAt": "2026-07-16T09:05:06.2822972+08:00",
+      "usageBoundary": "用于控制依赖与数据依赖的区别；控制边只给出先后，不能用来证明 Tensor 值传输。",
+      "supportsClaims": [
+        "控制边不传数据",
+        "控制依赖规定源节点先完成",
+        "控制边不能回答题干传值对象"
+      ]
+    },
+    {
+      "evidenceId": "q121-evidence-10",
+      "sourceId": "tensorflow-control-dependencies-q121",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://www.tensorflow.org/api_docs/python/tf/control_dependencies",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "TensorFlow 2 guidance"
+      },
+      "excerpt": "In TensorFlow 2 with eager and/or Autograph, you should not need this method most of the times, as ops execute in the expected order thanks to automatic control dependencies.",
+      "excerptSha256": "sha256:80237405dfca34e2ac0deea57084ca402843c3f0d27b82e37aa7208860f396dc",
+      "sourceArtifactSha256": "sha256:a538d48f78055cc360d040132b0919a31ffa15d89069532951d4f31ef601f58a",
+      "localRelativePath": "data/ai-trainer-content/questions/q121/evidence/tensorflow-control-dependencies.txt",
+      "retrievedAt": "2026-07-16T09:05:06.2822972+08:00",
+      "usageBoundary": "用于 TF2 手工控制依赖的范围限制；不能推出 TF2 图中不再存在数据依赖。",
+      "supportsClaims": [
+        "TF2 多数场景依靠自动控制依赖",
+        "手工 tf.control_dependencies 通常不必使用",
+        "控制顺序与 Tensor 数据传递需分开"
+      ]
+    },
+    {
+      "evidenceId": "q121-evidence-11",
+      "sourceId": "tensorflow-tf1-vs-tf2-dataflow-q121",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://www.tensorflow.org/guide/migrate/tf1_vs_tf2",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Eager execution"
+      },
+      "excerpt": "TF1.x required you to manually stitch together an abstract syntax tree (the graph) by making tf.* API calls and then manually compile the abstract syntax tree by passing a set of output tensors and input tensors to a session.run call.",
+      "excerptSha256": "sha256:fad357f4d811dc0bb9df79beab7d713f43d8dd29b4cad0a151b633c5935dbec0",
+      "sourceArtifactSha256": "sha256:04cf408928a33df60f54eb8b50231ca6e3bc15e9253f9c11aeafcf7cfb50bccb",
+      "localRelativePath": "data/ai-trainer-content/questions/q121/evidence/tensorflow-tf1-vs-tf2-dataflow.txt",
+      "retrievedAt": "2026-07-16T09:05:06.2822972+08:00",
+      "usageBoundary": "用于 TF1 显式图与 TF2 默认 eager 的用户入口差异；本题明确处于构图语境，答案方向不因默认模式改变。",
+      "supportsClaims": [
+        "TF1 显式构图并使用 session.run",
+        "TF1 的 session.run 指定输入与输出 Tensor",
+        "版本边界不能省略"
+      ]
+    },
+    {
+      "evidenceId": "q121-evidence-12",
+      "sourceId": "tensorflow-tf1-vs-tf2-dataflow-q121",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://www.tensorflow.org/guide/migrate/tf1_vs_tf2",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Functions, not sessions"
+      },
+      "excerpt": "In TF2, you can decorate a Python function using tf.function to mark it for JIT compilation so that TensorFlow runs it as a single graph.",
+      "excerptSha256": "sha256:0cac6f3ac8bce95b09791a9dc96b573f6949689f7149d94f18d1df489e25b1c6",
+      "sourceArtifactSha256": "sha256:04cf408928a33df60f54eb8b50231ca6e3bc15e9253f9c11aeafcf7cfb50bccb",
+      "localRelativePath": "data/ai-trainer-content/questions/q121/evidence/tensorflow-tf1-vs-tf2-dataflow.txt",
+      "retrievedAt": "2026-07-16T09:05:06.2822972+08:00",
+      "usageBoundary": "用于现代 TF2 的图执行入口；不表示普通 Python eager 调用都先构建用户可见图。",
+      "supportsClaims": [
+        "tf.function 可使 TF2 按单个图运行",
+        "TF2 仍存在图执行路径",
+        "图内输出到输入的数据流语义仍适用"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "producer 输出到 consumer 输入",
+        "teachingPurpose": "用实际节点和箭头直接回答为什么选 B。",
+        "visualElement": "左上 MatMul 源 op 接收 a、b，产生输出 Tensor c；c 扇出到 Add 和 ReLU 两个 consumer，箭头终点均标注作为输入。"
+      },
+      {
+        "concept": "一对多消费",
+        "teachingPurpose": "说明一个输出 Tensor 不只允许连接一个下游 op。",
+        "visualElement": "输出 Tensor c 在中央分叉为两条实线数据箭头，并标注一份输出可被多个 op 消费。"
+      },
+      {
+        "concept": "数据依赖与控制依赖",
+        "teachingPurpose": "避免把只约束顺序的控制边误当作传值边。",
+        "visualElement": "右上把带 Tensor 方块的青色实线数据边与不带数据的琥珀虚线控制边并排，并用控制边不等于数据边收束。"
+      },
+      {
+        "concept": "producer/consumer 专业名词",
+        "teachingPurpose": "建立相对于某个 Tensor 的生产者和消费者关系。",
+        "visualElement": "中下四格术语区分别定义 producer、consumer、数据依赖和控制依赖，并与主图形成对应。"
+      },
+      {
+        "concept": "TF1/TF2 版本边界",
+        "teachingPurpose": "说明用户执行入口变化不改变图内输出到输入的方向。",
+        "visualElement": "右中以三行对照 TF1.x 显式 Graph/Session.run、TF2 默认 Eager 与 @tf.function 图路径。"
+      },
+      {
+        "concept": "四选项辨析",
+        "teachingPurpose": "把方向相反和类型层级错误的干扰项一次排除。",
+        "visualElement": "底部 A、B、C、D 四个同尺寸卡片中仅 B 为绿色勾选，A、C、D 为红色叉号并给出短理由。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.tensorflow.org/api_docs/python/tf/Operation",
+          "decision": "rejected",
+          "reason": "官方 API 逐字定义输入输出和控制输入，但页面是参考文本，没有一张可直接用于本题的 producer 扇出、数据边/控制边和四选项辨析图。"
+        },
+        {
+          "sourceUrl": "https://www.tensorflow.org/guide/intro_to_graphs",
+          "decision": "rejected",
+          "reason": "官方指南含 Operation/Tensor 图示和代码，却没有同时标注 producer/consumer、普通边与控制边差异以及 TF1/TF2 边界。"
+        },
+        {
+          "sourceUrl": "https://www.tensorflow.org/static/extras/tensorflow-whitepaper2015.pdf",
+          "decision": "rejected",
+          "reason": "白皮书能证明 outputs-to-inputs 和控制依赖，但图示早于 TF2，也不覆盖本题四个选项和现代 eager/tf.function 对照。"
+        }
+      ],
+      "rejectionSummary": "官方来源提供了充分事实证据，但没有一张现成课件能同时呈现源 op 输出 Tensor 扇出、producer/consumer 关系、实线数据边、虚线控制边、版本边界和选项区别，因此使用内置 imagegen 按官方证据生成 1600×1000 横版板书。生成图只负责组织理解，不作为答案事实来源。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "q121-tensorflow-op-dataflow-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q121/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q121/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:9ff75a7f1d8b69cb2673bf81a39b6d9e337049a8586e97e1c751a445172814db",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "structure",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q121-teaching.webp",
+    "publishedWebpSha256": "sha256:8c8d2309c08eba9cb39874afa43c6fcad3738b528330987ca75a7628afdb84d0",
+    "instructionalSummary": "1600×1000 横版板书用 MatMul 源 op 产生输出 Tensor c 并扇出到 Add、ReLU 的实线流程回答 B；右上并排控制虚线说明只约束顺序，中部定义 producer/consumer 与依赖关系，右中保留 TF1/TF2 边界，底部仅高亮 B。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "input.json 与 analysis/reviewer 文档均为 sha256:b4066fdddf4859aebed8122723fb3270ec7d96650acdac9b2e3c345082f502f3。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "各文档题号均为 121。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "独立盲审文档声明未读取作者分析；复核者身份独立。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A/B/C/D 均有排除或支持理由；B 为唯一答案。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "producer.outputs → Tensor → consumer.inputs、数据依赖、控制依赖及 TF1/TF2 边界均覆盖。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "5 份本地证据均登记官方 TensorFlow URL、摘录哈希与 sourceArtifactSha256，且文件哈希与登记值一致。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "tf.Operation 官方定义 inputs/outputs；TensorFlow 图指南定义 Tensor 为 op 间流动数据；白皮书逐字给出 outputs-to-inputs 与控制边不传数据；迁移指南给出 TF1 Session 与 TF2 tf.function 边界。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书包含 producer 输出扇出、consumer 输入、数据/控制边、TF1/TF2 对照及四选项。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "PNG sha256:9ff75a7f1d8b69cb2673bf81a39b6d9e337049a8586e97e1c751a445172814db；WebP sha256:8c8d2309c08eba9cb39874afa43c6fcad3738b528330987ca75a7628afdb84d0；提示词存在且哈希 sha256:b6629c90be6d11a0a5f44009077094aede9bcecc3a0d43b88dc55e17fc4de32c。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "图示方向与官方 outputs-to-inputs 一致，仅 B 高亮；A/C/D 作为错误项标注。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "独立答案、author proposed/original/gradingAnswer 与板书结论均为 B。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "analysis status confirmed，correction.required=false，未需改答。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "未见密钥、隐私、外部绝对路径或不安全 URL。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:b0efb07617288de06f5c9d7b8430d6b4b75bae79c13187e2c8eed3128d0a7687",
+    "independentAnswerContentHash": "sha256:05f8dc0b914395b82659b408bb028d7132c76faeed920af4d2ea3ea317b19051",
+    "reviewContentHash": "sha256:428ab138d70be51cb44c9c292885ef3abe1222ce62282b64edec7debab32f0ca",
+    "reviewedContentHash": "sha256:b0efb07617288de06f5c9d7b8430d6b4b75bae79c13187e2c8eed3128d0a7687",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-16T10:00:00.000+08:00"
+}

@@ -1,0 +1,273 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 123,
+  "inputContentHash": "sha256:7dbe4a57029599b0d2f018e732e68b3e639e3bcbc35e65954458d4a683cbb4b8",
+  "authorAgent": "author:q123-tensorflow-installation-20260716",
+  "reviewerAgent": "reviewer:q123-zero-contact-blind-20260716",
+  "adjudicatorAgent": "adjudicator:q123-fresh-third-party-20260716",
+  "status": "ambiguous",
+  "originalAnswer": "D",
+  "authorAnswer": null,
+  "reviewerAnswer": "D",
+  "finalAnswer": null,
+  "gradingAnswer": null,
+  "correction": {
+    "required": false,
+    "originalAnswer": "D",
+    "newAnswer": null,
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "机器学习与深度学习",
+    "knowledgePoint": "TensorFlow 安装与环境",
+    "difficulty": "中等",
+    "tags": [
+      "TensorFlow",
+      "pip",
+      "Docker",
+      "Anaconda",
+      "conda"
+    ],
+    "secondaryChapter": null
+  },
+  "explanation": {
+    "examPoint": "区分 TensorFlow 官方发行渠道、环境管理器与操作系统预装状态。",
+    "reasoningSteps": [
+      "官方安装页给出 pip 安装和 tensorflow/tensorflow Docker 镜像。",
+      "官方 pip 指南称 TensorFlow 仅正式发布到 PyPI，并明确不要用 conda 安装 TensorFlow 本体。",
+      "Anaconda/conda 可创建环境，环境内再用 pip 安装；题干未限定‘conda 安装本体’，故 C 语义有歧义。",
+      "系统不会自带 TensorFlow，D 按通常语义不成立；但 C 与 D 都不属于官方本体安装渠道，单选无法唯一判定。",
+      "历史教材常将 D 作为答案，仅作为版本和措辞边界。"
+    ],
+    "terminology": [
+      {
+        "term": "pip",
+        "definition": "Python 包安装工具，TensorFlow 官方发布到 PyPI 并推荐使用。",
+        "mechanism": "从 PyPI 解析并安装 TensorFlow 发行包及依赖。",
+        "boundary": "不是操作系统预装，也不同于 conda 环境管理。",
+        "relatedConcepts": [
+          "PyPI",
+          "TensorFlow",
+          "conda"
+        ]
+      },
+      {
+        "term": "Docker",
+        "definition": "容器运行与分发方式，TensorFlow 官方提供镜像。",
+        "mechanism": "通过 tensorflow/tensorflow 镜像运行隔离环境。",
+        "boundary": "需显式拉取镜像，不是系统自带。",
+        "relatedConcepts": [
+          "容器",
+          "镜像",
+          "pip"
+        ]
+      },
+      {
+        "term": "Anaconda/conda",
+        "definition": "Python 环境与依赖管理器，可创建环境。",
+        "mechanism": "创建隔离环境并管理包；TensorFlow 本体官方要求用 pip。",
+        "boundary": "conda 安装 TensorFlow 本体被官方明确禁止；Anaconda+pip 工作流可行。",
+        "relatedConcepts": [
+          "虚拟环境",
+          "pip",
+          "PyPI"
+        ]
+      },
+      {
+        "term": "系统自带",
+        "definition": "操作系统预先提供的软件状态。",
+        "mechanism": "无需用户安装即可使用。",
+        "boundary": "TensorFlow 不随常见操作系统预装。",
+        "relatedConcepts": [
+          "显式安装",
+          "运行环境"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "correct",
+        "reason": "pip 是 TensorFlow 官方推荐安装方式。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "correct",
+        "reason": "官方安装页提供 tensorflow/tensorflow Docker 镜像。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "not-applicable",
+        "reason": "题干未说明 Anaconda 是创建环境后用 pip，还是用 conda 包安装本体；前者可行、后者官方禁止，无法作唯一单选判断。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "not-applicable",
+        "reason": "TensorFlow 不随系统预装，但在‘不属于官方安装渠道’的表述下 C 与 D 都不属于，故不能唯一选 D。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "TensorFlow pip 安装与 PyPI 发布",
+      "Docker 镜像安装",
+      "conda 环境管理与 TensorFlow 本体边界",
+      "单选题语义歧义判定"
+    ],
+    "commonPitfalls": [
+      "把 Anaconda 环境管理误写成 conda 安装 TensorFlow 本体",
+      "忽略官方‘Do not install TensorFlow with conda’原文",
+      "把历史教材答案 D 当作当前唯一答案",
+      "将系统未预装与官方发行渠道混为一谈"
+    ],
+    "memoryAid": "conda 建环境，pip 装官方包；Docker 拉镜像；系统不自带。题干不清时 C/D 均非唯一。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q123-evidence-01",
+      "sourceId": "tf-install",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/install",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Install TensorFlow 2"
+      },
+      "excerpt": "Install TensorFlow with Python's pip package manager. ... docker pull tensorflow/tensorflow:latest",
+      "excerptSha256": "sha256:10a95a22ea51274cf510f6bc8e50c53b80a8b43b911f32e6f5b20dfa1a63ea66",
+      "sourceArtifactSha256": "sha256:e7ed748addca69443233c645eb703ffe50029896b06ef06db8866b77ef04b7aa",
+      "localRelativePath": "data/ai-trainer-content/questions/q123/evidence/tensorflow-install.txt",
+      "retrievedAt": "2026-07-16T00:00:00+08:00",
+      "usageBoundary": "支持 pip 与 Docker 为官方安装方式。",
+      "supportsClaims": [
+        "A正确",
+        "B正确"
+      ]
+    },
+    {
+      "evidenceId": "q123-evidence-02",
+      "sourceId": "tf-pip",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/install/pip",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Install TensorFlow with pip"
+      },
+      "excerpt": "pip is recommended since TensorFlow is only officially released to PyPI. ... Do not install TensorFlow with conda.",
+      "excerptSha256": "sha256:c2e2b8e14ac949f11ab52c91e22cc3c938bd98fd92cdf61eeac66f331c3fa593",
+      "sourceArtifactSha256": "sha256:ced76a158ce3dd52e5c33891893c15610187ff8346c3c7ab48e093d94804d835",
+      "localRelativePath": "data/ai-trainer-content/questions/q123/evidence/tensorflow-pip-conda-boundary.txt",
+      "retrievedAt": "2026-07-16T00:00:00+08:00",
+      "usageBoundary": "界定 conda 环境管理与 TensorFlow 本体安装，支持 C 歧义。",
+      "supportsClaims": [
+        "C有歧义",
+        "当前官方语义不支持唯一答案"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "TensorFlow 安装渠道",
+        "teachingPurpose": "区分 pip、Docker、Anaconda 环境和系统预装。",
+        "visualElement": "流程箭头展示 pip/PyPI 与 Docker 镜像，边界框标注 conda 仅建环境、系统不自带。"
+      },
+      {
+        "concept": "C/D 单选歧义",
+        "teachingPurpose": "说明官方语义下无法唯一判定。",
+        "visualElement": "对照栏并列 C 的两种解释与 D 的系统预装命题，标注历史教材 D 仅作边界。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.tensorflow.org/install",
+          "decision": "rejected",
+          "reason": "官方页为文字安装指南，无覆盖本题全部语义边界的教学图。"
+        }
+      ],
+      "rejectionSummary": "未采用第三方图示；使用已生成板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "q123-tensorflow-installation-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q123/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q123/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:44ed302754fad2d232bc8681104b80128d55e46da29398e200376a190c8705c2",
+      "requiredStructures": [
+        "flow",
+        "comparison",
+        "entities",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q123-teaching.webp",
+    "publishedWebpSha256": "sha256:dc3c7115bca480eaacb6aae412b39364fdd47e3eba583dd0260557fd48c091bc",
+    "instructionalSummary": "板书对照 pip、Docker、conda 环境管理与系统预装边界，解释 C/D 语义歧义。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "输入哈希与 analysis 记录一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "三份文档题号均为123。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者与复核者身份不同，盲审声明未读取作者分析。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A-D均已按官方安装语义核对。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "pip、Docker、Anaconda/conda、系统自带边界均有定义。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "两份TensorFlow官方摘录具sourceId、URL、哈希及路径。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "官方文字直接支持pip、Docker及仅PyPI/禁止conda结论。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书包含流程、比较、实体关系和C/D歧义。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "PNG与WebP资产存在且哈希分别为sha256:44ed302754fad2d232bc8681104b80128d55e46da29398e200376a190c8705c2、sha256:dc3c7115bca480eaacb6aae412b39364fdd47e3eba583dd0260557fd48c091bc。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "板书准确表达conda环境与conda包区别及C/D并列不成立。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "盲审答案D与作者ambiguous/null的差异已被第三方裁决确认为题面语义歧义；历史答案、作者结论、板书和当前不计分状态均被如实保留，没有静默改成其他字母。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者明确记录ambiguous、gradingAnswer null且无需静默纠错。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "未见不安全内容或敏感信息。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:b6fe23a8dd92f36e90b49563af38dcbef353533b8fbb036e04fb9f25bcfeecc6",
+    "independentAnswerContentHash": "sha256:79ce79b337d178efa6d70055f342f63c3d15d838dcceb186f487fd853ae7cf7f",
+    "reviewContentHash": "sha256:dce5632cfd8561117a288866307b17615033363743b7674cf4de0773b48e671b",
+    "reviewedContentHash": "sha256:b6fe23a8dd92f36e90b49563af38dcbef353533b8fbb036e04fb9f25bcfeecc6",
+    "adjudicationContentHash": "sha256:36cab45b9225b300c911db40f2def77872dc2cca3dce01df2ee94dba1a421ab1"
+  },
+  "resolvedAt": "2026-07-16T08:30:00+08:00"
+}

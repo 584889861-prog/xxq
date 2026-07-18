@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 150,
+  "inputContentHash": "sha256:23341f744ad90041fba2ab697ae7e2749616d591d5ad348d3eb7a996d42e3dd7",
+  "authorAgent": "author:q150-image-annotation-method",
+  "classification": {
+    "chapter": "数据采集清洗与标注",
+    "knowledgePoint": "数据处理与标注质量",
+    "secondaryChapter": null,
+    "difficulty": "中等",
+    "tags": ["人工智能训练师初赛", "图像标注", "目标检测"]
+  },
+  "answerDecision": {
+    "originalAnswer": "A",
+    "proposedAnswer": "A",
+    "gradingAnswer": "A",
+    "status": "confirmed",
+    "reason": "标框标注是静态二维图像目标检测中的具体常用方法，以矩形框、类别和像素坐标表达对象。其他三项分别是宽泛媒体类别、空间字段/特定场景术语或音视频时序方法。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "A",
+      "newAnswer": "A",
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "识别具体图像标注方法与上位类别、数据字段和时序标注的区别；标框标注直接服务目标检测，因此选A。",
+    "reasoningSteps": [
+      "静态图像目标检测既要知道对象类别，也要知道对象在图中的位置，标框标注用矩形框同时完成位置表达。",
+      "COCO等格式把每个对象的category_id与bbox像素坐标保存在annotation中，形成可训练的图像—标签—位置数据链。",
+      "bbox中的x、y、width、height属于标框方法的数据字段；不能仅因为有坐标就把方法另命名为“空间坐标标注”。",
+      "时间戳依赖时间轴，适用于语音和视频事件；多媒体标注覆盖多种媒体，是上位任务类别而非本题具体方法。"
+    ],
+    "terminology": [
+      {
+        "term": "标框标注（Bounding Box Annotation）",
+        "definition": "用矩形框圈定图像中的目标实例，并为其分配类别或属性的标注方法。",
+        "mechanism": "标注员选择目标、绘制矩形，系统保存类别和bbox坐标，模型据此学习目标分类与定位。",
+        "boundary": "框会包含部分背景且不贴合精细轮廓；像素级任务应使用polygon或mask，旋转目标可使用oriented bounding box。",
+        "relatedConcepts": ["目标检测", "边界框", "类别标签", "COCO"]
+      },
+      {
+        "term": "COCO annotation",
+        "definition": "以JSON组织图像、类别和对象标注的常用数据表示，其中bbox通常以[x,y,width,height]保存。",
+        "mechanism": "image_id连接图像，category_id连接类别，bbox记录像素位置；训练管线据这些关联加载样本和监督信号。",
+        "boundary": "COCO还可包含segmentation、area和iscrowd等字段；格式不是唯一标准，也不等同于标注工具。",
+        "relatedConcepts": ["JSON", "image_id", "category_id", "bbox"]
+      },
+      {
+        "term": "时空标注边界",
+        "definition": "空间坐标描述位置，时间戳描述事件在时间轴上的起止或帧位置。",
+        "mechanism": "二维框使用像素坐标，三维点云可能使用3D cuboid，视频跟踪还要关联frame或timestamp。",
+        "boundary": "静态图像没有连续时间轴；视频可同时包含框和时间信息，但不能据此把时间戳当作普通静态图像方法。",
+        "relatedConcepts": ["2D坐标", "3D cuboid", "视频跟踪", "时间戳"]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "correct",
+        "reason": "标框标注以矩形框和类别表示静态图像目标，是目标检测任务中明确、常用的具体图像标注方法。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "多媒体标注可涵盖图像、语音和视频等不同媒体，是宽泛任务类别，不是具体的图像几何标注方法名称。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "partially-correct",
+        "reason": "bbox确实包含像素坐标，但“空间坐标标注”更像字段描述或GIS、三维场景术语；方法名称仍是标框标注。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "时间戳标注定位音视频事件或帧时序，普通静态图像没有需要标记的连续时间轴。"
+      }
+    ],
+    "relatedKnowledgePoints": ["COCO格式", "目标检测训练", "边界框坐标", "实例分割", "视频目标跟踪", "三维点云标注"],
+    "commonPitfalls": [
+      "把bbox的坐标字段当成独立方法名称，混淆方法与数据结构。",
+      "把“多媒体标注”当成具体图像标注几何类型；它只是更宽的任务范围。",
+      "忽略静态图像与视频的时间维度差异，误选时间戳。",
+      "把框、polygon和mask混为一谈，导致标注粒度与模型任务不匹配。"
+    ],
+    "memoryAid": "框是方法，坐标是数据；时间戳管时序，多媒体是上位类。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q150-evidence-01",
+      "sourceId": "aws-coco-bbox-q150",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.aws.amazon.com/rekognition/latest/customlabels-dg/md-coco-overview.html",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "The COCO dataset format"},
+      "excerpt": "annotations – a list of annotations (including bounding boxes) that are present in all images in the dataset.",
+      "excerptSha256": "sha256:84c76d5a961e6149156c253e9bd4f894087b7e95cb0c22b674825b98f58b8d36",
+      "sourceArtifactSha256": "sha256:0c5e26f33c2ebafca7541dfe9060b5ce7d564b54d160cced185982b39b0e52a9",
+      "localRelativePath": "data/ai-trainer-content/questions/q150/evidence/official-image-bbox-method.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "证明COCO图像数据集的annotation包含bounding boxes；不声称COCO只支持边界框。",
+      "supportsClaims": ["边界框是图像标注支持的具体表示"]
+    },
+    {
+      "evidenceId": "q150-evidence-02",
+      "sourceId": "aws-coco-bbox-q150",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.aws.amazon.com/rekognition/latest/customlabels-dg/md-coco-overview.html",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "annotations (bounding boxes) list"},
+      "excerpt": "A single annotation object contains bounding box information for a single object and the object's label on an image.",
+      "excerptSha256": "sha256:2479aff1b412e09357cb86133a5c98050e286fd0f2b58643ad843a1825b35937",
+      "sourceArtifactSha256": "sha256:0c5e26f33c2ebafca7541dfe9060b5ce7d564b54d160cced185982b39b0e52a9",
+      "localRelativePath": "data/ai-trainer-content/questions/q150/evidence/official-image-bbox-method.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持一个对象标注同时保存框信息和类别；不覆盖跟踪或三维标注。",
+      "supportsClaims": ["标框标注同时表达对象位置与类别"]
+    },
+    {
+      "evidenceId": "q150-evidence-03",
+      "sourceId": "aws-coco-bbox-q150",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://docs.aws.amazon.com/rekognition/latest/customlabels-dg/md-coco-overview.html",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "bbox"},
+      "excerpt": "bbox – (Required) Contains the coordinates, in pixels, of a bounding box around an object on the image.",
+      "excerptSha256": "sha256:045414a2fd9d4035b40addbf8becd95db5de739245a6f64c712187ff346e2f14",
+      "sourceArtifactSha256": "sha256:0c5e26f33c2ebafca7541dfe9060b5ce7d564b54d160cced185982b39b0e52a9",
+      "localRelativePath": "data/ai-trainer-content/questions/q150/evidence/official-image-bbox-method.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持bbox坐标是方法输出的数据字段；不把字段名重新定义为独立标注方法。",
+      "supportsClaims": ["bbox使用图像像素坐标描述矩形框"]
+    },
+    {
+      "evidenceId": "q150-evidence-04",
+      "sourceId": "cvat-coco-format-q150",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.cvat.ai/docs/dataset_management/formats/format-coco/",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "COCO"},
+      "excerpt": "The COCO dataset format is a popular format, designed for tasks involving object detection and instance segmentation.",
+      "excerptSha256": "sha256:ba61171b76b8e0209280f11d0002952e437f83b0b502f50aeb74b9214d474bd8",
+      "sourceArtifactSha256": "sha256:0c5e26f33c2ebafca7541dfe9060b5ce7d564b54d160cced185982b39b0e52a9",
+      "localRelativePath": "data/ai-trainer-content/questions/q150/evidence/official-image-bbox-method.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持COCO用于目标检测和实例分割；本题只据bounding box判断A，不排除其他图像标注方法。",
+      "supportsClaims": ["标框标注服务图像目标检测任务"]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "标框到训练的数据链",
+        "teachingPurpose": "展示图像目标经矩形框和类别进入COCO JSON，再作为监督信号训练检测模型。",
+        "visualElement": "上方街景与六步大箭头流程连接标注员、矩形框、JSON、训练和预测框。"
+      },
+      {
+        "concept": "方法与字段",
+        "teachingPurpose": "区分标框标注这一方法和bbox中的坐标字段，解释C为什么不是最佳答案。",
+        "visualElement": "中部绿色大框把矩形几何、像素坐标和类别标签包含在标框方法内部。"
+      },
+      {
+        "concept": "静态图像、视频与3D边界",
+        "teachingPurpose": "比较bbox、时间戳和空间坐标在不同媒体与任务中的适用范围。",
+        "visualElement": "底部静态图像、跨帧视频和3D点云三个案例配四选项表。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://docs.aws.amazon.com/rekognition/latest/customlabels-dg/md-coco-overview.html",
+          "decision": "rejected",
+          "reason": "AWS文档给出完整COCO字段和示例，但没有把方法/字段、静态/视频/3D边界及四选项整合为中文教学图。"
+        }
+      ],
+      "rejectionSummary": "用AWS和CVAT文档核验bbox数据结构，专用横版板书呈现从标框到训练的链路和术语边界。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q150/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q150/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:b57d8dee1b383e9790d90c64b8984974e3593c7320f841b5381ea76b492bc34f",
+      "requiredStructures": ["flow", "process", "comparison", "data-relationship", "arrows"]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q150-teaching.webp",
+    "publishedWebpSha256": "sha256:34ff2d4002b4c7726a4a852c04efe17e61215618c33542a54205e8b03b4112f5",
+    "instructionalSummary": "板书展示街景标框、bbox坐标、COCO JSON和目标检测训练链，并区分方法、字段、视频时序与3D空间标注。"
+  },
+  "createdAt": "2026-07-16T00:00:00Z"
+}

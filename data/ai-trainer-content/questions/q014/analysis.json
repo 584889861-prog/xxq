@@ -1,0 +1,470 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 14,
+  "inputContentHash": "sha256:57156c31162e4f842f1bf918781b5e14d198b912ead4992041f542ff7e3af37b",
+  "authorAgent": "author:q014_author_recovery",
+  "classification": {
+    "chapter": "计算机与网络基础",
+    "knowledgePoint": "计算机网络性能指标与非性能指标",
+    "secondaryChapter": "时延、速率、带宽、费用与测量语境",
+    "difficulty": "中等",
+    "tags": [
+      "人工智能训练师初赛",
+      "计算机基础",
+      "计算机网络",
+      "性能指标",
+      "非性能指标",
+      "时延",
+      "费用",
+      "速度",
+      "速率",
+      "带宽",
+      "术语规范",
+      "工程约束"
+    ]
+  },
+  "answerDecision": {
+    "originalAnswer": "B",
+    "proposedAnswer": "B",
+    "gradingAnswer": "B",
+    "status": "confirmed",
+    "reason": "清华大学出版社《计算机网络教程（第3版）》把第1.4节明确分为“计算机网络的性能指标”和“计算机网络的非性能指标”：性能部分指出最主要的两个指标是带宽和时延，非性能部分的第一项就是费用，并把它解释为设计、实现网络时必须考虑的价格问题。另一套清华教材把用户感知概括为“网络速度”，随后用带宽、吞吐量、时延、往返时间和利用率等规范指标展开；IETF RFC 9439也把时延和带宽相关量明确称为网络性能度量。C“速度”不是严谨的原子指标名，可能指数据传输速率、吞吐量、传播速度或用户综合体验，建议改成“数据传输速率”；但在本题基础教材语境中它显然指快慢表现或数据传输速率，仍位于性能侧。术语不严谨不会使C自动属于费用、质量、标准化、可靠性等“非性能指标”类别，故不足以形成计分歧义。A、C、D均指向网络传送表现，B是唯一的经济与工程约束，历史答案B确认，无需纠错。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "B",
+      "newAnswer": "B",
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "先判断候选量是否直接度量数据传输能力或运行表现，再通过测量对象、计算方法、单位、测量点和时间窗口把性能术语操作化；同时把费用、质量、可靠性和管理约束等可量化工程属性与数据传送性能分开，并审计口语“速度”与规范术语“数据传输速率、吞吐量、传播速度”的边界。",
+    "reasoningSteps": [
+      "第一步固定不可变输入。本题问“属于计算机网络的非性能指标”，选项为A时延、B费用、C速度、D带宽，历史答案B只作为待核记录。legacy-draft讨论IPSec且给出“A，B”，与本题题干、选项和知识点完全不符，不能作为任何判断依据。",
+      "第二步先按直接测量对象区分两种类别。性能指标直接描述数据传输能力或运行表现，如传得多快、等待多久、能承载多少或丢失多少；非性能指标描述建设、运行、管理和演进时的经济或工程属性，如费用、质量、标准化、可靠性、扩展性与可维护性。是否可以量化不是分类判据，测量对象、方法、单位、测量点和时间窗口用于把术语操作化，而不是性能类别的充分条件。",
+      "第三步用教材结构直接定类。《计算机网络教程（第3版）》在印刷第13至14页讲性能指标，在印刷第15页另设“计算机网络的非性能指标”，并把费用列为第一项。这与题干“非性能指标”的措辞高度对应。",
+      "第四步判断A时延。时延是数据从网络或链路一端到另一端所需时间，可由发送、传播、处理和排队等部分组成。测量时记录入口时刻t1和出口时刻t2，得到Δt=t2-t1，单位通常为秒、毫秒或微秒，因此是典型性能指标。",
+      "第五步判断D带宽。模拟信号语境中的带宽是频率范围，单位Hz；数字网络教材常把带宽用作链路最高数据率或传送能力上限，单位bit/s。无论采用哪一明确语境，D都描述通信能力，而不是经济成本。",
+      "第六步审计C“速度”。“速度”是用户口语而非稳定的网络指标名：它可能指数据传输速率R=N/T，单位bit/s；也可能指电磁波传播速度v=L/tp，单位m/s；日常测速还可能实际报告吞吐量。应先消歧，再用对象、方法和单位把明确术语操作化，最后按其是否直接描述数据传输能力或运行表现分类。",
+      "第七步解释C为何仍不成为本题答案。题目问的是“属于非性能指标”，而不是“哪一项术语写得不规范”。教材直接用“网络速度”描述用户感知的性能差异，并在同段列出带宽、吞吐量和时延等性能指标；因此C在普通基础题中可合理归入性能侧的口语概括，推荐修词但不暂停计分。",
+      "第八步判断B费用。费用来自网络设计、设备与软件采购、线路租用、实施以及运行维护，可用元、总拥有成本或元每年等经济口径核算。它会影响网络选型，并可能与性能形成权衡，但不直接测量一个数据包经过网络所花时间或一条链路每秒传送多少比特。",
+      "第九步避免“cost metric”同名误导。RFC 9439中的ALTO cost metric是协议里用于路径或端点比较的抽象数值，内容可正是时延或带宽相关性能度量；它不是本题B所说的货币费用。中文同为“代价/费用”不代表概念相同。",
+      "第十步执行唯一性审计。A有时间量纲和明确测量路径，D有带宽定义与单位，C虽需规范成速率或吞吐量但语义仍是性能快慢；只有B属于教材明确列出的非性能经济约束。历史答案B、独立判断B与计分答案B一致，结论为confirmed。"
+    ],
+    "terminology": [
+      {
+        "term": "网络性能指标",
+        "definition": "用于定量描述网络、链路、设备或业务流传送表现的度量，如时延、带宽、吞吐量、丢包率和利用率。",
+        "mechanism": "先确定测量对象和端点，再规定计算或测量方法、单位、测量点及时间窗口，最后从观测数据计算数值或统计量。",
+        "boundary": "一个词与网络有关不等于它已经是规范指标；缺少对象、单位和方法的“速度”“质量”等词只能算概括，需继续操作化。",
+        "relatedConcepts": [
+          "测量对象",
+          "单位",
+          "测量点",
+          "时间窗口"
+        ]
+      },
+      {
+        "term": "网络非性能指标",
+        "definition": "不直接度量数据传送快慢、容量或损失，而描述网络建设和长期使用条件的经济或工程属性。",
+        "mechanism": "通过成本核算、可靠性统计、标准符合性检查、扩展能力评估或维护流程审计等方法评价网络方案。",
+        "boundary": "非性能不等于不重要，也不等于完全不能量化；费用、可靠性等可以有数值，只是测量对象不是一次数据传送表现。",
+        "relatedConcepts": [
+          "费用",
+          "质量",
+          "标准化",
+          "可靠性",
+          "可扩展性"
+        ]
+      },
+      {
+        "term": "时延",
+        "definition": "数据、报文或分组从指定起点到指定终点所经历的时间。",
+        "mechanism": "可用出口时间t2减入口时间t1得到观测时延；分析时常分为发送时延、传播时延、处理时延和排队时延。",
+        "boundary": "单向时延与往返时延不同；高带宽不会自动消除传播或排队时延，测量还需说明端点和时钟条件。",
+        "relatedConcepts": [
+          "发送时延",
+          "传播时延",
+          "处理时延",
+          "排队时延",
+          "RTT"
+        ]
+      },
+      {
+        "term": "数据传输速率",
+        "definition": "单位时间传送的比特数量，常写作R=N/T，单位bit/s。",
+        "mechanism": "在给定发送端、接收端或接口以及测量窗口T内统计传送比特数N，再计算单位时间的数据量。",
+        "boundary": "额定速率、发送速率、接收速率和平均吞吐量可能不同；必须说明观察点、是否包含协议开销和时间窗口。",
+        "relatedConcepts": [
+          "数据率",
+          "比特率",
+          "吞吐量",
+          "bit/s"
+        ]
+      },
+      {
+        "term": "传播速度",
+        "definition": "信号或电磁波在传输介质中传播距离与传播时间之比，常写作v=L/tp，单位m/s。",
+        "mechanism": "由介质物理性质决定，光纤、铜缆和自由空间中的传播速度不同，并与距离共同决定传播时延。",
+        "boundary": "传播速度不是单位时间传送多少比特；提高链路比特率不会把介质中的电磁波加速到超过其物理传播速度。",
+        "relatedConcepts": [
+          "传播时延",
+          "距离",
+          "介质",
+          "m/s"
+        ]
+      },
+      {
+        "term": "带宽",
+        "definition": "模拟通信中可指允许通过的频率范围；数字网络教学中常用来表示链路可提供的最高数据率或传送能力上限。",
+        "mechanism": "频域带宽由上下截止频率之差得到，单位Hz；数字网络带宽按单位时间最大可传送比特量表达，常用bit/s。",
+        "boundary": "带宽是能力上限，吞吐量是实际通过量，时延是等待时间；三者可能相关但不能互换。",
+        "relatedConcepts": [
+          "频带宽度",
+          "最高数据率",
+          "吞吐量",
+          "容量上限"
+        ]
+      },
+      {
+        "term": "吞吐量",
+        "definition": "单位时间实际通过某个网络、路径或接口的数据量。",
+        "mechanism": "在明确时间窗内统计成功到达或有效处理的数据量，并除以测量时间；结果会受带宽、协议开销、拥塞、丢包和设备处理能力影响。",
+        "boundary": "吞吐量通常不超过可用带宽；用户所说的“网速”常更接近实测吞吐量，而不是链路标称带宽。",
+        "relatedConcepts": [
+          "有效数据",
+          "时间窗口",
+          "拥塞",
+          "协议开销"
+        ]
+      },
+      {
+        "term": "费用与总拥有成本",
+        "definition": "网络在设计、采购、实施、线路租用、许可、能耗、人员和运行维护等阶段发生的经济支出。",
+        "mechanism": "按建设期与运营期归集成本，可计算一次性投资、年度运营费用或全生命周期总拥有成本，并与性能目标做方案权衡。",
+        "boundary": "费用可以量化，但它量化的是经济支出而非数据传送性能；高费用也不保证低时延或高吞吐量。",
+        "relatedConcepts": [
+          "CAPEX",
+          "OPEX",
+          "TCO",
+          "性价比"
+        ]
+      },
+      {
+        "term": "ALTO cost metric",
+        "definition": "ALTO协议中用于表达源到目的端点或网络位置之间相对代价的协议度量，具体可基于时延、带宽或路由代价等。",
+        "mechanism": "服务器按注册的metric标识、语义、单位和上下文提供数值，应用据此选择连接或流量模式。",
+        "boundary": "这里的cost是抽象协议代价值，不等同于采购、建设和运维的货币费用；不能因英文同词而把RFC性能度量归到本题B。",
+        "relatedConcepts": [
+          "RFC 9439",
+          "routing cost",
+          "delay metric",
+          "bandwidth metric"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "时延直接描述数据从指定起点到终点所花时间，可通过t2-t1测量并用秒、毫秒或微秒表示。教材和IETF标准都把时延相关量归入网络性能度量，因此A不是本题要求的非性能指标。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "correct",
+        "reason": "教材在“计算机网络的非性能指标”小节把费用列为第一项，并解释设计和实现价格是构建网络必须考虑的问题。费用描述经济与工程约束，会影响方案选型但不直接测量数据传送表现，所以B正确。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "“速度”本身不够规范，可能混指数据传输速率、吞吐量或传播速度，正式题目宜改为“数据传输速率”。但教材用“网络速度”概括用户感知的性能差异，本题普通语境下C明显指网络快慢或速率，属于性能侧；术语含糊不等于它属于非性能指标类别，因此不选C。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "数字网络语境中的带宽表示链路最高数据率或传送能力上限，常用bit/s；RFC 9439也明确包含带宽相关性能度量。它属于网络性能指标，所以D不是答案。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "性能指标的名称、定义、测量方法、单位、测量点和时间窗口",
+      "单向时延、往返时延和时延变化",
+      "发送、传播、处理和排队时延的组成",
+      "数据传输速率R=N/T及bit/s量纲",
+      "传播速度v=L/tp及m/s量纲",
+      "速率与传播速度的物理区别",
+      "模拟信号带宽Hz与数字网络带宽bit/s的语境区别",
+      "带宽上限、实际吞吐量和用户感知网速的关系",
+      "费用、质量、标准化、可靠性与可扩展性等非性能特征",
+      "CAPEX、OPEX和全生命周期总拥有成本",
+      "性能与成本的方案权衡",
+      "ALTO cost metric与货币费用的同名异义"
+    ],
+    "commonPitfalls": [
+      "把“非性能指标”理解成“不重要的指标”。费用、可靠性和可维护性可能决定方案能否落地，只是它们不直接度量数据传送快慢或容量。",
+      "看到费用可以用元或元每年量化，就认为它也是网络性能指标。可量化不等于性能量，关键要看测量对象。",
+      "把带宽和吞吐量当同义词。带宽通常是能力上限，吞吐量是实际通过量，拥塞和协议开销会让两者不同。",
+      "认为高带宽一定低时延。队列、传播距离、处理时间和报文长度都能使高带宽链路仍有较大时延。",
+      "把“网速”直接写成传播速度。网络测速通常报告数据率或吞吐量bit/s，传播速度描述信号在介质中的移动m/s。",
+      "看到C术语不规范就同时选择B和C。题目问“属于非性能指标”，C的不规范需要修词，但其普通含义仍是性能快慢。",
+      "用下载文件显示的MB/s直接与运营商标称Mb/s比较而不换算。字节与比特不同，1B通常为8bit。",
+      "只背时延是一个数，不说明单向还是往返、起止点、统计量和测量时间窗。缺少这些条件会使数值不可比较。",
+      "把RFC里的cost metric翻成费用后套到B。ALTO cost可以是时延或带宽相关的抽象代价值，并非货币支出。",
+      "认为教材把费用放在非性能指标，就意味着费用与性能无关。两者常有权衡和相关性，但相关不等于同类。",
+      "静默把C改成“速率”而不告知用户。应保留源题“速度”，在解析中公开说明规范术语和不影响本题计分的理由。"
+    ],
+    "memoryAid": "先问“测的是数据传送，还是建网代价”：t2-t1测时延，N/T测速率，链路上限看带宽；设计、实现、运行维护合起来算费用。记忆句：时间、速率、容量看性能；花多少钱看约束。速度一词先问对象和单位，bit/s是传输速率，m/s是传播速度。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q014-evidence-00",
+      "sourceId": "shenzhen-2026-ai-trainer-notice",
+      "evidenceUse": "question-provenance",
+      "sourceUrl": "https://hrss.sz.gov.cn/tzgg/content/post_12861257.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "通知正文与附件列表"
+      },
+      "excerpt": "现公布竞赛实施方案、技术文件，请结合实际组织开展。",
+      "excerptSha256": "sha256:3847b7452a241d0871b88bd80ee53ded7ee65bc380179075d98162f14839d1db",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T09:34:01.165+08:00",
+      "usageBoundary": "官方通知只证明深圳市2026年人工智能训练师职业技能竞赛及实施方案、技术文件真实发布；页面没有第014题逐题文本或官方答案，项目原始PDF也未取得，本条只作来源线索，不能支持答案B。",
+      "supportsClaims": [
+        "人工智能训练师职业技能竞赛及官方附件真实存在",
+        "当前第014题逐题来源仍缺可独立核验的官方原题工件",
+        "历史答案B需要由独立教材与标准复核"
+      ]
+    },
+    {
+      "evidenceId": "q014-evidence-01",
+      "sourceId": "tup-computer-network-tutorial-3e-preview-098067",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/098067-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 22,
+        "sectionTitle": "1.4.1 计算机网络的性能指标（PDF物理第22页，书内印刷第13页）"
+      },
+      "excerpt": "其中最主要的两个指标是带宽和时延。",
+      "excerptSha256": "sha256:c879cb8f5a6ae506bd5da78dbdef759175fc0cf806a74744fcaf884941f557ec",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T09:34:01.165+08:00",
+      "usageBoundary": "出版社公开样章共29个PDF物理页，本条已用PyMuPDF渲染并目视核对物理第22页，页面可见书内印刷页13。只用于确认教材把A时延和D带宽归入性能指标，并按数字网络语境说明带宽；不把教材简表宣称为所有标准的穷尽清单。",
+      "supportsClaims": [
+        "时延是教材明确列出的主要网络性能指标",
+        "带宽是教材明确列出的主要网络性能指标",
+        "A和D不属于本题要求的非性能指标"
+      ]
+    },
+    {
+      "evidenceId": "q014-evidence-02",
+      "sourceId": "tup-computer-network-tutorial-3e-preview-098067",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/098067-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 23,
+        "sectionTitle": "1.4.1 时延；传播时延（PDF物理第23页，书内印刷第14页）"
+      },
+      "excerpt": "信号传输速率和电磁波在信道上的传播速度是两个完全不同的概念。",
+      "excerptSha256": "sha256:ea82ec0d9f8c3e809a0dd11e40970e26598ab67435017c538bdcb081dfbfdfd2",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T09:34:01.165+08:00",
+      "usageBoundary": "本条已渲染并目视核对PDF物理第23页和书内印刷页14，只用于区分数据传输速率与电磁波传播速度，并说明C“速度”缺少对象和单位；不把介质中的示例速度当成所有链路固定值。",
+      "supportsClaims": [
+        "数据传输速率与信号传播速度不是同一概念",
+        "C速度需要说明测量对象与单位",
+        "规范题面宜把C改写为数据传输速率"
+      ]
+    },
+    {
+      "evidenceId": "q014-evidence-03",
+      "sourceId": "tup-computer-network-tutorial-3e-preview-098067",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/098067-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 24,
+        "sectionTitle": "1.4.2 计算机网络的非性能指标；1.费用（PDF物理第24页，书内印刷第15页）"
+      },
+      "excerpt": "网络价格(包括设计和实现的费用)是构建网络必须考虑的问题之一。",
+      "excerptSha256": "sha256:092dda9a31a5164c725e29e2d36e80f3d7e5248072891190d1c57174a240ede7",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T09:34:01.165+08:00",
+      "usageBoundary": "本条已渲染并目视核对PDF物理第24页和书内印刷页15，章节标题与题干“非性能指标”直接对应。只用于确认费用属于经济与工程约束；不否认费用与性能、质量、可靠性和扩展性之间存在方案权衡。",
+      "supportsClaims": [
+        "费用被教材明确置于计算机网络的非性能指标小节",
+        "网络费用包括设计和实现等经济支出",
+        "B是唯一直接命中教材分类的选项"
+      ]
+    },
+    {
+      "evidenceId": "q014-evidence-04",
+      "sourceId": "tup-computer-network-practical-3e-preview-069317",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/069317-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 10,
+        "sectionTitle": "1.4.1 计算机网络的性能指标（PDF物理第10页，书内印刷第10页）"
+      },
+      "excerpt": "对用户而言，则主要体现在所获得的网络速度不一样。网络的主要指标包括带宽、吞吐量、时延、往返时间和利用率等。",
+      "excerptSha256": "sha256:7b91d71420527052baca6b4deddd4a632319567fb8ad0b3d7cbfc2aa11373741",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T09:34:01.165+08:00",
+      "usageBoundary": "出版社公开样章共10个PDF物理页，本条已用PyMuPDF渲染并目视核对物理与书内印刷第10页。只用于说明教材会把“网络速度”作为用户感知性能的口语概括，并立即用带宽、吞吐量、时延等规范指标展开；不据此把速度当成无需定义的标准原子指标。",
+      "supportsClaims": [
+        "基础教材使用网络速度概括用户感知的性能差异",
+        "正式性能指标需要进一步落到带宽、吞吐量和时延等量",
+        "C的术语缺陷不足以把它归入非性能经济约束"
+      ]
+    },
+    {
+      "evidenceId": "q014-evidence-05",
+      "sourceId": "ietf-rfc9439-network-performance-metrics",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.rfc-editor.org/rfc/rfc9439.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Section 1: Introduction"
+      },
+      "excerpt": "network performance criteria, including delay- and bandwidth-related metrics.",
+      "excerptSha256": "sha256:0d4f29ba4c7ecf87720636d44cd8800b5b08b8b3651296ad11aa4dd093ceff91",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T09:34:01.165+08:00",
+      "usageBoundary": "RFC 9439是ALTO场景的IETF Standards Track文档，本条只用于交叉确认时延与带宽相关量属于标准化网络性能度量。ALTO中的cost metric是抽象协议代价值，不等同于本题B的设计、建设和运行货币费用。",
+      "supportsClaims": [
+        "当前IETF标准把时延相关量归入网络性能度量",
+        "当前IETF标准把带宽相关量归入网络性能度量",
+        "A和D的性能属性不只依赖单一教材"
+      ]
+    },
+    {
+      "evidenceId": "q014-evidence-06",
+      "sourceId": "ietf-rfc9439-network-performance-metrics",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.rfc-editor.org/rfc/rfc9439.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Section 3: Performance Metric Attributes"
+      },
+      "excerpt": "Method of Measurement or Calculation, (4) Units of Measurement, (5) Measurement Points, and (6) Measurement Timing.",
+      "excerptSha256": "sha256:b61af275e0f3ebb55eb8f03ac994936c75c0ebcb6845f851e8d049b3f3dbb6c3",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T09:34:01.165+08:00",
+      "usageBoundary": "本条只引用RFC 9439转述细粒度性能指标规范所需的测量或计算方法、单位、测量点和测量时机，用于审计C“速度”是否足够精确；不要求基础单选题完整实现ALTO或IPPM测量框架。",
+      "supportsClaims": [
+        "规范性能指标需要说明测量或计算方法",
+        "规范性能指标需要说明单位与测量点",
+        "C速度缺少对象、方法和单位，宜改成数据传输速率"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "数据包端到端测量路径",
+        "teachingPurpose": "把性能指标建立在真实发送端、队列、链路、接收端和数据包流上，而不是只背名词。",
+        "visualElement": "板书左上画发送端A、路由器队列、容量链路和接收端B，蓝色数据包沿箭头通过所有实体。"
+      },
+      {
+        "concept": "时延定义、组成与量纲",
+        "teachingPurpose": "展示A为何是可测性能量，并区分发送、传播、处理和排队时延。",
+        "visualElement": "入口t1与出口t2连接计时器，写Δt=t2-t1和ms或μs；下方四个时延框相加汇入总时延。"
+      },
+      {
+        "concept": "数字网络带宽",
+        "teachingPurpose": "说明D描述链路传送能力上限，而不是费用或必然的低时延。",
+        "visualElement": "传输链路画成有50%至100%最大容量刻度的蓝色管道，选项D再次用bit/s容量标尺呈现。"
+      },
+      {
+        "concept": "数据传输速率",
+        "teachingPurpose": "先把C的裸词速度消歧，再说明本题教材口语按数据传输速率映射到性能侧。",
+        "visualElement": "速度词卡先分到R=N/T、bit/s的数据传输速率与v=L/tp、m/s的传播速度，本题箭头明确选择前者；左侧测速框再次呈现N比特和测量时间T的关系。"
+      },
+      {
+        "concept": "传输速率与传播速度",
+        "teachingPurpose": "避免把每秒比特数与信号在介质中的移动速度混为一谈。",
+        "visualElement": "速率框旁另画距离L与传播时间tp的v=L/tp、m/s框，中间用橙色大不等号连接。"
+      },
+      {
+        "concept": "性能与非性能分类流程",
+        "teachingPurpose": "以是否直接度量数据传输能力或运行表现作为分类首问，并把术语操作化与类别判断分离。",
+        "visualElement": "中部已澄清含义的候选量先进入“是否直接度量数据传输能力或运行表现”菱形；是分支落到性能指标后再经过对象、方法、单位矩形校验，否分支继续判断建设、运行或管理约束并落到非性能指标或需补充语境。"
+      },
+      {
+        "concept": "费用构成与测量对象",
+        "teachingPurpose": "说明费用、质量、可靠性和管理约束即使能够量化，也不因具有方法或单位而成为数据传送性能量。",
+        "visualElement": "费用、质量、可靠性和管理约束并列位于非性能分支；设计、设备、线路与运维汇入账单和硬币，费用公式写设计、实现与运行维护之和，单位元每年。"
+      },
+      {
+        "concept": "性能与费用的方案权衡",
+        "teachingPurpose": "避免把非性能误解为不重要或与性能完全无关。",
+        "visualElement": "性能与费用放在天平两端，费用以虚线影响选型但不进入t1、t2或bit/s测量链。"
+      },
+      {
+        "concept": "A至D选项映射",
+        "teachingPurpose": "逐项公开答案依据和C的术语边界。",
+        "visualElement": "右侧四卡把A标性能时间、B标非性能经济约束并高亮答案、C标术语不严谨但通常指速率、D标性能能力上限。"
+      },
+      {
+        "concept": "三类易错关系",
+        "teachingPurpose": "用机制对照巩固高带宽与低时延、可量化与性能类别、费用与数据传送性能量的区别。",
+        "visualElement": "底部用不同队列等待说明高带宽不保证低时延，用带数值或量尺的费用、质量、可靠性说明可量化不等于性能指标，并用账单虚线影响选型但不接入测量链说明费用边界。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/098067-01.pdf",
+          "decision": "rejected",
+          "reason": "出版社样章物理第22、23、24页已逐页渲染并目视核对，能够权威提供带宽、时延、传输速率与传播速度区别以及费用非性能分类；但信息分散在三页，原页没有一个完整分类流程、费用成本流、四选项映射和三组易错对照，不能单张直接承担题图。"
+        },
+        {
+          "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/069317-01.pdf",
+          "decision": "rejected",
+          "reason": "出版社样章物理第10页已渲染查看，适合核对网络速度口语与带宽、吞吐量、时延等正式指标的关系，但页面只有拓扑图和教材段落，没有费用非性能分支、传播速度消歧或A至D映射。"
+        },
+        {
+          "sourceUrl": "https://www.rfc-editor.org/rfc/rfc9439.html",
+          "decision": "rejected",
+          "reason": "RFC 9439可权威确认时延、带宽相关性能度量及测量属性，但它是协议规范文字与表格，不包含中文教材的货币费用分类，也没有发送端、队列、链路、账单和四选项教学板书。"
+        }
+      ],
+      "rejectionSummary": "已优先检查两套清华教材公开样章和IETF Standards Track文档。合法资料分别覆盖性能与非性能教材分类、时延和带宽机制、速度术语边界及标准测量属性，但没有一张可直接复用的图同时呈现数据包测量链、分类分支、费用成本构成、速率与传播速度量纲、四选项区别和易错点，因此生成无品牌原创机制板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q014/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q014/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:7c3cbcc069f65e4b9c5299b5943e72985cfb5b7eea48f3c772df1ffaf812a94f",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "structure",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q014-teaching.webp",
+    "publishedWebpSha256": "sha256:5a6f020b3c33debad11321bf23eecbc9298983ae939985deafca5f7bf925688b",
+    "instructionalSummary": "板书左侧让数据包从发送端A经过队列和容量链路到接收端B，以t1、t2、Δt=t2-t1及发送、传播、处理、排队四项展示时延，用最大容量管道展示带宽，并把R=N/T、bit/s的数据传输速率与v=L/tp、m/s的传播速度分开。中部先让裸词速度消歧，本题教材口语沿数据传输速率进入性能侧；已澄清含义的候选量再以“是否直接度量数据传输能力或运行表现”为分类首问，性能分支之后才用对象、方法和单位把术语操作化，明确该校验不决定类别。费用、质量、可靠性和管理约束进入非性能分支，即使可以量化；费用由设计、实现与运行维护汇总，只通过虚线影响网络选型。右侧A、C、D落性能侧，B标经济约束并高亮为唯一答案；底部对照高带宽与低时延、可量化与性能类别、费用与数据传送性能量。最终源PNG与发布WebP均以1672×941原始像素切片目视检查，公式、单位、分类箭头、答案与术语边界一致。"
+  },
+  "createdAt": "2026-07-14T10:47:46.064+08:00"
+}

@@ -7,6 +7,7 @@ const DEFAULT_API_PROXY_TARGET = 'http://127.0.0.1:3001';
 const API_PROXY_TARGET_ENV_NAME = 'XQQ_STUDY_API_PROXY_TARGET';
 const API_PROXY_TARGET = resolveApiProxyTarget();
 const APP_ROUTE_COMPONENT = '@/pages/AppPage';
+const PRODUCT_BROWSER_TITLE = '人工智能训练师刷题';
 const APP_BOOT_LOADING_STYLE = readBootLoadingStyle();
 const BUILD_VERSION_ENV_NAME = 'XQQ_STUDY_BUILD_VERSION';
 const APP_VERSION_ENV_NAME = 'XQQ_STUDY_APP_VERSION';
@@ -38,7 +39,7 @@ const APP_FAVICON_DATA_URL = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDov
 
 export default defineConfig({
   npmClient: 'npm',
-  title: '背题刷题',
+  title: PRODUCT_BROWSER_TITLE,
   history: { type: 'browser' },
   esbuildMinifyIIFE: true,
   hash: true,

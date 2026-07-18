@@ -36,6 +36,7 @@ const PRIORITY_QUEUE_LIMIT = 6;
 const KNOWLEDGE_TABLE_PAGE_SIZE = 10;
 const EMPTY_LEARNING_CENTER_TEXT = '暂无可学习的知识点';
 const LEARNING_CENTER_LOAD_ERROR_TEXT = '学习中心加载失败';
+const AI_TRAINER_LEARNING_CENTER_SUBTITLE = '人工智能训练师资料与题库证据';
 const STATUS_LABELS: Record<LearningKnowledgePointStatus, string> = {
   notStarted: '未开始',
   learning: '学习中',
@@ -140,7 +141,7 @@ export function LearningCenterPanel({ onStartPractice, onError }: LearningCenter
     <section className="learningCenterPanel">
       <PageHeader
         title="学习中心"
-        subtitle={`${learningCenter.sourceSummary.versionSourceName} · ${learningCenter.sourceSummary.coursewareDocumentCount} 份课件索引`}
+        subtitle={AI_TRAINER_LEARNING_CENTER_SUBTITLE}
         action={<IconButton label="刷新" icon={<ReloadOutlined />} onClick={() => void loadLearningCenter()} />}
       />
       <MetricGrid items={metricItems} />

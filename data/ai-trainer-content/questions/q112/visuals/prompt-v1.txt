@@ -1,0 +1,41 @@
+Use case: scientific-educational
+Asset type: 1600×1000 landscape teaching chalkboard infographic for a Chinese exam explanation
+Primary request: Explain why TensorFlow's symbolic mathematics/computation model is based on dataflow programming, while accurately separating tensors, Op nodes, dataflow/computation graphs, eager execution, and graph execution.
+Scene/backdrop: clean dark navy classroom chalkboard, crisp high-contrast typography, no decorative clutter
+Style/medium: polished hand-drawn chalkboard infographic with precise Chinese text, flat diagram shapes, arrows, brackets, and four bottom answer cards
+Composition/framing: landscape 16:10; title across top; central tensor-to-Op dataflow graph occupies upper-middle; eager/graph mode comparison occupies middle-right; four equal answer cards across bottom; generous outer margins so later center-cropping is safe
+Color palette: white chalk for main text, cyan for tensors and dataflow arrows, amber for Op nodes, violet for graph boundary, green only for correct option A, neutral gray for B/C/D
+
+Text (verbatim):
+Title: “TensorFlow 的核心计算表示是什么？”
+
+Central dataflow graph, left to right:
+“输入张量 x” and “参数张量 W” both point to amber node “Op：MatMul”
+“Op：MatMul” points through cyan label “张量 z” to amber node “Op：Add”
+“偏置张量 b” also points to “Op：Add”
+“Op：Add” points through cyan label “张量 y” to “执行 / 结果”
+Place a violet rounded bracket around the nodes and connecting arrows, labeled exactly “计算图 / 数据流图”
+Under the graph, show three compact definitions:
+“张量 Tensor：统一 dtype 的多维数组”
+“运算 Op：接收张量 → 计算 → 输出张量”
+“箭头：张量数据与依赖关系的流动”
+
+Mode comparison with two equal cards:
+Left card title “Eager execution”
+Left card body “TensorFlow 2 默认：运算立即求值”
+Left mini-flow “张量 → Op → 立即得到结果”
+Right card title “Graph execution”
+Right card body “tf.function：Tracing 捕获运算 → 构图 → 执行”
+Right footer “图模型仍在，入口与 TF1 不同”
+
+Bottom four choices, all fully readable:
+“A 数据流编程｜张量沿 Op 节点与依赖边流动”
+“B 文本流编程｜不是文本逐行流转”
+“C 编译语言｜不是一种语言类别”
+“D C 语言｜有 C API，但不是计算表示”
+Only A has one green border, one green checkmark, and “正确”. B, C, and D must remain neutral gray with no green marks.
+
+Bottom conclusion exact: “题干问计算表示范式，因此选 A 数据流编程。”
+
+Constraints: render every quoted string verbatim in simplified Chinese; keep tensor arrows directional and logically correct; x and W must both enter MatMul; z and b must both enter Add; y must lead to execution/result; clearly distinguish eager immediate evaluation from tf.function graph tracing/execution; no claim that TensorFlow 2 always requires a manually built static graph; no logos, code screenshots, watermarks, citations, extra labels, missing choice, or duplicated correct marks.
+Avoid: TensorBoard UI, neural-network layer diagrams unrelated to the specified flow, decorative characters, tiny text, gradients, photorealism, green on any option except A.

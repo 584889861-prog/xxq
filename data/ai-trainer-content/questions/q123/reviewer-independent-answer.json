@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 123,
+  "inputContentHash": "sha256:7dbe4a57029599b0d2f018e732e68b3e639e3bcbc35e65954458d4a683cbb4b8",
+  "reviewerAgent": "reviewer:q123-zero-contact-blind-20260716",
+  "reviewStage": "blind-independent-answer",
+  "independentAnswer": "D",
+  "confidence": "medium",
+  "rationale": "TensorFlow 不是普通电脑操作系统预装或系统自带的组件，使用者必须通过包管理、容器镜像或相应环境显式安装，因此 D 是题目预期的唯一不属于项。pip 是直接安装渠道，Docker 是官方常见容器化使用方式；Anaconda 可作为 Python 环境承载 TensorFlow 安装。",
+  "uncertaintyReasons": [
+    "若把“官方提供”严格限定为 TensorFlow 官方直接维护的发行包，而不是可使用的安装环境或路径，则 Anaconda/conda 包的维护与支持归属需要额外限定；题目选项措辞较宽，按常见教材意图仍选择明显不成立的 D。"
+  ],
+  "blindReviewDeclaration": {
+    "authorAnalysisRead": false,
+    "authorIdentityKnown": false,
+    "allowedInputs": [
+      "question",
+      "questionType",
+      "options"
+    ]
+  },
+  "createdAt": "2026-07-16T07:48:19.7135798+08:00"
+}

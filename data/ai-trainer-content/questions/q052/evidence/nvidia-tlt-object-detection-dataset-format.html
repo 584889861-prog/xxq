@@ -1,0 +1,1725 @@
+
+
+<!DOCTYPE html>
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
+<head>
+<script src="https://cdn.cookielaw.org/scripttemplates/otSDKStub.js" type="text/javascript"
+  data-document-language="true" charset="UTF-8" data-domain-script="3e2b62ff-7ae7-4ac5-87c8-d5949ecafff5">
+</script>
+<script type="text/javascript">
+  function OptanonWrapper() {
+    var event = new Event('bannerLoaded');
+    window.dispatchEvent(event);
+  }
+</script>
+<script src="https://images.nvidia.com/aem-dam/Solutions/ot-js/ot-custom.js" type="text/javascript">
+</script>
+
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>Data Input for Object Detection &mdash; Transfer Learning Toolkit 3.0 documentation</title>
+  
+
+  
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+  
+  
+  
+
+  
+  <script type="text/javascript" src="../../_static/js/modernizr.min.js"></script>
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="../../" src="../../_static/documentation_options.js"></script>
+        <script type="text/javascript" src="../../_static/jquery.js"></script>
+        <script type="text/javascript" src="../../_static/underscore.js"></script>
+        <script type="text/javascript" src="../../_static/doctools.js"></script>
+        <script type="text/javascript" src="../../_static/language_data.js"></script>
+        <script type="text/javascript" src="../../_static/pk_scripts.js"></script>
+    
+    <script type="text/javascript" src="../../_static/js/theme.js"></script>
+
+    
+
+  
+  <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/custom.css" type="text/css" />
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="DetectNet_v2" href="detectnet_v2.html" />
+    <link rel="prev" title="Offline Data Augmentation" href="offline_data_augmentation.html" /> 
+<link rel="stylesheet" href="/common-libs/common.css">
+<script src="/common-libs/common.js"></script>
+<script src="//assets.adobedtm.com/5d4962a43b79/c1061d2c5e7b/launch-191c2462b890.min.js"></script>
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #000000" >
+          
+
+          
+            <a href="../../index.html">
+          
+
+          
+            
+            <img src="../../_static/nv_logo.png" class="logo" alt="Logo"/>
+          
+          </a>
+
+          
+            
+            
+              <div class="version">
+                3.0
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <p class="caption"><span class="caption-text">Introduction</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../overview.html#pre-trained-models">Pre-trained Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../overview.html#tlt-workflow-overview">TLT Workflow Overview</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../requirements_and_installation.html">Requirements and Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../requirements_and_installation.html#hardware-requirements">Hardware Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../requirements_and_installation.html#software-requirements">Software Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../requirements_and_installation.html#installation-prerequisites">Installation Prerequisites</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../requirements_and_installation.html#installation">Installation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../requirements_and_installation.html#running-the-transfer-learning-toolkit">Running the Transfer Learning Toolkit</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../requirements_and_installation.html#use-the-examples">Use the examples</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../requirements_and_installation.html#downloading-the-models">Downloading the Models</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../requirements_and_installation.html#configure-the-ngc-api-key">Configure the NGC API key</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../requirements_and_installation.html#get-a-list-of-models">Get a list of models</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../requirements_and_installation.html#download-a-model">Download a model</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../open_model_architectures.html">Open Model Architectures</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../open_model_architectures.html#model-requirements">Model Requirements</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../open_model_architectures.html#classification">Classification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../open_model_architectures.html#object-detection">Object Detection</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../open_model_architectures.html#detectnet-v2">DetectNet_v2</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../open_model_architectures.html#fasterrcnn">FasterRCNN</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../open_model_architectures.html#ssd">SSD</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../open_model_architectures.html#dssd">DSSD</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../open_model_architectures.html#yolov3">YOLOv3</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../open_model_architectures.html#yolov4">YOLOv4</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../open_model_architectures.html#retinanet">RetinaNet</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../open_model_architectures.html#instance-segmentation">Instance Segmentation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../open_model_architectures.html#maskrcnn">MaskRCNN</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../open_model_architectures.html#semantic-segmentation">Semantic Segmentation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../open_model_architectures.html#unet">UNet</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../open_model_architectures.html#training">Training</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../open_model_architectures.html#deployment">Deployment</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../purpose-built_models.html">Purpose-Built Pretrained Models</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../purpose-built_models.html#computer-vision">Computer Vision</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../purpose-built_models.html#training">Training</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../purpose-built_models.html#deployment">Deployment</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../purpose-built_models.html#trafficcamnet">TrafficCamNet</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../purpose-built_models.html#peoplenet">PeopleNet</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../purpose-built_models.html#dashcamnet">DashCamNet</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../purpose-built_models.html#facedetect-ir">FaceDetect-IR</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../purpose-built_models.html#vehiclemakenet">VehicleMakeNet</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../purpose-built_models.html#vehicletypenet">VehicleTypeNet</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../purpose-built_models.html#emotion-recognition-emotionnet">Emotion Recognition (EmotionNet)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../purpose-built_models.html#gaze-estimation-gazenet">Gaze Estimation (GazeNet)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../purpose-built_models.html#heart-rate-estimation-heartratenet">Heart Rate Estimation (HeartRateNet)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../purpose-built_models.html#facial-landmark-fpenet">Facial Landmark (FPENet)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../purpose-built_models.html#gesture-recognition-gesturenet">Gesture Recognition (GestureNet)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../purpose-built_models.html#license-plate-detection-lpdnet">License Plate Detection (LPDNet)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../purpose-built_models.html#license-plate-recognition-lprnet">License Plate Recognition (LPRNet)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../purpose-built_models.html#facedetect">FaceDetect</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../purpose-built_models.html#peoplesegnet">PeopleSegNet</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../purpose-built_models.html#conversational-ai">Conversational AI</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../qat_and_amp_for_training.html">Optimizations to the Training Pipeline</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../qat_and_amp_for_training.html#quantization-aware-training">Quantization Aware Training</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../qat_and_amp_for_training.html#automatic-mixed-precision">Automatic Mixed Precision</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../tlt_launcher.html">TLT Launcher</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tlt_launcher.html#software-requirements">Software Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tlt_launcher.html#installing-the-launcher">Installing the launcher</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tlt_launcher.html#running-the-launcher">Running the launcher</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tlt_launcher.html#handling-launched-processes">Handling launched processes</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart/deepstream_integration.html">Getting Started With TLT</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart/deepstream_integration.html#prerequisites">1. Prerequisites</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart/deepstream_integration.html#download-jupyter-notebook">2. Download Jupyter Notebook</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../quickstart/deepstream_integration.html#open-model-architecture">Open model architecture:</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart/deepstream_integration.html#start-jupyter-notebook">3. Start Jupyter Notebook</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart/deepstream_integration.html#train-the-model">4. Train the Model</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart/deepstream_integration.html#deepstream-tlt-integration">Deepstream - TLT Integration</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart/deepstream_integration.html#deepstream-tlt">Prerequisites</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../quickstart/deepstream_integration.html#software-installation">Software Installation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart/deepstream_integration.html#deployment-files">Deployment files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart/deepstream_integration.html#sample-application-license-plate-detection-and-recognition">Sample Application : License Plate Detection and Recognition</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../quickstart/deepstream_integration.html#download-repository">Download Repository</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../quickstart/deepstream_integration.html#download-models">Download Models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../quickstart/deepstream_integration.html#convert-to-trt-engine">Convert to TRT Engine</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../quickstart/deepstream_integration.html#build">Build</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../quickstart/deepstream_integration.html#update-the-paths-in-model-confiuration-files">Update the paths in model confiuration files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../quickstart/deepstream_integration.html#run">Run</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart/deepstream_integration.html#resources">Resources</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../quickstart/deepstream_integration.html#peoplenet">PeopleNet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../quickstart/deepstream_integration.html#trafficcamnet">TrafficCamNet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../quickstart/deepstream_integration.html#dashcamnet">DashCamNet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../quickstart/deepstream_integration.html#facedetectir">FaceDetectIR</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../jarvis_tlt_integration.html">Integrating TLT Trained Models to Jarvis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../migrating_v2.0_v3.0.html">Migrating to TLT 3.0</a></li>
+</ul>
+<p class="caption"><span class="caption-text">Computer Vision</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../image_classification.html">Image Classification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../image_classification.html#preparing-the-input-data-structure">Preparing the Input Data Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../image_classification.html#creating-an-experiment-spec-file-specification-file-for-classification">Creating an Experiment Spec File - Specification File for Classification</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../image_classification.html#model-config">Model Config</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../image_classification.html#batchnormalization-parameters">BatchNormalization Parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../image_classification.html#activation-functions">Activation functions</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../image_classification.html#eval-config">Eval Config</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../image_classification.html#training-config">Training Config</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../image_classification.html#learning-rate-scheduler">Learning Rate Scheduler</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../image_classification.html#training-the-model">Training the model</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../image_classification.html#required-arguments">Required Arguments</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../image_classification.html#optional-arguments">Optional Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../image_classification.html#evaluating-the-model">Evaluating the Model</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../image_classification.html#id2">Required Arguments</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../image_classification.html#id3">Optional Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../image_classification.html#running-inference-on-a-model">Running Inference on a Model</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../image_classification.html#id4">Required arguments</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../image_classification.html#id5">Optional arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../image_classification.html#pruning-the-model">Pruning the Model</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../image_classification.html#id7">Required Arguments</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../image_classification.html#id8">Optional Arguments</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../image_classification.html#using-the-prune-command">Using the Prune Command</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../image_classification.html#re-training-the-pruned-model">Re-training the Pruned Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../image_classification.html#exporting-the-model">Exporting the model</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../image_classification.html#int8-mode-overview">INT8 Mode Overview</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../image_classification.html#id11">Required Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../image_classification.html#id12">Optional Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../image_classification.html#fp16-fp32-model">FP16/FP32 Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../image_classification.html#id13">Exporting the Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../image_classification.html#id14">Required Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../image_classification.html#id15">Optional Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../image_classification.html#int8-export-mode-required-arguments">INT8 Export Mode Required Arguments</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../image_classification.html#int8-export-optional-arguments">INT8 Export Optional Arguments</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../image_classification.html#exporting-a-model">Exporting a Model</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../image_classification.html#deploying-to-deepstream">Deploying to DeepStream</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../image_classification.html#generating-an-engine-using-tlt-converter">Generating an Engine Using <cite>tlt-converter</cite></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../image_classification.html#instructions-for-x86">Instructions for x86</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../image_classification.html#instructions-for-jetson">Instructions for Jetson</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../image_classification.html#using-the-tlt-converter">Using the <cite>tlt-converter</cite></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../image_classification.html#integrating-the-model-to-deepstream">Integrating the model to DeepStream</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../image_classification.html#integrating-a-classification-model">Integrating a Classification Model</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Object Detection</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="offline_data_augmentation.html">Offline Data Augmentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="offline_data_augmentation.html#configuring-the-augmentor">Configuring the Augmentor</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="offline_data_augmentation.html#spatial-augmentation-config">Spatial Augmentation Config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="offline_data_augmentation.html#color-augmentation-config">Color Augmentation Config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="offline_data_augmentation.html#dataloader">Dataloader</a></li>
+<li class="toctree-l4"><a class="reference internal" href="offline_data_augmentation.html#blur-config">Blur Config</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="offline_data_augmentation.html#running-the-augmentor-tool">Running the Augmentor Tool</a></li>
+</ul>
+</li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Data Input for Object Detection</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#kitti-format">KITTI Format</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#label-files">Label Files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#sequence-mapping-file">Sequence Mapping File</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="detectnet_v2.html">DetectNet_v2</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="detectnet_v2.html#pre-processing-the-dataset">Pre-processing the Dataset</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="detectnet_v2.html#configuration-file-for-dataset-converter">Configuration File for Dataset Converter</a></li>
+<li class="toctree-l4"><a class="reference internal" href="detectnet_v2.html#sample-usage-of-the-dataset-converter-tool">Sample Usage of the Dataset Converter Tool</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="detectnet_v2.html#creating-a-configuration-file">Creating a Configuration File</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="detectnet_v2.html#model-config">Model Config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="detectnet_v2.html#bbox-ground-truth-generator">BBox Ground Truth Generator</a></li>
+<li class="toctree-l4"><a class="reference internal" href="detectnet_v2.html#post-processor">Post-Processor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="detectnet_v2.html#cost-function">Cost Function</a></li>
+<li class="toctree-l4"><a class="reference internal" href="detectnet_v2.html#trainer">Trainer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="detectnet_v2.html#augmentation-module">Augmentation Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="detectnet_v2.html#configuring-the-evaluator">Configuring the Evaluator</a></li>
+<li class="toctree-l4"><a class="reference internal" href="detectnet_v2.html#dataloader">Dataloader</a></li>
+<li class="toctree-l4"><a class="reference internal" href="detectnet_v2.html#specification-file-for-inference">Specification File for Inference</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="detectnet_v2.html#training-the-model">Training the Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="detectnet_v2.html#required-arguments">Required Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="detectnet_v2.html#optional-arguments">Optional Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="detectnet_v2.html#sample-usage">Sample Usage</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="detectnet_v2.html#evaluating-the-model">Evaluating the Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="detectnet_v2.html#id2">Required Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="detectnet_v2.html#id3">Optional Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="detectnet_v2.html#using-inference-on-the-model">Using Inference on the Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="detectnet_v2.html#required-parameters">Required Parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="detectnet_v2.html#pruning-the-model">Pruning the Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="detectnet_v2.html#id5">Required Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="detectnet_v2.html#id6">Optional Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="detectnet_v2.html#using-the-prune-command">Using the Prune Command</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="detectnet_v2.html#re-training-the-pruned-model">Re-training the Pruned Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="detectnet_v2.html#exporting-the-model">Exporting the Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="detectnet_v2.html#int8-mode-overview">INT8 Mode Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="detectnet_v2.html#fp16-fp32-model">FP16/FP32 Model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="detectnet_v2.html#generating-an-int8-tensorfile-using-the-calibration-tensorfile-command">Generating an INT8 tensorfile Using the calibration_tensorfile Command</a></li>
+<li class="toctree-l4"><a class="reference internal" href="detectnet_v2.html#exporting-the-detectnet-v2-model">Exporting the DetectNet_v2 Model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="detectnet_v2.html#int8-export-mode-required-arguments">INT8 Export Mode Required Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="detectnet_v2.html#int8-export-optional-arguments">INT8 Export Optional Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="detectnet_v2.html#sample-usage-for-the-export-sub-task">Sample usage for the export sub-task</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="detectnet_v2.html#deploying-to-deepstream">Deploying to Deepstream</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="detectnet_v2.html#generating-an-engine-using-tlt-converter">Generating an Engine Using tlt-converter</a></li>
+<li class="toctree-l4"><a class="reference internal" href="detectnet_v2.html#label-file">Label File</a></li>
+<li class="toctree-l4"><a class="reference internal" href="detectnet_v2.html#deepstream-configuration-file">DeepStream Configuration File</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="fasterrcnn.html">FasterRCNN</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="fasterrcnn.html#preparing-the-input-data-structure">Preparing the Input Data Structure</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="fasterrcnn.html#required-arguments">Required Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fasterrcnn.html#optional-arguments">Optional Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="fasterrcnn.html#creating-an-experiment-spec-file-specification-file-for-fasterrcnn">Creating an experiment spec file - Specification file for FasterRCNN</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="fasterrcnn.html#dataset">Dataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fasterrcnn.html#data-augmentation">Data augmentation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fasterrcnn.html#model-architecture">Model architecture</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fasterrcnn.html#training-configurations">Training configurations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fasterrcnn.html#inference-configurations">Inference configurations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fasterrcnn.html#evaluation-configurations">Evaluation configurations</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="fasterrcnn.html#training-the-model">Training the model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="fasterrcnn.html#id2">Required Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fasterrcnn.html#id3">Optional Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fasterrcnn.html#sample-usage">Sample Usage</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fasterrcnn.html#using-a-pretrained-model">Using a Pretrained Model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fasterrcnn.html#re-training-a-pruned-model">Re-training a pruned model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fasterrcnn.html#resuming-an-interrupted-training">Resuming an interrupted training</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="fasterrcnn.html#evaluating-the-model">Evaluating the model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="fasterrcnn.html#id4">Required Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fasterrcnn.html#id5">Optional Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fasterrcnn.html#evaluation-metrics">Evaluation Metrics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fasterrcnn.html#two-modes-for-evaluation">Two Modes for Evaluation</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="fasterrcnn.html#running-inference-on-the-model">Running inference on the model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="fasterrcnn.html#id6">Required Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fasterrcnn.html#id7">Optional Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fasterrcnn.html#two-modes-for-inference">Two Modes for Inference</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="fasterrcnn.html#pruning-the-model">Pruning the model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="fasterrcnn.html#id8">Required Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fasterrcnn.html#id9">Optional Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fasterrcnn.html#using-the-prune-command">Using the Prune Command</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="fasterrcnn.html#retraining-the-pruned-model">Retraining the pruned model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="fasterrcnn.html#exporting-the-model">Exporting the model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="fasterrcnn.html#int8-mode-overview">INT8 Mode Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fasterrcnn.html#fp16-fp32-model">FP16/FP32 Model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fasterrcnn.html#id11">Exporting the Model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fasterrcnn.html#int8-export-mode-required-arguments">INT8 Export Mode Required Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fasterrcnn.html#int8-export-optional-arguments">INT8 Export Optional Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fasterrcnn.html#exporting-a-model">Exporting a Model</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="fasterrcnn.html#deploying-to-deepstream">Deploying to DeepStream</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="fasterrcnn.html#tensorrt-open-source-software-oss">TensorRT Open Source Software (OSS)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fasterrcnn.html#generating-an-engine-using-tlt-converter">Generating an Engine Using tlt-converter</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fasterrcnn.html#integrating-the-model-to-deepstream">Integrating the model to DeepStream</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="yolo_v3.html">YOLOv3</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="yolo_v3.html#creating-a-configuration-file">Creating a Configuration File</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="yolo_v3.html#training-config">Training Config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="yolo_v3.html#evaluation-config">Evaluation Config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="yolo_v3.html#nms-config">NMS Config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="yolo_v3.html#augmentation-config">Augmentation Config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="yolo_v3.html#dataset-config">Dataset Config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="yolo_v3.html#yolov3-config">YOLOv3 Config</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="yolo_v3.html#generate-the-anchor-shape">Generate the Anchor Shape</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="yolo_v3.html#required-arguments">Required Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="yolo_v3.html#optional-arguments">Optional Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="yolo_v3.html#training-the-model">Training the Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="yolo_v3.html#id1">Required Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="yolo_v3.html#id2">Optional Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="yolo_v3.html#sample-usage">Sample Usage</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="yolo_v3.html#evaluating-the-model">Evaluating the Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="yolo_v3.html#id3">Required Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="yolo_v3.html#id4">Optional Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="yolo_v3.html#running-inference-on-a-yolov3-model">Running Inference on a YOLOv3 Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="yolo_v3.html#id5">Required Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="yolo_v3.html#id6">Optional Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="yolo_v3.html#pruning-the-model">Pruning the Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="yolo_v3.html#id7">Required Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="yolo_v3.html#id8">Optional Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="yolo_v3.html#using-the-prune-command">Using the Prune Command</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="yolo_v3.html#re-training-the-pruned-model">Re-training the Pruned Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="yolo_v3.html#exporting-the-model">Exporting the Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="yolo_v3.html#int8-mode-overview">INT8 Mode Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="yolo_v3.html#fp16-fp32-model">FP16/FP32 Model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="yolo_v3.html#id9">Exporting the Model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="yolo_v3.html#int8-export-mode-required-arguments">INT8 Export Mode Required Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="yolo_v3.html#int8-export-optional-arguments">INT8 Export Optional Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="yolo_v3.html#id12">Sample Usage</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="yolo_v3.html#deploying-to-deepstream">Deploying to DeepStream</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="yolo_v3.html#tensorrt-open-source-software-oss">TensorRT Open Source Software (OSS)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="yolo_v3.html#generating-an-engine-using-tlt-converter">Generating an Engine Using tlt-converter</a></li>
+<li class="toctree-l4"><a class="reference internal" href="yolo_v3.html#integrating-the-model-to-deepstream">Integrating the model to DeepStream</a></li>
+<li class="toctree-l4"><a class="reference internal" href="yolo_v3.html#label-file">Label File</a></li>
+<li class="toctree-l4"><a class="reference internal" href="yolo_v3.html#deepstream-configuration-file">DeepStream Configuration File</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="yolo_v4.html">YOLOv4</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="yolo_v4.html#creating-a-configuration-file">Creating a Configuration File</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="yolo_v4.html#training-config">Training Config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="yolo_v4.html#evaluation-config">Evaluation Config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="yolo_v4.html#nms-config">NMS Config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="yolo_v4.html#augmentation-config">Augmentation Config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="yolo_v4.html#dataset-config">Dataset Config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="yolo_v4.html#yolo4-config">YOLO4 Config</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="yolo_v4.html#generate-anchor-shape">Generate anchor shape</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="yolo_v4.html#required-arguments">Required Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="yolo_v4.html#optional-arguments">Optional Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="yolo_v4.html#training-the-model">Training the Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="yolo_v4.html#id1">Required Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="yolo_v4.html#id2">Optional Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="yolo_v4.html#sample-usage">Sample Usage</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="yolo_v4.html#evaluating-the-model">Evaluating the Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="yolo_v4.html#id3">Required Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="yolo_v4.html#id4">Optional Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="yolo_v4.html#running-inference-on-a-yolov4-model">Running Inference on a YOLOv4 Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="yolo_v4.html#id5">Required Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="yolo_v4.html#id6">Optional Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="yolo_v4.html#pruning-the-model">Pruning the Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="yolo_v4.html#id7">Required Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="yolo_v4.html#id8">Optional Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="yolo_v4.html#using-the-prune-command">Using the Prune Command</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="yolo_v4.html#re-training-the-pruned-model">Re-training the Pruned Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="yolo_v4.html#exporting-the-model">Exporting the Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="yolo_v4.html#int8-mode-overview">INT8 Mode Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="yolo_v4.html#fp16-fp32-model">FP16/FP32 Model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="yolo_v4.html#id9">Exporting the Model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="yolo_v4.html#int8-export-mode-required-arguments">INT8 Export Mode Required Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="yolo_v4.html#int8-export-optional-arguments">INT8 Export Optional Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="yolo_v4.html#id12">Sample usage</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="yolo_v4.html#deploying-to-deepstream">Deploying to DeepStream</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="yolo_v4.html#tensorrt-open-source-software-oss">TensorRT Open Source Software (OSS)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="yolo_v4.html#generating-an-engine-using-tlt-converter">Generating an Engine Using tlt-converter</a></li>
+<li class="toctree-l4"><a class="reference internal" href="yolo_v4.html#integrating-the-model-with-deepstream">Integrating the model with DeepStream</a></li>
+<li class="toctree-l4"><a class="reference internal" href="yolo_v4.html#label-file">Label File</a></li>
+<li class="toctree-l4"><a class="reference internal" href="yolo_v4.html#deepstream-configuration-file">DeepStream Configuration File</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="ssd.html">SSD</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="ssd.html#preparing-the-dataset">Preparing the Dataset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ssd.html#creating-a-configuration-file">Creating a Configuration File</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ssd.html#training-config">Training Config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ssd.html#evaluation-config">Evaluation Config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ssd.html#nms-config">NMS Config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ssd.html#augmentation-config">Augmentation Config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ssd.html#dataset-config">Dataset Config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ssd.html#ssd-config">SSD config</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ssd.html#training-the-model">Training the Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ssd.html#required-arguments">Required Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ssd.html#optional-arguments">Optional Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ssd.html#sample-usage">Sample Usage</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ssd.html#evaluating-the-model">Evaluating the Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ssd.html#id2">Required Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ssd.html#id3">Optional Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ssd.html#running-inference-on-the-model">Running Inference on the Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ssd.html#id4">Required Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ssd.html#id5">Optional Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ssd.html#pruning-the-model">Pruning the Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ssd.html#id6">Required Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ssd.html#id7">Optional Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ssd.html#re-training-the-pruned-model">Re-training the Pruned Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ssd.html#exporting-the-model">Exporting the Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ssd.html#int8-mode-overview">INT8 Mode Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ssd.html#fp16-fp32-model">FP16/FP32 Model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ssd.html#exporting-command">Exporting command</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ssd.html#int8-export-mode-required-arguments">INT8 Export Mode Required Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ssd.html#int8-export-optional-arguments">INT8 Export Optional Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ssd.html#exporting-a-model">Exporting a Model</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ssd.html#deploying-to-deepstream">Deploying to Deepstream</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ssd.html#prerequisites-for-ssd-model">Prerequisites for SSD Model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ssd.html#label-file">Label File</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ssd.html#deepstream-configuration-file">DeepStream Configuration File</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="dssd.html">DSSD</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="dssd.html#preparing-the-dataset">Preparing the Dataset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dssd.html#creating-a-configuration-file">Creating a Configuration File</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="dssd.html#training-config">Training Config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="dssd.html#evaluation-config">Evaluation Config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="dssd.html#nms-config">NMS Config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="dssd.html#augmentation-config">Augmentation Config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="dssd.html#dataset-config">Dataset Config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="dssd.html#dssd-config">DSSD Config</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="dssd.html#training-the-model">Training the Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="dssd.html#required-arguments">Required Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="dssd.html#optional-arguments">Optional Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="dssd.html#evaluating-the-model">Evaluating the Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="dssd.html#id2">Required Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="dssd.html#id3">Optional Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="dssd.html#running-inference-on-the-model">Running Inference on the Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="dssd.html#id4">Required Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="dssd.html#id5">Optional Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="dssd.html#pruning-the-model">Pruning the Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="dssd.html#id6">Required Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="dssd.html#id7">Optional Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="dssd.html#re-training-the-pruned-model">Re-training the Pruned Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dssd.html#exporting-the-model">Exporting the Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="dssd.html#int8-mode-overview">INT8 Mode Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="dssd.html#fp16-fp32-model">FP16/FP32 Model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="dssd.html#exporting-command">Exporting command</a></li>
+<li class="toctree-l4"><a class="reference internal" href="dssd.html#int8-export-mode-required-arguments">INT8 Export Mode Required Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="dssd.html#int8-export-optional-arguments">INT8 Export Optional Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="dssd.html#exporting-a-model">Exporting a Model</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="dssd.html#deploying-to-deepstream">Deploying to Deepstream</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="dssd.html#prerequisites-for-dssd-model">Prerequisites for DSSD Model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="dssd.html#label-file">Label File</a></li>
+<li class="toctree-l4"><a class="reference internal" href="dssd.html#deepstream-configuration-file">DeepStream Configuration File</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="retinanet.html">RetinaNet</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="retinanet.html#creating-a-configuration-file">Creating a Configuration File</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="retinanet.html#training-config">Training Config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="retinanet.html#evaluation-config">Evaluation Config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="retinanet.html#nms-config">NMS Config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="retinanet.html#augmentation-config">Augmentation Config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="retinanet.html#dataset-config">Dataset Config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="retinanet.html#retinanet-config">RetinaNet Config</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="retinanet.html#training-the-model">Training the Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="retinanet.html#required-arguments">Required Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="retinanet.html#optional-arguments">Optional Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="retinanet.html#sample-usage">Sample Usage</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="retinanet.html#evaluating-the-model">Evaluating the Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="retinanet.html#id2">Required Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="retinanet.html#id3">Optional Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="retinanet.html#id4">Sample Usage</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="retinanet.html#running-inference-on-a-retinanet-model">Running Inference on a RetinaNet Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="retinanet.html#id5">Required Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="retinanet.html#id6">Optional Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="retinanet.html#id7">Sample Usage</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="retinanet.html#pruning-the-model">Pruning the Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="retinanet.html#id8">Required Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="retinanet.html#id9">Optional Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="retinanet.html#using-the-prune-command">Using the Prune Command</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="retinanet.html#re-training-the-pruned-model">Re-training the Pruned Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="retinanet.html#exporting-the-model">Exporting the Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="retinanet.html#int8-mode-overview">INT8 Mode Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="retinanet.html#fp16-fp32-model">FP16/FP32 Model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="retinanet.html#id10">Exporting the Model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="retinanet.html#int8-export-mode-required-arguments">INT8 Export Mode Required Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="retinanet.html#int8-export-optional-arguments">INT8 Export Optional Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="retinanet.html#id13">Sample usage</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="retinanet.html#deploying-to-deepstream">Deploying to DeepStream</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="retinanet.html#tensorrt-open-source-software-oss">TensorRT Open Source Software (OSS)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="retinanet.html#generating-an-engine-using-tlt-converter">Generating an Engine Using tlt-converter</a></li>
+<li class="toctree-l4"><a class="reference internal" href="retinanet.html#integrating-the-model-to-deepstream">Integrating the model to DeepStream</a></li>
+<li class="toctree-l4"><a class="reference internal" href="retinanet.html#label-file">Label File</a></li>
+<li class="toctree-l4"><a class="reference internal" href="retinanet.html#deepstream-configuration-file">DeepStream Configuration File</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../instance_segmentation/index.html">Instance Segmentation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../instance_segmentation/dataset_format.html">Data Input for Instance Segmentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../instance_segmentation/dataset_format.html#coco-format-for-instance-segmentation">COCO format for Instance Segmentation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../instance_segmentation/mask_rcnn.html">MaskRCNN</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../instance_segmentation/mask_rcnn.html#creating-a-configuration-file">Creating a Configuration File</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../instance_segmentation/mask_rcnn.html#maskrcnn-config">MaskRCNN Config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../instance_segmentation/mask_rcnn.html#data-config">Data Config</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../instance_segmentation/mask_rcnn.html#training-the-model">Training the Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../instance_segmentation/mask_rcnn.html#required-arguments">Required Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../instance_segmentation/mask_rcnn.html#optional-arguments">Optional Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../instance_segmentation/mask_rcnn.html#sample-usage">Sample Usage</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../instance_segmentation/mask_rcnn.html#evaluating-the-model">Evaluating the Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../instance_segmentation/mask_rcnn.html#id2">Required Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../instance_segmentation/mask_rcnn.html#id3">Optional Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../instance_segmentation/mask_rcnn.html#running-inference-on-the-model">Running Inference on the Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../instance_segmentation/mask_rcnn.html#id4">Required Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../instance_segmentation/mask_rcnn.html#id5">Optional Arguments</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../instance_segmentation/mask_rcnn.html#exporting-the-model">Exporting the Model</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../instance_segmentation/mask_rcnn.html#int8-mode-overview">INT8 Mode Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../instance_segmentation/mask_rcnn.html#fp16-fp32-model">FP16/FP32 Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../instance_segmentation/mask_rcnn.html#exporting-the-maskrcnn-model">Exporting the MaskRCNN Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../instance_segmentation/mask_rcnn.html#id6">Required Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../instance_segmentation/mask_rcnn.html#id7">Optional Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../instance_segmentation/mask_rcnn.html#int8-export-mode-required-arguments">INT8 Export Mode Required Arguments</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../instance_segmentation/mask_rcnn.html#int8-export-optional-arguments">INT8 Export Optional Arguments</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../instance_segmentation/mask_rcnn.html#id8">Sample usage</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../instance_segmentation/mask_rcnn.html#deploying-to-deepstream">Deploying to DeepStream</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../instance_segmentation/mask_rcnn.html#tensorrt-open-source-software-oss">TensorRT Open Source Software (OSS)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../instance_segmentation/mask_rcnn.html#tensorrt-oss-on-x86">TensorRT OSS on x86</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../instance_segmentation/mask_rcnn.html#tensorrt-oss-on-jetson-arm64">TensorRT OSS on Jetson (ARM64)</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../instance_segmentation/mask_rcnn.html#generating-an-engine-using-tlt-converter">Generating an Engine Using tlt-converter</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../instance_segmentation/mask_rcnn.html#instructions-for-x86">Instructions for x86</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../instance_segmentation/mask_rcnn.html#instructions-for-jetson">Instructions for Jetson</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../instance_segmentation/mask_rcnn.html#using-the-tlt-converter">Using the tlt-converter</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../instance_segmentation/mask_rcnn.html#integrating-the-model-with-deepstream">Integrating the model with DeepStream</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../instance_segmentation/mask_rcnn.html#integrating-a-maskrcnn-model">Integrating a MaskRCNN Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../instance_segmentation/mask_rcnn.html#label-file">Label File</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../instance_segmentation/mask_rcnn.html#deepstream-configuration-file">DeepStream Configuration File</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../semantic_segmentation/index.html">Semantic Segmentation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../semantic_segmentation/dataset_format.html">Data Input for Semantic Segmentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../semantic_segmentation/unet.html">UNET</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../semantic_segmentation/unet.html#creating-a-configuration-file">Creating a Configuration File</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../semantic_segmentation/unet.html#model-config">Model Config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../semantic_segmentation/unet.html#training">Training</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../semantic_segmentation/unet.html#dataset">Dataset</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../semantic_segmentation/unet.html#training-the-model">Training the Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../semantic_segmentation/unet.html#required-arguments">Required Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../semantic_segmentation/unet.html#optional-arguments">Optional Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../semantic_segmentation/unet.html#sample-usage">Sample Usage</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../semantic_segmentation/unet.html#evaluating-the-model">Evaluating the Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../semantic_segmentation/unet.html#id3">Required Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../semantic_segmentation/unet.html#id4">Optional Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../semantic_segmentation/unet.html#using-inference-on-the-model">Using Inference on the Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../semantic_segmentation/unet.html#required-parameters">Required Parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../semantic_segmentation/unet.html#exporting-the-model">Exporting the Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../semantic_segmentation/unet.html#int8-mode-overview">INT8 Mode Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../semantic_segmentation/unet.html#fp16-fp32-model">FP16/FP32 Model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../semantic_segmentation/unet.html#exporting-the-unet-model">Exporting the UNet Model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../semantic_segmentation/unet.html#int8-export-mode-required-arguments">INT8 Export Mode Required Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../semantic_segmentation/unet.html#int8-export-optional-arguments">INT8 Export Optional Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../semantic_segmentation/unet.html#sample-usage-for-the-export-subtask">Sample Usage for the Export Subtask</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../semantic_segmentation/unet.html#deploying-to-deepstream">Deploying to Deepstream</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../semantic_segmentation/unet.html#generating-an-engine-using-tlt-converter">Generating an Engine Using tlt-converter</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../semantic_segmentation/unet.html#label-file">Label File</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../semantic_segmentation/unet.html#deepstream-configuration-file">DeepStream Configuration File</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../labeling_data_format.html">Labeling Data Format</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../labeling_data_format.html#json-label-data-format">Json Label Data Format</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../emotion_classification.html">Emotion Classification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../emotion_classification.html#pre-processing-the-dataset">Pre-processing the Dataset</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../emotion_classification.html#sample-usage-of-the-dataset-converter-tool">Sample Usage of the Dataset Converter Tool</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../emotion_classification.html#creating-an-experiment-specification-file">Creating an Experiment Specification File</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../emotion_classification.html#trainer">Trainer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../emotion_classification.html#model">Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../emotion_classification.html#loss">Loss</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../emotion_classification.html#optimizer">Optimizer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../emotion_classification.html#dataloader">Dataloader</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../emotion_classification.html#training-the-model">Training the Model</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../emotion_classification.html#required-arguments">Required Arguments</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../emotion_classification.html#optional-arguments">Optional Arguments</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../emotion_classification.html#sample-usage">Sample Usage</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../emotion_classification.html#evaluating-the-model">Evaluating the Model</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../emotion_classification.html#id1">Required Arguments</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../emotion_classification.html#id2">Optional Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../emotion_classification.html#run-inference-on-the-model">Run Inference on the Model</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../emotion_classification.html#required-parameters">Required Parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../emotion_classification.html#sample-usage-for-the-inference-sub-task">Sample usage for the inference sub-task</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../emotion_classification.html#exporting-the-emotionnet-model">Exporting the EmotionNet Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../emotion_classification.html#id3">Required Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../emotion_classification.html#sample-usage-for-the-export-sub-task">Sample usage for the export sub-task</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../emotion_classification.html#deploying-to-the-tlt-cv-inference-pipeline">Deploying to the TLT CV Inference Pipeline</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../gaze_estimation.html">Gaze Estimation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../gaze_estimation.html#pre-processing-the-dataset">Pre-processing the Dataset</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../gaze_estimation.html#sample-usage-of-the-dataset-converter-tool">Sample Usage of the Dataset Converter Tool</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../gaze_estimation.html#creating-an-experiment-specification-file">Creating an Experiment Specification File</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../gaze_estimation.html#trainer-ealuator">Trainer/Ealuator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gaze_estimation.html#model">Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gaze_estimation.html#loss">Loss</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gaze_estimation.html#optimizer">Optimizer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gaze_estimation.html#dataloader">Dataloader</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gaze_estimation.html#augmentation">Augmentation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../gaze_estimation.html#training-the-model">Training the Model</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../gaze_estimation.html#required-arguments">Required Arguments</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gaze_estimation.html#optional-arguments">Optional Arguments</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gaze_estimation.html#sample-usage">Sample Usage</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../gaze_estimation.html#evaluating-the-model">Evaluating the Model</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../gaze_estimation.html#id1">Required Arguments</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gaze_estimation.html#id2">Optional Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../gaze_estimation.html#run-inference-on-the-model">Run Inference on the Model</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../gaze_estimation.html#required-parameters">Required Parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gaze_estimation.html#sample-usage-for-the-inference-sub-task">Sample usage for the inference sub-task</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gaze_estimation.html#exporting-the-gazenet-model">Exporting the GazeNet Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../gaze_estimation.html#id3">Required Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../gaze_estimation.html#sample-usage-for-the-export-sub-task">Sample usage for the export sub-task</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../gaze_estimation.html#deploying-to-the-tlt-cv-inference-pipeline">Deploying to the TLT CV Inference Pipeline</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../character_recognition/index.html">Character Recognition</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../character_recognition/lprnet.html">LPRNet</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../character_recognition/lprnet.html#preparing-the-dataset">Preparing the Dataset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../character_recognition/lprnet.html#creating-an-experiment-spec-file">Creating an Experiment Spec File</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../character_recognition/lprnet.html#lpr-config">lpr_config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../character_recognition/lprnet.html#training-config">training_config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../character_recognition/lprnet.html#eval-config">eval_config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../character_recognition/lprnet.html#augmentation-config">augmentation_config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../character_recognition/lprnet.html#dataset-config">dataset_config</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../character_recognition/lprnet.html#training-the-model">Training the Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../character_recognition/lprnet.html#required-arguments">Required Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../character_recognition/lprnet.html#optional-arguments">Optional Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../character_recognition/lprnet.html#evaluating-the-model">Evaluating the model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../character_recognition/lprnet.html#id2">Required Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../character_recognition/lprnet.html#id3">Optional Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../character_recognition/lprnet.html#running-inference-on-the-lprnet-model">Running Inference on the LPRNet Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../character_recognition/lprnet.html#id4">Required Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../character_recognition/lprnet.html#id5">Optional Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../character_recognition/lprnet.html#exporting-the-model">Exporting the Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../character_recognition/lprnet.html#id6">Required Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../character_recognition/lprnet.html#id7">Optional Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../character_recognition/lprnet.html#deploying-the-model">Deploying the Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../character_recognition/lprnet.html#using-tlt-converter">Using <code class="code docutils literal notranslate"><span class="pre">tlt-converter</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../character_recognition/lprnet.html#deploying-the-lprnet-in-the-deepstream-sample">Deploying the LPRNet in the DeepStream sample</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../facial_landmarks_estimation.html">Facial Landmarks Estimation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../facial_landmarks_estimation.html#facial-landmarks">Facial Landmarks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../facial_landmarks_estimation.html#dataset-preparation">Dataset Preparation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../facial_landmarks_estimation.html#configuration-file-for-dataset-converter">Configuration File for Dataset Converter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../facial_landmarks_estimation.html#sample-usage-of-the-dataset-converter-tool">Sample Usage of the Dataset Converter Tool</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../facial_landmarks_estimation.html#creating-an-experiment-spec-file">Creating an Experiment Spec file</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../facial_landmarks_estimation.html#trainer-config">Trainer Config</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../facial_landmarks_estimation.html#model-config">Model Config</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../facial_landmarks_estimation.html#loss-config">Loss Config</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../facial_landmarks_estimation.html#dataloader-config">Dataloader Config</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../facial_landmarks_estimation.html#optimizer-config">Optimizer Config</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../facial_landmarks_estimation.html#complete-sample-experiment-spec-file">Complete Sample Experiment Spec File</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../facial_landmarks_estimation.html#training-the-model">Training the model</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../facial_landmarks_estimation.html#sample-usage-of-the-train-tool">Sample Usage of the Train tool</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../facial_landmarks_estimation.html#evaluating-the-model">Evaluating the model</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../facial_landmarks_estimation.html#sample-usage-of-the-evaluate-tool">Sample Usage of the Evaluate tool</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../facial_landmarks_estimation.html#inference-of-the-model">Inference of the model</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../facial_landmarks_estimation.html#sample-usage-of-the-inference-tool">Sample Usage of the Inference tool</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../facial_landmarks_estimation.html#exporting-the-model">Exporting the model</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../facial_landmarks_estimation.html#sample-usage-of-the-export-tool">Sample Usage of the Export tool</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../facial_landmarks_estimation.html#deploying-to-the-tlt-cv-inference-pipeline">Deploying to the TLT CV Inference Pipeline</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../gesture_recognition.html">Gesture Recognition</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../gesture_recognition.html#pre-processing-the-dataset">Pre-processing the Dataset</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../gesture_recognition.html#image-format">Image Format</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gesture_recognition.html#label-format">Label Format</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gesture_recognition.html#dataset-extraction-config">Dataset Extraction Config</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gesture_recognition.html#dataset-experiment-config">Dataset Experiment Config</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gesture_recognition.html#sample-usage-of-the-dataset-converter-tool">Sample Usage of the Dataset Converter Tool</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gesture_recognition.html#required-arguments">Required Arguments</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gesture_recognition.html#sample-usage">Sample Usage</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../gesture_recognition.html#creating-a-configuration-file">Creating a Configuration File</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../gesture_recognition.html#trainer-config">Trainer Config</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../gesture_recognition.html#top-training-config">Top Training Config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../gesture_recognition.html#fine-tuning-config">Fine Tuning Config</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../gesture_recognition.html#model-config">Model Config</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gesture_recognition.html#evaluator-config">Evaluator Config</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../gesture_recognition.html#training-the-model">Training the Model</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../gesture_recognition.html#id1">Required Arguments</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gesture_recognition.html#id2">Sample Usage</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../gesture_recognition.html#evaluating-the-model">Evaluating the Model</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../gesture_recognition.html#id3">Required Arguments</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gesture_recognition.html#id4">Sample Usage</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../gesture_recognition.html#running-inference-on-the-model">Running Inference on the Model</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../gesture_recognition.html#id5">Required Arguments</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gesture_recognition.html#id6">Sample Usage</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../gesture_recognition.html#exporting-the-model">Exporting the Model</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../gesture_recognition.html#id7">Required Arguments</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gesture_recognition.html#optional-arguments">Optional Arguments</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gesture_recognition.html#id8">Sample Usage</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../gesture_recognition.html#deploying-to-the-tlt-cv-inference-pipeline">Deploying to the TLT CV Inference Pipeline</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../heartrate_estimation.html">Heart Rate Estimation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../heartrate_estimation.html#data-input-for-heart-rate-estimation">Data Input for Heart Rate Estimation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../heartrate_estimation.html#heartratenet-data-format">HeartRateNet Data Format</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../heartrate_estimation.html#creating-a-configuration-file-to-generate-tfrecords">Creating a Configuration File To Generate TFRecords</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../heartrate_estimation.html#generating-tfrecords">Generating TFRecords</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../heartrate_estimation.html#required-arguments">Required Arguments</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../heartrate_estimation.html#sample-usage">Sample Usage</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../heartrate_estimation.html#creating-a-configuration-file-to-train-and-evaluate-heart-rate-network">Creating a Configuration File to Train and Evaluate Heart Rate Network</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../heartrate_estimation.html#dataloader">Dataloader</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../heartrate_estimation.html#model">Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../heartrate_estimation.html#loss">Loss</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../heartrate_estimation.html#optimizer">Optimizer</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../heartrate_estimation.html#training-the-model">Training the Model</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../heartrate_estimation.html#id1">Required Arguments</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../heartrate_estimation.html#optional-arguments">Optional Arguments</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../heartrate_estimation.html#id2">Sample Usage</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../heartrate_estimation.html#evaluating-the-model">Evaluating the Model</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../heartrate_estimation.html#id3">Required Arguments</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../heartrate_estimation.html#id4">Optional Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../heartrate_estimation.html#running-inference-on-the-model">Running Inference on the Model</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../heartrate_estimation.html#id5">Required Arguments</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../heartrate_estimation.html#id6">Optional Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../heartrate_estimation.html#exporting-the-model">Exporting the Model</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../heartrate_estimation.html#id7">Required Arguments</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../heartrate_estimation.html#id8">Optional Arguments</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../purpose_built_models/peoplenet.html">PeopleNet</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../purpose_built_models/peoplenet.html#training-algorithm">Training algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../purpose_built_models/peoplenet.html#intended-use-case">Intended use case</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../purpose_built_models/lpdnet.html">LPDNet</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../purpose_built_models/lpdnet.html#training-algorithm">Training algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../purpose_built_models/lpdnet.html#intended-use-case">Intended use case</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../purpose_built_models/lprnet.html">License Plate Recognition Model (LPRNet)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../purpose_built_models/lprnet.html#training-algorithm">Training algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../purpose_built_models/lprnet.html#intended-use-case">Intended use case</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../purpose_built_models/dashcamnet.html">DashCamNet</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../purpose_built_models/dashcamnet.html#training-algorithm">Training algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../purpose_built_models/dashcamnet.html#intended-use-case">Intended use case</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../purpose_built_models/trafficcamnet.html">TrafficCamNet</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../purpose_built_models/trafficcamnet.html#training-algorithm">Training algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../purpose_built_models/trafficcamnet.html#intended-use-case">Intended Use Case</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../purpose_built_models/faceirnet.html">FaceDetect-IR</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../purpose_built_models/faceirnet.html#training-algorithm">Training algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../purpose_built_models/faceirnet.html#intended-use-case">Intended use case</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../purpose_built_models/vehiclemakenet.html">VehicleMakeNet</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../purpose_built_models/vehiclemakenet.html#training-algorithm">Training Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../purpose_built_models/vehiclemakenet.html#intended-use">Intended Use</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../purpose_built_models/vehicletypenet.html">VehicleTypeNet</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../purpose_built_models/vehicletypenet.html#training-algorithm">Training Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../purpose_built_models/vehicletypenet.html#intended-use">Intended Use</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../purpose_built_models/peoplesegnet.html">PeopleSegNet</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../purpose_built_models/peoplesegnet.html#training-algorithm">Training Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../purpose_built_models/peoplesegnet.html#intended-use">Intended Use</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption"><span class="caption-text">TLT Computer Vision Inference Pipeline</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../tlt_cv_inf_pipeline/overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tlt_cv_inf_pipeline/requirements_and_installation.html">Requirements and Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tlt_cv_inf_pipeline/requirements_and_installation.html#hardware-requirements">Hardware Requirements</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tlt_cv_inf_pipeline/requirements_and_installation.html#minimum">Minimum</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tlt_cv_inf_pipeline/requirements_and_installation.html#recommended">Recommended</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../tlt_cv_inf_pipeline/requirements_and_installation.html#software-requirements">Software Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tlt_cv_inf_pipeline/requirements_and_installation.html#installation-prerequisites">Installation Prerequisites</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tlt_cv_inf_pipeline/requirements_and_installation.html#installation">Installation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tlt_cv_inf_pipeline/requirements_and_installation.html#configure-the-ngc-api-key">Configure the NGC API key</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tlt_cv_inf_pipeline/requirements_and_installation.html#download-the-tlt-cv-inference-pipeline-quick-start">Download the TLT CV Inference Pipeline Quick Start</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../tlt_cv_inf_pipeline/quick_start_scripts.html">TLT CV Inference Pipeline Quick Start Scripts</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tlt_cv_inf_pipeline/quick_start_scripts.html#configuring">Configuring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tlt_cv_inf_pipeline/quick_start_scripts.html#initialization">Initialization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tlt_cv_inf_pipeline/quick_start_scripts.html#launching-the-server-and-client-containers">Launching the Server and Client Containers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tlt_cv_inf_pipeline/quick_start_scripts.html#stopping">Stopping</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tlt_cv_inf_pipeline/quick_start_scripts.html#cleaning">Cleaning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tlt_cv_inf_pipeline/quick_start_scripts.html#integration-with-tlt">Integration with TLT</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tlt_cv_inf_pipeline/quick_start_scripts.html#emotion">Emotion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tlt_cv_inf_pipeline/quick_start_scripts.html#face-detect">Face Detect</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tlt_cv_inf_pipeline/quick_start_scripts.html#facial-landmarks">Facial Landmarks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tlt_cv_inf_pipeline/quick_start_scripts.html#gaze">Gaze</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tlt_cv_inf_pipeline/quick_start_scripts.html#gesture">Gesture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tlt_cv_inf_pipeline/quick_start_scripts.html#heart-rate">Heart Rate</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../tlt_cv_inf_pipeline/running_samples.html">Running and Building Sample Applications</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tlt_cv_inf_pipeline/running_samples.html#tlt-cv-inference-pipelines">TLT CV Inference Pipelines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tlt_cv_inf_pipeline/running_samples.html#performance">Performance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tlt_cv_inf_pipeline/running_samples.html#running-the-emotion-classification-sample">Running the Emotion Classification Sample</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tlt_cv_inf_pipeline/running_samples.html#emotion-api-usage">Emotion API Usage</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../tlt_cv_inf_pipeline/running_samples.html#running-the-face-detection-sample">Running the Face Detection Sample</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tlt_cv_inf_pipeline/running_samples.html#face-detection-api-usage">Face Detection API Usage</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../tlt_cv_inf_pipeline/running_samples.html#running-the-facial-landmarks-estimation-sample">Running the Facial Landmarks Estimation Sample</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tlt_cv_inf_pipeline/running_samples.html#facial-landmarks-api-usage">Facial Landmarks API Usage</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../tlt_cv_inf_pipeline/running_samples.html#running-the-gaze-estimation-sample">Running the Gaze Estimation Sample</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tlt_cv_inf_pipeline/running_samples.html#gaze-estimation-api-usage">Gaze Estimation API Usage</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../tlt_cv_inf_pipeline/running_samples.html#running-the-gesture-classification-sample">Running the Gesture Classification Sample</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tlt_cv_inf_pipeline/running_samples.html#gesture-classification-api-usage">Gesture Classification API Usage</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../tlt_cv_inf_pipeline/running_samples.html#running-the-heart-rate-estimation-sample">Running the Heart Rate Estimation Sample</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tlt_cv_inf_pipeline/running_samples.html#heart-rate-estimation-api-usage">Heart Rate Estimation API Usage</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../tlt_cv_inf_pipeline/running_samples.html#building-the-sample-applications">Building the Sample Applications</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption"><span class="caption-text">Conversational AI</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../asr/index.html">ASR</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../asr/speech_recognition.html">Speech Recognition</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../asr/speech_recognition.html#downloading-sample-spec-files">Downloading Sample Spec Files</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../asr/speech_recognition.html#required-arguments">Required Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../asr/speech_recognition.html#preparing-the-dataset">Preparing the Dataset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../asr/speech_recognition.html#creating-an-experiment-spec-file">Creating an Experiment Spec File</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../asr/speech_recognition.html#training-process-configs">Training Process Configs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../asr/speech_recognition.html#dataset-configs">Dataset Configs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../asr/speech_recognition.html#model-configs">Model Configs</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../asr/speech_recognition.html#training-the-model">Training the Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../asr/speech_recognition.html#id4">Required Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../asr/speech_recognition.html#optional-arguments">Optional Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../asr/speech_recognition.html#training-procedure">Training Procedure</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../asr/speech_recognition.html#troubleshooting">Troubleshooting</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../asr/speech_recognition.html#evaluating-the-model">Evaluating the Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../asr/speech_recognition.html#id5">Required Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../asr/speech_recognition.html#id6">Optional Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../asr/speech_recognition.html#evaluation-procedure">Evaluation Procedure</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../asr/speech_recognition.html#id7">Troubleshooting</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../asr/speech_recognition.html#fine-tuning-the-model">Fine-Tuning the Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../asr/speech_recognition.html#id8">Required Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../asr/speech_recognition.html#id9">Optional Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../asr/speech_recognition.html#fine-tuning-procedure">Fine-Tuning Procedure</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../asr/speech_recognition.html#id10">Troubleshooting</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../asr/speech_recognition.html#using-inference-on-a-model">Using Inference on a Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../asr/speech_recognition.html#id11">Required Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../asr/speech_recognition.html#id12">Optional Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../asr/speech_recognition.html#inference-procedure">Inference Procedure</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../asr/speech_recognition.html#id13">Troubleshooting</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../asr/speech_recognition.html#model-export">Model Export</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../asr/speech_recognition.html#id14">Required Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../asr/speech_recognition.html#id15">Optional Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../asr/speech_recognition.html#export-spec-file">Export Spec File</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../nlp/index.html">Natural Language Processing</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../nlp/intent_and_slot.html">Joint Intent and Slot Classification</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../nlp/intent_and_slot.html#downloading-sample-spec-files">Downloading Sample Spec files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../nlp/intent_and_slot.html#data-format">Data Format</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../nlp/intent_and_slot.html#dataset-conversion">Dataset Conversion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../nlp/intent_and_slot.html#model-training">Model Training</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../nlp/intent_and_slot.html#required-arguments-for-training">Required Arguments for Training</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../nlp/intent_and_slot.html#optional-arguments">Optional Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../nlp/intent_and_slot.html#training-procedure">Training Procedure</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../nlp/intent_and_slot.html#model-fine-tuning">Model Fine-tuning</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../nlp/intent_and_slot.html#required-arguments-for-fine-tuning">Required Arguments for Fine-tuning</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../nlp/intent_and_slot.html#id1">Optional Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../nlp/intent_and_slot.html#fine-tuning-procedure">Fine-tuning Procedure</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../nlp/intent_and_slot.html#model-evaluation">Model Evaluation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../nlp/intent_and_slot.html#required-arguments-for-evaluation">Required Arguments for Evaluation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../nlp/intent_and_slot.html#evaluation-procedure">Evaluation Procedure</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../nlp/intent_and_slot.html#model-inference">Model Inference</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../nlp/intent_and_slot.html#required-arguments-for-inference">Required Arguments for Inference</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../nlp/intent_and_slot.html#inference-procedure">Inference Procedure</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../nlp/intent_and_slot.html#model-export">Model Export</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../nlp/intent_and_slot.html#required-arguments-for-export">Required Arguments for Export</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../nlp/intent_and_slot.html#model-deployment">Model Deployment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../nlp/punctuation_and_capitalization.html">Punctuation and Capitalization</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../nlp/punctuation_and_capitalization.html#introduction">Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../nlp/punctuation_and_capitalization.html#downloading-sample-spec-files">Downloading Sample Spec Files</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../nlp/punctuation_and_capitalization.html#download-spec-required-arguments">Download Spec Required Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../nlp/punctuation_and_capitalization.html#data-input-for-punctuation-and-capitalization-model">Data Input for Punctuation and Capitalization Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../nlp/punctuation_and_capitalization.html#data-format">Data Format</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../nlp/punctuation_and_capitalization.html#pre-processing-the-dataset">Pre-processing the Dataset</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../nlp/punctuation_and_capitalization.html#convert-dataset-required-arguments">Convert Dataset Required Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../nlp/punctuation_and_capitalization.html#convert-dataset-optional-arguments">Convert Dataset Optional Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../nlp/punctuation_and_capitalization.html#download-and-convert-tatoeba-dataset-required-arguments">Download and Convert Tatoeba Dataset Required Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../nlp/punctuation_and_capitalization.html#optional-arguments">Optional Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../nlp/punctuation_and_capitalization.html#training-a-punctuation-and-capitalization-model">Training a Punctuation and Capitalization model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../nlp/punctuation_and_capitalization.html#required-arguments-for-training">Required Arguments for Training</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../nlp/punctuation_and_capitalization.html#id3">Optional Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../nlp/punctuation_and_capitalization.html#important-parameters">Important Parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../nlp/punctuation_and_capitalization.html#fine-tuning-a-model-on-a-different-dataset">Fine-tuning a Model on a Different Dataset</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../nlp/punctuation_and_capitalization.html#required-arguments-for-fine-tuning">Required Arguments for Fine-tuning</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../nlp/punctuation_and_capitalization.html#id4">Optional Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../nlp/punctuation_and_capitalization.html#evaluating-a-trained-model">Evaluating a Trained Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../nlp/punctuation_and_capitalization.html#required-arguments-for-evaluation">Required Arguments for Evaluation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../nlp/punctuation_and_capitalization.html#id5">Optional Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../nlp/punctuation_and_capitalization.html#running-inference-using-a-trained-model">Running Inference using a Trained Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../nlp/punctuation_and_capitalization.html#required-arguments-for-inference">Required Arguments for Inference</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../nlp/punctuation_and_capitalization.html#id6">Optional Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../nlp/punctuation_and_capitalization.html#model-export">Model Export</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../nlp/punctuation_and_capitalization.html#required-arguments-for-export">Required Arguments for Export</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../nlp/punctuation_and_capitalization.html#id7">Optional Arguments</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../nlp/question_answering.html">Question Answering</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../nlp/question_answering.html#introduction">Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../nlp/question_answering.html#downloading-sample-spec-files">Downloading Sample Spec files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../nlp/question_answering.html#data-format">Data Format</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../nlp/question_answering.html#dataset-conversion">Dataset Conversion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../nlp/question_answering.html#model-training">Model Training</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../nlp/question_answering.html#required-arguments-for-training">Required Arguments for Training</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../nlp/question_answering.html#optional-arguments">Optional Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../nlp/question_answering.html#training-procedure">Training Procedure</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../nlp/question_answering.html#model-fine-tuning">Model Fine-tuning</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../nlp/question_answering.html#required-arguments-for-fine-tuning">Required Arguments for Fine-tuning</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../nlp/question_answering.html#id1">Optional Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../nlp/question_answering.html#fine-tuning-procedure">Fine-tuning Procedure</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../nlp/question_answering.html#model-evaluation">Model Evaluation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../nlp/question_answering.html#required-arguments-for-evaluation">Required Arguments for Evaluation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../nlp/question_answering.html#evaluation-procedure">Evaluation Procedure</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../nlp/question_answering.html#model-inference">Model Inference</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../nlp/question_answering.html#required-arguments-for-inference">Required Arguments for Inference</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../nlp/question_answering.html#inference-procedure">Inference Procedure</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../nlp/question_answering.html#model-export">Model Export</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../nlp/question_answering.html#required-arguments-for-export">Required Arguments for Export</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../nlp/question_answering.html#model-deployment">Model Deployment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../nlp/text_classification.html">Text Classification</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../nlp/text_classification.html#introduction">Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../nlp/text_classification.html#downloading-sample-spec-files">Downloading Sample Spec files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../nlp/text_classification.html#data-format">Data Format</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../nlp/text_classification.html#dataset-conversion">Dataset Conversion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../nlp/text_classification.html#model-training">Model Training</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../nlp/text_classification.html#required-arguments-for-training">Required Arguments for Training</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../nlp/text_classification.html#optional-arguments">Optional Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../nlp/text_classification.html#training-procedure">Training Procedure</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../nlp/text_classification.html#training-suggestions">Training Suggestions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../nlp/text_classification.html#model-fine-tuning">Model Fine-tuning</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../nlp/text_classification.html#required-arguments-for-fine-tuning">Required Arguments for Fine-tuning</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../nlp/text_classification.html#id1">Optional Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../nlp/text_classification.html#model-evaluation">Model Evaluation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../nlp/text_classification.html#required-arguments-for-evaluation">Required Arguments for Evaluation</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../nlp/text_classification.html#model-inference">Model Inference</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../nlp/text_classification.html#required-arguments-for-inference">Required Arguments for Inference</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../nlp/text_classification.html#model-export">Model Export</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../nlp/text_classification.html#required-arguments-for-export">Required Arguments for Export</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../nlp/token_classification.html">Token Classification (Named Entity Recognition)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../nlp/token_classification.html#introduction">Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../nlp/token_classification.html#downloading-sample-spec-files">Downloading Sample Spec Files</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../nlp/token_classification.html#download-spec-required-arguments">Download Spec Required Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../nlp/token_classification.html#data-input-for-token-classification-model">Data Input for Token Classification Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../nlp/token_classification.html#dataset-conversion">Dataset Conversion</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../nlp/token_classification.html#convert-dataset-required-arguments">Convert Dataset Required Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../nlp/token_classification.html#convert-dataset-optional-arguments">Convert Dataset Optional Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../nlp/token_classification.html#training-a-token-classification-model">Training a Token Classification Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../nlp/token_classification.html#required-arguments-for-training">Required Arguments for Training</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../nlp/token_classification.html#optional-arguments">Optional Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../nlp/token_classification.html#important-parameters">Important Parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../nlp/token_classification.html#fine-tuning-a-model-on-a-different-dataset">Fine-tuning a Model on a Different Dataset</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../nlp/token_classification.html#required-arguments-for-fine-tuning">Required Arguments for Fine-tuning</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../nlp/token_classification.html#id2">Optional Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../nlp/token_classification.html#evaluating-a-trained-model">Evaluating a Trained Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../nlp/token_classification.html#required-arguments-for-evaluation">Required Arguments for Evaluation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../nlp/token_classification.html#optional-arguments-for-evaluation">Optional Arguments for Evaluation</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../nlp/token_classification.html#running-inference-using-a-trained-model">Running Inference using a Trained Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../nlp/token_classification.html#required-arguments-for-inference">Required Arguments for Inference</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../nlp/token_classification.html#id3">Optional Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../nlp/token_classification.html#model-export">Model Export</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../nlp/token_classification.html#required-arguments-for-export">Required Arguments for Export</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../nlp/token_classification.html#optional-arguments-for-export">Optional Arguments for Export</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption"><span class="caption-text">More Information</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../release_notes.html">Release Notes</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../release_notes.html#transfer-learning-toolkit-v3-0">Transfer Learning Toolkit V3.0</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../release_notes.html#key-features">Key Features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../release_notes.html#contents">Contents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../release_notes.html#software-requirements">Software Requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../release_notes.html#hardware-requirements">Hardware Requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../release_notes.html#known-issues">Known Issues</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../release_notes.html#resolved-issues">Resolved Issues</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../faqs.html">Frequently Asked Questions</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../faqs.html#model-support">Model support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../faqs.html#pruning">Pruning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../faqs.html#model-export-and-deployment">Model Export and Deployment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../faqs.html#training">Training</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting_guide.html">Troubleshooting Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../troubleshooting_guide.html#ngc">NGC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../troubleshooting_guide.html#tlt-launcher">TLT Launcher</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../support.html">Support Information</a></li>
+</ul>
+
+            
+          
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Transfer Learning Toolkit</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../../index.html">Docs</a> &raquo;</li>
+        
+          <li><a href="index.html">Object Detection</a> &raquo;</li>
+        
+      <li>Data Input for Object Detection</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+            <a href="../../_sources/text/object_detection/dataset_format.rst.txt" rel="nofollow"> View page source</a>
+          
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <div class="section" id="data-input-for-object-detection">
+<h1>Data Input for Object Detection<a class="headerlink" href="#data-input-for-object-detection" title="Permalink to this headline">¶</a></h1>
+<p id="id1">The object detection apps in TLT expect data in KITTI file format for training and evaluation.</p>
+<div class="section" id="kitti-format">
+<h2>KITTI Format<a class="headerlink" href="#kitti-format" title="Permalink to this headline">¶</a></h2>
+<p>Using the KITTI format requires data to be organized in this structure:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">.</span>
+<span class="o">|--</span><span class="n">dataset</span> <span class="n">root</span>
+  <span class="o">|--</span> <span class="n">images</span>
+      <span class="o">|--</span> <span class="mf">000000.</span><span class="n">jpg</span>
+      <span class="o">|--</span> <span class="mf">000001.</span><span class="n">jpg</span>
+            <span class="o">.</span>
+            <span class="o">.</span>
+      <span class="o">|--</span> <span class="n">xxxxxx</span><span class="o">.</span><span class="n">jpg</span>
+  <span class="o">|--</span> <span class="n">labels</span>
+      <span class="o">|--</span> <span class="mf">000000.</span><span class="n">txt</span>
+      <span class="o">|--</span> <span class="mf">000001.</span><span class="n">txt</span>
+            <span class="o">.</span>
+            <span class="o">.</span>
+      <span class="o">|--</span> <span class="n">xxxxxx</span><span class="o">.</span><span class="n">txt</span>
+  <span class="o">|--</span> <span class="n">kitti_seq_to_map</span><span class="o">.</span><span class="n">json</span>
+</pre></div>
+</div>
+<p>Here’s a description of the structure:</p>
+<ul>
+<li><p>The images directory contains the images to train on.</p></li>
+<li><p>The labels directory contains the labels to the corresponding images. Details of this file are
+included in the <a class="reference internal" href="#id2"><span class="std std-ref">Label Files</span></a> section.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The images and labels have the same file IDs before the extension. The image to label
+correspondence is maintained using this file name.</p>
+</div>
+</li>
+<li><p>The <code class="code docutils literal notranslate"><span class="pre">kitti_seq_to_map.json</span></code> file contains a sequence to frame ID mapping for the frames in
+the images directory. This is an optional file and is useful if the data needs to be split into
+N folds sequence wise. In case the data is to be split into a random 80:20 train:val split, then
+this file may be ignored.</p></li>
+</ul>
+<div class="section" id="label-files">
+<h3>Label Files<a class="headerlink" href="#label-files" title="Permalink to this headline">¶</a></h3>
+<p id="id2">A KITTI format label file is a simple text file containing one line per object. Each line has
+multiple fields. Here is a description of these fields:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 6%" />
+<col style="width: 17%" />
+<col style="width: 31%" />
+<col style="width: 7%" />
+<col style="width: 31%" />
+<col style="width: 8%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Num elements</strong></p></th>
+<th class="head"><p><strong>Parameter name</strong></p></th>
+<th class="head"><p><strong>Description</strong></p></th>
+<th class="head"><p><strong>Type</strong></p></th>
+<th class="head"><p><strong>Range</strong></p></th>
+<th class="head"><p><strong>Example</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>Class names</p></td>
+<td><p>The class to which the object belongs.</p></td>
+<td><p>String</p></td>
+<td><p>N/A</p></td>
+<td><p>Person, car, Road_Sign</p></td>
+</tr>
+<tr class="row-odd"><td><p>1</p></td>
+<td><p>Truncation</p></td>
+<td><p>How much of the object has left image boundaries.</p></td>
+<td><p>Float</p></td>
+<td><p>0.0, 0.1</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>Occlusion</p></td>
+<td><p>Occlusion state [ 0 = fully visible, 1 = partly visible, 2 = largely occluded, 3 = unknown].</p></td>
+<td><p>Integer</p></td>
+<td><p>[0,3]</p></td>
+<td><p>2</p></td>
+</tr>
+<tr class="row-odd"><td><p>1</p></td>
+<td><p>Alpha</p></td>
+<td><p>Observation Angle of object</p></td>
+<td><p>Float</p></td>
+<td><p>[-pi, pi]</p></td>
+<td><p>0.146</p></td>
+</tr>
+<tr class="row-even"><td><p>4</p></td>
+<td><p>Bounding box coordinates: [xmin, ymin, xmax, ymax]</p></td>
+<td><p>Location of the object in the image</p></td>
+<td><p>Float(0 based index)</p></td>
+<td><p>[0 to image width],[0 to image_height], [top_left, image_width], [bottom_right, image_height]</p></td>
+<td><p>100 120
+180 160</p></td>
+</tr>
+<tr class="row-odd"><td><p>3</p></td>
+<td><p>3-D dimension</p></td>
+<td><p>Height, width, length of the object (in meters)</p></td>
+<td><p>Float</p></td>
+<td><p>N/A</p></td>
+<td><p>1.65, 1.67, 3.64</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>Location</p></td>
+<td><p>3-D object location x, y, z in camera coordinates (in meters)</p></td>
+<td><p>Float</p></td>
+<td><p>N/A</p></td>
+<td><p>-0.65,1.71, 46.7</p></td>
+</tr>
+<tr class="row-odd"><td><p>1</p></td>
+<td><p>Rotation_y</p></td>
+<td><p>Rotation ry around the Y-axis in camera coordinates</p></td>
+<td><p>Float</p></td>
+<td><p>[-pi, pi]</p></td>
+<td><p>-1.59</p></td>
+</tr>
+</tbody>
+</table>
+<p>The sum of the total number of elements per object is 15. Here is a sample text file:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">car</span> <span class="mf">0.00</span> <span class="mi">0</span> <span class="o">-</span><span class="mf">1.58</span> <span class="mf">587.01</span> <span class="mf">173.33</span> <span class="mf">614.12</span> <span class="mf">200.12</span> <span class="mf">1.65</span> <span class="mf">1.67</span> <span class="mf">3.64</span> <span class="o">-</span><span class="mf">0.65</span> <span class="mf">1.71</span> <span class="mf">46.70</span> <span class="o">-</span><span class="mf">1.59</span>
+<span class="n">cyclist</span> <span class="mf">0.00</span> <span class="mi">0</span> <span class="o">-</span><span class="mf">2.46</span> <span class="mf">665.45</span> <span class="mf">160.00</span> <span class="mf">717.93</span> <span class="mf">217.99</span> <span class="mf">1.72</span> <span class="mf">0.47</span> <span class="mf">1.65</span> <span class="mf">2.45</span> <span class="mf">1.35</span> <span class="mf">22.10</span> <span class="o">-</span><span class="mf">2.35</span>
+<span class="n">pedestrian</span> <span class="mf">0.00</span> <span class="mi">2</span> <span class="mf">0.21</span> <span class="mf">423.17</span> <span class="mf">173.67</span> <span class="mf">433.17</span> <span class="mf">224.03</span> <span class="mf">1.60</span> <span class="mf">0.38</span> <span class="mf">0.30</span> <span class="o">-</span><span class="mf">5.87</span> <span class="mf">1.63</span> <span class="mf">23.11</span> <span class="o">-</span><span class="mf">0.03</span>
+</pre></div>
+</div>
+<p>This indicates that in the image there are 3 objects with parameters as mentioned above. Currently,
+for detection the toolkit only requires the class name and bbox coordinates fields to be populated.
+This is because the TLT training pipe supports training only for class and bbox coordinates. The
+remaining fields may be set to 0. Here is a sample file for a custom annotated dataset:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">car</span> <span class="mf">0.00</span> <span class="mi">0</span> <span class="mf">0.00</span> <span class="mf">587.01</span> <span class="mf">173.33</span> <span class="mf">614.12</span> <span class="mf">200.12</span> <span class="mf">0.00</span> <span class="mf">0.00</span> <span class="mf">0.00</span> <span class="mf">0.00</span> <span class="mf">0.00</span> <span class="mf">0.00</span> <span class="mf">0.00</span>
+<span class="n">cyclist</span> <span class="mf">0.00</span> <span class="mi">0</span> <span class="mf">0.00</span> <span class="mf">665.45</span> <span class="mf">160.00</span> <span class="mf">717.93</span> <span class="mf">217.99</span> <span class="mf">0.00</span> <span class="mf">0.00</span> <span class="mf">0.00</span> <span class="mf">0.00</span> <span class="mf">0.00</span> <span class="mf">0.00</span> <span class="mf">0.00</span>
+<span class="n">pedestrian</span> <span class="mf">0.00</span> <span class="mi">0</span> <span class="mf">0.00</span> <span class="mf">423.17</span> <span class="mf">173.67</span> <span class="mf">433.17</span> <span class="mf">224.03</span> <span class="mf">0.00</span> <span class="mf">0.00</span> <span class="mf">0.00</span> <span class="mf">0.00</span> <span class="mf">0.00</span> <span class="mf">0.00</span> <span class="mf">0.00</span>
+</pre></div>
+</div>
+</div>
+<div class="section" id="sequence-mapping-file">
+<h3>Sequence Mapping File<a class="headerlink" href="#sequence-mapping-file" title="Permalink to this headline">¶</a></h3>
+<p>This is an optional JSON file that captures the mapping between the frames in the <code class="code docutils literal notranslate"><span class="pre">images</span></code>
+directory and the names of video sequences from which these frames were extracted. This
+information is needed while doing an N-fold split of the dataset. This way frames from one
+sequence don’t repeat in other folds and one of the folds could be used for validation. Here’s
+an example of the json dictionary file.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+  <span class="s2">&quot;video_sequence_name&quot;</span><span class="p">:</span> <span class="p">[</span><span class="nb">list</span> <span class="n">of</span> <span class="n">strings</span><span class="p">(</span><span class="n">frame</span> <span class="n">idx</span><span class="p">)]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Here’s an example of a <code class="code docutils literal notranslate"><span class="pre">kitti_seq_to_frames.json</span></code> file with a sample dataset with six
+sequences:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+  <span class="s2">&quot;2011_09_28_drive_0165_sync&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;003193&quot;</span><span class="p">,</span> <span class="s2">&quot;003185&quot;</span><span class="p">,</span> <span class="s2">&quot;002857&quot;</span><span class="p">,</span> <span class="s2">&quot;001864&quot;</span><span class="p">,</span> <span class="s2">&quot;003838&quot;</span><span class="p">,</span>
+  <span class="s2">&quot;007320&quot;</span><span class="p">,</span> <span class="s2">&quot;003476&quot;</span><span class="p">,</span> <span class="s2">&quot;007308&quot;</span><span class="p">,</span> <span class="s2">&quot;000337&quot;</span><span class="p">,</span> <span class="s2">&quot;004165&quot;</span><span class="p">,</span> <span class="s2">&quot;006573&quot;</span><span class="p">],</span>
+  <span class="s2">&quot;2011_09_28_drive_0191_sync&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;005724&quot;</span><span class="p">,</span> <span class="s2">&quot;002529&quot;</span><span class="p">,</span> <span class="s2">&quot;004136&quot;</span><span class="p">,</span> <span class="s2">&quot;005746&quot;</span><span class="p">],</span>
+  <span class="s2">&quot;2011_09_28_drive_0179_sync&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;005107&quot;</span><span class="p">,</span> <span class="s2">&quot;002485&quot;</span><span class="p">,</span> <span class="s2">&quot;006089&quot;</span><span class="p">,</span> <span class="s2">&quot;000695&quot;</span><span class="p">],</span>
+  <span class="s2">&quot;2011_09_26_drive_0079_sync&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;005421&quot;</span><span class="p">,</span> <span class="s2">&quot;000673&quot;</span><span class="p">,</span> <span class="s2">&quot;002064&quot;</span><span class="p">,</span> <span class="s2">&quot;000783&quot;</span><span class="p">,</span> <span class="s2">&quot;003068&quot;</span><span class="p">],</span>
+  <span class="s2">&quot;2011_09_28_drive_0035_sync&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;005540&quot;</span><span class="p">,</span> <span class="s2">&quot;002424&quot;</span><span class="p">,</span> <span class="s2">&quot;004949&quot;</span><span class="p">,</span> <span class="s2">&quot;004996&quot;</span><span class="p">,</span> <span class="s2">&quot;003969&quot;</span><span class="p">],</span>
+  <span class="s2">&quot;2011_09_28_drive_0117_sync&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;007150&quot;</span><span class="p">,</span> <span class="s2">&quot;003797&quot;</span><span class="p">,</span> <span class="s2">&quot;002554&quot;</span><span class="p">,</span> <span class="s2">&quot;001509&quot;</span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+
+
+           </div>
+           
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="detectnet_v2.html" class="btn btn-neutral float-right" title="DetectNet_v2" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
+      
+      
+        <a href="offline_data_augmentation.html" class="btn btn-neutral float-left" title="Offline Data Augmentation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &copy; Copyright 2020, NVIDIA.
+      <span class="lastupdated">
+        Last updated on Mar 19, 2021.
+      </span>
+
+    </p>
+  </div>
+  Built with <a href="http://sphinx-doc.org/">Sphinx</a> using a <a href="https://github.com/rtfd/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script>
+
+  
+  
+    
+   
+
+<script type="text/javascript">_satellite.pageBottom();</script>
+</body>
+</html>

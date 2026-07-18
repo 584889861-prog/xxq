@@ -1,0 +1,391 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 157,
+  "inputContentHash": "sha256:4843321cebab34ac42f97e61413c36d272ea035f9c87c6e53340301c5b655be8",
+  "authorAgent": "author:q157-annotation-tool-boundary",
+  "reviewerAgent": "reviewer:q157-blind",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "D",
+  "authorAnswer": "D",
+  "reviewerAnswer": "D",
+  "finalAnswer": "D",
+  "gradingAnswer": "D",
+  "correction": {
+    "required": false,
+    "originalAnswer": "D",
+    "newAnswer": "D",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "数据采集清洗与标注",
+    "knowledgePoint": "数据标注辅助工具与模型构建边界",
+    "secondaryChapter": "机器学习工程流程",
+    "difficulty": "中等",
+    "tags": [
+      "人工智能训练师初赛",
+      "预标注",
+      "质量检查",
+      "模型构建"
+    ]
+  },
+  "explanation": {
+    "examPoint": "不要按软件名称判断，而要比较工具的直接对象、输出和所处阶段：生成候选标签或校验标签属于标注辅助，设计和训练网络属于建模。",
+    "reasoningSteps": [
+      "先画出数据生命周期：原始数据经过候选生成、人工校订和规则质检成为合格标签，之后才进入模型训练。",
+      "语音转文本输出transcript，还可带词级时间戳，能够作为语音转写标注的候选；人工仍需校正错词、边界和说话人。",
+      "OCR从图像提取印刷或手写文字，输出文字行、词或位置等候选，能减少完全手录的工作量，但结果仍须复核。",
+      "Python不是专用标注产品，但题干已限定它编写初检程序；程序读取标注文件并输出缺失、格式、范围或一致性错误，因此功能上属于质检辅助。",
+      "MathWorks把Deep Learning Toolbox定位为设计、训练、分析和仿真深度学习网络；题干又明确“构造模型”，直接对象和产物均在建模阶段，故D是没有使用标注辅助工具的一项。"
+    ],
+    "terminology": [
+      {
+        "term": "预标注",
+        "definition": "由模型、规则或外部服务先生成候选标签，再由人工确认和修订的标注方式。",
+        "mechanism": "自动系统处理原始数据并输出候选文本、框、类别或时间戳，人工集中处理低置信度与边界案例。",
+        "boundary": "候选不等于ground truth；错误传播、置信度校准和人工锚定效应仍需质控。",
+        "relatedConcepts": [
+          "人机协同",
+          "候选标签",
+          "置信度",
+          "人工校订"
+        ]
+      },
+      {
+        "term": "ASR",
+        "definition": "Automatic Speech Recognition，把语音信号识别为文字转写的技术。",
+        "mechanism": "识别服务返回transcript，部分服务还能返回词级起止时间和多个候选。",
+        "boundary": "ASR不自动保证转写、说话人和时间边界都正确；语音标注仍要听审与校订。",
+        "relatedConcepts": [
+          "转写",
+          "词级时间戳",
+          "语音识别",
+          "说话人分离"
+        ]
+      },
+      {
+        "term": "OCR",
+        "definition": "Optical Character Recognition，从图像或扫描文档中识别并提取印刷体或手写文字。",
+        "mechanism": "系统检测文字区域并输出词、行、段、位置及置信度，供人工复核或下游处理。",
+        "boundary": "OCR识别错误会受低分辨率、连笔、旋转和版式影响；候选文字不应未经复核直接当金标准。",
+        "relatedConcepts": [
+          "文字检测",
+          "手写识别",
+          "版面分析",
+          "文本框"
+        ]
+      },
+      {
+        "term": "标注初检",
+        "definition": "在正式复核或验收前，用规则程序批量发现明显的结构、格式和逻辑错误。",
+        "mechanism": "脚本解析标注文件，对必填字段、取值范围、坐标、时间边界和跨字段一致性执行断言并生成错误清单。",
+        "boundary": "初检擅长可编码规则，不能替代需要专业判断的语义质检；Python只是实现载体。",
+        "relatedConcepts": [
+          "数据验证",
+          "Schema",
+          "一致性检查",
+          "错误回流"
+        ]
+      },
+      {
+        "term": "模型构建",
+        "definition": "定义网络结构、损失、训练参数并使用数据优化模型参数的机器学习阶段。",
+        "mechanism": "合格数据进入网络训练，工具箱支持搭建层、训练、分析、解释和部署模型。",
+        "boundary": "模型可在另一个工作流中用于预标注，但题干限定的是“构造模型”这一用途；不能因工具属于AI生态就自动归为标注辅助。",
+        "relatedConcepts": [
+          "Deep Learning Toolbox",
+          "网络层",
+          "训练",
+          "推理"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "语音转文本直接把音频变成转写候选和可选时间戳，供标注员听审校订，属于预标注辅助。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "OCR可从手写图像提取文字、行和位置候选，显著减少手工录入；候选经人工复核后形成可靠标签。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "题干限定Python被用于编写初检程序，直接读取标注文件并输出错误清单，作用于标签质量控制；通用语言也可形成项目内辅助工具。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "correct",
+        "reason": "MATLAB深度学习工具箱在此用于构造网络模型，官方定位也是设计、训练、分析和仿真网络；直接产物是模型而不是候选标签或质检结果。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "数据生命周期",
+      "ground truth",
+      "人机协同标注",
+      "置信度",
+      "Schema校验",
+      "模型训练",
+      "数据泄漏"
+    ],
+    "commonPitfalls": [
+      "把所有使用AI的软件都叫标注工具，忽略工具在当前场景中的输入和输出。",
+      "因为Python是通用语言就排除C；题干已说明脚本的实际用途是标注初检。",
+      "认为ASR或OCR输出可以直接成为金标准，忽略人工复核和置信度边界。",
+      "认为一个建模工具未来可用于预标注，就把题干中的“构造模型”也算作标注辅助。"
+    ],
+    "memoryAid": "看输出：候选标签、错误清单是标注辅助；网络模型是建模产物。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q157-evidence-01",
+      "sourceId": "google-cloud-stt-overview-q157",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.cloud.google.com/speech-to-text/docs/v1/speech-to-text-requests",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Handling transcriptions"
+      },
+      "excerpt": "transcript contains the transcribed text.",
+      "excerptSha256": "sha256:906b993549ef727d2f4a17156c157448211ccb0c6c7d0ea27108d124cfcee123",
+      "sourceArtifactSha256": "sha256:957d92e74ee0cdb133688266230266e727d343796e97385a1cb54f79bc063f59",
+      "localRelativePath": "data/ai-trainer-content/questions/q157/evidence/official-annotation-assistance.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持语音识别响应含转写文本；不声称识别结果未经人工复核即可成为金标准。",
+      "supportsClaims": [
+        "ASR可产生语音转写候选"
+      ]
+    },
+    {
+      "evidenceId": "q157-evidence-02",
+      "sourceId": "google-cloud-stt-overview-q157",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://docs.cloud.google.com/speech-to-text/docs/v1/speech-to-text-requests",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Time offsets (timestamps)"
+      },
+      "excerpt": "Cloud STT can include time offset values (timestamps) for the beginning and end of each spoken word that is recognized in the supplied audio.",
+      "excerptSha256": "sha256:84f5282abfbe52c0d85dae478340190b72816728064c9941dead0a7dca56d774",
+      "sourceArtifactSha256": "sha256:957d92e74ee0cdb133688266230266e727d343796e97385a1cb54f79bc063f59",
+      "localRelativePath": "data/ai-trainer-content/questions/q157/evidence/official-annotation-assistance.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持ASR可返回词级时间偏移；具体标注项目仍需定义边界容差和复核规则。",
+      "supportsClaims": [
+        "ASR可辅助带时间边界的语音标注"
+      ]
+    },
+    {
+      "evidenceId": "q157-evidence-03",
+      "sourceId": "microsoft-ocr-overview-q157",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/overview-ocr",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "OCR engine"
+      },
+      "excerpt": "Machine-learning-based OCR techniques allow you to extract printed or handwritten text from images such as posters, street signs, and product labels, as well as from documents like articles, reports, forms, and invoices.",
+      "excerptSha256": "sha256:4c824837577ae55f990b5b89bcad454f0f6d96a5ce47ffbe6781c513e8ee3592",
+      "sourceArtifactSha256": "sha256:957d92e74ee0cdb133688266230266e727d343796e97385a1cb54f79bc063f59",
+      "localRelativePath": "data/ai-trainer-content/questions/q157/evidence/official-annotation-assistance.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持OCR提取印刷或手写文字；标注用途是由题干场景推导，识别输出仍需人工复核。",
+      "supportsClaims": [
+        "OCR可生成手写文字识别候选"
+      ]
+    },
+    {
+      "evidenceId": "q157-evidence-04",
+      "sourceId": "python-language-reference-q157",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://docs.python.org/3/reference/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "The Python Language Reference"
+      },
+      "excerpt": "This reference manual describes the syntax and “core semantics” of the language.",
+      "excerptSha256": "sha256:f63dc3cb752a96d3ac623e11857f2e24e25973a9a4315d838e7900c6dda599ef",
+      "sourceArtifactSha256": "sha256:957d92e74ee0cdb133688266230266e727d343796e97385a1cb54f79bc063f59",
+      "localRelativePath": "data/ai-trainer-content/questions/q157/evidence/official-annotation-assistance.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "仅支持Python是具有语法与核心语义的编程语言；初检功能由题干所述程序用途确定，不把Python本身称为专用标注软件。",
+      "supportsClaims": [
+        "Python是实现自定义初检程序的通用语言载体"
+      ]
+    },
+    {
+      "evidenceId": "q157-evidence-05",
+      "sourceId": "mathworks-deep-learning-toolbox-q157",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.mathworks.com/help/deeplearning/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Deep Learning Toolbox"
+      },
+      "excerpt": "Design, train, analyze, and simulate deep learning networks",
+      "excerptSha256": "sha256:5c488561fbfe83dc09fa96f2698f119556af96a60d87fbc782e0dbf5155c0dbf",
+      "sourceArtifactSha256": "sha256:957d92e74ee0cdb133688266230266e727d343796e97385a1cb54f79bc063f59",
+      "localRelativePath": "data/ai-trainer-content/questions/q157/evidence/official-annotation-assistance.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "直接支持工具箱的网络设计、训练、分析和仿真定位；不否认MathWorks其他产品可能提供标注应用。",
+      "supportsClaims": [
+        "题干中的MATLAB工具箱用途属于模型构建"
+      ]
+    },
+    {
+      "evidenceId": "q157-evidence-06",
+      "sourceId": "mathworks-deep-learning-toolbox-q157",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.mathworks.com/help/deeplearning/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Import and Build Deep Neural Networks"
+      },
+      "excerpt": "Build networks using command-line functions or interactively using the Deep Network Designer app",
+      "excerptSha256": "sha256:b67f98d94f27e1903ffce9ca541237b2187e0ef79be0439a67b4f7b95bb8d7f8",
+      "sourceArtifactSha256": "sha256:957d92e74ee0cdb133688266230266e727d343796e97385a1cb54f79bc063f59",
+      "localRelativePath": "data/ai-trainer-content/questions/q157/evidence/official-annotation-assistance.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持Deep Network Designer用于构建网络；本题按明确的“构造模型”用途判定，而非按软件品牌判定。",
+      "supportsClaims": [
+        "D的直接产物是网络模型而非标签"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "从数据到模型的生命周期",
+        "teachingPurpose": "先定位预标注、人工校订、初检和模型训练的先后关系。",
+        "visualElement": "顶部六节点横向流程，以箭头贯穿全图。"
+      },
+      {
+        "concept": "ASR与OCR候选标签",
+        "teachingPurpose": "展示工具的输入、候选输出和人工复核，避免把自动结果当金标准。",
+        "visualElement": "左侧音频转写时间戳和手写图像文字行的两条流程。"
+      },
+      {
+        "concept": "Python规则初检",
+        "teachingPurpose": "说明通用语言按具体用途可形成标注质检辅助工具。",
+        "visualElement": "标注JSON进入四项检查并输出错误清单，红色回流箭头返回人工修正。"
+      },
+      {
+        "concept": "建模工具边界",
+        "teachingPurpose": "突出网络构造不直接生成或校验当前数据标签。",
+        "visualElement": "红色边界内的神经网络层、设计/训练/分析/仿真图标和D叉号。"
+      },
+      {
+        "concept": "四选项输入输出比较",
+        "teachingPurpose": "用统一维度比较直接对象、产出、阶段和是否辅助标注。",
+        "visualElement": "底部A-D四行对比矩阵。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://docs.cloud.google.com/speech-to-text/docs/v1/speech-to-text-requests",
+          "decision": "rejected",
+          "reason": "官方文档提供转写与时间戳定义，但没有把ASR、OCR、初检和模型构建放在同一流程中比较。"
+        },
+        {
+          "sourceUrl": "https://www.mathworks.com/help/deeplearning/",
+          "decision": "rejected",
+          "reason": "官方页面只展示工具箱功能，无法解释与数据标注辅助工具的输入输出边界。"
+        }
+      ],
+      "rejectionSummary": "使用官方资料核验功能，生成横版白板按数据生命周期和直接产出比较四个选项。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q157/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q157/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:62b213fcb3e05ec680c50dfebbff50d62c5f658cb3db1839a5b29ff23b950864",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "data-relationship",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q157-teaching.webp",
+    "publishedWebpSha256": "sha256:256db22cc1c52cf824c3f0c93e1655949cb2c56e45af2523180c7698e5ce9d54",
+    "instructionalSummary": "横版板书以数据生命周期、三类标注辅助流程、模型构建边界和输入输出矩阵解释为什么选D。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "分析和封存盲答均绑定第157题输入。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "题号与q157目录一致。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者和盲审者身份分离，盲审未读取作者分析或身份。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "四项均按直接对象、输出和工程阶段分析。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "预标注、ASR、OCR、初检和模型构建均具备定义、机制、边界和关联概念。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "Google、Microsoft、Python和MathWorks官方资料均有定位、逐字摘录和完整哈希。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "官方资料直接支持ASR转写、OCR手写提取和Deep Learning Toolbox网络构建定位。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书把三类标注辅助与模型构建置于同一数据生命周期比较。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "1600×1000源图、提示词和WebP路径及哈希完整。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "图中A/B输出候选、C输出错误清单、D输出模型，边界准确。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "原答案、作者答案、盲审答案和计分答案均为D。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "无需纠错，原新答案均为D。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "未发现HTML注入、凭据、隐私或不安全链接。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:bec63b66e5dc1e90a15dfc61a7cbe0ed97ad4fa3a3376a5b514687b8d75a8e1e",
+    "independentAnswerContentHash": "sha256:94226da211c7527155c69cde0aaa5e535d081d17ef8e17944228bcfc3cc2d6af",
+    "reviewContentHash": "sha256:940fb979d7f84e5b251bd557cfc8e1a51752436fa60914ca146be09a6709b990",
+    "reviewedContentHash": "sha256:bec63b66e5dc1e90a15dfc61a7cbe0ed97ad4fa3a3376a5b514687b8d75a8e1e",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-16T23:25:00+08:00"
+}

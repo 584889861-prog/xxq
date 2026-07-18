@@ -1,0 +1,16 @@
+Source: UC Berkeley CS 188, Model-Free Learning
+URL: https://inst.eecs.berkeley.edu/~cs188/textbook/rl/mfl.html
+Retrieved: 2026-07-16T03:49:22.8590541+08:00
+Section: Temporal Difference Learning
+
+Temporal difference learning (TD learning) uses the idea of learning from every experience, rather than simply keeping track of total rewards and number of times states are visited and learning at the end as direct evaluation does.
+
+At each time step, an agent takes an action from state s, transitions to a next state s', and receives a reward. The sampled one-step target is
+
+sample = R(s, pi(s), s') + gamma V^pi(s')
+
+and the estimate is updated by
+
+V^pi(s) <- (1-alpha)V^pi(s) + alpha * sample.
+
+TD learns at every step from the iteratively updated estimate V^pi(s') instead of waiting until the end of the episode.

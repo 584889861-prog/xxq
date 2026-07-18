@@ -1,0 +1,21 @@
+第198题证据包：内存与外存的存取速度
+
+[Brown University CSCI 0300 — Caching and the Storage Hierarchy]
+URL: https://cs.brown.edu/courses/csci0300/2021/notes/l09.html
+定位: The Storage Hierarchy，表格及其后两段
+短摘录1: harddisk and flash/SSD are also much slower to access than memory.
+短摘录2: DRAM (main memory) ... 60 ns; SSD ... 60 µs; Hard disk ... 4–13 ms.
+用途边界: 这些数值是课程给出的代表值，不是所有设备的固定指标；它们用于说明同机典型层级的数量级差异。
+
+[Brown University CSCI 0300 — Cache definition]
+URL: https://cs.brown.edu/courses/csci0300/2021/notes/l09.html
+定位: S2: Caching and the Storage Hierarchy
+短摘录: a cache is a small amount of fast storage used to speed up access to larger, slower storage.
+用途边界: 支持存储层次和局部性机制；缓存命中不能把外存介质本身的存取速度改成与内存相同。
+
+[MIT OpenCourseWare 6.004 — The Memory Hierarchy]
+URL: https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c14/c14s1/
+定位: The Memory Hierarchy
+用途: 旁证寄存器、缓存、主存和二级存储构成按速度、容量与成本折中的层次。
+
+结论: 在同一台计算机、比较典型主存与二级/外部存储介质的存取延迟时，内存更快，答案C。实际应用的总耗时还会受缓存、访问模式、队列和带宽影响，但不改变题目所考的层级结论。

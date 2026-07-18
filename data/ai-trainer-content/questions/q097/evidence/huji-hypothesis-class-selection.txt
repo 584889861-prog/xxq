@@ -1,0 +1,14 @@
+Source: Understanding Machine Learning: From Theory to Algorithms
+Authors: Shai Shalev-Shwartz; Shai Ben-David
+Publisher: Cambridge University Press; author-hosted at Hebrew University of Jerusalem
+URL: https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/understanding-machine-learning-theory-algorithms.pdf
+Locator: PDF physical pages 35–36, section 2.3 “Empirical Risk Minimization with Inductive Bias”
+Retrieved: 2026-07-16T04:49:29.6526695+08:00
+
+Exact excerpts:
+1. Formally, the learner should choose in advance (before seeing the data) a set of predictors. This set is called a hypothesis class and is denoted by H.
+2. Each h ∈ H is a function mapping from X to Y.
+3. For a given class H, and a training sample, S, the ERM_H learner uses the ERM rule to choose a predictor h ∈ H, with the lowest possible error over S. Formally, ERM_H(S) ∈ argmin_{h∈H} L_S(h),
+4. ERM_H(S) ∈ argmin_{h∈H} L_S(h).
+
+Use boundary: 用于说明假设空间是候选预测器/模型集合，学习选择的是其中的 h，而 X、Y 是映射的定义域与值域。该段是监督分类与 ERM 框架，不把经验风险最小化说成所有监督算法唯一策略。

@@ -1,0 +1,11 @@
+来源：TensorFlow 官方文档
+标题：Using the SavedModel format
+URL：https://www.tensorflow.org/guide/saved_model
+检索日期：2026-07-16T07:47:34.1280519+08:00
+
+必要摘录：
+A SavedModel contains a complete TensorFlow program, including trained parameters (i.e, tf.Variables) and computation.
+It does not require the original model building code to run, which makes it useful for sharing or deploying with TFLite, TensorFlow.js, TensorFlow Serving, or TensorFlow Hub.
+
+核验说明：
+TensorFlow 官方 SavedModel 指南说明其包含参数与计算，无需原始建模代码即可运行，并可面向 TFLite、TensorFlow.js、TensorFlow Serving 或 TensorFlow Hub 分享和部署。摘录用于解释跨平台部署链；不把格式可用性等同为任意自定义算子、版本或目标环境都无需兼容性验证。官方页面同时提示模型是代码，不应加载不可信模型。

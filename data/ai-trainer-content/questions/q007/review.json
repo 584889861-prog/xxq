@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 7,
+  "inputContentHash": "sha256:60e9ef4af67390d77dc130b326a01a36bd16fb59e6d629fbcb590a41de622895",
+  "authorAgent": "author:q007-input-device-flow-research",
+  "reviewerAgent": "reviewer:blind-q007-fresh",
+  "reviewedContentHash": "sha256:a41e675d4e4b6874c6d10a9777319105613080f31d395e9c175ed19168a53d28",
+  "independentAnswerDocumentHash": "sha256:26997d5700f67a8a29aa9f0c7c24b4660090d64af46c9aa5893e0d42f07e3230",
+  "independentAnswer": "A",
+  "authorProposedAnswer": "A",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "不可变 input.json 的精确题面为单选题“以下属于输入设备的是（ ）。”，选项依次为 A鼠标、B扬声器、C中央处理器、D显示器，sourceAnswer 为 A；仓库 computeInputContentHash 复算得到 sha256:60e9ef4af67390d77dc130b326a01a36bd16fb59e6d629fbcb590a41de622895，与输入、作者分析和封存盲答完全一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "不可变输入、作者分析、封存盲答和本复核文档的 questionNumber 均为 7，目录为 q007；提示词、源图和正式教学图也均使用 q007。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者为 author:q007-input-device-flow-research，复核者为 reviewer:blind-q007-fresh，角色前缀、身份和值均不同；复核者先通过唯一盲审入口取得题面并以 Intel 与 IBM 技术资料独立确定 A，封存后才读取作者分析、来源目录、证据和图片。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "optionAnalyses 完整覆盖 A、B、C、D：A鼠标把位移、点击和滚轮送入计算机，B扬声器把音频结果送给人，C中央处理器执行指令并处理数据，D普通显示器把画面送给人；每项均给出明确结论、信息方向与角色边界。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "8 组术语均包含 definition、mechanism、boundary 和 relatedConcepts，覆盖输入设备、输出设备、鼠标、中央处理器、内存缓冲区、HID输入报告、设备驱动与接口、主功能分类与复合设备；各术语对主数据方向、接口实现差异和复合设备边界均有明确限定。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "10 条证据的 evidenceId、sourceId、HTTPS URL、位置、短摘录、excerptSha256、retrievedAt、usageBoundary、evidenceUse 和 supportsClaims 均齐全，10/10 摘录哈希复算一致，5 个 sourceId 均存在于来源目录且证据用途落在 allowedEvidenceUses 内。主要答案事实来源 tsinghua-press-computer-basics-second-edition-ch1 已登记为 status=available、mediaType=application/pdf，landingPageUrl 与 artifactUrl 均指向清华大学出版社官方 HTTPS PDF；目录现已保存 artifactSha256=sha256:ac3a4c846d97c64a88d34577d9d742b81e758343e290cee493a1922017e103e9，与作者两次独立下载和复核者本轮再次下载的 1090358 字节文件完全一致。目录 verification 同时记录 HTTP 200、媒体类型、PDF 魔数、页数、版式、核验时间和用途边界；物理第13、17、38页已渲染目视命中摘录。分析内 sourceArtifactPath 与 sourceArtifactSha256 同为 null，符合证据二进制未保存时两者均为空的规则。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "清华大学出版社样章直接把鼠标列为常见输入设备并称其为主要输入设备之一，同时把显示器、扬声器列为视频或音频输出设备，把CPU界定为运算器与控制器组成的核心部件；中国药科大学官方考试范围独立列出鼠标器为输入设备、显示器为输出设备。USB-IF和Microsoft Learn原文准确支撑HID字段语义、报告缓冲与解析示例，作者也明确限定其为常见实现而非输入设备定义本身。题库通知只承担 question-provenance，没有越权支撑答案。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "6 项 conceptBindings 均能在板书中找到对应可见结构：输入与输出方向箭头、人的动作到鼠标传感器和按键再到编码与USB或无线传输的流程、驱动和内存缓冲及CPU或应用处理链、输入处理存储输出角色环、A至D实体对照卡、触摸屏双向与普通显示器单向边界、原答案到独立核对再到计分答案的审计夹板。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "generated-board 使用 ai-board-v1，提示词、PNG 源图和正式 WebP 均为仓库相对路径且文件存在。PNG 与 WebP 同为 1672×941，实算哈希分别为 sha256:ea2b8b62dfdddbbe48c99b5fa25ec49bc9aba999645cb464a3f8742121839c12 和 sha256:bd90e7e8b702957729ef4cdb2326bb3fc3dbefcf014bb9c0bdde1ca94e69cafb，与作者声明一致；提示词文件实算哈希为 sha256:4fe2a01eb49f656696d8d040df1633a97b67b84166da7d9285736ab01bd253d1。requiredStructures 除 arrows 外还包含 flow、process、structure、comparison、entities、relationships 和 data-relationship 等实质结构。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "源 PNG 与发布 WebP 目视内容一致，中文清晰，无乱码。板书以相对计算机的信息主方向区分角色，正确呈现鼠标输入、扬声器和普通显示器输出、CPU处理；鼠标链把USB和无线画成可选分支，并把驱动、缓冲、处理标为教学抽象。底部明确触摸屏显示输出与触控输入可并存，同时注明本题D只写普通显示器，不能擅加触控功能，答案审计保持 A。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "不可变输入 sourceAnswer、作者 originalAnswer、proposedAnswer、gradingAnswer、封存盲答 independentAnswer、A项分析、解释结论、记忆提示、教学板书和本复核 gradingAnswer 均为 A；盲答与作者答案一致，无静默换答、选项错位或答案分歧。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者 answerDecision.status 为 confirmed；correction.required=false，correction.originalAnswer 与 correction.newAnswer 均为 A，reason 为 null 且 evidenceIds 为空，符合原答案无需修正的审计契约。来源目录哈希问题不改变题目计分答案。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "作者分析、证据、提示词、视觉说明和盲答均未发现 HTML 标签、仓库外路径、父目录跳转、密钥、Cookie、内部地址或敏感个人信息；证据 URL 全部使用 HTTPS，教学图无官方徽标、机构 Logo、二维码、水印或危险操作引导。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "A",
+    "reason": "独立盲答、作者答案与原计分答案一致为 A。清华大学出版社样章直接把鼠标列为常见输入设备和主要输入设备之一，把显示器、扬声器列为视频或音频输出设备，并把中央处理器界定为运算器与控制器组成的核心处理部件；中国药科大学课程范围及 USB-IF、Microsoft Learn 官方技术文档分别交叉支持设备分类和输入报告机制。作者准确区分鼠标输入、CPU处理、显示器与扬声器输出，并保留触摸屏可兼具输入输出而普通显示器不能擅加触控功能的边界。原 finding 所指的出版社 PDF 下载物哈希已经写入来源目录，实时下载、目录元数据、摘录页、证据用途、术语、选项、视觉绑定、教学资产和安全检查均通过，13项质量门禁全部成立，无需纠错或裁决。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-14T07:15:32.6072497+08:00"
+}

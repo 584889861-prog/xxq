@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 56,
+  "inputContentHash": "sha256:70eb99d306aa9f07a3ae55fe095720e720a5fb256426c6f0d503f77e5d1e6ae3",
+  "authorAgent": "author:q056-acoustic-quantities-boundary-20260715",
+  "reviewerAgent": "reviewer:q056-zero-contact-blind",
+  "reviewedContentHash": "sha256:ea89f0f7633d749b5aa25aff71751ce5f0e34334d657a6efc789559309719aa4",
+  "independentAnswerDocumentHash": "sha256:1f3ac346694893bed21e99eaf344afeb5d0050684048440de8c5fcef9b6fa77b",
+  "independentAnswer": "B",
+  "authorProposedAnswer": "B",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "锁定input、analysis及不可改写的封存盲答均登记同一inputContentHash sha256:70eb99d306aa9f07a3ae55fe095720e720a5fb256426c6f0d503f77e5d1e6ae3；题干、A至D选项键值、顺序及历史原答案B一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "input、analysis、封存盲答、q056-evidence-01至11、v2提示词、PNG源图及正式WebP均绑定第56题；证据主题、资产内容和固定相对路径一致，未发现跨题材料。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份author:q056-acoustic-quantities-boundary-20260715与复核身份reviewer:q056-zero-contact-blind相互分离；reviewerAgent完全匹配sealed中的实际身份。独立答案B在读取作者分析、历史答案和证据前形成并封存，本阶段未改写封存文件。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "作者完整审查A至D：A由介质性质与温度影响声速的证据支持；B在同介质固定条件下由λ=v/f直接反证，跨介质边界也不能支持无条件正比；C准确对应平衡位置到最大位移的振幅定义；D由能量改变和传播衰减证明振幅可变。四项结论互斥且唯一错误项为B。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "十个术语条目均含定义、机制、边界和关联概念，覆盖声波、传播介质、声速v、频率f、波长λ、v=fλ、振幅A、位移/声压振幅、衰减与阻尼、跨介质频率连续；同介质近似、色散、多普勒和特殊边界均有适当限制。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "11条证据均有稳定evidenceId、sourceId、官方或同行评审开放教材HTTPS来源、网页章节、逐字摘录、excerptSha256、工件哈希、本地路径、获取时间、用途边界和supportsClaims。11/11摘录哈希及4/4本地HTML工件哈希复算一致；4个sourceId在source-catalog中各唯一出现一次，目录路径、工件哈希和answer-fact授权全部匹配。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "OpenStax第17.2节直接说明声速由介质刚性/可压缩性与密度共同决定、给定介质温度影响声速、v=fλ、声波频率与声源一致、固定条件下频率越高波长越短，以及跨介质声速改变而频率通常保持；第13.2节直接定义振幅并区分振幅、传播速度与波能；第17.1节说明声波振幅随距离因能量扩散而减小。NOAA海洋材料独立交叉印证温度影响水中声速。证据完整支持A、B、C、D及所用边界，没有超出用途声明。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "七项conceptBindings均可在v2板书中定位：音叉波形标出v、f、λ、A与公式；同介质低频/高频管展示f增λ减；介质实体和冷暖空气展示v差异；空气—水界面展示同频跨界；小/大振幅及传播衰减展示C、D；A-D矩阵逐项映射；底部给出先定介质和温度、再定v并使用λ=v/f、振幅单独判断的流程。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "prompt-v2、PNG源图和正式WebP均存在并可正常解码；两图均为1600×1000、sRGB三通道。PNG实算哈希为sha256:dc7e9404889a037f20ab79a7c9197e99527e6abc325ceeb3710482b213d646f8，WebP实算哈希为sha256:1306eb58546decd640ac2e8e8f01f11e433e21e875269799a123f7b549ae8092，与analysis登记完全一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "逐项目视PNG和WebP确认：同介质低频波周期少、λ长，高频波周期多、λ短且v箭头相同；冷空气同频时v低、λ短，暖空气v高、λ长；空气—水跨界频率保持同一节拍，空气侧v低、λ短，水侧v高、λ长。振幅从平衡线量到最大位移，能量旋钮和传播衰减正确表达A可变。A/C/D为绿勾、B为红叉，底部结论为错误项B；无乱码、波长方向反转或错误选项映射。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "封存独立答案、作者originalAnswer、proposedAnswer、gradingAnswer及视觉结论均为B；作者status=confirmed，本复核answerComparison=agrees、verdict.gradingAnswer=B，不存在答案差异或静默改答。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者correction.required=false，originalAnswer与newAnswer均为B，reason为null且evidenceIds为空；这是对历史答案的确认，不属于答案纠正。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "input、analysis、封存盲答、提示词、证据与资产登记仅使用纯文本、公开HTTPS地址及仓库相对路径；未发现HTML注入、父目录跳转、仓库外绝对路径、密钥、Cookie、内部地址、个人敏感信息或危险执行指令。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "B",
+    "reason": "独立盲答、作者结论与历史答案一致为B。OpenStax明确给出v=fλ，并直接说明在给定介质和固定条件下声速近似恒定、频率越高波长越短，因此B所称波长与发声频率成正比方向错误；声音跨介质时频率通常保持源频率，声速改变并使波长相应改变，也不能挽救B的无条件断言。A由介质性质、温度及NOAA实际水体材料共同支持；C准确复述平衡位置到最大位移的振幅定义；D由波能变化和传播衰减得到直接支持。术语、11条证据、4份工件、来源目录、v2板书语义及PNG/WebP资产完整性均通过复核，唯一错误项可稳定判定为B。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-15T12:16:45.7808183Z"
+}

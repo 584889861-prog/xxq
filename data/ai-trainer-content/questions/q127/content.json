@@ -1,0 +1,312 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 127,
+  "inputContentHash": "sha256:443585da9397717295762f2cdc3c3e4518eadf1d46f4127bf4d4ff8c484569cf",
+  "authorAgent": "author:q127-tensorflow-debugging-20260716",
+  "reviewerAgent": "reviewer:q127-zero-contact-blind-20260716",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "C",
+  "authorAnswer": "C",
+  "reviewerAnswer": "C",
+  "finalAnswer": "C",
+  "gradingAnswer": "C",
+  "correction": {
+    "required": false,
+    "originalAnswer": "C",
+    "newAnswer": "C",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "机器学习与深度学习",
+    "knowledgePoint": "模型训练与评估",
+    "secondaryChapter": null,
+    "difficulty": "中等",
+    "tags": [
+      "TensorFlow",
+      "调试",
+      "eager execution",
+      "tf.function",
+      "分布式训练"
+    ]
+  },
+  "explanation": {
+    "examPoint": "TensorFlow 的相对局限是调试复杂度：TF1 图模式以及 TF2 的 tf.function/分布式执行使逐步定位更困难；TF2 eager 和官方工具显著改善但不消除所有边界。",
+    "reasoningSteps": [
+      "TF2 默认 eager，可逐步检查形状、类型和值。",
+      "tf.function 为性能和可移植性构建图，需用 tf.print 或 run_functions_eagerly 辅助调试。",
+      "分布式策略通常最适合 tf.function，TPUStrategy 不支持 eager，因此跨副本/设备日志与复现增加难度。",
+      "Debugger V2 可记录 eager、图构建、图执行、张量值和 Python 栈，并支持 MirroredStrategy，说明困难是相对的。",
+      "支持多种语言、快速修改、开源是特性或优势，不是题干所问局限。"
+    ],
+    "terminology": [
+      {
+        "term": "eager execution",
+        "definition": "操作立即执行并返回结果的执行模式。",
+        "mechanism": "可按步骤检查张量形状、类型和值。",
+        "boundary": "tf.function、tf.data 转换和部分分布式场景仍有图执行约束。",
+        "relatedConcepts": [
+          "tf.function",
+          "tf.print"
+        ]
+      },
+      {
+        "term": "tf.function",
+        "definition": "将 Python 函数追踪并编译为 TensorFlow 图的装饰器。",
+        "mechanism": "图可复用以获得性能与可移植性。",
+        "boundary": "Python print/调试器与运行时图执行存在时机差异。",
+        "relatedConcepts": [
+          "graph execution",
+          "run_functions_eagerly"
+        ]
+      },
+      {
+        "term": "Debugger V2",
+        "definition": "TensorBoard TensorFlow 调试工具。",
+        "mechanism": "记录执行历史、图、张量值及代码位置。",
+        "boundary": "工具缓解而非宣称消除分布式和设备日志复杂度。",
+        "relatedConcepts": [
+          "TensorBoard",
+          "MirroredStrategy"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "TensorFlow 文档与生态支持 Python 等多语言接口；“支持多种语言”描述能力，不是局限。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "eager 与高层 API 支持快速迭代修改；该项是便利性而非调试局限。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "correct",
+        "reason": "图构建、tf.function tracing、设备/副本执行和特定分布式限制使调试相对困难；官方提供多种工具但未使其绝对消失。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "TensorFlow 是开源机器学习框架；开源属性不是局限。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "eager execution",
+      "tf.function 图执行",
+      "tf.print",
+      "TensorBoard Debugger V2",
+      "tf.distribute.Strategy"
+    ],
+    "commonPitfalls": [
+      "把“调试困难”理解为完全无法调试",
+      "忽略 tf.function 与 tf.data 的图边界",
+      "把开源或快速修改误判为局限",
+      "忽略 TPUStrategy 的 eager 限制"
+    ],
+    "memoryAid": "先 eager 看值，图函数用 tf.print/Debugger V2；分布式看副本与 worker 日志，故调试是相对更难。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q127-evidence-01",
+      "sourceId": "tensorflow-effective-tf2-q127",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/guide/effective_tf2",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Debugging"
+      },
+      "excerpt": "Use eager execution to run your code step-by-step to inspect shapes, data types and values.",
+      "localRelativePath": "data/ai-trainer-content/questions/q127/evidence/tf-effective-debugging.md",
+      "usageBoundary": "支持 eager 逐步调试及 run_functions_eagerly；不绝对化。",
+      "excerptSha256": "sha256:6b088f48056f9ae92f5e904aa6768e49005ce9faa4f2fa9286607f411700bdd7",
+      "sourceArtifactSha256": "sha256:dd7be364f0a1edd5bcc6512d050a9f035c6f191b6587cd006329699418a35ff7",
+      "retrievedAt": "2026-07-16T11:20:00+08:00",
+      "supportsClaims": [
+        "Use eager execution to run your code step-by-step to inspect shapes, data types and values."
+      ]
+    },
+    {
+      "evidenceId": "q127-evidence-02",
+      "sourceId": "tensorflow-function-guide-q127",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/guide/function",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Debugging"
+      },
+      "excerpt": "tf.print calls will execute every time, and can help you track down intermediate values during execution.",
+      "localRelativePath": "data/ai-trainer-content/questions/q127/evidence/tf-function-debugging.md",
+      "usageBoundary": "支持图函数调试手段。",
+      "excerptSha256": "sha256:2762e6ab2930d6f19716416078dc28c43fde6980529339275d28a3dae32840f6",
+      "sourceArtifactSha256": "sha256:b619b18cb5f4351b2be78fb95e3bbd8a18cfe93cd910714c953c4872d49a68ef",
+      "retrievedAt": "2026-07-16T11:20:00+08:00",
+      "supportsClaims": [
+        "tf.print calls will execute every time, and can help you track down intermediate values during execution."
+      ]
+    },
+    {
+      "evidenceId": "q127-evidence-03",
+      "sourceId": "tensorflow-distributed-training-q127",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/guide/distributed_training",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Execution modes"
+      },
+      "excerpt": "tf.distribute.Strategy intends to support both these modes of execution, but works best with tf.function.",
+      "localRelativePath": "data/ai-trainer-content/questions/q127/evidence/tf-distributed-debugging.md",
+      "usageBoundary": "限定分布式/TPUStrategy边界。",
+      "excerptSha256": "sha256:567618e023f13a5668db99f75799f2eaf6d1de1d97e49ab818bfca1f597290d7",
+      "sourceArtifactSha256": "sha256:00cc200c08a43c95a8e947fae01c0b18e9f9fe40bff59aed7a45353d7f00eb4e",
+      "retrievedAt": "2026-07-16T11:20:00+08:00",
+      "supportsClaims": [
+        "tf.distribute.Strategy intends to support both these modes of execution, but works best with tf.function."
+      ]
+    },
+    {
+      "evidenceId": "q127-evidence-04",
+      "sourceId": "tensorflow-debugger-v2-q127",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/tensorboard/debugger_v2",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "TF2 debugging"
+      },
+      "excerpt": "In TF2, it includes the full history of eager execution, graph building performed by @tf.function, the execution of the graphs, the tensor values generated by the execution events, as well as the code location (Python stack traces) of those events.",
+      "localRelativePath": "data/ai-trainer-content/questions/q127/evidence/tf-debugger-v2.md",
+      "usageBoundary": "说明官方工具缓解困难。",
+      "excerptSha256": "sha256:86ff07de6b9f0f340c1615696aac197cfe88b7f100d2df1cc43601f429d1c077",
+      "sourceArtifactSha256": "sha256:52d2be91d2f6df04cd65de1a4e77f0f25a96090d0744df84dca0af31f349bfdd",
+      "retrievedAt": "2026-07-16T11:20:00+08:00",
+      "supportsClaims": [
+        "In TF2, it includes the full history of eager execution, graph building performed by @tf.function, the execution of the graphs, the tensor values generated by the execution events, as well as the code location (Python stack traces) of those events."
+      ]
+    },
+    {
+      "evidenceId": "q127-evidence-05",
+      "sourceId": "tensorflow-github-q127",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://github.com/tensorflow/tensorflow",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Repository description"
+      },
+      "excerpt": "An Open Source Machine Learning Framework for Everyone",
+      "localRelativePath": "data/ai-trainer-content/questions/q127/evidence/tf-open-source.md",
+      "usageBoundary": "仅支持开源属性。",
+      "excerptSha256": "sha256:0af972a3d4937ebb7c4668a0f9e93e71ed54743629cdef8c6e8c3352ccd49ee5",
+      "sourceArtifactSha256": "sha256:dfba5c95b3ecdcfa619c630565e9ba9160be232992ea680ba6c17a9164c273c3",
+      "retrievedAt": "2026-07-16T11:20:00+08:00",
+      "supportsClaims": [
+        "An Open Source Machine Learning Framework for Everyone"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "调试模式对比",
+        "teachingPurpose": "比较图模式与 eager 调试",
+        "visualElement": "双栏流程"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.tensorflow.org/guide/effective_tf2",
+          "decision": "rejected",
+          "reason": "官方页面为文字指南，未覆盖全部选项对比。"
+        }
+      ],
+      "rejectionSummary": "未找到覆盖全部考点的现成图"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "q127-tensorflow-debugging-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q127/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q127/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:21f07b63eacb651c0391aa73636a466d82e3d5b233cbda75e4df680aa54fa2db",
+      "requiredStructures": [
+        "flow",
+        "comparison",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q127-teaching.webp",
+    "publishedWebpSha256": "sha256:48432eb753e4a3a358661fdf0ef6b8950de5defc76090ffc130bd200f67887b2",
+    "instructionalSummary": "板书展示 CPU/GPU 分叉、Python/OS/架构兼容矩阵、venv 隔离及多机 Docker 部署边界。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "题目输入、analysis与独立答案均记录sha256:443585da9397717295762f2cdc3c3e4518eadf1d46f4127bf4d4ff8c484569cf。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "题号为127。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者与复核者身份不同。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A支持多种语言、B可以快速修改、C调试困难、D开源逐项核对。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "eager execution、tf.function tracing、tf.print、tf.distribute与Debugger V2边界均覆盖。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "5份TensorFlow官方证据均含URL、章节摘录、excerptSha256与sourceArtifactSha256。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "官方资料支持TF1图模式及TF2 tf.function/分布式相对调试复杂度；同时证明TF2 eager与Debugger V2改善调试，A/B/D为能力或优势。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "1600x1000板书展示TF1 Graph+Session、TF2 Eager、tf.function tracing、tf.distribute复杂度、四选项对比及结论C。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "teaching-source.png sha256:21f07b63eacb651c0391aa73636a466d82e3d5b233cbda75e4df680aa54fa2db；published WebP sha256:48432eb753e4a3a358661fdf0ef6b8950de5defc76090ffc130bd200f67887b2；尺寸1600x1000。5份证据文件哈希已由analysis逐项记录。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "视觉明确调试困难是图执行与分布式场景相对局限，未绝对化，且注明TF2 Eager改善。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "原始答案、analysis proposed/grading、独立答案均为C。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "answerDecision.status为confirmed，correction.required为false。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "未发现敏感信息或不安全内容。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:122928560920759f8cda7899b32dec467d4011fe4d3a1160a839d1a73326cb66",
+    "independentAnswerContentHash": "sha256:76045d15b6cbfa534bef61a0ff069585b95844f824b8d41bf7c1cbf184802b18",
+    "reviewContentHash": "sha256:623d21dae6250fde1ec9b11c035f82e5ce91e776868e222286995f27a0075adb",
+    "reviewedContentHash": "sha256:122928560920759f8cda7899b32dec467d4011fe4d3a1160a839d1a73326cb66",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-16T12:30:00+08:00"
+}

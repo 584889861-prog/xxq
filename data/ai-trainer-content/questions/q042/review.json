@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 42,
+  "inputContentHash": "sha256:5610e050dee2631ada21a897b36a13f6b7114b21b113e39ab99bb8411b2b8a5d",
+  "authorAgent": "author:q042-language-hierarchy-finish-20260715",
+  "reviewerAgent": "reviewer:q042-strict-blind",
+  "reviewedContentHash": "sha256:f0f016e60ec74a5410e35dac4914422f53744b384e18cdb66b967a9d8e9dec24",
+  "independentAnswerDocumentHash": "sha256:e9b02a72c99031ad116eac9d2b2b2d2b23a6ed5478b776a2a44760ea3eeed0de",
+  "independentAnswer": "A",
+  "authorProposedAnswer": "A",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "按题干、A至D选项和原答案A重新计算输入承诺，得到sha256:5610e050dee2631ada21a897b36a13f6b7114b21b113e39ab99bb8411b2b8a5d，与正式input、analysis及封存盲答一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "正式input、analysis、封存盲答、7条证据标识、PNG源图、正式WebP及本复核均锚定第042题，题干、选项键、选项文本和顺序一致。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份为author:q042-language-hierarchy-finish-20260715，复核者及封存身份为reviewer:q042-strict-blind；封存盲答声明authorAnalysisRead=false、authorIdentityKnown=false，作者与复核者角色分离。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "作者逐项覆盖A高级语言、B汇编语言、C传统机器语言和D微程序机器级，准确给出题给四项的稳定相对顺序D<C<B<A，并明确六层模型还可能另有第6级应用语言，结论没有泛化为所有模型的绝对顶层。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "计算机系统语言层次结构、虚拟机器、微程序机器级、传统机器级与ISA、汇编语言机器级、高级语言机器级、操作系统虚拟机、翻译/编译/汇编、解释与仿真共9个术语均包含定义、机制、边界和关联概念，并处理硬布线及跨级翻译等边界。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "7条证据均可由sourceId、HTTPS来源、物理页码、章节标题和本地相对路径回溯。三份PDF实测哈希分别为sha256:bdcb623d21baba16d7517f3d8cb5c1562f29900345491223f5ce6e4081172fa9、sha256:b58e59dc3d7897b240ff59a3ea6994d7e9893c48eb214107d7c86e94fa45fce8和sha256:822938c96a200dcd2e5106f55cc5a1c3b40f98879b8c3c2e94627013968cfd6b，与analysis及source-catalog一致；7个excerptSha256逐条重算全部一致，指定页面渲染后摘录均可定位。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "出版社五层表直接给出D=M0、C=M1、B=M3、A=M4；另一出版社教材给出D=第1级、C=第2级、B=第4级、A=第5级及更高的第6级应用语言，并明确传统机器指令可由微程序解释或由硬件直接实现；高校课件独立复核编译、汇编、微指令解释和硬件执行链。证据充分支持A为题给四项中最高。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "生图板书把四个选项绑定为连续实体阶梯，并同时使用代码/指令实体、寄存器与ALU、控制存储器、门电路、翻译齿轮、操作系统虚线桥、编号刻度尺和方向箭头，覆盖hierarchy、comparison、process、structure、entities及relationships，不是装饰性文字海报。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "PNG源图与正式WebP均存在且可解码，尺寸均为1600×1000、sRGB、无透明通道。PNG实测哈希sha256:f867e7456dc10032cdad8e341b50c638cc0286929694e001f2cc221914d83d61，WebP实测哈希sha256:eeb2f1e3f5bc0beebe8c2da0de71209943b7ebb00ca0aecadb9dadc975eb3bf4，均与analysis声明一致；生成提示文件存在且路径匹配。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "PNG与WebP目视语义一致，严格把D微程序置底、C传统机器ISA置其上、B汇编再上、A高级语言置顶并标注题给四项中最高；图中还正确呈现编译可到汇编或更低层、汇编到机器指令、采用微码时的微程序解释、硬件执行微指令、硬布线可绕过微程序级、操作系统层未列及五层/六层编号差异，未把层级高误写为速度快。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "input.sourceAnswer、analysis中的originalAnswer/proposedAnswer/gradingAnswer、封存独立答案以及板书结论均为A；作者和盲审复核者一致，答案表示没有分歧或静默变更。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "analysis明确记录原答案A、建议答案A、计分答案A和confirmed状态，correction.required=false，且原答案与新答案均保留为A；不存在需要第三方裁决的答案纠错、冲突或题干歧义。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "analysis、提示词及资产元数据未包含HTML、仓库外绝对路径、隐私信息、凭据或不安全URL；本地证据路径均为仓库相对路径，外部来源均使用HTTPS并由source-catalog限定用途。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "A",
+    "reason": "封存盲答与作者答案一致为A。五层与六层教材虽采用不同编号并可能在高级语言之上另列应用语言层，但对题给四项都保持D<C<B<A；编译、汇编、微程序解释和硬布线边界表述有直接证据，7条证据及两份教学图资产哈希完整一致，因此批准以A作为本题计分答案。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-15T06:22:14.409Z"
+}

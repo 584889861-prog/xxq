@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 156,
+  "inputContentHash": "sha256:4d3d990cd88cc4e9b742bf0fd806a2ba768cb40fc76298c2d80ba07841290e41",
+  "authorAgent": "author:q156-labeling-efficiency",
+  "reviewerAgent": "reviewer:q156-blind",
+  "reviewedContentHash": "sha256:452b156104bf991a9b4a21955d5f76a3fe2f8d39a28f1ccb2e7226ce1aeb82de",
+  "independentAnswerDocumentHash": "sha256:6c67aa2d420ecc9ced9538fa75ea5594512ebf599c5dc7ef040a3542d0356816",
+  "independentAnswer": "A",
+  "authorProposedAnswer": "A",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "分析与封存盲审文档均绑定第156题输入哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "题号156与q156目录一致。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "作者与盲审者身份不同，盲审声明未读取作者分析或身份。"},
+    "optionCoverageComplete": {"passed": true, "notes": "A-D四项均从综合效率、速度、复杂度和时延边界进行分析。"},
+    "terminologyComplete": {"passed": true, "notes": "标注效率、高质量数据集、人机协同和质量看板均具备定义、机制、边界及关联概念。"},
+    "evidenceTraceable": {"passed": true, "notes": "三份国家数据局官方资料均含HTTPS来源、章节定位、逐字摘录、本地证据包和SHA-256。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "官方资料直接支持效率低下痛点、高质高效目标、效率与精准度并重及自动框选量化成效。"},
+    "visualConceptBound": {"passed": true, "notes": "板书绑定标注闭环、四维效率指标、四选项边界以及工具—看板—返工关系。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "1600×1000源PNG、提示词和发布WebP路径及哈希均已登记。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "图示明确高效不等于只求快，并正确区分快捷、简单和实时的局部含义。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "独立答案、作者答案、原答案与计分答案均为A。"},
+    "correctionAuditComplete": {"passed": true, "notes": "无需纠错，correction.required为false且原新答案均为A。"},
+    "noUnsafeContent": {"passed": true, "notes": "未发现HTML注入、密钥、隐私或不安全链接。"}
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "A",
+    "reason": "盲审独立选择A并与作者一致；国家数据局一手证据、术语边界、逐项分析和横版板书均通过复核。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-16T23:05:00+08:00"
+}

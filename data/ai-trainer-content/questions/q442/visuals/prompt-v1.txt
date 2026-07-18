@@ -1,0 +1,10 @@
+Use case: scientific-educational
+Asset type: 人工智能训练师第442题解析板书图，16:9横向课堂黑板
+Primary request: 生成原创中文课堂黑板教学图，标题“TensorBoard 第442题｜此文件到底是什么？”。深绿色黑板、粉笔手绘、结构清楚、文字少而准确，不使用产品截图、Logo或水印。
+Main flow: 从左到右画训练代码 / Keras Callback / tf.summary → Summary Writer → logdir 容器 → TensorBoard → 三个独立面板 Graph、Scalars、Profile。
+Log data split: logdir 必须明确分成两类数据。第一类 `events.out.tfevents...`，标“图摘要 / 标量摘要”；第二类 `plugins/profile/...`，标“另行采集的性能剖析数据”。不要画成一个普通 event file 天然包含全部三类信息。
+Panels: Graph 面板画层级节点和有向边，标签“模型结构，需要已记录的图数据”。Scalars 面板画 loss、accuracy、training speed 折线，标签“训练指标 / 速度”。Profile 面板画 CPU/GPU 时间轴、耗时条和瓶颈标记，标签“需先采集 profile 数据”。
+Reference audit: 中央画红色放大镜和问号“此文件？”，从问号分三条判断路径：明确是受支持日志且含对应数据 → 条件下 A 正确；任意文件或缺少对应数据 → A 不成立；当前题面没有先行词 → AMBIGUOUS，暂停计分。
+Capability matrix: 右侧画能力矩阵：图摘要 → Graph；标量摘要 → Scalars；已采集剖析数据 → Profile；未知文件 → 无法判断。
+Final audit: 底部结论条逐字写“原答案：A”“当前不可变题面：指代缺失，gradingAnswer = null”“若补明‘此文件为含相应数据的 TensorBoard 日志’，条件答案才是 A”。
+Style: 至少包含流程、层级、对比、实体、关系和箭头；专业词拼写准确；“此文件？”必须是主视觉问题，Graph、Scalars、Profile 的数据来源分开，同时呈现 A 成立条件、A 不成立条件和当前 ambiguous。避免纯文字海报、装饰人物、截图、Logo和水印。

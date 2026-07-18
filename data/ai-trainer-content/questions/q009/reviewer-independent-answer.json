@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 9,
+  "inputContentHash": "sha256:c9a6d35bf391f5094e9dab404fa53b92a38020a430eb467aafb39b6cdcded78f",
+  "reviewerAgent": "reviewer:blind-q009-fresh",
+  "reviewStage": "blind-independent-answer",
+  "independentAnswer": "C",
+  "confidence": "high",
+  "rationale": "答案为 C。操作系统是位于硬件与应用之间的系统软件，统一管理和分配处理器、内存、文件与输入输出设备等计算机资源，并向上层程序提供服务。A键盘和B鼠标是把用户操作送入计算机的输入硬件，不是管理软硬件资源的程序；D应用系统面向具体业务并通过操作系统取得运行环境和资源，不能替代操作系统承担全局资源管理。证据 E1：URL=https://www.ibm.com/think/topics/operating-systems；逐字摘录=“An operating system (OS) is a collection of software that manages a computer’s hardware and applications by allocating resources, including memory, CPU, input/output devices and file storage.”；excerptSha256=sha256:d404a4537671dc2657f165a31146440cdb8ed636f0aa7de3f21ad45f32547b0c；使用边界=用于直接确认操作系统以软件集合形式管理硬件、应用和关键资源，不把某个具体厂商操作系统的实现细节外推为全部系统的唯一机制。证据 E2：URL=https://www.ibm.com/docs/en/i/7.6.0?topic=operations-i-concepts；逐字摘录=“IBM i is the operating system for the IBM i platform. It manages hardware and software resources, and provides an interface that you can use to work with the system.”；excerptSha256=sha256:a86287acee4cdb3022a16bb814fe122d0b005c4967a2d255f3be4e9c493b8404；使用边界=用于以IBM i官方产品文档交叉确认操作系统管理硬件和软件资源并提供系统接口，该具体产品示例不限定其他操作系统的资源类型。证据 E3：URL=https://www.ibm.com/think/topics/operating-systems；逐字摘录=“User applications interact with the OS through system calls to create, manage and terminate processes and facilitate interprocess communication.”；excerptSha256=sha256:01ed75caaa8df9b9b6406409e0310fc69476e7a74af144fdcaaf9250dd57e086；使用边界=用于区分上层应用与操作系统的层级关系，仅说明应用通过系统调用使用操作系统服务，不声称所有应用接口都直接暴露为系统调用。",
+  "uncertaintyReasons": [],
+  "blindReviewDeclaration": {
+    "authorAnalysisRead": false,
+    "authorIdentityKnown": false,
+    "allowedInputs": [
+      "question",
+      "questionType",
+      "options"
+    ]
+  },
+  "createdAt": "2026-07-14T07:30:06.7649871+08:00"
+}

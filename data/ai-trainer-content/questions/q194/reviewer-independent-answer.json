@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 194,
+  "inputContentHash": "sha256:b18172ad9d08df83de7f9fb58a6ffbdc18a99e30273fdc9a227dfc7e7a122adc",
+  "reviewerAgent": "reviewer:q194-blind",
+  "reviewStage": "blind-independent-answer",
+  "independentAnswer": "B",
+  "confidence": "high",
+  "rationale": "XML名称和标签区分大小写，因此‘不区分大小写字母’不是真的。属性值应加引号，文档有且仅有一个根元素，非空元素需有匹配结束标签。",
+  "uncertaintyReasons": [
+    "空元素可使用name/形式的自闭合标签，但它仍属于规范的空元素标签，不改变B为唯一错误陈述。"
+  ],
+  "blindReviewDeclaration": {
+    "allowedInputs": [
+      "question",
+      "questionType",
+      "options"
+    ],
+    "authorAnalysisRead": false,
+    "authorIdentityKnown": false
+  },
+  "createdAt": "2026-07-17T00:00:00Z"
+}

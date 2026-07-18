@@ -1,0 +1,14 @@
+Source: TensorFlow
+Title: Multi-worker training with Keras
+Canonical URL: https://www.tensorflow.org/tutorials/distribute/multi_worker_with_keras
+Retrieved: 2026-07-16T02:06:47.255+08:00
+
+Section: Choose the right strategy
+
+All workers train over different slices of input data in sync, and aggregating gradients at each step.
+
+Section: Performance
+
+The best choice of collective implementation depends upon the number of GPUs, the type of GPUs, and the network interconnects in the cluster.
+
+Use boundary: These excerpts establish communication and network interconnects as performance-relevant in multi-worker supervised training. They do not imply that network bandwidth affects a purely local single-machine algorithm with no remote I/O.

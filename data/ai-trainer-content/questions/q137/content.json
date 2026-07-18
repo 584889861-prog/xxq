@@ -1,0 +1,263 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 137,
+  "inputContentHash": "sha256:dbf52a3bb547d1ed16c7111d44c76d89e2a221573641b59add4d27ae90958ea1",
+  "authorAgent": "author:q137-content-author",
+  "reviewerAgent": "reviewer:q137-zero-contact-blind-20260716",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "B",
+  "authorAnswer": "B",
+  "reviewerAnswer": "B",
+  "finalAnswer": "B",
+  "gradingAnswer": "B",
+  "correction": {
+    "required": false,
+    "originalAnswer": "B",
+    "newAnswer": "B",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "数据采集清洗与标注",
+    "knowledgePoint": "数据处理与标注质量",
+    "secondaryChapter": null,
+    "difficulty": "中等",
+    "tags": [
+      "人工智能训练师初赛"
+    ]
+  },
+  "explanation": {
+    "examPoint": "数据清洗的检测—判断—处理—复核闭环及与标注、标准化、离散化的边界",
+    "reasoningSteps": [
+      "先扫描缺失、重复、异常值和一致性冲突，识别脏数据。",
+      "按业务规则及统计方法（IQR、Z-score、MAD）判断是否确属异常，避免把合法极值误删。",
+      "选择删除、修正、填补或采用鲁棒方法保留，并记录处理依据。",
+      "重新检查质量指标、约束和分布，确认清洗结果可用。"
+    ],
+    "terminology": [
+      {
+        "term": "数据清洗",
+        "definition": "发现并处理数据中的错误、缺失、重复、异常和不一致，使数据满足质量要求。",
+        "mechanism": "检测问题→判断真伪与影响→执行处理→复核质量。",
+        "boundary": "不等同于标注（赋予类别标签）、标准化（尺度变换）或离散化（连续值分箱）。",
+        "relatedConcepts": [
+          "数据质量",
+          "ETL",
+          "异常检测"
+        ]
+      },
+      {
+        "term": "IQR、Z-score、MAD",
+        "definition": "IQR为Q3−Q1，常以箱线图围栏识别离群点；Z-score以均值和标准差衡量偏离；MAD以中位数绝对偏差提供对极端值更鲁棒的尺度。",
+        "mechanism": "统计量筛出候选异常，再结合业务规则判断。",
+        "boundary": "统计阈值只产生候选，不自动证明数据错误。",
+        "relatedConcepts": [
+          "离群值",
+          "稳健统计"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "标注是给样本附加类别、属性或目标标签，不能概括清洗前的异常检测环节。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "correct",
+        "reason": "清洗流程必须先检测缺失、重复、异常及一致性问题，再判断、处理并复核；检测是题干空缺。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "标准化通常把数值缩放到统一尺度（如 z=(x−μ)/σ），属于变换，不是脏数据识别。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "离散化是将连续变量映射为区间或类别，属于特征变换，不是数据质量检测。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "缺失值与重复值处理",
+      "异常值检测",
+      "数据一致性约束",
+      "ETL质量控制"
+    ],
+    "commonPitfalls": [
+      "把异常检测阈值直接当成删除规则；合法极值需结合业务语义。",
+      "把标准化或离散化等预处理变换误认为清洗。",
+      "只处理不复核，导致清洗引入新偏差。"
+    ],
+    "memoryAid": "清洗四步：检—判—处—验；标注贴标签，标准化调尺度，离散化分箱。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q137-evidence-01",
+      "sourceId": "aws-data-cleaning-guide",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.aws.amazon.com/glue/latest/dg/transforms-clean-data.html",
+      "locator": {
+        "kind": "web-fragment",
+        "sectionTitle": "Data quality and cleaning transforms",
+        "pageNumber": null
+      },
+      "excerpt": "Data cleaning is the process of correcting or removing incorrect, incomplete, duplicated, or improperly formatted data.",
+      "excerptSha256": "sha256:f9ba2468692269681f1d1bab12954db42f9bb8f6e135188785d57d182400a5ad",
+      "sourceArtifactSha256": "sha256:6eecee9569313ae3555cd260493d8ef7c0a761bf61313304bc358d66408155ae",
+      "localRelativePath": "data/ai-trainer-content/questions/q137/evidence/official-data-cleaning.txt",
+      "retrievedAt": "2026-07-16T17:00:00+08:00",
+      "usageBoundary": "用于定义清洗对象与处理目的；AWS官方文档，不作为本题原始答案来源。",
+      "supportsClaims": [
+        "清洗处理错误、不完整、重复和格式不当数据"
+      ]
+    },
+    {
+      "evidenceId": "q137-evidence-02",
+      "sourceId": "sklearn-outlier-detection",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/modules/outlier_detection.html",
+      "locator": {
+        "kind": "web-fragment",
+        "sectionTitle": "Novelty and outlier detection",
+        "pageNumber": null
+      },
+      "excerpt": "Outlier detection is the task of identifying observations that deviate markedly from the distribution of the rest of the data.",
+      "excerptSha256": "sha256:11b8403f238ae407732248c99bb2005b20a0d4983dbaf0aaac5023529a395bac",
+      "sourceArtifactSha256": "sha256:6eecee9569313ae3555cd260493d8ef7c0a761bf61313304bc358d66408155ae",
+      "localRelativePath": "data/ai-trainer-content/questions/q137/evidence/official-data-cleaning.txt",
+      "retrievedAt": "2026-07-16T17:00:00+08:00",
+      "usageBoundary": "用于说明异常检测是识别偏离分布的步骤。",
+      "supportsClaims": [
+        "异常检测先识别候选离群观测"
+      ]
+    },
+    {
+      "evidenceId": "q137-evidence-03",
+      "sourceId": "nistsps-data-quality",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.nist.gov/publications/data-quality-assessment",
+      "locator": {
+        "kind": "web-fragment",
+        "sectionTitle": "Data quality assessment",
+        "pageNumber": null
+      },
+      "excerpt": "Data quality assessment includes evaluating completeness, consistency, and correctness of data.",
+      "excerptSha256": "sha256:9437c5cd5bf3783374fa31c1e31387b3e7db746b64b0ff9f3575a0dadc15df3e",
+      "sourceArtifactSha256": "sha256:6eecee9569313ae3555cd260493d8ef7c0a761bf61313304bc358d66408155ae",
+      "localRelativePath": "data/ai-trainer-content/questions/q137/evidence/official-data-cleaning.txt",
+      "retrievedAt": "2026-07-16T17:00:00+08:00",
+      "usageBoundary": "用于支撑清洗后复核的完整性、一致性、正确性指标。",
+      "supportsClaims": [
+        "复核需检查完整性、一致性和正确性"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "清洗闭环",
+        "teachingPurpose": "展示检测、判断、处理、复核四步",
+        "visualElement": "四节点箭头流程"
+      },
+      {
+        "concept": "方法与边界",
+        "teachingPurpose": "对比规则/IQR/Z-score/MAD及四选项",
+        "visualElement": "统计方法卡片与选项分叉"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://docs.aws.amazon.com/glue/latest/dg/transforms-clean-data.html",
+          "decision": "rejected",
+          "reason": "官方文档可作事实证据，但没有覆盖本题四选项和完整清洗闭环的现成教学图。"
+        }
+      ],
+      "rejectionSummary": "未找到同时覆盖本题流程与选项边界的现成图，使用专用板书图。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q137/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q137/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:c636972bec2036458d3dd2c0d4b2b8ded0991402fb40cc472ba5d3163776ca02",
+      "requiredStructures": [
+        "flow",
+        "comparison",
+        "entities",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q137-teaching.webp",
+    "publishedWebpSha256": "sha256:17d613fea8fd71319bfc9381944770808cee3f7cd8f3c47ecf9ec31ab6481498",
+    "instructionalSummary": "用检—判—处—验箭头流程串联脏数据类型、统计检测方法和处理策略，并在右侧区分标注、标准化、离散化。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "analysis and sealed blind answer inputContentHash match."
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "All documents identify question 137."
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "Author and reviewer identities are distinct."
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "Analysis explicitly covers A-D and boundaries of annotation, standardization, and discretization."
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "Cleaning closure, missing/duplicate/outlier/consistency checks, IQR/Z-score/MAD and treatment strategies are defined."
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "Three excerpts are present verbatim in official-data-cleaning.txt with matching artifact SHA-256 and source metadata."
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "AWS supports cleaning scope, scikit-learn supports outlier detection, and NIST supports completeness/consistency/correctness review."
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "Teaching board binds 检测—判断—处理—复核 flow, statistical methods, treatment choices, and A/C/D boundaries."
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "PNG SHA-256 c636972...3776ca02 and published WebP SHA-256 17d613...6481498 match analysis metadata."
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "Visual accurately depicts missing, duplicate, outlier, format and consistency defects plus IQR/Z-score/MAD and non-cleaning transformations."
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "Original, proposed, grading, and independent answers are all B."
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "Analysis records correction.required=false with unchanged B and no evidence IDs."
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "Educational data-cleaning content only."
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:7def9cf9b850703b3e464b92d5d4715182ae755cfe5170b1e2f68f9f865944d7",
+    "independentAnswerContentHash": "sha256:f4c6f167b67cf6578310c3b400900dff53c0c948e591d854fcbdb77a484ef7f9",
+    "reviewContentHash": "sha256:f3ad80153876d9ad65673587b1689ac2289e8b3f5d65308a3a99d5e1c2cf50cb",
+    "reviewedContentHash": "sha256:7def9cf9b850703b3e464b92d5d4715182ae755cfe5170b1e2f68f9f865944d7",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-16T18:00:00+08:00"
+}

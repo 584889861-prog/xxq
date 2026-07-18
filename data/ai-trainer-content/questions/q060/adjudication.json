@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 60,
+  "inputContentHash": "sha256:e3025ae459cc52d7c48b1cd203da4eb5ec09b48de717476f95dd13564059fadc",
+  "authorAgent": "author:q060-action-annotation-scope-audit",
+  "reviewerAgent": "reviewer:q060-zero-contact-blind",
+  "adjudicatorAgent": "adjudicator:q060-action-tool-scope-20260715",
+  "analysisContentHash": "sha256:0394598d673c79289ef22c2307310ed39a13ec34504d469a6635ccffceab9aef",
+  "reviewContentHash": "sha256:6887c46d589caf38ce6ab70db8b2c9b475652aaf474b8185c61ef6c7d4aa5b68",
+  "issueSummary": "历史答案与盲审答案均为 C，而作者和复核将题目标为疑义并暂停计分。争议不在原项目命题意图：同源个人项目清单按 A、B、D 对应顺序列出视频框、按帧率采样和单框多类标签，并要求相邻帧框关联；AVA 式人物时空动作定位也确实采用 1 Hz 人物框、同人多动作标签和连续关键帧链接。争议在题干把该项目契约泛化为“行为识别数据标注工具”：ActivityNet 的片段分类和时间定位不要求人物框、跨帧实例 ID 或单框多标签，CVAT 又把 Track 定义为特定跨帧关系模式，独立 Shape 可服务不需要身份连续的逐帧输出。因此 C 可解释历史命题，但当前题干不能排除 A、C、D 随任务变化的多解。",
+  "competingAnswers": [
+    {
+      "role": "source",
+      "answer": "C",
+      "rationale": "输入快照的原答案为 C；同源项目清单要求“相邻帧之间框关联”，题目把关联反写成框独立，同时 A、B、D 对应项目清单中的视频框、按帧率采样和单框多类标签，因此 C 是可追溯的历史命题意图。"
+    },
+    {
+      "role": "author",
+      "answer": null,
+      "rationale": "作者认为题干仅给出上位任务“行为识别”，未限定片段分类、时间定位或人物时空定位，也未限定 Track/Shape 与标签基数；权威反例使多个选项随输出契约变化，因此 proposedAnswer 与 gradingAnswer 置空。"
+    },
+    {
+      "role": "reviewer",
+      "answer": "C",
+      "rationale": "独立盲审在未接触作者分析时选择 C，依据是行为视频若要求轨迹与时序连续性，则相邻帧应关联；盲审同时明确承认逐帧检测在特定任务中可以独立标框，置信度为中等。"
+    }
+  ],
+  "decision": {
+    "status": "ambiguous",
+    "originalAnswer": "C",
+    "finalAnswer": null,
+    "gradingAnswer": null,
+    "correction": {
+      "required": false,
+      "originalAnswer": "C",
+      "newAnswer": null,
+      "reason": null,
+      "evidenceIds": []
+    },
+    "rationale": "第三方裁决确认历史 C 有充分题源和任务实例依据，但不足以成为当前泛化题干的唯一答案。原项目清单逐字要求视频框、按帧率采样、单框多类标签和相邻帧框关联；AVA 论文进一步证明人物时空动作定位可按 1 Hz 为人物画框、给同一人物附多个动作标签并链接连续关键帧。在这个明确契约中，A、B、D 是需求，C 的“框独立”与轨迹语义冲突，故历史/盲答 C 合理。另一方面，ActivityNet 论文给出两类同属行为理解的反例：活动只标时间边界，或对包含单个活动实例的裁剪视频片段预测标签，这些任务不要求人物框、跨帧实例关系或单框多标签。CVAT 官方文档把 Track 限定为不同帧中同一对象的一组 shapes，并说明关键帧之间可插值，这证明跨帧关联是 Track 模式的明确契约，而不是所有视频标注的自然前提；不要求轨迹的逐帧 Shape 可以彼此独立。由此 A 是否需要取决于是否做空间定位，C 是否排除取决于是否需要 Track，D 是否需要取决于是否采用人物中心多标签 schema，B 也只是可配置采样协议。当前题干没有这些限定，至少 A、C、D 均可能成为“不包括”，不满足严格单选的唯一性。裁决状态为 ambiguous，最终答案和计分答案保持 null；这是暂停判分而非把原答案改成其他选项，因此 correction.required=false，并完整保留原答案 C、盲答 C 及其成立语境供审计。"
+  },
+  "adjudicationGates": {
+    "agentIdentitySeparated": true,
+    "evidenceSufficient": true,
+    "questionHasUniqueAnswer": false,
+    "correctionAuditComplete": true
+  },
+  "resolvedAt": "2026-07-15T21:37:17+08:00"
+}

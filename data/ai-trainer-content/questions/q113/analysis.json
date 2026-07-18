@@ -1,0 +1,531 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 113,
+  "inputContentHash": "sha256:fc284d3febefad059633db97b95f0c113ac9579f49254e671b5ea5a239e904ac",
+  "authorAgent": "author:q113-tensorflow-google-brain-20260716",
+  "classification": {
+    "chapter": "人工智能开发平台与工具",
+    "knowledgePoint": "TensorFlow 的开发组织与开源沿革",
+    "secondaryChapter": "主流深度学习框架及生态",
+    "difficulty": "容易",
+    "tags": [
+      "TensorFlow",
+      "Google Brain",
+      "Machine Intelligence",
+      "DistBelief",
+      "深度学习框架",
+      "开源治理",
+      "Google DeepMind"
+    ]
+  },
+  "answerDecision": {
+    "originalAnswer": "C",
+    "proposedAnswer": "C",
+    "gradingAnswer": "C",
+    "status": "confirmed",
+    "reason": "TensorFlow 官方仓库直接说明，该框架最初由 Google Brain 内 Machine Intelligence 团队的研究人员和工程师开发；2015 白皮书又记录，Google Brain 项目先构建第一代 DistBelief，再基于实践经验构建第二代 TensorFlow，并由 Google 于 2015 年 11 月公开 API 与参考实现。因此按题目要求在四家公司中判断开发归属，唯一正确项是 C 谷歌。题干把“开发和维护”合并为一个短句，若按今天的项目治理精确表述，应理解为 Google 发起开发、维护者与外部贡献者在开源流程中协作，而不是一个封闭内部团队包办全部维护。2023 年 Brain team 与 DeepMind 合并为 Google DeepMind 也只是现行组织边界变化，不改变 TensorFlow 的历史开发归属。百度、阿里、腾讯分别有 PaddlePaddle、MNN、TNN 等自身框架生态，但这些对照只用于帮助区分选项；排除它们的决定性依据仍是 TensorFlow 自身官方来源。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "C",
+      "newAnswer": "C",
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "考点不是识别某家公司使用过 TensorFlow，而是区分框架的历史开发归属、技术代际和开源后的维护边界。作答时先锁定 TensorFlow 官方对原始团队的直接表述，再用 DistBelief → TensorFlow → 2015 开源的时间线验证，最后逐项排除其他公司的代表框架。",
+    "reasoningSteps": [
+      "先读清空格所需的是团队或公司归属。TensorFlow 是框架名称，题目要问最初由哪家公司的人工智能团队开发，而不是问它能在哪家公司或产品中使用。",
+      "查 TensorFlow 官方仓库：README 明确写出 TensorFlow 最初由 Google Brain 的 Machine Intelligence 团队研究人员和工程师开发。这一条已经直接对应 C 谷歌。",
+      "再核对历史链：官方白皮书记录 Google Brain 项目始于 2011 年，早期构建第一代分布式训练与推理系统 DistBelief；基于 DistBelief 经验，Google 构建了作为第二代系统的 TensorFlow。",
+      "核对开源节点：白皮书和 Google 2015 年 11 月 9 日公告相互印证，TensorFlow API 与参考实现以 Apache 2.0 许可证开源，项目由内部技术走向外部生态。",
+      "限定“维护”一词：TensorFlow 官方贡献指南显示代码、测试、文档、问题与拉取请求可由社区参与，维护者和其他贡献者通过代码评审协作。更准确的现代说法是 Google 发起并持续参与、开源项目协作维护。",
+      "限定组织名称：Google 官方 2023 年公告说明 Brain team 与 DeepMind 合并形成 Google DeepMind。因此 Google Brain 是本题所指的历史团队，不能机械当成今天仍独立存在的组织名称。",
+      "逐项比较：百度官方把 PaddlePaddle 称为其内部开发框架；阿里官方仓库展示 MNN；腾讯优图官方仓库展示 TNN。它们能帮助建立公司—框架对照，但没有改变 TensorFlow 官方明确的 Google Brain 起源。",
+      "结论：按历史开发归属和四个公司选项，选择 C 谷歌；同时记住开源后的现行维护不应简化成只有一个内部团队。"
+    ],
+    "terminology": [
+      {
+        "term": "TensorFlow",
+        "definition": "一个端到端开源机器学习平台，提供核心计算框架以及工具、库和社区资源，用于构建、训练和部署机器学习应用。",
+        "mechanism": "TensorFlow 把计算组织为由操作和张量依赖构成的数据流，运行时把计算映射到 CPU、GPU 等设备；其生态还通过 API、工具链和扩展项目连接研究与生产。",
+        "boundary": "TensorFlow 是软件平台或框架，不是一个具体神经网络模型，也不是 Google Brain 团队本身；使用 TensorFlow 的公司不因此获得该框架的历史开发归属。",
+        "relatedConcepts": [
+          "数据流图",
+          "张量",
+          "机器学习平台",
+          "模型训练",
+          "模型部署"
+        ]
+      },
+      {
+        "term": "Google Brain",
+        "definition": "Google 内部历史上的人工智能研究项目和团队名称，2011 年启动并开展大规模深度神经网络研究与工程实践。",
+        "mechanism": "团队先通过 DistBelief 支撑大规模分布式训练与推理，再把实际项目中的需求和限制反馈到下一代 TensorFlow 的设计。",
+        "boundary": "Google Brain 是历史组织标签。Google 在 2023 年把 Brain team 与 DeepMind 合并为 Google DeepMind，不能把旧名称直接等同为当前独立组织。",
+        "relatedConcepts": [
+          "Google Research",
+          "Google DeepMind",
+          "DistBelief",
+          "Machine Intelligence 团队"
+        ]
+      },
+      {
+        "term": "Machine Intelligence 团队",
+        "definition": "TensorFlow 官方仓库用于定位原始开发者的团队表述，即 Google Brain 内从事机器学习和神经网络研究的研究人员与工程师群体。",
+        "mechanism": "研究人员提出模型与实验需求，工程师构建可扩展训练和部署基础设施，二者共同把研究原型发展为可复用框架。",
+        "boundary": "这是 TensorFlow 原始开发阶段的组织定位，不表示今天每个 TensorFlow 子项目、提交和发布都由该历史团队单独维护。",
+        "relatedConcepts": [
+          "研究工程协作",
+          "Google Brain",
+          "框架开发",
+          "开源维护者"
+        ]
+      },
+      {
+        "term": "DistBelief",
+        "definition": "Google Brain 早期构建的第一代可扩展分布式训练与推理系统，是 TensorFlow 之前的大规模机器学习基础设施。",
+        "mechanism": "它把神经网络训练与推理扩展到多台机器，为 Google 内部大量项目提供服务；这些使用经验暴露了编程灵活性、硬件覆盖和维护负担等下一代需求。",
+        "boundary": "DistBelief 是 TensorFlow 的历史前代而不是 TensorFlow 的旧版本号；两者不能仅凭“第一代、第二代”称呼就视为 API 兼容或同一代码库。",
+        "relatedConcepts": [
+          "分布式训练",
+          "分布式推理",
+          "第二代系统",
+          "异构硬件"
+        ]
+      },
+      {
+        "term": "开源软件",
+        "definition": "源代码在特定许可证下公开，允许外部开发者在许可证条件内查看、使用、修改和贡献的软件协作模式。",
+        "mechanism": "TensorFlow 公开 API 与参考实现后，外部贡献者可以提交代码、测试和文档，维护者通过问题跟踪、代码评审和合并流程治理质量。",
+        "boundary": "开源不等于没有发起者、维护者或决策流程，也不等于任意修改都会被正式项目接受；Apache 2.0 规定的是授权条件而非开发组织归属。",
+        "relatedConcepts": [
+          "Apache 2.0",
+          "代码评审",
+          "拉取请求",
+          "贡献者",
+          "项目治理"
+        ]
+      },
+      {
+        "term": "项目维护与治理",
+        "definition": "围绕代码合并、缺陷修复、版本发布、测试、文档和安全等持续工作形成的责任与决策机制。",
+        "mechanism": "贡献者提交变更，维护者和其他评审者检查范围、兼容性、测试与质量，符合要求后合并；社区还通过论坛、RFC 和问题跟踪参与讨论。",
+        "boundary": "维护角色可以跨越公司员工与外部贡献者。把“最初由谷歌开发”直接推成“当前只由谷歌一个团队维护”会混淆起源事实与治理现状。",
+        "relatedConcepts": [
+          "维护者",
+          "外部贡献者",
+          "RFC",
+          "持续集成",
+          "版本发布"
+        ]
+      },
+      {
+        "term": "深度学习框架",
+        "definition": "为张量计算、自动微分、模型训练和推理部署提供抽象、运行时与工具链的软件系统。",
+        "mechanism": "框架把模型表示转化为可在不同硬件上执行的计算，并提供优化器、算子、设备后端和模型序列化等复用能力。",
+        "boundary": "不同框架可能互相转换模型、共享标准或被同一公司同时使用；代表框架对照用于记忆公司生态，但不能替代项目自身的起源证据。",
+        "relatedConcepts": [
+          "PaddlePaddle",
+          "MNN",
+          "TNN",
+          "自动微分",
+          "推理引擎"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "百度官方业务概览把 PaddlePaddle 明确称为百度内部开发的深度学习框架，说明 A 更对应飞桨生态。TensorFlow 官方资料则把原始团队定位为 Google Brain，因此百度不是本题要求的开发归属。百度可能使用、兼容或参与其他开源技术不影响这一历史判断。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "阿里官方 MNN 仓库说明 MNN 是已集成到多款阿里应用的轻量深度学习框架。该对照有助于区分阿里自身框架生态，但排除 B 的直接依据是 TensorFlow 官方对 Google Brain 原始开发团队的明确说明，而不是假设阿里从未使用 TensorFlow。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "correct",
+        "reason": "TensorFlow 官方仓库直接写明其最初由 Google Brain 的 Machine Intelligence 团队开发；官方白皮书进一步给出 Google Brain、DistBelief 和第二代 TensorFlow 的连续历史链，Google 2015 公告又记录开源节点。因此按公司归属选择谷歌。今天应补充开源协作维护边界，但这不改变答案 C。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "腾讯 TNN 官方仓库把 TNN 定位为腾讯优图实验室开源的轻量神经网络推理框架，D 更对应腾讯自身推理框架。即使腾讯产品可能使用 TensorFlow 或与其模型格式互通，也不等于腾讯是 TensorFlow 的原始开发团队。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "Google Brain 与 Google DeepMind 的组织沿革",
+      "DistBelief 与 TensorFlow 的技术代际",
+      "TensorFlow 数据流计算模型",
+      "Apache 2.0 开源许可证",
+      "开源项目的维护者与贡献者",
+      "PaddlePaddle、MNN、TNN 的公司生态",
+      "框架开发归属与框架使用者的区别",
+      "官方一手来源与选项排除证据"
+    ],
+    "commonPitfalls": [
+      "把 Google Brain 和谷歌当成两个互斥选项。Google Brain 是谷歌内部历史团队，因此团队级证据正是公司级答案 C 的依据。",
+      "只记住 TensorFlow 是开源软件，就认为它没有开发归属。开源改变协作和授权方式，不抹去 Google Brain 与 Google 的历史起源。",
+      "把题干中的“维护”理解成今天仍由一个封闭团队独占。官方贡献流程显示维护者与外部贡献者协作，准确表述应区分历史开发和现行治理。",
+      "把 Google Brain 当作 2023 年后的现行独立组织。Brain team 已与 DeepMind 合并为 Google DeepMind，但组织调整不改写 2015 年以前的项目历史。",
+      "用某家公司是否使用 TensorFlow 来推断是谁开发。使用者、兼容方、贡献者、维护者和原始开发组织是不同角色。",
+      "认为 PaddlePaddle、MNN、TNN 的存在本身就能严格证明百度、阿里、腾讯从未参与 TensorFlow。它们只提供选项对照，决定性证据仍来自 TensorFlow 官方资料。"
+    ],
+    "memoryAid": "记一条链：2011 Google Brain 做 DistBelief，实践经验催生第二代 TensorFlow，2015 年 Google 开源扩展生态；问历史开发归属选 C 谷歌，问当前维护要补上维护者与社区协作。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q113-evidence-01",
+      "sourceId": "tensorflow-github-origin-q113",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://github.com/tensorflow/tensorflow",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "README — About TensorFlow"
+      },
+      "excerpt": "TensorFlow was originally developed by researchers and engineers working within the Machine Intelligence team at Google Brain to conduct research in machine learning and neural networks.",
+      "excerptSha256": "sha256:ec01dbe4e73569bda2fe44abd58171d97e9b809ff2ce9c5ded94f34bc3035cc4",
+      "sourceArtifactSha256": "sha256:97b26ffa297ce327ea6175088938aeb998fe5c454be950d5b301d301d21f7306",
+      "localRelativePath": "data/ai-trainer-content/questions/q113/evidence/tensorflow-github-readme.txt",
+      "retrievedAt": "2026-07-16T07:00:24.3188700+08:00",
+      "usageBoundary": "用于 TensorFlow 原始开发团队的直接归属；originally 表示历史起源，不据此声称当前全部维护只属于该团队。",
+      "supportsClaims": [
+        "TensorFlow 原始开发者来自 Google Brain",
+        "具体团队是 Machine Intelligence 团队",
+        "四个公司选项中应选 C 谷歌"
+      ]
+    },
+    {
+      "evidenceId": "q113-evidence-02",
+      "sourceId": "tensorflow-github-origin-q113",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://github.com/tensorflow/tensorflow",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "README — open-source platform and ecosystem"
+      },
+      "excerpt": "TensorFlow is an end-to-end open source platform for machine learning. It has a comprehensive, flexible ecosystem of tools, libraries, and community resources",
+      "excerptSha256": "sha256:7371fa2cd6e79db58f43e040488bdee91f691f44beb311fb8836dc1efce20d12",
+      "sourceArtifactSha256": "sha256:97b26ffa297ce327ea6175088938aeb998fe5c454be950d5b301d301d21f7306",
+      "localRelativePath": "data/ai-trainer-content/questions/q113/evidence/tensorflow-github-readme.txt",
+      "retrievedAt": "2026-07-16T07:00:24.3188700+08:00",
+      "usageBoundary": "用于当前 TensorFlow 是开放平台和生态的定位；不把 tools、libraries、community resources 简化成单一核心仓库的维护责任。",
+      "supportsClaims": [
+        "TensorFlow 当前是开源机器学习平台",
+        "项目包含工具、库与社区资源",
+        "维护边界不能只写成一个封闭内部团队"
+      ]
+    },
+    {
+      "evidenceId": "q113-evidence-03",
+      "sourceId": "tensorflow-whitepaper-history-q113",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/static/extras/tensorflow-whitepaper2015.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 1,
+        "sectionTitle": "1 Introduction — Google Brain and DistBelief"
+      },
+      "excerpt": "The Google Brain project started in 2011 to explore the use of very-large-scale deep neural networks, both for research and for use in Google’s products. As part of the early work in this project, we built DistBelief, our first-generation scalable distributed training",
+      "excerptSha256": "sha256:6501328871a471b2544675762cd68da9e71559979faf7ffa2b8bf24c565f2fdb",
+      "sourceArtifactSha256": "sha256:58007b9a8200581a4424772a5e74f6bb8290d6652b7e670fae1d847005e203e7",
+      "localRelativePath": "data/ai-trainer-content/questions/q113/evidence/tensorflow-whitepaper-2015.txt",
+      "retrievedAt": "2026-07-16T07:00:24.3188700+08:00",
+      "usageBoundary": "用于 2011 Google Brain 与第一代 DistBelief 的历史起点；截句只保留必要定位，完整系统还包括推理能力。",
+      "supportsClaims": [
+        "Google Brain 项目始于 2011 年",
+        "DistBelief 是该项目早期构建的第一代系统",
+        "TensorFlow 的历史可追溯到 Google Brain 内部实践"
+      ]
+    },
+    {
+      "evidenceId": "q113-evidence-04",
+      "sourceId": "tensorflow-whitepaper-history-q113",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/static/extras/tensorflow-whitepaper2015.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 1,
+        "sectionTitle": "1 Introduction — second-generation system"
+      },
+      "excerpt": "Based on our experience with DistBelief and a more complete understanding of the desirable system properties and requirements for training and using neural networks, we have built TensorFlow, our second-generation system",
+      "excerptSha256": "sha256:85be4071181ee6786a46b40025e0c814d34c679100182901e601197ac1fd91fb",
+      "sourceArtifactSha256": "sha256:58007b9a8200581a4424772a5e74f6bb8290d6652b7e670fae1d847005e203e7",
+      "localRelativePath": "data/ai-trainer-content/questions/q113/evidence/tensorflow-whitepaper-2015.txt",
+      "retrievedAt": "2026-07-16T07:00:24.3188700+08:00",
+      "usageBoundary": "用于 DistBelief 经验到第二代 TensorFlow 的继承关系；second-generation 不代表两者 API 兼容或同一代码库的普通版本升级。",
+      "supportsClaims": [
+        "TensorFlow 基于 DistBelief 实践经验设计",
+        "TensorFlow 被白皮书称为第二代系统",
+        "板书的 DistBelief → TensorFlow 箭头有一手依据"
+      ]
+    },
+    {
+      "evidenceId": "q113-evidence-05",
+      "sourceId": "tensorflow-whitepaper-history-q113",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/static/extras/tensorflow-whitepaper2015.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 1,
+        "sectionTitle": "Abstract — built at Google and open sourced"
+      },
+      "excerpt": "This paper describes the TensorFlow interface and an implementation of that interface that we have built at Google. The TensorFlow API and a reference implementation were released as an open-source package under the Apache 2.0 license in November, 2015",
+      "excerptSha256": "sha256:f99ace65406a043cf1e4c253d1bda6851c69d65add2199195fa87a298b5e999e",
+      "sourceArtifactSha256": "sha256:58007b9a8200581a4424772a5e74f6bb8290d6652b7e670fae1d847005e203e7",
+      "localRelativePath": "data/ai-trainer-content/questions/q113/evidence/tensorflow-whitepaper-2015.txt",
+      "retrievedAt": "2026-07-16T07:00:24.3188700+08:00",
+      "usageBoundary": "用于 Google 构建实现与 2015 年 Apache 2.0 开源节点；许可证说明授权方式，不单独决定组织归属。",
+      "supportsClaims": [
+        "TensorFlow 实现由 Google 构建",
+        "API 与参考实现于 2015 年 11 月开源",
+        "开源许可证是 Apache 2.0"
+      ]
+    },
+    {
+      "evidenceId": "q113-evidence-06",
+      "sourceId": "google-tensorflow-open-source-q113",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://blog.google/innovation-and-ai/products/tensorflow-smarter-machine-learning-for/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Google announcement — Nov 09, 2015"
+      },
+      "excerpt": "We've seen firsthand what TensorFlow can do, and we think it could make an even bigger impact outside Google. So today we’re also open-sourcing TensorFlow.",
+      "excerptSha256": "sha256:411588312f1f1c42f2d662180a8b605744f24a90d8f27d1a15fa15c2635915fb",
+      "sourceArtifactSha256": "sha256:b607dddabad4b2a19313fb15934e6324cfa40b8fe8a7c8c5e79d6b30e68b4437",
+      "localRelativePath": "data/ai-trainer-content/questions/q113/evidence/google-tensorflow-open-source-announcement.txt",
+      "retrievedAt": "2026-07-16T07:00:24.3188700+08:00",
+      "usageBoundary": "结合页面发布日期用于精确定位 2015 年 11 月 9 日开源公告；today 指公告当日，不外推为后续每个组件的发布日期。",
+      "supportsClaims": [
+        "Google 于 2015 年 11 月 9 日宣布开源 TensorFlow",
+        "开源目标包含扩大 Google 外部影响",
+        "板书 2015-11-09 节点有官方公告支撑"
+      ]
+    },
+    {
+      "evidenceId": "q113-evidence-07",
+      "sourceId": "tensorflow-community-governance-q113",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/community/contribute",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Contribute to TensorFlow — project history"
+      },
+      "excerpt": "TensorFlow was originally developed by researchers and engineers from the Google Brain team within Google's AI organization. Google open sourced TensorFlow in the hope of sharing technology with the external community",
+      "excerptSha256": "sha256:9a8d03ff1aa0c58ce3186d4d1e73406aa917c1c7b4fa4e2586a91e25b178cab5",
+      "sourceArtifactSha256": "sha256:55129c95707a6cebe724a692c4d133ca219c6ea27ded819dafd1868b0a5382ae",
+      "localRelativePath": "data/ai-trainer-content/questions/q113/evidence/tensorflow-community-contribute.txt",
+      "retrievedAt": "2026-07-16T07:00:24.3188700+08:00",
+      "usageBoundary": "用于交叉核验 Google Brain 属于 Google AI 组织以及 Google 主动开源；external community 不表示项目没有维护门槛。",
+      "supportsClaims": [
+        "Google Brain 是 Google AI 组织内团队",
+        "Google 主动把 TensorFlow 开源给外部社区",
+        "公司级答案 C 与团队级来源一致"
+      ]
+    },
+    {
+      "evidenceId": "q113-evidence-08",
+      "sourceId": "tensorflow-community-governance-q113",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/community/contribute/code",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Contribution workflow — maintainer review"
+      },
+      "excerpt": "Maintainers and other contributors will review your PR. Please participate in the conversation, and try to make any requested changes. Once the PR is approved, the code will be merged.",
+      "excerptSha256": "sha256:48ba6c01731cc938d86744760a12e1e97242b1adf6ce95a294c2de802b3caf45",
+      "sourceArtifactSha256": "sha256:55129c95707a6cebe724a692c4d133ca219c6ea27ded819dafd1868b0a5382ae",
+      "localRelativePath": "data/ai-trainer-content/questions/q113/evidence/tensorflow-community-contribute.txt",
+      "retrievedAt": "2026-07-16T07:00:24.3188700+08:00",
+      "usageBoundary": "用于维护者与其他贡献者共同评审的开源流程；不据此断言所有评审者权限相同或所有提交都会被合并。",
+      "supportsClaims": [
+        "TensorFlow 维护包含代码评审流程",
+        "维护者与其他贡献者都可参与评审",
+        "当前维护不宜写成只有一个内部团队"
+      ]
+    },
+    {
+      "evidenceId": "q113-evidence-09",
+      "sourceId": "google-deepmind-team-boundary-q113",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://blog.google/innovation-and-ai/technology/ai/april-ai-update/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Google DeepMind announcement — Apr 20, 2023"
+      },
+      "excerpt": "This group, called Google DeepMind, will bring together two leading research groups in the AI field: the Brain team from Google Research, and DeepMind.",
+      "excerptSha256": "sha256:c52f773240e073856256dd9cfbd5c7df182d639cbf1f75eaceb61483dc5fd5b6",
+      "sourceArtifactSha256": "sha256:75f6a3a84de8ad4c91e50a0298353cc3d46e48e0508551bc5993b831c9a4b3ce",
+      "localRelativePath": "data/ai-trainer-content/questions/q113/evidence/google-deepmind-2023-team-boundary.txt",
+      "retrievedAt": "2026-07-16T07:00:24.3188700+08:00",
+      "usageBoundary": "用于 2023 年组织名称边界；团队合并不等同于 TensorFlow 从此只由 Google DeepMind 单独维护。",
+      "supportsClaims": [
+        "Brain team 原属 Google Research",
+        "Brain team 与 DeepMind 于 2023 年合并形成 Google DeepMind",
+        "Google Brain 是本题的历史团队标签"
+      ]
+    },
+    {
+      "evidenceId": "q113-evidence-10",
+      "sourceId": "baidu-paddlepaddle-boundary-q113",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://ir.baidu.com/baidu-general-business/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Baidu General Business — framework layer"
+      },
+      "excerpt": "At the framework layer, we have our in-house developed deep learning framework, PaddlePaddle. In April 2025, we officially released version 3.0 of PaddlePaddle.",
+      "excerptSha256": "sha256:84bc808b4885d25f5b28051c9dddca44c902d698b650cc0e216125e4a309af1e",
+      "sourceArtifactSha256": "sha256:ad64ef8983e80ee6d3c397fd0817e178561c7767be3a70f01e44ff4f041d33a6",
+      "localRelativePath": "data/ai-trainer-content/questions/q113/evidence/baidu-paddlepaddle-framework.txt",
+      "retrievedAt": "2026-07-16T07:00:24.3188700+08:00",
+      "usageBoundary": "用于 A 百度与 PaddlePaddle 的选项对照；不以此声称百度从未使用或贡献过 TensorFlow，排除 A 仍以 TensorFlow 起源证据为准。",
+      "supportsClaims": [
+        "百度自研深度学习框架是 PaddlePaddle",
+        "A 更对应飞桨生态而非 TensorFlow 起源",
+        "四公司框架对照中的百度卡有官方依据"
+      ]
+    },
+    {
+      "evidenceId": "q113-evidence-11",
+      "sourceId": "alibaba-mnn-boundary-q113",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://github.com/alibaba/MNN",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "README — MNN introduction"
+      },
+      "excerpt": "MNN is a highly efficient and lightweight deep learning framework. It supports inference and training of deep learning models and has industry-leading performance for inference and training on-device.",
+      "excerptSha256": "sha256:264abfc52c9944ed3de36f6495eba41b9d6e5eb0964edcdeee78a72e788910aa",
+      "sourceArtifactSha256": "sha256:faff15174454643bad6d6b749c7611e53bfaa047af9bef0f62aa4d0cefb1217a",
+      "localRelativePath": "data/ai-trainer-content/questions/q113/evidence/alibaba-mnn-framework.txt",
+      "retrievedAt": "2026-07-16T07:00:24.3188700+08:00",
+      "usageBoundary": "用于 B 阿里与 MNN 的框架对照；MNN 定位不证明阿里只使用一种框架，排除 B 仍以 TensorFlow 官方起源证据为准。",
+      "supportsClaims": [
+        "MNN 是轻量深度学习框架",
+        "B 可与阿里 MNN 生态形成记忆对照",
+        "MNN 与 TensorFlow 的历史开发归属不同"
+      ]
+    },
+    {
+      "evidenceId": "q113-evidence-12",
+      "sourceId": "tencent-tnn-boundary-q113",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://github.com/Tencent/TNN",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "README — TNN introduction"
+      },
+      "excerpt": "TNN: A high-performance, lightweight neural network inference framework open sourced by Tencent Youtu Lab.",
+      "excerptSha256": "sha256:b28acfcda8ec41071b322315e9578ae7358c1900acb898341fea91e41dbdc6b1",
+      "sourceArtifactSha256": "sha256:949d521692af486fea6b809b3d478a467ea0915f02d35bbf0eafa1b700a6be60",
+      "localRelativePath": "data/ai-trainer-content/questions/q113/evidence/tencent-tnn-framework.txt",
+      "retrievedAt": "2026-07-16T07:00:24.3188700+08:00",
+      "usageBoundary": "用于 D 腾讯与 TNN 推理框架的对照；不以此否认腾讯可能使用或兼容 TensorFlow，排除 D 以 TensorFlow 官方起源为决定性依据。",
+      "supportsClaims": [
+        "TNN 由腾讯优图实验室开源",
+        "D 更对应腾讯 TNN 推理框架",
+        "TNN 不是 TensorFlow 的历史起源团队"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "Google Brain 的历史开发归属",
+        "teachingPurpose": "把团队级来源与公司级答案连接起来，避免把 Google Brain 和谷歌错误分开。",
+        "visualElement": "时间线第1格以研究团队和神经网络草图表示 2011 Google Brain 项目启动，右侧组织边界框再写 Machine Intelligence 团队 → TensorFlow。"
+      },
+      {
+        "concept": "DistBelief 到 TensorFlow 的技术代际",
+        "teachingPurpose": "让学习者理解 TensorFlow 不是突然出现，而是从大规模分布式系统实践中演进。",
+        "visualElement": "第2格用多台互联计算机表示 DistBelief 第一代系统，粗箭头经过“积累大规模实践经验”指向第3格 TensorFlow 数据流图。"
+      },
+      {
+        "concept": "TensorFlow 数据流系统",
+        "teachingPurpose": "用节点与边把框架名称落到计算结构，避免只记公司名而不了解专业含义。",
+        "visualElement": "第3格以输入、计算、输出、存储节点及有向边构成数据流图，并标注第二代、更灵活的数据流系统。"
+      },
+      {
+        "concept": "2015 年开源节点",
+        "teachingPurpose": "区分内部开发历史与公开开源时点，并关联 Apache 2.0。",
+        "visualElement": "第4格用打开的锁、代码和分支关系图表示 2015-11-09 开源，写明 API、参考实现和 Apache 2.0。"
+      },
+      {
+        "concept": "开源维护与社区协作",
+        "teachingPurpose": "修正题干把维护简化为单一团队可能造成的误解。",
+        "visualElement": "第5格用维护者、外部贡献者、研究者围绕代码仓库形成循环箭头，标注代码评审、贡献、社区协作。"
+      },
+      {
+        "concept": "Google Brain 与 Google DeepMind 的组织边界",
+        "teachingPurpose": "说明历史团队名称和现行组织结构可以变化，但不能反向改写项目起源。",
+        "visualElement": "右侧框分两层：历史起源 Google Brain / Machine Intelligence → TensorFlow；2023 组织变化 Brain team + DeepMind → Google DeepMind，并明确组织变化不等于只有一个内部维护团队。"
+      },
+      {
+        "concept": "百度、阿里、谷歌、腾讯的框架区别",
+        "teachingPurpose": "逐项排除干扰项，同时避免把公司是否使用某框架误当作开发归属。",
+        "visualElement": "底部四张等宽卡用百度→PaddlePaddle、阿里→MNN、Google Brain→TensorFlow、腾讯优图→TNN 的关系箭头对比，只有 C 绿色高亮。"
+      },
+      {
+        "concept": "题目结论与记忆链",
+        "teachingPurpose": "把多个历史节点压缩成可复述的考试判断规则。",
+        "visualElement": "底部口诀以 DistBelief 打基础 → TensorFlow 成二代 → 2015 开源扩生态收束，并写出问开发归属选谷歌。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.tensorflow.org/static/extras/tensorflow-whitepaper2015.pdf",
+          "decision": "rejected",
+          "reason": "官方白皮书可逐字证明 Google Brain、DistBelief、第二代 TensorFlow 和开源事实，但正文没有一张现成图同时呈现完整时间线、现行组织边界与四个公司选项。"
+        },
+        {
+          "sourceUrl": "https://blog.google/innovation-and-ai/products/tensorflow-smarter-machine-learning-for/",
+          "decision": "rejected",
+          "reason": "Google 2015 公告准确提供发布日期和开源动机，但配图不承担 DistBelief 继承关系、维护治理或选项区别的教学功能。"
+        },
+        {
+          "sourceUrl": "https://www.tensorflow.org/community/contribute",
+          "decision": "rejected",
+          "reason": "官方贡献页解释原始团队和社区参与方式，但没有把 2011、DistBelief、2015 开源、2023 组织变化与四选项放入一张可直接复习的结构图。"
+        }
+      ],
+      "rejectionSummary": "权威材料能够分别核验各事实，却没有单张课件完整覆盖五段历史、两层组织边界、开源维护机制和四家公司框架对照。为避免让学习者在多页材料间跳转，依据官方证据生成统一板书；板书不作为事实证据。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "q113-tensorflow-history-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q113/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q113/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:b66513b768a676fb23d264a9f28f0f2ab717a8f879f90955c3a36fedbfa4f263",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "hierarchy",
+        "entities",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q113-teaching.webp",
+    "publishedWebpSha256": "sha256:cd1407ba97be4a365bc5e22cb7ded08514adaafec9e651fff24c3214a7fbaefa",
+    "instructionalSummary": "1600×1000 横版板书以 Google Brain → DistBelief → TensorFlow → 2015 开源 → 开源生态构成主时间线，右侧单独区分历史团队、2023 Google DeepMind 组织变化和开源维护边界，底部用 PaddlePaddle、MNN、TensorFlow、TNN 四张关系卡逐项排除 A/B/D 并高亮 C。"
+  },
+  "createdAt": "2026-07-16T07:20:00.0000000+08:00"
+}

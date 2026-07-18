@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 116,
+  "inputContentHash": "sha256:56265fa97935ae75bbd8091a47a7a8fd68f60d1d1707947bdd98a43c0e515e79",
+  "authorAgent": "author:q116-tensorflow-advantages-tradeoffs-20260716",
+  "reviewerAgent": "reviewer:q116-zero-contact-blind-20260716",
+  "reviewedContentHash": "sha256:165ad0aa338e9cb6d862c89edba590c903b0a8ae220a8d2500076aef4a9e3d6f",
+  "independentAnswerDocumentHash": "sha256:6576fa3d33da223561961abaf73110fa63ddd7c3563b1cba6082c80d3c4da8f7",
+  "independentAnswer": "A",
+  "authorProposedAnswer": "A",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "不可变输入、作者分析与封存盲答均声明同一输入哈希 sha256:56265fa97935ae75bbd8091a47a7a8fd68f60d1d1707947bdd98a43c0e515e79；题号、单选题型、题干与 A 至 D 四个选项一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "不可变输入、作者分析、封存盲答、十二条证据、提示词、PNG 源图、发布 WebP 与本复核文档均绑定第 116 题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份 author:q116-tensorflow-advantages-tradeoffs-20260716 与复核者身份 reviewer:q116-zero-contact-blind-20260716 不同；复核者在读取作者分析前已封存独立答案 A、high 置信度及零接触声明。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A 灵活性低、B 高性能数值计算、C 可移植性、D 支持多种语言均有逐项分析。官方基础、图执行、SavedModel 与 API 文档分别支持 B、C、D 是优势；A 是唯一笼统负面项，因此按否定式题干应选 A。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "TensorFlow、高性能数值计算、Eager Execution、Graph Execution、tf.function、Retracing、可移植性、SavedModel 与多语言 API 均给出定义、机制、边界和关联概念；准确区分平台整体灵活性与图模式限制、能力上限与实际性能、跨目标部署与零成本迁移、多语言可用与能力完全对等。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "十二条证据均关联 source catalog 中五个有效 sourceId，具有 TensorFlow 官方 HTTPS 地址、网页章节定位、连续短摘录、摘录哈希、本地工件哈希、检索时间、用途边界和支持主张。已逐条复算十二个 excerptSha256、五个本地证据工件 SHA-256，并核对 source catalog 的路径及 artifactSha256，全部一致。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "TensorFlow 官方基础指南直接支持多维数组数值计算，并把 GPU 快速执行限定为正确配置后的能力；图执行指南直接支持 Python 之外的可移植性、通常更好的性能、图优化与多目标运行环境；API 总览支持多种语言，同时明确 Python 最完整、非 Python API 不受同等稳定性承诺覆盖；SavedModel 指南支持无需原始建模代码运行及多目标部署；tf.function 指南支持图表示、追踪成本和 Python 副作用限制。作者保留了 properly configured、tends to 等条件，证据完整支持 A 及全部排除边界。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "正式板书完整绑定平台定义、高性能数值计算、可移植性、多语言 API、Python/Eager 到 tf.function 图再到 SavedModel 的多目标部署流程、Eager 与 Graph 权衡、三类具体限制及四选项辨析；流程、层级、实体、关系与箭头均可见。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "提示词、PNG 源图和发布 WebP 均存在且可解码；两图均为 1600×1000。PNG 实算哈希为 sha256:6e4b20aaf6bea4bc1617e1ac02155f7bb0c954454ea39a922f070b923bd1e03f，WebP 实算哈希为 sha256:e69399519c4c02147a2df0d9f1f2634eea5500228c25eddf73b68cd0d44662f3，与作者分析一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "已按原始分辨率逐字核对 PNG 与 WebP：优势区把高性能数值计算落到图优化、加速器和多设备，把可移植性落到可保存图及服务端、移动/嵌入式、Web 目标，把多语言 API 限定为成熟度不同；中央天平区分 Eager 的直观灵活与 Graph 的性能部署，右侧明确图不能表示全部 Python 语义、Retracing 有开销以及非 Python API 稳定性和完整度不同。四个选项中仅 A 绿色打勾，未发现乱码、错误箭头或重复正确标记。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "原答案、作者 proposedAnswer、作者 gradingAnswer、A 项解析、推理结论、记忆口诀、板书结论与封存独立答案均指向 A，answerComparison 为 agrees。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者记录 correction.required=false、originalAnswer=A、newAnswer=A；原答案与封存独立判断一致。图模式确有 Python 语义、追踪和副作用限制，但官方同时说明 eager 界面灵活、图具有很大的灵活性，这些局部权衡不足以把 TensorFlow 平台整体概括为‘灵活性低’，因此不涉及答案更正或第三方裁决。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "分析、证据、提示词和视觉说明仅使用 TensorFlow 官方公开资料、普通教学文本与仓库相对资产路径；未发现 HTML 脚本、敏感凭据、Cookie、密钥、父目录跳转、危险 URL 或可执行注入。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "A",
+    "reason": "封存盲答与作者分析独立一致选择 A。TensorFlow 官方资料直接证明多维数组数值计算和正确配置后的 GPU 加速能力，图执行支持 Python 之外的可移植性并通常带来更好性能，SavedModel 可脱离原始建模代码连接多个部署目标，API 总览也明确提供多种语言接口，因此 B、C、D 均属于有条件的优势。tf.function 确有图表示、追踪开销与 Python 副作用限制，非 Python API 的完整度和稳定性也不完全对等，但这些具体权衡不能推出平台整体‘灵活性低’，A 仍是唯一不属于优点的选项。十二条官方证据、五个证据工件、source catalog、作者分析哈希及两张正式图资产均复算一致，无未解决问题。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-16T08:08:07.0807230+08:00"
+}

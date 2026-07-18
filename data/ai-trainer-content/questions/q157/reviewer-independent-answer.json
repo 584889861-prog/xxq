@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 157,
+  "inputContentHash": "sha256:4843321cebab34ac42f97e61413c36d272ea035f9c87c6e53340301c5b655be8",
+  "reviewerAgent": "reviewer:q157-blind",
+  "reviewStage": "blind-independent-answer",
+  "independentAnswer": "D",
+  "confidence": "high",
+  "rationale": "A和B明确借助语音转文本、OCR识别工具完成数据标注辅助；C用Python编写初检程序以减少标注低级错误，属于标注质检辅助。D的Matlab神经网络工具箱用于构造模型，不是数据标注辅助工具，因此选D。",
+  "uncertaintyReasons": [
+    "题干未明确定义‘数据标注辅助工具’的边界；若将Python初检程序也视为一般编程辅助，则C和D均非标注工具，但单选语境下D更符合纯建模用途。"
+  ],
+  "blindReviewDeclaration": {
+    "authorAnalysisRead": false,
+    "authorIdentityKnown": false,
+    "allowedInputs": [
+      "question",
+      "questionType",
+      "options"
+    ]
+  },
+  "createdAt": "2026-07-16T00:00:00Z"
+}

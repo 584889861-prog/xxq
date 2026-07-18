@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 49,
+  "inputContentHash": "sha256:ccedd2d0d935354ea12efecb51c9806ddcc8afa3f3de54f5eb5a17c7fc46a28e",
+  "authorAgent": "author:q049-data-consistency-revision-v4-20260715",
+  "reviewerAgent": "reviewer:q049-strict-blind",
+  "reviewedContentHash": "sha256:a6dbf20f7f6803ed7efa95eca504f11dd300b1562ad643b729988c62f9878b87",
+  "independentAnswerDocumentHash": "sha256:9f473eb7414134d66fc5d2b5e89850b68fadb4649f7a529813d67588a4589d48",
+  "independentAnswer": "D",
+  "authorProposedAnswer": "D",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "按题干、A至D顺序选项和原答案D重新计算得到sha256:ccedd2d0d935354ea12efecb51c9806ddcc8afa3f3de54f5eb5a17c7fc46a28e，与input、analysis及封存盲答携带的输入承诺完全一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "input、analysis、封存盲答、q049-evidence-01至10、提示词、PNG源图和正式WebP均绑定第49题；题干、四个选项的键、文字及顺序一致。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "最新作者身份author:q049-data-consistency-revision-v4-20260715与复核身份reviewer:q049-strict-blind不同。封存文件声明authorAnalysisRead=false、authorIdentityKnown=false，独立答案D在读取任何作者版本前形成并封存，封存哈希未改变。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "作者逐项覆盖A的规范与逻辑范围、B的统一格式、C的多项数据逻辑约束和D对分析要求不高，并分别给出成立或排除理由。A、B有深圳政府一致性定义支撑，C有英国政府记录内及跨数据集不矛盾定义支撑，D的维度移接和下游影响均有直接证据。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "12个术语条目均含定义、机制、边界和关联概念；格式一致、Schema、业务规则、跨字段、参照完整性、跨源对账、Join、聚合、适合用途及训练数据一致性的层级清晰，并明确一致不等于准确、同步延迟和规则版本边界。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "10条证据均含稳定evidenceId、sourceId、官方HTTPS地址、网页章节、短摘录、获取时间、用途边界和仓库相对路径。逐条复算后10个摘录哈希全部匹配且均在声明HTML中逐字命中；3份工件实算哈希分别为835ecacd、71219add和3b3ea831开头，与analysis及source-catalog登记一致。深圳与英国共享来源已在contentScope、questionBankRelationship和verification.reason中补充第49题用途，同时完整保留第46、47、48题关系。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "深圳政府页面直接支持统一规范和统一格式，并逐字证明D的措辞原本属于及时性段落；英国政府框架以母亲和孩子出生日期及跨数据集同一人出生日期说明记录内、跨源不矛盾，足以支持C所指可检验逻辑关系。作者把“固定”限定为当前Schema、业务规则版本和适用条件下预先定义的约束，没有外推为永久不变。英国政府与ONS证据又把不一致标准、链接问题、输入质量、统计偏差及后续分析影响串联起来，反驳D。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书按单表格式校验、跨字段逻辑、跨表或跨系统对账、分析影响四站展开，能够定位日期和手机号格式、代码表、算术与时间正反例、三个数据库、冲突隔离核验修复、统计或Join聚合或模型三路影响、A至D矩阵和底部结论；8项conceptBindings均有图形节点和流程关系，不是纯文字海报。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "prompt-v4提示词存在；PNG源图与正式WebP均为1600×1000、sRGB三通道且可正常解码。实算哈希分别为sha256:9d15a911a4014c4a7e89189cb4191a7dd0e6904be91c45f1a57ae251a2befd69和sha256:8120dcc5476437a01deed2204c25587adbf4a959bf11b75afd22a3921389fa3f，与analysis登记一致；两图像素PSNR约33.52 dB，发布图保持同一教学内容。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "v4已关闭全部键关系问题：仓库表上方字段卡和下方橙色目标节点均明确写订单ID外键，订单表上方字段卡及橙色源节点仍为订单ID主键；蓝色通道只把客户主表客户ID主键连到订单表客户ID外键，橙色通道只把订单表订单ID主键连到仓库表订单ID外键。两条箭头同名、分行、从左到右、不交叉、不反向，无错行、悬空或第三通道。单表格式、跨字段约束、冲突闭环、分析影响及A至D判题语义均准确。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "历史原答案、作者originalAnswer、proposedAnswer、gradingAnswer、封存独立答案和本复核计分答案均为D。D逐字复用了深圳政府及时性段落中的“对于数据分析本身要求并不高”却把主语替换为一致性，答案表示与证据结论一致。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者状态为confirmed，correction.required=false，originalAnswer与newAnswer均为D，reason为null且evidenceIds为空；未发生答案修正或静默改答。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "analysis、input、封存盲答、提示词和资产登记仅使用纯文本、公开HTTPS地址与仓库相对路径；未发现HTML注入、父目录跳转、仓库外绝对路径、密钥、Cookie、内部地址、个人敏感信息或危险执行指令。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "D",
+    "reason": "封存独立答案、v4作者答案和历史答案均为D；10条摘录与3份政府工件证明A、B、C在明确边界下成立，并证明D把及时性文本误套给一致性。v4已统一仓库表订单ID外键角色，客户ID与订单ID两条主外键通道及所有相关字段卡语义一致；来源目录、内容哈希、资产哈希和其余板书关系均通过，批准按D计分。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-15T10:31:47.1530232Z"
+}

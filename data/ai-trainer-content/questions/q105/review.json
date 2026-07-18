@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 105,
+  "inputContentHash": "sha256:0b7b0bc7179bf7cf25321bc76bf2bb4416effc46fef9a364d5e52680e2cbd6d1",
+  "authorAgent": "author:q105-overfitting-mitigation-20260716",
+  "reviewerAgent": "reviewer:q105-zero-contact-blind-20260716",
+  "reviewedContentHash": "sha256:78aa1ed025c4d7cfd036b603996dafaa330b59a3d2de701bd4eb97b049141d02",
+  "independentAnswerDocumentHash": "sha256:c3522be67a2658371b93cf5082fccb4b41918258f8ed5363509bb86eda624065",
+  "independentAnswer": "D",
+  "authorProposedAnswer": "D",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "不可变输入、作者分析与封存盲答均声明同一输入哈希 sha256:0b7b0bc7179bf7cf25321bc76bf2bb4416effc46fef9a364d5e52680e2cbd6d1；题号、单选题型、题干与 A 至 D 四个选项一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "不可变输入、作者分析、封存盲答、十二条证据、提示词、PNG 源图、发布 WebP 与本复核文档均绑定第 105 题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份 author:q105-overfitting-mitigation-20260716 与复核者身份 reviewer:q105-zero-contact-blind-20260716 不同；复核者在读取作者分析前已封存独立答案 D、high 置信度及零接触声明。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A 正则化、B 交叉验证、C 增加训练样本、D 增加模型复杂度均有逐项机制与条件分析。A 降低有效容量，B 以折外数据评估并辅助选模，C 在新增数据同分布、可靠且有代表性时通常降低高方差，D 单独提高容量并增强记忆训练噪声的能力；只有 D 不是避免过拟合的操作。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "过拟合、泛化差距、模型复杂度与有效容量、正则化、交叉验证、训练样本量及偏差—方差权衡均给出定义、机制、边界和关联概念；明确参数数量不是唯一容量指标，也未把经典 U 形验证曲线表述为现代过参数化模型的普遍定律。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "十二条证据均关联 source catalog 中五个有效 sourceId，具有官方 HTTPS 地址、页码或章节定位、连续短摘录、摘录哈希、本地工件哈希、检索时间、用途边界和支持主张。逐条复算十二个 excerptSha256、五个本地证据工件 SHA-256，并核对 source catalog 的路径及 artifactSha256，全部一致。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "Deep Learning 教材官方课件直接展示容量增加时的训练误差、泛化误差、最佳容量与过拟合区，训练集规模关系及权重衰减强度边界；教材正文明确高容量模型可记忆训练集、正则化旨在降低测试或泛化误差、更多有效数据通常改善泛化。scikit-learn 官方文档直接说明同数据训练与测试的错误、K 折折外验证、交叉验证辅助网格选模，以及训练分数高而验证分数低的过拟合信号和高方差示例中的增样收益。十二条证据共同支持 D，并完整支撑 A、B、C 的条件边界。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "正式板书完整绑定训练误差与验证误差曲线、最佳复杂度、欠拟合区、过拟合区、正则化目标、K 折流程、同分布增样、容量与噪声拟合因果链及 A 至 D 四项职责；流程、比较、实体、数据关系和箭头均可见。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "提示词、PNG 源图和发布 WebP 均存在且可解码；两图均为 1600×1000。PNG 实算哈希为 sha256:61a1aeeb908507b130554cc3fc2228aab265e4d85953d3471a8fe676dbec973c，WebP 实算哈希为 sha256:e5fbdfb1ba9f366128d139a79326a1b423ac66ba0d3dec0043a2b1916c06cebc，与作者分析一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "已按原始分辨率逐字核对 PNG 与 WebP：蓝色训练误差随复杂度下降，橙色验证误差在最佳复杂度后回升，右侧训练—验证差距扩大；A 的目标函数表现正则化约束，B 的 K 折流程表现折外评估与选择，C 明示更多同分布样本使方差下降，D 的参数或阶数增加经容量上升与拟合噪声指向验证误差上升。只有 D 标为正确，底部同时声明 A、B、C 并非绝对保证及样本须同分布且有代表性；未发现乱码、断箭头或公式关系错误。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "原答案、作者 proposedAnswer、作者 gradingAnswer、D 项解析、推理结论、记忆口诀、板书结论与封存独立答案均指向 D，answerComparison 为 agrees。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者记录 correction.required=false、originalAnswer=D、newAnswer=D；原答案与封存独立判断一致。虽然 B 主要是评估与选择而非直接正则化，C 的效果也依赖数据条件，但两项仍是基础题语境中的过拟合管理方向，不构成答案纠正或第三方裁决理由。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "分析、证据、提示词和视觉说明仅使用公开教学资料、普通教育文本与仓库相对资产路径；未发现 HTML 脚本、敏感凭据、Cookie、密钥、父目录跳转、危险 URL 或可执行注入。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "D",
+    "reason": "封存盲答与作者分析独立一致选择 D。在经典容量—泛化框架中，正则化旨在降低有效容量或泛化误差，交叉验证用折外表现辅助模型和超参数选择，新增同分布、可靠且有代表性的训练样本通常缓解高方差；单独增加模型复杂度则扩大容量与记忆噪声的能力，不能作为避免过拟合的方法。作者已准确限定交叉验证不是直接参数惩罚、增样不是无条件保证、经典 U 形曲线不适用于所有现代过参数化情形。十二条证据、五个证据工件、source catalog、作者分析哈希与两张正式图资产均复算一致，板书曲线、公式、流程和箭头语义准确，无未解决问题。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-16T07:00:34.7326084+08:00"
+}

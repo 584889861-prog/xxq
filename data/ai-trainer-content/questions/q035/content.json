@@ -1,0 +1,555 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 35,
+  "inputContentHash": "sha256:9dcff897a556f14097897984abb323b22d14f28a515c184049b6a5aa8d4baaa2",
+  "authorAgent": "author:q035-first-computer-criteria-audit-20260715",
+  "reviewerAgent": "reviewer:q035-strict-blind",
+  "adjudicatorAgent": "adjudicator:q035-electronic-digital-criteria-20260715",
+  "status": "ambiguous",
+  "originalAnswer": "B",
+  "authorAnswer": null,
+  "reviewerAnswer": "B",
+  "finalAnswer": null,
+  "gradingAnswer": null,
+  "correction": {
+    "required": false,
+    "originalAnswer": "B",
+    "newAnswer": null,
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "计算机与网络基础",
+    "knowledgePoint": "计算机基础",
+    "secondaryChapter": null,
+    "difficulty": "中等",
+    "tags": [
+      "人工智能训练师初赛"
+    ]
+  },
+  "explanation": {
+    "examPoint": "用电子、数字、可编程、通用四个独立判据和明确的历史事件节点审查“第一台计算机”称号，判断 1946 是否能由题干唯一推出。",
+    "reasoningSteps": [
+      "先按原文取限定。题干只有“电子”和“数字”两个技术形容词，“第一台”前没有“通用”或“可编程”，“诞生”也没有被定义为完成、首次成功运行、公开、正式揭幕、军方验收或迁址后投入运行。不能把缺失条件从历史答案倒填回题干。",
+      "检查更早的 ABC。Iowa State 的官方历史把 1939 至 1942 年的工作称为世界第一台电子数字机器的研制，Computer History Museum 把 ABC 置于 1942 年完成节点，并明确说明它是线性方程求解机且不可编程。因此，只保留题干现有的“电子、数字”两项时，1942 已构成 1946 之前的权威竞争口径。",
+      "再检查 Colossus。GCHQ 记载第一台 Colossus 于 1944 年 1 月交付 Bletchley Park，英国国家计算机博物馆称它兼具电子、数字和有限可编程特征，但只有破解 Lorenz 加密通信这一用途，不是通用机。因此，“可编程”单独加入仍不足以把第一称号唯一锁定到 ENIAC，还必须加入“通用”等边界。",
+      "核对 ENIAC 的四判据。1946 年 War Department 新闻稿把 ENIAC 称为大型电子通用计算机器；Computer History Museum 说明它用板间接线与开关编程。它因而可列为通用、电子、数字、可编程机器，但最初不是把指令存入读写存储器的存储程序机，不能把“可编程”和“存储程序”当同义词。",
+      "把 ENIAC 的事件拆开。Penn 档案称它在 1945 年底已运行；War Department 新闻稿定位 1946 年 2 月公开，美国陆军军械部 1961 年专著与《The ENIAC Story》彼此印证，明确记载 2 月 15 日正式揭幕、7 月验收、1947 年 1 月首批单元运抵 Aberdeen Proving Ground，并在同年 8 月恢复运行。不同事件都是真实日期，“诞生”却没有指定采用哪一个。",
+      "逐项审查年份。1958 和 1965 晚于 ABC、Colossus 与 ENIAC 的上述里程碑；1947 是 ENIAC 迁址后的运行节点，不是首次公开或首次运行；1946 只在“题目指 ENIAC 且以公开揭幕为节点”的补充前提下成立。四项中有一个教材预期项，不代表题干已经具备唯一性。",
+      "因此本题进入 ambiguous：proposedAnswer 与 gradingAnswer 均为空，correction.required 保持 false。若改写为明确点名 ENIAC 并询问公开和正式揭幕年份，或明确使用“通用、电子、数字、可编程”组合并定义事件，1946 才可作为唯一计分答案。"
+    ],
+    "terminology": [
+      {
+        "term": "电子计算机",
+        "definition": "电子计算机以真空管等电子器件承担核心算术或逻辑开关功能，与主要依赖机械机构或电磁继电器的计算装置相区分。",
+        "mechanism": "电子器件用电压状态快速表示和切换逻辑条件；ABC、Colossus 与 ENIAC 都在核心计算路径中采用电子器件，因此都能满足广义的电子判据。",
+        "boundary": "输入输出端仍使用纸带、穿孔卡或机械送带装置，不会自动否定核心计算部分的电子性质；但“电子”本身不说明机器是否可编程或通用。",
+        "relatedConcepts": [
+          "真空管",
+          "继电器",
+          "电子开关",
+          "机电计算"
+        ]
+      },
+      {
+        "term": "数字计算机",
+        "definition": "数字计算机用离散状态表示并处理数值或符号，而不是用连续物理量按比例模拟问题。",
+        "mechanism": "ABC 使用二进制状态，ENIAC 以十进制数字单元运算，Colossus 对离散纸带字符和逻辑条件进行处理；三者都可落入数字计算范围。",
+        "boundary": "数字不等于必须二进制，十进制 ENIAC 仍是数字计算机；数字也不自动蕴含可编程、通用或存储程序。",
+        "relatedConcepts": [
+          "二进制",
+          "十进制",
+          "离散状态",
+          "模拟计算机"
+        ]
+      },
+      {
+        "term": "可编程计算机",
+        "definition": "可编程计算机能够通过可更改的控制设置，使同一硬件按不同操作顺序或逻辑条件执行任务。",
+        "mechanism": "Colossus 通过开关和插接设置改变有限的逻辑分析，ENIAC 最初通过板间接线、程序开关和函数表设置安排运算序列。",
+        "boundary": "可编程不要求程序已存入可读写内存；Colossus 的可编程范围有限，ABC 的线性方程流程不可像通用程序那样重配，因此三者边界不同。",
+        "relatedConcepts": [
+          "插线板",
+          "程序开关",
+          "控制序列",
+          "存储程序"
+        ]
+      },
+      {
+        "term": "通用计算机",
+        "definition": "通用计算机可在硬件能力范围内通过重新配置或编程处理广泛类别的问题，而不是只为一个固定问题族设计。",
+        "mechanism": "ENIAC 的算术单元、控制连接和函数表可被重新安排来求解弹道、原子能等不同数值问题；这构成其通用性的基础。",
+        "boundary": "一台机器最初为弹道任务资助，不等于架构只能算弹道；反之，ABC 的线性方程用途和 Colossus 的密码分析用途不能因计算量大就被扩写为通用。",
+        "relatedConcepts": [
+          "专用计算机",
+          "问题类别",
+          "重配置",
+          "ENIAC"
+        ]
+      },
+      {
+        "term": "存储程序计算机",
+        "definition": "存储程序计算机把可执行指令编码后放入机器存储器，并由控制器从存储器读取和执行。",
+        "mechanism": "指令和数据可在电子存储中被读取，改变程序主要转化为装入或改写指令，而不是重新插接大量电缆。",
+        "boundary": "1946 年公开时的 ENIAC 能编程但最初不是现代意义的存储程序机；1948 年 Manchester Baby 才完成从存储器执行程序的实验里程碑。",
+        "relatedConcepts": [
+          "Manchester Baby",
+          "指令存储",
+          "EDVAC",
+          "程序装入"
+        ]
+      },
+      {
+        "term": "完成、公开、验收与投入使用",
+        "definition": "这些是技术系统生命周期中的不同事件：完成或可运行表示机器具备工作能力，公开或揭幕表示信息对外发布，验收表示委托方接受交付，投入使用表示在特定地点执行生产任务。",
+        "mechanism": "同一机器可能先在研制地运行，再公开和验收，随后拆卸、迁址并恢复运行；ENIAC 的相应节点包括 1945 年底已运行、1946 年 2 月 15 日揭幕与 7 月验收、1947 年 1 月首批单元抵达 Aberdeen 与 8 月恢复运行。",
+        "boundary": "“诞生”不是足以在这些事件中自动选一项的精确术语。若题目考年份，必须点明机器和事件，否则 1945、1946、1947 以及同一年内的不同月份可被错误混成一个日期。",
+        "relatedConcepts": [
+          "历史时间轴",
+          "正式揭幕",
+          "军方验收",
+          "迁址运行"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "1958 晚于 ABC 在 1939 至 1942 年的研制和完成、Colossus 在 1944 年投入密码分析、ENIAC 在 1945 年底运行及 1946 年公开。它既不是这些先行机器的完成或公开年份，也不能修复题干缺少技术限定和事件限定的问题。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "partially-correct",
+        "reason": "1946 是 ENIAC 对公众发布、正式揭幕并由陆军验收的年份，所以能解释历史答案 B；但题干没有点名 ENIAC，也没有加入通用、可编程或公开揭幕事件。ABC 和 Colossus 的更早权威口径没有被排除，故 B 只能作为意图口径，不能作为当前题干的唯一计分答案。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "1965 比 ABC、Colossus 和 ENIAC 的关键电子数字计算里程碑晚约二十年以上，不对应本题核验到的任何首次完成、公开、验收或投入使用节点。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "1947 与 ENIAC 有真实联系：美国陆军史料记载首批单元在 1 月运抵 Aberdeen Proving Ground，并于 8 月恢复运行。但 Penn 已记载 ENIAC 在 1945 年底运行，1946 年又已公开并验收，因此 1947 是迁址后的运行节点，不是首次公开，更不能成为“第一台电子数字计算机诞生”的严谨年份。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "早期计算机的复合第一称号",
+      "ABC 的电子数字与专用边界",
+      "Colossus 的有限可编程与密码分析用途",
+      "ENIAC 的通用性与插线编程",
+      "可编程和存储程序的区别",
+      "技术史中的完成、公开、验收和运行节点"
+    ],
+    "commonPitfalls": [
+      "背诵“ENIAC，1946”后忽略题干没有写通用或可编程，把教材意图当成逻辑前提。",
+      "把数字计算机误解为只能使用二进制，从而错误排除采用十进制数字单元的 ENIAC。",
+      "把可编程等同于存储程序，进而错误断言 1946 年的 ENIAC 完全不可编程，或把 Colossus 说成现代通用存储程序机。",
+      "只比较四个给定年份，看到 1946 最早就选 B；单选项没有列出 1942 或 1944，不能使错误或缺条件的题干自动成立。",
+      "把 ENIAC 首批单元在 1947 年 1 月运抵 Aberdeen、同年 8 月恢复运行，误写成机器首次完成、首次运行或首次公开。"
+    ],
+    "memoryAid": "记住“两问四词”：先问第一的事件是完成、公开、验收还是运行；再查电子、数字、可编程、通用四词是否齐全。ABC 是电子数字但不可编程，Colossus 是有限可编程但专用，ENIAC 四项齐全却有 1945、1946、1947 三个不同里程碑。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q035-evidence-01",
+      "sourceId": "smithsonian-war-department-eniac-release-1946",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://americanhistory.si.edu/comphist/pr4.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 1,
+        "sectionTitle": "FUTURE RELEASE / RELEASE"
+      },
+      "excerpt": "FOR RELEASE SATURDAY A.M., FEBRUARY 16, 1946. For Radio Broadcast after 7:00 P.M., EST, February 15, 1946.",
+      "excerptSha256": "sha256:5105d65e2400471b95b32ddbd660807ab985d74a221d6a98bfb3764ee767abe6",
+      "sourceArtifactSha256": "sha256:940e49b9d1a5da489b3b35ef247992c0c8d0912b912fe7233ba0ed7e428d3ebe",
+      "localRelativePath": "data/ai-trainer-content/questions/q035/evidence/war-department-eniac-press-release.pdf",
+      "retrievedAt": "2026-07-15T09:22:54+08:00",
+      "usageBoundary": "Smithsonian 保存的 War Department 同期新闻稿直接定位 1946 年 2 月的广播和公开发布时间；它证明公开节点，不把新闻稿中的首台宣传口径当作排除所有秘密或专用先行机的最终历史裁决。",
+      "supportsClaims": [
+        "ENIAC 的公开发布和正式揭幕属于 1946 年 2 月事件。",
+        "历史答案 B 可以追溯到 1946 年的公开口径，而不是 1947 年 Aberdeen 迁址运行。"
+      ]
+    },
+    {
+      "evidenceId": "q035-evidence-02",
+      "sourceId": "smithsonian-war-department-eniac-release-1946",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://americanhistory.si.edu/comphist/pr4.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 1,
+        "sectionTitle": "PHYSICAL ASPECTS, OPERATION OF ENIAC ARE DESCRIBED"
+      },
+      "excerpt": "The ENIAC (Electronic Numerical Integrator and Computer) is a large scale electronic general purpose computing machine.",
+      "excerptSha256": "sha256:bd2896dae6ae49c237a86990a639eddd4ed801427bde0ce7e2d98543fcd11018",
+      "sourceArtifactSha256": "sha256:940e49b9d1a5da489b3b35ef247992c0c8d0912b912fe7233ba0ed7e428d3ebe",
+      "localRelativePath": "data/ai-trainer-content/questions/q035/evidence/war-department-eniac-press-release.pdf",
+      "retrievedAt": "2026-07-15T09:22:54+08:00",
+      "usageBoundary": "同期新闻稿直接证明 ENIAC 当时被描述为大型、电子、通用计算机器；“digital”和后来的历史优先次序仍需其他档案交叉核验，不能仅凭宣传用语覆盖 ABC 与 Colossus。",
+      "supportsClaims": [
+        "ENIAC 满足电子和通用两个关键限定。",
+        "把题干改写为明确点名 ENIAC 的 1946 年公开问题具有可核验依据。"
+      ]
+    },
+    {
+      "evidenceId": "q035-evidence-03",
+      "sourceId": "upenn-eniac-trial-exhibits",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://archives.upenn.edu/collections/finding-aid/upd8_12/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "History"
+      },
+      "excerpt": "On April 9th, 1943 the Army granted a contract to the Moore School to build a large general-purpose electronic computer. By end of 1945 the electronic computer developed at the Moore School, known as the ENIAC was operational.",
+      "excerptSha256": "sha256:b22fc7a1ec8c7fbab8edb6054b27810b19d92d17b865f9b8c93f09612f2f829d",
+      "sourceArtifactSha256": "sha256:042a7c4e0130e1e11c3f9db6c344ee71708ccb13895cbad21f53a100a9ea2449",
+      "localRelativePath": "data/ai-trainer-content/questions/q035/evidence/upenn-eniac-trial-exhibits.html",
+      "retrievedAt": "2026-07-15T09:22:54+08:00",
+      "usageBoundary": "Penn 大学档案馆的馆藏说明用于确认项目目标和 1945 年底已运行节点；它概述审判档案而非逐日工程日志，因此只用于年份和通用电子边界，不细化某一天的完成时刻。",
+      "supportsClaims": [
+        "ENIAC 在 1945 年底已经 operational，完成或首次运行不能简单等同于 1946 年公开。",
+        "陆军合同目标是大型通用电子计算机。"
+      ]
+    },
+    {
+      "evidenceId": "q035-evidence-04",
+      "sourceId": "chm-eniac-public-unveiling-1946",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.computerhistory.org/timeline/1946/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Public unveiling of ENIAC"
+      },
+      "excerpt": "ENIAC used panel-to-panel wiring and switches for programming, occupied more than 1,000 square feet, used about 18,000 vacuum tubes and weighed 30 tons.",
+      "excerptSha256": "sha256:ade6d142cdb8877e0127d4c45f94d5ce7f49e5f7352e81c555952fdc4d92d980",
+      "sourceArtifactSha256": "sha256:94e3c6626a8e36a2a8e96e095f2104c25aac9c7cecf7136c53c1b66a2d97c255",
+      "localRelativePath": "data/ai-trainer-content/questions/q035/evidence/chm-1946.html",
+      "retrievedAt": "2026-07-15T09:22:54+08:00",
+      "usageBoundary": "Computer History Museum 的 1946 时间线直接说明 ENIAC 的原始编程方式；接线和开关证明可编程，但不被误写为程序已经存入可读写内存。",
+      "supportsClaims": [
+        "ENIAC 最初通过板间接线和开关编程。",
+        "可编程与存储程序是两个不同判据。"
+      ]
+    },
+    {
+      "evidenceId": "q035-evidence-05",
+      "sourceId": "us-army-ordnance-corps-eniac-chapter-1961",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://ftp.arl.army.mil/~mike/comphist/61ordnance/chap2.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Chapter II — ENIAC, paragraph containing “Final assembly took place…”"
+      },
+      "excerpt": "Final assembly took place during the fall of 1945 and the ENIAC was formally dedicated at the Moore School of Electrical Engineering of the University of Pennsylvania on 15 February 1946. Acceptance by the Ordnance Department took place in July 1946.",
+      "excerptSha256": "sha256:1f1b4d71b5d7415302d51ee346f4020145b58ca2b3ac739226136b9b78a6b24c",
+      "sourceArtifactSha256": "sha256:4c1d28f7408a4a9ae39794b6f5471d897531a3b4dc37b2b653dc87239b3a0511",
+      "localRelativePath": "data/ai-trainer-content/questions/q035/evidence/electronic-computers-ordnance-corps-chapter-2.md",
+      "retrievedAt": "2026-07-15T09:59:27+08:00",
+      "usageBoundary": "美国陆军军械部 1961 年历史专著第 II 章把正式揭幕和验收分列为 1946 年 2 月 15 日与 7 月；这些是生命周期节点，不把 7 月验收倒写成首次完成或首次运行。",
+      "supportsClaims": [
+        "ENIAC 于 1946 年 2 月 15 日正式揭幕。",
+        "美国陆军军械部在 1946 年 7 月验收 ENIAC，7 月验收不是首次运行节点。"
+      ]
+    },
+    {
+      "evidenceId": "q035-evidence-06",
+      "sourceId": "iowa-state-computer-science-history-abc",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.cs.iastate.edu/history",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Timeline — 1939-1942"
+      },
+      "excerpt": "1939-1942: First electronic digital machine work begins - John Vincent Atanasoff and Clifford E. Berry begin their work on the world's first electronic digital machine.",
+      "excerptSha256": "sha256:c3a02f34216916238e298ee0690afa11edb2ebe10e2d9005efac11936da14ed8",
+      "sourceArtifactSha256": "sha256:9278e70933c588b24e20c770b1566b38c43690ae320c0f4eac2167b5494e0132",
+      "localRelativePath": "data/ai-trainer-content/questions/q035/evidence/iowa-state-computer-science-history.html",
+      "retrievedAt": "2026-07-15T09:22:54+08:00",
+      "usageBoundary": "Iowa State 是 ABC 的研制机构，其官方历史可证明存在把 ABC 称为第一台电子数字机器的权威口径；机构性“第一”主张仍需结合 CHM 对不可编程和专用边界的说明，不能直接替代复合判据审计。",
+      "supportsClaims": [
+        "1939 至 1942 年已有以电子和数字为核心限定的 ABC 研制。",
+        "原题只写电子数字时，1946 之前存在权威竞争口径。"
+      ]
+    },
+    {
+      "evidenceId": "q035-evidence-07",
+      "sourceId": "chm-atanasoff-berry-computer",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.computerhistory.org/revolution/birth-of-the-computer/4/99",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Atanasoff-Berry Computer"
+      },
+      "excerpt": "Atanasoff’s linear equation-solver, built with graduate student Clifford Berry, could solve a variety of problems but was not programmable.",
+      "excerptSha256": "sha256:b26a19d04a137d270e5ea5171bc09294b8afbac20a5a961d202c8dd64b18390a",
+      "sourceArtifactSha256": "sha256:6dae1294714844d4a737dd584b7d2b66d4c08a66a7501d6a031831c67f7e1cc1",
+      "localRelativePath": "data/ai-trainer-content/questions/q035/evidence/chm-abc.html",
+      "retrievedAt": "2026-07-15T09:22:54+08:00",
+      "usageBoundary": "CHM 展陈说明直接限定 ABC 为线性方程求解机且不可编程；“could solve a variety of problems”指该问题族内的多种实例，不据此提升为通用可编程计算机。",
+      "supportsClaims": [
+        "ABC 不满足可编程判据。",
+        "ABC 的用途围绕线性方程求解，不能与 ENIAC 的通用边界混同。"
+      ]
+    },
+    {
+      "evidenceId": "q035-evidence-08",
+      "sourceId": "gchq-max-newman-colossus",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.gchq.gov.uk/person/max-newman",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Dr Maxwell Herman Alexander Newman"
+      },
+      "excerpt": "This led to the development of COLOSSUS, the world’s first electronic computer. Weighing about a ton, the first COLOSSUS took 10 months to build and was delivered to Bletchley Park on the 18th January 1944.",
+      "excerptSha256": "sha256:52d69808a46964d920e4ee19157d39099817ad62a40a0c320c45000a2805db12",
+      "sourceArtifactSha256": "sha256:6b0f2c9efaf1f3df418f3be2cb0bc5bc7e1e0731f505dc9907f103a2d8daf485",
+      "localRelativePath": "data/ai-trainer-content/questions/q035/evidence/gchq-max-newman.html",
+      "retrievedAt": "2026-07-15T09:22:54+08:00",
+      "usageBoundary": "GCHQ 官方人物史用于确认 Colossus 的电子属性和 1944 年交付；其“world’s first electronic computer”是英国官方历史口径，通用性和可编程范围须由技术博物馆资料另行限定。",
+      "supportsClaims": [
+        "Colossus 在 1944 年 1 月已交付 Bletchley Park。",
+        "1946 之前存在被官方资料称为第一台电子计算机的系统。"
+      ]
+    },
+    {
+      "evidenceId": "q035-evidence-09",
+      "sourceId": "tnmoc-colossus",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tnmoc.org/colossus",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Colossus"
+      },
+      "excerpt": "Colossus, the world's first electronic computer, had a single purpose: to help decipher the Lorenz-encrypted (Tunny) messages between Hitler and his generals during World War II.",
+      "excerptSha256": "sha256:bd3501225f6601b4b43fab681381ccb78efd1d53c419803e7c7ae8b2ad93405e",
+      "sourceArtifactSha256": "sha256:8e244728bf1cee3b49019293426f0850057f8f82cbc563fdc314d55340b19f9e",
+      "localRelativePath": "data/ai-trainer-content/questions/q035/evidence/tnmoc-colossus.html",
+      "retrievedAt": "2026-07-15T09:22:54+08:00",
+      "usageBoundary": "英国国家计算机博物馆明确把 Colossus 的单一用途限定为 Lorenz 密码分析；页面中的“第一”称号不被扩写为通用计算机第一。",
+      "supportsClaims": [
+        "Colossus 是密码分析专用系统，不满足通用判据。",
+        "专用并不否定它的电子属性或历史先行地位。"
+      ]
+    },
+    {
+      "evidenceId": "q035-evidence-10",
+      "sourceId": "tnmoc-colossus",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tnmoc.org/colossus",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "The Colossus Computer"
+      },
+      "excerpt": "Colossus was the first of the electronic digital machines with programmability, albeit limited in modern terms.",
+      "excerptSha256": "sha256:0837ac0b3a8bce7a962986793a318f4638f6ae55e93340b6b786c3650fb6dba9",
+      "sourceArtifactSha256": "sha256:8e244728bf1cee3b49019293426f0850057f8f82cbc563fdc314d55340b19f9e",
+      "localRelativePath": "data/ai-trainer-content/questions/q035/evidence/tnmoc-colossus.html",
+      "retrievedAt": "2026-07-15T09:22:54+08:00",
+      "usageBoundary": "博物馆把 Colossus 的可编程性明确限定为按现代标准有限；该句证明电子、数字、有限可编程组合，不把它变成存储程序机或通用机。",
+      "supportsClaims": [
+        "Colossus 同时满足电子、数字和有限可编程三个判据。",
+        "只给题干补上可编程仍不能排除 Colossus，通用边界也是必要条件。"
+      ]
+    },
+    {
+      "evidenceId": "q035-evidence-11",
+      "sourceId": "us-army-eniac-story-weik-1961",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://ftp.arl.army.mil/~mike/comphist/eniac-story.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "The ENIAC Story, paragraph beginning “All During 1946…”"
+      },
+      "excerpt": "Dismantling at the Moore School began in the winter, and the first units arrived at Aberdeen Proving Ground in January 1947. The ENIAC became operational again in August 1947.",
+      "excerptSha256": "sha256:ad13a27d380c93cdf69225edc8fb66b24ae98441f0cbf70ce741955e5a8a9010",
+      "sourceArtifactSha256": "sha256:b331c9b5dfd1b272557e29c1700abae34a589d42cb1616f21545e4335495d8d0",
+      "localRelativePath": "data/ai-trainer-content/questions/q035/evidence/eniac-story-1961.md",
+      "retrievedAt": "2026-07-15T09:59:27+08:00",
+      "usageBoundary": "美国陆军弹道研究实验室 Martin H. Weik 的 1961 年历史文章把迁址过程细分为 1947 年 1 月首批单元抵达和 8 月恢复运行；“operational again”明确表示恢复而非首次运行。",
+      "supportsClaims": [
+        "ENIAC 首批单元于 1947 年 1 月运抵 Aberdeen Proving Ground。",
+        "ENIAC 于 1947 年 8 月在 Aberdeen 恢复运行，1947 年不是首次运行或首次公开年份。"
+      ]
+    },
+    {
+      "evidenceId": "q035-evidence-12",
+      "sourceId": "chm-abc-completed-1942",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.computerhistory.org/timeline/1942/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "The Atanasoff-Berry Computer (ABC) is completed"
+      },
+      "excerpt": "The machine was designed and built by Atanasoff and graduate student Clifford Berry between 1939 and 1942.",
+      "excerptSha256": "sha256:43e3193ae528c922260d3cd89e8f8a83617968baee008c747233d3c725e21684",
+      "sourceArtifactSha256": "sha256:b77369309fc9a5685f2010577645e9a4a1a10e39c47e046a386f3e39461e447e",
+      "localRelativePath": "data/ai-trainer-content/questions/q035/evidence/chm-1942.html",
+      "retrievedAt": "2026-07-15T09:22:54+08:00",
+      "usageBoundary": "CHM 的 1942 时间线用于确认 ABC 的完成时段；它不改变 ABC 不可编程和专用的边界，也不把法院专利结论自动等同于所有计算机第一称号。",
+      "supportsClaims": [
+        "ABC 的设计和建造发生在 1939 至 1942 年，并在 CHM 时间线中归入 1942 完成节点。",
+        "只写电子数字时，1946 不是最早的可核验年份。"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "1939 至 1947 的事件时间轴",
+        "teachingPurpose": "把 ABC、Colossus 与 ENIAC 的先后关系以及完成、运行、公开、验收、迁址后恢复运行拆成不同节点。",
+        "visualElement": "板面上方的青色实线时间轴从 1939 延伸至 1946，并以虚线连接 1947；圆点、星形、菱形和虚线圆分别表示运行、公开、验收和迁址后恢复运行。"
+      },
+      {
+        "concept": "ABC 的电子数字但不可编程边界",
+        "teachingPurpose": "说明只有电子和数字两个限定时，1942 年 ABC 已构成早于 1946 的竞争口径。",
+        "visualElement": "左上 ABC 实体由存储鼓、真空管和线性方程纸带组成，并通过矩阵行显示电子是、数字是、可编程否、通用否。"
+      },
+      {
+        "concept": "Colossus 的有限可编程与专用边界",
+        "teachingPurpose": "说明加入可编程仍不足以唯一锁定 ENIAC，因为 1944 年 Colossus 已满足电子、数字和有限可编程。",
+        "visualElement": "中上 Colossus 实体用高速纸带环和阀门机柜表现，矩阵行写电子是、数字是、可编程有限、通用否。"
+      },
+      {
+        "concept": "ENIAC 的四判据与非存储程序边界",
+        "teachingPurpose": "确认 ENIAC 满足通用、电子、数字和可编程，同时避免把 1946 年的插线编程误写成存储程序。",
+        "visualElement": "右上 ENIAC 机柜和插线板实体对应矩阵四个“是”，旁边绿色边界条写明插线或开关编程且最初不是存储程序机。"
+      },
+      {
+        "concept": "四判据矩阵",
+        "teachingPurpose": "用同一坐标系逐格比较三台机器，避免把某一机构的“第一”称号脱离形容词使用。",
+        "visualElement": "板面中央的三行四列表格以电子、数字、可编程、通用为列，以 ABC、Colossus、ENIAC 为行，并用绿、黄、红粉笔编码是、有限和否。"
+      },
+      {
+        "concept": "原题缺条件的分叉流程",
+        "teachingPurpose": "直观展示题干只点亮电子和数字两项，因而会同时通向更早的 ABC 与 Colossus，而不能直接通向 1946。",
+        "visualElement": "下部判据闸门只点亮电子与数字灯，两个空灯标出可编程和通用缺失，随后箭头分叉至 ABC 1942、Colossus 1944 和红色暂不计分结论。"
+      },
+      {
+        "concept": "可唯一计分的修复路径",
+        "teachingPurpose": "给出不改变历史答案字母、但能使 1946 真正唯一的题干限定。",
+        "visualElement": "绿色箭头从判据闸门下方连接“明确 ENIAC + 通用 + 可编程 + 公开揭幕”，再指向“1946 唯一”。"
+      },
+      {
+        "concept": "四个年份逐项排除",
+        "teachingPurpose": "把四个选项绑定真实时间节点，区分错误年份、意图口径与迁址运行干扰项。",
+        "visualElement": "最底部是一条连续年份筛选轨道，依次标出 1958 太晚、1946 仅在 ENIAC 公开口径成立、1965 更晚、1947 为迁址后恢复运行，并汇入暂不计分横幅。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.si.edu/object/nmah_334742",
+          "decision": "rejected",
+          "reason": "Smithsonian 的 ENIAC 累加器实物页适合展示单机硬件，但无法同时表达 ABC、Colossus、ENIAC 的四判据矩阵和多个年份事件。"
+        },
+        {
+          "sourceUrl": "https://www.gchq.gov.uk/news/colossus-80",
+          "decision": "rejected",
+          "reason": "GCHQ 的 Colossus 历史照片只覆盖英国密码机，不能独立讲清 ABC 与 ENIAC 的通用、可编程边界及 1945 至 1947 节点。"
+        },
+        {
+          "sourceUrl": "https://www.computerhistory.org/revolution/birth-of-the-computer/4/99",
+          "decision": "rejected",
+          "reason": "CHM 的 ABC 展陈图能展示单台复原机，却不能形成三机同尺度对比、题干判据闸门和四个选项的排除流程。"
+        }
+      ],
+      "rejectionSummary": "检索到的官方或博物馆图片都只覆盖一台机器，直接拼贴还会引入版权、尺寸和语义不一致问题；本题必须把三个实体、时间轴、四判据矩阵、事件图例、分叉流程和年份轨道放在同一教学坐标系中，因此采用生成板书图。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q035/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q035/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:ec4e7faf8ec9df5435f8adbcdf050f438539991d858aa202b8a6093b8f1a4f16",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q035-teaching.webp",
+    "publishedWebpSha256": "sha256:2c3c7c8c678428e737d25194d783468515c790552b2b6964cce2492a2e671553",
+    "instructionalSummary": "板书先用实体化时间轴展示 ABC、Colossus、ENIAC 及 ENIAC 的运行、公开、验收和迁址节点，再用四判据矩阵区分三台机器，最后让不完整题干经过判据闸门分叉到 1942 与 1944，并用绿色修复路径说明明确 ENIAC 公开揭幕后 1946 才唯一；底部连续轨道逐项处理 A 至 D。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "作者分析与封存盲答均锚定输入哈希 sha256:9dcff897a556f14097897984abb323b22d14f28a515c184049b6a5aa8d4baaa2。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "输入、作者分析、封存盲答和本复核的题号均为 35。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者为 author:q035-first-computer-criteria-audit-20260715，复核者为 reviewer:q035-strict-blind；复核者在读取作者身份和材料前已封存独立答案。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A 至 D 四项均有独立结论与年份依据；A、C 被排除为明显过晚，B 被限定为 ENIAC 的 1946 公开口径，D 被限定为 1947 年 Aberdeen 运行节点。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "电子、数字、可编程、通用、存储程序以及完成、公开、验收与投入使用均包含定义、机制、边界和关联概念；可编程与存储程序未被混同。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "十二条证据均有 sourceId、HTTPS 地址、定位、短摘录、仓库相对路径和制品哈希，且对应 sourceId 均存在于来源目录；逐条重算的制品及摘录 SHA-256 全部匹配。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "ABC、Colossus、ENIAC 的四判据及 1939 至 1947 时间线均有权威来源交叉支持；新增美国陆军军械部 Chapter II 证据直接覆盖 1946 年 2 月 15 日正式揭幕与 7 月验收，The ENIAC Story 证据直接覆盖 1947 年 1 月首批单元运抵及 8 月恢复运行。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书把三台机器实体、1939 至 1947 时间轴、四判据矩阵、题干判据闸门、修复分支和四个年份轨道绑定到对应考点，含箭头且具有时间轴、比较表、实体和流程等多种实质结构。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "PNG 源图与临时生成板书均为 1672 乘 941，哈希同为 sha256:ec4e7faf8ec9df5435f8adbcdf050f438539991d858aa202b8a6093b8f1a4f16；正式 WebP 尺寸一致，哈希为 sha256:2c3c7c8c678428e737d25194d783468515c790552b2b6964cce2492a2e671553。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "人工检查源 PNG 与正式 WebP，文字清晰、无裁切；ABC 电子数字但不可编程、Colossus 有限可编程但专用、ENIAC 插线或开关编程且最初并非存储程序机，以及 1945 运行、1946 年 2 月揭幕、7 月验收、1947 年迁址后恢复运行的区分均准确。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "历史原答案和封存独立答案均为 B；作者将 proposedAnswer 与 gradingAnswer 置空并标记 ambiguous，本复核因此如实使用 answerComparison=ambiguous 和 needs-adjudication，没有静默恢复或改写计分答案。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者未实施答案纠错，correction.required 为 false，originalAnswer 保留 B，newAnswer、proposedAnswer 与 gradingAnswer 均为空，符合疑义题暂停计分的审计语义。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "作者文本和本复核未发现 HTML、绝对路径、模板占位、隐私信息、密钥或内部上游配置；证据路径均为仓库相对路径。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:150fcc7adfeab58bcc5af981c5ba73bb5660c5291e046eca5cef4acb2adbc472",
+    "independentAnswerContentHash": "sha256:b05bd338f80c52ec8f74ae7238f7f63722015fad7243cf5f076c670e2521252c",
+    "reviewContentHash": "sha256:ba4571ba662b80c32d9ee155e8014814401d71c19c3046c5c3fe46f0d53250fa",
+    "reviewedContentHash": "sha256:150fcc7adfeab58bcc5af981c5ba73bb5660c5291e046eca5cef4acb2adbc472",
+    "adjudicationContentHash": "sha256:90d204521d420b68e9ffab14ef7d400d5c967536cd91ae84fc15c4fed5093e8d"
+  },
+  "resolvedAt": "2026-07-15T10:25:09+08:00"
+}

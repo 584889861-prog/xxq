@@ -1,16 +1,21 @@
 import { Router, type Request } from 'express';
+import { ACTIVE_PRODUCT_CONTEXT } from '@xqq-study/shared';
 import { BadRequestError, NotFoundError } from '../core/errors.js';
 import type { QuestionImage } from '../core/types.js';
 import { logger } from '../infra/logger.js';
 import { validateQuery } from '../middleware/validate.js';
 import { GPT_QUESTION_IMAGES_QUERY_SCHEMA } from '../schemas/question.schema.js';
 import type { RouteDependencies } from './types.js';
+import type { QuestionBankScope } from '../db/repository.js';
 
 const PUBLIC_QUESTION_USER_ID = 1;
 const QUESTION_IMAGE_PUBLIC_PATH_PATTERN = /^\/question-images\/(?<fileName>[^/\\]+)$/u;
 const GPT_OPENAPI_VERSION = '3.1.0';
 const GPT_ACTION_SCHEMA_VERSION = 'v1.0.0';
 const GPT_QUESTION_IMAGES_OPERATION_ID = 'GetQuestionImages';
+const ACTIVE_QUESTION_BANK_SCOPE = {
+  questionBankExamId: ACTIVE_PRODUCT_CONTEXT.questionBankExamId,
+} satisfies QuestionBankScope;
 
 export function createGptRouter(input: RouteDependencies) {
   const router = Router();
@@ -21,7 +26,7 @@ export function createGptRouter(input: RouteDependencies) {
 
   router.get('/question-images', validateQuery(GPT_QUESTION_IMAGES_QUERY_SCHEMA), async (request, response) => {
     const { questionId } = response.locals.query;
-    const question = await input.repository.getQuestion(PUBLIC_QUESTION_USER_ID, questionId);
+    const question = await input.repository.getQuestion(PUBLIC_QUESTION_USER_ID, questionId, ACTIVE_QUESTION_BANK_SCOPE);
     if (!question) {
       throw new NotFoundError('题目不存在');
     }

@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 484,
+  "inputContentHash": "sha256:47dde084b9bc45bd6df5f251e83bf703a40eb5c936ba6f629c35f8ef1348057b",
+  "authorAgent": "author:q484-ai-definition-boundaries",
+  "reviewerAgent": "reviewer:q484_sensibility_art_blind_20260714",
+  "adjudicatorAgent": "adjudicator:q484-ai-definition-third-party-20260714",
+  "analysisContentHash": "sha256:854458d47a15ccded84da581a2486c880f91ec7ed7f0fc7faedeaa3461b9aa10",
+  "reviewContentHash": "sha256:787cfcc825fa61c09e008fc2c941f97c18b1305a3db96b486f0343b1250e9d6f",
+  "issueSummary": "不可变输入登记的原答案为 A，作者和盲审复核者则独立选择 B，争议在于“人工智能是对人类的感性和艺术的模拟”能否作为人工智能整体定义，以及原始题库 PDF 缺失是否应阻止纠错。需要区分技术术语“感知”与日常或人文学科语境中的“感性”，并判断情感计算、计算创造力和艺术生成是人工智能的整体边界还是局部子领域。",
+  "competingAnswers": [
+    {
+      "role": "source",
+      "answer": "A",
+      "rationale": "结构化题库把 A 登记为原答案，但没有附逐题解析；仓库也缺少登记为 PDF 第 63 页、源题号 113 的原始题库工件及哈希。来源记录只能证明 A 是待审计的历史答案，不能证明当前题干是正确的人工智能定义，也不能证明“感性和艺术”没有发生过转录错误。"
+    },
+    {
+      "role": "author",
+      "answer": "B",
+      "rationale": "作者依据国家术语标准、多类人工智能系统输出、人工智能常见能力、情感计算和计算创造力的范围，认为题干把局部能力扩大为整体定义并混淆“感知”与“感性”，因此提出把原答案 A 纠正为 B；同时保留原始题库 PDF 缺失的来源风险。"
+    },
+    {
+      "role": "reviewer",
+      "answer": "B",
+      "rationale": "盲审复核者在未读取作者分析的情况下以 high 置信度独立选择 B。其理由同样是人工智能覆盖智能机器、目标导向输出、学习、推理、规划、预测和决策等广泛任务；情感计算、计算创造力与生成艺术只能证明局部应用存在，不能定义全部人工智能。"
+    }
+  ],
+  "decision": {
+    "status": "corrected",
+    "originalAnswer": "A",
+    "finalAnswer": "B",
+    "gradingAnswer": "B",
+    "correction": {
+      "required": true,
+      "originalAnswer": "A",
+      "newAnswer": "B",
+      "reason": "当前锁定题干用“是”提出人工智能整体定义，却只列“感性和艺术”两个局部方向。国家标准中的人工智能及人工智能系统定义、并列的内容或预测或推荐或决策输出，以及推理、学习、感知、预测、规划和控制能力共同证明该外延过窄；“感知”也不能改读为“感性”。情感计算和计算创造力属于专门方向或子领域，不能反向穷尽人工智能。因此保留原答案 A 并正式纠正为 B。",
+      "evidenceIds": [
+        "q484-evidence-01",
+        "q484-evidence-02",
+        "q484-evidence-06",
+        "q484-evidence-07",
+        "q484-evidence-09",
+        "q484-evidence-10"
+      ]
+    },
+    "rationale": "裁决认可 A 改 B。q484-evidence-01 将人工智能界定为人工智能系统相关机制和应用的研究与开发；q484-evidence-02 和 q484-evidence-06 将内容与预测、推荐、决策并列，艺术作品至多是内容输出的一小类。q484-evidence-07 列出推理、学习、感知、预测、规划或控制等常见能力，说明技术术语是“感知”而非题干的“感性”，且 AI 外延显著超过情绪和艺术。q484-evidence-09 明确计算创造力是人工智能研究的子领域；q484-evidence-10 将情感计算限定为与情绪相关、由情绪产生或有意影响情绪的计算。这些证据允许表述“部分 AI 可以处理情感或生成艺术”，却不允许把存在性命题偷换成“AI 就是感性和艺术的模拟”。作者板书也准确把艺术放在内容分支，把情感计算、计算创造力和生成式 AI 放在 AI 大集合内部，并完整展示 A 到 B 的纠错链；图片只作教学解释，不替代答案证据。原始题库 PDF 缺失限制的是历史题面来源追溯，不会让当前已由 inputContentHash 锁定、语义明确错误的文本变成疑义题。以后若取得原件并证明题面文字不同，应按新题干生成新的输入哈希并重跑审计，不能据此恢复当前输入的 A。故本题具有唯一答案 B，并将 B 作为最终答案和计分答案。"
+  },
+  "adjudicationGates": {
+    "agentIdentitySeparated": true,
+    "evidenceSufficient": true,
+    "questionHasUniqueAnswer": true,
+    "correctionAuditComplete": true
+  },
+  "resolvedAt": "2026-07-14T05:02:43.593+08:00"
+}

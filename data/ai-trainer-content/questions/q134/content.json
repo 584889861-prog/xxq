@@ -1,0 +1,294 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 134,
+  "inputContentHash": "sha256:82e03e716cc545494638d29fab7a902eb115d490cacf9a5a3f67243bb3bb9b38",
+  "authorAgent": "author:q134-dimensions-units-20260716",
+  "reviewerAgent": "reviewer:q134-zero-contact-blind-20260716",
+  "adjudicatorAgent": "adjudicator:q134-third-party-20260716",
+  "status": "ambiguous",
+  "originalAnswer": "B",
+  "authorAnswer": null,
+  "reviewerAnswer": "B",
+  "finalAnswer": null,
+  "gradingAnswer": null,
+  "correction": {
+    "required": false,
+    "originalAnswer": "B",
+    "newAnswer": null,
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "数据采集清洗与标注",
+    "knowledgePoint": "数据处理与标注质量",
+    "secondaryChapter": null,
+    "difficulty": "中等",
+    "tags": [
+      "人工智能训练师初赛",
+      "标准化",
+      "量纲与单位"
+    ]
+  },
+  "explanation": {
+    "examPoint": "标准化用于消除特征尺度差异；量纲决定物理性质的维度，单位决定数值表示的标尺。题干语义同时覆盖B和C，严格判定应标记歧义；教材上下文若固定使用‘不同量纲’术语则选B。",
+    "reasoningSteps": [
+      "量纲表示物理量对基本量的依赖及性质类别，例如长度[L]、时间[T]、速度[L T^-1]。",
+      "单位是同类量比较的约定参考，例如米与厘米同属长度量纲但数值相差100。",
+      "不同量纲会导致特征数值范围和尺度天然不同；同量纲不同单位也会造成数值范围差异。",
+      "标准化常用Z-score z=(x-均值)/标准差，或Min-Max缩放到指定区间，以避免大尺度特征主导距离、梯度或正则化。",
+      "因此B符合机器学习教材惯用概念，但C不能从题干文字逻辑上排除，需注明术语边界。"
+    ],
+    "terminology": [
+      {
+        "term": "量纲",
+        "definition": "量纲是量对给定量制中基本量的依赖关系，表达物理性质类别。",
+        "mechanism": "以基本量幂次乘积表示，如速度为[L T^-1]。",
+        "boundary": "量纲相同的量仍可使用不同单位并产生不同数值。",
+        "relatedConcepts": [
+          "基本量",
+          "导出量",
+          "尺度"
+        ]
+      },
+      {
+        "term": "单位",
+        "definition": "单位是经约定定义并用于比较同类量的参考量。",
+        "mechanism": "测量值=数值×单位，换单位会按比例改变数值。",
+        "boundary": "单位差异可造成尺度差异，但不改变量纲。",
+        "relatedConcepts": [
+          "米",
+          "厘米",
+          "换算"
+        ]
+      },
+      {
+        "term": "Z-score标准化",
+        "definition": "按均值中心化并按标准差缩放特征。",
+        "mechanism": "z=(x-μ)/σ，通常得到均值0、单位方差。",
+        "boundary": "σ为0时需特殊处理；不等同于改变物理量纲。",
+        "relatedConcepts": [
+          "StandardScaler",
+          "均值",
+          "标准差"
+        ]
+      },
+      {
+        "term": "Min-Max缩放",
+        "definition": "将特征线性映射到给定区间。",
+        "mechanism": "x'=(x-min)/(max-min)再映射至目标范围。",
+        "boundary": "受极值影响，输出连续数值。",
+        "relatedConcepts": [
+          "归一化",
+          "尺度"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "partially-correct",
+        "reason": "分布差异可能是尺度差异的表现，但‘分布’不是题干所指的物理量属性术语。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "correct",
+        "reason": "机器学习教材常以不同量纲解释特征尺度不一致，标准化可消除其影响；在该教材上下文中为预期答案。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "partially-correct",
+        "reason": "不同单位确实会造成数值比例和分布范围差异（如米与厘米），且量纲相同；题干未提供足以排除单位的限定。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "‘标准’不是描述特征物理属性或数值尺度来源的计量术语。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "量纲分析与单位换算",
+      "Z-score标准化",
+      "Min-Max缩放",
+      "尺度主导效应"
+    ],
+    "commonPitfalls": [
+      "把量纲和单位当作同义词",
+      "忽略同量纲不同单位造成的尺度差异",
+      "认为标准化会改变物理量纲",
+      "未检查标准差为零或极值影响"
+    ],
+    "memoryAid": "量纲讲性质，单位讲标尺；标准化统一数值尺度，不替换物理定义。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q134-evidence-01",
+      "sourceId": "nist-sp811",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.nist.gov/pml/special-publication-811",
+      "locator": {
+        "kind": "web-fragment",
+        "sectionTitle": "Quantity and dimension",
+        "pageNumber": null
+      },
+      "excerpt": "The dimension of a quantity is the expression of a quantity in terms of the products of powers of the factors that represent the base quantities.",
+      "excerptSha256": "sha256:984abc2a296c8b5d9c33ce1fccea31e86d4978786b7b32a1522c8bbc6db5ae3f",
+      "sourceArtifactSha256": "sha256:7cbc1da1056d9d70d9a308386f7b97a9b2c83563542eb55a945206d5ff1c4fec",
+      "localRelativePath": "data/ai-trainer-content/questions/q134/evidence/nist-bipm-sklearn.txt",
+      "retrievedAt": "2026-07-16T16:10:00+08:00",
+      "usageBoundary": "支持量纲是基本量幂次关系的定义。",
+      "supportsClaims": [
+        "量纲描述物理性质类别"
+      ]
+    },
+    {
+      "evidenceId": "q134-evidence-02",
+      "sourceId": "bipm-vim3",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.bipm.org/en/publications/guides/vim.html",
+      "locator": {
+        "kind": "web-fragment",
+        "sectionTitle": "measurement unit",
+        "pageNumber": null
+      },
+      "excerpt": "measurement unit: real scalar quantity, defined and adopted by convention, with which any other quantity of the same kind can be compared to express the ratio of the two quantities as a number.",
+      "excerptSha256": "sha256:eb6f1deab7b6d65a56664b2b1235fdc8d009bd010a4e3f8f699a4ab6915235e4",
+      "sourceArtifactSha256": "sha256:7cbc1da1056d9d70d9a308386f7b97a9b2c83563542eb55a945206d5ff1c4fec",
+      "localRelativePath": "data/ai-trainer-content/questions/q134/evidence/nist-bipm-sklearn.txt",
+      "retrievedAt": "2026-07-16T16:10:00+08:00",
+      "usageBoundary": "支持单位是同类量比较的约定标尺。",
+      "supportsClaims": [
+        "不同单位可造成数值比例差异"
+      ]
+    },
+    {
+      "evidenceId": "q134-evidence-03",
+      "sourceId": "scikit-learn-standardscaler",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.StandardScaler.html",
+      "locator": {
+        "kind": "web-fragment",
+        "sectionTitle": "StandardScaler",
+        "pageNumber": null
+      },
+      "excerpt": "Standardize features by removing the mean and scaling to unit variance.",
+      "excerptSha256": "sha256:1d31934bacc06c4549407325e7d587b2646a3ff58ab77288b1ff6ce029e322e9",
+      "sourceArtifactSha256": "sha256:7cbc1da1056d9d70d9a308386f7b97a9b2c83563542eb55a945206d5ff1c4fec",
+      "localRelativePath": "data/ai-trainer-content/questions/q134/evidence/nist-bipm-sklearn.txt",
+      "retrievedAt": "2026-07-16T16:10:00+08:00",
+      "usageBoundary": "支持标准化通过中心化和单位方差缩放消除尺度主导。",
+      "supportsClaims": [
+        "Z-score标准化机制"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "量纲与单位层级",
+        "teachingPurpose": "并列展示量纲是性质、单位是标尺及其重叠边界。",
+        "visualElement": "上方层级框与米/厘米换算箭头。"
+      },
+      {
+        "concept": "标准化尺度统一",
+        "teachingPurpose": "展示Z-score和Min-Max如何抑制大尺度特征主导。",
+        "visualElement": "下方双特征数轴、缩放前后对比箭头。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.bipm.org/en/publications/guides/vim.html",
+          "decision": "selected",
+          "reason": "VIM单位定义。"
+        },
+        {
+          "sourceUrl": "https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.StandardScaler.html",
+          "decision": "selected",
+          "reason": "StandardScaler官方定义。"
+        }
+      ],
+      "rejectionSummary": "未采用外部图片，使用已准备教学图。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "q134-dimensions-units-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q134/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q134/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:0c839992ba03f5ef03f238b0fd14de024b2a7412e6d6883cf07a8869ece0b814",
+      "requiredStructures": [
+        "comparison",
+        "hierarchy",
+        "entities",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q134-teaching.webp",
+    "publishedWebpSha256": "sha256:3e25cf9d6d73283c8c1fa0f796044da18c79ff6e8b2eb2ced6f9ffa107840d98",
+    "instructionalSummary": "图示将量纲作为物理性质上位概念、单位作为同类量比较标尺，并用换算和标准化箭头说明数值尺度差异及统一方法。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "analysis and sealed blind answer inputContentHash match."
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "All documents identify question 134."
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "Author and reviewer identities are distinct."
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "Options A-D each have explicit conclusions and reasons."
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "Dimension, unit, Z-score and Min-Max are defined with boundaries and unit-conversion scale effects."
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "NIST, BIPM VIM and scikit-learn excerpts include URLs, locators, local path and SHA-256 hashes."
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "Verbatim excerpts directly support dimension definition, measurement-unit convention and StandardScaler mechanism."
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "Bindings cover dimension/unit hierarchy, conversion and standardization scale normalization."
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "PNG and published WebP SHA-256 values match computed hashes."
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "Teaching board preserves hierarchy, meter/centimeter scale change, standardization arrows and option boundaries; PNG/WebP are 1664x936."
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "Blind B and author rationale align while explicitly preserving C semantic overlap and null grading answer."
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "Author correction.required is false with no replacement or evidence IDs; ambiguity is documented."
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "Educational dimensional-analysis and preprocessing content only."
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:2147a3d53034d6e015c8adb2983de61141539ee8dc09a776729e5057d66b7442",
+    "independentAnswerContentHash": "sha256:a24e0964a721acdfcb01833a7796299e90f616544ce0c8ee6adbd800a5346829",
+    "reviewContentHash": "sha256:4c04aca898bf93f7f3236dfd99c9319b56551e09b5cd19353b396145e32d1f30",
+    "reviewedContentHash": "sha256:2147a3d53034d6e015c8adb2983de61141539ee8dc09a776729e5057d66b7442",
+    "adjudicationContentHash": "sha256:8c7ca834d6f5570885f7a92ce7048519244e8bfca7e0ee868d797238f0f561f4"
+  },
+  "resolvedAt": "2026-07-16T18:00:00+08:00"
+}

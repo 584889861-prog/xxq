@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 20,
+  "inputContentHash": "sha256:e0103529af76ed838549021db60a9c87497f0d218decbdfdcc0fe9eec6dc1e63",
+  "authorAgent": "author:codex-q020-20260714",
+  "reviewerAgent": "reviewer:codex-q020-independent-20260714",
+  "reviewedContentHash": "sha256:d7afb39849a026125462e52f265c50844b52a99667bddc526b89afe4d25054f0",
+  "independentAnswerDocumentHash": "sha256:10b6d74d45d81fcc649d4fd596aaa5601a31f15ccc4ac5a5f6e5b3edd9dd87c3",
+  "independentAnswer": "C",
+  "authorProposedAnswer": "C",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "依据封存输入的题干、A至D全部选项和原答案重新计算，得到 sha256:e0103529af76ed838549021db60a9c87497f0d218decbdfdcc0fe9eec6dc1e63，与作者分析及封存盲答登记值完全一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "封存输入、作者分析、独立盲答、提示词、PNG源图、正式WebP和本次复核均锚定第20题，固定路径与资产命名不存在跨题引用。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份为 author:codex-q020-20260714，复核者保持盲答封存时的真实身份 reviewer:codex-q020-independent-20260714；两者身份不同，且本复核在盲答封存后进入第二阶段。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "作者逐项覆盖A、B、C、D：A为倡导性宣传标语，B为教育挂图，C为第三十五条法定原词，D为范围过宽的说明性泛称；每项均有独立结论和不可替代关系。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "生产经营单位、有较大危险因素、安全警示标志、四类安全标志、安全色、明显与醒目、安全宣传与现场警示、法律责任八个术语均包含定义、作用机制、适用边界和关联知识点，并明确较大危险因素不等同于重大危险源。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "五条证据均具有稳定sourceId、HTTPS地址、章节或物理页码、必要短摘录、摘录哈希、获取时间、使用边界和具体支持结论；两个来源在目录中均为available并允许answer-fact。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "住房和城乡建设部公布的现行法全文第三十五条逐字支持C，第九十九条第一项支持未设置的责任后果；同一法全文第四十条及第一百一十七条另行规定重大危险源的登记义务和临界量定义，确认其不等同于第三十五条的有较大危险因素。GB 2894—2025物理第7、9、12页分别支持术语定义、四类标志和醒目设置要求，五条摘录哈希均复算一致。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书将场所、设施、设备三个风险载体，经醒目设置和安全警示标志连接到看见、理解、行动流程；四类标志、A至D对比、法律责任、剩余控制措施和术语边界均绑定到可见实体、箭头和关系，不是纯文字海报。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "PNG源图与正式WebP均实测为1672×941；PNG SHA-256为 sha256:085e4469fa4ea4bfff8acf832181f1f1013a3c040cc525de41e4a05060b11fa2，WebP为 sha256:cadcee24cea4dc9fe08503ba34705c02a281cf9a3db0c9700adf9fd851ea155d，均与作者登记一致。国标PDF实测为48386917字节，哈希 sha256:aa4307c0d117d938eb4146ab16a487e96e274229a29b9c24b54b5c7dfd4058fe，与来源目录一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "人工查看PNG和WebP后确认文字清晰、无裁切或水印，红色禁止、黄色警告、蓝色指令、绿色提示的形状与功能对应准确；C被标为法条原词，A、B、D未被说成毫无价值，且画面明确表达标志不等于消除风险、较大危险因素不等于重大危险源。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "原答案、作者proposedAnswer、作者gradingAnswer和封存独立盲答均为C，选项分析仅将C标为correct，推理步骤、记忆提示和教学图也一致指向C；本题为法条原词填空，唯一性成立。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者状态为confirmed，原答案、建议答案和计分答案均为C；correction.required为false，纠错原因为空且证据ID为空数组，不存在静默改答或不完整纠错审计。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "作者分析、证据元数据和提示词均为纯文本，未发现HTML、脚本、数据URL、明文HTTP、父目录跳转、绝对路径、凭据或个人敏感信息；所有资产引用均限制在仓库相对路径。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "C",
+    "reason": "独立盲答与作者答案一致，《安全生产法》第三十五条逐字规定设置明显的安全警示标志，A、B、D均不能替代该法定义务对象，因此C是唯一计分答案。证据、术语、责任边界、国标页码和教学图资产均通过复核，批准生成正式内容。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-14T04:31:18.382Z"
+}

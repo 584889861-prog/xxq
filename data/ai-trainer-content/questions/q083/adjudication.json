@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 83,
+  "inputContentHash": "sha256:4a255fa5f36620e8a8212da0b83da2fac4118acbbca33badaf23fe42f1932c65",
+  "authorAgent": "author:q083-transformation-object-layer-20260716",
+  "reviewerAgent": "reviewer:q083-strict-blind-20260716",
+  "adjudicatorAgent": "adjudicator:q083-data-row-layer-20260716",
+  "analysisContentHash": "sha256:52afd91d49871437efed1e8508fc0a13696008ef6176b6d1d60870a4885b2c98",
+  "reviewContentHash": "sha256:6edce978b7ed88193c64c8b37514050acb4e5ca4a94e1bbde2d38d405e111d31",
+  "issueSummary": "争议不在 Pentaho 是否处理数据或记录，而在题干把不同抽象层级的真实表述放进单选项却没有限定层级。C‘数据’概括 Transformation 的总体对象；B‘记录’对应 Step 间传递并被逐条处理的 rows/records 运行时载体。封存盲答在仅见题面时选择 C，作者与正式复核在读取官方材料后均认为 B、C 可以同时成立，需要第三方决定原 C 能否继续作为唯一计分答案。",
+  "competingAnswers": [
+    {
+      "role": "source",
+      "answer": "C",
+      "rationale": "原答案采用总体对象口径：Transformation 由多个组件共同对数据执行处理，记录是数据的一种具体组织单位，文本只是更窄的类型或表示。Pentaho 将 Transformation 称为 data flow，因而 C 本身有事实依据。"
+    },
+    {
+      "role": "author",
+      "answer": null,
+      "rationale": "作者认为 C 的上位口径正确，但官方资料同时把 rows/records 明确作为 Step 间流动、逐条执行和分组传递的载体。题干没有说明要答总体对象还是运行时基本单位，故 B、C 均可辩护，不能给 gradingAnswer。"
+    },
+    {
+      "role": "reviewer",
+      "answer": "C",
+      "rationale": "复核者的封存盲答原为 C；在解除盲态并逐条核验五份 Pentaho 工件后，正式 review 判为 ambiguous。复核结论确认 C 仍正确但不排他，B 也有直接运行时依据，因此维持 gradingAnswer 为 null。"
+    }
+  ],
+  "decision": {
+    "status": "ambiguous",
+    "originalAnswer": "C",
+    "finalAnswer": null,
+    "gradingAnswer": null,
+    "correction": {
+      "required": false,
+      "originalAnswer": "C",
+      "newAnswer": null,
+      "reason": null,
+      "evidenceIds": []
+    },
+    "rationale": "独立裁定 B、C 在不同层级均成立。第一，Pentaho 官方 Basic concepts 明确说 Transformation 是由 Step 构成的 data flow，并说明 data stream 沿 Step 流动，所以把转换总体对象概括为 C‘数据’没有事实错误。第二，同一页面举例 Step 会 filtering rows；步骤总览还写 input row、fields in a row、field value 和 string value，说明具体处理粒度并不限于宽泛 data。第三，Transformation Executor 默认对每个 input row 执行，把该行作为 result row 传入转换，并可传入 group of records；Python Executor 更直接表述 process your data row by row，每个 input row 的 fields 映射到变量。这些材料足以使 B‘记录’成为运行时载体口径下的直接答案。记录属于数据，data flow 与 row/record stream 是包含关系和层级差异，不是互斥事实；‘主要针对’既未指定总体业务对象，也未指定 Step 的直接执行单位，因此原 C 的上位性不能排除 B。A 组件属于处理者，D 文本只覆盖字符串类型，两者可以排除，但 B、C 不能凭当前题干唯一取舍。故本题保留歧义，finalAnswer 与 gradingAnswer 均为 null；这不是把原答案改成 B，所以 correction.required 必须为 false。"
+  },
+  "adjudicationGates": {
+    "agentIdentitySeparated": true,
+    "evidenceSufficient": true,
+    "questionHasUniqueAnswer": false,
+    "correctionAuditComplete": true
+  },
+  "resolvedAt": "2026-07-16T02:43:41.626+08:00"
+}

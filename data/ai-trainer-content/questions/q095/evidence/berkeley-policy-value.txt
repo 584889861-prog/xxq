@@ -1,0 +1,10 @@
+Source: UC Berkeley CS188, 4.2 Solving Markov Decision Processes
+URL: https://inst.eecs.berkeley.edu/~cs188/textbook/mdp/solve.html
+
+Solving a Markov decision process, on the other hand, means finding an optimal policy π*: S → A, a function mapping each state s ∈ S to an action a ∈ A.
+
+An explicit policy π defines a reflex agent - given a state s, an agent at s implementing π will select a = π(s) as the appropriate action to make without considering future consequences of its actions.
+
+An optimal policy is one that if followed by the implementing agent, will yield the maximum expected total reward or utility.
+
+The optimal value of a state s, V*(s) — the optimal value of s is the expected value of the utility an optimally-behaving agent that starts in s will receive, over the rest of the agent’s lifetime.

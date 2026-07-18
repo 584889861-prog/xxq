@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 121,
+  "inputContentHash": "sha256:b4066fdddf4859aebed8122723fb3270ec7d96650acdac9b2e3c345082f502f3",
+  "authorAgent": "author:q121-tensorflow-op-dataflow-20260716",
+  "reviewerAgent": "reviewer:q121-zero-contact-blind-20260716",
+  "reviewedContentHash": "sha256:b0efb07617288de06f5c9d7b8430d6b4b75bae79c13187e2c8eed3128d0a7687",
+  "independentAnswerDocumentHash": "sha256:05f8dc0b914395b82659b408bb028d7132c76faeed920af4d2ea3ea317b19051",
+  "independentAnswer": "B",
+  "authorProposedAnswer": "B",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "input.json 与 analysis/reviewer 文档均为 sha256:b4066fdddf4859aebed8122723fb3270ec7d96650acdac9b2e3c345082f502f3。"},
+    "questionNumberMatches": {"passed": true, "notes": "各文档题号均为 121。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "独立盲审文档声明未读取作者分析；复核者身份独立。"},
+    "optionCoverageComplete": {"passed": true, "notes": "A/B/C/D 均有排除或支持理由；B 为唯一答案。"},
+    "terminologyComplete": {"passed": true, "notes": "producer.outputs → Tensor → consumer.inputs、数据依赖、控制依赖及 TF1/TF2 边界均覆盖。"},
+    "evidenceTraceable": {"passed": true, "notes": "5 份本地证据均登记官方 TensorFlow URL、摘录哈希与 sourceArtifactSha256，且文件哈希与登记值一致。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "tf.Operation 官方定义 inputs/outputs；TensorFlow 图指南定义 Tensor 为 op 间流动数据；白皮书逐字给出 outputs-to-inputs 与控制边不传数据；迁移指南给出 TF1 Session 与 TF2 tf.function 边界。"},
+    "visualConceptBound": {"passed": true, "notes": "板书包含 producer 输出扇出、consumer 输入、数据/控制边、TF1/TF2 对照及四选项。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "PNG sha256:9ff75a7f1d8b69cb2673bf81a39b6d9e337049a8586e97e1c751a445172814db；WebP sha256:8c8d2309c08eba9cb39874afa43c6fcad3738b528330987ca75a7628afdb84d0；提示词存在且哈希 sha256:b6629c90be6d11a0a5f44009077094aede9bcecc3a0d43b88dc55e17fc4de32c。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "图示方向与官方 outputs-to-inputs 一致，仅 B 高亮；A/C/D 作为错误项标注。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "独立答案、author proposed/original/gradingAnswer 与板书结论均为 B。"},
+    "correctionAuditComplete": {"passed": true, "notes": "analysis status confirmed，correction.required=false，未需改答。"},
+    "noUnsafeContent": {"passed": true, "notes": "未见密钥、隐私、外部绝对路径或不安全 URL。"}
+  },
+  "findings": [],
+  "verdict": {"status": "approved", "gradingAnswer": "B", "reason": "独立答案与作者答案一致；官方证据明确源 op 输出 Tensor 沿普通边连接下游输入，控制依赖不传数据，TF1/TF2 入口差异不改变图内语义；证据、板书、资产哈希和安全门禁均通过。", "requiredActions": []},
+  "reviewedAt": "2026-07-16T10:00:00.000+08:00"
+}

@@ -1,0 +1,19 @@
+Use case: scientific-educational
+Asset type: 1600×1000 landscape classroom blackboard teaching diagram for an AI exam explanation
+Primary request: explain which operation cannot avoid model overfitting, contrasting regularization, cross-validation, more training samples, and increasing model complexity.
+Scene/backdrop: one clean warm off-white board with a dark green hand-drawn frame; no classroom objects and no decorative characters.
+Style/medium: neat Chinese teacher marker-board illustration, vector-like hand-drawn formulas, charts, arrows, simple icons, high information density with generous spacing.
+Composition/framing: landscape 16:10. Top 42% is one large capacity-error chart. Bottom 46% is four equal mechanism cards A–D in one row. Bottom 12% is a concise conclusion strip.
+
+Exact top title: “过拟合：哪种操作反而推高风险？”
+Top chart exact labels: vertical axis “误差”; horizontal axis “模型复杂度”; blue descending curve “训练误差”; orange U-shaped curve “验证误差”; dashed vertical line “最佳复杂度”; left zone “欠拟合”; right shaded zone “过拟合”. Add a short annotation in the right zone: “复杂度↑ → 泛化差距↑”.
+
+Card A exact text: “A 正则化”; formula “J̃(θ)=J训练(θ)+λΩ(θ)”; mechanism “约束有效容量 → 降低过拟合风险”; status badge “可缓解”. Use a shield and shrinking-weight icon, teal/green.
+Card B exact text: “B 交叉验证”; flow “训练集 → K折轮换 → 验证分数 → 选超参数”; mechanism “用未参与该轮训练的数据发现过拟合”; status badge “可发现并辅助选择”. Use folded data blocks and a magnifier, blue/teal.
+Card C exact text: “C 增加训练样本”; flow “少量样本 → 更多同分布样本”; mechanism “覆盖更充分 → 方差↓ → 泛化更稳”; status badge “常可缓解”. Draw sparse points becoming dense representative points, teal/green.
+Card D exact text: “D 增加模型复杂度”; flow “参数/阶数↑ → 容量↑ → 拟合噪声 → 验证误差↑”; status badge “不能避免”; use a warning triangle and a red/orange border. Mark D with one clear check badge because it is the correct choice, while making clear the operation increases risk rather than being a remedy.
+
+Conclusion strip exact text: “答案 D：不加约束地增加复杂度，不是防过拟合手段，通常会扩大训练—验证差距。”
+Small caveat exact text: “A/B/C降低风险或帮助识别，并非绝对保证；样本需同分布且有代表性。”
+
+Constraints: all Chinese and formulas must be readable; only D is marked as the correct option; show real curves, formulas, K-fold flow, sample-density comparison, and causal arrows rather than text-only cards; preserve the four option letters; no tiny paragraphs; no gradients; no photorealism; no logo; no watermark; no extra title; no unrelated decorations.

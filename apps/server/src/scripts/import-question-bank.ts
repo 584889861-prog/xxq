@@ -8,68 +8,136 @@
  * - 参见: apps/server/src/db/mysql-repository.ts (生产环境已禁用)
  */
 
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import bcrypt from 'bcryptjs';
 import mysql, { type Pool, type ResultSetHeader } from 'mysql2/promise';
+import {
+  assertAiTrainerCompiledArtifactsCurrent,
+  type AiTrainerCompiledArtifactPaths,
+  type VerifiedAiTrainerCompiledArtifacts,
+} from '../core/ai-trainer-content-manifest.js';
 import { buildHeuristicClassification, validateClassificationCoverage } from '../core/classification.js';
 import { projectFileExists, readProjectTextFile, writeProjectTextFile } from '../core/project-files.js';
-import { loadQuestionBankFromFile } from '../core/question-bank.js';
+import { loadQuestionBankFromFile, loadQuestionBankFromText } from '../core/question-bank.js';
 import type { Question, QuestionClassification } from '../core/types.js';
-import { loadConfig } from '../config.js';
+import type { AppConfig } from '../config.js';
 import { safeJsonParse } from '../utils/security-utils.js';
 import {
   AI_TRAINER_CLASSIFICATION_FILE,
-  AI_TRAINER_RAW_BANK_FILE,
+  AI_TRAINER_COMPILED_ARTIFACT_PATHS,
   CLASSIFICATION_FILE,
   RAW_BANK_FILE,
   SCHEMA_FILE,
 } from './paths.js';
 
-const config = loadConfig();
-const questionBankImports = [
-  {
-    bank: loadQuestionBankFromFile(RAW_BANK_FILE),
-    classificationFile: CLASSIFICATION_FILE,
-    validateChapter: true,
-  },
-  {
-    bank: loadQuestionBankFromFile(AI_TRAINER_RAW_BANK_FILE),
-    classificationFile: AI_TRAINER_CLASSIFICATION_FILE,
+type LoadedQuestionBank = ReturnType<typeof loadQuestionBankFromFile>;
+type RuntimeConfigLoader = () => AppConfig | Promise<AppConfig>;
+type AiQuestionBankParser = (
+  rawBankText: string,
+  classificationItems: readonly unknown[],
+) => LoadedQuestionBank;
+
+interface QuestionBankImport {
+  bank: LoadedQuestionBank;
+  classificationFile: URL;
+  validateChapter: boolean;
+  classification: QuestionClassification[];
+}
+
+export interface QuestionBankImportDependencies {
+  artifactPaths?: AiTrainerCompiledArtifactPaths;
+  assertArtifactsCurrent?: typeof assertAiTrainerCompiledArtifactsCurrent;
+  afterGate?: (snapshot: VerifiedAiTrainerCompiledArtifacts) => void | Promise<void>;
+  parseAiQuestionBank?: AiQuestionBankParser;
+  loadRuntimeConfig?: RuntimeConfigLoader;
+  createPool?: typeof mysql.createPool;
+}
+
+async function loadRuntimeConfigAfterGate(): Promise<AppConfig> {
+  const { loadConfig } = await import('../config.js');
+  return loadConfig();
+}
+
+function parseVerifiedAiQuestionBank(rawBankText: string): LoadedQuestionBank {
+  return loadQuestionBankFromText(rawBankText);
+}
+
+function loadQuestionBankImports(
+  verifiedSnapshot: VerifiedAiTrainerCompiledArtifacts,
+  parseAiQuestionBank: AiQuestionBankParser,
+): QuestionBankImport[] {
+  const aiQuestionBank = parseAiQuestionBank(
+    verifiedSnapshot.rawBank.text,
+    verifiedSnapshot.classification.value,
+  );
+  const aiClassification = verifiedSnapshot.classification.value as unknown as QuestionClassification[];
+  validateClassificationCoverage(aiQuestionBank.questions, aiClassification, {
     validateChapter: false,
-  },
-].map((item) => {
-  const classification = loadOrGenerateClassification(item.bank, item.classificationFile);
-  validateClassificationCoverage(item.bank.questions, classification, {
-    validateChapter: item.validateChapter,
   });
-  return { ...item, classification };
-});
 
-// ⚠️  警告: 此配置仅用于数据导入脚本
-// multipleStatements: true 会增加SQL注入风险,切勿在生产环境复用
-// 导入脚本需要此配置以批量执行DDL语句(CREATE TABLE)和DML语句(TRUNCATE/INSERT)
-const pool = mysql.createPool({
-  ...config.database,
-  charset: 'utf8mb4',
-  waitForConnections: true,
-  connectionLimit: 5, // 导入脚本使用较小连接数
-  multipleStatements: true, // 仅导入脚本需要,用于批量执行DDL/DML
-});
+  const historicalQuestionBank = loadQuestionBankFromFile(RAW_BANK_FILE);
+  const historicalClassification = loadOrGenerateClassification(
+    historicalQuestionBank,
+    CLASSIFICATION_FILE,
+  );
+  validateClassificationCoverage(historicalQuestionBank.questions, historicalClassification, {
+    validateChapter: true,
+  });
+  return [
+    {
+      bank: historicalQuestionBank,
+      classificationFile: CLASSIFICATION_FILE,
+      validateChapter: true,
+      classification: historicalClassification,
+    },
+    {
+      bank: aiQuestionBank,
+      classificationFile: AI_TRAINER_CLASSIFICATION_FILE,
+      validateChapter: false,
+      classification: aiClassification,
+    },
+  ];
+}
 
-console.warn('⚠️  导入脚本使用 multipleStatements=true,请勿在生产环境复用此配置');
-
-try {
-  await applySchema(pool);
-  await resetQuestionData(pool);
-  const userId = await upsertAdminUser(pool);
-  for (const questionBankImport of questionBankImports) {
-    const bankId = await insertQuestionBank(pool, questionBankImport.bank);
-    await importQuestions(pool, bankId, questionBankImport.bank.questions, questionBankImport.classification);
+export async function runQuestionBankImport({
+  artifactPaths = AI_TRAINER_COMPILED_ARTIFACT_PATHS,
+  assertArtifactsCurrent = assertAiTrainerCompiledArtifactsCurrent,
+  afterGate,
+  parseAiQuestionBank = parseVerifiedAiQuestionBank,
+  loadRuntimeConfig = loadRuntimeConfigAfterGate,
+  createPool = mysql.createPool,
+}: QuestionBankImportDependencies = {}): Promise<void> {
+  const verifiedSnapshot = assertArtifactsCurrent(artifactPaths);
+  await afterGate?.(verifiedSnapshot);
+  const questionBankImports = loadQuestionBankImports(verifiedSnapshot, parseAiQuestionBank);
+  const config = await loadRuntimeConfig();
+  // ⚠️ 此连接仅用于受信任的本地全量导入，生产请求链路禁止 multipleStatements。
+  const pool = createPool({
+    ...config.database,
+    charset: 'utf8mb4',
+    waitForConnections: true,
+    connectionLimit: 5,
+    multipleStatements: true,
+  });
+  console.warn('⚠️  导入脚本使用 multipleStatements=true,请勿在生产环境复用此配置');
+  try {
+    await applySchema(pool);
+    await resetQuestionData(pool);
+    const userId = await upsertAdminUser(pool, config.admin);
+    for (const questionBankImport of questionBankImports) {
+      const bankId = await insertQuestionBank(pool, questionBankImport.bank);
+      await importQuestions(pool, bankId, questionBankImport.bank.questions, questionBankImport.classification);
+    }
+    await verifyImport(pool, userId, questionBankImports);
+    const importedQuestionCount = questionBankImports.reduce(
+      (totalCount, item) => totalCount + item.bank.questions.length,
+      0,
+    );
+    console.log(`import finished: ${importedQuestionCount} questions, admin user id ${userId}`);
+  } finally {
+    await pool.end();
   }
-  await verifyImport(pool, userId);
-  const importedQuestionCount = questionBankImports.reduce((totalCount, item) => totalCount + item.bank.questions.length, 0);
-  console.log(`import finished: ${importedQuestionCount} questions, admin user id ${userId}`);
-} finally {
-  await pool.end();
 }
 
 function loadOrGenerateClassification(
@@ -110,15 +178,18 @@ async function resetQuestionData(pool: Pool): Promise<void> {
   `);
 }
 
-async function upsertAdminUser(pool: Pool): Promise<number> {
-  const passwordHash = await bcrypt.hash(config.admin.password, 12);
+async function upsertAdminUser(
+  pool: Pool,
+  adminConfig: AppConfig['admin'],
+): Promise<number> {
+  const passwordHash = await bcrypt.hash(adminConfig.password, 12);
   await pool.execute(
     `INSERT INTO users (username, password_hash)
      VALUES (?, ?)
      ON DUPLICATE KEY UPDATE password_hash = VALUES(password_hash)`,
-    [config.admin.username, passwordHash]
+    [adminConfig.username, passwordHash]
   );
-  const [rows] = await pool.query('SELECT id FROM users WHERE username = ? LIMIT 1', [config.admin.username]);
+  const [rows] = await pool.query('SELECT id FROM users WHERE username = ? LIMIT 1', [adminConfig.username]);
   const userRow = (rows as Array<{ id: number }>)[0];
   if (!userRow) {
     throw new Error('Admin user was not created');
@@ -236,7 +307,11 @@ async function insertQuestionTags(pool: Pool, questionId: number, tags: string[]
   }
 }
 
-async function verifyImport(pool: Pool, userId: number): Promise<void> {
+async function verifyImport(
+  pool: Pool,
+  userId: number,
+  questionBankImports: QuestionBankImport[],
+): Promise<void> {
   const expectedQuestionCount = questionBankImports.reduce((totalCount, item) => totalCount + item.bank.questions.length, 0);
   const [questionRows] = await pool.query('SELECT COUNT(*) AS count_value FROM questions');
   const questionCount = Number((questionRows as Array<{ count_value: number }>)[0]?.count_value);
@@ -258,5 +333,20 @@ async function verifyImport(pool: Pool, userId: number): Promise<void> {
   const imageCount = Number((imageRows as Array<{ count_value: number }>)[0]?.count_value);
   if (imageCount !== expectedImageCount) {
     throw new Error(`Question image import count mismatch: expected ${expectedImageCount}, received ${imageCount}`);
+  }
+}
+
+function isDirectExecution(): boolean {
+  return typeof process.argv[1] === 'string'
+    && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
+}
+
+if (isDirectExecution()) {
+  try {
+    await runQuestionBankImport();
+  } catch (error) {
+    const errorMessage = error instanceof Error ? error.message : String(error);
+    console.error(`question bank import failed: ${errorMessage}`);
+    process.exitCode = 1;
   }
 }

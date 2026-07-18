@@ -1,5 +1,7 @@
 import dotenv from 'dotenv';
+import path from 'node:path';
 import { z } from 'zod';
+import { PROJECT_ROOT_PATH } from './core/project-root.js';
 
 dotenv.config();
 dotenv.config({ path: '.env.local', override: true });
@@ -24,6 +26,7 @@ export interface AppConfig {
     password: string;
   };
   questionImagesDir: string;
+  structuredQuestionExplanationFilePath: string;
   ai?: {
     baseUrl: string;
     apiKey: string;
@@ -40,6 +43,7 @@ const DEFAULT_AI_MODEL = 'gpt-5.5';
 const DEFAULT_AI_REASONING_EFFORT = 'low';
 const DEFAULT_AI_TIMEOUT_MS = 45_000;
 const DEFAULT_AI_MAX_OUTPUT_TOKENS = 4096;
+const DEFAULT_STRUCTURED_QUESTION_EXPLANATION_FILE_PATH = 'data/compiled/ai-trainer-structured-explanations.json';
 
 const CONFIG_SCHEMA = z.object({
   PORT: z.coerce.number().int().positive().default(3001),
@@ -53,6 +57,9 @@ const CONFIG_SCHEMA = z.object({
   ADMIN_USERNAME: z.string().min(1).default('admin'),
   ADMIN_PASSWORD: z.string().min(1),
   QUESTION_IMAGES_DIR: z.string().min(1).default('images'),
+  AI_TRAINER_STRUCTURED_EXPLANATIONS_FILE: z.string()
+    .min(1)
+    .default(DEFAULT_STRUCTURED_QUESTION_EXPLANATION_FILE_PATH),
   AI_OPENAI_BASE_URL: z.string().url().optional(),
   OPENAI_BASE_URL: z.string().url().optional(),
   AI_OPENAI_API_KEY: z.string().optional(),
@@ -83,9 +90,18 @@ export function loadConfig(): AppConfig {
       username: environment.ADMIN_USERNAME,
       password: environment.ADMIN_PASSWORD,
     },
-    questionImagesDir: environment.QUESTION_IMAGES_DIR,
+    questionImagesDir: resolveProjectPath(environment.QUESTION_IMAGES_DIR),
+    structuredQuestionExplanationFilePath: resolveProjectPath(
+      environment.AI_TRAINER_STRUCTURED_EXPLANATIONS_FILE,
+    ),
     ai: loadAiConfig(environment),
   };
+}
+
+function resolveProjectPath(configuredPath: string): string {
+  return path.isAbsolute(configuredPath)
+    ? path.normalize(configuredPath)
+    : path.resolve(PROJECT_ROOT_PATH, configuredPath);
 }
 
 function parseEnvironment(): ParsedEnvironment {

@@ -1,0 +1,386 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 195,
+  "inputContentHash": "sha256:a56ae01e1123bc68c5aa5ab10c10d7550177639c54c2fb06ebf41aa8afdb3b51",
+  "authorAgent": "author:q195-executable-loader-boundary",
+  "reviewerAgent": "reviewer:q195-blind",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "D",
+  "authorAnswer": "D",
+  "reviewerAnswer": "D",
+  "finalAnswer": "D",
+  "gradingAnswer": "D",
+  "correction": {
+    "required": false,
+    "originalAnswer": "D",
+    "newAnswer": "D",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "计算机系统与人工智能运行环境",
+    "knowledgePoint": "可执行文件的装载与执行",
+    "secondaryChapter": "操作系统加载器、进程映像与虚拟机边界",
+    "difficulty": "中等",
+    "tags": [
+      "Executable File",
+      "操作系统",
+      "加载器",
+      "PE",
+      "ELF",
+      "进程映像",
+      "CPU",
+      "JVM",
+      "JIT"
+    ]
+  },
+  "explanation": {
+    "examPoint": "区分原生可执行文件的装载管理者、被执行程序、虚拟机运行时与最终硬件执行者。",
+    "reasoningSteps": [
+      "先限定题干对象：教材中的Executable File通常指操作系统可直接识别的PE或ELF原生程序映像，不是任意带‘可运行’含义的文件。",
+      "用户双击或程序调用execve/CreateProcess只是在发起运行请求；操作系统检查路径、执行权限、文件格式与安全属性。",
+      "系统加载器把代码段、数据段、BSS、共享库、堆栈等映射进进程虚拟地址空间，并把程序计数器设置到入口点。",
+      "调度器选择可运行线程交给CPU，CPU再取指、译码和执行；所以D是教材层面的运行环境答案，CPU是更底层的实际指令执行者。",
+      "Linux execve成功时通常替换现有进程映像并保留PID，不应把‘执行新程序’机械等同于‘总是创建新进程’。",
+      "Java class或.NET中间代码先由JVM/CLR验证、解释或JIT成本机代码；这是C适用的特例，不能反推所有原生Executable File都由虚拟机执行。"
+    ],
+    "terminology": [
+      {
+        "term": "可执行文件",
+        "definition": "包含可由某个平台装载并进入程序入口的代码、数据和元信息的文件。",
+        "mechanism": "原生PE/ELF记录段、入口、重定位、依赖和权限信息，供操作系统及加载器建立运行映像。",
+        "boundary": "脚本依赖解释器，Java class等是虚拟机中间代码；它们与原生机器码文件不能混称为同一装载路径。",
+        "relatedConcepts": [
+          "PE",
+          "ELF",
+          "入口点",
+          "机器码",
+          "脚本"
+        ]
+      },
+      {
+        "term": "加载器",
+        "definition": "把程序文件的可装载部分映射到进程地址空间并准备控制转移的系统组件。",
+        "mechanism": "校验格式，映射TEXT/DATA/BSS，建立堆栈，处理重定位与动态依赖，设置入口。",
+        "boundary": "加载器负责让程序可运行，不等于它亲自逐条执行应用指令。",
+        "relatedConcepts": [
+          "loader",
+          "virtual memory",
+          "mapping",
+          "relocation",
+          "entry point"
+        ]
+      },
+      {
+        "term": "进程映像",
+        "definition": "某程序运行时在虚拟地址空间中的代码、数据、堆栈、映射库和执行上下文集合。",
+        "mechanism": "操作系统借助页表把虚拟页映射到物理页，并维护寄存器、权限和资源句柄。",
+        "boundary": "进程是运行实体，文件是磁盘对象；execve可替换映像而不更换PID。",
+        "relatedConcepts": [
+          "process",
+          "PID",
+          "address space",
+          "page table",
+          "context"
+        ]
+      },
+      {
+        "term": "动态链接器",
+        "definition": "在程序启动或运行时装载共享库并解析外部符号的组件。",
+        "mechanism": "ELF可由PT_INTERP指定解释器，加载器再完成共享对象映射、符号解析与重定位。",
+        "boundary": "动态链接不是编译，也不是CPU执行应用逻辑；静态链接程序的启动路径更短。",
+        "relatedConcepts": [
+          "shared object",
+          "DLL",
+          "PT_INTERP",
+          "symbol resolution",
+          "PLT/GOT"
+        ]
+      },
+      {
+        "term": "JIT",
+        "definition": "在装载期或运行时把虚拟机中间代码翻译成本机CPU指令的即时编译技术。",
+        "mechanism": "JVM读取class语义，选择解释执行或把热点代码编译为native code，再交给CPU。",
+        "boundary": "JIT说明C只在字节码路径成立；JVM本身仍作为操作系统管理的进程运行。",
+        "relatedConcepts": [
+          "JVM",
+          "bytecode",
+          "interpreter",
+          "native code",
+          "CPU"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "用户程序可以发起执行请求，但不是负责识别、映射和管理任意Executable File的通用运行环境。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "应用程序通常正是被装载、被执行的对象，不能把被执行对象说成自身的系统执行者。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "虚拟机适用于class、IL等中间代码；原生PE/ELF并不必经JVM/CLR，因此不能概括题干。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "correct",
+        "reason": "操作系统及其加载设施负责校验、映射、建立/替换进程映像与调度，是给定选项中的唯一最佳；最终机器指令由CPU执行。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "系统调用",
+      "虚拟内存",
+      "进程与线程",
+      "PE/ELF格式",
+      "执行权限",
+      "动态链接",
+      "入口点",
+      "CPU指令周期",
+      "JVM/CLR",
+      "解释与JIT"
+    ],
+    "commonPitfalls": [
+      "把被执行的应用程序当成执行环境。",
+      "把操作系统负责运行管理误说成操作系统亲自逐条执行机器指令。",
+      "认为execve必然新建进程，忽略映像替换和PID保留。",
+      "把Java字节码路径套到所有原生可执行文件。",
+      "把加载、链接、调度和CPU执行混为同一个动作。"
+    ],
+    "memoryAid": "原生程序先由OS装进进程、排上CPU；CPU才逐条跑。字节码多一道VM/JIT，但VM也在OS里。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q195-evidence-01",
+      "sourceId": "linux-execve-q195",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://man7.org/linux/man-pages/man2/execve.2.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "NAME and DESCRIPTION"
+      },
+      "excerpt": "execve() executes the program referred to by path.",
+      "excerptSha256": "sha256:3bdece134b94fb773fe052176b18d65dd16b9ba9562f73de917151218b9607f2",
+      "sourceArtifactSha256": "sha256:fdeae0c28a2f15e8e92ded63b74d9a951f5b5f6e8f7eb6eb48297b9d8564c74d",
+      "localRelativePath": "data/ai-trainer-content/questions/q195/evidence/executable-loading-and-vm-boundary.txt",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "用于Linux原生程序映像装载语义；成功execve可替换现有映像而非总创建新进程。",
+      "supportsClaims": [
+        "D是教材语境的最佳答案",
+        "操作系统建立或替换程序运行映像"
+      ]
+    },
+    {
+      "evidenceId": "q195-evidence-02",
+      "sourceId": "microsoft-mapandload-q195",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://learn.microsoft.com/en-us/windows/win32/api/imagehlp/nf-imagehlp-mapandload",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "In this article and Parameters"
+      },
+      "excerpt": "Maps an image and preloads data from the mapped file.",
+      "excerptSha256": "sha256:b70cbb6097cb065c965e1846cda8afdfbd3f0a6665e19835433e82303d739362",
+      "sourceArtifactSha256": "sha256:fdeae0c28a2f15e8e92ded63b74d9a951f5b5f6e8f7eb6eb48297b9d8564c74d",
+      "localRelativePath": "data/ai-trainer-content/questions/q195/evidence/executable-loading-and-vm-boundary.txt",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "交叉说明Windows executable image的映射概念；不把单个ImageHlp API夸大为完整创建进程实现。",
+      "supportsClaims": [
+        "原生可执行映像需要系统加载设施映射",
+        "B应用程序不是加载器"
+      ]
+    },
+    {
+      "evidenceId": "q195-evidence-03",
+      "sourceId": "oracle-jvms-q195",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://docs.oracle.com/en/java/javase/26/docs/specs/jvms/jvms-2.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "2.1 The class File Format"
+      },
+      "excerpt": "Compiled code to be executed by the Java Virtual Machine is represented using a hardware- and operating system-independent binary format.",
+      "excerptSha256": "sha256:55c2d56204e109a4e740490a5343f42dc784abc1a13952579e0455c23b256151",
+      "sourceArtifactSha256": "sha256:fdeae0c28a2f15e8e92ded63b74d9a951f5b5f6e8f7eb6eb48297b9d8564c74d",
+      "localRelativePath": "data/ai-trainer-content/questions/q195/evidence/executable-loading-and-vm-boundary.txt",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "只界定Java class与JVM的关系；不能推广为所有原生Executable File。",
+      "supportsClaims": [
+        "C只在特定中间代码路径成立",
+        "JVM可解释或JIT后交给CPU"
+      ]
+    },
+    {
+      "evidenceId": "q195-evidence-04",
+      "sourceId": "riscv-rv32i-q195",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://docs.riscv.org/reference/isa/v20260120/unpriv/rv32.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "2.1.1 Programmers' Model for Base Integer ISA"
+      },
+      "excerpt": "The program counter pc holds the address of the current instruction.",
+      "excerptSha256": "sha256:f682d579aaaae51982f33a79a80a47017c4e9ac1ccafa07f6746a20e99609bb6",
+      "sourceArtifactSha256": "sha256:fdeae0c28a2f15e8e92ded63b74d9a951f5b5f6e8f7eb6eb48297b9d8564c74d",
+      "localRelativePath": "data/ai-trainer-content/questions/q195/evidence/executable-loading-and-vm-boundary.txt",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "以RISC-V ISA说明CPU/PC指令层，不把一种ISA的寄存器细节推广为所有微架构。",
+      "supportsClaims": [
+        "程序计数器保存当前指令地址",
+        "ISA层具有当前指令上下文"
+      ]
+    },
+    {
+      "evidenceId": "q195-evidence-05",
+      "sourceId": "arm-cortex-r82-q195",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://developer.arm.com/-/media/Arm%20Developer%20Community/PDF/Arm_Cortex-R82_Processor_Datasheet.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 5,
+        "sectionTitle": "Instruction Fetch Unit and Data Processing Unit"
+      },
+      "excerpt": "The DPU decodes and executes instructions.",
+      "excerptSha256": "sha256:5ac91d439c650d6c6a2e100bd3fce85c075631b9a5187af99aeee6618e9b63c7",
+      "sourceArtifactSha256": "sha256:fdeae0c28a2f15e8e92ded63b74d9a951f5b5f6e8f7eb6eb48297b9d8564c74d",
+      "localRelativePath": "data/ai-trainer-content/questions/q195/evidence/executable-loading-and-vm-boundary.txt",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "以Arm Cortex-R82的IFU/DPU实现直接说明硬件取指、译码与执行层；具体微架构不推广为所有CPU。",
+      "supportsClaims": [
+        "CPU最终译码并执行机器指令",
+        "操作系统负责运行管理而非逐条执行应用指令"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "原生可执行文件启动链",
+        "teachingPurpose": "把装载、链接、调度与CPU执行分层。",
+        "visualElement": "execve到OS Loader、进程内存、入口PC和CPU的七步箭头。"
+      },
+      {
+        "concept": "进程映像",
+        "teachingPurpose": "理解文件如何变成可运行地址空间。",
+        "visualElement": "TEXT、DATA、BSS、堆、共享库、栈与页表纵向结构图。"
+      },
+      {
+        "concept": "虚拟机边界",
+        "teachingPurpose": "解释C为何只适用于字节码。",
+        "visualElement": "PE/ELF原生链与class/JVM/JIT链并列对照。"
+      },
+      {
+        "concept": "四选项角色",
+        "teachingPurpose": "区分触发者、被执行对象、专用运行时和系统管理者。",
+        "visualElement": "A-D装载、进程管理、指令执行、适用范围矩阵。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://man7.org/linux/man-pages/man2/execve.2.html",
+          "decision": "rejected",
+          "reason": "系统调用文档没有单屏呈现PE/ELF内存映射、CPU分工和JVM对照。"
+        },
+        {
+          "sourceUrl": "https://docs.oracle.com/en/java/javase/26/docs/specs/jvms/jvms-2.html",
+          "decision": "rejected",
+          "reason": "JVM规范只覆盖字节码路径，不能独立解释原生可执行文件全过程。"
+        }
+      ],
+      "rejectionSummary": "官方资料用于证据，另生成横版流程、进程内存结构与原生/字节码双链板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q195/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q195/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:1537187dfd6c34608bd74f8802331d17bdca7e51fdeedc2906bbe19d6a38b0a5",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "data-relationship",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q195-teaching.webp",
+    "publishedWebpSha256": "sha256:29f7d6f308df6f1653fcc244a9d699fd0f73e523e7c587b67cfefaf5a8d47110",
+    "instructionalSummary": "用原生启动流程、进程虚拟内存和JVM/JIT对照说明D的教材含义及OS与CPU的严格分工。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "正式500题库、prepared input、封存盲答与分析均绑定第195题输入哈希。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "题号、Executable File题干、A-D选项和历史答案D一致。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者、封存盲审、来源研究、首次审校和两轮修订后终审身份分离。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "用户程序、应用程序、虚拟机和操作系统均说明角色与适用边界。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "可执行文件、加载器、进程映像、动态链接器和JIT均含定义、机制、边界与关联知识。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "Linux、Microsoft、Oracle、RISC-V与Arm来源均含直达URL、定位、短摘录和SHA-256。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "execve/MapAndLoad支持原生装载，JVMS限定虚拟机，Arm datasheet直接支持CPU取指后的译码执行层。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书绑定原生启动链、进程内存、JVM双链和A-D角色矩阵。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "1600×1000源PNG、提示词、WebP和声明哈希一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "图中OS装载/进程/调度与CPU取指执行严格分层，execve PID和JIT边界准确。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "历史、盲审、作者和计分答案均为D；解析显著限定原生PE/ELF教材语境。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "原答案D经复核保留，没有制造答案修正记录。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "内容为静态系统结构教学，不含可执行载荷、凭据或隐私数据。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:8294ecc144f8b53755b7210e5384b30661ee49cb59393ae522a09703d58ecd31",
+    "independentAnswerContentHash": "sha256:3787861418610f6f0c6dc2dd8aa2a1676280dcd007148022a20a17702749e85a",
+    "reviewContentHash": "sha256:3f1d3e8d12551a8642740186b5e9dd8cc30d62575cbc95cd1e9e8ee195c364eb",
+    "reviewedContentHash": "sha256:8294ecc144f8b53755b7210e5384b30661ee49cb59393ae522a09703d58ecd31",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-17T11:20:00+08:00"
+}

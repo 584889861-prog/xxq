@@ -1,0 +1,432 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 237,
+  "inputContentHash": "sha256:dca686c216917e3b8f648408587c2572021416491a02901afaac99e84b88ec99",
+  "authorAgent": "author:q237_perspective_research",
+  "classification": {
+    "chapter": "人工智能基础与伦理",
+    "knowledgePoint": "自然语言理解中的视角、交际意图与具身性",
+    "secondaryChapter": "语言哲学与符号接地",
+    "difficulty": "困难",
+    "tags": [
+      "人工智能训练师初赛",
+      "疑义待确认",
+      "自然语言处理",
+      "人称视角",
+      "交际意图",
+      "符号接地",
+      "具身性"
+    ]
+  },
+  "answerDecision": {
+    "originalAnswer": "C",
+    "proposedAnswer": null,
+    "gradingAnswer": null,
+    "status": "ambiguous",
+    "reason": "原答案 C 可由官方竞赛题库中的同题追溯到“第三人称”这一命题意图，复旦大学相关哲学论文也将主流神经网络 NLP 描述为体现“上帝的视角”。但是题干没有给出该课程框架或“视角”的定义。原始论文没有把上帝视角正式定义为第三人称；另一篇同行评议论文把 usual AI perspective 同时写成非人格第三人称与第一人称；ACL 的自然语言理解论文则以说话者、听话者、交际意图和世界接地来建模意义。第一、第二、第三人称在语言学中首先是以言语事件角色为锚点的语法和指示范畴，不是通行的 NLP 方法分类。故 C 仅在特定课程语境中成立，题面不足以唯一作答，暂不计分。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "C",
+      "newAnswer": null,
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "区分语法人称、人机交互关系、认识论视角与 NLP 技术分类，并判断题干是否提供了足以唯一选择“第三人称”的理论框架。",
+    "reasoningSteps": [
+      "先锁定输入：原答案 C 对应“第三人称”，题干没有给出作者、课程、理论流派、时代范围或对“视角”的定义。",
+      "把可能混用的分类轴拆开：语法人称回答谁在说、对谁说、谈论谁；叙述视角回答信息由谁呈现；认识论视角回答知识从主体内部还是外部观察获得；NLP 技术通常按任务、模型、训练信号、语义与接地方式分类。",
+      "官方竞赛题库中的同题把第三人称列为正确答案，因此可以确认原答案存在明确命题来源；但题库答案本身不能替代专业概念论证。",
+      "复旦徐英瑾论文将主流神经网络 NLP 称为体现“上帝的视角”，并用缺少具身感觉解释其边界；该原文没有出现把上帝视角定义为第三人称的标准术语链，因此从论文到 C 仍有一步课程化解释。",
+      "Coeckelbergh 的同行评议论文在另一套语言与机器人关系框架中，把 usual AI perspective 同时写成非人格第三人称和第一人称，随后才区分谈论机器人时的第三人称和直接对机器人说话时的第二人称，说明不同作者的视角分类并不一致。",
+      "Bender 与 Koller 的 ACL 原始论文把语言意义定义为形式与交际意图之间的关系：说话者选择表达，听话者结合共同情境推断意图；这条主流 NLU 论证不能被压缩成单一第三人称视角。",
+      "语言学课件还表明，第一、第二、第三人称首先分别锚定说话者、受话者和言语事件之外的其他人或物；D“对象”则不是与三种人称同级的第四人称。",
+      "综合证据只能得出：C 是特定人工智能哲学课程的意图答案，但题目作为一般 NLP 陈述缺少理论限定，无法唯一验证，应标 ambiguous，proposedAnswer 与 gradingAnswer 均为 null。"
+    ],
+    "terminology": [
+      {
+        "term": "人称",
+        "definition": "人称是以言语事件为锚点的语法和指示范畴：第一人称包含说话者，第二人称指向受话者，第三人称指向说话者和受话者之外的人、物或命题对象。",
+        "mechanism": "语言通过代词、名词短语、动词一致关系和语境，把参与者角色映射到我、你、他或它等表达。",
+        "boundary": "人称描述表达中的参与者角色，不自动等于模型的训练方式、知识来源、摄像机视点或是否真正具有主体经验。",
+        "relatedConcepts": ["指示语", "代词", "说话者", "受话者", "语境"]
+      },
+      {
+        "term": "第一人称视角",
+        "definition": "第一人称视角以说话者或行动主体自身为中心，典型语言标记是“我”和包含说话者的“我们”。",
+        "mechanism": "主体从自身当前位置、感知、记忆和意图出发表达信息，某些内部状态原则上只有主体直接拥有，其他参与者只能推断。",
+        "boundary": "模型输出“我”只是生成了第一人称形式，不能据此证明模型拥有自我意识、私有体验或第一人称知识。",
+        "relatedConcepts": ["自我中心表征", "具身认知", "私有状态", "叙述视角"]
+      },
+      {
+        "term": "第二人称视角",
+        "definition": "第二人称视角以被直接称呼的受话者为“你”，突出说话者与受话者之间正在发生的互动关系。",
+        "mechanism": "说话者向特定受话者发送请求、陈述或承诺，受话者通过回应、澄清和反馈共同更新会话状态。",
+        "boundary": "对话系统处理“你”或参与多轮对话，不等于它在哲学意义上承认对方为主体，也不能据此断言全部 NLP 都基于第二人称。",
+        "relatedConcepts": ["直接称呼", "对话", "反馈", "共同基础", "主体间性"]
+      },
+      {
+        "term": "第三人称视角",
+        "definition": "第三人称视角谈论说话者与受话者之外的人、物或事件，通常呈现为外部观察者对“他、她、它、他们”或名词对象的描述。",
+        "mechanism": "观察者依据可见行为、记录或公共数据建立关于目标的表征，而不直接拥有目标的第一人称私有状态。",
+        "boundary": "第三人称可以是语法、叙事或哲学标签，但并非 NLP 教科书中统一定义的模型类别；也不能在没有定义时与“客观”“上帝视角”或“离线语料训练”直接画等号。",
+        "relatedConcepts": ["外部观察", "旁观者", "客观化", "叙述视角", "他者"]
+      },
+      {
+        "term": "对象",
+        "definition": "对象是被感知、描述、推理或操作的实体或目标，可以是人、物、事件、文本或抽象概念。",
+        "mechanism": "系统把输入中的实体编码为词元、特征、向量、符号或知识图谱节点，再对其执行识别、生成或推理。",
+        "boundary": "对象属于本体论或任务角色，不是与第一、第二、第三人称并列的第四种语法人称；同一个对象可在不同人称表达中被提及。",
+        "relatedConcepts": ["主体", "客体", "实体", "指称", "任务目标"]
+      },
+      {
+        "term": "自然语言处理",
+        "definition": "自然语言处理是让计算系统分析、理解、检索、转换或生成自然语言数据的研究与工程领域。",
+        "mechanism": "系统从文本、语音或多模态输入中学习形式规律和任务映射，常见任务包括分词、分类、抽取、翻译、问答、对话与生成。",
+        "boundary": "NLP 是领域总称，不能用一种人称概括全部任务；文本分类、对话、具身指令理解和叙事生成对参与者与语境的要求不同。",
+        "relatedConcepts": [
+          "计算语言学",
+          "语言模型",
+          "文本分类",
+          "机器翻译",
+          "对话系统"
+        ]
+      },
+      {
+        "term": "自然语言理解",
+        "definition": "自然语言理解关注系统能否从语言形式恢复与任务相关的语义、指称、关系和交际意图，并在情境中作出恰当行为。",
+        "mechanism": "系统结合语言形式、上下文、世界知识、说话者意图和可用感知信号，建立可用于推理或行动的表示。",
+        "boundary": "在基准上预测正确标签不必然证明人类式理解；只学习字符串形式也不等同于获得世界中的意义。",
+        "relatedConcepts": ["语义", "语用学", "交际意图", "指称", "符号接地"]
+      },
+      {
+        "term": "交际意图",
+        "definition": "交际意图是说话者借助某个表达希望听话者识别的目的，例如告知事实、提出请求、询问信息或维持社交关系。",
+        "mechanism": "说话者把意图编码为语言形式，听话者结合共同语言、会话历史、场景和对说话者心智状态的假设反向推断意图。",
+        "boundary": "交际意图不等于句子的字面形式，也不等于世界中的客观真值；说话者可能误解、隐瞒、讽刺或撒谎。",
+        "relatedConcepts": [
+          "言语行为",
+          "语用推理",
+          "说话者意义",
+          "听话者推断",
+          "共同语境"
+        ]
+      },
+      {
+        "term": "共同基础",
+        "definition": "共同基础是对话参与者共同接受并知道彼此共同接受的信息、指称和当前任务状态。",
+        "mechanism": "参与者通过确认、复述、澄清、纠错和成功行动不断更新共享信息，使同一句话在双方之间获得可协调的解释。",
+        "boundary": "共同基础是互动中的共享状态，不是观察者掌握全部事实的全知视角，也不能由单向文本统计自动保证。",
+        "relatedConcepts": [
+          "会话接地",
+          "相互理解",
+          "对话状态",
+          "反馈",
+          "联合注意"
+        ]
+      },
+      {
+        "term": "符号接地",
+        "definition": "符号接地问题追问语言或形式符号的意义如何连接到感知、行动、对象、社会使用或其他非符号经验，而不是只在符号之间循环定义。",
+        "mechanism": "系统把词语与可感知对象、动作结果、多模态信号或互动成功条件建立可检验联系，使符号不仅依赖其他符号获得解释。",
+        "boundary": "符号接地讨论形式与意义的连接，不等于第一、第二或第三人称分类；不同接地方案可以包含多种信息视角。",
+        "relatedConcepts": [
+          "语义接地",
+          "多模态学习",
+          "感知",
+          "行动",
+          "具身认知"
+        ]
+      },
+      {
+        "term": "具身性",
+        "definition": "具身性强调认知和语言意义受到身体结构、感知能力、行动可能性、空间位置及社会情境的塑造。",
+        "mechanism": "主体在环境中感知和行动，形成与自身位置和能力相关的经验，再用这些经验约束语言理解和推理。",
+        "boundary": "具身性不等于简单使用第一人称代词，也不意味着任何带摄像头或多模态输入的系统已经获得人类式身体经验。",
+        "relatedConcepts": [
+          "情境认知",
+          "感知运动经验",
+          "第一人称经验",
+          "联合注意",
+          "多模态"
+        ]
+      },
+      {
+        "term": "上帝视角与虫子视角",
+        "definition": "这是徐英瑾论文借用的哲学比喻：上帝视角采用相对固定、外在的坐标观察对象，虫子视角强调观察者与所处情境共同移动的具身位置。",
+        "mechanism": "该比喻用信息是否脱离主体身体位置和具体感受，解释英语式客观表达与日语式情境表达及主流 NLP 训练数据之间的张力。",
+        "boundary": "它是特定论证中的比喻框架，原文没有把上帝视角正式定义为标准的第三人称 NLP 类别，不能在题干缺少来源时直接替换为 C。",
+        "relatedConcepts": [
+          "旁观者视角",
+          "主体位置",
+          "具身性",
+          "日语屋",
+          "认识论"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "not-applicable",
+        "reason": "第一人称以说话者或行动主体自身为中心，具身智能、自我中心感知和主体私有状态研究会使用这一视角；但题干没有说明讨论具身感知、模型自我表征还是语法人称，因此不能判定 A，也不能简单判为与 NLP 无关。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "not-applicable",
+        "reason": "第二人称对应被直接称呼的听话者以及说话者—听话者互动。对话接地、澄清和共同基础都具有显著的第二人称关系，但它不是全部 NLP 的统一方法标签；题干缺少“直接对话/人机关系”限定，无法据此选择 B。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "partially-correct",
+        "reason": "官方竞赛题库和复旦哲学课程的命题语境意图把主流 NLP 的外在、旁观、上帝视角归到第三人称，因此 C 能解释原答案来源。可是原始论文没有建立“上帝视角等于第三人称”的标准定义，其他同行评议框架还把 usual AI 同时关联第三与第一人称；作为无来源限定的一般 NLP 题，C 不能唯一验证。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "“对象”表示被处理或谈论的实体，不是与第一、第二、第三人称并列的人称类别；任何人称都可以谈论对象。即使把传统系统称为把机器人当作 object，也不能把“对象”当作一种规范的人称视角。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "语法人称与指示中心",
+      "叙述视角与认识论视角的区别",
+      "形式、意义与交际意图",
+      "说话者—听话者语用推理",
+      "会话接地与共同基础",
+      "符号接地问题",
+      "具身认知与多模态接地",
+      "日语屋与中文屋思想实验",
+      "题库来源事实与专业事实的证据分层"
+    ],
+    "commonPitfalls": [
+      "把官方题库给出的答案当成专业定义的充分证明；题库只能证明命题来源，仍需课程或原始论文解释术语。",
+      "看到“上帝视角”就直接替换成“第三人称”，忽略原文可能讨论固定坐标、旁观位置或客观化，而不是语法人称。",
+      "把文本中出现“我、你、他”当成模型真的拥有第一、第二、第三人称认知；代词形式与主体经验不是一回事。",
+      "把对话系统一律视为第二人称，或把离线语料训练一律视为第三人称；不同任务可同时包含多个参与者视角。",
+      "把“对象”误当第四人称；对象是任务或本体角色，与人称分类轴不同。",
+      "为了保留原答案而忽略题干缺少课程、理论框架和术语定义，强行把有意图答案的问题当成有唯一技术答案的问题。"
+    ],
+    "memoryAid": "先问三条轴：谁在说是人称，谁对谁说是互动，模型学什么才是 NLP。题干不说采用哪条轴，就不能只凭“主流”二字唯一锁定第三人称。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q237-evidence-01",
+      "sourceId": "zhengzhou-service-robot-bank-2024",
+      "evidenceUse": "question-provenance",
+      "sourceUrl": "https://www.zzgx.gov.cn/attachment/%E9%99%84%E4%BB%B64.%E6%9C%8D%E5%8A%A1%E6%9C%BA%E5%99%A8%E4%BA%BA%E7%AB%9E%E8%B5%9B%E7%90%86%E8%AE%BA%E9%A2%98%E5%BA%93.pdf?0GybmneJnrCSbxfoJW4aO8avS56h4SMRHDVWVEXJV7jbHH1z7iPsDQwwcHCiaqH7De3Xv9uTciXPVXV9SIpTpBkCEWo=",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 89,
+        "sectionTitle": "第652题"
+      },
+      "excerpt": "现有的主流人工智能对自然语言的处理是基于（ ）视角的。B. 第三人称。正确答案：B。",
+      "excerptSha256": "sha256:e64e674b53d26ff5dfcd9b087393dd667bce58ebbfb8e0c8cb2936a27e1b0059",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-13T23:20:00.000+08:00",
+      "usageBoundary": "仅用于证明同题在官方竞赛题库中的命题答案是第三人称，并恢复原答案来源；题库答案不作为第三人称属于通用 NLP 标准术语的独立证明。PDF 二进制哈希已登记于来源目录，但未存入单题证据目录，故本条 sourceArtifactSha256 与 localRelativePath 均为 null。",
+      "supportsClaims": [
+        "原答案 C 对应的第三人称具有可追溯的题库命题来源",
+        "该证据只支持命题意图，不足以证明无条件的专业唯一答案"
+      ]
+    },
+    {
+      "evidenceId": "q237-evidence-02",
+      "sourceId": "fudan-xu-japanese-room-nlp-2018",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://jdn.ucas.ac.cn/images/emp/201801004.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 5,
+        "sectionTitle": "三、主流人工智能的自然语言处理技术为何处理不了具身性"
+      },
+      "excerpt": "它依然是一种体现了“上帝的视角”的技术进路。",
+      "excerptSha256": "sha256:ea31bd065c53e817dca1e13c7eea4453a4a6923859f3e0fc248f8a1c14cbe47a",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-13T23:20:00.000+08:00",
+      "usageBoundary": "用于说明复旦相关哲学论证确实以“上帝的视角”批评主流神经网络 NLP 缺少具身信息；原文未出现把该比喻正式定义为第三人称的术语链，不能单独证明 C。PDF 二进制哈希已登记于来源目录，但未存入单题证据目录。",
+      "supportsClaims": [
+        "原答案可能来自上帝视角与虫子视角的特定课程框架",
+        "该论文支持外在旁观和缺乏具身信息的批评，但不建立三人称标准分类"
+      ]
+    },
+    {
+      "evidenceId": "q237-evidence-03",
+      "sourceId": "springer-coeckelbergh-you-robot-2011",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://link.springer.com/article/10.1007/s00146-010-0289-z",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "4.1 Talking about human–robot relations"
+      },
+      "excerpt": "Impersonal third-person perspective (“it”) and first-person perspective (I, robot): The usual AI perspective on language and robotics.",
+      "excerptSha256": "sha256:75af60f4b2c3577627d758888f8519c149d40da553a2ee28be65bc7c7f683882",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-13T23:20:00.000+08:00",
+      "usageBoundary": "用于比较另一套同行评议的人机关系视角框架：作者把 usual AI 同时关联非人格第三人称与第一人称，并另列直接对机器人的第二人称。该论文讨论语言与社会机器人关系，不可反向当成整个 NLP 的标准分类。",
+      "supportsClaims": [
+        "不同学术框架对 usual AI 的人称归类并不唯一",
+        "第三人称、第一人称、第二人称在该文中依赖谈论机器人、机器人自述和直接对话等关系位置"
+      ]
+    },
+    {
+      "evidenceId": "q237-evidence-04",
+      "sourceId": "acl-bender-koller-nlu-2020",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://aclanthology.org/2020.acl-main.463.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 3,
+        "sectionTitle": "3.1 Meaning and communicative intent"
+      },
+      "excerpt": "the communicative intent is grounded in the real world the speaker and listener inhabit together.",
+      "excerptSha256": "sha256:e1fd8d3b7bab17a258b402d7fdc4db9e7d3d754c36ce5f9e9b4ddc89c9f02830",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-13T23:20:00.000+08:00",
+      "usageBoundary": "用于说明权威 NLP 原始论文把意义和理解放在说话者、听话者、交际意图及共同世界的关系中，而不是把 NLP 统一划为某一种人称。该文是立场论文，不证明所有系统都已实现接地。PDF 二进制哈希已登记于来源目录，但未存入单题证据目录。",
+      "supportsClaims": [
+        "自然语言理解至少需要区分语言形式、交际意图、说话者、听话者与世界接地",
+        "主流 NLU 的专业讨论不能由单一第三人称标签完整替代"
+      ]
+    },
+    {
+      "evidenceId": "q237-evidence-05",
+      "sourceId": "udel-language-person-perspective",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://udel.pressbooks.pub/language/chapter/first-second-third-person-pronouns-perspective/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Definition"
+      },
+      "excerpt": "Clauses in the third person are written from an outside perspective: not me or you.",
+      "excerptSha256": "sha256:98e997fdf1719d0adfb76002ebf8b2f04d65786c183a1ee3ff8d5cd8d094a7be",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-13T23:20:00.000+08:00",
+      "usageBoundary": "用于界定语言学中的第三人称是说话者和受话者之外的外部角色，并与第一、第二人称形成同一语法轴；不把写作或代词视角直接提升为 AI 模型的认知机制。",
+      "supportsClaims": [
+        "第一、第二、第三人称首先是言语事件和语法中的角色分类",
+        "第三人称可描述外部对象，但不自动成为 NLP 技术类别"
+      ]
+    },
+    {
+      "evidenceId": "q237-evidence-06",
+      "sourceId": "oxford-harnad-symbol-grounding-1990",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.cs.ox.ac.uk/activities/ieg/e-library/sources/harnad90_sgproblem.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 1,
+        "sectionTitle": "Abstract"
+      },
+      "excerpt": "How can the semantic interpretation of a formal symbol system be made intrinsic to the system?",
+      "excerptSha256": "sha256:16e26e1c5e65da7112876d2bed33f921a834c2eece8c5ab0ffd583c88b36c858",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-13T23:20:00.000+08:00",
+      "usageBoundary": "用于解释符号接地的核心问题是形式符号如何获得系统内在意义，而不是仅依赖人脑中的解释；该论文不提供第一、第二、第三人称的 NLP 分类。PDF 二进制哈希已登记于来源目录，但未存入单题证据目录。",
+      "supportsClaims": [
+        "语言理解的关键相关问题之一是符号与意义如何接地",
+        "符号接地轴与人称轴不同，不能互相替代"
+      ]
+    },
+    {
+      "evidenceId": "q237-evidence-07",
+      "sourceId": "fudan-icourse-ai-language-ethics",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://www.icourse163.org/course/FUDAN-1205951803",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "课程概述"
+      },
+      "excerpt": "这门课程对人工智能的本质、发展现状以及涉及到的伦理问题做出了哲学上的深度解析。",
+      "excerptSha256": "sha256:49aaecbf8056aecca960601edd82b61472842dd4e8c2b8939d5f0c39f84d0cde",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-13T23:20:00.000+08:00",
+      "usageBoundary": "仅用于确认复旦官方课程把该主题定位为人工智能、语言与伦理的哲学分析，并为题目可能的课程语境提供来源线索；公开课程页没有展示本题或第三人称答案，不能据此确认 C。",
+      "supportsClaims": [
+        "本题可能源自特定人工智能哲学课程而非通用 NLP 技术标准",
+        "课程入口本身不提供逐题答案证明"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "说话者—语言形式—听话者的交际意图传递",
+        "teachingPurpose": "让学习者看到语言意义不是孤立文本，而是说话者编码、听话者结合共同语境推断并反馈的过程。",
+        "visualElement": "说话者实体框中的私有意图经语言形式箭头流向听话者，听话者通过推断和反馈箭头更新共同基础。"
+      },
+      {
+        "concept": "第一、第二、第三人称的信息位置",
+        "teachingPurpose": "区分主体直接拥有的信息、受话者交互可获得的信息和观察者只能外部观察的信息。",
+        "visualElement": "说话者、听话者、观察者三个实体框，配合实线可见、虚线推断和锁形私有信息边界。"
+      },
+      {
+        "concept": "人称轴与 NLP 技术轴不同",
+        "teachingPurpose": "避免把代词或叙述角色直接当成模型训练方法。",
+        "visualElement": "并列的两条分类轴：人称轴列说话者、受话者、其他者；NLP 轴列语言形式、语义、交际意图、世界接地。"
+      },
+      {
+        "concept": "A-D 选项边界与疑义结论",
+        "teachingPurpose": "解释 C 的特定课程依据、A/B 的合理使用场景和 D 的分类轴错误，同时明确本题不应强行计分。",
+        "visualElement": "四列选项对照表连到中央红色推导框：题干未给理论框架，不能唯一选择，状态 ambiguous。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://jdn.ucas.ac.cn/images/emp/201801004.pdf",
+          "decision": "rejected",
+          "reason": "论文第5个 PDF 页的图2只是简化神经网络结构，不能展示说话者、听话者、观察者的信息可见性，也没有 A-D 选项边界；文字论证可作事实证据，原图不适合作为本题教学图。"
+        },
+        {
+          "sourceUrl": "https://aclanthology.org/2020.acl-main.463.pdf",
+          "decision": "rejected",
+          "reason": "论文可支持形式、交际意图、说话者和听话者关系，但其可见图示主要是思想实验中的照片刺激，不是交际意图流程或人称视角对照图，无法直接讲清本题。"
+        },
+        {
+          "sourceUrl": "https://link.springer.com/article/10.1007/s00146-010-0289-z",
+          "decision": "rejected",
+          "reason": "文章以段落文字区分谈论机器人、机器人自述和直接对机器人说话，没有可复用的实体—关系—箭头图；直接截图会退化为文字页。"
+        },
+        {
+          "sourceUrl": "https://www.icourse163.org/course/FUDAN-1205951803",
+          "decision": "rejected",
+          "reason": "官方课程入口只提供课程介绍和参考资料，没有公开本题对应课件页或视角流程图，不能用课程封面或目录替代教学解析。"
+        }
+      ],
+      "rejectionSummary": "检索到的权威资料能支撑术语边界和疑义判断，但没有一张同时呈现说话者、听话者、观察者、交际意图流、信息可见性及 A-D 边界的课件图，因此规划生成独立板书图。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q237/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q237/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:17944128e14802ea95d70cbd5d1e615f2397d227600b59f9dbf3fd903ecf3e2a",
+      "requiredStructures": [
+        "flow",
+        "structure",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q237-teaching.webp",
+    "publishedWebpSha256": "sha256:7ffb8f4fd4d9d70692d68d6a88f718b9d23ff02cc6065def803753794fff4cab",
+    "instructionalSummary": "以说话者、听话者和观察者三个实体为中心，用语言形式与交际意图的双向流程、共同基础更新、实线与虚线信息边界以及 A-D 对照，说明第三人称只是特定课程语境的意图答案，题面缺少理论限定时应标疑义。"
+  },
+  "createdAt": "2026-07-13T23:20:00.000+08:00"
+}

@@ -1,0 +1,567 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 114,
+  "inputContentHash": "sha256:f8c7fc548914edaa42002a2e0ca73e219ac0f6ac3e30901a6cdc27ed00e3194e",
+  "authorAgent": "author:q114-tensorflow-distbelief-history-20260716",
+  "classification": {
+    "chapter": "机器学习与深度学习",
+    "knowledgePoint": "TensorFlow 与 DistBelief 的系统定位与历史演进",
+    "secondaryChapter": "分布式深度学习、训练、模型与推理",
+    "difficulty": "中等",
+    "tags": [
+      "TensorFlow",
+      "DistBelief",
+      "机器学习平台",
+      "分布式机器学习",
+      "深度学习框架",
+      "模型训练",
+      "模型推理",
+      "应用领域"
+    ]
+  },
+  "answerDecision": {
+    "originalAnswer": "C",
+    "proposedAnswer": "C",
+    "gradingAnswer": "C",
+    "status": "confirmed",
+    "reason": "TensorFlow 官方基础指南直接把 TensorFlow 定位为端到端机器学习平台；Google Research 官方发布页把 TensorFlow 称为第二代机器学习系统，并把其前代 DistBelief 定位为内部深度学习基础设施。DistBelief 论文页又说明该框架可使用数千台机器训练大型模型，底层方法适用于基于梯度的机器学习算法。因此，两者的共同上位领域是机器学习，选 C。推荐系统、网络安全和物理分析都可以成为机器学习的具体应用场景，但它们与“系统或框架所属领域”不是同一分类层级。题干称 DistBelief 为“算法库”是简化说法；按官方历史，更准确的定位是分布式深度学习软件框架或系统，这一术语修正不改变答案。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "C",
+      "newAnswer": "C",
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "本题考查的不是 TensorFlow 可以用于哪一种业务，而是识别软件系统的上位技术领域，并理解 DistBelief → TensorFlow 的历史代际。作答时先找官方对平台或系统的直接分类，再区分分布式训练机制、深度学习框架能力和下游应用场景。",
+    "reasoningSteps": [
+      "先识别题干的语法中心：‘被广泛应用于各类（ ）算法的编程实现’要求填入一个能够统摄算法、系统和框架的上位技术领域，而不是挑选某个可能的业务用途。",
+      "核对 TensorFlow 官方基础指南：页面直接写明 TensorFlow 是端到端机器学习平台，因此四个选项中 C 机器学习与官方分类逐字对应。",
+      "核对 Google Research 的发布历史：DistBelief 被称为 2011 年开发的内部深度学习基础设施，TensorFlow 被称为第二代机器学习系统，形成清晰的前代—后继关系。",
+      "核对 DistBelief 官方论文页：DistBelief 软件框架可以利用数千台机器组成的集群训练大型模型，说明它首先是分布式训练基础设施，而不是一个单独的业务算法。",
+      "论文页还说明其底层方法适用于基于梯度的机器学习算法；这把 DistBelief 的适用范围明确放回机器学习上位领域。",
+      "理解‘分布式机器学习系统’：它把模型训练的计算、数据或参数更新组织到多个工作节点和设备上，解决的是计算规模、吞吐和资源协调问题。",
+      "理解‘深度学习框架’：它提供张量计算、自动微分、网络层、优化器、训练和推理等抽象；深度学习属于机器学习的重要子领域，因此框架层定位仍受机器学习统摄。",
+      "理解训练阶段：训练用样本和优化方法反复更新可学习参数，使模型在目标任务上降低损失或提高性能；多 GPU、多机器和 TPU 是训练的执行资源。",
+      "理解模型对象：模型承载计算结构和训练得到的参数，是训练的产物，也是后续评估、保存、部署和推理的输入对象。",
+      "理解推理阶段：推理使用已经训练的模型处理新输入并产生预测，不再执行完整的参数学习循环；TensorFlow 官方指南把 prediction 与 inference 对应。",
+      "逐项比较分类层级：推荐系统、网络安全、物理分析都可能调用机器学习模型，但它们是应用领域或任务场景；只有机器学习是 TensorFlow 与 DistBelief 的共同系统归属。",
+      "结论：按官方平台定位、历史继承和分类层级，选择 C 机器学习；同时把题干中的 DistBelief ‘算法库’理解为面向考试的简写，专业表述应为分布式深度学习框架或系统。"
+    ],
+    "terminology": [
+      {
+        "term": "TensorFlow",
+        "definition": "一个端到端机器学习平台，也是从 Google 内部 DistBelief 实践演进而来的第二代机器学习系统。",
+        "mechanism": "它通过张量运算、自动微分、模型 API、训练运行时和导出能力，把模型构建、优化、评估和推理连接起来，并可利用 GPU、TPU 和分布式计算资源。",
+        "boundary": "TensorFlow 是通用机器学习平台，不是推荐系统、网络安全或物理分析中的某一个具体业务算法；它也不仅限于深度神经网络。",
+        "relatedConcepts": [
+          "Keras",
+          "计算图",
+          "自动微分",
+          "分布式训练",
+          "模型导出"
+        ]
+      },
+      {
+        "term": "DistBelief",
+        "definition": "Google 2011 年开发的内部深度学习基础设施和分布式软件框架，是 TensorFlow 的历史前代。",
+        "mechanism": "它把大型模型的训练扩展到包含大量机器的计算集群，并使用分布式参数更新等方法处理大规模神经网络训练。",
+        "boundary": "DistBelief 不是单个算法，也不只是普通算法库；它是承载多种模型和优化方法的系统。前代关系不表示它与 TensorFlow 具有相同 API 或代码库。",
+        "relatedConcepts": [
+          "Downpour SGD",
+          "Sandblaster",
+          "参数服务器",
+          "大规模神经网络",
+          "TensorFlow"
+        ]
+      },
+      {
+        "term": "机器学习平台",
+        "definition": "为机器学习模型的开发、训练、评估、导出和运行提供统一计算能力与工具链的软件平台。",
+        "mechanism": "平台把数据、计算、模型和硬件执行连接起来，使不同算法可以复用张量计算、优化器、设备调度、序列化等基础能力。",
+        "boundary": "平台是技术基础设施层，不等同于某个行业解决方案；一个平台可以同时服务推荐、安全、科学计算等多个应用领域。",
+        "relatedConcepts": [
+          "机器学习框架",
+          "模型生命周期",
+          "训练运行时",
+          "部署",
+          "工具生态"
+        ]
+      },
+      {
+        "term": "分布式机器学习系统",
+        "definition": "把机器学习计算扩展到多个设备、进程或机器，并协调数据、模型副本和参数更新的软件系统。",
+        "mechanism": "常见方式包括数据并行、模型并行、同步或异步更新；TensorFlow 可把训练分布到多个 GPU、多台机器或 TPU。",
+        "boundary": "‘分布式’描述计算与资源组织方式，不描述模型最终服务的行业；分布式训练也不是所有小模型或单机任务的必要条件。",
+        "relatedConcepts": [
+          "数据并行",
+          "模型并行",
+          "同步训练",
+          "异步训练",
+          "参数更新"
+        ]
+      },
+      {
+        "term": "深度学习框架",
+        "definition": "面向多层神经网络等深度学习模型，提供张量运算、网络组件、自动微分、优化和执行能力的软件框架。",
+        "mechanism": "开发者组合层和运算形成模型，框架计算梯度、调用优化器更新参数，并在训练或推理时把计算映射到可用硬件。",
+        "boundary": "深度学习是机器学习的子领域；深度学习框架的能力层级不能与推荐系统、网络安全等应用层并列为互斥答案。",
+        "relatedConcepts": [
+          "神经网络",
+          "张量",
+          "反向传播",
+          "优化器",
+          "机器学习"
+        ]
+      },
+      {
+        "term": "训练（Training）",
+        "definition": "利用训练数据和目标函数学习模型参数的过程。",
+        "mechanism": "模型产生输出，损失函数衡量偏差，自动微分得到梯度，优化器据此反复更新参数；分布式训练可以在多个设备或机器间协调这些步骤。",
+        "boundary": "训练不等于推理，也不等于模型本身；它通常计算和资源开销更大，并需要防止数据泄露、过拟合和不稳定更新。",
+        "relatedConcepts": [
+          "损失函数",
+          "梯度",
+          "优化器",
+          "训练数据",
+          "分布式训练"
+        ]
+      },
+      {
+        "term": "模型（Model）",
+        "definition": "把输入映射为输出的参数化计算结构，包含网络结构、可学习参数和必要状态。",
+        "mechanism": "训练阶段更新模型参数，评估阶段测量其泛化表现，导出和部署后由推理过程读取这些结构与参数产生预测。",
+        "boundary": "模型不是训练数据、训练过程或完整应用；同一个框架可以构建多种模型，同一个模型也可能服务不同应用场景。",
+        "relatedConcepts": [
+          "参数",
+          "计算结构",
+          "权重",
+          "模型导出",
+          "泛化"
+        ]
+      },
+      {
+        "term": "推理（Inference）",
+        "definition": "使用已训练模型对新输入执行前向计算并产生预测结果的过程。",
+        "mechanism": "推理加载模型结构和已学习参数，执行所需算子并输出分类、回归、排序或其他任务结果，通常不进行完整的梯度更新。",
+        "boundary": "推理与训练属于同一模型生命周期的不同阶段；预测结果仍需业务规则、安全控制和质量监测，不能把框架输出直接当作无条件正确的决策。",
+        "relatedConcepts": [
+          "预测",
+          "前向计算",
+          "模型部署",
+          "延迟",
+          "评估"
+        ]
+      },
+      {
+        "term": "应用领域",
+        "definition": "机器学习系统和模型被用来解决的具体行业、业务或科学问题，例如推荐、网络安全和物理分析。",
+        "mechanism": "应用把领域数据、任务目标、评价指标和安全约束映射为可训练或可推理的机器学习问题，再调用框架完成模型计算。",
+        "boundary": "应用领域回答‘用在哪里’，系统所属领域回答‘它是什么类型的技术’；二者可以存在包含和使用关系，但不能作为同一层级的互斥分类。",
+        "relatedConcepts": [
+          "推荐系统",
+          "网络安全",
+          "物理分析",
+          "任务定义",
+          "领域数据"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "网络安全可以使用机器学习进行异常检测、恶意流量识别等任务，但它是具体应用领域。TensorFlow 官方把自身定位为机器学习平台，DistBelief 官方资料也把能力放在分布式训练和基于梯度的机器学习算法上，因此 A 不是两者的共同技术归属。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "推荐系统常用机器学习模型完成召回、排序和预测，也可能用 TensorFlow 实现，但‘使用某框架的应用’不等于‘框架所属领域’。题目没有把 TensorFlow 限定为推荐专用系统，故 B 是下游应用干扰项。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "correct",
+        "reason": "TensorFlow 官方文档逐字称其为端到端机器学习平台；Google Research 又称它为第二代机器学习系统，并说明 DistBelief 的方法适用于基于梯度的机器学习算法。C 是唯一同时覆盖 TensorFlow、DistBelief 和各类算法编程实现的上位领域。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "物理分析或科学计算可以采用机器学习模型，但仍属于具体问题场景。TensorFlow 与 DistBelief 的官方定位不局限于物理分析，因此 D 不能作为系统或框架的共同所属领域。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "DistBelief 与 TensorFlow 的第一代、第二代历史关系",
+      "机器学习、深度学习和应用领域的包含层级",
+      "数据并行、模型并行与参数更新",
+      "GPU、多机器和 TPU 的分布式训练",
+      "训练、评估、模型导出和推理",
+      "模型结构、参数与预测结果",
+      "通用机器学习平台与垂直业务系统的区别",
+      "题干术语简写与官方专业定位的校正"
+    ],
+    "commonPitfalls": [
+      "看到推荐系统广泛使用机器学习框架，就把常见应用误当成框架所属领域。应用频率不能改变技术分类层级。",
+      "把 DistBelief 名称中的 Belief 当成某个单一算法。官方资料把它定位为能在大型集群上训练模型的软件框架和基础设施。",
+      "把题干的‘算法库’当作严格历史定义。更准确的说法是分布式深度学习系统或框架，但考试答案仍由机器学习上位领域决定。",
+      "认为深度学习和机器学习互不相干。深度学习是机器学习的重要子领域，TensorFlow 的深度学习能力不会排除机器学习分类。",
+      "混淆训练和推理。训练通过优化更新参数，推理使用已训练参数产生预测；两者都围绕模型，但计算目标不同。",
+      "把多 GPU、多机器、TPU 当成应用类别。它们描述的是训练执行资源和分布方式，不说明模型用于推荐、安全还是物理分析。",
+      "因为 TensorFlow 能用于多种行业，就认为四个选项都可选。单选题问的是共同上位领域，具体用途只能作为下位场景。"
+    ],
+    "memoryAid": "记住三层：DistBelief → TensorFlow 是系统演进，训练 → 模型 → 推理是工作流程，推荐/安全/物理是应用场景；问系统所属领域，选 C 机器学习。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q114-evidence-01",
+      "sourceId": "google-research-tensorflow-launch-q114",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://research.google/blog/tensorflow-googles-latest-machine-learning-system-open-sourced-for-everyone/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "DistBelief history"
+      },
+      "excerpt": "Our internal deep learning infrastructure DistBelief, developed in 2011",
+      "excerptSha256": "sha256:92493bb40550b487eb8067a085135ab88fd3652b972f961fa6f9ea35820eaeb5",
+      "sourceArtifactSha256": "sha256:021e36206b4b900f8fed2d3fc31bc0dc4c7b3ec55ab45d89f33a1cd7d90c627c",
+      "localRelativePath": "data/ai-trainer-content/questions/q114/evidence/google-research-tensorflow-launch.txt",
+      "retrievedAt": "2026-07-16T07:25:27.9165161+08:00",
+      "usageBoundary": "用于 2011 年 DistBelief 的内部深度学习基础设施定位；不把 infrastructure 简化成单一算法或普通算法库。",
+      "supportsClaims": [
+        "DistBelief 于 2011 年开发",
+        "DistBelief 属于深度学习基础设施",
+        "题干对 DistBelief 的算法库称呼是简化表达"
+      ]
+    },
+    {
+      "evidenceId": "q114-evidence-02",
+      "sourceId": "google-research-tensorflow-launch-q114",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://research.google/blog/tensorflow-googles-latest-machine-learning-system-open-sourced-for-everyone/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "TensorFlow second-generation system"
+      },
+      "excerpt": "TensorFlow -- our second-generation machine learning system",
+      "excerptSha256": "sha256:f8ca94b4da60309474cd3bf32965a2a5b9e0327e27d6fd4a1e828a8b5b114484",
+      "sourceArtifactSha256": "sha256:021e36206b4b900f8fed2d3fc31bc0dc4c7b3ec55ab45d89f33a1cd7d90c627c",
+      "localRelativePath": "data/ai-trainer-content/questions/q114/evidence/google-research-tensorflow-launch.txt",
+      "retrievedAt": "2026-07-16T07:25:27.9165161+08:00",
+      "usageBoundary": "用于 TensorFlow 的第二代机器学习系统定位；代际表述不表示与 DistBelief API 兼容。",
+      "supportsClaims": [
+        "TensorFlow 属于机器学习系统",
+        "TensorFlow 是 DistBelief 之后的第二代系统",
+        "四选项应选择 C 机器学习"
+      ]
+    },
+    {
+      "evidenceId": "q114-evidence-03",
+      "sourceId": "google-research-tensorflow-launch-q114",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://research.google/blog/tensorflow-googles-latest-machine-learning-system-open-sourced-for-everyone/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "General machine learning scope"
+      },
+      "excerpt": "Any gradient-based machine learning algorithm will benefit",
+      "excerptSha256": "sha256:f49bf14070e02cf27703cde3ffd46136d6b8ce2e7cda2ed34904c23a42a57e14",
+      "sourceArtifactSha256": "sha256:021e36206b4b900f8fed2d3fc31bc0dc4c7b3ec55ab45d89f33a1cd7d90c627c",
+      "localRelativePath": "data/ai-trainer-content/questions/q114/evidence/google-research-tensorflow-launch.txt",
+      "retrievedAt": "2026-07-16T07:25:27.9165161+08:00",
+      "usageBoundary": "用于说明 TensorFlow 的通用机器学习算法范围；不声称所有机器学习算法都必须基于梯度或都适合 TensorFlow。",
+      "supportsClaims": [
+        "TensorFlow 的范围超过神经网络专用系统",
+        "基于梯度的机器学习算法可受益于其能力",
+        "机器学习是适当上位分类"
+      ]
+    },
+    {
+      "evidenceId": "q114-evidence-04",
+      "sourceId": "google-research-distbelief-paper-q114",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://research.google/pubs/large-scale-distributed-deep-networks/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Abstract — DistBelief framework"
+      },
+      "excerpt": "DistBelief that can utilize computing clusters with thousands of machines to train large models.",
+      "excerptSha256": "sha256:d8e99907c126b7979f28923b457291e49f9a948bf4c72a230090ad3824ff7218",
+      "sourceArtifactSha256": "sha256:b9f29ce12686ed47d407433948af5f94ec9a0f30b25136ec7ee0f6c631c781e2",
+      "localRelativePath": "data/ai-trainer-content/questions/q114/evidence/google-research-distbelief-paper.txt",
+      "retrievedAt": "2026-07-16T07:25:27.9165161+08:00",
+      "usageBoundary": "用于 DistBelief 以大型机器集群训练大型模型的能力；不外推为每次使用都需要数千台机器。",
+      "supportsClaims": [
+        "DistBelief 是分布式训练软件框架",
+        "系统可扩展到大型计算集群",
+        "分布式描述的是训练基础设施机制"
+      ]
+    },
+    {
+      "evidenceId": "q114-evidence-05",
+      "sourceId": "google-research-distbelief-paper-q114",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://research.google/pubs/large-scale-distributed-deep-networks/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Abstract — algorithm applicability"
+      },
+      "excerpt": "applicable to any gradient-based machine learning algorithm.",
+      "excerptSha256": "sha256:b8f7e6e760c5585436445fa581cfaf11ceefcaf30aff8d3479288d6b493c70ca",
+      "sourceArtifactSha256": "sha256:b9f29ce12686ed47d407433948af5f94ec9a0f30b25136ec7ee0f6c631c781e2",
+      "localRelativePath": "data/ai-trainer-content/questions/q114/evidence/google-research-distbelief-paper.txt",
+      "retrievedAt": "2026-07-16T07:25:27.9165161+08:00",
+      "usageBoundary": "用于 DistBelief 底层方法的机器学习适用范围；any 的范围受 gradient-based 限定。",
+      "supportsClaims": [
+        "DistBelief 方法属于机器学习算法范畴",
+        "适用边界是基于梯度的算法",
+        "C 机器学习能统摄 DistBelief"
+      ]
+    },
+    {
+      "evidenceId": "q114-evidence-06",
+      "sourceId": "tensorflow-basics-platform-q114",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/guide/basics",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "TensorFlow basics — platform definition"
+      },
+      "excerpt": "TensorFlow is an end-to-end platform for machine learning.",
+      "excerptSha256": "sha256:1b18524f359d3a19dbabbc4b9dacfc888eccf46c07da05c09442fe663187318c",
+      "sourceArtifactSha256": "sha256:2514f17da003630bb169dc7b4ca7307caed923a6aa9c6239adc2e5e697a209ec",
+      "localRelativePath": "data/ai-trainer-content/questions/q114/evidence/tensorflow-basics-platform.txt",
+      "retrievedAt": "2026-07-16T07:25:27.9165161+08:00",
+      "usageBoundary": "用于 TensorFlow 官方上位领域定位；end-to-end 不表示业务应用无需人工设计、治理和安全控制。",
+      "supportsClaims": [
+        "TensorFlow 是机器学习平台",
+        "C 与官方定位直接一致",
+        "其他三个选项属于可能的应用场景"
+      ]
+    },
+    {
+      "evidenceId": "q114-evidence-07",
+      "sourceId": "tensorflow-basics-platform-q114",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://www.tensorflow.org/guide/basics",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "TensorFlow basics — capabilities"
+      },
+      "excerpt": "GPU and distributed processing",
+      "excerptSha256": "sha256:7838e1abf41e35a0698289b6aa66505e80265dee64f9d8cbd21f54213537bc21",
+      "sourceArtifactSha256": "sha256:2514f17da003630bb169dc7b4ca7307caed923a6aa9c6239adc2e5e697a209ec",
+      "localRelativePath": "data/ai-trainer-content/questions/q114/evidence/tensorflow-basics-platform.txt",
+      "retrievedAt": "2026-07-16T07:25:27.9165161+08:00",
+      "usageBoundary": "用于官方能力列表中的 GPU 和分布式处理；不把设备类型当作算法或应用领域。",
+      "supportsClaims": [
+        "TensorFlow 支持 GPU 计算",
+        "TensorFlow 支持分布式处理",
+        "分布式机制属于平台能力层"
+      ]
+    },
+    {
+      "evidenceId": "q114-evidence-08",
+      "sourceId": "tensorflow-basics-platform-q114",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://www.tensorflow.org/guide/basics",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "TensorFlow basics — model lifecycle"
+      },
+      "excerpt": "Model construction, training, and export",
+      "excerptSha256": "sha256:7fd675e3abb34e8d9a1ac16c5774c8964b027c3144d256193caff64bbfe69a6e",
+      "sourceArtifactSha256": "sha256:2514f17da003630bb169dc7b4ca7307caed923a6aa9c6239adc2e5e697a209ec",
+      "localRelativePath": "data/ai-trainer-content/questions/q114/evidence/tensorflow-basics-platform.txt",
+      "retrievedAt": "2026-07-16T07:25:27.9165161+08:00",
+      "usageBoundary": "用于模型构建、训练和导出能力；能力列表不等于模型生命周期只包含这三个步骤。",
+      "supportsClaims": [
+        "TensorFlow 支持模型构建",
+        "TensorFlow 支持模型训练与导出",
+        "模型工作流属于机器学习平台能力"
+      ]
+    },
+    {
+      "evidenceId": "q114-evidence-09",
+      "sourceId": "tensorflow-tfx-history-q114",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://blog.tensorflow.org/2020/09/brief-history-of-tensorflow-extended-tfx.html?hl=en_GB",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "TensorFlow and DistBelief history"
+      },
+      "excerpt": "successor to a previous system called DistBelief",
+      "excerptSha256": "sha256:2b61ad034c8f0623b64d3d111f12fd096fa34c3b7869d77449fc125aacf2a882",
+      "sourceArtifactSha256": "sha256:05464c9707b3f922fb24bb819c9df683180f83df7f60b378d6f82721147f378a",
+      "localRelativePath": "data/ai-trainer-content/questions/q114/evidence/tensorflow-tfx-history.txt",
+      "retrievedAt": "2026-07-16T07:25:27.9165161+08:00",
+      "usageBoundary": "用于 TensorFlow 是 DistBelief 后继系统的历史关系；不把 successor 外推为代码仓库或 API 的直接升级。",
+      "supportsClaims": [
+        "DistBelief 是 TensorFlow 的历史前代",
+        "板书的 DistBelief → TensorFlow 箭头有官方依据",
+        "两者属于同一机器学习系统演进链"
+      ]
+    },
+    {
+      "evidenceId": "q114-evidence-10",
+      "sourceId": "tensorflow-tfx-history-q114",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://blog.tensorflow.org/2020/09/brief-history-of-tensorflow-extended-tfx.html?hl=en_GB",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Deep learning training and inference"
+      },
+      "excerpt": "a focus on DL training and inference",
+      "excerptSha256": "sha256:b1a6b31c544e9833f739d33df35b6ead3dab30a93ef3fe28981e01e32fc51f0d",
+      "sourceArtifactSha256": "sha256:05464c9707b3f922fb24bb819c9df683180f83df7f60b378d6f82721147f378a",
+      "localRelativePath": "data/ai-trainer-content/questions/q114/evidence/tensorflow-tfx-history.txt",
+      "retrievedAt": "2026-07-16T07:25:27.9165161+08:00",
+      "usageBoundary": "用于 TensorFlow 深度学习训练与推理重点；focus 不表示平台只能用于深度学习。",
+      "supportsClaims": [
+        "TensorFlow 支持深度学习训练",
+        "TensorFlow 支持模型推理",
+        "深度学习能力从属于机器学习平台"
+      ]
+    },
+    {
+      "evidenceId": "q114-evidence-11",
+      "sourceId": "tensorflow-distributed-training-q114",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://www.tensorflow.org/guide/distributed_training",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Distributed training overview"
+      },
+      "excerpt": "distribute training across multiple GPUs, multiple machines, or TPUs.",
+      "excerptSha256": "sha256:1f19cac3aa90e93675344ef37d09a9ed40e7df6c4972624273ea87a5a91ced44",
+      "sourceArtifactSha256": "sha256:4a39ec21eb5e364775c31f6d981be920b23353b4f599e86423bf459aa6e67f68",
+      "localRelativePath": "data/ai-trainer-content/questions/q114/evidence/tensorflow-distributed-training.txt",
+      "retrievedAt": "2026-07-16T07:25:27.9165161+08:00",
+      "usageBoundary": "用于多 GPU、多机器或 TPU 分布式训练；不表示三类资源必须同时使用。",
+      "supportsClaims": [
+        "TensorFlow 能跨多个 GPU 分布训练",
+        "TensorFlow 能跨多台机器或 TPU 分布训练",
+        "板书训练节点的资源标注有官方依据"
+      ]
+    },
+    {
+      "evidenceId": "q114-evidence-12",
+      "sourceId": "tensorflow-training-inference-q114",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://www.tensorflow.org/guide/keras/training_with_built_in_methods",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Training, evaluation, and prediction"
+      },
+      "excerpt": "training, evaluation, and prediction (inference) models",
+      "excerptSha256": "sha256:09bd3b01723ca9d2991eaabe88a8fe15ee8d0e695f91240ff16cc15cf425e83b",
+      "sourceArtifactSha256": "sha256:ae97f3fc367bd0ed4f3e3342c2da3bfe5151827f0d17aab92b4580902788e85c",
+      "localRelativePath": "data/ai-trainer-content/questions/q114/evidence/tensorflow-training-inference.txt",
+      "retrievedAt": "2026-07-16T07:25:27.9165161+08:00",
+      "usageBoundary": "用于并列训练、评估和预测（推理）模型的工作流术语；不表示这些阶段没有数据处理、部署和监测等其他环节。",
+      "supportsClaims": [
+        "训练、评估和推理是模型工作流阶段",
+        "prediction 在该指南中与 inference 对应",
+        "板书训练—模型—推理流程有官方术语依据"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "DistBelief → TensorFlow 历史演进",
+        "teachingPurpose": "把题干中的前身关系转换为可复述的第一代和第二代系统时间线。",
+        "visualElement": "顶部左侧 2011 DistBelief 集群卡通过橙色‘经验演进 / successor’粗箭头连接右侧 2015 TensorFlow 通用平台卡。"
+      },
+      {
+        "concept": "DistBelief 的分布式训练机制",
+        "teachingPurpose": "修正把 DistBelief 当成单一算法库的误解，展示它是组织集群训练的软件系统。",
+        "visualElement": "三台互联计算机、模型副本和参数更新虚线共同组成第一代分布式深度学习训练系统示意。"
+      },
+      {
+        "concept": "TensorFlow 的通用机器学习平台定位",
+        "teachingPurpose": "直接连接官方平台定义和正确选项 C。",
+        "visualElement": "TensorFlow 卡片同时呈现计算图、电脑、GPU、云和 TPU，并标注更灵活、可移植、开源、生产化。"
+      },
+      {
+        "concept": "训练—模型—推理工作流",
+        "teachingPurpose": "区分学习参数、承载结构与状态、对新输入产生预测三个概念。",
+        "visualElement": "中部以数据 → 训练 Training → 模型 Model → 推理 Inference → 预测结果的连续蓝色箭头表示模型生命周期。"
+      },
+      {
+        "concept": "分布式训练资源",
+        "teachingPurpose": "说明多 GPU、多机器和 TPU 是执行机制，不是应用领域。",
+        "visualElement": "训练节点上方单独标注‘多 GPU｜多机器｜TPU’，节点内部用优化更新循环箭头表示参数学习。"
+      },
+      {
+        "concept": "机器学习、深度学习与应用场景的层级",
+        "teachingPurpose": "把系统所属领域、重要子领域和具体应用放在不同层，消除选项层级混淆。",
+        "visualElement": "左下层级图由机器学习大框向下连接深度学习，再连接推荐、网络安全、物理/科学分析三个可选应用场景。"
+      },
+      {
+        "concept": "四个选项的领域映射",
+        "teachingPurpose": "逐项指出 A、B、D 是可能应用，C 才是系统和框架的共同上位领域。",
+        "visualElement": "右下四张等宽卡中，A、B、D 为灰蓝应用场景卡，只有 C 机器学习使用绿色边框、对勾和正确标签。"
+      },
+      {
+        "concept": "考试结论",
+        "teachingPurpose": "把历史、机制和层级压缩为一个可直接作答的判断规则。",
+        "visualElement": "底部结论条写明‘题干问系统所属领域，因此选 C 机器学习。’"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://research.google/blog/tensorflow-googles-latest-machine-learning-system-open-sourced-for-everyone/",
+          "decision": "rejected",
+          "reason": "Google Research 发布页能直接核验 DistBelief、第二代 TensorFlow 和机器学习系统定位，但页面没有单张图同时解释训练—模型—推理流程和四个应用领域选项。"
+        },
+        {
+          "sourceUrl": "https://research.google/pubs/large-scale-distributed-deep-networks/",
+          "decision": "rejected",
+          "reason": "DistBelief 官方论文页准确说明大型集群训练和机器学习算法适用范围，但论文示意不承担 TensorFlow 后继平台、领域层级和四选项映射的综合教学功能。"
+        },
+        {
+          "sourceUrl": "https://www.tensorflow.org/guide/distributed_training",
+          "decision": "rejected",
+          "reason": "TensorFlow 分布式训练指南适合核验多 GPU、多机器和 TPU，但没有把 2011→2015 历史演进、模型生命周期与应用层级放到同一复习画面。"
+        }
+      ],
+      "rejectionSummary": "官方来源分别提供历史、平台定义、分布式训练和推理事实，但没有一张现成官方图同时覆盖 DistBelief → TensorFlow、训练 → 模型 → 推理、机器学习 → 深度学习 → 应用场景及四选项。为降低跨页认知负担，依据官方证据生成统一板书；生成图只用于教学解释，不作为事实证据。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "q114-tensorflow-distbelief-domain-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q114/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q114/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:129fae073effd599b4ebb0713a9e3789c620d7716adcd1fd8191bd6897400f73",
+      "requiredStructures": [
+        "structure",
+        "flow",
+        "process",
+        "hierarchy",
+        "comparison",
+        "entities",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q114-teaching.webp",
+    "publishedWebpSha256": "sha256:02ee8bbd7b03351976db0f601de363fe830fedaea30a3aca718135d07854e9e0",
+    "instructionalSummary": "1600×1000 横版板书以 2011 DistBelief → 2015 TensorFlow 呈现分布式深度学习系统到通用机器学习平台的演进，中部串联数据、训练、模型、推理和预测，底部把机器学习、深度学习与推荐/安全/物理分析应用分层，并在四选项中只高亮 C。"
+  },
+  "createdAt": "2026-07-16T07:38:00.0000000+08:00"
+}

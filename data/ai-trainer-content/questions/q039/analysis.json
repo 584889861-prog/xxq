@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 39,
+  "inputContentHash": "sha256:d7e9243c976b1008ccce09772ab5256f533648b04799b81859c2f8aa61318df4",
+  "authorAgent": "author:pilot-q039-cache-hierarchy",
+  "classification": {
+    "chapter": "计算机与网络基础",
+    "knowledgePoint": "存储层次与高速缓存",
+    "secondaryChapter": "计算机组成原理",
+    "difficulty": "中等",
+    "tags": [
+      "高速缓存",
+      "存储层次",
+      "一级缓存",
+      "二级缓存",
+      "局部性原理",
+      "歧义题"
+    ]
+  },
+  "answerDecision": {
+    "originalAnswer": "D",
+    "proposedAnswer": null,
+    "gradingAnswer": null,
+    "status": "ambiguous",
+    "reason": "L1、L2 都属于缓存层级，主存则是缓存未命中后的更低存储层。题干没有限定处理器架构、指令缓存或数据缓存、命中状态、工作集大小、替换时刻或具体缓存级别，不能仅凭“使用频率高”把内容固定到 L2。A“缓存”最接近基础教材想考查的上位概念，但它包含 C“一级缓存”和 D“二级缓存”，题干又没有要求选择上位概念；在严格单选语义下，A、C、D 存在上下位重叠，原答案 D 也没有第一方资料支持为普遍唯一答案，因此本题应暂停自动判分。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "D",
+      "newAnswer": null,
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "考查“缓存”这一上位概念与 L1、L2 具体缓存级别的区别，以及访问局部性、逐级命中和未命中回填共同决定数据所在层级，而不是由“使用频率高”直接指定某一级缓存。",
+    "reasoningSteps": [
+      "先识别题干的教材意图：反复或近期访问的数据与指令具有时间局部性，处理器利用高速缓存保存其副本，以减少访问较慢存储层的次数。",
+      "再按层级分析而不是把缓存当成一个盒子：处理器核心先查询靠近核心的 L1，未命中时再查询 L2，随后可能继续到 L3 和系统内存；回填与替换会让同一缓存行在不同时刻处于不同层级。",
+      "检查选项的抽象层次：A“缓存”是上位概念，C“一级缓存”和 D“二级缓存”是具体层级。把上位概念和下位实例放在同一道单选题中，必须由题干提供额外限定才可能唯一选择。",
+      "核对原答案 D：Intel 资料说明 L1 比 L2 更靠近处理器，AMD 资料说明 L1 指令缓存未命中后才可能从 L2、L3 或系统内存取得内容；这些事实均不支持“高频数据和指令固定放入 L2”。",
+      "因此不能用另一个强制唯一答案掩盖题干问题。A 是最可能的命题意图，但现有选项存在上下位重叠，本题应标记疑义并暂停自动判分。"
+    ],
+    "terminology": [
+      {
+        "term": "高速缓存（Cache）",
+        "definition": "位于处理器核心附近或处理器缓存层级中的小容量高速存储，用缓存行保存来自更低层存储的数据或指令副本。",
+        "mechanism": "处理器访问地址时先查询较近缓存；命中则直接使用，未命中则向下一层请求并可能回填。硬件通常利用时间局部性和空间局部性提高命中率。",
+        "boundary": "缓存不是某一个固定级别的同义词，也不是按“使用次数排行榜”把内容永久钉在某处；内容会受架构、映射、容量、替换、预取和一致性策略影响。",
+        "relatedConcepts": [
+          "缓存行",
+          "命中",
+          "未命中",
+          "回填",
+          "替换策略"
+        ]
+      },
+      {
+        "term": "时间局部性",
+        "definition": "某个数据或指令刚被访问后，在较短时间内再次被访问的概率较高。",
+        "mechanism": "缓存保留近期访问过的缓存行，使后续重复访问有机会在较近层级命中。",
+        "boundary": "时间局部性描述概率规律，不保证所有高频内容始终驻留缓存；冲突、容量不足或上下文变化都会导致替换。",
+        "relatedConcepts": [
+          "空间局部性",
+          "工作集",
+          "缓存命中率",
+          "最近最少使用"
+        ]
+      },
+      {
+        "term": "一级缓存（L1）",
+        "definition": "缓存层级中通常最靠近处理器执行核心的第一级，常分为 L1 指令缓存和 L1 数据缓存。",
+        "mechanism": "取指或加载数据时优先查询相应 L1；命中可快速供给流水线，未命中再向 L2 或更低层请求。",
+        "boundary": "L1 容量较小，不能由“使用频率高”直接推断任意内容必然在 L1；不同处理器的容量、组织和包含关系不同。",
+        "relatedConcepts": [
+          "L1 指令缓存",
+          "L1 数据缓存",
+          "访问延迟",
+          "流水线"
+        ]
+      },
+      {
+        "term": "二级缓存（L2）",
+        "definition": "位于 L1 之后的缓存级别，通常容量比 L1 大、离执行核心更远，并可能统一保存指令与数据缓存行。",
+        "mechanism": "当 L1 未命中时，L2 可能提供缓存行；若 L2 也未命中，请求会继续到 L3 或系统内存，取得后再按架构策略回填。",
+        "boundary": "L2 不是“程序使用频率高的数据和指令”的唯一固定目的地；是否私有或共享、是否包含 L1 副本及回填方式都依处理器架构而异。",
+        "relatedConcepts": [
+          "L1 未命中",
+          "L3 缓存",
+          "统一缓存",
+          "包含式缓存",
+          "排他式缓存"
+        ]
+      },
+      {
+        "term": "系统内存（主存）",
+        "definition": "运行程序及其数据的主要可寻址存储层，现代通用计算机通常由 DRAM 承担，容量远大于片上缓存。",
+        "mechanism": "缓存层级未命中时，内存系统提供相应缓存行；写回缓存也可能把修改后的内容送回较低层或主存。",
+        "boundary": "主存中可以存在频繁使用的程序内容，但“因近期可能重用而保留高速副本”的机制属于缓存；不能把主存与缓存命中混为一谈。",
+        "relatedConcepts": [
+          "DRAM",
+          "内存控制器",
+          "缓存未命中",
+          "访问延迟"
+        ]
+      },
+      {
+        "term": "缓存命中与未命中",
+        "definition": "命中表示目标缓存行已在当前查询层级，未命中表示该层没有目标缓存行。",
+        "mechanism": "命中结束该层查询；未命中触发向下一缓存级别或主存请求，之后可能产生回填、替换和写回。",
+        "boundary": "“高频”只能提高未来命中的可能性，不能代替某次访问的真实命中状态，也不能凭空确定命中发生在 L1 还是 L2。",
+        "relatedConcepts": [
+          "缓存行",
+          "回填",
+          "写回",
+          "命中率"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "partially-correct",
+        "reason": "“缓存”是最符合基础教材意图的上位概念，能概括利用局部性保存数据和指令副本的机制；但它包含 C、D，现有题干没有明确要求选择上位概念，因此不足以构成严格单选中的无歧义唯一答案。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "按命题意图，主存是更低层的容量存储和缓存未命中后的后备来源，不是利用访问局部性提供近核心高速副本的概念。字面上运行程序本就位于主存，这也说明题干应写清“高速副本”或“缓存层级”，避免泛化。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "partially-correct",
+        "reason": "L1 确实可能保存当前热点指令或数据，且通常最靠近核心；但 L1 常分为指令缓存与数据缓存，容量有限，缓存行也会被替换，题干没有条件保证所述内容必然落在 L1。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "partially-correct",
+        "reason": "L2 可能保存随后会被反复访问的缓存行，也可能在 L1 未命中时提供内容；但这只说明 D 在某些时刻和架构中可能成立，不能推出“高频数据和指令固定放在 L2”，所以原答案 D 不是普遍唯一答案。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "存储层次按靠近核心程度形成延迟、容量与成本权衡",
+      "指令缓存与数据缓存服务于不同访问通路",
+      "时间局部性与空间局部性是缓存有效的基础",
+      "缓存行是层级间传输和一致性管理的基本单位",
+      "命中、未命中、回填、替换共同决定某时刻的数据位置",
+      "L2 的私有或共享、统一或分离、包含或排他均与微架构有关"
+    ],
+    "commonPitfalls": [
+      "看到“使用频率高”就机械联想到某个具体缓存级别，忽略缓存是多级层次。",
+      "把“缓存”与“一级缓存、二级缓存”当成互斥并列概念，忽略上下位关系。",
+      "把局部性误解为硬件统计全局使用次数后永久存放，忽略按缓存行发生的命中、回填和替换。",
+      "认为 L2 在所有处理器中都具有相同的容量、共享范围和包含关系。",
+      "题目证据不足时仍强行从错误原答案改成另一个唯一答案，导致自动判分继续制造误导。"
+    ],
+    "memoryAid": "先画层级再选答案：核心先看 L1，没找到再看 L2，再到 L3 或主存；“缓存”是总称，L1、L2 是层级。题干不说级别，就不能凭“高频”锁死 L2。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q039-evidence-01",
+      "sourceId": "intel-sdm-volume-1-2025",
+      "sourceUrl": "https://cdrdv2-public.intel.com/868138/253665-089-sdm-vol-1.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 265,
+        "sectionTitle": "10.4.6.3 PREFETCHh Instructions"
+      },
+      "excerpt": "the first-level cache is closest to the processor and second-level cache is farther away from the processor than the first-level cache",
+      "excerptSha256": "sha256:37e044662de6fe1e7ef4829fcdcfb2e567301cbd6757f55a839076ec9306fbb4",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-13T22:29:20.000+08:00",
+      "usageBoundary": "仅使用 Intel 官方手册中的短摘录说明 L1 与 L2 的相对层级，不复制完整手册，也不把该处的预取实现细节扩大为所有处理器的统一规则。",
+      "supportsClaims": [
+        "L1 与 L2 是有先后距离关系的缓存层级，而不是同一个固定位置。",
+        "第一层缓存比第二层缓存更靠近处理器。"
+      ]
+    },
+    {
+      "evidenceId": "q039-evidence-02",
+      "sourceId": "amd-software-optimization-guide-40546",
+      "sourceUrl": "https://www.amd.com/content/dam/amd/en/documents/archived-tech-docs/software-optimization-guides/40546.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 246,
+        "sectionTitle": "A.5 Processor Cache Operations and A.5.1 L1 Instruction Cache"
+      },
+      "excerpt": "Requests that miss in the L1 instruction cache are fetched from the L2 cache or, subsequently, from the L3 cache or system memory",
+      "excerptSha256": "sha256:740eed67176157ad8b365b19ac871fe76df74f5c74e55f8b35170ed064c67ff3",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-13T22:29:20.000+08:00",
+      "usageBoundary": "仅使用 AMD 官方手册中的短摘录说明该处理器家族的逐级未命中路径；具体容量、包含关系和共享方式不外推到全部处理器架构。",
+      "supportsClaims": [
+        "指令可能先在 L1 查询，L1 未命中后再从 L2、L3 或系统内存取得。",
+        "内容所在层级与具体访问的命中状态有关，不能仅凭“高频”固定为 L2。"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "缓存访问层级",
+        "teachingPurpose": "把缓存从单一盒子还原成逐级访问的存储层次，说明 L1、L2 与主存的相对位置。",
+        "visualElement": "CPU 核心、分离的 L1 指令缓存与 L1 数据缓存、L2 缓存、系统内存组成的横向层级阶梯。"
+      },
+      {
+        "concept": "命中、未命中与回填",
+        "teachingPurpose": "说明一次访问会因当前命中状态停在不同层级，不能仅凭使用频率断定内容固定在 L2。",
+        "visualElement": "蓝色查询箭头、橙色未命中箭头、绿色回填箭头，以及 L1、L2、主存之间的缓存行移动示意。"
+      },
+      {
+        "concept": "层级权衡",
+        "teachingPurpose": "比较靠近核心程度、访问速度、延迟与容量之间的通常趋势。",
+        "visualElement": "从 CPU 到主存的层级刻度带及容量、延迟和访问速度方向标记。"
+      },
+      {
+        "concept": "四个选项的边界",
+        "teachingPurpose": "显式区分上位概念、后备存储和具体缓存级别，揭示 A 与 C、D 的上下位重叠。",
+        "visualElement": "A 缓存、B 内存、C 一级缓存、D 二级缓存四列对照表。"
+      },
+      {
+        "concept": "题干疑义",
+        "teachingPurpose": "让学习者识别题干缺少架构、命中状态和级别限定，因此原答案 D 不能成为普遍唯一答案。",
+        "visualElement": "时间局部性到 L1 命中、L2 命中或继续到主存的条件分支，以及结论板书框。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://cdrdv2-public.intel.com/868138/253665-089-sdm-vol-1.pdf",
+          "decision": "rejected",
+          "reason": "Intel 手册可证明 L1、L2 的相对层级，但相关页面以文字和预取表为主，不能在一张可发布课件图中同时呈现指令/数据缓存、逐级未命中、回填和四个选项边界。"
+        },
+        {
+          "sourceUrl": "https://www.amd.com/content/dam/amd/en/documents/archived-tech-docs/software-optimization-guides/40546.pdf",
+          "decision": "rejected",
+          "reason": "AMD 手册可证明特定处理器家族的逐级访问路径，但图文组织面向微架构参考，不能直接充当适用于本题四项辨析的通用教学板书。"
+        }
+      ],
+      "rejectionSummary": "没有找到能在同一张图中准确覆盖 CPU、分离的 L1 指令与数据缓存、L2、主存、逐级未命中与回填、层级权衡及 A/B/C/D 选项边界的第一方课件图，因此使用原创科学教育板书图，并在文字证据中保留 Intel 与 AMD 的适用边界。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q039/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q039/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:da55e1c8e80cdab695fc0154b83bdfefb5b7a34da0dcad50983c1a715cb4bfaa",
+      "requiredStructures": [
+        "flow",
+        "structure",
+        "hierarchy",
+        "comparison",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q039-teaching.webp",
+    "publishedWebpSha256": "sha256:54b8590d71ea7635d6a7fb87ddaa112e3630c096c64ef108e26a82138929f1a7",
+    "instructionalSummary": "板书图以 CPU→L1 指令/数据缓存→L2→主存的访问流为主轴，用未命中与回填箭头、延迟和容量层级刻度、四列选项对照以及缓存行移动示意说明：缓存是多级层次，内容所在位置受具体命中与替换状态影响，题干不能仅凭“高频”把答案固定为 L2。"
+  },
+  "createdAt": "2026-07-13T22:43:47+08:00"
+}

@@ -10,7 +10,6 @@ export interface PracticeSettings {
   speechPitch: number;
   speechVolume: number;
   speechVoiceURI: string | null;
-  live2dCompanionEnabled: boolean;
   celebrationEffectsEnabled: boolean;
   successSoundEnabled: boolean;
 }
@@ -25,7 +24,6 @@ export const DEFAULT_PRACTICE_SETTINGS: PracticeSettings = {
   speechPitch: 1,
   speechVolume: 1,
   speechVoiceURI: null,
-  live2dCompanionEnabled: true,
   celebrationEffectsEnabled: true,
   successSoundEnabled: true,
 };
@@ -76,9 +74,6 @@ export function loadSavedPracticeSettings(): PracticeSettings | null {
       speechVoiceURI: typeof parsedSettings.speechVoiceURI === 'string' && parsedSettings.speechVoiceURI.trim()
         ? parsedSettings.speechVoiceURI
         : DEFAULT_PRACTICE_SETTINGS.speechVoiceURI,
-      live2dCompanionEnabled: typeof parsedSettings.live2dCompanionEnabled === 'boolean'
-        ? parsedSettings.live2dCompanionEnabled
-        : DEFAULT_PRACTICE_SETTINGS.live2dCompanionEnabled,
       celebrationEffectsEnabled: typeof parsedSettings.celebrationEffectsEnabled === 'boolean'
         ? parsedSettings.celebrationEffectsEnabled
         : DEFAULT_PRACTICE_SETTINGS.celebrationEffectsEnabled,
@@ -96,7 +91,17 @@ export function savePracticeSettings(practiceSettings: PracticeSettings): void {
     return;
   }
   window.localStorage.setItem(PRACTICE_SETTINGS_STORAGE_KEY, JSON.stringify({
-    ...practiceSettings,
+    autoAdvanceOnCorrect: practiceSettings.autoAdvanceOnCorrect,
+    revealAnswerOnWrong: practiceSettings.revealAnswerOnWrong,
+    batchSize: practiceSettings.batchSize,
+    autoReadQuestion: practiceSettings.autoReadQuestion,
+    autoReadExplanationOnWrong: practiceSettings.autoReadExplanationOnWrong,
+    speechRate: practiceSettings.speechRate,
+    speechPitch: practiceSettings.speechPitch,
+    speechVolume: practiceSettings.speechVolume,
+    speechVoiceURI: practiceSettings.speechVoiceURI,
+    celebrationEffectsEnabled: practiceSettings.celebrationEffectsEnabled,
+    successSoundEnabled: practiceSettings.successSoundEnabled,
     version: PRACTICE_SETTINGS_VERSION,
   }));
 }
@@ -108,9 +113,6 @@ export function createPracticeSettingsSummaryItems(practiceSettings: PracticeSet
   }
   if (practiceSettings.revealAnswerOnWrong) {
     summaryItems.push('答错显示解析');
-  }
-  if (practiceSettings.live2dCompanionEnabled) {
-    summaryItems.push('看板娘鼓励');
   }
   if (practiceSettings.celebrationEffectsEnabled) {
     summaryItems.push('答对烟花');

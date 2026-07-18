@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 122,
+  "inputContentHash": "sha256:ff1e68b47c6f06c317fe60223017e66e9eccdc29260863fc54ce3f2834f165ad",
+  "reviewerAgent": "reviewer:q122-zero-contact-blind-20260716",
+  "reviewStage": "blind-independent-answer",
+  "independentAnswer": "D",
+  "confidence": "medium",
+  "rationale": "题干使用图和会话的术语，表明其采用 TensorFlow 1.x 的静态图执行模型。在该语境中，Session 负责执行图；运行过程中可更新并用于维护状态的是 Variable 等有状态资源，而不是会话本身，因此 D 混淆了 Session 与状态变量。A、B 是能力描述，C 符合该语境下在会话中执行图的机制，所以 D 是预期的唯一错误项。",
+  "uncertaintyReasons": [
+    "若脱离题干语境并按 TensorFlow 2 默认 eager execution 解读，Session 已不是常规执行入口，C 也不能作为当前默认模型的一般描述；本判断依据题干明确采用的旧式图和会话术语。"
+  ],
+  "blindReviewDeclaration": {
+    "authorAnalysisRead": false,
+    "authorIdentityKnown": false,
+    "allowedInputs": [
+      "question",
+      "questionType",
+      "options"
+    ]
+  },
+  "createdAt": "2026-07-16T07:45:48.5658865+08:00"
+}

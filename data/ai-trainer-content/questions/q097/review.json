@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 97,
+  "inputContentHash": "sha256:9e10cb99f01fd4127005ae518e66af543873b67951fc057ef1ccac7a87c58e94",
+  "authorAgent": "author:q097-supervised-model-representation-20260716",
+  "reviewerAgent": "reviewer:q097-zero-contact-blind-20260716",
+  "reviewedContentHash": "sha256:8a862602294bca746fab6cb19ebd13663d048a0d2f9a4266134febb0ca153dfa",
+  "independentAnswerDocumentHash": "sha256:08c5a5f60066f7fbfdabd290afcb2d27118c40bb2cd194c1327a0810d771a785",
+  "independentAnswer": "A",
+  "authorProposedAnswer": "A",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "不可变输入、作者分析和封存盲答均声明同一输入哈希 sha256:9e10cb99f01fd4127005ae518e66af543873b67951fc057ef1ccac7a87c58e94；题号、题型、题干、A 至 D 选项及原答案 A 一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "不可变输入、作者分析、封存盲答、十二条证据、提示词、PNG 源图、发布 WebP 和本复核文档均绑定第 097 题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份 author:q097-supervised-model-representation-20260716 与复核者身份 reviewer:q097-zero-contact-blind-20260716 不同；复核者在读取作者分析前已封存独立答案 A、high 置信度及零接触声明。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A 模型、B 输入、C 输出、D 分布均有逐项分析。A 是条件概率分布与决策函数的共同上位概念；B/C 分别位于映射入口与结果端；D 只能覆盖概率模型路线，不能统摄 f(X)。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "监督学习、模型、假设空间、条件概率分布、决策函数、概率模型、非概率模型、输入、输出、训练集、模型参数及数据分布均给出定义、机制、边界和关联概念，完整覆盖题目所需层级。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "十二条证据均关联 source catalog 中六个有效 sourceId，具有公开 HTTPS 地址、章节或公式定位、必要摘录、摘录哈希、本地工件哈希、检索时间、用途边界和支持主张。逐字复核修复后的 q097-evidence-05 至 10：Stanford 主讲义完整保留 living area、price 括注及正式问题引导语；复习课件只截取原始内容行，不再拼接标题；HUJI 教材完整保留 Formally、h ∈ H 后逗号及 ERM 公式。十二个摘录哈希、六个证据工件哈希与 source catalog 的 artifactSha256 全部复算匹配。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "原始权威来源仍充分支持全部关键主张。清华大学出版社样章逐字说明监督学习模型可由条件概率分布 P(Y|X) 或决策函数 Y=f(X) 表示；Stanford CS229 区分输入 x、输出 y 与假设函数 h；HUJI 教材定义 H 为候选预测器集合；Google 官方术语表及 Deep Learning 在线教材独立确认模型、输入、输出和经验分布层级。证据文字完整性问题不改变答案 A。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "七组概念绑定均有正式图对应：训练集与假设空间、A 模型总括框、概率模型分支、非概率决策函数分支、两端的输入与预测输出、D 分布的局部层级以及 A 至 D 唯一性卡片。requiredStructures 要求的流程、过程、结构、层级、比较、实体、关系、数据关系和箭头均可见。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "提示词、PNG 源图和发布 WebP 均存在且可解码；PNG 与 WebP 均为 1600×1000、sRGB、无透明通道。PNG 实算哈希为 sha256:7dd47d59f204df19045a3fd64129aba51d51fdbd6edf7aa2b6f95582ea7cfeee，WebP 实算哈希为 sha256:a93b72515ea193d78bbc57b8367422c0fca79817579a61b85a9bca53bb87110e，与作者分析一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "已按原始分辨率逐字核对 PNG 与 WebP：训练集经学习或选择得到 A 模型，模型再分为 P(Y|X) 概率表示与 f:X→Y 决策函数表示；左支的 ŷ=argmax_y P(y|x) 是条件分布产生具体预测的 MAP 决策，右支 ŷ=f(x) 直接映射输入到输出；全部箭头方向正确。输入 X、输出 Y/ŷ、模型及分布层级清楚，底部仅 A 标为正确，无乱码、断箭头或公式符号错误。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "原答案、作者 proposedAnswer、作者 gradingAnswer、A 项解析、推理结论、记忆口诀、板书结论和封存独立答案均指向 A，answerComparison 为 agrees。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者记录 correction.required=false、originalAnswer=A、newAnswer=A；原答案与独立判断一致，且清华样章直接支持 A，因此不涉及计分答案变更或第三方答案裁决。此前证据摘录的逐字完整性问题已修复并复算全链哈希。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "分析、证据、提示词和视觉说明只使用公开教育资料、普通教学文本及仓库相对资产路径；未发现 HTML 脚本、敏感凭据、Cookie、密钥、父目录跳转、危险 URL 或可执行注入。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "A",
+    "reason": "封存盲答与作者分析独立一致选择 A，答案、选项层级、公式、箭头和正式图均正确。监督学习所要学习的模型可用条件概率分布 P(Y|X) 或决策函数 Y=f(X) 表示；输入和输出是映射两端，未限定的分布只覆盖其中一条表示路线，因此 A 唯一。修复后的五条证据摘录已与官方原始 PDF 逐字连续一致，excerpt、工件、source catalog 与 analysis 内容哈希全链复算通过，不再存在未解决问题。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-16T05:16:46.9639004+08:00"
+}

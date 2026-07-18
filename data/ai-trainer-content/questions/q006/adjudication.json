@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 6,
+  "inputContentHash": "sha256:d185cefb1837e6dea422e8b060d0058efa757d89a1d4e8e9a24888642f123703",
+  "authorAgent": "author:q006-storage-taxonomy-research",
+  "reviewerAgent": "reviewer:blind-q006-exact-fresh",
+  "adjudicatorAgent": "adjudicator:q006-storage-boundary-third-fresh",
+  "analysisContentHash": "sha256:bc09eb211ed1fcccb6b5a6260c416c23f3c70961c6390b4a90da4dfa37ed00e7",
+  "reviewContentHash": "sha256:2080a0c987126f89888526366399f3e2b4a75bfc3867993ee6a4b2fd22542bf0",
+  "issueSummary": "封存原答案为 B，且硬盘在严格实体和宽泛外存口径下都属于存储设备；争议在于题干只问“属于存储器”，没有限定判断对象是独立承载数据的介质或完整设备，还是教材中的外部存储系统。清华大学出版社样章一方面区分光盘介质与光盘驱动器，另一方面又把光盘与光驱组合称为光盘存储器，并直接使用“硬盘和光驱为什么被称为外部存储器”的表述；原始500题PDF及版面上下文尚不可得，需裁定当前锁定题面能否唯一计分。",
+  "competingAnswers": [
+    {
+      "role": "source",
+      "answer": "B",
+      "rationale": "不可变输入仅把 B 登记为历史原答案，没有附逐题解析、原始500题PDF、页码或答案依据。B由多份教材和硬盘设备资料直接支持，但历史答案本身不能排除正规教材对C光驱采用的宽泛外存口径。"
+    },
+    {
+      "role": "author",
+      "answer": null,
+      "rationale": "作者确认B在所有相关口径下成立，但认为C在严格实体口径下是访问光盘介质的驱动器，在宽泛教材口径下又可成为光盘存储器的组成部分或被直接称为外部存储器。题干没有声明分类层级，故将proposedAnswer与gradingAnswer置空，保留B为历史答案且不触发纠错。"
+    },
+    {
+      "role": "reviewer",
+      "answer": "B",
+      "rationale": "盲审者在强制单选时以medium置信度选择B，因为硬盘可独立非易失保存数据，而空光驱本体主要访问可移除光盘；但其盲答同时独立发现清华教材和微软硬件文档存在把光驱纳入外部或光学存储设备的口径。正式复核因此没有批准B计分，而是把结论维持为ambiguous、gradingAnswer为null。"
+    }
+  ],
+  "decision": {
+    "status": "ambiguous",
+    "originalAnswer": "B",
+    "finalAnswer": null,
+    "gradingAnswer": null,
+    "correction": {
+      "required": false,
+      "originalAnswer": "B",
+      "newAnswer": null,
+      "reason": null,
+      "evidenceIds": []
+    },
+    "rationale": "裁决为 ambiguous。q006-evidence-02 与 q006-evidence-03 直接证明硬盘是用于长期保存数据的外存或数据存储设备，因此B事实成立；q006-evidence-08、09又分别排除串口和显示器，A、D没有可竞争的存储主功能。问题集中在C：q006-evidence-05、07以及q006-evidence-10把光盘介质与光盘驱动器分开，支持在严格实体口径下把无介质光驱视为读写访问装置而非独立数据承载体；但q006-evidence-04明确写出光盘存储器由光盘和光盘驱动器组成，q006-evidence-06不仅把光盘连同光盘驱动器归为外存储器，还直接提出硬盘和光驱为何被称为外部存储器。复核中重新从出版社URL下载四份PDF，二进制哈希均与来源目录一致，指定物理页渲染后逐字命中，故这不是摘录、页码或转录造成的假冲突。微软Windows HLK官方文档也把CD、DVD和蓝光可重写驱动器包含在optical storage device中，进一步说明设备级宽泛分类确实存在。题干没有“不含光盘”“独立保存”“存储介质”或“完整设备自带介质”等排他条件，无法合法选择一种分类层级并排除另一种正规教学口径。q006-evidence-00只证明竞赛通知存在，q006-evidence-01只有标准元数据；原始500题PDF缺失，不能用未取得的版面恢复隐含限定。教学图准确呈现两种口径，但不作为事实证据。故B只保留为历史原答案，不改判C或B+C，不做答案纠错；finalAnswer与gradingAnswer均置空，当前题目不得进入普通计分练习。"
+  },
+  "adjudicationGates": {
+    "agentIdentitySeparated": true,
+    "evidenceSufficient": true,
+    "questionHasUniqueAnswer": false,
+    "correctionAuditComplete": true
+  },
+  "resolvedAt": "2026-07-14T07:08:30.2224752+08:00"
+}

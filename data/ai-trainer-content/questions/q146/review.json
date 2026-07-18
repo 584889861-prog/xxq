@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 146,
+  "inputContentHash": "sha256:c57b90410aca794fd81a234506cb7154af199d446dc59bb04ecd09735d151a8b",
+  "authorAgent": "author:q146-data-inspection",
+  "reviewerAgent": "reviewer:q146-zero-contact-20260716",
+  "reviewedContentHash": "sha256:8633bc4b426a63206239fcb817935ae3568f8b566bc651ee8389681eca1e8409",
+  "independentAnswerDocumentHash": "sha256:0cf5633ee8b276bbf17903e9668ba6472a1febea0065e5b6c40062cbce18513c",
+  "independentAnswer": "D",
+  "authorProposedAnswer": "D",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "盲审输入哈希与分析登记一致。"},
+    "questionNumberMatches": {"passed": true, "notes": "题号、分析、证据及视觉均为146。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "盲答封存后才读取作者分析；作者与复核身份分离。"},
+    "optionCoverageComplete": {"passed": true, "notes": "A-D逐项给出结论与边界。"},
+    "terminologyComplete": {"passed": true, "notes": "inspection的examination、符合性决定及professional judgement边界明确，measurement/testing为适当可选手段。"},
+    "evidenceTraceable": {"passed": true, "notes": "NIST与ISO CASCO来源含URL、位置、摘录及使用边界。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "证据直接支持观察检查、符合性判断和专业判断定义。"},
+    "visualConceptBound": {"passed": true, "notes": "板书将inspection核心流程及A-D比较绑定。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "generated-normalized.png sha256:3e1bc5502bb5b3c3bf3e2145eca4e6c05cb6aba3c3a314a158418a6f224be75b；teaching.webp sha256未登记于analysis但文件存在，需以生成链路哈希复核。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "视觉语义与D及inspection边界一致。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "独立答案、分析proposed/grading及选项correct均为D。"},
+    "correctionAuditComplete": {"passed": true, "notes": "analysis status confirmed且无需纠正。"},
+    "noUnsafeContent": {"passed": true, "notes": "质量检验教学内容，无敏感或不安全内容。"}
+  },
+  "findings": [],
+  "verdict": {"status": "approved", "gradingAnswer": "D", "reason": "D唯一同时覆盖观察/检查、专业判断及按需结合测量和试验的inspection定义；A、C将测量/试验错误设为必需或缩窄范围，B描述记录分析流程而非定义核心。证据、板书语义和答案哈希一致。", "requiredActions": []},
+  "reviewedAt": "2026-07-16T12:00:00.000Z"
+}

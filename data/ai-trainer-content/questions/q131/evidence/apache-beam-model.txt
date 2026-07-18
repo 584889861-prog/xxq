@@ -1,0 +1,2 @@
+Source: https://docs.cloud.google.com/dataflow/docs/concepts/beam-programming-model
+Unbounded PCollections must use a streaming pipeline because data is processed as it arrives. Windowing groups unbounded collections into finite windows by element timestamps; watermarks estimate completeness and triggers emit results as data arrives. For bounded data, results are emitted after all input is processed.

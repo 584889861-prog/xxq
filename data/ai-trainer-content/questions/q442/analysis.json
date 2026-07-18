@@ -1,0 +1,390 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 442,
+  "inputContentHash": "sha256:be1d3ef4f4ba67c9bfb062bb80a05a5ab3becdc5dd4a0889a225e6d01c993d3d",
+  "authorAgent": "author:q442_tensorboard_20260714",
+  "classification": {
+    "chapter": "机器学习与深度学习",
+    "knowledgePoint": "TensorBoard日志、可视化面板与输入边界",
+    "secondaryChapter": "模型训练监控与性能分析",
+    "difficulty": "中等",
+    "tags": [
+      "人工智能训练师初赛",
+      "TensorBoard",
+      "Event File",
+      "logdir",
+      "SummaryWriter",
+      "模型图",
+      "Scalars",
+      "Profiler",
+      "指代缺失",
+      "疑义题"
+    ]
+  },
+  "answerDecision": {
+    "originalAnswer": "A",
+    "proposedAnswer": null,
+    "gradingAnswer": null,
+    "status": "ambiguous",
+    "reason": "当前不可变输入只有一句“TensorBoard能够读取此文件并深入了解模型图及其性能”，其中“此文件”没有任何先行词，也没有给出文件格式、生成方式、目录位置或所含数据。TensorFlow官方文档证明TensorBoard会读取Summary系统写出的专门格式日志；模型图必须先记录图数据，Scalars依赖写入的标量摘要，Profile面板则只有在另行采集性能数据后才出现。若“此文件”指含有相应图、指标或剖析数据的TensorBoard日志，题干可为真；若它指任意文件、普通模型或权重文件，或日志缺少相应数据，题干则不成立。“性能”还可能指损失、准确率和训练速度等标量，也可能指CPU/GPU时间、内存和瓶颈等性能剖析。现有题面无法唯一确定指代对象和数据内容，故不能凭常识确认原答案A，也不能静默假设一个不受支持的文件而纠正为B；本题应标记疑义并暂停普通计分。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "A",
+      "newAnswer": null,
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "本题表面考查TensorBoard的可视化能力，实际还要求先完成指代消解和输入边界审计：只有明确“此文件”是TensorBoard支持的日志，并确认其中已经记录模型图、标量或性能剖析数据，才能判断相应面板是否可用。当前题面缺少这一决定性前提。",
+    "reasoningSteps": [
+      "先只读不可变输入。题干中“此文件”是指示代词，但同一句内没有出现可供回指的事件文件、日志文件、模型文件或目录，输入快照也没有附带先行上下文，因此不能把它自动补成某一种文件。",
+      "核对TensorBoard的基本输入边界。TensorFlow官方迁移文档说明Summary写入逻辑把摘要写到专门格式的日志文件，TensorBoard再读取该日志生成可视化；这只支持受支持日志，不支持“任意文件都可读取”。",
+      "核对模型图条件。TensorFlow官方Graphs教程明确说明，Keras TensorBoard callback会先记录图数据供TensorBoard可视化；Graph面板的能力成立，不等于内容未知的文件必然含有图摘要。",
+      "核对训练指标条件。官方入门教程把损失、指标和训练速度归入Scalars或Time Series面板。它们依赖训练期间写出的标量序列，不能由只有模型结构或权重的文件自动推导。",
+      "核对性能剖析条件。官方Profiler指南说明Profile标签只有采集模型数据后才出现，并提供callback、Profiler API和采样等专门采集路径；因此“性能”若指CPU、GPU、时间或内存剖析，还需要相应profile数据。",
+      "分别代入条件：若“此文件”是含相应摘要与剖析数据的TensorBoard日志或其logdir，A可成立；若是任意文件、不受支持的模型或权重文件，或日志缺少图与性能数据，B所表达的“错误”可成立。",
+      "由于题面没有提供选择上述条件的依据，确认A会补写一个不存在的先行词，纠正为B也会补写另一个不存在的文件类型。最终应保持ambiguous，proposedAnswer和gradingAnswer均置空，等待题干补明指代后再计分。"
+    ],
+    "terminology": [
+      {
+        "term": "TensorBoard",
+        "definition": "TensorBoard是TensorFlow生态中的可视化工具，用于读取已记录的训练与诊断数据，并通过不同面板展示指标、模型图、分布和性能剖析等信息。",
+        "mechanism": "训练代码、Keras callback或tf.summary先把相应数据写入logdir，TensorBoard扫描该目录并按摘要或插件数据类型启用Graph、Scalars、Profile等面板。本题声称的能力只有在输入确为这类受支持日志时才成立。",
+        "boundary": "TensorBoard不是通用文件查看器，也不会仅凭文件名自动恢复未记录的数据。不能把“能读取TensorBoard日志”偷换成“能读取任意模型、权重、数据或文本文件”。",
+        "relatedConcepts": [
+          "TensorFlow",
+          "训练监控",
+          "可视化面板",
+          "插件",
+          "实验跟踪"
+        ]
+      },
+      {
+        "term": "Event File",
+        "definition": "Event file是TensorFlow Summary系统生成的专门格式事件日志，常见文件名以events.out.tfevents开头，用于保存按步骤记录的摘要和事件。",
+        "mechanism": "SummaryWriter把标量、图、直方图等已执行的摘要写入事件文件，TensorBoard读取这些记录并按tag和step组织可视化。题中若“此文件”明确指含相应记录的event file，才有条件支持A。",
+        "boundary": "event file只包含实际写入的内容；一个文件可能只有标量而没有图，也不应把普通event file与plugins/profile目录下的专门性能剖析数据混为一谈。",
+        "relatedConcepts": [
+          "TFRecord",
+          "Summary",
+          "step",
+          "tag",
+          "事件日志"
+        ]
+      },
+      {
+        "term": "logdir",
+        "definition": "logdir是TensorBoard扫描的日志根目录，可以按运行、训练集与验证集或实验层级组织一个或多个事件文件及插件数据。",
+        "mechanism": "启动TensorBoard时把logdir作为输入，TensorBoard遍历目录中的受支持数据；板书把事件摘要和plugins/profile数据画在同一logdir容器的不同分支，以展示它们的组织关系。",
+        "boundary": "logdir是目录范围而不是题干所说的一个必然具备全部内容的单文件。目录存在也不代表Graph、Scalars和Profile都会启用，仍取决于实际写入或采集的数据。",
+        "relatedConcepts": [
+          "run",
+          "实验目录",
+          "事件文件",
+          "插件数据",
+          "目录扫描"
+        ]
+      },
+      {
+        "term": "SummaryWriter",
+        "definition": "SummaryWriter是把tf.summary产生的摘要写入指定日志目录的组件，负责建立可被TensorBoard读取的记录通道。",
+        "mechanism": "代码在writer上下文中执行scalar、graph或trace等记录操作，writer再把产生的摘要持久化。题中的读取能力依赖上游先用writer或callback写出需要查看的数据。",
+        "boundary": "创建writer本身不会自动记录所有模型结构、指标或性能信息；没有执行相应摘要、callback或Profiler采集，就不会凭空出现对应面板数据。",
+        "relatedConcepts": [
+          "tf.summary",
+          "Keras Callback",
+          "flush",
+          "事件写入",
+          "日志目录"
+        ]
+      },
+      {
+        "term": "图摘要",
+        "definition": "图摘要是供TensorBoard Graphs面板展示的模型概念结构或TensorFlow算子级计算图数据。",
+        "mechanism": "Keras TensorBoard callback或Summary Trace API记录图信息后，Graphs面板才能把层、算子、输入输出和连接关系组织成可展开的结构图。",
+        "boundary": "图摘要不是模型权重、SavedModel或源代码的同义词；TensorBoard能显示已记录的图，不代表任何模型相关文件都能直接变成Graph面板。",
+        "relatedConcepts": [
+          "计算图",
+          "Keras模型",
+          "tf.function",
+          "trace",
+          "算子节点"
+        ]
+      },
+      {
+        "term": "标量摘要",
+        "definition": "标量摘要是按训练step记录的单个数值序列，例如loss、accuracy、learning rate或training speed。",
+        "mechanism": "训练过程中调用tf.summary.scalar或使用能够记录指标的callback，把数值和step写入日志；TensorBoard在Scalars或Time Series面板中绘制随时间变化的曲线。",
+        "boundary": "标量摘要反映训练指标或聚合速度，不等于CPU/GPU逐算子时间线、内存分配或瓶颈分析。把所有“性能”都当成Scalars会掩盖Profiler的数据边界。",
+        "relatedConcepts": [
+          "loss",
+          "accuracy",
+          "learning rate",
+          "时间序列",
+          "训练速度"
+        ]
+      },
+      {
+        "term": "Profiler",
+        "definition": "Profiler是TensorFlow用于采集和分析模型运行性能数据的工具及TensorBoard插件，可展示主机、设备、算子、输入流水线和内存等信息。",
+        "mechanism": "通过Keras TensorBoard callback的profile_batch、tf.profiler API或采样模式采集运行数据，再由TensorBoard的Profile面板呈现CPU/GPU时间线和瓶颈。",
+        "boundary": "Profile面板不会仅因存在普通event file就自动出现；必须先完成性能数据采集，且相关数据在logdir中可以与摘要事件文件采用不同的插件目录和格式。",
+        "relatedConcepts": [
+          "CPU",
+          "GPU",
+          "Trace Viewer",
+          "Input Pipeline Analyzer",
+          "性能瓶颈"
+        ]
+      },
+      {
+        "term": "训练指标",
+        "definition": "训练指标是用于描述模型学习效果或训练过程状态的量化值，例如损失、准确率、验证指标和每步耗时。",
+        "mechanism": "指标在训练循环中计算并按step写成标量摘要，学习者可在TensorBoard中比较趋势、过拟合迹象、收敛速度和不同运行。",
+        "boundary": "准确率高低属于模型效果，训练速度属于过程效率；二者都可能被口语称为“性能”，但与硬件资源剖析不是同一数据层。",
+        "relatedConcepts": [
+          "评估指标",
+          "收敛",
+          "过拟合",
+          "验证集",
+          "实验对比"
+        ]
+      },
+      {
+        "term": "性能剖析",
+        "definition": "性能剖析是采集程序执行时的时间、内存、主机与设备活动等数据，以定位吞吐、等待和资源使用瓶颈的过程。",
+        "mechanism": "Profiler在选定训练区间捕获CPU、GPU和输入流水线事件，随后由Profile面板汇总步骤时间、算子耗时、内存与瓶颈建议。",
+        "boundary": "性能剖析不是从最终模型图或单个准确率数值推断出来的，也不等于训练指标曲线；没有采集profile数据时，不能声称某文件足以支持深入的运行性能分析。",
+        "relatedConcepts": [
+          "延迟",
+          "吞吐量",
+          "内存使用",
+          "算子耗时",
+          "硬件利用率"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "partially-correct",
+        "reason": "若“此文件”明确指TensorBoard支持的日志，并且其中已经记录模型图与相应训练指标，或logdir还包含已采集的profile数据，TensorBoard确实能够在Graph、Scalars或Profile面板中提供这些信息，A在该条件下成立。但当前题面没有给出这一先行词或数据内容，直接选A会把条件性能力偷换成无条件能力。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "partially-correct",
+        "reason": "若“此文件”是任意文本、数据、权重或其他不受支持的文件，或者日志只含一种摘要而缺少图或性能数据，则题干整体不成立，B在这些条件下可以成立。但题面同样没有指定这种文件，直接改选B也需要补写不存在的前提，因此不能形成唯一计分答案。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "TensorBoard的logdir、run与事件文件组织方式",
+      "Keras TensorBoard callback与tf.summary的记录职责",
+      "Graphs、Scalars和Profile面板的数据输入差异",
+      "模型效果指标与运行时性能剖析的区别",
+      "自然语言题干中的指示代词消解与前提完整性",
+      "疑义题暂停计分而非静默纠错的审计规则"
+    ],
+    "commonPitfalls": [
+      "看到TensorBoard就自动把“此文件”脑补成event file，忽略当前题面没有先行词。",
+      "认为任何event file都同时包含模型图、标量和完整Profiler数据，没有检查实际记录内容。",
+      "把loss、accuracy和training speed等标量趋势与CPU/GPU时间、内存和瓶颈剖析混成同一种“性能”。",
+      "因为原答案是A就确认题目，或因为指代缺失就直接改成B；两种做法都替题干补写了未提供的文件类型。",
+      "把logdir目录与单个文件混为一谈，忽略插件数据可以与摘要事件采用不同子目录和格式。"
+    ],
+    "memoryAid": "先问文件是谁，再看里面有什么：事件摘要决定Graph和Scalars，另行采集的profile数据决定Profile；指代不明就暂停计分，不能替题干补前提。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q442-evidence-00",
+      "sourceId": "shenzhen-2026-theory-question-bank-500",
+      "evidenceUse": "question-provenance",
+      "sourceUrl": "https://hrss.sz.gov.cn/tzgg/content/post_12861257.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "通知正文与附件列表"
+      },
+      "excerpt": "决定开展人工智能训练师项目职业技能竞赛。现公布竞赛实施方案、技术文件，请结合实际组织开展。",
+      "excerptSha256": "sha256:9ecdf4992eaecc1f22474154d076313af5ad9603d37ca7d7454226eeb8af003c",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T02:39:56.104+08:00",
+      "usageBoundary": "该官方通知只确认2026年人工智能训练师竞赛及技术文件存在；公开页面没有呈现第442题、其孤立题干或逐题答案，因此本条只作来源线索，不能支持A、B或疑义结论。",
+      "supportsClaims": [
+        "当前500题题库与官方竞赛的关系仍是待补全的来源线索",
+        "原答案A必须与独立专业事实证据分开审计"
+      ]
+    },
+    {
+      "evidenceId": "q442-evidence-01",
+      "sourceId": "tensorflow-tensorboard-summary-migrate",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/tensorboard/migrate",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "What's changed"
+      },
+      "excerpt": "Writing logic that collects these individual summaries and writes them to a specially formatted log file (which TensorBoard then reads to generate visualizations).",
+      "excerptSha256": "sha256:371d4085d4b7add0db147a27e93b9fa5326689f6839bd182a9fe733a55ae8339",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T02:39:56.104+08:00",
+      "usageBoundary": "该官方文档用于界定TensorBoard读取的是Summary写出的专门格式日志；动态页面不填写文件哈希，也不能据此认定题干中没有先行词的“此文件”必然就是该日志。",
+      "supportsClaims": [
+        "TensorBoard可读取专门格式的Summary日志并生成可视化",
+        "文件类型是能力成立的必要前提，不能扩大为任意文件",
+        "当前题干缺失指代对象，官方能力说明不能替题干补词"
+      ]
+    },
+    {
+      "evidenceId": "q442-evidence-02",
+      "sourceId": "tensorflow-tensorboard-get-started",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/tensorboard/get_started",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "A brief overview of the visualizations created in this example"
+      },
+      "excerpt": "Scalars show how the loss and metrics change with every epoch. You can use them to also track training speed.",
+      "excerptSha256": "sha256:5660f44d0f817d49f3731d0b31ac1117ab2cc7f5dcc4521ce702dff7e2a00372",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T02:39:56.104+08:00",
+      "usageBoundary": "该教程短摘录只说明已记录标量可展示损失、指标和训练速度；它不证明任意文件都含这些标量，也不把训练指标曲线等同于Profiler的CPU、GPU和内存剖析。",
+      "supportsClaims": [
+        "Scalars面板可展示loss、metrics和training speed",
+        "题干中的性能可能指训练指标或速度趋势",
+        "标量可视化取决于相应数据已被记录"
+      ]
+    },
+    {
+      "evidenceId": "q442-evidence-03",
+      "sourceId": "tensorflow-tensorboard-graphs",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/tensorboard/graphs",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Train the model and log data"
+      },
+      "excerpt": "By passing this callback to Model.fit(), you ensure that graph data is logged for visualization in TensorBoard.",
+      "excerptSha256": "sha256:3bc65911c80ef5e3648394a5c0a0ee747c481b9fcf8f130417b98ed5f7baf030",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T02:39:56.104+08:00",
+      "usageBoundary": "该官方教程用于证明Graph面板依赖先记录图数据；它不能把普通模型文件、权重文件或内容未知的日志自动视为已经包含图摘要。",
+      "supportsClaims": [
+        "Keras TensorBoard callback可记录供TensorBoard可视化的图数据",
+        "模型图展示需要相应图数据先进入日志",
+        "当前未知文件是否含图数据无法由题面确定"
+      ]
+    },
+    {
+      "evidenceId": "q442-evidence-04",
+      "sourceId": "tensorflow-profiler-guide",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/guide/profiler",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Profiler tools"
+      },
+      "excerpt": "Access the Profiler from the Profile tab in TensorBoard, which appears only after you have captured some model data.",
+      "excerptSha256": "sha256:c4310c86945dd4da7032c31bfaa6097745177b19fe412bc887fccaa0002b1bca",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T02:39:56.104+08:00",
+      "usageBoundary": "该官方指南只用于界定Profile面板必须先采集模型性能数据；它不证明普通event file天然包含profile数据，也不能消除题干“此文件”和“性能”的双重缺失。",
+      "supportsClaims": [
+        "Profile标签只有采集模型数据后才出现",
+        "深入分析CPU、GPU、时间或内存需要专门性能数据",
+        "普通摘要与性能剖析数据必须分开说明"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "“此文件”指代审计",
+        "teachingPurpose": "把缺失先行词置于作答流程的第一步，防止学习者直接把未知文件脑补成event file。",
+        "visualElement": "左上题干卡和左下判断云都用红色放大镜、大问号突出“此文件？”，并从问号分出三条条件路径。"
+      },
+      {
+        "concept": "训练到可视化的数据流",
+        "teachingPurpose": "说明TensorBoard不是直接读取训练代码，而是依赖上游记录和日志目录。",
+        "visualElement": "板书中部以训练代码、Keras Callback或tf.summary到Summary Writer、logdir、TensorBoard和三个面板的连续箭头流程呈现。"
+      },
+      {
+        "concept": "摘要事件与性能剖析分流",
+        "teachingPurpose": "避免把普通event file与Profiler数据混为一体，明确不同面板的数据输入。",
+        "visualElement": "logdir容器内部把events.out.tfevents的图摘要或标量摘要与plugins/profile下另行采集的数据分成上下两层，再分别连向TensorBoard。"
+      },
+      {
+        "concept": "Graph、Scalars与Profile三面板",
+        "teachingPurpose": "用可见实体区分模型结构、训练指标趋势和运行时性能剖析。",
+        "visualElement": "右上Graph绘制算子节点关系，右中Scalars绘制loss、accuracy和training speed曲线，右下Profile绘制CPU或GPU时间轴及瓶颈。"
+      },
+      {
+        "concept": "数据类型到面板的能力矩阵",
+        "teachingPurpose": "训练先检查日志中有什么数据，再判断能打开什么面板。",
+        "visualElement": "右下矩阵逐行把图摘要映射到Graph、标量摘要映射到Scalars、已采集剖析数据映射到Profile，并把未知文件标为无法判断。"
+      },
+      {
+        "concept": "条件答案与疑义结论",
+        "teachingPurpose": "同时保留A成立和不成立的条件，并说明为什么当前不能计分。",
+        "visualElement": "中下部绿色路径写受支持日志且含对应数据时A正确，橙色路径写任意文件或缺数据时A不成立，红色路径落到AMBIGUOUS和暂停计分；底栏固定原答案A与gradingAnswer=null。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.tensorflow.org/tensorboard/get_started",
+          "decision": "rejected",
+          "reason": "官方教程截图能分别展示部分面板，但没有把SummaryWriter、event摘要、profile数据分流和“此文件”指代审计组织在一张可复用图中。"
+        },
+        {
+          "sourceUrl": "https://www.tensorflow.org/tensorboard/graphs",
+          "decision": "rejected",
+          "reason": "官方Graph截图只覆盖模型结构，不能同时解释Scalars、Profiler、未知文件能力矩阵和当前ambiguous结论。"
+        },
+        {
+          "sourceUrl": "https://www.tensorflow.org/guide/profiler",
+          "decision": "rejected",
+          "reason": "Profiler页面截图以性能工具界面为主，没有展示普通事件摘要与plugins/profile数据的边界，也不能承担题干指代检查。"
+        },
+        {
+          "sourceUrl": "https://www.tensorflow.org/tensorboard/migrate",
+          "decision": "rejected",
+          "reason": "迁移文档可提供专门格式日志的文字证据，但没有包含数据流、三面板、条件分支和能力矩阵的完整教学图。"
+        }
+      ],
+      "rejectionSummary": "四份TensorFlow官方资料能够分别证明日志输入、Graph、Scalars和Profiler边界，但没有一张合法可复用图能同时呈现“此文件”缺失先行词、训练到日志的数据流、摘要与profile分流、三面板、能力矩阵及ambiguous/null结论，因此采用经视觉复核的专用生成板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q442/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q442/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:e7f537bc4073bebc14dbe874806799d749558e5f6ec87b0c63ad84794413ffc4",
+      "requiredStructures": [
+        "flow",
+        "hierarchy",
+        "comparison",
+        "process",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q442-teaching.webp",
+    "publishedWebpSha256": "sha256:21f8df61f1bee6e2dfb74b1a9b822b6b25067551a2f4b462c87b7bbba91d9c38",
+    "instructionalSummary": "板书以“此文件？”指代审计为入口，用训练代码到Summary Writer、logdir和TensorBoard的主流程解释数据记录，再以event摘要与profile数据分流、Graph或Scalars或Profile三面板、能力矩阵和三条条件结论说明为什么原答案A只能在补明前提后成立，而当前题面必须暂停计分。"
+  },
+  "createdAt": "2026-07-14T02:39:56.104+08:00"
+}

@@ -1,0 +1,495 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 61,
+  "inputContentHash": "sha256:8ab604b4167ce7b75587e9db0ae4967da248f998114875e62bcf8aa2f7d0a747",
+  "authorAgent": "author:q061-video-semantic-layer-vs-index-20260715",
+  "classification": {
+    "chapter": "数据标注与多媒体数据处理",
+    "knowledgePoint": "视频语义标注的对象层级",
+    "secondaryChapter": "视频级、关键帧级、对象级与检索索引边界",
+    "difficulty": "中等",
+    "tags": [
+      "视频语义标注",
+      "视频类型层",
+      "关键帧图像层",
+      "对象级标注",
+      "视频级分类",
+      "帧级标注",
+      "目标检测",
+      "数据索引",
+      "检索结构",
+      "标注粒度",
+      "时间戳",
+      "现代标注契约"
+    ]
+  },
+  "answerDecision": {
+    "originalAnswer": "D",
+    "proposedAnswer": "D",
+    "gradingAnswer": "D",
+    "status": "confirmed",
+    "reason": "原答案D可以确认，且在题干明确采用的三层分类中具有唯一性。与题干高度一致的公开同源表述逐字列出视频类型层标注、关键帧图象层标注和图象中的物体层标注，恰好对应A、B、C；AWS官方文档也把视频剪辑分类与视频帧对象检测分别组织为内容标注任务，微软官方文档把关键帧解释为从视频时间线提取的重要视觉时刻。D所称视频索引描述的是如何利用键、时间戳、标签词或其他字段加速查找记录；Microsoft SQL官方定义同样把索引界定为与表或视图关联、用于加速行检索的磁盘结构。索引可以利用标注结果，也可以存储关键帧偏移，但它回答的是记录怎样组织和查找，不是题干所问被标注概念位于视频结构的哪一层。现代产品还常见片段、镜头、帧、轨迹和事件等粒度，所以题干三层不是普适且封闭的行业本体；不过题干已明确限定所采用的三种口径，这一版本边界不影响D为唯一不包括项。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "D",
+      "newAnswer": "D",
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "本题考查的不是视频系统里是否存在索引，而是能否按“被标注的内容概念处在视频结构的什么粒度”识别题干采用的三层语义标注口径。A标注整段视频的类别，B标注从时间线抽取的代表性关键帧，C标注帧内对象的类别与位置；D是记录存储和检索机制，维度不同。",
+    "reasoningSteps": [
+      "先锁定题干限定语：分类依据是“所标注概念在视频结构上的不同层次”，因此判据是标注对象与粒度，而不是所有视频数据工程组件。",
+      "公开同源表述完整列出三项：视频类型层、关键帧图像层、图像中的物体层。A、B、C与该列表逐项对应，说明命题使用的是一套特定教学分类。",
+      "A以整个视频或视频片段为语义单位，输出交通、体育、新闻等类别，属于视频级或片段级分类。",
+      "B从视频时间线上选取具有代表性的视觉时刻，对关键帧画面做场景、类别或属性标注；关键帧在这里是语义代表画面，不等同于数据库主键，也不必然等同于编码中的I帧。",
+      "C进入关键帧或普通帧内部，识别汽车、行人等对象并记录类别、边界框、掩膜或关键点，属于对象级标注。",
+      "D的video_id、frame_no、timestamp、keyframe_offset或label_term可构成检索入口，索引通过B-tree、倒排表或向量结构提高查找效率，但被索引的是记录，不是新增一种被标注内容层。",
+      "用一句分界问题复核：问“标注什么内容、粒度多细”时属于语义标注层级；问“记录怎样存、怎样找”时属于索引与检索基础设施。",
+      "最后检查现代契约边界：Google官方还区分片段、镜头和帧，实际项目也会增加轨迹、事件等层级；因此不能把题干三层外推成永恒标准，但在题干指定分类内仍只有D不包括。"
+    ],
+    "terminology": [
+      {
+        "term": "标注对象与标注粒度",
+        "definition": "标注对象是语义判断落在哪类实体上，粒度说明该实体覆盖整段视频、单帧还是帧内对象等范围。",
+        "mechanism": "标注系统为不同粒度定义不同的数据字段、时间范围和空间范围，再由人工或模型写入类别、属性、位置或关系。",
+        "boundary": "粒度描述内容语义单位，不描述底层文件格式、数据库主键、索引树或缓存策略。",
+        "relatedConcepts": [
+          "视频级标签",
+          "帧级标签",
+          "对象级标签",
+          "时间范围",
+          "空间范围"
+        ]
+      },
+      {
+        "term": "视频类型层标注",
+        "definition": "以整个视频或一个完整片段为单位，赋予体育、新闻、交通等总体类别或主题标签。",
+        "mechanism": "聚合整段时序、音频或代表画面特征，最终把一个类别或多标签集合绑定到视频或片段ID。",
+        "boundary": "它概括整体内容，不负责逐帧定位对象；现代系统通常称视频级或视频剪辑级分类。",
+        "relatedConcepts": [
+          "视频分类",
+          "片段级标签",
+          "多标签分类",
+          "主题标签"
+        ]
+      },
+      {
+        "term": "关键帧",
+        "definition": "从视频时间线提取、能够代表重要视觉时刻或镜头内容的画面，并通常关联精确时间戳。",
+        "mechanism": "可按镜头变化、视觉显著性、事件峰值或固定策略选择代表帧，再对画面做分类、识别或属性标注。",
+        "boundary": "本题采用语义代表画面的含义；它不等于数据库的key，也不能不加限定地与视频编码中的I帧画等号。",
+        "relatedConcepts": [
+          "时间戳",
+          "镜头",
+          "代表帧",
+          "I帧",
+          "帧采样"
+        ]
+      },
+      {
+        "term": "关键帧图像层标注",
+        "definition": "以抽取出的关键帧图像为单位，对其中的场景、事件、类别或属性进行识别和标记。",
+        "mechanism": "关键帧保留其视频ID与时间位置，标签绑定到该帧或该帧代表的镜头，使检索和训练可利用代表画面。",
+        "boundary": "它比整段视频标签更细，但尚不必定位帧内每个对象；现代契约也可能直接对所有采样帧标注。",
+        "relatedConcepts": [
+          "帧级标签",
+          "场景识别",
+          "镜头级标签",
+          "时间定位"
+        ]
+      },
+      {
+        "term": "图像中的物体层标注",
+        "definition": "在某一视频帧内部对对象进行类别识别和空间定位，例如汽车、行人、自行车及其位置。",
+        "mechanism": "使用边界框、多边形、掩膜或关键点描述空间范围，并可通过对象ID把同一目标跨帧连接成轨迹。",
+        "boundary": "对象级标注关注画面里的实体；跨帧轨迹、动作和事件是现代工程可继续扩展的关系或时序层。",
+        "relatedConcepts": [
+          "目标检测",
+          "边界框",
+          "实例分割",
+          "关键点",
+          "对象跟踪"
+        ]
+      },
+      {
+        "term": "视频索引",
+        "definition": "为视频记录、时间位置、标签词或特征建立快速访问结构，使系统能较快定位匹配的视频、帧或对象记录。",
+        "mechanism": "关系数据库可按键建立B-tree，文本标签可建倒排索引，内容特征还可进入向量索引；查询先命中索引，再访问目标记录。",
+        "boundary": "索引可以利用标注产物，也可以包含关键帧偏移，但它属于存储与检索基础设施，不是题干三种被标注概念层级。",
+        "relatedConcepts": [
+          "B-tree",
+          "倒排索引",
+          "向量索引",
+          "video_id",
+          "时间偏移"
+        ]
+      },
+      {
+        "term": "片段、镜头与帧",
+        "definition": "片段是有起止时间的连续区间，镜头通常是一次连续摄制或自动检测出的视觉连续单元，帧是单个时刻的图像。",
+        "mechanism": "现代视频API常按片段、镜头和帧分别返回标签与置信度，未指定片段时可能把整个视频视为一个片段。",
+        "boundary": "这是更细的现代时间粒度，不否定题干旧式三层分类，只说明不能把题干列表外推为全部行业层级。",
+        "relatedConcepts": [
+          "segment",
+          "shot",
+          "frame",
+          "视频级标签",
+          "事件标注"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "A是题干三层之一。它以整个视频或视频片段为标注单位，输出体育、新闻、交通等整体类别；因此对“不包括”这一问不是答案。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "B是题干三层之一。关键帧是从时间线提取的代表性视觉时刻，关键帧图像层对画面做类别、场景或属性标注；因此不是排除项。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "C是题干三层之一。它进入帧内部识别和定位汽车、行人等对象，常以类别、边界框、掩膜或关键点表达；因此不是排除项。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "correct",
+        "reason": "D回答视频或帧记录如何被组织和快速查找，属于索引与检索机制。它可以引用video_id、时间戳和标签，但不表示被标注内容概念在视频结构中的第四个语义层，所以是唯一不包括项。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "视频级与片段级分类",
+      "关键帧抽取与时间戳",
+      "镜头检测与帧采样",
+      "目标检测和实例分割",
+      "对象跟踪与轨迹标注",
+      "事件与动作标注",
+      "元数据和语义标签的区别",
+      "B-tree与倒排索引",
+      "标注结果到检索入口的映射",
+      "教材分类与现代行业契约的版本边界"
+    ],
+    "commonPitfalls": [
+      "看到视频系统确实需要索引，就误以为“视频索引层”必然属于语义标注层；存在于系统不等于属于题干的分类维度。",
+      "把关键帧误解为数据库主键中的key；这里的key frame是时间线上的代表画面。",
+      "把语义关键帧与编码I帧完全等同；两者可能重合，但抽取目的和判定标准不同。",
+      "认为对象级只需要写类别而不需要位置；目标检测通常同时要求类别与边界框、掩膜或关键点等空间信息。",
+      "把题干三层当作现代视频标注的全部层级；真实契约还可能包含片段、镜头、帧、轨迹、动作和事件。",
+      "忽略“不包括”问法，选中了真实存在的A、B或C。"
+    ],
+    "memoryAid": "先问“标注谁”：整段视频、代表关键帧、帧内对象，都是语义层；再问“怎么找”：video_id、时间戳、B-tree、倒排表属于索引层。口诀：整段看类型，抽帧看画面，框物看对象；索引只管找，不是第四层。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q061-evidence-01",
+      "sourceId": "baidu-developer-video-annotation-three-level-q061",
+      "evidenceUse": "question-provenance",
+      "sourceUrl": "https://developer.baidu.com/article/details/3127742",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "视频结构上的三种标注层次"
+      },
+      "excerpt": "根据所标注概念在视频结构上的不同层次，可将视频标注划分为三种：视频类型层标注、关键帧图象层标注和图象中的物体层标注。",
+      "excerptSha256": "sha256:68d49ab87c184313176fbacfddc68e6497537fa3c8f3d2e36d82cee1c8f11cd5",
+      "sourceArtifactSha256": "sha256:f1d1e7d057fa0cc6e5b185f704a0e03f9ec10bb55c6e1ce951c380f1c8e24dce",
+      "localRelativePath": "data/ai-trainer-content/questions/q061/evidence/source-taxonomy-baidu-developer.html",
+      "retrievedAt": "2026-07-15T22:18:09+08:00",
+      "usageBoundary": "仅用于追溯题干采用的三层教材口径；该公开技术文章不是现代行业标准，不单独承担普适专业事实。",
+      "supportsClaims": [
+        "题干三层列表与公开同源表述逐项一致。",
+        "A、B、C分别命中列出的三个层次，D不在列表中。"
+      ]
+    },
+    {
+      "evidenceId": "q061-evidence-02",
+      "sourceId": "baidu-developer-video-annotation-three-level-q061",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://developer.baidu.com/article/details/3127742",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "视频类型层标注"
+      },
+      "excerpt": "视频类型层标注主要是对整个视频进行分类，比如一个视频是体育类、新闻类还是电影类等。",
+      "excerptSha256": "sha256:8e957fb55009235745f7a248f592c69f365f505d420654528094fe6c36a90015",
+      "sourceArtifactSha256": "sha256:f1d1e7d057fa0cc6e5b185f704a0e03f9ec10bb55c6e1ce951c380f1c8e24dce",
+      "localRelativePath": "data/ai-trainer-content/questions/q061/evidence/source-taxonomy-baidu-developer.html",
+      "retrievedAt": "2026-07-15T22:18:09+08:00",
+      "usageBoundary": "用于说明题源对A项的教学定义，不外推为所有视频分类系统的固定输入输出。",
+      "supportsClaims": [
+        "A以整个视频为单位概括整体内容。"
+      ]
+    },
+    {
+      "evidenceId": "q061-evidence-03",
+      "sourceId": "baidu-developer-video-annotation-three-level-q061",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://developer.baidu.com/article/details/3127742",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "关键帧图象层标注"
+      },
+      "excerpt": "关键帧图象层标注是在视频类型层标注的基础上，对关键帧进行进一步的分类或者识别。",
+      "excerptSha256": "sha256:eed182d7219f36c7e7ebd9bb996abd751369b4f7f165b2b793c7f03a317060ec",
+      "sourceArtifactSha256": "sha256:f1d1e7d057fa0cc6e5b185f704a0e03f9ec10bb55c6e1ce951c380f1c8e24dce",
+      "localRelativePath": "data/ai-trainer-content/questions/q061/evidence/source-taxonomy-baidu-developer.html",
+      "retrievedAt": "2026-07-15T22:18:09+08:00",
+      "usageBoundary": "用于说明题源对B项的教学定义；关键帧的现代工程含义另以微软官方材料限定。",
+      "supportsClaims": [
+        "B在题源口径中是对关键帧做分类或识别。"
+      ]
+    },
+    {
+      "evidenceId": "q061-evidence-04",
+      "sourceId": "baidu-developer-video-annotation-three-level-q061",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://developer.baidu.com/article/details/3127742",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "图象中的物体层标注"
+      },
+      "excerpt": "图象中的物体层标注是在关键帧图象层标注的基础上，对图像中的物体进行精细的分类和识别。",
+      "excerptSha256": "sha256:45e12ef2cb5801cf684e2cedbcae5c5fec0178a699fb363db3aa2576d1c304ba",
+      "sourceArtifactSha256": "sha256:f1d1e7d057fa0cc6e5b185f704a0e03f9ec10bb55c6e1ce951c380f1c8e24dce",
+      "localRelativePath": "data/ai-trainer-content/questions/q061/evidence/source-taxonomy-baidu-developer.html",
+      "retrievedAt": "2026-07-15T22:18:09+08:00",
+      "usageBoundary": "用于说明题源对C项的教学定义；对象空间表示以AWS官方任务文档补充。",
+      "supportsClaims": [
+        "C在题源口径中面向图像里的具体物体。"
+      ]
+    },
+    {
+      "evidenceId": "q061-evidence-05",
+      "sourceId": "aws-sagemaker-ground-truth-video-labeling",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms-video.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Videos and video frame labeling"
+      },
+      "excerpt": "You can use Ground Truth to classify videos and annotate video frames (still images extracted from videos) using one of the three built-in video task types.",
+      "excerptSha256": "sha256:a22f3fe60d599b42f178101dee4311e123665b3a18b352a008777e094b82fd1f",
+      "sourceArtifactSha256": "sha256:acc690feb4a418080903897951cf1da19dfd410e41489f313e38efe3d60281b9",
+      "localRelativePath": "data/ai-trainer-content/questions/q061/evidence/aws-video-labeling-overview.html",
+      "retrievedAt": "2026-07-15T22:18:09+08:00",
+      "usageBoundary": "AWS列的是Ground Truth内置任务，不是对所有视频语义标注类型的穷举；用于确认视频级分类与视频帧标注是不同内容粒度。",
+      "supportsClaims": [
+        "现代产品契约区分整段视频分类和视频帧标注。",
+        "题干A与B、C的粒度差异有行业官方材料印证。"
+      ]
+    },
+    {
+      "evidenceId": "q061-evidence-06",
+      "sourceId": "aws-sagemaker-ground-truth-video-labeling",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms-video.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Video clip classification"
+      },
+      "excerpt": "Video clip classification – Enable workers to classify videos into categories you specify.",
+      "excerptSha256": "sha256:ff7bc6d0e0b253eb3775645341b7cb5788881da2c3e4a74fd61b1434da201e19",
+      "sourceArtifactSha256": "sha256:acc690feb4a418080903897951cf1da19dfd410e41489f313e38efe3d60281b9",
+      "localRelativePath": "data/ai-trainer-content/questions/q061/evidence/aws-video-labeling-overview.html",
+      "retrievedAt": "2026-07-15T22:18:09+08:00",
+      "usageBoundary": "用于定义产品中的视频剪辑分类任务；类别集合和视频边界由具体任务配置决定。",
+      "supportsClaims": [
+        "A对应以视频或视频剪辑为单位的类别标注。"
+      ]
+    },
+    {
+      "evidenceId": "q061-evidence-07",
+      "sourceId": "aws-sagemaker-video-frame-object-detection-q061",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms-video-object-detection.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Identify objects using video frame object detection"
+      },
+      "excerpt": "You can use the video frame object detection task type to have workers identify and locate objects in a sequence of video frames (images extracted from a video) using bounding boxes, polylines, polygons or keypoint annotation tools.",
+      "excerptSha256": "sha256:dc2a647851f809cbb1970cf2f92b002a4f7e8c9ae232cf760992de12b9276a4b",
+      "sourceArtifactSha256": "sha256:54bd4b57d18e92de68aa2e72ec34ebd6341453643e00790ae7253a48acbfaba5",
+      "localRelativePath": "data/ai-trainer-content/questions/q061/evidence/aws-video-frame-object-detection.html",
+      "retrievedAt": "2026-07-15T22:18:09+08:00",
+      "usageBoundary": "用于说明帧内对象标注的类别与位置机制；不把AWS支持的工具集视为所有平台的固定全集。",
+      "supportsClaims": [
+        "C面向视频帧中的对象识别与定位。",
+        "边界框、多边形和关键点是对象空间标注的常见表示。"
+      ]
+    },
+    {
+      "evidenceId": "q061-evidence-08",
+      "sourceId": "google-cloud-video-label-detection-q061",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.cloud.google.com/video-intelligence/docs/analyze-labels?hl=en",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Frame level"
+      },
+      "excerpt": "Frame level: Entities are identified and labeled within each frame (with one frame per second sampling).",
+      "excerptSha256": "sha256:c8844bd63ad1f48d187708577733c205dee75517454ec469628c92a3cd1d97b0",
+      "sourceArtifactSha256": "sha256:2e19c19fb6e4296caebe011834a974fafd9a7cbb4c8e67564fa8f18df779299c",
+      "localRelativePath": "data/ai-trainer-content/questions/q061/evidence/google-video-label-detection.html",
+      "retrievedAt": "2026-07-15T22:18:09+08:00",
+      "usageBoundary": "该页的一帧每秒是产品示例采样口径，不是所有帧级标注任务的固定频率。",
+      "supportsClaims": [
+        "现代视频标签检测存在明确的帧级实体标注粒度。"
+      ]
+    },
+    {
+      "evidenceId": "q061-evidence-09",
+      "sourceId": "google-cloud-video-label-detection-q061",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.cloud.google.com/video-intelligence/docs/analyze-labels?hl=en",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Segment level"
+      },
+      "excerpt": "Segment level: User-selected segments of a video can be specified for analysis by stipulating beginning and ending time offsets for the purposes of annotation.",
+      "excerptSha256": "sha256:7858229bbe4e1c838d30ab5f74fe59df4932a55ba49ea846c1b2668affbf8a70",
+      "sourceArtifactSha256": "sha256:2e19c19fb6e4296caebe011834a974fafd9a7cbb4c8e67564fa8f18df779299c",
+      "localRelativePath": "data/ai-trainer-content/questions/q061/evidence/google-video-label-detection.html",
+      "retrievedAt": "2026-07-15T22:18:09+08:00",
+      "usageBoundary": "用于说明现代契约存在片段级时间范围，不用于否定题干采用的特定三层教材分类。",
+      "supportsClaims": [
+        "现代视频标注可以按带起止时间的片段组织。",
+        "题干三层不是所有行业契约的封闭全集。"
+      ]
+    },
+    {
+      "evidenceId": "q061-evidence-10",
+      "sourceId": "microsoft-content-understanding-video-keyframes-q061",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/video/markdown",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Key frames"
+      },
+      "excerpt": "Key frames represent significant visual moments extracted from the video timeline. They are embedded as markdown image references with precise timestamps.",
+      "excerptSha256": "sha256:24fda13fe8066a5ba12bb3a4a46fdb756fe78b6e46d37462eea28b2d2ba11bdc",
+      "sourceArtifactSha256": "sha256:699a8de04edfe138e0ddc8c937c7b40cf158db7150a31b9bd734a5b65525f606",
+      "localRelativePath": "data/ai-trainer-content/questions/q061/evidence/microsoft-video-keyframes-markdown.html",
+      "retrievedAt": "2026-07-15T22:18:09+08:00",
+      "usageBoundary": "用于解释Content Understanding输出中的关键帧；不同算法的关键帧选择标准和数量可不同。",
+      "supportsClaims": [
+        "关键帧是从视频时间线提取的重要视觉时刻。",
+        "关键帧应关联时间戳，而不是被误解为数据库主键。"
+      ]
+    },
+    {
+      "evidenceId": "q061-evidence-11",
+      "sourceId": "microsoft-sql-index-structure-q061",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://learn.microsoft.com/en-us/sql/relational-databases/indexes/clustered-and-nonclustered-indexes-described?view=sql-server-ver15",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Index architecture"
+      },
+      "excerpt": "An index is an on-disk structure associated with a table or view that speeds retrieval of rows from the table or view.",
+      "excerptSha256": "sha256:7f536d62855c8e4bf4e752f131bafc1cf10495d2df1fa9a86a1c71f541512291",
+      "sourceArtifactSha256": "sha256:56efa2a106721b2c731c84adac69b0d616b7ddad559be6a84a3534faab6a1c57",
+      "localRelativePath": "data/ai-trainer-content/questions/q061/evidence/microsoft-sql-index-structure.html",
+      "retrievedAt": "2026-07-15T22:18:09+08:00",
+      "usageBoundary": "SQL Server的磁盘B-tree是数据库索引实例；视频系统还可使用倒排或向量索引，但共同目标是加速访问记录。",
+      "supportsClaims": [
+        "索引是加速记录检索的存储结构。",
+        "D与按内容概念划分的语义标注层级属于不同维度。"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "三层语义标注层级",
+        "teachingPurpose": "把整段视频、代表关键帧和帧内对象按粒度自上而下排列，直接对应A、B、C。",
+        "visualElement": "左侧青绿色大括号包住视频胶片、关键帧时间轴和带对象框的放大画面，粗箭头依次表示抽取代表画面与定位识别对象。"
+      },
+      {
+        "concept": "关键帧的时间线含义",
+        "teachingPurpose": "防止把关键帧误读为数据库键或不加限定地等同编码I帧。",
+        "visualElement": "30秒时间轴划分镜头，并在t=03s、t=14s、t=27s落下三张代表画面与相应场景标签。"
+      },
+      {
+        "concept": "对象级类别与位置",
+        "teachingPurpose": "展示C不是笼统看图，而是对帧内汽车、行人、自行车进行类别与空间标注。",
+        "visualElement": "t=14s关键帧被放大，汽车、行人和自行车用不同颜色边界框标出，右侧列出类别与bbox或mask。"
+      },
+      {
+        "concept": "数据索引边界",
+        "teachingPurpose": "说明D可以存在于视频系统，却不属于题干按被标注概念划分的三层。",
+        "visualElement": "右侧独立橙色虚线框包含video_id、时间戳等数据表、B-tree或倒排树与命中记录箭头，红叉强调它不是被标注概念的结构层。"
+      },
+      {
+        "concept": "选项与现代契约对照",
+        "teachingPurpose": "一次看清唯一排除项，同时保留片段、镜头、帧、轨迹和事件等现代工程扩展。",
+        "visualElement": "底部A、B、C绿色勾选、D红色叉号；最下方窄带用视频或片段到镜头、帧、对象或轨迹或事件的箭头补充现代契约。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://developer.baidu.com/article/details/3127742",
+          "decision": "rejected",
+          "reason": "页面提供与题干同源的三层文字定义，但没有层级树、时间轴、对象定位和索引边界的统一机制图，且来源层级不足以单独承载现代契约。"
+        },
+        {
+          "sourceUrl": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms-video.html",
+          "decision": "rejected",
+          "reason": "AWS官方页权威区分视频剪辑分类和视频帧任务，但页面是产品文字说明，无法直接解释题干旧式三层与D项检索基础设施的边界。"
+        },
+        {
+          "sourceUrl": "https://docs.cloud.google.com/video-intelligence/docs/analyze-labels?hl=en",
+          "decision": "rejected",
+          "reason": "Google官方页给出片段、镜头、帧等现代粒度，适合范围校准，却没有与题干A至D一一映射的现成教学图。"
+        },
+        {
+          "sourceUrl": "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/video/markdown",
+          "decision": "rejected",
+          "reason": "Microsoft官方页能定义关键帧及时间戳，但仅展示输出格式，不能同时呈现整段视频、帧内对象、数据库索引和选项区别。"
+        },
+        {
+          "sourceUrl": "https://learn.microsoft.com/en-us/sql/relational-databases/indexes/clustered-and-nonclustered-indexes-described?view=sql-server-ver15",
+          "decision": "rejected",
+          "reason": "SQL Server官方页能权威解释索引与B-tree，却不包含视频语义标注层级；单独截图会让学习者看不到D为何与A、B、C维度不同。"
+        }
+      ],
+      "rejectionSummary": "现有权威来源分别覆盖题源三层、视频与帧任务、关键帧、现代时间粒度和数据库索引，但没有一张可复用图同时呈现视频级到关键帧级到对象级的层级树、关键帧时间线、对象定位、B-tree检索边界和A至D选项比较。因此保留原始来源作事实证据，并使用内置imagegen生成原创横版机制教学板。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q061/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q061/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:e9b6d1ba3003dbe608b876fd2ad6159761c9684d6327cf4ad1bc3c696db1adf8",
+      "requiredStructures": [
+        "hierarchy",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q061-teaching.webp",
+    "publishedWebpSha256": "sha256:7f4c7ffa8f7c1f7d4ee1cb63fb5a3985e7b03e30ba94055441715dcf216d35a8",
+    "instructionalSummary": "1600×1000横版板书把题干三层放在左侧同一青绿色层级树中：整段视频类型分类通过箭头进入关键帧时间轴，再放大t=14s画面并用边界框标出汽车、行人和自行车。右侧橙色独立框画出含video_id、frame_no、timestamp和label_term的数据表、B-tree或倒排结构与命中记录，红叉明确索引是加速查找机制而不是第四个内容语义层。底部A、B、C统一绿色勾选，D以红叉唯一突出，并用现代工程补充带保留片段、镜头、帧、对象、轨迹和事件的版本边界。原尺寸目检确认中文标题、三层名称、时间轴、对象框、索引字段、箭头方向与选项结论均清晰可辨。"
+  },
+  "createdAt": "2026-07-15T22:18:09+08:00"
+}

@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 38,
+  "inputContentHash": "sha256:58e4b2fa6c9aedd78a1f2b38662c671681c3e1b15220fba000503077c0834b7d",
+  "authorAgent": "author:q038-byte-eight-bit-audit-20260715",
+  "reviewerAgent": "reviewer:q038-strict-blind",
+  "reviewedContentHash": "sha256:c1ec168d9ca403e37ce6d3a281f13e86de071692062e1ec189a6d9c8b321168f",
+  "independentAnswerDocumentHash": "sha256:e203d8458c7916006173b3bfc46ae293487c936a19c357a2291e594f037d5c5a",
+  "independentAnswer": "C",
+  "authorProposedAnswer": "C",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "不可变输入、作者分析和封存盲答的 inputContentHash 均为 sha256:58e4b2fa6c9aedd78a1f2b38662c671681c3e1b15220fba000503077c0834b7d。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "输入、作者分析、封存盲答、五条证据、提示词、源 PNG、发布 WebP 与本复核均绑定第 38 题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份 author:q038-byte-eight-bit-audit-20260715 与复核者身份 reviewer:q038-strict-blind 不同；复核者先仅依据盲输入独立选择 C 并成功封存，封存后才读取作者材料。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A 至 D 均有独立且准确的逐项分析：2 bits 产生 4 种位模式，4 bits 对应一个十六进制数码，8 bits 组成一个现代 byte，16 bits 组成两个现代 bytes。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "bit、byte、位模式、4-bit 位组与十六进制数码、b 与 B、octet、按字节寻址、word 与字长八组术语均包含定义、机制、边界和关联概念，并区分位数、位模式数、表示法与体系结构用语。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "五条证据均有唯一 evidenceId、已登记 sourceId、安全 HTTPS 地址、定位、短摘录和摘录哈希；四个来源均在来源目录中具有匹配 URL 与允许用途。三份本地 PDF 均位于第 38 题证据目录，实算文件哈希与声明一致。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "深圳市人社局页面只用于竞赛来源线索；NISTIR 8289 物理第 15 页直接给出 Byte、B、8 bit 及历史边界；FIPS 197 物理第 10 页定义 bit 和 byte，物理第 13 页说明 4-bit 十六进制数码与两个数码表示一个 byte；清华大学出版社样章物理第 3 页直接给出一个字节由 8 位二进制数组成和 1B=8bit。所有主张均未越过各自使用边界。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "八个有序 bit 的打包、4+4 十六进制换算、八次二选一到 256 种位模式、按字节寻址、2/4/8/16 同尺度比较、16 bits 拆为两个 bytes、b 与 B 及历史边界，均绑定到可定位的位格、括号、开关、计数器、抽屉和箭头。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "源 PNG 与发布 WebP 均为 1600×1000、三通道 sRGB；实算哈希分别为 sha256:a8b810a53fde14eb2833d57a8a73d4c9ba793989227cfdd134df236ad6434bf1 和 sha256:414e906dc6c7af90aed15d1047268aa7b1a580d4bfcd99889d871129862d42f8，与作者声明一致。两图像素比较的平均绝对通道误差约 1.91，发布转换没有尺寸或通道结构变化。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "已按原始分辨率分别目视检查源 PNG 与发布 WebP。主位格严格为 b7 至 b0 八格且值为 10100011；两个四格组正确映射为 A、3 并合流到 0xA3；八个开关汇入 256 位模式计数器；N、N+1、N+2 各含完整八位；右侧阶梯可逐格数出 2、4、8、16，16 格在中点拆为两个八格 byte。文字清晰，无裁切、乱码、水印或语义漂移。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "输入 sourceAnswer、作者 originalAnswer、proposedAnswer、gradingAnswer、封存盲答和本复核计分答案均为 C；作者状态为 confirmed，复核比较状态为 agrees。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者完整保留历史答案 C，correction.required=false、originalAnswer=C、newAnswer=C、reason=null、evidenceIds 为空；没有静默改答案或把无纠错误写为纠错。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "作者分析、提示词、视觉资产说明和封存盲答未发现密钥、敏感凭据、仓库外绝对路径、可执行标记、模板占位或不安全内容；证据仅使用公开 HTTPS 地址和仓库相对路径。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "C",
+    "reason": "封存盲答与作者结论均为 C。NIST 标准、NIST 测量指南和中文出版社教材从直接定义、单位边界与教学表述三条独立证据链一致证明现代未限定 byte 由 8 bits 组成；A、B、D 分别是 2、4、16 bits，均不能回答一个 byte 的组成位数。证据定位、哈希、术语、视觉结构和发布资产均经独立核验，无需纠错或裁决。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-15T03:13:14.437Z"
+}

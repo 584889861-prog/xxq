@@ -1,0 +1,464 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 66,
+  "inputContentHash": "sha256:13589adb504940b92fd21e08368da9fb41c033c637ec06eed587ff1cbb5f3326",
+  "authorAgent": "author:q066-etl-standard-terms-audit",
+  "classification": {
+    "chapter": "数据采集、清洗与转换",
+    "knowledgePoint": "ETL 标准全称与三阶段数据流",
+    "secondaryChapter": "数据集成基础术语与拼写辨析",
+    "difficulty": "容易",
+    "tags": [
+      "ETL",
+      "Extract",
+      "Transform",
+      "Load",
+      "数据抽取",
+      "数据转换",
+      "数据加载",
+      "暂存区",
+      "数据仓库",
+      "英文拼写",
+      "否定式题干"
+    ]
+  },
+  "answerDecision": {
+    "originalAnswer": "B",
+    "proposedAnswer": "B",
+    "gradingAnswer": "B",
+    "status": "confirmed",
+    "reason": "AWS、IBM 与 Microsoft 的官方技术资料一致把 ETL 展开为 Extract、Transform、Load。A Extract、C Transform、D Load 分别对应 E、T、L，且顺序和阶段作用均有直接依据。B 的 Transimit 不是标准展开中的任何一个词；它与 Transform 不同，还是一个非标准词形。即便命题者原本想写拼写正确的 Transmit，Transmit 表示传送，也仍不是 ETL 中 T 的标准全称。因此在“选出不正确项”的单选语义下，B 是唯一答案，题目没有多解。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "B",
+      "newAnswer": "B",
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "本题考查 ETL 缩写的标准展开及否定式题干。E、T、L 不是三个可互换的数据动作：Extract 从一个或多个源读取或复制数据，Transform 按质量和业务规则改变数据，Load 把转换后的数据写入目标系统。标准顺序是 Extract → Transform → Load；Transimit 既不是 Transform，也不是 ETL 术语。",
+    "reasoningSteps": [
+      "先识别题干方向：题目问的是“不正确”选项，所以要找唯一不属于 ETL 标准展开的词，而不是选择一个正确阶段。",
+      "核对权威定义：AWS 明确写出 Extract, transform, and load (ETL)，IBM 与 Microsoft 也采用相同三个词，标准全称没有来源分歧。",
+      "核对顺序：AWS 把过程列成三步——从源数据库 Extract、为分析 Transform、向目标数据库 Load，顺序为 E→T→L。",
+      "核对 A：Extract 是第一阶段的标准名称，通常从数据库、文件、API 等来源读取或复制原始数据，可先进入暂存区。",
+      "核对 C：Transform 是第二阶段的标准名称，作用包括清洗、去重、校验、格式统一、连接、聚合以及应用业务规则。",
+      "核对 D：Load 是第三阶段的标准名称，把已经转换的数据从暂存区写入数据仓库、数据湖或其他目标系统。",
+      "审计 B：Transimit 与标准词 Transform 的字母序列和含义都不同；它不是 ETL 的 T。即使去掉多余字母后写成 Transmit，也只表示传送，仍不能替代 Transform。",
+      "完成唯一性检查：A、C、D 分别与权威定义中的三个阶段一一对应，只有 B 不对应，故确认原答案 B。"
+    ],
+    "terminology": [
+      {
+        "term": "ETL",
+        "definition": "ETL 是 Extract、Transform、Load 的首字母缩写，是把多源数据抽取、转换并加载到统一目标的数据集成过程。",
+        "mechanism": "数据先从源系统进入管道，在转换阶段按数据质量和业务规则加工，再写入数据仓库、数据湖或其他目标存储。",
+        "boundary": "ETL 描述逻辑阶段；工程实现可以批处理、增量或流式，也可能并行流水化，但不会因此把 T 改成 Transmit。",
+        "relatedConcepts": [
+          "数据集成",
+          "数据管道",
+          "ETL 作业",
+          "ELT"
+        ]
+      },
+      {
+        "term": "Extract",
+        "definition": "Extract 是抽取，即从数据库、API、文件、应用或其他来源读取或复制需要的数据。",
+        "mechanism": "抽取器按全量、增量或变更捕获规则获取记录，常把原始数据写入暂存区或直接交给下游转换步骤。",
+        "boundary": "抽取的核心是从源取得数据，通常不承担完整的数据清洗和业务建模；源数据也不一定必须落地到暂存区。",
+        "relatedConcepts": [
+          "数据源",
+          "全量抽取",
+          "增量抽取",
+          "变更数据捕获",
+          "暂存区"
+        ]
+      },
+      {
+        "term": "Transform",
+        "definition": "Transform 是转换，即把抽取的数据改造成符合质量、结构和业务要求的数据。",
+        "mechanism": "转换可执行清洗、去重、校验、类型转换、格式统一、连接、拆分、聚合、派生和业务规则计算。",
+        "boundary": "转换不是单纯把数据从一处传到另一处；它改变数据的表示、质量、结构或业务含义，因此不能用 Transmit 替代。",
+        "relatedConcepts": [
+          "数据清洗",
+          "数据质量",
+          "业务规则",
+          "模式映射",
+          "标准化"
+        ]
+      },
+      {
+        "term": "Load",
+        "definition": "Load 是加载，即把转换后的数据写入数据仓库、数据湖、数据库或其他目标系统。",
+        "mechanism": "加载器可执行首次全量装载，也可周期性或持续写入新增和变化的数据，并按目标模型落表或分区。",
+        "boundary": "加载发生在传统 ETL 的转换之后；若先加载再转换，则讨论的是 ELT 顺序，而不是改变 Load 一词的含义。",
+        "relatedConcepts": [
+          "全量加载",
+          "增量加载",
+          "数据仓库",
+          "数据湖",
+          "目标库"
+        ]
+      },
+      {
+        "term": "暂存区",
+        "definition": "暂存区是源系统与目标系统之间用于临时保存抽取数据或处理中间结果的存储区域。",
+        "mechanism": "抽取结果先落入暂存区，转换引擎读取并加工，加载阶段再把合格数据送往目标。",
+        "boundary": "暂存区是常见实现而非缩写的第四个阶段；流式或直连管道可能不显式持久化暂存数据。",
+        "relatedConcepts": [
+          "staging area",
+          "landing zone",
+          "原始数据",
+          "中间结果"
+        ]
+      },
+      {
+        "term": "Transimit 与 Transmit",
+        "definition": "Transimit 是题目中的非标准词形；Transmit 是正确英文单词，通常表示传送或发送，但两者都不是 ETL 中 T 的标准展开。",
+        "mechanism": "ETL 的 T 来自 Transform，强调按规则改变数据；Transmit 只强调移动或发送，无法覆盖清洗、校验、去重和结构转换。",
+        "boundary": "不要只按首字母 T 判断；缩写展开要求完整词形和约定含义同时匹配。",
+        "relatedConcepts": [
+          "Transform",
+          "拼写辨析",
+          "数据传输",
+          "缩写"
+        ]
+      },
+      {
+        "term": "ETL 与 ELT",
+        "definition": "ETL 的顺序是 Extract、Transform、Load；ELT 的顺序是 Extract、Load、Transform。",
+        "mechanism": "ETL 在写入目标前由独立转换环节加工数据；ELT 先把数据装入有计算能力的目标系统，再在目标内转换。",
+        "boundary": "本题只问 ETL 三个字母的标准词，不要求判断哪种架构更好；两者的 T 都是 Transform。",
+        "relatedConcepts": [
+          "操作顺序",
+          "目标内转换",
+          "数据仓库",
+          "数据湖仓"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "A 的 Extract 是 ETL 中 E 的标准全称，表示从源系统抽取或复制数据。由于题干要求选“不正确”项，A 是正确术语但不是本题答案。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "correct",
+        "reason": "B 的 Transimit 不属于 ETL 标准展开，且不是 Transform 的正确拼写。即使按可能意图修成 Transmit，它也只表示传送，仍不是 ETL 中强调数据加工的 T，因此 B 是唯一应选项。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "C 的 Transform 是 ETL 中 T 的标准全称，表示按清洗、校验、去重、格式和业务规则改变数据。它是正确术语，所以不是题干所问的不正确项。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "D 的 Load 是 ETL 中 L 的标准全称，表示把转换后的数据写入目标系统。它与官方三阶段定义一致，因此不是本题答案。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "ETL 与数据集成",
+      "Extract 全量、增量与变更捕获",
+      "Transform 清洗、去重、校验与业务规则",
+      "Load 全量加载与增量加载",
+      "暂存区与中间数据",
+      "数据仓库、数据湖和目标数据库",
+      "ETL 与 ELT 的顺序差异",
+      "缩写展开的词形与语义匹配",
+      "否定式单选题审题"
+    ],
+    "commonPitfalls": [
+      "忽略题干中的“不正确”，看到 Extract 或 Load 是熟悉词就直接选择。",
+      "只看 Transimit 以 T 开头，未逐字比对标准词 Transform。",
+      "把题中 Transimit 简单当成 Transmit 的轻微拼写误差，并进一步误以为“传送数据”就是 ETL 的 T。",
+      "把 Transform 与 Transfer、Transmit、Translate 混淆；ETL 的标准词只有 Transform。",
+      "把抽取理解为数据已经清洗完成；Extract 通常保留原始状态，主要加工发生在 Transform。",
+      "把 Load 理解成任何网络传输；它强调把处理后的数据写入目标存储。",
+      "把 ETL 和 ELT 顺序混在一起；两者都包含 E、T、L，但转换与加载的先后不同。",
+      "把暂存区当作 ETL 缩写中的额外阶段；暂存区只是常见工程结构。"
+    ],
+    "memoryAid": "E 从源头拿出来：Extract；T 把数据变规范：Transform；L 写进目标库：Load。记成“拿—变—放”。做否定题时先圈出“不正确”，再逐字检查：标准是 Transform，题中的 Transimit 多了错误字母组合；即使是 Transmit 也不是 ETL 的 T，所以唯一选 B。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q066-evidence-01",
+      "sourceId": "aws-etl-definition-q066",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://aws.amazon.com/what-is/etl/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "What is ETL?"
+      },
+      "excerpt": "Extract, transform, and load (ETL) is the process of combining data from multiple sources into a large, central repository called a data warehouse.",
+      "excerptSha256": "sha256:468d73c563ef1cac5b107053bd9738527d2b05a42872199696820409f21d88be",
+      "sourceArtifactSha256": "sha256:f543a47fe8941927810e0d5a6f0a7ab0719dcdebb373c2176a7810fc7a351b78",
+      "localRelativePath": "data/ai-trainer-content/questions/q066/evidence/aws-what-is-etl.html",
+      "retrievedAt": "2026-07-15T22:19:49+08:00",
+      "usageBoundary": "用于确认 ETL 的标准全称和数据整合目标；数据仓库是常见目标，不表示所有 ETL 都只能写入数据仓库。",
+      "supportsClaims": [
+        "ETL 标准展开为 Extract、Transform、Load。",
+        "ETL 用于把多源数据组合到集中目标。",
+        "Transimit 不在标准展开中。"
+      ]
+    },
+    {
+      "evidenceId": "q066-evidence-02",
+      "sourceId": "aws-etl-definition-q066",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://aws.amazon.com/what-is/etl/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "How does ETL work?"
+      },
+      "excerpt": "Extract the relevant data from the source database",
+      "excerptSha256": "sha256:0a2a6f658e4f48f3c9980e851e03982bad15cb5fe3e10861a6ee672a3428850b",
+      "sourceArtifactSha256": "sha256:f543a47fe8941927810e0d5a6f0a7ab0719dcdebb373c2176a7810fc7a351b78",
+      "localRelativePath": "data/ai-trainer-content/questions/q066/evidence/aws-what-is-etl.html",
+      "retrievedAt": "2026-07-15T22:19:49+08:00",
+      "usageBoundary": "用于确认三步列表中的第一步；source database 是示例表述，实际来源还可以是文件、API、消息或其他系统。",
+      "supportsClaims": [
+        "A Extract 对应 ETL 第一阶段。",
+        "Extract 从源取得相关数据。"
+      ]
+    },
+    {
+      "evidenceId": "q066-evidence-03",
+      "sourceId": "aws-etl-definition-q066",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://aws.amazon.com/what-is/etl/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "How does ETL work?"
+      },
+      "excerpt": "Transform the data so that it is better suited for analytics",
+      "excerptSha256": "sha256:1756b2847472a4106ed86621e207bd1b384d71588da14de5804e3b9bd32805d4",
+      "sourceArtifactSha256": "sha256:f543a47fe8941927810e0d5a6f0a7ab0719dcdebb373c2176a7810fc7a351b78",
+      "localRelativePath": "data/ai-trainer-content/questions/q066/evidence/aws-what-is-etl.html",
+      "retrievedAt": "2026-07-15T22:19:49+08:00",
+      "usageBoundary": "用于确认三步列表中的第二步；分析适用性是常见目标，转换也可服务于运营、交换或合规需求。",
+      "supportsClaims": [
+        "C Transform 对应 ETL 第二阶段。",
+        "ETL 的 T 不是 Transimit 或 Transmit。"
+      ]
+    },
+    {
+      "evidenceId": "q066-evidence-04",
+      "sourceId": "aws-etl-definition-q066",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://aws.amazon.com/what-is/etl/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "How does ETL work?"
+      },
+      "excerpt": "Load the data into the target database",
+      "excerptSha256": "sha256:2a61e966e01700c8257db5ff52ceb034cec2ace4d7283e48e976313830b63c66",
+      "sourceArtifactSha256": "sha256:f543a47fe8941927810e0d5a6f0a7ab0719dcdebb373c2176a7810fc7a351b78",
+      "localRelativePath": "data/ai-trainer-content/questions/q066/evidence/aws-what-is-etl.html",
+      "retrievedAt": "2026-07-15T22:19:49+08:00",
+      "usageBoundary": "用于确认三步列表中的第三步；target database 是常见目标，目标也可能是仓库、数据湖或其他存储。",
+      "supportsClaims": [
+        "D Load 对应 ETL 第三阶段。",
+        "Load 把数据写入目标系统。"
+      ]
+    },
+    {
+      "evidenceId": "q066-evidence-05",
+      "sourceId": "aws-etl-definition-q066",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://aws.amazon.com/what-is/etl/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "What is data extraction?"
+      },
+      "excerpt": "In data extraction, extract, transform, and load (ETL) tools extract or copy raw data from multiple sources and store it in a staging area.",
+      "excerptSha256": "sha256:8a8a62d390c0ec73dede72443e38431c43c63abddb96a2bb19d301f3061bf81f",
+      "sourceArtifactSha256": "sha256:f543a47fe8941927810e0d5a6f0a7ab0719dcdebb373c2176a7810fc7a351b78",
+      "localRelativePath": "data/ai-trainer-content/questions/q066/evidence/aws-what-is-etl.html",
+      "retrievedAt": "2026-07-15T22:19:49+08:00",
+      "usageBoundary": "用于解释抽取后的原始数据状态与暂存区；暂存区是常见结构，不是所有流式实现都必须持久化。",
+      "supportsClaims": [
+        "Extract 可从多个来源复制原始数据。",
+        "抽取结果常先进入暂存区。",
+        "抽取阶段通常尚未完成业务转换。"
+      ]
+    },
+    {
+      "evidenceId": "q066-evidence-06",
+      "sourceId": "aws-etl-definition-q066",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://aws.amazon.com/what-is/etl/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "What is data transformation?"
+      },
+      "excerpt": "In data transformation, extract, transform, and load (ETL) tools transform and consolidate the raw data in the staging area to prepare it for the target data warehouse.",
+      "excerptSha256": "sha256:a2fe998e999f05a9c41b748035a9665804bdac7dea522b89add1658a80c2d913",
+      "sourceArtifactSha256": "sha256:f543a47fe8941927810e0d5a6f0a7ab0719dcdebb373c2176a7810fc7a351b78",
+      "localRelativePath": "data/ai-trainer-content/questions/q066/evidence/aws-what-is-etl.html",
+      "retrievedAt": "2026-07-15T22:19:49+08:00",
+      "usageBoundary": "用于说明 Transform 改变和整合原始数据；具体规则由数据质量、目标模型和业务需求决定。",
+      "supportsClaims": [
+        "Transform 负责转换与整合原始数据。",
+        "转换后的数据为目标仓库做好准备。",
+        "Transform 与仅传送数据的 Transmit 概念不同。"
+      ]
+    },
+    {
+      "evidenceId": "q066-evidence-07",
+      "sourceId": "aws-etl-definition-q066",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://aws.amazon.com/what-is/etl/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "What is data loading?"
+      },
+      "excerpt": "In data loading, extract transform, and load (ETL) tools move the transformed data from the staging area into the target data warehouse.",
+      "excerptSha256": "sha256:8127c724ecdf2a0d55dccef832ecf6bd4c3e0c48bfc2b51393e6daa63a410e26",
+      "sourceArtifactSha256": "sha256:f543a47fe8941927810e0d5a6f0a7ab0719dcdebb373c2176a7810fc7a351b78",
+      "localRelativePath": "data/ai-trainer-content/questions/q066/evidence/aws-what-is-etl.html",
+      "retrievedAt": "2026-07-15T22:19:49+08:00",
+      "usageBoundary": "用于解释加载阶段的数据状态变化；加载可以是全量或增量，目标不限于传统数据仓库。",
+      "supportsClaims": [
+        "Load 移动的是已经转换的数据。",
+        "加载把数据从中间区域写入目标。"
+      ]
+    },
+    {
+      "evidenceId": "q066-evidence-08",
+      "sourceId": "microsoft-azure-architecture-etl",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://raw.githubusercontent.com/MicrosoftDocs/architecture-center/main/docs/data-guide/relational-data/etl-content.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Extract, transform, load (ETL) process"
+      },
+      "excerpt": "Extract, transform, load (ETL) is a data integration process that consolidates data from diverse sources into a unified data store. During the transformation phase, data is modified according to business rules using a specialized engine.",
+      "excerptSha256": "sha256:c8bb597f408a8f081b4bd01215079fbdffaf53249daa3fe706e3ad6d86f9daa1",
+      "sourceArtifactSha256": "sha256:b32ed3b610734bb2da315827399e7a58182d2da8d00846f83576e5be2b51781c",
+      "localRelativePath": "data/ai-trainer-content/questions/q066/evidence/microsoft-etl-content.md",
+      "retrievedAt": "2026-07-15T22:19:49+08:00",
+      "usageBoundary": "用于交叉验证标准全称和 Transform 的业务规则作用；专用引擎与暂存表是常见架构，不是唯一实现。",
+      "supportsClaims": [
+        "Microsoft 同样把 ETL 展开为 Extract、Transform、Load。",
+        "Transform 按业务规则修改数据。",
+        "ETL 是多源数据整合过程。"
+      ]
+    },
+    {
+      "evidenceId": "q066-evidence-09",
+      "sourceId": "ibm-etl-guide",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.ibm.com/think/topics/etl",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Load"
+      },
+      "excerpt": "In this last step, the transformed data is moved from the staging area into a target data warehouse.",
+      "excerptSha256": "sha256:ae6fa98a91c890e73b9c43f9d6299ffb6f6c026e6a5c1928d0464b790de8a27c",
+      "sourceArtifactSha256": "sha256:790c582c7f5060a72f1068eea5b007137b8327129f901a4500aaaa5ebd7d5a56",
+      "localRelativePath": "data/ai-trainer-content/questions/q066/evidence/ibm-etl.html",
+      "retrievedAt": "2026-07-15T22:19:49+08:00",
+      "usageBoundary": "用于交叉验证 Load 是最后一步且接收转换后的数据；目标数据仓库是常见场景而非唯一目标类型。",
+      "supportsClaims": [
+        "IBM 将 Load 描述为最后一步。",
+        "加载阶段移动转换后的数据。",
+        "三阶段具有明确的数据状态先后。"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "ETL 三阶段顺序",
+        "teachingPurpose": "把 E、T、L 的全称和先后关系建立为一条不可混淆的主线。",
+        "visualElement": "顶部用三张蓝、紫、绿阶段卡和粗箭头依次连接 Extract、Transform、Load。"
+      },
+      {
+        "concept": "Extract 的输入输出",
+        "teachingPurpose": "说明抽取是从数据库、API、CSV 等源取得数据，输出仍是原始暂存数据。",
+        "visualElement": "左侧源图标进入 Extract 卡，卡内写明复制源数据和原始数据进入暂存区。"
+      },
+      {
+        "concept": "Transform 的加工机制",
+        "teachingPurpose": "区分转换与单纯传送，展示数据质量和业务规则如何改变状态。",
+        "visualElement": "中央 Transform 卡列出清洗、去重、校验、格式统一和业务规则，输出标准化可分析数据。"
+      },
+      {
+        "concept": "Load 的目标状态",
+        "teachingPurpose": "说明加载接收转换后数据并以全量或增量方式写入目标系统。",
+        "visualElement": "右侧 Load 卡用仓库、数据湖和数据库图标承接转换结果。"
+      },
+      {
+        "concept": "数据状态变化",
+        "teachingPurpose": "让学习者同时记住阶段名称和每一步前后的数据形态。",
+        "visualElement": "中部状态带按箭头显示异构源数据、原始暂存数据、清洗标准化数据、目标模型数据。"
+      },
+      {
+        "concept": "否定式选项审计",
+        "teachingPurpose": "避免把正确术语当答案，明确只有错误词形 B 满足题干。",
+        "visualElement": "底部 A-D 卡片中 A、C、D 为绿色勾，B Transimit 为红色叉并在结论条重复。"
+      },
+      {
+        "concept": "Transform 与 Transimit 拼写差异",
+        "teachingPurpose": "通过逐字对比揭示拼写陷阱，并补充 Transmit 也不是标准展开。",
+        "visualElement": "拼写放大镜逐字排列 Transform 和 Transimit，红色标出错误字母组合并给出 Transmit 边界说明。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://aws.amazon.com/what-is/etl/",
+          "decision": "rejected",
+          "reason": "AWS 页面提供标准三步与通用流程图，能作为事实证据，但现成图不包含本题 A-D 选项、Transimit 逐字差异和否定式审题提示。"
+        },
+        {
+          "sourceUrl": "https://www.ibm.com/think/topics/etl",
+          "decision": "rejected",
+          "reason": "IBM 官方指南覆盖三阶段和暂存区数据状态，未提供一张可直接解释拼写陷阱及唯一错误项的横向课程板。"
+        },
+        {
+          "sourceUrl": "https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/etl",
+          "decision": "rejected",
+          "reason": "Microsoft 官方流程图适合说明 ETL 与 ELT 架构，不能同时承载三阶段细节、数据状态带和 Transimit 选项审计。"
+        }
+      ],
+      "rejectionSummary": "三个官方来源对 ETL 流程的事实口径一致，但现成图都以通用架构为主，缺少题目专属的 A-D 比较、错误词形放大和否定式审题。为避免裁切多个异构页面并保持文字清晰，使用内置 imagegen 生成原创横向教学板，所有术语和阶段作用仍由独立官方证据支持。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "etl-terms-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q066/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q066/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:3f0747f396cc7dcc41f8d7b6de4c3116d5c6f08737009e79e72720db1b71c295",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "structure",
+        "hierarchy",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q066-teaching.webp",
+    "publishedWebpSha256": "sha256:1ecdea3871add578834e714312809ce6e72a3bbcd1da9ff72444940a7403e2fe",
+    "instructionalSummary": "1600×1000 横向板书以 Extract、Transform、Load 三张阶段卡构成主流程：数据库、API、CSV 等异构源先被抽取为原始暂存数据，随后经清洗、去重、校验、格式统一和业务规则变成标准化数据，最后全量或增量写入数据仓库、数据湖或目标库。中部状态带强化数据形态变化；底部把 A、C、D 标为标准术语，只将 B Transimit 标红，并用逐字放大镜说明标准词是 Transform，即使写成 Transmit 也不是 ETL 的 T。"
+  },
+  "createdAt": "2026-07-15T22:29:00+08:00"
+}

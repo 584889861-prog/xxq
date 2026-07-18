@@ -1,0 +1,45 @@
+Create one 1600×1000 landscape Chinese classroom whiteboard teaching diagram for an exam explanation. Clean hand-drawn marker style on warm off-white board paper, dark navy handwriting, cyan data-flow arrows, amber dashed control arrows, restrained green only for the correct option, restrained red for wrong options. Diagram-first, spacious, crisp, highly readable at web-page width. No logo, watermark, mascot, people, decorative AI brain, fake screenshot, dense prose, tiny footnotes, gradients, or 3D.
+
+Title, exact text: “TensorFlow 图中的数据传递：源 op 的输出 → 下游 op 的输入”
+Subtitle, exact text: “答案 B｜普通数据边传 Tensor，控制边只管顺序”
+
+Main upper two-thirds: draw an actual computation graph, not a list of labels.
+- Left node: rounded rectangle “源 op / producer” with small operation example “MatMul”. Draw two small incoming Tensor arrows “a” and “b” into this node, then a large right-side output socket.
+- From that output socket, draw one thick solid cyan arrow labeled “输出 Tensor：c” and “dtype + shape + value/符号值”. Fan this one output into two downstream rounded nodes: “消费 op ① / consumer：Add” and “消费 op ② / consumer：ReLU”. At both arrow endpoints label “作为输入”.
+- Above the graph place the compact formula, exact text: “producer.outputs → Tensor → consumer.inputs”.
+- Add a small callout on the source node: “op 可有 0 个或多个输入，也可产生 0 个或多个输出”.
+- Make fan-out visually obvious: one produced Tensor may be consumed by multiple downstream ops. Add exact label: “一份输出可被多个 op 消费”.
+
+Middle comparison strip: two side-by-side edge diagrams.
+- Left card heading “数据依赖｜实线”. Show a solid cyan arrow from “op A 输出” to “op B 输入”, with a small tensor tile traveling on the arrow. Exact text: “传递 Tensor 数据；B 要先拿到 A 的结果”.
+- Right card heading “控制依赖｜虚线”. Show a dashed amber arrow from “op A 完成” to “op B 开始”, with no tensor tile. Exact text: “不传数据；只保证 A 先完成”.
+- Between cards add a bold not-equal mark and exact text: “控制边 ≠ 数据边”.
+
+Lower-left compact terminology map with four connected tags, not paragraphs:
+“producer｜产生某 Tensor 的上游 op”
+“consumer｜把该 Tensor 当输入的下游 op”
+“数据依赖｜值沿输出→输入流动”
+“控制依赖｜只约束执行先后”
+
+Lower-middle version boundary timeline:
+“TF1.x：显式 Graph → Session.run”
+“TF2 默认：Eager 立即执行”
+“TF2 图路径：@tf.function → tracing → graph execution”
+Below it put exact note: “版本改变用户入口，不改变图内 ‘输出 Tensor → 下游输入’ 的方向”.
+
+Lower-right four equal answer cards. Only B is green and checked; A, C, D are red/neutral with X. Render exact text:
+“A 输入 ×｜源 op 的输入来自更上游，不是它传给下游的结果”
+“B 输出 ✓｜源 op 产生输出 Tensor，传给其它 op 作为输入”
+“C 分析 ×｜不是 op 间传递的数据对象”
+“D 识别 ×｜不是 op 间传递的数据对象”
+
+Bottom memory ribbon, exact text: “记忆：谁产生，谁是 producer；谁接着算，谁是 consumer；传的是输出 Tensor。”
+
+Scientific constraints:
+- A TensorFlow Operation takes zero or more Tensor objects as input and produces zero or more Tensor objects as output.
+- Normal graph edges carry tensors from outputs to inputs.
+- Control dependency edges carry no data; they only impose ordering.
+- “源 op” is a topological role, not a special TensorFlow class.
+- TF1 explicit graph/session and TF2 eager/tf.function boundaries must remain distinct.
+- Never suggest that “分析” or “识别” is a Tensor object, or that control edges carry Tensor values.
+- Only option B may receive a green check or green highlight.

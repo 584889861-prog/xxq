@@ -1,0 +1,18 @@
+[Kohavi & John｜Wrappers for feature subset selection]
+来源：https://ai.stanford.edu/~ronnyk/wrappersPrint.pdf
+
+In the feature subset selection problem, a learning algorithm is faced with the problem of selecting a relevant subset of features upon which to focus its attention, while ignoring the rest.
+
+[Guyon & Elisseeff｜An Introduction to Variable and Feature Selection]
+来源：https://www.jmlr.org/papers/volume3/guyon03a/guyon03a.pdf
+
+The papers in this issue focus mainly on constructing and selecting subsets of features that are useful to build a good predictor.
+
+[scikit-learn｜Feature selection]
+来源：https://scikit-learn.org/stable/modules/feature_selection.html
+
+Then, the least important features are pruned from the current set of features. That procedure is recursively repeated on the pruned set until the desired number of features to select is eventually reached.
+
+Forward-SFS is a greedy procedure that iteratively finds the best new feature to add to the set of selected features.
+
+Backward-SFS follows the same idea but works in the opposite direction: instead of starting with no features and greedily adding features, we start with all the features and greedily remove features from the set.

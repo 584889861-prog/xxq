@@ -1,0 +1,473 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 353,
+  "inputContentHash": "sha256:f800de468bc109487c3f768d49c2f3a4e2dac57cbca9ac4919d00d8fa2213536",
+  "authorAgent": "author:q353_phone_survey_20260714",
+  "classification": {
+    "chapter": "AI产品运营与培训",
+    "knowledgePoint": "电话调查的数据收集效率、成本比较与抽样边界",
+    "secondaryChapter": "调查方法与数据质量",
+    "difficulty": "中等",
+    "tags": [
+      "人工智能训练师初赛",
+      "电话调查",
+      "CATI",
+      "调查方式比较",
+      "抽样框",
+      "覆盖偏差",
+      "样本量",
+      "无应答"
+    ]
+  },
+  "answerDecision": {
+    "originalAnswer": "AC",
+    "proposedAnswer": "AC",
+    "gradingAnswer": "AC",
+    "status": "confirmed",
+    "reason": "按调查方法教材通常采用的比较轴，电话调查相对于入户面访和邮寄回收具有收集快捷、组织实施方便的优势。国家统计局明确说明CATI可在短时间完成、实时保存数据、相对入户调查成本较低且地理覆盖广，四川农业大学教学材料直接概括为简便易行，Statistics Canada也将电话访问列为比面访或自填收集更快、相对面访更便宜。因此A快捷和C方便成立。B成本高只有在与成本更低的自填或网络模式比较、或计入新建CATI系统前期投入时才可能成立，不是本题默认的相对面访结论；D反馈慢与实时录入和快速收集相反；E样本数量少把样本设计与调查媒介混为一谈，正式全国电话调查可设计八万样本。故原答案AC可以确认，但解析必须保留比较基准，不能宣称电话调查在所有场景下成本绝对最低。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "AC",
+      "newAnswer": "AC",
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "考查电话调查相对面访、邮寄自填等收集方式的速度、组织便利和成本边界，并区分调查媒介、抽样框覆盖、问卷长度、无应答和样本量设计，防止把真实局限误写成样本数量必然少。",
+    "reasoningSteps": [
+      "先确定比较轴。题干用快捷、成本、方便和反馈等特征比较调查方式，通常是在同一调查目标下比较电话访问、入户面访和邮寄自填；这些特征都是相对量，不能脱离比较对象作绝对判断。",
+      "核对A快捷。国家统计局说明CATI省去问卷印刷、邮寄和入户等环节，可在短时间完成；Statistics Canada也指出电话收集通常快于面访或自填，因此A有直接方法学依据。",
+      "核对C方便。电话把抽样、拨号、访问、录入和质量监督集中在同一系统中，不要求访问员奔赴分散地点；四川农业大学教学材料将其直接概括为简便易行，故C所指的组织实施方便成立。",
+      "判断B时必须写出基准。CATI相对入户面访节省差旅、纸张和人工录入，不能概括为成本高；但电话访问仍需访问员、呼叫中心和系统建设，Statistics Canada的三模式表也把电话成本列为中等而不是最低，所以只能在本题默认的相对面访轴下排除B。",
+      "判断D看数据链路而不是等纸质反馈。电话接通后由访问员直接记录回答，CATI还会实时校验和保存，调查结束可立即形成数据库；这与反馈慢相反，所以D错误。",
+      "判断E要把样本量从媒介中拆出。样本量由估计精度、总体差异、抽样设计、设计效应、预算和分层分析需求共同决定；国家统计局制定的2026年基本公共服务满意度电话调查配置全国八万样本，直接否定电话调查必然只能做少量样本。",
+      "再辨认两种不能偷换的局限：电话号码抽样框遗漏某类人会产生覆盖偏差，问卷过长或过复杂会增加挂断和无应答；前者回答谁有机会入样，后者回答抽中后能否完成，都不等同于预先设计的样本数量少。",
+      "综合各项，在常规调查方法比较语境中只有A和C成立，确认AC；同时保留成本相对性、覆盖和无应答边界，避免把教材型选项解释成无条件定律。"
+    ],
+    "terminology": [
+      {
+        "term": "电话调查",
+        "definition": "电话调查是访问员通过固定电话、手机或相应通信系统，与抽中的受访者进行远程问答并记录调查数据的数据收集方式。",
+        "mechanism": "调查机构先依据抽样框选取或随机生成号码，再拨号筛选合格受访者，按标准化问卷提问、记录回答，并通过回拨、监听或逻辑检查控制质量。",
+        "boundary": "电话只是数据收集媒介，不自动保证概率抽样、代表性或低成本；是否科学还取决于抽样框、抽样设计、接通与应答、问卷设计和质量控制。",
+        "relatedConcepts": [
+          "访问调查",
+          "远程调查",
+          "标准化问卷",
+          "调查方式效应"
+        ]
+      },
+      {
+        "term": "CATI",
+        "definition": "CATI是Computer-Assisted Telephone Interviewing的缩写，即计算机辅助电话调查，由计算机系统协助抽样、拨号、问卷呈现、跳转控制、录入和监控。",
+        "mechanism": "系统按问卷逻辑向访问员显示题目，自动跳题和校验，访问员边通话边录入，回答实时进入数据库，督导可集中查看访问进度和质量。",
+        "boundary": "CATI提高的是执行效率和过程控制，不消除拒访、号码覆盖不足、访员效应或模式效应；新建系统还存在软硬件、场地和培训投入。",
+        "relatedConcepts": [
+          "计算机辅助调查",
+          "自动拨号",
+          "问卷逻辑",
+          "质量监控",
+          "实时数据库"
+        ]
+      },
+      {
+        "term": "抽样框",
+        "definition": "抽样框是实施抽样时可被识别和抽取的总体单位清单或操作性表示，电话调查中可表现为电话号码库、号段或随机尾号生成范围。",
+        "mechanism": "抽样算法从框中的单位按既定概率选择号码，再通过筛选确认号码是否有效、接听者是否属于目标总体以及谁成为最终受访者。",
+        "boundary": "抽样框不是目标总体本身；无电话、号码缺失、号码重复或号段更新滞后会造成框的欠覆盖、重复覆盖或无效单位，但不等于计划样本量小。",
+        "relatedConcepts": [
+          "目标总体",
+          "随机尾号拨号",
+          "入样概率",
+          "框误差"
+        ]
+      },
+      {
+        "term": "覆盖偏差",
+        "definition": "覆盖偏差是抽样框没有充分覆盖目标总体，且遗漏或重复覆盖的群体与已覆盖群体在调查指标上存在系统差异而产生的估计偏差。",
+        "mechanism": "若某类人没有进入电话号码框或接触渠道，他们的入样概率为零或过低，样本即使数量很大也可能持续低估或高估总体特征。",
+        "boundary": "覆盖偏差关心样本覆盖了谁，不等同于样本量不足；增加同一有缺口抽样框内的号码数量通常不能自动补回完全遗漏的人群。",
+        "relatedConcepts": [
+          "欠覆盖",
+          "重复覆盖",
+          "选择偏差",
+          "代表性",
+          "混合模式调查"
+        ]
+      },
+      {
+        "term": "样本量",
+        "definition": "样本量是调查设计中计划抽取、联系或最终完成调查的单位数量，正式报告应区分初始样本、有效联系样本和完成样本。",
+        "mechanism": "设计者依据目标置信水平、允许误差、总体变异、设计效应、分层估计需求、预计无应答和预算计算并分配样本量。",
+        "boundary": "样本量大只能通常降低随机抽样误差，不能自动修复覆盖偏差、测量偏差或无应答偏差；电话调查也没有固有的小样本上限。",
+        "relatedConcepts": [
+          "抽样误差",
+          "置信水平",
+          "允许误差",
+          "有效样本",
+          "统计功效"
+        ]
+      },
+      {
+        "term": "设计效应",
+        "definition": "设计效应是复杂抽样设计下估计量方差与相同样本量简单随机抽样方差之比，用来衡量分层、整群、加权等设计对精度的综合影响。",
+        "mechanism": "整群内单位相似会放大方差，合理分层可能降低方差；样本量计算常把简单随机抽样所需数量乘以预期设计效应，再考虑无应答进行扩充。",
+        "boundary": "设计效应不是调查软件速度或电话接通率，也不是固定常数；它依赖抽样结构、变量、权重和实际样本分布，需要在具体调查中估计。",
+        "relatedConcepts": [
+          "复杂抽样",
+          "分层抽样",
+          "整群抽样",
+          "加权",
+          "方差估计"
+        ]
+      },
+      {
+        "term": "无应答",
+        "definition": "无应答是已抽中单位未能提供可用回答，包括整个受访者未完成的单位无应答，以及只漏答部分问题的项目无应答。",
+        "mechanism": "号码无人接听、拒访、资格无法确认、问卷过长导致挂断或个别敏感题拒答，都会使计划样本与最终有效回答产生差距。",
+        "boundary": "无应答不等于抽样框欠覆盖：前者通常已经有入样机会但未完成，后者可能从一开始就没有进入抽样框；两者也都不能简单写成样本数量少。",
+        "relatedConcepts": [
+          "单位无应答",
+          "项目无应答",
+          "拒访",
+          "回拨",
+          "无应答调整"
+        ]
+      },
+      {
+        "term": "实时录入",
+        "definition": "实时录入是访问进行时同步把受访者回答写入电子问卷和数据库，而不是先记录纸质问卷、等待回收后再集中编码输入。",
+        "mechanism": "CATI在每题作答后立即保存数据并执行取值、完整性和跳转逻辑检查，督导能够同步查看进度，调查结束后可直接汇总和初步分析。",
+        "boundary": "实时录入缩短的是数据回传和处理时间，不保证回答内容必然真实，也不等于调查结果未经清洗、加权、误差评估即可发布。",
+        "relatedConcepts": [
+          "数据捕获",
+          "逻辑校验",
+          "进度监控",
+          "数据清洗",
+          "及时性"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "correct",
+        "reason": "国家统计局明确说明CATI省去印刷、邮寄和入户环节，可在短时间完成；Statistics Canada也把电话收集描述为通常快于面访和自填。快捷是电话调查在常规方式比较中的稳定优势。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "按本题默认的相对入户面访比较，电话调查无需访问员差旅，且可减少纸张、编码和二次录入，成本较低，不能选成本高。但电话访问仍有访问员、呼叫中心和系统建设成本，相对自填或网络方式可能更高，因此这里只能在给定比较轴下判错，不能宣称其绝对成本最低。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "correct",
+        "reason": "电话访问能集中组织拨号、提问、录入、监督和回拨，不要求访问员跨地域奔波；高校教学材料直接把其优点概括为简便易行，国家统计局也说明质量监督方便、地理覆盖范围广，因此C成立。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "CATI在通话过程中实时录入和校验，调查结束可立即生成数据库并进行初步分析；电话收集的完成时间也通常较短。反馈慢与实际数据链路相反。"
+      },
+      {
+        "optionKey": "E",
+        "conclusion": "incorrect",
+        "reason": "电话媒介并不规定样本数量。样本量由精度、总体变异、设计效应、预算和分析层级决定；国家统计局2026年制度中的全国电话调查设计为八万样本。电话抽样框覆盖不足和长问卷导致挂断是真实风险，但分别属于覆盖与无应答问题，不能偷换为样本数量少。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "面访、电话访问与邮寄自填的模式比较",
+      "计算机辅助电话调查的实时数据链路",
+      "目标总体、抽样框与覆盖误差",
+      "随机尾号拨号与电话号码筛选",
+      "样本量、允许误差与设计效应",
+      "单位无应答与项目无应答",
+      "问卷长度、认知负担与挂断风险",
+      "成本比较中的固定投入与边际成本"
+    ],
+    "commonPitfalls": [
+      "看到成本高或成本低就作绝对判断，没有先写明与面访、自填还是网络方式比较。",
+      "把调查机构组织方便、访问员执行方便和受访者体验方便混成同一个概念；本题C主要指组织实施简便。",
+      "把实时录入等同于结果可立即发布，忽略后续清洗、加权、误差评估和质量复核。",
+      "把电话号码抽样框欠覆盖理解为样本数量少；大样本仍可能在同一有缺口的框中产生覆盖偏差。",
+      "把问卷不宜过长理解为只能调查少数人；问卷长度影响单次访问负担和无应答，不决定总样本量。",
+      "用题库参考答案替代专业事实证据，或反过来因存在成本边界就否定题目在常规教材比较轴下的AC。"
+    ],
+    "memoryAid": "一条电话链，三条判断轴：快不快看收集流程，贵不贵先问比较谁，样本多少看精度与设计；抽样框缺口管覆盖，问卷太长管挂断，都不等于样本量小。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q353-evidence-00",
+      "sourceId": "shenzhen-2026-theory-question-bank-500",
+      "evidenceUse": "question-provenance",
+      "sourceUrl": "https://hrss.sz.gov.cn/tzgg/content/post_12861257.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "通知正文与附件列表"
+      },
+      "excerpt": "决定开展人工智能训练师项目职业技能竞赛。现公布竞赛实施方案、技术文件，请结合实际组织开展。",
+      "excerptSha256": "sha256:9ecdf4992eaecc1f22474154d076313af5ad9603d37ca7d7454226eeb8af003c",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-13T17:29:47.988Z",
+      "usageBoundary": "该官方通知只确认2026年人工智能训练师竞赛及技术文件存在；公开页面没有呈现第353题、逐题选项或答案，因此本条仅保留当前500题导入数据的来源线索，不能支撑AC。",
+      "supportsClaims": [
+        "当前500题题库与官方竞赛的关系仍是待补全的来源线索",
+        "题库参考答案不得替代独立专业事实证据"
+      ]
+    },
+    {
+      "evidenceId": "q353-evidence-01",
+      "sourceId": "nbs-cati-method-2025",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.stats.gov.cn/zs/tjws/tjdc/202301/t20230101_1903798.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "二、优势与局限"
+      },
+      "excerpt": "调查速度快、效率高。省去传统调查所必需的问卷印刷、问卷邮寄或入户调查等环节，在短时间内即可完成调查。",
+      "excerptSha256": "sha256:8146163cd505859eac57019be4f9b60c2149100675be580f1801890073684979",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-13T18:09:44.789Z",
+      "usageBoundary": "用于证明CATI相对印刷、邮寄和入户流程具有收集速度优势，直接支持A；该段不证明所有电话项目都能忽略前期准备时间。",
+      "supportsClaims": [
+        "A快捷是电话调查相对传统面访和邮寄流程的优势",
+        "D反馈慢不符合CATI快速完成的数据收集特征"
+      ]
+    },
+    {
+      "evidenceId": "q353-evidence-02",
+      "sourceId": "nbs-cati-method-2025",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.stats.gov.cn/zs/tjws/tjdc/202301/t20230101_1903798.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "二、优势与局限"
+      },
+      "excerpt": "调查成本较低。与入户调查相比，CATI不需要支出问卷印刷费、访问员差旅交通费、问卷人工编码和录入费用等，调查成本较低。",
+      "excerptSha256": "sha256:5be598c3926a74da3f002fdbf868ebe33948c96eeda006fd49c4df28359ee0ee",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-13T18:09:44.789Z",
+      "usageBoundary": "只支持CATI相对入户调查成本较低和排除本题默认比较轴下的B；同页明确前期软硬件投入较大，不能据此宣称电话调查相对自填、网络或所有方案都成本最低。",
+      "supportsClaims": [
+        "B在相对入户面访的默认比较轴下错误",
+        "成本判断必须同时记录比较对象和系统前期投入"
+      ]
+    },
+    {
+      "evidenceId": "q353-evidence-03",
+      "sourceId": "nbs-cati-method-2025",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.stats.gov.cn/zs/tjws/tjdc/202301/t20230101_1903798.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "二、优势与局限"
+      },
+      "excerpt": "调查覆盖地理范围广。只要是使用固定电话或手机的地区、单位、个人，都可以进行调查，不受地理因素的限制。",
+      "excerptSha256": "sha256:70887eb4c46d814a81f79fad5cbb5e966dafed176781e36127ef9176cea7375a",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-13T18:09:44.789Z",
+      "usageBoundary": "用于说明电话调查无需访问员跨地域奔波，支持C所指的组织便利；范围广仍以固定电话或手机可达为前提，不能抹去无电话或号码缺失人群的覆盖偏差。",
+      "supportsClaims": [
+        "C方便可具体解释为远程覆盖和集中组织",
+        "地理可达范围广不等于抽样框对目标总体完全覆盖"
+      ]
+    },
+    {
+      "evidenceId": "q353-evidence-04",
+      "sourceId": "nbs-cati-method-2025",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.stats.gov.cn/zs/tjws/tjdc/202301/t20230101_1903798.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "二、优势与局限"
+      },
+      "excerpt": "调查时长和深度受局限。CATI访问是否成功受访问时间长度和调查内容的复杂程度制约较大，在调查过程中，受访者随时可能由于种种原因挂断电话，从而导致访问失败。",
+      "excerptSha256": "sha256:7177b7283ac9f75ecad02ba664547185c7a6696d8fa5b7393b29ed3505b4af5b",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-13T18:09:44.789Z",
+      "usageBoundary": "用于界定电话问卷过长或过复杂会增加挂断和无应答；这描述单次访问负担，不支持E样本数量少，也不能把复杂问题一概排除在任何混合模式调查之外。",
+      "supportsClaims": [
+        "问卷长度和复杂度主要影响完成率与调查深度",
+        "挂断或无应答不能偷换成计划样本量小"
+      ]
+    },
+    {
+      "evidenceId": "q353-evidence-05",
+      "sourceId": "sicau-social-survey-telephone-method",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://mkszyxy.sicau.edu.cn/info/1182/2532.htm",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "电话访问"
+      },
+      "excerpt": "电话调查的主要优点是简便易行、省时、省钱。",
+      "excerptSha256": "sha256:e5d6c325edb3416d1e677ce1d338fc617d1f37e85e61787bf4d78eb86c479413",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-13T18:09:44.789Z",
+      "usageBoundary": "用于直接支撑C方便所指的组织实施简便，并与统计机构材料交叉支持A；高校教学概括不能替代对具体成本基准、抽样框和误差来源的精细分析。",
+      "supportsClaims": [
+        "C方便在电话访问教学语境中可表述为简便易行",
+        "A快捷与省时这一常见优点一致"
+      ]
+    },
+    {
+      "evidenceId": "q353-evidence-06",
+      "sourceId": "statcan-survey-methods-practices-2003",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www150.statcan.gc.ca/n1/en/pub/12-587-x/12-587-x2003001-eng.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 52,
+        "sectionTitle": "4.1.2.2 Telephone Interviews，印刷页40"
+      },
+      "excerpt": "Telephone interviews are usually cheaper than personal interviews since there is no travelling cost for interviewers and collection is usually faster than for personal interviews or self-enumeration.",
+      "excerptSha256": "sha256:4afe72010cbe121f09bb9592d9bf420bdf608ba791824eb742c0255532214990",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-13T18:09:44.789Z",
+      "usageBoundary": "用于跨机构核对电话访问相对面访成本更低、相对面访或自填收集更快；PDF二进制哈希已登记于来源目录，但未存入单题证据目录，因此本条不填写本地路径和文件哈希。",
+      "supportsClaims": [
+        "A快捷得到官方调查方法教材交叉支持",
+        "B只有在明确比较对象后才能判断",
+        "电话访问相对面访节省差旅成本"
+      ]
+    },
+    {
+      "evidenceId": "q353-evidence-07",
+      "sourceId": "statcan-survey-methods-practices-2003",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www150.statcan.gc.ca/n1/en/pub/12-587-x/12-587-x2003001-eng.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 52,
+        "sectionTitle": "4.1.2.1 Personal Interviews，印刷页40"
+      },
+      "excerpt": "Consequently, this method of collection may result in smaller sample sizes than would have been selected for self-enumeration or telephone interviews.",
+      "excerptSha256": "sha256:ed76629a9185b132ccd5026a05d30e325d700cb1dfd832ce6e1249af0709e42c",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-13T18:09:44.789Z",
+      "usageBoundary": "该句的this method指高成本的面访，用于证明在相同资源约束下反而可能是面访样本小于电话样本；它不承诺电话调查总能实现任意大样本，也不替代正式样本量计算。",
+      "supportsClaims": [
+        "电话调查没有样本数量必然少的固有限制",
+        "可负担样本量与收集成本有关，但仍需按精度和设计计算"
+      ]
+    },
+    {
+      "evidenceId": "q353-evidence-08",
+      "sourceId": "nbs-public-service-survey-system-2026",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://tjj.sh.gov.cn/cmsres/ce/ceaad85653d2422d801f4dc1ad008887/b9340c53e3d265afc8c1f6c32b59ecf5.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 18,
+        "sectionTitle": "表1 各省（区、市）电话调查分类及样本量，印刷页16"
+      },
+      "excerpt": "表1 各省（区、市）电话调查分类及样本量：全国 80000。",
+      "excerptSha256": "sha256:9d5e739834af8fe80543614ad4d24d884cb612d270e4548acd2027fcf4fc53d9",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-13T18:09:44.789Z",
+      "usageBoundary": "这是由精度、设计效应和分省代表性要求得到的特定全国电话调查样本配置，只用于反驳E所暗示的电话调查必然样本少；不能把八万外推成其他调查的标准样本量。PDF二进制哈希已登记于来源目录但未存入单题证据目录。",
+      "supportsClaims": [
+        "正式电话调查可以配置八万规模的全国样本",
+        "样本量由统计目标和抽样设计决定而非由电话媒介直接决定",
+        "E样本数量少不是电话调查的固有特征"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "电话调查的数据闭环",
+        "teachingPurpose": "把抽样、拨号、访问、回答和实时入库串成可见流程，解释快捷与反馈及时来自哪里。",
+        "visualElement": "左上由电话号码抽样框、随机尾号滚筒、CATI电脑、耳麦访问员、受访者、电话波形、数据库和进度图组成闭环，蓝色回程箭头标示实时录入和下一通拨号。"
+      },
+      {
+        "concept": "邮寄、面访与电话的相对比较",
+        "teachingPurpose": "强调速度和成本必须依比较对象解释，防止把电话成本较低误背成绝对最低。",
+        "visualElement": "右上三列四行矩阵用沙漏、钱袋、地图和问卷图标比较邮寄自填、入户面访与电话CATI的时间、成本、地理组织和问卷适配性。"
+      },
+      {
+        "concept": "覆盖偏差不等于样本量小",
+        "teachingPurpose": "区分谁没有进入抽样框和一共抽取多少单位两个统计维度。",
+        "visualElement": "左下第一条因果链由电话号码抽样框缺口经过漏斗与未覆盖人群指向覆盖偏差，中央红色禁止号把它与样本量小分隔。"
+      },
+      {
+        "concept": "问卷长度影响无应答而非总样本量",
+        "teachingPurpose": "说明电话问卷过长的真实后果是耐心下降、挂断和完成率降低，不能偷换成只能做小样本。",
+        "visualElement": "左下第二条因果链用长问卷、下降曲线、电话挂断和无应答实体图标呈现，并与覆盖偏差并列而不混合。"
+      },
+      {
+        "concept": "样本量的设计机制与八万实例",
+        "teachingPurpose": "让学习者把样本量归因于精度、设计效应和预算，并用真实大规模电话调查建立反例。",
+        "visualElement": "中下方以精度目标、设计效应和预算三个实体通过加号与箭头汇入样本量n，再由31省点阵汇入醒目的80,000圆圈。"
+      },
+      {
+        "concept": "A至E选项归位",
+        "teachingPurpose": "把每个选项连接到对应流程或统计边界，而不是只记AC字母。",
+        "visualElement": "右侧五行审计表以绿色勾标A快捷和C方便，以红叉标B成本高、D反馈慢和E样本数量少，并用彩色连线指回闭环、比较矩阵和样本量关系。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.stats.gov.cn/zs/tjws/tjdc/202301/t20230101_1903798.html",
+          "decision": "rejected",
+          "reason": "国家统计局页面提供速度、成本、覆盖和问卷长度的权威文字，但没有一张同时呈现CATI闭环、三模式矩阵、样本量设计及A至E映射的可复用教学图。"
+        },
+        {
+          "sourceUrl": "https://www150.statcan.gc.ca/n1/en/pub/12-587-x/12-587-x2003001-eng.pdf",
+          "decision": "rejected",
+          "reason": "官方教材印刷页44的表格适合核对成本、时间和应答率，却没有电话抽样框、实时数据库、覆盖与无应答因果链，也不是面向本题选项的中文图解。"
+        },
+        {
+          "sourceUrl": "https://tjj.sh.gov.cn/cmsres/ce/ceaad85653d2422d801f4dc1ad008887/b9340c53e3d265afc8c1f6c32b59ecf5.pdf",
+          "decision": "rejected",
+          "reason": "国家统计局制定的制度包含抽样流程与八万样本表，能支撑E的边界，但不能解释A至D、三模式成本比较和问卷过长导致挂断的完整机制。"
+        },
+        {
+          "sourceUrl": "https://mkszyxy.sicau.edu.cn/info/1182/2532.htm",
+          "decision": "rejected",
+          "reason": "高校教学页能直接支持简便易行、省时省钱和监督便利，但公开内容以长篇文字为主，没有覆盖偏差、设计效应、八万样本和五项选项的结构化教学图。"
+        }
+      ],
+      "rejectionSummary": "检索到的官方统计材料和高校教学材料能够共同支撑专业事实，但现有图表各自只覆盖局部考点；没有一张图能同时展示电话调查闭环、三模式矩阵、覆盖偏差与问卷长度的两条因果链、样本量设计和A至E选项，因此采用独立生成板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q353/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q353/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:c6e43d77d8f9f227e49d513ce772b0d8ac45cb9a8048618781d71ad455b7d930",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q353-teaching.webp",
+    "publishedWebpSha256": "sha256:274b3c4d24e8ac6545a48d0383134fda00b40a78d217d6b4a9472d02d3752d70",
+    "instructionalSummary": "板书以抽样框到实时数据库的CATI闭环解释A快捷和D不慢，以邮寄、面访、电话矩阵界定B的比较基准和C的组织便利，再用覆盖偏差与问卷长度两条独立因果链、精度和设计效应决定样本量的关系以及全国八万实例排除E，最终把A至E逐项连回对应机制并确认AC。"
+  },
+  "createdAt": "2026-07-14T02:09:44.789+08:00"
+}

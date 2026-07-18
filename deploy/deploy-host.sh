@@ -19,6 +19,11 @@ AI_TRAINER_QUESTION_BANK_SYNC_SCRIPT="${APP_DIR}/apps/server/dist/scripts/sync-a
 QUESTION_EXPLANATION_UPDATE_FILE="${APP_DIR}/deploy/question-explanation-updates.json"
 AI_TRAINER_RAW_BANK_FILE="${APP_DIR}/data/raw/ai_trainer_preliminary_500_questions.json"
 AI_TRAINER_CLASSIFICATION_FILE="${APP_DIR}/data/classified/ai-trainer-question-classification.json"
+AI_TRAINER_STRUCTURED_EXPLANATIONS_FILE="${APP_DIR}/data/compiled/ai-trainer-structured-explanations.json"
+AI_TRAINER_REPORTS_DIR="${APP_DIR}/data/ai-trainer-content/reports"
+AI_TRAINER_RAW_IMAGES_DIR="${APP_DIR}/data/raw/images"
+PUBLIC_QUESTION_IMAGES_DIR="${APP_DIR}/images"
+AI_TRAINER_CORRECTIONS_DOCUMENT="${APP_DIR}/docs/ai-trainer-answer-corrections.md"
 FORBIDDEN_COMPANION_DIST_DIRECTORIES=(
   "layers-imagegen"
   "layers-canonical"
@@ -61,8 +66,8 @@ restore_path() {
   local backup_path="$1"
   local target_path="$2"
 
+  rm -rf "${target_path}"
   if [ -e "${backup_path}" ]; then
-    rm -rf "${target_path}"
     mkdir -p "$(dirname "${target_path}")"
     cp -a "${backup_path}" "${target_path}"
   fi
@@ -84,6 +89,11 @@ rollback() {
   restore_path "${BACKUP_DIR}/question-classification.json" "${APP_DIR}/data/classified/question-classification.json"
   restore_path "${BACKUP_DIR}/ai-trainer-question-classification.json" "${AI_TRAINER_CLASSIFICATION_FILE}"
   restore_path "${BACKUP_DIR}/ai_trainer_preliminary_500_questions.json" "${AI_TRAINER_RAW_BANK_FILE}"
+  restore_path "${BACKUP_DIR}/ai-trainer-structured-explanations.json" "${AI_TRAINER_STRUCTURED_EXPLANATIONS_FILE}"
+  restore_path "${BACKUP_DIR}/ai-trainer-content-reports" "${AI_TRAINER_REPORTS_DIR}"
+  restore_path "${BACKUP_DIR}/ai-trainer-raw-images" "${AI_TRAINER_RAW_IMAGES_DIR}"
+  restore_path "${BACKUP_DIR}/question-images" "${PUBLIC_QUESTION_IMAGES_DIR}"
+  restore_path "${BACKUP_DIR}/ai-trainer-answer-corrections.md" "${AI_TRAINER_CORRECTIONS_DOCUMENT}"
   restore_path "${BACKUP_DIR}/server-dist" "${APP_DIR}/apps/server/dist"
   restore_path "${BACKUP_DIR}/web-dist" "${APP_DIR}/apps/web/dist"
   restore_path "${BACKUP_DIR}/shared-dist" "${APP_DIR}/packages/shared/dist"
@@ -236,7 +246,11 @@ for path_to_check in \
   apps/web/dist \
   data/classified/question-classification.json \
   data/classified/ai-trainer-question-classification.json \
+  data/compiled/ai-trainer-structured-explanations.json \
+  data/ai-trainer-content/reports \
   data/raw/ai_trainer_preliminary_500_questions.json \
+  data/raw/images \
+  docs/ai-trainer-answer-corrections.md \
   packages/shared/package.json \
   packages/shared/dist
 do
@@ -251,7 +265,10 @@ mkdir -p \
   "${APP_DIR}/apps/server" \
   "${APP_DIR}/apps/web" \
   "${APP_DIR}/data/classified" \
+  "${APP_DIR}/data/compiled" \
+  "${APP_DIR}/data/ai-trainer-content" \
   "${APP_DIR}/data/raw" \
+  "${APP_DIR}/docs" \
   "${APP_DIR}/packages/shared" \
   "${BACKUP_ROOT}"
 
@@ -266,6 +283,11 @@ backup_path "${APP_DIR}/packages/shared/package.json" "shared-package.json"
 backup_path "${APP_DIR}/data/classified/question-classification.json" "question-classification.json"
 backup_path "${AI_TRAINER_CLASSIFICATION_FILE}" "ai-trainer-question-classification.json"
 backup_path "${AI_TRAINER_RAW_BANK_FILE}" "ai_trainer_preliminary_500_questions.json"
+backup_path "${AI_TRAINER_STRUCTURED_EXPLANATIONS_FILE}" "ai-trainer-structured-explanations.json"
+backup_path "${AI_TRAINER_REPORTS_DIR}" "ai-trainer-content-reports"
+backup_path "${AI_TRAINER_RAW_IMAGES_DIR}" "ai-trainer-raw-images"
+backup_path "${PUBLIC_QUESTION_IMAGES_DIR}" "question-images"
+backup_path "${AI_TRAINER_CORRECTIONS_DOCUMENT}" "ai-trainer-answer-corrections.md"
 backup_path "${APP_DIR}/apps/server/dist" "server-dist"
 backup_path "${APP_DIR}/apps/web/dist" "web-dist"
 backup_path "${APP_DIR}/packages/shared/dist" "shared-dist"
@@ -299,6 +321,12 @@ cp -a "${STAGING_DIR}/packages/shared/package.json" "${APP_DIR}/packages/shared/
 cp -a "${STAGING_DIR}/data/classified/question-classification.json" "${APP_DIR}/data/classified/question-classification.json"
 cp -a "${STAGING_DIR}/data/classified/ai-trainer-question-classification.json" "${AI_TRAINER_CLASSIFICATION_FILE}"
 cp -a "${STAGING_DIR}/data/raw/ai_trainer_preliminary_500_questions.json" "${AI_TRAINER_RAW_BANK_FILE}"
+cp -a "${STAGING_DIR}/data/compiled/ai-trainer-structured-explanations.json" "${AI_TRAINER_STRUCTURED_EXPLANATIONS_FILE}"
+rm -rf "${AI_TRAINER_REPORTS_DIR}" "${AI_TRAINER_RAW_IMAGES_DIR}" "${PUBLIC_QUESTION_IMAGES_DIR}"
+cp -a "${STAGING_DIR}/data/ai-trainer-content/reports" "${AI_TRAINER_REPORTS_DIR}"
+cp -a "${STAGING_DIR}/data/raw/images" "${AI_TRAINER_RAW_IMAGES_DIR}"
+cp -a "${STAGING_DIR}/data/raw/images" "${PUBLIC_QUESTION_IMAGES_DIR}"
+cp -a "${STAGING_DIR}/docs/ai-trainer-answer-corrections.md" "${AI_TRAINER_CORRECTIONS_DOCUMENT}"
 
 rm -rf "${APP_DIR}/apps/server/dist" "${APP_DIR}/packages/shared/dist"
 mv "${APP_DIR}/apps/server/dist.new" "${APP_DIR}/apps/server/dist"

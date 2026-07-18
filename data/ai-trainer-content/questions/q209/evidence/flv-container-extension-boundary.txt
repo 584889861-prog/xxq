@@ -1,0 +1,18 @@
+第209题证据包：FLV扩展名、容器与Codec
+
+来源1：Adobe — What are FLV files and how do you open them?
+URL：https://www.adobe.com/creativecloud/file-types/video/container/flv.html
+定位：What is a FLV file?
+摘录1：FLV files are videos saved with a .FLV file extension.
+摘录2：As a container file, FLV stores and plays synchronized video and audio streams. It also contains metadata.
+核验说明：基础文件分类中.flv是视频文件常见扩展名，B正确；严格技术层面它是可容纳视频、音频和元数据的多媒体容器。
+
+来源2：Adobe — Container Files
+URL：https://www.adobe.com/creativecloud/file-types/video/container.html
+定位：What is a video container? / container vs codec
+摘录：the container format file stores multiple media streams such as video, audio, subtitles, and metadata in one place.
+核验说明：容器负责组织和同步轨道，codec负责压缩/解压某一路；FLV不能与H.264、VP6、MP3画等号。
+
+层级边界：文件名example.flv→FLV容器→Video Tag、Audio Tag、Metadata→视频codec和音频codec。容器历史上主要用于网页视频，Flash Player停用后使用减少，但扩展名含义没有变。
+
+结论：B视频文件；更专业的说法是“以.flv为扩展名的Flash Video多媒体容器文件”。

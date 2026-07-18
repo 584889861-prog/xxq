@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 203,
+  "inputContentHash": "sha256:3ea178824aa5bc4c132c2f16da2b3d364251910bafa06dcec4f54bed59a7e1d2",
+  "authorAgent": "author:q203-region-annotation-era-boundary",
+  "classification": {
+    "chapter": "图像数据标注",
+    "knowledgePoint": "区域标注的手动、自动与半自动工作流",
+    "secondaryChapter": "教材年代与现代人机协同时效边界",
+    "difficulty": "中等",
+    "tags": ["图像区域标注", "手动标注", "自动标注", "半自动标注", "预标注", "SAM", "CVAT", "Label Studio", "时效歧义"]
+  },
+  "answerDecision": {
+    "originalAnswer": "A",
+    "proposedAnswer": null,
+    "gradingAnswer": null,
+    "status": "ambiguous",
+    "reason": "历史题库A与2021年教材的传统区域标注语境一致，但出版社公开页只确认章节，不能证明‘现在主要是手动’这一逐字事实。CVAT、Label Studio和SAM的一手资料表明现代区域标注已广泛包含模型预标注、提示式分割以及人工接受、拒绝、修正的人机协同。题干没有给出年代、任务规模、模型可用性、精度或合规要求，A、B、C会随场景变化，D又与前三项不在同一分类层级；因此保留历史答案A，不改成C，也不作为唯一答案计分。",
+    "correction": {"required": false, "originalAnswer": "A", "newAnswer": null, "reason": null, "evidenceIds": []}
+  },
+  "explanation": {
+    "examPoint": "区分传统人工描边、模型自动预标注和人机协同修正，并识别‘现在主要是’这类随年代与场景变化的命题风险。",
+    "reasoningSteps": [
+      "手动区域标注由人工逐点描绘多边形或涂抹mask，适合规模较小、模型不可用或边界要求特殊的任务，质量可控但成本高。",
+      "自动标注把批量图像送入检测或分割模型，生成框、轮廓或mask；效率高，但受训练域、阈值、漏检和误检影响。",
+      "半自动/人机协同先由模型给出建议，再由标注员接受、拒绝或修正，并做质量抽检；Label Studio明确记录了这一闭环。",
+      "SAM等提示式分割模型让用户通过点、框等提示快速生成mask，进一步模糊了‘手动’与‘自动’的简单二分。",
+      "是否主要采用哪种方式取决于可用模型、数据域、目标规则性、批量规模、精度、隐私与合规，不能脱离条件给出2026年的全球唯一比例结论。",
+      "原A可作为2021教材或传统项目的历史计分口径留存；现代开放语义下C可能常见但没有题干数据支持，故裁定歧义而非答案修正。"
+    ],
+    "terminology": [
+      {
+        "term": "手动区域标注",
+        "definition": "由人工直接绘制多边形、曲线或像素mask来确定目标区域的工作方式。",
+        "mechanism": "标注员观察图像、沿边界落点或涂抹，闭合轮廓后再由本人或质检员复核。",
+        "boundary": "人工点击一个提示后由模型生成大部分mask，不再是纯手动描边。",
+        "relatedConcepts": ["polygon", "brush mask", "quality control", "inter-annotator agreement"]
+      },
+      {
+        "term": "自动预标注",
+        "definition": "用预训练或项目模型批量生成候选框、类别、轮廓或mask作为标注起点。",
+        "mechanism": "模型推理输出预测，工具做标签映射、阈值过滤和坐标回写，再展示给标注任务。",
+        "boundary": "预标注不等于无需人工；域偏移、长尾目标和高风险任务通常仍需审核。",
+        "relatedConcepts": ["prediction", "pre-annotation", "confidence threshold", "label mapping", "domain shift"]
+      },
+      {
+        "term": "半自动/人机协同标注",
+        "definition": "模型先给出建议，人工负责提示、接受、拒绝、修正和质量决策的联合流程。",
+        "mechanism": "模型建议→人工修订→抽检→把修正数据回流训练或规则更新，形成迭代闭环。",
+        "boundary": "半自动不是固定比例；不同项目中人工和模型承担的步骤可以不同。",
+        "relatedConcepts": ["human-in-the-loop", "interactive annotation", "active learning", "review", "feedback loop"]
+      },
+      {
+        "term": "提示式分割",
+        "definition": "模型根据点、框、粗mask或文本等提示生成目标分割结果的交互方式。",
+        "mechanism": "图像编码器提取特征，提示编码器表示用户输入，mask解码器输出一个或多个候选区域。",
+        "boundary": "零样本能力不保证任意领域都准确；专业数据仍需验证和人工修正。",
+        "relatedConcepts": ["SAM", "promptable segmentation", "zero-shot", "mask", "interactive segmentation"]
+      },
+      {
+        "term": "时效歧义",
+        "definition": "题目结论依赖未声明的年份、技术状态或行业分布，导致不同时间点可得不同合理答案。",
+        "mechanism": "工具能力、成本和工作流演进改变事实分布，而题干继续使用无年份的‘现在’。",
+        "boundary": "时效歧义不是随意否定历史答案；应保留原记录，同时停止把它当作开放语义唯一事实。",
+        "relatedConcepts": ["temporal validity", "dataset shift", "curriculum scope", "grading policy"]
+      }
+    ],
+    "optionAnalyses": [
+      {"optionKey": "A", "conclusion": "partially-correct", "reason": "符合2021教材传统项目口径，且纯手动在部分场景仍常见；但不能无条件概括2026年所有区域标注。"},
+      {"optionKey": "B", "conclusion": "partially-correct", "reason": "现代CVAT等工具支持模型批量自动预标注，在规则目标和成熟模型场景可占主导，但不覆盖所有项目。"},
+      {"optionKey": "C", "conclusion": "partially-correct", "reason": "模型建议加人工修正在现代工作流中很常见，却缺少题干限定和统计数据，不能据此擅自把历史A改成C。"},
+      {"optionKey": "D", "conclusion": "incorrect", "reason": "人工智能是能力或技术来源，不是与手动、自动化、半自动化同层级的操作模式，分类维度不一致。"}
+    ],
+    "relatedKnowledgePoints": ["预标注", "交互式分割", "Human-in-the-loop", "主动学习", "域偏移", "置信度阈值", "标签映射", "质量抽检", "SAM/SAM2", "题目时效性"],
+    "commonPitfalls": [
+      "把教材出版时的项目经验写成永久行业事实。",
+      "看到现代工具支持自动标注，就断言所有项目都以自动为主。",
+      "把半自动理解为机器独立完成一半，而忽略人工决策闭环。",
+      "把‘人工智能’与手动/自动/半自动放在同一分类轴。",
+      "把歧义题直接改成另一个选项，丢失历史答案和命题口径。"
+    ],
+    "memoryAid": "区域标注三条路：人画、机画、机先画人再改；‘主要哪条’要看年代和场景，历史A保留但开放题不硬计分。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q203-evidence-01",
+      "sourceId": "phei-data-annotation-textbook-q203",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://cbjj.phei.com.cn/module/goods/wssd_content.jsp?bookid=57527",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "官方目录—第3章 图像数据标注"},
+      "excerpt": "第3章 图像数据标注；3.4 图像区域标注 69。",
+      "excerptSha256": "sha256:ce61b87cfb18591d0a3bff0eba2b5ba8e80f85380650972e9451e7d74d2636dd",
+      "sourceArtifactSha256": "sha256:a9ab051fcfcebac9330627733e60bb5cd1decca74737dd581306e1ce4d2a39b8",
+      "localRelativePath": "data/ai-trainer-content/questions/q203/evidence/image-region-annotation-era-boundary.txt",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "出版社公开页只证明2021教材章节和页码，不展示第69页正文，不能作为A的逐字定义。",
+      "supportsClaims": ["题干对应具体教材课程", "历史答案需要2021时代边界"]
+    },
+    {
+      "evidenceId": "q203-evidence-02",
+      "sourceId": "cvat-automatic-annotation-q203",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.cvat.ai/docs/annotation/auto-annotation/automatic-annotation/",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "Overview"},
+      "excerpt": "Automatic annotation in CVAT is a tool that you can use to automatically pre-annotate your data with pre-trained models.",
+      "excerptSha256": "sha256:b9c0295569c321d4db91ab2f169189b2e4c86e14378504788b09f331cac2f7bf",
+      "sourceArtifactSha256": "sha256:a9ab051fcfcebac9330627733e60bb5cd1decca74737dd581306e1ce4d2a39b8",
+      "localRelativePath": "data/ai-trainer-content/questions/q203/evidence/image-region-annotation-era-boundary.txt",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "证明现代工具具备自动预标注能力，不证明所有项目都以自动化为主。",
+      "supportsClaims": ["B在现代工作流中可实现", "A不是跨时代唯一方式"]
+    },
+    {
+      "evidenceId": "q203-evidence-03",
+      "sourceId": "label-studio-ml-assisted-q203",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://labelstud.io/guide/ml",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "Smart tools / Interactive pre-annotations"},
+      "excerpt": "Smart tools can automatically detect and suggest annotations for objects in images, which annotators can then review and refine.",
+      "excerptSha256": "sha256:c9454c4f13feeaa7cce3cdc01ab2ddb9e96650453022157b5b31b5d5305bcef9",
+      "sourceArtifactSha256": "sha256:a9ab051fcfcebac9330627733e60bb5cd1decca74737dd581306e1ce4d2a39b8",
+      "localRelativePath": "data/ai-trainer-content/questions/q203/evidence/image-region-annotation-era-boundary.txt",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "证明建议—人工复核/修正的人机协同机制，不提供行业份额统计。",
+      "supportsClaims": ["C描述现代常见的人机协同", "人工仍承担质量决策"]
+    },
+    {
+      "evidenceId": "q203-evidence-04",
+      "sourceId": "segment-anything-iccv2023-q203",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://openaccess.thecvf.com/content/ICCV2023/html/Kirillov_Segment_Anything_ICCV_2023_paper.html",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "Abstract"},
+      "excerpt": "The model is designed and trained to be promptable, so it can transfer zero-shot to new image distributions and tasks.",
+      "excerptSha256": "sha256:95eb44e959bbfd18ff5f7307133c630b41aad0747d46f0085de9a068f6942af0",
+      "sourceArtifactSha256": "sha256:a9ab051fcfcebac9330627733e60bb5cd1decca74737dd581306e1ce4d2a39b8",
+      "localRelativePath": "data/ai-trainer-content/questions/q203/evidence/image-region-annotation-era-boundary.txt",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "说明2023年后提示式分割能力演进；零样本不等于任意领域无需人工验证。",
+      "supportsClaims": ["工具能力在2021后显著变化", "手动与自动的边界被交互式模型重塑"]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {"concept": "时代变化", "teachingPurpose": "理解‘现在’必须绑定年份。", "visualElement": "2021教材、2023 SAM、2026预标注与交互修正时间轴。"},
+      {"concept": "三种工作流", "teachingPurpose": "比较手动、自动和半自动的完整步骤与风险。", "visualElement": "三条并行流程和漏检/域偏移警示。"},
+      {"concept": "人机协同闭环", "teachingPurpose": "看见模型建议后人工接受、拒绝、修正和回流。", "visualElement": "建议—审核—抽检—回流循环箭头。"},
+      {"concept": "场景决策", "teachingPurpose": "避免脱离条件选择唯一‘主要’方式。", "visualElement": "模型可用性、目标规则、合规与域偏移决策树。"}
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {"sourceUrl": "https://cbjj.phei.com.cn/module/goods/wssd_content.jsp?bookid=57527", "decision": "rejected", "reason": "出版社页只公开目录，没有第69页可可靠圈注的正文或工作流图。"},
+        {"sourceUrl": "https://docs.cvat.ai/docs/annotation/auto-annotation/automatic-annotation/", "decision": "rejected", "reason": "产品文档只展示单一自动预标注流程，不能与手动、半自动和时代轴同屏比较。"},
+        {"sourceUrl": "https://labelstud.io/guide/ml", "decision": "rejected", "reason": "文档提供人机协同事实，但没有覆盖题目四项和场景决策树的中文教学图。"}
+      ],
+      "rejectionSummary": "一手资料用于证据，另生成时代轴、三种流程、人机协同闭环、风险和场景决策树。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q203/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q203/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:d98a065ec398c524908ea58c6fb28617c9d99c7bf1c67f65530c9b12ac238f66",
+      "requiredStructures": ["flow", "process", "comparison", "data-relationship", "relationships", "arrows"]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q203-teaching.webp",
+    "publishedWebpSha256": "sha256:5b8434f16c23d39bd4beb83af5b304b1557c56d14922d50b1456c3cde6f7b41a",
+    "instructionalSummary": "用2021—2026时间轴、手动/自动/半自动流程和决策树解释为何历史A保留而开放语义不唯一。"
+  },
+  "createdAt": "2026-07-17T00:00:00Z"
+}

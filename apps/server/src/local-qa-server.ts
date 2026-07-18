@@ -1,21 +1,42 @@
 import type { Express } from 'express';
 import { randomBytes } from 'node:crypto';
+import { existsSync } from 'node:fs';
 import path from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { ACTIVE_PRODUCT_CONTEXT } from '@xqq-study/shared';
 import { createApp } from './app.js';
+import {
+  createEmptyStructuredQuestionExplanationIndex,
+  loadStructuredQuestionExplanationIndex,
+  setActiveStructuredQuestionExplanationIndex,
+  type StructuredQuestionExplanationIndex,
+} from './content/structured-question-explanation.js';
+import { assertAiTrainerCompiledArtifactsCurrent } from './core/ai-trainer-content-manifest.js';
 import { PROJECT_ROOT_PATH } from './core/project-root.js';
 import { loadQuestionBankFromFile } from './core/question-bank.js';
 import { createMemoryRepository } from './db/memory-repository.js';
 import { logger } from './infra/logger.js';
-import { AI_TRAINER_RAW_BANK_FILE, RAW_BANK_FILE } from './scripts/paths.js';
+import {
+  AI_TRAINER_COMPILED_ARTIFACT_PATHS,
+  AI_TRAINER_COMPILED_MANIFEST_FILE,
+  AI_TRAINER_RAW_BANK_FILE,
+  AI_TRAINER_STRUCTURED_EXPLANATIONS_FILE,
+  RAW_BANK_FILE,
+} from './scripts/paths.js';
 
 const LOCAL_QA_HOST = '127.0.0.1';
 const LOCAL_QA_PORT = 3001;
 const LOCAL_QA_GENERATED_RANDOM_BYTES = 32;
-const LOCAL_QA_QUESTION_IMAGES_DIRECTORY_NAME = 'images';
-const LOCAL_QA_QUESTION_IMAGES_DIR = path.join(
+const LOCAL_QA_LEGACY_QUESTION_IMAGES_DIRECTORY_NAME = 'images';
+const LOCAL_QA_LEGACY_QUESTION_IMAGES_DIR = path.join(
   PROJECT_ROOT_PATH,
-  LOCAL_QA_QUESTION_IMAGES_DIRECTORY_NAME,
+  LOCAL_QA_LEGACY_QUESTION_IMAGES_DIRECTORY_NAME,
+);
+const LOCAL_QA_AI_TRAINER_IMAGES_DIR = path.join(
+  PROJECT_ROOT_PATH,
+  'data',
+  'raw',
+  'images',
 );
 
 interface LocalQaRuntimeConfig {
@@ -34,6 +55,7 @@ export async function createLocalQaApp(options: LocalQaAppOptions): Promise<Expr
   const questionBank = loadQuestionBankFromFile(RAW_BANK_FILE);
   const aiTrainerQuestionBank = loadQuestionBankFromFile(AI_TRAINER_RAW_BANK_FILE);
   const runtimeConfig = resolveLocalQaRuntimeConfig(options);
+  setActiveStructuredQuestionExplanationIndex(loadLocalStructuredQuestionExplanationIndex());
   const repository = await createMemoryRepository({
     username: runtimeConfig.username,
     password: runtimeConfig.loginValue,
@@ -52,11 +74,36 @@ export async function createLocalQaApp(options: LocalQaAppOptions): Promise<Expr
   return createApp({
     repository,
     sessionSecret: runtimeConfig.cookieValue,
-    questionImagesDir: LOCAL_QA_QUESTION_IMAGES_DIR,
+    questionImageDirs: [
+      LOCAL_QA_LEGACY_QUESTION_IMAGES_DIR,
+      LOCAL_QA_AI_TRAINER_IMAGES_DIR,
+    ],
     healthCheck: async () => ({
       status: 'ok',
       repository: 'memory',
     }),
+  });
+}
+
+function loadLocalStructuredQuestionExplanationIndex(): StructuredQuestionExplanationIndex {
+  const compiledFilePath = fileURLToPath(AI_TRAINER_STRUCTURED_EXPLANATIONS_FILE);
+  const manifestFilePath = fileURLToPath(AI_TRAINER_COMPILED_MANIFEST_FILE);
+  const compiledFileExists = existsSync(compiledFilePath);
+  const manifestFileExists = existsSync(manifestFilePath);
+  if (!compiledFileExists && !manifestFileExists) {
+    return createEmptyStructuredQuestionExplanationIndex();
+  }
+  if (!compiledFileExists || !manifestFileExists) {
+    throw new Error('Local QA structured explanation artifacts are incomplete');
+  }
+  const verifiedArtifacts = assertAiTrainerCompiledArtifactsCurrent({
+    ...AI_TRAINER_COMPILED_ARTIFACT_PATHS,
+    imageRootPath: LOCAL_QA_AI_TRAINER_IMAGES_DIR,
+  });
+  return loadStructuredQuestionExplanationIndex({
+    compiledSnapshot: verifiedArtifacts.structuredIndex,
+    expectedExamId: ACTIVE_PRODUCT_CONTEXT.questionBankExamId,
+    questionImageDirectory: LOCAL_QA_AI_TRAINER_IMAGES_DIR,
   });
 }
 

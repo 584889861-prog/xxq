@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 208,
+  "inputContentHash": "sha256:644abd02f98e7e358696ed25b3ba4a125acb89c7628c87d3df1072b7ced4f593",
+  "authorAgent": "author:q208-text-classification-nlp-foundation",
+  "reviewerAgent": "reviewer:q208-blind",
+  "reviewedContentHash": "sha256:b2def470d7c96e605475d7c248ff1624083b792e42baafe497a9fe01d2652e7f",
+  "independentAnswerDocumentHash": "sha256:97611d532e3d2cfcb09b2f5a6e1b2ecd3ab25fc16baf88313f216a777d77d4d0",
+  "independentAnswer": "C",
+  "authorProposedAnswer": "C",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "正式500题库、封存盲答与分析均绑定第208题输入哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "题号、NLP基础应用题干、四项和历史C一致。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "作者、盲答、NLTK/TensorFlow机制核验、措辞定位和写后复核身份分离。"},
+    "optionCoverageComplete": {"passed": true, "notes": "文本识别、翻译、分类和问答均按输入输出形状逐项核验。"},
+    "terminologyComplete": {"passed": true, "notes": "文本分类、二/多/多标签、embedding和课程口径均含定义、机制与边界。"},
+    "evidenceTraceable": {"passed": true, "notes": "NLTK、TensorFlow和题干措辞来源均有URL、章节、短摘录与SHA-256。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "一手资料直接定义分类与基础教程；二手转载仅用于定位原句。"},
+    "visualConceptBound": {"passed": true, "notes": "图绑定文本到概率标签、三种分类任务、训练闭环和A-D输入输出。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "1600×1000源PNG、提示词、WebP和声明哈希一致。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "图明确‘最基础’是课程口径，未伪造跨教材唯一排序。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "历史、盲答、作者、复核和计分答案均为C。"},
+    "correctionAuditComplete": {"passed": true, "notes": "原答案C保留，没有答案修正。"},
+    "noUnsafeContent": {"passed": true, "notes": "示例文本和分类标签均为通用虚构数据。"}
+  },
+  "findings": [
+    {"code": "MOST_BASIC_IS_CURRICULUM_SCOPE", "message": "‘最基础’是题目来源的课程评价，不是所有NLP教材的唯一任务排名。", "severity": "minor", "requiredAction": "解析和板书持续保留课程口径限定，不把该评价写成普适定理。"}
+  ],
+  "verdict": {"status": "approved", "gradingAnswer": "C", "reason": "题干原句逐字指向文本分类；NLTK和TensorFlow又直接支持文本到类别标签的定义与基础流程。课程排序边界已充分披露。", "requiredActions": []},
+  "reviewedAt": "2026-07-17T17:28:00+08:00"
+}

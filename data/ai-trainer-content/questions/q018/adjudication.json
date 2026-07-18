@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 18,
+  "inputContentHash": "sha256:115206ead7ab00745d3d2f37f7e0f4f1ae0ab9faac633f1806dd676ba3f79ca0",
+  "authorAgent": "author:codex-q018-20260714",
+  "reviewerAgent": "reviewer:codex-q018-isolated-reviewer-20260714",
+  "adjudicatorAgent": "adjudicator:codex-q018-fresh-20260714",
+  "analysisContentHash": "sha256:d6467b6ae1ee7946f2b901e9cae5fee6a437045ac6e34175cbeedf554f48cd15",
+  "reviewContentHash": "sha256:4ff0b3df2cf5c7697edbe7656a7b26cae508c6c61dacc8654bcd4866d8ae0d09",
+  "issueSummary": "锁定输入记录原答案C，当前选项依次为A自律、B办法、C道德规范、D习俗。作者与盲审复核者分别独立得出当前选项集没有唯一正确项；作者证据所引用的两份官方竞赛题库均把同题标准第一项写为行政命令，其中轻工题库还明确标注答案A。外部题库中的A绑定的是行政命令，不能映射为当前A自律；这些资料也不是当前500题的直接原始题源，因此只能用于核对固定题型术语与选项结构，不能补造当前题的来源链。",
+  "competingAnswers": [
+    {
+      "role": "source",
+      "answer": "C",
+      "rationale": "input.json如实保留C作为历史来源答案，但当前仓库没有该500题上游原始PDF的物理页、二进制哈希或逐题答案说明。C对应道德规范；可核验的轻工题库与江苏题库均把道德规范列为同题C项干扰项，故历史字母记录不能单独证明当前C正确。"
+    },
+    {
+      "role": "author",
+      "answer": null,
+      "rationale": "作者以q018-evidence-01核对同题的行政命令选项及答案A，以q018-evidence-02交叉核对行政命令、办法、道德规范、习俗这一完整选项组，并以q018-evidence-03区分规章外在强制要求与内在自我约束。作者据此排除当前A至D并将proposedAnswer与gradingAnswer置空，同时明确这些资料不是当前500题的直接原始来源。"
+    },
+    {
+      "role": "reviewer",
+      "answer": null,
+      "rationale": "复核者在只读取题干、题型和选项的盲审阶段即判断A自律与D习俗缺少外部约束属性，C道德规范不是所问规定方式，B办法语义宽泛，因而没有选择任何字母。第二阶段复核了作者三条证据、来源使用边界、摘录哈希与教学资产，结论仍为当前选项缺失行政命令且必须进入第三方裁决。"
+    }
+  ],
+  "decision": {
+    "status": "ambiguous",
+    "originalAnswer": "C",
+    "finalAnswer": null,
+    "gradingAnswer": null,
+    "correction": {
+      "required": false,
+      "originalAnswer": "C",
+      "newAnswer": null,
+      "reason": null,
+      "evidenceIds": []
+    },
+    "rationale": "裁决为ambiguous。q018-evidence-01所在的中国轻工业联合会公开题库在同题中列出A行政命令、B办法、C道德规范、D习俗并标注答案A；q018-evidence-02所在的江苏省农业农村厅公开题库独立复现相同题干和完整选项组；q018-evidence-03仅用于说明规章外在强制要求与员工内在自我约束属于不同机制层次。三条证据的用途边界足以确认固定题型术语是行政命令，并排除将外部资料的答案字母A机械迁移到当前A自律。当前A自律描述内在执行机制，B办法过于宽泛，C道德规范混淆职业纪律与职业道德，D习俗属于非正式惯例，四项均不能唯一回答题干。原答案C只保留为历史来源记录；由于当前题面不存在可批准的新答案，不构成把C纠正为另一现有字母，finalAnswer、gradingAnswer及correction.newAnswer均为null，题面修复并生成新输入哈希前不得进入普通计分。"
+  },
+  "adjudicationGates": {
+    "agentIdentitySeparated": true,
+    "evidenceSufficient": true,
+    "questionHasUniqueAnswer": false,
+    "correctionAuditComplete": true
+  },
+  "resolvedAt": "2026-07-14T13:05:03+08:00"
+}

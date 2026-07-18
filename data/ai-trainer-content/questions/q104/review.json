@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 104,
+  "inputContentHash": "sha256:6b2b89f6f6c1b6a9c84571ad1fc8860b91f92092963fad5e21711317b2683a3a",
+  "authorAgent": "author:q104-algorithm-space-complexity-20260716",
+  "reviewerAgent": "reviewer:q104-zero-contact-blind-20260716",
+  "reviewedContentHash": "sha256:7e83cc0a800b067ac338d4c2cc06aa73e71569e9fc9905a19e0738ccc92ad387",
+  "independentAnswerDocumentHash": "sha256:ed66634069228534339c74a2ea09ba3ecbf3ca9832a28a63b38a1ac950c46faf",
+  "independentAnswer": "C",
+  "authorProposedAnswer": "C",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "按题干、A至D四个选项和源答案 C 重新计算输入哈希，得到 sha256:6b2b89f6f6c1b6a9c84571ad1fc8860b91f92092963fad5e21711317b2683a3a，与盲答文件及 analysis.json 完全一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "盲答文件、作者解析、证据编号 q104-evidence-01 至 q104-evidence-12、图片规范路径和本复核均对应第 104 题，没有跨题引用。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份为 author:q104-algorithm-space-complexity-20260716，复核者身份为 reviewer:q104-zero-contact-blind-20260716；盲答声明 authorAnalysisRead=false 且 authorIdentityKnown=false，两阶段身份与读取边界分离。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "解析逐项覆盖 A 可执行性、B 时间复杂度、C 空间复杂度和 D 计算机的效率；每项均从题干量词与概念职责给出具体排除或确认理由，C 被唯一标记为正确。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "输入规模 n、空间复杂度 S(n)、辅助空间、递归调用栈、时间复杂度 T(n)、可执行性或可行性、计算机的效率、空间—时间权衡八个术语均包含定义、机制、边界和关联概念，并明确总空间/辅助空间与峰值同时占用口径。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "12 条证据全部可回溯到 7 个本地工件、稳定 sourceId、HTTPS 官方 URL 和页码或章节；工件哈希、catalog 哈希、用途白名单与路径均一致。q104-evidence-12 是同一清华课程小节中 memo 与动态规划两组相邻要点的组合摘录，两段文字已分别逐字核到原页第 340 至 346 行。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "北大讲义和清华出版社样章直接把所需存储空间映射到 S(n)/空间复杂度；MIT 1.204 并列时间与内存两条资源链，MIT 6.100L 支撑机器独立的渐近边界，NIST 支撑 time/space 与可计算步骤定义，清华课程实例支撑栈帧、局部变量、memo 和中间结果。证据足以支持 C 并排除 A、B、D。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "八项 conceptBindings 均在板书中有对应实体：输入规模 n 分成时间/空间双链，三类存储对象合流到 S(n)，总空间/辅助空间口径、空间换时间、A/D 概念边界和四选项结论均能直接定位。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "generated-board 的 prompt、源 PNG 和正式 WebP 均存在；PNG 与 WebP 都是 1600×1000，实际哈希分别为 sha256:bf95d4d4cb223d425c1428bddcbbea27b9d2ec9ebcefb65303a3afd869e12189 与 sha256:72856efec7a0b5fe15ba8845fb96192fab6325a938350b6fe1d5961a9cddb830，和 analysis.json 一致。结构列表包含 arrows 以及 flow、process、hierarchy、comparison、entities、relationships、data-relationship。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "板书把基本操作次数/运行时间导向 T(n)，把局部变量与辅助数组、递归栈与栈帧、临时数据结构与中间结果导向 S(n)；双向箭头使用“可能”限定空间—时间权衡，口径框没有把总空间与辅助空间混同，只有 C 使用绿色正确标识。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "预封存独立答案 C、原答案 C、作者 proposedAnswer C、gradingAnswer C、选项分析的唯一 correct 项 C 和教学图结论 C 完全一致，没有静默改答或多选歧义。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者确认原答案，correction.required=false，originalAnswer 与 newAnswer 均为 C，reason=null、evidenceIds 为空；本题无需答案修正或裁决。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "analysis.json、证据文本、提示词与图片登记均未包含 HTML、脚本、内联样式、仓库外路径、绝对路径、隐私信息或敏感凭据；文本为题目范围内的专业解释。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "C",
+    "reason": "独立盲答与作者结论一致，题干“所需的存储单元”由多份官方课程和术语资料直接对应空间复杂度。作者同时把时间复杂度、可执行性和具体计算机效率置于各自正确边界，并用递归栈、局部变量、memo 和中间结果解释空间统计对象；12 条证据、7 个来源工件和 1600×1000 板书均通过逐项复核，没有发现需要修改、裁决或纠错的问题。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-16T07:22:51.1301755+08:00"
+}

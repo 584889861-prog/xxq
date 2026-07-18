@@ -1,0 +1,323 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 193,
+  "inputContentHash": "sha256:ade423873319b12f2f95a4d11a7ec17680da000cad1aa9421c2411a650b77715",
+  "authorAgent": "author:q193-xml-elements-and-tags",
+  "reviewerAgent": "reviewer:q193-blind",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "B",
+  "authorAnswer": "B",
+  "reviewerAnswer": "B",
+  "finalAnswer": "B",
+  "gradingAnswer": "B",
+  "correction": {
+    "required": false,
+    "originalAnswer": "B",
+    "newAnswer": "B",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "数据格式与标注基础",
+    "knowledgePoint": "XML元素、标签与树结构",
+    "secondaryChapter": "属性、文本、空元素与Infoset",
+    "difficulty": "容易",
+    "tags": [
+      "XML",
+      "元素",
+      "标签对",
+      "属性",
+      "空元素",
+      "树结构",
+      "JSON",
+      "CSV"
+    ]
+  },
+  "explanation": {
+    "examPoint": "理解XML以嵌套元素形成树结构，普通元素由开始/结束标签界定，同时掌握属性、文本和空元素例外。",
+    "reasoningSteps": [
+      "XML文档的核心逻辑结构是元素树：一个文档元素/根元素包住所有后代元素。",
+      "普通非空元素写成开始标签、内容、结束标签，例如title标签包住字符数据XML。",
+      "元素可以带属性，属性写在开始标签或空元素标签内，但属性可选且依附元素，不能单独构成文档。",
+      "没有内容的元素可写成开始标签紧接结束标签，也可写成自闭合empty-element tag；所以‘标签对’不是无例外的完整语法。",
+      "解析后的XML信息还可包含字符、注释、处理指令和命名空间等，不能说所有内容只有标签对。",
+      "四个选项中只有B抓住XML嵌套标记结构；C键值对更像JSON，D逗号分隔更像CSV。"
+    ],
+    "terminology": [
+      {
+        "term": "XML元素",
+        "definition": "XML逻辑结构中的基本结点，由名称、可选属性和内容构成。",
+        "mechanism": "元素可递归包含子元素与字符数据，从根元素形成有序树。",
+        "boundary": "元素不等于标签文字本身；标签是源文本中标记元素边界的语法。",
+        "relatedConcepts": [
+          "根元素",
+          "父子结点",
+          "内容模型",
+          "DOM"
+        ]
+      },
+      {
+        "term": "开始/结束标签",
+        "definition": "分别标记普通元素起点与终点且名称必须匹配的标记。",
+        "mechanism": "开始标签可含属性，结束标签回显元素名称，二者包围内容并正确嵌套。",
+        "boundary": "空元素可改用一个自闭合标签，不必另写独立结束标签。",
+        "relatedConcepts": [
+          "start-tag",
+          "end-tag",
+          "良构",
+          "嵌套"
+        ]
+      },
+      {
+        "term": "属性",
+        "definition": "附着在元素上的名称—值元数据，写在开始标签或空元素标签内。",
+        "mechanism": "属性为元素补充标识、类别或配置等信息，解析后属于该元素的属性集合。",
+        "boundary": "属性可选、无层级内容，不能替代元素树；同一元素属性名不得重复。",
+        "relatedConcepts": [
+          "attribute",
+          "id",
+          "namespace",
+          "元素"
+        ]
+      },
+      {
+        "term": "空元素",
+        "definition": "不含字符或子元素内容的XML元素。",
+        "mechanism": "既可写成开始标签后紧接结束标签，也可用以斜杠结束的empty-element tag。",
+        "boundary": "自闭合不是缺少结束语义；它是规范允许的完整元素表示。",
+        "relatedConcepts": [
+          "self-closing",
+          "EmptyElemTag",
+          "空内容",
+          "良构"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "属性只是元素的可选元数据，XML文档可以完全没有显式属性，不能说文档由属性组成。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "correct",
+        "reason": "普通元素由成对开始/结束标签界定，最符合入门题意；严格解析同时注明空元素自闭合和其它信息项。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "键值对是JSON对象或映射数据的典型表面形式，XML主要以命名元素和嵌套树表达。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "逗号分隔字符串是CSV式表格数据，不提供XML标签和嵌套树语法。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "XML声明",
+      "XMLDecl与处理指令区别",
+      "根元素",
+      "DOM树",
+      "字符数据",
+      "CDATA",
+      "注释",
+      "处理指令",
+      "命名空间",
+      "JSON",
+      "CSV",
+      "良构与有效"
+    ],
+    "commonPitfalls": [
+      "把元素和标签当成完全同一个概念。",
+      "认为所有元素都必须显式写一对标签，忽略自闭合空元素。",
+      "把XML声明误称为处理指令；XMLDecl有独立语法且只位于文档开头。",
+      "把属性视为可嵌套的子元素。",
+      "看到名称和值就把XML等同JSON键值对。"
+    ],
+    "memoryAid": "XML先看树：元素嵌套，普通元素首尾标签成对；四项中选B，但记住空元素可自闭合。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q193-evidence-01",
+      "sourceId": "w3c-xml-elements-q193",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.w3.org/TR/xml/",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "3 Logical Structures"
+      },
+      "excerpt": "Each XML document contains one or more elements, the boundaries of which are either delimited by start-tags and end-tags, or, for empty elements, by an empty-element tag.",
+      "excerptSha256": "sha256:7d01e7f2a31555eaec954765adce0cf4aa35b18860b04067bc099b7f4b317ca9",
+      "sourceArtifactSha256": "sha256:45209f1eb498e2601dfee28a3b14f122815e55835db6e9b21fee328ad1ad10ab",
+      "localRelativePath": "data/ai-trainer-content/questions/q193/evidence/xml-elements-and-tags.txt",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "支持元素及标签边界；明确空元素可用单个empty-element tag。",
+      "supportsClaims": [
+        "B最符合元素边界",
+        "标签对有空元素例外"
+      ]
+    },
+    {
+      "evidenceId": "q193-evidence-02",
+      "sourceId": "w3c-xml-infoset-q193",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://www.w3.org/TR/xml-infoset/",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "2 Information Items"
+      },
+      "excerpt": "An information set can contain up to eleven different types of information item.",
+      "excerptSha256": "sha256:d29e53d345b923b8afe6cec5abb42ccfd59a4f96c0e2487a45c423a870837436",
+      "sourceArtifactSha256": "sha256:45209f1eb498e2601dfee28a3b14f122815e55835db6e9b21fee328ad1ad10ab",
+      "localRelativePath": "data/ai-trainer-content/questions/q193/evidence/xml-elements-and-tags.txt",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "Infoset是解析后的抽象信息，不是源文件字符组成的唯一描述。",
+      "supportsClaims": [
+        "XML不只含标签信息",
+        "属性和注释等需单独解释"
+      ]
+    },
+    {
+      "evidenceId": "q193-evidence-03",
+      "sourceId": "w3c-xml-infoset-q193",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://www.w3.org/TR/xml-infoset/",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "2.2 Element Information Items"
+      },
+      "excerpt": "This list contains element, processing instruction, unexpanded entity reference, character, and comment information items.",
+      "excerptSha256": "sha256:d61dbe5a1ac7806503647130e53299e4ec2fb308a106310de6c1470982618792",
+      "sourceArtifactSha256": "sha256:45209f1eb498e2601dfee28a3b14f122815e55835db6e9b21fee328ad1ad10ab",
+      "localRelativePath": "data/ai-trainer-content/questions/q193/evidence/xml-elements-and-tags.txt",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "用于限制‘只由标签对组成’，不改变四选项中B为最优。",
+      "supportsClaims": [
+        "元素内容可含多类信息项",
+        "严格定义比标签对更丰富"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "XML源码到树",
+        "teachingPurpose": "把标签、属性和文本映射成真实父子结点。",
+        "visualElement": "book XML片段、彩色括号与book/title/author/meta树。"
+      },
+      {
+        "concept": "普通与空元素",
+        "teachingPurpose": "解释标签对的入门口径和自闭合例外。",
+        "visualElement": "开始+内容+结束语法与name/空元素框。"
+      },
+      {
+        "concept": "格式与选项区别",
+        "teachingPurpose": "区分属性、XML标签、JSON键值和CSV逗号。",
+        "visualElement": "A-D卡与XML/JSON/CSV三栏转换图。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.w3.org/TR/xml/",
+          "decision": "rejected",
+          "reason": "规范正文很长，不能单屏呈现源码树映射、四选项和三种格式对照。"
+        },
+        {
+          "sourceUrl": "https://www.w3.org/TR/xml-infoset/",
+          "decision": "rejected",
+          "reason": "Infoset规范无适合本题的中文单页教学图。"
+        }
+      ],
+      "rejectionSummary": "W3C规范用于精确定义，另生成横版XML树、语法放大和格式对比板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q193/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q193/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:c9d2605a2dfc197f71ba9da927b3c35e15aff3874da9bec952fc529bdb5fee60",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "data-relationship",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q193-teaching.webp",
+    "publishedWebpSha256": "sha256:148a6cf9682dcf5e873b76dc9ac115e9db500f2521ad450a2cae8257ce7b27f4",
+    "instructionalSummary": "用真实XML片段到树、空元素语法、XMLDecl/PI区别和XML/JSON/CSV对比确认B并限定简化边界。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "分析与封存盲答均绑定正式500题库第193题输入哈希；旧1337同号题已明确排除。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "题号、XML题干、属性/标签对/键值对/逗号字符串选项和历史B与正式输入一致。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者、盲审、来源检索、修图和修订后独立审校身份分离。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "属性、标签对、JSON式键值和CSV式逗号分隔均逐项核验。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "XML元素、开始/结束标签、属性和空元素均具定义、机制、边界与关联知识。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "W3C XML 1.0与XML Infoset含URL、章节定位、逐字摘录和SHA-256。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "规范直接支持元素标签边界、自闭合例外及多类信息项，足以确认B为选项中最优而非完整定义。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书把XML源码、树、属性、文本、空元素、XMLDecl/PI和XML/JSON/CSV对比绑定。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "修订后的1600×1000源图、提示词、WebP及哈希完整一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "独立复核确认XML声明明确不是PI，真正PI示例、树结构、A-D键和格式对比均准确。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "历史答案、作者判断、盲审、修订后审校和计分答案均为B。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "无需答案纠错；图中XMLDecl/PI概念错误已在正式复核前修正。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "示例为静态教学文本，无执行脚本、注入、凭据或隐私数据。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:3e2e44d5fec2c98563f5dd4e38296f6dd4fc89d460d243559f71ae5edec94e6a",
+    "independentAnswerContentHash": "sha256:3d2046b592c387be4c1f147a7af94e4df550938f2cdecac304fc04f9055fa177",
+    "reviewContentHash": "sha256:3b606d094b463f7b9b6f99283d90e4668ed29942eb0b22dbd96742aeb09b1972",
+    "reviewedContentHash": "sha256:3e2e44d5fec2c98563f5dd4e38296f6dd4fc89d460d243559f71ae5edec94e6a",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-17T10:11:00+08:00"
+}

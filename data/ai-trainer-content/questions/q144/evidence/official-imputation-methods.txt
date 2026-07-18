@@ -1,0 +1,30 @@
+scikit-learn SimpleImputer API 逐字摘录：
+
+Replace missing values using a descriptive statistic (e.g. mean, median, or most frequent) along each column, or using a constant value.
+
+If “mean”, then replace missing values using the mean along each column. Can only be used with numeric data.
+
+If “median”, then replace missing values using the median along each column. Can only be used with numeric data.
+
+If “most_frequent”, then replace missing using the most frequent value along each column. Can be used with strings or numeric data. If there is more than one such value, only the smallest is returned.
+
+If “constant”, then replace missing values with fill_value. Can be used with strings or numeric data.
+
+scikit-learn User Guide 逐字摘录：
+
+The KNNImputer class provides imputation for filling in missing values using the k-Nearest Neighbors approach.
+
+Each missing feature is imputed using values from n_neighbors nearest neighbors that have a value for the feature. The feature of the neighbors are averaged uniformly or weighted by distance to each neighbor.
+
+NIST CSRC Glossary 逐字摘录：
+
+A procedure for entering a value for a specific data item where the response is missing or unusable.
+
+The replacement of unknown, unmeasured, or missing data with a particular value. The simplest form of imputation is to replace all missing values with the average of that variable.
+
+来源：
+https://scikit-learn.org/stable/modules/generated/sklearn.impute.SimpleImputer.html
+https://scikit-learn.org/stable/modules/impute.html
+https://csrc.nist.gov/glossary/term/imputation
+
+证据边界：SimpleImputer 文档证明均值、中位数、众数和固定值都是缺失值插补策略；KNNImputer 文档证明 k 近邻法也用于插补。原题 C 的“最近临插补”不是规范术语，结合上下文按明显错字“最近邻插补”解释，但保留历史题目原文。不同插补方法仍需按变量类型、分布、缺失机制和验证结果选择；列举为常用方法不代表任意数据集都适用。

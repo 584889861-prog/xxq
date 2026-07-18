@@ -1,0 +1,17 @@
+第205题证据包：开区域、线标注与曲线子类
+
+来源1：清华大学出版社《大数据标注（微课视频版）》样章
+URL：https://www.tup.tsinghua.edu.cn/upload/books/yz/091274-01.pdf
+定位：PDF第14页（书页93），第5章“图像数据标注”，4.线和样条线
+摘录：线标注包含直线和曲线，主要用于描绘图像的各个部分。
+核验说明：课程把“线标注”作为上位标注类型，直线和曲线是几何形式；线常用于道路、车道和细长边界，通常保持开放。
+
+来源2：CVAT Academy — Polygon and Polyline Annotation
+URL：https://www.cvat.ai/academy/polygon-and-polyline-annotation
+定位：Polyline annotation
+摘录：Polylines don't require a closed contour and are used to annotate paths or boundaries rather than areas.
+核验说明：polyline不要求首尾闭合，适合路径或边界，直接对应“开区域”的线性标注；polygon和框均首尾闭合并围成内部。
+
+几何边界：开区域在本题课程中指开放的轮廓/路径标注，起点和终点不重合、没有由边界围出的内部。直线或曲线都可以作为线标注的具体形状；若题目问上位标注类型，应选D线标注。A曲线是线标注子类且曲线也可能闭合，单独用A不如D稳定。
+
+结论边界：按课程分类层级确认D；解析必须说明“线标注”含直线和曲线，并承认A在特定开放曲线实例上可见，但不是题目要的上位类型。

@@ -1,0 +1,9 @@
+Scheduler
+=========
+
+The Airflow scheduler monitors all tasks and Dags, then triggers the
+task instances once their dependencies are complete.
+
+The scheduler checks how many free slots available in a pool and schedule at most that number of tasks instances in one iteration.
+
+This means that task priority will only come into effect when there are more scheduled tasks waiting than the queue slots.

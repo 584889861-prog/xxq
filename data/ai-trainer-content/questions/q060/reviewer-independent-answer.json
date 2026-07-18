@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 60,
+  "inputContentHash": "sha256:e3025ae459cc52d7c48b1cd203da4eb5ec09b48de717476f95dd13564059fadc",
+  "reviewerAgent": "reviewer:q060-zero-contact-blind",
+  "reviewStage": "blind-independent-answer",
+  "independentAnswer": "C",
+  "confidence": "medium",
+  "rationale": "行为识别的视频标注需要表达目标随时间的连续行为，工具通常应在相邻帧之间关联同一目标框，以支持跟踪、插值和时序一致性；因此“相邻帧之间框独立”不是合理需求。A视频框标注、B按帧率采样和D单框附加多类行为或属性标签均可构成行为识别标注工具的需求。",
+  "uncertaintyReasons": [
+    "逐帧检测数据在特定任务中可以独立标框，但题干限定行为识别视频标注工具，通常更强调相邻帧目标关联和时序连续性。"
+  ],
+  "blindReviewDeclaration": {
+    "authorAnalysisRead": false,
+    "authorIdentityKnown": false,
+    "allowedInputs": [
+      "question",
+      "questionType",
+      "options"
+    ]
+  },
+  "createdAt": "2026-07-15T12:36:53.827Z"
+}

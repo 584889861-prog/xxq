@@ -1,0 +1,527 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 42,
+  "inputContentHash": "sha256:5610e050dee2631ada21a897b36a13f6b7114b21b113e39ab99bb8411b2b8a5d",
+  "authorAgent": "author:q042-language-hierarchy-finish-20260715",
+  "reviewerAgent": "reviewer:q042-strict-blind",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "A",
+  "authorAnswer": "A",
+  "reviewerAnswer": "A",
+  "finalAnswer": "A",
+  "gradingAnswer": "A",
+  "correction": {
+    "required": false,
+    "originalAnswer": "A",
+    "newAnswer": "A",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "计算机与网络基础",
+    "knowledgePoint": "计算机系统语言层次结构",
+    "secondaryChapter": "虚拟机、翻译与解释",
+    "difficulty": "中等",
+    "tags": [
+      "人工智能训练师初赛",
+      "计算机体系结构",
+      "语言层次",
+      "虚拟机",
+      "高级语言",
+      "汇编语言",
+      "指令集体系结构",
+      "微程序",
+      "编译",
+      "解释",
+      "硬布线控制"
+    ]
+  },
+  "explanation": {
+    "examPoint": "本题考查从计算机语言和执行机制看系统分层时，四种机器级的相对抽象次序。判断依据不是层号本身，而是程序离硬件的距离：微程序控制硬件，传统机器级暴露 ISA，汇编级用助记符表示机器指令，高级语言级再隐藏更多机器细节，所以题给四项中 A 最高。",
+    "reasoningSteps": [
+      "第一步先定义题干的“级别最高”。在语言层次模型中，高低表示抽象程度与对底层实现细节的隐藏程度，不表示处理器档次、程序运行速度、语言发布时间或市场先进性；越高通常越接近问题表达，越低越接近电路和控制信号。",
+      "第二步从最底层的 D 开始定位。微程序机器级以微指令或控制字描述处理器内部逐拍控制动作，控制存储器和硬件控制电路执行这些微操作，因此它最靠近门电路、寄存器传送和时序控制。",
+      "第三步定位 C。传统机器语言机器级可按教材中的“传统机器级”或“机器语言级”理解，其机器语言就是处理器指令集，也就是程序员可见的 ISA。采用微码时，一条机器指令可由一段微程序解释；采用硬布线控制时，硬件可以直接实现 ISA，因此 C 始终高于 D，但 D 并非所有处理器都必须存在。",
+      "第四步定位 B。汇编语言以 ADD、MOV 等助记符和符号操作数表达机器指令，汇编器再把它翻译为目标机器的机器指令。它仍依赖具体 ISA，却比二进制编码更便于人理解，因此位于传统机器级之上。",
+      "第五步定位 A。高级语言使用更接近算法、数据结构和问题域的表达，通常由编译器翻译到汇编、机器代码或其他中间层，也可能由解释器参与执行。它隐藏寄存器编号、具体操作码和大部分硬件组织，故在 A、B、C、D 中抽象程度最高。",
+      "第六步用五层教材核对编号。该模型把微程序设计级、机器语言级、操作系统级、汇编语言级、高级语言级依次编号为 M0、M1、M2、M3、M4，所以四项映射为 D M0、C M1、B M3、A M4，A 唯一最高。",
+      "第七步用六层教材核对模型差异。另一教材从第1级微程序机器、第2级传统机器、第3级操作系统虚拟机、第4级汇编语言虚拟机、第5级高级语言虚拟机排到第6级应用语言虚拟机；四项映射改成 D 1、C 2、B 4、A 5，但 D<C<B<A 的相对顺序没有变化。",
+      "第八步处理题干边界。若脱离选项追问某套六层模型的整个系统“最高级”，答案可能是应用语言虚拟机而不是高级语言虚拟机；本题是四选一，且四项没有应用语言级，因此严谨结论应写成“A 是题给四项中最高”，不能泛化为所有教材和所有抽象模型永远都以高级语言为顶层。",
+      "第九步区分翻译与解释。编译和汇编通常先产生较低层程序，再执行结果；解释则在执行过程中逐条把高层操作落实为低层操作。两种机制都能实现上层虚拟机，具体工具链可以跨级或使用中间表示，不能死记成每个程序都必须逐层生成文件。",
+      "第十步完成历史答案审计。出版社教材的五层表、六层说明与高校组成原理课件在 A、B、C、D 的相对位置上相互印证；硬布线例外只影响 D 是否实际设置，不会让 B、C、D 超过 A，故确认原答案 A。"
+    ],
+    "terminology": [
+      {
+        "term": "计算机系统语言层次结构",
+        "definition": "计算机系统语言层次结构是按各层所使用的语言、程序和执行机制，把同一计算系统表示成由低到高的一组实际机器或虚拟机器。",
+        "mechanism": "上层程序通过翻译或解释落实为下层操作，下层提供上层所依赖的功能；层层抽象使程序员只需面对本层语言和可见属性。",
+        "boundary": "层数与编号不是统一标准，不同教材可分成五层、六层或更多层；判断题给概念时应比较相对次序，不能只背 M0、M1 等编号。",
+        "relatedConcepts": [
+          "抽象层",
+          "虚拟机",
+          "翻译",
+          "解释",
+          "软硬件界面"
+        ]
+      },
+      {
+        "term": "虚拟机器",
+        "definition": "虚拟机器是由某一层语言及其执行机制向该层程序员呈现的计算机抽象，看起来像能直接执行该层语言的机器。",
+        "mechanism": "较低层的软件、固件或硬件实现该层的操作，使高层程序员不必直接处理下面的寄存器、操作码、控制信号和电路细节。",
+        "boundary": "这里的虚拟机器是教材中的抽象层概念，不只指 VMware、Hyper-V 一类整机虚拟化产品，也不等于某个独立物理设备。",
+        "relatedConcepts": [
+          "透明性",
+          "语言",
+          "执行机制",
+          "程序",
+          "抽象接口"
+        ]
+      },
+      {
+        "term": "微程序机器级",
+        "definition": "微程序机器级是用微指令或控制字描述处理器内部微操作序列的低层机器级，常对应控制存储器和微码控制器。",
+        "mechanism": "采用微码时，机器指令被映射到一段微程序，微指令逐拍发出寄存器装载、ALU 选择、总线传送和下一地址等控制信号，再由硬件执行。",
+        "boundary": "微程序级不是所有处理器的必备层；硬布线控制可以直接实现 ISA。微指令也不是应用程序员通常编写的普通机器指令。",
+        "relatedConcepts": [
+          "微指令",
+          "控制存储器",
+          "控制字",
+          "微操作",
+          "硬布线控制"
+        ]
+      },
+      {
+        "term": "传统机器级与 ISA",
+        "definition": "传统机器级是以处理器机器指令集为语言的层次，ISA 规定程序员可见的指令、寄存器、数据类型、寻址方式和异常等属性。",
+        "mechanism": "机器代码中的操作码和操作数被取指、译码并执行；底层控制既可由微程序产生，也可由硬布线逻辑直接产生。",
+        "boundary": "ISA 是软硬件接口，不等于某一款处理器内部的流水线、缓存或门电路实现；相同 ISA 可以由不同微体系结构实现。",
+        "relatedConcepts": [
+          "机器语言",
+          "操作码",
+          "寄存器",
+          "寻址方式",
+          "微体系结构"
+        ]
+      },
+      {
+        "term": "汇编语言机器级",
+        "definition": "汇编语言机器级用助记符、符号地址和伪操作描述与特定 ISA 紧密相关的低级程序。",
+        "mechanism": "汇编器解析标签、助记符和操作数，进行符号解析与编码，生成目标机器代码，随后通常还需链接形成可执行程序。",
+        "boundary": "汇编语句与机器指令常有紧密对应关系，但宏、伪指令、重定位和链接会使关系不总是严格一对一；它仍不具备高级语言的跨体系结构抽象。",
+        "relatedConcepts": [
+          "助记符",
+          "汇编器",
+          "目标代码",
+          "链接器",
+          "重定位"
+        ]
+      },
+      {
+        "term": "高级语言机器级",
+        "definition": "高级语言机器级以 C、Java、Python 等更接近算法和问题表达的语言作为程序员所见语言，屏蔽大量具体机器细节。",
+        "mechanism": "编译器可把源程序转换为汇编、机器代码、字节码或中间表示；解释器或运行时也可在执行期间继续完成翻译、调度和底层调用。",
+        "boundary": "高级语言并不意味着程序一定更快，也不意味着所有工具链必须先输出可见汇编文件；在含应用语言层的模型中，它也不是全系统绝对最高层。",
+        "relatedConcepts": [
+          "源程序",
+          "编译器",
+          "解释器",
+          "中间表示",
+          "运行时系统"
+        ]
+      },
+      {
+        "term": "操作系统虚拟机",
+        "definition": "操作系统虚拟机是由系统调用、文件、进程、虚拟存储和设备管理等抽象扩展传统机器能力的系统层。",
+        "mechanism": "操作系统管理硬件资源，把底层 ISA 和设备接口封装成可供程序使用的系统调用与运行环境，上层语言工具再利用这些服务。",
+        "boundary": "它在常见五层或六层模型中位于传统机器级与汇编语言级之间，但本题没有把它列为选项；省略它不会改变 A、B、C、D 的相对次序。",
+        "relatedConcepts": [
+          "系统调用",
+          "进程",
+          "文件系统",
+          "虚拟存储",
+          "设备管理"
+        ]
+      },
+      {
+        "term": "翻译、编译与汇编",
+        "definition": "翻译是把一种语言的程序整体转换为较低层等价程序的机制；编译和汇编分别是高级语言、汇编语言常见的翻译形式。",
+        "mechanism": "编译器完成分析、优化和目标代码生成，汇编器把助记符编码为机器指令；生成物可直接或经链接、加载后执行。",
+        "boundary": "编译目标可以是汇编、机器代码、字节码或其他中间表示，也可以跨越多个教学层；不能把教材箭头误读为唯一固定工具链。",
+        "relatedConcepts": [
+          "目标程序",
+          "编译器",
+          "汇编器",
+          "链接",
+          "中间代码"
+        ]
+      },
+      {
+        "term": "解释与仿真",
+        "definition": "解释是在运行过程中逐条把较高层操作落实为较低层操作并立即执行的机制；微程序解释机器指令是教材中的典型例子。",
+        "mechanism": "解释器读取一条上层指令，选择并执行一串等效下层指令或微操作，然后继续处理下一条；微程序仿真可在底层机器上定义另一套指令集行为。",
+        "boundary": "解释不必生成独立的完整目标程序，但现代实现可能混合解释、即时编译和缓存；微程序解释也不能外推为所有 ISA 的唯一实现。",
+        "relatedConcepts": [
+          "解释器",
+          "微程序",
+          "仿真",
+          "即时编译",
+          "执行机制"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "correct",
+        "reason": "高级语言机器级把程序表达提升到算法、数据结构和问题域层面，并由编译器或解释器落实到底层。五层教材把它列为 M4，六层教材把它列为第5级；无论采用哪套编号，它都高于 B 汇编级、C 传统机器级和 D 微程序级，所以 A 是题给四项中唯一最高层。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "汇编语言用助记符改善机器指令的可读性，但仍直接依赖具体 ISA，并由汇编器翻译成机器代码。它高于 C、D，却仍要服务于 A 的高级语言编译结果或底层实现，因此不是四项最高层。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "传统机器语言机器级对应机器语言或 ISA，是汇编程序最终要落实的目标层。采用微码时它由 D 解释，采用硬布线时也可直接由硬件实现；这只改变实现路径，不会让 C 高于 B 或 A。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "微程序机器级用微指令驱动硬件控制电路，离门电路、寄存器传送和时序信号最近，是四项中最低层。部分硬布线处理器可以不设置独立微程序级，但 D 即使存在也不会成为最高层。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "计算机系统抽象层",
+      "实际机器与虚拟机器",
+      "微程序控制器",
+      "硬布线控制器",
+      "指令集体系结构 ISA",
+      "微体系结构",
+      "机器语言与操作码",
+      "汇编器和链接器",
+      "高级语言编译",
+      "解释执行与仿真",
+      "操作系统虚拟机",
+      "五层与六层编号模型"
+    ],
+    "commonPitfalls": [
+      "把“级别最高”理解成运行速度最快。语言层次的高低描述抽象程度和离硬件的距离，不直接给出性能排名。",
+      "只背 M0 到 M4 的层号。不同教材会加入应用语言层或采用从1开始编号，可靠判断依据是 D<C<B<A 的相对关系。",
+      "看到六层模型还有应用语言虚拟机，就把本题判为无答案。本题要求在给定四项中选择最高者，A 仍是唯一答案；严谨表述应限定“题给四项中”。",
+      "把汇编语言当成与机器语言完全相同的一层。汇编语言使用助记符和符号，由汇编器编码成机器指令，因此抽象层次高于传统机器级。",
+      "认为高级语言一定先生成汇编文本。编译器可以直接生成机器代码、对象代码、字节码或中间表示，教材层次箭头表示逻辑关系而非唯一文件流水线。",
+      "认为所有机器指令都必须由微程序解释。硬布线控制可以直接实现 ISA，微程序机器级是经典实现选择而不是普遍强制层。",
+      "把教材中的虚拟机只理解成虚拟化软件。这里指任何由下层实现、向某层程序员呈现特定语言与执行机制的机器抽象。",
+      "把层级高误写成语言更先进或更适合所有场景。高级语言隐藏更多硬件细节，但汇编、机器码和微码各自在系统实现、诊断和控制中有明确角色。"
+    ],
+    "memoryAid": "沿着程序离硬件越来越远来记：D 微程序发控制信号，C ISA 给机器指令，B 汇编给助记符，A 高级语言写算法。编号可变，四项顺序不变：D<C<B<A。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q042-evidence-01",
+      "sourceId": "tup-computer-architecture-design-071993",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/071993-02.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 27,
+        "sectionTitle": "1.3.5 计算机的语言层次结构（书内第16页）"
+      },
+      "excerpt": "从计算机语言的角度出发，把计算机系统划分成 5 个层次级别，每一级能以一种不同的语言进行程序设计。",
+      "excerptSha256": "sha256:3d1bcefd5d658818ccc1abe53b057dbbf02465f0458817e845ee1f46a6d1e55e",
+      "sourceArtifactSha256": "sha256:bdcb623d21baba16d7517f3d8cb5c1562f29900345491223f5ce6e4081172fa9",
+      "localRelativePath": "data/ai-trainer-content/questions/q042/evidence/tup-computer-architecture-design-ch1.pdf",
+      "retrievedAt": "2026-07-15T11:47:28+08:00",
+      "usageBoundary": "该段用于确认本教材采用五层语言模型；层数是教材建模选择，不外推为所有体系结构教材的唯一分层数量。",
+      "supportsClaims": [
+        "一种常见教材模型把计算机语言层次划分为五级",
+        "每一级以不同语言进行程序设计",
+        "题目中的级别比较属于语言层次而非性能等级"
+      ]
+    },
+    {
+      "evidenceId": "q042-evidence-02",
+      "sourceId": "tup-computer-architecture-design-071993",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/071993-02.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 28,
+        "sectionTitle": "表1.5 计算机系统语言层次结构的特点（书内第17页）"
+      },
+      "excerpt": "第 M4级 高级语言级 由各种高级语言编译程序支持和执行\n第 M3级 汇编语言级 由汇编程序支持和执行\n第 M2级 操作系统级 由操作系统程序实现\n第 M1级 机器语言级 由微程序解释机器指令系统\n第 M0级 微程序设计级 由机器硬件直接执行微指令",
+      "excerptSha256": "sha256:18209b6015dde6b08b06d6ab7d7844423f9195a0c4df258f0d16c057f19a07aa",
+      "sourceArtifactSha256": "sha256:bdcb623d21baba16d7517f3d8cb5c1562f29900345491223f5ce6e4081172fa9",
+      "localRelativePath": "data/ai-trainer-content/questions/q042/evidence/tup-computer-architecture-design-ch1.pdf",
+      "retrievedAt": "2026-07-15T11:47:28+08:00",
+      "usageBoundary": "表格直接用于五层模型中的相对排序和执行机制；“硬件级、软件级、混合级”的教材分类不被扩大为所有具体处理器的物理模块边界。",
+      "supportsClaims": [
+        "五层模型中高级语言级 M4 高于汇编语言级 M3",
+        "汇编语言级高于机器语言级 M1",
+        "机器语言级高于微程序设计级 M0",
+        "选项映射为 D M0、C M1、B M3、A M4"
+      ]
+    },
+    {
+      "evidenceId": "q042-evidence-03",
+      "sourceId": "tup-computer-architecture-037626",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/037626-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 6,
+        "sectionTitle": "1.1.3 计算机系统中的层次概念——第2级传统机器级"
+      },
+      "excerpt": "第 2 级是传统机器级。这级的机器语言是该机的指令集，程序员用机器指令集编写的程序可以由微程序进行解释。",
+      "excerptSha256": "sha256:7c741da554b128f203f21745354f0d8b2c67e54274aedd572b159ded23d748bd",
+      "sourceArtifactSha256": "sha256:b58e59dc3d7897b240ff59a3ea6994d7e9893c48eb214107d7c86e94fa45fce8",
+      "localRelativePath": "data/ai-trainer-content/questions/q042/evidence/tup-computer-architecture-ch1.pdf",
+      "retrievedAt": "2026-07-15T11:47:28+08:00",
+      "usageBoundary": "该段用于定义传统机器级及其与微程序的经典关系；“可以由”不等于所有处理器都必须使用微码。",
+      "supportsClaims": [
+        "传统机器级的语言是处理器指令集",
+        "采用微程序时传统机器指令可由下层微程序解释",
+        "C 位于 D 之上"
+      ]
+    },
+    {
+      "evidenceId": "q042-evidence-04",
+      "sourceId": "tup-computer-architecture-037626",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/037626-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 6,
+        "sectionTitle": "1.1.3 计算机系统中的层次概念——无微程序机器级的实现边界"
+      },
+      "excerpt": "计算机系统中也可以没有微程序机器级。在这些计算机系统中是用硬件直接实现传统机器的指令集，而不必由任何解释程序进行干预。",
+      "excerptSha256": "sha256:8c684e1a05337c52de2f907d78a4a054e968bec0380b39f70d30b057021c5711",
+      "sourceArtifactSha256": "sha256:b58e59dc3d7897b240ff59a3ea6994d7e9893c48eb214107d7c86e94fa45fce8",
+      "localRelativePath": "data/ai-trainer-content/questions/q042/evidence/tup-computer-architecture-ch1.pdf",
+      "retrievedAt": "2026-07-15T11:47:28+08:00",
+      "usageBoundary": "该段只支撑硬布线可绕过独立微程序级的实现边界；不以教材随后列举的 RISC 概括断言所有 RISC 或所有现代处理器内部都没有微码。",
+      "supportsClaims": [
+        "微程序机器级不是所有计算机系统的必备层",
+        "硬件可直接实现传统机器指令集",
+        "D 的可选性不改变 A、B、C 的相对层次"
+      ]
+    },
+    {
+      "evidenceId": "q042-evidence-05",
+      "sourceId": "tup-computer-architecture-037626",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/037626-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 7,
+        "sectionTitle": "1.1.3 计算机系统中的层次概念——第5级高级语言虚拟机"
+      },
+      "excerpt": "第 5 级是高级语言虚拟机。这级的机器语言就是各种高级语言，目前高级语言已达数百种。高级语言的翻译过程就是编译（compile），完成翻译的程序就是编译器（compiler）或编译程序。",
+      "excerptSha256": "sha256:5ee65bdeb24ed5b98b2af7e2a33354780fb8c6c9971b7012185c538d5c5a01b2",
+      "sourceArtifactSha256": "sha256:b58e59dc3d7897b240ff59a3ea6994d7e9893c48eb214107d7c86e94fa45fce8",
+      "localRelativePath": "data/ai-trainer-content/questions/q042/evidence/tup-computer-architecture-ch1.pdf",
+      "retrievedAt": "2026-07-15T11:47:28+08:00",
+      "usageBoundary": "该段用于定义高级语言虚拟机和编译器角色；不把“编译”扩大为所有高级语言唯一执行方式，也不要求编译器必须逐层生成可见汇编文件。",
+      "supportsClaims": [
+        "六层模型把高级语言虚拟机列为第5级",
+        "高级语言由编译器或相应执行机制实现",
+        "A 高于第4级汇编语言和更低层"
+      ]
+    },
+    {
+      "evidenceId": "q042-evidence-06",
+      "sourceId": "tup-computer-architecture-037626",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/037626-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 7,
+        "sectionTitle": "1.1.3 计算机系统中的层次概念——第6级应用语言虚拟机"
+      },
+      "excerpt": "第 6 级是应用语言虚拟机。这一级是为使计算机满足某种用途而专门设计的，因此这一级语言就是各种面向问题的应用语言。",
+      "excerptSha256": "sha256:e25a4c773d89ed5f334f2e0ac748ea52fed7d548864af58bf3313eef7a0da6b1",
+      "sourceArtifactSha256": "sha256:b58e59dc3d7897b240ff59a3ea6994d7e9893c48eb214107d7c86e94fa45fce8",
+      "localRelativePath": "data/ai-trainer-content/questions/q042/evidence/tup-computer-architecture-ch1.pdf",
+      "retrievedAt": "2026-07-15T11:47:28+08:00",
+      "usageBoundary": "该段专门限定结论措辞：在本教材完整六层模型中还有应用语言层，所以只能说 A 是题给四项中最高，不能说高级语言级在所有模型中永远处于最顶层。",
+      "supportsClaims": [
+        "有教材在高级语言虚拟机之上另设应用语言虚拟机",
+        "层数和最高层名称会随模型范围变化",
+        "本题结论必须限定在给定四项内"
+      ]
+    },
+    {
+      "evidenceId": "q042-evidence-07",
+      "sourceId": "just-computer-organization-courseware-2018",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://jsjwlw.just.edu.cn/_upload/article/files/89/74/c4e31a8d4884ac5e02c9044be7ac/d1f914a7-001c-4849-8433-6059026447dd.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 144,
+        "sectionTitle": "计算机系统的层次结构——软件与硬件执行链"
+      },
+      "excerpt": "用编译程序翻译成汇编语言程序 用汇编程序翻译成机器语言程序 用机器语言解释操作系统 用微指令解释机器指令 由硬件直接执行微指令",
+      "excerptSha256": "sha256:81ab32b58efa5b308c6cafbded162f12981151acd91ce87a9012fbe7bb94d91c",
+      "sourceArtifactSha256": "sha256:822938c96a200dcd2e5106f55cc5a1c3b40f98879b8c3c2e94627013968cfd6b",
+      "localRelativePath": "data/ai-trainer-content/questions/q042/evidence/just-computer-organization-courseware.pdf",
+      "retrievedAt": "2026-07-15T11:47:28+08:00",
+      "usageBoundary": "高校课件用于独立复核经典五层执行链；课件是教学模型，现代编译器、即时编译器和硬布线处理器可跨层或省略某些中间实现，不把箭头视为唯一运行路径。",
+      "supportsClaims": [
+        "高级语言经编译可落实到汇编或更低层",
+        "汇编语言经汇编器落实为机器语言",
+        "机器指令采用微码时由微指令解释",
+        "微指令由硬件直接执行"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "题给四项的相对层级",
+        "teachingPurpose": "把 D<C<B<A 画成可见阶梯，避免只背答案字母。",
+        "visualElement": "中央四级实体阶梯从门电路上方依次放置 D 微程序、C 传统机器 ISA、B 汇编和 A 高级语言，A 使用绿色边框与对勾。"
+      },
+      {
+        "concept": "抽象程度与离硬件距离",
+        "teachingPurpose": "解释“最高”到底比较什么，并排除速度含义。",
+        "visualElement": "左侧由下向上的粗箭头连接硬件电路和四级阶梯，分别标明更接近电路与控制信号、抽象程度更高和离硬件更远。"
+      },
+      {
+        "concept": "每一级的语言实体",
+        "teachingPurpose": "把高级语言、汇编、机器指令和微指令落到具体可辨认对象。",
+        "visualElement": "A 层画 sum = a + b，B 层画 ADD R1,R2，C 层画二进制指令与寄存器/ALU，D 层画控制存储器与微指令字段。"
+      },
+      {
+        "concept": "翻译与解释执行链",
+        "teachingPurpose": "展示上层程序如何落实到底层，而不是把四层当作互不相关的名词卡。",
+        "visualElement": "右侧连续齿轮和橙色箭头依次表示编译、汇编、采用微码时的微程序解释以及硬件直接执行微指令。"
+      },
+      {
+        "concept": "硬布线控制例外",
+        "teachingPurpose": "防止误以为所有 ISA 都必须先经过独立微程序级。",
+        "visualElement": "从 C 层绕过 D 层指向硬件的橙色虚线路径标明硬布线控制可不设微程序级。"
+      },
+      {
+        "concept": "操作系统层未列入选项",
+        "teachingPurpose": "保留完整模型知识，同时不把操作系统误画成第五个答案选项。",
+        "visualElement": "B 与 C 之间的细虚线桥写明常见完整模型还含操作系统虚拟机，并特别注明本题未列。"
+      },
+      {
+        "concept": "五层与六层编号差异",
+        "teachingPurpose": "说明层号会变但四项相对次序不变。",
+        "visualElement": "右下两把短刻度尺分别给出五层模型 D M0 至 A M4、六层模型 D 1 至 A 5，并用省略点容纳操作系统层。"
+      },
+      {
+        "concept": "选项定位与结论边界",
+        "teachingPurpose": "把答题规则和严谨结论同时固定下来。",
+        "visualElement": "左上定位罗盘从 D 最近硬件升到 A 最高抽象，底部因果线明确层级高不等于速度快，右下结论框写答案 A。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/071993-02.pdf",
+          "decision": "rejected",
+          "reason": "出版社教材第27至28物理页的图1.26和表1.5能准确给出五层顺序，但单页没有同时呈现高级语言代码、汇编助记符、ISA数据通路、微指令字段、硬布线旁路和五层/六层编号对照，不能直接承担完整教学图。"
+        },
+        {
+          "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/037626-01.pdf",
+          "decision": "rejected",
+          "reason": "出版社教材第5至7物理页完整解释六层模型、翻译/解释和硬布线边界，但信息分散在三页正文和一张小型层级图中，不适合直接裁成一张横版、四选项可定位的板书。"
+        },
+        {
+          "sourceUrl": "https://jsjwlw.just.edu.cn/_upload/article/files/89/74/c4e31a8d4884ac5e02c9044be7ac/d1f914a7-001c-4849-8433-6059026447dd.pdf",
+          "decision": "rejected",
+          "reason": "江苏科技大学课件第143至144物理页分别展示层次和执行关系，适合交叉核验，但现成幻灯片没有硬布线绕行、程序实例、ISA内部实体或两套编号对比，且两页拆分后无法在一屏内完成题目教学。"
+        }
+      ],
+      "rejectionSummary": "已找到两套出版社教材和一份高校课件，它们足以建立答案证据链，但没有单张现成图同时覆盖四级实体阶梯、编译与汇编、微码与硬布线双路径、操作系统桥、五层/六层编号差异和选项结论边界，因此依据课件事实重新组织为横版生成板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q042/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q042/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:f867e7456dc10032cdad8e341b50c638cc0286929694e001f2cc221914d83d61",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "structure",
+        "hierarchy",
+        "comparison",
+        "entities",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q042-teaching.webp",
+    "publishedWebpSha256": "sha256:eeb2f1e3f5bc0beebe8c2da0de71209943b7ebb00ca0aecadb9dadc975eb3bf4",
+    "instructionalSummary": "横版板书用中央四级阶梯把微程序、ISA、汇编和高级语言绑定到微指令字段、寄存器/ALU、助记符和源代码实体；右侧连续齿轮画出编译、汇编和微码执行链，并以虚线硬布线路径说明可省略微程序级；操作系统只作为 B/C 之间的薄桥，右下两把刻度尺解释五层与六层编号虽不同而 D<C<B<A 不变。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "按题干、A至D选项和原答案A重新计算输入承诺，得到sha256:5610e050dee2631ada21a897b36a13f6b7114b21b113e39ab99bb8411b2b8a5d，与正式input、analysis及封存盲答一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "正式input、analysis、封存盲答、7条证据标识、PNG源图、正式WebP及本复核均锚定第042题，题干、选项键、选项文本和顺序一致。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份为author:q042-language-hierarchy-finish-20260715，复核者及封存身份为reviewer:q042-strict-blind；封存盲答声明authorAnalysisRead=false、authorIdentityKnown=false，作者与复核者角色分离。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "作者逐项覆盖A高级语言、B汇编语言、C传统机器语言和D微程序机器级，准确给出题给四项的稳定相对顺序D<C<B<A，并明确六层模型还可能另有第6级应用语言，结论没有泛化为所有模型的绝对顶层。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "计算机系统语言层次结构、虚拟机器、微程序机器级、传统机器级与ISA、汇编语言机器级、高级语言机器级、操作系统虚拟机、翻译/编译/汇编、解释与仿真共9个术语均包含定义、机制、边界和关联概念，并处理硬布线及跨级翻译等边界。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "7条证据均可由sourceId、HTTPS来源、物理页码、章节标题和本地相对路径回溯。三份PDF实测哈希分别为sha256:bdcb623d21baba16d7517f3d8cb5c1562f29900345491223f5ce6e4081172fa9、sha256:b58e59dc3d7897b240ff59a3ea6994d7e9893c48eb214107d7c86e94fa45fce8和sha256:822938c96a200dcd2e5106f55cc5a1c3b40f98879b8c3c2e94627013968cfd6b，与analysis及source-catalog一致；7个excerptSha256逐条重算全部一致，指定页面渲染后摘录均可定位。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "出版社五层表直接给出D=M0、C=M1、B=M3、A=M4；另一出版社教材给出D=第1级、C=第2级、B=第4级、A=第5级及更高的第6级应用语言，并明确传统机器指令可由微程序解释或由硬件直接实现；高校课件独立复核编译、汇编、微指令解释和硬件执行链。证据充分支持A为题给四项中最高。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "生图板书把四个选项绑定为连续实体阶梯，并同时使用代码/指令实体、寄存器与ALU、控制存储器、门电路、翻译齿轮、操作系统虚线桥、编号刻度尺和方向箭头，覆盖hierarchy、comparison、process、structure、entities及relationships，不是装饰性文字海报。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "PNG源图与正式WebP均存在且可解码，尺寸均为1600×1000、sRGB、无透明通道。PNG实测哈希sha256:f867e7456dc10032cdad8e341b50c638cc0286929694e001f2cc221914d83d61，WebP实测哈希sha256:eeb2f1e3f5bc0beebe8c2da0de71209943b7ebb00ca0aecadb9dadc975eb3bf4，均与analysis声明一致；生成提示文件存在且路径匹配。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "PNG与WebP目视语义一致，严格把D微程序置底、C传统机器ISA置其上、B汇编再上、A高级语言置顶并标注题给四项中最高；图中还正确呈现编译可到汇编或更低层、汇编到机器指令、采用微码时的微程序解释、硬件执行微指令、硬布线可绕过微程序级、操作系统层未列及五层/六层编号差异，未把层级高误写为速度快。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "input.sourceAnswer、analysis中的originalAnswer/proposedAnswer/gradingAnswer、封存独立答案以及板书结论均为A；作者和盲审复核者一致，答案表示没有分歧或静默变更。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "analysis明确记录原答案A、建议答案A、计分答案A和confirmed状态，correction.required=false，且原答案与新答案均保留为A；不存在需要第三方裁决的答案纠错、冲突或题干歧义。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "analysis、提示词及资产元数据未包含HTML、仓库外绝对路径、隐私信息、凭据或不安全URL；本地证据路径均为仓库相对路径，外部来源均使用HTTPS并由source-catalog限定用途。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:f0f016e60ec74a5410e35dac4914422f53744b384e18cdb66b967a9d8e9dec24",
+    "independentAnswerContentHash": "sha256:e9b02a72c99031ad116eac9d2b2b2d2b23a6ed5478b776a2a44760ea3eeed0de",
+    "reviewContentHash": "sha256:0c651758f3288368afabfbea374517749d90c155f1167a5a7e21356ef6ff20be",
+    "reviewedContentHash": "sha256:f0f016e60ec74a5410e35dac4914422f53744b384e18cdb66b967a9d8e9dec24",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-15T06:22:14.409Z"
+}

@@ -1,0 +1,21 @@
+第201题证据包：ImageNet项目全量与ILSVRC竞赛子集的数量级边界
+
+来源1：ImageNet 官方下载页
+URL：https://www.image-net.org/download.php
+定位：Download ImageNet Data / 当前索引统计
+摘录：14,197,122 images, 21841 synsets indexed.
+核验说明：ImageNet项目当前公开索引约1419.7万张图像，数量级是“千万张”，对应C。该数字是项目全量索引统计，不应与某届竞赛训练子集混同。
+
+来源2：ImageNet Large Scale Visual Recognition Challenge 2013 官方页
+URL：https://www.image-net.org/challenges/LSVRC/2013/
+定位：Dataset / Classification task
+摘录：The training data is a subset of ImageNet containing the 1000 categories and 1.2 million images.
+核验说明：约120万张是ILSVRC分类竞赛训练子集，数量级是“百万张”，只能解释为什么B具有迷惑性，不能替代“ImageNet项目”全量口径。
+
+来源3：Deng et al., ImageNet: A Large-Scale Hierarchical Image Database, CVPR 2009
+URL：https://doi.org/10.1109/CVPR.2009.5206848
+定位：Abstract / early release statistics
+摘录：The current version of ImageNet consists of 12 subtrees with 3.2 million cleanly labeled images spread over 5247 categories.
+核验说明：2009年论文中的早期版本约320万张，说明ImageNet规模随版本持续扩充；本题没有给年份时，应明确采用题库课程常见的全项目数量级而非把某个历史快照写成永恒定值。
+
+结论边界：本题按“ImageNet项目全量”选C（千万张）；若题干明确写“ILSVRC训练集”，才落到B（百万张）。

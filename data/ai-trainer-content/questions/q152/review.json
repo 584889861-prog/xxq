@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 152,
+  "inputContentHash": "sha256:eefa882b06d92d5168e2d1ab35322ac864a66574fa128ce311957b6314380c76",
+  "authorAgent": "author:q152-audio-segmentation-correction",
+  "reviewerAgent": "reviewer:q152-blind-review",
+  "reviewedContentHash": "sha256:7b1dca8757b0936dae8ecb0d9b335355e3bf3f815d9b67fb61c42b8d77982a62",
+  "independentAnswerDocumentHash": "sha256:fd2f5741a5ca824e30e25076599b5cc39d4b84f463326f6365a258e5b274e43a",
+  "independentAnswer": "B",
+  "authorProposedAnswer": "B",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "输入承诺哈希与题目一致。"},
+    "questionNumberMatches": {"passed": true, "notes": "题号均为152。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "author与reviewer身份不同。"},
+    "optionCoverageComplete": {"passed": true, "notes": "四个选项均有取舍说明。"},
+    "terminologyComplete": {"passed": true, "notes": "分割、翻译、瞄点、合并均作语义区分。"},
+    "evidenceTraceable": {"passed": true, "notes": "阿里云PAI与NIST来源可追溯。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "官方定义直接支持音频分割为波形切片并匹配标签。"},
+    "visualConceptBound": {"passed": true, "notes": "板书以波形时间轴和标签卡呈现分割语义。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "1600×1000源PNG与发布WebP均存在，路径及SHA-256已通过analysis阶段资产校验。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "视觉对比准确表达分割与翻译、合并差异。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "分析、证据、板书和答案均指向B。"},
+    "correctionAuditComplete": {"passed": true, "notes": "原答案A、新答案B、修正理由及q152-evidence-02/04/06均已登记；本门禁通过不替代第三方裁决。"},
+    "noUnsafeContent": {"passed": true, "notes": "未发现不安全内容。"}
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "B",
+    "reason": "独立盲答与作者修正一致为B；阿里云PAI直接定义音频分割为按波形切段并匹配标签，NIST独立区分Speaker Segmentation与STT，四项边界及视觉语义完整。批准内容复核不替代后续第三方纠错裁决。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-16T13:05:00.000Z"
+}

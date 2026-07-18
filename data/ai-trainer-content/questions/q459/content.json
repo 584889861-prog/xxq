@@ -1,0 +1,554 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 459,
+  "inputContentHash": "sha256:2d152740cbe2e0bc6a63cb9119ec81b1c525499bc94b2f45bc9c65087523c231",
+  "authorAgent": "author:q459_embedding_20260714",
+  "reviewerAgent": "reviewer:q459_blind_20260714",
+  "adjudicatorAgent": "adjudicator:q459_20260714",
+  "status": "ambiguous",
+  "originalAnswer": "B",
+  "authorAnswer": null,
+  "reviewerAnswer": null,
+  "finalAnswer": null,
+  "gradingAnswer": null,
+  "correction": {
+    "required": false,
+    "originalAnswer": "B",
+    "newAnswer": null,
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "机器学习与深度学习",
+    "knowledgePoint": "Embedding 输出、聚合操作与分类头的边界",
+    "secondaryChapter": "自然语言处理与表示学习",
+    "difficulty": "中等",
+    "tags": [
+      "人工智能训练师初赛",
+      "Embedding",
+      "张量形状",
+      "序列分类",
+      "Token分类",
+      "聚合",
+      "分类头",
+      "logits",
+      "概率"
+    ]
+  },
+  "explanation": {
+    "examPoint": "考查 Embedding 是表示层而不是分类结果，并要求根据分类粒度和张量形状判断是否需要聚合与分类头；核心是区分“直接作为分类器的特征输入”和“Embedding 本身直接给出分类结果”这两种不同命题。",
+    "reasoningSteps": [
+      "先拆解题干中的三个对象：Embedding 层输出的是表示向量；分类任务可能是单对象、逐 token 或整段序列分类；“直接”既可能指紧接分类头，也可能指无需任何后续模块。题干没有固定后两项。",
+      "核对 Embedding 的职责。Keras 将其定义为把整数索引变成固定维稠密向量，PyTorch 也说明输出是在输入形状后追加 embedding_dim；因此输出保留了单对象或序列的粒度，不会自动成为类别分数。",
+      "分析整段序列单标签分类。二维 token 索引(B,L)经过 Embedding 常得到(B,L,D)，其中每个位置都有一个D维向量。要得到每个样本一个标签，通常先通过 pooling、attention、CLS 表示、RNN 等把序列轴汇总，再用分类头映射到C个类别。",
+      "分析单对象分类。若一个样本只有一个离散ID，Embedding 可以形成(B,D)特征；只要D与 Linear 或 Dense 的输入维匹配，该张量可以直接送入分类头得到(B,C) logits。这里成立的是“直接用作分类器输入”，不是“Embedding 自己完成分类”。",
+      "分析逐 token 分类。PyTorch Linear 保留除最后一维外的轴，因此(B,L,D)可直接接D到C的线性层，得到(B,L,C) token logits。该路径不需要先做样本级聚合，但仍然包含独立分类头，也不会输出一个整段序列标签。",
+      "区分输出阶段。分类头产生的 logits 是未归一化分数，之后通常再通过 softmax 或 sigmoid 得到概率；Embedding 向量、logits、概率和最终标签属于不同语义层级，不能混写。",
+      "综合判定：若按常见序列分类考试意图并把“直接”理解为省略聚合和分类头，B合理；若按单对象或逐 token 任务并允许紧接分类头，A也合理。由于题干未限定条件，正式评分应标记为ambiguous。"
+    ],
+    "terminology": [
+      {
+        "term": "Embedding",
+        "definition": "Embedding 是把词、类别或其他离散ID映射到可训练或预训练稠密向量的表示层。",
+        "mechanism": "层内部维护大小通常为V乘D的矩阵，输入索引选择对应行；训练时梯度可更新被使用的向量，使相似对象在表示空间中形成可利用的结构。",
+        "boundary": "Embedding 输出是特征表示，不是类别标签、logits 或概率；它能否紧接分类头取决于输入粒度、输出形状和任务目标。",
+        "relatedConcepts": [
+          "词向量",
+          "类别嵌入",
+          "查表操作",
+          "表示学习",
+          "嵌入维度"
+        ]
+      },
+      {
+        "term": "shape（张量形状）",
+        "definition": "张量形状描述每个轴的长度，例如B表示批量大小、L表示序列长度、D表示特征维度、C表示类别数。",
+        "mechanism": "Embedding 通常在输入索引张量的末尾追加D维，Linear 通常只变换最后一维并保留前面的批量轴或序列轴。",
+        "boundary": "形状兼容只说明张量可以进入某层，不等于语义已经满足任务目标；(B,L,C)是逐位置分数，不能自动当作(B,C)的序列级分数。",
+        "relatedConcepts": [
+          "张量秩",
+          "批量轴",
+          "序列轴",
+          "特征轴",
+          "广播"
+        ]
+      },
+      {
+        "term": "aggregation（聚合）",
+        "definition": "聚合是把多个 token 或时间步的表示合成为一个或若干任务所需表示的过程。",
+        "mechanism": "模型可对序列轴求平均或最大值，也可用注意力、CLS 状态、RNN 末状态等根据上下文计算样本级向量。",
+        "boundary": "单对象分类没有序列轴时不需要序列聚合，逐 token 分类也通常保留序列轴；聚合主要用于需要每个序列一个输出的任务。",
+        "relatedConcepts": [
+          "池化",
+          "注意力",
+          "CLS表示",
+          "序列编码器",
+          "样本级表示"
+        ]
+      },
+      {
+        "term": "pooling（池化）",
+        "definition": "池化是在指定轴上使用平均、最大值等规则压缩多个位置表示的聚合方法。",
+        "mechanism": "对(B,L,D)沿L轴执行全局平均池化可得到(B,D)，掩码池化还会排除 padding 位置对统计量的影响。",
+        "boundary": "简单池化可能丢失词序和细粒度交互；有 padding 时若不处理掩码会引入偏差，也不是所有序列任务都必须使用池化。",
+        "relatedConcepts": [
+          "平均池化",
+          "最大池化",
+          "掩码",
+          "降维",
+          "全局池化"
+        ]
+      },
+      {
+        "term": "attention（注意力）",
+        "definition": "注意力是根据查询与键的相关性为不同位置分配权重，再对值向量加权组合的机制。",
+        "mechanism": "在分类中可学习哪些 token 对当前样本标签更重要，并将加权后的信息形成任务相关表示或更新每个位置的上下文化表示。",
+        "boundary": "注意力不是概率分类头；注意力权重描述信息组合，不等同于类别概率，也不能保证天然可解释。",
+        "relatedConcepts": [
+          "查询",
+          "键",
+          "值",
+          "自注意力",
+          "加权汇总"
+        ]
+      },
+      {
+        "term": "CLS 表示",
+        "definition": "CLS 表示通常指 Transformer 在特殊分类标记位置产生的上下文化隐藏状态，常被作为序列级摘要使用。",
+        "mechanism": "模型让CLS位置通过多层自注意力与其他 token 交互，再把该位置的最终隐藏状态送入线性分类头。",
+        "boundary": "CLS 不是裸 Embedding 查表结果，也不是所有模型都提供或必须使用；即便取得CLS表示，仍通常需要分类头生成 logits。",
+        "relatedConcepts": [
+          "特殊标记",
+          "Transformer",
+          "上下文化表示",
+          "池化输出",
+          "序列摘要"
+        ]
+      },
+      {
+        "term": "classifier head（分类头）",
+        "definition": "分类头是把上游特征映射到类别空间的任务模块，最简单形式是输出维度为C的 Linear 或 Dense 层。",
+        "mechanism": "分类头对输入表示做仿射变换，可再叠加非线性、dropout 或多层感知机，最终为每个类别产生一个 logit。",
+        "boundary": "分类头与 Embedding 是不同职责的层；即使二者相邻，也不能说 Embedding 本身已经输出分类结果。",
+        "relatedConcepts": [
+          "线性层",
+          "全连接层",
+          "类别空间",
+          "多层感知机",
+          "任务头"
+        ]
+      },
+      {
+        "term": "logits",
+        "definition": "logits 是分类头输出的未归一化实数分数，每个分量对应一个类别或一个二元标签。",
+        "mechanism": "训练时交叉熵等损失常直接接收 logits 并在数值稳定的实现中完成 softmax 或 sigmoid 相关计算。",
+        "boundary": "logits 可以为负且不要求和为1，因此不是概率；Embedding 向量也不因维度等于类别数就自动获得 logits 的任务语义。",
+        "relatedConcepts": [
+          "交叉熵",
+          "类别分数",
+          "softmax",
+          "sigmoid",
+          "决策边界"
+        ]
+      },
+      {
+        "term": "probability（概率）",
+        "definition": "分类概率是对 logits 进行适当归一化后得到的取值，表示模型在既定输出假设下对类别或标签的置信分配。",
+        "mechanism": "互斥多分类通常用 softmax 使C个值非负且和为1，多标签或二分类通常逐项使用 sigmoid 映射到0至1。",
+        "boundary": "概率是分类头之后的输出解释，不是 Embedding 的固有属性；模型概率还可能需要校准，不能直接等同于真实世界频率。",
+        "relatedConcepts": [
+          "softmax",
+          "sigmoid",
+          "多分类",
+          "多标签分类",
+          "概率校准"
+        ]
+      },
+      {
+        "term": "token classification（逐 Token 分类）",
+        "definition": "逐 token 分类为序列中的每个位置分别预测类别，例如命名实体识别中的实体标签。",
+        "mechanism": "模型保留序列轴，将每个位置的D维表示通过共享分类头映射为C维，从(B,L,D)得到(B,L,C)。",
+        "boundary": "逐 token 输出不是每个序列一个标签；padding 位置通常需要掩码，标签对齐还要处理子词切分。",
+        "relatedConcepts": [
+          "命名实体识别",
+          "序列标注",
+          "子词对齐",
+          "掩码损失",
+          "位置级logits"
+        ]
+      },
+      {
+        "term": "sequence classification（序列分类）",
+        "definition": "序列分类为整个句子、文档或时间序列预测一个或多个样本级标签。",
+        "mechanism": "模型先把多个位置的表示汇总为样本级向量，再由分类头产生(B,C) logits，并按任务选择 softmax 或 sigmoid。",
+        "boundary": "序列分类不必只采用一种聚合方法，但必须解决从序列轴到样本级输出的语义映射；直接对每个 token 产生分数并不等于完成序列分类。",
+        "relatedConcepts": [
+          "文本分类",
+          "情感分析",
+          "序列到向量",
+          "样本标签",
+          "分类池化"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "partially-correct",
+        "reason": "若“直接用于”指把 Embedding 向量直接送入一个分类头，且任务是单对象分类或逐 token 分类，A可以成立：PyTorch 的 Embedding 与 Linear 形状规则允许(B,D)到(B,C)或(B,L,D)到(B,L,C)。但分类结果来自后续 Linear 或 Dense，Embedding 本身仍不是 logits 或概率；对整段序列单标签分类还通常缺少聚合，因此A不能作为无条件答案。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "partially-correct",
+        "reason": "若“直接”指不经过任何聚合和分类头就由 Embedding 完成分类，或默认任务是整段序列单标签分类，B成立：常见(B,L,D)输出需要先形成样本级表示再接分类头。不过单对象与逐 token 分类确实可以把 Embedding 张量直接作为分类头输入，所以B也不能覆盖题干所有合理情形。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "离散索引到稠密向量的查表映射",
+      "批量轴、序列轴、特征轴与类别轴",
+      "序列到向量的池化和注意力聚合",
+      "CLS状态与裸Embedding输出的区别",
+      "单对象、逐Token与序列级分类粒度",
+      "Linear层对最后一维的变换规则",
+      "分类头、logits、概率与标签的输出层级",
+      "padding掩码与子词标签对齐",
+      "softmax多分类与sigmoid多标签分类"
+    ],
+    "commonPitfalls": [
+      "把“向量可以作为分类特征”误写成“向量本身就是分类结果”，遗漏独立分类头。",
+      "只看最后一维D与分类头输入兼容，不检查输出仍保留序列轴L。",
+      "把逐token的(B,L,C) logits当成整段序列的(B,C) logits。",
+      "认为所有分类任务都必须池化，忽略单对象和逐token任务不需要样本级聚合。",
+      "把CLS位置的上下文化隐藏状态与Embedding层对CLS索引的初始查表向量混为一谈。",
+      "把logits直接称为概率，遗漏softmax或sigmoid及对应的互斥类别、多标签假设。",
+      "看到题库原答案B就默认题干已限定序列分类，而没有审计“直接”的语义和任务粒度。"
+    ],
+    "memoryAid": "先问三件事：分类谁、张量什么形状、“直接”是否允许分类头。Embedding负责表示，聚合负责从序列到样本，分类头负责产生logits，softmax或sigmoid才产生概率。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q459-evidence-00",
+      "sourceId": "shenzhen-2026-theory-question-bank-500",
+      "evidenceUse": "question-provenance",
+      "sourceUrl": "https://hrss.sz.gov.cn/tzgg/content/post_12861257.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "通知正文"
+      },
+      "excerpt": "决定开展人工智能训练师项目职业技能竞赛。现公布竞赛实施方案、技术文件，请结合实际组织开展。",
+      "excerptSha256": "sha256:9ecdf4992eaecc1f22474154d076313af5ad9603d37ca7d7454226eeb8af003c",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-13T10:45:00+08:00",
+      "usageBoundary": "只用于记录当前500题数据可能与深圳人工智能训练师竞赛技术文件相关；通知页没有直接展示第459题文本、逐题答案或可核验的官方题库文件，因此不能支撑答案B。",
+      "supportsClaims": [
+        "当前题库与官方竞赛之间仅建立来源线索",
+        "题库参考答案B必须与独立技术资料分开审计"
+      ]
+    },
+    {
+      "evidenceId": "q459-evidence-01",
+      "sourceId": "tensorflow-keras-embedding-api",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/api_docs/python/tf/keras/layers/Embedding",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "tf.keras.layers.Embedding"
+      },
+      "excerpt": "Turns positive integers (indexes) into dense vectors of fixed size.",
+      "excerptSha256": "sha256:fa2c008a44a9e84da7774569a745b6c1bf042989fbd55c4d673cfac3ac18d597",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T02:54:20.377+08:00",
+      "usageBoundary": "用于界定 Embedding 的直接职责是把整数索引映射成固定维稠密向量，而不是输出类别、logits 或概率；该定义本身不规定下游任务必须采用哪种架构。",
+      "supportsClaims": [
+        "Embedding 输出首先是稠密表示",
+        "Embedding 本身不等同于分类结果"
+      ]
+    },
+    {
+      "evidenceId": "q459-evidence-02",
+      "sourceId": "tensorflow-keras-embedding-api",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/api_docs/python/tf/keras/layers/Embedding",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Output shape"
+      },
+      "excerpt": "Output shape: 3D tensor with shape: (batch_size, input_length, output_dim).",
+      "excerptSha256": "sha256:cf6b57780847a1de095d02f88a8c6f11119b0a988585f32a571985cfcf0d1fda",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T02:54:20.377+08:00",
+      "usageBoundary": "用于证明 Keras 常见二维序列输入产生保留序列长度轴的三维输出，因而不能不加说明地当成每个样本一个类别向量；该形状说明不排除单索引任务或其他框架支持不同输入秩。",
+      "supportsClaims": [
+        "常见序列 Embedding 输出形状为批量、序列长度和嵌入维度三轴",
+        "序列轴不会由 Embedding 自动消失"
+      ]
+    },
+    {
+      "evidenceId": "q459-evidence-03",
+      "sourceId": "tensorflow-word-embeddings-tutorial",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/text/tutorials/word_embeddings",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Using the Embedding layer"
+      },
+      "excerpt": "You could use an RNN, Attention, or pooling layer before passing it to a Dense layer.",
+      "excerptSha256": "sha256:59c83393b42cef00ed9ed3d64119cdbbd431428a7923d0b01328869876540218",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T02:54:20.377+08:00",
+      "usageBoundary": "用于支撑序列级任务常先用 RNN、Attention 或 pooling 形成适合 Dense 的表示；这些是常用方法而非穷举，不能据此要求单对象或逐 token 分类也先做样本级聚合。",
+      "supportsClaims": [
+        "序列级单标签分类通常在 Dense 前进行序列处理或聚合",
+        "原答案B只在特定序列分类语义下合理"
+      ]
+    },
+    {
+      "evidenceId": "q459-evidence-04",
+      "sourceId": "pytorch-embedding-2-13",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pytorch.org/docs/2.13/generated/torch.nn.Embedding.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Shape"
+      },
+      "excerpt": "Output: (*, H), where * is the input shape and H=embedding_dim",
+      "excerptSha256": "sha256:11cba6345ebd6311b66b79d97685cea6cc3fef15c1532417e0de4cbdba1c9f43",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T02:54:20.377+08:00",
+      "usageBoundary": "用于证明 PyTorch Embedding 保留输入索引的全部轴并追加H维；该规则说明单对象和序列会得到不同粒度的表示，但不说明输出已经具备概率或标签语义。",
+      "supportsClaims": [
+        "Embedding 输出形状由输入粒度决定",
+        "单对象输入可得到适合分类头的二维表示",
+        "序列输入仍保留序列轴"
+      ]
+    },
+    {
+      "evidenceId": "q459-evidence-05",
+      "sourceId": "pytorch-linear-2-13",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pytorch.org/docs/2.13/generated/torch.nn.Linear.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Shape"
+      },
+      "excerpt": "Output: (*, H_out) where all but the last dimension are the same shape as the input and H_out=out_features.",
+      "excerptSha256": "sha256:cb1ce7a31c94c745868394eda2744abc2b25c639eff5c833abc01a00ccd69352",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T02:54:20.377+08:00",
+      "usageBoundary": "用于证明 Embedding 的最后一维与 in_features 匹配时可直接接 Linear：二维输入产生样本级 logits，三维输入产生逐 token logits。Linear 仍是独立分类头，三维输出不会自动聚合成一个序列标签。",
+      "supportsClaims": [
+        "单对象 Embedding 可以直接作为线性分类头输入",
+        "逐 token 分类可以保留序列轴直接变换最后一维",
+        "形状兼容不等于 Embedding 本身完成分类"
+      ]
+    },
+    {
+      "evidenceId": "q459-evidence-06",
+      "sourceId": "huggingface-bert-classification-models",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://huggingface.co/docs/transformers/model_doc/bert",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "BertForSequenceClassification"
+      },
+      "excerpt": "Bert Model transformer with a sequence classification/regression head on top (a linear layer on top of the pooled output) e.g. for GLUE tasks.",
+      "excerptSha256": "sha256:3ee726c594978964a6b002d3872ebf66c726b914f5220bbbe926710cc2a2e0e0",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T02:54:20.377+08:00",
+      "usageBoundary": "用于给出序列分类使用 pooled output 加线性头的官方实现例子；BERT 的 pooled output 是上下文化后的模型输出，不是裸 Embedding 层，因此这里只支撑分类粒度与分类头边界。",
+      "supportsClaims": [
+        "序列分类通常对聚合后的输出添加线性分类头",
+        "分类头是表示之后的独立任务模块"
+      ]
+    },
+    {
+      "evidenceId": "q459-evidence-07",
+      "sourceId": "stanford-cs331b-representation-learning-2017",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://web.stanford.edu/class/cs331b/2017/index.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Course Description"
+      },
+      "excerpt": "This mathematical form is then used by subsequent steps (eg a classifier) to produce an outcome.",
+      "excerptSha256": "sha256:cd8add134b9f6698ad2d298c2708637eb3b9c3beacbfcfc12b930aa14c67e160",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T02:54:20.377+08:00",
+      "usageBoundary": "用于区分表示与后续分类器：表示向量可以成为分类器输入，但结果由后续步骤产生。该课程描述属于通用表示学习，不能单独决定文本序列是否需要 pooling、attention 或CLS聚合。",
+      "supportsClaims": [
+        "Embedding 等表示可以作为后续分类器的输入",
+        "表示向量与分类器产生的结果是两个阶段",
+        "题干中“用于分类”和“完成分类”不能混同"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "Embedding 矩阵查表与三维输出",
+        "teachingPurpose": "先把离散ID到稠密表示的职责和(B,L,D)形状画清，避免学习者把查表输出当成类别结果。",
+        "visualElement": "左侧由Token IDs [12,7,45,9]和(B,L)形状进入V乘D矩阵，高亮选中行并用箭头汇成蓝色序列向量(B,L,D)。"
+      },
+      {
+        "concept": "序列级分类分支",
+        "teachingPurpose": "展示整段序列单标签分类需要解决序列轴汇总，并把聚合、分类头、logits和概率分成连续阶段。",
+        "visualElement": "上方分支由(B,L,D)依次经过黄色Pooling、Attention、CLS或RNN聚合框、样本表示(B,D′)、紫色Dense或Linear分类头、(B,C) logits和Softmax或Sigmoid。"
+      },
+      {
+        "concept": "单对象直接接分类头分支",
+        "teachingPurpose": "说明A在“直接作为分类器输入”的条件语义下有真实适用场景，同时保留分类头这一必要模块。",
+        "visualElement": "中部第一条蓝紫流程把单个ID的Embedding (B,D)直接连接到Linear D到C，再连接(B,C) logits和类别概率。"
+      },
+      {
+        "concept": "逐Token直接接分类头分支",
+        "teachingPurpose": "通过保留序列轴的(B,L,C)输出区分逐token分类与整段序列分类。",
+        "visualElement": "中部第二条流程把Token Embedding (B,L,D)连接到逐位置Linear，再得到Token logits (B,L,C)与逐位置预测标签。"
+      },
+      {
+        "concept": "“直接”的语义分叉",
+        "teachingPurpose": "把题干歧义显式化，防止把能进入分类器、Embedding本身就是概率和序列无需聚合三种命题混为一谈。",
+        "visualElement": "右侧语义框用绿色勾表示直接作为分类器输入有条件成立，红叉表示Embedding本身就是类别或概率不成立，橙色警告表示序列不聚合通常不能得到单一标签。"
+      },
+      {
+        "concept": "A/B 条件矩阵",
+        "teachingPurpose": "按任务粒度、Embedding形状、聚合要求和分类头逐项给出条件结论，而不是孤立背诵A或B。",
+        "visualElement": "左下矩阵并列单对象、逐Token、序列单标签和Embedding自身等于概率四行，对应条件下A、常规意图B或B。"
+      },
+      {
+        "concept": "Embedding、logits与probability层级",
+        "teachingPurpose": "建立表示、分类分数和归一化概率之间的方向关系，纠正输出术语混用。",
+        "visualElement": "底部定义条与主流程箭头共同标出Embedding是稠密向量、Classifier Head产生logits、Probability由logits经Softmax或Sigmoid得到。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.tensorflow.org/api_docs/python/tf/keras/layers/Embedding",
+          "decision": "rejected",
+          "reason": "官方API页准确给出Embedding定义和输出形状，但没有序列级、单对象、逐token三条分类路径，也没有解释“直接”的两种语义。"
+        },
+        {
+          "sourceUrl": "https://www.tensorflow.org/text/tutorials/word_embeddings",
+          "decision": "rejected",
+          "reason": "官方教程能展示序列表示经RNN、Attention或pooling再接Dense的路径，但不能同时覆盖单对象直接接分类头、逐token输出和A/B条件矩阵。"
+        },
+        {
+          "sourceUrl": "https://docs.pytorch.org/docs/2.13/generated/torch.nn.Embedding.html",
+          "decision": "rejected",
+          "reason": "Embedding API只描述查表和形状，必须与独立Linear页面组合才能推导直接接分类头的形状关系，页面本身没有完整教学图。"
+        },
+        {
+          "sourceUrl": "https://huggingface.co/docs/transformers/model_doc/bert",
+          "decision": "rejected",
+          "reason": "BERT文档分别提供序列分类和token分类头说明，但依赖BERT上下文化输出，无法直接作为裸Embedding层语义、通用形状和歧义判断的一体化图。"
+        },
+        {
+          "sourceUrl": "https://web.stanford.edu/class/cs331b/2017/index.html",
+          "decision": "rejected",
+          "reason": "高校课程页用文字区分表示与后续分类器，缺少张量形状、聚合流程、logits与概率阶段以及本题A/B条件化对比。"
+        }
+      ],
+      "rejectionSummary": "检索到的官方框架文档和高校课程资料分别覆盖Embedding定义、形状、序列聚合或分类头，但没有一张现成教学图能同时呈现矩阵查表、序列级分支、单对象分支、逐token分支、“直接”的语义框、A/B条件矩阵以及Embedding、logits、probability的层级，因此采用独立生成板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q459/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q459/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:81ae12aa2da00d08930190d1334f60c89874c37acef1f7eefb9ec58969e5a0f3",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "structure",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q459-teaching.webp",
+    "publishedWebpSha256": "sha256:520ac83dc533ff119172fa777e832b38f6effb4e37da3438cbd8de6eecc66624",
+    "instructionalSummary": "板书先用Token IDs、V乘D矩阵查表和(B,L,D)序列向量建立Embedding表示边界，再并列整段序列经聚合与分类头、单对象直接接Linear、逐token直接接Linear三条路径；右侧语义框和下方A/B条件矩阵将“作为分类器输入”与“Embedding本身完成分类”分开，最后用主流程和定义条严格区分Embedding、logits与probability，并把唯一可靠结论落在题干条件不足的ambiguous状态。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "作者分析与封存盲答记录的不可变输入哈希完全一致，均为题目459的指定输入哈希。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "作者分析、封存盲答和本复核文档的题号均为459。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份author:q459_embedding_20260714与复核者身份reviewer:q459_blind_20260714不同，作者和独立复核角色已分离。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A、B两个选项均有独立结论与条件化理由：A在Embedding作为单对象或逐token分类头输入时可以成立；B在“直接”表示无需聚合和分类头，或按常规整段序列单标签分类理解时成立。两项均标记为partially-correct，并明确不能形成无条件唯一答案。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "Embedding、张量形状、聚合、池化、注意力、CLS表示、分类头、logits、概率、逐Token分类和序列分类共十一个术语均包含定义、机制、边界和关联概念，完整覆盖表示到分类输出的专业层级。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "八条证据均包含evidenceId、sourceId、HTTPS地址、定位信息、短摘录、摘录SHA-256、检索时间和用途边界，八个摘录哈希复算全部一致。六个answer-fact来源在来源目录中均为available并允许对应用途；深圳通知仅为unverified的question-provenance，分析未越界用于判定答案。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "TensorFlow Embedding文档支持索引到稠密向量及常见三维序列输出；TensorFlow词嵌入教程支持序列经RNN、Attention或pooling后再进入Dense；PyTorch Embedding与Linear形状规则支持保留输入粒度并只变换最后一维；Hugging Face BERT文档分别展示pooled output上的序列分类头和hidden states上的token分类头；Stanford课程页明确区分表示与后续分类器。各证据边界准确，没有把特定架构外推为所有任务。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "教学图的七组概念绑定覆盖Embedding矩阵按行查表与三维输出、整段序列分类、单对象分类、逐Token分类、“直接”的语义分叉、A/B条件矩阵以及Embedding、logits和probability层级，均直接服务本题考点。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "生图提示词、PNG源图和正式WebP均存在；PNG实测哈希为sha256:81ae12aa2da00d08930190d1334f60c89874c37acef1f7eefb9ec58969e5a0f3，WebP实测哈希为sha256:520ac83dc533ff119172fa777e832b38f6effb4e37da3438cbd8de6eecc66624，均与作者声明一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "PNG与WebP视觉内容一致，清楚画出离散ID经矩阵查表形成Embedding、整段序列经聚合形成样本表示、三类任务分别接分类头产生logits，再由Softmax或Sigmoid形成概率。单对象与逐Token分支保留分类头，序列分支保留聚合步骤；语义框和条件矩阵没有把Embedding本身误写成类别或概率，也没有把逐Token输出当作序列级单标签。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "作者候选答案与封存盲答均为null，作者状态和计分答案分别为ambiguous与null；本复核使用ambiguous比较状态并保持gradingAnswer为null，没有静默确认原答案B或改选A。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者明确保留原答案B用于审计，并将proposedAnswer与gradingAnswer置空；correction.required为false，newAnswer、reason均为null且evidenceIds为空，符合未实施答案纠错而转交疑义裁决的审计语义。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "分析、证据、提示词和视觉说明未发现HTML脚本、敏感凭据、密钥或仓库外绝对路径；外部来源均为公开HTTPS地址，仓库资产使用相对路径。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:88f7ba9ad45ac506a59c7b5100c9a475c41c69e3568408b76ab82a5b6e4d46f9",
+    "independentAnswerContentHash": "sha256:3a215011b6d7f61370be59edaf7d08fd154966121da61ddbbe1285be3cc7cb5a",
+    "reviewContentHash": "sha256:c2fcc5a284669bdf805705efcf81978202d02128050050d06a8c72455994143f",
+    "reviewedContentHash": "sha256:88f7ba9ad45ac506a59c7b5100c9a475c41c69e3568408b76ab82a5b6e4d46f9",
+    "adjudicationContentHash": "sha256:65dea8358334dcc046b46aecfa7caed8a166855096714a3ea506531d74e75f1f"
+  },
+  "resolvedAt": "2026-07-14T03:23:06+08:00"
+}

@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 23,
+  "inputContentHash": "sha256:e98128c2fb2329f9226bcd4d2381432479f2830216f43b1001c62c8a3b686a51",
+  "authorAgent": "author:codex-q023-20260714",
+  "reviewerAgent": "reviewer:codex-q023-blind-review",
+  "reviewedContentHash": "sha256:58d2f220bbdcf7ef49a9da72e7f2c28d48849a4d3712c0e61174cc8f51c180eb",
+  "independentAnswerDocumentHash": "sha256:d18a2ea8829c2681e2d1764ed0f888b24d7ecbcc26ee5ed312b23e8e170e64dc",
+  "independentAnswer": "D",
+  "authorProposedAnswer": "D",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "临时只读输入、作者分析和封存盲答均登记同一 inputContentHash：sha256:e98128c2fb2329f9226bcd4d2381432479f2830216f43b1001c62c8a3b686a51；analysis 阶段校验未发现输入漂移。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "输入快照、作者分析、封存盲答、视觉文件名和本复核均对应第 23 题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者为 author:codex-q023-20260714，复核者为 reviewer:codex-q023-blind-review，身份和职责分离；独立答案已在读取作者分析、证据和教学图之前完成封存。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "作者逐项覆盖 A 至 D，并先区分单机或任务性能与网络系统能力：A 受处理器、算法和通信开销影响，B 受数值表示与算法影响，C 是本地配置且共享存储不等于本机扩容，D 是联网后形成的资源共享能力。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "计算机网络、资源共享、硬件资源共享、软件资源与网络服务、数据资源共享、身份认证与授权、分布式处理、单机性能与网络能力均包含定义、机制、边界和关联概念，且共同解释正确答案及三个干扰项。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "6 条证据均有稳定 evidenceId、HTTPS 地址、PDF 物理页码、章节、短摘录、获取时间和用途边界；3 个 sourceId 在来源目录中均为 available 且允许 answer-fact。复核阶段从官方地址重新下载三份文件，SHA-256 分别为 sha256:afb3ba45b9432014c5de7099197006329317eceb4db685dd585acecf0c9dc3cc、sha256:6c715b609e7b9b5605634cd2cad5a31d9d9b275049e79a98543a14e2e0869589、sha256:c2464f8e1feca1f94a1c0cbfe9eec16084a0787fe3be7ce8df4ec4c1373ed615，与来源目录一致。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "清华大学出版社 2025 年教材物理第 3 页直接写明资源共享是计算机网络最突出的特点，第 2 至 4 页同时给出网络定义、共享对象、收益和分布式处理边界；另一部清华教材物理第 2 页交叉确认软件、硬件和数据三类共享；西安交通大学课程大纲物理第 188 页把运算速度、运算精度和存储容量列为计算机本身特点。6 条摘录逐字复核且 excerptSha256 全部匹配，足以确认 D 并排除 A、B、C。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书用电脑、手机、工作站、交换机或路由器、打印机、存储服务器、计算服务器、应用服务、文件夹、数据库和模型等实体绑定多用户与三类资源；另以认证授权流程、收益分支和 A 至 D 对比呈现机制与选项边界，不是纯文字海报。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "返工后的源 PNG 与发布 WebP 均为 1672×941。实算源图哈希 sha256:082be64cd1b95139a21e0ec63d145a89809d505e4687cdbe27d478a40a43eea8，发布图哈希 sha256:b0f5fd0a33e75934313abf7d440f3a22d1b8e238286f0cceacd577a9691d30f8，均与 analysis 登记一致；提示词、源图和发布图路径均为受限相对路径。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "返工板书准确表达多用户经网络共同使用硬件、软件和数据，认证与权限控制先于按需访问，D 是网络系统能力而 A、B、C 是单机或任务属性，并保留共享不等于公开、联网不等于自动变快、最突出不等于唯一三条边界。底部“结果／数据返回用户”回线现从共享收益侧沿底部向左延伸，明确避开数据资源框并以箭头返回电脑、手机和工作站所在的用户终端组，原空间语义问题已消除。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "原答案 D、作者 proposedAnswer D、作者 gradingAnswer D、封存独立答案 D 和本复核 gradingAnswer D 完全一致，answerComparison 为 agrees。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "最终答案未改变；correction.required 为 false，originalAnswer 与 newAnswer 均为 D，原因和证据 ID 为空，符合未纠错审计约束。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "作者产物与复核文本未发现 HTML、绝对路径、父目录跳转、明文 HTTP、密钥、Cookie、内部地址或敏感身份信息；证据与视觉路径均符合仓库范围限制。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "D",
+    "reason": "出版社教材直接给出资源共享是计算机网络最突出的特点，另一部教材确认硬件、软件和数据三类共享对象，高校课程大纲把 A、B、C 界定为计算机本身特点；独立盲答、作者结论和原答案均为 D。证据、选项、术语、哈希和返工后板书语义全部通过，原返回箭头端点问题已经消除。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-14T14:29:48.549+08:00"
+}

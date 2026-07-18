@@ -1,0 +1,59 @@
+Use case: scientific-educational
+Asset type: 1600×1000 横版职业技能考试板书
+Primary request: 生成一张中文 PDI 对象层级教学图，解释转换工程级属性与步骤级函数的区别，并完成 A、B、C、D 四选项对比。
+Style/medium: 深蓝黑板底，米白粉笔字，青色表示工程级，橙色表示步骤级；现代、整洁、专业、无品牌 logo。
+Composition/framing: 16:10 横版，顶部标题，中部占主要面积的层级树，底部四选项对比卡与结论条。使用矩形节点、分支线、实体关系和清晰箭头，留足空白，所有文字在缩略图中可读。
+
+顶部标题，严格写：
+“转换工程设置：先看层级，再判断选项”
+
+标题下方居中放根节点：
+“PDI Transformation”
+
+从根节点向下分成左右两个大分支。
+
+左侧大分支用青色边框，标题严格写：
+“工程级：Transformation Properties”
+
+左侧大分支内画三张纵向节点卡，均从工程级节点用箭头连接：
+
+第一张：
+“A  工程名称”
+“Transformation tab”
+“名称 · 文件 · 描述 · 版本”
+
+第二张：
+“B  命名参数”
+“Parameters tab”
+“参数名 · 默认值 · 描述”
+“可供转换内各步骤共享”
+
+第三张：
+“C  日志”
+“Logging tab”
+“连接 · 表名 · 间隔 · 字段”
+
+右侧大分支用橙色边框，标题严格写：
+“步骤级：Step / Expression”
+
+右侧分支内画两个步骤节点，并用箭头表现处理链：
+“输入字段” → “Calculator / Script Step” → “输出字段”
+
+在中间步骤下方严格写：
+“D  函数”
+“选择计算函数 / 插入脚本函数”
+“只配置当前步骤的数据处理逻辑”
+
+在左右分支之间放一个醒目的关系标签：
+“工程级全局设置 ≠ 步骤级局部逻辑”
+
+底部画四张等宽对比卡：
+“A  名称｜属于工程设置”
+“B  参数｜属于工程设置”
+“C  日志｜属于工程设置”
+“D  函数｜不属于工程级属性”
+
+最底部放一条结论条，严格写：
+“答案 D：函数可以用于转换步骤，但不是 Transformation Properties 的工程级设置项”
+
+Constraints: 中文不得出现错字；英文严格保持 Transformation Properties、Transformation tab、Parameters tab、Logging tab、Step / Expression、Calculator / Script Step 的大小写与拼写。必须清楚展示层级、比较、实体关系、处理流程和箭头。不要使用人物、照片、公司 logo、商标图形、红色叉号、复杂纹理或多余装饰。

@@ -50,8 +50,12 @@ test('package-release creates a staging tree with required deploy files', async 
       'apps/web/package.json',
       'data/classified/ai-trainer-question-classification.json',
       'data/classified/question-classification.json',
+      'data/compiled/ai-trainer-structured-explanations.json',
+      'data/ai-trainer-content/reports',
       'data/raw/ai_trainer_preliminary_500_questions.json',
+      'data/raw/images',
       'deploy',
+      'docs/ai-trainer-answer-corrections.md',
       'package-lock.json',
       'package.json',
       'packages/shared/dist',
@@ -71,6 +75,26 @@ test('package-release creates a staging tree with required deploy files', async 
         'utf8',
       ),
       '#!/usr/bin/env bash\nset -Eeuo pipefail\n',
+    );
+    assert.equal(
+      await readFile(
+        path.join(temporaryProjectRoot, 'deploy', '.release-staging', RELEASE_VERSION, 'data', 'raw', 'images', 'ai-trainer-q001-teaching.webp'),
+        'utf8',
+      ),
+      'reviewed-image',
+    );
+    await assert.rejects(
+      readFile(path.join(
+        temporaryProjectRoot,
+        'deploy',
+        '.release-staging',
+        RELEASE_VERSION,
+        'data',
+        'raw',
+        'images',
+        'ai-trainer-q002-teaching.webp',
+      )),
+      (error) => error?.code === 'ENOENT',
     );
   } finally {
     await rm(temporaryProjectRoot, { force: true, recursive: true });
@@ -109,7 +133,11 @@ async function createFakeBuiltProject(projectRoot) {
     'apps/server/dist',
     'apps/web/dist',
     'data/classified',
+    'data/compiled',
+    'data/ai-trainer-content/reports',
     'data/raw',
+    'data/raw/images',
+    'docs',
     'packages/shared/dist',
     'deploy',
   ];
@@ -126,7 +154,21 @@ async function createFakeBuiltProject(projectRoot) {
   await writeFile(path.join(projectRoot, 'apps/web/dist/index.html'), '<div id="root"></div>');
   await writeFile(path.join(projectRoot, 'data/classified/ai-trainer-question-classification.json'), '[]\n');
   await writeFile(path.join(projectRoot, 'data/classified/question-classification.json'), '{}\n');
+  await writeFile(path.join(projectRoot, 'data/compiled/ai-trainer-structured-explanations.json'), '{}\n');
+  await writeFile(
+    path.join(projectRoot, 'data/ai-trainer-content/reports/compiled-manifest.json'),
+    `${JSON.stringify({
+      teachingImages: [{
+        questionNumber: 1,
+        relativePath: 'data/raw/images/ai-trainer-q001-teaching.webp',
+        publicPath: '/question-images/ai-trainer-q001-teaching.webp',
+      }],
+    })}\n`,
+  );
   await writeFile(path.join(projectRoot, 'data/raw/ai_trainer_preliminary_500_questions.json'), '{}\n');
+  await writeFile(path.join(projectRoot, 'data/raw/images/ai-trainer-q001-teaching.webp'), 'reviewed-image');
+  await writeFile(path.join(projectRoot, 'data/raw/images/ai-trainer-q002-teaching.webp'), 'unreviewed-image');
+  await writeFile(path.join(projectRoot, 'docs/ai-trainer-answer-corrections.md'), '# corrections\n');
   await writeFile(path.join(projectRoot, 'packages/shared/package.json'), '{"name":"@xqq-study/shared"}\n');
   await writeFile(path.join(projectRoot, 'packages/shared/dist/index.js'), 'export {};\n');
   await writeFile(path.join(projectRoot, 'deploy/deploy-host.sh'), '#!/usr/bin/env bash\r\nset -Eeuo pipefail\r\n');

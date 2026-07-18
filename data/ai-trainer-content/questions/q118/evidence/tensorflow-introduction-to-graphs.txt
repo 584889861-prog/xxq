@@ -1,0 +1,20 @@
+Source: TensorFlow Core, “Introduction to graphs and tf.function”
+Publisher: TensorFlow
+URL: https://www.tensorflow.org/guide/intro_to_graphs
+Status: Current official TensorFlow guide
+Retrieved: 2026-07-16
+
+[Verbatim evidence — What are graphs? — eager execution]
+In the previous three guides, you ran TensorFlow eagerly. This means TensorFlow operations are executed by Python, operation by operation, and return results back to Python.
+
+[Verbatim evidence — What are graphs? — graph execution]
+Graph execution means that tensor computations are executed as a TensorFlow graph, sometimes referred to as a tf.Graph or simply a "graph."
+
+[Verbatim evidence — What are graphs? — graph contents]
+Graphs are data structures that contain a set of tf.Operation objects, which represent units of computation; and tf.Tensor objects, which represent the units of data that flow between operations.
+
+[Verbatim evidence — tf.function]
+The underlying PolymorphicFunction encapsulates several tf.Graphs behind one API. That is how a tf.function is able to give you the benefits of graph execution, like speed and deployability.
+
+[Use boundary]
+This guide is used to distinguish eager execution from graph execution and to identify tf.Operation and tf.Tensor roles. It does not say that every Python statement becomes a graph node; the same guide states that Python-specific logic may require AutoGraph conversion.

@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 119,
+  "inputContentHash": "sha256:a63363175175d71466dce01df2d41d58a3778557fa6879221b2c5f33246631ac",
+  "authorAgent": "author:q119-tensorflow-computation-representation-20260716",
+  "reviewerAgent": "reviewer:q119-zero-contact-blind-20260716",
+  "reviewedContentHash": "sha256:12af16f15a6edd9a56fed8355f74d322995a1f359b1cbfa7cb2d695bab232f9c",
+  "independentAnswerDocumentHash": "sha256:23b53757aef311bfde271e04a77f7e4f21d0fab849f7a44064e0f9018011ee62",
+  "independentAnswer": "C",
+  "authorProposedAnswer": "C",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "analysis与封存盲审均引用同一不可变输入哈希sha256:a63363175175d71466dce01df2d41d58a3778557fa6879221b2c5f33246631ac，题号、题干和A至D选项对应一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "原始输入、analysis、封存盲审、12条证据和两项视觉资产均归属于第119题，没有跨题引用。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份author:q119-tensorflow-computation-representation-20260716与原盲审身份reviewer:q119-zero-contact-blind-20260716不同，盲审声明确认未读取作者分析。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "analysis逐项解释A文本、B数字和D图片属于可由Tensor承载的数据内容或模态，C计算图属于组织Operation、Tensor与依赖的计算结构，四个选项覆盖完整且C唯一。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "计算图、有向数据流图、tf.Operation、tf.Tensor、数据边、控制依赖、依赖执行、Eager Execution、图执行、tf.function及TF1 Graph/Session等术语均给出机制和边界。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "12条证据全部具有官方URL、定位信息、逐字摘录、excerpt SHA、工件SHA和本地路径；6个sourceId在source catalog中的路径、工件哈希和使用边界均一致。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "TensorFlow官方白皮书直接支持计算由有向图描述，现行Graph、Operation、Tensor、图像教程和TF1/TF2迁移资料共同支持节点、数据边、数据模态与版本边界；12条摘录均逐字命中本地工件。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书将文本、数字、图片到Tensor的数据层、Operation与Tensor边构成的tf.Graph、控制依赖、目标依赖执行和TF1/TF2对照分别绑定到analysis中的教学概念。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "1600×1000源PNG与发布WebP均可读取，实际SHA分别为sha256:c2b4eacc2b6883c71d8c685200329372dea47944f0746971b1a1552ce4e54454和sha256:743069c517491a6b6ff599e86c4bf2d4bb216061a11b501a811b8d5b3ac76fc0，与analysis一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "两项视觉资产语义一致，Operation节点、Tensor实线数据边、虚线控制依赖和目标依赖执行表达准确；右上明确区分TF1显式Graph与Session.run、TF2默认eager及tf.function图执行，只高亮C且没有声称所有TF2运行都先显式建图。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "原答案、作者proposedAnswer与gradingAnswer、封存独立答案、选项分析、推理、记忆提示和板书均一致指向C。题干问表述计算的结构形式，没有q118式的所有计算全称量词；TF2 eager边界不使A、B或D成为结构答案。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者将correction.required设为false并保持originalAnswer、proposedAnswer和gradingAnswer均为C；证据和独立复核均支持无须纠错。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "analysis、证据摘录、提示词和视觉资产未包含可执行注入、秘密信息、外部凭据、恶意代码或不安全操作指令。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "C",
+    "reason": "题干询问TensorFlow表述计算所采用的结构形式，而非断言所有现代运行都必须先显式构图。官方经典定义直接以有向图描述TensorFlow计算，现行资料仍明确图执行及tf.function，同时将TF2默认eager限定为另一执行路径；在文本、数字、计算图和图片四项中，只有C属于计算结构，因此答案唯一且材料完整一致。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-16T08:58:55.7380139+08:00"
+}

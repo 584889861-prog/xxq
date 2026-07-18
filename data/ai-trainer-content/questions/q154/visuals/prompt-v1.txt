@@ -1,0 +1,13 @@
+创建一张 1600×1000 横版中文课堂白板板书，主题“LabelImg 技术栈：Python 是开发语言”。白色纸纹工程白板，蓝绿橙红记号笔手绘风格，必须用界面线框、代码文件、调用箭头、依赖层次和格式流解释，不能做成文字海报。
+
+左侧画一个简化的 LabelImg 图像标注界面线框：中间图片里有猫和矩形框，左侧文件列表，右侧类别列表，上方工具栏。界面旁画开源仓库文件树，突出 labelImg.py、libs/、requirements/、setup.py，箭头指向中部技术栈。
+
+中部画从上到下的分层调用栈：最上层大蓝框“Python 应用层：labelImg.py / 标注逻辑 / 文件操作”，向下箭头到绿色“PyQt5：Python 调用 Qt 的绑定”，再向下到“Qt：跨平台 GUI 控件与事件循环”；旁路从Python连到橙色“lxml：读写 PASCAL VOC XML”。用括号标清“开发语言 ≠ GUI框架 ≠ 依赖库”。
+
+底部画真实运行和数据流：pip install labelImg → python labelImg.py → 打开图像 → 绘制矩形框 → 保存 PASCAL VOC XML / YOLO TXT / CreateML。用粗箭头与文件图标表现，XML卡片包含 object/name/bndbox 的简化层级。
+
+右侧画四选项对照，每项必须有小图示：A Java（JVM杯形图标，红叉，仓库不是Java应用）；B C++（齿轮/Qt底层图标，红叉，Qt底层常用C++但LabelImg通过Python/PyQt调用）；C C（低层指针/芯片图标，红叉，不是项目主实现）；D Python（蓝黄蛇形抽象图标、labelImg.py代码页、绿色大勾，唯一正确）。
+
+画一条醒目事实链：“官方README → written in Python → uses Qt for GUI”，并用红色提示“不要把Qt的C++底层误当LabelImg开发语言”。底部结论框：“D Python”。另在角落注明题面历史拼写“Labellmg”，规范项目名“LabelImg”，不改变答案。
+
+所有中文准确易读，安全边距至少60px；箭头方向明确；重点是Python/PyQt/Qt/lxml的层级关系、实际运行入口和标注格式输出。

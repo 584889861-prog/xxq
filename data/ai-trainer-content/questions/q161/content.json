@@ -1,0 +1,342 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 161,
+  "inputContentHash": "sha256:845d41c50ecb9d353c5287f0c7e94a2f7e94b798b533345e1f825ae21a415d70",
+  "authorAgent": "author:q161-feature-subset-selection",
+  "reviewerAgent": "reviewer:q161-blind",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "A",
+  "authorAnswer": "A",
+  "reviewerAnswer": "A",
+  "finalAnswer": "A",
+  "gradingAnswer": "A",
+  "correction": {
+    "required": false,
+    "originalAnswer": "A",
+    "newAnswer": "A",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "数据采集清洗与标注",
+    "knowledgePoint": "特征选择定义与术语",
+    "secondaryChapter": "特征工程",
+    "difficulty": "中等",
+    "tags": [
+      "人工智能训练师初赛",
+      "特征选择",
+      "子集选择",
+      "降维"
+    ]
+  },
+  "explanation": {
+    "examPoint": "区分任务总称、结果与实现过程：特征选择的结果是原始特征的子集，所以也称特征子集选择；搜索、过滤和剔除只描述怎么获得这个子集。",
+    "reasoningSteps": [
+      "设原始特征全集F={x1,…,xp}，特征选择输出S⊂F；被保留的变量仍是原始变量，维度从p降到k。",
+      "Kohavi与John把feature subset selection定义为选择相关特征子集并忽略其余特征，JMLR论文也直接讨论constructing and selecting subsets of features。",
+      "因此题干“从原始特征中选择一些最有效的特征”的核心结果就是子集，A与标准术语和集合关系一致。",
+      "特征搜索描述候选子集的遍历策略，既可以前向添加也可以后向删除；它不是整个任务的别称。",
+      "Filter是特征选择的一类方法，RFE中的prune是某个算法的删除动作；“集合过滤”和“子集剔除”都不能覆盖全部特征选择方法。",
+      "特征选择与PCA等特征提取不同：前者保留原始列，后者通常生成原始变量的组合成分。"
+    ],
+    "terminology": [
+      {
+        "term": "特征选择",
+        "definition": "从原始特征集合中保留对建模任务有用的一部分变量，并忽略或删除其余变量的过程。",
+        "mechanism": "用统计分数、模型验证性能或模型内权重评价特征，输出原始列的子集。",
+        "boundary": "选择减少的是列数，但不自动创造新变量；它不同于对样本行做采样，也不同于特征提取。",
+        "relatedConcepts": [
+          "feature selection",
+          "降维",
+          "冗余特征",
+          "预测性能"
+        ]
+      },
+      {
+        "term": "特征子集选择",
+        "definition": "feature subset selection，强调特征选择的输出S是原始全集F的子集S⊂F。",
+        "mechanism": "从候选特征中选择相关或有用组合，使模型在更少变量上训练、推理和解释。",
+        "boundary": "“有用”不等于单变量相关性最高；互补特征组合可能比若干冗余高相关特征更有效。",
+        "relatedConcepts": [
+          "subset",
+          "相关特征",
+          "互补性",
+          "维数灾难"
+        ]
+      },
+      {
+        "term": "搜索策略",
+        "definition": "在可能的特征子集空间中生成、更新和停止候选集合的过程。",
+        "mechanism": "前向选择从空集添加特征，后向选择从全集删除特征，RFE按重要性递归剪枝。",
+        "boundary": "搜索回答“如何找”，还需要评价准则才能决定哪个子集更好；它不是特征选择任务的全部定义。",
+        "relatedConcepts": [
+          "前向选择",
+          "后向选择",
+          "RFE",
+          "候选子集"
+        ]
+      },
+      {
+        "term": "特征提取",
+        "definition": "把原始变量变换或组合为新的表示，例如PCA生成主成分。",
+        "mechanism": "学习映射Z=f(X)，用少量新维度保留方差、距离或判别信息。",
+        "boundary": "输出通常不是原始列的直接子集；不能因为维度都下降，就把特征提取称为子集选择。",
+        "relatedConcepts": [
+          "PCA",
+          "线性组合",
+          "表示学习",
+          "主成分"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "correct",
+        "reason": "子集选择准确描述输出结果：从原始全集F中选出S⊂F；feature subset selection也是权威论文使用的标准术语。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "特征搜索只是遍历或更新候选子集的过程；没有评价准则就不能完成选择，且Filter/Embedded也不一定显式搜索组合。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "Filter是特征选择的一类方法，规范中文是过滤式选择；“集合过滤”既不是总称，也不能覆盖Wrapper和Embedded。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "剔除只是后向选择或RFE中的删除动作；前向选择通过添加特征形成子集，所以“子集剔除”不能作为任务总称。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "Filter",
+      "Wrapper",
+      "Embedded",
+      "Sequential Feature Selection",
+      "RFE",
+      "PCA",
+      "维数灾难",
+      "偏差—方差权衡"
+    ],
+    "commonPitfalls": [
+      "把搜索策略当作特征选择的同义词，忽略评价准则和最终子集。",
+      "把过滤式方法类别误译为集合过滤，并扩大为全部特征选择。",
+      "只想到后向删除，忽略前向选择可以从空集逐步添加。",
+      "把特征选择与PCA混淆；前者保留原始列，后者生成新组合特征。"
+    ],
+    "memoryAid": "选出的结果是原始特征子集；搜索、过滤、剔除只是怎么选。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q161-evidence-01",
+      "sourceId": "kohavi-john-wrapper-q161",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://ai.stanford.edu/~ronnyk/wrappersPrint.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 1,
+        "sectionTitle": "Abstract"
+      },
+      "excerpt": "In the feature subset selection problem, a learning algorithm is faced with the problem of selecting a relevant subset of features upon which to focus its attention, while ignoring the rest.",
+      "excerptSha256": "sha256:c3540564ca537d8c35b1d9d2efa6b988827369ea0328533b69e17f1f2c040d8b",
+      "sourceArtifactSha256": "sha256:93c640e17392381ae1fd2a69d46757b77d7233dcc2bc8d732ce39e958e3b097a",
+      "localRelativePath": "data/ai-trainer-content/questions/q161/evidence/official-feature-subset-selection.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "直接定义feature subset selection问题；论文聚焦Wrapper，不意味着所有特征选择都使用Wrapper。",
+      "supportsClaims": [
+        "特征选择可称特征子集选择",
+        "任务是保留相关子集并忽略其余特征"
+      ]
+    },
+    {
+      "evidenceId": "q161-evidence-02",
+      "sourceId": "guyon-feature-selection-q161",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.jmlr.org/papers/volume3/guyon03a/guyon03a.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 2,
+        "sectionTitle": "1 Introduction"
+      },
+      "excerpt": "The papers in this issue focus mainly on constructing and selecting subsets of features that are useful to build a good predictor.",
+      "excerptSha256": "sha256:1365152eb947b95ac13d58f4bbc089e74171802a9c47590743dacd36531cbda8",
+      "sourceArtifactSha256": "sha256:93c640e17392381ae1fd2a69d46757b77d7233dcc2bc8d732ce39e958e3b097a",
+      "localRelativePath": "data/ai-trainer-content/questions/q161/evidence/official-feature-subset-selection.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持特征选择围绕有用特征子集；论文也讨论特征构造，二者仍需区分。",
+      "supportsClaims": [
+        "特征选择的输出是有用特征子集"
+      ]
+    },
+    {
+      "evidenceId": "q161-evidence-03",
+      "sourceId": "sklearn-feature-selection-q161",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://scikit-learn.org/stable/modules/feature_selection.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "1.13.3 Recursive feature elimination"
+      },
+      "excerpt": "Then, the least important features are pruned from the current set of features. That procedure is recursively repeated on the pruned set until the desired number of features to select is eventually reached.",
+      "excerptSha256": "sha256:d3434b50edba7327b38e69c941dbe272a0dfd8e2b85530004624061e9fd2dfb6",
+      "sourceArtifactSha256": "sha256:93c640e17392381ae1fd2a69d46757b77d7233dcc2bc8d732ce39e958e3b097a",
+      "localRelativePath": "data/ai-trainer-content/questions/q161/evidence/official-feature-subset-selection.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持prune是RFE的递归动作；不把剔除动作当作所有特征选择的总称。",
+      "supportsClaims": [
+        "子集剔除只描述RFE等算法中的部分动作"
+      ]
+    },
+    {
+      "evidenceId": "q161-evidence-04",
+      "sourceId": "sklearn-feature-selection-q161",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://scikit-learn.org/stable/modules/feature_selection.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "1.13.5 Sequential Feature Selection"
+      },
+      "excerpt": "Forward-SFS is a greedy procedure that iteratively finds the best new feature to add to the set of selected features.",
+      "excerptSha256": "sha256:cea977df4117bc1d397335f65cbac10a071a152ce8378b31dc7e275ecb6f0fbe",
+      "sourceArtifactSha256": "sha256:93c640e17392381ae1fd2a69d46757b77d7233dcc2bc8d732ce39e958e3b097a",
+      "localRelativePath": "data/ai-trainer-content/questions/q161/evidence/official-feature-subset-selection.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持特征子集也可通过逐步添加形成，反证“剔除”不能覆盖全部方法。",
+      "supportsClaims": [
+        "前向选择通过添加而非删除特征形成子集"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "全集到子集的集合关系",
+        "teachingPurpose": "用F、S⊂F和矩阵6列变3列定义特征子集选择。",
+        "visualElement": "左侧六个特征卡、保留子集和删列后的特征矩阵。"
+      },
+      {
+        "concept": "三类方法共享同一输出",
+        "teachingPurpose": "说明Filter、Wrapper和Embedded都是达到selected subset的方式。",
+        "visualElement": "中上Feature Selection方法树三条分支汇入selected subset。"
+      },
+      {
+        "concept": "特征选择与PCA区别",
+        "teachingPurpose": "区分保留原始变量和生成线性组合成分两种降维。",
+        "visualElement": "中右原始x列进入PC1/PC2的PCA对照。"
+      },
+      {
+        "concept": "搜索、过滤、剔除的层级",
+        "teachingPurpose": "把B/C/D定位为过程、方法类别或算法动作，排除其作为总称。",
+        "visualElement": "循环搜索流程、统计过滤例和A-D层级对比表。"
+      },
+      {
+        "concept": "降维收益",
+        "teachingPurpose": "连接子集选择与维度、存储、训练和推理成本。",
+        "visualElement": "底部6→3与三个下降仪表盘。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://ai.stanford.edu/~ronnyk/wrappersPrint.pdf",
+          "decision": "rejected",
+          "reason": "论文提供严谨定义但图表聚焦Wrapper研究，不能直接比较题目四个中文术语。"
+        },
+        {
+          "sourceUrl": "https://scikit-learn.org/stable/modules/feature_selection.html",
+          "decision": "rejected",
+          "reason": "官方文档分章节介绍方法，缺少全集/子集、PCA和A-D层级的一体化教学图。"
+        }
+      ],
+      "rejectionSummary": "使用论文和官方文档核验术语，生成横版白板整合集合定义、方法树、搜索流程与选项层级。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q161/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q161/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:d171ca7b399d991e64bd596d5c2d3d9cfd110752403dce03bfac1f8a5f8e6f9f",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "data-relationship",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q161-teaching.webp",
+    "publishedWebpSha256": "sha256:62a0bce308af65c408ade65b77db87da30ff93e12739e7da81e4bc15ec8d015f",
+    "instructionalSummary": "横版板书用全集到子集、方法树、PCA对照、搜索/过滤/剔除层级和收益仪表解释为什么选A。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "分析和封存盲答绑定第161题输入。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "题号与q161目录一致。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者与盲审者身份分离，盲审只使用题干、题型和选项。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "子集选择、搜索、过滤误称和剔除动作均有层级分析。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "特征选择、特征子集选择、搜索策略和特征提取均具备定义、机制、边界及关联概念。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "Stanford作者版论文、JMLR论文与scikit-learn官方文档含URL、页码/章节、逐字摘录和SHA-256。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "论文直接使用feature subset selection并定义选择相关子集，官方文档证明前向添加与RFE删除只是具体过程。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书绑定全集到子集、方法树、PCA对照、搜索流程和选项层级。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "1600×1000源图、提示词和WebP路径及哈希完整。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "图中子集S⊂F、原始列保留、PCA生成组合及A-D层级关系准确。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "原答案、作者答案、盲审答案和计分答案均为A。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "无需纠错，原新答案均为A。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "未发现HTML注入、凭据、隐私或不安全链接。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:d428747f6d6f895c313f0a17ab169900aae98df90105e4974f3a445369f446a6",
+    "independentAnswerContentHash": "sha256:cf4ed1345b65b5f2e1b4cd6b3cd9cede4a30680fb8c81f2c164537475862ddc7",
+    "reviewContentHash": "sha256:0b86f1f75a8a563764caad03714718e588a5f11a0d31726124c17df199799801",
+    "reviewedContentHash": "sha256:d428747f6d6f895c313f0a17ab169900aae98df90105e4974f3a445369f446a6",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-17T00:35:00+08:00"
+}

@@ -1,0 +1,411 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 25,
+  "inputContentHash": "sha256:eb7831f7051e091c46f5c4f9b125e38a1c70adb44c14e4f9c8a88102d9a98e59",
+  "authorAgent": "author:codex-q025-20260714",
+  "classification": {
+    "chapter": "计算机与网络基础",
+    "knowledgePoint": "互联网基础资源管理机构",
+    "secondaryChapter": "CNNIC与APNIC层级辨析",
+    "difficulty": "中等",
+    "tags": [
+      "CNNIC",
+      "APNIC",
+      "互联网基础资源",
+      "域名服务层级"
+    ]
+  },
+  "answerDecision": {
+    "originalAnswer": "B",
+    "proposedAnswer": "B",
+    "gradingAnswer": "B",
+    "status": "confirmed",
+    "reason": "CNNIC官方页面直接说明，中国互联网络信息中心由国家主管部门批准组建，是行使国家互联网络信息中心职责的管理和服务机构，题干关键表述与该原文对应，故B有直接机构自证。工信部现行规章进一步区分全国域名服务监督管理、顶级域名注册管理和面向用户的注册服务三个角色；CNNIC当前名录把万网列为.CN域名注册服务机构，排除A。中国频道第一方页面展示域名注册等商业服务，不能替代国家职责机构全称，排除C。APNIC官方将自身界定为亚太地区RIR，并把CNNIC列为中国NIR，表明D属于亚太区域层级而非我国国家机构。多条独立来源结论一致，原答案B正确。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "B",
+      "newAnswer": "B",
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "根据题干中的法定机构描述识别CNNIC，并区分监管机关、国家级互联网注册机构、亚太区域互联网注册机构和商业域名注册服务商的职责层级。",
+    "reasoningSteps": [
+      "先抓题干限定语。题目不是问哪一家机构能注册域名，而是问哪一个经批准组建的管理和服务机构行使国家互联网络信息中心职责，判断对象是机构身份而非业务相似度。",
+      "对照CNNIC官方原文。官方页面把中国互联网络信息中心与CNNIC缩写对应，并直接使用“管理和服务机构”“行使国家互联网络信息中心的职责”这一组表述，因此B与题干形成逐项匹配。",
+      "再区分监管与运行管理。工信部对全国域名服务实施监督管理；域名注册管理机构承担顶级域名运行和管理。CNNIC在.CN和.中国等业务中处于注册管理层，但本题答案来自其国家职责机构身份，而不是把CNNIC误说成工信部。",
+      "继续区分注册管理与注册服务。注册管理机构通过获许可的注册服务机构开展面向用户的注册服务；服务机构受理申请并完成数据库注册。万网被CNNIC列在注册服务机构名录中，所以A属于下游服务层而不是题干所指机构。",
+      "核对中国频道。其第一方网站展示域名注册、查询、企业邮箱和主机等服务，说明这是面向用户的互联网服务名称；即使业务与域名有关，也不等于中国互联网络信息中心的机构全称，因此C不成立。",
+      "核对APNIC层级。APNIC是服务亚太地区的区域互联网注册管理机构RIR；CNNIC是服务中国的国家级互联网注册管理机构NIR。D把亚太区域机构代入中国国家职责机构，地理范围和治理层级都不符。",
+      "最后保留业务边界。CNNIC职责不只限于本题板书举例的域名注册管理，还涉及互联网基础资源与相关服务；APNIC与CNNIC的RIR/NIR关系主要用于号码资源层级，不能据此把APNIC画成中国域名主管部门或CNNIC的组织隶属上级。"
+    ],
+    "terminology": [
+      {
+        "term": "中国互联网络信息中心（CNNIC）",
+        "definition": "经国家主管部门批准组建、行使国家互联网络信息中心职责的管理和服务机构；英文缩写为CNNIC。",
+        "mechanism": "作为国家级互联网基础资源管理和服务节点，CNNIC通过注册管理系统、数据库、解析与号码资源服务等设施履行具体业务，并与获许可服务机构和国内外互联网资源组织协作。",
+        "boundary": "CNNIC不是普通域名销售网站，也不能与对全国域名服务实施行政监督的工信部混为同一角色；本题只要求识别机构身份，不要求把其全部职责压缩成域名注册一项。",
+        "relatedConcepts": [
+          "国家级互联网注册机构",
+          "互联网基础资源",
+          "国家顶级域名",
+          "IP地址与AS号码"
+        ]
+      },
+      {
+        "term": "互联网基础资源",
+        "definition": "支撑互联网寻址、命名和互联运行的关键资源，常见对象包括域名、IP地址和自治系统号码。",
+        "mechanism": "名称通过域名系统解析，IP地址标识网络接口在拓扑中的可达位置，AS号码标识参与域间路由的自治系统；相关注册管理机构维护分配、登记和查询体系。",
+        "boundary": "基础资源管理不等于直接向每个最终用户销售全部服务，也不等于互联网内容审查、网站经营或网络接入的全部管理活动。",
+        "relatedConcepts": [
+          "DNS",
+          "IPv4与IPv6",
+          "自治系统号码",
+          "注册数据库"
+        ]
+      },
+      {
+        "term": "区域互联网注册管理机构（RIR）",
+        "definition": "在一个大地理区域内协调、分配和登记互联网号码资源的区域性注册机构，APNIC是服务亚太地区的RIR。",
+        "mechanism": "RIR依据区域社群形成的政策管理IPv4、IPv6和AS号码等资源，并与国家级或本地注册机构及成员组织开展资源分配和登记。",
+        "boundary": "RIR的地域层级高于单一国家，但不因此成为各国所有互联网事务的行政主管机关；APNIC官方还明确其不负责域名注册管理。",
+        "relatedConcepts": [
+          "APNIC",
+          "NIR",
+          "IP地址分配",
+          "区域政策"
+        ]
+      },
+      {
+        "term": "国家级互联网注册管理机构（NIR）",
+        "definition": "在特定国家或经济体内按照区域政策办理互联网号码资源分配和登记的国家级注册机构，APNIC页面将CNNIC列为中国的NIR。",
+        "mechanism": "NIR面向本国或本经济体成员接收资源请求、办理分配与登记，并与所在区域RIR衔接政策和资源管理流程。",
+        "boundary": "NIR与RIR存在成员和政策协作关系，但NIR是独立实体，不应把这种关系画成组织隶属；NIR角色也不是CNNIC全部职责的唯一概括。",
+        "relatedConcepts": [
+          "CNNIC",
+          "APNIC",
+          "国家层级",
+          "号码资源登记"
+        ]
+      },
+      {
+        "term": "域名注册管理机构",
+        "definition": "依法获得许可并承担顶级域名运行和管理工作的机构。",
+        "mechanism": "注册管理机构维护顶级域注册管理系统、中央数据库和实施规则，并通过获许可的注册服务机构向用户开展注册服务。",
+        "boundary": "注册管理机构通常不等同直接面对最终用户销售域名的注册服务商；顶级域运行管理也不等于工信部对全国域名服务的行政监督管理。",
+        "relatedConcepts": [
+          "顶级域名",
+          "注册数据库",
+          "注册实施细则",
+          "域名注册服务机构"
+        ]
+      },
+      {
+        "term": "域名注册服务机构",
+        "definition": "依法获得许可、受理用户域名注册申请并完成域名在顶级域名数据库中注册的机构。",
+        "mechanism": "用户向服务机构提交申请和身份信息，服务机构完成核验、收费与注册请求，再对接注册管理机构的系统写入或变更登记。",
+        "boundary": "提供域名注册服务不等于取得国家互联网基础资源注册管理机构身份；商业品牌、注册服务机构、注册代理机构和注册管理机构属于不同层级。",
+        "relatedConcepts": [
+          "万网",
+          "注册申请",
+          "身份核验",
+          "注册代理机构"
+        ]
+      },
+      {
+        "term": "监督管理与业务运行",
+        "definition": "监督管理是主管机关依规章对行业和机构实施许可、检查与协调；业务运行是获许可机构实际维护系统、数据库并提供注册或资源服务。",
+        "mechanism": "工信部制定政策并管理相关机构，注册管理机构运行顶级域系统，注册服务机构面向用户受理申请，三层通过许可和业务接口衔接。",
+        "boundary": "承担业务运行并不等于拥有行政监管权，接受监管也不等于组织隶属；做题时应根据题干动词判断它问监管、管理还是服务。",
+        "relatedConcepts": [
+          "行政许可",
+          "行业监管",
+          "运行维护",
+          "服务链"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "CNNIC当前.CN注册服务机构名录把阿里云计算有限公司（万网）列在面向用户的注册服务机构层。能受理域名注册不等于行使国家互联网络信息中心职责；A混淆了商业服务商与国家级管理和服务机构。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "correct",
+        "reason": "CNNIC官方页面直接将“中国互联网络信息中心（CNNIC）”“管理和服务机构”和“行使国家互联网络信息中心的职责”写在同一连续表述中，与题干逐项对应，因此B是唯一正确机构全称。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "中国频道第一方页面展示域名注册、查询、邮箱、主机和建站等面向用户的互联网服务，属于商业服务名称。其名称中虽有“中国”，但不是CNNIC官方机构全称，不能因名称相似或业务相关替代B。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "APNIC官方将自身界定为亚太地区RIR，并把CNNIC列为中国NIR。D对应区域性号码资源机构，服务范围是亚太而非仅中国；它也不是中国域名主管机关，地理范围和治理层级均与题干不符。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "CNNIC全称与英文缩写的对应关系",
+      "域名、IP地址和AS号码三类互联网基础资源",
+      "工信部监督管理、注册管理机构和注册服务机构的三层边界",
+      ".CN与.中国国家顶级域的注册管理体系",
+      "APNIC作为亚太RIR与CNNIC作为中国NIR的号码资源关系",
+      "注册管理系统、中央数据库和注册服务接口的协作流程",
+      "用户提交注册申请与服务机构提供注册服务的双向关系",
+      "机构全称、业务品牌和地域层级是识别组织角色的三个线索"
+    ],
+    "commonPitfalls": [
+      "只看名称都带“中国”就选择A或C，忽略题干引用的是特定机构职责描述。",
+      "看到万网能注册域名就把注册服务商当作国家级注册管理机构；受理用户申请和运行顶级域系统是不同职责。",
+      "把CNNIC误说成全国域名服务的行政主管机关；工信部承担监督管理，CNNIC承担获许可的具体管理和服务角色。",
+      "把APNIC名称中的Network Information Centre理解成中国机构；APNIC的A表示Asia Pacific，服务亚太区域。",
+      "把APNIC与CNNIC的RIR/NIR协作理解成组织隶属；APNIC明确NIR是独立实体。",
+      "把CNNIC全部职责缩写成.CN域名注册；域名只是理解机构层级的具体业务例子。",
+      "记住答案字母却不会迁移；题干若改问区域RIR、行政监管或直接受理注册，应分别想到APNIC、工信部和注册服务机构。"
+    ],
+    "memoryAid": "用三句定位：“国家找CNNIC，亚太找APNIC，注册找服务商。”再加一条监管边界：工信部负责监督管理。看到题干中的“行使国家互联网络信息中心职责”，应直接锁定中国互联网络信息中心B。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q025-evidence-01",
+      "sourceId": "cnnic-registration-system-company-network-2022",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.cnnic.cn/n4/2022/0722/c77-247.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "注册服务体系说明：机构职责"
+      },
+      "excerpt": "中国互联网络信息中心（CNNIC）是经国家主管部门批准，于1997年6月3日组建的管理和服务机构，行使国家互联网络信息中心的职责。",
+      "excerptSha256": "sha256:4317dd7e7e0c9c968b79fe26c2048a5fe3558056cbb9d50b4d44d1e2bd750841",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T14:46:35+08:00",
+      "usageBoundary": "用于直接识别题干所述机构并确认B；页面聚焦特定顶级域注册体系，不用该短句穷尽CNNIC全部现行职责，也不据此宣称已找到本题原始答案表。",
+      "supportsClaims": [
+        "中国互联网络信息中心的英文缩写为CNNIC。",
+        "CNNIC是经国家主管部门批准组建的管理和服务机构。",
+        "CNNIC行使国家互联网络信息中心职责，B与题干直接对应。"
+      ]
+    },
+    {
+      "evidenceId": "q025-evidence-02",
+      "sourceId": "miit-internet-domain-name-measures-2017",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.miit.gov.cn/gyhxxhb/jgsj/cyzcyfgs/bmgz/xxtxl/art/2017/art_90cdc40c53b24a8f95af4fc50cbca159.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "第三条 工业和信息化部监督管理职责"
+      },
+      "excerpt": "第三条 工业和信息化部对全国的域名服务实施监督管理，主要职责是：（一）制定互联网域名管理规章及政策；（二）制定中国互联网域名体系、域名资源发展规划；（三）管理境内的域名根服务器运行机构和域名注册管理机构；",
+      "excerptSha256": "sha256:10f14ba2f3a0c45af8e897c19ea915c1cb4753a0f26b0cba0f7c7bdae754d2b2",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T14:46:35+08:00",
+      "usageBoundary": "用于区分工信部的行政监督管理与CNNIC的机构职责和业务运行；不把域名监管条款扩展为CNNIC所有业务的设立依据。",
+      "supportsClaims": [
+        "工信部对全国域名服务实施监督管理。",
+        "工信部管理境内域名根服务器运行机构和域名注册管理机构。",
+        "CNNIC不应被误称为全国域名服务的行政监督机关。"
+      ]
+    },
+    {
+      "evidenceId": "q025-evidence-03",
+      "sourceId": "miit-internet-domain-name-measures-2017",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.miit.gov.cn/gyhxxhb/jgsj/cyzcyfgs/bmgz/xxtxl/art/2017/art_90cdc40c53b24a8f95af4fc50cbca159.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "第五十五条 域名注册管理机构与注册服务机构定义"
+      },
+      "excerpt": "（六）域名注册管理机构：指依法获得许可并承担顶级域名运行和管理工作的机构。（七）域名注册服务机构：指依法获得许可、受理域名注册申请并完成域名在顶级域名数据库中注册的机构。",
+      "excerptSha256": "sha256:bfd95b30f1c6311669834de85f76bd00de5c1c5674142a1f8133c9c91b828961",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T14:46:35+08:00",
+      "usageBoundary": "用于解释注册管理与面向用户注册服务的职责差异；不据此推定某一商业品牌在检索时间之后持续持有相同许可。",
+      "supportsClaims": [
+        "注册管理机构承担顶级域名运行和管理。",
+        "注册服务机构受理申请并完成数据库注册。",
+        "服务商与管理机构属于不同职责层级。"
+      ]
+    },
+    {
+      "evidenceId": "q025-evidence-04",
+      "sourceId": "cnnic-cn-registration-service-organizations-2026",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.cnnic.cn/n4/2022/0916/c174-10601.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": ".CN域名注册服务机构：国内域名注册服务机构"
+      },
+      "excerpt": "阿里云计算有限公司（万网）",
+      "excerptSha256": "sha256:5514e27829020a6e5071d9919330643ab034a03d293491fddbda27a24d238376",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T14:46:35+08:00",
+      "usageBoundary": "仅用于说明万网被CNNIC当前目录列入.CN注册服务机构层；目录状态可能更新，不把历史品牌名称替代当前法人，也不把该条目扩展为CNNIC机构设立证据。",
+      "supportsClaims": [
+        "万网位于.CN域名注册服务机构名录。",
+        "A属于面向用户的服务层而不是题干所指国家职责机构。"
+      ]
+    },
+    {
+      "evidenceId": "q025-evidence-05",
+      "sourceId": "china-channel-domain-services",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.china-channel.com/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "中国频道首页：域名注册服务"
+      },
+      "excerpt": "超过20，000，000域名在中国频道网注册",
+      "excerptSha256": "sha256:d5658220e3cc795083c77d179f94e954381f1cb48de558acd84a2cbb291e92e0",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T14:50:00+08:00",
+      "usageBoundary": "仅用于确认中国频道以域名注册等服务面向用户；商业网站自述不能定义国家管理体制，C的排除仍以CNNIC官方机构全称和工信部角色定义为主。",
+      "supportsClaims": [
+        "中国频道网站提供域名注册服务。",
+        "C是面向用户的互联网服务名称而非CNNIC机构全称。"
+      ]
+    },
+    {
+      "evidenceId": "q025-evidence-06",
+      "sourceId": "apnic-national-internet-registries",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.apnic.net/about-apnic/organization/apnic-region/national-internet-registries/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "National Internet Registries: APNIC regional role"
+      },
+      "excerpt": "As the RIR for the Asia Pacific, APNIC provides Internet number resource distribution, registration, and many other services to organizations in 56 economies across the region.",
+      "excerptSha256": "sha256:4d25efef6becb60a566d011e16ac1713fb49b388ea612397ff9f1a131b141530",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T14:46:35+08:00",
+      "usageBoundary": "用于确认APNIC是亚太RIR及其区域范围，排除D；不把区域号码资源注册职能解释为中国行政监管或域名注册管理。",
+      "supportsClaims": [
+        "APNIC是亚太地区的RIR。",
+        "APNIC面向亚太区域多个经济体提供号码资源服务。",
+        "D的地域范围和治理层级与题干不符。"
+      ]
+    },
+    {
+      "evidenceId": "q025-evidence-07",
+      "sourceId": "apnic-national-internet-registries",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.apnic.net/about-apnic/organization/apnic-region/national-internet-registries/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "National Internet Registries list"
+      },
+      "excerpt": "There are seven NIRs that serve their respective Internet communities in local languages: CNNIC (CN)",
+      "excerptSha256": "sha256:eb419fad2bda51877d6b359b3337f3c686f366df620b5977037803ca57534e38",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T14:46:35+08:00",
+      "usageBoundary": "用于确认APNIC页面把CNNIC列为中国NIR；列表只说明号码资源体系中的角色，不把NIR关系扩展为组织隶属或CNNIC全部职责。",
+      "supportsClaims": [
+        "CNNIC是服务中国互联网社群的NIR。",
+        "CNNIC与APNIC处于国家和亚太区域两个不同层级。"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "CNNIC机构定义",
+        "teachingPurpose": "把题干关键词与官方机构全称、缩写和职责描述直接绑定，避免只凭名字猜答案。",
+        "visualElement": "左上定义区用中国互联网络信息中心、CNNIC、管理和服务机构及行使国家职责三行文字连接机房服务器实体。"
+      },
+      {
+        "concept": "中国域名服务链",
+        "teachingPurpose": "区分行政监督、注册管理、注册服务和用户四层角色。",
+        "visualElement": "左侧用政府办公楼、CNNIC机房、域名服务柜台和用户电脑四个实体纵向排列，粗绿色箭头依次标出监督管理和通过许可机构开展服务。"
+      },
+      {
+        "concept": "用户申请与服务提供",
+        "teachingPurpose": "纠正把业务链画成单向下达的误解，说明用户提交申请与服务机构提供服务是相反方向的交互。",
+        "visualElement": "服务柜台与用户终端之间使用向上的提交注册申请箭头和向下的提供注册服务箭头。"
+      },
+      {
+        "concept": "RIR与NIR层级",
+        "teachingPurpose": "用地理范围和号码资源关系区分APNIC与CNNIC，同时避免误画成组织隶属或中国域名主管关系。",
+        "visualElement": "中上部地图先建立APNIC亚太RIR与CNNIC中国NIR的区域关系；中下部蓝色号码资源轨道再用双向箭头连接两者，并由CNNIC单向指向IP与ASN实体，旁注明确NIR独立、非行政隶属。"
+      },
+      {
+        "concept": "注册管理业务过程",
+        "teachingPurpose": "把机构角色落到真实系统实体，展示政策、注册管理数据库、服务受理和用户使用的过程。",
+        "visualElement": "中下部绿色域名注册轨道用监管文件、.CN与.中国数据库、注册服务柜台和用户终端依次表示工信部监管、CNNIC注册管理、服务机构以及用户，服务机构与用户之间使用双向箭头。"
+      },
+      {
+        "concept": "号码资源与域名注册轨道隔离",
+        "teachingPurpose": "防止把APNIC区域号码资源协作误接到.CN与.中国域名注册数据库，建立两套业务关系不可跨轨合并的边界。",
+        "visualElement": "中下部蓝框以“两条业务轨道（禁止跨线）”为标题，上方蓝色号码资源轨道与下方绿色域名注册轨道之间用横向粗虚线完全隔开，没有任何竖线、斜线、箭头或实体跨越两轨。"
+      },
+      {
+        "concept": "A至D选项边界",
+        "teachingPurpose": "以服务层、国家机构和亚太区域三个判断维度逐项排除名称相似干扰。",
+        "visualElement": "右侧四张自包含判断卡分别标明A万网是服务层、B中国互联网络信息中心正确、C中国频道是商业服务名称、D亚太互联网络信息中心层级不符，并配对勾或叉号。"
+      },
+      {
+        "concept": "三层记忆法",
+        "teachingPurpose": "建立可迁移的快速识别线索。",
+        "visualElement": "底部灯泡旁用红蓝绿色区分国家找CNNIC、亚太找APNIC、注册找服务商。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.cnnic.cn/n4/2022/0829/c70-10042.html",
+          "decision": "rejected",
+          "reason": "CNNIC官方页面含.CN注册服务体系结构图，并能支持注册管理机构与服务机构的关系；但图只覆盖.CN业务链，没有APNIC与CNNIC的RIR/NIR层级、四个选项映射、用户申请双向流程和机构定义，不足以独立讲清本题。"
+        },
+        {
+          "sourceUrl": "https://www.apnic.net/about-apnic/organization/apnic-region/national-internet-registries/",
+          "decision": "rejected",
+          "reason": "APNIC页面提供NIR地图并列出CNNIC（CN），适合核验号码资源层级；但页面没有中国域名监管与注册服务链，也不能逐项区分万网、中国频道和CNNIC，因此不直接作为发布教学图。"
+        },
+        {
+          "sourceUrl": "https://www.cnnic.cn/n4/2022/0916/c174-10601.html",
+          "decision": "rejected",
+          "reason": "CNNIC当前注册服务机构目录能直接证明万网属于服务层，但它是长名单页面而非教学课件，没有流程、实体关系、区域层级或选项对比，裁切后仍会形成文字名单而不是教学图。"
+        }
+      ],
+      "rejectionSummary": "已检索并核验CNNIC注册服务体系图、CNNIC服务机构名录和APNIC NIR地图，三者分别只覆盖局部关系，无法在一张可移动端阅读的图中同时呈现机构定义、中国域名服务链、APNIC/CNNIC层级、用户申请过程及A至D边界；因此采用基于官方事实生成并迭代目视复核的16:9板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q025/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q025/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:04e06dc782eb8a80a23c204d1d93f64ceb334c02841e1e25497e37d49a18b383",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "hierarchy",
+        "comparison",
+        "entities",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q025-teaching.webp",
+    "publishedWebpSha256": "sha256:35c33054657c98f9cac4d4373e20f9d7523c716d7bc49dbec29a513cb63cc5eb",
+    "instructionalSummary": "1672×941横版手绘板书保留机构定义、中国域名服务链、互联网号码资源层级和A至D边界，并在中下部新增“两条业务轨道（禁止跨线）”专题面板。上方蓝色号码资源轨道仅展示APNIC亚太RIR与CNNIC中国NIR的双向区域协作，以及CNNIC向IP、ASN号码资源的连接，并明确NIR独立、非行政隶属；下方绿色域名注册轨道仅展示工信部监管、CNNIC .CN与.中国注册管理、域名注册服务机构和用户之间的关系。两轨由横向粗虚线隔离，没有实线、虚线、箭头或实体跨轨合并，彻底消除把区域号码资源分配串入国家顶级域数据库的误导。右侧选项卡继续以文字、实体和对勾叉号自包含判断。源PNG与发布WebP无裁切，缩写、中文、双向与单向箭头、轨道边界和选项结论均在原始分辨率下目视可辨，不是纯文字海报。"
+  },
+  "createdAt": "2026-07-14T14:52:00+08:00"
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 127,
+  "inputContentHash": "sha256:443585da9397717295762f2cdc3c3e4518eadf1d46f4127bf4d4ff8c484569cf",
+  "authorAgent": "author:q127-tensorflow-debugging-20260716",
+  "reviewerAgent": "reviewer:q127-zero-contact-blind-20260716",
+  "reviewedContentHash": "sha256:122928560920759f8cda7899b32dec467d4011fe4d3a1160a839d1a73326cb66",
+  "independentAnswerDocumentHash": "sha256:76045d15b6cbfa534bef61a0ff069585b95844f824b8d41bf7c1cbf184802b18",
+  "independentAnswer": "C",
+  "authorProposedAnswer": "C",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "题目输入、analysis与独立答案均记录sha256:443585da9397717295762f2cdc3c3e4518eadf1d46f4127bf4d4ff8c484569cf。"},
+    "questionNumberMatches": {"passed": true, "notes": "题号为127。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "作者与复核者身份不同。"},
+    "optionCoverageComplete": {"passed": true, "notes": "A支持多种语言、B可以快速修改、C调试困难、D开源逐项核对。"},
+    "terminologyComplete": {"passed": true, "notes": "eager execution、tf.function tracing、tf.print、tf.distribute与Debugger V2边界均覆盖。"},
+    "evidenceTraceable": {"passed": true, "notes": "5份TensorFlow官方证据均含URL、章节摘录、excerptSha256与sourceArtifactSha256。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "官方资料支持TF1图模式及TF2 tf.function/分布式相对调试复杂度；同时证明TF2 eager与Debugger V2改善调试，A/B/D为能力或优势。"},
+    "visualConceptBound": {"passed": true, "notes": "1600x1000板书展示TF1 Graph+Session、TF2 Eager、tf.function tracing、tf.distribute复杂度、四选项对比及结论C。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "teaching-source.png sha256:21f07b63eacb651c0391aa73636a466d82e3d5b233cbda75e4df680aa54fa2db；published WebP sha256:48432eb753e4a3a358661fdf0ef6b8950de5defc76090ffc130bd200f67887b2；尺寸1600x1000。5份证据文件哈希已由analysis逐项记录。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "视觉明确调试困难是图执行与分布式场景相对局限，未绝对化，且注明TF2 Eager改善。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "原始答案、analysis proposed/grading、独立答案均为C。"},
+    "correctionAuditComplete": {"passed": true, "notes": "answerDecision.status为confirmed，correction.required为false。"},
+    "noUnsafeContent": {"passed": true, "notes": "未发现敏感信息或不安全内容。"}
+  },
+  "findings": [],
+  "verdict": {"status": "approved", "gradingAnswer": "C", "reason": "C‘调试困难’仅应理解为TF1图模式以及TF2 tf.function/分布式执行场景的相对局限；TF2 eager、tf.print、run_functions_eagerly和Debugger V2改善调试体验。A支持多种语言、B可以快速修改、D开源均是能力或优势而非局限。", "requiredActions": []},
+  "reviewedAt": "2026-07-16T12:30:00+08:00"
+}

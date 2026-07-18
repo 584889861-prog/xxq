@@ -1,0 +1,309 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 148,
+  "inputContentHash": "sha256:8bab083d5c506bf711b1a309586cb5aec5e92313bdecb0bcfa2712eaf37a2def",
+  "authorAgent": "author:q148-bounding-box",
+  "reviewerAgent": "reviewer:q148-zero-contact-20260716",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "A",
+  "authorAnswer": "A",
+  "reviewerAnswer": "A",
+  "finalAnswer": "A",
+  "gradingAnswer": "A",
+  "correction": {
+    "required": false,
+    "originalAnswer": "A",
+    "newAnswer": "A",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "数据采集清洗与标注",
+    "knowledgePoint": "数据处理与标注质量",
+    "secondaryChapter": null,
+    "difficulty": "中等",
+    "tags": [
+      "人工智能训练师初赛",
+      "图像标注",
+      "边界框"
+    ]
+  },
+  "explanation": {
+    "examPoint": "边界框标注用目标可见像素的四方向极值构成矩形范围，常用于目标检测；题干对应A。",
+    "reasoningSteps": [
+      "在图像坐标系中找到目标可见区域的xmin、ymin、xmax、ymax，四条边界共同构成轴对齐矩形框。",
+      "矩形框要尽量紧致并覆盖可见目标像素，但不要求框内每个像素都属于目标，因此不规则物体周围会包含背景。",
+      "区域或实例分割需要对目标轮廓内的像素逐个标记，精度更高，却不是只由四个极值确定的矩形范围。",
+      "遮挡或截断时按可见范围画框并记录occluded/truncated属性，不能凭空估计图外或遮挡后的完整外形。"
+    ],
+    "terminology": [
+      {
+        "term": "边界框（bounding box）",
+        "definition": "包围目标可见区域的矩形位置表示，常用xmin、ymin、xmax、ymax或x、y、width、height编码。",
+        "mechanism": "取目标像素在水平和垂直方向的极值形成四条边，再与类别标签一起保存用于目标检测。",
+        "boundary": "框是粗粒度外接范围，会包含背景；旋转框、三维框和关键点标注使用不同几何结构。",
+        "relatedConcepts": [
+          "目标检测",
+          "坐标系",
+          "轴对齐框",
+          "紧致框"
+        ]
+      },
+      {
+        "term": "区域/实例分割",
+        "definition": "对属于目标的像素区域进行掩码或多边形标注，实例分割还要区分同类对象的不同实例。",
+        "mechanism": "沿物体轮廓绘制多边形或逐像素填充，使掩码贴合真实形状。",
+        "boundary": "它比边界框精细、成本更高；题干若要求每个轮廓像素或精确面积，应考虑区域标注而不是框。",
+        "relatedConcepts": [
+          "语义分割",
+          "实例分割",
+          "mask",
+          "多边形"
+        ]
+      },
+      {
+        "term": "IoU",
+        "definition": "预测框或标注框交集面积与并集面积之比，用于衡量两个区域的重合程度。",
+        "mechanism": "IoU越高通常表示位置越接近；质检还应同时检查漏标、越界、框过松和类别错误。",
+        "boundary": "阈值取决于任务和规范；单看IoU不能发现同样重合但类别错误或遗漏目标。",
+        "relatedConcepts": [
+          "交并比",
+          "框质检",
+          "召回率",
+          "定位误差"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "correct",
+        "reason": "标框标注正是以目标可见区域四方向极值确定矩形边界，并保存类别与坐标。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "partially-correct",
+        "reason": "区域标注也需要判断边界，但它通常沿轮廓逐像素或绘制多边形，不只是取四个极值形成矩形；不是题库意图下的最佳项。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "“数字标注”不是描述图像目标空间范围的标准标注类型，无法对应边缘像素和几何定位。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "算法标注描述自动化或预标注手段，不是具体的几何表示类型；算法同样可以输出框、掩码或关键点。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "目标检测",
+      "实例分割",
+      "图像坐标系",
+      "IoU质检",
+      "遮挡与截断",
+      "标注格式转换"
+    ],
+    "commonPitfalls": [
+      "把“最边缘像素点”理解为必须标记完整轮廓；边界框只取四方向极值。",
+      "对遮挡目标估计不可见部分，导致不同标注员产生不可复现的框。",
+      "框过松包含过多背景，或框过紧裁掉可见目标像素。",
+      "只检查框位置，不检查类别、漏标、重复框和遮挡/截断属性。"
+    ],
+    "memoryAid": "框看四极值，掩码贴轮廓；遮挡截断看可见范围。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q148-evidence-01",
+      "sourceId": "pascal-voc-guidelines-q148",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.robots.ox.ac.uk/~vgg/projects/pascal/VOC/voc2010/guidelines.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Bounding box"
+      },
+      "excerpt": "Mark the bounding box of the visible area of the object (not the estimated total extent of the object).",
+      "excerptSha256": "sha256:0056c9b6def92f2c743fc937cdd0a64331d4f60c2867fa9275b670f9d5312f81",
+      "sourceArtifactSha256": "sha256:9ada661825ba9aea56ed33ef35da95755d47f3d4230cdcd38357456e003add44",
+      "localRelativePath": "data/ai-trainer-content/questions/q148/evidence/official-bounding-box.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "直接支持按可见区域标框而非估计完整外形；不规定所有数据集都使用完全相同的遮挡政策。",
+      "supportsClaims": [
+        "边界框应围住目标可见区域",
+        "遮挡时不估计不可见完整范围"
+      ]
+    },
+    {
+      "evidenceId": "q148-evidence-02",
+      "sourceId": "pascal-voc-guidelines-q148",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.robots.ox.ac.uk/~vgg/projects/pascal/VOC/voc2010/guidelines.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Bounding box"
+      },
+      "excerpt": "Bounding box should contain all visible pixels, except where the bounding box would have to be made excessively large to include a few additional pixels (<5%) e.g. a car aerial.",
+      "excerptSha256": "sha256:6ced4bd734a1143fdae9a38950e1723ff538caf002ce0e0ab8881321e61fe8e6",
+      "sourceArtifactSha256": "sha256:9ada661825ba9aea56ed33ef35da95755d47f3d4230cdcd38357456e003add44",
+      "localRelativePath": "data/ai-trainer-content/questions/q148/evidence/official-bounding-box.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持框覆盖可见像素并保留细小结构例外；四极值坐标是对该规则的几何解释。",
+      "supportsClaims": [
+        "紧致框通常覆盖目标可见像素"
+      ]
+    },
+    {
+      "evidenceId": "q148-evidence-03",
+      "sourceId": "coco-localization-q148",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.microsoft.com/en-us/research/wp-content/uploads/2014/09/LinECCV14coco.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 2,
+        "sectionTitle": "Introduction"
+      },
+      "excerpt": "An object’s spatial location can be defined coarsely using a bounding box or with a precise pixel-level segmentation.",
+      "excerptSha256": "sha256:879b5b9063f4c84b465b13a7869c0bedb707266e4381ccf388349b8cf6bb6215",
+      "sourceArtifactSha256": "sha256:9ada661825ba9aea56ed33ef35da95755d47f3d4230cdcd38357456e003add44",
+      "localRelativePath": "data/ai-trainer-content/questions/q148/evidence/official-bounding-box.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "直接区分边界框粗粒度位置与像素级分割精确位置；不把二者视为互相替代的同义方法。",
+      "supportsClaims": [
+        "bounding box与pixel-level segmentation粒度不同"
+      ]
+    },
+    {
+      "evidenceId": "q148-evidence-04",
+      "sourceId": "coco-localization-q148",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.microsoft.com/en-us/research/wp-content/uploads/2014/09/LinECCV14coco.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 4,
+        "sectionTitle": "Object detection"
+      },
+      "excerpt": "The location of an object is typically represented by a bounding box, Fig. 1(b).",
+      "excerptSha256": "sha256:30e3ae55b6794f71b6a0dc24c58fb4057d76b5615183a7256db0df09ace17a0f",
+      "sourceArtifactSha256": "sha256:9ada661825ba9aea56ed33ef35da95755d47f3d4230cdcd38357456e003add44",
+      "localRelativePath": "data/ai-trainer-content/questions/q148/evidence/official-bounding-box.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持目标检测常用边界框表达位置；不涵盖旋转框、3D框等其他表示。",
+      "supportsClaims": [
+        "目标检测通常以边界框表示目标位置"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "四方向极值构框",
+        "teachingPurpose": "用像素网格和坐标虚线直观看出xmin、ymin、xmax、ymax如何决定矩形四边。",
+        "visualElement": "左侧蓝色汽车像素位于网格中，四条虚线连接绿色紧致框和坐标轴。"
+      },
+      {
+        "concept": "标框流程与质检",
+        "teachingPurpose": "串联目标识别、坐标保存和IoU等质检项，避免只背方法名。",
+        "visualElement": "中上流程从输入图像到质检，配交并区域和漏框、越界、过松、类别错误清单。"
+      },
+      {
+        "concept": "bbox与mask边界",
+        "teachingPurpose": "区分矩形粗粒度范围与像素级精细轮廓，并解释遮挡和截断。",
+        "visualElement": "中下遮挡/截断案例与猫的矩形框、紫色像素掩码并排对比。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.robots.ox.ac.uk/~vgg/projects/pascal/VOC/voc2010/guidelines.html",
+          "decision": "rejected",
+          "reason": "VOC指南提供权威规则但没有把四极值坐标、IoU质检、遮挡截断和四选项区别整合为一张中文教学图。"
+        }
+      ],
+      "rejectionSummary": "用VOC和COCO核验事实，专用横版板书呈现坐标、流程、边界案例和bbox/mask比较。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q148/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q148/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:6a99ebdc1783da38ceb61fd57399def4a11b1c8cff4d4f252e359ef24fed0cb1",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q148-teaching.webp",
+    "publishedWebpSha256": "sha256:de024cf11e39a6263c4b87a824fb23ed0516d64824ae39a8b17fc72b742b431c",
+    "instructionalSummary": "板书以像素网格和四极值构框，串联标注与IoU质检，比较bbox与mask，并解释遮挡、截断和四选项边界。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "输入哈希一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "题号148一致。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者与复核者身份分离。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A-D逐项核验。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "bbox与mask边界及坐标语义完整。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "VOC与COCO引文可追溯。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "证据区分可见像素矩形框与像素级分割。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "图示包含四极值、流程及bbox/mask对比。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "源图与发布WEBP哈希已核对。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "图示正确表达可见范围与边界。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "盲审与作者答案均为A。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "无需纠错。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "未发现不安全内容。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:12c016036f22b7f5498c737bf86311e308d63e97816c65817d812c68c1db7952",
+    "independentAnswerContentHash": "sha256:6ee44a0818dd5cc2ff9ed7328144db15c33dd6f5e65d75fb7181632e0fde24ed",
+    "reviewContentHash": "sha256:4839129590b6d43cef94fd7676a542b6c5a9220e8c68800a66c25142de788a6a",
+    "reviewedContentHash": "sha256:12c016036f22b7f5498c737bf86311e308d63e97816c65817d812c68c1db7952",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-16T20:20:00.000+08:00"
+}

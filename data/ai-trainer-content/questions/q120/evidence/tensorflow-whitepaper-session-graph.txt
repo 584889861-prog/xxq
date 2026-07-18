@@ -1,0 +1,14 @@
+Source: TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems
+Publisher: TensorFlow / Google Research
+URL: https://www.tensorflow.org/static/extras/tensorflow-whitepaper2015.pdf
+Retrieved: 2026-07-16T08:43:50.7924693+08:00
+
+Sessions and graph construction
+Clients interact with the TensorFlow system by creating a Session. To create a computation graph, the Session interface supports an Extend method to augment the current graph managed by the session with additional nodes and edges (the initial graph when a session is created is empty).
+
+Run and dependency execution
+The other primary operation supported by the session interface is Run, which takes a set of output names that need to be computed, as well as an optional set of tensors to be fed into the graph in place of certain outputs of nodes. Using the arguments to Run, the TensorFlow implementation can compute the transitive closure of all nodes that must be executed in order to compute the outputs that were requested, and can then arrange to execute the appropriate nodes in an order that respects their dependencies.
+
+Reuse
+Most of our uses of TensorFlow set up a Session with a graph once, and then execute the full graph or a few distinct subgraphs thousands or millions of times via Run calls.
+

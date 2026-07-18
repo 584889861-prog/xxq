@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 112,
+  "inputContentHash": "sha256:f88714568f2e7e8c1ed9bd76ce1c810711b65fbab74caf434c8a3797077e4108",
+  "authorAgent": "author:q112-tensorflow-dataflow-20260716",
+  "reviewerAgent": "reviewer:q112-zero-contact-blind-20260716",
+  "reviewedContentHash": "sha256:7eed157e27766af428c1f21e453588196455987308dcf500355278b7fa040d19",
+  "independentAnswerDocumentHash": "sha256:568ef4f4ca293f650c334b261eb0c9f030186a2fb0e4593aabb16a6cffbf7fe5",
+  "independentAnswer": "A",
+  "authorProposedAnswer": "A",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "不可变输入、作者分析与封存盲答均声明同一输入哈希 sha256:f88714568f2e7e8c1ed9bd76ce1c810711b65fbab74caf434c8a3797077e4108；题号、单选题型、题干与 A 至 D 四个选项一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "不可变输入、作者分析、封存盲答、十二条证据、提示词、PNG 源图、发布 WebP 与本复核文档均绑定第 112 题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份 author:q112-tensorflow-dataflow-20260716 与复核者身份 reviewer:q112-zero-contact-blind-20260716 不同；复核者在读取作者分析前已封存独立答案 A、high 置信度及零接触声明。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A 数据流编程、B 文本流编程、C 编译语言和 D C 语言均有逐项分析。A 对应 TensorFlow 官方 dataflow graph 计算表示；B 错把张量数据与依赖的流动理解为文本内容流转；C 是语言或翻译执行类别；D 是 API/语言绑定入口。只有 A 与题干所问的计算表示范式处于同一抽象层级。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "TensorFlow、数据流编程、tf.Tensor、tf.Operation、tf.Graph、符号计算表示、eager execution、graph execution 与 tf.function、编程语言和计算模型、TensorFlow C API 均给出定义、机制、边界和关联概念；明确 Tensor 是数据单元、Operation 是计算单元，也准确保留 TensorFlow 2 默认 eager 及 tf.function 图执行的版本边界。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "十二条证据均关联 source catalog 中八个有效 sourceId，具有 TensorFlow 官方 HTTPS 地址、章节定位、连续短摘录、摘录哈希、本地工件哈希、检索时间、用途边界和支持主张。已逐条复算十二个 excerptSha256、八个本地证据工件 SHA-256，并核对 source catalog 的路径及 artifactSha256，全部一致。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "TensorFlow 官方系统论文引用页直接说明使用 dataflow graphs 表示计算、共享状态及改变状态的运算；tf.Graph 文档把 Operation 定义为计算单元，把 Tensor 定义为在运算之间流动的数据单元；tf.Operation 与 tf.Tensor 文档继续支持张量输入输出、多维数组和统一 dtype。官方 eager、graph 与 tf.function 文档确认 TensorFlow 2 默认 eager、tf.function tracing 捕获运算并默认按图执行；C 安装页仅把 C 定位为 API 和其他语言绑定入口。十二条证据完整支持 A，并足以排除 B、C、D。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "正式板书完整绑定张量数据流、Operation 节点、Tensor 数据单元、计算图边界、eager execution、tf.function graph execution、四选项角色定位和单选结论；流程、层级、比较、实体、关系、数据关系及箭头均可见。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "提示词、PNG 源图和发布 WebP 均存在且可解码；两图均为 1600×1000。PNG 实算哈希为 sha256:5242544ed173009bee6ec577815c3687afcad531806ddff82c146535c17f7260，WebP 实算哈希为 sha256:07505ce6ee43ea03830fc17d0303c07ab6234a6d05d93e6c9915fb15c1612a68，与作者分析一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "已按原始分辨率逐字核对 PNG 与 WebP：输入张量 x 和参数张量 W 均指向 MatMul，输出张量 z 与偏置张量 b 均指向 Add，输出张量 y 再指向执行或结果；紫色边界准确标记计算图或数据流图。板书把 Tensor 定义为统一 dtype 的多维数组，把 Op 定义为接收张量、计算并输出张量；下方并列 TensorFlow 2 默认 eager 立即求值和 tf.function tracing、构图、执行，仅 A 使用绿色边框、勾和正确标记。未发现乱码、断箭头、角色颠倒或重复正确标记。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "原答案、作者 proposedAnswer、作者 gradingAnswer、A 项解析、推理结论、记忆口诀、板书结论与封存独立答案均指向 A，answerComparison 为 agrees。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者记录 correction.required=false、originalAnswer=A、newAnswer=A；原答案与封存独立判断一致。现代 TensorFlow 默认 eager 不推翻 dataflow graph 的系统计算表示，因为官方仍将图用于 tf.function 并明确图执行路径；不涉及答案更正或第三方裁决。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "分析、证据、提示词和视觉说明仅使用 TensorFlow 官方公开资料、普通教学文本与仓库相对资产路径；未发现 HTML 脚本、敏感凭据、Cookie、密钥、父目录跳转、危险 URL 或可执行注入。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "A",
+    "reason": "封存盲答与作者分析独立一致选择 A。TensorFlow 官方系统论文页面明确以 dataflow graphs 表示计算；当前 tf.Graph API 进一步把 Operation 定位为计算单元、Tensor 定位为在运算之间流动的数据单元，直接对应数据流编程。作者没有把历史静态图工作流绝对化，而是准确说明 TensorFlow 2 默认 eager、tf.function tracing 后构图并默认按图执行；也准确把 C 语言限定为 API 和绑定入口。十二条官方证据、八个证据工件、source catalog、作者分析哈希及两张正式图资产均复算一致，板书主链、模式对比和选项定位准确，无未解决问题。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-16T07:13:27.2272562+08:00"
+}

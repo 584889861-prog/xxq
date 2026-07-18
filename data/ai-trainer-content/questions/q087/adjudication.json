@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 87,
+  "inputContentHash": "sha256:feb16dae9838222ade061f890b41315d827d4223185a977144d64c1f4c4de6e7",
+  "authorAgent": "author:q087-learning-signal-boundaries-20260716",
+  "reviewerAgent": "reviewer:q087-blind-independent-20260716",
+  "adjudicatorAgent": "adjudicator:q087-literal-signal-audit-20260716",
+  "analysisContentHash": "sha256:725a483e025f49c7b351f62fe665dbfa3b60c0543ca6ff079bd0b1fdc58ff6cb",
+  "reviewContentHash": "sha256:49e3983df281a5d9226a1cc8d30b48bb81ecea56cb9aa7c7059a48150b11e091",
+  "issueSummary": "封存原答案为A，盲审者也在按常见命题意图理解时选择A；但作者与盲审者都识别到题干写的是“没有任何特征”，而不是“没有标签或目标”。争议因此不在无监督学习通常是否处理无标签数据，而在能否把原题的“没有特征”静默修复成“没有标签”后继续按A计分。第三方必须依据原题字面判断A至D是否仍有成立条件，并裁定当前版本是否具备唯一答案。",
+  "competingAnswers": [
+    {
+      "role": "source",
+      "answer": "A",
+      "rationale": "不可变输入登记原答案A，反映了把“没有特征”理解为“没有标签或目标”时的常见命题意图；但该答案依赖未写入题干的语义修复，不能单独证明原题字面可计分。"
+    },
+    {
+      "role": "author",
+      "answer": null,
+      "rationale": "作者按原题字面裁定无唯一答案：无监督学习仍需输入特征X以发现结构；监督学习需X和目标y；强化学习需可观察的状态或观测及奖励；半监督学习需X与部分标签。若数据没有任何特征，四项都缺失各自进行推断所需的输入信息。"
+    },
+    {
+      "role": "reviewer",
+      "answer": "A",
+      "rationale": "盲审者独立给出A、置信度medium，同时明确记录：A只在将题干修复为“没有标签”时成立；若严格按“没有任何特征”理解，则四个选项均不成立。因此其A是意图型最佳拟答，不是对原题唯一计分资格的确认。"
+    }
+  ],
+  "decision": {
+    "status": "ambiguous",
+    "originalAnswer": "A",
+    "finalAnswer": null,
+    "gradingAnswer": null,
+    "correction": {
+      "required": false,
+      "originalAnswer": "A",
+      "newAnswer": null,
+      "reason": null,
+      "evidenceIds": []
+    },
+    "rationale": "裁决为ambiguous。题干的关键限定是“没有任何特征”，该表述不能等同于无监督学习所说的“没有标签或目标”。无监督学习必须以特征X为输入，才能发现聚类、结构或其他规律；监督学习需要特征X与标签或目标y；半监督学习仍以特征X为基础，并利用部分已标注样本；强化学习也需要环境提供状态或观测，并依据动作后的奖励信号学习。严格按当前字面，A至D都缺失进行推断所需的可用输入，故不存在满足题干的唯一选项。原答案A与盲审拟答A只能说明：若把题干改成“从没有标签的输入数据组成的数据集中进行推断”，A会成为常见正确答案；裁决者不能把这一必要改写静默视为已发生。当前版本应暂停计分，finalAnswer与gradingAnswer均为null。这里没有确认另一个字母为正确答案，而是判定原题不可唯一作答，所以correction.required保持false。"
+  },
+  "adjudicationGates": {
+    "agentIdentitySeparated": true,
+    "evidenceSufficient": true,
+    "questionHasUniqueAnswer": false,
+    "correctionAuditComplete": true
+  },
+  "resolvedAt": "2026-07-16T03:07:42.387+08:00"
+}

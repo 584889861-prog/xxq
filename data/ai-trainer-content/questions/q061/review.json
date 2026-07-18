@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 61,
+  "inputContentHash": "sha256:8ab604b4167ce7b75587e9db0ae4967da248f998114875e62bcf8aa2f7d0a747",
+  "authorAgent": "author:q061-video-semantic-layer-vs-index-20260715",
+  "reviewerAgent": "reviewer:q061-strict-blind",
+  "reviewedContentHash": "sha256:134cf949156a7fb6e97187b3e5688ba3b9bd8646e5fa94d613d5bbda9d1f867b",
+  "independentAnswerDocumentHash": "sha256:7a7d0635904f29e3d9c73023585aee2d71b098178ecff2e67cd4a5b0d358c854",
+  "independentAnswer": "D",
+  "authorProposedAnswer": "D",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "作者分析与封存盲答的 inputContentHash 均为 sha256:8ab604b4167ce7b75587e9db0ae4967da248f998114875e62bcf8aa2f7d0a747。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "封存盲答、作者分析、11 条 evidenceId、6 个本地证据工件及两种视觉资产均归属第 061 题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者为 author:q061-video-semantic-layer-vs-index-20260715，复核者为已封存盲答的 reviewer:q061-strict-blind，身份不同且独立答案在读取作者材料前完成。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A 视频类型层、B 关键帧图像层、C 图像中物体层与 D 视频索引层均有单独分析；A、B、C 对应题源三层，D 被明确排除。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "术语覆盖标注对象与粒度、视频类型层、关键帧及关键帧图像层、对象层、视频索引以及现代片段/镜头/帧粒度，并分别给出机制与边界。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "11 条证据均绑定本地工件、来源 URL、定位器、摘录哈希和工件哈希；6 个本地工件实算哈希全部匹配。部分官方 HTML 的可见句子被换行或标签拆分，按渲染文本归一化后可定位；片段级摘录省略的仅是 VideoSegment 交叉引用括注，不改变原句事实。复用的 AWS sourceId 在 catalog 指向同 SHA-256 的既有规范快照，q061 本地副本字节完全相同。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "百度开发者公开同源表述逐字列出 A、B、C 三层，且仅作为题源与课程范围证据；AWS、Google、Microsoft 官方资料分别支撑视频/帧任务、对象定位、现代片段与帧粒度、关键帧时间线含义；Microsoft SQL 官方定义索引为加速记录检索的结构。来源分工清楚，未把低层级题源材料当行业标准。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书将整段视频分类、关键帧时间轴、帧内对象定位和独立索引结构逐一绑定到 A、B、C、D，并在底部补充现代粒度扩展，与分析中的五组概念绑定一致。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "教学源 PNG 与发布 WebP 均存在、均为 1600×1000；实算 SHA-256 分别匹配 e9b6d1ba...adf8 与 7f4c7ffa...35a8，原尺寸目检未见裁切、破损或不可读关键标签。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "图中 A、B、C 处于同一语义标注层级树，D 放在独立的数据索引/检索框；索引表、B-tree/倒排结构和命中记录箭头准确表现加速查找机制。底部现代工程补充明确题源三层并非行业封闭全集，没有把关键帧误画成数据库键。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "封存独立答案、作者 originalAnswer、proposedAnswer、gradingAnswer、D 项分析、记忆提示和板书唯一红叉均一致为 D；A、B、C 均作为题源三层保留。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者状态为 confirmed，correction.required 为 false，原答案与记录的新答案均为 D，reason 为 null 且 evidenceIds 为空，符合无需历史纠错的审计语义。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "分析、证据和教学图未暴露密钥、Cookie、真实凭据或个人敏感数据；图中的 video_id、URI、时间戳和标签表均为教学示例。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "D",
+    "reason": "同意作者确认 D。与题干高度一致的公开同源表述明确列出视频类型层、关键帧图像层和图像中物体层，A、B、C 逐项命中；官方产品资料又分别验证整段或片段分类、关键帧时间位置、帧内对象识别与空间定位这些语义粒度。视频索引可以使用 video_id、时间戳、标签词、关键帧偏移或内容特征建立 B-tree、倒排或向量访问结构，但它回答的是记录怎样组织和快速找到，不是被标注概念位于视频结构的哪一层，因此 D 是唯一不包括项。作者也正确说明现代契约还可细分片段、镜头、帧、轨迹和事件，题源三层不是普适封闭本体；该边界不会改变题干指定分类下的唯一答案。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-15T22:34:33+08:00"
+}

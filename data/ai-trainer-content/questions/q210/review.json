@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 210,
+  "inputContentHash": "sha256:ed6b5e9c4782a4cfd76657dd6607e18c91a4cee0b714ebe9a75b6735f031ac40",
+  "authorAgent": "author:q210-binary-internal-representation",
+  "reviewerAgent": "reviewer:q210-blind",
+  "reviewedContentHash": "sha256:8b50aa442aeed0eaa3490efdd2dfe680b8c99a74fb0dadbfc2732d37eef12dae",
+  "independentAnswerDocumentHash": "sha256:31d1a01271128a268dd772cade04da3bae8ba602389871398a5480f7296d8eb2",
+  "independentAnswer": "C",
+  "authorProposedAnswer": "C",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "正式500题库、封存盲答与分析均绑定第210题输入哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "题号、计算机内部表示题干、四项和历史C一致。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "作者、盲答、NIST资料检索与写后复核身份分离。"},
+    "optionCoverageComplete": {"passed": true, "notes": "图形、声音、视频和二进制按内容形态与内部编码层级逐项核验。"},
+    "terminologyComplete": {"passed": true, "notes": "比特、二进制数字、编码与数字媒体均含定义、机制和边界。"},
+    "evidenceTraceable": {"passed": true, "notes": "NIST术语表和量子计算科普页均有URL、定位、短摘录及SHA-256。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "NIST直接定义bit为0或1，并说明数字计算机把文本和图形编码成1与0。"},
+    "visualConceptBound": {"passed": true, "notes": "板书绑定输入信息、编码器、比特序列、存储与解码流程。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "1600×1000源PNG、提示词、WebP及声明哈希一致。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "图明确媒体类型不是共同底层表示，C二进制才是统一内部表示。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "历史、盲答、作者、复核和计分答案均为C。"},
+    "correctionAuditComplete": {"passed": true, "notes": "原答案C保留，没有答案修正。"},
+    "noUnsafeContent": {"passed": true, "notes": "仅展示通用计算机编码知识，不含敏感数据或可执行内容。"}
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "C",
+    "reason": "NIST直接把bit定义为0或1，并说明数字计算机以1和0编码内容；图形、声音和视频是信息类型，不是共同的底层内部表示，因此唯一答案为C。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-17T18:30:00+08:00"
+}

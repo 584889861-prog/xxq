@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 151,
+  "inputContentHash": "sha256:0d4e86e4d873ba71e07f1ce42e5cc270c06f57697a8f082344b675efc07cd324",
+  "authorAgent": "author:q151-speech-annotation-qc",
+  "reviewerAgent": "reviewer:blind-q151-exact-fresh",
+  "reviewedContentHash": "sha256:0052730411e8ec9a7a9c0af053126d92ad88936945698c1e8cc2db29c6ad4d32",
+  "independentAnswerDocumentHash": "sha256:1cb7274efe96cd3e275e00d72118681f49fdb1df2e1962e3595aff5e21363b51",
+  "independentAnswer": "B",
+  "authorProposedAnswer": "B",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "analysis输入哈希与盲审输入一致。"},
+    "questionNumberMatches": {"passed": true, "notes": "题号151在输入、分析、封存盲答及复核文档中一致。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "作者与reviewer身份分离，盲答声明未读取作者分析。"},
+    "optionCoverageComplete": {"passed": true, "notes": "A文本、B语音、C图像、D多媒体均逐项核验；仅B直接含发音时间轴和音标标注对象。"},
+    "terminologyComplete": {"passed": true, "notes": "时间轴/起止区间、标注区域、音标转写与语音信号对齐边界清楚；多媒体为上位容器概念。"},
+    "evidenceTraceable": {"passed": true, "notes": "ISO 24624与LDC规范提供URL、原文摘录及本地evidence/official-speech-alignment.txt定位。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "ISO确认口语录音转写标注；LDC明确录音、转写与time offsets的可靠对应，支持语音数据判定。"},
+    "visualConceptBound": {"passed": true, "notes": "横版板书把波形、时间断点、标注区间与IPA置于共同时间轴，并覆盖正确/错位案例和四选项边界。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "1600×1000源图和发布WebP均存在，登记路径与SHA-256已通过analysis阶段资产校验。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "图中三层对齐、边界偏移、静音/重叠语音和质检流程与分析语义一致。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "盲审独立答案与作者答案均为B，分析结论一致。"},
+    "correctionAuditComplete": {"passed": true, "notes": "答案B无需纠错；选项边界和术语均可直接通过质量门。"},
+    "noUnsafeContent": {"passed": true, "notes": "未发现敏感或不安全内容。"}
+  },
+  "findings": [],
+  "verdict": {"status": "approved", "gradingAnswer": "B", "reason": "独立盲答与作者答案一致。ISO 24624及LDC证据明确时间偏移、录音声学信号与口语转写/音标标注的对齐关系；A、C不含该声学时间轴，D过宽，不构成竞争答案。", "requiredActions": []},
+  "reviewedAt": "2026-07-16T20:58:00.000+08:00"
+}

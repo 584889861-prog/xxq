@@ -1,0 +1,402 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 89,
+  "inputContentHash": "sha256:23fb544460b55ef2ecf200f9acc8ffe2c6ec0f241297c5e484fe641c85257da2",
+  "authorAgent": "author:q089-unsupervised-algorithm-boundary-20260716",
+  "classification": {
+    "chapter": "机器学习与深度学习",
+    "knowledgePoint": "无监督学习算法边界",
+    "secondaryChapter": "算法族、模型结构与训练信号",
+    "difficulty": "中等",
+    "tags": [
+      "无监督学习",
+      "密度聚类",
+      "BIRCH",
+      "CF Tree",
+      "决策树",
+      "神经网络",
+      "监督学习",
+      "跨范式模型",
+      "题目歧义"
+    ]
+  },
+  "answerDecision": {
+    "originalAnswer": "C",
+    "proposedAnswer": null,
+    "gradingAnswer": null,
+    "status": "ambiguous",
+    "reason": "A 密度聚类和 B BIRCH 都是标准无监督聚类方法，不命中‘不属于无监督学习’。D 决策树在未加限定词时通常指依赖目标 y、用于分类或回归的监督学习方法，明确命中题干。C ‘神经网络’却不是一个具有固定监督属性的具体算法，而是模型结构家族：监督 MLP、无监督 RBM、半监督神经编码器和强化学习中的深度 Q 网络均有官方实例。因此若按标准算法归类，D 是最直接的命中项；若把 C 理解成题库想表达的监督神经网络，它也可命中，但该限定并未写入题面，且 C 与其余选项不处在同一分类层级。原答案 C 无法被唯一确认，也不能在未修题的情况下机械改为唯一 D。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "C",
+      "newAnswer": null,
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "本题考查按训练目标与信号区分无监督算法。密度聚类和 BIRCH 都只根据 X 的结构形成簇；标准决策树用 X 与目标 y 学习分类或回归规则；‘神经网络’仅描述模型结构，必须补充训练目标后才能确定所属范式。",
+    "reasoningSteps": [
+      "先处理否定式题干：要找‘不属于无监督学习’的选项，判定每项后还要检查单选答案是否唯一。",
+      "判断 A 密度聚类：标准密度聚类从没有类别 y 的样本 X 出发，按局部密度、连通或可达关系形成簇并识别噪声；它属于无监督聚类家族。",
+      "判断 B BIRCH：算法增量构造 Clustering Feature Tree，把样本压缩为叶子子簇，并可在这些子簇上继续聚类；标准 BIRCH 是无监督聚类算法。",
+      "判断 D 决策树：标准决策树以训练样本 X 和目标 y 为输入，通过特征阈值分裂学习分类或回归规则；官方文档直接将其定义为监督学习方法，因此 D 明确命中题干。",
+      "判断 C 神经网络：名称只说明由神经元层及参数化连接构成的模型结构，没有说明标签、重构、对比、伪标签或奖励等训练信号。",
+      "检查 C 的监督实例：MLP 可用 X 与目标 y 做分类或回归，说明有些神经网络确实不属于无监督学习。",
+      "检查 C 的无监督实例：RBM 被明确归为无监督非线性特征学习器，说明不能把所有神经网络都排除在无监督学习之外。",
+      "继续检查范式边界：神经编码器可在半监督流程中先无标签预训练再用少量标签微调，深度 Q 网络又可在强化学习中估计动作价值；模型结构与学习范式不是同一维度。",
+      "回到单选唯一性：D 是明确且层级一致的监督算法；C 只有补成‘监督神经网络’或具体 MLP 分类器后才会稳定命中。题面未给限定，原答案 C 既不唯一也不严谨。",
+      "修题有三条可靠路径：若答案要保留 C，将选项改成具体的‘监督式多层感知机分类器’并把 D 换成无监督方法；若答案要设为 D，需把 C 改成明确的无监督神经网络，如 RBM；也可以改为多选并明确 C 指监督神经网络。"
+    ],
+    "terminology": [
+      {
+        "term": "无监督学习",
+        "definition": "通常在没有目标标签 y 的数据中发现簇、表示或分布结构的学习范式。",
+        "mechanism": "算法依据样本相似性、密度、重构误差或生成目标等内部结构信号优化。",
+        "boundary": "无监督学习不是某种模型外形；同一种模型结构可在不同训练目标下进入监督、无监督或其他范式。",
+        "relatedConcepts": ["聚类", "降维", "表示学习", "无标签数据"]
+      },
+      {
+        "term": "密度聚类",
+        "definition": "依据样本空间中的局部密度及连通关系识别高密度区域的聚类算法家族。",
+        "mechanism": "典型方法从密度充分的核心区域扩展簇，并把低密度离群样本识别为噪声。",
+        "boundary": "密度聚类是一族无监督聚类方法，不等同于所有密度估计任务，也不能把 BIRCH 的 CF Tree 机制误写为密度可达。",
+        "relatedConcepts": ["DBSCAN", "HDBSCAN", "核心点", "噪声"]
+      },
+      {
+        "term": "BIRCH",
+        "definition": "Balanced Iterative Reducing and Clustering using Hierarchies，一种以聚类特征树增量压缩数据的聚类算法。",
+        "mechanism": "样本沿 CF Tree 路径插入，节点按阈值和分支因子维护子簇摘要，叶子子簇可再交给全局聚类步骤。",
+        "boundary": "BIRCH 的核心是 CF Tree 与子簇压缩，不是以 ε 邻域和密度可达扩展簇的 DBSCAN。",
+        "relatedConcepts": ["CF Tree", "子簇", "阈值", "分支因子"]
+      },
+      {
+        "term": "聚类特征（CF）",
+        "definition": "对子簇进行紧凑统计描述的三元组，常写为 CF=(N, LS, SS)。",
+        "mechanism": "N 记录样本数，LS 记录样本向量线性和，SS 记录平方和，使子簇可增量合并并计算中心、半径等量。",
+        "boundary": "CF 在 BIRCH 中表示 Clustering Feature，不是 classification feature，也不是监督类别标签。",
+        "relatedConcepts": ["充分统计量", "数据压缩", "叶子子簇"]
+      },
+      {
+        "term": "决策树",
+        "definition": "标准语境下，以特征条件递归划分样本、用于分类或回归的监督学习方法。",
+        "mechanism": "训练时依据目标 y 评价候选分裂，内部节点形成特征阈值规则，叶子输出类别或连续预测。",
+        "boundary": "未加限定词的普通决策树依赖监督目标；存在使用树数据结构的其他方法，不会改变该标准术语的默认归类。",
+        "relatedConcepts": ["分类树", "回归树", "特征分裂", "目标变量"]
+      },
+      {
+        "term": "神经网络",
+        "definition": "由参数化神经元层和连接构成的模型结构家族，而不是一个固定训练信号的单一算法。",
+        "mechanism": "网络可由监督损失、重构或生成目标、对比目标、半监督组合损失、价值或策略目标训练。",
+        "boundary": "必须给出具体网络、任务和目标函数才能判定范式；不能仅凭‘神经网络’四字归为监督或无监督。",
+        "relatedConcepts": ["MLP", "RBM", "编码器", "深度 Q 网络"]
+      },
+      {
+        "term": "多层感知机（MLP）",
+        "definition": "由输入层、一个或多个隐藏层和输出层构成的前馈神经网络。",
+        "mechanism": "在监督分类或回归中，MLP 用 X 与目标 y 计算损失并通过反向传播更新权重。",
+        "boundary": "MLP 的监督示例只能证明神经网络家族包含监督成员，不能推出所有神经网络都属于监督学习。",
+        "relatedConcepts": ["前馈网络", "分类", "回归", "反向传播"]
+      },
+      {
+        "term": "受限玻尔兹曼机（RBM）",
+        "definition": "具有可见层与隐藏层的概率神经网络，可作为无监督非线性特征学习器。",
+        "mechanism": "通过建模可见与隐藏变量的联合分布学习数据表示，并可用于无监督预训练。",
+        "boundary": "RBM 是无监督神经网络实例，不代表所有神经网络或所有玻尔兹曼机训练流程都具有同一用途。",
+        "relatedConcepts": ["概率模型", "表示学习", "无监督预训练"]
+      },
+      {
+        "term": "训练信号",
+        "definition": "决定模型参数如何更新的目标信息，例如类别标签、重构目标、伪标签或环境奖励。",
+        "mechanism": "训练信号进入损失函数或优化目标，从而决定模型学到的映射、表示、分布或策略。",
+        "boundary": "训练信号比模型拓扑更能决定学习范式；同一拓扑在更换目标后可能跨越范式。",
+        "relatedConcepts": ["损失函数", "标签", "奖励", "学习范式"]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "标准密度聚类使用样本 X 的密度结构形成簇和噪声，不依赖训练前给出的类别 y，属于无监督聚类家族，因此不命中‘不属于无监督’。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "BIRCH 通过 CF Tree 增量压缩样本并形成叶子子簇，是标准无监督聚类算法；它不因采用树结构就变成监督决策树。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "partially-correct",
+        "reason": "若特指用 X+y 训练的 MLP 分类或回归网络，C 会属于监督学习并命中题干；但未限定的‘神经网络’是跨范式模型家族，RBM 又是明确的无监督神经网络，所以 C 不能作为稳定、唯一的单选答案。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "partially-correct",
+        "reason": "未加限定词的标准决策树是依赖目标 y 的监督分类或回归方法，明确不属于无监督学习。标为部分正确不是其事实归类不确定，而是当前题面同时把跨范式的 C 与具体算法并列，不能直接形成可靠的唯一计分答案。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "监督与无监督学习的训练信号差异",
+      "密度聚类的核心点、边界点与噪声",
+      "BIRCH 的 CF Tree 与数据压缩",
+      "决策树的监督分裂目标",
+      "神经网络的模型结构与优化目标",
+      "MLP、RBM、半监督编码器和 DQN 的范式边界",
+      "否定式单选题的唯一性审查",
+      "算法、模型家族与数据结构的分类层级"
+    ],
+    "commonPitfalls": [
+      "看到‘树’就把 BIRCH 与决策树归为同类。CF Tree 保存子簇统计，决策树依据目标 y 学习预测规则，两者任务和训练信号不同。",
+      "把聚类输出的簇编号当作监督标签。簇编号是无监督算法训练后的结果，不是训练前提供的类别真值。",
+      "把所有神经网络都当作监督学习。RBM、无监督预训练和自监督表示学习都能使用神经网络结构。",
+      "反过来把所有神经网络都当作无监督学习。MLP 分类器、半监督网络和深度强化学习分别使用不同信号。",
+      "只核对原答案 C，不检查 D。标准决策树有权威、直接的监督学习定义，显然满足否定式题干。",
+      "为了修复原答案而直接改成 D。先要消除 C 的跨范式歧义，否则题面仍把具体算法与宽泛模型家族混在同一层级。"
+    ],
+    "memoryAid": "先问‘用什么信号训练’，再看名字：密度聚类按密度抱团，BIRCH 用 CF Tree 压缩成子簇，决策树看 y 学分裂；神经网络只是一副结构骨架，装上标签、重构、伪标签或奖励才知道属于哪种范式。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q089-evidence-01",
+      "sourceId": "scikit-cluster-family-q089",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/api/sklearn.cluster.html",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "sklearn.cluster"},
+      "excerpt": "Popular unsupervised clustering algorithms.",
+      "excerptSha256": "sha256:25ff027d5858f24d61aa4a13cbd8e5840011bbfe045ebc7e143387f1ca42b8d5",
+      "sourceArtifactSha256": "sha256:351f1dc687cf49c0bede5f0e628987e5218ec43bf5dbfc3da49c09001849e6bc",
+      "localRelativePath": "data/ai-trainer-content/questions/q089/evidence/scikit-cluster-family.txt",
+      "retrievedAt": "2026-07-16T03:46:53.5898571+08:00",
+      "usageBoundary": "用于确认该 API 列出的标准聚类算法属于无监督学习；不把所有名称中含 cluster 的特殊约束方法一概外推。",
+      "supportsClaims": ["A、B 所属的标准聚类家族是无监督学习", "聚类与监督决策树训练信号不同"]
+    },
+    {
+      "evidenceId": "q089-evidence-02",
+      "sourceId": "scikit-cluster-family-q089",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/api/sklearn.cluster.html",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "Birch"},
+      "excerpt": "Implements the BIRCH clustering algorithm.",
+      "excerptSha256": "sha256:dd8af56cf388ccbb619a1ae254340292fe1df0011cd87c22d26b4abd6ff722f7",
+      "sourceArtifactSha256": "sha256:351f1dc687cf49c0bede5f0e628987e5218ec43bf5dbfc3da49c09001849e6bc",
+      "localRelativePath": "data/ai-trainer-content/questions/q089/evidence/scikit-cluster-family.txt",
+      "retrievedAt": "2026-07-16T03:46:53.5898571+08:00",
+      "usageBoundary": "用于直接确认 BIRCH 是聚类算法；具体 CF Tree 机制由独立 BIRCH 指南证据补充。",
+      "supportsClaims": ["B 是 BIRCH 聚类算法", "B 不属于标准监督分类算法"]
+    },
+    {
+      "evidenceId": "q089-evidence-03",
+      "sourceId": "scikit-cluster-family-q089",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/api/sklearn.cluster.html",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "HDBSCAN"},
+      "excerpt": "Cluster data using hierarchical density-based clustering.",
+      "excerptSha256": "sha256:87c091f7da795519010c8615be38b4abf1cd092e6e38cef8c4be72cc0f045fdb",
+      "sourceArtifactSha256": "sha256:351f1dc687cf49c0bede5f0e628987e5218ec43bf5dbfc3da49c09001849e6bc",
+      "localRelativePath": "data/ai-trainer-content/questions/q089/evidence/scikit-cluster-family.txt",
+      "retrievedAt": "2026-07-16T03:46:53.5898571+08:00",
+      "usageBoundary": "用于证明层次密度方法是密度聚类家族的具体实例；不把 HDBSCAN 的机制无条件等同于所有密度聚类算法。",
+      "supportsClaims": ["A 密度聚类是可识别的聚类算法家族", "标准密度聚类属于无监督聚类语境"]
+    },
+    {
+      "evidenceId": "q089-evidence-04",
+      "sourceId": "scikit-birch-cftree-q089",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/modules/clustering.html#birch",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "2.3.10. BIRCH"},
+      "excerpt": "The Birch builds a tree called the Clustering Feature Tree (CFT) for the given data.",
+      "excerptSha256": "sha256:e2db0aa3000e19a19929ad7e0b2045c6e06b4b664fa8ab1f18dca846e233f544",
+      "sourceArtifactSha256": "sha256:bf1a8cb6f84981c237310751dbd2ae5592c5b0e5bb1237ee22fffa6fe1903d6a",
+      "localRelativePath": "data/ai-trainer-content/questions/q089/evidence/scikit-birch-cftree.txt",
+      "retrievedAt": "2026-07-16T03:46:53.5898571+08:00",
+      "usageBoundary": "用于界定 BIRCH 的 CF Tree 结构；CFT 是聚类特征树，不是监督决策树。",
+      "supportsClaims": ["BIRCH 构造 CF Tree", "BIRCH 与决策树不是同类算法"]
+    },
+    {
+      "evidenceId": "q089-evidence-05",
+      "sourceId": "scikit-birch-cftree-q089",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/modules/clustering.html#birch",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "How BIRCH works"},
+      "excerpt": "This algorithm can be viewed as an instance of a data reduction method, since it reduces the input data to a set of subclusters which are obtained directly from the leaves of the CFT.",
+      "excerptSha256": "sha256:abc4e26f1fb4b571b8062f04b4be04c5b99918f9b034527421eea9e1c091e7a9",
+      "sourceArtifactSha256": "sha256:bf1a8cb6f84981c237310751dbd2ae5592c5b0e5bb1237ee22fffa6fe1903d6a",
+      "localRelativePath": "data/ai-trainer-content/questions/q089/evidence/scikit-birch-cftree.txt",
+      "retrievedAt": "2026-07-16T03:46:53.5898571+08:00",
+      "usageBoundary": "用于说明 BIRCH 通过 CFT 叶子子簇压缩数据；不把数据压缩视为全部 BIRCH 流程的唯一用途。",
+      "supportsClaims": ["BIRCH 将输入压缩为叶子子簇", "图中 CF Tree 数据流有依据"]
+    },
+    {
+      "evidenceId": "q089-evidence-06",
+      "sourceId": "scikit-decision-tree-supervised-q089",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/modules/tree.html",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "1.10. Decision Trees"},
+      "excerpt": "Decision Trees (DTs) are a non-parametric supervised learning method used for classification and regression.",
+      "excerptSha256": "sha256:6ccd5cb0fc056abdc051c09eecf0f7af1bfded3dd16bc01b31822a93bac29d19",
+      "sourceArtifactSha256": "sha256:64c627ca237434553a0824d3f20d36d8b4e1f1699475cd67614517702c46ffd4",
+      "localRelativePath": "data/ai-trainer-content/questions/q089/evidence/scikit-decision-tree-supervised.txt",
+      "retrievedAt": "2026-07-16T03:46:53.5898571+08:00",
+      "usageBoundary": "用于确认未加限定词的标准决策树属于监督分类或回归方法；不外推到只复用树数据结构的特殊无监督方法。",
+      "supportsClaims": ["D 标准决策树属于监督学习", "D 明确满足‘不属于无监督’"]
+    },
+    {
+      "evidenceId": "q089-evidence-07",
+      "sourceId": "scikit-neural-supervised-q089",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/modules/neural_networks_supervised.html",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "1.17.1. Multi-layer Perceptron"},
+      "excerpt": "Multi-layer Perceptron (MLP) is a supervised learning algorithm.",
+      "excerptSha256": "sha256:cbd7c44cc3251f5fdf153cbfdf8264af9772346468db8aba66ea8a49cf5a12ea",
+      "sourceArtifactSha256": "sha256:9514a9371150e9520fd6314c80a653d469fab93ba5e219eb9c257788db657ddf",
+      "localRelativePath": "data/ai-trainer-content/questions/q089/evidence/scikit-neural-supervised.txt",
+      "retrievedAt": "2026-07-16T03:46:53.5898571+08:00",
+      "usageBoundary": "用于证明神经网络家族包含监督 MLP；不能据此推出所有神经网络都属于监督学习。",
+      "supportsClaims": ["C 可包含监督学习成员", "模型结构名不能独自确定整个家族的范式"]
+    },
+    {
+      "evidenceId": "q089-evidence-08",
+      "sourceId": "scikit-neural-unsupervised-q089",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/modules/neural_networks_unsupervised.html",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "2.9.1. Restricted Boltzmann machines"},
+      "excerpt": "Restricted Boltzmann machines (RBM) are unsupervised nonlinear feature learners based on a probabilistic model.",
+      "excerptSha256": "sha256:912904964a2090e778228f2ea0e8a3dd8f34df62acab5e65d07e8d61e9111bb1",
+      "sourceArtifactSha256": "sha256:7173363c370a176b8befccaec44ff959290bcabc460f1f50012e7bcfa8d373ab",
+      "localRelativePath": "data/ai-trainer-content/questions/q089/evidence/scikit-neural-unsupervised.txt",
+      "retrievedAt": "2026-07-16T03:46:53.5898571+08:00",
+      "usageBoundary": "用于证明神经网络家族存在明确无监督成员；RBM 实例不能外推为所有神经网络都属于无监督学习。",
+      "supportsClaims": ["C 也可包含无监督学习成员", "原答案 C 不能由宽泛名称唯一确认"]
+    },
+    {
+      "evidenceId": "q089-evidence-09",
+      "sourceId": "keras-neural-semi-supervised-q089",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://keras.io/examples/vision/semisupervised_simclr/",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "Introduction"},
+      "excerpt": "Semi-supervised learning is a machine learning paradigm that deals with partially labeled datasets.",
+      "excerptSha256": "sha256:38c3b3db7eb71f8ef4c6fbddbcd93bfbcff0439823d305e3d9cdde071d06a4bf",
+      "sourceArtifactSha256": "sha256:01e6f824bb11c59fca0a2950b9495f8349057ceddc6854ca1b0ee1962ca4a0bb",
+      "localRelativePath": "data/ai-trainer-content/questions/q089/evidence/keras-neural-semi-supervised.txt",
+      "retrievedAt": "2026-07-16T03:46:53.5898571+08:00",
+      "usageBoundary": "用于给出半监督数据边界；仅有部分标签还需配合未标记样本实际参与训练，不能只凭数据集名称判断。",
+      "supportsClaims": ["半监督学习处理部分标注数据", "神经网络还可进入半监督流程"]
+    },
+    {
+      "evidenceId": "q089-evidence-10",
+      "sourceId": "keras-neural-semi-supervised-q089",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://keras.io/examples/vision/semisupervised_simclr/",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "Introduction"},
+      "excerpt": "In this example, we will pretrain an encoder with contrastive learning on the STL-10 semi-supervised dataset using no labels at all, and then fine-tune it using only its labeled subset.",
+      "excerptSha256": "sha256:e88b9014bb909fcd58de89b8c6b6931703d2c600c10ede40605f13737aa8762c",
+      "sourceArtifactSha256": "sha256:01e6f824bb11c59fca0a2950b9495f8349057ceddc6854ca1b0ee1962ca4a0bb",
+      "localRelativePath": "data/ai-trainer-content/questions/q089/evidence/keras-neural-semi-supervised.txt",
+      "retrievedAt": "2026-07-16T03:46:53.5898571+08:00",
+      "usageBoundary": "用于展示神经编码器的无标签预训练与有标签微调组合；不把所有对比学习都自动归入半监督。",
+      "supportsClaims": ["神经网络结构可用于半监督训练流程", "训练阶段和信号决定范式边界"]
+    },
+    {
+      "evidenceId": "q089-evidence-11",
+      "sourceId": "tensorflow-neural-reinforcement-q089",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/agents/tutorials/0_intro_rl",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "DQN Agent"},
+      "excerpt": "It was able to solve a wide range of Atari games (some to superhuman level) by combining reinforcement learning and deep neural networks at scale.",
+      "excerptSha256": "sha256:a830182cd8365afedb1db41f5473980d7e55a20c07962b16149573dfb345b215",
+      "sourceArtifactSha256": "sha256:56435ffdbe006f2f35ef4b0e7dcb269f7eff96b59d7e40abff824f3503deaf47",
+      "localRelativePath": "data/ai-trainer-content/questions/q089/evidence/tensorflow-neural-reinforcement.txt",
+      "retrievedAt": "2026-07-16T03:46:53.5898571+08:00",
+      "usageBoundary": "用于证明深层神经网络可作为强化学习算法组件；DQN 实例不表示所有神经网络都是强化学习算法。",
+      "supportsClaims": ["神经网络家族还可用于强化学习", "C 横跨多个学习范式"]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "算法分类层级",
+        "teachingPurpose": "先区分具体聚类算法、标准监督算法和跨范式模型家族，暴露题目选项层级不一致。",
+        "visualElement": "顶部从机器学习方法分出无监督聚类、标准监督算法、跨范式模型家族三支，分别连接 A/B、D、C。"
+      },
+      {
+        "concept": "密度聚类信号",
+        "teachingPurpose": "说明 A 只依据 X 的局部密度形成任意形状簇并识别噪声，不使用类别 y。",
+        "visualElement": "左中画两个高密度簇、ε 邻域、核心点、边界点、噪声点和密度可达箭头。"
+      },
+      {
+        "concept": "BIRCH 与 CF Tree",
+        "teachingPurpose": "展示 B 的增量压缩机制，并与决策树及密度可达机制分离。",
+        "visualElement": "中部画流式样本进入 CF Tree，节点标 CF=(N, LS, SS)，叶子输出多个子簇。"
+      },
+      {
+        "concept": "决策树监督信号",
+        "teachingPurpose": "直观看出 D 的训练需要 X+y，叶子预测类别或连续目标，因而明确不属于无监督。",
+        "visualElement": "右中画 X+y 输入特征阈值分裂树，叶子显示类别，并标注分类/回归和依赖目标 y。"
+      },
+      {
+        "concept": "神经网络跨范式",
+        "teachingPurpose": "阻止按模型结构名固定归类，强调监督属性由目标与反馈决定。",
+        "visualElement": "中央偏下从 C 神经网络节点分叉到监督 MLP、无监督 RBM、半监督部分标签和强化学习 DQN 四个框。"
+      },
+      {
+        "concept": "单选唯一性审查",
+        "teachingPurpose": "在不伪造计分答案的前提下呈现 D 明确命中与 C 表述不充分的并存风险。",
+        "visualElement": "底部四项边界表标出 A/B 不命中、C 不能固定归类、D 明确命中，并给出当前题层级不一致结论条。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://scikit-learn.org/stable/api/sklearn.cluster.html",
+          "decision": "rejected",
+          "reason": "官方 API 能确认密度聚类与 BIRCH 的无监督归类，但没有同时呈现 CF Tree、监督决策树与神经网络四范式分叉。"
+        },
+        {
+          "sourceUrl": "https://scikit-learn.org/stable/modules/clustering.html#birch",
+          "decision": "rejected",
+          "reason": "官方指南解释 CF Tree 和子簇压缩，但现成图不能承担四个真实选项的层级对照。"
+        },
+        {
+          "sourceUrl": "https://scikit-learn.org/stable/modules/tree.html",
+          "decision": "rejected",
+          "reason": "官方决策树页面可核证监督分类与回归，却没有和密度聚类、BIRCH 及跨范式神经网络同屏比较。"
+        },
+        {
+          "sourceUrl": "https://scikit-learn.org/stable/modules/neural_networks_unsupervised.html",
+          "decision": "rejected",
+          "reason": "官方无监督神经网络指南准确给出 RBM 实例，但单页无法展示监督、半监督和强化学习中的神经网络分支。"
+        },
+        {
+          "sourceUrl": "https://keras.io/examples/vision/semisupervised_simclr/",
+          "decision": "rejected",
+          "reason": "官方示例能验证神经编码器的半监督流程，但不包含本题四算法的统一训练信号边界图。"
+        }
+      ],
+      "rejectionSummary": "官方文档分别给出了无监督聚类、BIRCH 的 CF Tree、监督决策树、监督与无监督神经网络、半监督编码器和深度强化学习实例，但没有一张现成图能够在同一层级完成四个真实选项的结构、数据流和唯一性审查。因此依据这些证据生成 1600×1000 横版科学板书，并保留提示词、源 PNG 与发布 WebP 供复核。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "q089-unsupervised-algorithm-boundary-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q089/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q089/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:e3b0f73c83f00443c4eb26adaf49e28019c161daa877ecfb1f9734c8fc4cde77",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "structure",
+        "hierarchy",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q089-teaching.webp",
+    "publishedWebpSha256": "sha256:e84c57f64756ac0688e9be1da5732c692297a57e9636633388acc5e0d5dfc9c9",
+    "instructionalSummary": "板书先把 A/B、D、C 分别放入无监督聚类、标准监督算法和跨范式模型家族，再用密度簇、CF Tree、带 y 的决策树和神经网络四分叉解释训练信号；底部完成四项边界表与单选唯一性审查，明确 D 是直接命中项而未限定 C 无法唯一归类。"
+  },
+  "createdAt": "2026-07-16T03:54:13.4748646+08:00"
+}

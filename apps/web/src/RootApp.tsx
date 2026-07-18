@@ -31,6 +31,7 @@ import { useIsMobile } from './responsive';
 import type { ExamState, PracticeState, ViewName } from './types';
 import { PRACTICE_LIMITS, QUESTION_BANK_CONSTANTS } from './constants';
 import type { CategoryResponse } from './api/client';
+import { resolveProductConfig, runAutomaticPracticeStart } from './utils/productConfig';
 
 const Dashboard = lazyRoute(() => import('./pages/Dashboard'), (module) => ({ default: module.Dashboard }));
 const DesktopAppShell = lazyRoute(() => import('./components/AppShell'), (module) => ({ default: module.DesktopAppShell }));
@@ -61,6 +62,7 @@ const PAGE_SCROLL_CONTAINER_SELECTORS = [
   MOBILE_APP_CONTENT_SELECTOR,
 ] as const;
 const GLOBAL_ERROR_AUTO_CLEAR_DELAY_MS = 8_000;
+const DEFAULT_PRODUCT_BRAND_NAME = '人工智能训练师刷题';
 
 const PRACTICE_LIMIT_FALLBACKS: Record<PracticeLimitKey, number> = {
   totalQuestions: QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS,
@@ -96,6 +98,7 @@ function RootAppContent() {
     stats,
     categories,
     publicConfig,
+    publicConfigErrorMessage,
     profileSettings,
     practiceState,
     examState,
@@ -110,6 +113,7 @@ function RootAppContent() {
     setProfileSettings,
     clearPracticeState,
     refreshDashboard,
+    retryPublicConfig,
     handleLogin,
     handleLogout,
     startPractice,
@@ -159,22 +163,25 @@ function RootAppContent() {
   }, [activeView, isLoading, location.pathname, user]);
 
   useEffect(() => {
-    if (!user || isLoading) {
-      return;
-    }
-    if (activeView === 'practice' && !practiceState) {
-      if (autoStartViewRef.current === activeView) {
-        return;
-      }
-      autoStartViewRef.current = activeView;
-      void activateNavigation(activeView)
-        .catch((error: unknown) => setErrorMessage(error instanceof Error ? error.message : '创建练习失败'))
-        .finally(() => {
+    void runAutomaticPracticeStart({
+      activeView,
+      isLoading,
+      user,
+      practiceState,
+      publicConfig,
+      activateNavigation: async (viewName) => {
+        if (autoStartViewRef.current === viewName) {
+          return;
+        }
+        autoStartViewRef.current = viewName;
+        try {
+          await activateNavigation(viewName);
+        } finally {
           autoStartViewRef.current = null;
-        });
-      return;
-    }
-  }, [activeView, examState, isLoading, practiceState, user]);
+        }
+      },
+    }).catch((error: unknown) => setErrorMessage(error instanceof Error ? error.message : '创建练习失败'));
+  }, [activateNavigation, activeView, isLoading, practiceState, publicConfig, setErrorMessage, user]);
 
   const handleSidebarMenuAction = useCallback(async (actionKey: SidebarMenuActionKey) => {
     const launchConfig = createPracticeLaunchConfig(actionKey, publicConfig, categories);
@@ -203,6 +210,7 @@ function RootAppContent() {
   const currentPageTitle = isStartingPractice && pendingPracticeView === activeView && pendingPracticeTitle
     ? pendingPracticeTitle
     : getRuntimePageTitle(activeView, { practiceState });
+  const productBrandName = publicConfig?.product.brandName ?? DEFAULT_PRODUCT_BRAND_NAME;
   const hasActiveExam = Boolean(examState && !examState.report);
 
   const guardedActivateNavigation = useCallback(async (viewName: ViewName) => {
@@ -215,11 +223,11 @@ function RootAppContent() {
 
   useEffect(() => {
     if (isLoading) {
-      document.title = '加载中 - HCIP 安全刷题';
+      document.title = `加载中 - ${productBrandName}`;
       return;
     }
-    document.title = user ? `${currentPageTitle} - HCIP 安全刷题` : '登录 - HCIP 安全刷题';
-  }, [currentPageTitle, isLoading, user]);
+    document.title = user ? `${currentPageTitle} - ${productBrandName}` : `登录 - ${productBrandName}`;
+  }, [currentPageTitle, isLoading, productBrandName, user]);
 
   useEffect(() => {
     if (!user || isLoading) {
@@ -292,7 +300,7 @@ function RootAppContent() {
         {activeView === 'exam' && renderExamView()}
         {activeView === 'stats' && <StatsPanel stats={stats} categories={categories} onRefresh={refreshDashboard} onStartPractice={startPractice} />}
         {activeView === 'bank' && <QuestionBankPanel categories={categories} onStartPractice={startPractice} onError={setErrorMessage} />}
-        {activeView === 'plan' && <StudyPlanPanel onStartPractice={startPractice} onStartExam={() => guardedActivateNavigation('exam')} onError={setErrorMessage} />}
+        {activeView === 'plan' && publicConfig && <StudyPlanPanel publicConfig={publicConfig} onStartPractice={startPractice} onStartExam={() => guardedActivateNavigation('exam')} onError={setErrorMessage} />}
         {activeView === 'updates' && <ReleaseNotesPanel />}
       </Suspense>
     );
@@ -379,12 +387,32 @@ function RootAppContent() {
     return <BootLoading progress={BOOT_LOADING_PROGRESS.bootstrapData} />;
   }
 
+  const publicConfigFailureView = (
+    <BootLoading
+      progress={BOOT_LOADING_PROGRESS.bootstrapData}
+      text={publicConfigErrorMessage || '人工智能训练师题库配置加载失败'}
+      action={(
+        <AntdButton type="primary" icon={<ReloadOutlined />} onClick={() => void retryPublicConfig()}>
+          重新加载
+        </AntdButton>
+      )}
+    />
+  );
+
+  if (publicConfigErrorMessage) {
+    return publicConfigFailureView;
+  }
+
   if (!user) {
     return (
       <Suspense fallback={<BootLoading progress={BOOT_LOADING_PROGRESS.routeAssets} />}>
-        <LoginScreen errorMessage={errorMessage} onLogin={handleLogin} onError={setErrorMessage} />
+        <LoginScreen errorMessage={errorMessage} publicConfig={publicConfig} onLogin={handleLogin} onError={setErrorMessage} />
       </Suspense>
     );
+  }
+
+  if (!publicConfig) {
+    return publicConfigFailureView;
   }
 
   return (
@@ -396,6 +424,7 @@ function RootAppContent() {
               activeView={activeView}
               darkMode={darkMode}
               hideBottomNavigation={shouldHideMobileBottomNavigation(activeView, practiceState, examState)}
+              publicConfig={publicConfig}
               user={user}
               onLogout={handleLogoutAndRedirectToLogin}
               onNavigate={guardedActivateNavigation}
@@ -409,6 +438,7 @@ function RootAppContent() {
               activeView={activeView}
               darkMode={darkMode}
               profileSettings={profileSettings}
+              publicConfig={publicConfig}
               user={user}
               onLogout={handleLogoutAndRedirectToLogin}
               onMenuAction={handleSidebarMenuAction}
@@ -584,14 +614,17 @@ function createPracticeLaunchConfig(
   publicConfig: PublicAppConfig | null,
   categories: CategoryResponse | null,
 ): PracticeLaunchConfig | null {
-  const launchProfile = (publicConfig?.practice.modes ?? PRACTICE_LAUNCH_PROFILES).find((item) => item.key === actionKey);
+  const productConfigResolution = publicConfig ? resolveProductConfig(publicConfig) : null;
+  const launchProfile = (productConfigResolution?.config.practice.modes ?? PRACTICE_LAUNCH_PROFILES)
+    .find((item) => item.key === actionKey);
   if (!launchProfile) {
     return null;
   }
   const questionBankExamId = 'questionBankExamId' in launchProfile ? launchProfile.questionBankExamId : undefined;
-  const questionBankLimit = publicConfig?.practice.questionBanks
-    .find((questionBank) => questionBank.examId === questionBankExamId)
-    ?.totalQuestions;
+  const activeQuestionBank = productConfigResolution?.activeQuestionBank;
+  const questionBankLimit = activeQuestionBank && questionBankExamId === activeQuestionBank.examId
+    ? activeQuestionBank.totalQuestions
+    : undefined;
   return {
     ...launchProfile,
     questionBankExamId,

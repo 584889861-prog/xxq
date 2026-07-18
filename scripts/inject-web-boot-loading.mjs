@@ -8,6 +8,8 @@ const INDEX_HTML_CANDIDATES = [
 ];
 const EMPTY_ROOT_MARKUP = '<div id="root"></div>';
 const INITIAL_BOOT_LOADING_PROGRESS = 12;
+const BOOT_LOADING_BRAND_LABEL = 'AI';
+const BOOT_LOADING_TEXT = '正在加载人工智能题库';
 const BOOT_LOADING_PROGRESS_SCRIPT = [
   '<script>',
   '(function(){',
@@ -33,19 +35,13 @@ const BOOT_LOADING_PROGRESS_SCRIPT = [
 ].join('');
 const BOOT_LOADING_MARKUP = [
   '<div class="appBootLoading" role="status" aria-live="polite">',
-  '<div class="appBootLoadingMark">HCIP</div>',
-  '<div class="appBootLoadingText">正在加载题库</div>',
+  `<div class="appBootLoadingMark">${BOOT_LOADING_BRAND_LABEL}</div>`,
+  `<div class="appBootLoadingText">${BOOT_LOADING_TEXT}</div>`,
   `<div class="appBootLoadingBar" role="progressbar" aria-label="加载进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${INITIAL_BOOT_LOADING_PROGRESS}"><span style="width:${INITIAL_BOOT_LOADING_PROGRESS}%"></span></div>`,
   `<div class="appBootLoadingProgress">${INITIAL_BOOT_LOADING_PROGRESS}%</div>`,
   '</div>',
 ].join('');
-const LEGACY_BOOT_LOADING_MARKUP = [
-  '<div class="appBootLoading" role="status" aria-live="polite">',
-  '<div class="appBootLoadingMark">HCIP</div>',
-  '<div class="appBootLoadingText">正在加载题库</div>',
-  '<div class="appBootLoadingBar"><span></span></div>',
-  '</div>',
-].join('');
+const LEGACY_BOOT_LOADING_PATTERN = /<div class="appBootLoading" role="status" aria-live="polite"><div class="appBootLoadingMark">[^<]*<\/div><div class="appBootLoadingText">[^<]*<\/div><div class="appBootLoadingBar"><span><\/span><\/div><\/div>/u;
 
 const indexHtmlPath = INDEX_HTML_CANDIDATES.find((candidatePath) => existsSync(candidatePath));
 
@@ -60,10 +56,10 @@ if (indexHtml.includes(BOOT_LOADING_MARKUP)) {
   process.exit(0);
 }
 
-if (indexHtml.includes(LEGACY_BOOT_LOADING_MARKUP)) {
+if (LEGACY_BOOT_LOADING_PATTERN.test(indexHtml)) {
   writeFileSync(
     indexHtmlPath,
-    indexHtml.replace(LEGACY_BOOT_LOADING_MARKUP, `${BOOT_LOADING_MARKUP}${BOOT_LOADING_PROGRESS_SCRIPT}`),
+    indexHtml.replace(LEGACY_BOOT_LOADING_PATTERN, `${BOOT_LOADING_MARKUP}${BOOT_LOADING_PROGRESS_SCRIPT}`),
   );
   process.stdout.write(`Updated boot loading placeholder in ${indexHtmlPath}\n`);
   process.exit(0);

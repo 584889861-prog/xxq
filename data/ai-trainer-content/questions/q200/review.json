@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 200,
+  "inputContentHash": "sha256:23088b14a2e96588a4b352e198f1067bb2f32f14e03886b71228fb8c0fdf6f3a",
+  "authorAgent": "author:q200-video-source-data-management",
+  "reviewerAgent": "reviewer:q200-blind",
+  "reviewedContentHash": "sha256:e2444eb6fbf6825bfb580ed72d3671cc6509719012801036ae254ee563fd8b77",
+  "independentAnswerDocumentHash": "sha256:db1c8533223bdc7f0cceec6e194313c0dab8a1118ab20e7c5a040a0ce6806416",
+  "independentAnswer": "C",
+  "authorProposedAnswer": "C",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "正式500题库、封存盲答与分析均绑定第200题输入哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "题号、视频源数据管理题干、四项和历史C一致。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "作者、盲答、标准检索、教材定位和写后复核身份分离。"},
+    "optionCoverageComplete": {"passed": true, "notes": "信息、档案、质量、目录、时间码和字幕均按本题课程层级解释。"},
+    "terminologyComplete": {"passed": true, "notes": "视频信息、目录、编目元数据和媒体资产唯一标识均含定义、机制与边界。"},
+    "evidenceTraceable": {"passed": true, "notes": "出版社教材目录、GY/T 344、IPTC均含URL、定位、短摘录、证据包和SHA-256。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "出版社目录确认4.1.3课程上下文；行业标准交叉支持信息记录、编目与检索链，但未伪称逐字规定二分。"},
+    "visualConceptBound": {"passed": true, "notes": "图绑定入库流程、信息关系、目录指针、索引检索及四项边界。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "1600×1000源PNG、提示词、WebP和声明哈希一致。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "写后复核要求的课程口径、subtitle关联和基数示意边界均已补入图中。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "历史、盲答、作者、复核和计分答案均为C。"},
+    "correctionAuditComplete": {"passed": true, "notes": "原答案C经独立复核保留，没有答案修正。"},
+    "noUnsafeContent": {"passed": true, "notes": "媒体示例使用虚构asset_id，不含真实个人数据、凭据或内部绝对路径。"}
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "C",
+    "reason": "在已定位的教材课程上下文和四个选项中，C最完整概括视频信息描述与目录组织定位；行业资料只作功能链交叉核验，未扩大成通用行业唯一分类。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-17T15:15:00+08:00"
+}

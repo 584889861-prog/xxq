@@ -1,0 +1,976 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yvzhu.cn/schemas/ai-trainer-content/v1/analysis.schema.json",
+  "title": "AI Trainer Question Author Analysis",
+  "description": "One-question author output. HTML and unscoped local paths are forbidden.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "questionNumber",
+    "inputContentHash",
+    "authorAgent",
+    "classification",
+    "answerDecision",
+    "explanation",
+    "evidence",
+    "visualExplanation",
+    "createdAt"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "questionNumber": {
+      "$ref": "#/$defs/questionNumber"
+    },
+    "inputContentHash": {
+      "$ref": "#/$defs/sha256"
+    },
+    "authorAgent": {
+      "$ref": "#/$defs/authorAgent"
+    },
+    "classification": {
+      "$ref": "#/$defs/classification"
+    },
+    "answerDecision": {
+      "$ref": "#/$defs/answerDecision"
+    },
+    "explanation": {
+      "$ref": "#/$defs/explanation"
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 12,
+      "items": {
+        "$ref": "#/$defs/evidence"
+      }
+    },
+    "visualExplanation": {
+      "$ref": "#/$defs/visualExplanation"
+    },
+    "createdAt": {
+      "$ref": "#/$defs/timestamp"
+    }
+  },
+  "$defs": {
+    "questionNumber": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 500
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "plainText": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000,
+      "pattern": "^(?![\\s\\S]*<[^>]+>)[\\s\\S]+$"
+    },
+    "shortPlainText": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 320,
+      "pattern": "^(?![\\s\\S]*<[^>]+>)[\\s\\S]+$"
+    },
+    "agentIdentity": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 160,
+      "pattern": "^[a-z]+:[a-z0-9][a-z0-9._/-]*$"
+    },
+    "authorAgent": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/agentIdentity"
+        },
+        {
+          "pattern": "^author:"
+        }
+      ]
+    },
+    "answerValue": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 10,
+      "pattern": "^[A-Z]+$"
+    },
+    "nullableAnswerValue": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/answerValue"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "classification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "chapter",
+        "knowledgePoint",
+        "secondaryChapter",
+        "difficulty",
+        "tags"
+      ],
+      "properties": {
+        "chapter": {
+          "$ref": "#/$defs/shortPlainText"
+        },
+        "knowledgePoint": {
+          "$ref": "#/$defs/shortPlainText"
+        },
+        "secondaryChapter": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/shortPlainText"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "difficulty": {
+          "enum": [
+            "容易",
+            "中等",
+            "困难"
+          ]
+        },
+        "tags": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/shortPlainText"
+          }
+        }
+      }
+    },
+    "answerDecision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "originalAnswer",
+        "proposedAnswer",
+        "gradingAnswer",
+        "status",
+        "reason",
+        "correction"
+      ],
+      "properties": {
+        "originalAnswer": {
+          "$ref": "#/$defs/answerValue"
+        },
+        "proposedAnswer": {
+          "$ref": "#/$defs/nullableAnswerValue"
+        },
+        "gradingAnswer": {
+          "$ref": "#/$defs/nullableAnswerValue"
+        },
+        "status": {
+          "enum": [
+            "confirmed",
+            "corrected",
+            "ambiguous"
+          ]
+        },
+        "reason": {
+          "$ref": "#/$defs/plainText"
+        },
+        "correction": {
+          "$ref": "#/$defs/correctionAudit"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "confirmed"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "proposedAnswer": {
+                "$ref": "#/$defs/answerValue"
+              },
+              "gradingAnswer": {
+                "$ref": "#/$defs/answerValue"
+              },
+              "correction": {
+                "properties": {
+                  "required": {
+                    "const": false
+                  }
+                }
+              }
+            }
+          },
+          "else": {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "corrected"
+                }
+              },
+              "required": [
+                "status"
+              ]
+            },
+            "then": {
+              "properties": {
+                "proposedAnswer": {
+                  "$ref": "#/$defs/answerValue"
+                },
+                "gradingAnswer": {
+                  "$ref": "#/$defs/answerValue"
+                },
+                "correction": {
+                  "properties": {
+                    "required": {
+                      "const": true
+                    }
+                  }
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "proposedAnswer": {
+                  "type": "null"
+                },
+                "gradingAnswer": {
+                  "type": "null"
+                },
+                "correction": {
+                  "properties": {
+                    "required": {
+                      "const": false
+                    },
+                    "newAnswer": {
+                      "type": "null"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "correctionAudit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "required",
+        "originalAnswer",
+        "newAnswer",
+        "reason",
+        "evidenceIds"
+      ],
+      "properties": {
+        "required": {
+          "type": "boolean"
+        },
+        "originalAnswer": {
+          "$ref": "#/$defs/answerValue"
+        },
+        "newAnswer": {
+          "$ref": "#/$defs/nullableAnswerValue"
+        },
+        "reason": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/plainText"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidenceIds": {
+          "type": "array",
+          "maxItems": 12,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/evidenceId"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "required": {
+                "const": true
+              }
+            },
+            "required": [
+              "required"
+            ]
+          },
+          "then": {
+            "properties": {
+              "newAnswer": {
+                "$ref": "#/$defs/answerValue"
+              },
+              "reason": {
+                "$ref": "#/$defs/plainText"
+              },
+              "evidenceIds": {
+                "minItems": 1
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "reason": {
+                "type": "null"
+              },
+              "evidenceIds": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "terminology": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "term",
+        "definition",
+        "mechanism",
+        "boundary",
+        "relatedConcepts"
+      ],
+      "properties": {
+        "term": {
+          "$ref": "#/$defs/shortPlainText"
+        },
+        "definition": {
+          "$ref": "#/$defs/plainText"
+        },
+        "mechanism": {
+          "$ref": "#/$defs/plainText"
+        },
+        "boundary": {
+          "$ref": "#/$defs/plainText"
+        },
+        "relatedConcepts": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/shortPlainText"
+          }
+        }
+      }
+    },
+    "optionAnalysis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "optionKey",
+        "conclusion",
+        "reason"
+      ],
+      "properties": {
+        "optionKey": {
+          "type": "string",
+          "pattern": "^[A-Z]$"
+        },
+        "conclusion": {
+          "enum": [
+            "correct",
+            "incorrect",
+            "partially-correct",
+            "not-applicable"
+          ]
+        },
+        "reason": {
+          "$ref": "#/$defs/plainText"
+        }
+      }
+    },
+    "explanation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "examPoint",
+        "reasoningSteps",
+        "terminology",
+        "optionAnalyses",
+        "relatedKnowledgePoints",
+        "commonPitfalls",
+        "memoryAid"
+      ],
+      "properties": {
+        "examPoint": {
+          "$ref": "#/$defs/plainText"
+        },
+        "reasoningSteps": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 12,
+          "items": {
+            "$ref": "#/$defs/plainText"
+          }
+        },
+        "terminology": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": {
+            "$ref": "#/$defs/terminology"
+          }
+        },
+        "optionAnalyses": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 10,
+          "items": {
+            "$ref": "#/$defs/optionAnalysis"
+          }
+        },
+        "relatedKnowledgePoints": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/shortPlainText"
+          }
+        },
+        "commonPitfalls": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "items": {
+            "$ref": "#/$defs/plainText"
+          }
+        },
+        "memoryAid": {
+          "$ref": "#/$defs/plainText"
+        }
+      }
+    },
+    "evidenceId": {
+      "type": "string",
+      "pattern": "^q[0-9]{3}-evidence-[0-9]{2}$"
+    },
+    "sourceId": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "httpsUrl": {
+      "type": "string",
+      "format": "uri",
+      "maxLength": 2000,
+      "pattern": "^https://[A-Za-z0-9.-]+(?::[0-9]{1,5})?(?:/[^\\s<>]*)?$"
+    },
+    "evidenceLocator": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "pageNumber",
+            "sectionTitle"
+          ],
+          "properties": {
+            "kind": {
+              "const": "page"
+            },
+            "pageNumber": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10000
+            },
+            "sectionTitle": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/shortPlainText"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "pageNumber",
+            "sectionTitle"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "section",
+                "web-fragment"
+              ]
+            },
+            "pageNumber": {
+              "type": "null"
+            },
+            "sectionTitle": {
+              "$ref": "#/$defs/shortPlainText"
+            }
+          }
+        }
+      ]
+    },
+    "evidenceLocalRelativePath": {
+      "type": "string",
+      "maxLength": 512,
+      "pattern": "^(?!.*(?:^|/)\\.\\.(?:/|$))data/ai-trainer-content/questions/q[0-9]{3}/evidence/[A-Za-z0-9][A-Za-z0-9._/-]*$"
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidenceId",
+        "sourceId",
+        "sourceUrl",
+        "locator",
+        "excerpt",
+        "excerptSha256",
+        "sourceArtifactSha256",
+        "localRelativePath",
+        "retrievedAt",
+        "usageBoundary",
+        "supportsClaims"
+      ],
+      "properties": {
+        "evidenceId": {
+          "$ref": "#/$defs/evidenceId"
+        },
+        "sourceId": {
+          "$ref": "#/$defs/sourceId"
+        },
+        "evidenceUse": {
+          "enum": [
+            "answer-fact",
+            "question-provenance",
+            "curriculum-scope"
+          ]
+        },
+        "sourceUrl": {
+          "$ref": "#/$defs/httpsUrl"
+        },
+        "locator": {
+          "$ref": "#/$defs/evidenceLocator"
+        },
+        "excerpt": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/plainText"
+            },
+            {
+              "maxLength": 280
+            }
+          ]
+        },
+        "excerptSha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "sourceArtifactSha256": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "localRelativePath": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/evidenceLocalRelativePath"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "retrievedAt": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "usageBoundary": {
+          "$ref": "#/$defs/plainText"
+        },
+        "supportsClaims": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "items": {
+            "$ref": "#/$defs/plainText"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "oneOf": [
+            {
+              "required": [
+                "sourceArtifactSha256",
+                "localRelativePath"
+              ],
+              "properties": {
+                "sourceArtifactSha256": {
+                  "$ref": "#/$defs/sha256"
+                },
+                "localRelativePath": {
+                  "$ref": "#/$defs/evidenceLocalRelativePath"
+                }
+              }
+            },
+            {
+              "required": [
+                "sourceArtifactSha256",
+                "localRelativePath"
+              ],
+              "properties": {
+                "sourceArtifactSha256": {
+                  "type": "null"
+                },
+                "localRelativePath": {
+                  "type": "null"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "visualConceptBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "concept",
+        "teachingPurpose",
+        "visualElement"
+      ],
+      "properties": {
+        "concept": {
+          "$ref": "#/$defs/shortPlainText"
+        },
+        "teachingPurpose": {
+          "$ref": "#/$defs/plainText"
+        },
+        "visualElement": {
+          "$ref": "#/$defs/plainText"
+        }
+      }
+    },
+    "visualCandidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sourceUrl",
+        "decision",
+        "reason"
+      ],
+      "properties": {
+        "sourceUrl": {
+          "$ref": "#/$defs/httpsUrl"
+        },
+        "decision": {
+          "enum": [
+            "selected",
+            "rejected"
+          ]
+        },
+        "reason": {
+          "$ref": "#/$defs/plainText"
+        }
+      }
+    },
+    "visualRetrievalDecision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "searched",
+        "candidates",
+        "rejectionSummary"
+      ],
+      "properties": {
+        "searched": {
+          "const": true
+        },
+        "candidates": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "items": {
+            "$ref": "#/$defs/visualCandidate"
+          }
+        },
+        "rejectionSummary": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/plainText"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "promptRelativePath": {
+      "type": "string",
+      "pattern": "^data/ai-trainer-content/questions/q[0-9]{3}/visuals/prompt-v[0-9]+\\.txt$"
+    },
+    "visualSourceAssetPath": {
+      "type": "string",
+      "pattern": "^data/ai-trainer-content/questions/q[0-9]{3}/visuals/[A-Za-z0-9][A-Za-z0-9._-]*\\.(?:png|jpg|jpeg|webp)$"
+    },
+    "generatedSourceAssetPath": {
+      "type": "string",
+      "pattern": "^data/ai-trainer-content/questions/q[0-9]{3}/visuals/[A-Za-z0-9][A-Za-z0-9._-]*\\.png$"
+    },
+    "publishedWebpPath": {
+      "type": "string",
+      "pattern": "^data/raw/images/ai-trainer-q[0-9]{3}-teaching\\.webp$"
+    },
+    "coursewareVisualSource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidenceId",
+        "sourceId",
+        "pageNumber",
+        "cropSourcePath",
+        "cropSourceSha256"
+      ],
+      "properties": {
+        "evidenceId": {
+          "$ref": "#/$defs/evidenceId"
+        },
+        "sourceId": {
+          "$ref": "#/$defs/sourceId"
+        },
+        "pageNumber": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000
+        },
+        "cropSourcePath": {
+          "$ref": "#/$defs/visualSourceAssetPath"
+        },
+        "cropSourceSha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "generatedVisualSource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "promptVersion",
+        "promptRelativePath",
+        "sourceAssetPath",
+        "sourceAssetSha256",
+        "requiredStructures"
+      ],
+      "properties": {
+        "promptVersion": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*-v[0-9]+$"
+        },
+        "promptRelativePath": {
+          "$ref": "#/$defs/promptRelativePath"
+        },
+        "sourceAssetPath": {
+          "$ref": "#/$defs/generatedSourceAssetPath"
+        },
+        "sourceAssetSha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "requiredStructures": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 9,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "flow",
+              "process",
+              "structure",
+              "hierarchy",
+              "comparison",
+              "entities",
+              "relationships",
+              "data-relationship",
+              "arrows"
+            ]
+          },
+          "contains": {
+            "const": "arrows"
+          }
+        }
+      }
+    },
+    "visualExplanation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sourceType",
+        "conceptBindings",
+        "retrievalDecision",
+        "coursewareSource",
+        "generatedSource",
+        "publishedWebpPath",
+        "publishedWebpSha256",
+        "instructionalSummary"
+      ],
+      "properties": {
+        "sourceType": {
+          "enum": [
+            "official-diagram",
+            "courseware-crop",
+            "generated-board",
+            "hybrid"
+          ]
+        },
+        "conceptBindings": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "items": {
+            "$ref": "#/$defs/visualConceptBinding"
+          }
+        },
+        "retrievalDecision": {
+          "$ref": "#/$defs/visualRetrievalDecision"
+        },
+        "coursewareSource": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/coursewareVisualSource"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "generatedSource": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/generatedVisualSource"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "publishedWebpPath": {
+          "$ref": "#/$defs/publishedWebpPath"
+        },
+        "publishedWebpSha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "instructionalSummary": {
+          "$ref": "#/$defs/plainText"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "sourceType": {
+                "enum": [
+                  "official-diagram",
+                  "courseware-crop"
+                ]
+              }
+            },
+            "required": [
+              "sourceType"
+            ]
+          },
+          "then": {
+            "properties": {
+              "coursewareSource": {
+                "$ref": "#/$defs/coursewareVisualSource"
+              },
+              "generatedSource": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "if": {
+              "properties": {
+                "sourceType": {
+                  "const": "generated-board"
+                }
+              },
+              "required": [
+                "sourceType"
+              ]
+            },
+            "then": {
+              "properties": {
+                "coursewareSource": {
+                  "type": "null"
+                },
+                "generatedSource": {
+                  "$ref": "#/$defs/generatedVisualSource"
+                },
+                "retrievalDecision": {
+                  "properties": {
+                    "rejectionSummary": {
+                      "$ref": "#/$defs/plainText"
+                    }
+                  }
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "coursewareSource": {
+                  "$ref": "#/$defs/coursewareVisualSource"
+                },
+                "generatedSource": {
+                  "$ref": "#/$defs/generatedVisualSource"
+                },
+                "retrievalDecision": {
+                  "properties": {
+                    "rejectionSummary": {
+                      "$ref": "#/$defs/plainText"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

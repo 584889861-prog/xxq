@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 148,
+  "inputContentHash": "sha256:8bab083d5c506bf711b1a309586cb5aec5e92313bdecb0bcfa2712eaf37a2def",
+  "authorAgent": "author:q148-bounding-box",
+  "reviewerAgent": "reviewer:q148-zero-contact-20260716",
+  "reviewedContentHash": "sha256:12c016036f22b7f5498c737bf86311e308d63e97816c65817d812c68c1db7952",
+  "independentAnswerDocumentHash": "sha256:6ee44a0818dd5cc2ff9ed7328144db15c33dd6f5e65d75fb7181632e0fde24ed",
+  "independentAnswer": "A",
+  "authorProposedAnswer": "A",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "输入哈希一致。"},
+    "questionNumberMatches": {"passed": true, "notes": "题号148一致。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "作者与复核者身份分离。"},
+    "optionCoverageComplete": {"passed": true, "notes": "A-D逐项核验。"},
+    "terminologyComplete": {"passed": true, "notes": "bbox与mask边界及坐标语义完整。"},
+    "evidenceTraceable": {"passed": true, "notes": "VOC与COCO引文可追溯。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "证据区分可见像素矩形框与像素级分割。"},
+    "visualConceptBound": {"passed": true, "notes": "图示包含四极值、流程及bbox/mask对比。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "源图与发布WEBP哈希已核对。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "图示正确表达可见范围与边界。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "盲审与作者答案均为A。"},
+    "correctionAuditComplete": {"passed": true, "notes": "无需纠错。"},
+    "noUnsafeContent": {"passed": true, "notes": "未发现不安全内容。"}
+  },
+  "findings": [{"code":"MINOR_WORDING_BOUNDARY","severity":"minor","message":"“最边缘像素点”字面上也可联想到区域/实例分割边界；但VOC/COCO语境将bounding box定义为可见区域四极值矩形，四项中A仍唯一。","requiredAction":"保留答案；可将题干改为“用可见目标最左/右/上/下像素确定矩形边界”以消除措辞边界。"}],
+  "verdict": {"status":"approved","gradingAnswer":"A","reason":"独立盲审与作者答案一致；VOC/COCO证据、bbox/mask边界、坐标语义及图片哈希均通过核验。B仅在明确要求像素级轮廓时成立，不破坏常规单选唯一性。","requiredActions":[]},
+  "reviewedAt":"2026-07-16T20:20:00.000+08:00"
+}

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 459,
+  "inputContentHash": "sha256:2d152740cbe2e0bc6a63cb9119ec81b1c525499bc94b2f45bc9c65087523c231",
+  "authorAgent": "author:q459_embedding_20260714",
+  "reviewerAgent": "reviewer:q459_blind_20260714",
+  "adjudicatorAgent": "adjudicator:q459_20260714",
+  "analysisContentHash": "sha256:88f7ba9ad45ac506a59c7b5100c9a475c41c69e3568408b76ab82a5b6e4d46f9",
+  "reviewContentHash": "sha256:c2fcc5a284669bdf805705efcf81978202d02128050050d06a8c72455994143f",
+  "issueSummary": "封存原答案为 B，作者与盲审者均未给出唯一计分答案。争议在于：Embedding 输出是表示向量而非 logits 或 probability；对单对象分类或逐 token 分类，该表示可以直接进入 Linear 分类头，对序列单标签分类则通常需要先聚合再接分类头。题干既未限定任务粒度，也未定义‘直接’是否允许分类头，不能为了沿用原答案 B 而强制补入常规序列单标签分类这一前提。",
+  "competingAnswers": [
+    {
+      "role": "source",
+      "answer": "B",
+      "rationale": "不可变输入只登记 B‘错误’为原答案，没有提供逐题官方解析。B 可以对应两种未明说的理解：把‘直接’解释为 Embedding 无需分类头便完成分类，或默认题目讨论整段序列的单标签分类；但题干本身没有写入这两个限制，来源线索也不能补足它们。"
+    },
+    {
+      "role": "author",
+      "answer": null,
+      "rationale": "作者认为，Embedding 本身不产生类别、logits 或概率；但若‘直接用于’表示直接作为分类头的特征输入，则单对象的 (B,D) 表示和逐 token 的 (B,L,D) 表示都可以直接进入 Linear。只有在序列单标签分类，或把‘直接’理解为不允许任何分类头时，B 才成立，因此作者将 proposedAnswer 与 gradingAnswer 置空。"
+    },
+    {
+      "role": "reviewer",
+      "answer": null,
+      "rationale": "盲审者独立确认三类任务的形状和语义不同：单对象可以由 (B,D) 经分类头得到 (B,C)，逐 token 可以由 (B,L,D) 经最后一维线性变换得到 (B,L,C)，整段序列单标签分类则通常先形成样本级表示。由于题干没有选择任务粒度，也没有定义‘直接’，盲审者无法唯一选择 A 或 B。"
+    }
+  ],
+  "decision": {
+    "status": "ambiguous",
+    "originalAnswer": "B",
+    "finalAnswer": null,
+    "gradingAnswer": null,
+    "correction": {
+      "required": false,
+      "originalAnswer": "B",
+      "newAnswer": null,
+      "reason": null,
+      "evidenceIds": []
+    },
+    "rationale": "裁决为 ambiguous。q459-evidence-01 与 q459-evidence-04 证明 Embedding 的职责是把离散索引映射为稠密表示，并保留输入粒度；因此 Embedding 输出本身不是类别、logits 或 probability。分类结果仍需分类头产生，q459-evidence-07 也明确区分表示与后续分类器。可是，‘Embedding 本身不能完成分类’并不等于‘Embedding 向量不能直接用于分类任务’：q459-evidence-04 与 q459-evidence-05 的形状规则表明，单对象表示 (B,D) 可以直接进入 Linear 得到 (B,C)，逐 token 表示 (B,L,D) 也可以直接在最后一维施加 Linear 得到 (B,L,C)。在‘直接作为分类器输入’的合理语义下，A 成立；这里仍有独立分类头，不能把 Embedding 误称为 logits 或概率。另一方面，q459-evidence-02、q459-evidence-03 与 q459-evidence-06 表明，对整段序列做单标签分类时，常见的 (B,L,D) 表示通常先经 pooling、attention、CLS 表示或序列编码器形成样本级表示，再接分类头；若题干专指该任务，或把‘直接’严格理解为连分类头也不允许，B 成立。题干没有限定为序列单标签分类，也没有说明‘直接’是否允许分类头，不能为了保留原答案而擅自选择其中一组前提。教学板书准确展示条件分支，但不作为答案事实证据。现有证据足以确认题目缺少唯一答案，却不足以产生唯一替代答案，因此 finalAnswer 与 gradingAnswer 均为 null；这属于疑义裁决而非答案纠错，correction.required 保持 false。"
+  },
+  "adjudicationGates": {
+    "agentIdentitySeparated": true,
+    "evidenceSufficient": true,
+    "questionHasUniqueAnswer": false,
+    "correctionAuditComplete": true
+  },
+  "resolvedAt": "2026-07-14T03:23:06+08:00"
+}

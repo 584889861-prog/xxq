@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 197,
+  "inputContentHash": "sha256:db991cedc3d11e445d85eeab6f571d8cb8e0d660140af3d304b87430167a9a2a",
+  "authorAgent": "author:q197-text-encoding-flv-boundary",
+  "reviewerAgent": "reviewer:q197-blind",
+  "reviewedContentHash": "sha256:eb75639cc8c2d081ad3d4684ccf013c3f322b7eada38e3b8fb487a2a98028f1a",
+  "independentAnswerDocumentHash": "sha256:9d1ce95c256e73e0b8f5460786e2905e3d9f85d33b43974f9c3c00bcc3a5c4cd",
+  "independentAnswer": "C",
+  "authorProposedAnswer": "C",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "正式500题库、封存盲答与分析均绑定第197题输入哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "题号、文本编码题干、ASCII/Unicode/FLV/UTF-8和历史C一致。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "作者、盲审、来源研究和写后复核身份分离。"},
+    "optionCoverageComplete": {"passed": true, "notes": "四项均按字符集、编码形式或容器层级解释。"},
+    "terminologyComplete": {"passed": true, "notes": "码点、编码形式、ASCII、UTF-8、容器与codec均含定义、机制和边界。"},
+    "evidenceTraceable": {"passed": true, "notes": "Unicode、RFC 3629、RFC 20和Adobe资料含URL、定位、短摘录与SHA-256。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "标准直接证明A/B/D属于文本表示体系，Adobe直接定义FLV为音视频容器。"},
+    "visualConceptBound": {"passed": true, "notes": "板书绑定U+20AC计算、ASCII兼容、Unicode层级与FLV剖面。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "1600×1000源PNG、提示词、WebP和声明哈希一致。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "U+20AC到E2 82 AC逐位计算、ASCII 0x41和FLV demux结构均准确。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "历史、盲审、作者、复核和计分答案均为C。"},
+    "correctionAuditComplete": {"passed": true, "notes": "原答案C经独立复核保留，没有答案修正。"},
+    "noUnsafeContent": {"passed": true, "notes": "内容为静态编码教学，不含可执行媒体、恶意字节序列或敏感数据。"}
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "C",
+    "reason": "ASCII和UTF-8是文本编码，Unicode是字符编码标准/码点体系；FLV是封装音视频和元数据的容器，C为唯一跨层选项。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-17T11:22:00+08:00"
+}

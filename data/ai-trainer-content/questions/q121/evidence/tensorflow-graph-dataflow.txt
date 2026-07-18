@@ -1,0 +1,17 @@
+Source: TensorFlow Core, “Introduction to graphs and tf.function”
+Publisher: TensorFlow
+URL: https://www.tensorflow.org/guide/intro_to_graphs
+Status: Current official TensorFlow guide
+Retrieved: 2026-07-16
+
+[Verbatim evidence — graph structure and data flow]
+Graphs are data structures that contain a set of tf.Operation objects, which represent units of computation; and tf.Tensor objects, which represent the units of data that flow between operations.
+
+[Verbatim evidence — persistence and execution]
+They are defined in a tf.Graph context. Since these graphs are data structures, they can be saved, run, and restored all without the original Python code.
+
+[Verbatim evidence — eager and graph boundary]
+This is a big-picture overview that covers how tf.function allows you to switch from eager execution to graph execution.
+
+[Use boundary]
+This guide establishes the modern graph abstraction: Operation objects are computation units and Tensor objects are the data units flowing between them. It does not imply that idiomatic TensorFlow 2 always requires a user-visible graph before every operation.

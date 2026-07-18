@@ -1,0 +1,332 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 180,
+  "inputContentHash": "sha256:58fa105e3b185af43db024f0a56d72793c6e703bd8de8ed7d65a28b685dc2d99",
+  "authorAgent": "author:q180-ir-metrics-vs-design-activity",
+  "reviewerAgent": "reviewer:q180-blind",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "D",
+  "authorAnswer": "D",
+  "reviewerAnswer": "D",
+  "finalAnswer": "D",
+  "gradingAnswer": "D",
+  "correction": {
+    "required": false,
+    "originalAnswer": "D",
+    "newAnswer": "D",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "AI产品运营与培训",
+    "knowledgePoint": "检索产品评价指标与设计活动",
+    "secondaryChapter": "信息检索与用户体验",
+    "difficulty": "中等",
+    "tags": [
+      "查全率",
+      "查准率",
+      "响应时间",
+      "评价指标",
+      "界面设计"
+    ]
+  },
+  "explanation": {
+    "examPoint": "区分可定义、可测量的产品评价指标与为改善体验而执行的设计活动。",
+    "reasoningSteps": [
+      "Recall有明确分母：所有相关对象；它量化系统找全能力。",
+      "Precision有明确分母：全部检出对象；它量化结果纯度。",
+      "Response time由请求与答案时间戳之差定义，量化系统效率。",
+      "A、B、C都能形成数值、单位或比例，并可持续监控，因此是指标。",
+      "界面美化是修改视觉呈现的活动，不是一个已定义测量量；若要评价其结果，应另设任务成功率、可用性、满意度、可读性或无障碍等指标。",
+      "因此D是唯一‘不是三项指标之一’的选项；完整产品还可有更多指标，不影响本题对活动与指标的区分。"
+    ],
+    "terminology": [
+      {
+        "term": "查全率",
+        "definition": "全部相关对象中被系统检出的比例。",
+        "mechanism": "Recall=检出的相关数/所有相关数，关注漏检。",
+        "boundary": "需知道或估计相关全集；与Precision通常存在阈值权衡。",
+        "relatedConcepts": [
+          "漏检",
+          "TP",
+          "FN",
+          "覆盖"
+        ]
+      },
+      {
+        "term": "查准率",
+        "definition": "系统检出对象中真正相关的比例。",
+        "mechanism": "Precision=检出的相关数/检出总数，关注噪声。",
+        "boundary": "高Precision不保证找得全。",
+        "relatedConcepts": [
+          "误检",
+          "TP",
+          "FP",
+          "排序"
+        ]
+      },
+      {
+        "term": "响应时间",
+        "definition": "请求发出到可用答案返回的时间间隔。",
+        "mechanism": "由检索、排序、网络和呈现路径共同构成。",
+        "boundary": "平均、P95/P99、首字节和端到端感知延迟口径不同。",
+        "relatedConcepts": [
+          "latency",
+          "吞吐量",
+          "SLA",
+          "效率"
+        ]
+      },
+      {
+        "term": "指标与活动",
+        "definition": "指标是按规则测量状态或结果的量；活动是为改变结果而执行的动作。",
+        "mechanism": "界面设计活动通过可用性、满意度、任务时间等结果指标接受评价。",
+        "boundary": "‘界面美观度评分’可以是指标，但选项写的是‘界面美化’活动。",
+        "relatedConcepts": [
+          "KPI",
+          "measurement",
+          "usability",
+          "设计迭代"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "题目问不属于项；查全率是有明确公式的IR效果指标。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "查准率同样是有明确公式的IR效果指标。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "响应时间是有时间单位和测量起止点的效率指标。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "correct",
+        "reason": "界面美化是设计活动；其效果可由可用性等指标衡量，但活动名称本身不是指标。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "F1",
+      "MAP",
+      "NDCG",
+      "可用性",
+      "满意度",
+      "任务完成率",
+      "P95延迟",
+      "KPI设计"
+    ],
+    "commonPitfalls": [
+      "把实现或设计活动当成评价指标。",
+      "把界面美化等同可用性；美观不保证任务更易完成。",
+      "只看平均响应时间而忽略尾延迟。",
+      "把Recall与Precision分母互换。"
+    ],
+    "memoryAid": "指标要能量：查全、查准、响应都可量；界面美化是动作，所以选D。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q180-evidence-01",
+      "sourceId": "stanford-ir-evaluation-q180",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://nlp.stanford.edu/IR-book/html/htmledition/evaluation-of-unranked-retrieval-sets-1.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Evaluation of unranked retrieval sets"
+      },
+      "excerpt": "The two most frequent and basic measures for information retrieval effectiveness are precision and recall.",
+      "excerptSha256": "sha256:ac8d664e38614fd029602c11618766af2ed42f2ee16fe06d6790802157f1bbc8",
+      "sourceArtifactSha256": "sha256:4de5a3f15ee0ec7a72f1aa63a5fd023f9997acc42339c2fbc7c73875846038d5",
+      "localRelativePath": "data/ai-trainer-content/questions/q180/evidence/information-retrieval-evaluation.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持A/B为IR基本效果指标，不证明只有三项。",
+      "supportsClaims": [
+        "Recall与Precision是基本IR指标"
+      ]
+    },
+    {
+      "evidenceId": "q180-evidence-02",
+      "sourceId": "inflibnet-ir-evaluation-q180",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://ebooks.inflibnet.ac.in/lisp7/chapter/evaluation-and-measurement-of-information-retrieval-system/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Criteria for evaluation"
+      },
+      "excerpt": "The time lag, which is the average interval between the time the search request is made and the time an answer is furnished.",
+      "excerptSha256": "sha256:651c6a0bc6ed3410205a7671991809ecc4297a62a82770f7402f39e12c8f75bc",
+      "sourceArtifactSha256": "sha256:4de5a3f15ee0ec7a72f1aa63a5fd023f9997acc42339c2fbc7c73875846038d5",
+      "localRelativePath": "data/ai-trainer-content/questions/q180/evidence/information-retrieval-evaluation.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持响应时间维度；同一来源还列出更多评价标准。",
+      "supportsClaims": [
+        "响应时间属于IR系统评价"
+      ]
+    },
+    {
+      "evidenceId": "q180-evidence-03",
+      "sourceId": "search-ui-evaluation-q180",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.searchuserinterfaces.com/book/sui_ch2_evaluation.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "What to Evaluate"
+      },
+      "excerpt": "The standard usability metrics include effectiveness, efficiency, and satisfaction.",
+      "excerptSha256": "sha256:cbc71ab82f2a22f345bf92a3e3da66c58d23a3a4f9b4bf459c63ee5b80428c3e",
+      "sourceArtifactSha256": "sha256:4de5a3f15ee0ec7a72f1aa63a5fd023f9997acc42339c2fbc7c73875846038d5",
+      "localRelativePath": "data/ai-trainer-content/questions/q180/evidence/information-retrieval-evaluation.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持广义产品/界面评价超出IR核心效果。",
+      "supportsClaims": [
+        "完整产品评价包括满意度与可用性"
+      ]
+    },
+    {
+      "evidenceId": "q180-evidence-04",
+      "sourceId": "search-ui-evaluation-q180",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://www.searchuserinterfaces.com/book/sui_ch2_evaluation.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Interface Evaluation"
+      },
+      "excerpt": "Time is one of the most commonly used measures of efficiency.",
+      "excerptSha256": "sha256:86f1c7c9af7bf449166f6802488d70f1cf949ae8a8af36da687403c12baaf994",
+      "sourceArtifactSha256": "sha256:4de5a3f15ee0ec7a72f1aa63a5fd023f9997acc42339c2fbc7c73875846038d5",
+      "localRelativePath": "data/ai-trainer-content/questions/q180/evidence/information-retrieval-evaluation.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "说明时间可衡量效率，不把它限定为唯一系统速度指标。",
+      "supportsClaims": [
+        "响应时间关联效率"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "三类可测指标",
+        "teachingPurpose": "展示Recall、Precision、Latency的测量对象和公式。",
+        "visualElement": "检索流、集合图与秒表三角。"
+      },
+      {
+        "concept": "活动与结果指标",
+        "teachingPurpose": "说明界面美化为何不是指标，同时保留可用性边界。",
+        "visualElement": "设计活动箭头指向可用性、满意度等测量结果。"
+      },
+      {
+        "concept": "产品评价范围",
+        "teachingPurpose": "说明完整产品可有更多指标但不改变D的词性与测量属性。",
+        "visualElement": "核心性能与扩展体验指标分层表。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://nlp.stanford.edu/IR-book/html/htmledition/evaluation-of-unranked-retrieval-sets-1.html",
+          "decision": "rejected",
+          "reason": "教材只覆盖IR效果，缺少活动与指标的题目对比。"
+        },
+        {
+          "sourceUrl": "https://www.searchuserinterfaces.com/book/sui_ch2_evaluation.html",
+          "decision": "rejected",
+          "reason": "网页内容纵向，无法单屏解释三项公式与设计活动边界。"
+        }
+      ],
+      "rejectionSummary": "权威来源支持指标和体验边界，但无单屏四选项图，故生成横版板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q180/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q180/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:d5d32b65c44ee7b7f47d69b97c0c3c7bcf9a3639d8a4c0d514e1bd0c84b9717b",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "data-relationship",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q180-teaching.webp",
+    "publishedWebpSha256": "sha256:3e30bfe7ea5d82339b74844cea139d261f28a0a0351d09cfd495d7f0b30729b4",
+    "instructionalSummary": "用集合公式、响应时间和活动→结果指标链说明A/B/C可测，D是设计活动而非指标。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "分析与封存盲答均绑定正式500题库第180题输入哈希；旧1337题库同号题不参与。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "题号、题干、选项及历史答案D与正式500题输入一致。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者、盲审和改稿后独立审校身份分离。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A查全率、B查准率、C响应时间、D界面美化均逐项辨析。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "查全率、查准率、响应时间及指标与活动均具定义、机制、边界和关联知识。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "Stanford IR教材、INFLIBNET和Search User Interfaces资料均含URL、定位、摘录与SHA-256。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "证据直接支持A/B为基本IR效果指标、C为可测时间维度，并给出广义可用性评价边界。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书把三项测量公式、设计活动到结果指标的因果链和四选项对比绑定。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "1600×1000源图、提示词、WebP及哈希完整且已重新入库。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "改稿后独立审校确认Recall、Precision、响应时间公式与答案D一致；右侧明确界面美化本身不是指标。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "历史答案、作者判断、封存盲答、独立审校和计分答案均为D。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "无需纠错，原答案与计分答案均为D。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "无注入、凭据、隐私或不安全链接。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:70bd51f8f094017e004ac320a4317a2ea57b7421d0a6559a4004c1de14d49ec3",
+    "independentAnswerContentHash": "sha256:5232cadfd599d700438f9ff3e900167aa434c899a3b3b187e3d9840e5b712fdd",
+    "reviewContentHash": "sha256:7b79ffb483c5a4e0f5b38d935009f5e5c57b75876c803470fbf731140bff3d49",
+    "reviewedContentHash": "sha256:70bd51f8f094017e004ac320a4317a2ea57b7421d0a6559a4004c1de14d49ec3",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-17T06:10:00+08:00"
+}

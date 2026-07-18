@@ -1,0 +1,539 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 29,
+  "inputContentHash": "sha256:e0a3bd08e0e4a253e841f3dd95a9ef9351ddd571f7a3056ea04c06e2c5e81227",
+  "authorAgent": "author:codex-q029-20260714",
+  "reviewerAgent": "reviewer:codex-q029-strict-blind",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "B",
+  "authorAnswer": "B",
+  "reviewerAnswer": "B",
+  "finalAnswer": "B",
+  "gradingAnswer": "B",
+  "correction": {
+    "required": false,
+    "originalAnswer": "B",
+    "newAnswer": "B",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "Linux系统基础",
+    "knowledgePoint": "Linux文件系统目录与命令定位",
+    "secondaryChapter": "FHS目录职责、PATH查找与merged-/usr兼容",
+    "difficulty": "中等",
+    "tags": [
+      "Linux",
+      "文件系统层次标准",
+      "/bin",
+      "/usr/bin",
+      "PATH",
+      "Bash命令查找",
+      "merged-/usr",
+      "符号链接",
+      "临时目录",
+      "家目录"
+    ]
+  },
+  "explanation": {
+    "examPoint": "识别Linux根目录下/bin、/tmp、/root和/home的规范职责，理解命令文件如何经Shell的PATH搜索被找到，并能解释现代merged-/usr下/bin到/usr/bin的兼容符号链接为什么不改变本题答案。",
+    "reasoningSteps": [
+      "先还原选项含义。题目把tmp、bin、root、home作为同一层级的目录名并列，在Linux基础题语境中分别指根目录下的/tmp、/bin、/root和/home；不能把root选项误读成整棵文件系统的根目录/。",
+      "核对传统FHS职责。/bin用于所有用户都可能使用、且在传统分离布局中启动或修复阶段需要的基本命令，FHS列出的cat、cp、ls、mv、sh等正是题干所说的常用命令实例，因此B直接命中考点。",
+      "补充/usr/bin边界。FHS把/usr/bin称为系统可执行命令的主要目录，多数非启动必需的用户命令放在那里；所以专业表述应是/bin存基本命令、/usr/bin存多数用户命令，而不是声称Linux所有常用命令只存在/bin。",
+      "逐项核对其余目录。/tmp用于生命周期不受保证的临时文件；/root是root账户推荐的家目录；/home通常承载普通用户各自的家目录。即使管理员或用户偶尔把脚本放入这些目录，也不改变它们的规范职责，不能据偶然存在可执行文件把A、C或D判为命令目录。",
+      "理解实际查找过程。用户输入不含斜杠的外部命令名时，Bash先检查函数和Shell内建；若都不匹配，再按PATH中配置的目录顺序寻找同名可执行文件，找到后执行。PATH的具体条目和顺序依发行版、账户及会话配置而变化。",
+      "处理现代usrmerge。现代发行版可能不再把/bin和/usr/bin作为两个物理目录，实际文件位于/usr/bin，而/bin是指向/usr/bin的符号链接；因此/bin/ls与/usr/bin/ls可以解析到同一目标。usrmerge改变存放结构，不取消/bin这个兼容访问路径。",
+      "回到单选唯一性。B是四项中唯一具有标准命令目录或兼容命令入口语义的选项；A、C、D的规范职责分别是临时文件或家目录。原答案B与FHS、Linux手册、GNU Bash查找机制及Debian现代布局证据一致，应确认而非纠错或暂停计分。"
+    ],
+    "terminology": [
+      {
+        "term": "文件系统层次标准",
+        "definition": "Filesystem Hierarchy Standard简称FHS，用统一目录名称和职责帮助类Unix系统的软件、管理员和用户定位命令、配置、库、运行数据与用户数据。",
+        "mechanism": "FHS把根目录下的bin、etc、tmp、usr、var等路径分配给不同类型的数据，并分别规定必需内容、可选内容和兼容边界，从而减少软件对任意安装位置的猜测。",
+        "boundary": "FHS 3.0描述传统目录职责，但发行版可以通过符号链接或merged-/usr实现兼容布局；规范职责与某台机器上的物理存放位置不能机械画等号。",
+        "relatedConcepts": [
+          "根目录",
+          "目录职责",
+          "可移植性",
+          "发行版"
+        ]
+      },
+      {
+        "term": "根目录与绝对路径",
+        "definition": "根目录/是Linux目录树的起点；以斜杠开头的/bin、/tmp、/root和/home都是从根目录出发的绝对路径。",
+        "mechanism": "路径解析从/逐级寻找目录项，/bin表示根目录中的bin入口，而当前目录下名为bin的相对路径可能指向完全不同的位置。",
+        "boundary": "/root是一个具体目录，通常作为root账户的家目录；它不等于根目录/。题目选项省略前导斜杠是基础题的简写，解析时要恢复为同层绝对路径。",
+        "relatedConcepts": [
+          "绝对路径",
+          "相对路径",
+          "路径解析",
+          "root账户"
+        ]
+      },
+      {
+        "term": "/bin",
+        "definition": "在传统FHS语义中，/bin是所有用户可用的基本命令目录，包含启动、修复或脚本运行时需要的关键命令。",
+        "mechanism": "传统布局把sh、ls、cp、mv、cat等基本命令或指向这些命令的链接置于/bin，使根文件系统可用时具备最低限度操作与恢复能力。",
+        "boundary": "/bin不代表系统全部命令；非基本的多数用户命令传统上位于/usr/bin。现代merged-/usr系统中/bin还可能只是到/usr/bin的兼容符号链接。",
+        "relatedConcepts": [
+          "基本命令",
+          "/usr/bin",
+          "启动恢复",
+          "符号链接"
+        ]
+      },
+      {
+        "term": "/usr/bin",
+        "definition": "FHS把/usr/bin定义为系统可执行命令的主要目录，传统布局下通常保存多数普通用户命令。",
+        "mechanism": "软件包把非根文件系统最低恢复环境所必需的用户命令安装到/usr/bin，Shell再通过PATH搜索定位这些可执行文件。",
+        "boundary": "/usr/bin没有出现在本题四个选项中；现代usrmerge常把/bin别名到/usr/bin，因此同一命令可能同时能用/bin/name与/usr/bin/name访问，却不表示存在两份文件。",
+        "relatedConcepts": [
+          "用户命令",
+          "PATH",
+          "软件包",
+          "usrmerge"
+        ]
+      },
+      {
+        "term": "PATH",
+        "definition": "PATH是由冒号分隔的一组目录组成的环境变量，Shell用它定位不含斜杠的外部命令名。",
+        "mechanism": "当命令不是函数或内建时，Bash按PATH目录顺序寻找具有对应名称且可执行的文件，并可能缓存解析出的完整路径以减少重复搜索。",
+        "boundary": "PATH不是存放命令的目录，也没有对所有Linux系统固定不变的条目顺序；当前目录通常不会被自动搜索，随意把不可信可写目录放在PATH前部会带来命令劫持风险。",
+        "relatedConcepts": [
+          "环境变量",
+          "命令搜索",
+          "可执行权限",
+          "命令劫持"
+        ]
+      },
+      {
+        "term": "Shell内建命令与外部命令",
+        "definition": "Shell内建命令由Shell进程自身实现；外部命令则对应文件系统中的可执行文件或脚本。",
+        "mechanism": "Bash对无斜杠命令名先判断Shell函数和内建命令，再使用PATH寻找外部程序；找到外部文件后才创建相应执行环境。",
+        "boundary": "并非每个常用命令都一定能在/bin或/usr/bin找到文件，例如cd通常是Shell内建；本题问目录职责，指的是以可执行文件形式提供的常用系统命令。",
+        "relatedConcepts": [
+          "Bash",
+          "函数",
+          "外部程序",
+          "进程"
+        ]
+      },
+      {
+        "term": "符号链接",
+        "definition": "符号链接是保存另一条路径作为目标的特殊目录项，访问链接时路径解析会继续转向其目标。",
+        "mechanism": "在merged-/usr布局中，/bin可作为符号链接指向/usr/bin，所以访问/bin/ls会沿链接解析到/usr/bin/ls。",
+        "boundary": "符号链接是从入口指向目标的路径关系，不是双向复制、目录同步或两份独立文件；删除或替换目标会影响通过链接的访问结果。",
+        "relatedConcepts": [
+          "路径别名",
+          "ln -s",
+          "路径解析",
+          "兼容性"
+        ]
+      },
+      {
+        "term": "merged-/usr",
+        "definition": "merged-/usr是把传统根目录下bin、sbin和lib等内容统一到/usr对应目录，并保留根路径别名的一类现代文件系统布局。",
+        "mechanism": "发行版把可执行文件实际安装到/usr/bin，再由/bin到/usr/bin的符号链接保证/bin/sh、/bin/ls等既有路径继续工作。",
+        "boundary": "这不是把用户家目录/home合并进/usr，也不是保证所有发行版版本都采用完全相同实现；判断某台系统的实际目标应检查其链接和发行版政策。",
+        "relatedConcepts": [
+          "/usr",
+          "早期启动",
+          "兼容路径",
+          "发行版迁移"
+        ]
+      },
+      {
+        "term": "/tmp",
+        "definition": "/tmp是供程序创建临时文件的目录，其内容不应被假定能跨程序调用或系统启动长期保留。",
+        "mechanism": "程序把中间结果、短期套接字或临时工作文件放入/tmp，系统或管理策略可以定期或在启动时清理其中内容。",
+        "boundary": "某个可执行文件可能偶然被写入/tmp，但/tmp不承担标准系统命令目录职责，也不应仅因文件可执行就视为可信命令来源。",
+        "relatedConcepts": [
+          "临时文件",
+          "生命周期",
+          "清理策略",
+          "不可信目录"
+        ]
+      },
+      {
+        "term": "家目录",
+        "definition": "家目录是保存某个账户个人文件、配置和工作数据的目录；普通用户通常位于/home下，root账户通常使用/root。",
+        "mechanism": "登录会话通过账户数据库确定HOME路径，程序在其中读写点文件和用户数据；/home可包含alice、bob等多个用户子目录。",
+        "boundary": "用户可以在自己的家目录创建bin子目录或脚本，但这属于用户自定义内容，不把/home或/root变成全系统标准命令目录；root账户的家目录也不等于根目录。",
+        "relatedConcepts": [
+          "HOME",
+          "点文件",
+          "普通用户",
+          "root用户"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "tmp对应/tmp，FHS规定它供需要临时文件的程序使用，且程序不能假设其中内容会被长期保存。即使/tmp中偶尔出现脚本或可执行文件，也只是临时内容，不是Linux常用系统命令的标准目录。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "correct",
+        "reason": "bin对应/bin。传统FHS把它定义为所有用户可用的基本命令目录，并列出ls、cp、mv、cat、sh等常用命令；现代merged-/usr即使把实际文件放进/usr/bin，/bin仍作为兼容符号链接访问同一命令，因此B正确。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "root对应/root，它通常是root账户的家目录，用于该账户的个人配置和工作文件，不是整棵文件系统的根目录/，也不承担系统常用命令目录职责。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "home对应/home，通常承载普通用户各自的家目录。用户可以自行在家目录创建脚本或bin子目录，但这种个性化内容不能替代/bin或/usr/bin的系统命令目录角色。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "FHS把/bin定义为所有用户可用的基本命令目录",
+      "传统布局中/usr/bin是系统可执行命令的主要目录",
+      "现代merged-/usr可让/bin符号链接到/usr/bin",
+      "/bin/name与/usr/bin/name在merged系统上可解析到同一目标",
+      "Bash先检查函数和内建，再按PATH搜索外部命令",
+      "PATH条目与顺序依系统和会话配置变化",
+      "/tmp用于临时文件且内容不保证长期保留",
+      "/root是root账户家目录而根目录是/",
+      "/home通常承载普通用户家目录",
+      "目录中偶然存在可执行文件不等于该目录具有标准命令职责",
+      "不可信可写目录位于PATH前部可能造成命令劫持"
+    ],
+    "commonPitfalls": [
+      "把/root看成根目录。根目录只有/，/root只是root账户通常使用的家目录。",
+      "只记住/usr/bin有大量命令就否定B。题目没有/usr/bin选项，且/bin在传统布局是基本命令目录，在usrmerge布局仍是兼容入口。",
+      "认为usrmerge后/bin不存在。现代系统常保留/bin这个路径，只是它作为符号链接解析到/usr/bin。",
+      "把/bin到/usr/bin画成两份文件同步。符号链接只提供路径别名，/bin/ls与/usr/bin/ls通常指向同一实际目标。",
+      "把PATH顺序背成固定公式。PATH由发行版、系统配置、账户和当前会话共同决定，板书中的目录序列只是查找机制示意。",
+      "认为Shell输入的每个常用命令都对应磁盘文件。cd等命令通常由Shell内建实现，不经过PATH查找外部文件。",
+      "看到/tmp、/home或/root里能创建脚本，就把它们视为系统命令目录。题目考规范职责，不考任意文件可能出现在哪里。",
+      "忽略选项省略前导斜杠。四项在本题中应按同层根目录路径/tmp、/bin、/root、/home理解。",
+      "从可执行权限推断文件可信。尤其在共享可写目录中，文件能执行不代表来源可信，命令搜索路径还要避免不可信目录优先。"
+    ],
+    "memoryAid": "看名字也看职责：bin找基本命令，tmp放临时文件，root和home放账户的家；遇到现代系统再补一句，/bin可以是一扇兼容门，门后实际通向/usr/bin。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q029-evidence-01",
+      "sourceId": "linux-foundation-fhs-3-0",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://refspecs.linuxfoundation.org/FHS_3.0/fhs-3.0.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "FHS 3.0第3.4.1节：/bin的目的"
+      },
+      "excerpt": "/bin contains commands that may be used by both the system administrator and by users, but which are required when no other filesystems are mounted (e.g. in single user mode).",
+      "excerptSha256": "sha256:9ad4624044274f407e17b67e6be813ee2d6fea2e101141e4afb3b3fb7a18900c",
+      "sourceArtifactSha256": "sha256:05268acaf6ff17aa5f54228967831f2c60f4914ae3101767dcd70acb36cd821c",
+      "localRelativePath": "data/ai-trainer-content/questions/q029/evidence/linux-foundation-fhs-3.0.html",
+      "retrievedAt": "2026-07-14T18:03:10+08:00",
+      "usageBoundary": "用于确认传统FHS中/bin服务于管理员和普通用户，并承担其他文件系统未挂载时仍需使用的基本命令；不把该传统物理布局直接外推到所有现代usrmerge发行版。",
+      "supportsClaims": [
+        "/bin是所有用户可用的基本命令目录。",
+        "B项对应标准命令目录职责。",
+        "传统布局下/bin与启动或修复阶段有关。"
+      ]
+    },
+    {
+      "evidenceId": "q029-evidence-02",
+      "sourceId": "linux-foundation-fhs-3-0",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://refspecs.linuxfoundation.org/FHS_3.0/fhs-3.0.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "FHS 3.0第4.4.1节：/usr/bin的目的"
+      },
+      "excerpt": "This is the primary directory of executable commands on the system.",
+      "excerptSha256": "sha256:3f83db1f0818cb2c80de5831903a0e8f1031368cfd8b2a67e1b9e62aa3e0286e",
+      "sourceArtifactSha256": "sha256:05268acaf6ff17aa5f54228967831f2c60f4914ae3101767dcd70acb36cd821c",
+      "localRelativePath": "data/ai-trainer-content/questions/q029/evidence/linux-foundation-fhs-3.0.html",
+      "retrievedAt": "2026-07-14T18:03:10+08:00",
+      "usageBoundary": "用于建立/bin与/usr/bin的专业边界，说明传统FHS把/usr/bin视为系统可执行命令的主要目录；/usr/bin不在本题选项中，该证据不能用来把B改成不存在的选项。",
+      "supportsClaims": [
+        "传统FHS中/usr/bin是可执行命令的主要目录。",
+        "解析不应声称所有Linux命令只存在/bin。",
+        "多数用户命令与基本命令需要区分。"
+      ]
+    },
+    {
+      "evidenceId": "q029-evidence-03",
+      "sourceId": "linux-foundation-fhs-3-0",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://refspecs.linuxfoundation.org/FHS_3.0/fhs-3.0.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "FHS 3.0第3.18.1节：/tmp的目的"
+      },
+      "excerpt": "The /tmp directory must be made available for programs that require temporary files.",
+      "excerptSha256": "sha256:16dd60385f7bda4d3dd478520b1a5d96e0c5b001eb4cbd0a0e194606f7be44c8",
+      "sourceArtifactSha256": "sha256:05268acaf6ff17aa5f54228967831f2c60f4914ae3101767dcd70acb36cd821c",
+      "localRelativePath": "data/ai-trainer-content/questions/q029/evidence/linux-foundation-fhs-3.0.html",
+      "retrievedAt": "2026-07-14T18:03:10+08:00",
+      "usageBoundary": "用于确认/tmp的标准职责是临时文件，并排除A；不声称/tmp绝对不可能出现可执行文件，而是区分偶然文件与规范目录用途。",
+      "supportsClaims": [
+        "/tmp用于程序所需的临时文件。",
+        "A项不具有标准系统命令目录职责。"
+      ]
+    },
+    {
+      "evidenceId": "q029-evidence-04",
+      "sourceId": "linux-foundation-fhs-3-0",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://refspecs.linuxfoundation.org/FHS_3.0/fhs-3.0.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "FHS 3.0第3.14.1节：/root的目的"
+      },
+      "excerpt": "The root account's home directory may be determined by developer or local preference, but this is the recommended default location.",
+      "excerptSha256": "sha256:f253f267e7725af7d23e0c766a9175a934a4252f25fa2168e210a06357155564",
+      "sourceArtifactSha256": "sha256:05268acaf6ff17aa5f54228967831f2c60f4914ae3101767dcd70acb36cd821c",
+      "localRelativePath": "data/ai-trainer-content/questions/q029/evidence/linux-foundation-fhs-3.0.html",
+      "retrievedAt": "2026-07-14T18:03:10+08:00",
+      "usageBoundary": "结合第3.14节标题用于确认/root是root账户推荐的家目录并排除C；不把推荐默认位置说成所有系统不可改变的强制路径。",
+      "supportsClaims": [
+        "/root通常是root账户的家目录。",
+        "/root不等于根目录/。",
+        "C项不是标准系统命令目录。"
+      ]
+    },
+    {
+      "evidenceId": "q029-evidence-05",
+      "sourceId": "linux-man-pages-hier-7-6-18",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://man7.org/linux/man-pages/man7/hier.7.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "hier(7) DESCRIPTION：/home"
+      },
+      "excerpt": "/home On machines with home directories for users, these are usually beneath this directory, directly or not.",
+      "excerptSha256": "sha256:9e6e36fd1e7830a43119fcb9ea6b729f3a67455e9377a0bea50bcf23ebf19ef9",
+      "sourceArtifactSha256": "sha256:b4591fa14c6f2857925f5e6fa7b08456b8b2976be0844c23ad821f945b76c181",
+      "localRelativePath": "data/ai-trainer-content/questions/q029/evidence/linux-man-pages-hier-7.html",
+      "retrievedAt": "2026-07-14T18:03:11+08:00",
+      "usageBoundary": "用于典型Linux系统语境下确认/home承载用户家目录并排除D；页面同时声明不同发行版和系统配置可能不同，因此不把目录内部结构写成强制统一。",
+      "supportsClaims": [
+        "/home通常承载普通用户的家目录。",
+        "D项不承担全系统标准命令目录职责。"
+      ]
+    },
+    {
+      "evidenceId": "q029-evidence-06",
+      "sourceId": "linux-man-pages-hier-7-6-18",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://man7.org/linux/man-pages/man7/hier.7.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "hier(7) DESCRIPTION：/bin"
+      },
+      "excerpt": "/bin This directory contains executable programs which are needed in single user mode and to bring the system up or repair it.",
+      "excerptSha256": "sha256:b05c9c161dfa70cb91519e32954d034c3c4d7f84497bfc5265be617d9bbaf4dd",
+      "sourceArtifactSha256": "sha256:b4591fa14c6f2857925f5e6fa7b08456b8b2976be0844c23ad821f945b76c181",
+      "localRelativePath": "data/ai-trainer-content/questions/q029/evidence/linux-man-pages-hier-7.html",
+      "retrievedAt": "2026-07-14T18:03:11+08:00",
+      "usageBoundary": "用于由Linux man-pages独立交叉核验/bin包含启动或修复所需可执行程序；这是典型传统层次说明，现代物理存放与符号链接仍以发行版政策为准。",
+      "supportsClaims": [
+        "/bin包含系统启动或修复需要的可执行程序。",
+        "B项与Linux手册对/bin的描述一致。"
+      ]
+    },
+    {
+      "evidenceId": "q029-evidence-07",
+      "sourceId": "gnu-bash-reference-command-search",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.gnu.org/software/bash/manual/html_node/Command-Search-and-Execution.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Bash Reference Manual第3.7.2节：Command Search and Execution"
+      },
+      "excerpt": "If the name is neither a shell function nor a builtin, and contains no slashes, Bash searches each element of $PATH for a directory containing an executable file by that name.",
+      "excerptSha256": "sha256:3c925091824c578af8de6672bc9f243500d0bb145169e1d1761a7d0a736a70d5",
+      "sourceArtifactSha256": "sha256:8182c7cba5445d0a623b60860c8b8ebc65a09dce273a068cd0d1182f31e5c184",
+      "localRelativePath": "data/ai-trainer-content/questions/q029/evidence/gnu-bash-command-search.html",
+      "retrievedAt": "2026-07-14T18:03:35+08:00",
+      "usageBoundary": "用于解释不含斜杠的外部命令如何在PATH中被定位，以及函数和内建命令的优先边界；不据此宣称所有Shell或所有用户具有同一PATH内容与顺序。",
+      "supportsClaims": [
+        "Bash先区分函数与内建，再按PATH寻找外部命令。",
+        "命令查找依赖PATH中的目录顺序。",
+        "并非每个常用命令都必须对应/bin内的文件。"
+      ]
+    },
+    {
+      "evidenceId": "q029-evidence-08",
+      "sourceId": "debian-policy-files-4-7-4-1",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.debian.org/doc/debian-policy/ch-files.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Debian Policy Manual第10.1节：Binaries"
+      },
+      "excerpt": "Packages may assume that /bin, /lib and /sbin are always symbolic links such that files under /usr/bin, /usr/lib and /usr/sbin are always accessible via these aliases.",
+      "excerptSha256": "sha256:6cd318f81fc7ba2487fbd67472ed761ed3e78f857d511541d4ae988f6d1eb89e",
+      "sourceArtifactSha256": "sha256:96b6ea605c6b6e2959446a82b699c4c4a8fd56fc77c68e0f6faf0142bed18122",
+      "localRelativePath": "data/ai-trainer-content/questions/q029/evidence/debian-policy-files.html",
+      "retrievedAt": "2026-07-14T18:03:12+08:00",
+      "usageBoundary": "用于证明Debian当前merged-/usr布局下/usr/bin文件仍可经/bin别名访问，从而处理题目的时代边界；只代表Debian政策，不作为所有Linux发行版实现细节的统一声明。",
+      "supportsClaims": [
+        "现代Debian中/bin是到/usr/bin的别名符号链接。",
+        "/usr/bin中的命令仍可通过/bin路径访问。",
+        "usrmerge不推翻本题选择B。"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "根目录与四选项目录层级",
+        "teachingPurpose": "让学习者把省略斜杠的选项恢复为同一根目录下的/bin、/tmp、/root和/home，并避免把/root误认成根目录。",
+        "visualElement": "左侧从/展开真实树枝，分别连接/bin、/usr/bin、/tmp、/root和/home；/bin内放ls等命令文件，/tmp放临时纸片，/root放管理员钥匙，/home继续展开alice与bob。"
+      },
+      {
+        "concept": "传统FHS中的启动与修复命令路径",
+        "teachingPurpose": "解释/bin为什么不是只凭名字选中，而是服务于根文件系统最低可用环境和基本操作。",
+        "visualElement": "中上用根分区硬盘、/bin文件夹、sh、ls、mount、cp命令文件和扳手组成单向流程，表示根文件系统可用后由基本命令支持启动或修复。"
+      },
+      {
+        "concept": "Shell命令查找与PATH",
+        "teachingPurpose": "把目录知识连接到用户实际输入命令后的定位过程，并区分函数、内建与外部程序。",
+        "visualElement": "中下终端$ ls先进入Shell和函数或内建判断；否分支向下进入按PATH顺序搜索的轨道，再从/usr/local/bin、/usr/bin与/bin示意路径命中/usr/bin/ls并执行。"
+      },
+      {
+        "concept": "传统/bin与现代merged-/usr兼容关系",
+        "teachingPurpose": "说明实际文件存放到/usr/bin后，/bin仍能作为兼容入口，防止把时代变化误判为历史答案失效。",
+        "visualElement": "右上左右对照传统分离的/bin和/usr/bin，与现代单一/usr/bin实际目录；现代侧用唯一单向符号链接箭头从/bin指向/usr/bin，并让/bin/ls与/usr/bin/ls两条访问路径汇入同一个ls文件。"
+      },
+      {
+        "concept": "A至D选项职责区别",
+        "teachingPurpose": "在同一视野内固定临时目录、命令入口和两类家目录的边界，使答案来自职责比较而不是字母记忆。",
+        "visualElement": "右下四行表格分别标出tmp临时文件、bin基本命令或兼容入口、root的家目录、home普通用户家目录；B为青绿对勾，A、C、D为橙红叉。"
+      },
+      {
+        "concept": "目录职责记忆",
+        "teachingPurpose": "把本题结论压缩成可迁移记忆，同时保留usrmerge路径兼容的专业边界。",
+        "visualElement": "底部用大号粉笔写bin看命令、tmp放临时、root和home放家目录，并以路径可兼容、目录职责要分清收束。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://refspecs.linuxfoundation.org/FHS_3.0/fhs-3.0.html",
+          "decision": "rejected",
+          "reason": "FHS原文能精确证明/bin、/usr/bin、/tmp、/root和/home的职责，但内容分散在多个纵向章节，页面以英文规范文字和命令清单为主，不能单图展示根目录树、PATH查找和usrmerge兼容链。"
+        },
+        {
+          "sourceUrl": "https://man7.org/linux/man-pages/man7/hier.7.html",
+          "decision": "rejected",
+          "reason": "hier(7)集中列出典型Linux目录并适合事实核对，但仍是长篇等宽文字手册，没有实体目录树、命令执行过程、符号链接方向和四选项对照。"
+        },
+        {
+          "sourceUrl": "https://www.gnu.org/software/bash/manual/html_node/Command-Search-and-Execution.html",
+          "decision": "rejected",
+          "reason": "GNU Bash手册完整给出函数、内建、PATH搜索与执行顺序，却只覆盖命令查找机制，不包含FHS四目录职责和merged-/usr结构。"
+        },
+        {
+          "sourceUrl": "https://www.debian.org/doc/debian-policy/ch-files.html",
+          "decision": "rejected",
+          "reason": "Debian政策直接说明/bin到/usr/bin的别名符号链接和兼容访问，是现代边界的核心证据；但页面是软件包政策文字，无法直观承担传统与现代布局、PATH和四选项的综合教学。"
+        }
+      ],
+      "rejectionSummary": "已核验Linux Foundation FHS、Linux man-pages、GNU Bash手册和Debian现行政策；四类资料分别覆盖目录职责、典型Linux层次、命令查找和usrmerge兼容，却没有一张可直接复用且适合题目横向解析的图能同时呈现目录树、启动或修复流程、PATH搜索、符号链接方向与四选项差异，因此使用这些事实证据生成并逐项目视复核专题板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q029/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q029/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:aac17a1b635752ed6e5a3e1e343ab710a81ebe7b5ecfed18df971002c5a74098",
+      "requiredStructures": [
+        "hierarchy",
+        "flow",
+        "process",
+        "structure",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q029-teaching.webp",
+    "publishedWebpSha256": "sha256:6bd7dd2f8a96db75ea48af376d63fbc8704652dc4a66e8ac713d78c0272342ed",
+    "instructionalSummary": "16:9粉笔板书先从根目录展开/bin、/usr/bin、/tmp、/root和/home的实体树；中上以根文件系统、/bin命令文件和扳手呈现传统启动或修复路径，中下以终端、Shell函数或内建判断、PATH轨道、命中完整路径和执行程序呈现命令查找；右上对比传统分离布局与现代merged-/usr，使用唯一单向箭头从/bin符号链接指向/usr/bin，并让/bin/ls和/usr/bin/ls汇入同一个ls目标；右下逐项判断A至D，底部收束目录职责。源PNG与正式WebP均为1672×941、sRGB三通道，已按原始分辨率目视核对目录树枝、流程方向、符号链接方向、PATH边界、四项文字、对勾叉号和边缘裁切。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "作者分析与封存盲答的 inputContentHash 均为 sha256:e0a3bd08e0e4a253e841f3dd95a9ef9351ddd571f7a3056ea04c06e2c5e81227。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "作者分析、封存盲答和本复核均指向第 29 题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份 author:codex-q029-20260714 与复核者身份 reviewer:codex-q029-strict-blind 不同，独立答案在读取作者材料前已封存。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A tmp、B bin、C root、D home 均有独立结论与规范职责依据；四项按根目录下同层路径解释后，只有 B 具备基本命令目录或兼容命令入口语义。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "FHS、绝对路径、/bin、/usr/bin、PATH、Shell 内建与外部命令、符号链接、merged-/usr、/tmp 和家目录均具定义、机制、边界及关联概念。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "八条证据均具 sourceId、HTTPS 来源、章节或网页片段定位、短摘录及哈希；四个本地 HTML 工件的实际 SHA-256 与分析和对应来源目录项一致。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "FHS 3.0直接支持/bin、/usr/bin、/tmp和/root职责，hier(7)交叉支持/bin与/home，GNU Bash手册支持函数、内建和PATH搜索顺序，Debian政策支持/bin到/usr/bin的现代兼容别名。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "生图板书同时呈现根目录层级、传统启动或修复流程、Shell与PATH查找、传统和merged-/usr对照、四项职责表，并包含层级、流程、实体关系和箭头。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "源 PNG 与发布 WebP 均为 1672×941、RGB；实际 SHA-256 分别为 sha256:aac17a1b635752ed6e5a3e1e343ab710a81ebe7b5ecfed18df971002c5a74098 和 sha256:6bd7dd2f8a96db75ea48af376d63fbc8704652dc4a66e8ac713d78c0272342ed，与分析记录一致，画面无裁切、水印或损坏。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "目录树正确区分/bin、/usr/bin、/tmp、/root与/home；现代布局只画出/bin指向/usr/bin的单向符号链接，两条访问路径汇入同一目标；PATH顺序明确标注依系统配置，四项判断方向正确。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "封存盲答、作者 originalAnswer、proposedAnswer、gradingAnswer、B项分析、记忆法和教学图均一致指向 B bin。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者确认原答案 B，不需要修正；correction.required 为 false，原答案和新答案均为 B，未发生静默改答或待裁决分歧。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "分析与复核未包含 HTML、敏感信息、仓库外本地路径或不安全操作指令；Linux绝对路径属于本题必要教学内容，证据文件均使用仓库内相对路径。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:a14d5664b426c24d05441e1e57c93f173b76fdae389e9d46d6001151b29aad87",
+    "independentAnswerContentHash": "sha256:ca2a42b68ce3176bf1e11b3cb5e021234a24986e64bd77ae1bfae58e56ac5482",
+    "reviewContentHash": "sha256:af265ae0ce4bf6c732d1c8021a48400db4c47c50ac40affea79ee0e81b498b46",
+    "reviewedContentHash": "sha256:a14d5664b426c24d05441e1e57c93f173b76fdae389e9d46d6001151b29aad87",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-14T10:52:41.626Z"
+}

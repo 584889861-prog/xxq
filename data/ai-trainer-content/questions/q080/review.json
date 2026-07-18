@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 80,
+  "inputContentHash": "sha256:56c4f71ba248fcf6756bc8f7d8e0a3926de0de52ebed5da8d4e5a3190c3e0eea",
+  "authorAgent": "author:q080-workflow-components-20260716",
+  "reviewerAgent": "reviewer:q080-fresh-blind-20260716",
+  "reviewedContentHash": "sha256:d0db426f8064d960807f8d330b1ae0a123814503cb5150498d0d14ba3070b484",
+  "independentAnswerDocumentHash": "sha256:1af0b4edaed3e1a359e6204f342bb29f85f83d4bf84f4aa08716001cdf25ef6b",
+  "independentAnswer": "A",
+  "authorProposedAnswer": "A",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "作者分析与封存盲答登记相同的 q080 inputContentHash，题面快照一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "作者分析、封存盲答、11 条证据编号、两项官方证据工件和教学资产均归属于第080题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份为 author:q080-workflow-components-20260716，盲答与复核身份为 reviewer:q080-fresh-blind-20260716，身份符合分离要求。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A、B、C、D 均有独立分析，分别对应流程节点、外层组织或组件库、数据载荷与设计运行环境四个层级。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "解析完整区分组件、PDI Step、Hop 或 Connection、有向图、字段、schema metadata、模块或组件库以及工具或设计环境，并给出机制和边界。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "11 条证据可追溯到 Pentaho 与 Qlik Talend 两份官方工件；本地路径、工件 SHA-256、摘录 SHA-256 及 source-catalog 条目全部一致。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "Pentaho 官方证据直接支持 Transformation 是 Steps 构成的有向数据流、Step 是构建块、Hop 连接 Step 并传递 schema metadata、字段值在 Step 间流动；Qlik Talend 官方证据直接支持 Job Design 由相互连接的 components 构成，并区分 Studio、技术组件库和组件连接。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书分别绑定工具或设计环境、转换或 Job 画布、组件或 Step 节点、Hop 或 Connection 边、字段载荷、模块或组件库以及四选项层级对比。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "PNG 源图和发布 WebP 均为 1600×1000，文件路径、格式与 SHA-256 和作者登记完全一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "板书正确把输入、清洗、输出画成组件或 Step 节点，把 Hop 或 Connection 画成有向边，把 id、name、amount 放在数据流载荷位置，并将模块或组件库、工具或设计环境置于流程外层；未发现误导性连接或错误答案标记。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "封存盲答、作者 proposedAnswer、gradingAnswer、选项分析、记忆口诀和板书答案均为 A，且题型为单选，不存在答案表示冲突。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "原答案 A 被作者确认，correction.required 为 false，originalAnswer 与 newAnswer 均为 A，reason 为 null 且 evidenceIds 为空，未发生静默改答。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "证据均来自公开 HTTPS 官方文档，本地路径受题目目录和规范化发布图目录约束；未发现敏感信息、脚本注入、越界路径或不安全内容。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "A",
+    "reason": "盲答与作者结论一致，A 是唯一与题干图结构相匹配的选项。题干空格后的“及其之间的节点连接”要求填入能够成为多个流程节点并由连接边相连的对象。Pentaho PDI 官方把 Transformation 定义为由 Steps 构成的数据流和有向图，明确称 Step 是构建块、Hop 是连接 Step 并传递数据与 schema metadata 的路径；Qlik Talend 官方更直接把 Job Design 定义为由一个或多个相互连接的 components 构成。字段值沿 Step 和 Hop 流动，属于数据载荷；工具或 Studio 承载画布与运行环境；模块或组件库负责组织、复用或提供组件，均不处于题干要求的节点层。11 条证据、术语边界、四项分析和教学图语义相互一致，原答案 A 可稳定计分。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-16T01:47:51.048+08:00"
+}

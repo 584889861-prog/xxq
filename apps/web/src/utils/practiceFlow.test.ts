@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { StudyQuestion } from '../api/client';
+import { createStructuredExplanation } from '../testFixtures/structuredExplanation';
 import {
   createMemorizeDefaultSelectedAnswers,
   createPracticeFilterOptions,
@@ -11,6 +12,7 @@ import {
   createWrongAnswerAutoRevealState,
   getCorrectAnswerAutoAdvanceDelayMs,
   getPracticeQuestionTypeAccentClassName,
+  hasQuestionAnswerDetail,
   isQuestionTypeVisibleByPracticeTypeFilters,
   normalizePracticeTypeFilterValues,
   resolvePracticeAnswerPresentation,
@@ -259,6 +261,36 @@ describe('practice flow helpers', () => {
     });
   });
 
+  it('recognizes normal and fully audited ambiguous answer details without trusting an empty answer alone', () => {
+    expect(hasQuestionAnswerDetail(createStudyQuestion({
+      id: 7,
+      questionNumber: 70,
+      referenceAnswer: 'A',
+    }))).toBe(true);
+    expect(hasQuestionAnswerDetail(createStudyQuestion({
+      id: 8,
+      questionNumber: 80,
+      referenceAnswer: '',
+    }))).toBe(false);
+
+    const auditedAmbiguousExplanation = createStructuredExplanation();
+    auditedAmbiguousExplanation.answerDecision.status = 'ambiguous';
+    auditedAmbiguousExplanation.answerDecision.gradingAnswer = null;
+    auditedAmbiguousExplanation.review.verdict = 'needs-adjudication';
+    auditedAmbiguousExplanation.review.answerConsistent = false;
+    const auditedAmbiguousQuestion = createStudyQuestion({
+      id: 9,
+      questionNumber: 90,
+      referenceAnswer: '',
+      structuredExplanation: auditedAmbiguousExplanation,
+    });
+
+    expect(hasQuestionAnswerDetail(auditedAmbiguousQuestion)).toBe(true);
+
+    delete auditedAmbiguousExplanation.analysisContentHash;
+    expect(hasQuestionAnswerDetail(auditedAmbiguousQuestion)).toBe(false);
+  });
+
   it('keeps normal answer reveal from automatically revealing explanation', () => {
     expect(resolvePracticeAnswerPresentation({
       isAnswerRevealed: false,
@@ -358,6 +390,7 @@ function createStudyQuestion(input: {
   questionNumber: number;
   referenceAnswer?: string;
   state?: Partial<StudyQuestion['state']>;
+  structuredExplanation?: StudyQuestion['structuredExplanation'];
   type?: string;
   options?: StudyQuestion['options'];
 }): StudyQuestion {
@@ -377,6 +410,7 @@ function createStudyQuestion(input: {
     tags: [],
     answerText: input.answerText,
     referenceAnswer: input.referenceAnswer,
+    structuredExplanation: input.structuredExplanation,
     state: {
       questionId: input.id,
       isFavorite: false,

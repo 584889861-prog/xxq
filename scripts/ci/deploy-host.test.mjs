@@ -39,6 +39,23 @@ test('deploy-host prunes stale companion draft directories after publishing web 
   );
 });
 
+test('deploy-host publishes and rolls back audited AI content artifacts with question images', async () => {
+  const deployHostScript = await readFile(DEPLOY_HOST_SCRIPT_PATH, 'utf8');
+
+  for (const requiredArtifact of [
+    'data/compiled/ai-trainer-structured-explanations.json',
+    'data/ai-trainer-content/reports',
+    'data/raw/images',
+    'docs/ai-trainer-answer-corrections.md',
+  ]) {
+    assert.match(deployHostScript, new RegExp(escapeRegExp(requiredArtifact), 'u'));
+  }
+  assert.match(deployHostScript, /backup_path "\$\{AI_TRAINER_STRUCTURED_EXPLANATIONS_FILE\}"/u);
+  assert.match(deployHostScript, /restore_path "\$\{BACKUP_DIR\}\/ai-trainer-content-reports"/u);
+  assert.match(deployHostScript, /cp -a "\$\{STAGING_DIR\}\/data\/raw\/images" "\$\{AI_TRAINER_RAW_IMAGES_DIR\}"/u);
+  assert.match(deployHostScript, /cp -a "\$\{STAGING_DIR\}\/data\/raw\/images" "\$\{PUBLIC_QUESTION_IMAGES_DIR\}"/u);
+});
+
 function extractShellFunctionBody(scriptText, functionName) {
   const functionStart = scriptText.indexOf(`${functionName}() {`);
   assert.notEqual(functionStart, -1, `missing shell function: ${functionName}`);

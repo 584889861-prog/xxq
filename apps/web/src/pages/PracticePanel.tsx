@@ -51,13 +51,13 @@ import { QUESTION_BANK_CONSTANTS } from '../constants';
 import { EmptyPanel } from '../components/EmptyPanel';
 import { AiResult } from '../components/AiResult';
 import { IconButton } from '../components/IconButton';
-import { Live2DStudyCompanion } from '../components/Live2DStudyCompanion';
 import { PageHeader } from '../components/PageHeader';
 import { ProgressPill } from '../components/ProgressPill';
 import { QuestionAnswerPanel, QuestionViewer } from '../components/QuestionViewer';
 import { Segmented } from '../components/Segmented';
 import { useAppFeedback } from '../hooks/useAppFeedback';
 import { useWindowEvent } from '../hooks/useWindowEvent';
+import { usePrefersReducedMotion } from '../motion';
 import { useIsMobile } from '../responsive';
 import type { AiSimilarQuestionDraft, MemorizeDisplayMode, PracticeMode, PracticeRunMode, PracticeState } from '../types';
 import {
@@ -88,6 +88,7 @@ import {
   createWrongAnswerAutoRevealState,
   getCorrectAnswerAutoAdvanceDelayMs,
   getPracticeQuestionTypeAccentClassName,
+  hasQuestionAnswerDetail,
   isQuestionTypeVisibleByPracticeTypeFilters,
   normalizePracticeTypeFilterValues,
   PRACTICE_FILTER_ALL_VALUE,
@@ -110,7 +111,7 @@ import {
 } from '../utils/practiceSettings';
 
 type InteractionType = 'notes' | 'feedback' | 'comments';
-type AiToolType = 'explain' | 'similar' | 'summary' | 'memory';
+export type AiToolType = 'explain' | 'similar' | 'summary' | 'memory';
 type PracticeStatusFilter = 'all' | 'unanswered' | 'answered' | 'wrong' | 'favorite';
 type PracticeBooleanSettingKey = {
   [SettingKey in keyof PracticeSettings]: PracticeSettings[SettingKey] extends boolean ? SettingKey : never;
@@ -146,8 +147,6 @@ type PracticeStatusNotice = {
   source?: PracticeStatusNoticeSource;
   targetQuestionNumber?: number;
 };
-type Live2DPracticeFeedback = 'correct' | 'wrong' | 'idle';
-
 const INTERACTION_TYPE_LABELS: Record<InteractionType, string> = {
   notes: '笔记',
   feedback: '纠错',
@@ -158,12 +157,21 @@ const INTERACTION_TAB_ITEMS = Object.entries(INTERACTION_TYPE_LABELS).map(([key,
   key,
   label,
 }));
+const AI_TOOL_RESULT_TITLES: Record<AiToolType, string> = {
+  explain: 'AI 补充讲解',
+  similar: '类似题',
+  summary: '章节总结',
+  memory: '记忆辅助',
+};
 const AI_TOOL_NOTIFICATION_TITLES: Record<AiToolType, string> = {
-  explain: 'AI 讲题已生成',
+  explain: 'AI 补充讲解已生成',
   similar: '类似题已生成',
   summary: '章节总结已生成',
   memory: '记忆内容已生成',
 };
+const PRACTICE_FORMAL_EXPLANATION_LABEL = '正式解析';
+const PRACTICE_AI_EXPLANATION_ACTION_LABEL = 'AI 补充讲解';
+const PRACTICE_AI_CONTENT_DISCLAIMER = 'AI 生成内容仅用于辅助理解，不写回题库、不覆盖正式解析';
 const WRONG_BASIC_MASTERED_CORRECT_STREAK = 2;
 const WRONG_MASTERED_CORRECT_STREAK = 3;
 const WRONG_HIGH_RISK_THRESHOLD = 3;
@@ -184,10 +192,10 @@ const NAVIGATOR_ADVANCED_PANEL_KEY = 'navigatorAdvanced';
 const PRACTICE_QUESTION_CARD_TITLE = '答题卡';
 const PRACTICE_NAVIGATOR_ADVANCED_TITLE = '筛选与跳题';
 const DEFAULT_MEMORIZE_DISPLAY_MODE: MemorizeDisplayMode = 'questionFirst';
+const MEMORIZE_ANSWER_DETAIL_INTEGRITY_ERROR_MESSAGE = '答案详情未通过完整审计校验';
 const QUESTION_STATE_UPDATED_MESSAGE = '题目状态已更新';
 const PRACTICE_JUMP_START_QUESTION_GROUP_LABEL = '直接跳到';
 const PRACTICE_JUMP_FOCUSED_GROUP_TITLE = '题号专项';
-const PRACTICE_AI_EXPLANATION_ACTION_LABEL = '生成 AI 讲解';
 const WRONG_QUEUE_MASTERED_REFRESH_MESSAGE = '已标记掌握，当前错题队列已刷新';
 const WRONG_QUEUE_ANSWER_REFRESH_MESSAGE = '已答对并移出当前错题队列，队列已刷新';
 const GROUP_ANSWER_OVERVIEW_TITLE = '本组答案速览';
@@ -209,7 +217,6 @@ const PRACTICE_STATUS_FILTER_LABELS: Record<PracticeStatusFilter, string> = PRAC
   {} as Record<PracticeStatusFilter, string>,
 );
 const PERCENT_DENOMINATOR = 100;
-const MEMORIZE_DETAIL_PREFETCH_LOOKAHEAD = 2;
 const QUESTION_IMAGE_PREFETCH_LOOKAHEAD = 2;
 const QUESTION_IMAGE_PREFETCH_LOOKBEHIND = 1;
 const QUESTION_IMAGE_PREFETCH_MAX_IMAGES_PER_QUESTION = 8;
@@ -219,6 +226,7 @@ const QUESTION_SWIPE_MAX_VERTICAL_DISTANCE_PX = 96;
 const QUESTION_SWIPE_DIRECTION_RATIO = 1.35;
 const MOBILE_ACTION_VISIBILITY_BOTTOM_GUTTER_PX = 84;
 const MOBILE_QUESTION_BAR_ACTIVATION_OFFSET_PX = 72;
+const MOBILE_ANSWER_SHEET_HEIGHT = '86vh';
 const MOBILE_QUESTION_SHEET_PAGE_SIZE = 120;
 const QUESTION_NUMBER_INPUT_MAX = QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS;
 const PRACTICE_VIEWPORT_SCROLL_RESET_POSITION = 0;
@@ -236,6 +244,17 @@ const GROUP_ANSWER_OVERVIEW_SCROLL_OPTIONS: ScrollIntoViewOptions = {
   inline: 'nearest',
   behavior: 'smooth',
 };
+const EXPLANATION_SMOOTH_SCROLL_OPTIONS: ScrollIntoViewOptions = {
+  block: 'start',
+  inline: 'nearest',
+  behavior: 'smooth',
+};
+const EXPLANATION_REDUCED_MOTION_SCROLL_OPTIONS: ScrollIntoViewOptions = {
+  block: 'start',
+  inline: 'nearest',
+  behavior: 'auto',
+};
+const EXPLANATION_FOCUS_OPTIONS: FocusOptions = { preventScroll: true };
 const AUTO_ADVANCE_REVIEW_NOTICE_DISMISS_DELAY_MS = 5000;
 const ANSWER_STATUS_NOTICE_DISMISS_DELAY_MS = 5000;
 const AUTO_READ_QUESTION_DELAY_MS = 180;
@@ -259,6 +278,16 @@ const PRACTICE_VICTORY_SOUND_NOTE_GAP_SECONDS = 0.075;
 const PRACTICE_VICTORY_SOUND_VOLUME = 0.08;
 const PRACTICE_CELEBRATION_PIECE_COUNT = 24;
 
+export function createPracticeAiPresentation(tool: AiToolType) {
+  return {
+    formalExplanationLabel: PRACTICE_FORMAL_EXPLANATION_LABEL,
+    actionLabel: tool === 'explain' ? PRACTICE_AI_EXPLANATION_ACTION_LABEL : AI_TOOL_RESULT_TITLES[tool],
+    resultTitle: AI_TOOL_RESULT_TITLES[tool],
+    disclaimer: PRACTICE_AI_CONTENT_DISCLAIMER,
+    writesBackToQuestionBank: false as const,
+  };
+}
+
 export function PracticePanel({
   practiceState,
   onStartPractice,
@@ -272,6 +301,7 @@ export function PracticePanel({
 }) {
   const { message, notification } = useAppFeedback();
   const isMobile = useIsMobile();
+  const prefersReducedMotion = usePrefersReducedMotion();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [activeChapterFilter, setActiveChapterFilter] = useState(PRACTICE_FILTER_ALL_VALUE);
   const [activeTypeFilters, setActiveTypeFilters] = useState<string[]>([]);
@@ -295,6 +325,7 @@ export function PracticePanel({
   const [interactionCache, setInteractionCache] = useState<Record<number, QuestionInteractions>>({});
   const [questionDetailCache, setQuestionDetailCache] = useState<Record<number, StudyQuestion>>({});
   const [aiContent, setAiContent] = useState('');
+  const [activeAiTool, setActiveAiTool] = useState<AiToolType>('explain');
   const [isAiLoading, setIsAiLoading] = useState(false);
   const [isAssistPanelOpen, setIsAssistPanelOpen] = useState(false);
   const [isAnswerDrawerOpen, setIsAnswerDrawerOpen] = useState(false);
@@ -315,11 +346,10 @@ export function PracticePanel({
   const [shouldShowMobileQuestionBar, setShouldShowMobileQuestionBar] = useState(false);
   const [mobileQuestionSheetPageIndex, setMobileQuestionSheetPageIndex] = useState(0);
   const [currentQuestionElapsedSeconds, setCurrentQuestionElapsedSeconds] = useState(0);
-  const [correctAnswerStreak, setCorrectAnswerStreak] = useState(0);
-  const [live2dPracticeFeedback, setLive2dPracticeFeedback] = useState<Live2DPracticeFeedback>('idle');
   const [practiceCelebrationKey, setPracticeCelebrationKey] = useState(0);
   const interactionRequestIdsRef = useRef<Set<number>>(new Set());
   const questionDetailRequestsRef = useRef<Map<number, Promise<StudyQuestion>>>(new Map());
+  const memorizeDetailAutoLoadKeysRef = useRef<Set<string>>(new Set());
   const answerSubmitLockRef = useRef(false);
   const answerRevealRequestQuestionIdRef = useRef<number | null>(null);
   const autoAdvanceTimerIdRef = useRef<number | null>(null);
@@ -331,6 +361,7 @@ export function PracticePanel({
   const practiceQuestionColumnRef = useRef<HTMLDivElement | null>(null);
   const groupAnswerOverviewRef = useRef<HTMLDivElement | null>(null);
   const assistPanelRef = useRef<HTMLDivElement | null>(null);
+  const desktopExplanationFocusTargetRef = useRef<HTMLDivElement | null>(null);
   const scheduleMobileQuestionBarVisibilityUpdateRef = useRef<(() => void) | null>(null);
   const currentQuestion = practiceState.questions[currentIndex];
   const answeredQuestion = currentQuestion ? answeredQuestions[currentQuestion.id] : null;
@@ -375,9 +406,8 @@ export function PracticePanel({
     setIsMobilePracticeToolsOpen(false);
     setAnswerDetailLoadingQuestionId(null);
     setCurrentQuestionElapsedSeconds(0);
-    setCorrectAnswerStreak(0);
-    setLive2dPracticeFeedback('idle');
     setPracticeCelebrationKey(0);
+    memorizeDetailAutoLoadKeysRef.current.clear();
     initialQuestionPositionedSessionIdRef.current = null;
     activeFilterSignatureRef.current = '';
     setPracticeStatusNotice(null);
@@ -390,6 +420,12 @@ export function PracticePanel({
     const animationFrameId = window.requestAnimationFrame(resetPracticeViewportScrollPosition);
     return () => window.cancelAnimationFrame(animationFrameId);
   }, [practiceState.session.id]);
+
+  useEffect(() => {
+    if (!isMobile) {
+      setIsAnswerDrawerOpen(false);
+    }
+  }, [isMobile]);
 
   useEffect(() => {
     savePracticeSettings(practiceSettings);
@@ -601,6 +637,54 @@ export function PracticePanel({
     warmNearbyQuestionImages(currentIndex);
   }, [currentQuestion?.id, currentIndex, isMemorizeMode, practiceState.session.id]);
 
+  useEffect(() => {
+    if (!isMemorizeMode || !currentQuestion) {
+      return;
+    }
+    const cachedQuestionDetail = questionDetailCache[currentQuestion.id] ?? answeredQuestions[currentQuestion.id];
+    if (hasQuestionAnswerDetail(cachedQuestionDetail)) {
+      return;
+    }
+    const detailAutoLoadKey = `${practiceState.session.id}:${currentQuestion.id}`;
+    if (memorizeDetailAutoLoadKeysRef.current.has(detailAutoLoadKey)) {
+      return;
+    }
+
+    const targetQuestion = currentQuestion;
+    let shouldReportRequestError = true;
+    memorizeDetailAutoLoadKeysRef.current.add(detailAutoLoadKey);
+    setAnswerDetailLoadingQuestionId(targetQuestion.id);
+    void ensureQuestionDetail(targetQuestion)
+      .then((questionDetail) => {
+        if (!hasQuestionAnswerDetail(questionDetail)) {
+          throw new Error(MEMORIZE_ANSWER_DETAIL_INTEGRITY_ERROR_MESSAGE);
+        }
+      })
+      .catch((error) => {
+        if (!shouldReportRequestError) {
+          return;
+        }
+        const errorMessage = error instanceof Error ? error.message : '加载答案失败';
+        message.error(errorMessage);
+        onError(errorMessage);
+      })
+      .finally(() => {
+        setAnswerDetailLoadingQuestionId((currentQuestionId) => (
+          currentQuestionId === targetQuestion.id ? null : currentQuestionId
+        ));
+      });
+
+    return () => {
+      shouldReportRequestError = false;
+    };
+  }, [
+    answeredQuestions,
+    currentQuestion?.id,
+    isMemorizeMode,
+    practiceState.session.id,
+    questionDetailCache,
+  ]);
+
   useEffect(() => () => {
     if (autoAdvanceTimerIdRef.current !== null) {
       window.clearTimeout(autoAdvanceTimerIdRef.current);
@@ -788,7 +872,11 @@ export function PracticePanel({
     goToQuestion(reviewEntry.index);
     setIsAnswerRevealed(true);
     setIsExplanationRevealed(true);
-    setIsAnswerDrawerOpen(isMobile);
+    if (isMobile) {
+      setIsAnswerDrawerOpen(true);
+      return;
+    }
+    focusDesktopExplanation();
   }
 
   function updatePracticeSetting(settingKey: PracticeBooleanSettingKey, value: boolean) {
@@ -904,17 +992,13 @@ export function PracticePanel({
         questionId: response.question.id,
         source: 'answer',
       });
-      setLive2dPracticeFeedback(response.result.isCorrect ? 'correct' : 'wrong');
       if (response.result.isCorrect) {
-        setCorrectAnswerStreak((currentStreak) => currentStreak + 1);
         if (practiceSettings.celebrationEffectsEnabled) {
           setPracticeCelebrationKey((currentKey) => currentKey + 1);
         }
         if (practiceSettings.successSoundEnabled) {
           playPracticeVictorySound();
         }
-      } else {
-        setCorrectAnswerStreak(0);
       }
       if (response.result.isCorrect && WRONG_QUEUE_REFRESH_MODES.has(practiceState.session.mode as PracticeMode)) {
         await refreshCurrentPracticeQueue(WRONG_QUEUE_ANSWER_REFRESH_MESSAGE, {
@@ -1091,17 +1175,6 @@ export function PracticePanel({
     if (currentTargetQuestion) {
       loadQuestionInteractions(currentTargetQuestion);
     }
-
-    if (!isMemorizeMode) {
-      return;
-    }
-
-    for (let offset = 0; offset <= MEMORIZE_DETAIL_PREFETCH_LOOKAHEAD; offset += 1) {
-      const targetQuestion = practiceState.questions[anchorIndex + offset];
-      if (targetQuestion) {
-        loadQuestionDetail(targetQuestion);
-      }
-    }
   }
 
   function loadQuestionInteractions(targetQuestion: StudyQuestion) {
@@ -1126,10 +1199,6 @@ export function PracticePanel({
       });
   }
 
-  function loadQuestionDetail(targetQuestion: StudyQuestion) {
-    void ensureQuestionDetail(targetQuestion).catch(() => undefined);
-  }
-
   function warmNearbyQuestionImages(anchorIndex: number) {
     const nearbyQuestions = getNearbyQuestionsForImagePrefetch(anchorIndex);
     if (nearbyQuestions.length === 0) {
@@ -1139,14 +1208,6 @@ export function PracticePanel({
     scheduleQuestionImagePrefetch(nearbyQuestions, {
       maxImagesPerQuestion: QUESTION_IMAGE_PREFETCH_MAX_IMAGES_PER_QUESTION,
       maxTotalImages: QUESTION_IMAGE_PREFETCH_MAX_TOTAL_IMAGES,
-    });
-
-    const nearbyDetailRequests = nearbyQuestions.map((targetQuestion) => ensureQuestionDetail(targetQuestion).catch(() => targetQuestion));
-    void Promise.all(nearbyDetailRequests).then((detailedQuestions) => {
-      scheduleQuestionImagePrefetch(detailedQuestions, {
-        maxImagesPerQuestion: QUESTION_IMAGE_PREFETCH_MAX_IMAGES_PER_QUESTION,
-        maxTotalImages: QUESTION_IMAGE_PREFETCH_MAX_TOTAL_IMAGES,
-      });
     });
   }
 
@@ -1203,13 +1264,21 @@ export function PracticePanel({
     setAnswerMode('immediate');
     setAnswerDetailLoadingQuestionId(targetQuestion.id);
     try {
-      await ensureQuestionDetail(targetQuestion);
+      const questionDetail = await ensureQuestionDetail(targetQuestion);
+      if (!hasQuestionAnswerDetail(questionDetail)) {
+        throw new Error(MEMORIZE_ANSWER_DETAIL_INTEGRITY_ERROR_MESSAGE);
+      }
       if (answerRevealRequestQuestionIdRef.current !== targetQuestion.id) {
         return;
       }
       setIsAnswerRevealed(true);
       setIsExplanationRevealed(true);
-      setIsAnswerDrawerOpen(isMobile);
+      if (isMobile) {
+        setIsAnswerDrawerOpen(true);
+      } else {
+        setIsAnswerDrawerOpen(false);
+        focusDesktopExplanation();
+      }
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : '加载答案失败';
       message.error(errorMessage);
@@ -1283,6 +1352,7 @@ export function PracticePanel({
       return;
     }
     openAssistPanel();
+    setActiveAiTool(tool);
     setIsAiLoading(true);
     setAiContent('');
     try {
@@ -1588,7 +1658,7 @@ export function PracticePanel({
   const shouldDisableAnswerControl = hasSubmittedAnswer || shouldRevealAnswer || isExplanationRevealed;
   const shouldUseSubmitAction = !isMemorizeMode && !hasSubmittedAnswer && !hasRevealedCurrentAnswer;
   const canSubmitAnswer = shouldUseSubmitAction && hasSelectedAnswer(displayQuestion, selectedAnswers);
-  const canShowAnswerDrawer = (isMemorizeMode && !isMemorizeAnswerDetailPending)
+  const canShowAnswerDrawer = isMemorizeMode
     || hasSubmittedAnswer
     || showBatchAnswers
     || hasRevealedCurrentAnswer;
@@ -1618,7 +1688,18 @@ export function PracticePanel({
       setIsAnswerRevealed(true);
       setIsExplanationRevealed(true);
     }
-    setIsAnswerDrawerOpen(true);
+    if (isMobile) {
+      setIsAnswerDrawerOpen(true);
+      return;
+    }
+    setIsAnswerDrawerOpen(false);
+    focusDesktopExplanation();
+  }
+
+  function focusDesktopExplanation(): void {
+    window.requestAnimationFrame(() => {
+      focusExplanationContainer(desktopExplanationFocusTargetRef.current, prefersReducedMotion);
+    });
   }
 
   function handleAnswerResultFinishAction() {
@@ -1820,13 +1901,6 @@ export function PracticePanel({
       <Spin fullscreen spinning={isAiLoading} tip="AI 生成中" />
       <Spin fullscreen spinning={isRefreshingPracticeQueue} tip="正在刷新练习队列" />
       <PracticeCelebrationEffect celebrationKey={practiceCelebrationKey} />
-      <Live2DStudyCompanion
-        enabled={practiceSettings.live2dCompanionEnabled}
-        isActive={Boolean(currentQuestion)}
-        answeredCount={answeredInCurrentGroupCount}
-        correctStreak={correctAnswerStreak}
-        lastFeedback={live2dPracticeFeedback}
-      />
       <PageHeader
         title={practiceState.title}
         subtitle={`题号 #${displayQuestion.questionNumber} · 位置 ${currentDisplayPosition || currentIndex + 1}/${displayTotalCount || practiceState.questions.length}`}
@@ -1943,7 +2017,8 @@ export function PracticePanel({
             selectedAnswers={displaySelectedAnswers}
             answered={shouldDisableAnswerControl}
             showMeta={false}
-            showAnswerPanel={shouldShowViewerAnswer}
+            showTags={false}
+            showAnswerPanel={shouldShowViewerAnswer && !isMobile}
             displayMode={isMemorizeMode ? memorizeDisplayMode : 'questionFirst'}
             revealAnswer={shouldRevealAnswer}
             revealExplanation={shouldRevealExplanation}
@@ -1954,6 +2029,9 @@ export function PracticePanel({
               shouldRevealExplanation,
             })}
             answerPresentation={isMemorizeMode ? 'optionHighlight' : 'referencePanel'}
+            structuredExplanationPlacement="answer-panel"
+            explanationFocusTargetRef={desktopExplanationFocusTargetRef}
+            explanationLabel={createPracticeAiPresentation('explain').formalExplanationLabel}
             emptyExplanationAction={(
               <AntdButton size="small" icon={<RobotOutlined />} onClick={() => void runAiTool('explain')}>
                 {PRACTICE_AI_EXPLANATION_ACTION_LABEL}
@@ -2162,7 +2240,7 @@ export function PracticePanel({
                 children: (
                   <>
                     <div className="assistActions">
-                      <IconButton label="AI 讲题" icon={<RobotOutlined />} onClick={() => runAiTool('explain')} />
+                      <IconButton label={createPracticeAiPresentation('explain').actionLabel} icon={<RobotOutlined />} onClick={() => runAiTool('explain')} />
                       <IconButton label="生成类似题" icon={<ReloadOutlined />} onClick={() => runAiTool('similar')} />
                       <IconButton label="总结章节" icon={<FormOutlined />} onClick={() => runAiTool('summary')} />
                     </div>
@@ -2179,7 +2257,13 @@ export function PracticePanel({
                         <AntdButton key={item.kind} onClick={() => runAiTool('memory', { kind: item.kind })}>{item.label}</AntdButton>
                       ))}
                     </div>
-                    <AiResult content={aiContent} isLoading={isAiLoading} />
+                    <div className="aiSupplementalContent">
+                      <strong>{createPracticeAiPresentation(activeAiTool).resultTitle}</strong>
+                      <AiResult content={aiContent} isLoading={isAiLoading} />
+                      {!createPracticeAiPresentation(activeAiTool).writesBackToQuestionBank && (
+                        <small>{createPracticeAiPresentation(activeAiTool).disclaimer}</small>
+                      )}
+                    </div>
                     <Tabs
                       className="interactionTabs"
                       activeKey={interactionType}
@@ -2221,7 +2305,7 @@ export function PracticePanel({
               确定
             </AntdButton>
           ) : (
-            <AntdButton className="mobileRevealButton" disabled={!canShowAnswerDrawer && !isCurrentAutoSubmitQuestion} icon={<BookOutlined />} onClick={openAnswerDrawer}>
+            <AntdButton className="mobileRevealButton" disabled={!canShowAnswerDrawer && !isCurrentAutoSubmitQuestion} loading={isCurrentAnswerDetailLoading} icon={<BookOutlined />} onClick={openAnswerDrawer}>
               解析
             </AntdButton>
           )}
@@ -2314,43 +2398,46 @@ export function PracticePanel({
           />
         </div>
       </Drawer>
-      <Drawer
-        className="mobileAnswerSheet"
-        title="答案与解析"
-        placement="bottom"
-        height="54vh"
-        open={isAnswerDrawerOpen}
-        onClose={() => setIsAnswerDrawerOpen(false)}
-        footer={(
-          <div className="mobileAnswerSheetFooter">
-            <AntdButton onClick={() => setIsAnswerDrawerOpen(false)}>关闭</AntdButton>
-            <AntdButton type="primary" icon={<RightOutlined />} onClick={goToNextQuestionOrFinish}>
-              {nextQuestionIndex === null ? '完成' : '下一题'}
-            </AntdButton>
-          </div>
-        )}
-      >
-        <QuestionContextBar
-          question={displayQuestion}
-          currentDisplayPosition={currentDisplayPosition || currentIndex + 1}
-          displayTotalCount={displayTotalCount || practiceState.questions.length}
-          timerLabel={timerLabel}
-          progressLabel={positivePracticeProgressLabel}
-          compact
-          showTimer={false}
-        />
-        <QuestionAnswerPanel
-          question={displayQuestion}
-          selectedAnswers={displaySelectedAnswers}
-          showAnswer={shouldRevealAnswer || isAnswerDrawerOpen}
-          showExplanation={shouldRevealExplanation || isAnswerDrawerOpen}
-          emptyExplanationAction={(
-            <AntdButton size="small" icon={<RobotOutlined />} onClick={() => void runAiTool('explain')}>
-              {PRACTICE_AI_EXPLANATION_ACTION_LABEL}
-            </AntdButton>
+      {isMobile && (
+        <Drawer
+          className="mobileAnswerSheet"
+          title="答案与解析"
+          placement="bottom"
+          height={MOBILE_ANSWER_SHEET_HEIGHT}
+          open={isAnswerDrawerOpen}
+          onClose={() => setIsAnswerDrawerOpen(false)}
+          footer={(
+            <div className="mobileAnswerSheetFooter">
+              <AntdButton onClick={() => setIsAnswerDrawerOpen(false)}>关闭</AntdButton>
+              <AntdButton type="primary" icon={<RightOutlined />} onClick={goToNextQuestionOrFinish}>
+                {nextQuestionIndex === null ? '完成' : '下一题'}
+              </AntdButton>
+            </div>
           )}
-        />
-      </Drawer>
+        >
+          <QuestionContextBar
+            question={displayQuestion}
+            currentDisplayPosition={currentDisplayPosition || currentIndex + 1}
+            displayTotalCount={displayTotalCount || practiceState.questions.length}
+            timerLabel={timerLabel}
+            progressLabel={positivePracticeProgressLabel}
+            compact
+            showTimer={false}
+          />
+          <QuestionAnswerPanel
+            question={displayQuestion}
+            selectedAnswers={displaySelectedAnswers}
+            showAnswer={shouldRevealAnswer || isAnswerDrawerOpen}
+            showExplanation={shouldRevealExplanation || isAnswerDrawerOpen}
+            explanationLabel={createPracticeAiPresentation('explain').formalExplanationLabel}
+            emptyExplanationAction={(
+              <AntdButton size="small" icon={<RobotOutlined />} onClick={() => void runAiTool('explain')}>
+                {PRACTICE_AI_EXPLANATION_ACTION_LABEL}
+              </AntdButton>
+            )}
+          />
+        </Drawer>
+      )}
       <Drawer
         className="mobileQuestionSheet"
         title="题号导航"
@@ -3107,16 +3194,9 @@ function PracticeSettingsPanel({
           <section className="practiceSettingsModalSection">
             <div className="practiceSettingsSectionHeader">
               <strong>正向反馈</strong>
-              <span>让答题过程更轻一点，保留陪伴、庆祝和提示音。</span>
+              <span>让答题过程更轻一点，保留庆祝和提示音。</span>
             </div>
             <div className="practiceSwitchGrid practiceRewardSwitchGrid">
-              <label>
-                <span>看板娘鼓励</span>
-                <Switch
-                  checked={practiceSettings.live2dCompanionEnabled}
-                  onChange={(checked) => onSettingChange('live2dCompanionEnabled', checked)}
-                />
-              </label>
               <label>
                 <span>答对烟花</span>
                 <Switch
@@ -3484,10 +3564,6 @@ function createActiveFilterSummary(
   return filterTexts.length > 0 ? `已应用筛选：${filterTexts.join('、')}` : '当前未应用筛选';
 }
 
-function hasQuestionAnswerDetail(question: StudyQuestion | undefined): question is StudyQuestion {
-  return Boolean(question && resolveQuestionReferenceAnswer(question));
-}
-
 function isQuestionVisibleByPracticeFilters(
   item: QuestionNavigationItem,
   activeChapterFilter: string,
@@ -3558,6 +3634,22 @@ function clampQuestionSheetPageIndex(value: number, itemCount: number): number {
 
 function isAutoSubmitQuestion(question: StudyQuestion): boolean {
   return question.type === '单选' || question.type === '判断';
+}
+
+export function focusExplanationContainer(
+  target: HTMLDivElement | null,
+  prefersReducedMotion: boolean,
+): boolean {
+  if (!target) {
+    return false;
+  }
+  target.scrollIntoView(
+    prefersReducedMotion
+      ? EXPLANATION_REDUCED_MOTION_SCROLL_OPTIONS
+      : EXPLANATION_SMOOTH_SCROLL_OPTIONS,
+  );
+  target.focus(EXPLANATION_FOCUS_OPTIONS);
+  return true;
 }
 
 function stripHtml(html: string): string {

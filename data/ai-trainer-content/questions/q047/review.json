@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 47,
+  "inputContentHash": "sha256:a62bc7061700e0505207e43a06e2b07f6e69e87781d30141829519cb5cbfc4bb",
+  "authorAgent": "author:q047-dual-channel-visual-repair-20260715",
+  "reviewerAgent": "reviewer:q047-strict-blind",
+  "reviewedContentHash": "sha256:f7933359f82269e52a8ec91532601b586fd879d60018e6dc60e1bde79efd0090",
+  "independentAnswerDocumentHash": "sha256:ed260794935d33b3935e7b15fc65adf2fcc0551caf731bb52b0f36ad0ca3738e",
+  "independentAnswer": "C",
+  "authorProposedAnswer": "C",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "按题干、A至D顺序选项和历史原答案C重新计算得到sha256:a62bc7061700e0505207e43a06e2b07f6e69e87781d30141829519cb5cbfc4bb，与input、analysis及封存盲答携带的输入承诺完全一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "input、analysis、封存盲答、q047-evidence-01至12、提示词、PNG源图和正式WebP均绑定第47题；四个选项的键、文字与顺序一致。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "返修作者身份author:q047-dual-channel-visual-repair-20260715与复核身份reviewer:q047-strict-blind不同。封存文件声明authorAnalysisRead=false、authorIdentityKnown=false，独立答案C在第二阶段读取任一作者材料前完成且未被重写；作者身份随返修版本更新不改变盲答内容。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "作者逐项覆盖A缺失、B统一规范、C异常或错误、D时间间隔，并分别映射完整性、规范性或有效性或一致性、准确性、及时性。C的正确理由和A、B、D的排除理由均有直接定义与专业边界支撑。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "12个术语条目均含定义、机制、边界和关联概念；准确性、真值或参考值、数据错误、异常检测、有效性或规范性、一致性、完整性和及时性之间的边界清晰，并明确异常信号不等于已确认错误。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "12条证据均有稳定evidenceId、sourceId、官方HTTPS URL、网页章节、短摘录、获取时间、用途边界和本地相对路径。逐条复算后12个摘录哈希与登记值一致，3份本地HTML工件哈希分别为835ecacd、71219add和327e02c2开头且全部与analysis一致，全部摘录均可在声明工件中逐字命中。深圳与英国共享来源在source-catalog中以同哈希规范工件回溯，contentScope、questionBankRelationship和verification.reason均已明确同时覆盖第046题与第047题。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "深圳政府页面直接把准确性定义为记录信息是否存在异常或错误，且同页将A、B、D措辞分别归入完整性、一致性和及时性；英国政府框架分别支持现实匹配、范围格式、记录存在、同实体不矛盾和采集到可用时间滞后；NIST把准确性锚定为属性值与真值的接近程度。三条独立政府证据链足以确认C并排除其余选项。分析把异常定位为待复核信号、把权威源或人工金标定位为可操作参照，没有把异常分数冒充真值。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书可定位真实年龄24和猫标签、录入后的240和狗标签、真值比对、格式范围异常筛查、可疑项复核、真实极端值与录入错误分叉、有效但不准确反例、A至D维度矩阵和底部三步判题流程，8项conceptBindings均有实质图形而非文字堆叠。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "generated-board提示词存在；返修PNG源图与正式WebP均为1600×1000、sRGB三通道且可正常解码。实算哈希分别为sha256:876f797426b960ba168c28fde25cfbc4396e34c90037d809cd275114357a8005和sha256:bfc43c954843d2789af824dc87866d712e27646ba12d77213a1e86a0a312b06d，与analysis登记一致；两图像素PSNR为35.99 dB，发布图保持同一教学内容。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "返修图中质量检测门输出到蓝色实心分叉点，绿色箭头明确进入参照或真值上通道，橙色箭头明确进入格式或范围或异常规则下通道。权威源、回访和人工金标分别下接绿色汇流线并以单一箭头进入记录值与真值比对，不再有悬空箭头；上通道闭合到一致为准确或不一致为确认错误，下通道闭合到可疑、复核、真实极端值保留或录入错误修正。年龄24到240、猫到狗、A至D矩阵、两个边界反例和底部四色映射的箭头、数值与选项文本均准确。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "历史原答案、作者originalAnswer、proposedAnswer、gradingAnswer、封存独立答案及本复核计分答案均为C；题干和四选项只有C直接对应准确性定义，文本解析与板书结论也一致。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者状态为confirmed，correction.required=false，originalAnswer与newAnswer均为C，reason为null且evidenceIds为空；未发生答案修正或静默改答。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "analysis、输入、盲答、提示词和资产登记使用纯文本、公开HTTPS地址及仓库相对路径，未发现HTML注入、父目录跳转、仓库外绝对路径、密钥、Cookie、内部地址、个人敏感信息或危险执行指令。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "C",
+    "reason": "封存独立答案、作者答案和历史答案均为C。深圳政府页面直接给出与C同义的准确性定义，英国政府框架以现实匹配建立边界，NIST以属性值与真值接近程度交叉确认；A、B、D分别落入完整性、规范性或有效性或一致性、及时性。返修图已将检测门闭合分叉到上下双通道，参照源汇流、真值比对、异常筛查、复核分叉和四选项矩阵的全部箭头与数值均准确，两份共享来源目录也已登记第047题用途，可以批准并按C计分。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-15T09:29:35.9080455Z"
+}

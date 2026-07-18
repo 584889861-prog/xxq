@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 175,
+  "inputContentHash": "sha256:bf0e0ca8a1f50633b57cf7cb35170969d7820d7a6fee0c6a4684c2d5f16ca909",
+  "authorAgent": "author:q175-bayesian-learning-history-update",
+  "classification": {
+    "chapter": "机器学习与深度学习",
+    "knowledgePoint": "贝叶斯学习与概率推断",
+    "secondaryChapter": "人工智能发展与方法谱系",
+    "difficulty": "中等",
+    "tags": ["贝叶斯定理", "贝叶斯学习", "先验", "似然", "后验", "机器学习史"]
+  },
+  "answerDecision": {
+    "originalAnswer": "D",
+    "proposedAnswer": "D",
+    "gradingAnswer": "D",
+    "status": "confirmed",
+    "reason": "CMU机器学习教材直接称贝叶斯定理是Bayesian learning methods的基石，题干又以Thomas Bayes和1763年论文为唯一命名线索，因此D贝叶斯学习唯一对应。历史上该论文在Bayes去世后由Richard Price整理并于1763年递交，故应理解为思想渊源，而不是1763年已形成现代机器学习。",
+    "correction": {"required": false, "originalAnswer": "D", "newAnswer": "D", "reason": null, "evidenceIds": []}
+  },
+  "explanation": {
+    "examPoint": "根据方法名称和核心机制识别贝叶斯学习，并理解先验、似然、证据与后验的更新关系。",
+    "reasoningSteps": [
+      "题干的辨识词是Thomas Bayes、1763和Bayes theorem，这些词与选项D同源，先锁定贝叶斯学习。",
+      "贝叶斯学习不是只背人名：它用先验P(H)表示看数据前的信念，用似然P(D|H)表示假设生成数据的能力。",
+      "观察数据D后，通过P(H|D)=P(D|H)P(H)/P(D)得到后验；后验还能成为下一批证据到来时的新先验。",
+      "决策树按特征递归划分，随机森林汇集多棵随机树，神经网络以加权层学习表示，三者名称和机制均不由Bayes定理直接命名。",
+      "原论文页面标明1763年宣读，Price又说明论文来自已故Bayes的遗稿，因此‘Bayes在1763年发表’是教材简写。",
+      "这处历史措辞不影响四项唯一性：D仍是唯一把Bayes定理作为方法论核心的研究方向。"
+    ],
+    "terminology": [
+      {"term": "贝叶斯学习", "definition": "把未知假设或参数表示为概率分布，并用观测数据更新其概率的学习范式。", "mechanism": "先验与似然相乘并按证据概率归一化，得到后验分布。", "boundary": "它是一类推断原则，不等同某一个分类器；朴素贝叶斯、贝叶斯网络和贝叶斯回归只是具体形式。", "relatedConcepts": ["概率模型", "不确定性", "贝叶斯推断", "决策理论"]},
+      {"term": "先验概率", "definition": "观察当前训练数据之前，对假设或参数的概率信念P(H)。", "mechanism": "提供背景知识或正则化倾向，与似然共同决定后验。", "boundary": "先验不是固定真理；不同先验在数据较少时影响更明显。", "relatedConcepts": ["先验分布", "背景知识", "共轭先验", "正则化"]},
+      {"term": "似然", "definition": "给定假设或参数时观察到数据的概率P(D|H)，视为H的函数。", "mechanism": "衡量各候选假设对已观测数据的解释能力。", "boundary": "P(D|H)不是P(H|D)，交换条件会犯逆概率错误。", "relatedConcepts": ["生成模型", "最大似然", "证据", "条件概率"]},
+      {"term": "后验概率", "definition": "观察数据后对假设更新得到的概率P(H|D)。", "mechanism": "由先验乘似然再除以证据P(D)归一化获得。", "boundary": "后验给出条件于模型和数据的概率，不自动消除模型设定偏差。", "relatedConcepts": ["MAP", "后验预测", "可信区间", "顺序更新"]},
+      {"term": "遗作发表", "definition": "作者去世后由他人整理、提交或出版其手稿。", "mechanism": "Bayes于1761年去世，Price从其遗稿中发现论文并在1763年递交皇家学会宣读。", "boundary": "应说思想可追溯至1763年论文，不应说当时已有现代机器学习学科。", "relatedConcepts": ["Thomas Bayes", "Richard Price", "逆概率", "科学史"]}
+    ],
+    "optionAnalyses": [
+      {"optionKey": "A", "conclusion": "incorrect", "reason": "决策树的核心是按特征条件递归划分样本空间；它不是由1763年Bayes论文命名的方向。"},
+      {"optionKey": "B", "conclusion": "incorrect", "reason": "随机森林是对多棵带随机性的决策树进行投票或平均的集成方法，出现时间远晚于Bayes思想。"},
+      {"optionKey": "C", "conclusion": "incorrect", "reason": "人工神经网络通过连接权重和非线性层学习表示，其历史线索通常关联神经元模型与感知机，而非1763年Bayes论文。"},
+      {"optionKey": "D", "conclusion": "correct", "reason": "贝叶斯学习直接以Bayes theorem为推断基石，通过先验和数据似然得到后验。"}
+    ],
+    "relatedKnowledgePoints": ["条件概率", "Bayes theorem", "先验与后验", "最大后验估计", "最大似然估计", "朴素贝叶斯", "贝叶斯网络", "后验预测", "模型不确定性"],
+    "commonPitfalls": [
+      "把P(D|H)与P(H|D)互换；贝叶斯公式正是把似然转换为后验的桥梁。",
+      "把贝叶斯学习等同朴素贝叶斯；后者只是前者的一种分类模型。",
+      "把1763当作现代机器学习诞生年份；它是概率推断思想的历史源头。",
+      "认为先验会被数据完全覆盖；小样本和弱似然下先验影响仍可能很大。"
+    ],
+    "memoryAid": "Bayes人名＋1763定理线索直指D；先验×似然÷证据＝后验。"
+  },
+  "evidence": [
+    {"evidenceId": "q175-evidence-01", "sourceId": "bayes-original-essay-q175", "evidenceUse": "answer-fact", "sourceUrl": "https://sites.socsci.uci.edu/~bskyrms/bio/readings/bayes_essay.pdf", "locator": {"kind": "page", "pageNumber": 1, "sectionTitle": "Richard Price's introductory letter"}, "excerpt": "Read Dec. 23, 1763.", "excerptSha256": "sha256:ebfd9c79ba0b6e928ba2cf303bbe5fb18d783be58b6093be0d975cb8a7099d8a", "sourceArtifactSha256": "sha256:aa2096613e0624db3e20f147a0cf2bb4067d298fe593f1064a85d3f260b5dee6", "localRelativePath": "data/ai-trainer-content/questions/q175/evidence/bayesian-learning-history.txt", "retrievedAt": "2026-07-16T00:00:00Z", "usageBoundary": "支持论文在1763年被宣读的历史节点，不表示现代机器学习在当年已经形成。", "supportsClaims": ["1763是Bayes论文传播节点", "题干历史线索指向Bayes"]},
+    {"evidenceId": "q175-evidence-02", "sourceId": "bayes-original-essay-q175", "evidenceUse": "answer-fact", "sourceUrl": "https://sites.socsci.uci.edu/~bskyrms/bio/readings/bayes_essay.pdf", "locator": {"kind": "page", "pageNumber": 1, "sectionTitle": "Richard Price's introductory letter"}, "excerpt": "an essay which I found among the papers of our deceased friend Mr. Bayes", "excerptSha256": "sha256:d6d7de9930955878d60add79fbdd01e3a8b8be1a2268a509f3be845676d3ddf9", "sourceArtifactSha256": "sha256:aa2096613e0624db3e20f147a0cf2bb4067d298fe593f1064a85d3f260b5dee6", "localRelativePath": "data/ai-trainer-content/questions/q175/evidence/bayesian-learning-history.txt", "retrievedAt": "2026-07-16T00:00:00Z", "usageBoundary": "支持论文来自Bayes遗稿并由Price转交，纠正‘Bayes本人1763年发表’的简化。", "supportsClaims": ["论文为Bayes遗作", "Richard Price承担传播角色"]},
+    {"evidenceId": "q175-evidence-03", "sourceId": "cmu-mitchell-bayesian-learning-q175", "evidenceUse": "answer-fact", "sourceUrl": "https://www.cs.cmu.edu/~tom/files/MachineLearningTomMitchell.pdf", "locator": {"kind": "page", "pageNumber": 155, "sectionTitle": "Chapter 6 Bayesian Learning"}, "excerpt": "Bayes theorem is the cornerstone of Bayesian learning methods", "excerptSha256": "sha256:a16b8c4857dec63e5da9f8d28f7fede9db751c38ad0167ac87a079580f6aacbf", "sourceArtifactSha256": "sha256:aa2096613e0624db3e20f147a0cf2bb4067d298fe593f1064a85d3f260b5dee6", "localRelativePath": "data/ai-trainer-content/questions/q175/evidence/bayesian-learning-history.txt", "retrievedAt": "2026-07-16T00:00:00Z", "usageBoundary": "直接建立Bayes theorem与Bayesian learning methods的关系，不用于声称其他模型不能使用概率。", "supportsClaims": ["D与题干定理直接对应", "贝叶斯定理是贝叶斯学习基石"]},
+    {"evidenceId": "q175-evidence-04", "sourceId": "stanford-bayesian-inference-q175", "evidenceUse": "curriculum-scope", "sourceUrl": "https://mlhp.stanford.edu/src/chap2.html#bayesian-inference", "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "2.4 Bayesian Inference"}, "excerpt": "we place a prior distribution on parameters and update it using the likelihood from observed comparisons.", "excerptSha256": "sha256:00f90a11df8b88535bebb45c9483f36aefb7de81ee6f57e68a15b95f372b2b98", "sourceArtifactSha256": "sha256:aa2096613e0624db3e20f147a0cf2bb4067d298fe593f1064a85d3f260b5dee6", "localRelativePath": "data/ai-trainer-content/questions/q175/evidence/bayesian-learning-history.txt", "retrievedAt": "2026-07-16T00:00:00Z", "usageBoundary": "展示现代贝叶斯推断中先验通过似然更新的机制，示例场景不限定全部贝叶斯学习。", "supportsClaims": ["贝叶斯学习使用先验", "数据似然更新参数分布"]}
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {"concept": "历史源流", "teachingPurpose": "区分1763年的思想源头与现代机器学习形成。", "visualElement": "1761—1763—1958—1986—2001时间轴和Price递交遗稿节点。"},
+      {"concept": "贝叶斯更新", "teachingPurpose": "把人名记忆转化为先验—似然—后验的可计算机制。", "visualElement": "公式流、医学检测与垃圾邮件概率条以及新证据循环。"},
+      {"concept": "四范式区别", "teachingPurpose": "用结构机制排除决策树、随机森林和神经网络。", "visualElement": "底部树分裂、森林投票、加权层与贝叶斯更新四卡。"}
+    ],
+    "retrievalDecision": {"searched": true, "candidates": [{"sourceUrl": "https://sites.socsci.uci.edu/~bskyrms/bio/readings/bayes_essay.pdf", "decision": "rejected", "reason": "原论文适合历史核验，但古典排版没有现代先验—似然—后验教学流程。"}, {"sourceUrl": "https://www.cs.cmu.edu/~tom/files/MachineLearningTomMitchell.pdf", "decision": "rejected", "reason": "大学教材内容权威但章节纵向且缺少四选项时间轴综合图。"}, {"sourceUrl": "https://mlhp.stanford.edu/src/chap2.html#bayesian-inference", "decision": "rejected", "reason": "课程网页聚焦具体偏好学习例子，不能直接作为本题完整历史与选项对比图。"}], "rejectionSummary": "已找到原论文与大学课件用于证据，但没有一张同时覆盖历史、更新机制和四项差别的单屏图，因此生成横版板书。"},
+    "coursewareSource": null,
+    "generatedSource": {"promptVersion": "ai-board-v1", "promptRelativePath": "data/ai-trainer-content/questions/q175/visuals/prompt-v1.txt", "sourceAssetPath": "data/ai-trainer-content/questions/q175/visuals/teaching-source.png", "sourceAssetSha256": "sha256:044d8c368b83ce37969788db62751d25a35f71a623a57d37a54e3b0065f79805", "requiredStructures": ["flow", "process", "comparison", "data-relationship", "relationships", "arrows"]},
+    "publishedWebpPath": "data/raw/images/ai-trainer-q175-teaching.webp",
+    "publishedWebpSha256": "sha256:fa3735c1c294daef0d0f0db6296e061e1ed20d8675d55b22c9024801191fb741",
+    "instructionalSummary": "用时间轴校正1763历史措辞，用先验—似然—后验循环解释方法本质，再用四种模型结构对比锁定D。"
+  },
+  "createdAt": "2026-07-16T00:00:00Z"
+}

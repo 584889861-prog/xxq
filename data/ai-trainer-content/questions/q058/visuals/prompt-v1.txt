@@ -1,0 +1,18 @@
+Create a polished 1600×1000 landscape scientific-educational board for a Chinese AI data-annotation course. The board must teach the structural difference between image annotation and video annotation through a concrete visual mechanism, not a text poster.
+
+Composition:
+- Clean off-white technical classroom background, restrained navy, cyan, amber, and coral palette, crisp vector-infographic rendering with a little realistic scene detail, generous spacing, strong visual hierarchy.
+- Top title in clear Chinese: “图像标注 vs 视频标注：空间信息与时序关联”. Smaller subtitle: “同一目标，单帧判断与跨帧跟踪的差别”.
+- Left third: one large static street IMAGE labeled “单张图像”. Show a cyclist and a car, each with a neat bounding box and class label. Add a compact coordinate badge “空间：x, y” and three small callouts: “类别”, “位置”, “轮廓”. Make it visually clear this is one frozen instant with no timeline.
+- Center and right: a four-frame VIDEO filmstrip labeled “视频帧序列”. Use the same cyclist with the consistent annotation ID “骑行者 #7” in every frame. Frame 1: fully visible. Frame 2: moving toward a foreground pole. Frame 3: partly occluded by the pole; show a dashed predicted box and a subtle “部分遮挡” badge. Frame 4: reappears, same ID #7. Connect frames with bold chronological arrows and a visible time axis “t₁ → t₂ → t₃ → t₄”. Draw a cyan trajectory curve and small past-frame memory marks from frames 1–2 to the dashed box in frame 3. Add compact mechanism labels: “跨帧同一 ID”, “轨迹/运动”, “遮挡时利用前序信息”, “时序一致性”.
+- Between static image and video, include a clear transformation cue: “单帧空间标注” versus “空间 + 时间 + 关联”.
+- Bottom comparison band with two balanced panels and icons rather than dense prose. Image panel: “一个样本 = 一帧”, “主要核对空间标签”. Video panel: “一个样本 = 帧序列”, “还要维护实例关联、轨迹和一致性”, “通常更耗时、更复杂”. Use a small upward complexity meter on the video side.
+- Bottom-right exam audit cards, compact but legible: green “A 结构更复杂 ✓”; amber “B 可获得额外时序洞察（需限定任务）”; green “C 前序帧可辅助遮挡跟踪 ✓”; coral highlighted “D 图像标注难度更高 ✗”. Under D add one short qualifier: “同类任务下通常相反；具体难度仍取决于标注目标”.
+- Add a small boundary note: “视频的优势是可用时序信息，不代表所有任务、所有指标都优于单图.”
+
+Accuracy requirements:
+- Use actual frame-to-frame changes in position and occlusion, not four duplicated thumbnails.
+- The same cyclist must remain visually identifiable and keep ID #7 across all frames.
+- The dashed occluded box must be visibly inferred from prior trajectory, with arrows showing causal direction.
+- Do not depict video as merely a play button or camera icon; show the real sequence, association, occlusion, and consistency work.
+- Keep Chinese text exact, short, horizontal, and readable; no random characters, no logos, no decorative stock-photo collage, no citations, no excessive paragraphs.

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 169,
+  "inputContentHash": "sha256:234dc34d7f828fcf97b1fdc24e47373a2645c708e11c544e1894fb9767b0ffe0",
+  "authorAgent": "author:q169-cnn-image-spatial-priors",
+  "reviewerAgent": "reviewer:q169-blind",
+  "reviewedContentHash": "sha256:3b5a7c55b23a653d4f279994e1e68f39fc5da15bb405f58bcb51c6a5388dcb05",
+  "independentAnswerDocumentHash": "sha256:4f0d8f9109dfb22d05fd65b0a93fb64cacb626e805599ead2ea9ac59cb907693",
+  "independentAnswer": "B",
+  "authorProposedAnswer": "B",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "分析和封存盲答均绑定第169题输入哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "题号与q169目录一致。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "作者、盲审和写后审校身份分离，盲审只使用题干、题型和选项。"},
+    "optionCoverageComplete": {"passed": true, "notes": "RNN、CNN、感知机和MLP均按结构、数据对象与图像空间先验逐项覆盖。"},
+    "terminologyComplete": {"passed": true, "notes": "CNN、局部感受野、权重共享和MLP均具备定义、机制、边界与关联概念。"},
+    "evidenceTraceable": {"passed": true, "notes": "Google官方资料与Stanford CS231n课程含URL、网页章节、逐字摘录和SHA-256。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "证据直接支持CNN像素邻域、空间模式、局部连接与权重共享，并支持RNN序列定位。"},
+    "visualConceptBound": {"passed": true, "notes": "板书含像素网格、3×3感受野、同核滑动、特征图、池化、分类和四结构对比。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "1600×1000源图、提示词和发布WebP路径及SHA-256完整。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "写后审校验证局部感受野、权重共享及CNN/MLP参数量示例算术正确。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "历史答案、作者答案、盲审答案和计分答案均为B。"},
+    "correctionAuditComplete": {"passed": true, "notes": "无需纠错，原新答案均为B。"},
+    "noUnsafeContent": {"passed": true, "notes": "未发现HTML注入、凭据、隐私或不安全链接。"}
+  },
+  "findings": [],
+  "verdict": {"status": "approved", "gradingAnswer": "B", "reason": "盲审与作者一致，写后审校确认CNN机制、MLP可处理但缺空间先验的边界、证据与板书均准确。", "requiredActions": []},
+  "reviewedAt": "2026-07-17T03:12:00+08:00"
+}

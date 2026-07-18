@@ -1,0 +1,371 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 86,
+  "inputContentHash": "sha256:391ca59887f02f1467202d10a420f2f074313fcf88b53b8056c610e6f17a92be",
+  "authorAgent": "author:q086-strict-blind",
+  "classification": {
+    "chapter": "机器学习与深度学习",
+    "knowledgePoint": "监督与无监督学习范式",
+    "secondaryChapter": "任务类型与监督信号",
+    "difficulty": "中等",
+    "tags": [
+      "人工智能训练师初赛",
+      "无监督学习",
+      "聚类",
+      "时间序列",
+      "题目歧义"
+    ]
+  },
+  "answerDecision": {
+    "originalAnswer": "A",
+    "proposedAnswer": null,
+    "gradingAnswer": null,
+    "status": "ambiguous",
+    "reason": "A“聚类”明确处理无标签数据，是典型无监督学习算法；B“回归”和 D“分类”则是监督学习的常见任务。问题在于 C“时间序列”不是一个学习算法或固定范式，而是按时间组织的数据与任务域：NIST 将其定义为有序数值序列，TensorFlow 时间序列 API 既允许提供 targets，也允许 targets 为 None，Keras 官方示例还同时列出时间序列分类、异常检测和预测。时间序列预测可被构造成带 X、y 的监督回归，也可在无目标条件下做聚类、异常检测或表示学习。因而按出题人可能意图，A 是“典型无监督算法”；按题干字面“以下选项不属于监督学习算法”，C 本身同样不能称为监督学习算法，甚至与 A、B、D 不在同一概念层级。题型锁定为单选，不能可靠地把 A 作为唯一计分答案，也不宜静默改成多选 AC，故应标记歧义并停止计分。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "A",
+      "newAnswer": null,
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "本题意图考查监督学习与无监督学习的典型任务，但选项混合了算法或任务名称与数据域。严格判断必须先识别概念层级，再依据训练时是否提供目标 y 判断学习范式。",
+    "reasoningSteps": [
+      "先建立监督信号标准：监督学习使用带目标的数据，常见任务包括回归和分类；无监督学习从无标签数据中发现结构，聚类是典型方法。",
+      "据此审查 A、B、D：A 聚类通常只有 X 而没有预定义 y，属于无监督学习；B 回归使用数值目标 y，D 分类使用类别标签 y，二者是监督学习的典型任务。",
+      "再检查 C 的概念层级：时间序列描述观测值按时间排列的数据结构和分析领域，不是像聚类、回归、分类那样由输出目标直接命名的一种固定算法。",
+      "检查时间序列是否天然监督：TensorFlow 的时间序列窗口 API 可以传入 targets 产生输入与目标对，也允许 targets 为 None 只产生输入序列，说明监督性取决于具体数据契约。",
+      "检查时间序列的任务范围：官方示例同时覆盖时间序列分类、异常检测和预测；scikit-learn 还展示用滞后特征 X 与目标 y 构造监督回归预测。",
+      "因此出题意图下 A 是预期答案，但题干字面下 C 也不属于‘监督学习算法名称’，且其范式不确定。单选无法唯一计分，应标记歧义，而不是默认 A 或擅自改为 AC。"
+    ],
+    "terminology": [
+      {
+        "term": "监督学习",
+        "definition": "利用包含输入特征 X 和已知目标 y 的样本学习预测映射的机器学习范式。",
+        "mechanism": "模型用预测与真实目标之间的差异更新参数；数值目标通常形成回归，离散类别目标通常形成分类。",
+        "boundary": "时间顺序不会自动使问题成为监督学习；只有当训练样本明确构造成输入窗口与目标窗口或类别标签时，时间序列任务才落入监督设置。",
+        "relatedConcepts": [
+          "标签",
+          "回归",
+          "分类",
+          "目标变量"
+        ]
+      },
+      {
+        "term": "无监督学习",
+        "definition": "在没有预定义目标标签的数据中发现结构、分组、表示或异常模式的学习范式。",
+        "mechanism": "算法基于样本相似性、距离、密度或重构误差等信号形成簇、表示或异常分数。",
+        "boundary": "无监督学习不仅包括聚类；时间序列也可进入无监督聚类、异常检测和表示学习，但这取决于任务与信号设置。",
+        "relatedConcepts": [
+          "聚类",
+          "异常检测",
+          "表示学习",
+          "无标签数据"
+        ]
+      },
+      {
+        "term": "聚类",
+        "definition": "根据相似性把无预定义类别标签的样本组织成若干簇的典型无监督任务。",
+        "mechanism": "算法只接收 X，根据距离、密度或图结构等准则学习分组并产生簇编号。",
+        "boundary": "簇编号是算法发现的分组标识，不是训练前提供的 y；若有真实类别用于训练，则问题已不再是普通无监督聚类。",
+        "relatedConcepts": [
+          "K-means",
+          "层次聚类",
+          "密度聚类",
+          "簇编号"
+        ]
+      },
+      {
+        "term": "回归",
+        "definition": "预测连续数值目标的任务，是监督学习的常见用例。",
+        "mechanism": "训练数据包含 X 和数值目标 y，模型学习能够对新输入输出数值预测的函数。",
+        "boundary": "经典时间序列预测可转换为滞后特征 X 与未来值 y 的回归，但时间序列领域还包含非回归任务。",
+        "relatedConcepts": [
+          "连续目标",
+          "预测",
+          "滞后特征",
+          "监督学习"
+        ]
+      },
+      {
+        "term": "分类",
+        "definition": "预测样本属于哪个预定义离散类别的任务，是监督学习的常见用例。",
+        "mechanism": "训练样本提供 X 与类别标签 y，模型学习类别概率或决策边界。",
+        "boundary": "时间序列也可以进行分类，例如依据整段传感器序列预测故障类别；这说明时间序列与分类可以组合，而非互斥选项。",
+        "relatedConcepts": [
+          "类别标签",
+          "二分类",
+          "多分类",
+          "时间序列分类"
+        ]
+      },
+      {
+        "term": "时间序列",
+        "definition": "按时间顺序记录的一系列观测值，是数据结构与分析领域，而不是单一监督或无监督算法。",
+        "mechanism": "可把历史窗口作为 X、未来值或类别作为 y 进行监督预测，也可在没有目标 y 时进行聚类、异常检测或表示学习。",
+        "boundary": "仅写‘时间序列’没有说明目标、标签、损失或任务，无法唯一判断学习范式；将它直接列作监督学习算法会混淆概念层级。",
+        "relatedConcepts": [
+          "时间顺序",
+          "预测",
+          "异常检测",
+          "序列分类"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "correct",
+        "reason": "聚类处理无预定义标签的数据，是典型无监督学习算法。若题干改为‘典型无监督学习算法是’，A 可以成为明确且唯一的正确答案。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "回归使用 X 与数值目标 y 学习连续值预测，是监督学习的典型任务，不符合‘不属于监督学习’的预期考查方向。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "partially-correct",
+        "reason": "时间序列不是单一算法或固定学习范式。它可构造成带 y 的监督预测、回归或分类，也可在无 y 设置中做聚类、异常检测或表示学习。按题干字面，C 也不能直接称为监督学习算法，因此破坏 A 的唯一性；按出题意图，它又不是一个稳定的无监督答案。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "分类以预定义类别标签 y 为目标，是监督学习的典型任务。虽然半监督分类等扩展存在，但题目未给出相应条件，D 不属于预期的非监督项。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "监督信号与目标变量",
+      "聚类与分类的区别",
+      "回归与分类任务",
+      "时间序列预测",
+      "时间序列分类与异常检测",
+      "题目选项概念层级"
+    ],
+    "commonPitfalls": [
+      "只按教材常见清单机械选择 A，忽略 C‘时间序列’不是算法名称且可跨多种范式。",
+      "把所有时间序列分析都视为监督预测；没有目标 y 的序列聚类、异常检测或表示学习不符合该说法。",
+      "因为时间序列可以做监督回归，就反向断言‘时间序列属于监督学习算法’；可组合不等于上位归类。",
+      "在单选题中直接把答案改为 AC；C 的问题是概念层级和条件缺失，正确处理是标记歧义并修题。"
+    ],
+    "memoryAid": "先问有没有 y，再问做什么任务：只有 X 找分组是聚类；X 加数值 y 是回归；X 加类别 y 是分类。时间序列只是数据按时间排，既可有 y 也可无 y，不能单凭名称定范式。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q086-evidence-01",
+      "sourceId": "google-ml-task-taxonomy-q086",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://developers.google.com/machine-learning/intro-to-ml/what-is-ml",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Page Summary"
+      },
+      "excerpt": "Supervised learning uses labeled data to make predictions, often for regression (predicting numerical values) or classification (categorizing data). Unsupervised learning identifies patterns in unlabeled data, commonly using clustering to group similar data points.",
+      "excerptSha256": "sha256:009fe027eadcdcd0cc1f47bdd08e71eb8d9e5434a35226cd5c3ef3db598b10ca",
+      "sourceArtifactSha256": "sha256:f7ea138fb214b6b27b3b3dcc5da3c0512c921f9c0ea585d6d869efbb540c0e5b",
+      "localRelativePath": "data/ai-trainer-content/questions/q086/evidence/google-ml-task-taxonomy.txt",
+      "retrievedAt": "2026-07-16T02:52:35.4128988+08:00",
+      "usageBoundary": "用于核对回归、分类和聚类的基础范式归类；不能据此解决时间序列这一数据域的全部任务。",
+      "supportsClaims": [
+        "B 回归和 D 分类是监督学习常见任务",
+        "A 聚类是无监督学习常见任务",
+        "基础口径下出题人预期选择 A"
+      ]
+    },
+    {
+      "evidenceId": "q086-evidence-02",
+      "sourceId": "scikit-clustering-unlabeled-q086",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/modules/clustering.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "2.3. Clustering"
+      },
+      "excerpt": "Clustering of unlabeled data can be performed with the module sklearn.cluster.",
+      "excerptSha256": "sha256:b2459dd7767075fb176ddb9bbe0f6ecf04def8f9e12be666907ebbd86b710c71",
+      "sourceArtifactSha256": "sha256:dfbb50955ab6cd1433f904815350f00c9d1d2bd43cdb64bfd2253fa65e774688",
+      "localRelativePath": "data/ai-trainer-content/questions/q086/evidence/scikit-clustering-unlabeled.txt",
+      "retrievedAt": "2026-07-16T02:52:35.4128988+08:00",
+      "usageBoundary": "用于确认聚类可直接处理无标签数据；不把具体库接口外推为所有聚类理论的完整定义。",
+      "supportsClaims": [
+        "聚类是典型无监督任务",
+        "A 明确不属于普通监督学习",
+        "簇编号不是训练目标标签"
+      ]
+    },
+    {
+      "evidenceId": "q086-evidence-03",
+      "sourceId": "nist-time-series-definition-q086",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc41.htm",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Definition"
+      },
+      "excerpt": "Definition of Time Series: An ordered sequence of values of a variable at equally spaced time intervals.",
+      "excerptSha256": "sha256:a004ded471e036c3831976e0c804e3c8c529f8c1a4ca10e68ba577d1bea5dd5f",
+      "sourceArtifactSha256": "sha256:6f0a965ad92775de028896cb42898b5c27c9dd215d2a5e7ea2650976e6a6b1eb",
+      "localRelativePath": "data/ai-trainer-content/questions/q086/evidence/nist-time-series-definition.txt",
+      "retrievedAt": "2026-07-16T02:52:35.4128988+08:00",
+      "usageBoundary": "用于说明时间序列首先是有序数据序列；NIST 的等间隔定义不用于排除不规则采样序列。",
+      "supportsClaims": [
+        "时间序列是按时间排列的数据结构",
+        "C 与聚类、回归、分类不在同一概念层级",
+        "时间序列名称本身不确定监督信号"
+      ]
+    },
+    {
+      "evidenceId": "q086-evidence-04",
+      "sourceId": "tensorflow-time-series-targets-q086",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/api_docs/python/tf/keras/preprocessing/timeseries_dataset_from_array",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Args / targets"
+      },
+      "excerpt": "Targets corresponding to timesteps in data. targets[i] should be the target corresponding to the window that starts at index i. Pass None if you don't have target data (in this case the dataset will only yield the input data).",
+      "excerptSha256": "sha256:00929df4e72cb5f42a52a989ead1f1ad5abea762fb209e8d7caa3ee825460775",
+      "sourceArtifactSha256": "sha256:4892b8b364f25c631f1a7ee3030f65d639425697184bc4d96335d80e11149d7b",
+      "localRelativePath": "data/ai-trainer-content/questions/q086/evidence/tensorflow-time-series-targets.txt",
+      "retrievedAt": "2026-07-16T02:52:35.4128988+08:00",
+      "usageBoundary": "用于证明同一时间序列接口支持有目标与无目标数据；API 参数不自动指定具体学习算法。",
+      "supportsClaims": [
+        "时间序列可以提供 targets 构成监督样本",
+        "时间序列也可以没有 targets",
+        "C 不能天然归入单一学习范式"
+      ]
+    },
+    {
+      "evidenceId": "q086-evidence-05",
+      "sourceId": "scikit-time-series-regression-q086",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/auto_examples/applications/plot_time_series_lagged_features.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Introduction"
+      },
+      "excerpt": "This example demonstrates how Polars-engineered lagged features can be used for time series forecasting with HistGradientBoostingRegressor on the Bike Sharing Demand dataset.",
+      "excerptSha256": "sha256:6442ae9978c277caa89d19b19d6f398589219855fa538d14b278cc520fd4ba80",
+      "sourceArtifactSha256": "sha256:f729ca8274f68755b3de036861a3c4d0d9fcc5edb38bba1e6a4c9026fe88ada0",
+      "localRelativePath": "data/ai-trainer-content/questions/q086/evidence/scikit-time-series-regression.txt",
+      "retrievedAt": "2026-07-16T02:52:35.4128988+08:00",
+      "usageBoundary": "用于证明时间序列预测可构造成监督回归；单一需求预测示例不代表所有时间序列任务。",
+      "supportsClaims": [
+        "时间序列预测可以使用监督回归器",
+        "C 有时可落入监督学习",
+        "时间序列与回归是可组合而非互斥关系"
+      ]
+    },
+    {
+      "evidenceId": "q086-evidence-06",
+      "sourceId": "scikit-time-series-regression-q086",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/auto_examples/applications/plot_time_series_lagged_features.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Target construction"
+      },
+      "excerpt": "We can now separate the lagged features in a matrix X and the target variable (the counts to predict) in an array of the same first dimension y.",
+      "excerptSha256": "sha256:ef9a0f9d366de881a7cd1385c4ec175b6df2469e697f09d7d1ecb9e009ba8d22",
+      "sourceArtifactSha256": "sha256:f729ca8274f68755b3de036861a3c4d0d9fcc5edb38bba1e6a4c9026fe88ada0",
+      "localRelativePath": "data/ai-trainer-content/questions/q086/evidence/scikit-time-series-regression.txt",
+      "retrievedAt": "2026-07-16T02:52:35.4128988+08:00",
+      "usageBoundary": "用于展示监督时间序列预测中的 X、y 构造；滞后窗口不是所有序列模型的唯一输入方式。",
+      "supportsClaims": [
+        "时间序列预测可明确构造特征 X 和目标 y",
+        "监督性由目标变量决定",
+        "C 的具体范式需要额外条件"
+      ]
+    },
+    {
+      "evidenceId": "q086-evidence-07",
+      "sourceId": "keras-time-series-task-spectrum-q086",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://keras.io/examples/timeseries/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Timeseries code examples"
+      },
+      "excerpt": "Timeseries classification\nAnomaly detection\nTimeseries forecasting",
+      "excerptSha256": "sha256:f9befcd754dc63f5b70d3d96a256ada7e361df0b2d2a2b761d68ca5cad881d0a",
+      "sourceArtifactSha256": "sha256:53dcc73a3e97a9935c12e7b0341dd83da0be5fae5bbe27c127911efbc00c1e4d",
+      "localRelativePath": "data/ai-trainer-content/questions/q086/evidence/keras-time-series-task-spectrum.txt",
+      "retrievedAt": "2026-07-16T02:52:35.4128988+08:00",
+      "usageBoundary": "用于证明官方时间序列示例覆盖多类任务；目录栏目不是完整的理论分类体系。",
+      "supportsClaims": [
+        "时间序列可用于分类",
+        "时间序列可用于异常检测",
+        "时间序列可用于预测",
+        "C 是跨任务域而非单一算法"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "任务与监督信号矩阵",
+        "teachingPurpose": "把四个真实选项放在同一矩阵中，按训练信号与概念层级逐项核验。",
+        "visualElement": "中央四列表格对应 A 聚类、B 回归、C 时间序列、D 分类，并列训练信号、典型范式与严格判断。"
+      },
+      {
+        "concept": "时间序列跨范式边界",
+        "teachingPurpose": "说明 C 的范式由是否存在未来目标 y 及具体任务决定，不能单凭名称归类。",
+        "visualElement": "C 行向下分叉为有目标 y 的监督预测、回归、分类路径，以及无目标 y 的聚类、异常检测、表示学习路径。"
+      },
+      {
+        "concept": "预期答案与严格判断冲突",
+        "teachingPurpose": "区分教材清单中的预期 A 与题干字面造成的 C 概念层级缺陷。",
+        "visualElement": "底部蓝色卡写基础题预期 A，橙色卡写严格审题 C 不是算法名称，最终红色条标出单选唯一计分不可靠。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://developers.google.com/machine-learning/intro-to-ml/what-is-ml",
+          "decision": "rejected",
+          "reason": "官方课程有监督、无监督和聚类示意，但没有覆盖四个真实选项与时间序列跨范式边界的单张矩阵图。"
+        },
+        {
+          "sourceUrl": "https://www.tensorflow.org/api_docs/python/tf/keras/preprocessing/timeseries_dataset_from_array",
+          "decision": "rejected",
+          "reason": "API 页面提供 targets 可选的关键文字证据，但没有面向本题选项关系的教学视觉。"
+        },
+        {
+          "sourceUrl": "https://keras.io/examples/timeseries/",
+          "decision": "rejected",
+          "reason": "官方示例索引能证明时间序列任务多样性，但只是目录列表，不能直接展示监督信号分叉和单选歧义。"
+        }
+      ],
+      "rejectionSummary": "官方来源分别提供基础范式定义、时间序列数据契约和任务示例，但没有一张图能同时逐项对应 A、B、C、D，并表达时间序列有目标与无目标的双路径以及单选层级冲突，因此生成专用任务×信号矩阵板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q086/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q086/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:949c6fe058a76bbc4db0bfdade7df1a9d739232e9ace81a1be6ec4dc5eb70b72",
+      "requiredStructures": [
+        "comparison",
+        "data-relationship",
+        "hierarchy",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q086-teaching.webp",
+    "publishedWebpSha256": "sha256:c4c0df2c1297c9172bc2609aeabc0572993c81f07f57b090f01d2699d971b6bc",
+    "instructionalSummary": "板书先用任务×训练信号矩阵逐项核对聚类、回归、时间序列和分类，再把时间序列分成带未来目标 y 的监督路径与无目标 y 的无监督路径，最终区分基础题预期 A 与严格字面下 C 破坏唯一性的结论。"
+  },
+  "createdAt": "2026-07-16T02:59:47.3115560+08:00"
+}

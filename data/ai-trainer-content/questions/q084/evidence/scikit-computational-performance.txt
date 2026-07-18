@@ -1,0 +1,14 @@
+Source: scikit-learn developers
+Title: Computational Performance
+Canonical URL: https://scikit-learn.org/stable/computing/computational_performance.html
+Retrieved: 2026-07-16T02:06:47.255+08:00
+
+Section: Influence of the Number of Features
+
+Overall you can expect the prediction time to increase at least linearly with the number of features (non-linear cases can happen depending on the global memory footprint and estimator).
+
+Section: Prediction Throughput
+
+One might also add machines to spread the load.
+
+Use boundary: The first excerpt directly supports input feature count as one performance factor for prediction. The second shows that machine count can change system throughput, but does not promise linear speedup or lower single-request latency.

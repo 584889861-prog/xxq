@@ -1,0 +1,13 @@
+第213题证据包：CSV字段分隔符与双引号
+
+来源：IETF RFC 4180 — Common Format and MIME Type for Comma-Separated Values (CSV) Files
+URL：https://datatracker.ietf.org/doc/html/rfc4180
+定位：Section 2, items 4—7 and ABNF
+摘录1：fields, separated by commas
+摘录2：record = field *(COMMA field)
+摘录3：Fields containing line breaks (CRLF), double quotes, and commas should be enclosed in double-quotes.
+核验说明：COMMA=%x2C是记录内字段分隔符；双引号DQUOTE=%x22是字段限定/转义机制。当字段自身含逗号、换行或引号时用双引号包围，字段内引号写成两个引号。
+
+边界：现实中存在TSV、分号分隔和软件地区设置变体，但它们不是RFC 4180意义上的逗号分隔CSV；题目四项中A唯一正确。
+
+结论：A逗号；D双引号不是字段分隔符。

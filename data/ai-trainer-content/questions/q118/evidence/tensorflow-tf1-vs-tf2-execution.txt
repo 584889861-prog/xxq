@@ -1,0 +1,14 @@
+Source: TensorFlow Core, “TensorFlow 1.x vs TensorFlow 2 — Behaviors and APIs”
+Publisher: TensorFlow
+URL: https://www.tensorflow.org/guide/migrate/tf1_vs_tf2
+Status: Current official TensorFlow migration guide
+Retrieved: 2026-07-16
+
+[Verbatim evidence — TF1 graph/Session and TF2 eager]
+TF1.x required you to manually stitch together an abstract syntax tree (the graph) by making tf.* API calls and then manually compile the abstract syntax tree by passing a set of output tensors and input tensors to a session.run call. TF2 executes eagerly (like Python normally does) and makes graphs and sessions feel like implementation details.
+
+[Verbatim evidence — TF2 tf.function graph]
+In TF2, you can decorate a Python function using tf.function to mark it for JIT compilation so that TensorFlow runs it as a single graph.
+
+[Use boundary]
+This guide supplies the version comparison. The question's wording matches the graph programming model, but idiomatic TF2 normally starts in eager mode and reaches graph execution through tf.function rather than manually building a Graph and running a Session.

@@ -6,12 +6,12 @@ import type {
 } from '@xqq-study/shared';
 import type { MasteryState } from '../db/repository.js';
 import {
-  LEARNING_CENTER_SOURCE_SUMMARY,
-  LEARNING_PRACTICE_LIMIT,
-  LEARNING_TOPIC_DEFINITIONS,
-  resolveCoursewareEvidence,
-  resolveLearningTopic,
-} from './learning-center-index.js';
+  AI_TRAINER_LEARNING_PRACTICE_LIMIT,
+  AI_TRAINER_LEARNING_TOPIC_DEFINITIONS,
+  createAiTrainerEvidenceResolver,
+  createAiTrainerLearningCenterSourceSummary,
+  resolveAiTrainerLearningTopic,
+} from './ai-trainer-learning-center-index.js';
 
 export interface LearningQuestionSnapshot {
   chapter: string;
@@ -49,7 +49,11 @@ const WEAK_STATUS_PRIORITY_BONUS = 1_000;
 const LEARNING_STATUS_PRIORITY_BONUS = 120;
 const NOT_STARTED_STATUS_PRIORITY_BONUS = 80;
 
-export function buildLearningCenterResponse(questions: LearningQuestionSnapshot[]): LearningCenterResponse {
+export function buildLearningCenterResponse(
+  questions: LearningQuestionSnapshot[],
+  compiledEvidenceSummaries: unknown = []
+): LearningCenterResponse {
+  const resolveCoursewareEvidence = createAiTrainerEvidenceResolver(compiledEvidenceSummaries);
   const knowledgePointMap = new Map<string, KnowledgePointAccumulator>();
   for (const question of questions) {
     const knowledgePointKey = createKnowledgePointKey(question.chapter, question.knowledgePoint);
@@ -85,13 +89,13 @@ export function buildLearningCenterResponse(questions: LearningQuestionSnapshot[
 
   const totalQuestionsByTopic = new Map<string, number>();
   for (const accumulator of knowledgePointMap.values()) {
-    const topic = resolveLearningTopic(accumulator.chapter, accumulator.knowledgePoint);
+    const topic = resolveAiTrainerLearningTopic(accumulator.chapter, accumulator.knowledgePoint);
     totalQuestionsByTopic.set(topic.topicKey, (totalQuestionsByTopic.get(topic.topicKey) ?? 0) + accumulator.questionCount);
   }
 
   const topicMap = new Map<string, TopicAccumulator>();
   const knowledgePoints = [...knowledgePointMap.entries()].map(([key, accumulator]) => {
-    const topic = resolveLearningTopic(accumulator.chapter, accumulator.knowledgePoint);
+    const topic = resolveAiTrainerLearningTopic(accumulator.chapter, accumulator.knowledgePoint);
     const status = resolveKnowledgePointStatus(accumulator);
     const topicQuestionCount = totalQuestionsByTopic.get(topic.topicKey) ?? accumulator.questionCount;
     const estimatedExamSharePercent = roundToOne(topicQuestionCount > 0
@@ -116,14 +120,17 @@ export function buildLearningCenterResponse(questions: LearningQuestionSnapshot[
       priorityScore: calculatePriorityScore(accumulator, topic.examWeightPercent, status),
       status,
       sampleQuestionNumbers: accumulator.sampleQuestionNumbers,
-      coursewareEvidence: resolveCoursewareEvidence(accumulator.chapter, accumulator.knowledgePoint),
+      coursewareEvidence: resolveCoursewareEvidence(
+        accumulator.chapter,
+        accumulator.knowledgePoint
+      ),
       action: {
         mode: 'knowledge',
         runMode: 'memorize',
         extra: {
           knowledgePoint: accumulator.knowledgePoint,
           skipMastered: true,
-          limit: LEARNING_PRACTICE_LIMIT,
+          limit: AI_TRAINER_LEARNING_PRACTICE_LIMIT,
         },
       },
     };
@@ -162,7 +169,9 @@ export function buildLearningCenterResponse(questions: LearningQuestionSnapshot[
     },
     topics,
     knowledgePoints,
-    sourceSummary: LEARNING_CENTER_SOURCE_SUMMARY,
+    sourceSummary: createAiTrainerLearningCenterSourceSummary(
+      knowledgePoints.flatMap((knowledgePoint) => knowledgePoint.coursewareEvidence)
+    ),
   };
 }
 
@@ -227,24 +236,17 @@ function calculatePriorityScore(
 }
 
 function createSortedTopics(topicMap: Map<string, TopicAccumulator>): LearningCenterTopic[] {
-  const topicOrder = new Map(LEARNING_TOPIC_DEFINITIONS.map((topic, index) => [topic.topicKey, index]));
-  return [...topicMap.values()]
-    .map((topic) => ({
-      topicKey: topic.topicKey,
-      topicName: topic.topicName,
-      examWeightPercent: topic.examWeightPercent,
-      questionCount: topic.questionCount,
-      masteryRate: toRate(topic.masteredQuestionCount, topic.questionCount),
-      weakQuestionCount: topic.weakQuestionCount,
-    }))
-    .sort((left, right) => {
-      const orderDelta = (topicOrder.get(left.topicKey) ?? Number.MAX_SAFE_INTEGER)
-        - (topicOrder.get(right.topicKey) ?? Number.MAX_SAFE_INTEGER);
-      if (orderDelta !== 0) {
-        return orderDelta;
-      }
-      return right.questionCount - left.questionCount;
-    });
+  return AI_TRAINER_LEARNING_TOPIC_DEFINITIONS.map((topicDefinition) => {
+    const topic = topicMap.get(topicDefinition.topicKey);
+    return {
+      topicKey: topicDefinition.topicKey,
+      topicName: topicDefinition.topicName,
+      examWeightPercent: topicDefinition.examWeightPercent,
+      questionCount: topic?.questionCount ?? 0,
+      masteryRate: toRate(topic?.masteredQuestionCount ?? 0, topic?.questionCount ?? 0),
+      weakQuestionCount: topic?.weakQuestionCount ?? 0,
+    };
+  });
 }
 
 function sortKnowledgePointsByPriority(

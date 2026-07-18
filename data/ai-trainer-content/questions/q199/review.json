@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 199,
+  "inputContentHash": "sha256:84654110e74271cf004960e954aed629c37dfd94c39a31e5bb942f3ce2f4bd57",
+  "authorAgent": "author:q199-processor-word-length",
+  "reviewerAgent": "reviewer:q199-blind",
+  "reviewedContentHash": "sha256:e5a624c6f69d2782e44bb0cdb6c18d496b1e863be852e58e7b1a71ad676d0071",
+  "independentAnswerDocumentHash": "sha256:224f68229841961f9b6262989730f74c3a7f63fb5920e5a479017b30baf2403e",
+  "independentAnswer": "B",
+  "authorProposedAnswer": "B",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "正式500题库、封存盲答与分析均绑定第199题输入哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "题号、32位处理器题干、四项和历史B一致。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "作者、盲答、课件检索和写后复核身份分离。"},
+    "optionCoverageComplete": {"passed": true, "notes": "速度、字长、内存个数和接口数均按独立技术指标解释。"},
+    "terminologyComplete": {"passed": true, "notes": "机器字长、XLEN、总线/地址宽度及主频IPC均含定义、机制和边界。"},
+    "evidenceTraceable": {"passed": true, "notes": "出版社课件原PDF、页序、裁剪图、RISC-V规范和各SHA-256可追溯。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "课件直接定义处理机字长；RISC-V直接定义XLEN并给出压缩指令边界。"},
+    "visualConceptBound": {"passed": true, "notes": "图绑定课件圈注、32位寄存器—ALU通路、现代术语和四项差异。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "1600×1000原课件裁剪、混合图、提示词、WebP和哈希一致。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "十六进制加法正确；写后复核指出的绝对不等号已改为‘相关但不必相等’。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "历史、盲答、作者、复核和计分答案均为B。"},
+    "correctionAuditComplete": {"passed": true, "notes": "原答案B经独立复核保留，没有答案修正。"},
+    "noUnsafeContent": {"passed": true, "notes": "课件只截取必要短页段用于教学，不含凭据、恶意代码或敏感路径。"}
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "B",
+    "reason": "教材把32/64位列为机器字长，现代ISA以整数寄存器宽度交叉印证；速度、内存个数和接口数均属其他指标。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-17T15:12:00+08:00"
+}

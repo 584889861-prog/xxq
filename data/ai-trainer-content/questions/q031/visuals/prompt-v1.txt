@@ -1,0 +1,34 @@
+Use case: scientific-educational infographic diagram
+Asset type: 16:9 landscape classroom chalkboard teaching diagram for a Chinese computer-basics question
+Primary request: explain the complete boot sequence and why “系统自检” is the precise name for the early device-check stage after power-on.
+
+Scene/backdrop: a single wide dark green-black classroom chalkboard with subtle chalk texture, framed as one coherent hand-drawn lesson. No people. Use off-white chalk for neutral content, cyan/teal for the main sequence, green for success, amber for caution, and red for failure or incorrect options.
+
+Main visual structure: a large left-to-right flow occupying the upper two thirds. Draw distinct hardware and software entities, connected by thick unambiguous arrows:
+1. a physical power button icon labeled exactly “按下电源”
+2. a reset lightning-bolt plus firmware chip labeled exactly “复位 / 固件入口”
+3. a highlighted diagnostic station labeled exactly “POST 系统自检” with visible CPU、内存、显卡、存储 small hardware icons receiving check marks; add the smaller label exactly “设备检测与初始化”
+4. a boot-device chooser labeled exactly “启动设备选择” with SSD、USB、网络 three recognizable device icons and a small strip labeled exactly “BootOrder / BDS”
+5. a document-and-gear icon labeled exactly “引导加载器”
+6. an operating-system window and kernel icon labeled exactly “操作系统启动”
+
+Required state branch: beneath “POST 系统自检”, place a diamond labeled exactly “通过？” Split it into two clearly arrowed paths. The green “是” path rejoins “启动设备选择”. The red “否” path ends at a compact diagnostic cluster with a hexadecimal display “POST CODE 0x__”, a speaker emitting three visible sound waves labeled exactly “蜂鸣码”, a blinking LED labeled exactly “故障灯”, and a stop sign labeled exactly “停止启动 / 定位故障”. This must look like a real state branch, not a row of text cards.
+
+Firmware phase rail: along the very top, draw a thin technical rail “SEC → PEI → DXE → BDS” aligned above the appropriate parts of the main flow. Add one concise chalk note exactly: “现代 UEFI：初始化可分阶段、按依赖调度；快速启动可只连接必要设备”. Add a second tiny qualifier exactly: “主流程为教学抽象”.
+
+Concept-boundary panel: in the lower-right quarter, draw a four-row chalk comparison table titled exactly “四项概念边界”. Render these rows verbatim with large readable type:
+“A 启动系统：后续整体过程 ×”
+“B 设备检测：动作描述，不是规范名称 ×”
+“C 开机：触发事件 ×”
+“D 系统自检：POST ✓”
+Make row D green and visually selected; A, B, C subdued with red crosses.
+
+Teaching emphasis: visually highlight that POST contains the early hardware/device check, while boot-device selection, boot loader, and OS startup are later distinct stages. The flow, entities, arrows, decision diamond, feedback branch, and option comparison must all be immediately understandable at a glance.
+
+Style/medium: polished hand-drawn chalk infographic, crisp diagram geometry, realistic chalk strokes, consistent icons, readable simplified Chinese, strong hierarchy, high contrast, generous spacing.
+
+Composition/framing: exact 16:9 wide landscape, straight-on view, all content fully inside safe margins, no cropped labels, no perspective distortion.
+
+Text constraints: reproduce every quoted label exactly once, with correct simplified Chinese characters and Latin abbreviations. Keep labels large; avoid tiny body text. Do not invent additional wording.
+
+Constraints: technically plausible; no brand logos, no trademarks, no watermark, no decorative clip art, no photorealistic computers, no floating unrelated elements, no plain text-only cards.

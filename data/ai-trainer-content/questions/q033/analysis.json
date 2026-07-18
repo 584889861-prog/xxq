@@ -1,0 +1,448 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 33,
+  "inputContentHash": "sha256:73ebe88b9cf7bbbe52425efb982d4890d5f69b1be8ab501894b488fb9ba78da5",
+  "authorAgent": "author:q033-bit-binary-digit",
+  "classification": {
+    "chapter": "计算机与网络基础",
+    "knowledgePoint": "bit、byte、word 与数据宽度",
+    "secondaryChapter": "数据表示、存储单位与体系结构术语",
+    "difficulty": "容易",
+    "tags": [
+      "人工智能训练师初赛",
+      "计算机基础",
+      "二进制",
+      "bit",
+      "byte",
+      "word",
+      "doubleword",
+      "数据宽度",
+      "存储单位",
+      "按字节寻址"
+    ]
+  },
+  "answerDecision": {
+    "originalAnswer": "A",
+    "proposedAnswer": "A",
+    "gradingAnswer": "A",
+    "status": "confirmed",
+    "reason": "NIST FIPS 197 Update 1 在术语表和符号约定中直接写明 bit 是取值为 0 或 1 的 binary digit；IEC IEV 171-02-11 进一步把 bit 定义为对应一个 binary digit 的数据量单位，并在中文栏给出“比特”。清华大学出版社公开样章采用中文基础教学口径，明确“位(bit)”也称比特，一个二进制位只能表示 0 或 1。C 字节不是同义词：NIST、IEC 和清华教材均给出一个 byte 由 8 个 bit 或 8 个二进制位组成。B 双字和 D 字属于由体系结构或指令集约定的数据宽度名称；Intel 64 与 IA-32 的具体例子是 word 为 16 bits、doubleword 为 32 bits，但这种命名不能外推为所有体系结构的固定字宽。A 是四项中唯一与 bit 的含义直接相同的选项，历史答案 A 经独立审计成立，不需要纠错。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "A",
+      "newAnswer": "A",
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "本题考查计算机数据表示的最小层级及相邻术语边界。判断关键不是看四个选项都与数据宽度有关，而是把英文术语逐一对应：bit 是 binary digit，即一个二进制位；byte 是通常由 8 个 bit 打包而成的字节；word 和 doubleword 是在具体体系结构、指令集或教材语境中定义的多 bit 数据宽度。",
+    "reasoningSteps": [
+      "第一步独立拆解术语。bit 源自 binary digit，专业定义是一位二进制数字；这一位只有 0 和 1 两种可表示状态。因此题干问“bit 的中文含义”时，直接对应 A 二进制位。",
+      "第二步把定义放回二进制表示。一个 bit 可以承载一次二选一状态，例如开或关、低或高、否或是；多个 bit 按既定次序排列后才能表示更大的无符号数、符号数、字符、颜色或指令字段。bit 是这些编码的组成单位，不是编码内容本身。",
+      "第三步区分 bit 与 byte。未加限定的 byte 通常是作为整体操作的 8 个有序二进制位，写作 1 B = 8 bit。板书中的 8 个独立方格先表示 8 个 bit，再由外框打包成一个 byte；所以 C 字节比 bit 高一层，不能当作 bit 的中文翻译。",
+      "第四步关联存储与寻址。在常见按字节寻址的微型计算机中，一个地址标识一个 byte 单元，下一地址标识下一个 byte；byte 内的各 bit 再按位序编号。这个模型说明地址、存储单位和位序的关系，但“按字节寻址”不是 bit 定义的一部分，也不能无条件外推到每一种历史或专用体系结构。",
+      "第五步区分 word。字通常表示处理器在某种架构或教学语境下作为一个整体处理的数据宽度，可能由一个或多个 byte 组成。字长常与寄存器、算术单元、数据通路或指令操作数宽度相关，但不同体系结构对 word 名称的约定并不相同。",
+      "第六步区分 doubleword。双字是相对于某一 word 约定形成的更宽数据类型或命名，不是 binary digit 的翻译。Intel 64 与 IA-32 手册给出的具体命名是 word 为 16 bits、doubleword 为 32 bits、quadword 为 64 bits；即使处理器运行在 64 位环境中，x86 术语里的 word 仍按该指令集约定指 16 bits。",
+      "第七步理解 16 位、32 位和 64 位。它们通常描述寄存器、运算、地址或数据通路的某种宽度，必须结合对象和体系结构判断；不能只看到“64 位计算机”就推断所有数据、地址、指令或 word 都一律为 64 bits。",
+      "第八步逐项审计：A 是 bit 的定义；C 是由 8 个 bit 组成的相邻单位；D 是架构语境下的多 bit 数据宽度；B 是架构命名的更宽数据类型。只有 A 与题干形成同义对应。",
+      "第九步执行历史答案唯一性审计。NIST、IEC 和中文教材的直接定义均指向 A；Intel 的体系结构实例进一步排除 B、D，且 byte 的 8 比 1 组成关系排除 C。未发现第二个可成立选项、缺失条件或证据冲突，原答案 A 与新结论 A 一致。"
+    ],
+    "terminology": [
+      {
+        "term": "bit（二进制位、比特）",
+        "definition": "bit 是 binary digit 的缩写，表示一个取值为 0 或 1 的二进制位，也是数据量和二进制表示的基本单位。",
+        "mechanism": "一个 bit 通过两种可区分状态承载一项二值信息；多个 bit 按规定顺序组合后，可以编码整数、字符、像素、指令字段或其他数据。",
+        "boundary": "bit 指一个二进制位，不等于 byte、word 或 doubleword；“比特”是常用音译，“二进制位”是本题选项采用的含义表达。",
+        "relatedConcepts": [
+          "binary digit",
+          "0 与 1",
+          "二值状态",
+          "位序"
+        ]
+      },
+      {
+        "term": "binary digit（二进制数字）",
+        "definition": "binary digit 是二进制记数系统中的一位数字，只能使用 0 或 1 两个数码。",
+        "mechanism": "每个位置具有 2 的幂次位权；一串二进制位可按位权解释为数值，也可按编码协议解释为非数值数据。",
+        "boundary": "二进制数字描述一位符号及其位置；二进制数由一个或多个 binary digits 组成，不能把整串二进制数误称为一个 bit。",
+        "relatedConcepts": [
+          "二进制数",
+          "位权",
+          "编码",
+          "bit"
+        ]
+      },
+      {
+        "term": "byte（字节）",
+        "definition": "未加限定的 byte 通常指作为一个整体操作的 8 个有序二进制位，中文为字节或八位字节。",
+        "mechanism": "8 个 bit 被按固定次序打包为一个 byte，可用两个十六进制数字紧凑表示；存储器、文件和网络数据经常以 byte 为单位组织容量或传送。",
+        "boundary": "byte 由多个 bit 组成而不是 bit 的同义词；历史文献可能出现带明确位数限定的 n-bit byte，现代未限定 byte 通常按 8 bits 理解。",
+        "relatedConcepts": [
+          "8 bits",
+          "十六进制",
+          "存储容量",
+          "地址单元"
+        ]
+      },
+      {
+        "term": "word（字）",
+        "definition": "word 是在具体处理器体系结构、指令集或教学语境中作为一个整体处理的数据宽度名称，通常由一个或多个 byte 构成。",
+        "mechanism": "处理器通过寄存器、算术逻辑单元、数据总线和指令操作数规则对某种宽度的数据进行存取与运算，体系结构据此定义相应的 word 术语。",
+        "boundary": "word 的精确位数必须查具体体系结构；不能把“32 位或 64 位计算机”机械地等同于所有语境中的 word。Intel 64 与 IA-32 仍把 word 固定命名为 16 bits。",
+        "relatedConcepts": [
+          "字长",
+          "寄存器",
+          "数据总线",
+          "指令操作数"
+        ]
+      },
+      {
+        "term": "doubleword（双字、dword）",
+        "definition": "doubleword 是由具体体系结构定义的多 bit 数据类型名称，通常表达相对于该架构 word 的双倍宽度。",
+        "mechanism": "体系结构为 doubleword 规定存储占用、位编号、对齐和可用指令；在 Intel 64 与 IA-32 中，它由 4 bytes 组成，共 32 bits。",
+        "boundary": "doubleword 的具体宽度依赖所引用的体系结构术语；x86 的 32-bit dword 是权威实例，却不能据此宣称所有 ISA 的同名术语都必须完全一致，更不能把双字当成 bit 的中文含义。",
+        "relatedConcepts": [
+          "word",
+          "32 bits",
+          "数据类型",
+          "体系结构约定"
+        ]
+      },
+      {
+        "term": "数据宽度与字长",
+        "definition": "数据宽度是某个寄存器、操作数、总线、地址或运算单元一次包含或处理的 bit 数；字长是基础教材中描述处理器一次处理实际位数的常用概念。",
+        "mechanism": "更宽的寄存器和数据通路可在一次操作中容纳更多 bit，但实际性能、精度和地址能力还受指令、缓存、内存、频率和实现方式共同影响。",
+        "boundary": "“16 位、32 位、64 位”必须说明所指对象；它们不保证所有数据类型、指针、地址、指令和总线都具有同一宽度，也不直接定义 bit 的含义。",
+        "relatedConcepts": [
+          "16 位",
+          "32 位",
+          "64 位",
+          "数据通路"
+        ]
+      },
+      {
+        "term": "按字节寻址",
+        "definition": "按字节寻址是每个可寻址存储位置通常对应一个 byte，地址 N 与 N+1 指向相邻 byte 单元的存储组织方式。",
+        "mechanism": "处理器用地址选择 byte 单元，再通过指令的操作数宽度连续读取一个或多个 byte；byte 内的 bit 由位编号或掩码选择。",
+        "boundary": "这是现代微型计算机常见的寻址模型，不是 bit 或 byte 的词义本身；位寻址设备、字寻址系统或专用存储结构需要按各自规范判断。",
+        "relatedConcepts": [
+          "地址",
+          "内存单元",
+          "位掩码",
+          "对齐"
+        ]
+      },
+      {
+        "term": "二进制表示",
+        "definition": "二进制表示是用 0 和 1 的有序序列承载数值、字符、图像、声音、指令或状态信息的方法。",
+        "mechanism": "编码规则规定每一位或位组的意义；同一 bit 序列可因数据类型、字节序、字符集或协议不同而具有不同解释。",
+        "boundary": "bit 只提供二值位置，不能脱离编码和上下文直接判断整串数据的语义；数据宽度也不等同于数值范围、存储容量或地址范围中的任意一个。",
+        "relatedConcepts": [
+          "编码规则",
+          "数据类型",
+          "字节序",
+          "位模式"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "correct",
+        "reason": "bit 是 binary digit 的缩写，NIST 直接定义为取值 0 或 1 的一位二进制数字；IEC 说明 bit 对应一个 binary digit，清华教材也明确“位(bit)”和“一个二进制位”。因此 A 二进制位与题干术语同义，是唯一正确项。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "双字对应 doubleword 或 dword，是体系结构定义的多 bit 数据宽度，不是 bit 的中文翻译。Intel 64 与 IA-32 的具体约定中 doubleword 为 4 bytes、32 bits，已经远大于一个 bit；其他体系结构仍需查各自术语规则。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "字节对应 byte。NIST 和 IEC 均把未加限定的 byte 定义为 8 个 bit 或 8 个有序 binary digits，清华教材写明 1 B = 8 bit。byte 是由 bit 打包形成的上一层单位，所以 C 不能与 bit 互换。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "字对应 word，表示具体架构或教材语境中的一个整体处理宽度，通常由一个或多个 byte 组成。word 的位数与体系结构约定有关；Intel 的 word 为 16 bits。无论具体位数如何，word 都不是单个 binary digit，故 D 错误。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "0 和 1 的二值状态与二进制位",
+      "位权、位序与二进制数",
+      "1 B = 8 bit 的组成关系",
+      "十六进制数字与 4-bit 位组",
+      "按字节寻址与相邻内存地址",
+      "位掩码与 byte 内部 bit 选择",
+      "word、doubleword 与指令集术语",
+      "寄存器、算术单元和数据通路宽度",
+      "16 位、32 位、64 位对象边界",
+      "数据类型、存储占用与对齐",
+      "字节序与多 byte 数据排列",
+      "历史术语与现代 8-bit byte 约定"
+    ],
+    "commonPitfalls": [
+      "把 bit 和 byte 只因英文都以 b 开头而混同。小写 b 常表示 bit，大写 B 常表示 byte，但真正判断仍应回到 1 B = 8 bit 的定义。",
+      "把“比特”误认为另一个概念。比特是 bit 的音译，题目给出的“二进制位”是同一概念的释义，因此 A 不会因未写“比特”而失效。",
+      "看到“微型计算机”就直接选择字或双字。题干问的是术语翻译，不是询问 CPU 一次处理多少位；架构语境不能替代 bit 的基本定义。",
+      "认为 64 位计算机中的 word 必然是 64 bits。x86 反例非常明确：Intel 64 术语仍把 word 定义为 16 bits、doubleword 定义为 32 bits、quadword 定义为 64 bits。",
+      "把地址直接理解为一个 bit。现代微型计算机常按 byte 寻址，一个地址通常选择一个 byte，byte 内各 bit 再通过位编号和掩码访问。",
+      "把数据宽度等同于存储容量。16、32、64 位可能描述寄存器、运算、地址或总线的一种宽度，整机容量和性能还受多个部件与实现共同限制。",
+      "把 NIST AES 中的 word 固定为所有体系结构的 word。FIPS 197 在 AES 语境中把 word 定义为 32 bits；该局部定义只能服务 AES 算法，不能覆盖处理器 ISA 的不同术语。",
+      "只背“A”而不建立层级。遇到类似题时应画出 0/1 状态到 bit、8 bits 到 byte、多个 bytes 到架构数据类型的组成链，才能稳定排除相邻概念。"
+    ],
+    "memoryAid": "一位二选一，就是 bit；八位装一格，通常叫 byte；word、dword 多宽，要问具体架构。看到本题可按“0/1 → bit → 8 bits → byte → 架构定义的 word/dword”顺序判断，所以 bit 的中文含义唯一是 A 二进制位。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q033-evidence-00",
+      "sourceId": "shenzhen-2026-theory-question-bank-500",
+      "evidenceUse": "question-provenance",
+      "sourceUrl": "https://hrss.sz.gov.cn/tzgg/content/post_12861257.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "通知正文与附件列表"
+      },
+      "excerpt": "决定开展人工智能训练师项目职业技能竞赛。现公布竞赛实施方案、技术文件，请结合实际组织开展。",
+      "excerptSha256": "sha256:9ecdf4992eaecc1f22474154d076313af5ad9603d37ca7d7454226eeb8af003c",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-15T09:05:38+08:00",
+      "usageBoundary": "深圳市人力资源和社会保障局页面只能证明人工智能训练师竞赛及实施方案、技术文件的发布事实；未取得包含第033题原文和答案的官方500题文件，故只作来源线索，不能支持答案 A。",
+      "supportsClaims": [
+        "人工智能训练师职业技能竞赛及官方附件真实存在",
+        "当前第033题仍缺可核验的官方逐题原始工件",
+        "历史答案 A 必须由独立专业资料复核"
+      ]
+    },
+    {
+      "evidenceId": "q033-evidence-01",
+      "sourceId": "nist-fips-197-upd1-aes",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197-upd1.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 10,
+        "sectionTitle": "2.1 Terms and Acronyms"
+      },
+      "excerpt": "Bit A binary digit: 0 or 1. Byte A sequence of eight bits.",
+      "excerptSha256": "sha256:60d2c4fc54246160609e716fd7b5b3121ee748339c57ded505f8815617490525",
+      "sourceArtifactSha256": "sha256:62c86eb567f13edb8f71826e985da870b04ef6381634f303cdb16e84d47becd1",
+      "localRelativePath": "data/ai-trainer-content/questions/q033/evidence/nist-fips-197-upd1.pdf",
+      "retrievedAt": "2026-07-15T09:05:38+08:00",
+      "usageBoundary": "FIPS 197 是 AES 联邦标准；bit 与 byte 的直接术语定义可用于本题通用概念核验，但同页把 word 定义为 AES 的 32-bit 处理单元，不能将这一局部 word 定义外推为所有处理器体系结构。",
+      "supportsClaims": [
+        "bit 是取值为 0 或 1 的 binary digit",
+        "byte 是 8 个 bit 的序列",
+        "A 与 bit 的定义直接一致",
+        "C 与 bit 存在 8 比 1 的组成差异"
+      ]
+    },
+    {
+      "evidenceId": "q033-evidence-02",
+      "sourceId": "iec-iev-171-02-11-bit",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.electropedia.org/iev/iev.nsf/display?ievref=171-02-11&openform=",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "IEV 171-02-11 bit, unit"
+      },
+      "excerpt": "unit of amount of data, corresponding to one binary digit",
+      "excerptSha256": "sha256:2b32218c4a61df8a91992014fbea04c40b41c4e94bc24f056a7b5f71a7df0919",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-15T09:05:38+08:00",
+      "usageBoundary": "IEC Electropedia 动态页用于确认 bit 与一个 binary digit 的对应关系，并以中文栏“比特”交叉核验译名；页面未形成固定本地工件，故不填写网页文件哈希，也不把数据量单位定义扩展成机器 word 定义。",
+      "supportsClaims": [
+        "一个 bit 对应一个 binary digit",
+        "bit 的中文常用术语包括比特",
+        "题目选项 A 的二进制位表达与该定义一致"
+      ]
+    },
+    {
+      "evidenceId": "q033-evidence-03",
+      "sourceId": "tup-information-technology-practice-ch1-095879",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/095879-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 3,
+        "sectionTitle": "1.1.2 数据的表示、存储与处理；信息编码"
+      },
+      "excerpt": "位(bit)。位简记为 b,也称为比特,是数据存储的最小单位。一个二进制位只能表示0或1。字节(byte)。字节简记为 B,是计算机存储容量基本单位。一个字节由8位二进制数组成,即 1B=8bit。",
+      "excerptSha256": "sha256:afa1fb7ecf8034a17ef1cf7930ece1ded7d3082bb4459087612b080bc96849bc",
+      "sourceArtifactSha256": "sha256:b68d04c0af5d6d3b8bb0ba903b2d8a1292a37c555bec53caa8abe85a7d14f380",
+      "localRelativePath": "data/ai-trainer-content/questions/q033/evidence/tup-computer-basics-ch1.pdf",
+      "retrievedAt": "2026-07-15T09:05:38+08:00",
+      "usageBoundary": "清华大学出版社公开样章提供中文基础教材口径，直接支持位、比特、0/1 及 1 B = 8 bit 的关系；不把教材关于存储器单元的概括扩展为所有历史或专用计算机都采用同一种寻址粒度。",
+      "supportsClaims": [
+        "位对应 bit，也称比特",
+        "一个二进制位只能表示 0 或 1",
+        "一个字节由 8 位二进制数组成",
+        "A 正确且 C 不是 bit 的同义词"
+      ]
+    },
+    {
+      "evidenceId": "q033-evidence-04",
+      "sourceId": "iec-iev-171-02-12-byte",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.electropedia.org/iev/iev.nsf/display?ievref=171-02-12&openform=",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "IEV 171-02-12 byte, data element"
+      },
+      "excerpt": "ordered set of eight binary digits, operated on as an entity",
+      "excerptSha256": "sha256:3521ea4fc6b513fa18e296749db92e0424012c947c3a4378d4623c7f2c67731a",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-15T09:05:38+08:00",
+      "usageBoundary": "IEC 动态术语页用于确认未加限定的 byte 是作为整体操作的 8 个有序 binary digits，中文栏为“字节／八位字节”；历史 n-bit byte 需要显式限定，不能用来否定现代未限定 byte 的 8-bit 口径。",
+      "supportsClaims": [
+        "byte 由 8 个有序 binary digits 组成",
+        "byte 中文为字节或八位字节",
+        "C 是由多个 bit 组成的相邻单位而非 bit 本身"
+      ]
+    },
+    {
+      "evidenceId": "q033-evidence-05",
+      "sourceId": "tup-information-technology-practice-ch1-095879",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/095879-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 3,
+        "sectionTitle": "1.1.2 数据的表示、存储与处理；字与字长"
+      },
+      "excerpt": "计算机处理数据时,CPU 通过数据总线一次存取、加工和传达的数据称为字。一个字通常由一个字节或若干个字节组成。字长是计算机运算部件一次所能处理的实际位数长度。",
+      "excerptSha256": "sha256:6d7a9c144c5e4b2c8a9df0deb0701bf7e4187870fd034068b49fa7b6d6051372",
+      "sourceArtifactSha256": "sha256:b68d04c0af5d6d3b8bb0ba903b2d8a1292a37c555bec53caa8abe85a7d14f380",
+      "localRelativePath": "data/ai-trainer-content/questions/q033/evidence/tup-computer-basics-ch1.pdf",
+      "retrievedAt": "2026-07-15T09:05:38+08:00",
+      "usageBoundary": "教材用于说明字由一个或多个字节组成并关联处理宽度；“一次存取、加工和传达”是基础课程概括，现代处理器存在缓存、向量、流水线和不同操作数宽度，不能据此把整机所有路径简化为单一 word。",
+      "supportsClaims": [
+        "word 中文为字并由一个或多个 byte 组成",
+        "字长关联运算部件处理的 bit 数",
+        "D 是多 bit 处理宽度术语而不是单个 bit"
+      ]
+    },
+    {
+      "evidenceId": "q033-evidence-06",
+      "sourceId": "intel-sdm-volume-1-2026",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://cdrdv2.intel.com/v1/dl/getContent/671436",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 89,
+        "sectionTitle": "4.1 Fundamental Data Types"
+      },
+      "excerpt": "A byte is eight bits, a word is 2 bytes (16 bits), a doubleword is 4 bytes (32 bits), a quadword is 8 bytes (64 bits), and a double quadword is 16 bytes (128 bits).",
+      "excerptSha256": "sha256:41725741dde0f6957bab44c9493586997f41999473ab641be210e6b2776638c1",
+      "sourceArtifactSha256": "sha256:9d862bd7592d9fdd9f747c91d5e85be23ae3103f77185d1dcf7c5eb7277e5bdb",
+      "localRelativePath": "data/ai-trainer-content/questions/q033/evidence/intel-sdm-vol1-basic-architecture.pdf",
+      "retrievedAt": "2026-07-15T09:05:38+08:00",
+      "usageBoundary": "Intel 手册只用于 Intel 64 与 IA-32 架构的数据类型命名实例：word 为 16 bits、doubleword 为 32 bits、quadword 为 64 bits。不能把这一 ISA 的命名外推为所有 16、32、64 位体系结构的统一规则。",
+      "supportsClaims": [
+        "Intel 64 与 IA-32 的 byte 为 8 bits",
+        "该架构的 word 为 16 bits、doubleword 为 32 bits",
+        "B 双字和 D 字是架构数据宽度名称而非 bit 翻译",
+        "word 与 doubleword 的精确含义必须绑定体系结构语境"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "0 和 1 两种状态形成一个 bit",
+        "teachingPurpose": "把 binary digit 的二值机制绑定到可见开关实体，避免只背英文缩写而不知道一个 bit 为什么只有两种状态。",
+        "visualElement": "板书左上画低电平和高电平两个拨杆开关，分别标 0 与 1；两条实线箭头汇入发光的单个 bit 方格，旁边写 1 bit 等于 1 个二进制位。"
+      },
+      {
+        "concept": "8 个 bit 打包为一个 byte",
+        "teachingPurpose": "用组成结构直观区分 A 二进制位与 C 字节，建立 1 B = 8 bit 的数量关系。",
+        "visualElement": "单个 bit 通过复制箭头连接到八个独立方格，格内为 1、0、1、1、0、0、1、0；上下大括号把八格整体框成一个 byte。"
+      },
+      {
+        "concept": "按字节寻址与 bit 位序",
+        "teachingPurpose": "说明常见微型计算机中地址通常选择 byte 单元，而 byte 内部再排列 8 个 bit，关联二进制表示、存储和寻址。",
+        "visualElement": "板书左下画 N、N+1、N+2 三行地址栅格，每行包含八个 bit 方格；右侧三步流程用箭头连接地址、8-bit byte 单元与读写。"
+      },
+      {
+        "concept": "x86 中 word、dword 与 qword 的层级",
+        "teachingPurpose": "以权威体系结构实例区分 B 双字和 D 字，同时明确具体宽度必须绑定 ISA 语境。",
+        "visualElement": "右上用从短到长的橙、绿、紫连续 byte 块形成阶梯，分别写 word 等于 16 bits、dword 等于 32 bits、qword 等于 64 bits，并用紫色扩展箭头连接。"
+      },
+      {
+        "concept": "16 位、32 位与 64 位数据宽度对比",
+        "teachingPurpose": "把抽象位数绑定到寄存器和数据通路实体，说明位数描述的是特定对象宽度，而不是 bit 的中文含义。",
+        "visualElement": "右下并列三颗 CPU 芯片、三条长度递增的寄存器和三根从按字节存储内存流入的粗箭头，分别标 16 位、32 位、64 位。"
+      },
+      {
+        "concept": "word 与字长的架构边界",
+        "teachingPurpose": "阻止学习者把 64 位计算机机械等同于 64-bit word，并把 Intel 示例外推到全部处理器。",
+        "visualElement": "x86 阶梯上方明确写不能外推为所有架构，三颗 CPU 上方总括号写 word 与字长由体系结构和约定定义。"
+      },
+      {
+        "concept": "A、B、C、D 四项唯一性映射",
+        "teachingPurpose": "让每个选项通过连线回到对应实体，而不是把多个数据单位当成近义词。",
+        "visualElement": "底部四个选项框分别以虚线连接单个 bit、8-bit byte、x86 dword 阶梯和架构数据宽度面板；A 为绿色勾选，B、C、D 保持中性。"
+      },
+      {
+        "concept": "二进制表示到架构数据类型的完整链",
+        "teachingPurpose": "形成可迁移的层级判断：状态先成为 bit，bit 打包为 byte，byte 再按架构组成 word 或更宽类型。",
+        "visualElement": "全图从左到右以连续箭头贯穿 0/1 开关、bit 方格、8-bit byte、地址内存栅格、x86 数据类型阶梯和 16/32/64 位数据通路。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197-upd1.pdf",
+          "decision": "rejected",
+          "reason": "NIST 物理第 10 和 13 页能权威定义 bit、byte 并展示位序，但版面服务 AES 术语和算法约定，没有中文四选项、按字节寻址、x86 word/dword 差异及 16/32/64 位数据通路的统一教学图。"
+        },
+        {
+          "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/095879-01.pdf",
+          "decision": "rejected",
+          "reason": "清华大学出版社样章物理第 3 页连续解释位、字节、字和字长，事实覆盖直接，但该页是受版权保护的密集教材文字，没有 0/1 状态到 bit、8 格打包、地址栅格和架构宽度的可复用关系图。"
+        },
+        {
+          "sourceUrl": "https://cdrdv2.intel.com/v1/dl/getContent/671436",
+          "decision": "rejected",
+          "reason": "Intel 手册物理第 89 页图 4-1 可展示 x86 的 byte、word、doubleword 和 quadword 宽度，却只覆盖该 ISA 的数据类型，无法单独解释 bit 的中文含义、一般架构边界、寻址流程和全部选项，且不复用整幅厂商原图。"
+        },
+        {
+          "sourceUrl": "https://www.electropedia.org/iev/iev.nsf/display?ievref=171-02-11&openform=",
+          "decision": "rejected",
+          "reason": "IEC 术语页能直接核验 bit、binary digit 与中文比特，但页面主要是多语言定义列表，没有 bit 到 byte 的打包结构、内存地址实体、word/dword 层级或 16/32/64 位对比。"
+        }
+      ],
+      "rejectionSummary": "已优先检查 NIST 标准、IEC 国际术语页、清华大学出版社公开样章和 Intel 官方架构手册。它们分别提供定义、中文口径或特定 ISA 宽度图，却没有一张合法可复用的图同时覆盖 0/1 状态、单 bit、8-bit byte 打包、常见按字节寻址、word/dword 架构边界、16/32/64 位数据通路和 A 至 D 唯一性映射，因此使用 ai-board-v1 生成原创教学板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q033/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q033/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:431f477b2d6265d5bb71437e1828cb92d389a269d366a7dfa50bfe46e7dd9b83",
+      "requiredStructures": [
+        "process",
+        "structure",
+        "hierarchy",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q033-teaching.webp",
+    "publishedWebpSha256": "sha256:ec053d248c32df8102aa48884473914bc7ecb135ac6886f061604db35aaff2f3",
+    "instructionalSummary": "板书用从左到右的主流程把两个 0/1 开关状态汇入单个 bit，再把八个独立 bit 方格打包为一个 byte；下方以 N、N+1、N+2 地址栅格和地址到 byte 单元再到读写的三步箭头关联常见按字节寻址。右上以 x86 实例画出 word 16 bits、dword 32 bits、qword 64 bits 的连续宽度阶梯，并明确不能外推到所有架构；右下用三颗 CPU、长度递增的寄存器和从内存流入的 16、32、64 位粗数据通路展示宽度对象。底部 A 至 D 通过虚线回连对应实体，A 二进制位绿色勾选，C 指向 8-bit byte，B、D 指向架构数据宽度。源 PNG 和发布 WebP 均为 1672×941，并已分别目视复核；文字清楚、无裁切或水印，WebP 转换未改变箭头、层级与答案语义。"
+  },
+  "createdAt": "2026-07-15T09:05:38+08:00"
+}

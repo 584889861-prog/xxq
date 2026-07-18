@@ -1,0 +1,348 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yvzhu.cn/schemas/ai-trainer-content/v1/review.schema.json",
+  "title": "AI Trainer Independent Content Review",
+  "description": "Second-stage review after a blind independent answer has been sealed.",
+  "type": "object",
+  "additionalProperties": false,
+  "x-distinctProperties": [
+    [
+      "authorAgent",
+      "reviewerAgent"
+    ]
+  ],
+  "required": [
+    "schemaVersion",
+    "questionNumber",
+    "inputContentHash",
+    "authorAgent",
+    "reviewerAgent",
+    "reviewedContentHash",
+    "independentAnswerDocumentHash",
+    "independentAnswer",
+    "authorProposedAnswer",
+    "answerComparison",
+    "qualityGates",
+    "findings",
+    "verdict",
+    "reviewedAt"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "questionNumber": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 500
+    },
+    "inputContentHash": {
+      "$ref": "#/$defs/sha256"
+    },
+    "authorAgent": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/agentIdentity"
+        },
+        {
+          "pattern": "^author:"
+        }
+      ]
+    },
+    "reviewerAgent": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/agentIdentity"
+        },
+        {
+          "pattern": "^reviewer:"
+        }
+      ]
+    },
+    "reviewedContentHash": {
+      "$ref": "#/$defs/sha256"
+    },
+    "independentAnswerDocumentHash": {
+      "$ref": "#/$defs/sha256"
+    },
+    "independentAnswer": {
+      "$ref": "#/$defs/nullableAnswerValue"
+    },
+    "authorProposedAnswer": {
+      "$ref": "#/$defs/nullableAnswerValue"
+    },
+    "answerComparison": {
+      "enum": [
+        "agrees",
+        "disagrees",
+        "ambiguous"
+      ]
+    },
+    "qualityGates": {
+      "$ref": "#/$defs/qualityGates"
+    },
+    "findings": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "$ref": "#/$defs/finding"
+      }
+    },
+    "verdict": {
+      "$ref": "#/$defs/verdict"
+    },
+    "reviewedAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "verdict": {
+            "properties": {
+              "status": {
+                "const": "approved"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          }
+        },
+        "required": [
+          "verdict"
+        ]
+      },
+      "then": {
+        "properties": {
+          "independentAnswer": {
+            "$ref": "#/$defs/answerValue"
+          },
+          "authorProposedAnswer": {
+            "$ref": "#/$defs/answerValue"
+          },
+          "answerComparison": {
+            "const": "agrees"
+          },
+          "verdict": {
+            "properties": {
+              "gradingAnswer": {
+                "$ref": "#/$defs/answerValue"
+              },
+              "requiredActions": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "if": {
+          "properties": {
+            "verdict": {
+              "properties": {
+                "status": {
+                  "const": "ambiguous"
+                }
+              },
+              "required": [
+                "status"
+              ]
+            }
+          },
+          "required": [
+            "verdict"
+          ]
+        },
+        "then": {
+          "properties": {
+            "answerComparison": {
+              "const": "ambiguous"
+            },
+            "verdict": {
+              "properties": {
+                "gradingAnswer": {
+                  "type": "null"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "agentIdentity": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 160,
+      "pattern": "^[a-z]+:[a-z0-9][a-z0-9._/-]*$"
+    },
+    "plainText": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000,
+      "pattern": "^(?![\\s\\S]*<[^>]+>)[\\s\\S]+$"
+    },
+    "answerValue": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 10,
+      "pattern": "^[A-Z]+$"
+    },
+    "nullableAnswerValue": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/answerValue"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "gateResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "passed",
+        "notes"
+      ],
+      "properties": {
+        "passed": {
+          "type": "boolean"
+        },
+        "notes": {
+          "$ref": "#/$defs/plainText"
+        }
+      }
+    },
+    "qualityGates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "inputHashMatches",
+        "questionNumberMatches",
+        "agentIdentitySeparated",
+        "optionCoverageComplete",
+        "terminologyComplete",
+        "evidenceTraceable",
+        "evidenceSupportsClaims",
+        "visualConceptBound",
+        "visualAssetIntegrity",
+        "visualSemanticsAccurate",
+        "answerRepresentationsConsistent",
+        "correctionAuditComplete",
+        "noUnsafeContent"
+      ],
+      "properties": {
+        "inputHashMatches": {
+          "$ref": "#/$defs/gateResult"
+        },
+        "questionNumberMatches": {
+          "$ref": "#/$defs/gateResult"
+        },
+        "agentIdentitySeparated": {
+          "$ref": "#/$defs/gateResult"
+        },
+        "optionCoverageComplete": {
+          "$ref": "#/$defs/gateResult"
+        },
+        "terminologyComplete": {
+          "$ref": "#/$defs/gateResult"
+        },
+        "evidenceTraceable": {
+          "$ref": "#/$defs/gateResult"
+        },
+        "evidenceSupportsClaims": {
+          "$ref": "#/$defs/gateResult"
+        },
+        "visualConceptBound": {
+          "$ref": "#/$defs/gateResult"
+        },
+        "visualAssetIntegrity": {
+          "$ref": "#/$defs/gateResult"
+        },
+        "visualSemanticsAccurate": {
+          "$ref": "#/$defs/gateResult"
+        },
+        "answerRepresentationsConsistent": {
+          "$ref": "#/$defs/gateResult"
+        },
+        "correctionAuditComplete": {
+          "$ref": "#/$defs/gateResult"
+        },
+        "noUnsafeContent": {
+          "$ref": "#/$defs/gateResult"
+        }
+      }
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "severity",
+        "code",
+        "message",
+        "requiredAction"
+      ],
+      "properties": {
+        "severity": {
+          "enum": [
+            "critical",
+            "important",
+            "minor"
+          ]
+        },
+        "code": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]{2,63}$"
+        },
+        "message": {
+          "$ref": "#/$defs/plainText"
+        },
+        "requiredAction": {
+          "$ref": "#/$defs/plainText"
+        }
+      }
+    },
+    "verdict": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "gradingAnswer",
+        "reason",
+        "requiredActions"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "approved",
+            "correction-required",
+            "needs-adjudication",
+            "ambiguous"
+          ]
+        },
+        "gradingAnswer": {
+          "$ref": "#/$defs/nullableAnswerValue"
+        },
+        "reason": {
+          "$ref": "#/$defs/plainText"
+        },
+        "requiredActions": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "$ref": "#/$defs/plainText"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 11,
+  "inputContentHash": "sha256:3884a5e39fb8f689f0cccc23bb75c31d702f5e5af4b0232329212aa4bbcb07ba",
+  "authorAgent": "author:q011-network-operating-system-classification",
+  "reviewerAgent": "reviewer:q011-nos-layer-independent-20260714",
+  "reviewedContentHash": "sha256:13cfc49933f65ec77710b0aa4ad23444f411e34a126fd6348f32423a95e6c3d6",
+  "independentAnswerDocumentHash": "sha256:b1da248538b2fac8ee3964137561eac87d136ccfec76a8c60089ebae3d350ea3",
+  "independentAnswer": "C",
+  "authorProposedAnswer": "C",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "按不可变题干“下面属于操作系统的是（ ）。”、A硬件系统、B中央处理器、C网络操作系统、D显示器及sourceAnswer=C，使用仓库computeInputContentHash复算得到sha256:3884a5e39fb8f689f0cccc23bb75c31d702f5e5af4b0232329212aa4bbcb07ba，与输入、作者分析和封存盲答完全一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "不可变输入、作者分析、封存盲答、八条正式证据、提示词、源PNG、发布WebP和本复核文档均固定为第011题，正式目录为q011，图片文件名也使用ai-trainer-q011。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份author:q011-network-operating-system-classification与复核者身份reviewer:q011-nos-layer-independent-20260714不同。复核者先只通过指定盲题入口读取题干和选项，独立按操作系统软件层级、传统服务器型NOS和现代网络设备NOS口径检索后封存C、high置信度且无歧义，随后才读取作者分析、原答案、来源目录和视觉资产。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "optionAnalyses完整且仅覆盖A、B、C、D：A是包含CPU、存储和输入输出设备的硬件总类，B是执行指令的核心硬件，C是操作系统软件的类型或部署形态，D是输出硬件；每项均有判断、层级理由和与操作系统软件的边界，没有遗漏或选项错位。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "专业术语覆盖计算机系统、硬件系统、软件系统、系统软件、操作系统、网络操作系统、中央处理器、显示器或输出设备、客户端与服务器、文件服务、打印服务与打印队列、通信服务、网络协议栈、内核与系统服务、用户态与内核态、访问控制、设备驱动、传统服务器型NOS和现代网络设备NOS；各术语均给出定义、机制、适用边界及关联知识点。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "八条证据均包含稳定evidenceId、目录sourceId、HTTPS地址、页码或网页章节、短摘录、excerptSha256、检索时间、用途边界和支持主张；8/8摘录哈希复算一致。六份清华大学出版社PDF均已从目录artifactUrl重新下载，均返回application/pdf且文件头为%PDF，实算SHA-256依次为104517 sha256:8d78f53c488392090de2b28cafecbeded26aac061d3b8ed8c40b3d6c40fd3e68、028210 sha256:d01ca0751dff291866b5b51c513323583c0c8183fb0eccbb6526939c81ddd3f8、060347 sha256:429a24b663c1eeae25087b6770283bcd08e48ed9b2a0ac6e8265dde555be74b8、107807 sha256:4842cbc66ae029c55ac95489b9432719d1afcf56592ec8c8ada9e9fb6bcbdfe8、095945 sha256:377096369ca0f71ee7eedef09dedb730307ff2e65c516e21d7422afb799aa662、062916 sha256:ac3a4c846d97c64a88d34577d9d742b81e758343e290cee493a1922017e103e9，与来源目录全部一致。修订后再次独立下载104517样章并渲染物理第2页，目视确认印刷页4可见字面为operating system；新摘录sha256:453a6e94544fb71899872789e1059645d0a62cc20b684220609d02f52839c574复算一致，usageBoundary准确说明页面可见空格和PDF抽取层连写的差异，旧连写字符串及旧摘录哈希在analysis.json中均无残留。Cisco官方术语表也可实时访问。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "出版社教材直接把操作系统定义为管理硬件和软件资源的计算机程序，并把网络操作系统定义为支持联网计算机共享资源、向用户提供服务的“操作系统软件”；软考指定教材和2025年教材交叉支持文件传输、共享硬盘、共享打印、网络通信、协议与资源共享。Cisco当前官方术语表把现代NOS定义为面向路由器、交换机或防火墙的专用操作系统。另两份教材分别确认CPU属于硬件系统、显示器属于输出设备，因此证据从上位定义、传统口径、现代口径和三项排除共同支持C。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "九项conceptBindings均能在板书中定位：计算机系统的硬件或软件分叉、系统软件到操作系统再到网络操作系统C的层级链、操作系统基础功能继承、客户端请求与返回、内核和系统服务分层、共享文件与权限、J1至J3打印队列、双向通信服务、传统服务器NOS与现代设备NOS两种语境、A至D映射及C到C到C答案审计。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "提示词、PNG源图和正式WebP均存在且可正常解码。PNG与WebP实测均为1672×941、RGB三通道，画幅约16:9且尺寸一致；PNG实算sha256:88664e151218a6841fdaa59c03eba75fa86b77aac879c3cebfadf741ecdc9ec0，WebP实算sha256:9f858854b49a6a3dcc3d56d72f25a6d194ab988caffb5d43bcf64a946dc4f315，均与作者声明一致；提示词实算sha256:453a51b75c27dcfce4941d43efa47dc92c85425951d12d71ed8c2a50c0fca5c5。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "源PNG与发布WebP已分别按原始分辨率实际查看，内容一致、中文清晰且无乱码。左侧层级树把CPU、内存、键盘、存储和显示器放在硬件支，把网络操作系统C放在软件系统或系统软件或操作系统路径；中央用蓝色请求、绿色返回和认证或排队或协调过程连接客户端、服务器、共享文件、打印队列及通信服务，并明确系统服务不等同于内核；右上两种NOS口径都汇入操作系统软件，右侧A至D卡与底部C到C到C审计准确，没有反转层级、服务方向或答案。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "不可变输入sourceAnswer、作者originalAnswer、proposedAnswer、gradingAnswer、封存盲答independentAnswer、逐项分析、推理结论、记忆模型、板书高亮和本复核gradingAnswer均为C。A始终是硬件总类、B始终是核心硬件、D始终是输出硬件，传统与现代NOS两种语境都没有把C降为应用软件或硬件。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者answerDecision.status为confirmed；correction.required=false，correction.originalAnswer与correction.newAnswer均为C，reason为null且evidenceIds为空。独立盲答和八条正式证据均支持历史答案C，符合无需修正但保留历史答案链的审计契约。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "作者分析、证据、提示词、视觉说明和封存盲答均为纯文本、公开HTTPS来源或受限仓库相对路径，未发现HTML脚本、父目录跳转、仓库外绝对路径、密钥、Cookie、内部地址、个人敏感信息或可执行注入；教学图无品牌徽标、二维码和危险操作引导。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "C",
+    "reason": "独立盲答、作者答案、历史答案与计分答案一致为C。计算机系统先分硬件和软件，操作系统属于系统软件，传统教材又直接把网络操作系统定义为支持联网资源共享和各类服务的“操作系统软件”；现代Cisco口径虽然把NOS部署对象收窄到路由器、交换机或防火墙，定义仍是specialized operating system。A是硬件总类，B是执行指令的CPU硬件，D是输出硬件，均不满足设问。文件、打印和通信服务被还原为客户端请求、认证与权限、队列协调、文件或设备访问和响应返回机制，且内核与系统服务边界没有混为一谈。修订后的q011-evidence-01已按PDF物理第2页或印刷页4的可见排版保留operating system词间空格，摘录哈希复算一致，且明确记录PDF文本抽取层会连写的边界，原minor finding已完整消除。输入、作者内容、封存盲答、六份PDF工件、八条摘录及两份视觉资产的哈希均吻合，13项质量门禁全部成立，无其他finding，无需纠错或第三方裁决。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-14T08:27:46.0000000+08:00"
+}

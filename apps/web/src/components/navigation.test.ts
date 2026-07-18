@@ -17,15 +17,15 @@ describe('navigation learning center route', () => {
     expect(JSON.stringify(SIDEBAR_NAVIGATION_ITEMS)).toContain('学习中心');
   });
 
-  it('exposes AI trainer question bank as a visible sidebar action', () => {
+  it('uses practice as the direct AI trainer entry on desktop and mobile', () => {
     const practiceGroup = SIDEBAR_NAVIGATION_ITEMS.find((item) => item.key === 'practiceGroup');
     const practiceChildren = practiceGroup?.children ?? [];
 
-    expect(practiceChildren.map((item) => item.key).slice(0, 3)).toEqual([
-      'learning',
-      'practice',
-      'practice-ai-trainer',
-    ]);
-    expect(getSidebarActionKey('practice-ai-trainer')).toBe('practice-ai-trainer');
+    expect(practiceChildren.map((item) => item.key).slice(0, 2)).toEqual(['learning', 'practice']);
+    expect(MOBILE_NAVIGATION_ITEMS.some((item) => item.key === 'practice')).toBe(true);
+    expect(MOBILE_NAVIGATION_ITEMS.find((item) => item.key === 'practice')?.label).toBe('人工智能刷题');
+    expect(JSON.stringify(SIDEBAR_NAVIGATION_ITEMS)).not.toContain('practice-ai-trainer');
+    expect(getNavigationLabel('practice')).toBe('人工智能刷题');
+    expect(getSidebarActionKey('practice-ai-trainer')).toBeNull();
   });
 });

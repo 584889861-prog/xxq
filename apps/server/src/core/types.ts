@@ -4,6 +4,8 @@ export type QuestionType = (typeof QUESTION_TYPES)[number];
 
 export type DifficultyLevel = '简单' | '中等' | '困难';
 
+export type AuditedQuestionContentStatus = 'confirmed' | 'corrected' | 'ambiguous';
+
 export interface RawQuestionOption {
   key: string;
   text: string;
@@ -29,7 +31,7 @@ export interface RawQuestion {
   questionHtml?: string;
   questionImages?: RawQuestionImage[];
   options: RawQuestionOption[];
-  referenceAnswer?: string;
+  referenceAnswer?: string | null;
   answerText?: string;
   answerHtml?: string;
   answerImages?: RawQuestionImage[];
@@ -38,6 +40,11 @@ export interface RawQuestion {
   explanationImages?: RawQuestionImage[];
   pageHref?: string;
   images?: RawQuestionImage[];
+  sourceAnswer?: string;
+  sourceInputContentHash?: string;
+  gradingEligible?: boolean;
+  contentStatus?: AuditedQuestionContentStatus;
+  compiledContentHash?: string;
 }
 
 export interface RawQuestionBankFile {

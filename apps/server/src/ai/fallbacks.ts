@@ -18,32 +18,32 @@ export function buildLocalExplanation(question: StudyQuestion, prompt?: string):
 export function buildSimilarQuestion(question: StudyQuestion, variantSeed = '') {
   const similarQuestionVariants = [
     {
-      scene: '实际部署前检查配置边界',
-      ask: '哪项说法最符合该知识点的正确处理方式',
-      right: '先确认适用场景，再匹配策略或协议行为',
-      wrongOptions: ['只看设备型号即可判断', '忽略已有会话或路由状态', '把相邻模块的默认行为直接套用'],
-      explanation: '这类题通常考适用场景和边界条件，先定位对象，再排除偷换场景的选项。',
+      scene: '构建模型训练数据集前检查数据质量',
+      ask: '哪项处理方式更符合人工智能数据治理要求',
+      right: '先定义质量规则，再识别并处理缺失、重复和异常样本',
+      wrongOptions: ['只增加数据量而不检查质量', '直接删除所有少数类别样本', '让训练集和测试集使用完全相同的数据'],
+      explanation: '数据处理题要区分质量目标、处理动作和适用边界，避免把数据量等同于数据质量。',
     },
     {
-      scene: '故障排查时定位业务不通原因',
-      ask: '优先排查哪一类因素最合理',
-      right: '检查流量是否命中对应策略、路由或隧道条件',
-      wrongOptions: ['直接认定是物理链路故障', '先删除全部安全策略', '默认所有高频题答案都相同'],
-      explanation: '排障题要按流量路径思考，关注命中条件、转发路径和安全处理动作。',
+      scene: '设计数据标注任务并开展质量抽检',
+      ask: '优先落实哪项措施最合理',
+      right: '明确标签体系和边界案例，并用一致性指标持续抽检',
+      wrongOptions: ['让标注人员各自决定标签含义', '只检查标注数量不检查一致性', '发现分歧后随机保留一个标签'],
+      explanation: '标注质量依赖统一规范、人员培训、抽检复核和分歧裁决闭环。',
     },
     {
-      scene: '考前复盘易混概念',
-      ask: '下面哪项最不容易和其他概念混淆',
-      right: '把对象、动作、前提条件三者同时核对',
-      wrongOptions: ['只背关键词不看题干限定', '把判断题结论直接迁移到单选题', '忽略题目中的例外条件'],
-      explanation: '复盘题重点是防止关键词误导，要把对象、动作和条件一起看。',
+      scene: '比较模型训练效果并决定是否进入下一轮评测',
+      ask: '哪项判断方法更规范',
+      right: '区分训练集、验证集和测试集，并结合任务目标选择评测指标',
+      wrongOptions: ['只看训练集准确率就认定模型可用', '反复用测试集调参并报告最高结果', '忽略类别不平衡对指标的影响'],
+      explanation: '模型评测要防止数据泄漏和指标误用，并让评测指标与真实任务目标一致。',
     },
     {
-      scene: '管理员调整安全策略后验证结果',
-      ask: '哪项验证方法更符合规范',
-      right: '结合策略命中、日志记录和业务流量结果一起验证',
-      wrongOptions: ['只看界面是否保存成功', '只验证一条无关流量', '关闭日志以避免干扰判断'],
-      explanation: '配置类题不能只看是否保存，要结合命中、日志和实际业务结果综合判断。',
+      scene: '人工智能产品上线后分析用户反馈并规划迭代',
+      ask: '哪项运营方法更符合持续优化要求',
+      right: '结合业务目标、模型指标和用户反馈形成可复核的迭代闭环',
+      wrongOptions: ['只追求调用次数而忽略任务完成质量', '收到个别反馈后立即替换全部训练数据', '只记录正向反馈并删除失败样本'],
+      explanation: '产品运营要同时观察业务效果、模型表现和用户反馈，再通过实验验证迭代是否有效。',
     },
   ] as const;
   const seedSource = `${question.id}:${question.questionNumber}:${variantSeed}:${Date.now()}`;
@@ -97,7 +97,7 @@ export function buildMemoryAid(question: StudyQuestion, kind: MemoryAidKind): st
   }
 
   if (kind === 'analogy') {
-    return `${title}：把 ${question.knowledgePoint} 当成安全体系里的“规则开关”，题目问的就是开关何时打开、打开后保护什么。\n${coreText}\n边界：${trapHint}`;
+    return `${title}：把 ${question.knowledgePoint} 当成人工智能训练流水线中的一个工位，依次确认输入数据、处理动作、输出结果和评测标准。\n${coreText}\n边界：${trapHint}`;
   }
 
   if (kind === 'speed') {

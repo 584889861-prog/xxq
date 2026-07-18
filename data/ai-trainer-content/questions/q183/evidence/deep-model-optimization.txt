@@ -1,0 +1,26 @@
+Question 183 evidence bundle — deep-model optimization
+Retrieved: 2026-07-17T00:00:00Z
+
+[Deep Learning Book, Chapter 8 — Optimization for Training Deep Models]
+URL: https://www.deeplearningbook.org/contents/optimization.html
+Locator: Chapter 8, §8.1, lines 333-340 in the public HTML rendering
+Excerpt: The most effective modern optimization algorithms are based on gradient descent.
+Use boundary: Supports gradient descent as the common foundation; practical large models often use SGD, Adam or AdamW variants.
+
+[Kingma and Ba, Adam: A Method for Stochastic Optimization]
+URL: https://arxiv.org/abs/1412.6980
+Locator: Abstract and Algorithm 1
+Excerpt: We propose Adam, a method for efficient stochastic optimization that only requires first-order gradients.
+Use boundary: Adam is a gradient-based optimizer, not a competing model class; the question's broad option “gradient descent” includes this family-level relationship.
+
+[Deep Learning Book, Chapter 8 — minibatch methods]
+URL: https://www.deeplearningbook.org/contents/optimization.html
+Locator: §8.1.3, lines 602-621 in the public HTML rendering
+Excerpt: The canonical example of a stochastic method is stochastic gradient descent.
+Use boundary: Batch, stochastic and minibatch variants differ in how the gradient is estimated, not in the training objective.
+
+[Loshchilov and Hutter, Decoupled Weight Decay Regularization]
+URL: https://arxiv.org/abs/1711.05101
+Locator: Abstract
+Excerpt: decoupling the weight decay from the optimization steps taken w.r.t. the loss function.
+Use boundary: Supports the AdamW distinction; it does not mean AdamW stops using loss gradients.

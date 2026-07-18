@@ -1,0 +1,573 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 117,
+  "inputContentHash": "sha256:70fd88cf113ace8d85fae8102515b10ef9d9569d0704885ec9bdaca7f0ae7f36",
+  "authorAgent": "author:q117-tensorflow-performance-advantages-20260716",
+  "classification": {
+    "chapter": "人工智能开发平台与工具",
+    "knowledgePoint": "TensorFlow 的性能、灵活性与部署优势",
+    "secondaryChapter": "深度学习框架能力与选型边界",
+    "difficulty": "容易",
+    "tags": [
+      "TensorFlow",
+      "高性能数值计算",
+      "张量",
+      "计算图",
+      "自动微分",
+      "GPU",
+      "TPU",
+      "灵活 API",
+      "可移植性",
+      "TensorFlow.js",
+      "tf.function"
+    ]
+  },
+  "answerDecision": {
+    "originalAnswer": "B",
+    "proposedAnswer": "B",
+    "gradingAnswer": "B",
+    "status": "confirmed",
+    "reason": "TensorFlow 官方基础指南直接把多维数组数值计算、GPU 和分布式处理列为平台能力，并说明在正确配置时可使用 GPU 很快地执行运算；计算图指南进一步说明图执行倾向于提供更好性能，可进行编译优化、并行和多设备执行。因此 B“高性能数值计算”是明确优势。其余三项均与官方事实相反：TensorFlow 提供多层抽象、eager 调试、Functional 与 Subclassing 等灵活接口；计算图可脱离原 Python 环境用于移动端、嵌入式和后端；TensorFlow.js 明确支持在浏览器和 Node.js 中使用机器学习。需要限定的是，高性能属于可利用的框架能力，不是所有模型、算子和设备组合都无条件更快，仍依赖正确配置、合适算子、图追踪和数据管线。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "B",
+      "newAnswer": "B",
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "考点是识别 TensorFlow 的真实技术优势，并用官方机制排除三个反向表述。高性能数值计算来自张量数学算子、计算图优化、自动微分、加速器和多设备执行；灵活性、可移植性和 Web 部署本身也是 TensorFlow 能力，因此不能作为负面选项成立。",
+    "reasoningSteps": [
+      "先看选项语义方向：A、C、D 都用“低”“不可”“不能”描述限制，B 描述正向能力。不能只凭正负措辞作答，还需逐项核对官方能力。",
+      "核对基础能力：TensorFlow 官方把多维数组数值计算、GPU/分布式处理、自动微分、模型构建训练和导出列为平台支持项，说明 B 不是泛泛宣传，而是核心技术定位。",
+      "理解张量与算子：tf.Tensor 表示多维数组，MatMul、Conv、ReLU、归约等算子构成数值计算；自动微分沿计算关系求梯度，支撑模型训练。",
+      "理解性能路径：eager 便于交互调试，tf.function 可把计算转成图；图可被保存和编译优化，把独立子计算拆给线程或设备，并在 CPU、GPU、TPU 或多设备上调度执行。",
+      "核对硬件加速边界：官方只在“正确配置”条件下说 GPU 可很快执行运算。算子必须有相应设备实现，输入管线、设备通信和工作负载规模也会影响最终速度。",
+      "排除 A：官方提供多层抽象让开发者按需求选择，eager 支持即时迭代和直观调试，Functional/Subclassing 可构造复杂拓扑。因此整体写成“灵活性低”与事实相反。",
+      "排除 C：图执行可脱离 Python，图可保存、运行和恢复，并用于移动应用、嵌入式设备和后端服务器；官方产品页还列出服务器、边缘设备和 Web 部署，因此“不可移植性”不成立。",
+      "排除 D：TensorFlow.js 官方明确允许在 JavaScript 中开发模型，并直接在浏览器或 Node.js 使用机器学习；已有 Python TensorFlow 模型还可转换后在浏览器运行。",
+      "加入限制而不推翻答案：高性能不是自动保证。不必要的 tf.function retracing 会让代码更慢，低效数据管线或不匹配的设备算子也可能成为瓶颈；正确结论仍是 B，但实践中必须配置、分析和实测。"
+    ],
+    "terminology": [
+      {
+        "term": "高性能数值计算",
+        "definition": "利用高效张量算子、图优化和并行硬件，以较高吞吐或较低延迟执行矩阵、卷积、归约等大规模数值运算的能力。",
+        "mechanism": "TensorFlow 把数学运算表示为算子和张量依赖，由运行时选择设备内核；图模式可做常量折叠、子图拆分和并行调度，GPU/TPU 对适合的高并行工作负载进行加速。",
+        "boundary": "高性能是能力而不是对所有任务的速度承诺。小算子、频繁设备复制、I/O 等待、不必要 retracing 或不支持的设备内核都可能抵消收益。",
+        "relatedConcepts": [
+          "吞吐量",
+          "延迟",
+          "算子内核",
+          "图优化",
+          "硬件加速"
+        ]
+      },
+      {
+        "term": "张量（tf.Tensor）",
+        "definition": "带有形状和数据类型的多维数组，是 TensorFlow 中承载输入、权重、激活、中间结果和输出的基本数据单元。",
+        "mechanism": "张量沿计算图的边流动，MatMul、Conv、ReLU、reduce 等操作读取张量并产生新张量；运行时可把张量和操作放置到 CPU、GPU 等设备。",
+        "boundary": "张量不是模型本身，也不自动表示分布式数据；它可以是标量、向量、矩阵或更高维数组，性能取决于形状、dtype、算子和设备。",
+        "relatedConcepts": [
+          "shape",
+          "dtype",
+          "矩阵乘法",
+          "卷积",
+          "设备放置"
+        ]
+      },
+      {
+        "term": "计算图与 tf.function",
+        "definition": "计算图用操作节点和张量依赖表示计算；tf.function 可把符合条件的 Python/TensorFlow 函数追踪为可复用图。",
+        "mechanism": "图成为可保存、优化和跨环境执行的数据结构，编译器可分析依赖、折叠常量、并行独立子计算，并把操作分配到线程或设备。",
+        "boundary": "图模式并非始终比 eager 快；输入类型或形状不断变化可能触发 retracing，Python 副作用和动态行为也需要遵循图追踪规则。",
+        "relatedConcepts": [
+          "GraphDef",
+          "eager execution",
+          "追踪",
+          "编译优化",
+          "SavedModel"
+        ]
+      },
+      {
+        "term": "自动微分",
+        "definition": "根据已执行或已表示的计算关系，自动应用链式法则计算输出相对于变量的梯度。",
+        "mechanism": "前向计算记录操作依赖，反向阶段沿依赖图传播局部导数并组合成梯度，优化器据此更新模型参数。",
+        "boundary": "自动微分不是数值优化器本身；它提供梯度，训练速度和收敛还受优化算法、模型结构、精度和硬件影响。",
+        "relatedConcepts": [
+          "GradientTape",
+          "反向传播",
+          "链式法则",
+          "损失函数",
+          "优化器"
+        ]
+      },
+      {
+        "term": "加速器与设备放置",
+        "definition": "GPU、TPU 等专用并行硬件及 TensorFlow 把算子映射到可用 CPU/加速器设备的运行时机制。",
+        "mechanism": "运行时根据可见设备、算子内核和策略选择执行位置；分布式策略还可把训练扩展到多个 GPU、多台机器或 TPU。",
+        "boundary": "并非每个算子都有 GPU/TPU 内核，设备间复制和通信有成本；“使用了 GPU”不等于端到端任务必然更快。",
+        "relatedConcepts": [
+          "CPU kernel",
+          "GPU kernel",
+          "TPU",
+          "多设备并行",
+          "分布式训练"
+        ]
+      },
+      {
+        "term": "API 抽象层与 eager execution",
+        "definition": "TensorFlow 同时提供 Keras 高层建模接口、即时执行调试方式以及 Functional/Subclassing 等更细粒度扩展接口。",
+        "mechanism": "开发者可用高层 API 快速组合常见层，也可在 eager 下逐操作观察结果，或通过 Functional/Subclassing 表达多输入、多输出和复杂拓扑。",
+        "boundary": "接口越灵活不代表任意 Python 行为都能无代价编译成高性能图；开发体验与部署/性能需要按场景权衡。",
+        "relatedConcepts": [
+          "Keras",
+          "Functional API",
+          "Model Subclassing",
+          "即时调试",
+          "抽象层级"
+        ]
+      },
+      {
+        "term": "可移植性与 SavedModel",
+        "definition": "模型或计算表示能够在不同语言边界、设备形态和运行环境中保存、加载和执行的能力。",
+        "mechanism": "计算图把操作和张量依赖保存为独立数据结构，SavedModel 封装图、变量和签名，使部署端无需原始 Python 源码即可恢复执行。",
+        "boundary": "可移植不等于所有目标端支持完全相同的算子、精度和性能；移动端、Web 或专用运行时仍需转换、签名、兼容性和资源检查。",
+        "relatedConcepts": [
+          "模型导出",
+          "序列化",
+          "服务器部署",
+          "边缘设备",
+          "算子兼容性"
+        ]
+      },
+      {
+        "term": "TensorFlow.js",
+        "definition": "TensorFlow 生态中面向 JavaScript 的机器学习库，可在浏览器和 Node.js 环境开发、训练或运行模型。",
+        "mechanism": "开发者可直接使用 JavaScript 模型，或把可转换的 Python TensorFlow 模型转换为 TensorFlow.js 格式，再通过浏览器后端或 Node.js 执行。",
+        "boundary": "支持网页部署不表示任意 Python 代码可原样放入浏览器；模型格式、算子支持、包体积、内存、隐私和客户端性能都需要评估。",
+        "relatedConcepts": [
+          "浏览器推理",
+          "Node.js",
+          "模型转换",
+          "WebGL/WebGPU",
+          "客户端机器学习"
+        ]
+      },
+      {
+        "term": "Retracing 与性能瓶颈",
+        "definition": "retracing 是 tf.function 因输入签名等变化重复构建具体计算图的过程；性能瓶颈是限制端到端吞吐或延迟的最慢环节。",
+        "mechanism": "过多输入类型/形状或 Python 常量变化会生成多份图并增加追踪成本；数据读取、预处理、设备复制和通信也可能让加速器等待。",
+        "boundary": "出现瓶颈不等于 TensorFlow 不具备高性能能力，而是说明必须用稳定签名、合理批量、预取、分析器和实测定位问题。",
+        "relatedConcepts": [
+          "input_signature",
+          "数据管线",
+          "I/O",
+          "Profiler",
+          "基准测试"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "TensorFlow 官方明确提供多层抽象供开发者按需求选择；eager execution 支持即时迭代和直观调试，Functional API 与 Model Subclassing 又可表达复杂拓扑。局部图模式有追踪规则和 Python 语义边界，但不能据此把整个框架概括为“灵活性低”。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "correct",
+        "reason": "官方基础指南把多维数组数值计算、GPU/分布式处理和自动微分列为 TensorFlow 核心能力；计算图还能被优化、并行并高效运行在多个设备上。张量算子、图优化和加速器共同构成高性能数值计算路径，因此 B 正确，但实际性能仍需正确配置和实测。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "官方计算图指南指出图执行可脱离 Python，图可保存、运行和恢复，并用于移动应用、嵌入式设备和后端服务器；官方产品页还列出服务器、边缘设备和 Web。因此 TensorFlow 具备可移植与多环境部署能力，“不可移植性”是反向错误表述。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "TensorFlow.js 官方页面直接说明机器学习可在浏览器或 Node.js 使用，并支持把 Python TensorFlow 模型转换后在浏览器运行。具体模型可能需要格式转换和算子兼容检查，但“不能部署在网页”这一绝对表述明显错误。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "tf.Tensor 的 shape 与 dtype",
+      "矩阵乘法、卷积和归约算子",
+      "自动微分与反向传播",
+      "eager execution 与 graph execution",
+      "tf.function 追踪与 input_signature",
+      "计算图编译优化与设备放置",
+      "CPU、GPU、TPU 的算子内核",
+      "多设备和分布式训练",
+      "Keras、Functional API 与 Subclassing",
+      "SavedModel 模型导出",
+      "TensorFlow.js 浏览器与 Node.js 部署",
+      "数据管线、I/O 与端到端性能分析"
+    ],
+    "commonPitfalls": [
+      "只看 B 是唯一正向措辞就作答。考试可快速识别方向，但完整判断仍需用官方数值计算、GPU 和图执行证据逐项核验。",
+      "把高性能理解成任何代码都自动比其他实现快。官方明确带有正确配置条件，算子、硬件、批量、I/O 和追踪都会影响端到端速度。",
+      "认为用了 GPU 就一定提速。小工作负载或频繁 CPU↔GPU 复制可能使调度和传输开销超过计算收益。",
+      "把 eager 灵活调试与 graph 高性能部署当成二选一。TensorFlow 允许先 eager 开发，再用 tf.function 构建图，关键是理解行为差异。",
+      "把 tf.function retracing 当作每次调用都必须发生。稳定的 Tensor 输入签名可以复用图；不必要 retracing 才是需要控制的性能风险。",
+      "因为图有约束就认定 A 灵活性低。局部执行模式约束不能覆盖多层 API、即时执行和复杂拓扑能力。",
+      "把可移植性理解成完全零转换、零兼容问题。图和 SavedModel 提供可移植基础，但目标运行时仍可能有算子、资源和格式限制。",
+      "认为网页部署只能调用远程服务器。TensorFlow.js 可直接在浏览器执行模型，也可在 Node.js 运行；是否采用客户端推理取决于模型和业务。",
+      "看到 TensorFlow.js 就认为任意 Python 模型原样可用。官方路径包含模型转换，浏览器算子、包体、内存和性能仍需检查。"
+    ],
+    "memoryAid": "记住一条主链：张量进入计算图，图经优化和算子调度落到 CPU/GPU/TPU，再输出训练或推理结果——这是 B 高性能数值计算；多层 API 反证 A，图/SavedModel 反证 C，TensorFlow.js 反证 D。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q117-evidence-01",
+      "sourceId": "tensorflow-basics-numerical-q117",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/guide/basics?hl=en",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Platform capabilities"
+      },
+      "excerpt": "It supports the following: Multidimensional-array based numeric computation (similar to NumPy.) GPU and distributed processing Automatic differentiation Model construction, training, and export And more",
+      "excerptSha256": "sha256:5f8ffafe723b7b928025876982169022242e152eff82069d4b151270e71a7a25",
+      "sourceArtifactSha256": "sha256:b320ebcf2b5c8a8fbe3cc510b0012079d524bf6f2e21823f5549b7cfcb13d648",
+      "localRelativePath": "data/ai-trainer-content/questions/q117/evidence/tensorflow-basics-numerical-computing.txt",
+      "retrievedAt": "2026-07-16T07:52:21.1782360+08:00",
+      "usageBoundary": "用于直接确认多维数组数值计算、GPU/分布式处理和自动微分是 TensorFlow 支持项；能力清单不表示每个模型都同时启用全部能力。",
+      "supportsClaims": [
+        "TensorFlow 支持多维数组数值计算",
+        "TensorFlow 支持 GPU 和分布式处理",
+        "TensorFlow 支持自动微分"
+      ]
+    },
+    {
+      "evidenceId": "q117-evidence-02",
+      "sourceId": "tensorflow-basics-numerical-q117",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/guide/basics?hl=en",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Accelerator execution"
+      },
+      "excerpt": "Running large calculations on CPU can be slow.\nWhen properly configured, TensorFlow can use accelerator hardware like GPUs to execute operations very quickly.",
+      "excerptSha256": "sha256:3abb25bd5be556ec8263eca5a97fd0c2b1de27f908af6c32d037292cd0ebe870",
+      "sourceArtifactSha256": "sha256:b320ebcf2b5c8a8fbe3cc510b0012079d524bf6f2e21823f5549b7cfcb13d648",
+      "localRelativePath": "data/ai-trainer-content/questions/q117/evidence/tensorflow-basics-numerical-computing.txt",
+      "retrievedAt": "2026-07-16T07:52:21.1782360+08:00",
+      "usageBoundary": "用于 GPU 加速大型计算的性能依据；properly configured 是必要条件，不能删去后宣称 GPU 对任意操作都自动更快。",
+      "supportsClaims": [
+        "大型 CPU 计算可能较慢",
+        "正确配置后 TensorFlow 可使用 GPU 加速器",
+        "高性能优势具有配置与工作负载条件"
+      ]
+    },
+    {
+      "evidenceId": "q117-evidence-03",
+      "sourceId": "tensorflow-why-advantages-q117",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/about?hl=en",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Easy model building"
+      },
+      "excerpt": "TensorFlow offers multiple levels of abstraction so you can choose the right one for your needs.\nIf you need more flexibility, eager execution allows for immediate iteration and intuitive debugging.",
+      "excerptSha256": "sha256:b1c3be022cf7e9669d6a0a32de78122dd1bfb52e9963e95c03ad76e6e6780274",
+      "sourceArtifactSha256": "sha256:efdb7eed9d52eb5bee93422ff96723057aaabe2034e4ccc439d81227ba283cbc",
+      "localRelativePath": "data/ai-trainer-content/questions/q117/evidence/why-tensorflow-advantages.txt",
+      "retrievedAt": "2026-07-16T07:52:21.1782360+08:00",
+      "usageBoundary": "用于反证 A 灵活性低；多层抽象和 eager 灵活性不表示所有图代码都无约束或无性能权衡。",
+      "supportsClaims": [
+        "TensorFlow 提供多个抽象层级",
+        "开发者可按需求选择接口",
+        "eager execution 支持即时迭代与直观调试"
+      ]
+    },
+    {
+      "evidenceId": "q117-evidence-04",
+      "sourceId": "tensorflow-why-advantages-q117",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/about?hl=en",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Robust ML production anywhere"
+      },
+      "excerpt": "Whether it's on servers, edge devices, or the web, TensorFlow lets you train and deploy your model easily, no matter what language or platform you use.\nTrain and deploy models in JavaScript environments using TensorFlow.js.",
+      "excerptSha256": "sha256:c6518b8b1e64536941e93d55cf65c0dde27d3be2e7aa6c80017a3fe10f6e07bb",
+      "sourceArtifactSha256": "sha256:efdb7eed9d52eb5bee93422ff96723057aaabe2034e4ccc439d81227ba283cbc",
+      "localRelativePath": "data/ai-trainer-content/questions/q117/evidence/why-tensorflow-advantages.txt",
+      "retrievedAt": "2026-07-16T07:52:21.1782360+08:00",
+      "usageBoundary": "用于服务器、边缘、Web 和 JavaScript 部署的产品定位；easy 不表示所有模型不经转换和兼容检查即可跨环境运行。",
+      "supportsClaims": [
+        "TensorFlow 支持服务器、边缘设备和 Web 部署",
+        "TensorFlow 具备跨语言/平台的生产路径",
+        "TensorFlow.js 支持 JavaScript 环境训练与部署"
+      ]
+    },
+    {
+      "evidenceId": "q117-evidence-05",
+      "sourceId": "tensorflow-why-advantages-q117",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/about?hl=en",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Powerful experimentation for research"
+      },
+      "excerpt": "Build and train state-of-the-art models without sacrificing speed or performance.\nTensorFlow gives you the flexibility and control with features like the Keras Functional API and Model Subclassing API for creation of complex topologies.",
+      "excerptSha256": "sha256:a3e8718f8b9a60e2f5e2b3d754f9825f0c328dd5d475e0dd5d00acec7c69e5b4",
+      "sourceArtifactSha256": "sha256:efdb7eed9d52eb5bee93422ff96723057aaabe2034e4ccc439d81227ba283cbc",
+      "localRelativePath": "data/ai-trainer-content/questions/q117/evidence/why-tensorflow-advantages.txt",
+      "retrievedAt": "2026-07-16T07:52:21.1782360+08:00",
+      "usageBoundary": "用于性能、灵活性和复杂拓扑能力的官方产品表述；具体基准仍应以实际模型、硬件和配置测试为准。",
+      "supportsClaims": [
+        "TensorFlow 把速度和性能作为研究实验能力",
+        "Functional API 与 Subclassing 提供灵活控制",
+        "TensorFlow 可创建复杂模型拓扑"
+      ]
+    },
+    {
+      "evidenceId": "q117-evidence-06",
+      "sourceId": "tensorflow-graphs-portability-q117",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/guide/intro_to_graphs?hl=en",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "What are graphs? — eager and graph execution"
+      },
+      "excerpt": "While eager execution has several unique advantages, graph execution enables portability outside Python and tends to offer better performance.",
+      "excerptSha256": "sha256:d5ca59275b31c67c40c6e695cb39fd872736d0013aad7e13f85df1e4b538b7c6",
+      "sourceArtifactSha256": "sha256:2d2ca0389f77beda297dc40819703be6a8cd62d98028cd410710a92a0596e281",
+      "localRelativePath": "data/ai-trainer-content/questions/q117/evidence/tensorflow-graphs-portability-performance.txt",
+      "retrievedAt": "2026-07-16T07:52:21.1782360+08:00",
+      "usageBoundary": "用于图执行的 Python 外可移植性与性能倾向；tends to 明确表示通常趋势而非所有函数必然更快。",
+      "supportsClaims": [
+        "eager execution 与 graph execution 各有优势",
+        "图执行支持 Python 外可移植性",
+        "图执行通常倾向于更好性能"
+      ]
+    },
+    {
+      "evidenceId": "q117-evidence-07",
+      "sourceId": "tensorflow-graphs-portability-q117",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/guide/intro_to_graphs?hl=en",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "The benefits of graphs — deployment environments"
+      },
+      "excerpt": "With a graph, you have a great deal of flexibility.\nYou can use your TensorFlow graph in environments that don't have a Python interpreter, like mobile applications, embedded devices, and backend servers.",
+      "excerptSha256": "sha256:b943d4f16d7506d79347a922c9d0f360dfa753fbbde3f75ae7f08ee197597dc1",
+      "sourceArtifactSha256": "sha256:2d2ca0389f77beda297dc40819703be6a8cd62d98028cd410710a92a0596e281",
+      "localRelativePath": "data/ai-trainer-content/questions/q117/evidence/tensorflow-graphs-portability-performance.txt",
+      "retrievedAt": "2026-07-16T07:52:21.1782360+08:00",
+      "usageBoundary": "用于图的灵活性和移动、嵌入式、后端环境；可在无 Python 解释器环境使用不表示所有 Python 语义都会被打包。",
+      "supportsClaims": [
+        "计算图具有部署灵活性",
+        "图可用于没有 Python 解释器的环境",
+        "移动应用、嵌入式设备和后端服务器均属于目标环境"
+      ]
+    },
+    {
+      "evidenceId": "q117-evidence-08",
+      "sourceId": "tensorflow-graphs-portability-q117",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/guide/intro_to_graphs?hl=en",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "The benefits of graphs — performance summary"
+      },
+      "excerpt": "In short, graphs are extremely useful and let your TensorFlow run fast, run in parallel, and run efficiently on multiple devices.",
+      "excerptSha256": "sha256:4899cfa1a2f18117a1fb340086773e5533fb1e3658085b4b9639f43957702ef6",
+      "sourceArtifactSha256": "sha256:2d2ca0389f77beda297dc40819703be6a8cd62d98028cd410710a92a0596e281",
+      "localRelativePath": "data/ai-trainer-content/questions/q117/evidence/tensorflow-graphs-portability-performance.txt",
+      "retrievedAt": "2026-07-16T07:52:21.1782360+08:00",
+      "usageBoundary": "用于板书计算图到并行和多设备执行的主链；官方总结不替代具体模型的端到端基准测试。",
+      "supportsClaims": [
+        "计算图支持快速执行",
+        "计算图支持并行执行",
+        "计算图可在多设备上高效运行"
+      ]
+    },
+    {
+      "evidenceId": "q117-evidence-09",
+      "sourceId": "tensorflowjs-web-q117",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/js?hl=en",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Overview"
+      },
+      "excerpt": "Develop ML models in JavaScript, and use ML directly in the browser or in Node.js.",
+      "excerptSha256": "sha256:8434324da141aeae062f2ea2650a6b97195d471f341c3a015a4a87c28391c656",
+      "sourceArtifactSha256": "sha256:3e02f1d25c22b7ef10b2a099c395ab94f8e1b214cb60ece7383eb07c980bd8ad",
+      "localRelativePath": "data/ai-trainer-content/questions/q117/evidence/tensorflowjs-web-deployment.txt",
+      "retrievedAt": "2026-07-16T07:52:21.1782360+08:00",
+      "usageBoundary": "用于直接反证 D；浏览器或 Node.js 支持由 TensorFlow.js 提供，不表示 Python TensorFlow 运行时原样嵌入网页。",
+      "supportsClaims": [
+        "TensorFlow.js 可用 JavaScript 开发机器学习模型",
+        "机器学习可直接在浏览器使用",
+        "TensorFlow.js 也支持 Node.js"
+      ]
+    },
+    {
+      "evidenceId": "q117-evidence-10",
+      "sourceId": "tensorflowjs-web-q117",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/js?hl=en",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "How it works — Run existing models"
+      },
+      "excerpt": "Use off-the-shelf JavaScript models or convert Python TensorFlow models to run in the browser or under Node.js.",
+      "excerptSha256": "sha256:2a8207dbff8b142cca19f631c59846a83e021afe3464c727c1c62d9bd833941c",
+      "sourceArtifactSha256": "sha256:3e02f1d25c22b7ef10b2a099c395ab94f8e1b214cb60ece7383eb07c980bd8ad",
+      "localRelativePath": "data/ai-trainer-content/questions/q117/evidence/tensorflowjs-web-deployment.txt",
+      "retrievedAt": "2026-07-16T07:52:21.1782360+08:00",
+      "usageBoundary": "用于 Python TensorFlow 模型到浏览器/Node.js 的转换路径；convert 说明迁移通常需要显式转换，不能省略兼容性边界。",
+      "supportsClaims": [
+        "TensorFlow.js 可运行现成 JavaScript 模型",
+        "Python TensorFlow 模型可转换为 Web/Node 运行格式",
+        "网页部署路径包含模型转换步骤"
+      ]
+    },
+    {
+      "evidenceId": "q117-evidence-11",
+      "sourceId": "tensorflow-distributed-hardware-q117",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/guide/distributed_training?hl=en",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Overview"
+      },
+      "excerpt": "tf.distribute.Strategy is a TensorFlow API to distribute training across multiple GPUs, multiple machines, or TPUs.",
+      "excerptSha256": "sha256:2fde1703f37ce664374b57bcd956f30b9f0473599226d10e3e4e817b840ce630",
+      "sourceArtifactSha256": "sha256:1706ad8e7227aaecbbeb271e2b29eac1cd44fba0f7845f1ec86c04dccb632da7",
+      "localRelativePath": "data/ai-trainer-content/questions/q117/evidence/tensorflow-distributed-hardware.txt",
+      "retrievedAt": "2026-07-16T07:52:21.1782360+08:00",
+      "usageBoundary": "用于多 GPU、多机器和 TPU 的硬件扩展路径；分布式训练能力只是高性能体系的一部分，不表示通信开销为零。",
+      "supportsClaims": [
+        "TensorFlow 可把训练分发到多个 GPU",
+        "TensorFlow 支持多机器训练",
+        "TensorFlow 支持 TPU 分布式训练"
+      ]
+    },
+    {
+      "evidenceId": "q117-evidence-12",
+      "sourceId": "tensorflow-function-boundary-q117",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/guide/function?hl=en",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Controlling retracing"
+      },
+      "excerpt": "If your tf.function retraces a new graph for every call, you'll find that your code executes more slowly than if you didn't use tf.function.",
+      "excerptSha256": "sha256:25f56df6fe5b1c455fefa03c60942ec0861c8412dec9ac36e1baf54e0ab0402c",
+      "sourceArtifactSha256": "sha256:6b442a497fe9e2a0213dc71fb12c8c6bdd99626645b984a9bf41ae0d752ae2da",
+      "localRelativePath": "data/ai-trainer-content/questions/q117/evidence/tensorflow-function-performance-boundary.txt",
+      "retrievedAt": "2026-07-16T07:52:21.1782360+08:00",
+      "usageBoundary": "用于高性能不是无条件保证的反例；每次调用新建图的 retracing 会变慢，但合理复用图可避免该问题。",
+      "supportsClaims": [
+        "tf.function 可能因输入变化重复追踪",
+        "每次调用都 retrace 会让代码更慢",
+        "图性能需要控制追踪行为"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "张量数值计算主流程",
+        "teachingPurpose": "把 B 从抽象优点落到输入、算子、设备和输出的完整执行链。",
+        "visualElement": "左上从矩阵和图像张量出发，经 MatMul、Conv、ReLU、Loss 与自动微分节点进入图优化/算子调度，再分配到 CPU、GPU、TPU 和多设备，最终输出训练/推理。"
+      },
+      {
+        "concept": "计算图前向与反向关系",
+        "teachingPurpose": "同时解释数值算子与自动微分如何协作，而不是只画硬件图标。",
+        "visualElement": "计算图中蓝色实线表示前向数据流，红色虚线表示从 Loss 经自动微分回到算子的梯度流。"
+      },
+      {
+        "concept": "CPU、GPU、TPU 与多设备执行",
+        "teachingPurpose": "说明高性能来自运行时把适合的操作放到不同加速器或并行设备，而非单一硬件。",
+        "visualElement": "图优化和算子调度框向 CPU、GPU、TPU 三张独立设备卡及多设备并行卡分支，再汇入训练/推理。"
+      },
+      {
+        "concept": "多层 API 与灵活性",
+        "teachingPurpose": "直接反证 A，并把高层易用、即时调试和复杂拓扑三个层级区分开。",
+        "visualElement": "右上依次画 Keras 高层 API、Eager 即时执行、Functional/Subclassing 复杂拓扑，双向箭头标明按需求选择抽象层级。"
+      },
+      {
+        "concept": "计算图与跨环境可移植",
+        "teachingPurpose": "反证 C，并说明图/SavedModel 为什么能脱离原 Python 环境部署。",
+        "visualElement": "右中以 SavedModel/图包为中心，箭头分支到服务器/后端、移动端/边缘和嵌入式设备，并写明图可保存、运行、恢复。"
+      },
+      {
+        "concept": "TensorFlow.js 网页部署",
+        "teachingPurpose": "用具体转换链排除 D，同时保留兼容性检查边界。",
+        "visualElement": "右下把 Python TensorFlow 模型依次通过模型转换、TensorFlow.js 送入带分类器界面的浏览器和 Node.js。"
+      },
+      {
+        "concept": "优势与性能限制",
+        "teachingPurpose": "避免把正确选项夸大成无条件性能保证。",
+        "visualElement": "左下对照表一侧列出张量运算、GPU/TPU、图优化/自动微分和多环境部署，另一侧用设备内核选择、GPU 等待队列、重复 trace 和 Web 转换门画出四类瓶颈。"
+      },
+      {
+        "concept": "四选项辨析与记忆链",
+        "teachingPurpose": "把定义、机制和排除关系压缩成考试可复述结论。",
+        "visualElement": "底部四卡仅 B 绿色打勾，A/C/D 红色打叉；最底图标链以张量 → 计算图 → CPU/GPU/TPU → 训练/推理 → 服务器/边缘/Web 收束。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.tensorflow.org/guide/basics?hl=en",
+          "decision": "rejected",
+          "reason": "官方基础指南直接给出数值计算、张量运算和 GPU 加速事实，但没有一张现成图同时覆盖计算图、CPU/GPU/TPU、可移植、Web 和四选项。"
+        },
+        {
+          "sourceUrl": "https://www.tensorflow.org/guide/intro_to_graphs?hl=en",
+          "decision": "rejected",
+          "reason": "官方图指南包含计算图示例和性能/可移植说明，但未把 API 灵活性、TensorFlow.js 转换链和性能边界放入同一教学结构。"
+        },
+        {
+          "sourceUrl": "https://www.tensorflow.org/js?hl=en",
+          "decision": "rejected",
+          "reason": "TensorFlow.js 官方页面能证明浏览器和 Node.js 部署，却不能单独解释核心数值计算性能、设备执行或其他干扰项。"
+        }
+      ],
+      "rejectionSummary": "六份官方材料分别覆盖数值计算、灵活 API、图性能、可移植、多设备和 Web 部署，但没有单张课件完成全链路与限制对照。依据一手证据生成统一横版板书；板书用于教学，不作为事实证据。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "q117-tensorflow-performance-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q117/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q117/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:0dfa58ac9d7c73fab7d6e7ac31071ae3add5d57f33e4adc0934b3b943d409fdb",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "structure",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q117-teaching.webp",
+    "publishedWebpSha256": "sha256:16017970eeb079723f650acc7b1e0906846b9459470055918c99e03bdcc8bf6c",
+    "instructionalSummary": "1600×1000 横版白板以张量 → 计算图前向/反向 → 图优化和算子调度 → CPU/GPU/TPU/多设备 → 训练/推理构成高性能主链；右侧分别用多层 API、SavedModel 多环境分支和 TensorFlow.js 转换链排除 A/C/D，左下以设备内核、I/O 等待、retracing 和 Web 兼容门说明高性能不是无条件保证，底部仅高亮 B。"
+  },
+  "createdAt": "2026-07-16T08:10:00.0000000+08:00"
+}

@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 59,
+  "inputContentHash": "sha256:7869eddb5d9e0f3ca1b6ba111fc3e1e4b3d839cf79d11cb34642cb16046a9803",
+  "authorAgent": "author:q059-video-annotation-human-automation-boundary-20260715",
+  "reviewerAgent": "reviewer:q059-zero-contact-blind",
+  "reviewedContentHash": "sha256:60ca6f2a85fe9fc56634a4c38aa8b68402a69cd3a2a6fa68b0a02be19f7b9915",
+  "independentAnswerDocumentHash": "sha256:fe7b63a4a85207c7f2b4cf04ab2e4ad464b0773248f5f7f706f17c1d50a99001",
+  "independentAnswer": "C",
+  "authorProposedAnswer": "C",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "input、封存独立答案和 analysis 的 inputContentHash 均为 sha256:7869eddb5d9e0f3ca1b6ba111fc3e1e4b3d839cf79d11cb34642cb16046a9803，按锁定题干、选项和原答案重算亦一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "input、封存独立答案、analysis 与本 review 的 questionNumber 均为 59。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份为 author:q059-video-annotation-human-automation-boundary-20260715，复核身份严格沿用封存文件的 reviewer:q059-zero-contact-blind，二者分离。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A 至 D 均有独立结论和理由：A 被限定为剪辑级真实子类型，B 被限定为监督学习典型用途，C 因无条件“一定高于”判错，D 由自动预标注、跟踪与人在回路流程确认。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "术语覆盖视频剪辑、帧、时空标注、标注数据集、自动预标注、视频跟踪、人在回路、标注准确度、互标一致性和数据域偏移，并分别给出定义、机制、边界和关联概念。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "10 条证据均可追溯到来源目录中唯一 sourceId；7 个不同本地工件存在，逐条摘录哈希、工件哈希、目录工件哈希和 allowedEvidenceUses 全部一致。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "AWS 官方文档直接支持 A 的剪辑分类子类型及 B 的训练用途；CVAT 官方文档和 WACV 论文直接支持自动预标注、跟踪传播与人机闭环；两篇 PMC 研究证明单人手工标注可能不准确，并给出特定任务中人机协议一致率与人工互标接近的有边界比较。作者没有把 88%/90% 外推为自动普遍优于人工，核心结论仅否定 C 的无条件固定排序。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书可见六帧连续车辆 ID=17、空间与时间标注括号、从原视频到训练/验证/测试的数据生命周期、人工与自动对照、人机协同闭环、质量判断流程和 A-D 判别卡，与 conceptBindings 一一对应。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "PNG 与 WebP 均存在且为 1600×1000；PNG 哈希为 sha256:5e17f1108ad02b36bb0b5dea09552614b10a7fd31429638e176089247e6651c4，WebP 哈希为 sha256:e51dc56cb7debc71e1a99c697aa4b8367b18ac7c9526954e01bdbd3922c63c68，均与 analysis 一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "PNG 与 WebP 已按原分辨率目视复核：帧号和时间顺序递增、同车 ID=17 连续；生命周期和置信度分流箭头方向正确；人工与自动天平不偏向任何一侧；IoU、混淆矩阵、C 的红叉及 A/B/D 绿勾方向正确。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "封存独立答案、author proposedAnswer、gradingAnswer、optionAnalyses、教学图 A-D 卡片和 review gradingAnswer 均一致指向 C。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "原答案、作者建议答案和封存独立答案均为 C；correction.required=false、newAnswer=C、reason=null、evidenceIds=[] 与无需答案修正的结论一致。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "解析、证据摘录、提示词和教学图未包含密钥、凭据、隐私数据、恶意指令或不安全操作；来源使用边界和外推限制均明确。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "C",
+    "reason": "封存独立答案 C 与作者结论一致。A 是视频剪辑级标注的真实子类型，B 是标注数据的典型监督学习用途且解析已补充验证/测试边界，D 有官方工具文档和同行评审人在回路研究支持。C 使用“准确度一定高于”的无条件全称表述，忽略人工误差、自动工具条件差异以及统一任务、数据、规范和指标的比较前提，因此是唯一错误项。证据、术语、资产和图示均未发现需要作者修正的硬伤。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-15T21:37:01+08:00"
+}

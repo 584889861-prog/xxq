@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 212,
+  "inputContentHash": "sha256:e62f6ef957dc79900a3d7f38b08d00fea88f86d6ff2026242b7d88e9a62e1e69",
+  "authorAgent": "author:q212-windows-docx-file-association",
+  "classification": {
+    "chapter": "操作系统与文件管理",
+    "knowledgePoint": "Windows文件扩展名与默认应用关联",
+    "secondaryChapter": "DOCX、Open with与条件分支",
+    "difficulty": "中等",
+    "tags": ["Windows", "DOCX", "文件关联", "默认应用", "Open with", "Word", "歧义题"]
+  },
+  "answerDecision": {
+    "originalAnswer": "C",
+    "proposedAnswer": null,
+    "gradingAnswer": null,
+    "status": "ambiguous",
+    "reason": "Microsoft说明.docx是Microsoft Word文档且Word可以打开，但同时明确多数扩展名可由多个已安装程序处理，Windows默认应用可由用户按文件类型修改。若Word已安装且.docx默认关联Word，课程预期C成立；若关联其他兼容程序则由该程序打开，无有效默认关联时可能出现Open with，D也有条件成立。题干没有声明当前关联状态，开放语义不具唯一答案。保留历史C，不改答，计分置空。",
+    "correction": {"required": false, "originalAnswer": "C", "newAnswer": null, "reason": null, "evidenceIds": []}
+  },
+  "explanation": {
+    "examPoint": "双击文件不是由扩展名硬编码启动Word，而是Windows按当前文件关联查找默认应用；答案取决于系统状态。",
+    "reasoningSteps": [
+      "文件名myfile.docx由主名myfile和扩展名.docx组成，扩展名提示其为Office Open XML文字处理文档。",
+      "用户双击后，Explorer读取扩展名并查询当前用户/系统的文件类型关联和默认应用。",
+      "如果Word已安装、可执行路径有效且.docx默认关联Word，Windows启动Word并把文件路径传给它，C成立。",
+      "如果用户把.docx关联到LibreOffice Writer等兼容应用，双击会调用该应用，而不是Word或固定弹窗。",
+      "如果没有有效默认应用或关联目标不可用，Windows可能进入Open with/选择应用流程，D在这一条件下成立。",
+      "A notepad和B记事本实际上指同一应用，而且普通文本编辑器不能正确解释DOCX的ZIP+XML包结构；原题缺少关联前提，应保留历史C但判歧义。"
+    ],
+    "terminology": [
+      {"term": "文件扩展名", "definition": "文件名末尾提示文件类型的后缀，如.docx。", "mechanism": "Explorer用扩展名查找文件类型、图标和可处理应用。", "boundary": "改扩展名不会转换文件内容，也不强制只能由某一应用打开。", "relatedConcepts": ["suffix", "file type", "MIME", "magic bytes"]},
+      {"term": "默认应用与文件关联", "definition": "操作系统把某个文件类型映射到用户默认启动应用的配置。", "mechanism": "双击触发关联查询，找到可用应用后创建进程并传入文件路径。", "boundary": "关联可被用户、管理员或安装程序修改，因此不是文件格式的永久属性。", "relatedConcepts": ["default app", "ProgID", "UserChoice", "shell open verb"]},
+      {"term": "DOCX / Office Open XML", "definition": "以ZIP包组织XML部件、关系、样式和媒体资源的Word文档格式。", "mechanism": "文字处理器解析包内[Content_Types].xml、document.xml及关系文件后渲染文档。", "boundary": "Word能打开DOCX，但LibreOffice等兼容软件也能；记事本只会把压缩包字节误作文本。", "relatedConcepts": ["OOXML", "ZIP package", "XML part", "relationship"]},
+      {"term": "Open with", "definition": "Windows在没有合适默认应用或用户主动选择时展示可用程序的打开方式流程。", "mechanism": "系统枚举已注册的兼容应用，用户选择一次或设置为默认。", "boundary": "存在Open with能力不代表每次双击.docx都会弹窗。", "relatedConcepts": ["Choose another app", "application availability", "association fallback"]}
+    ],
+    "optionAnalyses": [
+      {"optionKey": "A", "conclusion": "incorrect", "reason": "notepad就是记事本，默认不会被DOCX关联；即使强行打开也不能正确解析OOXML包。"},
+      {"optionKey": "B", "conclusion": "incorrect", "reason": "与A是同一程序的中英文名称，且文本编辑器不是DOCX的正确默认处理器。"},
+      {"optionKey": "C", "conclusion": "partially-correct", "reason": "Word已安装且.docx当前默认关联Word时成立，也是历史课程预期；但题干没有声明该系统状态。"},
+      {"optionKey": "D", "conclusion": "partially-correct", "reason": "无有效默认应用时可能弹出选择打开方式；已有Word或其它关联时则不会。"}
+    ],
+    "relatedKnowledgePoints": ["文件扩展名", "默认应用", "ProgID", "Shell Open Verb", "Office Open XML", "ZIP容器", "用户级关联", "Open with", "格式与应用分离", "文件签名"],
+    "commonPitfalls": ["把.docx格式和Word应用永久绑定。", "认为双击行为只由文件内容决定。", "把notepad和记事本当成两个不同程序。", "认为Open with每次都会出现。", "通过改后缀把文件误当成完成格式转换。"],
+    "memoryAid": "双击先查关联：默认Word才走C，无有效关联才可能D；题干没给系统状态，所以历史C保留但不硬计分。"
+  },
+  "evidence": [
+    {"evidenceId": "q212-evidence-01", "sourceId": "microsoft-windows-file-extensions-q212", "evidenceUse": "curriculum-scope", "sourceUrl": "https://support.microsoft.com/en-US/Windows/Experience/Storage-FileManagement/common-file-name-extensions-in-windows", "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "File name extensions"}, "excerpt": "the docx extension tells your computer that Microsoft Word can open the file", "excerptSha256": "sha256:d119f944c011f99b0f4213abacafbde00b5ff0243592bd435b24729ae6d4f1b0", "sourceArtifactSha256": "sha256:b278e9854403cd289895b4f8b0bfc367ca2c8df48522e7092f2a58135a78d80a", "localRelativePath": "data/ai-trainer-content/questions/q212/evidence/windows-docx-file-association.txt", "retrievedAt": "2026-07-17T00:00:00Z", "usageBoundary": "证明Word可以打开DOCX，不把can open误写成只能或必定由Word打开。", "supportsClaims": ["C在常见Word关联环境成立", ".docx是Word文档格式"]},
+    {"evidenceId": "q212-evidence-02", "sourceId": "microsoft-windows-file-extensions-q212", "evidenceUse": "answer-fact", "sourceUrl": "https://support.microsoft.com/en-US/Windows/Experience/Storage-FileManagement/common-file-name-extensions-in-windows", "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "File name extensions"}, "excerpt": "Most file name extensions are compatible with more than one program that you have installed.", "excerptSha256": "sha256:6ce48dd3ad1245ad50b081c520dd262d8d5cdfe034a362c05803289bfc40f0ea", "sourceArtifactSha256": "sha256:b278e9854403cd289895b4f8b0bfc367ca2c8df48522e7092f2a58135a78d80a", "localRelativePath": "data/ai-trainer-content/questions/q212/evidence/windows-docx-file-association.txt", "retrievedAt": "2026-07-17T00:00:00Z", "usageBoundary": "用于多应用兼容性；不保证任意文本编辑器都能正确解析DOCX。", "supportsClaims": ["扩展名不强制唯一应用", "C不是无条件系统事实"]},
+    {"evidenceId": "q212-evidence-03", "sourceId": "microsoft-change-default-apps-q212", "evidenceUse": "answer-fact", "sourceUrl": "https://support.microsoft.com/en-us/windows/change-default-apps-in-windows", "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "Change the default app for a file type"}, "excerpt": "You can choose which app can open that file or link type.", "excerptSha256": "sha256:79c6d7eeee0974585d4ba7cbd419e2ba43903aa9e975e68772d417659cafc3bc", "sourceArtifactSha256": "sha256:b278e9854403cd289895b4f8b0bfc367ca2c8df48522e7092f2a58135a78d80a", "localRelativePath": "data/ai-trainer-content/questions/q212/evidence/windows-docx-file-association.txt", "retrievedAt": "2026-07-17T00:00:00Z", "usageBoundary": "用于Windows可配置默认应用机制；具体设置界面可随Windows版本变化。", "supportsClaims": ["双击结果取决于当前默认应用", "无关联时D可能成立"]}
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {"concept": "文件名与格式", "teachingPurpose": "拆开主名、扩展名和DOCX格式。", "visualElement": "myfile.docx文件卡与OOXML说明。"},
+      {"concept": "双击系统流程", "teachingPurpose": "理解Explorer查询关联再启动应用。", "visualElement": "六步系统调用流程和默认应用关联表。"},
+      {"concept": "条件分支", "teachingPurpose": "解释C和D分别何时成立。", "visualElement": "Word、其它兼容程序、无关联三分支决策树。"},
+      {"concept": "题目歧义", "teachingPurpose": "保留历史C但不绝对化。", "visualElement": "底部历史答案与开放语义裁决。"}
+    ],
+    "retrievalDecision": {"searched": true, "candidates": [{"sourceUrl": "https://support.microsoft.com/en-US/Windows/Experience/Storage-FileManagement/common-file-name-extensions-in-windows", "decision": "rejected", "reason": "官方页面证明扩展名和多应用兼容性，但没有双击关联查询的完整决策树。"}, {"sourceUrl": "https://support.microsoft.com/en-us/windows/change-default-apps-in-windows", "decision": "rejected", "reason": "设置说明只有操作步骤，不能同屏解释C/D条件和OOXML边界。"}], "rejectionSummary": "Microsoft资料用于系统事实，另生成扩展名、关联表、双击流程和三分支裁决板书。"},
+    "coursewareSource": null,
+    "generatedSource": {"promptVersion": "ai-board-v1", "promptRelativePath": "data/ai-trainer-content/questions/q212/visuals/prompt-v1.txt", "sourceAssetPath": "data/ai-trainer-content/questions/q212/visuals/teaching-source.png", "sourceAssetSha256": "sha256:973c3df6f86755baa72b33abaabfb2eaae112ca0531c3ab02d5ca1ff40aff244", "requiredStructures": ["flow", "process", "comparison", "data-relationship", "relationships", "arrows"]},
+    "publishedWebpPath": "data/raw/images/ai-trainer-q212-teaching.webp",
+    "publishedWebpSha256": "sha256:d57125f20eb63b11c1627e0cac8ce4e392a2779196f54eb94aae08a4a209d673",
+    "instructionalSummary": "用Windows双击关联查表流程和Word/其它应用/Open with三分支说明历史C保留但题目不唯一。"
+  },
+  "createdAt": "2026-07-17T00:00:00Z"
+}

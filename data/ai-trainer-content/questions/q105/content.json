@@ -1,0 +1,583 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 105,
+  "inputContentHash": "sha256:0b7b0bc7179bf7cf25321bc76bf2bb4416effc46fef9a364d5e52680e2cbd6d1",
+  "authorAgent": "author:q105-overfitting-mitigation-20260716",
+  "reviewerAgent": "reviewer:q105-zero-contact-blind-20260716",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "D",
+  "authorAnswer": "D",
+  "reviewerAnswer": "D",
+  "finalAnswer": "D",
+  "gradingAnswer": "D",
+  "correction": {
+    "required": false,
+    "originalAnswer": "D",
+    "newAnswer": "D",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "机器学习与深度学习",
+    "knowledgePoint": "过拟合与泛化控制",
+    "secondaryChapter": "模型训练、评估与选择",
+    "difficulty": "中等",
+    "tags": [
+      "过拟合",
+      "模型复杂度",
+      "正则化",
+      "交叉验证",
+      "训练样本",
+      "泛化"
+    ]
+  },
+  "explanation": {
+    "examPoint": "考点是区分过拟合的诊断/缓解手段与提高模型容量的操作，并理解训练误差、验证误差、有效容量和样本量之间的关系。经典图景中，训练误差常随复杂度增加而下降，验证误差则在最佳复杂度后回升；进入右侧过拟合区时，继续增加复杂度通常扩大训练—验证差距。",
+    "reasoningSteps": [
+      "先识别过拟合：模型在训练数据上表现很好，但在未参与训练的验证或测试数据上明显变差，表现为训练—验证泛化差距较大。",
+      "再看模型复杂度：复杂度或有效容量提高后，模型能表示更多函数并更容易降低训练误差；若数据量、任务结构和正则化不足，模型也更容易吸收噪声与偶然模式。",
+      "判断A：正则化把惩罚项、约束、早停或随机失活等机制加入学习过程，目标是降低泛化误差或有效容量，所以属于缓解过拟合风险的方向。",
+      "判断B：交叉验证轮换训练折与验证折，用未参与该轮拟合的数据估计性能，再据此选择模型或超参数；它本身不是参数惩罚，但能发现过拟合并减少只凭训练分数选模的风险。",
+      "判断C：在样本与部署分布一致、标签可靠且新增样本有代表性的条件下，更多训练数据通常让经验分布更接近真实分布，降低方差并改善泛化；它不是对任意数据的无条件保证。",
+      "判断D：单独增加参数、阶数、树深或隐藏单元会提高容量；在其他条件不变时，这不是防过拟合手段，反而更容易进入验证误差上升的过拟合区域，因此选D。"
+    ],
+    "terminology": [
+      {
+        "term": "过拟合",
+        "definition": "模型对训练样本及其中的偶然噪声拟合过强，训练表现很好，但在未见数据上的泛化表现明显较差。",
+        "mechanism": "当模型有效容量相对样本信息过大时，许多函数都能解释训练集，学习过程可能选择到依赖偶然细节而非稳定规律的函数。",
+        "boundary": "训练误差低并不自动等于过拟合；必须结合独立验证或测试表现、数据分布和评价流程判断。",
+        "relatedConcepts": [
+          "欠拟合",
+          "泛化误差",
+          "经验风险",
+          "方差"
+        ]
+      },
+      {
+        "term": "泛化差距",
+        "definition": "训练集性能与独立验证或测试集性能之间的差异，常用训练误差与验证误差之差来观察。",
+        "mechanism": "训练数据同时参与参数拟合，训练误差通常偏乐观；独立数据揭示模型对未见样本的表现，两者差距过大是高方差或过拟合信号。",
+        "boundary": "差距大小会受样本量、划分方式、分布漂移和指标噪声影响，不能脱离置信区间与业务代价机械比较。",
+        "relatedConcepts": [
+          "训练误差",
+          "验证误差",
+          "分布漂移",
+          "学习曲线"
+        ]
+      },
+      {
+        "term": "模型复杂度与有效容量",
+        "definition": "模型复杂度描述可表示函数的丰富程度；有效容量还受到优化过程、正则化强度、训练时长和数据等因素共同影响。",
+        "mechanism": "提高多项式阶数、树深、隐藏单元或自由参数通常扩大候选函数集合，使训练集更易被精确拟合，也可能增加对噪声的敏感性。",
+        "boundary": "参数数量不是唯一容量指标，现代过参数化模型还可能出现隐式正则化或双下降；本题采用基础课程的经典容量—泛化框架。",
+        "relatedConcepts": [
+          "假设空间",
+          "VC维",
+          "偏差—方差权衡",
+          "双下降"
+        ]
+      },
+      {
+        "term": "正则化",
+        "definition": "对学习算法施加旨在降低泛化误差的修改，例如参数范数惩罚、约束、早停、随机失活或数据增强。",
+        "mechanism": "以J̃等于训练目标加λ乘惩罚项为例，惩罚抑制不必要的大权重或复杂解，降低有效容量与估计方差。",
+        "boundary": "正则化强度过弱可能仍过拟合，过强则会欠拟合；它降低风险但不能在未知分布和有限样本下绝对保证泛化。",
+        "relatedConcepts": [
+          "L1正则化",
+          "L2正则化",
+          "权重衰减",
+          "早停"
+        ]
+      },
+      {
+        "term": "交叉验证",
+        "definition": "把可用训练数据划分为若干折，轮流用部分折训练、其余折验证，再汇总多个验证分数的评估与选择方法。",
+        "mechanism": "每个样本可在不同轮次承担训练或验证角色，模型与超参数依据折外表现比较，降低依赖一次偶然划分或训练分数的风险。",
+        "boundary": "交叉验证不直接限制模型参数；若用同一CV结果反复调参，仍需保留未触碰的最终测试集，并按时间、群组或分层结构选择正确切分器。",
+        "relatedConcepts": [
+          "K折交叉验证",
+          "模型选择",
+          "超参数搜索",
+          "数据泄漏"
+        ]
+      },
+      {
+        "term": "训练样本量",
+        "definition": "用于估计模型参数或决策规则的有效、独立且有代表性的样本数量。",
+        "mechanism": "在同分布和质量可靠的前提下，样本增多通常改善对真实分布的覆盖，降低估计方差，使复杂模型不必依赖少数偶然点。",
+        "boundary": "复制旧样本、加入错标数据或采集自错误分布不等于有效增样；高偏差模型也可能从更多同类数据中获益很小。",
+        "relatedConcepts": [
+          "样本复杂度",
+          "数据增强",
+          "代表性",
+          "有效样本量"
+        ]
+      },
+      {
+        "term": "偏差—方差权衡",
+        "definition": "模型过简单时偏差通常较高，模型过灵活时对训练样本扰动更敏感、方差可能较高；泛化需要在两者之间取得平衡。",
+        "mechanism": "经典容量曲线中，增加复杂度先减少欠拟合并降低验证误差，超过合适容量后方差与泛化差距上升，使验证误差形成U形。",
+        "boundary": "这是一种诊断框架而非每个现代模型的严格单调定律，真实结果还取决于优化、隐式正则化、数据规模和噪声。",
+        "relatedConcepts": [
+          "欠拟合",
+          "过拟合",
+          "验证曲线",
+          "模型容量"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "正则化的定义目标就是降低测试或泛化误差，常通过惩罚项、约束或训练策略降低有效容量与方差。它可能需要调节强度且不提供绝对保证，但在本题的基础分类中属于缓解过拟合的操作，不符合“不能避免”的唯一选项。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "交叉验证让模型在每轮未参与拟合的数据上接受检验，并可结合网格搜索选择泛化更好的超参数。它主要负责评估与选择而非直接惩罚参数，但能发现高训练分、低验证分的过拟合并避免只按训练分数选模，因此在本题语境中属于管理过拟合风险的手段。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "对高方差问题，增加同分布、标签可靠且有代表性的训练样本通常改善覆盖、降低估计方差并缩小泛化差距。若新增数据重复、错标或分布不匹配则未必有效，所以它是有条件的常用缓解方法，而不是无条件保证；仍不属于本题要找的反方向操作。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "correct",
+        "reason": "增加参数、阶数、树深或隐藏单元通常提高模型容量。没有同时增加有效数据或加强正则化时，更高容量更容易记忆训练集及噪声，使训练误差下降而验证误差回升，因此单独增加模型复杂度不能避免过拟合，反而通常推高风险。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "训练误差与验证误差",
+      "偏差—方差权衡",
+      "模型容量与假设空间",
+      "正则化强度选择",
+      "K折交叉验证",
+      "学习曲线与验证曲线",
+      "数据代表性与分布漂移",
+      "超参数搜索与独立测试集"
+    ],
+    "commonPitfalls": [
+      "把“避免”理解成绝对保证。有限数据下A、B、C都只能降低、识别或管理风险；单选题实际考查的是哪项不属于防过拟合方向。",
+      "把交叉验证误认为会自动修改参数。它提供折外评估与选择信号，真正的容量控制仍由模型、正则化和训练流程完成。",
+      "认为数据越多一定越好。只有新增样本质量可靠、覆盖目标分布且不发生泄漏时，样本量才形成有效信息。",
+      "看到训练误差继续下降就认定模型更好。过拟合区中训练误差仍可下降，而验证误差已经回升。",
+      "把复杂模型永远等同于过拟合。复杂度只是风险因素，充足数据、恰当正则化与优化可能让大型模型良好泛化；本题针对的是不加约束地增加复杂度这一操作。"
+    ],
+    "memoryAid": "一看差距：训练好、验证差是过拟合；二看方向：正则化压容量，交叉验证做折外检查，增样本补信息；只有裸增复杂度把容量继续推高，所以选D。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q105-evidence-01",
+      "sourceId": "goodfellow-ch5-capacity-slides-q105",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.deeplearningbook.org/slides/05_ml.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 4,
+        "sectionTitle": "Figure 5.3 Generalization and Capacity"
+      },
+      "excerpt": "Generalization and Capacity\nOptimal Capacity\nCapacity\nError\nUnderfitting zone\nOverfitting zone\nGeneralization gap\nTraining error\nGeneralization error",
+      "excerptSha256": "sha256:a00bc2191ee00dadac39ae4218d9c1055360571c109243f12307f2002c50a54a",
+      "sourceArtifactSha256": "sha256:a459cf5b4887dc33b1d8d07f9fc7e5b6d300cd997510bda05da3efbb0f92851e",
+      "localRelativePath": "data/ai-trainer-content/questions/q105/evidence/deep-learning-book-ch5-slides.txt",
+      "retrievedAt": "2026-07-16T06:34:04.2267107+08:00",
+      "usageBoundary": "用于经典容量—误差图中的欠拟合区、最佳容量、过拟合区和泛化差距关系；不据此断言所有现代过参数化模型都遵循单一U形曲线。",
+      "supportsClaims": [
+        "复杂度超过合适范围后进入过拟合区",
+        "训练误差与泛化误差随容量变化不同",
+        "D 增加复杂度可能扩大泛化差距"
+      ]
+    },
+    {
+      "evidenceId": "q105-evidence-02",
+      "sourceId": "goodfellow-ch5-capacity-slides-q105",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.deeplearningbook.org/slides/05_ml.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 5,
+        "sectionTitle": "Figure 5.4 Training Set Size"
+      },
+      "excerpt": "Training Set Size\nNumber of training examples\nError (MSE)\nBayes error\nTrain (quadratic)\nTest (quadratic)\nTest (optimal capacity)\nTrain (optimal capacity)\nOptimal capacity (polynomial degree)",
+      "excerptSha256": "sha256:f1c75475eb0e084e41c8a23416fd644330f252b9f0b71330b65dcde93fde2169",
+      "sourceArtifactSha256": "sha256:a459cf5b4887dc33b1d8d07f9fc7e5b6d300cd997510bda05da3efbb0f92851e",
+      "localRelativePath": "data/ai-trainer-content/questions/q105/evidence/deep-learning-book-ch5-slides.txt",
+      "retrievedAt": "2026-07-16T06:34:04.2267107+08:00",
+      "usageBoundary": "用于说明训练样本数量、训练/测试误差和可支持的最佳容量之间存在关系；图中多项式示例不代表所有任务的具体数值。",
+      "supportsClaims": [
+        "C 训练样本量影响泛化表现",
+        "数据规模与可用模型容量需要匹配",
+        "学习曲线可判断增样是否值得"
+      ]
+    },
+    {
+      "evidenceId": "q105-evidence-03",
+      "sourceId": "goodfellow-ch5-capacity-slides-q105",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.deeplearningbook.org/slides/05_ml.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 6,
+        "sectionTitle": "Figure 5.5 Weight Decay"
+      },
+      "excerpt": "Weight Decay\nUnderfitting (Excessive λ)\nAppropriate weight decay (Medium λ)\nOverfitting (λ → 0)",
+      "excerptSha256": "sha256:14743135113018dc2e1028d4e907a0df271331e4d27b8ec98ced53ce5516ce10",
+      "sourceArtifactSha256": "sha256:a459cf5b4887dc33b1d8d07f9fc7e5b6d300cd997510bda05da3efbb0f92851e",
+      "localRelativePath": "data/ai-trainer-content/questions/q105/evidence/deep-learning-book-ch5-slides.txt",
+      "retrievedAt": "2026-07-16T06:34:04.2267107+08:00",
+      "usageBoundary": "用于权重衰减强度过小、适中和过大的教学对比；不把某个固定λ值推广到所有模型。",
+      "supportsClaims": [
+        "A 正则化可调节有效容量",
+        "适当权重衰减可缓解过拟合",
+        "正则化过强也可能欠拟合"
+      ]
+    },
+    {
+      "evidenceId": "q105-evidence-04",
+      "sourceId": "goodfellow-ch8-high-capacity-q105",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.deeplearningbook.org/contents/optimization.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "8.1.1 Empirical Risk Minimization"
+      },
+      "excerpt": "Nonetheless, empirical risk minimization is prone to overfitting. Models with high capacity can simply memorize the training set.",
+      "excerptSha256": "sha256:274912a92ace82dfb2d3524f8a465ce028120766fb4df219c5a7b0e82a653351",
+      "sourceArtifactSha256": "sha256:e02efff12df7e624c316fbd1c7a6ab90c2e1df6cdf4cb41b9fdcaccab0a5c6b2",
+      "localRelativePath": "data/ai-trainer-content/questions/q105/evidence/deep-learning-book-ch8-overfitting.txt",
+      "retrievedAt": "2026-07-16T06:34:04.2267107+08:00",
+      "usageBoundary": "用于高容量模型可记忆训练集的直接机制；不宣称参数数量在所有架构、数据规模和正则化条件下都必然提高测试误差。",
+      "supportsClaims": [
+        "D 高容量增加记忆训练集的能力",
+        "经验风险最小化存在过拟合风险",
+        "单独增加复杂度不是防过拟合措施"
+      ]
+    },
+    {
+      "evidenceId": "q105-evidence-05",
+      "sourceId": "goodfellow-ch7-regularization-data-q105",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.deeplearningbook.org/contents/regularization.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Chapter 7 introduction"
+      },
+      "excerpt": "Many strategies used in machine learning are explicitly designed to reduce the test error, possibly at the expense of increased training error. These strategies are known collectively as regularization.",
+      "excerptSha256": "sha256:354db8a1bdd2066e39d7b767cabc872cd6a68b9dcc27e316768c28231e9f800f",
+      "sourceArtifactSha256": "sha256:61f406f7cd3a7284297fdffa06e317477e3e4760a942fd5fdbf62458e2c27fd8",
+      "localRelativePath": "data/ai-trainer-content/questions/q105/evidence/deep-learning-book-ch7-regularization.txt",
+      "retrievedAt": "2026-07-16T06:34:04.2267107+08:00",
+      "usageBoundary": "用于正则化面向测试误差的总体目的；不把训练误差上升视为必然，也不保证任意正则化设置都有效。",
+      "supportsClaims": [
+        "A 正则化旨在改善测试表现",
+        "正则化属于泛化控制策略",
+        "训练误差最低不是唯一目标"
+      ]
+    },
+    {
+      "evidenceId": "q105-evidence-06",
+      "sourceId": "goodfellow-ch7-regularization-data-q105",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.deeplearningbook.org/contents/regularization.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Regularization definition recalled from section 5.2.2"
+      },
+      "excerpt": "In section 5.2.2, we defined regularization as “any modification we make to a learning algorithm that is intended to reduce its generalization error but not its training error.”",
+      "excerptSha256": "sha256:de93332f6b4ccdd8ff9040ea8a72b14000d7fd2d956129175a7f4b0b5eb430e5",
+      "sourceArtifactSha256": "sha256:61f406f7cd3a7284297fdffa06e317477e3e4760a942fd5fdbf62458e2c27fd8",
+      "localRelativePath": "data/ai-trainer-content/questions/q105/evidence/deep-learning-book-ch7-regularization.txt",
+      "retrievedAt": "2026-07-16T06:34:04.2267107+08:00",
+      "usageBoundary": "用于正则化的目的性定义；“intended”表示设计目标而非对未知数据性能的绝对保证。",
+      "supportsClaims": [
+        "A 正则化以降低泛化误差为目标",
+        "正则化与单纯降低训练误差不同",
+        "A 不属于本题反方向操作"
+      ]
+    },
+    {
+      "evidenceId": "q105-evidence-07",
+      "sourceId": "goodfellow-ch7-regularization-data-q105",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.deeplearningbook.org/contents/regularization.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "7.4 Dataset Augmentation"
+      },
+      "excerpt": "The best way to make a machine learning model generalize better is to train it on more data.",
+      "excerptSha256": "sha256:e17b4e9e490ff767f50a436f330fa4b2e06502a96a1bda1c1e2d3f04dc33a6b0",
+      "sourceArtifactSha256": "sha256:61f406f7cd3a7284297fdffa06e317477e3e4760a942fd5fdbf62458e2c27fd8",
+      "localRelativePath": "data/ai-trainer-content/questions/q105/evidence/deep-learning-book-ch7-regularization.txt",
+      "retrievedAt": "2026-07-16T06:34:04.2267107+08:00",
+      "usageBoundary": "用于更多有效数据通常改善泛化的方向判断；新增样本仍需相关、代表性充分且标签可靠，不能用重复或错分布数据机械外推。",
+      "supportsClaims": [
+        "C 增加有效训练样本通常改善泛化",
+        "数据量是控制过拟合的重要条件",
+        "C 与提高未约束容量方向不同"
+      ]
+    },
+    {
+      "evidenceId": "q105-evidence-08",
+      "sourceId": "sklearn-cross-validation-q105",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/modules/cross_validation.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "3.1 Cross-validation introduction"
+      },
+      "excerpt": "Learning the parameters of a prediction function and testing it on the same data is a methodological mistake: a model that would just repeat the labels of the samples that it has just seen would have a perfect score but would fail to predict anything useful on yet-unseen data.",
+      "excerptSha256": "sha256:6db4d57af23ee663bcb72c4cf441abef2590b2bc333a777b0903d29e84a33c65",
+      "sourceArtifactSha256": "sha256:ae3bbae5e665cc52c0570f8c5389766e5ff2ba46397e7fee517d16c201367c91",
+      "localRelativePath": "data/ai-trainer-content/questions/q105/evidence/sklearn-cross-validation.txt",
+      "retrievedAt": "2026-07-16T06:34:04.2267107+08:00",
+      "usageBoundary": "用于说明同一数据既训练又测试会得到虚高结果；不把一次简单留出等同于完整交叉验证流程。",
+      "supportsClaims": [
+        "独立验证数据用于揭示泛化问题",
+        "只看训练分数会掩盖过拟合",
+        "B 交叉验证有折外评估价值"
+      ]
+    },
+    {
+      "evidenceId": "q105-evidence-09",
+      "sourceId": "sklearn-cross-validation-q105",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/modules/cross_validation.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Basic k-fold cross-validation procedure"
+      },
+      "excerpt": "A model is trained using k-1 of the folds as training data; the resulting model is validated on the remaining part of the data (i.e., it is used as a test set to compute a performance measure such as accuracy).",
+      "excerptSha256": "sha256:764195c47087caf853cf8b7b350d9242a6ee7a741369b3b6674ac1064f3f7cae",
+      "sourceArtifactSha256": "sha256:ae3bbae5e665cc52c0570f8c5389766e5ff2ba46397e7fee517d16c201367c91",
+      "localRelativePath": "data/ai-trainer-content/questions/q105/evidence/sklearn-cross-validation.txt",
+      "retrievedAt": "2026-07-16T06:34:04.2267107+08:00",
+      "usageBoundary": "用于K折训练与验证角色轮换；i.i.d. K折并不适用于所有时间序列、群组相关或分布漂移场景。",
+      "supportsClaims": [
+        "B 交叉验证轮换训练折与验证折",
+        "验证分数来自该轮未参与训练的数据",
+        "折外评价可暴露训练—验证差距"
+      ]
+    },
+    {
+      "evidenceId": "q105-evidence-10",
+      "sourceId": "sklearn-cross-validation-q105",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/modules/cross_validation.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "3.1.4 Cross validation and model selection"
+      },
+      "excerpt": "Cross validation iterators can also be used to directly perform model selection using Grid Search for the optimal hyperparameters of the model.",
+      "excerptSha256": "sha256:909d8296ae132c1b38e8dd48cd94079233faa537ffc4ff654da9fcba7d6674fd",
+      "sourceArtifactSha256": "sha256:ae3bbae5e665cc52c0570f8c5389766e5ff2ba46397e7fee517d16c201367c91",
+      "localRelativePath": "data/ai-trainer-content/questions/q105/evidence/sklearn-cross-validation.txt",
+      "retrievedAt": "2026-07-16T06:34:04.2267107+08:00",
+      "usageBoundary": "用于交叉验证辅助网格搜索与模型选择；反复使用CV调参会使该分数参与选择，最终泛化仍需独立测试集评估。",
+      "supportsClaims": [
+        "B 交叉验证可辅助选择超参数",
+        "模型选择可避免只按训练误差选复杂模型",
+        "交叉验证是评估选择机制而非正则项"
+      ]
+    },
+    {
+      "evidenceId": "q105-evidence-11",
+      "sourceId": "sklearn-learning-curves-q105",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/modules/learning_curve.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "3.5.1 Validation curve"
+      },
+      "excerpt": "If the training score is high and the validation score is low, the estimator is overfitting and otherwise it is working very well.",
+      "excerptSha256": "sha256:096ce5d0593ae911782fd82f9a21b6c233f146650107aa634f852bbad946e891",
+      "sourceArtifactSha256": "sha256:e17eefd7fd4f9ae4373bf919687a7b8d517f6161c8a4b21700001c73c1e0e982",
+      "localRelativePath": "data/ai-trainer-content/questions/q105/evidence/sklearn-learning-curve.txt",
+      "retrievedAt": "2026-07-16T06:34:04.2267107+08:00",
+      "usageBoundary": "用于训练分数高而验证分数低这一过拟合诊断；实际诊断还需考虑指标方向、置信区间和数据分布。",
+      "supportsClaims": [
+        "过拟合表现为训练与验证性能分离",
+        "验证曲线可识别容量过高",
+        "板书训练误差与验证误差曲线有依据"
+      ]
+    },
+    {
+      "evidenceId": "q105-evidence-12",
+      "sourceId": "sklearn-learning-curves-q105",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/modules/learning_curve.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "3.5.2 Learning curve"
+      },
+      "excerpt": "Adding more training samples will most likely increase generalization.",
+      "excerptSha256": "sha256:95e5648bfaf68f6aa5b2e5c38d4bc61a3647b8691138837cd341e551e672c1b0",
+      "sourceArtifactSha256": "sha256:e17eefd7fd4f9ae4373bf919687a7b8d517f6161c8a4b21700001c73c1e0e982",
+      "localRelativePath": "data/ai-trainer-content/questions/q105/evidence/sklearn-learning-curve.txt",
+      "retrievedAt": "2026-07-16T06:34:04.2267107+08:00",
+      "usageBoundary": "用于官方SVM学习曲线中的高方差情形；不把该示例扩展为重复、噪声、错标或分布不一致数据也必然有益。",
+      "supportsClaims": [
+        "C 在高方差条件下增样常改善泛化",
+        "学习曲线可判断增样收益",
+        "增加有效样本属于缓解方向"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "训练误差与验证误差分离",
+        "teachingPurpose": "让学习者先用可观察信号识别过拟合，而不是只凭模型大小猜测。",
+        "visualElement": "顶部坐标图用蓝色下降曲线表示训练误差、橙色U形曲线表示验证误差，并在右侧标出泛化差距扩大。"
+      },
+      {
+        "concept": "最佳复杂度与过拟合区",
+        "teachingPurpose": "说明复杂度并非越高越好，超过合适容量后验证误差可回升。",
+        "visualElement": "虚线标出最佳复杂度，左侧标欠拟合，右侧淡红区域标过拟合，横轴指向模型复杂度增加。"
+      },
+      {
+        "concept": "正则化降低有效容量",
+        "teachingPurpose": "解释A为何属于过拟合缓解方向，并展示真实目标函数结构。",
+        "visualElement": "A卡写出J̃(θ)=J训练(θ)+λΩ(θ)，以盾牌、权重收缩柱和箭头表示约束有效容量。"
+      },
+      {
+        "concept": "交叉验证折外评估与选择",
+        "teachingPurpose": "说明B主要用于发现和选择，而不是把交叉验证误当作参数惩罚。",
+        "visualElement": "B卡用数据块、K折轮换箭头、验证清单和齿轮组成训练集→折轮换→验证分数→选超参数流程。"
+      },
+      {
+        "concept": "增加代表性训练样本",
+        "teachingPurpose": "说明C在高方差问题中为何通常改善覆盖并稳定泛化，同时保留条件边界。",
+        "visualElement": "C卡用稀疏散点到更多同分布密集散点的对比，并写出覆盖更充分→方差下降→泛化更稳。"
+      },
+      {
+        "concept": "增加模型复杂度的风险链",
+        "teachingPurpose": "把D从操作名称展开为参数/阶数、容量、噪声拟合和验证误差之间的因果过程。",
+        "visualElement": "D卡用参数/阶数↑→容量↑→拟合噪声→验证误差↑的四段箭头，配红框、警告符号和唯一答案勾。"
+      },
+      {
+        "concept": "四个选项的职责差异",
+        "teachingPurpose": "避免把正则化、评估选择、增样和增容量混为一谈。",
+        "visualElement": "底部四张等宽卡分别标A可缓解、B可发现并辅助选择、C常可缓解、D不能避免；只有D有答案勾。"
+      },
+      {
+        "concept": "风险缓解不等于绝对保证",
+        "teachingPurpose": "修正题干绝对措辞可能带来的误解，并强调增样的分布与代表性条件。",
+        "visualElement": "最下方板书注明A/B/C降低风险或帮助识别，并非绝对保证；样本需同分布且有代表性。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.deeplearningbook.org/slides/05_ml.pdf",
+          "decision": "rejected",
+          "reason": "官方讲义分别提供容量—误差、训练集规模和权重衰减图，但内容分散在三页且未包含交叉验证流程与本题四选项的一体化定位，不能直接作为单张完整解析图。"
+        },
+        {
+          "sourceUrl": "https://scikit-learn.org/stable/auto_examples/model_selection/plot_underfitting_overfitting.html",
+          "decision": "rejected",
+          "reason": "官方示例清楚展示不同多项式阶数与交叉验证误差，但没有正则化和样本量机制，也无法在一张图中解释A至D的职责边界。"
+        },
+        {
+          "sourceUrl": "https://scikit-learn.org/stable/modules/learning_curve.html",
+          "decision": "rejected",
+          "reason": "官方页面提供验证曲线与学习曲线，可支持诊断和增样，但不包含正则化目标函数、K折操作流程与增加复杂度的完整因果链。"
+        }
+      ],
+      "rejectionSummary": "已找到多个权威课程图和官方示例，但没有单张现成课件同时覆盖训练/验证误差随复杂度变化、正则化、交叉验证、样本量以及四选项定位。为避免拼贴导致层级割裂，依据这些来源生成统一的板书教学图。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "q105-overfitting-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q105/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q105/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:61a1aeeb908507b130554cc3fc2228aab265e4d85953d3471a8fe676dbec973c",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q105-teaching.webp",
+    "publishedWebpSha256": "sha256:e5fbdfb1ba9f366128d139a79326a1b423ac66ba0d3dec0043a2b1916c06cebc",
+    "instructionalSummary": "1600×1000板书先用训练误差下降、验证误差U形和最佳复杂度解释过拟合区，再把A正则化、B交叉验证、C增加训练样本、D增加模型复杂度分别展开为公式、K折流程、样本密度对比和风险因果链。图中只有D被标为正确答案，并在结尾明确A/B/C是降低风险或帮助识别而非绝对保证。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "不可变输入、作者分析与封存盲答均声明同一输入哈希 sha256:0b7b0bc7179bf7cf25321bc76bf2bb4416effc46fef9a364d5e52680e2cbd6d1；题号、单选题型、题干与 A 至 D 四个选项一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "不可变输入、作者分析、封存盲答、十二条证据、提示词、PNG 源图、发布 WebP 与本复核文档均绑定第 105 题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份 author:q105-overfitting-mitigation-20260716 与复核者身份 reviewer:q105-zero-contact-blind-20260716 不同；复核者在读取作者分析前已封存独立答案 D、high 置信度及零接触声明。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A 正则化、B 交叉验证、C 增加训练样本、D 增加模型复杂度均有逐项机制与条件分析。A 降低有效容量，B 以折外数据评估并辅助选模，C 在新增数据同分布、可靠且有代表性时通常降低高方差，D 单独提高容量并增强记忆训练噪声的能力；只有 D 不是避免过拟合的操作。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "过拟合、泛化差距、模型复杂度与有效容量、正则化、交叉验证、训练样本量及偏差—方差权衡均给出定义、机制、边界和关联概念；明确参数数量不是唯一容量指标，也未把经典 U 形验证曲线表述为现代过参数化模型的普遍定律。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "十二条证据均关联 source catalog 中五个有效 sourceId，具有官方 HTTPS 地址、页码或章节定位、连续短摘录、摘录哈希、本地工件哈希、检索时间、用途边界和支持主张。逐条复算十二个 excerptSha256、五个本地证据工件 SHA-256，并核对 source catalog 的路径及 artifactSha256，全部一致。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "Deep Learning 教材官方课件直接展示容量增加时的训练误差、泛化误差、最佳容量与过拟合区，训练集规模关系及权重衰减强度边界；教材正文明确高容量模型可记忆训练集、正则化旨在降低测试或泛化误差、更多有效数据通常改善泛化。scikit-learn 官方文档直接说明同数据训练与测试的错误、K 折折外验证、交叉验证辅助网格选模，以及训练分数高而验证分数低的过拟合信号和高方差示例中的增样收益。十二条证据共同支持 D，并完整支撑 A、B、C 的条件边界。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "正式板书完整绑定训练误差与验证误差曲线、最佳复杂度、欠拟合区、过拟合区、正则化目标、K 折流程、同分布增样、容量与噪声拟合因果链及 A 至 D 四项职责；流程、比较、实体、数据关系和箭头均可见。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "提示词、PNG 源图和发布 WebP 均存在且可解码；两图均为 1600×1000。PNG 实算哈希为 sha256:61a1aeeb908507b130554cc3fc2228aab265e4d85953d3471a8fe676dbec973c，WebP 实算哈希为 sha256:e5fbdfb1ba9f366128d139a79326a1b423ac66ba0d3dec0043a2b1916c06cebc，与作者分析一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "已按原始分辨率逐字核对 PNG 与 WebP：蓝色训练误差随复杂度下降，橙色验证误差在最佳复杂度后回升，右侧训练—验证差距扩大；A 的目标函数表现正则化约束，B 的 K 折流程表现折外评估与选择，C 明示更多同分布样本使方差下降，D 的参数或阶数增加经容量上升与拟合噪声指向验证误差上升。只有 D 标为正确，底部同时声明 A、B、C 并非绝对保证及样本须同分布且有代表性；未发现乱码、断箭头或公式关系错误。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "原答案、作者 proposedAnswer、作者 gradingAnswer、D 项解析、推理结论、记忆口诀、板书结论与封存独立答案均指向 D，answerComparison 为 agrees。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者记录 correction.required=false、originalAnswer=D、newAnswer=D；原答案与封存独立判断一致。虽然 B 主要是评估与选择而非直接正则化，C 的效果也依赖数据条件，但两项仍是基础题语境中的过拟合管理方向，不构成答案纠正或第三方裁决理由。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "分析、证据、提示词和视觉说明仅使用公开教学资料、普通教育文本与仓库相对资产路径；未发现 HTML 脚本、敏感凭据、Cookie、密钥、父目录跳转、危险 URL 或可执行注入。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:78aa1ed025c4d7cfd036b603996dafaa330b59a3d2de701bd4eb97b049141d02",
+    "independentAnswerContentHash": "sha256:c3522be67a2658371b93cf5082fccb4b41918258f8ed5363509bb86eda624065",
+    "reviewContentHash": "sha256:cc606f08f4fb037766fc36e110ed633f9e64338a088ae465b0d1c07b8f647ee7",
+    "reviewedContentHash": "sha256:78aa1ed025c4d7cfd036b603996dafaa330b59a3d2de701bd4eb97b049141d02",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-16T07:00:34.7326084+08:00"
+}

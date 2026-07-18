@@ -1,0 +1,11 @@
+Crawlers are automated clients. Search engines, for instance, have crawlers to recursively traverse links for indexing as defined in [RFC8288].
+
+This document specifies the rules originally defined by the "Robots Exclusion Protocol" [ROBOTSTXT] that crawlers are requested to honor when accessing URIs.
+
+These rules are not a form of access authorization.
+
+These lines indicate whether accessing a URI that matches the corresponding path is allowed or disallowed.
+
+If the crawler successfully downloads the robots.txt file, the crawler MUST follow the parseable rules.
+
+The Robots Exclusion Protocol is not a substitute for valid content security measures.

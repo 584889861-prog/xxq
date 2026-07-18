@@ -1,0 +1,373 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 100,
+  "inputContentHash": "sha256:4699d815a97696bc0c9ed299725e3928cb2958fd3c2041ec1a1d0b007e225f8e",
+  "authorAgent": "author:q100-risk-function-average-prediction-20260716",
+  "classification": {
+    "chapter": "机器学习与深度学习",
+    "knowledgePoint": "风险函数与平均预测质量",
+    "secondaryChapter": "损失函数、经验风险、期望风险与决策函数的职责边界",
+    "difficulty": "容易",
+    "tags": [
+      "统计学习",
+      "损失函数",
+      "风险函数",
+      "期望风险",
+      "经验风险",
+      "决策函数",
+      "数据分布",
+      "模型评价",
+      "经验风险最小化"
+    ]
+  },
+  "answerDecision": {
+    "originalAnswer": "B",
+    "proposedAnswer": "B",
+    "gradingAnswer": "B",
+    "status": "confirmed",
+    "reason": "在统计学习的标准定义中，损失函数 L(y,f(x)) 对单个样本或一次预测给出损失；风险函数 R(f)=E_{(X,Y)~P}[L(Y,f(X))] 则把该损失对真实数据分布取期望，因此度量的是平均意义下模型预测的好坏。决策函数 f 负责把输入映射为预测，不负责对预测质量求平均；‘输入函数’不是本题所述的模型评价概念。故 B 与题干直接对应，原答案唯一且无需修正。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "B",
+      "newAnswer": "B",
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "本题考查模型评价的层级：决策函数产生预测，损失函数评价一次预测，风险函数把损失在数据分布上取期望，从而评价平均预测质量。",
+    "reasoningSteps": [
+      "先抓限定词‘平均意义下’。它要求的不是一次预测值，也不是一个样本的损失，而是把许多可能样本上的损失汇总后的总体评价。",
+      "设监督学习样本为 (x,y)，决策函数 f 接收 x 并给出预测 f(x)。f 的职责是建立输入到输出的映射，因此它产生预测，但不直接表示预测好坏的平均程度。",
+      "给定真实标签 y 和预测 f(x)，损失函数产生单样本标量 L(y,f(x))。这个值描述当前这一次预测偏离目标的程度。",
+      "如果只在训练集 S={(x_i,y_i)}_{i=1}^n 上求平均，得到经验风险 R_emp(f)=(1/n)∑_{i=1}^n L(y_i,f(x_i))。它可由有限训练数据计算，是未知总体风险的样本近似。",
+      "如果把单样本损失对真实数据联合分布 P(X,Y) 取期望，得到风险函数 R(f)=E_{(X,Y)~P}[L(Y,f(X))]。期望正是‘平均意义’的数学表达。",
+      "风险函数还是关于模型/决策函数 f 的函数：输入一个候选 f，输出其总体平均损失。风险越小，模型在该分布上的平均预测表现越好。",
+      "教材定义直接把 risk function 称为 expected loss；同一框架把 empirical risk 写成给定样本上损失的算术平均，说明总体期望与训练集平均不是同一个对象。",
+      "排除 A：决策函数 f:X→Y 决定如何从输入得到预测，它是被风险函数评价的对象，而不是平均评价量本身。",
+      "排除 C：损失函数首先度量单个样本或一次预测的好坏；只有进一步对数据分布取期望，才形成题干所说的平均评价。",
+      "排除 D：‘输入函数’不是这组统计学习评价概念中的标准答案。即使把它理解为输入变换或特征映射，它也处理输入，不会对预测损失求期望。",
+      "检查可能混淆：经验风险同样含‘平均’，但它是有限训练样本上的平均，且不在选项中；题干采用教材中的固定表述，指向风险函数这一总体期望概念。",
+      "完成唯一性检查：四项中只有 B 同时满足‘度量好坏’和‘平均意义’两个条件，因此答案唯一。"
+    ],
+    "terminology": [
+      {
+        "term": "决策函数",
+        "definition": "把输入映射为预测输出或决策的函数，常写为 f:X→Y 或 ŷ=f(x)。",
+        "mechanism": "对具体输入 x 计算模型预测 f(x)，再把预测与真实目标 y 交给损失函数评价。",
+        "boundary": "决策函数负责产生预测，是风险函数的被评价对象；它本身不等于损失，也不表示损失的平均值。",
+        "relatedConcepts": ["预测器", "假设", "模型", "判别规则"]
+      },
+      {
+        "term": "损失函数",
+        "definition": "衡量一个样本上预测与目标之间不一致程度的函数，监督学习中常写为 L(y,f(x))。",
+        "mechanism": "输入真实目标 y 与模型预测 f(x)，输出一个通常非负的标量损失；平方损失、对数损失和 0-1 损失是常见实例。",
+        "boundary": "单样本损失尚未对训练集或真实分布求平均；损失函数的具体形式会随任务和训练目标变化。",
+        "relatedConcepts": ["单样本误差", "平方损失", "对数损失", "0-1损失"]
+      },
+      {
+        "term": "风险函数",
+        "definition": "给定数据分布时，模型损失的期望，常写为 R(f)=E_{(X,Y)~P}[L(Y,f(X))]。",
+        "mechanism": "把每个可能样本上的损失按其在 P(X,Y) 中的概率加权平均，得到候选模型 f 的总体评价标量。",
+        "boundary": "风险依赖模型、损失函数和数据分布；没有说明这三者时，单独比较风险数值缺少完整语境。",
+        "relatedConcepts": ["期望风险", "总体风险", "真实风险", "泛化误差"]
+      },
+      {
+        "term": "经验风险",
+        "definition": "有限训练样本上单样本损失的算术平均，常写为 R_emp(f)=(1/n)∑_i L(y_i,f(x_i))。",
+        "mechanism": "用训练数据构成的经验分布替代未知真实分布，从而得到可计算、可优化的目标。",
+        "boundary": "经验风险小不必然意味着真实风险小；模型容量过高、样本偏差或分布变化都可能造成泛化差距。",
+        "relatedConcepts": ["训练误差", "经验分布", "经验风险最小化", "过拟合"]
+      },
+      {
+        "term": "期望风险",
+        "definition": "风险函数的强调性称呼，突出损失是对数据生成分布取数学期望。",
+        "mechanism": "离散情形按概率加权求和，连续情形按密度积分；二者都表达长期平均预测损失。",
+        "boundary": "期望风险通常无法从有限样本精确知道，因为真实数据分布往往未知；训练时常使用经验风险或代理目标。",
+        "relatedConcepts": ["概率期望", "数据分布", "总体平均", "泛化"]
+      },
+      {
+        "term": "数据分布 P(X,Y)",
+        "definition": "描述输入 X 与目标 Y 联合产生规律的概率分布。",
+        "mechanism": "它决定哪些样本常见以及各样本损失在总体平均中的权重，是风险函数取期望的依据。",
+        "boundary": "学习系统通常只观察来自该分布的有限样本，而不知道分布的完整形式；训练分布与部署分布也可能不一致。",
+        "relatedConcepts": ["联合分布", "独立同分布", "分布偏移", "经验分布"]
+      },
+      {
+        "term": "风险最小化",
+        "definition": "在候选模型集合中选择使期望风险尽可能小的模型的原则。",
+        "mechanism": "理想目标是 f*=argmin_f R(f)；真实分布未知时，常转而最小化经验风险或带正则项的代理目标。",
+        "boundary": "直接最小化真实风险通常不可行；经验风险最小化能否泛化还取决于样本量、模型容量、正则化和分布假设。",
+        "relatedConcepts": ["经验风险最小化", "结构风险最小化", "正则化", "模型选择"]
+      },
+      {
+        "term": "输入函数",
+        "definition": "本题选项中的非标准评价术语；在具体工程语境中可能被理解为输入变换、特征映射或数据读取函数。",
+        "mechanism": "若存在，它通常接收原始输入并执行转换或编码，再把结果交给模型。",
+        "boundary": "它不属于损失—经验风险—期望风险的标准评价链，也不定义模型预测好坏的总体平均。",
+        "relatedConcepts": ["输入变换", "特征映射", "预处理", "数据管道"]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "决策函数 f 把输入 x 映射成预测 f(x)，是被评价的模型或预测器；它不对预测损失求平均，因此不符合‘平均意义下’。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "correct",
+        "reason": "风险函数把单样本损失对数据分布取期望，即 R(f)=E[L(Y,f(X))]，正是平均意义下对模型预测好坏的度量。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "损失函数 L(y,f(x)) 首先评价一个样本或一次预测；它是风险函数被取期望的基础量，但自身尚未表达总体平均。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "输入函数不是这组统计学习评价概念中的标准术语；输入处理或特征变换不负责计算预测损失的分布期望。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "决策函数 f:X→Y",
+      "单样本损失 L(y,f(x))",
+      "经验风险 R_emp(f)",
+      "期望风险 R(f)",
+      "真实数据分布 P(X,Y)",
+      "经验风险最小化",
+      "风险最小化",
+      "泛化误差与过拟合",
+      "经验分布与真实分布",
+      "训练目标与评价目标的区别"
+    ],
+    "commonPitfalls": [
+      "看到‘预测’就选决策函数。决策函数负责给出预测，题干问的是怎样评价预测的平均好坏，职责不同。",
+      "把损失函数和风险函数当成同义词。损失是样本级量，风险是损失在数据分布上的期望。",
+      "认为‘平均’一定只指训练集平均。经验风险确实是训练集平均，但题干的固定定义指向总体期望风险；两者需按分布来源区分。",
+      "把经验风险等同于真实风险。前者由有限样本计算，后者依赖未知数据分布；二者之间可能存在泛化差距。",
+      "只记公式，不看函数的输入输出。决策函数输入 x 输出预测；损失函数输入预测与目标输出损失；风险函数输入模型并输出平均损失。",
+      "误认为风险越大表示模型越好。以损失为基础的风险通常越小越好，风险最小化选择平均损失较低的模型。",
+      "忽略损失函数的选择。相同模型在不同损失下可能有不同风险，因此风险不是脱离损失定义的绝对属性。",
+      "把‘输入函数’当作输入空间或特征函数的同义词。即使存在输入变换，它仍不承担预测质量的平均评价。"
+    ],
+    "memoryAid": "f 先预测，L 看一次；训练集求平均叫经验风险，真实分布取期望叫风险函数。题干一见‘平均意义下’，锁定 B 风险函数。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q100-evidence-01",
+      "sourceId": "huji-risk-expected-loss-q100",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/understanding-machine-learning-theory-algorithms.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 48,
+        "sectionTitle": "3.2.2 The Scope of Learning Problems Modeled"
+      },
+      "excerpt": "We now define the risk function to be the expected loss",
+      "excerptSha256": "sha256:0577ea4d8345fbf1598272809a0dcc0e64d603b3ef293d3f6517f366d0284cdc",
+      "sourceArtifactSha256": "sha256:f309ecd3a97ffcba9ef81b1ddcf01d126262263ab613441f114df24e65927f28",
+      "localRelativePath": "data/ai-trainer-content/questions/q100/evidence/huji-risk-function.txt",
+      "retrievedAt": "2026-07-16T05:34:14.0237835+08:00",
+      "usageBoundary": "用于风险函数的概念定义；后续公式给出期望所依据的分布和损失，不能只凭该短句忽略这些参数。",
+      "supportsClaims": [
+        "B 风险函数对应平均评价",
+        "风险是期望损失",
+        "C 损失是被平均的基础量"
+      ]
+    },
+    {
+      "evidenceId": "q100-evidence-02",
+      "sourceId": "huji-risk-expected-loss-q100",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/understanding-machine-learning-theory-algorithms.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 48,
+        "sectionTitle": "Equation 3.3"
+      },
+      "excerpt": "L_D(h) := E_{z∼D}[ℓ(h,z)].",
+      "excerptSha256": "sha256:00368b66eddbf6138ca7e558844a3af031524db0ecf33ddaf95ac2aab2c13b5e",
+      "sourceArtifactSha256": "sha256:f309ecd3a97ffcba9ef81b1ddcf01d126262263ab613441f114df24e65927f28",
+      "localRelativePath": "data/ai-trainer-content/questions/q100/evidence/huji-risk-function.txt",
+      "retrievedAt": "2026-07-16T05:34:14.0237835+08:00",
+      "usageBoundary": "公式中的 h 是预测器、z 是样本、D 是样本分布、ℓ 是损失；板书在监督学习中等价具体化为 f、(X,Y)、P 与 L。",
+      "supportsClaims": [
+        "风险函数对数据分布取期望",
+        "风险函数是关于模型的函数",
+        "平均意义由期望算子表达"
+      ]
+    },
+    {
+      "evidenceId": "q100-evidence-03",
+      "sourceId": "huji-risk-expected-loss-q100",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/understanding-machine-learning-theory-algorithms.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 48,
+        "sectionTitle": "3.2.2 The Scope of Learning Problems Modeled"
+      },
+      "excerpt": "Similarly, we define the empirical risk to be the expected loss over a given sample",
+      "excerptSha256": "sha256:0d4fd8d6f4b03603b071b8e11cda172869ede655c29407cacb03ac9ac18b35b4",
+      "sourceArtifactSha256": "sha256:f309ecd3a97ffcba9ef81b1ddcf01d126262263ab613441f114df24e65927f28",
+      "localRelativePath": "data/ai-trainer-content/questions/q100/evidence/huji-risk-function.txt",
+      "retrievedAt": "2026-07-16T05:34:14.0237835+08:00",
+      "usageBoundary": "用于区分给定有限样本上的经验风险与真实分布上的风险；不把二者数值视为必然相等。",
+      "supportsClaims": [
+        "经验风险来自给定样本",
+        "经验风险是总体风险的样本代理",
+        "训练平均与分布期望需区分"
+      ]
+    },
+    {
+      "evidenceId": "q100-evidence-04",
+      "sourceId": "huji-risk-expected-loss-q100",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/understanding-machine-learning-theory-algorithms.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 48,
+        "sectionTitle": "Equation 3.4"
+      },
+      "excerpt": "L_S(h) := (1/m) ∑_{i=1}^m ℓ(h,z_i).",
+      "excerptSha256": "sha256:df8db4f3c05a178ac4e4336afdf9eee42f10bbbfc567f189ba789420e6bfaeed",
+      "sourceArtifactSha256": "sha256:f309ecd3a97ffcba9ef81b1ddcf01d126262263ab613441f114df24e65927f28",
+      "localRelativePath": "data/ai-trainer-content/questions/q100/evidence/huji-risk-function.txt",
+      "retrievedAt": "2026-07-16T05:34:14.0237835+08:00",
+      "usageBoundary": "用于训练集算术平均公式；m 是样本数，该定义不保证样本平均已经等于真实分布期望。",
+      "supportsClaims": [
+        "经验风险是单样本损失平均",
+        "板书的样本损失到训练集平均链",
+        "经验风险不在本题选项中"
+      ]
+    },
+    {
+      "evidenceId": "q100-evidence-05",
+      "sourceId": "stanford-cs229-predictor-function-q100",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://cs229.stanford.edu/notes2022fall/main_notes.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 6,
+        "sectionTitle": "Part I Supervised learning — formal goal"
+      },
+      "excerpt": "given a training set, to learn a function h : X → Y so that h(x) is a “good” predictor",
+      "excerptSha256": "sha256:1893ee98a6df81b9cf452144927bbb2a31416a5270e20aee6e2f5b4b7e2dddfe",
+      "sourceArtifactSha256": "sha256:4042c1fe3993e365eb6ee4a6e68c2c426186911608d3fee11c83eed1706eda60",
+      "localRelativePath": "data/ai-trainer-content/questions/q100/evidence/stanford-cs229-predictor-function.txt",
+      "retrievedAt": "2026-07-16T05:34:14.0237835+08:00",
+      "usageBoundary": "用于 A 决策函数的预测职责；该句不定义平均风险，也不把所有监督模型限制为确定性函数。",
+      "supportsClaims": [
+        "A 决策函数产生预测",
+        "决策函数是风险的被评价对象",
+        "A 不直接度量平均预测好坏"
+      ]
+    },
+    {
+      "evidenceId": "q100-evidence-06",
+      "sourceId": "stanford-cs229-single-example-loss-q100",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://cs229.stanford.edu/notes_archive/cs229-notes-all/loss-functions.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 2,
+        "sectionTitle": "1 Classification losses"
+      },
+      "excerpt": "the loss for the example (x, y) with margin z = yx^Tθ is φ(z) = φ(yx^Tθ).",
+      "excerptSha256": "sha256:debf31bba2c5d8ffd3995320df50368c171d6e04bdf1b1f74ce640fd5357d988",
+      "sourceArtifactSha256": "sha256:15cb0c0042ce6f840eb6c616c086156545af8c700f3eecbd0dade80397728ba9",
+      "localRelativePath": "data/ai-trainer-content/questions/q100/evidence/stanford-cs229-single-example-loss.txt",
+      "retrievedAt": "2026-07-16T05:34:14.0237835+08:00",
+      "usageBoundary": "用于 C 损失函数的样本级职责；二分类 margin loss 是具体实例，一般监督任务可采用其他形式的 L(y,f(x))。",
+      "supportsClaims": [
+        "C 损失函数评价具体样本",
+        "单样本损失尚未求平均",
+        "风险函数建立在损失函数之上"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "决策函数产生预测",
+        "teachingPurpose": "把 A 放在评价链之前，防止把预测器本身误认为平均评价量。",
+        "visualElement": "左侧单个样本卡片经箭头进入决策函数 f，显示 ŷ_i=f(x_i) 并标注‘产生预测’。"
+      },
+      {
+        "concept": "单样本损失",
+        "teachingPurpose": "说明 C 只回答一次预测的好坏，尚未出现平均。",
+        "visualElement": "决策函数后接 L(y_i,f(x_i)) 卡片，明确标注‘一次预测的好坏’。"
+      },
+      {
+        "concept": "经验风险",
+        "teachingPurpose": "建立从多个样本损失到训练集算术平均的计算链。",
+        "visualElement": "经验风险卡片展示 (1/n)Σ_i L(y_i,f(x_i))，并写‘训练集上可计算的平均’。"
+      },
+      {
+        "concept": "期望风险",
+        "teachingPurpose": "把题干‘平均意义下’落到真实数据分布上的期望算子。",
+        "visualElement": "真实数据分布 P(X,Y) 通过‘取期望 E’箭头进入风险函数卡片，显示 R(f)=E[L(Y,f(X))]。"
+      },
+      {
+        "concept": "经验风险与真实风险关系",
+        "teachingPurpose": "避免把有限训练集平均误认成未知分布期望本身。",
+        "visualElement": "从经验风险到风险函数的虚线箭头写‘用样本平均估计分布期望’。"
+      },
+      {
+        "concept": "四选项职责定位",
+        "teachingPurpose": "在同一视觉层级完成 A 至 D 的唯一性检查。",
+        "visualElement": "底部四张卡片分别写输入→预测、分布上的期望损失、单样本或一次预测、非本题评价概念，仅 B 显示绿色勾。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/understanding-machine-learning-theory-algorithms.pdf",
+          "decision": "rejected",
+          "reason": "教材公式最完整，但原书页面以连续文本和公式为主，没有在一张图上同时画出单样本损失、经验风险、真实分布期望与 A 至 D 选项定位。"
+        },
+        {
+          "sourceUrl": "https://cs229.stanford.edu/notes2022fall/main_notes.pdf",
+          "decision": "rejected",
+          "reason": "官方讲义清楚定义 h:X→Y 的预测职责，但没有与风险函数的期望定义放在同一教学画面。"
+        },
+        {
+          "sourceUrl": "https://cs229.stanford.edu/notes_archive/cs229-notes-all/loss-functions.pdf",
+          "decision": "rejected",
+          "reason": "补充讲义给出具体样本的间隔损失和训练平均，但内容聚焦二分类，没有按本题四个真实选项组织。"
+        },
+        {
+          "sourceUrl": "https://www.deeplearningbook.org/contents/optimization.html",
+          "decision": "rejected",
+          "reason": "作者官网第8章并列经验分布目标和数据生成分布目标，适合事实核对，但现成书页无法兼顾中文短句、四项定位和一屏流程。"
+        }
+      ],
+      "rejectionSummary": "权威教材和大学课程分别提供风险、经验风险、单样本损失与预测函数的定义，却没有一张现成课件能同时满足中文考试语境、样本平均到分布期望的链条以及 A 至 D 逐项定位。因此依据核验后的公式生成 1600×1000 横版板书，并保存提示词、源 PNG 与发布 WebP 供逐字复核。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "q100-risk-function-average-prediction-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q100/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q100/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:c7c9b39429ee65a41d3dfce4df51fc51b9165b9fab2c08ba92cf513a6cee230b",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "hierarchy",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q100-teaching.webp",
+    "publishedWebpSha256": "sha256:e6be38766cd51a8865a0a1ea036694ffaed5fe0eaeeab719317990239fd5cd3d",
+    "instructionalSummary": "板书从单个样本进入决策函数得到预测，再由损失函数给出单样本损失；多个训练样本损失求平均形成经验风险，真实数据分布上的期望则形成风险函数。底部 A 至 D 卡片把决策、总体平均、单次评价和非标准输入术语分开，仅 B 风险函数带绿色勾。"
+  },
+  "createdAt": "2026-07-16T05:34:14.0237835+08:00"
+}

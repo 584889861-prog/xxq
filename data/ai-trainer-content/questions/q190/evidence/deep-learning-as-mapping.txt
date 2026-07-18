@@ -1,0 +1,32 @@
+Question 190 evidence pack — deep learning as learned mapping
+Retrieved: 2026-07-17T00:00:00Z
+
+[1] Goodfellow, Ian; Bengio, Yoshua; Courville, Aaron. Deep Learning, Chapter 6: Deep Feedforward Networks.
+Landing page: https://www.deeplearningbook.org/contents/mlp.html
+Locator: Chapter 6 opening paragraphs.
+Excerpt: The goal of a feedforward network is to approximate some function f*. For example, for a classifier, y = f*(x) maps an input x to a category y.
+Excerpt: A feedforward network defines a mapping y = f(x; θ) and learns the value of the parameters θ that result in the best function approximation.
+Excerpt: Feedforward neural networks are called networks because they are typically represented by composing together many different functions.
+Use boundary: This directly supports the mapping/function-composition interpretation for feedforward deep networks. Deep learning also includes generative, self-supervised, recurrent, and probabilistic models, so “mapping” is a curriculum-level abstraction rather than an exhaustive philosophical definition.
+
+[2] Goodfellow, Ian; Bengio, Yoshua; Courville, Aaron. Deep Learning, Chapter 1: Introduction.
+Landing page: https://www.deeplearningbook.org/contents/intro.html
+Locator: Chapter 1, discussion surrounding Figures 1.2 and 1.4.
+Excerpt: A multilayer perceptron is just a mathematical function mapping some set of input values to output values. The function is formed by composing many simpler functions.
+Excerpt: Deep learning resolves this difficulty by breaking the desired complicated mapping into a series of nested simple mappings, each described by a different layer of the model.
+Use boundary: The quotation explains nested mappings and representation hierarchy; it does not claim that every capability of an AI system is reducible to one supervised input-output task.
+
+[3] Liu, Ligang. 什么是深度学习？（从函数逼近论的角度来理解）. University of Science and Technology of China faculty course page.
+Landing page: https://staff.ustc.edu.cn/~lgliu/Resources/DL/What_is_DeepLearning.html
+Locator: Section 8.10, 深度人工神经网络的局限：保持结构的映射.
+Excerpt: 我们从数学上理解了深度人工神经网络本质上是表达不同维数空间之间的一个映射（函数）。
+Excerpt: 给了一些样本点后，通过调整网络的参数权系数，不断极小化损失函数，从而达到最好的拟合结果得到了拟合函数。
+Use boundary: This is an explicit university teaching formulation matching the item’s wording. It represents a function-approximation perspective, not the only accepted high-level description of deep learning.
+
+Question-specific synthesis:
+- In the supplied options, B “映射机制” is the unique best match: a deep network composes layer functions and learns parameters for an input-to-representation/output mapping.
+- A “推理机制” describes a possible use at inference time or symbolic reasoning, not the common mathematical abstraction of training a deep network.
+- C “识别机制” is one application such as classification; deep learning also performs regression, generation, ranking, and representation learning.
+- D “模拟机制” is a loose analogy or use case and does not define the optimization/computation mechanism.
+- The word “实质” is broad. The answer is confirmed only within the given curriculum and option set; “representation learning” and “hierarchical function composition” are complementary descriptions.
+

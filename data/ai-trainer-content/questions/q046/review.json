@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 46,
+  "inputContentHash": "sha256:cdd2b5b1e3ad4414584efac10e4bf16bf2def421fa3965e19d9cff6eeb6fbcb2",
+  "authorAgent": "author:q046-data-quality-completeness-20260715",
+  "reviewerAgent": "reviewer:q046-strict-blind",
+  "reviewedContentHash": "sha256:bf615d8b703ad18a6f87eabbb49e51026883078ee1615579aa7f3ad9968344a8",
+  "independentAnswerDocumentHash": "sha256:353f6b4ea1b3e3a93817d6859fdadf7760d5b77dc71dfbd28bdabe2f1f3be8f4",
+  "independentAnswer": "A",
+  "authorProposedAnswer": "A",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "按题干、顺序选项和原答案重新计算得到 sha256:cdd2b5b1e3ad4414584efac10e4bf16bf2def421fa3965e19d9cff6eeb6fbcb2，与输入快照、作者分析及封存盲答一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "输入快照、作者分析、10 条证据 ID、视觉资产文件名和封存盲答均绑定第 46 题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份 author:q046-data-quality-completeness-20260715 与复核身份 reviewer:q046-strict-blind 不同；盲答在读取作者分析、证据、来源目录和图片前完成并封存。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A 至 D 四个选项均有独立结论和具体理由；A 对应缺失，B 对应规范、有效性或一致性，C 对应准确性，D 对应及时性，结论与题干和证据边界一致。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "11 个术语条目均含定义、机制、边界和关联概念；完整性明确覆盖记录级缺失与字段级缺失，并区分合法空值、准确性、一致性、有效性和及时性。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "10 条摘录均在声明章节的本地官方网页渲染文本中命中且摘录哈希复算一致：01 完整性 cfe5426c5e1ae515938ea1660882e7b4fc9f21e5e36a119774285651424ee0f2；02 一致性 90e9c14d4d68a37fc680b872466eb252c3997b27eb60fe22f1a10a31fb445aef；03 准确性 7b8d9070404a0aa257ac0e2cec3c43b94d0fd506dd95aa33f2c37f00303cd353；04 及时性 62c1ce98258e87c14a32f42c0e9b8e4caf28f4261cac4a158674501110920c84；05 Completeness 0f3cb6d2204913001ee666830ea7c0320dd8c7fddb008256b15686fa6c98eb50；06 Consistency 7dbf722d0abd03607dd8566ecf2a24f03abf2168f820bb708a4c76cec5ca5535；07 Validity 74133fcc2548c22e963193b8b966de774fd4e050cdb4c719dc2e1aefc75f3b51；08 Accuracy 34a29f2a56a0da2bed678d1e3fff5597be5727f600337379d86873ca91876d21；09 Data Completeness da98d998e7ce0243186350c53db91844caa6a8785f671c6061d55441c79f2b3f；10 Data Timeliness 74784bd1a80b6b2c836e7b9a1a8c610cd8e5ebb00af3b2a57fb30f01a9f30a8c。深圳、英国政府、NIST 三份 HTML 快照哈希分别复算为 835ecacdf5ddeb4f802aab4bb99a9b45e4ecd65c10343e241a40bdadbbfe1789、71219add412fc7974806a48106b0951cc67c047494cb91fa6c815696cd24c8df、e060b7ba9bcde5e29290081dc1a1734ede5eead339ae7cad0a7e724ae155e93f；与来源目录中的 available 状态、answer-fact 用途、HTTPS URL、相对路径、获取时间和文件哈希一致。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "证据 01、05、09 共同支持记录级、字段级和数据集级完整性，02、06 支持一致性边界，03、08 支持准确性边界，04、10 支持及时性边界，07 支持有效性边界，足以确认 A 并排除 B、C、D。返修稿已删除类别、场景、人群、设备覆盖、训练分布变化和选择偏差等无直接证据扩展；证据 09 的 usageBoundary 与 supportsClaims 现仅限数据集、记录、字段及常见缺失值，未再越过 NIST 摘录和相邻原文范围。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书可见业务事件、采集记录、完整性门、质量报告和可用数据的生命周期；同时呈现缺失 ID 003、3/4 记录覆盖率、必填手机号与可选邮箱、缺失值处置、约束分叉及 A 至 D 四维对照，主要概念绑定完整。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "返修源图是 1600×1000 PNG，复算哈希 sha256:8b06ee95009652def670df295f4bf06a1f0897def61410e4a02fec228fa77378；发布图是 1600×1000 WebP，复算哈希 sha256:7e911405eb81440557dedadf4db64c3c2efe6cc4cbf2c11e9f49eed7b1c27bfe，均与最新分析声明一致且可正常解码。prompt-v1.txt 存在，复算哈希为 sha256:d5d08c4a748b065c6b68579f507121b9bde160d78622065ab13647cd8223d9a5。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "返修源 PNG 与发布 WebP 的生命周期、完整性质量门、记录与字段缺失、约束边界及四选项矩阵语义一致。底部第一问“数据少没少？”现以“是”向下进入完整性问题、“否”向右进入第二问；第二至第四问均以“否”向下进入对应质量问题、“是”向右继续或通过，箭头方向、标签和视觉说明完全一致。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "原答案、作者 originalAnswer、proposedAnswer、gradingAnswer、复核者独立答案及复核计分答案均为 A；题干只有一个直接对应完整性定义的选项。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者状态为 confirmed，原答案与建议答案均为 A；correction.required 为 false，原因和证据 ID 为空，未发生静默改答。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "作者结构化文本未发现 HTML、脚本、绝对路径、仓库外路径、密钥、Cookie 或个人隐私；证据 URL 均为公开 HTTPS，审计文件路径均受题号目录约束。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "A",
+    "reason": "独立答案、作者答案和原答案均为 A；四个数据质量维度边界、记录级与字段级缺失、10 条证据定位及哈希均核验成立。返修稿已删除无直接证据的 AI 训练扩展，返修板书的四问分支语义与两份资产哈希也全部一致，可以批准。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-15T08:24:22.7698283Z"
+}

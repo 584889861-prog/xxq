@@ -1,0 +1,17 @@
+Use case: scientific-educational
+Asset type: 人工智能训练师题库第034题横向板书教学图
+Primary request: 制作一张中文课堂板书式流程图，讲清“开机进入 BIOS/UEFI Setup 的按键并不统一”，重点呈现设备、时间窗口、厂商分支、失败回退入口和四个选项的适用边界，而不是纯文字卡片。
+Scene/backdrop: 干净的深蓝黑板背景，轻微粉笔纹理，所有信息装在同一块教学板上。
+Style/medium: 清晰的手绘粉笔信息图，线条有课堂板书感但布局专业，关键按键使用高对比圆角键帽，箭头粗而明确。
+Composition/framing: 16:9 横向画布。顶部标题“进入 BIOS/UEFI Setup：先看机型，再抓住按键窗口”。中上部画主流程：电源按钮图标“开机/重启” → 显示器图标“厂商 Logo”并在旁标注“短暂按键窗口” → 一个明显的分支节点“按厂商/机型查手册”。从该节点向下展开五条颜色区分但风格统一的路径：①“Acer：笔记本 F2；台式机 Del”；②“ASUS：通常 F2；部分旧台式机 Del”；③“Lenovo：ThinkPad F1；Yoga F2 / Novo”；④“Dell：F2”；⑤“HP：Esc → F10”。五条分支最终汇合到右侧固件界面实体“BIOS / UEFI Setup”。
+Lower recovery flow: 主流程下方必须有一条独立的失败回退路径，用警示图标起点“错过窗口 / Fast Boot”，箭头指向 Windows 齿轮图标，再按顺序画“恢复” → “高级启动” → “疑难解答” → “高级选项” → “UEFI 固件设置” → “重启进入 Setup”。明确表现 Fast Boot 可能让启动阶段键盘不可用或错过 F2。
+Option boundary comparison: 底部横排四个带键帽的小边界框，准确写：
+“A  Del：部分台式机可用，不是通用键”
+“B  Ctrl：单独按不是通用 Setup 入口”
+“C  Tab：不是通用 Setup 入口”
+“D  Enter：多用于选择/确认，不是通用入口”
+最底部用一条醒目结论横幅：“题干未限定厂商/机型，不能唯一计分”。
+Text (verbatim): “进入 BIOS/UEFI Setup：先看机型，再抓住按键窗口”, “开机/重启”, “厂商 Logo”, “短暂按键窗口”, “按厂商/机型查手册”, “Acer：笔记本 F2；台式机 Del”, “ASUS：通常 F2；部分旧台式机 Del”, “Lenovo：ThinkPad F1；Yoga F2 / Novo”, “Dell：F2”, “HP：Esc → F10”, “BIOS / UEFI Setup”, “错过窗口 / Fast Boot”, “恢复”, “高级启动”, “疑难解答”, “高级选项”, “UEFI 固件设置”, “重启进入 Setup”, “A  Del：部分台式机可用，不是通用键”, “B  Ctrl：单独按不是通用 Setup 入口”, “C  Tab：不是通用 Setup 入口”, “D  Enter：多用于选择/确认，不是通用入口”, “题干未限定厂商/机型，不能唯一计分”.
+Teaching structures: 流程、过程、实体、分支层级、选项对比、关系、方向箭头；箭头必须连接具体实体并表达时序或回退。
+Color palette: 深蓝黑板、白色粉笔主线，青色表示正常启动流程，黄色表示厂商分支，橙红色表示错过窗口或 Fast Boot，绿色表示系统内恢复入口。
+Constraints: 中文必须清晰可辨，英文缩写和按键名大小写准确；不得把 Del 画成通用唯一答案；不得出现品牌 Logo，仅写厂商文字；不得出现人物、装饰性插画、照片、网页截图、评分对勾或错误叉号；不得增加未要求的按键；无水印；不要纯文字海报，必须有电源、显示器、键帽、固件界面、Windows 齿轮等实体和有方向的箭头。

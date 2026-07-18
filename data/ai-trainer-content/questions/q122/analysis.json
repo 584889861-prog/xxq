@@ -1,0 +1,325 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 122,
+  "inputContentHash": "sha256:ff1e68b47c6f06c317fe60223017e66e9eccdc29260863fc54ce3f2834f165ad",
+  "authorAgent": "author:q122-tensorflow-session-state-20260716",
+  "classification": {
+    "chapter": "深度学习框架 TensorFlow",
+    "knowledgePoint": "Graph/Session/Operation/Tensor 与 Variable 状态",
+    "difficulty": "中等",
+    "tags": [
+      "TensorFlow",
+      "TF1",
+      "TF2",
+      "Session",
+      "Graph",
+      "Operation",
+      "Tensor",
+      "Variable"
+    ],
+    "secondaryChapter": "机器学习平台与执行模型"
+  },
+  "answerDecision": {
+    "originalAnswer": "D",
+    "proposedAnswer": "D",
+    "gradingAnswer": "D",
+    "status": "confirmed",
+    "reason": "官方 TensorFlow 文档确认 D 将持久可变状态错误归给 Session；Variable 才维护共享持久状态。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "D",
+      "newAnswer": "D",
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "区分计算图结构、会话执行上下文、操作节点、张量数据和变量持久状态，并掌握 TF1/TF2 执行边界。",
+    "reasoningSteps": [
+      "Graph 是由 Operation 节点和 Tensor 数据边组成的计算结构。",
+      "Session.run 在 TF1 中选择并执行图中必要 Operation、求值 fetch Tensor，因此 C 正确。",
+      "Operation 是计算单元；Tensor 是操作间流动的数据值，普通 Tensor 不承担可变持久状态。",
+      "tf.Variable 是可被 assign 更新、跨执行保存的共享持久状态；Session 仅执行更新操作或持有资源生命周期。",
+      "TF2 默认 eager，tf.function 才将函数追踪为图；显式 compat.v1.Session 属于 TF1 兼容入口。",
+      "故唯一不正确描述为 D。"
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "correct",
+        "reason": "TensorFlow 官方定位为端到端机器学习平台，可作为编程工具使用。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "correct",
+        "reason": "官方 basics 明确支持多维数组数值计算、自动微分、模型构建训练导出。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "correct",
+        "reason": "compat.v1.Session 封装 Operation 执行和 Tensor 求值环境，Session.run 驱动图执行。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "会话不是维护模型可变状态的抽象；tf.Variable/ResourceVariable 才维护持久状态并通过 assign 更新。"
+      }
+    ],
+    "terminology": [
+      {
+        "term": "Graph",
+        "definition": "包含 Operation 与 Tensor 的计算图数据结构。",
+        "mechanism": "由 Operation 节点和 Tensor 数据边组成计算结构",
+        "boundary": "不负责执行或保存可变变量值",
+        "relatedConcepts": [
+          "Operation",
+          "Tensor",
+          "Session"
+        ]
+      },
+      {
+        "term": "Session",
+        "definition": "TF1 执行上下文；运行 Operation、求值 Tensor，可拥有资源生命周期，但不等于状态容器。",
+        "mechanism": "Session.run 执行必要 Operation 并求值 fetch Tensor",
+        "boundary": "可拥有资源生命周期但不是状态容器",
+        "relatedConcepts": [
+          "Session.run",
+          "Graph",
+          "Operation"
+        ]
+      },
+      {
+        "term": "Operation",
+        "definition": "图中的计算节点，产生/消费 Tensor。",
+        "mechanism": "计算节点消费输入 Tensor 并产生输出 Tensor",
+        "boundary": "本身是计算节点而非持久状态",
+        "relatedConcepts": [
+          "Tensor",
+          "Graph"
+        ]
+      },
+      {
+        "term": "Tensor",
+        "definition": "操作间流动的数据单元；普通 Tensor 不可变。",
+        "mechanism": "在操作间传递数值且普通 Tensor 不可变",
+        "boundary": "普通 Tensor 不提供可变持久状态",
+        "relatedConcepts": [
+          "Operation",
+          "Variable"
+        ]
+      },
+      {
+        "term": "Variable/ResourceVariable",
+        "definition": "由程序共享、持久且可 assign 更新的变量状态。",
+        "mechanism": "通过 assign 更新并跨执行保持共享状态",
+        "boundary": "状态归属 Variable，Session 仅执行相关操作",
+        "relatedConcepts": [
+          "assign",
+          "持久状态",
+          "Session"
+        ]
+      },
+      {
+        "term": "TF1/TF2",
+        "definition": "TF1 显式 Graph+Session.run；TF2 默认 eager，tf.function 提供图执行。",
+        "mechanism": "TF1 显式 Graph+Session.run；TF2 默认 eager，tf.function 可图执行",
+        "boundary": "Session 属于 TF1 兼容入口，TF2 默认不直接使用",
+        "relatedConcepts": [
+          "eager execution",
+          "tf.function",
+          "Session"
+        ]
+      }
+    ],
+    "memoryAid": "图定结构，Session 跑图，Operation 算，Tensor 传值，Variable 存状态；看到‘会话维护状态’即判错。",
+    "relatedKnowledgePoints": [
+      "TensorFlow Graph 与 Session 执行",
+      "Variable 持久状态与 assign 更新",
+      "TF1/TF2 执行模型边界"
+    ],
+    "commonPitfalls": [
+      "把 Session 的资源生命周期误认为变量状态归属",
+      "把普通 Tensor 当作可变持久状态",
+      "忽略 TF2 eager 与 TF1 Session 的版本边界"
+    ]
+  },
+  "evidence": [
+    {
+      "evidenceId": "q122-evidence-01",
+      "sourceId": "tensorflow-basics-platform-numeric-state-q122",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/guide/basics",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "TensorFlow official documentation"
+      },
+      "excerpt": "TensorFlow is an end-to-end platform for machine learning. It supports the following:",
+      "excerptSha256": "sha256:bdf67d753084b09c37da31e083add4b42dbdbfa25974f1ed46475e2817ce30f7",
+      "sourceArtifactSha256": "sha256:3e998f9a05af1a93cabcfeb8aad8367e2953fc779a12ea7ab711bdd54ba85c51",
+      "localRelativePath": "data/ai-trainer-content/questions/q122/evidence/tensorflow-basics-platform-numeric-state.txt",
+      "retrievedAt": "2026-07-16T09:05:06.2822972+08:00",
+      "usageBoundary": "仅用于其所述 TensorFlow 事实；不将执行上下文等同于可变持久状态容器。",
+      "supportsClaims": [
+        "用于判定 TensorFlow 概念职责",
+        "支持答案 D 为错误项的边界分析"
+      ]
+    },
+    {
+      "evidenceId": "q122-evidence-02",
+      "sourceId": "tensorflow-graph-operation-tensor-q122",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/guide/intro_to_graphs",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "TensorFlow official documentation"
+      },
+      "excerpt": "Graphs are data structures that contain a set of tf.Operation objects, which represent units of computation; and tf.Tensor objects, which represent the units of data that flow between operations.",
+      "excerptSha256": "sha256:9a04213796ec754ce80758d63952c8577b2c8a2aa4722ed2eecf7842ef38d549",
+      "sourceArtifactSha256": "sha256:df3ba1377885d7210c1f1857d9d94ffa6ecad71040b311a797b4373a68ef7c6c",
+      "localRelativePath": "data/ai-trainer-content/questions/q122/evidence/tensorflow-graph-operation-tensor.txt",
+      "retrievedAt": "2026-07-16T09:05:06.2822972+08:00",
+      "usageBoundary": "仅用于其所述 TensorFlow 事实；不将执行上下文等同于可变持久状态容器。",
+      "supportsClaims": [
+        "用于判定 TensorFlow 概念职责",
+        "支持答案 D 为错误项的边界分析"
+      ]
+    },
+    {
+      "evidenceId": "q122-evidence-03",
+      "sourceId": "tensorflow-session-execution-api-q122",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/api_docs/python/tf/compat/v1/Session",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "TensorFlow official documentation"
+      },
+      "excerpt": "A Session object encapsulates the environment in which Operation objects are executed, and Tensor objects are evaluated.",
+      "excerptSha256": "sha256:01f84bf3b2531f0225dcf7f95d998107984bfb99f50c32941be8db1b597eb67e",
+      "sourceArtifactSha256": "sha256:f87a7672ffd80445c251dbf7d34fa3f6719fa2be8f14ccb55a6def8c73098d08",
+      "localRelativePath": "data/ai-trainer-content/questions/q122/evidence/tensorflow-session-execution-api.txt",
+      "retrievedAt": "2026-07-16T09:05:06.2822972+08:00",
+      "usageBoundary": "仅用于其所述 TensorFlow 事实；不将执行上下文等同于可变持久状态容器。",
+      "supportsClaims": [
+        "用于判定 TensorFlow 概念职责",
+        "支持答案 D 为错误项的边界分析"
+      ]
+    },
+    {
+      "evidenceId": "q122-evidence-04",
+      "sourceId": "tensorflow-variable-persistent-state-q122",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/api_docs/python/tf/Variable",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "TensorFlow official documentation"
+      },
+      "excerpt": "A variable maintains shared, persistent state manipulated by a program.",
+      "excerptSha256": "sha256:53510cb1a8cfaae34d7e7d2399aa36c0fd2063f3add330bde18d773d1bd48cc6",
+      "sourceArtifactSha256": "sha256:0c3da94cb62158edbfaeb65ac0e7c1c07a9e957a56f9b810b725083c7b736a61",
+      "localRelativePath": "data/ai-trainer-content/questions/q122/evidence/tensorflow-variable-persistent-state.txt",
+      "retrievedAt": "2026-07-16T09:05:06.2822972+08:00",
+      "usageBoundary": "仅用于其所述 TensorFlow 事实；不将执行上下文等同于可变持久状态容器。",
+      "supportsClaims": [
+        "用于判定 TensorFlow 概念职责",
+        "支持答案 D 为错误项的边界分析"
+      ]
+    },
+    {
+      "evidenceId": "q122-evidence-05",
+      "sourceId": "tensorflow-tf1-tf2-session-variable-boundary-q122",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/guide/migrate/tf1_vs_tf2",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "TensorFlow official documentation"
+      },
+      "excerpt": "TF1.x required you to manually stitch together an abstract syntax tree (the graph) by making tf.* API calls and then manually compile the abstract syntax tree by passing a set of output tensors and input tensors to a session.run call.",
+      "excerptSha256": "sha256:fad357f4d811dc0bb9df79beab7d713f43d8dd29b4cad0a151b633c5935dbec0",
+      "sourceArtifactSha256": "sha256:b91f8e2e73942152866460d08d942bbab25606c636f5b49c03d66667a18c7b1b",
+      "localRelativePath": "data/ai-trainer-content/questions/q122/evidence/tensorflow-tf1-tf2-session-variable-boundary.txt",
+      "retrievedAt": "2026-07-16T09:05:06.2822972+08:00",
+      "usageBoundary": "仅用于其所述 TensorFlow 事实；不将执行上下文等同于可变持久状态容器。",
+      "supportsClaims": [
+        "用于判定 TensorFlow 概念职责",
+        "支持答案 D 为错误项的边界分析"
+      ]
+    },
+    {
+      "evidenceId": "q122-evidence-06",
+      "sourceId": "tensorflow-whitepaper-session-variable-q122",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/static/extras/tensorflow-whitepaper2015.pdf",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "TensorFlow official documentation"
+      },
+      "excerpt": "a Variable is a special kind of operation that returns a handle to a persistent mutable tensor that survives across executions of a graph.",
+      "excerptSha256": "sha256:d4543dcb6143a144a4ffd97c86fdbab00bbb013173305b716609a9559da91ee4",
+      "sourceArtifactSha256": "sha256:c90f4b30084e628398f17859f230bf1836a0bc324a4cf7e27308b17b5e13e6ed",
+      "localRelativePath": "data/ai-trainer-content/questions/q122/evidence/tensorflow-whitepaper-session-variable.txt",
+      "retrievedAt": "2026-07-16T09:05:06.2822972+08:00",
+      "usageBoundary": "仅用于其所述 TensorFlow 事实；不将执行上下文等同于可变持久状态容器。",
+      "supportsClaims": [
+        "用于判定 TensorFlow 概念职责",
+        "支持答案 D 为错误项的边界分析"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "Graph、Session、Operation、Tensor、Variable 关系",
+        "teachingPurpose": "区分计算结构、执行上下文、数据流和持久状态。",
+        "visualElement": "图中 Graph 包含 Operation/Tensor，Session.run 驱动执行，Variable 单独存储并更新状态。"
+      },
+      {
+        "concept": "TF1 与 TF2 执行边界",
+        "teachingPurpose": "避免将 TF1 Session 语义泛化到 TF2。",
+        "visualElement": "右侧对照 TF1 Graph+Session.run、TF2 eager 与 tf.function。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.tensorflow.org/guide/basics",
+          "decision": "rejected",
+          "reason": "官方页面为文字指南，无同时覆盖本题全部关系的教学图。"
+        },
+        {
+          "sourceUrl": "https://www.tensorflow.org/guide/intro_to_graphs",
+          "decision": "rejected",
+          "reason": "官方图示未覆盖 Session、Variable 状态和选项辨析。"
+        }
+      ],
+      "rejectionSummary": "未找到同时覆盖全部考点的现成官方图，使用内置 imagegen 生成板书；图仅作教学组织，不作为事实来源。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "q122-tensorflow-session-state-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q122/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q122/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:b83e23363f339f9d4dd7495501636be1a4580a4fad51e1694084048cd0a8f0fd",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "structure",
+        "comparison",
+        "entities",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q122-teaching.webp",
+    "publishedWebpSha256": "sha256:285f142d7550578b38858195957ac980174bf854242172c19a5bfcecab3af068",
+    "instructionalSummary": "板书展示 Graph、Session.run、Operation、Tensor 与 Variable 的职责边界，左侧突出 D 将持久状态错误归给 Session，右侧对照 TF1/TF2。"
+  },
+  "createdAt": "2026-07-16T00:00:00+08:00"
+}

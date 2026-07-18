@@ -1,0 +1,8 @@
+Use case: scientific-educational
+Asset type: 人工智能刷题解析板书图
+Primary request: 生成一张 1600×1000 横版中文手绘白板教学图，主题是“TensorFlow 的缺点：修改困难是版本相关局限”。用于单选题解析，教材预期答案 B，但必须明确 TF1 与 TF2 的边界。必须有时间线、执行流程和选项对比，不是文字海报。
+Scene/backdrop: 温暖白色实体白板，深蓝主线；红色用于教材语境下的缺点B，绿色用于A/C/D的正向能力，橙色用于版本边界。
+Composition/framing: 左上画 TF1.x 静态图流程：修改Python代码→重新构建Graph→Session.run→发现问题→再重建图，形成长反馈回路，并标“修改/调试成本较高”。右上画 TF2 默认 Eager：改一行代码→逐操作立即执行→inspect shape/value→快速反馈；旁支 @tf.function：tracing/AutoGraph→图优化→必要时重新追踪。中部画能力结构：Apache 2.0开源；tf.distribute跨GPU/机器/TPU；Python/JavaScript/C++/Java/C API多语言，但成熟度不同。下部四张选项卡：A“开源”绿色能力；B“难以快速修改”红色教材缺点并加橙色“主要指TF1静态图/图模式”；C“分布式计算”绿色能力；D“支持多种语言”绿色能力。
+Required structures: TF1长反馈回路；TF2 eager短反馈回路；tf.function tracing分支；tf.distribute多设备/多机拓扑；语言API分支；版本时间轴；四项区别。
+Text (verbatim): “TensorFlow 的缺点：修改困难是版本相关局限”, “TF1.x：Graph + Session”, “修改代码 → 重建图 → Session.run → 再调试”, “反馈回路长”, “TF2：Eager 默认立即执行”, “逐步检查 shape / dtype / value”, “@tf.function：tracing / AutoGraph”, “tf.distribute：GPU / 多机 / TPU”, “Apache License 2.0”, “Python / JavaScript / C++ / Java / C API”, “A 开源”, “B 难以快速修改”, “C 分布式计算”, “D 支持多种语言”, “教材语境答案 B”, “边界：现代 TF2 不宜绝对化”。
+Constraints: 图形/箭头面积大于文字；仅B作为本题缺点突出，但不要写成现代TF2的绝对事实；A/C/D不得红叉为错误事实，而应标“能力/优点”；清楚区分Eager与Graph执行；无人物、无Logo、无水印。

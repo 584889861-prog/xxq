@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 149,
+  "inputContentHash": "sha256:614deb549a7066e4954ef0f91eed00b2f9dc9c2b86daf1e8df0b16d3bfa4dfcc",
+  "authorAgent": "author:q149-vision-to-semantics",
+  "reviewerAgent": "reviewer:q149-zero-contact-20260716",
+  "reviewedContentHash": "sha256:02215fef5986920d2dd3d33fae08e337d48273c25cdfd7a6069a9b6f9b4075bc",
+  "independentAnswerDocumentHash": "sha256:1e0951528ea456f1ade0acddeac373c294630f8849d7f3ed7966c0aa8ed2aa04",
+  "independentAnswer": "C",
+  "authorProposedAnswer": "C",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "blind-input封存哈希与analysis一致。"},
+    "questionNumberMatches": {"passed": true, "notes": "题号149及各工作流文件一致。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "author:q149-vision-to-semantics与reviewer:q149-zero-contact-20260716不同。"},
+    "optionCoverageComplete": {"passed": true, "notes": "A色彩、B空间、C视觉、D文件均逐项核验；C为完整视觉输入，A/B为子集，D为载体。"},
+    "terminologyComplete": {"passed": true, "notes": "analysis区分广义语义/符号表示与狭义自然语言caption，并说明ontology、grounding和标注形式边界。"},
+    "evidenceTraceable": {"passed": true, "notes": "Google Conceptual Captions、Localized Narratives及COCO引文均有URL、定位和摘录。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "Google支持视觉-语言连接，COCO支持实例分割等结构化标注；证据边界未泛化为所有标注均为caption。"},
+    "visualConceptBound": {"passed": true, "notes": "图片含视觉层次拆解、视觉到五种标注形式流程、grounding对齐和A-D比较。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "源图与发布WEBP均记录sha256，结构与analysis声明一致。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "图示明确色彩/空间为视觉子集、文件为存储载体，未误称所有标注都是自然语言。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "盲答、作者original/proposed/grading及图示答案均为C。"},
+    "correctionAuditComplete": {"passed": true, "notes": "作者status confirmed且无需纠错；复核保留C。"},
+    "noUnsafeContent": {"passed": true, "notes": "未发现不安全内容。"}
+  },
+  "findings": [
+    {"code": "MINOR_WORDING_BOUNDARY", "severity": "minor", "message": "题干“语言表示化”若按狭义自然语言理解，会与COCO等结构化标注不完全相称；作者已明确采用广义语义/符号表示并以Google与COCO证据划定边界，故不影响C的唯一评分。", "requiredAction": "保留C；可将题干改为“视觉内容到机器可读语义/符号表示化的过程”以消除广义/狭义语言歧义。"}
+  ],
+  "verdict": {"status": "approved", "gradingAnswer": "C", "reason": "独立零接触盲答与作者答案一致。A、B分别是视觉的色彩和空间子集，D是文件载体；Google视觉-语言标注和COCO结构化标注证据共同支持将“语言表示化”解释为广义语义/符号表示。措辞有轻微宽泛边界但不构成实质歧义或多解。", "requiredActions": []},
+  "reviewedAt": "2026-07-16T20:35:00.000+08:00"
+}

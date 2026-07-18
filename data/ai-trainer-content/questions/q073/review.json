@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 73,
+  "inputContentHash": "sha256:181be2f8b86d53ba366ad2bff5c53687c556fc2757d91ddf9e63d12ee3d6150d",
+  "authorAgent": "author:q073-web-crawler-definition-20260716",
+  "reviewerAgent": "reviewer:q073-web-crawler-definition-blind-20260715",
+  "reviewedContentHash": "sha256:b03050cf0c6ff1ad8f30324137d9cf727f59f6ffe297c5875b950b4f9259d943",
+  "independentAnswerDocumentHash": "sha256:1c1e9100c4fe54397cad90ba59dd7327b7142c889479e1acb779d1cbbaaaa57e",
+  "independentAnswer": "A",
+  "authorProposedAnswer": "A",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "封存盲答与作者分析的 inputContentHash 均为 sha256:181be2f8b86d53ba366ad2bff5c53687c556fc2757d91ddf9e63d12ee3d6150d，复核绑定同一题目输入。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "作者分析、封存盲答、6 条证据和教学图均明确绑定第 073 题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者为 author:q073-web-crawler-definition-20260716，复核者为 reviewer:q073-web-crawler-definition-blind-20260715；封存盲答声明未读取作者分析，身份与阶段输入分离。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A 程序、B 装置、C 网址、D 数据文件均有逐项结论；主动主体、运行载体、输入地址和输出结果四个层级区分完整。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "网络爬虫、程序、URL、URL 队列、HTTP、HTML 解析、信息抽取、去重、调度器和 robots.txt 均给出定义、机制、边界及相关概念，足以覆盖概念和流程。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "6 条摘录均在 Google、Scrapy 和 RFC 9309 三份本地官方工件中逐字命中；摘录 SHA、工件 SHA、source-catalog SHA 和本地路径逐项一致。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "Google 直接把 crawler 定义为用于自动发现和扫描网站的 program；Scrapy 官方数据流证明程序持续调度请求、下载响应、抽取 items、产生新请求并循环；RFC 9309 证明 robots 规则不是访问授权，也不能替代内容安全措施。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "教学图以六步闭环绑定 URL 队列、请求下载、HTML 解析、信息抽取、新链接发现和去重入队，并将 A、B、C、D 映射到主动者、载体、输入和输出。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "源 PNG 与发布 WebP 均存在且为 1600×1000；实算 SHA 分别为 sha256:24a2995a0c40daed526e83de2a99e07eee9718f7e88c7832b3e50c20d42fbc7c 和 sha256:ab7f6e70d149f56ee3302cebf1eec911aa273ed3555f452c74ec8d04e8c8c2c8，与作者分析一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "源图与发布图目视清晰，流程箭头闭合，程序居于主动控制位置，装置、网址和数据文件层级准确；robots.txt 非授权、非安全措施及授权认证另属一层的表达与 RFC 9309 一致。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "封存盲答 independentAnswer、作者 proposedAnswer、gradingAnswer 及 originalAnswer 均为 A，作者 status 为 confirmed，复核答案表示一致。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者确认原答案 A，correction.required 为 false，originalAnswer 与 newAnswer 均为 A，reason 为 null 且 evidenceIds 为空，符合 confirmed 审计契约。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "内容仅解释通用爬虫定义、抓取流程和合规边界，不包含凭据、绕过访问控制、规避 robots 规则或攻击性操作指引。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "A",
+    "reason": "封存盲答与作者分析独立选择 A，官方证据支持该唯一答案。Google 将 crawler 的上位类别直接定义为 program；Scrapy 的执行引擎、调度器、下载器和 Spider 组成主动抓取闭环，程序会调度请求、处理响应、输出 scraped items、产生新请求并重复执行。由此，程序是执行规则的主动主体，装置只是运行载体，网址是待访问输入，数据文件是结果输出，B、C、D 均不符合定义。作者把 robots.txt 规则与授权、认证和安全措施分层处理，符合 RFC 9309，不影响本题概念答案。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-16T00:39:13+08:00"
+}

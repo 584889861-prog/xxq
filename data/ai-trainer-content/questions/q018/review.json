@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 18,
+  "inputContentHash": "sha256:115206ead7ab00745d3d2f37f7e0f4f1ae0ab9faac633f1806dd676ba3f79ca0",
+  "authorAgent": "author:codex-q018-20260714",
+  "reviewerAgent": "reviewer:codex-q018-isolated-reviewer-20260714",
+  "reviewedContentHash": "sha256:d6467b6ae1ee7946f2b901e9cae5fee6a437045ac6e34175cbeedf554f48cd15",
+  "independentAnswerDocumentHash": "sha256:5bdfe0eeb164e6efb4c393b7b0e895203daf8c44d54ac31d58141a2e7b989cc3",
+  "independentAnswer": null,
+  "authorProposedAnswer": null,
+  "answerComparison": "ambiguous",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "使用仓库computeInputContentHash对题干、按键排序的A至D选项和原答案C重新计算，得到sha256:115206ead7ab00745d3d2f37f7e0f4f1ae0ab9faac633f1806dd676ba3f79ca0，与input、analysis和封存盲答的输入哈希一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "input、analysis、封存盲答、视觉提示词、PNG源图、正式WebP和本复核均锚定第018题；题型为单选，A自律、B办法、C道德规范、D习俗的顺序一致。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者为author:codex-q018-20260714，本复核者及其第一阶段封存身份均为reviewer:codex-q018-isolated-reviewer-20260714，两个真实代理身份不同；盲答声明未读取作者分析且只使用题干、题型和选项。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "作者逐项覆盖A至D：A自律是内在执行机制，B办法过于宽泛，C道德规范混淆纪律与道德，D习俗缺少明确制定和正式约束；四项结论均与题干所问的规定方式直接关联。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "职业纪律、行政命令题库表述、职业道德、自律、道德规范、规章制度和习俗七个术语均包含定义、作用机制、适用边界及关联知识点，并明确限制行政命令这一教材表述不能直接无限外推为行政法概念。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "三条证据均有稳定evidenceId和sourceId、目录授权为available且允许answer-fact、官方HTTPS地址、物理页或网页小节、短摘录、获取时间、用途边界与支持主张。三条excerptSha256均以UTF-8文本重新计算并匹配。轻工PDF物理第29页可直接解析核对，但未取得可入库二进制，故文件哈希和本地路径保持空值；江苏PDF重新请求为HTTP 200、615216字节，实算sha256:45334e77d0dcd040ca7b0ab1c48b5fab3c097d83508489ae77e312d1c801359f，与来源目录一致；民航网页目标段落可直接访问。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "中国轻工业联合会题库物理第29页第285题直接写明答案A且A项为行政命令；江苏省农业农村厅题库物理第2页第9题独立复现行政命令、办法、道德规范、习俗的完整选项组；民航主管部门材料明确区分规章的外在强制要求与员工内在自我约束。证据足以证明标准术语为行政命令、当前A自律不能承接该答案、C道德规范也不成立。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "教学图把职业纪律绑定到组织或行业主体、行政命令与规章制度、岗位要求、监督执行和违规后果，把职业道德绑定到社会价值、道德规范、认同内化、自律和职业行为；右侧选项表及缺项警示直接服务本题辨析。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "PNG源图和正式WebP均实际存在，均为1536×1024、sRGB三通道且无透明通道。实算PNG为sha256:a1e97d0d5406ecfad066459ff349a30cbb8df73a1e102cf08f2526a32cf8da33，WebP为sha256:3b516ff7d9a2224b603b3231c4909c4a1275c38edcb5e7813cc9102b6c29f0b7，与analysis登记完全一致；提示词文件和两条仓库相对路径均有效。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "以原始分辨率分别目视核对PNG和WebP，两份图的定义框、双流程、实体图标、方向箭头、汇合关系、虚线边界和四项对比均清晰一致。图中明确写出标准表述为行政命令及当前选项缺失、暂不计分，没有把自律、办法、道德规范或习俗误画为正确项，也无裁切、水印或相反语义。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "输入快照如实保留历史原答案C；作者把proposedAnswer与gradingAnswer均置空并标记ambiguous，封存独立答案也为null。虽然历史C与当前不可计分结论不相同，但analysis的逐项判断、解释、教学图和本复核均明确记录该冲突，没有静默改成任何现有字母；因此answerComparison按契约为ambiguous。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "当前题面没有可批准的新答案，作者保留originalAnswer=C，correction.required=false、newAnswer与reason为null、evidenceIds为空，且proposedAnswer和gradingAnswer均为null，符合疑义题暂不纠正为另一字母并暂停计分的审计要求。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "analysis、证据字段、视觉提示词和资产记录使用纯文本、官方HTTPS地址及受限仓库相对路径，不含HTML、脚本、数据URL、父目录跳转、绝对路径、密钥、Cookie、内部地址或个人敏感信息；教学图无二维码、水印和品牌标识。"
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "code": "ORIGINAL_QUESTION_PROVENANCE_INCOMPLETE",
+      "message": "input只记录sourceField为pdf，仓库未保存当前500题上游原始PDF、物理页码和文件哈希，因此现有资料能证明当前选项组缺少标准术语，却不能确定A项变化发生在采集、转换还是更早的题库版本。",
+      "requiredAction": "取得上游原始题目工件后逐字核对题干、选项和答案；若修复A项或改写题面，必须生成新的inputContentHash并重跑作者、盲答、复核和裁决流程。"
+    }
+  ],
+  "verdict": {
+    "status": "needs-adjudication",
+    "gradingAnswer": null,
+    "reason": "原答案C与可核验证据冲突，作者和本复核者的封存盲答均因当前选项缺少行政命令而返回null。轻工官方题库明确同题答案A对应行政命令，江苏官方题库独立复现相同标准选项组，民航材料支持外在规章与内在自律的机制区分；因此A自律、B办法、C道德规范、D习俗均不能成为当前题的唯一正确项。本复核者不能代替第三方裁决，必须保持不计分并进入新的真实裁决。",
+    "requiredActions": [
+      "由未参与作者写作和本次两阶段复核的真实第三方代理重新裁决，并以本次review内容哈希为输入锚点。",
+      "裁决完成前保持gradingAnswer为null，将第018题排除普通计分，不得强行选择A、B、C或D。",
+      "若把A修复为行政命令或以其他方式改写题干与选项，必须重新计算inputContentHash并重跑完整审计流程。",
+      "取得当前500题的上游原始PDF后补做题面来源定位，不得用其他竞赛题库冒充当前题库的直接原始来源。"
+    ]
+  },
+  "reviewedAt": "2026-07-14T04:57:13.9200433Z"
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 130,
+  "inputContentHash": "sha256:0deb206a578b5faa0c7bc35182627732eb97c9f7d2d9a5647f664c8a79721a97",
+  "authorAgent": "author:q130-data-methods-20260716",
+  "reviewerAgent": "reviewer:q130-zero-contact-blind-20260716",
+  "reviewedContentHash": "sha256:02db9615b5b68dddc866a036cb72edd588ea6a48012b3c2fff2cc909791e99c3",
+  "independentAnswerDocumentHash": "sha256:6b19e70f0958725802a52bee3f78c973bfc41663e1a34f0b8955607e8eb9984c",
+  "independentAnswer": "D",
+  "authorProposedAnswer": "D",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "analysis 与盲审文档 inputContentHash 均为 sha256:0deb206a578b5faa0c7bc35182627732eb97c9f7d2d9a5647f664c8a79721a97。"},
+    "questionNumberMatches": {"passed": true, "notes": "三份文档题号均为 130。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "作者与复核者身份不同；盲审声明未读取作者分析。"},
+    "optionCoverageComplete": {"passed": true, "notes": "A/B/C/D 均有结论与因果理由，且 D 保留工程影响边界。"},
+    "terminologyComplete": {"passed": true, "notes": "来源丰富、数据质量、数据规模、保密性均含定义、机制、边界及关联概念。"},
+    "evidenceTraceable": {"passed": true, "notes": "三条证据均含 evidenceId、HTTPS sourceUrl、定位、摘录哈希、本地路径及来源哈希。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "NIST 大数据摘录支持可扩展处理，ISO 摘录支持质量维度，NIST 保密性摘录支持访问披露治理边界；未将推论冒充原文。"},
+    "visualConceptBound": {"passed": true, "notes": "板书将 A/B/C 汇入多样流程，D 虚线指向授权、加密、访问控制、脱敏，绑定教学目的。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "PNG 实际 SHA-256 sha256:e29252037a57dd362dafea874d8811ac8871a8d7aa3bb035cf62e6ba0ca2971a 与 analysis 一致；WebP 实际 SHA-256 sha256:cf259106f21fede9550ae595f80a067b93a39921be7718b8d93239e1b38a6da4 与登记一致。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "图示箭头与虚线边界表达教材主因和安全治理约束，无将 D 绝对化为完全不影响流程。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "盲审、originalAnswer、proposedAnswer、gradingAnswer 及图示结论均为 D。"},
+    "correctionAuditComplete": {"passed": true, "notes": "status confirmed，correction.required false，未发生静默改答。"},
+    "noUnsafeContent": {"passed": true, "notes": "文本与资源未发现 HTML 注入、密钥、隐私、外部绝对路径或非 HTTPS 来源。"}
+  },
+  "findings": [],
+  "verdict": {"status": "approved", "gradingAnswer": "D", "reason": "盲审与作者答案一致；A/B/C 的因果链、D 的教材边界与工程安全治理并存表述、证据逐字与哈希、来源目录及 PNG/WebP 资产完整性和白板语义均通过复核。", "requiredActions": []},
+  "reviewedAt": "2026-07-16T13:00:00+08:00"
+}

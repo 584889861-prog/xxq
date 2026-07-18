@@ -1,0 +1,26 @@
+Source 1: 阿里云 PAI——语音类标注任务类型数据格式
+URL: https://help.aliyun.com/zh/pai/audio-labeling-templates
+Retrieved: 2026-07-16
+
+Exact excerpts:
+iTAG 提供了音频分类、音频分割、音频识别的语音类标注模板，创建标注任务时，您需要根据应用场景选择标注模板。
+
+音频分割（Audio segmentation）是指将一段音频通过识别后，利用波形图将音频分割成多段，并匹配上不同的标签内容。
+
+音频识别 ASR 是指将一段音频识别为文本内容，同时可以进行相应标签的匹配。
+
+Source 2: NIST Special Publication 500-257 — The Rich Transcription 2004 Spring Meeting Recognition Evaluation
+URL: https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication500-257.pdf
+Retrieved: 2026-07-16
+
+Exact excerpts:
+The evaluation included both Speaker Segmentation (SPKR) and Speech-to-Text Transcription (STT) tasks.
+
+A “who spoke when” speaker segmentation task was included in RT04S and was designed to be similar to the RT03 Spring broadcast news diarization task.
+
+For this task, systems were required to identify temporal regions of speech from different talkers with an arbitrary unique ID.
+
+The RT04S evaluation included a Speech-To-Text Transcription (STT) task. Systems were required to output the words spoken by the meeting participants without any speaker designation (except for the IHM task in which the recordings of each speaker’s head mic was presented explicitly in separate files) along with the start and end time of each recognized word.
+
+Usage boundary:
+Alibaba PAI directly defines an audio-annotation template that divides a waveform into segments and attaches labels. NIST independently distinguishes speaker segmentation from speech-to-text transcription and defines segmentation by temporal speech regions. These sources support “分割” for the given options, but they do not prove that every conceivable speech annotation project must segment before all other operations.

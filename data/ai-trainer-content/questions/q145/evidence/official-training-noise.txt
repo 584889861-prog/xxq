@@ -1,0 +1,16 @@
+Google for Developers《Decision forests: Overfitting and pruning》逐字摘录：
+
+However, if the dataset contains noise, this tree will overfit to the data and show poor test accuracy.
+
+The following figure shows a noisy dataset with a linear relation between a feature x and the label y. The figure also shows a decision tree trained on this dataset without any type of regularization. This model correctly predicts all the training examples (the model's prediction match the training examples). However, on a new dataset containing the same linear pattern and a different noise instance, the model would perform poorly.
+
+Song 等《Learning From Noisy Labels With Deep Neural Networks: A Survey》摘要逐字摘录：
+
+As noisy labels severely degrade the generalization performance of deep neural networks, learning from noisy labels (robust training) is becoming an important task in modern deep learning applications.
+
+来源：
+https://developers.google.com/machine-learning/decision-forests/overfitting-and-pruning
+https://pubmed.ncbi.nlm.nih.gov/35254993/
+https://doi.org/10.1109/TNNLS.2022.3152527
+
+证据边界：Google官方教材用决策树示例直接说明含噪数据可能诱发过拟合并降低测试准确率；论文综述说明噪声标签会严重损害深度网络的泛化性能。原题“训练不充分”不是严格的机器学习术语，应解释为有效信号被噪声削弱、模型可能拟合随机模式或错误标签，最终泛化变差；不能机械改写成“必然欠拟合”，也不能从单个决策树示例外推为所有算法在任何噪声比例下都表现相同。

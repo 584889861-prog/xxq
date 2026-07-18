@@ -1,0 +1,11 @@
+来源：TensorFlow Core 官方指南，Better performance with tf.function
+网址：https://www.tensorflow.org/guide/function
+检索日期：2026-07-16
+
+必要摘录（Tracing 两阶段）：
+
+“all TensorFlow operations (like adding two Tensors) are deferred”
+
+“a tf.Graph which contains everything that was deferred in the first stage is run.”
+
+核验说明：tf.function 首次按输入签名跟踪，把 TensorFlow 运算捕获进图；后续执行该图。它解释了“符号/图”语义与 eager 立即求值之间的转换边界。

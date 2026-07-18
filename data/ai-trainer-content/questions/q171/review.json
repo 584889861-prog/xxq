@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 171,
+  "inputContentHash": "sha256:52a7c5c01fe1419bf63f5fd47a9bf13bd080178cdf0fe67242fcb53d7ea8dc1e",
+  "authorAgent": "author:q171-biometric-identity-vs-text-content",
+  "reviewerAgent": "reviewer:q171-blind",
+  "reviewedContentHash": "sha256:625b4fca886fefcfc3af60c9c27612035dafa64ffbf49413c4ac306441963f60",
+  "independentAnswerDocumentHash": "sha256:75b33203385acae9c4f2d6812514ece24feffb3301a753d81e36cadc68252c23",
+  "independentAnswer": "C",
+  "authorProposedAnswer": "C",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "分析和封存盲答均绑定第171题输入哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "题号与q171目录一致。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "作者、盲审和写后审校身份分离，盲审只读取题干、题型和选项。"},
+    "optionCoverageComplete": {"passed": true, "notes": "步态、声纹、普通文本识别和虹膜均按身份识别对象逐项比较。"},
+    "terminologyComplete": {"passed": true, "notes": "生物特征识别、行为特征、生理特征和OCR均包含定义、机制、边界与关联概念。"},
+    "evidenceTraceable": {"passed": true, "notes": "NIST与FADGI官方资料含URL、网页章节、逐字摘录和SHA-256。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "NIST定义及模态清单直接覆盖步态、声纹和虹膜；FADGI对OCR的定义支持其识别字符内容而非个人身份。"},
+    "visualConceptBound": {"passed": true, "notes": "板书以‘识别人/识内容’为主分流，并把三种生物特征模态与OCR分别绑定。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "1600×1000源图、提示词和发布WebP路径及SHA-256完整。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "图中步态、声纹和虹膜进入身份识别，文本/OCR进入内容识别，边界准确。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "历史答案、作者答案、盲审答案和计分答案均为C。"},
+    "correctionAuditComplete": {"passed": true, "notes": "无需纠错，原新答案均为C；旧导入分类只是泛化元数据，作者按实际题干细化为生物特征识别，不改变题干或答案。"},
+    "noUnsafeContent": {"passed": true, "notes": "未发现HTML注入、凭据、隐私或不安全链接。"}
+  },
+  "findings": [],
+  "verdict": {"status": "approved", "gradingAnswer": "C", "reason": "盲审与作者一致，权威定义、四项边界和板书均支持普通文本识别不属于以个体生物或行为特征识别身份的技术。", "requiredActions": []},
+  "reviewedAt": "2026-07-17T03:30:00+08:00"
+}

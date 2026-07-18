@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 131,
+  "inputContentHash": "sha256:76d66d9d36e0dfc68572046fcda4715493ebe81ef211c36fc6bfbd07801fbd20",
+  "authorAgent": "author:q131-stream-processing-20260716",
+  "reviewerAgent": "reviewer:q131-zero-contact-blind-20260716",
+  "adjudicatorAgent": "adjudicator:q131-independent-third-party-20260716",
+  "analysisContentHash": "sha256:a337f1e30127df32f3364df7f6c0c8859efb80d4e0007b51b878ce34ebe1c881",
+  "reviewContentHash": "sha256:9e2228017af169e625d64b8225cbf52f352284976bcaa58d051e541407e00816",
+  "issueSummary": "原答案A与作者修正B存在分歧。需核验实时连续低延迟语境下流处理与批处理、微批边界，并确认C/D仅为采集入口而非计算范式。",
+  "competingAnswers": [
+    {"role":"source","answer":"A","rationale":"题库原答案标记为A，但未提供能证明批处理适合持续实时数据的专业依据。"},
+    {"role":"author","answer":"B","rationale":"作者依据官方Dataflow模型指出无界数据在到达时处理，流处理适合实时交互分析；批处理面向有界输入。"},
+    {"role":"reviewer","answer":"B","rationale":"盲答在未读取作者分析时独立选择B，理由同样是持续数据流低延迟处理，C/D属于采集方式。"}
+  ],
+  "decision": {
+    "status": "corrected",
+    "originalAnswer": "A",
+    "finalAnswer": "B",
+    "gradingAnswer": "B",
+    "correction": {
+      "required": true,
+      "originalAnswer": "A",
+      "newAnswer": "B",
+      "reason": "官方Apache Beam/Dataflow证据明确：无界PCollection来自持续更新源，必须采用流式管道并在数据到达时处理；窗口、watermark和触发器支持连续输出。批处理对有界输入要等全部输入处理后才输出，微批只是按时间片成批执行的近实时折中，仍非连续流处理。C线下采集、D线上采集描述数据获取入口，采集后可采用任一计算范式，不能作为本题答案。",
+      "evidenceIds": ["q131-evidence-01", "q131-evidence-02"]
+    },
+    "rationale": "题干同时要求实时、连续和交互式低延迟反馈，语义上对应持续更新的无界数据。证据q131-evidence-01逐字区分无界数据到达即处理与有界数据全部处理后输出，并说明窗口、水位线和触发器；q131-evidence-02确认持续更新源属于流处理并区分事件时间与处理时间。批处理及微批存在批次等待，不满足连续低延迟要求；C/D只是采集渠道，与计算范式正交。因此B是唯一答案，原A应纠正。"
+  },
+  "adjudicationGates": {
+    "agentIdentitySeparated": true,
+    "evidenceSufficient": true,
+    "questionHasUniqueAnswer": true,
+    "correctionAuditComplete": true
+  },
+  "resolvedAt": "2026-07-16T15:00:00+08:00"
+}

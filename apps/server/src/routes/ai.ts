@@ -1,6 +1,9 @@
 import { Router, type Response } from 'express';
-import type { MemoryAidKind } from '@xqq-study/shared';
-import type { StudyPlanGenerationInput } from '../ai/openai-compatible-client.js';
+import { ACTIVE_PRODUCT_CONTEXT, type MemoryAidKind } from '@xqq-study/shared';
+import {
+  resolveAiTutorRole,
+  type StudyPlanGenerationInput,
+} from '../ai/openai-compatible-client.js';
 import {
   buildAiStudyPlan,
   buildChapterSummary,
@@ -11,6 +14,7 @@ import {
   runAiAssistant,
 } from '../ai/fallbacks.js';
 import { NotFoundError } from '../core/errors.js';
+import type { QuestionBankScope, StudyQuestion } from '../db/repository.js';
 import { logger } from '../infra/logger.js';
 import { requireAuth } from '../middleware/auth.js';
 import { aiRateLimiter } from '../middleware/rate-limiters.js';
@@ -30,6 +34,9 @@ const SSE_DONE_EVENT = 'done';
 const SSE_CHUNK_EVENT = 'chunk';
 const SSE_ERROR_EVENT = 'error';
 const SSE_CONTENT_TYPE = 'text/event-stream; charset=utf-8';
+const ACTIVE_QUESTION_BANK_SCOPE = {
+  questionBankExamId: ACTIVE_PRODUCT_CONTEXT.questionBankExamId,
+} satisfies QuestionBankScope;
 
 export function createAiRouter(input: RouteDependencies) {
   const router = Router();
@@ -40,10 +47,11 @@ export function createAiRouter(input: RouteDependencies) {
 
   router.post('/explain', validateBody(AI_EXPLAIN_SCHEMA), async (request, response) => {
     const body = request.body;
-    const question = await input.repository.getQuestion(request.user.id, body.questionId);
+    const question = await input.repository.getQuestion(request.user.id, body.questionId, ACTIVE_QUESTION_BANK_SCOPE);
     if (!question) {
       throw new NotFoundError('题目不存在');
     }
+    assertActiveAiQuestionScope(question);
 
     const content = await runAiAssistant(
       () => input.aiAssistant?.explainQuestion(question, body.prompt),
@@ -55,10 +63,11 @@ export function createAiRouter(input: RouteDependencies) {
 
   router.post('/explain/stream', validateBody(AI_EXPLAIN_SCHEMA), async (request, response) => {
     const body = request.body;
-    const question = await input.repository.getQuestion(request.user.id, body.questionId);
+    const question = await input.repository.getQuestion(request.user.id, body.questionId, ACTIVE_QUESTION_BANK_SCOPE);
     if (!question) {
       throw new NotFoundError('题目不存在');
     }
+    assertActiveAiQuestionScope(question);
 
     await streamAiTextResponse(response, {
       taskName: 'stream explain question',
@@ -70,10 +79,11 @@ export function createAiRouter(input: RouteDependencies) {
 
   router.post('/similar', validateBody(AI_QUESTION_SCHEMA), async (request, response) => {
     const body = request.body;
-    const question = await input.repository.getQuestion(request.user.id, body.questionId);
+    const question = await input.repository.getQuestion(request.user.id, body.questionId, ACTIVE_QUESTION_BANK_SCOPE);
     if (!question) {
       throw new NotFoundError('题目不存在');
     }
+    assertActiveAiQuestionScope(question);
 
     const similarQuestion = await runAiAssistant(
       () => input.aiAssistant?.createSimilarQuestion(question, body.variantSeed),
@@ -85,10 +95,11 @@ export function createAiRouter(input: RouteDependencies) {
 
   router.post('/memory', validateBody(AI_MEMORY_SCHEMA), async (request, response) => {
     const body = request.body;
-    const question = await input.repository.getQuestion(request.user.id, body.questionId);
+    const question = await input.repository.getQuestion(request.user.id, body.questionId, ACTIVE_QUESTION_BANK_SCOPE);
     if (!question) {
       throw new NotFoundError('题目不存在');
     }
+    assertActiveAiQuestionScope(question);
 
     const memoryAidKind = body.kind as MemoryAidKind;
     const content = await runAiAssistant(
@@ -101,10 +112,11 @@ export function createAiRouter(input: RouteDependencies) {
 
   router.post('/memory/stream', validateBody(AI_MEMORY_SCHEMA), async (request, response) => {
     const body = request.body;
-    const question = await input.repository.getQuestion(request.user.id, body.questionId);
+    const question = await input.repository.getQuestion(request.user.id, body.questionId, ACTIVE_QUESTION_BANK_SCOPE);
     if (!question) {
       throw new NotFoundError('题目不存在');
     }
+    assertActiveAiQuestionScope(question);
 
     const memoryAidKind = body.kind as MemoryAidKind;
     await streamAiTextResponse(response, {
@@ -119,11 +131,17 @@ export function createAiRouter(input: RouteDependencies) {
     const body = request.body;
     const questions = await input.repository.searchQuestions({
       userId: request.user.id,
+      ...ACTIVE_QUESTION_BANK_SCOPE,
       chapter: body.chapter,
       limit: AI_CONTEXT_LIMITS.SUMMARY_QUESTIONS,
     });
+    assertActiveAiQuestionCollectionScope(questions);
     const content = await runAiAssistant(
-      () => input.aiAssistant?.summarizeChapter(body.chapter, questions),
+      () => input.aiAssistant?.summarizeChapter(
+        body.chapter,
+        questions,
+        ACTIVE_PRODUCT_CONTEXT.questionBankExamId,
+      ),
       () => buildChapterSummary(body.chapter, questions),
       'summarize chapter'
     );
@@ -134,13 +152,23 @@ export function createAiRouter(input: RouteDependencies) {
     const body = request.body;
     const questions = await input.repository.searchQuestions({
       userId: request.user.id,
+      ...ACTIVE_QUESTION_BANK_SCOPE,
       chapter: body.chapter,
       limit: AI_CONTEXT_LIMITS.SUMMARY_QUESTIONS,
     });
+    assertActiveAiQuestionCollectionScope(questions);
     await streamAiTextResponse(response, {
       taskName: 'stream summarize chapter',
-      streamCall: () => input.aiAssistant?.streamSummarizeChapter?.(body.chapter, questions),
-      textCall: () => input.aiAssistant?.summarizeChapter(body.chapter, questions),
+      streamCall: () => input.aiAssistant?.streamSummarizeChapter?.(
+        body.chapter,
+        questions,
+        ACTIVE_PRODUCT_CONTEXT.questionBankExamId,
+      ),
+      textCall: () => input.aiAssistant?.summarizeChapter(
+        body.chapter,
+        questions,
+        ACTIVE_PRODUCT_CONTEXT.questionBankExamId,
+      ),
       fallback: () => buildChapterSummary(body.chapter, questions),
     });
   });
@@ -148,11 +176,17 @@ export function createAiRouter(input: RouteDependencies) {
   router.post('/mistakes', async (request, response) => {
     const userId = request.user.id;
     const [stats, wrongQuestions] = await Promise.all([
-      input.repository.getStats(userId),
-      input.repository.searchQuestions({ userId, scope: 'wrong', limit: AI_CONTEXT_LIMITS.WRONG_QUESTIONS }),
+      input.repository.getStats(userId, ACTIVE_QUESTION_BANK_SCOPE),
+      input.repository.searchQuestions({ userId, ...ACTIVE_QUESTION_BANK_SCOPE, scope: 'wrong', limit: AI_CONTEXT_LIMITS.WRONG_QUESTIONS }),
     ]);
+    assertActiveAiQuestionCollectionScope(wrongQuestions);
+    const mistakeAnalysisInput = {
+      questionBankExamId: ACTIVE_PRODUCT_CONTEXT.questionBankExamId,
+      stats,
+      wrongQuestions,
+    };
     const content = await runAiAssistant(
-      () => input.aiAssistant?.analyzeMistakes?.({ stats, wrongQuestions }),
+      () => input.aiAssistant?.analyzeMistakes?.(mistakeAnalysisInput),
       () => buildMistakeAnalysis(stats, wrongQuestions),
       'analyze mistakes'
     );
@@ -162,13 +196,19 @@ export function createAiRouter(input: RouteDependencies) {
   router.post('/mistakes/stream', async (request, response) => {
     const userId = request.user.id;
     const [stats, wrongQuestions] = await Promise.all([
-      input.repository.getStats(userId),
-      input.repository.searchQuestions({ userId, scope: 'wrong', limit: AI_CONTEXT_LIMITS.WRONG_QUESTIONS }),
+      input.repository.getStats(userId, ACTIVE_QUESTION_BANK_SCOPE),
+      input.repository.searchQuestions({ userId, ...ACTIVE_QUESTION_BANK_SCOPE, scope: 'wrong', limit: AI_CONTEXT_LIMITS.WRONG_QUESTIONS }),
     ]);
+    assertActiveAiQuestionCollectionScope(wrongQuestions);
+    const mistakeAnalysisInput = {
+      questionBankExamId: ACTIVE_PRODUCT_CONTEXT.questionBankExamId,
+      stats,
+      wrongQuestions,
+    };
     await streamAiTextResponse(response, {
       taskName: 'stream analyze mistakes',
-      streamCall: () => input.aiAssistant?.streamAnalyzeMistakes?.({ stats, wrongQuestions }),
-      textCall: () => input.aiAssistant?.analyzeMistakes?.({ stats, wrongQuestions }),
+      streamCall: () => input.aiAssistant?.streamAnalyzeMistakes?.(mistakeAnalysisInput),
+      textCall: () => input.aiAssistant?.analyzeMistakes?.(mistakeAnalysisInput),
       fallback: () => buildMistakeAnalysis(stats, wrongQuestions),
     });
   });
@@ -176,11 +216,12 @@ export function createAiRouter(input: RouteDependencies) {
   router.post('/study-plan', validateBody(AI_STUDY_PLAN_SCHEMA), async (request, response) => {
     const userId = request.user.id;
     const [stats, todayTask] = await Promise.all([
-      input.repository.getStats(userId),
-      input.repository.getTodayStudyTask(userId),
+      input.repository.getStats(userId, ACTIVE_QUESTION_BANK_SCOPE),
+      input.repository.getTodayStudyTask(userId, ACTIVE_QUESTION_BANK_SCOPE),
     ]);
     const planInput: StudyPlanGenerationInput = {
       ...request.body,
+      questionBankExamId: ACTIVE_PRODUCT_CONTEXT.questionBankExamId,
       stats,
       todayTask,
     };
@@ -195,11 +236,12 @@ export function createAiRouter(input: RouteDependencies) {
   router.post('/study-plan/stream', validateBody(AI_STUDY_PLAN_SCHEMA), async (request, response) => {
     const userId = request.user.id;
     const [stats, todayTask] = await Promise.all([
-      input.repository.getStats(userId),
-      input.repository.getTodayStudyTask(userId),
+      input.repository.getStats(userId, ACTIVE_QUESTION_BANK_SCOPE),
+      input.repository.getTodayStudyTask(userId, ACTIVE_QUESTION_BANK_SCOPE),
     ]);
     const planInput: StudyPlanGenerationInput = {
       ...request.body,
+      questionBankExamId: ACTIVE_PRODUCT_CONTEXT.questionBankExamId,
       stats,
       todayTask,
     };
@@ -212,6 +254,25 @@ export function createAiRouter(input: RouteDependencies) {
   });
 
   return router;
+}
+
+function assertActiveAiQuestionScope(question: StudyQuestion): void {
+  try {
+    resolveAiTutorRole(question.questionBankExamId);
+  } catch {
+    throw new NotFoundError('题目不存在');
+  }
+}
+
+function assertActiveAiQuestionCollectionScope(questions: readonly StudyQuestion[]): void {
+  try {
+    resolveAiTutorRole(ACTIVE_PRODUCT_CONTEXT.questionBankExamId);
+    for (const question of questions) {
+      resolveAiTutorRole(question.questionBankExamId);
+    }
+  } catch {
+    throw new NotFoundError('题目不存在');
+  }
 }
 
 async function streamAiTextResponse(

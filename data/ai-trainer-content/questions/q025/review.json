@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 25,
+  "inputContentHash": "sha256:eb7831f7051e091c46f5c4f9b125e38a1c70adb44c14e4f9c8a88102d9a98e59",
+  "authorAgent": "author:codex-q025-20260714",
+  "reviewerAgent": "reviewer:codex-q025-blind-review",
+  "reviewedContentHash": "sha256:f4b6627aa440f6ba0dd303bf6718628e4a3fe9bb794629a4360af9725fbd5bc6",
+  "independentAnswerDocumentHash": "sha256:9824c683679557282431e52cd2c43453036d6c7452e4b26c19084a45b561522a",
+  "independentAnswer": "B",
+  "authorProposedAnswer": "B",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "输入快照、作者分析和封存盲答均登记同一 inputContentHash：sha256:eb7831f7051e091c46f5c4f9b125e38a1c70adb44c14e4f9c8a88102d9a98e59；单题 analysis 校验未发现漂移。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "输入、作者分析、盲答、视觉文件名和本复核均对应第 25 题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者为 author:codex-q025-20260714，复核者为 reviewer:codex-q025-blind-review，身份与职责分离；盲答在读取作者分析、证据和图片前完成封存。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "作者覆盖 A 至 D。A 万网与 C 中国频道属于面向用户的商业服务层，B 与 CNNIC 官方机构定义逐项一致，D 是亚太区域 RIR，四项边界完整。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "CNNIC、互联网基础资源、RIR、NIR、域名注册管理机构、域名注册服务机构以及监督管理与业务运行均给出定义、机制、边界和关联概念。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "7 条证据均关联 source-catalog 中 status 为 available、允许 answer-fact 的 HTTPS 来源，包含稳定 sourceId、页面片段、摘录、获取时间和用途边界；7 个 excerptSha256 均已独立复算匹配。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "CNNIC 官方页面直接复现题干所用机构定义；工信部规章区分监督管理、顶级域运行管理和注册服务；CNNIC 名录把万网列为注册服务机构；中国频道首页展示域名、主机和邮箱等商业服务；APNIC 页面确认其为亚太 RIR 并列出 CNNIC 为中国 NIR。复核还直接核到同一 APNIC 页面原句“NIRs are not run by APNIC. They are separate, non-profit entities”，明确两者是成员与区域政策协作关系，不是组织或行政隶属。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书包含 CNNIC 定义、工信部监督链、注册服务商与用户双向申请和服务箭头、APNIC 与 CNNIC 的号码资源关系、A 至 D 判断卡及记忆提示。返工后的专题面板把号码资源与域名注册拆为上下两条独立轨道，并用地图、IP/ASN 卡、数据库、柜台和用户实体绑定各自概念。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "返工后的源 PNG 与发布 WebP 均为 1672×941。源图实算哈希 sha256:04e06dc782eb8a80a23c204d1d93f64ceb334c02841e1e25497e37d49a18b383，发布图实算哈希 sha256:35c33054657c98f9cac4d4373e20f9d7523c716d7bc49dbec29a513cb63cc5eb，均与当前 analysis 登记一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "逐箭头目视复核返工图：号码资源上轨仅以双向箭头连接 APNIC 亚太 RIR 与 CNNIC 中国 NIR，再由 CNNIC 单向连接 IP/ASN，并明确标注区域号码资源协作及“NIR 独立，非行政隶属”；域名注册下轨仅以单向箭头连接工信部监管、CNNIC .CN/.中国注册管理和域名注册服务机构，再以双向箭头连接用户。两轨由粗虚线隔开，无任何跨轨线或实体，原号码资源串入域名数据库的问题已消除。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "原答案 B、作者 proposedAnswer B、作者 gradingAnswer B、封存独立答案 B 和本复核建议计分答案 B 一致，answerComparison 为 agrees。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "答案未改变；correction.required 为 false，originalAnswer 与 newAnswer 均为 B，原因和证据 ID 列表为空，符合未纠错审计约束。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "作者产物和复核文本未发现 HTML、绝对路径、父目录跳转、明文 HTTP 证据 URL、密钥、Cookie、内部地址或其他敏感信息。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "B",
+    "reason": "CNNIC 官方机构定义与题干逐项对应，工信部规章、注册服务名录、商业服务页面及 APNIC 的 RIR/NIR 说明共同排除 A、C、D；原答案、作者答案和封存盲答均为 B。返工板书已彻底分离号码资源与域名注册两条轨道，明确 NIR 独立且非行政隶属，证据、箭头语义和资产哈希均通过。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-14T16:07:17.1999655+08:00"
+}

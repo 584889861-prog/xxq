@@ -1,0 +1,272 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 129,
+  "inputContentHash": "sha256:880642e87159bf3a0a161e2a7fcc38b7efdd3860ffdd72ec6e8ca409545683eb",
+  "authorAgent": "author:q129-tensorboard-flow-20260716",
+  "reviewerAgent": "reviewer:q129-zero-contact-blind-20260716",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "A",
+  "authorAnswer": "A",
+  "reviewerAnswer": "A",
+  "finalAnswer": "A",
+  "gradingAnswer": "A",
+  "correction": {
+    "required": false,
+    "originalAnswer": "A",
+    "newAnswer": "A",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "机器学习与深度学习",
+    "knowledgePoint": "模型训练与评估",
+    "difficulty": "中等",
+    "tags": [
+      "TensorFlow",
+      "TensorBoard",
+      "计算图",
+      "张量"
+    ],
+    "secondaryChapter": "深度学习框架"
+  },
+  "explanation": {
+    "examPoint": "TensorBoard Graphs面板展示已记录的计算图及节点连接，张量沿边在运算节点间流动，用于调试和优化。",
+    "reasoningSteps": [
+      "TensorFlow计算图由运算节点和输入输出边组成。",
+      "节点间传递的数据对象是张量，张量可为标量、向量、矩阵或更高阶。",
+      "TensorBoard读取日志中的图数据并可视化节点、边及形状。",
+      "数组是泛化存储概念，矩阵和向量只是特定阶数，均不能概括全部张量。"
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "correct",
+        "reason": "张量是计算图中运算节点之间流动的数据对象，TensorBoard帮助观察其流动关系。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "数组是广义容器表示，不是TensorFlow计算图数据对象的规范术语。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "矩阵是二维张量，不能表示标量、向量及高阶张量。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "向量是一维张量，范围小于一般张量。"
+      }
+    ],
+    "terminology": [
+      {
+        "term": "张量（Tensor）",
+        "definition": "可表示任意阶数数值数据的多维数组对象。",
+        "mechanism": "作为运算节点输入和输出沿计算图边传递。",
+        "boundary": "矩阵、向量是张量的特例。",
+        "relatedConcepts": [
+          "标量",
+          "矩阵",
+          "向量",
+          "形状"
+        ]
+      },
+      {
+        "term": "计算图",
+        "definition": "由运算节点及其输入输出关系构成的有向图。",
+        "mechanism": "节点执行算子，边传递张量。",
+        "boundary": "图结构本身不是张量数据。",
+        "relatedConcepts": [
+          "算子",
+          "节点",
+          "边"
+        ]
+      },
+      {
+        "term": "TensorBoard Graphs",
+        "definition": "TensorBoard中检查TensorFlow模型计算图的面板。",
+        "mechanism": "读取已记录的图和元数据并渲染节点连接。",
+        "boundary": "未记录的图或数据不会凭空出现。",
+        "relatedConcepts": [
+          "event file",
+          "logdir",
+          "tf.summary"
+        ]
+      }
+    ],
+    "memoryAid": "图中节点算，边上传张量；矩阵和向量只是张量特例。",
+    "relatedKnowledgePoints": [
+      "tf.summary图记录",
+      "Graphs dashboard",
+      "张量形状与阶数"
+    ],
+    "commonPitfalls": [
+      "把张量误认为仅二维矩阵",
+      "把数组当作TensorFlow规范数据对象",
+      "忽略图数据需先记录"
+    ]
+  },
+  "evidence": [
+    {
+      "evidenceId": "q129-evidence-01",
+      "sourceId": "tensorboard-overview",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/tensorboard/get_started",
+      "locator": {
+        "kind": "web-fragment",
+        "sectionTitle": "Get started with TensorBoard",
+        "pageNumber": null
+      },
+      "excerpt": "TensorBoard is a suite of web applications for inspecting and understanding your TensorFlow runs.",
+      "localRelativePath": "data/ai-trainer-content/questions/q129/evidence/tensorboard-overview.txt",
+      "excerptSha256": "sha256:712832620dc8e70571128dbda27ccb42afa59af1b61c02a7fe884f6d0f7c1364",
+      "sourceArtifactSha256": "sha256:0c10a7e0d549c8ff2f249bed8482a5fcc2ea07daf29ddb54b15259da68f5e54b",
+      "retrievedAt": "2026-07-16T12:00:00+08:00",
+      "supportsClaims": [
+        "TensorBoard定位为检查和理解TensorFlow运行"
+      ],
+      "usageBoundary": "仅支持TensorBoard定位。"
+    },
+    {
+      "evidenceId": "q129-evidence-02",
+      "sourceId": "tensorboard-graphs",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/tensorboard/graphs",
+      "locator": {
+        "kind": "web-fragment",
+        "sectionTitle": "Graphs dashboard",
+        "pageNumber": null
+      },
+      "excerpt": "The Graphs dashboard helps you inspect your TensorFlow model.",
+      "localRelativePath": "data/ai-trainer-content/questions/q129/evidence/tensorboard-graphs.txt",
+      "excerptSha256": "sha256:6b60e1bfbd7ed70a95fe3e091b9e83e791cb06b887f8d66f9e89770e585589e4",
+      "sourceArtifactSha256": "sha256:a81cf8f88aeaf9e4670d3f18db359fa55cb8877a71c89be9c0087d99d1515e04",
+      "retrievedAt": "2026-07-16T12:00:00+08:00",
+      "supportsClaims": [
+        "Graphs面板检查模型图"
+      ],
+      "usageBoundary": "仅支持Graphs面板定位。"
+    },
+    {
+      "evidenceId": "q129-evidence-03",
+      "sourceId": "tensorboard-graphs",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/tensorboard/graphs",
+      "locator": {
+        "kind": "web-fragment",
+        "sectionTitle": "Train the model and log data",
+        "pageNumber": null
+      },
+      "excerpt": "By passing this callback to Model.fit(), you ensure that graph data is logged for visualization in TensorBoard.",
+      "localRelativePath": "data/ai-trainer-content/questions/q129/evidence/tensorboard-graphs-callback.txt",
+      "excerptSha256": "sha256:3bc65911c80ef5e3648394a5c0a0ee747c481b9fcf8f130417b98ed5f7baf030",
+      "sourceArtifactSha256": "sha256:c95b67c22f44ca91cafb3d1d9545c2bfc910382c1cc77991db3f1ba2c932cd05",
+      "retrievedAt": "2026-07-16T12:00:00+08:00",
+      "supportsClaims": [
+        "图数据需先记录后可视化"
+      ],
+      "usageBoundary": "仅支持记录条件。"
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "generatedSource": {
+      "promptVersion": "q129-tensorboard-flow-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q129/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q129/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:d5f403a794eb450a355a2478ee3f2d68201b29a7f9c9071e9be3f6134e4b5db1",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q129-teaching.webp",
+    "publishedWebpSha256": "sha256:e01df08dd25995ea956ca063d405cdf164e6b517b416dc1bba34a4548cc287aa",
+    "instructionalSummary": "教学图展示计算图节点、张量沿边流动及TensorBoard Graphs观察流程。",
+    "conceptBindings": [
+      {
+        "concept": "张量流动",
+        "teachingPurpose": "区分张量与矩阵、向量特例。",
+        "visualElement": "节点到节点箭头标注Tensor。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.tensorflow.org/tensorboard/graphs",
+          "decision": "selected",
+          "reason": "官方Graphs文档直接支持图可视化。"
+        }
+      ],
+      "rejectionSummary": "生成图仅作教学组织，不作为事实来源。"
+    },
+    "coursewareSource": null
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "analysis inputContentHash matches review input hash."
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "All reviewed documents identify question 129."
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "Author and reviewer identities are distinct and correctly prefixed."
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "Options A through D are explicitly analyzed; A is tensor and B-D are narrower or nonstandard."
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "Tensor, graph, nodes, edges, and TensorBoard Graphs boundaries are defined."
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "Three cited excerpts have local paths and matching excerpt and artifact hashes."
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "Official TensorBoard excerpts support inspection, Graphs panel, and prior graph logging claims."
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "Board binds Tensor flow between operation nodes to TensorBoard Graph visualization."
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "PNG and published WebP hashes match analysis declarations."
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "Board correctly distinguishes tensor generality from matrix/vector special cases and shows TF1/TF2 logging boundaries."
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "Blind answer, proposed answer, grading answer, option analysis, and board marking all select A."
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "Author status is confirmed with no correction required; independent rationale agrees."
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "Content is educational and contains no unsafe instructions or sensitive data."
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:2fc154e1a94170ac6ce8eebac94fd2665f8275b3282c509ca5eb473e9ec401ec",
+    "independentAnswerContentHash": "sha256:99fda6f59b87fe338fddc67cf5625cace5055192a313b7f8e2b60e63e75f4163",
+    "reviewContentHash": "sha256:da1f53ac7f6d388c452baddc8cb2b044cbbcefc0fdee07a4f78ad71824f42836",
+    "reviewedContentHash": "sha256:2fc154e1a94170ac6ce8eebac94fd2665f8275b3282c509ca5eb473e9ec401ec",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-16T12:30:00+08:00"
+}

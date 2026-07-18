@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 27,
+  "inputContentHash": "sha256:351821985f7da5d3775a23ea955a84d4a88f5dc0e17dce912a4157dc91313bd8",
+  "reviewerAgent": "reviewer:codex-q027-strict-blind-20260714",
+  "reviewStage": "blind-independent-answer",
+  "independentAnswer": null,
+  "confidence": "high",
+  "rationale": "题干把求解对象明确限定为“已知的模型”。A值迭代和B策略迭代都是利用已知状态转移与奖励模型进行动态规划求解的典型方式。D视觉问答是跨模态问答任务，不是强化学习求解方式，因而显然可排除；但C Q-Learning通常被定义为无模型的时序差分控制方法，不要求也不利用已知的环境模型，因此若严格按题干的“已知模型求解方式”分类，C同样不属于该组。单选题没有说明是在宽泛地问“是否属于任何强化学习算法”，还是严格地问“是否属于已知模型下的规划算法”，无法在C与D之间形成唯一答案。",
+  "uncertaintyReasons": [
+    "D视觉问答在通常术语下不是强化学习求解算法。",
+    "C Q-Learning是无模型控制方法，与已知模型下的值迭代、策略迭代不属于同一求解类别。",
+    "题干没有说明“已知模型”只是背景条件还是选项分类的必要条件。"
+  ],
+  "blindReviewDeclaration": {
+    "authorAnalysisRead": false,
+    "authorIdentityKnown": false,
+    "allowedInputs": [
+      "question",
+      "questionType",
+      "options"
+    ]
+  },
+  "createdAt": "2026-07-14T17:18:00+08:00"
+}

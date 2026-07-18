@@ -1,0 +1,17 @@
+Source: TensorFlow API, “tf.Operation”
+Publisher: TensorFlow
+URL: https://www.tensorflow.org/api_docs/python/tf/Operation
+Status: Current official TensorFlow API documentation, v2.16.1 page
+Retrieved: 2026-07-16
+
+[Verbatim evidence — Operation as graph node]
+An Operation is a node in a tf.Graph that takes zero or more Tensor objects as input, and produces zero or more Tensor objects as output.
+
+[Verbatim evidence — constructor context and example]
+Objects of type Operation are created by calling a Python op constructor (such as tf.matmul) within a tf.function or under a tf.Graph.as_default context manager.
+
+[Verbatim evidence — control dependency]
+Before this op is executed, TensorFlow will ensure that the operations in self.control_inputs have finished executing.
+
+[Use boundary]
+This page directly supports the exam answer and the dependency/execution diagram. An Operation is a graph node; a Tensor is an input or output data object, not another name for the computation node.

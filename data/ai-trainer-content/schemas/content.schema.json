@@ -1,0 +1,357 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yvzhu.cn/schemas/ai-trainer-content/v1/content.schema.json",
+  "title": "AI Trainer Resolved Question Content",
+  "description": "Final auditable content accepted by the compiler after review and optional adjudication.",
+  "type": "object",
+  "additionalProperties": false,
+  "x-distinctProperties": [
+    [
+      "authorAgent",
+      "reviewerAgent",
+      "adjudicatorAgent"
+    ]
+  ],
+  "required": [
+    "schemaVersion",
+    "questionNumber",
+    "inputContentHash",
+    "authorAgent",
+    "reviewerAgent",
+    "adjudicatorAgent",
+    "status",
+    "originalAnswer",
+    "authorAnswer",
+    "reviewerAnswer",
+    "finalAnswer",
+    "gradingAnswer",
+    "correction",
+    "classification",
+    "explanation",
+    "evidence",
+    "visualExplanation",
+    "qualityGates",
+    "provenance",
+    "resolvedAt"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "questionNumber": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 500
+    },
+    "inputContentHash": {
+      "$ref": "#/$defs/sha256"
+    },
+    "authorAgent": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/agentIdentity"
+        },
+        {
+          "pattern": "^author:"
+        }
+      ]
+    },
+    "reviewerAgent": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/agentIdentity"
+        },
+        {
+          "pattern": "^reviewer:"
+        }
+      ]
+    },
+    "adjudicatorAgent": {
+      "oneOf": [
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/agentIdentity"
+            },
+            {
+              "pattern": "^adjudicator:"
+            }
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "status": {
+      "enum": [
+        "approved",
+        "corrected",
+        "ambiguous"
+      ]
+    },
+    "originalAnswer": {
+      "$ref": "#/$defs/answerValue"
+    },
+    "authorAnswer": {
+      "$ref": "#/$defs/nullableAnswerValue"
+    },
+    "reviewerAnswer": {
+      "$ref": "#/$defs/nullableAnswerValue"
+    },
+    "finalAnswer": {
+      "$ref": "#/$defs/nullableAnswerValue"
+    },
+    "gradingAnswer": {
+      "$ref": "#/$defs/nullableAnswerValue"
+    },
+    "correction": {
+      "$ref": "#/$defs/correctionAudit"
+    },
+    "classification": {
+      "$ref": "https://yvzhu.cn/schemas/ai-trainer-content/v1/analysis.schema.json#/$defs/classification"
+    },
+    "explanation": {
+      "$ref": "https://yvzhu.cn/schemas/ai-trainer-content/v1/analysis.schema.json#/$defs/explanation"
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 12,
+      "items": {
+        "$ref": "https://yvzhu.cn/schemas/ai-trainer-content/v1/analysis.schema.json#/$defs/evidence"
+      }
+    },
+    "visualExplanation": {
+      "$ref": "https://yvzhu.cn/schemas/ai-trainer-content/v1/analysis.schema.json#/$defs/visualExplanation"
+    },
+    "qualityGates": {
+      "$ref": "https://yvzhu.cn/schemas/ai-trainer-content/v1/review.schema.json#/$defs/qualityGates"
+    },
+    "provenance": {
+      "$ref": "#/$defs/provenance"
+    },
+    "resolvedAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "ambiguous"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "finalAnswer": {
+            "type": "null"
+          },
+          "gradingAnswer": {
+            "type": "null"
+          },
+          "correction": {
+            "properties": {
+              "required": {
+                "const": false
+              },
+              "newAnswer": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "finalAnswer": {
+            "$ref": "#/$defs/answerValue"
+          },
+          "gradingAnswer": {
+            "$ref": "#/$defs/answerValue"
+          }
+        },
+        "if": {
+          "properties": {
+            "status": {
+              "const": "corrected"
+            }
+          },
+          "required": [
+            "status"
+          ]
+        },
+        "then": {
+          "properties": {
+            "correction": {
+              "properties": {
+                "required": {
+                  "const": true
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "agentIdentity": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 160,
+      "pattern": "^[a-z]+:[a-z0-9][a-z0-9._/-]*$"
+    },
+    "plainText": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2400,
+      "pattern": "^(?![\\s\\S]*<[^>]+>)[\\s\\S]+$"
+    },
+    "answerValue": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 10,
+      "pattern": "^[A-Z]+$"
+    },
+    "nullableAnswerValue": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/answerValue"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "evidenceId": {
+      "type": "string",
+      "pattern": "^q[0-9]{3}-evidence-[0-9]{2}$"
+    },
+    "correctionAudit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "required",
+        "originalAnswer",
+        "newAnswer",
+        "reason",
+        "evidenceIds"
+      ],
+      "properties": {
+        "required": {
+          "type": "boolean"
+        },
+        "originalAnswer": {
+          "$ref": "#/$defs/answerValue"
+        },
+        "newAnswer": {
+          "$ref": "#/$defs/nullableAnswerValue"
+        },
+        "reason": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/plainText"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidenceIds": {
+          "type": "array",
+          "maxItems": 12,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/evidenceId"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "required": {
+                "const": true
+              }
+            },
+            "required": [
+              "required"
+            ]
+          },
+          "then": {
+            "properties": {
+              "newAnswer": {
+                "$ref": "#/$defs/answerValue"
+              },
+              "reason": {
+                "$ref": "#/$defs/plainText"
+              },
+              "evidenceIds": {
+                "minItems": 1
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "reason": {
+                "type": "null"
+              },
+              "evidenceIds": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "nullableSha256": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/sha256"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "analysisContentHash",
+        "independentAnswerContentHash",
+        "reviewContentHash",
+        "reviewedContentHash",
+        "adjudicationContentHash"
+      ],
+      "properties": {
+        "analysisContentHash": {
+          "$ref": "#/$defs/sha256"
+        },
+        "independentAnswerContentHash": {
+          "$ref": "#/$defs/sha256"
+        },
+        "reviewContentHash": {
+          "$ref": "#/$defs/sha256"
+        },
+        "reviewedContentHash": {
+          "$ref": "#/$defs/sha256"
+        },
+        "adjudicationContentHash": {
+          "$ref": "#/$defs/nullableSha256"
+        }
+      }
+    }
+  }
+}

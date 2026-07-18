@@ -1,0 +1,11 @@
+来源：TensorFlow Core 官方指南，Introduction to graphs and tf.function
+网址：https://www.tensorflow.org/guide/intro_to_graphs
+检索日期：2026-07-16
+
+必要摘录：
+
+“You create and run a graph in TensorFlow by using tf.function”
+
+“By default, tf.function executes its code as a graph”
+
+核验说明：在 TensorFlow 2 中，tf.function 是从普通函数进入图构建与图执行的推荐入口；同一指南也说明可以切换回 eager 以比较两种执行行为。

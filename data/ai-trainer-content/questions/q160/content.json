@@ -1,0 +1,357 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 160,
+  "inputContentHash": "sha256:fa7b1bb3c45e66b39c18c329e10a85027b80ae2e56d044be435311f4ea81c3f4",
+  "authorAgent": "author:q160-variance-filter-selection",
+  "reviewerAgent": "reviewer:q160-blind",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "B",
+  "authorAnswer": "B",
+  "reviewerAnswer": "B",
+  "finalAnswer": "B",
+  "gradingAnswer": "B",
+  "correction": {
+    "required": false,
+    "originalAnswer": "B",
+    "newAnswer": "B",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "数据采集清洗与标注",
+    "knowledgePoint": "特征选择方法",
+    "secondaryChapter": "特征工程",
+    "difficulty": "中等",
+    "tags": [
+      "人工智能训练师初赛",
+      "过滤式选择",
+      "方差阈值",
+      "特征工程"
+    ]
+  },
+  "explanation": {
+    "examPoint": "按特征选择对预测模型的依赖程度分类：方差阈值只看X并在训练前筛列，属于Filter；Wrapper反复训练模型评价子集，Embedded在模型拟合内部完成选择。",
+    "reasoningSteps": [
+      "对每个特征列xj计算经验方差Var(xj)，方差越小表示样本间变化越少；常量列的方差为0。",
+      "设置阈值τ，把Var(xj)低于阈值的列删除，把其余原始列保留；默认τ=0时删除所有零方差特征。",
+      "官方API明确说明VarianceThreshold只看特征X而不看目标y，并从X学习经验方差，整个筛选阶段没有拟合分类器或回归器。",
+      "过滤式方法用统计量或检验先筛选再建模；这一输入输出顺序与方差阈值完全一致，所以B成立。",
+      "A和C都涉及候选子集搜索/学习器性能评价，D依赖模型拟合后的系数或重要性；它们都不符合方差阈值的模型无关机制。"
+    ],
+    "terminology": [
+      {
+        "term": "方差阈值法",
+        "definition": "根据每个特征在样本间的经验方差与阈值比较，删除低方差列的特征选择方法。",
+        "mechanism": "计算Var(xj)，若低于τ则删除该列；默认τ=0时只移除所有样本取值相同的常量特征。",
+        "boundary": "低方差不等于无预测价值，尤其在不同量纲或稀有事件特征中；使用前应考虑缩放、分布和业务意义。",
+        "relatedConcepts": [
+          "VarianceThreshold",
+          "经验方差",
+          "常量列",
+          "阈值"
+        ]
+      },
+      {
+        "term": "过滤式选择（Filter）",
+        "definition": "在预测模型训练前，依据特征自身统计量或特征与目标的统计关系进行筛选的方法类别。",
+        "mechanism": "为特征计算方差、相关性、卡方或互信息等分数，再通过阈值或排名直接保留一部分列。",
+        "boundary": "Filter通常计算快且模型无关，但忽略某些特征组合与具体学习器的交互；无监督Filter甚至不使用y。",
+        "relatedConcepts": [
+          "统计检验",
+          "相关性",
+          "互信息",
+          "预处理"
+        ]
+      },
+      {
+        "term": "包裹式选择（Wrapper）",
+        "definition": "把学习器的验证性能作为候选特征子集评价函数，并搜索更优子集的方法。",
+        "mechanism": "生成子集、训练模型、交叉验证评分，再前向添加、后向删除或递归更新候选。",
+        "boundary": "与模型和验证方案强相关，计算成本高，也可能因反复试验而过拟合验证集。",
+        "relatedConcepts": [
+          "子集搜索",
+          "交叉验证",
+          "RFE",
+          "SequentialFeatureSelector"
+        ]
+      },
+      {
+        "term": "嵌入式选择（Embedded）",
+        "definition": "特征选择在模型拟合或优化过程中内生发生的方法。",
+        "mechanism": "L1正则产生稀疏系数，或树模型在训练后给出特征重要性，再按权重和阈值选择。",
+        "boundary": "选择结果受具体模型、超参数和相关特征影响；它不是训练前独立计算一个方差阈值。",
+        "relatedConcepts": [
+          "L1正则",
+          "稀疏系数",
+          "feature_importances_",
+          "SelectFromModel"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "子集搜索与评价是选择问题的搜索框架，需要生成候选组合并比较评价函数；方差阈值逐列独立筛选，不搜索组合子集。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "correct",
+        "reason": "方差法只从X计算统计量，在预测模型训练前按阈值直接删列，是典型的模型无关过滤式选择。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "包裹式需要对候选子集反复拟合学习器并用验证分数评价；方差选择不拟合预测模型，也不使用交叉验证。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "嵌入式选择发生在模型拟合内部或利用拟合后的系数/重要性；方差阈值在模型之外、训练之前完成。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "特征工程",
+      "无监督特征选择",
+      "卡方检验",
+      "互信息",
+      "RFE",
+      "SelectFromModel",
+      "PCA",
+      "数据泄漏"
+    ],
+    "commonPitfalls": [
+      "把所有删列方法都叫包裹式，忽略是否需要反复训练预测模型。",
+      "认为方差法使用标签y；官方API明确只看X，因此它可以用于无监督场景。",
+      "把低方差等同于无用，忽略量纲、稀有事件和业务信号。",
+      "把特征选择删列和PCA生成新组合特征混为同一种操作。"
+    ],
+    "memoryAid": "先算统计量、再建模，是Filter；反复训模型是Wrapper，训练里选是Embedded。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q160-evidence-01",
+      "sourceId": "sklearn-feature-selection-q160",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/modules/feature_selection.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "1.13.1 Removing features with low variance"
+      },
+      "excerpt": "VarianceThreshold is a simple baseline approach to feature selection. It removes all features whose variance doesn’t meet some threshold. By default, it removes all zero-variance features, i.e. features that have the same value in all samples.",
+      "excerptSha256": "sha256:192740d21e0d066ecb7799bc8f69cc1ce73d9ba4bbc4deeb813e66d5e187b389",
+      "sourceArtifactSha256": "sha256:3f65fd6849c2a608e8109e0dbfd264408309e37c659a7fc1284bd76ae87ed13f",
+      "localRelativePath": "data/ai-trainer-content/questions/q160/evidence/official-variance-feature-selection.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "直接支持方差阈值删除低方差/零方差特征；不保证被删除特征对所有任务都无预测价值。",
+      "supportsClaims": [
+        "方差阈值按统计量直接筛列",
+        "默认阈值删除常量特征"
+      ]
+    },
+    {
+      "evidenceId": "q160-evidence-02",
+      "sourceId": "sklearn-variance-threshold-api-q160",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/modules/generated/sklearn.feature_selection.VarianceThreshold.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "VarianceThreshold"
+      },
+      "excerpt": "This feature selection algorithm looks only at the features (X), not the desired outputs (y), and can thus be used for unsupervised learning.",
+      "excerptSha256": "sha256:b6010e7454c7a16137bf78f71a53727450f83f245eef5511048a8142121b9a2d",
+      "sourceArtifactSha256": "sha256:3f65fd6849c2a608e8109e0dbfd264408309e37c659a7fc1284bd76ae87ed13f",
+      "localRelativePath": "data/ai-trainer-content/questions/q160/evidence/official-variance-feature-selection.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持算法不使用y；Filter分类是依据模型无关的筛选机制作出的教学归类。",
+      "supportsClaims": [
+        "方差选择只看X且不依赖目标y",
+        "方差选择可用于无监督学习"
+      ]
+    },
+    {
+      "evidenceId": "q160-evidence-03",
+      "sourceId": "sklearn-variance-threshold-api-q160",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/modules/generated/sklearn.feature_selection.VarianceThreshold.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "fit(X, y=None)"
+      },
+      "excerpt": "Learn empirical variances from X.",
+      "excerptSha256": "sha256:70b2b9134e9ccaf8c848d4ac836b6a273ecc2ffcc6a310cdab4308c7b5d6f8af",
+      "sourceArtifactSha256": "sha256:3f65fd6849c2a608e8109e0dbfd264408309e37c659a7fc1284bd76ae87ed13f",
+      "localRelativePath": "data/ai-trainer-content/questions/q160/evidence/official-variance-feature-selection.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持fit阶段只学习X的经验方差；不涉及预测模型性能评价。",
+      "supportsClaims": [
+        "方差阈值的核心量是每列经验方差"
+      ]
+    },
+    {
+      "evidenceId": "q160-evidence-04",
+      "sourceId": "sklearn-feature-selection-q160",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://scikit-learn.org/stable/modules/feature_selection.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "1.13.3 Recursive feature elimination"
+      },
+      "excerpt": "Given an external estimator that assigns weights to features (e.g., the coefficients of a linear model), the goal of recursive feature elimination (RFE) is to select features by recursively considering smaller and smaller sets of features.",
+      "excerptSha256": "sha256:1c2ac3c23fc273e892ebf93a32fe6ba59bf921cd9dfc0fe6d3f308241a6d72ef",
+      "sourceArtifactSha256": "sha256:3f65fd6849c2a608e8109e0dbfd264408309e37c659a7fc1284bd76ae87ed13f",
+      "localRelativePath": "data/ai-trainer-content/questions/q160/evidence/official-variance-feature-selection.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "用于对比RFE依赖外部估计器并递归缩小子集；不把所有Wrapper限定为RFE。",
+      "supportsClaims": [
+        "包裹/递归类方法需要估计器与子集迭代"
+      ]
+    },
+    {
+      "evidenceId": "q160-evidence-05",
+      "sourceId": "sklearn-feature-selection-q160",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://scikit-learn.org/stable/modules/feature_selection.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "1.13.4 Feature selection using SelectFromModel"
+      },
+      "excerpt": "SelectFromModel is a meta-transformer that can be used alongside any estimator that assigns importance to each feature through a specific attribute (such as coef_, feature_importances_) or via an importance_getter callable after fitting.",
+      "excerptSha256": "sha256:097d14025e0e68083ac062a27c0f96b5e42e1cdd85e43ef277af4f3e75312dbb",
+      "sourceArtifactSha256": "sha256:3f65fd6849c2a608e8109e0dbfd264408309e37c659a7fc1284bd76ae87ed13f",
+      "localRelativePath": "data/ai-trainer-content/questions/q160/evidence/official-variance-feature-selection.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "用于说明模型重要性选择依赖拟合后的系数/重要性；不同教材对嵌入式与model-based称呼可能略有差异。",
+      "supportsClaims": [
+        "嵌入/模型式选择依赖模型系数或特征重要性"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "逐列方差阈值流程",
+        "teachingPurpose": "从数据矩阵、列分布、Var计算和阈值闸门直观解释算法。",
+        "visualElement": "左侧X矩阵、四列分布、方差数值、τ闸门和X'输出。"
+      },
+      {
+        "concept": "Filter/Wrapper/Embedded分类",
+        "teachingPurpose": "通过是否拟合预测模型和发生阶段区分三类选择方法。",
+        "visualElement": "中部三条并行管线，Wrapper循环训练，Embedded模型内齿轮。"
+      },
+      {
+        "concept": "四选项边界",
+        "teachingPurpose": "把搜索框架、过滤式、包裹式和嵌入式逐项对应。",
+        "visualElement": "右侧A-D卡片，B绿色勾、其余红叉。"
+      },
+      {
+        "concept": "方差法局限与PCA区别",
+        "teachingPurpose": "防止把低方差等同无用或把删列等同生成新特征。",
+        "visualElement": "底部三项边界提示和特征选择/PCA小矩阵对照。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://scikit-learn.org/stable/modules/feature_selection.html",
+          "decision": "rejected",
+          "reason": "官方文档提供算法与代码，但没有用一张图同时展示数据矩阵、阈值闸门、三类策略和选项排除。"
+        },
+        {
+          "sourceUrl": "https://scikit-learn.org/stable/modules/generated/sklearn.feature_selection.VarianceThreshold.html",
+          "decision": "rejected",
+          "reason": "API页缺少Filter/Wrapper/Embedded的教学对比。"
+        }
+      ],
+      "rejectionSummary": "保留scikit-learn官方定义作为证据，生成横版板书把方差计算、分类机制和边界连成一体。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q160/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q160/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:4d23cb1a6ca349d79993c5ef25aec07e1337d8f9f0735d3b79cacde923b65f4b",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "data-relationship",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q160-teaching.webp",
+    "publishedWebpSha256": "sha256:e11cd398c199efa73790be3e64a32fe5b0aaadc0c45a57d1e856c76bbfc64969",
+    "instructionalSummary": "横版板书用矩阵方差、阈值闸门、三类方法管线和选项卡解释方差法属于过滤式选择。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "分析和封存盲答绑定第160题输入。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "题号与q160目录一致。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者与盲审者身份分离，盲审只使用题干、题型和选项。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "四项均按统计筛选、子集搜索和模型依赖关系分析。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "方差阈值、Filter、Wrapper和Embedded均具备定义、机制、边界与关联概念。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "scikit-learn官方指南和API含HTTPS、章节、逐字摘录、本地证据包和SHA-256。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "证据直接支持低方差筛选、只看X、经验方差及RFE/SelectFromModel对照机制。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书绑定数据矩阵、方差闸门、三类方法和四选项。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "1600×1000源图、提示词和WebP路径及哈希完整。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "图示只看X不看y，Filter/Wrapper/Embedded流程及PCA边界准确。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "原答案、作者答案、盲审答案和计分答案均为B。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "无需纠错，原新答案均为B。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "未发现HTML注入、凭据、隐私或不安全链接。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:9dfc4621da9625b5e42b1e28130f0fafde28b81dcd31b409a094d0b61c17b08f",
+    "independentAnswerContentHash": "sha256:41c7b62c1e40847d55719571b55c5f70f9b7b50a76d15f3218de749f9fc81fb0",
+    "reviewContentHash": "sha256:75d2ed1d2543573c4762dde75977c343dd1350841f47f2ee60963d2178a02116",
+    "reviewedContentHash": "sha256:9dfc4621da9625b5e42b1e28130f0fafde28b81dcd31b409a094d0b61c17b08f",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-17T00:30:00+08:00"
+}

@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 108,
+  "inputContentHash": "sha256:5e733cb9abec1bb05f8bad06c518fc6415feafb2b2a754b53d4d069d1c639ac6",
+  "authorAgent": "author:q108-reasonableness-test-audit-20260716",
+  "reviewerAgent": "reviewer:q108-zero-contact-blind-20260716",
+  "reviewedContentHash": "sha256:ff5be0f2b5d830cd7d3ee612c5d736158185badde5e33ce3da41e47b0aca52d0",
+  "independentAnswerDocumentHash": "sha256:a2f2452e2053202e092cc692aea6ae49d4e9b2268e0151aee09c015d0ed55d60",
+  "independentAnswer": "A",
+  "authorProposedAnswer": "A",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "按题干、A至D四个选项和源答案 A 重新计算输入哈希，得到 sha256:5e733cb9abec1bb05f8bad06c518fc6415feafb2b2a754b53d4d069d1c639ac6，与盲答文件及 analysis.json 完全一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "盲答、作者解析、q108-evidence-01 至 q108-evidence-11、源 PNG、发布 WebP 和本复核均对应第 108 题；三个来源工件均位于 q108/evidence，未发现跨题复用。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份为 author:q108-reasonableness-test-audit-20260716，复核者身份为 reviewer:q108-zero-contact-blind-20260716；预封存盲答明确 authorAnalysisRead=false、authorIdentityKnown=false，盲答阶段与作者阶段保持隔离。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "解析逐项覆盖 A 合理性测试法、B 可靠性、C 正确性和 D 一致性，并解释各自判断对象与机制。A 是唯一 correct；D 原文“一致性性”虽有重复字，解析按规范化后的“一致性”再次排除，未利用错字制造答案。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "13 个术语涵盖分析程序、合理性测试、关联项目、变量、预期值、可接受差异额、财务与非财务关系、趋势/比率/回归分析以及可靠性、正确性、一致性；每项均有定义、机制、适用边界和关联知识。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "11 条证据全部关联到 3 个中注协官方来源工件、稳定 sourceId、HTTPS 地址和页码/章节；逐字摘录哈希、文件哈希、catalog 工件哈希、用途白名单和来源 URL 均一致。中注协“现行准则体系”页面在本次复核时仍列第1313号为2022年12月22日修订版本，现行效力判断有当前目录支撑。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "2022年修订准则正文支撑分析财务/非财务内在关系、形成预期值和确定可接受差异额；2023年应用指南直接列出合理性测试法并给出工资总额等预测实例；2006年官方征求意见稿只承担题干逐字定义和三步教学细节。三层证据分工清楚，足以确认 A 并排除 B、C、D。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "八项 conceptBindings 均能在板书中定位：五类变量进入关系模型，模型输出预期金额/合理区间，与已记录金额比较，超限后调查；中部三步流程、制造企业实例、四方法对比、四选项辨析和题干文字瑕疵都有对应视觉实体。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "提示词、源 PNG 和正式 WebP 均存在；PNG 与 WebP 都是 1600×1000，实际哈希分别为 sha256:37f8a9b31e5cf519ef7f63db2695bdb059d6863c259ab801b31dc449f3f61aeb 与 sha256:2eeac5b5ecc9e6ba8c381753b913091c14939166a17b1ecc4c4b5d3b5c178d00，与 analysis.json 一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "板书正确表达“相关变量→关系模型→预期金额/合理区间→与已记录金额比较→超出范围后调查”，没有把合理性测试画成主观判断或绝对正确性验证。趋势看跨期、比率算比例、合理性组合变量、回归拟合函数的四法差异准确，只有 A 使用绿色正确标识。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "源答案 A、预封存独立答案 A、作者 original/proposed/gradingAnswer A、选项分析唯一 correct 项 A、板书唯一高亮 A 和记忆结论均一致；不存在静默改答、多项正确或图文冲突。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者确认原答案 A，correction.required=false，originalAnswer 与 newAnswer 均为 A，reason=null、evidenceIds 为空。题干省略“金额”和 D 重复“性”应作为文字质量提示保留，但均不改变 A 的唯一性，因此无需答案修正或第三方裁决。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "analysis.json、三个证据摘录、提示词和图片登记均未包含可执行 HTML、脚本、内联样式、仓库外路径、绝对路径、隐私信息或敏感凭据；历史材料的版权与效力边界已明确，未把征求意见稿伪装为现行规范。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "A",
+    "reason": "独立盲答与作者结论一致。题干“彼此相关联的项目或造成某种变化的各种变量，测试某项目是否合理”直接命中合理性测试法；现行中注协准则建立关系分析、预期值和可接受差异额框架，现行应用指南明确列出合理性测试法，历史官方征求意见稿则提供与题干对应的完整金额定义和三步教学细节。作者正确区分了三种材料的效力层级，也完整解释 B、C、D 的概念边界。题干省略“金额”及 D 的重复字是非阻断文字瑕疵，不影响 A 唯一正确。11 条证据、13 个术语和 1600×1000 板书均通过逐项复核。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-16T08:38:16.6016442+08:00"
+}

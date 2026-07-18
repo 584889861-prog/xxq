@@ -1,0 +1,13 @@
+Source: Better performance with the tf.data API
+Publisher: TensorFlow
+URL: https://www.tensorflow.org/guide/data_performance?hl=en
+Retrieved: 2026-07-16T07:34:11.1251859+08:00
+
+Input pipeline
+Achieving peak performance requires an efficient input pipeline that delivers data for the next step before the current step has finished.
+
+Prefetching
+Prefetching overlaps the preprocessing and model execution of a training step.
+While the model is executing training step s, the input pipeline is reading the data for step s+1.
+The tf.data API provides the tf.data.Dataset.prefetch transformation.
+

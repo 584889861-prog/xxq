@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 174,
+  "inputContentHash": "sha256:8ec26ee1d4ed1d258cbbb0ff4c042497cd3296a22e0222b201c2fe99ef2466dd",
+  "authorAgent": "author:q174-grid-search-hyperparameter-tuning",
+  "reviewerAgent": "reviewer:q174-blind",
+  "reviewedContentHash": "sha256:570fd3704349b65a0442d14e2bc7563094718de85295ff49c70ba70c935bc518",
+  "independentAnswerDocumentHash": "sha256:ed25e0070a554e1e93085f0d3821421ea14634aa6533bc12406d4d878eea101c",
+  "independentAnswer": "C",
+  "authorProposedAnswer": "C",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "分析和封存盲答均绑定第174题输入哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "题号与q174目录一致。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "作者、盲审、资料检索和写后审校身份分离。"},
+    "optionCoverageComplete": {"passed": true, "notes": "预处理、特征选择、超参数调优和模型融合均按任务机制逐项区分。"},
+    "terminologyComplete": {"passed": true, "notes": "超参数、网格搜索、交叉验证和Pipeline均具备定义、机制、边界与关联概念。"},
+    "evidenceTraceable": {"passed": true, "notes": "scikit-learn官方指南与API含URL、章节、逐字摘录和SHA-256。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "官方资料直接说明搜索超参数空间、穷举组合、交叉验证比较与最佳参数重拟合。"},
+    "visualConceptBound": {"passed": true, "notes": "板书把参数网格、4组候选、5折、平均分、best_params_、refit和测试集隔离串成完整流程。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "1600×1000源图、提示词和发布WebP路径及SHA-256完整。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "独立审校核验2×2=4、4×5=20、均分选择、Pipeline防泄漏和测试集仅最终评估均准确。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "历史答案、作者答案、盲审答案和计分答案均为C。"},
+    "correctionAuditComplete": {"passed": true, "notes": "无需纠错，原新答案均为C。"},
+    "noUnsafeContent": {"passed": true, "notes": "未发现HTML注入、凭据、隐私或不安全链接。"}
+  },
+  "findings": [],
+  "verdict": {"status": "approved", "gradingAnswer": "C", "reason": "盲审与作者一致，写后审校确认网格搜索机制、交叉验证边界、证据和板书计算全部准确。", "requiredActions": []},
+  "reviewedAt": "2026-07-17T04:10:00+08:00"
+}

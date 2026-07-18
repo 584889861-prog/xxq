@@ -1,0 +1,351 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 163,
+  "inputContentHash": "sha256:e51161d897e9fc5490bfb44bf04a11a6c6f3940a484718778854da6a7ef712e2",
+  "authorAgent": "author:q163-linear-projection-family",
+  "reviewerAgent": "reviewer:q163-blind",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "A",
+  "authorAnswer": "A",
+  "reviewerAnswer": "A",
+  "finalAnswer": "A",
+  "gradingAnswer": "A",
+  "correction": {
+    "required": false,
+    "originalAnswer": "A",
+    "newAnswer": "A",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "机器学习基础",
+    "knowledgePoint": "线性与非线性降维方法",
+    "secondaryChapter": "特征降维",
+    "difficulty": "中等",
+    "tags": [
+      "PCA",
+      "LDA",
+      "核方法",
+      "流形学习"
+    ]
+  },
+  "explanation": {
+    "examPoint": "不要被名称中的PCA或“局部线性”迷惑：题干问全局线性映射，检查是否存在固定线性投影z=Wᵀx；满足者是PCA与LDA。",
+    "reasoningSteps": [
+      "线性映射降维使用固定矩阵W把所有样本从D维投影到d维，形式为z=Wᵀx，且d<D。",
+      "scikit-learn官方API把PCA直接定义为linear dimensionality reduction，并说明它借助SVD投影到低维空间。",
+      "LDA利用标签寻找最大化类别分离的线性子空间，因此它和PCA在“全局线性投影”这一层级相同，区别在是否监督和优化目标。",
+      "KPCA先通过核函数处理样本间相似度，官方API明确将其归为通过核实现的非线性降维。",
+      "KFDA是Fisher/LDA的核化扩展，目标仍是类别分离，但映射相对原始输入通常是非线性的。",
+      "LLE只在局部邻域用线性重构权重，最终得到的是全局非线性嵌入；名称中的Linear不能把它归为全局线性映射。",
+      "四项中只有A PCA能与LDA组成题干要求的常见线性映射方法组合。"
+    ],
+    "terminology": [
+      {
+        "term": "线性映射降维",
+        "definition": "用同一固定线性变换把所有高维样本投影到低维子空间。",
+        "mechanism": "学习投影矩阵W，计算z=Wᵀx；不同算法用不同目标函数确定W。",
+        "boundary": "局部步骤使用线性关系或在高维特征空间中线性，不等于相对原始输入是全局线性映射。",
+        "relatedConcepts": [
+          "投影矩阵",
+          "线性子空间",
+          "SVD",
+          "低秩表示"
+        ]
+      },
+      {
+        "term": "PCA",
+        "definition": "主成分分析，无监督地寻找解释数据方差最多的正交方向。",
+        "mechanism": "对中心化数据做协方差特征分解或SVD，选取前d个主方向形成W。",
+        "boundary": "PCA不使用类别标签，最大方差也不保证最大类别可分性；输入量纲差异大时通常先缩放。",
+        "relatedConcepts": [
+          "主成分",
+          "解释方差",
+          "正交投影",
+          "无监督学习"
+        ]
+      },
+      {
+        "term": "LDA",
+        "definition": "线性判别分析，可把有标签数据投影到增强类别分离的线性子空间。",
+        "mechanism": "综合类间散度与类内散度，寻找使类别中心更分离、同类更紧凑的方向。",
+        "boundary": "降维后的维数受类别数限制；这里的LDA是Linear Discriminant Analysis，不是主题模型Latent Dirichlet Allocation。",
+        "relatedConcepts": [
+          "监督降维",
+          "类间散度",
+          "类内散度",
+          "Fisher判别"
+        ]
+      },
+      {
+        "term": "核方法",
+        "definition": "用核函数隐式计算特征空间内积，从而表达原始空间中的非线性关系。",
+        "mechanism": "构造核矩阵Kij=k(xi,xj)，再在隐式特征空间完成PCA或Fisher判别。",
+        "boundary": "选线性核时可能退化为线性情形，但KPCA/KFDA作为方法类别通常用于非线性扩展。",
+        "relatedConcepts": [
+          "kernel trick",
+          "RBF核",
+          "KPCA",
+          "KFDA"
+        ]
+      },
+      {
+        "term": "LLE",
+        "definition": "局部线性嵌入，一种保持局部邻域重构关系的流形学习降维方法。",
+        "mechanism": "先用邻居线性重构每个样本，再寻找保留这些权重的低维坐标。",
+        "boundary": "“局部线性”描述邻域假设；整体从原空间到嵌入坐标不是固定全局线性矩阵。",
+        "relatedConcepts": [
+          "流形学习",
+          "最近邻",
+          "局部重构",
+          "非线性嵌入"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "correct",
+        "reason": "PCA被官方API直接定义为线性降维；它与LDA都可表示为全局线性子空间投影。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "KPCA使用核函数实现非线性降维，是PCA的核化扩展，不是题干要求的基础线性映射方法。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "KFDA是Fisher判别的核化版本，借助核空间表达非线性类别结构；不能与基础LDA并列为原空间线性映射。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "LLE虽然名称含局部线性，但官方指南说明最终寻找最佳非线性嵌入；局部线性不等于全局线性。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "SVD",
+      "协方差矩阵",
+      "解释方差比",
+      "Fisher准则",
+      "核技巧",
+      "瑞士卷",
+      "监督与无监督降维"
+    ],
+    "commonPitfalls": [
+      "因为KPCA含有PCA就忽略前缀Kernel带来的非线性扩展。",
+      "把LLE中的Locally Linear误读为全局线性映射。",
+      "认为PCA和LDA目标相同；前者最大方差，后者使用标签增强类别分离。",
+      "混淆线性判别分析LDA和潜在狄利克雷分配LDA。"
+    ],
+    "memoryAid": "PCA看方差、LDA看类别，二者都是全局直线投影；K开头进核空间，LLE只局部直。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q163-evidence-01",
+      "sourceId": "sklearn-pca-lda-q163",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.PCA.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "PCA"
+      },
+      "excerpt": "Linear dimensionality reduction using Singular Value Decomposition of the data to project it to a lower dimensional space.",
+      "excerptSha256": "sha256:c3ba6d128212cadab8f2f8b4abeac41bc15ec3e9e87a9f57001192d42e8aacbc",
+      "sourceArtifactSha256": "sha256:79dff031b2c95becc0f4b8bd0d774ae611bbf7c07c1f17669b348f48abc242ad",
+      "localRelativePath": "data/ai-trainer-content/questions/q163/evidence/official-linear-dimensionality-reduction.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "直接支持PCA是线性降维；不说明PCA使用标签或最大化类别分离。",
+      "supportsClaims": [
+        "PCA是全局线性降维",
+        "PCA使用SVD投影到低维空间"
+      ]
+    },
+    {
+      "evidenceId": "q163-evidence-02",
+      "sourceId": "sklearn-lda-q163",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/modules/lda_qda.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "1.2.1 Dimensionality reduction using Linear Discriminant Analysis"
+      },
+      "excerpt": "LinearDiscriminantAnalysis can be used to perform supervised dimensionality reduction, by projecting the input data to a linear subspace consisting of the directions which maximize the separation between classes.",
+      "excerptSha256": "sha256:4c3a660cc65bd56956733ef879f48122a35e5b10fa6f39a08517285055534d27",
+      "sourceArtifactSha256": "sha256:79dff031b2c95becc0f4b8bd0d774ae611bbf7c07c1f17669b348f48abc242ad",
+      "localRelativePath": "data/ai-trainer-content/questions/q163/evidence/official-linear-dimensionality-reduction.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持LDA是监督线性子空间投影；具体最大维数受类别数约束。",
+      "supportsClaims": [
+        "LDA是线性映射降维",
+        "LDA最大化类别分离"
+      ]
+    },
+    {
+      "evidenceId": "q163-evidence-03",
+      "sourceId": "sklearn-kernelpca-q163",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.KernelPCA.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "KernelPCA"
+      },
+      "excerpt": "Non-linear dimensionality reduction through the use of kernels.",
+      "excerptSha256": "sha256:ba46385657f9df5fc462b350893143d11c3b049004ba1483d2059bd362e08b5f",
+      "sourceArtifactSha256": "sha256:79dff031b2c95becc0f4b8bd0d774ae611bbf7c07c1f17669b348f48abc242ad",
+      "localRelativePath": "data/ai-trainer-content/questions/q163/evidence/official-linear-dimensionality-reduction.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "直接支持KPCA通常归为核非线性降维；选择linear kernel是特例。",
+      "supportsClaims": [
+        "KPCA不是题干所指基础线性映射"
+      ]
+    },
+    {
+      "evidenceId": "q163-evidence-04",
+      "sourceId": "sklearn-lle-q163",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/modules/manifold.html#locally-linear-embedding",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "2.2.3 Locally Linear Embedding"
+      },
+      "excerpt": "Locally linear embedding (LLE) seeks a lower-dimensional projection of the data which preserves distances within local neighborhoods. It can be thought of as a series of local Principal Component Analyses which are globally compared to find the best non-linear embedding.",
+      "excerptSha256": "sha256:2d3805c9882562a918c3394fbee8e5381614b651424a2f3511d14568aacc3600",
+      "sourceArtifactSha256": "sha256:79dff031b2c95becc0f4b8bd0d774ae611bbf7c07c1f17669b348f48abc242ad",
+      "localRelativePath": "data/ai-trainer-content/questions/q163/evidence/official-linear-dimensionality-reduction.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持LLE最终是非线性嵌入；其局部重构仍可使用线性权重。",
+      "supportsClaims": [
+        "LLE是流形学习中的非线性嵌入",
+        "局部线性不等于全局线性"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "全局线性投影",
+        "teachingPurpose": "用同一W和点云投影定义线性映射。",
+        "visualElement": "高维点云、垂线、投影轴和x→Wᵀx。"
+      },
+      {
+        "concept": "PCA与LDA同异",
+        "teachingPurpose": "同时展示无监督最大方差与监督类别分离。",
+        "visualElement": "两条线性路线、方差方向和红蓝类投影。"
+      },
+      {
+        "concept": "核方法和流形方法",
+        "teachingPurpose": "区分特征空间线性、原空间非线性及局部线性。",
+        "visualElement": "核矩阵、φ(x)、瑞士卷和邻域展开。"
+      },
+      {
+        "concept": "四项分类",
+        "teachingPurpose": "把方法放入线性/核/流形家族后逐项排除。",
+        "visualElement": "方法树和A-D四列机制对照。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.PCA.html",
+          "decision": "rejected",
+          "reason": "API定义准确但没有PCA、LDA、KPCA、KFDA和LLE的方法家族对照。"
+        },
+        {
+          "sourceUrl": "https://scikit-learn.org/stable/modules/manifold.html",
+          "decision": "rejected",
+          "reason": "流形示例丰富，但不能单图解释局部线性与全局线性的题目陷阱。"
+        }
+      ],
+      "rejectionSummary": "保留官方定义作为证据，生成横版白板整合投影、监督性、核映射、流形和四选项。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q163/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q163/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:278d06b99b92dfab79154599f55e95b7f37d8571e299ed492c62ec96a73e4fff",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "data-relationship",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q163-teaching.webp",
+    "publishedWebpSha256": "sha256:b682a239df898acd38a2de148048661c41fcd3bd4330ddac458e749e78d7ccbc",
+    "instructionalSummary": "横版板书用全局投影、PCA/LDA目标、核映射和瑞士卷解释为什么只有PCA与LDA同属基础线性映射。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "分析和封存盲答均绑定第163题输入哈希。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "题号与q163目录一致。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者与盲审者身份分离，盲审只使用题干、题型和选项。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "PCA、KPCA、KFDA和LLE均按全局线性、核化和流形机制分析。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "线性映射、PCA、LDA、核方法和LLE具备定义、机制、边界及关联概念。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "scikit-learn官方PCA、LDA、KernelPCA和LLE文档含URL、章节、逐字摘录和哈希。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "官方文档直接把PCA/LDA定位为线性投影，把KPCA/LLE定位为非线性降维。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书绑定全局投影、监督性、核矩阵、流形和四项分类。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "1600×1000源图、提示词和发布WebP路径及SHA-256完整。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "图中x→Wᵀx、PCA最大方差、LDA类别分离及LLE局部/全局边界准确。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "原答案、作者答案、盲审答案和计分答案均为A。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "无需纠错，原新答案均为A。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "未发现HTML注入、凭据、隐私或不安全链接。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:d4feda08124221cbfa2785ebd2c897c44b316a321444aff11769617a4ddadc40",
+    "independentAnswerContentHash": "sha256:22f271b94346ce3b2c796dbc24fabccd46013456b9029f4176cf24ffe046b826",
+    "reviewContentHash": "sha256:a5d1c213146cb7ed4789e6eac48294fa3458a6876ef4e163457fdcf2a22daf1f",
+    "reviewedContentHash": "sha256:d4feda08124221cbfa2785ebd2c897c44b316a321444aff11769617a4ddadc40",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-17T01:15:00+08:00"
+}

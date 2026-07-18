@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 152,
+  "inputContentHash": "sha256:eefa882b06d92d5168e2d1ab35322ac864a66574fa128ce311957b6314380c76",
+  "authorAgent": "author:q152-audio-segmentation-correction",
+  "reviewerAgent": "reviewer:q152-blind-review",
+  "adjudicatorAgent": "adjudicator:q152-third-party",
+  "analysisContentHash": "sha256:7b1dca8757b0936dae8ecb0d9b335355e3bf3f815d9b67fb61c42b8d77982a62",
+  "reviewContentHash": "sha256:c0532e882a2d553481f7814342a6b7b02a04d6a9468b8bb69e83ef8de60acad9",
+  "issueSummary": "原始题库答案为A（翻译），作者分析与盲审独立答案均为B（分割），需依据阿里云PAI和NIST原文裁决唯一正确答案并完成A到B纠错审计。",
+  "competingAnswers": [
+    {
+      "role": "source",
+      "answer": "A",
+      "rationale": "正式题库记录原答案为A“翻译”。"
+    },
+    {
+      "role": "author",
+      "answer": "B",
+      "rationale": "作者依据阿里云PAI音频分割定义及NIST说话人分割任务，认定持续语音标注操作是按时间边界切分片段并贴标签，即B。"
+    },
+    {
+      "role": "reviewer",
+      "answer": "B",
+      "rationale": "盲审未读取作者分析，独立判断语音标注将连续语音按边界切分为可标注片段，即B。"
+    }
+  ],
+  "decision": {
+    "status": "corrected",
+    "originalAnswer": "A",
+    "finalAnswer": "B",
+    "gradingAnswer": "B",
+    "correction": {
+      "required": true,
+      "originalAnswer": "A",
+      "newAnswer": "B",
+      "reason": "阿里云PAI明确将Audio segmentation定义为利用波形图把音频分割成多段并匹配不同标签；NIST将Speaker Segmentation与Speech-to-Text Transcription列为独立任务，并要求识别不同说话人的语音时间区域。题干询问语音标注员持续进行的操作，只有B“分割”直接对应按时间边界形成片段并标注；A“翻译”是跨语言转换，故原答案A应纠正为B。",
+      "evidenceIds": ["q152-evidence-02", "q152-evidence-04", "q152-evidence-06"]
+    },
+    "rationale": "三方答案中来源A与作者、盲审B存在冲突。阿里云PAI原文直接定义音频分割为波形切段并匹配标签，NIST进一步区分分割与语音转写并以时间区域刻画分割；这些证据共同排除翻译，且四个选项语义边界清晰，唯一答案门禁通过，裁决为B并计分。"
+  },
+  "adjudicationGates": {
+    "agentIdentitySeparated": true,
+    "evidenceSufficient": true,
+    "questionHasUniqueAnswer": true,
+    "correctionAuditComplete": true
+  },
+  "resolvedAt": "2026-07-16T00:00:00Z"
+}

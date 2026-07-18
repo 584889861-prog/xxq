@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 118,
+  "inputContentHash": "sha256:73c91bec6053135f414c018b46614af80c28eafa5c9c0b0b6aa954706fc58583",
+  "reviewerAgent": "reviewer:q118-zero-contact-blind-20260716",
+  "reviewStage": "blind-independent-answer",
+  "independentAnswer": "B",
+  "confidence": "high",
+  "rationale": "在 TensorFlow 的图执行和经典符号计算表述中，运算对应计算图中的节点；数组、字典和指针都不是承载这些运算节点的上位结构，因此 B 是唯一匹配题干的选项。",
+  "uncertaintyReasons": [
+    "题干使用“所有”属于基础课程的计算图概括；TensorFlow 2 默认 eager execution，普通 eager 运算不会先作为用户可见计算图节点构建，但这一版本边界不改变四个选项中 B 的唯一性。"
+  ],
+  "blindReviewDeclaration": {
+    "authorAnalysisRead": false,
+    "authorIdentityKnown": false,
+    "allowedInputs": [
+      "question",
+      "questionType",
+      "options"
+    ]
+  },
+  "createdAt": "2026-07-16T07:29:16.2881408+08:00"
+}

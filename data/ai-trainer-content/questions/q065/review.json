@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 65,
+  "inputContentHash": "sha256:69a8eeedfd8f3cfd2e75f58aba558896a7c50c713075532ccdac45cd52dcd808",
+  "authorAgent": "author:q065-etl-tool-boundary-20260715",
+  "reviewerAgent": "reviewer:q065-independent-blind",
+  "reviewedContentHash": "sha256:c55f107fe3788131ef8af02184fbcc42179adcf28b2a0c51f4a3ae51702fde70",
+  "independentAnswerDocumentHash": "sha256:01f9624a9fc4815c999d050af351600fe7f81f70024e9c35e8830a2109a1bc55",
+  "independentAnswer": null,
+  "authorProposedAnswer": null,
+  "answerComparison": "ambiguous",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "封存盲答与作者分析的 inputContentHash 均为 sha256:69a8eeedfd8f3cfd2e75f58aba558896a7c50c713075532ccdac45cd52dcd808，输入承诺一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "封存盲答、作者分析、全部证据编号和教学图路径均指向第 65 题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者为 author:q065-etl-tool-boundary-20260715，复核者为 reviewer:q065-independent-blind，身份分离且与封存盲答中的复核者一致。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "作者逐项覆盖 Informatica、Oracle GoldenGate、Kettle/PDI 与 DataPipeline 5.7，并区分直接 ETL 定位、CDC 与复制核心、产品族 ETL 能力以及实时与批量融合边界。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "数据整合、ETL、批处理 ETL、ELT、CDC、事务复制、连续转换加载、管道编排及四个产品均具有定义或定位、机制、边界和关联概念。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "10 条证据的 sourceId、HTTPS URL、章节、工件路径、工件哈希和 catalog 映射均可回溯；修复后的 q065-evidence-04、q065-evidence-05、q065-evidence-06 已保留原始 HTML 中的换行和空格，全部 excerpt 均为对应工件的逐字连续片段。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "五个官方工件的实际内容支持作者的核心边界：Informatica 明确以 ETL/ELT 整合数据，PDI 被直接称为 ETL 工具，GoldenGate 偏 CDC、事务复制和连续加载且产品族含批量 ETL/ELT，DataPipeline 5.7 覆盖实时同步、批量处理、清洗、融合与加载。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "教学图把数据整合置于上位集合，分别绑定批处理 ETL/ELT、CDC/事务复制、CTL/流处理、数据管道编排以及 A 至 D 产品定位和题干充分性审计。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "PNG 源图和正式 WebP 均存在且为 1600×1000；实算 SHA-256 分别为 sha256:591536c8af2259b79beb65510af513be5f71fd6bfbd2c6d2869a70415a48465e 与 sha256:6705641a09cd52e392da4eb8074079e608dc202e8f6960186365bc6f93d7a62b，与分析登记一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "原尺寸目检确认集合、箭头、四产品卡片和结论清晰；图中明确把 A、C 标为直接 ETL 定位，把 B、D 放在宽泛数据整合边界，没有把 GoldenGate 或 DataPipeline 无条件画成传统批处理 ETL 工具，也没有把 C 画成唯一答案。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "题源原答案保留为 C；封存独立答案、作者 proposedAnswer 和 gradingAnswer 均为 null，作者 status 为 ambiguous，本复核按歧义规则记录 answerComparison=ambiguous，没有静默选择单项。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者完整保留 originalAnswer=C，并在歧义状态下设置 correction.required=false、newAnswer=null、reason=null、evidenceIds 为空；未把题目歧义伪装成从 C 改到另一单项。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "分析、封存盲答、证据引用和教学图登记未包含敏感凭据、仓库外绝对路径、可执行 HTML 或不受控外部写入。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "ambiguous",
+    "gradingAnswer": null,
+    "reason": "封存盲答与作者分析独立收敛到同一结论。A 的 Informatica Cloud Data Integration 页面直接给出 ETL/ELT 数据整合能力，C 的 Pentaho 文档直接把 PDI 定义为可用于整合数据的 ETL 工具；题干没有厂商谱系、版本、模块、核心定位或独有机制等排他条件，故至少 A、C 多解。B 以 CDC、事务复制和连续加载为核心但属于数据整合平台且产品族含批量 ETL/ELT，D 以实时融合为主又同时覆盖批量处理和清洗加载，这些边界也无法反向证明 C 唯一。10 条证据现均可在对应官方工件中逐字连续定位，来源与教学图未发生漂移。",
+    "requiredActions": [
+      "裁决阶段维持 gradingAnswer=null，并将第 65 题标记为歧义、不计分。",
+      "若继续使用该知识点，补充可排他判据后重写为单选，或改为多选、匹配题。"
+    ]
+  },
+  "reviewedAt": "2026-07-15T23:21:44+08:00"
+}

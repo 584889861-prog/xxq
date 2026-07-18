@@ -1,0 +1,317 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 132,
+  "inputContentHash": "sha256:eaf91b5aaf03d66cf4afa34c99417f5355ded216a8af7634b0cd1008ad08cbd7",
+  "authorAgent": "author:q132-log-collection-20260716",
+  "reviewerAgent": "reviewer:q132-zero-contact-blind-20260716",
+  "adjudicatorAgent": "adjudicator:q132-fresh-third-party-20260716",
+  "status": "ambiguous",
+  "originalAnswer": "D",
+  "authorAnswer": null,
+  "reviewerAnswer": "B",
+  "finalAnswer": null,
+  "gradingAnswer": null,
+  "correction": {
+    "required": false,
+    "originalAnswer": "D",
+    "newAnswer": null,
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "数据采集清洗与标注",
+    "knowledgePoint": "数据处理与标注质量",
+    "secondaryChapter": null,
+    "difficulty": "中等",
+    "tags": [
+      "人工智能训练师初赛",
+      "日志采集",
+      "流式处理"
+    ]
+  },
+  "explanation": {
+    "examPoint": "采集系统与下游处理边界取决于架构定义：Flume式Agent强调Source-Channel-Sink采集搬运，分析通常下游；现代Kafka/Flink平台又把流处理纳入事件流系统，因此本题信息不足。",
+    "reasoningSteps": [
+      "Flume官方架构把Source接收事件、Channel暂存、Sink写入外部仓库或下一Agent，核心职责是采集、聚合和移动。",
+      "数据分析通常消费采集后的HDFS、数据库或消息流，属于下游处理；因此在狭义采集系统中B不是常用组件。",
+      "Kafka官方称其为事件流平台并提供Kafka Streams流处理API，说明现代平台边界可覆盖D。",
+      "Flink是对有界/无界数据流进行有状态计算的处理引擎，常部署在采集平台之后或与其一体化。",
+      "题干未说明采用狭义Flume式系统还是现代事件流平台，也未限定教材年代，B与D均可能被视为系统外或系统内。",
+      "无法证据排除单一选项，按ambiguous处理并将gradingAnswer置空。"
+    ],
+    "terminology": [
+      {
+        "term": "Source-Channel-Sink",
+        "definition": "Flume代理中的来源、缓冲通道和目的汇组件。",
+        "mechanism": "Source接收事件写入Channel，Sink事务性取出并写入外部仓库或下一Agent。",
+        "boundary": "狭义采集与传输组件，不等同于分析引擎。",
+        "relatedConcepts": [
+          "Agent",
+          "Collector",
+          "Store"
+        ]
+      },
+      {
+        "term": "Agent-Collector-Store",
+        "definition": "日志采集常见的代理采集器到存储分层。",
+        "mechanism": "Agent/Collector在边缘接收、聚合和转发，Store持久化供检索分析。",
+        "boundary": "分析通常位于Store之后，但一体化平台可合并层次。",
+        "relatedConcepts": [
+          "Flume",
+          "HDFS",
+          "Kafka"
+        ]
+      },
+      {
+        "term": "流式处理",
+        "definition": "对持续到达事件进行连续计算、转换或聚合。",
+        "mechanism": "Kafka Streams或Flink按事件流执行状态计算并输出结果。",
+        "boundary": "既可作为采集后下游，也可在现代事件流平台内置。",
+        "relatedConcepts": [
+          "Kafka",
+          "Flink",
+          "实时分析"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "correct",
+        "reason": "采集技术是日志采集系统必需的入口能力。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "partially-correct",
+        "reason": "狭义采集系统中分析通常在下游，但一体化日志平台可能包含分析组件；题干未界定范围。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "correct",
+        "reason": "采集系统架构（Agent/Collector/Store或Source-Channel-Sink）是系统设计基础。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "partially-correct",
+        "reason": "传统教材可能将流式处理视为采集之外，现代Kafka/Flink平台则常将其纳入事件流处理链。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "日志采集分层",
+      "Source-Channel-Sink",
+      "Kafka事件流平台",
+      "Flink流处理",
+      "下游分析边界"
+    ],
+    "commonPitfalls": [
+      "把流式处理与实时采集概念混为一谈",
+      "忽略系统边界和教材年代",
+      "看到源答案D就强行确认而未核验现代平台",
+      "误认为Flume Sink本身负责数据分析"
+    ],
+    "memoryAid": "Flume三件套负责收、缓、送；分析多在下游。Kafka/Flink可把流处理并入平台，未限定边界则判歧义。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q132-evidence-01",
+      "sourceId": "apache-flume-user-guide",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://flume.apache.org/FlumeUserGuide.html",
+      "locator": {
+        "kind": "web-fragment",
+        "sectionTitle": "Overview / Flume Event Model",
+        "pageNumber": null
+      },
+      "excerpt": "Apache Flume is a distributed, reliable, and available system for efficiently collecting, aggregating, and moving large amounts of log data.",
+      "excerptSha256": "sha256:a3adcd7561065ed63341a55aa9a49c98323d158e7a3bbfe995bc673b213a4149",
+      "sourceArtifactSha256": "sha256:0a380b9e55c7cf3388c985df886fc9c869f3f8e5cbad1499d93d43187f21e2bd",
+      "localRelativePath": "data/ai-trainer-content/questions/q132/evidence/flume-architecture.txt",
+      "retrievedAt": "2026-07-16T15:00:00+08:00",
+      "usageBoundary": "Flume官方定义支持采集、聚合、移动的狭义系统职责。",
+      "supportsClaims": [
+        "日志采集系统核心是收集聚合移动"
+      ]
+    },
+    {
+      "evidenceId": "q132-evidence-02",
+      "sourceId": "apache-flume-user-guide",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://flume.apache.org/FlumeUserGuide.html",
+      "locator": {
+        "kind": "web-fragment",
+        "sectionTitle": "Flume Event Model",
+        "pageNumber": null
+      },
+      "excerpt": "A Flume event flows through a source, channel, and sink within an agent. The sink removes the event from the channel and puts it into an external repository like HDFS or forwards it to the source of the next Flume agent.",
+      "excerptSha256": "sha256:c3768a99e0cac6d184e6dde7bc26851c41237aa97fd01c2623f77e07fb6194f1",
+      "sourceArtifactSha256": "sha256:0a380b9e55c7cf3388c985df886fc9c869f3f8e5cbad1499d93d43187f21e2bd",
+      "localRelativePath": "data/ai-trainer-content/questions/q132/evidence/flume-architecture.txt",
+      "retrievedAt": "2026-07-16T15:00:00+08:00",
+      "usageBoundary": "Source-Channel-Sink证据仅说明采集传输，不声明分析功能。",
+      "supportsClaims": [
+        "Source-Channel-Sink结构",
+        "Sink写入外部仓库或下一Agent"
+      ]
+    },
+    {
+      "evidenceId": "q132-evidence-03",
+      "sourceId": "apache-kafka-documentation",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://kafka.apache.org/documentation/",
+      "locator": {
+        "kind": "web-fragment",
+        "sectionTitle": "Introduction",
+        "pageNumber": null
+      },
+      "excerpt": "Apache Kafka is an event streaming platform. The Kafka Streams API implements stream processing applications and microservices.",
+      "excerptSha256": "sha256:8b7b4dd0b65624e4adf6961fd252b49f8942c8dc70ab1e295e3d1d763972d7d7",
+      "sourceArtifactSha256": "sha256:62244dbc78d5ef92d471a75e16969d288faefabc051c8a30908db7a548e8408c",
+      "localRelativePath": "data/ai-trainer-content/questions/q132/evidence/kafka-streaming.txt",
+      "retrievedAt": "2026-07-16T15:00:00+08:00",
+      "usageBoundary": "Kafka官方将事件流与流处理API置于同一平台，支持D在现代边界内常见。",
+      "supportsClaims": [
+        "现代平台包含流处理"
+      ]
+    },
+    {
+      "evidenceId": "q132-evidence-04",
+      "sourceId": "apache-flink-overview",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/overview/",
+      "locator": {
+        "kind": "web-fragment",
+        "sectionTitle": "Overview",
+        "pageNumber": null
+      },
+      "excerpt": "Apache Flink is a framework and distributed processing engine for stateful computations over unbounded and bounded data streams.",
+      "excerptSha256": "sha256:31d782893433eef0a339ffdecfb916a6005b58c263a42c7b3b375be34cb11db3",
+      "sourceArtifactSha256": "sha256:d033d669d1f7fa80d2e71cee33228a278b8b79c9ac8f5a968ae85f04ced75341",
+      "localRelativePath": "data/ai-trainer-content/questions/q132/evidence/flink-overview.txt",
+      "retrievedAt": "2026-07-16T15:00:00+08:00",
+      "usageBoundary": "Flink证据说明流处理引擎能力，不证明所有采集系统都内置它。",
+      "supportsClaims": [
+        "流式处理可作为独立下游引擎"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "Flume采集链",
+        "teachingPurpose": "展示狭义采集组件边界。",
+        "visualElement": "Source→Channel→Sink箭头链。"
+      },
+      {
+        "concept": "现代事件流平台",
+        "teachingPurpose": "说明Kafka/Flink使流处理可纳入平台。",
+        "visualElement": "Kafka事件流进入Flink分析引擎。"
+      },
+      {
+        "concept": "歧义判定",
+        "teachingPurpose": "对比传统与现代边界，避免强行选D。",
+        "visualElement": "边界虚线和B/D双向标注。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://flume.apache.org/FlumeUserGuide.html",
+          "decision": "selected",
+          "reason": "Apache官方采集架构。"
+        },
+        {
+          "sourceUrl": "https://kafka.apache.org/documentation/",
+          "decision": "selected",
+          "reason": "Apache官方事件流与Streams。"
+        },
+        {
+          "sourceUrl": "https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/overview/",
+          "decision": "selected",
+          "reason": "Apache官方流处理引擎。"
+        }
+      ],
+      "rejectionSummary": "未采用外部图片，使用已准备教学图。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "q132-log-collection-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q132/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q132/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:63974ebd4e9447e69bbb2131d6ddc081be5d7160af4e242a53bc0d015879ccea",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "entities",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q132-teaching.webp",
+    "publishedWebpSha256": "sha256:9fab2aaee20339beaabb4c13e153f1f1c17455fd58f742a6705df2fc2e469f05",
+    "instructionalSummary": "教学图并列Flume采集链与Kafka/Flink现代流处理，突出系统边界导致B/D均可能，支持歧义判定。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "analysis与盲答均绑定输入哈希 sha256:eaf91b5aaf03d66cf4afa34c99417f5355ded216a8af7634b0cd1008ad08cbd7。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "文档、四条证据及视觉资产均绑定第132题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者与复核者身份分离，盲答在读取作者稿前封存。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "analysis逐项覆盖A、B、C、D。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "Source-Channel-Sink、流式处理及Agent-Collector-Store均定义机制和边界。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "Flume、Kafka、Flink官方证据均有URL、定位、逐字摘录及SHA。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "证据逐字支持Flume采集边界及Kafka/Flink流处理能力，并明确不证明统一系统边界。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "教学图绑定Flume采集链与Kafka/Flink现代平台边界对比。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "PNG sha256:63974ebd4e9447e69bbb2131d6ddc081be5d7160af4e242a53bc0d015879ccea；WebP sha256:9fab2aaee20339beaabb4c13e153f1f1c17455fd58f742a6705df2fc2e469f05，与analysis一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "PNG/WebP均表达传统Flume与现代Kafka/Flink边界差异及B/D双向可能。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "盲答B与作者分析的ambiguous结论无强制计分答案冲突；gradingAnswer为空。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "无纠错；歧义留待第三方裁决。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "未发现凭据、绝对路径或未登记外链。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:447c26d900132e74fc8244fc4cefdaee5bddfe909073835436c363f571b7c9af",
+    "independentAnswerContentHash": "sha256:ab1d4c3c5c73b483e7548c895cbba4b4658c7a37f41f6def92a6645c718c0589",
+    "reviewContentHash": "sha256:765372fbf45a13d543d25c70ba1490908e584b8426f3ee9b7e418521262dbd78",
+    "reviewedContentHash": "sha256:447c26d900132e74fc8244fc4cefdaee5bddfe909073835436c363f571b7c9af",
+    "adjudicationContentHash": "sha256:221e181a7ed41a2c72ac06deac65fae1d918731394397f97d43df562f37fa230"
+  },
+  "resolvedAt": "2026-07-16T16:00:00+08:00"
+}

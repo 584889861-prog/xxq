@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 22,
+  "inputContentHash": "sha256:f8601c17b311db824a3709d8ac4a0b27202f823c3dfeac16468364dd4abec0c2",
+  "authorAgent": "author:codex-q022-20260714",
+  "reviewerAgent": "reviewer:codex-q022-blind-review",
+  "reviewedContentHash": "sha256:8e0ece788e1cc1672022e2278c58887c65c1f8eac4cf848507cc6ec4c92ba14f",
+  "independentAnswerDocumentHash": "sha256:acf59491705cc329eaa8de3df462f3490904430c6c17cc438249f56e67a8d0d1",
+  "independentAnswer": "B",
+  "authorProposedAnswer": "B",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "临时只读输入、作者分析和封存盲答均登记同一 inputContentHash：sha256:f8601c17b311db824a3709d8ac4a0b27202f823c3dfeac16468364dd4abec0c2；单题 analysis 阶段校验未发现输入漂移。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "输入快照、作者分析、封存盲答、视觉文件名和本复核均对应第 22 题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者为 author:codex-q022-20260714，复核者为 reviewer:codex-q022-blind-review，身份前缀、实例和职责均分离；盲答已在读取作者产物前封存。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "作者逐项覆盖 A 至 D：A 是同类连接设备实例，B 完整覆盖通信主体、连接与传输设施、通信规则，C 是网络应用，D 是缺少协议且把媒体缩窄为网线的部分硬件清单。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "计算机网络、端设备、中间网络设备、通信线路与媒体、网卡、网络协议、结点与链路、网络应用均给出定义、机制、边界和关联概念，且明确区分三类上位要素与具体设备实例。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "8 条证据均以稳定 evidenceId 关联清华大学出版社教材样章，使用 HTTPS、PDF 物理页码、章节、短摘录和获取时间；source-catalog 将该来源标记为 available 并允许 answer-fact。独立下载文件 SHA-256 为 sha256:6c715b609e7b9b5605634cd2cad5a31d9d9b275049e79a98543a14e2e0869589，与目录登记一致。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "教材物理第 2 页同时给出计算机或终端、通信设备与线路、共同约定和规则；第 8 页列出端设备、中间设备、媒体、网卡、网络软件及协议；第 9 页直接定义网络协议并把电子邮件列为信息服务。8 条摘录逐字复核且 excerptSha256 全部匹配，足以支持 B 以及 A、C、D 的排除理由。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书以编号 1、2、3 将计算机设备、通信线路和连接设备、网络协议置于同一上位层级，并用电脑、服务器、手机、网卡、三类媒体、交换机、路由器、协议规则、端到端流程和 A 至 D 对比绑定考点；不是纯文字海报。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "源 PNG 和发布 WebP 均为 1672×941。实算源图哈希 sha256:fabd40cf31157af2a342d0d906969257ec6ecd67c53ecd58ee1ebd7d3b265628，发布图哈希 sha256:a368d4126d0e2d44da7b19a2aaffa281e042fa07116c5509ddb06c0714303f62，均与 analysis 登记一致；prompt、源图和发布图路径均为受限相对路径。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "板书准确表达 B 的三层结构、D 缺协议的决定性边界、有线媒体不只网线且通信线路可为无线，并展示协议封装、网卡、媒体和交换或路由协作的过程。轻微偏差是“能正确通信”的直接入箭头只来自格式、地址、时序，未像清单所述由三个一级节点共同汇入；完整传输流程和选项区已补足整体语义，不构成答案误导。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "原答案 B、作者 proposedAnswer B、作者 gradingAnswer B、封存独立答案 B 和本复核 gradingAnswer B 完全一致，answerComparison 为 agrees。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "最终答案未改变；correction.required 为 false，originalAnswer 与 newAnswer 均为 B，原因为空且证据 ID 列表为空，符合未纠错审计约束。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "作者产物与复核文本未发现 HTML、绝对路径、父目录跳转、明文 HTTP、密钥、Cookie、内部地址或敏感身份信息；证据和视觉路径均符合仓库范围限制。"
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "code": "VISUAL_OUTCOME_ARROW_MISMATCH",
+      "message": "视觉清单声明三个一级要素的三条关系最终共同汇入“能正确通信”，但成图中该结果框的直接入箭头仅来自协议下的格式、地址、时序；计算机设备和传输设施主要通过旁侧端到端流程表达参与关系。",
+      "requiredAction": "不阻塞本题发布；后续若重绘或替换板书，应让三个一级要素各有清晰箭头汇入共同结果，或把清单文字改为与当前成图一致的关系描述。"
+    }
+  ],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "B",
+    "reason": "教材定义、组成细目和协议定义共同支持 B；独立盲答与作者及原答案一致。D 虽列计算机、网卡和网线，但只覆盖部分硬件，缺少共同通信协议且把媒体窄化为网线。证据、哈希、选项覆盖和主要视觉语义均通过，成图箭头偏差仅为非阻塞轻微问题。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-14T13:31:23.5219025+08:00"
+}

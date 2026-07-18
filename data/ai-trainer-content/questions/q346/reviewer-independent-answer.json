@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 346,
+  "inputContentHash": "sha256:fd56b8f14b842bdd060652fadd8639f8e56adb2664031bb25bdd1ce0cf6db857",
+  "reviewerAgent": "reviewer:q346_energy_efficiency_blind_20260714",
+  "reviewStage": "blind-independent-answer",
+  "independentAnswer": "ABCD",
+  "confidence": "medium",
+  "rationale": "独立结论为 ABCD。能效不能只看功率：在测量窗口 T 内，E_total=∫P(t)dt，P_avg=E_total/T，E_req=E_total/N，吞吐/焦耳=N/E_total=(N/T)/P_avg；功率下降但耗时增长时总能量仍可能上升，反之吞吐增长快于平均功率时单请求能耗可下降。A 量化减少权重/激活位宽，在低精度内核与硬件真正支持时可降低存储访问和计算成本；B 剪枝减少有效参数或运算，但必须由结构化稀疏或稀疏内核利用，单纯把密集权重置零不保证节能；D 蒸馏把能力迁移给更小学生模型，可减少部署推理计算。C 若指服务侧异步并发，并借动态/连续合批或通信计算重叠提高设备利用率，则在有足够并发负载、请求可合批、吞吐增幅超过平均功率增幅且满足时延预算时，可降低 E_req、提高每焦耳吞吐；若只是非阻塞 API、低负载或没有可用合批内核，则不会固有地降低 FLOPs 或能耗，排队还可能恶化时延。题干问“可以用来”，因此在这些落地条件下四项均成立。证据锚点：① https://arxiv.org/abs/1510.00149，摘录“compressed network has 3x to 4x layerwise speedup and 3x to 7x better energy efficiency.”，excerptSha256=sha256:b2e2936320350947bdaea85374cd14bb654b656cfdeb89c9f7fb833bc20fba72；边界是兼容压缩执行的量化与剪枝组合结果，不代表任意密集执行。② https://arxiv.org/abs/2306.08543，摘录“Knowledge Distillation (KD) is a promising technique for reducing the high computational demand of large language models (LLMs).”，excerptSha256=sha256:e8993fa9f96436682cd9de212d3f54be3d296f736872e333c1541280d1e16918；边界是实际能耗仍取决于学生规模、硬件和负载。③ https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/user_guide/batcher.html，摘录“Creating a batch of requests typically results in increased throughput.”，excerptSha256=sha256:fa9c3bcbf595af765f7b3675d34ca2008393dfd44c41860901d7e1fea09f65fd；边界是吞吐证据，只有功率增长慢于吞吐且合批条件成立才能推出能效改善。④ https://www.nist.gov/glossary-term/34606，摘录“Unit of power, or rate of work, equal to one joule per second”，excerptSha256=sha256:d51c4e294c83e1295ac379af3378421e84abce890bb202bac032f2a9f3dc8b2b；边界仅用于区分功率与能量，其余指标由定义换算。",
+  "uncertaintyReasons": [
+    "C“异步推理”的术语边界不够精确：若仅指非阻塞接口而没有并发调度、合批或执行重叠，它本身不是能效优化；本答案按可用于这些服务优化的语义判定 C。",
+    "A、B、C、D 都不是无条件节能；实际结果受低精度与稀疏内核支持、学生模型规模、请求负载、合批率、队列时延和测量边界影响。"
+  ],
+  "blindReviewDeclaration": {
+    "authorAnalysisRead": false,
+    "authorIdentityKnown": false,
+    "allowedInputs": [
+      "question",
+      "questionType",
+      "options"
+    ]
+  },
+  "createdAt": "2026-07-14T04:20:51.2442143+08:00"
+}

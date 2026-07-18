@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 146,
+  "inputContentHash": "sha256:c57b90410aca794fd81a234506cb7154af199d446dc59bb04ecd09735d151a8b",
+  "authorAgent": "author:q146-data-inspection",
+  "classification": {
+    "chapter": "数据采集清洗与标注",
+    "knowledgePoint": "数据处理与标注质量",
+    "secondaryChapter": null,
+    "difficulty": "中等",
+    "tags": ["人工智能训练师初赛", "数据质检", "符合性评价"]
+  },
+  "answerDecision": {
+    "originalAnswer": "D",
+    "proposedAnswer": "D",
+    "gradingAnswer": "D",
+    "status": "confirmed",
+    "reason": "数据质检的核心是通过观察或检查获取证据，并依据要求和专业判断作符合性评价；测量、试验在适当时提供补充证据。D完整保留了核心动作和可选手段。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "D",
+      "newAnswer": "D",
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "质检不是只做测量或记录，而是观察/检查证据后作专业判断，必要时结合测量与试验，最终评价是否符合要求。",
+    "reasoningSteps": [
+      "先找质检的输出：它必须产生“符合/不符合”结论，因此只有采集数值、执行试验或记录结果都还不是完整质检。",
+      "检查先对数据对象、字段、标签和格式进行观察，再对照规范、标注指南或验收阈值理解证据。",
+      "当肉眼或规则检查不足时，才按需要测量缺失率、准确率等量值，或运行一致性、完整性等测试。",
+      "质检人员结合知识、经验和解释能力作专业判断，形成符合性评价；D用“适当结合”准确表达了测量和试验的条件性。"
+    ],
+    "terminology": [
+      {
+        "term": "检验（inspection）",
+        "definition": "对产品、过程、服务、安装或其设计进行检查，并判定其是否符合具体要求或基于专业判断的一般要求。",
+        "mechanism": "观察或检查取得证据，对照规范解释证据，必要时引入测量和试验，最后作符合性决定。",
+        "boundary": "检验不是单一工具动作；在不同领域testing和inspection名称可能有弹性，需看活动目的和输出。",
+        "relatedConcepts": ["符合性", "检查", "专业判断", "验收准则"]
+      },
+      {
+        "term": "测量与试验",
+        "definition": "测量用于获得量值，试验按规定程序确定一个或多个特性或验证行为。",
+        "mechanism": "数据质检可测缺失率、准确率或抽样比例，也可执行格式、范围、跨字段一致性等测试。",
+        "boundary": "它们是获取证据的手段，不自动等于最终符合性评价；是否使用取决于风险和验收规则。",
+        "relatedConcepts": ["量值", "测试用例", "抽样检验", "质量指标"]
+      },
+      {
+        "term": "专业判断（professional judgement）",
+        "definition": "基于知识、经验、规范理解和解释技能，对证据作出适用结论的判断。",
+        "mechanism": "检验员解释异常、边界案例和多来源证据，决定是否满足要求以及需否返工、隔离或放行。",
+        "boundary": "专业判断不是主观随意；必须有明确要求、可追溯证据、胜任人员和一致的判定规则。",
+        "relatedConcepts": ["胜任能力", "可追溯性", "公正性", "复核"]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "测量和试验只是可能使用的技术手段，该项遗漏观察/检查与专业判断，且把质检范围缩得过窄。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "partially-correct",
+        "reason": "记录、分析和评价可出现在质检流程中，但该项把过程记录当成定义核心，未准确表达按要求实施检查及测量、试验的条件性。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "partially-correct",
+        "reason": "包含检查和符合性判断，但把测量写成固定必需，并遗漏观察/专业判断以及必要时可用试验的完整边界。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "correct",
+        "reason": "观察和判断构成检验核心，“适当结合”准确说明测量与试验按场景提供证据，最终输出符合性评价。"
+      }
+    ],
+    "relatedKnowledgePoints": ["符合性评价", "检验规范", "抽样质检", "数据质量指标", "质检记录", "不合格数据处置"],
+    "commonPitfalls": [
+      "把质检等同于运行测试或计算指标，忘记最终必须对照要求作符合性判断。",
+      "认为每次检查都必须测量和试验；低风险、可直接观察的项目可能无需额外手段。",
+      "把“记录结果”当成质检本身；记录保证可追溯，但不能替代检查和判定。",
+      "把专业判断理解为凭经验拍板；合格判断必须受规范、证据和胜任能力约束。"
+    ],
+    "memoryAid": "先观察，再判断；需要才测量、试验，最后评符合。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q146-evidence-01",
+      "sourceId": "nist-inspection-definition-q146",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.nist.gov/glossary-term/25856",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "Inspection"},
+      "excerpt": "examination of a product (3.2), process (3.3), service (3.4), or installation or their design",
+      "excerptSha256": "sha256:65456fbe8d07db9328167b53fdb1e757dace5f183fe002be04860b2ffd77f062",
+      "sourceArtifactSha256": "sha256:55dd5113acfaa7349c1505cfcbdf3cb0e3f6de320873bf752ad1e1b8cda73347",
+      "localRelativePath": "data/ai-trainer-content/questions/q146/evidence/official-inspection.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "用于证明inspection以检查对象为起点；英文官方转载不作为伪造的中文标准逐字引文。",
+      "supportsClaims": ["检验包含对对象或过程的检查"]
+    },
+    {
+      "evidenceId": "q146-evidence-02",
+      "sourceId": "iso-casco-inspection-q146",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://casco.iso.org/files/live/sites/cascoregulators/files/PDF/annex%205%20-%20Conformity%20assessment%20techniques%20-%20Inspection.pdf",
+      "locator": {"kind": "page", "pageNumber": 1, "sectionTitle": "The ISO/IEC 17000 definition for inspection"},
+      "excerpt": "Examination of a product design, product (3.3)*, process or installation and determination of its conformity with specific requirements or, on the basis of professional judgment, with general requirements",
+      "excerptSha256": "sha256:c30d1b9205886ae964d9dfcf5ee6593383d1845e61d2c01c67d1e980030e4433",
+      "sourceArtifactSha256": "sha256:55dd5113acfaa7349c1505cfcbdf3cb0e3f6de320873bf752ad1e1b8cda73347",
+      "localRelativePath": "data/ai-trainer-content/questions/q146/evidence/official-inspection.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "直接支持检查加符合性决定及专业判断的结构；不声称D是该英文定义的逐字中文译文。",
+      "supportsClaims": ["检验以符合性决定为输出", "专业判断可用于一般要求"]
+    },
+    {
+      "evidenceId": "q146-evidence-03",
+      "sourceId": "iso-casco-inspection-q146",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://casco.iso.org/files/live/sites/cascoregulators/files/PDF/annex%205%20-%20Conformity%20assessment%20techniques%20-%20Inspection.pdf",
+      "locator": {"kind": "page", "pageNumber": 1, "sectionTitle": "Professional judgement"},
+      "excerpt": "This underlines the fact that the competence of inspection bodies is highly dependent on the knowledge, experience and interpretive skills of the inspection bodies’ personnel.",
+      "excerptSha256": "sha256:21ffdcaf494c7b0d755ff1acda48194ecac8212d37a83fa860220c1a9f0b0c02",
+      "sourceArtifactSha256": "sha256:55dd5113acfaa7349c1505cfcbdf3cb0e3f6de320873bf752ad1e1b8cda73347",
+      "localRelativePath": "data/ai-trainer-content/questions/q146/evidence/official-inspection.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持专业判断依赖人员胜任能力；不能据此跳过书面规范或证据记录。",
+      "supportsClaims": ["专业判断需要知识、经验和解释技能"]
+    },
+    {
+      "evidenceId": "q146-evidence-04",
+      "sourceId": "iso-casco-inspection-q146",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://casco.iso.org/files/live/sites/cascoregulators/files/PDF/annex%205%20-%20Conformity%20assessment%20techniques%20-%20Inspection.pdf",
+      "locator": {"kind": "page", "pageNumber": 1, "sectionTitle": "Conformity assessment can be an elastic concept"},
+      "excerpt": "Conformity assessment can be an elastic concept in that particular types of techniques might be called testing in some fields, inspection in others and certification in yet further fields.",
+      "excerptSha256": "sha256:5caf136b6c3026982797c4e18ae1bea92b03f4685badfdfba32054f02a2136ff",
+      "sourceArtifactSha256": "sha256:55dd5113acfaa7349c1505cfcbdf3cb0e3f6de320873bf752ad1e1b8cda73347",
+      "localRelativePath": "data/ai-trainer-content/questions/q146/evidence/official-inspection.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "说明不同领域术语可能重叠；本题仍按通用功能和选项完整性选择D。",
+      "supportsClaims": ["testing与inspection的领域称谓边界并非绝对"]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "质检核心结构",
+        "teachingPurpose": "拆解观察、专业判断和符合性结论，并展示测量与试验的按需支路。",
+        "visualElement": "左侧放大镜、专业判断清单和天平依次连接，量尺与试管以橙色虚线按需接入。"
+      },
+      {
+        "concept": "数据质检闭环",
+        "teachingPurpose": "把待检数据、规则检查、按需测量试验、记录证据和处置串成可执行流程。",
+        "visualElement": "中部数据表经判断菱形分流后汇入质检员判断，再分叉为放行与返工/重标/隔离。"
+      },
+      {
+        "concept": "四项表述边界",
+        "teachingPurpose": "说明A范围过窄、B是流程环节、C片面，而D核心完整。",
+        "visualElement": "右侧四行对比表配红叉、橙色三角和绿色对勾。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://casco.iso.org/files/live/sites/cascoregulators/files/PDF/annex%205%20-%20Conformity%20assessment%20techniques%20-%20Inspection.pdf",
+          "decision": "rejected",
+          "reason": "ISO材料提供权威定义和专业判断边界，但没有面向本题中文选项的数据质检实例与闭环流程图。"
+        }
+      ],
+      "rejectionSummary": "以ISO与NIST材料核验术语，用专用横版板书把定义、数据实例、判断分支和选项区别整合呈现。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q146/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q146/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:3e1bc5502bbadafde8a0606096bbacda0ca1d2ae2e2e1e0e4221bf19665ed1fe",
+      "requiredStructures": ["flow", "process", "comparison", "data-relationship", "arrows"]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q146-teaching.webp",
+    "publishedWebpSha256": "sha256:b527704fee22795d3a512b06661a3b5fef5885eb2bc3158f48450581e88e6679",
+    "instructionalSummary": "板书把观察、专业判断和符合性结论作为主线，按需接入测量与试验，并展示数据质检闭环和四项表述差异。"
+  },
+  "createdAt": "2026-07-16T00:00:00Z"
+}

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 476,
+  "inputContentHash": "sha256:a52cf4b71e0ba8d355972bc8423c1d0cba66e57f7aeeef6a79525cb50c5acdb0",
+  "reviewerAgent": "reviewer:q476_blind_20260714",
+  "reviewStage": "blind-independent-answer",
+  "independentAnswer": null,
+  "confidence": "high",
+  "rationale": "无法唯一选择 A 或 B。题干把“搞明白目标用户、商业模式在理论上验证通路、产品能否满足核心需求、附加需求是否清晰”列为“需求验证期结束节点”的完整闸门，却没有给出“需求验证期”的定义、采用的产品生命周期方法、教材或考核口径。不同权威方法的出口标准并不相同，因此这些事项可以在某一教材框架下构成正确清单，却不能据此认定为人工智能产品通用且唯一的阶段要求。证据锚点一：GOV.UK Service Manual 的 discovery 官方指南，https://www.gov.uk/service-manual/agile-delivery/how-the-discovery-phase-works，短摘录为“Before you commit to building a service, you need to understand the problem that needs to be solved.”，excerptSha256=sha256:cbbd042520821db95a4fdc8c50e7a81d7de0742f44e1f0a214e7f8efdf7e7751；使用边界：该指南用于证明一种权威产品发现方法关注用户问题，并以是否进入 alpha、服务可行性、成本效益、上下文、待测想法、团队和成功度量等作为结束判断，不用于把政府服务流程外推为所有 AI 产品的标准。证据锚点二：NASA Systems Engineering Handbook 的 Technical Requirements Definition，https://www.nasa.gov/reference/4-2-technical-requirements-definition/，短摘录为“Requirements validation results are often a deciding factor in whether to proceed with the next process of Logical Decomposition or Design Solution Definition.”，excerptSha256=sha256:2ea0f540c07df8cfee264c5479cc07743d19a4e4a49054afae1df57913e8a725；使用边界：该资料用于证明需求验证确可充当进入下一过程的闸门，但其检查项是需求正确性、干系人满足、可行性、可验证性和完整性等，并不确立题干四项清单，也不用于直接判定 B。缺少指定框架时，给 A 会擅自补入教材定义，给 B 又会否定该清单在特定框架下成立的可能，故独立答案为 null。",
+  "uncertaintyReasons": [
+    "“需求验证期”不是题干中已定义的阶段，也没有给出其前后阶段、出口准则或权威教材来源。",
+    "目标用户、商业模式、核心需求和附加需求的验证时点会随产品发现、精益创业、需求工程等方法而变化。",
+    "题干使用“需要”表达规范性要求；没有指定规范时，合理框架之间无法推出同一个真假结论。"
+  ],
+  "blindReviewDeclaration": {
+    "authorAnalysisRead": false,
+    "authorIdentityKnown": false,
+    "allowedInputs": [
+      "question",
+      "questionType",
+      "options"
+    ]
+  },
+  "createdAt": "2026-07-14T03:56:31.180+08:00"
+}

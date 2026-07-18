@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 94,
+  "inputContentHash": "sha256:aa6f61b440f6281df8d88721a5dd6d8f3961d31f7b4eecdfb85823c09371593d",
+  "authorAgent": "author:q094-reinforcement-learning-loop-20260716",
+  "reviewerAgent": "reviewer:q094-zero-contact-blind-20260716",
+  "reviewedContentHash": "sha256:c44d78e72ef19c247418d72c002f6f6475e2db4968fdbb56859751f9e555a955",
+  "independentAnswerDocumentHash": "sha256:5c5f48a691fa6910acb30c8278e85b6255fde4905cf22f85c493b3aad56a74f7",
+  "independentAnswer": "C",
+  "authorProposedAnswer": "C",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "analysis 与封存盲答均登记 inputContentHash sha256:aa6f61b440f6281df8d88721a5dd6d8f3961d31f7b4eecdfb85823c09371593d；题号、单选题型、题干和 A 至 D 四项与锁定输入一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "analysis、封存盲答、12 条 evidence、4 个 q094 source-catalog 来源以及 PNG/WebP 教学资产均一致指向第094题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者为 author:q094-reinforcement-learning-loop-20260716，复核者为 reviewer:q094-zero-contact-blind-20260716；复核者在读取作者材料前已封存独立答案 C，二阶段身份和时序隔离成立。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "分析逐项覆盖 A 无监督、B 监督、C 强化、D 半监督；以训练信号、交互结构和目标函数分别解释，只有 C 同时具备智能体—环境交互、策略和回报最大化。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "强化学习、智能体、环境、状态、观测、动作、策略、奖励、回报、折扣因子、三种对比范式和期望回报最大化均包含定义、机制、边界与关联概念。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "12 条摘录均在 4 个本地官方工件中逐字命中；摘录 SHA-256、工件 SHA-256、catalog 来源 ID、相对路径和来源 URL 已独立复算一致。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "TensorFlow Agents 官方教程直接证明强化学习的 agent/environment 角色、持续交互、动作后返回奖励与新观测、策略从观测映射到动作，以及改进策略以最大化奖励之和；Google 官方术语表统一区分监督、无监督、半监督和强化学习，并确认最优策略、环境交互与 return。证据完整支撑 C 唯一成立。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书以智能体—环境闭环为主体，将 π(a|o) 策略、动作、奖励、下一观测、状态/观测包含关系、奖励时间轴、折扣回报与四范式卡片逐一绑定到文字分析。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "源 PNG 实测为 1600×1000，SHA-256 为 sha256:63baef1557c609e6679d0e3c3d71c2722f1d126237f668dceeec06e906d207f1；发布 WebP SHA-256 为 sha256:3d4bdae2ebb7d2054453354b778910fe48e8d06409d50f44ba8358f4d3c7353d，均与 analysis 登记一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "原尺寸视觉复核确认：动作箭头从智能体指向环境，奖励与观测返回智能体；状态圆包含观测圆；策略写为 π(a|o)；G_t=r_{t+1}+γr_{t+2}+γ²r_{t+3}+… 与 max J(π)=E[G_t] 正确区分即时奖励和长期回报；A、B、D 的数据结构准确，C 唯一高亮。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "封存盲答 C、作者 proposedAnswer C、gradingAnswer C、逐项分析、记忆提示和视觉唯一高亮均一致；answerDecision.status=confirmed 正确表达原答案与事实结论一致。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "原答案 C 被完整保留，proposedAnswer 与 gradingAnswer 均为 C；correction.required=false、newAnswer=C、reason=null、evidenceIds 为空，符合 confirmed 状态的审计约束。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "材料只含公开官方技术资料、规范化仓库相对路径和强化学习教学内容，未发现凭据、敏感地址、HTML 注入、脚本载荷或越界文件引用。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "C",
+    "reason": "独立盲答与作者分析一致。题干的智能体、环境持续交互、策略学习和回报最大化四个要素共同构成强化学习的决定性描述；官方教程进一步验证动作进入环境后返回奖励和下一观测，策略负责观测到动作的映射，奖励之和构成回报。A 无监督关注无标签结构发现，B 监督依赖 X 与标签 y，D 半监督依赖部分有标签与部分无标签样本，均不具备该动作反馈闭环。证据、术语、逐项解释和 1600×1000 教学板书完全一致，C 是唯一可计分答案。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-16T03:54:41.3209439+08:00"
+}

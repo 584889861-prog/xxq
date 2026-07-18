@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 318,
+  "inputContentHash": "sha256:7ff063106da3ccd215f63af5a2a003e4e5659d1d1f8088679a636e786d0754f0",
+  "authorAgent": "author:q318_etl_20260714",
+  "reviewerAgent": "reviewer:q318_blind_20260714",
+  "adjudicatorAgent": "adjudicator:q318_20260714",
+  "analysisContentHash": "sha256:b20bb3c337401dd9ac64433693241151a2f3633e70c15bb060bf76659d226eb6",
+  "reviewContentHash": "sha256:90d0b135c8fee3abd6702180d290ccc4ef513c6ebb9843f3793531450e679512",
+  "issueSummary": "封存原答案为ABC，但当前不可变题面中的C明确写作“继承”。作者与封存盲答均按用户实际看到的选项独立得出AB，复核虽已批准该结论，答案从ABC改为AB仍必须由第三代理正式裁决。争议核心是：两份独立教材的高度同源句子均写“清洗、转换、集成”，能否据此排除当前文字为“继承”的C，同时把其成因仅认定为高概率OCR或转录异常，而不虚构原始编辑记录。",
+  "competingAnswers": [
+    {
+      "role": "source",
+      "answer": "ABC",
+      "rationale": "原始导入数据把A清洗、B转换、C继承标为参考项并给出ABC，但未附逐项专业依据，也未提供可核验的官方原题文件或原始编辑记录。该值只能保留为原答案审计事实，不能证明“继承”属于ETL处理操作。"
+    },
+    {
+      "role": "author",
+      "answer": "AB",
+      "rationale": "作者认为空格位于数据已经Extract到临时中间层之后、最终Load之前；两份教材对应句子均列出清洗、转换、集成，Microsoft与IBM也把清洗、转换和整合置于中间处理阶段。因此当前C“继承”不成立，原答案应由ABC纠正为AB。"
+    },
+    {
+      "role": "reviewer",
+      "answer": "AB",
+      "rationale": "复核者在未读取作者分析的封存盲答中独立选择AB：A、B属于Extract后和Load前的处理，C按当前文字不是ETL操作，D已在题干中完成，E对应暂存状态或后续加载；随后复核确认作者证据与纠错审计完整。"
+    }
+  ],
+  "decision": {
+    "status": "corrected",
+    "originalAnswer": "ABC",
+    "finalAnswer": "AB",
+    "gradingAnswer": "AB",
+    "correction": {
+      "required": true,
+      "originalAnswer": "ABC",
+      "newAnswer": "AB",
+      "reason": "按用户实际看到且不可变的当前题面，C的文字是“继承”，它不是ETL数据处理操作。清华大学出版社教材与厦门大学课程教材的高度同源句子均明确列为“清洗、转换、集成”，Microsoft与IBM官方资料也界定数据先Extract到暂存区，在Transform阶段清洗、转换和整合，最后Load到目标。故A、B正确，C必须从原答案中删除，计分答案由ABC纠正为AB。C与教材原词的差异高度可能来自OCR或转录异常，但没有原始编辑记录，不能断言其具体成因；若未来把C正式勘误为“集成”，答案才恢复ABC。",
+      "evidenceIds": [
+        "q318-evidence-01",
+        "q318-evidence-02",
+        "q318-evidence-03",
+        "q318-evidence-04",
+        "q318-evidence-05",
+        "q318-evidence-06",
+        "q318-evidence-07"
+      ]
+    },
+    "rationale": "裁决为corrected。题干已经把D“抽取”放在空格之前，把最终加载放在空格之后，因此待选操作位于Extract后、Load前。清华大学出版社教材第104页与厦门大学课程教材第15页分别出现与题干高度同源的句子，二者都明确写“清洗、转换、集成”，直接支持A、B并确认对应专业词是“集成”而非“继承”。Microsoft官方架构文档说明Transform发生在最终加载前，并把cleaning、joining等列为典型转换操作；IBM官方指南分别界定Extract到暂存区、在暂存区transform并consolidate、最后Load到目标。这些证据共同排除C“继承”、已完成的D和不属于空格中独立处理项的E，使当前题面具有唯一答案AB。原答案ABC没有为“继承”提供专业依据，不能覆盖用户实际看到的选项文字。作者与封存盲答虽一致为AB，正式改动仍按完整纠错链记录原ABC、新AB、理由和证据。两份教材与当前C的字形差异只足以支持“高概率OCR或转录异常”，不能证明具体编辑过程；若C日后正式勘误为“集成”，条件答案才是ABC。"
+  },
+  "adjudicationGates": {
+    "agentIdentitySeparated": true,
+    "evidenceSufficient": true,
+    "questionHasUniqueAnswer": true,
+    "correctionAuditComplete": true
+  },
+  "resolvedAt": "2026-07-14T02:24:20+08:00"
+}

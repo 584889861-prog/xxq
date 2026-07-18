@@ -1,0 +1,14 @@
+Title: CS229 Lecture Notes — Supervised Learning
+Author: Andrew Ng; updates by Tengyu Ma
+Publisher: Stanford University
+URL: https://cs229.stanford.edu/notes2019fall/cs229-notes1.pdf
+Sections: Supervised learning; Linear Regression
+Retrieved: 2026-07-16T04:38:22.5679839+08:00
+
+To describe the supervised learning problem slightly more formally, our goal is, given a training set, to learn a function h : X ↦ Y so that h(x) is a “good” predictor for the corresponding value of y. For historical reasons, this function h is called a hypothesis.
+
+To perform supervised learning, we must decide how we’re going to represent functions/hypotheses h in a computer.
+
+The parameters theta parameterize the space of linear functions mapping from X to Y.
+
+Given a training set, the cost function measures, for each value of theta, how close the predictions h(x) are to the corresponding targets y.

@@ -1,0 +1,3048 @@
+
+<!DOCTYPE html>
+<html lang="en" >
+    <head >
+
+        <meta charset="UTF-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="HandheldFriendly" content="True" />
+        <meta name="MobileOptimized" content="320" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        
+        
+
+        
+        
+  <link  rel="stylesheet" href="https://cdn.ncbi.nlm.nih.gov/pmc/pd-medc-pmc-cloudpmc-viewer/production/674d4f95/var/data/static/assets/base_style-BxRs1iOp.css" />
+<script type="module" crossorigin="" src="https://cdn.ncbi.nlm.nih.gov/pmc/pd-medc-pmc-cloudpmc-viewer/production/674d4f95/var/data/static/assets/base_style-D-jH62-1.js"></script>
+
+  <link  rel="stylesheet" href="https://cdn.ncbi.nlm.nih.gov/pmc/pd-medc-pmc-cloudpmc-viewer/production/674d4f95/var/data/static/assets/article_style-B67IZFds.css" />
+<link  rel="stylesheet" href="https://cdn.ncbi.nlm.nih.gov/pmc/pd-medc-pmc-cloudpmc-viewer/production/674d4f95/var/data/static/assets/style-D77LS1kY.css" />
+<script type="module" crossorigin="" src="https://cdn.ncbi.nlm.nih.gov/pmc/pd-medc-pmc-cloudpmc-viewer/production/674d4f95/var/data/static/assets/article_style-CTAd1LmM.js"></script>
+
+  
+  
+    <style>
+  
+  
+  @media screen and (min-width: 64em) {
+    div.pmc-wm {
+      background: repeat-y;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='350' xmlns:xlink='http://www.w3.org/1999/xlink'%3E%3Cdefs%3E%3Cfilter x='-.02' y='0' width='1.05' height='1' id='c'%3E%3CfeFlood flood-color='%23FFF'/%3E%3CfeComposite in='SourceGraphic'/%3E%3C/filter%3E%3Ctext id='b' font-family='Helvetica' font-size='11pt' style='opacity:1;fill:%23005ea2;stroke:none;text-anchor:middle' x='175' y='14'%3EAuthor Manuscript%3C/text%3E%3Cpath id='a' style='fill:%23005ea2' d='M0 8h350v3H0z'/%3E%3C/defs%3E%3Cuse xlink:href='%23a' transform='rotate(90 10 10)'/%3E%3Cuse xlink:href='%23b' transform='rotate(90 10 10)' filter='url(%23c)'/%3E%3C/svg%3E");
+      padding-left: 3rem;
+    }
+  }
+</style>
+
+  
+
+
+
+        
+            <link rel="apple-touch-icon"
+                  sizes="180x180"
+                  href="https://cdn.ncbi.nlm.nih.gov/pmc/pd-medc-pmc-cloudpmc-viewer/production/674d4f95/var/data/static/img/favicons/apple-touch-icon.png" />
+            <link rel="icon"
+                  type="image/png"
+                  sizes="48x48"
+                  href="https://cdn.ncbi.nlm.nih.gov/pmc/pd-medc-pmc-cloudpmc-viewer/production/674d4f95/var/data/static/img/favicons/favicon-48x48.png" />
+            <link rel="icon"
+                  type="image/png"
+                  sizes="32x32"
+                  href="https://cdn.ncbi.nlm.nih.gov/pmc/pd-medc-pmc-cloudpmc-viewer/production/674d4f95/var/data/static/img/favicons/favicon-32x32.png" />
+            <link rel="icon"
+                  type="image/png"
+                  sizes="16x16"
+                  href="https://cdn.ncbi.nlm.nih.gov/pmc/pd-medc-pmc-cloudpmc-viewer/production/674d4f95/var/data/static/img/favicons/favicon-16x16.png" />
+            <link rel="manifest" href="https://cdn.ncbi.nlm.nih.gov/pmc/pd-medc-pmc-cloudpmc-viewer/production/674d4f95/var/data/static/img/favicons/site.webmanifest" />
+            <link rel="mask-icon"
+                  href="https://cdn.ncbi.nlm.nih.gov/pmc/pd-medc-pmc-cloudpmc-viewer/production/674d4f95/var/data/static/img/favicons/safari-pinned-tab.svg"
+                  color="#0071bc" />
+            <meta name="msapplication-config"
+                  content="https://cdn.ncbi.nlm.nih.gov/pmc/pd-medc-pmc-cloudpmc-viewer/production/674d4f95/var/data/static/img/favicons/browserconfig.xml" />
+            <meta name="theme-color" content="#ffffff" />
+        
+
+        <title>
+            Towards Practical, Best Practice Video Annotation to Support Human Activity Recognition - PMC
+        </title>
+
+        
+        
+  
+  <!-- Logging params: Pinger defaults -->
+<meta name="ncbi_app" content="cloudpmc-viewer" />
+<meta name="ncbi_db" content="pmc" />
+<meta name="ncbi_phid" content="AAC92D35A577E0E30C2D35003C039413.m_1" />
+<meta name="ncbi_pinger_stat_url" content="https://pmc.ncbi.nlm.nih.gov/stat" />
+<!-- Logging params: Pinger custom -->
+<meta name="ncbi_pdid" content="article" />
+  
+    <link rel="preconnect" href="https://www.google-analytics.com" />
+
+    
+        <link rel="preconnect" href="https://cdn.ncbi.nlm.nih.gov" />
+    
+
+    <!-- Include USWDS Init Script -->
+    <script src="https://cdn.ncbi.nlm.nih.gov/pmc/pd-medc-pmc-cloudpmc-viewer/production/674d4f95/var/data/static/assets/uswds-init.js"></script>
+
+
+    <meta name="ncbi_domain" content="nihpa">
+<meta name="ncbi_type" content="fulltext">
+<meta name="ncbi_pcid" content="manuscript">
+<meta name="ncbi_feature" content="associated_data">
+<link rel="canonical" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12799097/">
+<meta name="robots" content="INDEX,NOFOLLOW,NOARCHIVE">
+<meta name="citation_journal_title" content="Annotation of real-world data for artificial intelligence systems : 9th international workshop, ARDUOUS 2025, Bologna Italy, October 25-26, 2025, proceedings. International Workshop on Annotation of Real-World Data for Artificial Intell">
+<meta name="citation_title" content="Towards Practical, Best Practice Video Annotation to Support Human Activity Recognition">
+<meta name="citation_author" content="Hoan Tran">
+<meta name="citation_author_institution" content="Northeastern University, Boston, MA 02115, USA">
+<meta name="citation_author" content="Veronika Potter">
+<meta name="citation_author_institution" content="Northeastern University, Boston, MA 02115, USA">
+<meta name="citation_author" content="Umberto Mazzucchelli">
+<meta name="citation_author_institution" content="Northeastern University, Boston, MA 02115, USA">
+<meta name="citation_author" content="Dinesh John">
+<meta name="citation_author_institution" content="Northeastern University, Boston, MA 02115, USA">
+<meta name="citation_author" content="Stephen Intille">
+<meta name="citation_author_institution" content="Northeastern University, Boston, MA 02115, USA">
+<meta name="citation_publication_date" content="2025 Oct 24">
+<meta name="citation_volume" content="2706">
+<meta name="citation_firstpage" content="94">
+<meta name="citation_doi" content="10.1007/978-3-032-09117-8_6">
+<meta name="citation_pmid" content="41536362">
+<meta name="citation_abstract_html_url" content="https://pmc.ncbi.nlm.nih.gov/articles/PMC12799097/">
+<meta name="citation_fulltext_html_url" content="https://pmc.ncbi.nlm.nih.gov/articles/PMC12799097/">
+<meta name="citation_pdf_url" content="https://pmc.ncbi.nlm.nih.gov/articles/PMC12799097/pdf/nihms-2119301.pdf">
+<meta name="description" content="Researchers need ground-truth activity annotations to train and evaluate wearable-sensor-based activity recognition models. Often-times, researchers establish ground truth by annotating the video recorded while someone engages in activity wearing ...">
+<meta name="og:title" content="Towards Practical, Best Practice Video Annotation to Support Human Activity Recognition">
+<meta name="og:type" content="article">
+<meta name="og:site_name" content="PubMed Central (PMC)">
+<meta name="og:description" content="Researchers need ground-truth activity annotations to train and evaluate wearable-sensor-based activity recognition models. Often-times, researchers establish ground truth by annotating the video recorded while someone engages in activity wearing ...">
+<meta name="og:url" content="https://pmc.ncbi.nlm.nih.gov/articles/PMC12799097/">
+<meta name="og:image" content="https://cdn.ncbi.nlm.nih.gov/pmc/cms/images/pmc-card-share.jpg?_=0">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ncbi">
+    
+    
+
+    </head>
+    <body >
+        
+    <a class="usa-skipnav " href="#main-content">
+      Skip to main content
+    </a>
+
+
+        
+            
+
+<section class="usa-banner " aria-label="Official website of the United States government" >
+    <div class="usa-accordion">
+        <header class="usa-banner__header">
+            <div class="usa-banner__inner">
+                <div class="grid-col-auto">
+                    <img aria-hidden="true"
+                         class="usa-banner__header-flag"
+                         src="https://cdn.ncbi.nlm.nih.gov/pmc/pd-medc-pmc-cloudpmc-viewer/production/674d4f95/var/data/static/img/us_flag.svg"
+                         alt="" />
+                </div>
+
+                <div class="grid-col-fill tablet:grid-col-auto" aria-hidden="true">
+                    <p class="usa-banner__header-text">
+                        An official website of the United States government
+                    </p>
+                    <span class="usa-banner__header-action">Here's how you know</span>
+                </div>
+
+                
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+        <button
+            type="button"
+        
+    
+    class="usa-accordion__button usa-banner__button
+           
+
+           
+               
+               
+               
+               
+            
+
+           
+           
+           
+           "
+    aria-expanded="false"
+    aria-controls="gov-banner-default"
+    
+    data-testid="storybook-django-banner"
+    
+    >
+    
+        
+
+        
+                    <span class="usa-banner__button-text">Here's how you know</span>
+                
+
+        
+    
+        
+            </button>
+        
+
+
+            </div>
+        </header>
+
+        <div class="usa-banner__content usa-accordion__content"
+             id="gov-banner-default"
+             hidden>
+            <div class="grid-row grid-gap-lg">
+                <div class="usa-banner__guidance tablet:grid-col-6">
+                    <img class="usa-banner__icon usa-media-block__img"
+                         src="https://cdn.ncbi.nlm.nih.gov/pmc/pd-medc-pmc-cloudpmc-viewer/production/674d4f95/var/data/static/img/icon-dot-gov.svg"
+                         alt=""
+                         aria-hidden="true" />
+                    <div class="usa-media-block__body">
+                        <p>
+                            <strong>Official websites use .gov</strong>
+                            <br />
+                            A
+                            <strong>.gov</strong> website belongs to an official
+                            government organization in the United States.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="usa-banner__guidance tablet:grid-col-6">
+                    <img class="usa-banner__icon usa-media-block__img"
+                         src="https://cdn.ncbi.nlm.nih.gov/pmc/pd-medc-pmc-cloudpmc-viewer/production/674d4f95/var/data/static/img/icon-https.svg"
+                         alt=""
+                         aria-hidden="true" />
+
+                    <div class="usa-media-block__body">
+                        <p>
+                            <strong>Secure .gov websites use HTTPS</strong>
+                            <br />
+                            A <strong>lock</strong> (
+                            <span class="icon-lock">
+                                <svg xmlns="http://www.w3.org/2000/svg"
+                                     width="52"
+                                     height="64"
+                                     viewBox="0 0 52 64"
+                                     class="usa-banner__lock-image"
+                                     role="graphics-symbol"
+                                     aria-labelledby="banner-lock-description"
+                                     focusable="false">
+                                    <title id="banner-lock-title">Lock</title>
+                                    <desc id="banner-lock-description">
+                                    Locked padlock icon
+                                    </desc>
+                                    <path fill="#000000"
+                                          fill-rule="evenodd"
+                                          d="M26 0c10.493 0 19 8.507 19 19v9h3a4 4 0 0 1 4 4v28a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V32a4 4 0 0 1 4-4h3v-9C7 8.507 15.507 0 26 0zm0 8c-5.979 0-10.843 4.77-10.996 10.712L15 19v9h22v-9c0-6.075-4.925-11-11-11z" />
+                                </svg>
+</span>) or <strong>https://</strong> means you've safely
+                                connected to the .gov website. Share sensitive
+                                information only on official, secure websites.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+        
+
+        
+    
+    
+    
+
+<div class="usa-overlay">
+</div>
+
+
+
+<header class="usa-header usa-header--extended usa-header--wide" data-header data-testid="header"    >
+    <div class="ncbi-header">
+        <div class="ncbi-header__container">
+            <a class="ncbi-header__logo-container"
+               href="https://www.ncbi.nlm.nih.gov/">
+                <img alt="NCBI home page"
+                     class="ncbi-header__logo-image"
+                     src="https://cdn.ncbi.nlm.nih.gov/pmc/pd-medc-pmc-cloudpmc-viewer/production/674d4f95/var/data/static/img/ncbi-logos/nih-nlm-ncbi--white.svg"
+                     width="410"
+                     height="100" />
+            </a>
+
+            <!-- Mobile menu hamburger button -->
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+        <button
+            type="button"
+        
+    
+    class="usa-menu-btn ncbi-header__hamburger-button
+           
+
+           
+               
+               
+               
+               
+            
+
+           
+           
+           
+           "
+    
+    
+    aria-label="Show menu"
+    data-testid="navMenuButton"
+    
+    >
+    
+        
+
+        
+                <svg aria-hidden="true"
+                     class="ncbi-hamburger-icon"
+                     fill="none"
+                     focusable="false"
+                     height="21"
+                     viewBox="0 0 31 21"
+                     width="31"
+                     xmlns="http://www.w3.org/2000/svg">
+                    <path clip-rule="evenodd"
+                          d="M0.125 20.75H30.875V17.3333H0.125V20.75ZM0.125 12.2083H30.875V8.79167H0.125V12.2083ZM0.125 0.25V3.66667H30.875V0.25H0.125Z"
+                          fill="#F1F1F1"
+                          fill-rule="evenodd" />
+                </svg>
+            
+
+        
+    
+        
+            </button>
+        
+
+
+
+            
+                <!-- Desktop buttons-->
+                <div class="ncbi-header__desktop-buttons">
+                    
+                        <!-- Desktop search button -->
+                        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+        <button
+            type="button"
+        
+    
+    class="usa-button
+           
+
+           
+               
+               
+               
+               
+            
+
+           
+           
+           usa-button--unstyled ncbi-header__desktop-button
+           "
+    aria-expanded="false"
+    aria-controls="search-field-desktop-navigation"
+    aria-label="Show search overlay"
+    data-testid="toggleSearchPanelButton"
+    data-toggle-search-panel-button
+    >
+    
+        
+
+        
+                            
+
+
+
+    <img
+        src="https://cdn.ncbi.nlm.nih.gov/pmc/pd-medc-pmc-cloudpmc-viewer/production/674d4f95/var/data/static/img/search.svg"
+        class="usa-icon "
+        aria-hidden="true"
+        
+        
+    />
+
+
+                            Search
+                        
+
+        
+    
+        
+            </button>
+        
+
+
+                    
+
+                    <!-- Desktop login dropdown -->
+                    
+                        <div class="ncbi-header__login-dropdown">
+                            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+        <button
+            type="button"
+        
+    
+    class="usa-button
+           
+
+           
+               
+               
+               
+               
+            
+
+           
+           
+           usa-button--unstyled ncbi-header__desktop-button ncbi-header__login-dropdown-button
+           "
+    aria-expanded="false"
+    aria-controls="login-dropdown-menu"
+    aria-label="Show login menu"
+    data-testid="toggleLoginMenuDropdown"
+    data-desktop-login-button
+    >
+    
+        
+
+        
+                                
+
+
+
+    <img
+        src="https://cdn.ncbi.nlm.nih.gov/pmc/pd-medc-pmc-cloudpmc-viewer/production/674d4f95/var/data/static/img/person.svg"
+        class="usa-icon "
+        aria-hidden="true"
+        
+        
+    />
+
+
+
+                                <span data-login-dropdown-text>Log in</span>
+
+                                <!-- Dropdown icon pointing up -->
+                                
+
+
+
+    <img
+        src="https://cdn.ncbi.nlm.nih.gov/pmc/pd-medc-pmc-cloudpmc-viewer/production/674d4f95/var/data/static/img/expand_less.svg"
+        class="usa-icon ncbi-header__login-dropdown-icon ncbi-header__login-dropdown-icon--expand-less ncbi-header__login-dropdown-icon--hidden"
+        aria-hidden="true"
+        data-login-dropdown-up-arrow
+        
+    />
+
+
+
+                                <!-- Dropdown icon pointing down -->
+                                
+
+
+
+    <img
+        src="https://cdn.ncbi.nlm.nih.gov/pmc/pd-medc-pmc-cloudpmc-viewer/production/674d4f95/var/data/static/img/expand_more.svg"
+        class="usa-icon ncbi-header__login-dropdown-icon ncbi-header__login-dropdown-icon--expand-more ncbi-header__login-dropdown-icon--hidden"
+        aria-hidden="true"
+        data-login-dropdown-down-arrow
+        
+    />
+
+
+                            
+
+        
+    
+        
+            </button>
+        
+
+
+
+                            <!-- Login dropdown menu -->
+                            <ul class="usa-nav__submenu ncbi-header__login-dropdown-menu"
+                                id="login-dropdown-menu"
+                                data-desktop-login-menu-dropdown
+                                hidden>
+                                
+                                    <li class="usa-nav__submenu-item">
+                                        <!-- Uses custom style overrides to render external and document links. -->
+                                        
+
+
+
+
+
+
+
+
+
+    <a href="https://www.ncbi.nlm.nih.gov/myncbi/" class="usa-link  "  >
+        
+
+        
+            Dashboard
+        
+
+        
+    </a>
+
+
+                                    </li>
+                                
+                                    <li class="usa-nav__submenu-item">
+                                        <!-- Uses custom style overrides to render external and document links. -->
+                                        
+
+
+
+
+
+
+
+
+
+    <a href="https://www.ncbi.nlm.nih.gov/myncbi/collections/bibliography/" class="usa-link  "  >
+        
+
+        
+            Publications
+        
+
+        
+    </a>
+
+
+                                    </li>
+                                
+                                    <li class="usa-nav__submenu-item">
+                                        <!-- Uses custom style overrides to render external and document links. -->
+                                        
+
+
+
+
+
+
+
+
+
+    <a href="https://www.ncbi.nlm.nih.gov/account/settings/" class="usa-link  "  >
+        
+
+        
+            Account settings
+        
+
+        
+    </a>
+
+
+                                    </li>
+                                
+                                <li class="usa-nav__submenu-item">
+                                    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+        <button
+            type="button"
+        
+    
+    class="usa-button
+           
+
+           
+               
+               
+               
+               
+            
+
+           
+           
+           usa-button--outline ncbi-header__login-dropdown-logout-button
+           "
+    
+    
+    
+    data-testid="desktopLogoutButton"
+    data-desktop-logout-button
+    >
+    
+        
+
+        Log out
+
+        
+    
+        
+            </button>
+        
+
+
+                                </li>
+                            </ul>
+                        </div>
+                    
+                </div>
+            
+        </div>
+    </div>
+
+    <!-- Search panel -->
+    
+        <div class="ncbi-search-panel ncbi--show-only-at-desktop"
+             data-header-search-panel
+             hidden>
+            <div class="ncbi-search-panel__container">
+                <form action="https://www.ncbi.nlm.nih.gov/search/all/"
+                      
+                      autocomplete="off"
+                      class="usa-search usa-search--big ncbi-search-panel__form"
+                      data-testid="desktop-navigation-search-form"
+                      method="GET"
+                      role="search">
+                    <label class="usa-sr-only" for="search-field-desktop-navigation">
+                        Search…
+                    </label>
+                    <input class="usa-input"
+                           id="search-field-desktop-navigation"
+                           name="term"
+                           
+                               placeholder="Search NCBI"
+                           
+                           type="search"
+                           value="" />
+                    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+        <button
+            type="submit"
+        
+    
+    class="usa-button
+           
+
+           
+               
+               
+               
+               
+            
+
+           
+           
+           
+           "
+    
+    
+    
+    
+    
+    >
+    
+        
+
+        
+                        <span class="usa-search__submit-text">
+                            Search NCBI
+                        </span>
+                    
+
+        
+    
+        
+            </button>
+        
+
+
+                </form>
+
+                
+            </div>
+        </div>
+    
+
+    <nav aria-label="Primary navigation" class="usa-nav">
+        <p class="usa-sr-only" id="primary-navigation-sr-only-title">
+            Primary site navigation
+        </p>
+
+        <!-- Mobile menu close button -->
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+        <button
+            type="button"
+        
+    
+    class="usa-nav__close ncbi-nav__close-button
+           
+
+           
+               
+               
+               
+               
+            
+
+           
+           
+           
+           "
+    
+    
+    aria-label="Close navigation menu"
+    data-testid="navCloseButton"
+    
+    >
+    
+        
+
+        
+            <img src="https://cdn.ncbi.nlm.nih.gov/pmc/pd-medc-pmc-cloudpmc-viewer/production/674d4f95/var/data/static/img/usa-icons/close.svg" alt="Close" />
+        
+
+        
+    
+        
+            </button>
+        
+
+
+
+        
+            <!-- Mobile search component -->
+            <form class="usa-search usa-search--small ncbi--hide-at-desktop"
+                  action="https://www.ncbi.nlm.nih.gov/search/all/"
+                  
+                  autocomplete="off"
+                  data-testid="mobile-navigation-search-form"
+                  method="GET"
+                  role="search">
+                <label class="usa-sr-only" for="search-field-mobile-navigation">
+                    Search
+                </label>
+
+                <input class="usa-input"
+                       id="search-field-mobile-navigation"
+                       type="search"
+                       
+                           placeholder="Search NCBI"
+                       
+                       name="term" />
+
+                
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+        <button
+            type="submit"
+        
+    
+    class="usa-button
+           
+
+           
+               
+               
+               
+               
+            
+
+           
+           
+           
+           "
+    
+    
+    
+    
+    
+    >
+    
+        
+
+        
+                    <!-- This SVG should be kept inline and not replaced with a link to the icon as otherwise it will render in the wrong color -->
+                    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0Ij48cGF0aCBkPSJNMCAwaDI0djI0SDB6IiBmaWxsPSJub25lIi8+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTE1LjUgMTRoLS43OWwtLjI4LS4yN0E2LjQ3MSA2LjQ3MSAwIDAgMCAxNiA5LjUgNi41IDYuNSAwIDEgMCA5LjUgMTZjMS42MSAwIDMuMDktLjU5IDQuMjMtMS41N2wuMjcuMjh2Ljc5bDUgNC45OUwyMC40OSAxOWwtNC45OS01em0tNiAwQzcuMDEgMTQgNSAxMS45OSA1IDkuNVM3LjAxIDUgOS41IDUgMTQgNy4wMSAxNCA5LjUgMTEuOTkgMTQgOS41IDE0eiIvPjwvc3ZnPg=="
+                         class="usa-search__submit-icon"
+                         alt="Search" />
+                
+
+        
+    
+        
+            </button>
+        
+
+
+            </form>
+
+            
+        
+
+        <!-- Primary navigation menu items -->
+        <!-- This usa-nav__inner wrapper is required to correctly style the navigation items on Desktop -->
+        
+
+        
+            <div class="ncbi-nav__mobile-login-menu ncbi--hide-at-desktop"
+                 data-mobile-login-menu
+                 hidden>
+                <p class="ncbi-nav__mobile-login-menu-status">
+                    Logged in as:
+                    <strong class="ncbi-nav__mobile-login-menu-email"
+                            data-mobile-login-email-text></strong>
+                </p>
+                <ul class="usa-nav__primary usa-accordion">
+                    
+                        <li class="usa-nav__primary-item">
+                            
+
+
+
+
+
+
+
+
+
+    <a href="https://www.ncbi.nlm.nih.gov/myncbi/" class="usa-link  "  >
+        
+
+        
+            Dashboard
+        
+
+        
+    </a>
+
+
+                        </li>
+                    
+                        <li class="usa-nav__primary-item">
+                            
+
+
+
+
+
+
+
+
+
+    <a href="https://www.ncbi.nlm.nih.gov/myncbi/collections/bibliography/" class="usa-link  "  >
+        
+
+        
+            Publications
+        
+
+        
+    </a>
+
+
+                        </li>
+                    
+                        <li class="usa-nav__primary-item">
+                            
+
+
+
+
+
+
+
+
+
+    <a href="https://www.ncbi.nlm.nih.gov/account/settings/" class="usa-link  "  >
+        
+
+        
+            Account settings
+        
+
+        
+    </a>
+
+
+                        </li>
+                    
+                </ul>
+            </div>
+        
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+        <button
+            type="button"
+        
+    
+    class="usa-button
+           
+
+           
+               
+               
+               
+               
+            
+
+           
+           
+           ncbi-nav__mobile-login-button ncbi--hide-at-desktop
+           "
+    
+    
+    
+    data-testid="mobileLoginButton"
+    data-mobile-login-button
+    >
+    
+        
+
+        Log in
+
+        
+    
+        
+            </button>
+        
+
+
+    </nav>
+</header>
+
+    
+    
+        
+
+<section class="pmc-header pmc-header--basic" aria-label="PMC Header with search box">
+    <div class="pmc-nav-container">
+        <div class="pmc-header__bar">
+           <div class="pmc-header__logo">
+               <a href="/" title="Home" aria-label="PMC Home"></a>
+           </div>
+            <button
+                    type="button"
+                    class="usa-button usa-button--unstyled pmc-header__search__button"
+                    aria-label="Open search"
+                    data-ga-category="search"
+                    data-ga-action="PMC"
+                    data-ga-label="pmc_search_panel_mobile"
+            >
+                <img src="https://cdn.ncbi.nlm.nih.gov/pmc/pd-medc-pmc-cloudpmc-viewer/production/674d4f95/var/data/static/img/search.svg" alt="PMC search open icon" aria-hidden="true" class="usa-icon usa-icon--size-4 pmc-icon__open" />
+                <img src="https://cdn.ncbi.nlm.nih.gov/pmc/pd-medc-pmc-cloudpmc-viewer/production/674d4f95/var/data/static/img/close.svg" alt="PMC search close ison" aria-hidden="true" class="usa-icon usa-icon--size-4 pmc-icon__close" />
+            </button>
+        </div>
+        <div class="pmc-header__search">
+            
+
+
+<form class="usa-search usa-search--extra usa-search--article-right-column  pmc-header__search__form" id="pmc-search-form" autocomplete="off" role="search">
+<label class="usa-sr-only" for="pmc-search">Search PMC Full-Text Archive</label>
+<span class="autoComplete_wrapper flex-1">
+<input class="usa-input width-full maxw-none" required="required" placeholder="Search PMC Full-Text Archive" id="pmc-search"  type="search" name="term" data-autocomplete-url="https://pmc.ncbi.nlm.nih.gov/autocomp/search/autocomp/"/>
+</span>
+<button
+class="usa-button"
+type="submit"
+formaction="https://pmc.ncbi.nlm.nih.gov/search/"
+data-ga-category="search"
+data-ga-action="PMC"
+data-ga-label="PMC_search_button"
+>
+<span class="usa-search__submit-text">Search in PMC</span>
+<img
+src="https://cdn.ncbi.nlm.nih.gov/pmc/pd-medc-pmc-cloudpmc-viewer/production/674d4f95/var/data/static/img/usa-icons-bg/search--white.svg"
+class="usa-search__submit-icon"
+alt="Search"
+/>
+</button>
+</form>
+            <div class="display-flex flex-column tablet:flex-row tablet:flex-justify flex-justify-center flex-align-center width-full desktop:maxw-44">
+                <ul class="pmc-header__search__menu">
+                    <li>
+                        
+                            <a class="usa-link" href="/journals/" data-ga-action="featured_link" data-ga-label="journal list">
+                                Journal List
+                            </a>
+                        
+                    </li>
+                    <li>
+                        
+                            <a class="usa-link" href="/about/userguide/" data-ga-action="featured_link"
+                            data-ga-label="user guide">
+                                User Guide
+                            </a>
+                        
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+    
+
+
+        
+        
+
+       
+  <div class="usa-section padding-top-0 desktop:padding-top-6 pmc-article-section" data-article-db="pmc" data-article-id="12799097">
+
+    
+
+   
+
+
+
+<div class="grid-container pmc-actions-bar" aria-label="Actions bar" role="complementary">
+    <div class="grid-row">
+        <div class="grid-col-fill display-flex">
+             <div class="display-flex">
+                <ul class="usa-list usa-list--unstyled usa-list--horizontal">
+                    <li class="margin-right-2 mobile-lg:margin-right-4 display-flex mob">
+                        <button
+                                type="button"
+                                class="usa-button pmc-sidenav__container__open usa-button--unstyled width-auto display-flex"
+                                aria-label="Open resources"
+                                data-extra-class="is-visible-resources"
+                                data-ga-category="resources_accordion"
+                                data-ga-action="click"
+                                data-ga-label="mobile_icon"
+                        >
+                            <img src="https://cdn.ncbi.nlm.nih.gov/pmc/pd-medc-pmc-cloudpmc-viewer/production/674d4f95/var/data/static/img/more_vert.svg" alt="Open resources icon" class="usa-icon usa-icon--size-4 usa-icon--link" />
+                        </button>
+                    </li>
+                    
+                    <li class="margin-right-2 mobile-lg:margin-right-4 display-flex mob">
+                        <a
+                                href="https://doi.org/10.1007/978-3-032-09117-8_6"
+                                class="usa-link display-flex usa-tooltip"
+                                role="button"
+                                target="_blank"
+                                rel="noreferrer noopener"
+                                title="View on publisher site"
+                                data-position="bottom"
+                                aria-label="View on publisher site"
+                                data-ga-category="actions"
+                                data-ga-action="click"
+                                data-ga-label="publisher_link_mobile"
+                        >
+                                <img src="https://cdn.ncbi.nlm.nih.gov/pmc/pd-medc-pmc-cloudpmc-viewer/production/674d4f95/var/data/static/img/launch.svg" alt="View on publisher site icon" class="usa-icon usa-icon--size-4 usa-icon--link" />
+                        </a>
+                    </li>
+                    
+                    
+                        <li class="margin-right-2 mobile-lg:margin-right-4 display-flex">
+                             <a
+                                     href="pdf/nihms-2119301.pdf"
+                                     class="usa-link display-flex usa-tooltip"
+                                     role="button"
+                                     title="Download PDF"
+                                     data-position="bottom"
+                                     aria-label="Download PDF"
+                                     data-ga-category="actions"
+                                     data-ga-action="click"
+                                     data-ga-label="pdf_download_mobile"
+                             >
+
+                                 <img src="https://cdn.ncbi.nlm.nih.gov/pmc/pd-medc-pmc-cloudpmc-viewer/production/674d4f95/var/data/static/img/file_download.svg" alt="Download PDF icon" aria-hidden="true" class="usa-icon usa-icon--size-4 usa-icon--link" />
+                            </a>
+                        </li>
+                    
+                    <li class="margin-right-2 mobile-lg:margin-right-4 display-flex">
+                        <button
+                            class="usa-button usa-button--unstyled  usa-tooltip collections-dialog-trigger collections-button display-flex collections-button-empty"
+                            title="Add to Collections"
+                            data-position="bottom"
+                            aria-label="Save article in MyNCBI collections."
+                            data-ga-category="actions"
+                            data-ga-action="click"
+                            data-ga-label="collections_button_mobile"
+                            data-collections-open-dialog-enabled="false"
+                            data-collections-open-dialog-url="https://account.ncbi.nlm.nih.gov/?back_url=https%3A%2F%2Fpmc.ncbi.nlm.nih.gov%2Farticles%2FPMC12799097%2F%23open-collections-dialog"
+                            data-in-collections="false"
+                        >
+                            <img src="https://cdn.ncbi.nlm.nih.gov/pmc/pd-medc-pmc-cloudpmc-viewer/production/674d4f95/var/data/static/img/action-bookmark-full.svg" alt="Collections icon" aria-hidden="true" class="usa-icon usa-icon--size-4 usa-icon--link usa-icon--bookmark-full" />
+                            <img src="https://cdn.ncbi.nlm.nih.gov/pmc/pd-medc-pmc-cloudpmc-viewer/production/674d4f95/var/data/static/img/action-bookmark-empty.svg" alt="Collections icon" aria-hidden="true" class="usa-icon usa-icon--size-4 usa-icon--link usa-icon--bookmark-empty" />
+                        </button>
+                    </li>
+                    
+                    <li class="margin-right-2 mobile-lg:margin-right-4 display-flex">
+                        <button role="button" class="usa-button usa-button--unstyled usa-tooltip citation-dialog-trigger display-flex"
+                            aria-label="Open dialog with citation text in different styles"
+                            title="Cite"
+                            data-position="bottom"
+                            data-ga-category="actions"
+                            data-ga-action="open"
+                            data-ga-label="cite_mobile"
+                            data-all-citations-url="/resources/citations/12799097/"
+                            data-citation-style="nlm"
+                            data-download-format-link="/resources/citations/12799097/export/"
+                        >
+                            <img src="https://cdn.ncbi.nlm.nih.gov/pmc/pd-medc-pmc-cloudpmc-viewer/production/674d4f95/var/data/static/img/format_quote.svg" alt="Cite icon" aria-hidden="true" class="usa-icon usa-icon--size-4 usa-icon--link" />
+                        </button>
+                    </li>
+                    
+                    <li class="pmc-permalink display-flex" >
+                         <button
+                                 type="button"
+                                 title="Permalink"
+                                 data-position="bottom"
+                                 class="usa-button usa-button--unstyled display-flex usa-tooltip"
+                                 aria-label="Show article permalink"
+                                 aria-expanded="false"
+                                 aria-haspopup="true"
+                                 data-ga-category="actions"
+                                 data-ga-action="open"
+                                 data-ga-label="permalink_mobile"
+                         >
+                            <img src="https://cdn.ncbi.nlm.nih.gov/pmc/pd-medc-pmc-cloudpmc-viewer/production/674d4f95/var/data/static/img/share.svg" alt="Show article permalink icon" aria-hidden="true" class="usa-icon usa-icon--size-4 usa-icon--link" />
+                        </button>
+                        
+
+<div class="pmc-permalink__dropdown" hidden>
+    <div class="pmc-permalink__dropdown__container">
+          <h2 class="usa-modal__heading margin-top-0 margin-bottom-2 text-uppercase font-sans-xs">PERMALINK</h2>
+          <div class="pmc-permalink__dropdown__content">
+              <input type="text" class="usa-input" value="https://pmc.ncbi.nlm.nih.gov/articles/PMC12799097/" aria-label="Article permalink">
+              <button class="usa-button display-inline-flex pmc-permalink__dropdown__copy__btn margin-right-0" title="Copy article permalink" data-ga-category="save_share" data-ga-action="link" data-ga-label="copy_link">
+                  <img src="https://cdn.ncbi.nlm.nih.gov/pmc/pd-medc-pmc-cloudpmc-viewer/production/674d4f95/var/data/static/img/content_copy.svg" alt="Copy icon" aria-hidden="true" class="usa-icon usa-icon--white" />
+                  <span class="margin-left-1">Copy</span>
+              </button>
+          </div>
+    </div>
+</div>
+                    </li>
+                </ul>
+            </div>
+            <button
+                    type="button"
+                    class="usa-button pmc-sidenav__container__open usa-button--unstyled width-auto display-flex"
+                    aria-label="Open article navigation"
+                    data-extra-class="is-visible-in-page"
+                    data-ga-category="actions"
+                    data-ga-action="open"
+                    data-ga-label="article_nav_mobile"
+            >
+                <img src="https://cdn.ncbi.nlm.nih.gov/pmc/pd-medc-pmc-cloudpmc-viewer/production/674d4f95/var/data/static/img/list.svg" alt="Open article navigation icon" aria-hidden="true" class="usa-icon usa-icon--size-4 usa-icon--link" />
+            </button>
+        </div>
+    </div>
+</div>
+    <div class="grid-container desktop:padding-left-6">
+      <div id="article-container" class="grid-row grid-gap">
+        <div class="grid-col-12 desktop:grid-col-8 order-2 pmc-layout__content">
+            <div class="grid-container padding-left-0 padding-right-0">
+                <div class="grid-row desktop:margin-left-neg-6">
+                    <div class="grid-col-12">
+                        <div class="pmc-layout__disclaimer" role="complementary" aria-label="Disclaimer note">
+    As a library, NLM provides access to scientific literature. Inclusion in an NLM database does not imply endorsement of, or agreement with,
+    the contents by NLM or the National Institutes of Health.<br/>
+    Learn more:
+    <a class="usa-link" data-ga-category="Link click" data-ga-action="Disclaimer" data-ga-label="New disclaimer box" href="/about/disclaimer/">PMC Disclaimer</a>
+    |
+    <a class="usa-link" data-ga-category="Link click" data-ga-action="PMC Copyright Notice" data-ga-label="New disclaimer box" href="/about/copyright/">
+        PMC Copyright Notice
+    </a>
+</div>
+                    </div>
+                </div>
+                <div class="grid-row pmc-wm desktop:margin-left-neg-6">
+                    <!-- Main content -->
+                    <main
+                      id="main-content"
+                      class="usa-layout-docs__main usa-layout-docs grid-col-12 pmc-layout pmc-prose padding-0"
+                    >
+
+                      
+                        <section class="pmc-journal-banner text-center line-height-none" aria-label="Journal banner"><img src="https://cdn.ncbi.nlm.nih.gov/pmc/banners/logo-nihpa.png" alt="NIHPA Author Manuscripts logo" usemap="#pmc-banner-imagemap" width="500" height="75"><map name="pmc-banner-imagemap"><area alt="Link to NIHPA Author Manuscripts" title="Link to NIHPA Author Manuscripts" shape="default" href="https://pmc.ncbi.nlm.nih.gov/about/public-access/" target="_blank" rel="noopener noreferrer"></map></section><article lang="en"><section aria-label="Article citation and metadata"><section class="pmc-layout__citation font-secondary font-xs"><div>
+<div class="display-inline-block"><button type="button" class="cursor-pointer text-no-underline bg-transparent border-0 padding-0 text-left margin-0 text-normal text-primary" aria-controls="journal_context_menu">Annot Real World Data Artif Intell Syst (2025)</button></div>. Author manuscript; available in PMC: 2026 Jan 14.</div>
+<div>
+<em>Published in final edited form as: </em>Annot Real World Data Artif Intell Syst (2025). 2025 Oct 24;2706:94–118. doi: <a href="https://doi.org/10.1007/978-3-032-09117-8_6" class="usa-link usa-link--external" data-ga-action="click_feat_suppl" target="_blank" rel="noopener noreferrer">10.1007/978-3-032-09117-8_6</a>
+</div>
+<nav id="journal_context_menu" hidden="hidden"><ul class="menu-list font-family-ui" role="menu">
+<li role="presentation"><a href='https://pmc.ncbi.nlm.nih.gov/search/?term="Annot%20Real%20World%20Data%20Artif%20Intell%20Syst%20(2025)"[jour]' class="usa-link" role="menuitem">Search in PMC</a></li>
+<li role="presentation"><a href='https://pubmed.ncbi.nlm.nih.gov/?term="Annot%20Real%20World%20Data%20Artif%20Intell%20Syst%20(2025)"[jour]' lang="en" class="usa-link" role="menuitem">Search in PubMed</a></li>
+<li role="presentation"><a href='https://www.ncbi.nlm.nih.gov/nlmcatalog?term="Annot%20Real%20World%20Data%20Artif%20Intell%20Syst%20(2025)"[Title%20Abbreviation]' class="usa-link" role="menuitem">View in NLM Catalog</a></li>
+<li role="presentation"><a href='?term="Annot%20Real%20World%20Data%20Artif%20Intell%20Syst%20(2025)"[jour]' class="usa-link" role="menuitem" data-add-to-search="true">Add to search</a></li>
+</ul></nav></section><section class="front-matter"><div class="ameta p font-secondary font-xs">
+<hgroup><h1>Towards Practical, Best Practice Video Annotation to Support Human Activity Recognition</h1></hgroup><div class="cg p">
+<a href='https://pubmed.ncbi.nlm.nih.gov/?term="Tran%20H"[Author]' class="usa-link" aria-describedby="id1"><span class="name western">Hoan Tran</span></a><div hidden="hidden" id="id1">
+<h3><span class="name western">Hoan Tran</span></h3>
+<div class="p">
+<sup>1</sup>Northeastern University, Boston, MA 02115, USA</div>
+<div class="p">Find articles by <a href='https://pubmed.ncbi.nlm.nih.gov/?term="Tran%20H"[Author]' class="usa-link"><span class="name western">Hoan Tran</span></a>
+</div>
+</div>
+<sup>1</sup>, <a href='https://pubmed.ncbi.nlm.nih.gov/?term="Potter%20V"[Author]' class="usa-link" aria-describedby="id2"><span class="name western">Veronika Potter</span></a><div hidden="hidden" id="id2">
+<h3><span class="name western">Veronika Potter</span></h3>
+<div class="p">
+<sup>1</sup>Northeastern University, Boston, MA 02115, USA</div>
+<div class="p">Find articles by <a href='https://pubmed.ncbi.nlm.nih.gov/?term="Potter%20V"[Author]' class="usa-link"><span class="name western">Veronika Potter</span></a>
+</div>
+</div>
+<sup>1</sup>, <a href='https://pubmed.ncbi.nlm.nih.gov/?term="Mazzucchelli%20U"[Author]' class="usa-link" aria-describedby="id3"><span class="name western">Umberto Mazzucchelli</span></a><div hidden="hidden" id="id3">
+<h3><span class="name western">Umberto Mazzucchelli</span></h3>
+<div class="p">
+<sup>1</sup>Northeastern University, Boston, MA 02115, USA</div>
+<div class="p">Find articles by <a href='https://pubmed.ncbi.nlm.nih.gov/?term="Mazzucchelli%20U"[Author]' class="usa-link"><span class="name western">Umberto Mazzucchelli</span></a>
+</div>
+</div>
+<sup>1</sup>, <a href='https://pubmed.ncbi.nlm.nih.gov/?term="John%20D"[Author]' class="usa-link" aria-describedby="id4"><span class="name western">Dinesh John</span></a><div hidden="hidden" id="id4">
+<h3><span class="name western">Dinesh John</span></h3>
+<div class="p">
+<sup>1</sup>Northeastern University, Boston, MA 02115, USA</div>
+<div class="p">Find articles by <a href='https://pubmed.ncbi.nlm.nih.gov/?term="John%20D"[Author]' class="usa-link"><span class="name western">Dinesh John</span></a>
+</div>
+</div>
+<sup>1</sup>, <a href='https://pubmed.ncbi.nlm.nih.gov/?term="Intille%20S"[Author]' class="usa-link" aria-describedby="id5"><span class="name western">Stephen Intille</span></a><div hidden="hidden" id="id5">
+<h3><span class="name western">Stephen Intille</span></h3>
+<div class="p">
+<sup>1</sup>Northeastern University, Boston, MA 02115, USA</div>
+<div class="p">Find articles by <a href='https://pubmed.ncbi.nlm.nih.gov/?term="Intille%20S"[Author]' class="usa-link"><span class="name western">Stephen Intille</span></a>
+</div>
+</div>
+<sup>1</sup>
+</div>
+<ul class="d-buttons inline-list">
+<li><button class="d-button" aria-controls="aip_a" aria-expanded="false">Author information</button></li>
+<li><button class="d-button" aria-controls="anp_a" aria-expanded="false">Article notes</button></li>
+<li><button class="d-button" aria-controls="clp_a" aria-expanded="false">Copyright and License information</button></li>
+</ul>
+<div class="d-panels font-secondary-light">
+<div id="aip_a" class="d-panel p" style="display: none">
+<div class="p" id="A1">
+<sup>1</sup>Northeastern University, Boston, MA 02115, USA</div>
+<div class="author-notes p"><div class="fn" id="CR1">
+<sup>✉</sup><p class="display-inline">Email: <span>tran.hoan1@northeastern.edu</span></p>
+</div></div>
+</div>
+<div id="anp_a" class="d-panel p" style="display: none"><div class="notes p"><section id="historyarticle-meta1" class="history"><p>Issue date 2026.</p></section></div></div>
+<div id="clp_a" class="d-panel p" style="display: none"><div class="p"><a href="/about/copyright/" class="usa-link">PMC Copyright notice</a></div></div>
+</div>
+<div>PMCID: PMC12799097  NIHMSID: NIHMS2119301  PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/41536362/" class="usa-link">41536362</a>
+</div>
+<div class="ra xbox p" role="complementary" aria-label="Related or updated information about this article"><div>The publisher's version of this article is available at <a href="https://doi.org/10.1007/978-3-032-09117-8_6" class="usa-link usa-link--external" data-ga-action="click_feat_suppl" target="_blank" rel="noopener noreferrer">Annot Real World Data Artif Intell Syst (2025)</a>
+</div></div>
+</div></section></section><section aria-label="Article content"><section class="body main-article-body"><section class="abstract" id="ABS1"><h2>Abstract</h2>
+<p id="P1">Researchers need ground-truth activity annotations to train and evaluate wearable-sensor-based activity recognition models. Often-times, researchers establish ground truth by annotating the video recorded while someone engages in activity wearing sensors. The “gold-standard” video annotation practice requires two trained annotators independently annotating the same footage with a third domain expert resolving disagreements. Such annotation is laborious, and so widely-used datasets have often been annotated using only a single annotator per video. Because the research community is moving towards collecting data of more complex behaviors from free-living people 24/7 and annotating more granular, fleeting activities, the annotation task grows even more challenging; the single-annotator approach may yield inaccuracies. We investigated a “silver-standard” approach: rather than using two independent annotation passes, a second annotator <em>revises</em> the work of the first annotator. The proposed approach reduced the total annotation time by 33% compared to the gold-standard approach, with near-equivalent annotation quality. The silver-standard label was in higher agreement with the gold-standard label than the single-annotator label, with Cohen’s <em>κ</em> of 0.77 and 0.68 respectively on a 16.4 h video. The silver-standard labels also had higher inter-rater reliability than the single-annotator labels, with the respective mean Cohen’s <em>κ</em> across six videos (92 h of total footage) of 0.79 and 0.68.</p>
+<section id="kwd-group1" class="kwd-group"><p><strong>Keywords:</strong> Video, Annotation, Taxonomy, Human Activity Recognition</p></section></section><section id="S1"><h2 class="pmc_sec_title">1. Motivation</h2>
+<p id="P2">Accurate measurement of physical activity and other everyday behavior supports research in many fields. An “objective” and non-burdensome approach is to use wearable motion sensors such as accelerometers to continuously measure behaviors [<a href="#R13" class="usa-link" aria-describedby="R13">13</a>]. This approach has been used to measure sedentary and physical activity behaviors in national health surveillance studies [<a href="#R5" class="usa-link" aria-describedby="R5">5</a>, <a href="#R13" class="usa-link" aria-describedby="R13">13</a>], and research is ongoing in the field of human activity recognition (HAR) to develop models that can detect not only activity levels, but also specific types of activities with high fidelity. To do so, researchers must train and validate machine learning models with annotated activity datasets with wearable sensors where accurate ground-truth labels of physical activity have been obtained. Annotation of video where people are filmed performing activities of interest is considered the best approach to establish such reliable labels [<a href="#R7" class="usa-link" aria-describedby="R7">7</a>]. Studies to date have been mostly limited to small amounts of annotated data with simple activity taxonomies (i.e., a small set of possible labels for activities). Scaling up algorithm training and validation to improve algorithm performance, however, will require labeling larger amounts of video data (using more complex activity taxonomies) as people engage in unconstrained, free-living activity. This is an arduous task.</p>
+<p id="P3">When labeling video for research, the “gold-standard” approach is to have two trained annotators independently label each video segment, and then to have a third trained domain expert resolve disagreements [<a href="#R17" class="usa-link" aria-describedby="R17">17</a>, <a href="#R18" class="usa-link" aria-describedby="R18">18</a>]. While manageable for a few hours of video, this approach does not scale to larger annotation tasks required for training and evaluating robust machine learning models. In practice, for HAR datasets, often only one trained annotator labels each video segment [<a href="#R17" class="usa-link" aria-describedby="R17">17</a>]. An alternative method that researchers have explored to control cost and increase speed is crowd-sourced annotation [<a href="#R2" class="usa-link" aria-describedby="R2">2</a>], but video footage obtained from free-living volunteers in research studies is often private and thus not suitable for crowd-sourcing.</p>
+<p id="P4">Not only are researchers interested in compiling datasets of free-living activity from larger cohorts for longer periods of time, they also desire richer activity taxonomies to be labeled to develop and evaluate future state-of-the-art algorithms for detecting novel activities. When labeling video footage acquired from the laboratory, annotators are likely aware of the entire small set of possible activities and the timing of all activities performed in the video. Additionally, lab-controlled data collection allows for a dedicated assistant to film the entire data collection session from a third-person perspective. In contrast, labeling activity of people in unconstrained free-living settings will generally require a larger activity taxonomy and labeling video acquired from a front-facing camera that might not adequately capture all activity details, leading to poor annotation quality [<a href="#R1" class="usa-link" aria-describedby="R1">1</a>]. Poor-quality annotations, including incorrect labels (<a href="#F1" class="usa-link">Fig. 1</a>), missing labels, or labels with imprecise start/stop times, can invalidate HAR evaluation results and stunt research.</p>
+<figure class="fig xbox font-sm" id="F1"><h3 class="obj_head">Fig. 1.</h3>
+<p class="img-box line-height-none margin-x-neg-2 tablet:margin-x-0 text-center"><img class="graphic" src="https://cdn.ncbi.nlm.nih.gov/pmc/blobs/dd08/12799097/753c29115610/nihms-2119301-f0001.jpg" loading="lazy" height="437" width="1800" alt="Fig. 1."></p>
+<p class="img-box line-height-none margin-x-neg-2 tablet:margin-x-0 text-center"><img class="graphic" src="https://cdn.ncbi.nlm.nih.gov/pmc/blobs/dd08/12799097/03b0e7ccc87f/nihms-2119301-f0002.jpg" loading="lazy" height="437" width="1800" alt="Fig. 1."></p>
+<div class="p text-right font-secondary"><a href="figure/F1/" class="usa-link" target="_blank" rel="noopener noreferrer">Open in a new tab</a></div>
+<figcaption><p id="P53">Examples of wrist-worn accelerometer signals from two different free-living datasets with the same <em>walking</em> label, but the actual accelerometer signals differ. Non-movement (flat-line) in <a href="#F1" class="usa-link">Fig. 1a</a> suggests <em>non-walking</em>, meaning the provided ground-truth may be inaccurate.</p>
+<p id="P54">(a) A (about 2 min) snippet of CAPTURE-24 data [<a href="#R4" class="usa-link" aria-describedby="R4">4</a>], where the ground-truth label is <em>walking</em> [<a href="#R16" class="usa-link" aria-describedby="R16">16</a>]. (b) A (about 1 min) snippet of <em>walking</em> activity in our to-be-released dataset.</p></figcaption></figure><p id="P5">In our own work, we are confronting the daunting task of labeling 22,000 h of free-living behavior from front-facing video at the second-by-second level using an activity/posture taxonomy including 49 unique activity types and 13 different postures. Motivated by this task, we investigated the merits of the gold-standard annotation approach, single-annotator approach, and the proposed “silver-standard approach” that could be used to reduce labor and related costs relative to the gold standard method and improve annotation over a single annotator. Based on our annotation experiments described in the remainder of this paper and our ongoing efforts to label our large dataset, we demonstrate the proposed silver-standard protocol can:</p>
+<ul id="L1" class="list" style="list-style-type:disc">
+<li><p id="P6">Reduce the person-hours required for annotation by 33% compared to the gold-standard approach and can further eliminate the need for a trained expert to review.</p></li>
+<li><p id="P7">Improve the agreement rate (from the single-annotator approach) against the gold-standard approach from Cohen’s <em>κ</em> of 0.68 to 0.77.</p></li>
+<li><p id="P8">Result in more reliable annotations (compared to the commonly used single-annotator approach), improving Cohen’s <em>κ</em> from 0.68 (for single-annotator annotations) to 0.79 (for silver-standard annotations).</p></li>
+</ul></section><section id="S2"><h2 class="pmc_sec_title">2. Video Annotation for Human Activity Recognition</h2>
+<p id="P9">Researchers annotating datasets have often relied on a single-annotator approach [<a href="#R17" class="usa-link" aria-describedby="R17">17</a>]. We searched on Google Scholar using combinations of these keywords to identify publicly available HAR datasets: “datasets,” “human activity recognition,” and “wearable sensors.” We reviewed the relevant references to identify related citations for publicly available datasets. Studies where the data are not available publicly for download were excluded. We identified only seven datasets, summarized in <a href="#T1" class="usa-link">Table 1</a>, where the researchers explicitly mentioned using video or image data to obtain ground-truth annotations. Ideally, reports on datasets would include descriptions that allow assessment of annotation quality, specifically information on training protocol, annotation protocol, inter-rater reliability, and quality-control procedures. In practice, HAR researchers often omit such information required to understand the provenance of the datasets they have released.</p>
+<section class="tw xbox font-sm" id="T1"><h3 class="obj_head">Table 1.</h3>
+<div class="caption p"><p id="P57">Summary of annotation details described in a sample of existing IIAR datasets where researchers mentioned using video or image annotation to obtain ground truth. Some researchers did not discuss components of their annotation approaches in detail (marked <strong>✗</strong>) which include training annotators (Training), computing post-training inter-rater reliability (Reliability), and describing a post-annotation quality-control protocol (QC).</p></div>
+<div class="tbl-box p" tabindex="0"><table class="content" frame="hsides" rules="groups">
+<colgroup span="1">
+<col align="left" valign="middle" span="1">
+<col align="left" valign="middle" span="1">
+<col align="left" valign="middle" span="1">
+<col align="left" valign="middle" span="1">
+<col align="left" valign="middle" span="1">
+<col align="left" valign="middle" span="1">
+<col align="left" valign="middle" span="1">
+</colgroup>
+<thead><tr>
+<th align="left" valign="top" rowspan="1" colspan="1">Dataset</th>
+<th align="center" valign="top" rowspan="1" colspan="1">Setting</th>
+<th align="center" valign="top" rowspan="1" colspan="1">Footage</th>
+<th align="center" valign="top" rowspan="1" colspan="1">Annotators</th>
+<th align="center" valign="top" rowspan="1" colspan="1">Training</th>
+<th align="center" valign="top" rowspan="1" colspan="1">Reliability</th>
+<th align="center" valign="top" rowspan="1" colspan="1">QC</th>
+</tr></thead>
+<tbody>
+<tr>
+<td align="left" valign="top" rowspan="1" colspan="1">CAPTURE-24 [<a href="#R4" class="usa-link" aria-describedby="R4">4</a>]</td>
+<td align="center" valign="top" rowspan="1" colspan="1">FL</td>
+<td align="center" valign="top" rowspan="1" colspan="1">2,562 hrs</td>
+<td align="center" valign="top" rowspan="1" colspan="1">A</td>
+<td align="center" valign="top" rowspan="1" colspan="1">
+<strong>✓</strong>
+</td>
+<td align="center" valign="top" rowspan="1" colspan="1">
+<strong>✗</strong>
+</td>
+<td align="center" valign="top" rowspan="1" colspan="1">
+<strong>✗</strong>
+</td>
+</tr>
+<tr>
+<td align="left" valign="top" rowspan="1" colspan="1">HARTH [<a href="#R9" class="usa-link" aria-describedby="R9">9</a>]</td>
+<td align="center" valign="top" rowspan="1" colspan="1">FL</td>
+<td align="center" valign="top" rowspan="1" colspan="1">37 Ins</td>
+<td align="center" valign="top" rowspan="1" colspan="1">A</td>
+<td align="center" valign="top" rowspan="1" colspan="1">
+<strong>✗</strong>
+</td>
+<td align="center" valign="top" rowspan="1" colspan="1">
+<strong>✓</strong>
+</td>
+<td align="center" valign="top" rowspan="1" colspan="1">
+<strong>✓</strong>
+</td>
+</tr>
+<tr>
+<td align="left" valign="top" rowspan="1" colspan="1">Opportunity [<a href="#R3" class="usa-link" aria-describedby="R3">3</a>]</td>
+<td align="center" valign="top" rowspan="1" colspan="1">Lab</td>
+<td align="center" valign="top" rowspan="1" colspan="1">5.3 hrs</td>
+<td align="center" valign="top" rowspan="1" colspan="1">A</td>
+<td align="center" valign="top" rowspan="1" colspan="1">
+<strong>✓</strong>
+</td>
+<td align="center" valign="top" rowspan="1" colspan="1">
+<strong>✗</strong>
+</td>
+<td align="center" valign="top" rowspan="1" colspan="1">
+<strong>✓</strong>
+</td>
+</tr>
+<tr>
+<td align="left" valign="top" rowspan="1" colspan="1">SPHERE [<a href="#R14" class="usa-link" aria-describedby="R14">14</a>]</td>
+<td align="center" valign="top" rowspan="1" colspan="1">Lab</td>
+<td align="center" valign="top" rowspan="1" colspan="1">
+<strong>✗</strong>
+</td>
+<td align="center" valign="top" rowspan="1" colspan="1">A</td>
+<td align="center" valign="top" rowspan="1" colspan="1">
+<strong>✗</strong>
+</td>
+<td align="center" valign="top" rowspan="1" colspan="1">
+<strong>✗</strong>
+</td>
+<td align="center" valign="top" rowspan="1" colspan="1">
+<strong>✗</strong>
+</td>
+</tr>
+<tr>
+<td align="left" valign="top" rowspan="1" colspan="1">Clemson [<a href="#R10" class="usa-link" aria-describedby="R10">10</a>]</td>
+<td align="center" valign="top" rowspan="1" colspan="1">Lab</td>
+<td align="center" valign="top" rowspan="1" colspan="1">15 Ins</td>
+<td align="center" valign="top" rowspan="1" colspan="1">A</td>
+<td align="center" valign="top" rowspan="1" colspan="1">
+<strong>✗</strong>
+</td>
+<td align="center" valign="top" rowspan="1" colspan="1">
+<strong>✗</strong>
+</td>
+<td align="center" valign="top" rowspan="1" colspan="1">
+<strong>✗</strong>
+</td>
+</tr>
+<tr>
+<td align="left" valign="top" rowspan="1" colspan="1">OxWalk [<a href="#R11" class="usa-link" aria-describedby="R11">11</a>]</td>
+<td align="center" valign="top" rowspan="1" colspan="1">FL</td>
+<td align="center" valign="top" rowspan="1" colspan="1">39 hrs</td>
+<td align="center" valign="top" rowspan="1" colspan="1">E</td>
+<td align="center" valign="top" rowspan="1" colspan="1">-</td>
+<td align="center" valign="top" rowspan="1" colspan="1">
+<strong>✗</strong>
+</td>
+<td align="center" valign="top" rowspan="1" colspan="1">
+<strong>✓</strong>
+</td>
+</tr>
+<tr>
+<td align="left" valign="top" rowspan="1" colspan="1">Hang-Time [<a href="#R6" class="usa-link" aria-describedby="R6">6</a>]</td>
+<td align="center" valign="top" rowspan="1" colspan="1">FL</td>
+<td align="center" valign="top" rowspan="1" colspan="1">38 Ins</td>
+<td align="center" valign="top" rowspan="1" colspan="1">A</td>
+<td align="center" valign="top" rowspan="1" colspan="1">
+<strong>✗</strong>
+</td>
+<td align="center" valign="top" rowspan="1" colspan="1">
+<strong>✗</strong>
+</td>
+<td align="center" valign="top" rowspan="1" colspan="1">
+<strong>✗</strong>
+</td>
+</tr>
+</tbody>
+</table></div>
+<div class="p text-right font-secondary"><a href="table/T1/" class="usa-link" target="_blank" rel="noopener noreferrer">Open in a new tab</a></div>
+<div class="tw-foot p"><div class="fn" id="TFN1"><p id="P58">A: Trained annotators; E: Domain experts; FL: Free-living collection; Lab: Lab collection</p></div></div></section><p id="P10">In the sample of relevant datasets we analyzed, only one dataset was annotated by trained domain experts and had an explicit quality control protocol; the two primary researchers in the OxWalk study [<a href="#R11" class="usa-link" aria-describedby="R11">11</a>] independently annotated the same 39 h of footage, but the paper does not include details on how disagreements were resolved. Other researchers have employed trained annotators, but researchers for only two such studies (CAPTURE-24 [<a href="#R4" class="usa-link" aria-describedby="R4">4</a>] and Opportunity [<a href="#R3" class="usa-link" aria-describedby="R3">3</a>]) mentioned their annotation training protocols. For example, the Opportunity study researchers organized sessions among annotators to discuss annotation edge cases in order to obtain reliable and consistent annotations. The CAPTURE-24 research team ensured that annotators were highly in agreement with an expert on example footage prior to annotating new data. Neither team reported post-training annotator reliability. Only one of the seven identified datasets includes data on post-training annotator reliability [<a href="#R9" class="usa-link" aria-describedby="R9">9</a>]. This sample of datasets suggests that even when collecting relatively small datasets, the gold-standard annotation protocol may not be used—likely due to the cost and burden involved—and details on how annotation was accomplished may not be available. Nevertheless, because annotated data are in short supply, such publicly available datasets are heavily used.</p></section><section id="S3"><h2 class="pmc_sec_title">3. Method</h2>
+<p id="P11">Our own challenging annotation task led us to explore a middle-ground approach between the single-annotator approach and the gold-standard annotation approach, because gold-standard annotation is financially out of reach. Instead of having a second, completely independent annotator and a third domain expert resolving differences between annotators 1 and 2, we explored having a second trained annotator review and revise annotations from the first annotator (<a href="#F2" class="usa-link">Fig. 2</a>). In this section, we describe the annotation training protocols and annotation method. Then we describe the experiments we used to assess the labor cost and annotation quality improvements of the proposed “silver-standard” annotation approach.</p>
+<figure class="fig xbox font-sm" id="F2"><h3 class="obj_head">Fig. 2.</h3>
+<p class="img-box line-height-none margin-x-neg-2 tablet:margin-x-0 text-center"><img class="graphic" src="https://cdn.ncbi.nlm.nih.gov/pmc/blobs/dd08/12799097/48b92555fe37/nihms-2119301-f0003.jpg" loading="lazy" height="785" width="1800" alt="Fig. 2."></p>
+<div class="p text-right font-secondary"><a href="figure/F2/" class="usa-link" target="_blank" rel="noopener noreferrer">Open in a new tab</a></div>
+<figcaption><p id="P55">Comparisons between the single-annotator, silver-standard, and gold-standard approach (top to bottom). Annotation timelines were visualized using an hour of actual annotation data. Person-hours were calculated based on analyses using 16 h footage covering a waking day.</p></figcaption></figure><section id="S4"><h3 class="pmc_sec_title">3.1. Annotation Scheme and Annotation Software</h3>
+<p id="P12">Our taxonomy is designed to enable labeling of contextualized free-living activity and posture. Each annotation consists of at least two labels: the participant’s posture (one of 13 mutually exclusive options, see <a href="#SD1" class="usa-link">Appendix Table 6</a>) and physical activity type (one of 49 mutually exclusive options, see <a href="#SD2" class="usa-link">Appendix Table 7</a>). Although we wanted our taxonomy to encompass both major HAR activities from prior research and fine-grained free-living behaviors, we balanced this comprehensiveness with practical constraints because annotators might have been overwhelmed by a taxonomy with a substantially larger set of labels. We opted for a taxonomy that would cover major activities from the American Time Use survey [<a href="#R15" class="usa-link" aria-describedby="R15">15</a>] but not specialized activities such as specific sports, activities that involve only one part of the body (e.g., hand gestures), or other highly specialized activities that were unlikely to occur among participants contributing to the dataset (e.g., sledding, jackhammering).</p>
+<p id="P13">In our study, annotators labeled front-facing camera footage. The use of a front-facing camera might introduce additional ambiguity. One source of ambiguity results from the nature of the camera footage; distinguishing certain ambulation activities can be challenging, which contributed to a large portion of the unreliable annotations described later in <a href="#S12" class="usa-link">Sect. 4.1</a>. Another source of ambiguity is attributable to how participants wore the front-facing camera. When the cameras were partially covered, annotators sometimes cannot accurately decipher the current activity or posture. Thus, it is also important that the taxonomy allows annotators to indicate when labeling is not possible. In our annotation taxonomy, annotators can describe such cases with the use of <em>PA_Type_Indecipherable/Video_Unavailable</em> and <em>Posture_Type_Indecipherable/Video_Unavailable</em>.</p>
+<p id="P14">Researchers using our dataset will not be able to view the original front-facing camera video used for annotation because we must protect participants’ privacy. To help researchers using the dataset interpret their results, our annotations also include non-mutually exclusive labels about the participant’s “high-level behavior” (HLB) and additional context that may impact the participant’s physical activity. The HLB and context labels are meant to provide helpful information but are not used for model training or evaluation directly, nor are they provided by any other datasets in <a href="#T1" class="usa-link">Table 1</a>, and thus we will not discuss quality assessment of these data in this work.</p>
+<p id="P15">Our annotators use custom software designed for efficient free-living annotation using our taxonomy (<a href="#F3" class="usa-link">Fig. 3</a>). Annotators can watch the video sped up when there are no changes in behavior, stopping at transitions to label. The “future” video view allows the annotator to anticipate changes in annotation complexity and dynamically change the video speed in response without overshooting, thus saving time. Annotators use the interface, with keyboard commands, to add new activity labels, merge two consecutive labels, split a label at the current frame, or edit the current labels. The software also flags behaviors that may be incompatible (e.g., a posture that is incompatible with an activity), provides suggestions of compatible posture or HLB labels (with the selected activity), and pre-populates selections with recent activities (<a href="#SD9" class="usa-link">Appendix Fig. 4</a>).</p>
+<figure class="fig xbox font-sm" id="F3"><h4 class="obj_head">Fig. 3.</h4>
+<p class="img-box line-height-none margin-x-neg-2 tablet:margin-x-0 text-center"><img class="graphic" src="https://cdn.ncbi.nlm.nih.gov/pmc/blobs/dd08/12799097/42d286d6b493/nihms-2119301-f0004.jpg" loading="lazy" height="794" width="1800" alt="Fig. 3."></p>
+<div class="p text-right font-secondary"><a href="figure/F3/" class="usa-link" target="_blank" rel="noopener noreferrer">Open in a new tab</a></div>
+<figcaption><p id="P56">A screenshot of the annotation software interface.</p></figcaption></figure></section><section id="S5"><h3 class="pmc_sec_title">3.2. Annotation Training Protocol</h3>
+<p id="P16">We recruited annotators from the undergraduate student body of Northeastern University. Each completed a standardized training protocol. First, all annotators completed the required human subject research certification required by our institutional review board. Annotators then reviewed material on general data handling practices and the annotation process, including hands-on annotation practice under the supervision of a trained expert. After reviewing the material, they had to pass a quiz on the material. Finally, to demonstrate annotation proficiency, annotators were required to achieve at least 90% second-by-second agreement in both the physical activity and posture label categories on a set of ten 10-minute videos annotated by a domain expert. Annotators were allowed to re-annotate these videos until they achieved the required benchmark. After reaching this benchmarking, annotators labeled two two-hour clips. The first consisted of a relatively common and obvious set of activities such as clear <em>Walking</em> or <em>Standing_With_Movement</em> ; the second consisted of some less common activities such as <em>Doing_Resistance_Training_Free_Weights</em> and quick transitions between activities (e.g., short transitions between <em>Walking</em> and <em>Standing_With_Movement</em> while doing household activities such as cooking). Using the resulting annotations, we calculated post-training inter-rater reliability among all annotators. For the physical activity category, the newly trained annotators achieved an overall Fleiss’ <em>κ</em> = 0.76 for the simple scenario and 0.61 for the complex scenario. While the resulting inter-rater reliability scores can both be interpreted as “substantial” agreement [<a href="#R8" class="usa-link" aria-describedby="R8">8</a>], the <em>κ</em> = 0.61 score for the complex scenario is closer to the “moderate” level agreement and demonstrates the complexity of our annotation task. The “moderate” level agreement on complex scenarios must be considered by future researchers as they develop HAR models using such data; ground-truth annotation will always contain some inaccurate or imprecise labels. These fast-changing scenarios, however, are not common in daily activities and should not hinder traditional HAR research aiming at recognizing more common daily ambulation activities, such as <em>Walking</em> or <em>Sitting_With_Movement</em>.</p>
+<p id="P17">More intense or longer training might improve annotator reliability [<a href="#R1" class="usa-link" aria-describedby="R1">1</a>], but it also may be impractical. The entire annotation training protocol in our study, including the post-annotation reliability evaluation, requires about 20 h of effort for each annotator to complete. Further, our annotators are undergraduate students who are only available for a few months per semester and have limited working hours. The annotation task is also such a tedious task that many students do not want to continue annotating long-term. Thus, increasing annotation training time even more is not desirable, given that we do not anticipate large improvement gains.</p></section><section id="S6"><h3 class="pmc_sec_title">3.3. Experiments</h3>
+<p id="P18">We explored three research questions (RQs) given our activity/posture taxonomy, front-facing video, and annotation software:</p>
+<ul id="L2" class="list" style="list-style-type:disc">
+<li><p id="P19"><strong>RQ1</strong>: Can the silver-standard protocol produce annotations that are similar (i.e., high inter-rater agreement) to the gold-standard protocol?</p></li>
+<li><p id="P20"><strong>RQ2</strong>: Are the silver-standard annotations more reliable than single-annotator annotations?</p></li>
+<li><p id="P21"><strong>RQ3</strong>: Can annotators review and revise labels faster than annotating from scratch?</p></li>
+</ul>
+<p id="P22">To explore these questions, we selected six videos covering six waking days totaling to 92 h of footage (from Monday until Saturday) from the first participant in our to-be-released dataset. During the entire waking day, this participant wore a front-facing camera (recording at 30 fps and 480p resolution) on their chest and only took the camera off for privacy reasons or during nighttime sleep.</p>
+<section id="S7"><h4 class="pmc_sec_title">Experiment 1:Silver-Standard Annotations Versus Gold-Standard Annotations.</h4>
+<p id="P23">To answer RQ 1, we calculated the agreement rate between the silver-standard annotation and the gold-standard annotation. We selected one day with 16.4 h of footage; this is the day the participant performed the most activities.</p>
+<p id="P24">First, to obtain the gold-standard annotation, independent annotators labeled each second of this video to obtain two independent annotation sets. Because the video is long and the annotation is laborious, multiple annotators were used for each set, but the result was two different independent annotations of the same day. A domain expert, also trained in annotation, then resolved disagreements from the two sets of annotations. The resolved annotations could contain activities that were not in either of the original annotation passes. The resulting annotation is considered the gold-standard annotation of the day. The domain expert required about 2 h of effort to resolve disagreements and obtain the final set of labels for 16.4 h of video.</p>
+<p id="P25">To obtain the single-annotator annotation, a new set of independent annotators—<em>who were not involved in the process of generating the gold-standard annotation</em>—labeled the footage. We then obtained two sets of silver-standard annotations by selecting two trained annotators with varying experience levels annotating other data to be the “revisers.” The less-experienced reviser had three months of experience, and the more experienced reviser had eight months of experience. All annotators work approximately 8–10 h per week for $15 USD per hour.</p></section><section id="S8"><h4 class="pmc_sec_title">Experiment 2: Silver-Standard Annotations Versus Single-Annotator Annotations.</h4>
+<p id="P26">To answer RQ 2 and to assess whether the silver-standard approach is more reliable than the single-annotator approach, we evaluated the inter-rater reliability of silver-standard annotations compared to the single-annotator annotations on 92 h of data. Two independent annotator groups annotated all six days of videos resulting in two complete single-annotator annotation sets. We then recruited an additional group of revisers from our trained annotators–<em>who were not involved in the first pass of annotation</em>—to each individually revise these two sets of annotations. We then calculated inter-rater reliability between each of the single-annotator annotations as well as between each of the silver-standard annotations.</p>
+<section id="S9"><h5 class="pmc_sec_title">Analysis: Agreement Metrics.</h5>
+<p id="P27">We considered each second of the video as a discrete segment for labeling. To evaluate inter-rater agreement, we used Cohen’s <em>κ</em> as the primary metric and additionally reported percent agreement. The widely accepted interpretation of agreement ranges for Cohen’s <em>κ</em> are &lt; 0.20 as “none to slight” agreement, 0.21–0.40 as “fair” agreement, 0.41–0.60 as “moderate” agreement, 0.61–0.80 as “substantial” agreement, and &gt; 0.8 as “almost perfect” agreement [<a href="#R8" class="usa-link" aria-describedby="R8">8</a>]. There is no equivalent interpretation for percent agreement. We used the Python implementation of Cohen’s <em>κ</em> and percent agreement provided by scikit-learn version 1.6.</p></section><section id="S10"><h5 class="pmc_sec_title">Analysis: Annotator Productivity Rate.</h5>
+<p id="P28">To answer RQ 3, we measured annotators’ productivity rate while they were either annotating or revising. We define the <em>productivity rate</em> as the duration of footage annotated or revised divided by the total time spent working. Because annotators can work in multiple short shifts, we calculated and reported the mean productivity rate across all working shifts in that annotation set.</p></section></section></section></section><section id="S11"><h2 class="pmc_sec_title">4. Results</h2>
+<p id="P29">For RQ 1 and RQ 2, we report inter-rater agreement on both the mutually exclusive physical activity and mutually exclusive posture types in <a href="#S12" class="usa-link">Sect. 4.1</a> and <a href="#S15" class="usa-link">4.2</a>, respectively. As mentioned previously, although annotators record additional high-level behavior and contextual information as they label, those labels are provided as part of the dataset only for additional understanding of the primary physical activity and posture labels and thus are not included in this analysis.</p>
+<p id="P30">For RQ 3, we report the overall annotation and revision productivity rate in <a href="#S17" class="usa-link">Sect. 4.3</a>.</p>
+<section id="S12"><h3 class="pmc_sec_title">4.1. Silver-Standard Annotations Versus Gold-Standard Annotations</h3>
+<p id="P31">For the physical activity category, the single-annotator annotation was in “substantial” agreement with the gold-standard annotation with Cohen’s <em>κ</em> = 0.68 (80% agreement). The silver-standard protocol further improved annotation quality, resulting in higher agreement rate with the gold-standard annotation. The more experienced reviser produced the better revised labels (i.e., higher agreement with gold-standard labels) with Cohen’s <em>κ</em> = 0.77 (86% agreement), compared to our less experienced reviser with <em>κ</em> = 0.73 (82% agreement). While these agreement scores can all be interpreted as “substantial” agreement, the revised annotations were generally in better agreement with the gold-standard annotation (<a href="#T2" class="usa-link">Table 2</a>).</p>
+<section class="tw xbox font-sm" id="T2"><h4 class="obj_head">Table 2.</h4>
+<div class="caption p"><p id="P59">Cohen’s <em>κ</em> and percent agreement from the single-annotator and silver-standard annotations by less experienced (less-exp) and more experienced (more-exp) revisers against the gold-standard annotation in the physical activity category. To account for an unlikely error in the gold-standard annotation resulting from the two independent annotators both incorrectly labeling a segment of <em>PA_Type_Indecipherable/Video_Unavailable</em> as <em>Sitting_With_Movement</em>, we calculated an adjusted <em>κ</em> and percent agreement while excluding this incorrect segment.</p></div>
+<div class="tbl-box p" tabindex="0"><table class="content" frame="box" rules="groups">
+<colgroup span="1">
+<col align="left" valign="middle" span="1">
+<col align="left" valign="middle" span="1">
+<col align="left" valign="middle" span="1">
+<col align="left" valign="middle" span="1">
+<col align="left" valign="middle" span="1">
+</colgroup>
+<thead><tr>
+<th align="left" valign="top" rowspan="1" colspan="1">Annotation Set</th>
+<th align="center" valign="top" rowspan="1" colspan="1">Cohen’s <em>κ</em>
+</th>
+<th align="center" valign="top" rowspan="1" colspan="1">Adjusted <em>κ</em>
+</th>
+<th align="center" valign="top" rowspan="1" colspan="1">% Agree</th>
+<th align="center" valign="top" rowspan="1" colspan="1">Adjusted %</th>
+</tr></thead>
+<tbody>
+<tr>
+<td align="left" valign="top" rowspan="1" colspan="1">
+<strong>Single-annotator annotation</strong>
+</td>
+<td align="center" valign="top" rowspan="1" colspan="1">0.68</td>
+<td align="center" valign="top" rowspan="1" colspan="1">0.71</td>
+<td align="center" valign="top" rowspan="1" colspan="1">80%</td>
+<td align="center" valign="top" rowspan="1" colspan="1">82%</td>
+</tr>
+<tr>
+<td align="left" valign="top" rowspan="1" colspan="1">
+<strong>Silver-standard (less-exp)</strong>
+</td>
+<td align="center" valign="top" rowspan="1" colspan="1">0.73</td>
+<td align="center" valign="top" rowspan="1" colspan="1">0.76</td>
+<td align="center" valign="top" rowspan="1" colspan="1">83%</td>
+<td align="center" valign="top" rowspan="1" colspan="1">85%</td>
+</tr>
+<tr>
+<td align="left" valign="top" rowspan="1" colspan="1">
+<strong>Silver-standard (more-exp)</strong>
+</td>
+<td align="center" valign="top" rowspan="1" colspan="1">0.77</td>
+<td align="center" valign="top" rowspan="1" colspan="1">0.81</td>
+<td align="center" valign="top" rowspan="1" colspan="1">86%</td>
+<td align="center" valign="top" rowspan="1" colspan="1">88%</td>
+</tr>
+</tbody>
+</table></div>
+<div class="p text-right font-secondary"><a href="table/T2/" class="usa-link" target="_blank" rel="noopener noreferrer">Open in a new tab</a></div></section><p id="P32">One noticeable difference between the single-annotator, silver-standard, and gold-standard annotations was a long 1,600 s segment where the correct label was <em>PA_Type_Indecipherable/Video_Unavailable</em>. In the gold-standard annotation, this portion was labeled as <em>Sitting_With_Movement</em>. The independent annotators likely inferred that the participant was <em>Sitting_With_Movement</em> because the participant was doing that activity immediately before and after the <em>PA_Type_Video_Unavailable/Indecipherable</em> footage. Unfortunately, both our annotators introduce an incorrect but agreed upon label to the gold-standard annotation. Because we want to compare the silver-standard approach against the “best possible” annotation approach, we recomputed the “adjusted” Cohen’s <em>κ</em> while excluding this 1,600 s segment from all annotation sets. The recomputed Cohen’s <em>κ</em> was 0.71, 0.76, and 0.81 for single-annotator annotation, revision by less-experienced reviser, and revision by more-experienced reviser, respectively. For the posture category, there were fewer available labels to choose from and there were less frequent posture changes. Labeling posture might be a simpler task. In fact, the single-annotator annotation and both silver-standard annotations by the two revisers were in “almost perfect” agreement with the gold-standard annotation (<a href="#SD3" class="usa-link">Appendix Table 8</a>).</p>
+<section id="S13"><h4 class="pmc_sec_title">Changes Made by the Revisers.</h4>
+<p id="P33">Both revisers added details and new activities to the original annotation (<a href="#T3" class="usa-link">Table 3</a>). Both revisers added 16 min of the <em>Vacuuming</em> activity and 2 min of the <em>Washing_Hands</em> activity. Both revisers also added more detailed bouts for ambulation activities that are frequently studied in HAR research. For example, the more experienced reviser added seven more bouts of <em>Walking_Down_Stairs</em>; even though this was only 25 s of changed annotations. Similarly, this reviser added 19 more bouts of <em>Walking</em>, but reduced the total <em>Walking</em> duration by 1,445 s; in some health studies, measuring bouts of activity may be as important as volume of activity. The added bouts suggests that revisers were identifying, adding, or even refining the precision of quick ambulation activities.</p>
+<section class="tw xbox font-sm" id="T3"><h5 class="obj_head">Table 3.</h5>
+<div class="caption p"><p id="P60">Changes made by the less experienced (Less E.) reviser and more experienced (More E.) reviser compared to the original (Orig.) annotation.</p></div>
+<div class="tbl-box p" tabindex="0"><table class="content" frame="box" rules="groups">
+<colgroup span="1">
+<col align="left" valign="middle" span="1">
+<col align="left" valign="middle" span="1">
+<col align="left" valign="middle" span="1">
+<col align="left" valign="middle" span="1">
+<col align="left" valign="middle" span="1">
+<col align="left" valign="middle" span="1">
+<col align="left" valign="middle" span="1">
+</colgroup>
+<thead>
+<tr>
+<th rowspan="2" align="left" valign="middle" colspan="1">Activity</th>
+<th colspan="3" align="center" valign="middle" rowspan="1">Total Duration (s)<hr>
+</th>
+<th colspan="3" align="center" valign="middle" rowspan="1">Number of Bouts<hr>
+</th>
+</tr>
+<tr>
+<th align="center" valign="middle" rowspan="1" colspan="1">Orig.</th>
+<th align="center" valign="middle" rowspan="1" colspan="1">Less E.</th>
+<th align="center" valign="middle" rowspan="1" colspan="1">More E.</th>
+<th align="center" valign="middle" rowspan="1" colspan="1">Orig.</th>
+<th align="center" valign="middle" rowspan="1" colspan="1">Less E.</th>
+<th align="center" valign="middle" rowspan="1" colspan="1">More E.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left" valign="top" rowspan="1" colspan="1">
+<em>Putting_Clothes_Away</em>
+</td>
+<td align="center" valign="top" rowspan="1" colspan="1">0</td>
+<td align="center" valign="top" rowspan="1" colspan="1">218</td>
+<td align="center" valign="top" rowspan="1" colspan="1">0</td>
+<td align="center" valign="top" rowspan="1" colspan="1">0</td>
+<td align="center" valign="top" rowspan="1" colspan="1">2</td>
+<td align="center" valign="top" rowspan="1" colspan="1">0</td>
+</tr>
+<tr>
+<td align="left" valign="top" rowspan="1" colspan="1">
+<em>Walking Down Stairs</em>
+</td>
+<td align="center" valign="top" rowspan="1" colspan="1">82</td>
+<td align="center" valign="top" rowspan="1" colspan="1">82</td>
+<td align="center" valign="top" rowspan="1" colspan="1">107</td>
+<td align="center" valign="top" rowspan="1" colspan="1">11</td>
+<td align="center" valign="top" rowspan="1" colspan="1">13</td>
+<td align="center" valign="top" rowspan="1" colspan="1">18</td>
+</tr>
+<tr>
+<td align="left" valign="top" rowspan="1" colspan="1">
+<em>Watering_Plants</em>
+</td>
+<td align="center" valign="top" rowspan="1" colspan="1">0</td>
+<td align="center" valign="top" rowspan="1" colspan="1">0</td>
+<td align="center" valign="top" rowspan="1" colspan="1">110</td>
+<td align="center" valign="top" rowspan="1" colspan="1">0</td>
+<td align="center" valign="top" rowspan="1" colspan="1">0</td>
+<td align="center" valign="top" rowspan="1" colspan="1">3</td>
+</tr>
+<tr>
+<td align="left" valign="top" rowspan="1" colspan="1">
+<em>Loading_Unloading_Washer_Dryer</em>
+</td>
+<td align="center" valign="top" rowspan="1" colspan="1">0</td>
+<td align="center" valign="top" rowspan="1" colspan="1">0</td>
+<td align="center" valign="top" rowspan="1" colspan="1">122</td>
+<td align="center" valign="top" rowspan="1" colspan="1">0</td>
+<td align="center" valign="top" rowspan="1" colspan="1">0</td>
+<td align="center" valign="top" rowspan="1" colspan="1">3</td>
+</tr>
+<tr>
+<td align="left" valign="top" rowspan="1" colspan="1">
+<em>Walking_Up_Stairs</em>
+</td>
+<td align="center" valign="top" rowspan="1" colspan="1">138</td>
+<td align="center" valign="top" rowspan="1" colspan="1">140</td>
+<td align="center" valign="top" rowspan="1" colspan="1">149</td>
+<td align="center" valign="top" rowspan="1" colspan="1">15</td>
+<td align="center" valign="top" rowspan="1" colspan="1">15</td>
+<td align="center" valign="top" rowspan="1" colspan="1">17</td>
+</tr>
+<tr>
+<td align="left" valign="top" rowspan="1" colspan="1">
+<em>Washing_hands</em>
+</td>
+<td align="center" valign="top" rowspan="1" colspan="1">20</td>
+<td align="center" valign="top" rowspan="1" colspan="1">154</td>
+<td align="center" valign="top" rowspan="1" colspan="1">174</td>
+<td align="center" valign="top" rowspan="1" colspan="1">1</td>
+<td align="center" valign="top" rowspan="1" colspan="1">7</td>
+<td align="center" valign="top" rowspan="1" colspan="1">6</td>
+</tr>
+<tr>
+<td align="left" valign="top" rowspan="1" colspan="1">
+<em>Kneeling_With_Movement</em>
+</td>
+<td align="center" valign="top" rowspan="1" colspan="1">420</td>
+<td align="center" valign="top" rowspan="1" colspan="1">209</td>
+<td align="center" valign="top" rowspan="1" colspan="1">315</td>
+<td align="center" valign="top" rowspan="1" colspan="1">17</td>
+<td align="center" valign="top" rowspan="1" colspan="1">8</td>
+<td align="center" valign="top" rowspan="1" colspan="1">12</td>
+</tr>
+<tr>
+<td align="left" valign="top" rowspan="1" colspan="1">
+<em>Sweeping</em>
+</td>
+<td align="center" valign="top" rowspan="1" colspan="1">0</td>
+<td align="center" valign="top" rowspan="1" colspan="1">0</td>
+<td align="center" valign="top" rowspan="1" colspan="1">383</td>
+<td align="center" valign="top" rowspan="1" colspan="1">0</td>
+<td align="center" valign="top" rowspan="1" colspan="1">0</td>
+<td align="center" valign="top" rowspan="1" colspan="1">6</td>
+</tr>
+<tr>
+<td align="left" valign="top" rowspan="1" colspan="1">
+<em>Folding Clothes</em>
+</td>
+<td align="center" valign="top" rowspan="1" colspan="1">0</td>
+<td align="center" valign="top" rowspan="1" colspan="1">0</td>
+<td align="center" valign="top" rowspan="1" colspan="1">863</td>
+<td align="center" valign="top" rowspan="1" colspan="1">0</td>
+<td align="center" valign="top" rowspan="1" colspan="1">0</td>
+<td align="center" valign="top" rowspan="1" colspan="1">5</td>
+</tr>
+<tr>
+<td align="left" valign="top" rowspan="1" colspan="1">
+<em>Vacuuming</em>
+</td>
+<td align="center" valign="top" rowspan="1" colspan="1">0</td>
+<td align="center" valign="top" rowspan="1" colspan="1">982</td>
+<td align="center" valign="top" rowspan="1" colspan="1">907</td>
+<td align="center" valign="top" rowspan="1" colspan="1">0</td>
+<td align="center" valign="top" rowspan="1" colspan="1">1</td>
+<td align="center" valign="top" rowspan="1" colspan="1">1</td>
+</tr>
+<tr>
+<td align="left" valign="top" rowspan="1" colspan="1">
+<em>Puttering_Around</em>
+</td>
+<td align="center" valign="top" rowspan="1" colspan="1">0</td>
+<td align="center" valign="top" rowspan="1" colspan="1">139</td>
+<td align="center" valign="top" rowspan="1" colspan="1">2,033</td>
+<td align="center" valign="top" rowspan="1" colspan="1">0</td>
+<td align="center" valign="top" rowspan="1" colspan="1">1</td>
+<td align="center" valign="top" rowspan="1" colspan="1">31</td>
+</tr>
+<tr>
+<td align="left" valign="top" rowspan="1" colspan="1">
+<em>Walking</em>
+</td>
+<td align="center" valign="top" rowspan="1" colspan="1">6,288</td>
+<td align="center" valign="top" rowspan="1" colspan="1">4,942</td>
+<td align="center" valign="top" rowspan="1" colspan="1">4,843</td>
+<td align="center" valign="top" rowspan="1" colspan="1">125</td>
+<td align="center" valign="top" rowspan="1" colspan="1">125</td>
+<td align="center" valign="top" rowspan="1" colspan="1">144</td>
+</tr>
+<tr>
+<td align="left" valign="top" rowspan="1" colspan="1">
+<em>Standing_With_Movement</em>
+</td>
+<td align="center" valign="top" rowspan="1" colspan="1">10,135</td>
+<td align="center" valign="top" rowspan="1" colspan="1">10,307</td>
+<td align="center" valign="top" rowspan="1" colspan="1">6,582</td>
+<td align="center" valign="top" rowspan="1" colspan="1">92</td>
+<td align="center" valign="top" rowspan="1" colspan="1">98</td>
+<td align="center" valign="top" rowspan="1" colspan="1">103</td>
+</tr>
+<tr>
+<td align="left" valign="top" rowspan="1" colspan="1">
+<em>PA_Type_Unavailable</em>
+</td>
+<td align="center" valign="top" rowspan="1" colspan="1">8,167</td>
+<td align="center" valign="top" rowspan="1" colspan="1">8,174</td>
+<td align="center" valign="top" rowspan="1" colspan="1">8,129</td>
+<td align="center" valign="top" rowspan="1" colspan="1">22</td>
+<td align="center" valign="top" rowspan="1" colspan="1">21</td>
+<td align="center" valign="top" rowspan="1" colspan="1">22</td>
+</tr>
+<tr>
+<td align="left" valign="top" rowspan="1" colspan="1">
+<em>Sitting_With_Movement</em>
+</td>
+<td align="center" valign="top" rowspan="1" colspan="1">33,324</td>
+<td align="center" valign="top" rowspan="1" colspan="1">33,349</td>
+<td align="center" valign="top" rowspan="1" colspan="1">33,323</td>
+<td align="center" valign="top" rowspan="1" colspan="1">25</td>
+<td align="center" valign="top" rowspan="1" colspan="1">25</td>
+<td align="center" valign="top" rowspan="1" colspan="1">27</td>
+</tr>
+</tbody>
+</table></div>
+<div class="p text-right font-secondary"><a href="table/T3/" class="usa-link" target="_blank" rel="noopener noreferrer">Open in a new tab</a></div></section><p id="P34">The more experienced reviser added more new activities than the less experienced reviser, such as <em>Folding_Clothes</em> (14.4 min), <em>Sweeping</em> (6.4 min), <em>Watering_Plants</em> (2 min), and <em>Loading/Unloading_Washing_Machine/Dryer</em> (2 min). In total, the more experienced reviser added 43 min of new activities that were not included in the original annotation; the less experienced reviser added 22 min. The set of new activities added was different, with the less experienced reviser adding the <em>Putting_Clothes_Away</em> label but the more experienced reviser simply used the <em>Folding_Clothes</em> label instead.</p></section><section id="S14"><h4 class="pmc_sec_title">Changes Not Aligned with the Gold-Standard Annotation.</h4>
+<p id="P35">Thirty-two percent of changes made by the reviser were not aligned with the adjusted gold-standard annotation. For example, the more experienced reviser made 1,903 s of changes that did not match (<a href="#SD8" class="usa-link">Appendix Table 10</a>). Most of the differences (836 s) were due to the differences in the usage of two physical activity labels that represent different levels of motion: <em>Puttering_Around</em> and <em>Standing_With_Movement</em>. In the taxonomy, <em>Puttering_Around</em> is described as inter-mittently moving around and standing, while <em>Standing_With_Movement</em> is defined as being in a standing position where movements, such as shuffling feet or shifting body weight might occur. More precise annotators would label each individual movement bout instead of clustering them into <em>Puttering_Around</em>. The experienced annotator was <em>more detailed</em> than the gold-standard annotation for a total of 196 s. Vice versa, the more experienced reviser used <em>Puttering_Around</em> instead of using precise ambulation labels for 640 s. There were also 210 s of total non-aligned changes due to the reviser using precise activity labels (e.g., <em>Vacuuming</em> for 39 s) instead of generic ambulation labels. Finally, there were 60 s where the differences were from small boundary changes in activity start/stop times, or where the gold-standard annotation had a short gap in activity labels. There were only 76 s of clear ambulation error between the silver-standard annotation (by the experienced reviser) and the gold-standard annotation. The experienced reviser also missed three activities: <em>Putting_Clothes_Away</em>, <em>Wet_Mopping</em>, and <em>Organizing_Shelf/Cabinet</em>, totaling 721 s. Notably, the reviser did change 5 min of <em>Standing_With_Movement</em> to <em>Folding_Clothes</em>, but the gold-standard label was <em>Putting_Clothes_Away</em>.</p></section></section><section id="S15"><h3 class="pmc_sec_title">4.2. Silver-Standard Annotations Versus Single-Annotator Annotations</h3>
+<p id="P36">On average across six days, the silver-standard physical activity annotations were more reliable than the single-annotator annotations with <em>κ</em> = 0.79 (in the “substantial” agreement range and close to being in “almost perfect” agreement) and <em>κ</em> = 0.68 (“substantial” agreement) respectively (<a href="#T4" class="usa-link">Table 4</a>). The biggest difference was for Day 1 with Δ<em>κ</em> = 0.28. Across all days, the poorest agreement between independent silver-standard annotations was <em>κ</em> = 0.76 on Day 3, but was still an improvement from the single-annotator annotations on the same day with <em>κ</em> = 0.63.</p>
+<section class="tw xbox font-sm" id="T4"><h4 class="obj_head">Table 4.</h4>
+<div class="caption p"><p id="P61">Inter-rater reliability (Cohen’s <em>κ</em>) computed using physical activity labels for single-annotator annotations and silver-standard annotations.</p></div>
+<div class="tbl-box p" tabindex="0"><table class="content" frame="box" rules="groups">
+<colgroup span="1">
+<col align="left" valign="middle" span="1">
+<col align="left" valign="middle" span="1">
+<col align="left" valign="middle" span="1">
+<col align="left" valign="middle" span="1">
+</colgroup>
+<thead><tr>
+<th align="left" valign="top" rowspan="1" colspan="1">Day (video length)</th>
+<th align="center" valign="top" rowspan="1" colspan="1">Single-annotator <em>κ</em>
+</th>
+<th align="center" valign="top" rowspan="1" colspan="1">Silver-standard <em>κ</em>
+</th>
+<th align="center" valign="top" rowspan="1" colspan="1">Improvement (<em>Δκ</em>)</th>
+</tr></thead>
+<tbody>
+<tr>
+<td align="left" valign="top" rowspan="1" colspan="1">Day 1 (4.8 h)</td>
+<td align="center" valign="top" rowspan="1" colspan="1">0.49</td>
+<td align="center" valign="top" rowspan="1" colspan="1">0.77</td>
+<td align="center" valign="top" rowspan="1" colspan="1">+ 0.28</td>
+</tr>
+<tr>
+<td align="left" valign="top" rowspan="1" colspan="1">Day 2 (16.5 h)</td>
+<td align="center" valign="top" rowspan="1" colspan="1">0.83</td>
+<td align="center" valign="top" rowspan="1" colspan="1">0.83</td>
+<td align="center" valign="top" rowspan="1" colspan="1">0.00</td>
+</tr>
+<tr>
+<td align="left" valign="top" rowspan="1" colspan="1">Day 3 (17.7 h)</td>
+<td align="center" valign="top" rowspan="1" colspan="1">0.63</td>
+<td align="center" valign="top" rowspan="1" colspan="1">0.76</td>
+<td align="center" valign="top" rowspan="1" colspan="1">+ 0.13</td>
+</tr>
+<tr>
+<td align="left" valign="top" rowspan="1" colspan="1">Day 4 (19 h)</td>
+<td align="center" valign="top" rowspan="1" colspan="1">0.73</td>
+<td align="center" valign="top" rowspan="1" colspan="1">0.77</td>
+<td align="center" valign="top" rowspan="1" colspan="1">+ 0.04</td>
+</tr>
+<tr>
+<td align="left" valign="top" rowspan="1" colspan="1">Day 5 (17.4 h)</td>
+<td align="center" valign="top" rowspan="1" colspan="1">0.80</td>
+<td align="center" valign="top" rowspan="1" colspan="1">0.83</td>
+<td align="center" valign="top" rowspan="1" colspan="1">+ 0.03</td>
+</tr>
+<tr>
+<td align="left" valign="top" rowspan="1" colspan="1">Day 6 (16.4 h)</td>
+<td align="center" valign="top" rowspan="1" colspan="1">0.63</td>
+<td align="center" valign="top" rowspan="1" colspan="1">0.78</td>
+<td align="center" valign="top" rowspan="1" colspan="1">+ 0.15</td>
+</tr>
+<tr>
+<td align="left" valign="top" rowspan="1" colspan="1">
+<strong>Mean per day</strong>
+</td>
+<td align="center" valign="top" rowspan="1" colspan="1">
+<strong>0.68</strong>
+</td>
+<td align="center" valign="top" rowspan="1" colspan="1">
+<strong>0.79</strong>
+</td>
+<td align="center" valign="top" rowspan="1" colspan="1">
+<strong>+0.11</strong>
+</td>
+</tr>
+</tbody>
+</table></div>
+<div class="p text-right font-secondary"><a href="table/T4/" class="usa-link" target="_blank" rel="noopener noreferrer">Open in a new tab</a></div></section><p id="P37">Similarly, the silver-standard approach had consistent labeling for the posture category with mean (across six days) <em>κ</em> = 0.91 (“almost perfect” agreement); the single-annotator approach was in the “substantial” agreement range and came close to being “almost perfect,” with the mean (across six days) <em>κ</em> = 0.79 (<a href="#SD4" class="usa-link">Appendix Table 9</a>). Notably, single-annotator reliability for Day 1 was only “moderate” with <em>κ</em> = 0.56. All silver-standard posture annotations were in the “almost perfect” agreement range, with the minimum agreement at <em>κ</em> = 0.88. Given the higher agreement score across the board in both the physical activity and posture categories, we concluded that the silver-standard approach resulted in better annotation consistency over the single-annotator approach.</p>
+<section id="S16"><h4 class="pmc_sec_title">Total Duration of All Changes.</h4>
+<p id="P38">The revisers made between 1,866–10,822 s of total changes per day in the physical activity category (<a href="#SD5" class="usa-link">Appendix Table 11</a>). For certain days, revisers changed up to 10,822 s, or more than 3 h, worth of changes. These changes made by revisers improved annotation quality by adding some new activities and more detailed activity bouts to the original annotation (<a href="#SD6" class="usa-link">Appendix Tables 12</a> and <a href="#SD7" class="usa-link">13</a>).</p></section></section><section id="S17"><h3 class="pmc_sec_title">4.3. Productivity Rate</h3>
+<p id="P39">Annotators revised annotations faster than they annotated from scratch (<a href="#T5" class="usa-link">Table 5</a>). Across our experiments, the average annotation rate was 2.2 h of annotation per hour worked (1 h of work resulted in 2.2 h of annotated video). Based on labeling efforts to date, including annotators who were not included in our experiments, the overall annotation rate is 2.8. In comparison, the mean revising rate was 5.6.</p>
+<section class="tw xbox font-sm" id="T5"><h4 class="obj_head">Table 5.</h4>
+<div class="caption p"><p id="P62">Annotation rate (AR) and revision rate (RR.), hours annotated/revised per hour worked, for annotators (of varying experience levels measured in months) in our experiments.</p></div>
+<div class="tbl-box p" tabindex="0"><table class="content" frame="box" rules="groups">
+<colgroup span="1">
+<col align="left" valign="middle" span="1">
+<col align="left" valign="middle" span="1">
+<col align="left" valign="middle" span="1">
+</colgroup>
+<thead><tr>
+<th align="left" valign="top" rowspan="1" colspan="1">Annotator (experience)</th>
+<th align="center" valign="top" rowspan="1" colspan="1">AR</th>
+<th align="center" valign="top" rowspan="1" colspan="1">RR</th>
+</tr></thead>
+<tbody>
+<tr>
+<td align="left" valign="top" rowspan="1" colspan="1">Annotator 1 (3 mon)</td>
+<td align="center" valign="top" rowspan="1" colspan="1">1.1</td>
+<td align="center" valign="top" rowspan="1" colspan="1">3.5</td>
+</tr>
+<tr>
+<td align="left" valign="top" rowspan="1" colspan="1">Annotator 2 (8 mon)</td>
+<td align="center" valign="top" rowspan="1" colspan="1">3.1</td>
+<td align="center" valign="top" rowspan="1" colspan="1">7.6</td>
+</tr>
+<tr>
+<td align="left" valign="top" rowspan="1" colspan="1">Annotator 3 (3 mon)</td>
+<td align="center" valign="top" rowspan="1" colspan="1">1.5</td>
+<td align="center" valign="top" rowspan="1" colspan="1">4.4</td>
+</tr>
+<tr>
+<td align="left" valign="top" rowspan="1" colspan="1">Annotator 4 (3 mon)</td>
+<td align="center" valign="top" rowspan="1" colspan="1">2.1</td>
+<td align="center" valign="top" rowspan="1" colspan="1">5.9</td>
+</tr>
+<tr>
+<td align="left" valign="top" rowspan="1" colspan="1">Annotator 5 (3 mon)</td>
+<td align="center" valign="top" rowspan="1" colspan="1">2.6</td>
+<td align="center" valign="top" rowspan="1" colspan="1">5.9</td>
+</tr>
+<tr>
+<td align="left" valign="top" rowspan="1" colspan="1">Annotator 6 (3 mon)</td>
+<td align="center" valign="top" rowspan="1" colspan="1">2.0</td>
+<td align="center" valign="top" rowspan="1" colspan="1">7.5</td>
+</tr>
+<tr>
+<td align="left" valign="top" rowspan="1" colspan="1">Annotator 7 (8 mon)</td>
+<td align="center" valign="top" rowspan="1" colspan="1">2.9</td>
+<td align="center" valign="top" rowspan="1" colspan="1">4.4</td>
+</tr>
+<tr>
+<td align="left" valign="top" rowspan="1" colspan="1">All annotators (N/A)</td>
+<td align="center" valign="top" rowspan="1" colspan="1">2.8</td>
+<td align="center" valign="top" rowspan="1" colspan="1">N/A</td>
+</tr>
+<tr>
+<td align="left" valign="top" rowspan="1" colspan="1">
+<strong>Mean (4.4 mon)</strong>
+</td>
+<td align="center" valign="top" rowspan="1" colspan="1">2.2</td>
+<td align="center" valign="top" rowspan="1" colspan="1">5.6</td>
+</tr>
+</tbody>
+</table></div>
+<div class="p text-right font-secondary"><a href="table/T5/" class="usa-link" target="_blank" rel="noopener noreferrer">Open in a new tab</a></div></section><p id="P40">Based on the computed productivity rate, we estimated that, on average, it would take one annotator 7.3 h to annotate a typical video of a waking day (16 h). To achieve the gold-standard annotation, 15.6 h are required—14.6 h for two annotators to individually annotate, and 1–2 h for the domain expert to resolve disagreements (assuming 20% disagreement and a productivity rate of 2.8). The proposed silver-standard protocol would cut that time to 10.2 h, saving about 33% of total person-hours compared with the gold-standard approach.</p></section></section><section id="S18"><h2 class="pmc_sec_title">5. Discussion</h2>
+<p id="P41">Demand for high-quality labeled data with increasingly large taxonomies that can be used to support machine learning and AI model training and validation is growing. As a result, a compromise between single-annotator annotation and the gold-standard method may be warranted. We are currently annotating a wearable sensor dataset with 22,000 h of front-facing video of free-living activity. Based on labeling to date, our trained annotators annotate at a mean annotation rate of 2.8 h of video annotated for every 1 h of annotation work. At this rate, we estimate that two independent annotation passes would take 15,800 person-hours. Additionally, a domain expert would need to resolve disagreements. Given a 20% disagreement rate (with <em>κ</em> = 0.68), this corresponds to 4,400 h of footage that the domain expert would need to resolve, which would take 1,600 h minimum. Overall, we estimate the gold-standard approach would require 17,400 person-hours of effort. In our study, the single-annotator inter-rater reliability can be as low as <em>κ</em> = 0.61 on more complex scenarios, which led us to explore the “silver-standard” method proposed here.</p>
+<p id="P42">The complexity of our taxonomy contributes to the annotation challenge. In fact, our annotators were more accurate labeling postures because the annotation taxonomy only involves 13 postures, some of which are clearly distinguishable from the front-facing video. Furthermore, postures usually do not change as frequently as physical activities. In one minute, a person can be <em>Standing_With_Movement</em>, then <em>Sweeping</em>, then <em>Walking</em>, but still remain in the posture <em>In_Position_Upright</em> throughout. If our physical activity taxonomy were simplified (e.g., using a generic label to describe household ambulations), then annotation reliability might increase; yet, to improve HAR algorithms, the community needs more detailed labels for activities.</p>
+<p id="P43">The nature of front-facing recording also contributes to the overall annotation challenge. Consider the <em>Puttering_Around</em> label, which was created to account for short, quick, and frequent changes between <em>Standing_With_Movement</em> and <em>Walking</em> for which precise annotation is not possible in a reasonable amount of time. In our training, we discouraged the use of <em>Puttering_Around</em>, but there are edge cases where participants moved their feet and shifted the weight of their body such that annotators felt the activity was in a gray area (such as when a person is moving around in a small kitchen for cooking). Also, sometimes it is not clear from the front-facing camera the degree to which feet are moving. In our result described in <a href="#S12" class="usa-link">Sect. 4.1</a>, there were some differences in how this <em>Puttering_Around</em> label was used for labeling these edge cases; these differences likely contributed to the lower inter-rater agreement.</p>
+<p id="P44">These unique annotation challenges led us to explore a compromised annotation approach between the single-annotator and the gold-standard approach. We decided to explore the silver-standard annotation strategy because the revision task might be inherently easier than the annotation task. When annotating from scratch, annotators have to look at both the “current” and “future” views (<a href="#F3" class="usa-link">Fig. 3</a>) to identify when the current activity stops and a new activity starts. Juggling both views at the same time might require additional mental strain, on top of normal operations to add a new label. Revisers only need to look at the “current” view and determine if the provided label matches the current footage. Revising is, therefore, likely a simpler task, which is why revisers can pay more attention to finer details. In our experiments, the revisers improved the annotation by adding novel activities and more precise details that were missed using the single-annotator approach. These additional details and activities were small (in duration compared to the entire day), but for some studies might be important. Conventional ambulation activities, such as <em>Walking</em> or <em>Standing</em>, are already well-studied using lab data. Thus, the new frontier of activity recognition should be on detecting activities in free-living and detecting finer activities, including precisely detecting ambulation bouts. Currently, HAR algorithms are rarely evaluated on finer activities (e.g., <em>Putting_Clothes_Away</em>, or short bouts of <em>Walking_Up_Stairs</em>); high-quality annotated data are required to train and evaluate novel HAR algorithms that can precisely detect fleeting or uncommon activities in free-living individuals.</p>
+<section id="S19"><h3 class="pmc_sec_title">5.1. Limitations and Implications</h3>
+<p id="P45">We conducted the experiments testing the silver-standard method on a week of front-facing video from a single participant (92 h). Our experiments required a combined total of 200 h of footage to be annotated and required 131 h of human labor. Although expensive, ideally, our experiments should be repeated on additional participants to further validate our results. Our investigation could further be enhanced with the collection and analysis of qualitative data from annotators explaining their thought processes as they revise annotations (e.g., were the revisers primarily fixing inaccurate annotations, or were they adding finer details that were originally missed? What strategies do they develop as they work?). Furthermore, our experiments did not evaluate how changes to the annotation taxonomy (e.g., larger taxonomies or taxonomies that include objects or hand gestures) might impact the utility of our proposed approach. The proposed revision strategy appears promising, but more work with a larger video sample set is warranted.</p>
+<p id="P46">As one might expect, we found that more experienced annotators were more likely to produce better revisions. Unlike the gold-standard annotation approach, where the initial two annotations are independent, the revisers can be biased toward the original annotation when revising, thus producing poor-quality revisions. These poor-quality revisions, although unlikely to contain inaccurate annotations (i.e., using the wrong label to describe physical activity or posture), can fail to include finer activity details. More experienced annotators, who likely have a better understanding of the annotation scheme, might be more aware of fleeting activities. All revisions, however, were still better than the original single-annotator annotations. The revised annotations yielded much higher inter-rater agreement and were in high agreement with the gold-standard annotation. Therefore, the silver-standard approach, although partially limited by the annotator’s skill, is still likely to result in improved annotations over the original annotation.</p>
+<p id="P47">One way to achieve better annotation might be longer, or more intensive, training [<a href="#R1" class="usa-link" aria-describedby="R1">1</a>, <a href="#R18" class="usa-link" aria-describedby="R18">18</a>], but our training already involves 20 h of effort. In practice, most researchers delegate annotation to student annotators earning minimum wage [<a href="#R3" class="usa-link" aria-describedby="R3">3</a>, <a href="#R18" class="usa-link" aria-describedby="R18">18</a>] who may have a high turnover rate that an onerous training process might further exacerbate. Another way to ensure better annotation quality might be to employ annotators long-term, because annotation quality might improve with practice [<a href="#R12" class="usa-link" aria-describedby="R12">12</a>], but the annotation task is tedious and not a task that many people want to continue long-term. A middle-ground approach may be to select a subset of high-performing annotators (e.g., annotators who performed well during the initial training) as revisers and to provide them with additional training specifically focused on optimizing annotation via revision.</p>
+<p id="P48">Our annotators are paid $15/h USD, and a domain expert (doctoral student) is paid $40/h. Therefore, annotation of Day 6 of our test (16.4 h of footage) at actual annotation rates would run as follows: single-annotator annotation ($109.50 USD), silver-standard annotation ($153 USD), and gold-standard annotation ($299 USD). For our entire dataset, costs would be: single-annotator annotation ($118,500 USD), silver-standard annotation ($177,000 USD), and gold-standard annotation ($301,000 USD).</p>
+<p id="P49">We have concluded that gold-standard annotation is out of reach for our project because of limited funding and resources. Had we sufficient resources, based on this work, we would use silver-standard annotation. Unfortunately, in practice, even achieving single-annotator annotation (using best practices for extensive annotator training) is proving challenging. We are now exploring additional strategies using computer-assisted annotation and revision.</p></section></section><section id="S20"><h2 class="pmc_sec_title">6. Conclusion</h2>
+<p id="P50">We find that a “silver-standard” annotation strategy, using a single-pass annotation followed by a “revising” pass fix can yield annotation quality approaching the gold-standard level while saving 33% of total annotation time. The silver-standard annotation improved the agreement rate (compared to single-annotator annotation) against the gold-standard annotation from Cohen’s <em>κ</em> of 0.77 up from 0.68. Furthermore, the silver-standard annotations had higher inter-rater reliability than single-annotator annotations, with Cohen’s <em>κ</em> = 0.79 and 0.68, respectively. As demand for high-quality physical activity annotation data increases, researchers may want to consider strategies that augment single-annotator labeling and intensify efforts to report details of how annotation was accomplished and the effort that was required.</p></section><section id="SM1"><h2 class="pmc_sec_title">Supplementary Material</h2>
+<section class="sm xbox font-sm" id="SD1"><div class="caption p"><span>Appendix Table 6</span></div>
+<div class="media p" id="d67e665"><div class="caption">
+<a href="/articles/instance/12799097/bin/NIHMS2119301-supplement-Appendix_Table_6.png" data-ga-action="click_feat_suppl" class="usa-link">NIHMS2119301-supplement-Appendix_Table_6.png</a><sup> (245.8KB, png) </sup>
+</div></div></section><section class="sm xbox font-sm" id="SD2"><div class="caption p"><span>Appendix Table 7</span></div>
+<div class="media p" id="d67e668"><div class="caption">
+<a href="/articles/instance/12799097/bin/NIHMS2119301-supplement-Appendix_Table_7.jpg" data-ga-action="click_feat_suppl" class="usa-link">NIHMS2119301-supplement-Appendix_Table_7.jpg</a><sup> (2.3MB, jpg) </sup>
+</div></div></section><section class="sm xbox font-sm" id="SD3"><div class="caption p"><span>Appendix Table 8</span></div>
+<div class="media p" id="d67e671"><div class="caption">
+<a href="/articles/instance/12799097/bin/NIHMS2119301-supplement-Appendix_Table_8.jpg" data-ga-action="click_feat_suppl" class="usa-link">NIHMS2119301-supplement-Appendix_Table_8.jpg</a><sup> (142.5KB, jpg) </sup>
+</div></div></section><section class="sm xbox font-sm" id="SD4"><div class="caption p"><span>Appendix Table 9</span></div>
+<div class="media p" id="d67e674"><div class="caption">
+<a href="/articles/instance/12799097/bin/NIHMS2119301-supplement-Appendix_Table_9.jpg" data-ga-action="click_feat_suppl" class="usa-link">NIHMS2119301-supplement-Appendix_Table_9.jpg</a><sup> (89.3KB, jpg) </sup>
+</div></div></section><section class="sm xbox font-sm" id="SD5"><div class="caption p"><span>Appendix Table 11</span></div>
+<div class="media p" id="d67e677"><div class="caption">
+<a href="/articles/instance/12799097/bin/NIHMS2119301-supplement-Appendix_Table_11.jpg" data-ga-action="click_feat_suppl" class="usa-link">NIHMS2119301-supplement-Appendix_Table_11.jpg</a><sup> (61.8KB, jpg) </sup>
+</div></div></section><section class="sm xbox font-sm" id="SD6"><div class="caption p"><span>Appendix Table 12</span></div>
+<div class="media p" id="d67e680"><div class="caption">
+<a href="/articles/instance/12799097/bin/NIHMS2119301-supplement-Appendix_Table_12.jpg" data-ga-action="click_feat_suppl" class="usa-link">NIHMS2119301-supplement-Appendix_Table_12.jpg</a><sup> (184.6KB, jpg) </sup>
+</div></div></section><section class="sm xbox font-sm" id="SD7"><div class="caption p"><span>Appendix Table 13</span></div>
+<div class="media p" id="d67e683"><div class="caption">
+<a href="/articles/instance/12799097/bin/NIHMS2119301-supplement-Appendix_Table_13.jpg" data-ga-action="click_feat_suppl" class="usa-link">NIHMS2119301-supplement-Appendix_Table_13.jpg</a><sup> (149.3KB, jpg) </sup>
+</div></div></section><section class="sm xbox font-sm" id="SD8"><div class="caption p"><span>Appendix Table 10</span></div>
+<div class="media p" id="d67e686"><div class="caption">
+<a href="/articles/instance/12799097/bin/NIHMS2119301-supplement-Appendix_Table_10.jpg" data-ga-action="click_feat_suppl" class="usa-link">NIHMS2119301-supplement-Appendix_Table_10.jpg</a><sup> (1.9MB, jpg) </sup>
+</div></div></section><section class="sm xbox font-sm" id="SD9"><div class="caption p"><span>9</span></div>
+<div class="media p" id="d67e689"><div class="caption">
+<a href="/articles/instance/12799097/bin/NIHMS2119301-supplement-9.pdf" data-ga-action="click_feat_suppl" class="usa-link">NIHMS2119301-supplement-9.pdf</a><sup> (593KB, pdf) </sup>
+</div></div></section></section><section id="S21" class="ack"><h2 class="pmc_sec_title">Acknowledgments.</h2>
+<p id="P51">Research reported in this publication was supported, in part, by the National Cancer Institute of the National Institutes of Health under award number R01CA252966. The content is solely the responsibility of the authors and does not necessarily represent the official views of the National Institutes of Health.</p></section><section id="fn-group1" class="fn-group"><h2 class="pmc_sec_title">Footnotes</h2>
+<div class="fn-group p font-secondary-light font-sm"><div class="fn p" id="FN1"><p id="P52"><strong>Disclosure.</strong>The authors have no competing interests to declare that are relevant to the content of this article</p></div></div></section><section id="ref-list1" class="ref-list"><h2 class="pmc_sec_title">References</h2>
+<section id="ref-list1_sec2"><ul class="ref-list font-sm" style="list-style-type:none">
+<li id="R1">
+<span class="label">1.</span><cite>Bayerl PS, Paul KI: What determines inter-coder agreement in manual annotations?
+A meta-analytic investigation. Comput. Linguist
+37(4), 699–725 (2011). 10.1162/COLI_a_00074</cite> [<a href="https://doi.org/10.1162/COLI_a_00074" class="usa-link usa-link--external" data-ga-action="click_feat_suppl" target="_blank" rel="noopener noreferrer">DOI</a>] [<a href="https://scholar.google.com/scholar_lookup?journal=A%20meta-analytic%20investigation.%20Comput.%20Linguist&amp;title=What%20determines%20inter-coder%20agreement%20in%20manual%20annotations?&amp;author=PS%20Bayerl&amp;author=KI%20Paul&amp;volume=37&amp;issue=4&amp;publication_year=2011&amp;pages=699-725&amp;doi=10.1162/COLI_a_00074&amp;" class="usa-link usa-link--external" data-ga-action="click_feat_suppl" target="_blank" rel="noopener noreferrer">Google Scholar</a>]</li>
+<li id="R2">
+<span class="label">2.</span><cite>Buhrmester M, Kwang T, Gosling SD: Amazon’s Mechanical Turk: a new source of inexpensive, yet high-quality, data?
+Perspectives on Psychol. Sci
+6(1), 3–5 (2011). 10.1037/14805-009</cite> [<a href="https://doi.org/10.1037/14805-009" class="usa-link usa-link--external" data-ga-action="click_feat_suppl" target="_blank" rel="noopener noreferrer">DOI</a>] [<a href="https://scholar.google.com/scholar_lookup?journal=Perspectives%20on%20Psychol.%20Sci&amp;title=Amazon%E2%80%99s%20Mechanical%20Turk:%20a%20new%20source%20of%20inexpensive,%20yet%20high-quality,%20data?&amp;author=M%20Buhrmester&amp;author=T%20Kwang&amp;author=SD%20Gosling&amp;volume=6&amp;issue=1&amp;publication_year=2011&amp;pages=3-5&amp;doi=10.1037/14805-009&amp;" class="usa-link usa-link--external" data-ga-action="click_feat_suppl" target="_blank" rel="noopener noreferrer">Google Scholar</a>]</li>
+<li id="R3">
+<span class="label">3.</span><cite>Calatroni A, Roggen D, Tröster G: Collection and curation of a large reference dataset for activity recognition. In: 2011 IEEE Int’l Conf. on Sys., Man, and Cybernetics, pp. 30–35. IEEE;  (2011). 10.1109/ICSMC.2011.6083638</cite> [<a href="https://doi.org/10.1109/ICSMC.2011.6083638" class="usa-link usa-link--external" data-ga-action="click_feat_suppl" target="_blank" rel="noopener noreferrer">DOI</a>] [<a href="https://scholar.google.com/scholar_lookup?title=2011%20IEEE%20Int%E2%80%99l%20Conf.%20on%20Sys.,%20Man,%20and%20Cybernetics&amp;author=A%20Calatroni&amp;author=D%20Roggen&amp;author=G%20Tr%C3%B6ster&amp;publication_year=2011&amp;" class="usa-link usa-link--external" data-ga-action="click_feat_suppl" target="_blank" rel="noopener noreferrer">Google Scholar</a>]</li>
+<li id="R4">
+<span class="label">4.</span><cite>Chan S, et al. : CAPTURE-24: a large dataset of wrist-worn activity tracker data collected in the wild for human activity recognition. Sci. Data
+11(1), 1135 (2024). 10.1038/s41597-024-03960-3
+</cite> [<a href="https://doi.org/10.1038/s41597-024-03960-3" class="usa-link usa-link--external" data-ga-action="click_feat_suppl" target="_blank" rel="noopener noreferrer">DOI</a>] [<a href="/articles/PMC11484779/" class="usa-link">PMC free article</a>] [<a href="https://pubmed.ncbi.nlm.nih.gov/39414802/" class="usa-link">PubMed</a>] [<a href="https://scholar.google.com/scholar_lookup?journal=Sci.%20Data&amp;title=CAPTURE-24:%20a%20large%20dataset%20of%20wrist-worn%20activity%20tracker%20data%20collected%20in%20the%20wild%20for%20human%20activity%20recognition&amp;author=S%20Chan&amp;volume=11&amp;issue=1&amp;publication_year=2024&amp;pages=1135&amp;pmid=39414802&amp;doi=10.1038/s41597-024-03960-3&amp;" class="usa-link usa-link--external" data-ga-action="click_feat_suppl" target="_blank" rel="noopener noreferrer">Google Scholar</a>]</li>
+<li id="R5">
+<span class="label">5.</span><cite>Doherty A, et al. : Large scale population assessment of physical activity using wrist worn accelerometers: the UK Biobank study. PLoS ONE
+12(2), 1–14 (2017). 10.1371/journal.pone.0169649</cite> [<a href="https://doi.org/10.1371/journal.pone.0169649" class="usa-link usa-link--external" data-ga-action="click_feat_suppl" target="_blank" rel="noopener noreferrer">DOI</a>] [<a href="https://scholar.google.com/scholar_lookup?journal=PLoS%20ONE&amp;title=Large%20scale%20population%20assessment%20of%20physical%20activity%20using%20wrist%20worn%20accelerometers:%20the%20UK%20Biobank%20study&amp;author=A%20Doherty&amp;volume=12&amp;issue=2&amp;publication_year=2017&amp;pages=1-14&amp;doi=10.1371/journal.pone.0169649&amp;" class="usa-link usa-link--external" data-ga-action="click_feat_suppl" target="_blank" rel="noopener noreferrer">Google Scholar</a>]</li>
+<li id="R6">
+<span class="label">6.</span><cite>Hoelzemann A, Romero JL, Bock M, Laerhoven KV, Lv Q: Hang-time HAR: a benchmark dataset for basketball activity recognition ISING wrist-worn inertial sensors. Sensors (Basel)
+23(13) (2023). 10.3390/s23135879</cite> [<a href="https://doi.org/10.3390/s23135879" class="usa-link usa-link--external" data-ga-action="click_feat_suppl" target="_blank" rel="noopener noreferrer">DOI</a>] [<a href="https://scholar.google.com/scholar_lookup?journal=Sensors%20(Basel)&amp;title=Hang-time%20HAR:%20a%20benchmark%20dataset%20for%20basketball%20activity%20recognition%20ISING%20wrist-worn%20inertial%20sensors&amp;author=A%20Hoelzemann&amp;author=JL%20Romero&amp;author=M%20Bock&amp;author=KV%20Laerhoven&amp;author=Q%20Lv&amp;volume=23&amp;issue=13&amp;publication_year=2023&amp;doi=10.3390/s23135879&amp;" class="usa-link usa-link--external" data-ga-action="click_feat_suppl" target="_blank" rel="noopener noreferrer">Google Scholar</a>]</li>
+<li id="R7">
+<span class="label">7.</span><cite>Keadle SK, Lyden KA, Strath SJ, Staudenmayer JW, Freedson PS: A framework to evaluate devices that assess physical behavior. Exerc. Sport Sci. Rev
+47(4), 206–214 (2019). 10.1249/JES.0000000000000206
+</cite> [<a href="https://doi.org/10.1249/JES.0000000000000206" class="usa-link usa-link--external" data-ga-action="click_feat_suppl" target="_blank" rel="noopener noreferrer">DOI</a>] [<a href="https://pubmed.ncbi.nlm.nih.gov/31524786/" class="usa-link">PubMed</a>] [<a href="https://scholar.google.com/scholar_lookup?journal=Exerc.%20Sport%20Sci.%20Rev&amp;title=A%20framework%20to%20evaluate%20devices%20that%20assess%20physical%20behavior&amp;author=SK%20Keadle&amp;author=KA%20Lyden&amp;author=SJ%20Strath&amp;author=JW%20Staudenmayer&amp;author=PS%20Freedson&amp;volume=47&amp;issue=4&amp;publication_year=2019&amp;pages=206-214&amp;pmid=31524786&amp;doi=10.1249/JES.0000000000000206&amp;" class="usa-link usa-link--external" data-ga-action="click_feat_suppl" target="_blank" rel="noopener noreferrer">Google Scholar</a>]</li>
+<li id="R8">
+<span class="label">8.</span><cite>Landis JR, Koch GG: The measurement of observer agreement for categorical data. Biometrics
+159–174 (1977). 10.2307/2529310
+</cite> [<a href="https://doi.org/10.2307/2529310" class="usa-link usa-link--external" data-ga-action="click_feat_suppl" target="_blank" rel="noopener noreferrer">DOI</a>] [<a href="https://pubmed.ncbi.nlm.nih.gov/843571/" class="usa-link">PubMed</a>]</li>
+<li id="R9">
+<span class="label">9.</span><cite>Logacjov A, Bach K, Kongsvold A, Bårdstu HB, Mork PJ: HARTH: a human activity recognition dataset for machine learning. Sensors (Basel)
+21(23) (2021). 10.3390/s21237853</cite> [<a href="https://doi.org/10.3390/s21237853" class="usa-link usa-link--external" data-ga-action="click_feat_suppl" target="_blank" rel="noopener noreferrer">DOI</a>] [<a href="https://scholar.google.com/scholar_lookup?journal=Sensors%20(Basel)&amp;title=HARTH:%20a%20human%20activity%20recognition%20dataset%20for%20machine%20learning&amp;author=A%20Logacjov&amp;author=K%20Bach&amp;author=A%20Kongsvold&amp;author=HB%20B%C3%A5rdstu&amp;author=PJ%20Mork&amp;volume=21&amp;issue=23&amp;publication_year=2021&amp;doi=10.3390/s21237853&amp;" class="usa-link usa-link--external" data-ga-action="click_feat_suppl" target="_blank" rel="noopener noreferrer">Google Scholar</a>]</li>
+<li id="R10">
+<span class="label">10.</span><cite>Mattfeld R, Jesch E, Hoover A: A new dataset for evaluating pedometer performance. In: 2017 IEEE Int’l Conf. on Bioinformatics and Biomedicine (BIBM), pp. 865–869 (2017). 10.1109/BIBM.2017.8217769</cite> [<a href="https://doi.org/10.1109/BIBM.2017.8217769" class="usa-link usa-link--external" data-ga-action="click_feat_suppl" target="_blank" rel="noopener noreferrer">DOI</a>]</li>
+<li id="R11">
+<span class="label">11.</span><cite>Small SR, et al. : Self-supervised machine learning to characterize step counts from wrist-worn accelerometers in the UK Biobank. Med. Sci. Sports Exerc
+56(10), 1945 (2024). 10.1249/MSS.0000000000003478
+</cite> [<a href="https://doi.org/10.1249/MSS.0000000000003478" class="usa-link usa-link--external" data-ga-action="click_feat_suppl" target="_blank" rel="noopener noreferrer">DOI</a>] [<a href="/articles/PMC11402590/" class="usa-link">PMC free article</a>] [<a href="https://pubmed.ncbi.nlm.nih.gov/38768076/" class="usa-link">PubMed</a>] [<a href="https://scholar.google.com/scholar_lookup?journal=Med.%20Sci.%20Sports%20Exerc&amp;title=Self-supervised%20machine%20learning%20to%20characterize%20step%20counts%20from%20wrist-worn%20accelerometers%20in%20the%20UK%20Biobank&amp;author=SR%20Small&amp;volume=56&amp;issue=10&amp;publication_year=2024&amp;pages=1945&amp;pmid=38768076&amp;doi=10.1249/MSS.0000000000003478&amp;" class="usa-link usa-link--external" data-ga-action="click_feat_suppl" target="_blank" rel="noopener noreferrer">Google Scholar</a>]</li>
+<li id="R12">
+<span class="label">12.</span><cite>Stoev T, Suravee S, Yordanova K: Variability of annotations over time: an experimental study in the dementia-related named entity recognition domain. In: INFORMATIK 2024, pp. 473–486. Gesellschaft für Informatik eV (2024). 10.18420/inf2024_35</cite> [<a href="https://doi.org/10.18420/inf2024_35" class="usa-link usa-link--external" data-ga-action="click_feat_suppl" target="_blank" rel="noopener noreferrer">DOI</a>]</li>
+<li id="R13">
+<span class="label">13.</span><cite>Troiano RP, Berrigan D, Dodd KW, Mâsse LC, Tilert T, McDowell M: Physical activity in the United States measured by accelerometer. Med. Sci. Sports Exerc
+40(1), 181 (2008) 10.1249/mss.0b013e31815a51b3
+</cite> [<a href="https://doi.org/10.1249/mss.0b013e31815a51b3" class="usa-link usa-link--external" data-ga-action="click_feat_suppl" target="_blank" rel="noopener noreferrer">DOI</a>] [<a href="https://pubmed.ncbi.nlm.nih.gov/18091006/" class="usa-link">PubMed</a>] [<a href="https://scholar.google.com/scholar_lookup?journal=Med.%20Sci.%20Sports%20Exerc&amp;title=Physical%20activity%20in%20the%20United%20States%20measured%20by%20accelerometer&amp;author=RP%20Troiano&amp;author=D%20Berrigan&amp;author=KW%20Dodd&amp;author=LC%20M%C3%A2sse&amp;author=T%20Tilert&amp;volume=40&amp;issue=1&amp;publication_year=2008&amp;pages=181&amp;pmid=18091006&amp;doi=10.1249/mss.0b013e31815a51b3&amp;" class="usa-link usa-link--external" data-ga-action="click_feat_suppl" target="_blank" rel="noopener noreferrer">Google Scholar</a>]</li>
+<li id="R14">
+<span class="label">14.</span><cite>Twomey N, et al. : The SPHERE challenge: activity recognition with multimodal sensor data. arXiv preprint (2016). 10.48550/arXiv.1603.00797</cite> [<a href="https://doi.org/10.48550/arXiv.1603.00797" class="usa-link usa-link--external" data-ga-action="click_feat_suppl" target="_blank" rel="noopener noreferrer">DOI</a>]</li>
+<li id="R15">
+<span class="label">15.</span><cite>U.S. Bureau of Labor Statistics: American Time Use Survey. Data file (2024). <a href="https://www.bls.gov/tus/" class="usa-link usa-link--external" data-ga-action="click_feat_suppl" target="_blank" rel="noopener noreferrer">https://www.bls.gov/tus/</a>. Accessed 28 July 2025</cite>
+</li>
+<li id="R16">
+<span class="label">16.</span><cite>Willetts M, Hollowell S, Aslett L, Holmes C, Doherty A: Statistical machine learning of sleep and physical activity phenotypes from sensor data in 96,609 UK Biobank participants. Sci. Rep
+8(7961) (2018). 10.1038/s41598-018-26174-1</cite> [<a href="https://doi.org/10.1038/s41598-018-26174-1" class="usa-link usa-link--external" data-ga-action="click_feat_suppl" target="_blank" rel="noopener noreferrer">DOI</a>] [<a href="https://scholar.google.com/scholar_lookup?journal=Sci.%20Rep&amp;title=Statistical%20machine%20learning%20of%20sleep%20and%20physical%20activity%20phenotypes%20from%20sensor%20data%20in%2096,609%20UK%20Biobank%20participants&amp;author=M%20Willetts&amp;author=S%20Hollowell&amp;author=L%20Aslett&amp;author=C%20Holmes&amp;author=A%20Doherty&amp;volume=8&amp;issue=7961&amp;publication_year=2018&amp;doi=10.1038/s41598-018-26174-1&amp;" class="usa-link usa-link--external" data-ga-action="click_feat_suppl" target="_blank" rel="noopener noreferrer">Google Scholar</a>]</li>
+<li id="R17">
+<span class="label">17.</span><cite>Yordanova K: Challenges providing ground truth for pervasive healthcare system. IEEE Pervasive Comput
+18(2), 100–104 (2019). 10.1109/MPRV.2019.2912261</cite> [<a href="https://doi.org/10.1109/MPRV.2019.2912261" class="usa-link usa-link--external" data-ga-action="click_feat_suppl" target="_blank" rel="noopener noreferrer">DOI</a>] [<a href="https://scholar.google.com/scholar_lookup?journal=IEEE%20Pervasive%20Comput&amp;title=Challenges%20providing%20ground%20truth%20for%20pervasive%20healthcare%20system&amp;author=K%20Yordanova&amp;volume=18&amp;issue=2&amp;publication_year=2019&amp;pages=100-104&amp;doi=10.1109/MPRV.2019.2912261&amp;" class="usa-link usa-link--external" data-ga-action="click_feat_suppl" target="_blank" rel="noopener noreferrer">Google Scholar</a>]</li>
+<li id="R18">
+<span class="label">18.</span><cite>Yordanova K, Kruger F: Creating and exploring semantic annotation for behaviour analysis. Sensors (Basel)
+18(9) (2018). 10.3390/s18092778</cite> [<a href="https://doi.org/10.3390/s18092778" class="usa-link usa-link--external" data-ga-action="click_feat_suppl" target="_blank" rel="noopener noreferrer">DOI</a>] [<a href="https://scholar.google.com/scholar_lookup?journal=Sensors%20(Basel)&amp;title=Creating%20and%20exploring%20semantic%20annotation%20for%20behaviour%20analysis&amp;author=K%20Yordanova&amp;author=F%20Kruger&amp;volume=18&amp;issue=9&amp;publication_year=2018&amp;doi=10.3390/s18092778&amp;" class="usa-link usa-link--external" data-ga-action="click_feat_suppl" target="_blank" rel="noopener noreferrer">Google Scholar</a>]</li>
+</ul></section></section><section id="_ad93_" lang="en" class="associated-data"><h2 class="pmc_sec_title">Associated Data</h2>
+<p class="font-secondary"><em>This section collects any data citations, data availability statements, or supplementary materials included in this article.</em></p>
+<section id="_adsm93_" lang="en" class="supplementary-materials"><h3 class="pmc_sec_title">Supplementary Materials</h3>
+<section class="sm xbox font-sm" id="db_ds_supplementary-material1_reqid_"><div class="caption p"><span>Appendix Table 6</span></div>
+<div class="media p"><div class="caption">
+<a href="/articles/instance/12799097/bin/NIHMS2119301-supplement-Appendix_Table_6.png" data-ga-action="click_feat_suppl" class="usa-link">NIHMS2119301-supplement-Appendix_Table_6.png</a><sup> (245.8KB, png) </sup>
+</div></div></section><section class="sm xbox font-sm" id="db_ds_supplementary-material2_reqid_"><div class="caption p"><span>Appendix Table 7</span></div>
+<div class="media p"><div class="caption">
+<a href="/articles/instance/12799097/bin/NIHMS2119301-supplement-Appendix_Table_7.jpg" data-ga-action="click_feat_suppl" class="usa-link">NIHMS2119301-supplement-Appendix_Table_7.jpg</a><sup> (2.3MB, jpg) </sup>
+</div></div></section><section class="sm xbox font-sm" id="db_ds_supplementary-material3_reqid_"><div class="caption p"><span>Appendix Table 8</span></div>
+<div class="media p"><div class="caption">
+<a href="/articles/instance/12799097/bin/NIHMS2119301-supplement-Appendix_Table_8.jpg" data-ga-action="click_feat_suppl" class="usa-link">NIHMS2119301-supplement-Appendix_Table_8.jpg</a><sup> (142.5KB, jpg) </sup>
+</div></div></section><section class="sm xbox font-sm" id="db_ds_supplementary-material4_reqid_"><div class="caption p"><span>Appendix Table 9</span></div>
+<div class="media p"><div class="caption">
+<a href="/articles/instance/12799097/bin/NIHMS2119301-supplement-Appendix_Table_9.jpg" data-ga-action="click_feat_suppl" class="usa-link">NIHMS2119301-supplement-Appendix_Table_9.jpg</a><sup> (89.3KB, jpg) </sup>
+</div></div></section><section class="sm xbox font-sm" id="db_ds_supplementary-material5_reqid_"><div class="caption p"><span>Appendix Table 11</span></div>
+<div class="media p"><div class="caption">
+<a href="/articles/instance/12799097/bin/NIHMS2119301-supplement-Appendix_Table_11.jpg" data-ga-action="click_feat_suppl" class="usa-link">NIHMS2119301-supplement-Appendix_Table_11.jpg</a><sup> (61.8KB, jpg) </sup>
+</div></div></section><section class="sm xbox font-sm" id="db_ds_supplementary-material6_reqid_"><div class="caption p"><span>Appendix Table 12</span></div>
+<div class="media p"><div class="caption">
+<a href="/articles/instance/12799097/bin/NIHMS2119301-supplement-Appendix_Table_12.jpg" data-ga-action="click_feat_suppl" class="usa-link">NIHMS2119301-supplement-Appendix_Table_12.jpg</a><sup> (184.6KB, jpg) </sup>
+</div></div></section><section class="sm xbox font-sm" id="db_ds_supplementary-material7_reqid_"><div class="caption p"><span>Appendix Table 13</span></div>
+<div class="media p"><div class="caption">
+<a href="/articles/instance/12799097/bin/NIHMS2119301-supplement-Appendix_Table_13.jpg" data-ga-action="click_feat_suppl" class="usa-link">NIHMS2119301-supplement-Appendix_Table_13.jpg</a><sup> (149.3KB, jpg) </sup>
+</div></div></section><section class="sm xbox font-sm" id="db_ds_supplementary-material8_reqid_"><div class="caption p"><span>Appendix Table 10</span></div>
+<div class="media p"><div class="caption">
+<a href="/articles/instance/12799097/bin/NIHMS2119301-supplement-Appendix_Table_10.jpg" data-ga-action="click_feat_suppl" class="usa-link">NIHMS2119301-supplement-Appendix_Table_10.jpg</a><sup> (1.9MB, jpg) </sup>
+</div></div></section><section class="sm xbox font-sm" id="db_ds_supplementary-material9_reqid_"><div class="caption p"><span>9</span></div>
+<div class="media p"><div class="caption">
+<a href="/articles/instance/12799097/bin/NIHMS2119301-supplement-9.pdf" data-ga-action="click_feat_suppl" class="usa-link">NIHMS2119301-supplement-9.pdf</a><sup> (593KB, pdf) </sup>
+</div></div></section></section></section></section></section></article>
+
+                      
+
+                    </main>
+                </div>
+            </div>
+        </div>
+
+        
+
+
+
+<!-- Secondary navigation placeholder -->
+<div class="pmc-sidenav desktop:grid-col-4 display-flex">
+    <section class="pmc-sidenav__container" aria-label="Article resources and navigation">
+        <button type="button" class="pmc-sidenav__container__close">
+            <img src="https://cdn.ncbi.nlm.nih.gov/pmc/pd-medc-pmc-cloudpmc-viewer/production/674d4f95/var/data/static/img/usa-icons/close.svg" role="img" alt="Close" />
+        </button>
+    <div class="display-none desktop:display-block">
+       <section class="margin-top-4 desktop:margin-top-0">
+              <h2 class="margin-top-0">ACTIONS</h2>
+           <ul class="usa-list usa-list--unstyled usa-list--actions">
+               
+               <li>
+                     <a
+                             href="https://doi.org/10.1007/978-3-032-09117-8_6"
+                             class="usa-button usa-button--outline width-24 font-xs display-inline-flex flex-align-center flex-justify-start padding-left-1"
+                             target="_blank"
+                             rel="noreferrer noopener"
+                             data-ga-category="actions"
+                             data-ga-action="click"
+                             data-ga-label="publisher_link_desktop"
+                     >
+                         <img src="https://cdn.ncbi.nlm.nih.gov/pmc/pd-medc-pmc-cloudpmc-viewer/production/674d4f95/var/data/static/img/launch.svg" alt="View on publisher site icon" class="usa-icon usa-icon--size-3 usa-icon--link"/>
+                         <span class="display-inline-flex flex-justify-center flex-1 padding-right-2">View on publisher site</span>
+                     </a>
+               </li>
+               
+               
+               <li>
+                    <a
+                            href="pdf/nihms-2119301.pdf"
+                            class="usa-button usa-button--outline width-24 display-inline-flex flex-align-center flex-justify-start padding-left-1"
+                            data-ga-category="actions"
+                            data-ga-action="click"
+                            data-ga-label="pdf_download_desktop"
+                    >
+                         <img src="https://cdn.ncbi.nlm.nih.gov/pmc/pd-medc-pmc-cloudpmc-viewer/production/674d4f95/var/data/static/img/file_download.svg" alt="Download PDF icon" class="usa-icon usa-icon--size-3 usa-icon--link"/>
+                        <span class="display-inline-flex flex-justify-center flex-1">PDF (1002.0 KB)</span>
+                    </a>
+               </li>
+               
+                
+               <li>
+                   <button role="button" class="usa-button width-24 citation-dialog-trigger display-inline-flex flex-align-center flex-justify-start padding-left-1"
+                        aria-label="Open dialog with citation text in different styles"
+                        data-ga-category="actions"
+                        data-ga-action="open"
+                        data-ga-label="cite_desktop"
+                        data-all-citations-url="/resources/citations/12799097/"
+                        data-citation-style="nlm"
+                        data-download-format-link="/resources/citations/12799097/export/"
+                    >
+                       <img src="https://cdn.ncbi.nlm.nih.gov/pmc/pd-medc-pmc-cloudpmc-viewer/production/674d4f95/var/data/static/img/format_quote.svg" alt="Cite icon" class="usa-icon usa-icon--size-3 usa-icon--white"/>
+                       <span class="display-inline-flex flex-justify-center flex-1 button-label">Cite</span>
+                    </button>
+               </li>
+                
+               <li>
+
+                        <button class="usa-button width-24 collections-dialog-trigger collections-button display-inline-flex flex-align-center flex-justify-start padding-left-1 collections-button-empty"
+                              aria-label="Save article in MyNCBI collections."
+                              data-ga-category="actions"
+                              data-ga-action="click"
+                              data-ga-label="collections_button_desktop"
+                              data-collections-open-dialog-enabled="false"
+                              data-collections-open-dialog-url="https://account.ncbi.nlm.nih.gov/?back_url=https%3A%2F%2Fpmc.ncbi.nlm.nih.gov%2Farticles%2FPMC12799097%2F%23open-collections-dialog"
+                              data-in-collections="false">
+                            <img src="https://cdn.ncbi.nlm.nih.gov/pmc/pd-medc-pmc-cloudpmc-viewer/production/674d4f95/var/data/static/img/action-bookmark-full.svg" alt="Collections icon" class="usa-icon usa-icon--size-3 usa-icon--white usa-icon--bookmark-full" hidden />
+                            <img src="https://cdn.ncbi.nlm.nih.gov/pmc/pd-medc-pmc-cloudpmc-viewer/production/674d4f95/var/data/static/img/action-bookmark-empty.svg" alt="Collections icon" class="usa-icon usa-icon--size-3 usa-icon--white usa-icon--bookmark-empty" hidden />
+                            <span class="display-inline-flex flex-justify-center flex-1">Collections</span>
+                       </button>
+               </li>
+               <li class="pmc-permalink">
+                    <button
+                            type="button"
+                            class="usa-button width-24 display-inline-flex flex-align-center flex-justify padding-left-1 shadow-none"
+                            aria-label="Show article permalink"
+                            aria-expanded="false"
+                            aria-haspopup="true"
+                            data-ga-category="actions"
+                            data-ga-action="open"
+                            data-ga-label="permalink_desktop"
+                    >
+                        <img src="https://cdn.ncbi.nlm.nih.gov/pmc/pd-medc-pmc-cloudpmc-viewer/production/674d4f95/var/data/static/img/share.svg" alt="Permalink icon" class="usa-icon usa-icon--size-3 usa-icon--white"/>
+                        <span class="display-inline-flex flex-justify-center flex-1 button-label">Permalink</span>
+                    </button>
+                   
+
+<div class="pmc-permalink__dropdown" hidden>
+    <div class="pmc-permalink__dropdown__container">
+          <h2 class="usa-modal__heading margin-top-0 margin-bottom-2 text-uppercase font-sans-xs">PERMALINK</h2>
+          <div class="pmc-permalink__dropdown__content">
+              <input type="text" class="usa-input" value="https://pmc.ncbi.nlm.nih.gov/articles/PMC12799097/" aria-label="Article permalink">
+              <button class="usa-button display-inline-flex pmc-permalink__dropdown__copy__btn margin-right-0" title="Copy article permalink" data-ga-category="save_share" data-ga-action="link" data-ga-label="copy_link">
+                  <img src="https://cdn.ncbi.nlm.nih.gov/pmc/pd-medc-pmc-cloudpmc-viewer/production/674d4f95/var/data/static/img/content_copy.svg" alt="Copy icon" aria-hidden="true" class="usa-icon usa-icon--white" />
+                  <span class="margin-left-1">Copy</span>
+              </button>
+          </div>
+    </div>
+</div>
+               </li>
+           </ul>
+       </section>
+     </div>
+
+        <section class="pmc-resources margin-top-6 desktop:margin-top-4" data-page-path="/articles/PMC12799097/">
+            <h2 class="margin-top-0">RESOURCES</h2>
+            
+                <div class="usa-accordion usa-accordion--multiselectable" data-allow-multiple>
+                    <h3 class="usa-accordion__heading">
+                        <button
+                        type="button"
+                        class="usa-accordion__button"
+                        aria-expanded="false"
+                        aria-controls="resources-similar-articles"
+                        data-ga-category="resources_accordion"
+                        data-ga-action="open_similar_articles"
+                        data-ga-label="/articles/PMC12799097/"
+                        data-action-open="open_similar_articles"
+                        data-action-close="close_similar_articles"
+                        >
+                            Similar articles
+                        </button>
+                    </h3>
+                    <div
+                            id="resources-similar-articles"
+                            class="usa-accordion__content usa-prose"
+                            
+                                data-source-url="/resources/similar-article-links/41536362/"
+                            
+                    >
+                        
+                    </div>
+                    <h3 class="usa-accordion__heading">
+                        <button
+                        type="button"
+                        class="usa-accordion__button"
+                        aria-expanded="false"
+                        aria-controls="resources-cited-by-other-articles"
+                        data-ga-category="resources_accordion"
+                        data-ga-action="open_cited_by"
+                        data-ga-label="/articles/PMC12799097/"
+                        data-action-open="open_cited_by"
+                        data-action-close="close_cited_by"
+                        >
+                             Cited by other articles
+                        </button>
+                    </h3>
+                    <div
+                            id="resources-cited-by-other-articles"
+                            class="usa-accordion__content usa-prose"
+                            
+                                data-source-url="/resources/cited-by-links/41536362/"
+                            
+                    >
+                          
+                    </div>
+                    
+                        <h3 class="usa-accordion__heading">
+                            <button
+                            type="button"
+                            class="usa-accordion__button"
+                            aria-expanded="false"
+                            aria-controls="resources-links-to-ncbi-databases"
+                            data-ga-category="resources_accordion"
+                            data-ga-action="open_NCBI_links"
+                            data-ga-label="/articles/PMC12799097/"
+                            data-action-open="open_NCBI_links"
+                            data-action-close="close_NCBI_link"
+                            >
+                                 Links to NCBI Databases
+                            </button>
+                        </h3>
+                        <div
+                                id="resources-links-to-ncbi-databases"
+                                class="usa-accordion__content usa-prose"
+                                data-source-url="/resources/db-links/12799097/"
+                        >
+                        </div>
+                    
+                    
+                </div>
+            
+        </section>
+
+
+        <section
+        class="usa-in-page-nav usa-in-page-nav--wide margin-top-6 desktop:margin-top-4"
+        data-title-text="On this page"
+        data-title-heading-level="h2"
+        data-scroll-offset="0"
+        data-root-margin="-10% 0px -80% 0px"
+        data-main-content-selector="main"
+        data-threshold="1"
+        hidden
+        ></section>
+    </section>
+</div>
+
+        
+
+<div class="overlay" role="dialog" aria-label="Citation Dialog" hidden>
+    <div class="dialog citation-dialog" aria-hidden="true">
+        <div class="display-inline-flex flex-align-center flex-justify width-full margin-bottom-2">
+            <h2 class="usa-modal__heading margin-0">Cite</h2>
+             <button type="button" class="usa-button usa-button--unstyled close-overlay text-black width-auto"  tabindex="1">
+                 <img src="https://cdn.ncbi.nlm.nih.gov/pmc/pd-medc-pmc-cloudpmc-viewer/production/674d4f95/var/data/static/img/close.svg" alt="Close icon" class="usa-icon usa-icon--size-3 usa-icon--button" />
+             </button>
+        </div>
+
+        
+
+<div class="citation-text-block">
+  <div class="citation-text margin-bottom-2"></div>
+  <ul class="usa-list usa-list--unstyled display-inline-flex flex-justify width-full flex-align-center">
+      <li>
+        <button
+          class="usa-button usa-button--unstyled text-no-underline display-flex flex-align-center copy-button dialog-focus"
+          data-ga-category="save_share"
+          data-ga-action="cite"
+          data-ga-label="copy"
+          tabindex="2">
+            <img src="https://cdn.ncbi.nlm.nih.gov/pmc/pd-medc-pmc-cloudpmc-viewer/production/674d4f95/var/data/static/img/content_copy.svg" alt="Copy icon" class="usa-icon usa-icon--size-3 usa-icon--link" />
+            <span>Copy</span>
+        </button>
+      </li>
+      <li>
+          <a
+              href="#"
+              role="button"
+              class="usa-button usa-button--unstyled text-no-underline display-flex flex-align-center export-button"
+              data-ga-category="save_share"
+              data-ga-action="cite"
+              data-ga-label="download"
+              title="Download a file for external citation management software"
+              tabindex="3">
+                <img src="https://cdn.ncbi.nlm.nih.gov/pmc/pd-medc-pmc-cloudpmc-viewer/production/674d4f95/var/data/static/img/file_download.svg" alt="Download icon" aria-hidden="true" class="usa-icon usa-icon--size-3 usa-icon--link" />
+                <span class="display-none mobile-lg:display-inline">Download .nbib</span>
+                <span class="display-inline mobile-lg:display-none">.nbib</span>
+            </a>
+      </li>
+      <li>
+          
+
+<div class="display-inline-flex flex-align-center">
+  <label class="usa-label margin-top-0">Format:</label>
+  <select aria-label="Format" class="usa-select citation-style-selector padding-1 margin-top-0 border-0 padding-right-4" tabindex="4" >
+    
+      <option data-style-url-name="ama"
+              value="AMA"
+              >
+        AMA
+      </option>
+    
+      <option data-style-url-name="apa"
+              value="APA"
+              >
+        APA
+      </option>
+    
+      <option data-style-url-name="mla"
+              value="MLA"
+              >
+        MLA
+      </option>
+    
+      <option data-style-url-name="nlm"
+              value="NLM"
+              selected="selected">
+        NLM
+      </option>
+    
+  </select>
+</div>
+      </li>
+  </ul>
+</div>
+    </div>
+</div>
+
+        <div class="overlay" role="dialog" hidden>
+  <div id="collections-action-dialog" class="dialog collections-dialog" aria-hidden="true">
+   <div class="display-inline-flex flex-align-center flex-justify width-full margin-bottom-2">
+        <h2 class="usa-modal__heading margin-0">Add to Collections</h2>
+    </div>
+    <div class="collections-action-panel action-panel">
+      
+
+
+<form id="collections-action-dialog-form"
+      class="usa-form maxw-full collections-action-panel-form action-panel-content action-form action-panel-smaller-selectors"
+      data-existing-collections-url="/list-existing-collections/"
+      data-add-to-existing-collection-url="/add-to-existing-collection/"
+      data-create-and-add-to-new-collection-url="/create-and-add-to-new-collection/"
+      data-myncbi-max-collection-name-length="100"
+      data-collections-root-url="https://www.ncbi.nlm.nih.gov/myncbi/collections/">
+
+    <input type="hidden" name="csrfmiddlewaretoken" value="wxXvbf0X8PVZkvXHZhrmhyTjpwBm2uxcT5lIIgvwFkMf6TkXZ3Xtnotq1UfNuz9z">
+
+    <fieldset class="usa-fieldset margin-bottom-2">
+        <div class="usa-radio">
+            <input type="radio"
+            id="collections-action-dialog-new"
+            class="usa-radio__input usa-radio__input--tile collections-new  margin-top-0"
+            name="collections"
+            value="new"
+            data-ga-category="collections_button"
+            data-ga-action="click"
+            data-ga-label="collections_radio_new" />
+            <label class="usa-radio__label" for="collections-action-dialog-new">Create a new collection</label>
+        </div>
+        <div class="usa-radio">
+            <input type="radio"
+            id="collections-action-dialog-existing"
+            class="usa-radio__input usa-radio__input--tile collections-existing"
+            name="collections"
+            value="existing"
+            checked="true"
+            data-ga-category="collections_button"
+            data-ga-action="click"
+            data-ga-label="collections_radio_existing" />
+            <label class="usa-radio__label" for="collections-action-dialog-existing">Add to an existing collection</label>
+        </div>
+    </fieldset>
+
+    <fieldset class="usa-fieldset margin-bottom-2">
+        <div class="action-panel-control-wrap new-collections-controls">
+           <label for="collections-action-dialog-add-to-new" class="usa-label margin-top-0">
+                Name your collection
+               <abbr title="required" class="usa-hint usa-hint--required text-no-underline">*</abbr>
+          </label>
+          <input
+            type="text"
+            name="add-to-new-collection"
+            id="collections-action-dialog-add-to-new"
+            class="usa-input collections-action-add-to-new"
+            pattern="[^&quot;&amp;=&lt;&gt;/]*" title="The following characters are not allowed in the Name field: &quot;&amp;=&lt;&gt;/"
+            maxlength=""
+            data-ga-category="collections_button"
+            data-ga-action="create_collection"
+            data-ga-label="non_favorties_collection"
+            required
+          />
+        </div>
+        <div class="action-panel-control-wrap existing-collections-controls">
+             <label for="collections-action-dialog-add-to-existing" class="usa-label margin-top-0">
+                Choose a collection
+              </label>
+              <select id="collections-action-dialog-add-to-existing"
+                      class="usa-select collections-action-add-to-existing"
+                      data-ga-category="collections_button"
+                      data-ga-action="select_collection"
+                      data-ga-label="($('.collections-action-add-to-existing').val() === 'Favorites') ? 'Favorites' : 'non_favorites_collection'">
+              </select>
+              <div class="collections-retry-load-on-error usa-input-error-message selection-validation-message">
+                Unable to load your collection due to an error<br>
+                <a href="#">Please try again</a>
+              </div>
+        </div>
+    </fieldset>
+
+    <div class="display-inline-flex">
+        <button class="usa-button margin-top-0 action-panel-submit"
+            type="submit"
+            data-loading-label="Adding..."
+            data-pinger-ignore
+            data-ga-category="collections_button"
+            data-ga-action="click"
+            data-ga-label="add">
+          Add
+        </button>
+        <button class="usa-button usa-button--outline margin-top-0 action-panel-cancel"
+                aria-label="Close 'Add to Collections' panel"
+                ref="linksrc=close_collections_panel"
+                data-ga-category="collections_button"
+                data-ga-action="click"
+                data-ga-label="cancel">
+          Cancel
+        </button>
+    </div>
+</form>
+    </div>
+  </div>
+</div>
+
+        
+
+      </div>
+    </div>
+  </div>
+
+
+
+        
+    
+    
+
+<footer class="ncbi-footer ncbi-dark-background " >
+    
+        <div class="ncbi-footer__icon-section">
+            <div class="ncbi-footer__social-header">
+                Follow NCBI
+            </div>
+
+            <div class="grid-container ncbi-footer__ncbi-social-icons-container">
+                
+                    <a href="https://twitter.com/ncbi"
+                       class="ncbi-footer__social-icon ncbi-footer__social-icon--gray"
+                       target="_blank"
+                       rel="noreferrer noopener">
+                        <svg width="40"
+                             height="40"
+                             viewBox="0 0 40 40"
+                             fill="none"
+                             xmlns="http://www.w3.org/2000/svg"
+                             focusable="false"
+                             aria-hidden="true">
+                            <path d="m6.067 8 10.81 13.9L6 33.2h4.2l8.4-9.1 7.068 9.1H34L22.8 18.5 31.9 8h-3.5l-7.7 8.4L14.401 8H6.067Zm3.6 1.734h3.266l16.8 21.732H26.57L9.668 9.734Z">
+                            </path>
+                        </svg>
+                        <span class="usa-sr-only">NCBI on X (formerly known as Twitter)</span>
+                    </a>
+                
+
+                
+                    <a href="https://www.facebook.com/ncbi.nlm"
+                       class="ncbi-footer__social-icon ncbi-footer__social-icon--gray"
+                       target="_blank"
+                       rel="noreferrer noopener">
+                        <svg width="16"
+                             height="29"
+                             focusable="false"
+                             aria-hidden="true"
+                             viewBox="0 0 16 29"
+                             fill="none"
+                             xmlns="http://www.w3.org/2000/svg">
+                            <path d="M3.8809 21.4002C3.8809 19.0932 3.8809 16.7876 3.8809 14.478C3.8809 14.2117 3.80103 14.1452 3.54278 14.1492C2.53372 14.1638 1.52334 14.1492 0.514288 14.1598C0.302626 14.1598 0.248047 14.0972 0.248047 13.8936C0.256034 12.4585 0.256034 11.0239 0.248047 9.58978C0.248047 9.37013 0.302626 9.30224 0.528931 9.3049C1.53798 9.31688 2.54837 9.3049 3.55742 9.31555C3.80103 9.31555 3.8809 9.26097 3.87957 9.00272C3.87158 8.00565 3.85428 7.00592 3.90753 6.00884C3.97142 4.83339 4.31487 3.73115 5.04437 2.78467C5.93095 1.63318 7.15699 1.09005 8.56141 0.967577C10.5582 0.79319 12.555 0.982221 14.5518 0.927641C14.7102 0.927641 14.7462 0.99287 14.7449 1.13664C14.7449 2.581 14.7449 4.02668 14.7449 5.47104C14.7449 5.67604 14.6517 5.68669 14.4946 5.68669C13.4523 5.68669 12.4113 5.68669 11.3703 5.68669C10.3506 5.68669 9.92057 6.10868 9.90593 7.13904C9.89661 7.7647 9.91525 8.39303 9.89794 9.01869C9.88995 9.26364 9.96583 9.31822 10.2015 9.31688C11.7204 9.30623 13.2393 9.31688 14.7595 9.3049C15.0257 9.3049 15.0723 9.3728 15.0444 9.62439C14.89 10.9849 14.7515 12.3467 14.6144 13.7085C14.5691 14.1571 14.5785 14.1585 14.1458 14.1585C12.8386 14.1585 11.5313 14.1665 10.2254 14.1518C9.95119 14.1518 9.89794 14.2317 9.89794 14.4899C9.90593 19.0799 9.89794 23.6752 9.91125 28.2612C9.91125 28.5674 9.8407 28.646 9.53186 28.6433C7.77866 28.6273 6.02414 28.6366 4.27094 28.634C3.82499 28.634 3.87158 28.6992 3.87158 28.22C3.87602 25.9472 3.87913 23.6739 3.8809 21.4002Z">
+                            </path>
+                        </svg>
+                        <span class="usa-sr-only">NCBI on Facebook</span>
+                    </a>
+                
+
+                
+                    <a href="https://www.linkedin.com/company/ncbinlm"
+                       class="ncbi-footer__social-icon ncbi-footer__social-icon--gray"
+                       target="_blank"
+                       rel="noreferrer noopener">
+                        <svg width="25"
+                             height="23"
+                             viewBox="0 0 26 24"
+                             fill="none"
+                             xmlns="http://www.w3.org/2000/svg"
+                             focusable="false"
+                             aria-hidden="true">
+                            <path d="M14.6983 9.98423C15.6302 9.24808 16.5926 8.74754 17.6762 8.51991C19.673 8.09126 21.554 8.30824 23.1262 9.7526C24.2351 10.7723 24.7529 12.1115 25.0165 13.5612C25.1486 14.3363 25.2105 15.1218 25.2015 15.9081C25.2015 18.3043 25.2015 20.6898 25.2082 23.0806C25.2082 23.3468 25.1549 23.444 24.8621 23.4414C23.1297 23.4272 21.3992 23.4272 19.6704 23.4414C19.4041 23.4414 19.3429 23.3588 19.3442 23.1019C19.3535 20.5194 19.3442 17.9368 19.3442 15.3543C19.3442 14.0005 18.3258 12.9448 17.0266 12.9488C15.7273 12.9528 14.6983 14.0071 14.6983 15.361C14.6983 17.9328 14.6917 20.5047 14.6983 23.0753C14.6983 23.3708 14.6198 23.444 14.3296 23.4427C12.6185 23.4294 10.9079 23.4294 9.19779 23.4427C8.93155 23.4427 8.86099 23.3735 8.86232 23.1086C8.8783 19.7619 8.88628 16.4144 8.88628 13.066C8.88628 11.5688 8.87874 10.0708 8.86365 8.57182C8.86365 8.3575 8.90758 8.27896 9.14054 8.28029C10.9048 8.29094 12.6687 8.29094 14.4321 8.28029C14.6464 8.28029 14.6983 8.34818 14.6983 8.54653C14.6903 9.00047 14.6983 9.45441 14.6983 9.98423Z">
+                            </path>
+                            <path d="M6.55316 15.8443C6.55316 18.2564 6.55316 20.6699 6.55316 23.082C6.55316 23.3629 6.48127 23.4388 6.19906 23.4374C4.47737 23.4241 2.75568 23.4241 1.03399 23.4374C0.767751 23.4374 0.69986 23.3629 0.701191 23.1006C0.709178 18.2648 0.709178 13.4281 0.701191 8.59053C0.701191 8.34026 0.765089 8.27237 1.01669 8.2737C2.74991 8.28435 4.48048 8.28435 6.20838 8.2737C6.47462 8.2737 6.5465 8.33627 6.54517 8.6065C6.54783 11.0186 6.55316 13.4308 6.55316 15.8443Z">
+                            </path>
+                            <path d="M3.65878 0.243898C5.36804 0.243898 6.58743 1.45529 6.58743 3.1406C6.58743 4.75801 5.32145 5.95742 3.60819 5.96807C3.22177 5.97614 2.83768 5.90639 2.47877 5.76299C2.11985 5.61959 1.79344 5.40546 1.51897 5.13334C1.24449 4.86123 1.02755 4.53668 0.881058 4.17902C0.734563 3.82136 0.661505 3.43788 0.666231 3.05141C0.67555 1.42601 1.9362 0.242566 3.65878 0.243898Z">
+                            </path>
+                        </svg>
+                        <span class="usa-sr-only">NCBI on LinkedIn</span>
+                    </a>
+                
+
+                
+                    <a href="https://github.com/ncbi"
+                       class="ncbi-footer__social-icon ncbi-footer__social-icon--gray"
+                       target="_blank"
+                       rel="noreferrer noopener">
+                        <svg width="28"
+                             height="27"
+                             viewBox="0 0 28 28"
+                             fill="none"
+                             xmlns="http://www.w3.org/2000/svg"
+                             focusable="false"
+                             aria-hidden="true">
+                            <path d="M16.7228 20.6334C17.5057 20.5527 18.2786 20.3944 19.0301 20.1608C21.3108 19.4193 22.5822 17.8259 22.963 15.4909C23.1228 14.5112 23.1814 13.5287 22.9883 12.5437C22.8106 11.6423 22.4013 10.8028 21.8007 10.1076C21.7526 10.0605 21.7197 10 21.7064 9.934C21.6931 9.86799 21.7 9.79952 21.7262 9.73748C22.0856 8.6206 21.9711 7.51969 21.601 6.42677C21.582 6.3497 21.5345 6.2827 21.468 6.23923C21.4016 6.19577 21.3211 6.17906 21.2429 6.19248C20.7329 6.21649 20.2313 6.33051 19.7611 6.52928C19.1103 6.7908 18.4899 7.12198 17.9104 7.51703C17.84 7.56996 17.7581 7.60551 17.6713 7.62078C17.5846 7.63605 17.4954 7.6306 17.4112 7.60489C15.2596 7.05882 13.0054 7.06203 10.8554 7.61421C10.7806 7.63586 10.7018 7.63967 10.6253 7.62534C10.5487 7.611 10.4766 7.57892 10.4148 7.53167C9.64788 7.03247 8.85171 6.58918 7.96368 6.33359C7.65781 6.24338 7.34123 6.19458 7.02239 6.18849C6.94879 6.17986 6.87462 6.19893 6.81432 6.242C6.75402 6.28507 6.71191 6.34904 6.69621 6.42145C6.32342 7.51437 6.2209 8.61527 6.56307 9.73348C6.59635 9.84264 6.64694 9.93316 6.54177 10.0516C5.47666 11.2604 5.09988 12.6834 5.19574 14.2676C5.2663 15.4244 5.46201 16.5466 6.01454 17.5769C6.84399 19.1171 8.21664 19.9119 9.85158 20.3352C10.3938 20.4706 10.9444 20.5698 11.4998 20.632C11.5384 20.7492 11.4506 20.7798 11.408 20.8291C11.1734 21.1179 10.9894 21.4441 10.8634 21.7942C10.7622 22.0458 10.8315 22.4039 10.6065 22.5516C10.263 22.7766 9.83827 22.8485 9.42421 22.8871C8.17936 23.0056 7.26471 22.4877 6.6283 21.4348C6.25552 20.8184 5.76956 20.3325 5.08523 20.0663C4.76981 19.9325 4.42139 19.8967 4.08537 19.9638C3.7898 20.029 3.73788 20.1901 3.93891 20.4111C4.03639 20.5234 4.14989 20.6207 4.27575 20.6999C4.9796 21.1318 5.51717 21.7884 5.80152 22.5636C6.37002 23.9973 7.48039 24.5697 8.93825 24.6323C9.43741 24.6575 9.93768 24.615 10.4254 24.5058C10.5892 24.4672 10.6531 24.4872 10.6517 24.6762C10.6451 25.4936 10.6637 26.3123 10.6517 27.131C10.6517 27.6635 10.1684 27.9297 9.58663 27.7393C8.17396 27.2671 6.84977 26.5631 5.66838 25.656C2.59555 23.2891 0.720966 20.1861 0.217704 16.3376C-0.357453 11.9127 0.911353 8.00824 3.98551 4.73881C6.11909 2.42656 8.99932 0.939975 12.1203 0.540191C16.5351 -0.0601815 20.4347 1.14323 23.7232 4.16373C26.2449 6.47869 27.724 9.37672 28.1048 12.7726C28.5828 17.0325 27.3686 20.7945 24.4768 23.9827C22.9762 25.6323 21.0956 26.8908 18.9982 27.6488C18.8783 27.6927 18.7585 27.738 18.636 27.7726C18.0356 27.9404 17.6189 27.6395 17.6189 27.0098C17.6189 25.7452 17.6308 24.4806 17.6295 23.2159C17.6329 22.9506 17.6128 22.6856 17.5696 22.4238C17.4325 21.6664 17.3419 21.484 16.7228 20.6334Z">
+                            </path>
+                        </svg>
+                        <span class="usa-sr-only">NCBI on GitHub</span>
+                    </a>
+                
+
+                
+                    <a href="https://ncbiinsights.ncbi.nlm.nih.gov/"
+                       class="ncbi-footer__social-icon ncbi-footer__social-icon--gray"
+                       target="_blank"
+                       rel="noreferrer noopener">
+                        <svg width="26"
+                             height="26"
+                             viewBox="0 0 27 27"
+                             fill="none"
+                             xmlns="http://www.w3.org/2000/svg"
+                             focusable="false"
+                             aria-hidden="true">
+                            <path d="M23.7778 26.4574C23.1354 26.3913 22.0856 26.8024 21.636 26.3087C21.212 25.8444 21.4359 24.8111 21.324 24.0347C19.9933 14.8323 14.8727 8.80132 6.09057 5.85008C4.37689 5.28406 2.58381 4.99533 0.779072 4.99481C0.202773 4.99481 -0.0229751 4.83146 0.00455514 4.21479C0.0660406 3.08627 0.0660406 1.95525 0.00455514 0.826734C-0.0413285 0.0815827 0.259669 -0.0193618 0.896534 0.00266238C6.96236 0.222904 12.3693 2.24179 16.9889 6.16209C22.9794 11.2478 26.1271 17.7688 26.4372 25.648C26.4629 26.294 26.3179 26.5271 25.6609 26.4684C25.0827 26.417 24.4991 26.4574 23.7778 26.4574Z">
+                            </path>
+                            <path d="M14.8265 26.441C14.0924 26.441 13.2371 26.6795 12.6626 26.3786C12.0092 26.0372 12.3781 25.0644 12.246 24.378C11.1154 18.5324 6.6849 14.5497 0.74755 14.1001C0.217135 14.0615 -0.0104482 13.9422 0.0134113 13.3659C0.0519536 12.1454 0.0482829 10.9213 0.0134113 9.69524C-0.00127145 9.14464 0.196946 9.03268 0.703502 9.04736C9.21217 9.27128 16.5994 16.2511 17.2804 24.7231C17.418 26.4446 17.418 26.4446 15.6579 26.4446H14.832L14.8265 26.441Z">
+                            </path>
+                            <path d="M3.58928 26.4555C2.64447 26.4618 1.73584 26.0925 1.06329 25.4289C0.39073 24.7653 0.00933763 23.8617 0.0030097 22.9169C-0.00331824 21.9721 0.365937 21.0635 1.02954 20.3909C1.69315 19.7184 2.59675 19.337 3.54156 19.3306C4.48637 19.3243 5.39499 19.6936 6.06755 20.3572C6.7401 21.0208 7.1215 21.9244 7.12782 22.8692C7.13415 23.814 6.7649 24.7226 6.10129 25.3952C5.43768 26.0677 4.53409 26.4491 3.58928 26.4555Z">
+                            </path>
+                        </svg>
+                        <span class="usa-sr-only">NCBI RSS feed</span>
+                    </a>
+                
+            </div>
+        </div>
+    
+
+    <div data-testid="gridContainer"
+         class="grid-container ncbi-footer__container">
+        <div class="grid-row ncbi-footer__main-content-container"
+             data-testid="grid">
+            
+                <div class="ncbi-footer__column">
+                    
+                        <p class="ncbi-footer__circled-icons-heading">
+                            Connect with NLM
+                        </p>
+                    
+
+                    <div class="ncbi-footer__circled-icons-list">
+                        
+                            <a href=https://twitter.com/nlm_nih class="ncbi-footer__social-icon ncbi-footer__social-icon--circled" target="_blank" rel="noreferrer noopener">
+                                <svg width="32"
+                                     height="32"
+                                     viewBox="0 0 40 40"
+                                     fill="none"
+                                     xmlns="http://www.w3.org/2000/svg"
+                                     focusable="false"
+                                     aria-hidden="true">
+                                    <path d="m6.067 8 10.81 13.9L6 33.2h4.2l8.4-9.1 7.068 9.1H34L22.8 18.5 31.9 8h-3.5l-7.7 8.4L14.401 8H6.067Zm3.6 1.734h3.266l16.8 21.732H26.57L9.668 9.734Z">
+                                    </path>
+                                </svg>
+                                <span class="usa-sr-only">NLM on X (formerly known as Twitter)</span>
+                            </a>
+                        
+
+                        
+                            <a href=https://www.facebook.com/nationallibraryofmedicine class="ncbi-footer__social-icon ncbi-footer__social-icon--circled" target="_blank" rel="noreferrer noopener">
+                                <svg width="13"
+                                     height="24"
+                                     viewBox="0 0 13 24"
+                                     fill="none"
+                                     xmlns="http://www.w3.org/2000/svg"
+                                     focusable="false"
+                                     aria-hidden="true">
+                                    <path d="M4.11371 23.1369C4.11371 23.082 4.11371 23.0294 4.11371 22.9745V12.9411H0.817305C0.6709 12.9411 0.670898 12.9411 0.670898 12.8016C0.670898 11.564 0.670898 10.3287 0.670898 9.09341C0.670898 8.97903 0.705213 8.95158 0.815017 8.95158C1.8673 8.95158 2.91959 8.95158 3.97417 8.95158H4.12057V8.83263C4.12057 7.8055 4.12057 6.7738 4.12057 5.74897C4.1264 4.92595 4.31387 4.11437 4.66959 3.37217C5.12916 2.38246 5.94651 1.60353 6.95717 1.1921C7.64827 0.905008 8.3913 0.764035 9.13953 0.778051C10.0019 0.791777 10.8644 0.830666 11.7268 0.860404C11.8869 0.860404 12.047 0.894717 12.2072 0.90158C12.2964 0.90158 12.3261 0.940469 12.3261 1.02968C12.3261 1.5421 12.3261 2.05452 12.3261 2.56465C12.3261 3.16857 12.3261 3.7725 12.3261 4.37642C12.3261 4.48165 12.2964 4.51367 12.1912 4.51138C11.5369 4.51138 10.8804 4.51138 10.2261 4.51138C9.92772 4.51814 9.63058 4.5526 9.33855 4.61433C9.08125 4.6617 8.84537 4.78881 8.66431 4.97766C8.48326 5.16652 8.3662 5.40755 8.32972 5.66661C8.28476 5.89271 8.26027 6.1224 8.25652 6.35289C8.25652 7.19014 8.25652 8.02969 8.25652 8.86923C8.25652 8.89439 8.25652 8.91955 8.25652 8.95615H12.0219C12.1797 8.95615 12.182 8.95616 12.1614 9.10714C12.0768 9.76596 11.9876 10.4248 11.9029 11.0813C11.8312 11.6319 11.7626 12.1824 11.697 12.733C11.6719 12.9434 11.6787 12.9434 11.4683 12.9434H8.26338V22.899C8.26338 22.979 8.26338 23.0591 8.26338 23.1392L4.11371 23.1369Z">
+                                    </path>
+                                </svg>
+                                <span class="usa-sr-only">NLM on Facebook</span>
+                            </a>
+                        
+
+                        
+                            <a href=https://www.youtube.com/user/NLMNIH class="ncbi-footer__social-icon ncbi-footer__social-icon--circled" target="_blank" rel="noreferrer noopener">
+                                <svg width="21"
+                                     height="15"
+                                     viewBox="0 0 21 15"
+                                     fill="none"
+                                     xmlns="http://www.w3.org/2000/svg"
+                                     focusable="false"
+                                     aria-hidden="true">
+                                    <path d="M19.2561 1.47914C18.9016 1.15888 18.5699 0.957569 17.2271 0.834039C15.5503 0.678484 13.2787 0.655608 11.563 0.65332H9.43556C7.71987 0.65332 5.4483 0.678484 3.77151 0.834039C2.43098 0.957569 2.097 1.15888 1.74242 1.47914C0.813665 2.32097 0.619221 4.62685 0.598633 6.89384C0.598633 7.31781 0.598633 7.74101 0.598633 8.16345C0.626084 10.4121 0.827391 12.686 1.74242 13.521C2.097 13.8412 2.4287 14.0425 3.77151 14.1661C5.4483 14.3216 7.71987 14.3445 9.43556 14.3468H11.563C13.2787 14.3468 15.5503 14.3216 17.2271 14.1661C18.5676 14.0425 18.9016 13.8412 19.2561 13.521C20.1712 12.6929 20.3725 10.451 20.3999 8.22064C20.3999 7.74025 20.3999 7.25986 20.3999 6.77946C20.3725 4.54907 20.1689 2.30724 19.2561 1.47914ZM8.55942 10.5311V4.65201L13.5601 7.50005L8.55942 10.5311Z"
+                                          fill="white" />
+                                </svg>
+                                <span class="usa-sr-only">NLM on YouTube</span>
+                            </a>
+                        
+                    </div>
+                </div>
+            
+
+            
+                <address class="ncbi-footer__address ncbi-footer__column">
+                    
+        <p>
+            <a class="usa-link usa-link--external"
+            href="https://www.google.com/maps/place/8600+Rockville+Pike,+Bethesda,+MD+20894/%4038.9959508,
+            -77.101021,17z/data%3D!3m1!4b1!4m5!3m4!1s0x89b7c95e25765ddb%3A0x19156f88b27635b8!8m2!3d38.9959508!
+            4d-77.0988323"
+            rel="noopener noreferrer" target="_blank">National Library of Medicine
+            <br/> 8600 Rockville Pike<br/> Bethesda, MD 20894</a>
+        </p>
+    
+                </address>
+            
+
+            
+                <ul class="usa-list usa-list--unstyled ncbi-footer__vertical-list ncbi-footer__column">
+                    
+                        <li class="ncbi-footer__vertical-list-item">
+                            
+
+
+
+
+
+
+
+
+
+    <a href="https://www.nlm.nih.gov/web_policies.html" class="usa-link  usa-link--alt ncbi-footer__link"  >
+        
+
+        
+            Web Policies
+        
+
+        
+    </a>
+
+
+                        </li>
+                    
+                        <li class="ncbi-footer__vertical-list-item">
+                            
+
+
+
+
+
+
+
+
+
+    <a href="https://www.nih.gov/institutes-nih/nih-office-director/office-communications-public-liaison/freedom-information-act-office" class="usa-link  usa-link--alt ncbi-footer__link"  >
+        
+
+        
+            FOIA
+        
+
+        
+    </a>
+
+
+                        </li>
+                    
+                        <li class="ncbi-footer__vertical-list-item">
+                            
+
+
+
+
+
+
+
+
+
+    <a href="https://www.hhs.gov/vulnerability-disclosure-policy/index.html" class="usa-link usa-link--external usa-link--alt ncbi-footer__link" rel="noreferrer noopener" target='_blank' >
+        
+
+        
+            HHS Vulnerability Disclosure
+        
+
+        
+    </a>
+
+
+                        </li>
+                    
+                </ul>
+            
+
+            
+                <ul class="usa-list usa-list--unstyled ncbi-footer__vertical-list ncbi-footer__column">
+                    
+                        <li class="ncbi-footer__vertical-list-item">
+                            
+
+
+
+
+
+
+
+
+
+    <a href="https://support.nlm.nih.gov/" class="usa-link  usa-link--alt ncbi-footer__link"  >
+        
+
+        
+            Help
+        
+
+        
+    </a>
+
+
+                        </li>
+                    
+                        <li class="ncbi-footer__vertical-list-item">
+                            
+
+
+
+
+
+
+
+
+
+    <a href="https://www.nlm.nih.gov/accessibility.html" class="usa-link  usa-link--alt ncbi-footer__link"  >
+        
+
+        
+            Accessibility
+        
+
+        
+    </a>
+
+
+                        </li>
+                    
+                        <li class="ncbi-footer__vertical-list-item">
+                            
+
+
+
+
+
+
+
+
+
+    <a href="https://www.nlm.nih.gov/careers/careers.html" class="usa-link  usa-link--alt ncbi-footer__link"  >
+        
+
+        
+            Careers
+        
+
+        
+    </a>
+
+
+                        </li>
+                    
+                </ul>
+            
+        </div>
+
+        
+            <div class="grid-row grid-col-12" data-testid="grid">
+                <ul class="ncbi-footer__bottom-links-list">
+                    
+                        <li class="ncbi-footer__bottom-list-item">
+                            
+
+
+
+
+
+
+
+
+
+    <a href="https://www.nlm.nih.gov/" class="usa-link  usa-link--alt ncbi-footer__link"  >
+        
+
+        
+            NLM
+        
+
+        
+    </a>
+
+
+                        </li>
+                    
+                        <li class="ncbi-footer__bottom-list-item">
+                            
+
+
+
+
+
+
+
+
+
+    <a href="https://www.nih.gov/" class="usa-link  usa-link--alt ncbi-footer__link"  >
+        
+
+        
+            NIH
+        
+
+        
+    </a>
+
+
+                        </li>
+                    
+                        <li class="ncbi-footer__bottom-list-item">
+                            
+
+
+
+
+
+
+
+
+
+    <a href="https://www.hhs.gov/" class="usa-link usa-link--external usa-link--alt ncbi-footer__link" rel="noreferrer noopener" target='_blank' >
+        
+
+        
+            HHS
+        
+
+        
+    </a>
+
+
+                        </li>
+                    
+                        <li class="ncbi-footer__bottom-list-item">
+                            
+
+
+
+
+
+
+
+
+
+    <a href="https://www.usa.gov/" class="usa-link usa-link--external usa-link--alt ncbi-footer__link" rel="noreferrer noopener" target='_blank' >
+        
+
+        
+            USA.gov
+        
+
+        
+    </a>
+
+
+                        </li>
+                    
+                </ul>
+            </div>
+        
+    </div>
+</footer>
+
+    
+
+
+        
+        
+    
+  <script  type="text/javascript" src="https://cdn.ncbi.nlm.nih.gov/core/pinger/pinger.js"> </script>
+
+
+    
+        
+
+<button class="back-to-top" data-ga-category="pagination" data-ga-action="back_to_top">
+    <label>Back to Top</label>
+    <img src="https://cdn.ncbi.nlm.nih.gov/pmc/pd-medc-pmc-cloudpmc-viewer/production/674d4f95/var/data/static/img/arrow_upward.svg" alt="back to top icon" class="usa-icon usa-icon--size-3 order-0 usa-icon--white" />
+</button>
+    
+
+
+        
+    
+    <div id="icon-container" style="display: none;"></div>
+    
+    
+        
+    <script type="application/javascript">
+    window.ncbi = window.ncbi || {};
+    window.ncbi.pmc = window.ncbi.pmc || {};
+    window.ncbi.pmc.options = {
+        logLevel: 'INFO',
+        
+        staticEndpoint: 'https://cdn.ncbi.nlm.nih.gov/pmc/pd-medc-pmc-cloudpmc-viewer/production/674d4f95/var/data/static/',
+        
+        citeCookieName: 'pmc-cf',
+    };
+</script>
+    <script type="module" crossorigin="" src="https://cdn.ncbi.nlm.nih.gov/pmc/pd-medc-pmc-cloudpmc-viewer/production/674d4f95/var/data/static/assets/base-Cp_Il6gk.js"></script>
+<link href="https://cdn.ncbi.nlm.nih.gov/pmc/pd-medc-pmc-cloudpmc-viewer/production/674d4f95/var/data/static/assets/vendor-Co8Vdmw2.js" type="text/javascript" crossorigin="anonymous" rel="modulepreload" as="script" />
+    
+    <script type="text/javascript" src="https://cdn.ncbi.nlm.nih.gov/core/jquery/jquery-3.6.0.min.js">&#xA0;</script>
+    <script type="text/javascript">
+        jQuery.getScript("https://cdn.ncbi.nlm.nih.gov/core/alerts/alerts.js", function () {
+            galert(['div.nav_and_browser', 'div.header', '#universal_header', '.usa-banner', 'body > *:nth-child(1)'])
+        });
+    </script>
+
+
+    <script type="text/javascript">var exports = {};</script>
+     <script src="https://cdn.ncbi.nlm.nih.gov/pmc/pd-medc-pmc-cloudpmc-viewer/production/674d4f95/var/data/static/CACHE/js/output.4e25b6297b38.js"></script>
+
+    <script type="module" crossorigin="" src="https://cdn.ncbi.nlm.nih.gov/pmc/pd-medc-pmc-cloudpmc-viewer/production/674d4f95/var/data/static/assets/article-BxyWTbsj.js"></script>
+<link href="https://cdn.ncbi.nlm.nih.gov/pmc/pd-medc-pmc-cloudpmc-viewer/production/674d4f95/var/data/static/assets/vendor-Co8Vdmw2.js" type="text/javascript" crossorigin="anonymous" rel="modulepreload" as="script" />
+<link href="https://cdn.ncbi.nlm.nih.gov/pmc/pd-medc-pmc-cloudpmc-viewer/production/674d4f95/var/data/static/assets/index-DXSA0fsx.js" type="text/javascript" crossorigin="anonymous" rel="modulepreload" as="script" />
+<link href="https://cdn.ncbi.nlm.nih.gov/pmc/pd-medc-pmc-cloudpmc-viewer/production/674d4f95/var/data/static/assets/secure-cookie-Br6x5jtB.js" type="text/javascript" crossorigin="anonymous" rel="modulepreload" as="script" />
+    
+    
+
+    </body>
+</html>

@@ -1,4 +1,9 @@
-import type { PracticeMode, PracticeRunMode, PublicAppConfig } from '@xqq-study/shared';
+import type {
+  PracticeMode,
+  PracticeRunMode,
+  PublicAppConfig,
+  PublicStructuredQuestionExplanation,
+} from '@xqq-study/shared';
 
 export interface User {
   id: number;
@@ -29,7 +34,7 @@ export interface QuestionOption {
   key: string;
   text: string;
   html: string;
-  isReference: boolean;
+  isReference?: boolean;
   /**
    * 选项专属图片列表,正常由后端填充,前端渲染时保留字段回退
    */
@@ -81,6 +86,7 @@ export interface StudyQuestion {
   answerHtml?: string;
   explanation?: string;
   explanationHtml?: string;
+  structuredExplanation?: PublicStructuredQuestionExplanation;
 }
 
 export type WrongBookCategory = 'all' | 'today' | 'repeated' | 'dueReview' | 'mastered' | 'highFrequency';

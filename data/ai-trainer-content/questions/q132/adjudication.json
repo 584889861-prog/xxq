@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 132,
+  "inputContentHash": "sha256:eaf91b5aaf03d66cf4afa34c99417f5355ded216a8af7634b0cd1008ad08cbd7",
+  "authorAgent": "author:q132-log-collection-20260716",
+  "reviewerAgent": "reviewer:q132-zero-contact-blind-20260716",
+  "adjudicatorAgent": "adjudicator:q132-fresh-third-party-20260716",
+  "analysisContentHash": "sha256:447c26d900132e74fc8244fc4cefdaee5bddfe909073835436c363f571b7c9af",
+  "reviewContentHash": "sha256:765372fbf45a13d543d25c70ba1490908e584b8426f3ee9b7e418521262dbd78",
+  "issueSummary": "题干询问日志数据采集系统不常用技术，但未限定系统边界或教材年代。狭义Flume式采集系统中数据分析是下游；现代Kafka/Flink事件流平台可把流式处理纳入平台，B与D均存在合理语境。",
+  "competingAnswers": [
+    {"role":"source","answer":"D","rationale":"输入封存的历史答案为D，反映旧教材可能把流式处理视为采集系统外。"},
+    {"role":"author","answer":null,"rationale":"作者基于Flume、Kafka与Flink证据判定边界未限定，无法给出唯一计分答案。"},
+    {"role":"reviewer","answer":"B","rationale":"盲审按狭义采集职责判断数据分析属于采集后的下游消费。"}
+  ],
+  "decision": {
+    "status":"ambiguous",
+    "originalAnswer":"D",
+    "finalAnswer":null,
+    "gradingAnswer":null,
+    "correction":{"required":false,"originalAnswer":"D","newAnswer":null,"reason":null,"evidenceIds":[]},
+    "rationale":"维持ambiguous并将gradingAnswer置空。Apache Flume官方定义为收集、聚合和移动日志，Source-Channel-Sink的Sink写入外部仓库或下一Agent（q132-evidence-01/02），支持狭义系统中B为下游分析。另一方面，Kafka官方将自身定义为事件流平台并提供Kafka Streams流处理API，Flink官方定义为对有界/无界数据流进行有状态计算（q132-evidence-03/04），说明现代平台边界可包含D。题干没有限定Flume式狭义边界或年代，B与D均可成立，不能安全地唯一裁决。"
+  },
+  "adjudicationGates":{"agentIdentitySeparated":true,"evidenceSufficient":true,"questionHasUniqueAnswer":false,"correctionAuditComplete":true},
+  "resolvedAt":"2026-07-16T16:00:00+08:00"
+}

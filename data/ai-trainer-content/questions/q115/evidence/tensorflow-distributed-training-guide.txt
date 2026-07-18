@@ -1,0 +1,20 @@
+Source: Distributed training with TensorFlow
+Publisher: TensorFlow
+URL: https://www.tensorflow.org/guide/distributed_training?hl=en
+Retrieved: 2026-07-16T07:34:11.1251859+08:00
+
+Overview
+tf.distribute.Strategy is a TensorFlow API to distribute training across multiple GPUs, multiple machines, or TPUs.
+
+Types of strategies
+Some of these axes are: Synchronous vs asynchronous training: These are two common ways of distributing training with data parallelism.
+In sync training, all workers train over different slices of input data in sync, and aggregating gradients at each step.
+In async training, all workers are independently training over the input data and updating variables asynchronously.
+Typically sync training is supported via all-reduce and async through parameter server architecture.
+
+Hardware platform
+Hardware platform: You may want to scale your training onto multiple GPUs on one machine, or multiple machines in a network (with 0 or more GPUs each), or on Cloud TPUs.
+
+All-reduce
+All-reduce aggregates tensors across all the devices by adding them up, and makes them available on each device.
+

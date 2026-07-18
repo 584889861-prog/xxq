@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 120,
+  "inputContentHash": "sha256:750247dfe138a8096d4d5e3cbc9f4f8c57a691a319c022738db9f5a19701e94e",
+  "reviewerAgent": "reviewer:q120-zero-contact-blind-20260716",
+  "reviewStage": "blind-independent-answer",
+  "independentAnswer": null,
+  "confidence": "high",
+  "rationale": "题面没有定义“TensorFlow 计算图的步骤”所采用的分类。常见图工作流是构建或跟踪计算图并执行，但四个选项均未明确对应这一标准流程；“变换”至多是图中可表达的一类运算，识别和分析也可作为图内计算任务，“创建源”则不是题面已定义的 TensorFlow 计算图术语。因此现有信息不足以形成唯一答案。",
+  "uncertaintyReasons": [
+    "题干缺少对“步骤”的定义、上下文或所依据流程，无法判断是在问图的构建与执行、数据管道阶段，还是某种非标准教材分类。",
+    "若把“变换”理解为张量变换，C 可以是图内运算；但识别和分析也能由计算图实现，故该解释不能建立 C 的唯一性。",
+    "B“创建源”没有说明“源”指数据源、源节点还是源代码，不能据此推断为标准计算图步骤。"
+  ],
+  "blindReviewDeclaration": {
+    "authorAnalysisRead": false,
+    "authorIdentityKnown": false,
+    "allowedInputs": [
+      "question",
+      "questionType",
+      "options"
+    ]
+  },
+  "createdAt": "2026-07-16T07:34:55.5907496+08:00"
+}

@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 213,
+  "inputContentHash": "sha256:1a2bc474883be60bba3eed2676d27ee114f804ed52d882f62b90c7fe21cf826b",
+  "authorAgent": "author:q213-rfc4180-csv-delimiter",
+  "classification": {
+    "chapter": "数据文件格式",
+    "knowledgePoint": "CSV字段分隔、引用与转义",
+    "secondaryChapter": "RFC 4180记录语法与方言边界",
+    "difficulty": "容易",
+    "tags": ["CSV", "逗号", "RFC 4180", "DQUOTE", "转义", "CRLF", "字段解析"]
+  },
+  "answerDecision": {
+    "originalAnswer": "A",
+    "proposedAnswer": "A",
+    "gradingAnswer": "A",
+    "status": "confirmed",
+    "reason": "RFC 4180明确规定记录中的字段由commas分隔，并用ABNF写成record = field *(COMMA field)，COMMA的码位是%x2C。双引号用于包围含逗号、换行或双引号的字段，字段内引号以两个双引号转义，并不是字段分隔符。因此A逗号唯一正确。",
+    "correction": {"required": false, "originalAnswer": "A", "newAnswer": "A", "reason": null, "evidenceIds": []}
+  },
+  "explanation": {
+    "examPoint": "区分CSV的字段分隔符COMMA、记录结束符CRLF和字段限定/转义符DQUOTE。",
+    "reasoningSteps": [
+      "CSV全称Comma-Separated Values，普通记录name,city,note通过逗号把一行切成三个字段。",
+      "RFC 4180的ABNF把记录定义为一个field后跟零个或多个COMMA+field，直接确定逗号的语法角色。",
+      "当字段内容本身包含逗号时，例如\"Beijing, China\"，必须用双引号包住整个字段；内部逗号此时是数据，不是分隔。",
+      "字段含换行或双引号时也需要引用；引用字段中的一个字面双引号写成两个连续双引号。",
+      "解析器必须维护是否处于quoted field的状态，只有字段外的逗号才结束当前字段。",
+      "TSV使用Tab、部分地区软件使用分号是其它分隔方言，不改变标准CSV题目中A的结论。"
+    ],
+    "terminology": [
+      {"term": "CSV", "definition": "以记录和字段组织表格数据、标准形式用逗号分隔字段的文本格式。", "mechanism": "一行通常表示一条记录，字段按顺序解析，首行可作为表头。", "boundary": "不同软件存在分号或Tab方言，交换数据时应明确dialect和编码。", "relatedConcepts": ["text/csv", "record", "field", "header", "dialect"]},
+      {"term": "字段分隔符COMMA", "definition": "在非引用状态下结束当前字段并开始下一字段的逗号字符。", "mechanism": "RFC ABNF定义COMMA=%x2C，record由field和重复的COMMA field组成。", "boundary": "引用字段内部的逗号属于字段内容，不能切列。", "relatedConcepts": ["delimiter", "%x2C", "parser state", "column"]},
+      {"term": "字段限定符DQUOTE", "definition": "用双引号包围可能含逗号、换行或引号的完整字段。", "mechanism": "进入引用状态后，逗号和换行被当作普通内容，闭合双引号后才恢复结构语义。", "boundary": "双引号不是字段分隔符，不能因每个字段常被引号包围就选择D。", "relatedConcepts": ["quoted field", "%x22", "enclosure", "CRLF"]},
+      {"term": "双引号转义", "definition": "引用字段内部用两个连续双引号表示一个字面双引号。", "mechanism": "解析器在quoted state读到DQUOTE DQUOTE时输出一个引号并保持字段状态。", "boundary": "反斜杠转义不是RFC 4180的字段内引号规则。", "relatedConcepts": ["2DQUOTE", "escape", "state machine", "literal quote"]}
+    ],
+    "optionAnalyses": [
+      {"optionKey": "A", "conclusion": "correct", "reason": "RFC 4180直接规定字段由逗号分隔，ABNF中的COMMA=%x2C。"},
+      {"optionKey": "B", "conclusion": "incorrect", "reason": "句号没有CSV结构语义，只可能作为普通字段内容或小数点。"},
+      {"optionKey": "C", "conclusion": "incorrect", "reason": "单引号在RFC 4180中没有字段限定或分隔的特殊语义。"},
+      {"optionKey": "D", "conclusion": "incorrect", "reason": "双引号负责限定和转义特殊字段，字段之间仍由引号外的逗号分隔。"}
+    ],
+    "relatedKnowledgePoints": ["RFC 4180", "ABNF", "text/csv", "CRLF", "Quoted field", "Double quote escaping", "CSV dialect", "TSV", "字符编码", "流式解析"],
+    "commonPitfalls": ["看到每个字段都带双引号就误把双引号当分隔符。", "按所有逗号简单split，破坏含逗号的引用字段。", "用反斜杠转义字段内双引号。", "忽略字段内换行需要状态机解析。", "把分号或Tab方言当成标准CSV定义。"],
+    "memoryAid": "CSV的C就是Comma；逗号切列，双引号包住特殊字段，两个引号还原一个，所以选A。"
+  },
+  "evidence": [
+    {"evidenceId": "q213-evidence-01", "sourceId": "ietf-rfc4180-q213", "evidenceUse": "answer-fact", "sourceUrl": "https://datatracker.ietf.org/doc/html/rfc4180", "locator": {"kind": "page", "pageNumber": 3, "sectionTitle": "Section 2, item 4"}, "excerpt": "fields, separated by commas", "excerptSha256": "sha256:fe4a5e95fde9f25d9eaf657560480f826d4b5808ea426d776bbf33ae58d3affd", "sourceArtifactSha256": "sha256:1836c2da805e98955db009572646deffc516567dfa6a16294b8df483bfa00f95", "localRelativePath": "data/ai-trainer-content/questions/q213/evidence/rfc4180-csv-delimiter.txt", "retrievedAt": "2026-07-17T00:00:00Z", "usageBoundary": "用于RFC 4180常见格式；现实软件方言可能使用其它分隔符。", "supportsClaims": ["A逗号是标准CSV字段分隔符", "B/C/D不是分隔符"]},
+    {"evidenceId": "q213-evidence-02", "sourceId": "ietf-rfc4180-q213", "evidenceUse": "answer-fact", "sourceUrl": "https://datatracker.ietf.org/doc/html/rfc4180", "locator": {"kind": "page", "pageNumber": 3, "sectionTitle": "ABNF grammar"}, "excerpt": "record = field *(COMMA field)", "excerptSha256": "sha256:6d59674f11d5550c5545cc31868c77ab6ed0b5caccb05d8606f5137d1b408fa9", "sourceArtifactSha256": "sha256:1836c2da805e98955db009572646deffc516567dfa6a16294b8df483bfa00f95", "localRelativePath": "data/ai-trainer-content/questions/q213/evidence/rfc4180-csv-delimiter.txt", "retrievedAt": "2026-07-17T00:00:00Z", "usageBoundary": "语法用于记录内字段结构，不涵盖所有CSV实现的容错行为。", "supportsClaims": ["逗号连接相邻字段", "字段解析需要识别结构状态"]},
+    {"evidenceId": "q213-evidence-03", "sourceId": "ietf-rfc4180-q213", "evidenceUse": "curriculum-scope", "sourceUrl": "https://datatracker.ietf.org/doc/html/rfc4180", "locator": {"kind": "page", "pageNumber": 3, "sectionTitle": "Section 2, item 6"}, "excerpt": "Fields containing line breaks (CRLF), double quotes, and commas should be enclosed in double-quotes.", "excerptSha256": "sha256:f3b6cc749cdd886f99953187adf1ed82f1e846787424775de938859f39f5ed36", "sourceArtifactSha256": "sha256:1836c2da805e98955db009572646deffc516567dfa6a16294b8df483bfa00f95", "localRelativePath": "data/ai-trainer-content/questions/q213/evidence/rfc4180-csv-delimiter.txt", "retrievedAt": "2026-07-17T00:00:00Z", "usageBoundary": "用于双引号限定符边界；双引号不是字段分隔。", "supportsClaims": ["D负责引用特殊字段", "字段内部逗号不会切列"]}
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {"concept": "普通记录分列", "teachingPurpose": "看见逗号和CRLF各自作用。", "visualElement": "CSV表格、原文和绿色列边界。"},
+      {"concept": "特殊字段", "teachingPurpose": "理解含逗号、换行和引号如何引用。", "visualElement": "三个quoted field逐字符示例。"},
+      {"concept": "解析状态机", "teachingPurpose": "避免直接split造成错列。", "visualElement": "S0—S3状态、closing quote和转义路径。"},
+      {"concept": "唯一答案", "teachingPurpose": "纠正双引号视觉误读。", "visualElement": "A唯一绿色勾，D橙色说明并明确本题不选。"}
+    ],
+    "retrievalDecision": {"searched": true, "candidates": [{"sourceUrl": "https://datatracker.ietf.org/doc/html/rfc4180", "decision": "rejected", "reason": "RFC提供权威语法但没有中文逐字符状态机、特殊字段和A-D同屏教学图。"}], "rejectionSummary": "RFC用于定义和ABNF证据，另生成普通记录、引用字段、状态机、方言与选项对照板书；并二次修图确保D不被误读为答案。"},
+    "coursewareSource": null,
+    "generatedSource": {"promptVersion": "ai-board-v1", "promptRelativePath": "data/ai-trainer-content/questions/q213/visuals/prompt-v1.txt", "sourceAssetPath": "data/ai-trainer-content/questions/q213/visuals/teaching-source.png", "sourceAssetSha256": "sha256:af8ebf97c1752b3ea7e47752224b909c1ac9b359784f22311b3b467a5c163c24", "requiredStructures": ["flow", "process", "comparison", "data-relationship", "relationships", "arrows"]},
+    "publishedWebpPath": "data/raw/images/ai-trainer-q213-teaching.webp",
+    "publishedWebpSha256": "sha256:4e4b0c075306a3f59c7fca6bf961911be09dc01dba9537b3b94ac4c27d052975",
+    "instructionalSummary": "用RFC语法、特殊字段和逐字符状态机说明A逗号分隔、D双引号仅限定与转义。"
+  },
+  "createdAt": "2026-07-17T00:00:00Z"
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 142,
+  "inputContentHash": "sha256:e3e8ec9f6bb65a0995ef752ca7a7278342ab50a23a0893bd275ad8228bbdabb8",
+  "authorAgent": "author:q142-imputation",
+  "reviewerAgent": "reviewer:q142-zero-contact-blind-20260716",
+  "reviewedContentHash": "sha256:296f016a3b660c3cc59a1bfda83b04a1f3f1142bc2785553b0c6c7fbd320e8d7",
+  "independentAnswerDocumentHash": "sha256:e9c31505faaa2daeb4836cd23a6c5a37c9e6ac463169bd7b27548fae16268ea8",
+  "independentAnswer": "B",
+  "authorProposedAnswer": "B",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "analysis 与封存盲审输入哈希一致。"},
+    "questionNumberMatches": {"passed": true, "notes": "所有文档题号均为142。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "作者与盲审代理身份分离，声明未读取作者分析。"},
+    "optionCoverageComplete": {"passed": true, "notes": "A删除为条件性策略，B插补正确，C变换和D标注不处理遗漏值。"},
+    "terminologyComplete": {"passed": true, "notes": "缺失机制、插补及四选项边界均有定义与边界。"},
+    "evidenceTraceable": {"passed": true, "notes": "证据含 evidenceId、官方来源、定位及摘录哈希。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "scikit-learn/IBM证据直接支持插补、MCAR/MAR及方法说明。"},
+    "visualConceptBound": {"passed": true, "notes": "板书绑定缺失机制决策、选项比较及防泄漏流程。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "提示词、源图和WebP资产及哈希均登记。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "图示流程和箭头正确表达插补主路径及选项边界。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "独立答案、作者答案和计分答案均为B。"},
+    "correctionAuditComplete": {"passed": true, "notes": "原答案已确认，无需纠错。"},
+    "noUnsafeContent": {"passed": true, "notes": "未发现不安全内容、敏感信息或不安全链接。"}
+  },
+  "findings": [],
+  "verdict": {"status": "approved", "gradingAnswer": "B", "reason": "盲审与作者答案一致；数据插补定义、MCAR/MAR条件、选项边界、防泄漏说明及证据和视觉资产均通过复核。", "requiredActions": []},
+  "reviewedAt": "2026-07-16T18:55:00+08:00"
+}

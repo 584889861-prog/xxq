@@ -1,0 +1,18 @@
+第212题证据包：Windows双击.docx与默认应用关联
+
+来源1：Microsoft Support — Common file name extensions in Windows
+URL：https://support.microsoft.com/en-US/Windows/Experience/Storage-FileManagement/common-file-name-extensions-in-windows
+定位：File name extensions / Common file name extensions
+摘录1：the docx extension tells your computer that Microsoft Word can open the file
+摘录2：Most file name extensions are compatible with more than one program that you have installed.
+核验说明：.docx是Microsoft Word文档，Word能打开它；但扩展名可以由多个已安装程序处理。
+
+来源2：Microsoft Support — Change default apps in Windows
+URL：https://support.microsoft.com/en-us/windows/change-default-apps-in-windows
+定位：Change the default app for a file type
+摘录：You can choose which app can open that file or link type.
+核验说明：Windows双击文件调用当前文件类型关联的默认应用，用户可以更改.docx的关联。
+
+条件分支：若Word已安装且.docx默认关联Word，双击直接在Word打开，课程预期C；若关联被改为其他兼容程序，则调用该程序；若没有可用默认应用，可能进入“打开方式”选择。题干未声明关联状态，因此历史C可保留但开放语义不唯一。
+
+结论：按常见默认环境是C；严格系统语义应判条件不足，不把D绝对判错。

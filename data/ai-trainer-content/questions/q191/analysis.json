@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 191,
+  "inputContentHash": "sha256:8f1c01cf72932f8f5d392e016937bad98eb9e926d8fb6f9af6c6391bc3f1d603",
+  "authorAgent": "author:q191-dfs-open-lifo-stack",
+  "classification": {"chapter": "人工智能搜索", "knowledgePoint": "深度优先搜索的OPEN表", "secondaryChapter": "栈、队列、优先队列与图搜索去重", "difficulty": "容易", "tags": ["DFS", "OPEN表", "frontier", "栈", "LIFO", "BFS", "优先队列"]},
+  "answerDecision": {
+    "originalAnswer": "B", "proposedAnswer": "B", "gradingAnswer": "B", "status": "confirmed",
+    "reason": "Berkeley CS188明确说明DFS的frontier要让最近加入的对象优先，因此使用LIFO栈；Stanford课程表也直接对应DFS=Stack、BFS=Queue、Dijkstra/A*=Priority Queue。传统AI术语OPEN表与frontier/todo集合均指已生成但尚未展开的结点集合。A产生BFS，C属于UCS/最佳优先/A*，D不是标准DFS，所以B唯一正确。",
+    "correction": {"required": false, "originalAnswer": "B", "newAnswer": "B", "reason": null, "evidenceIds": []}
+  },
+  "explanation": {
+    "examPoint": "掌握搜索策略本质上由OPEN/frontier的取出规则决定：DFS使用后进先出的栈，并能与BFS和最佳优先搜索区分。",
+    "reasoningSteps": [
+      "OPEN表保存已经生成、尚未展开的结点；每轮从OPEN取出一个结点做目标测试和后继扩展。",
+      "DFS要继续沿当前分支走向更深处，因此刚生成的深层后继必须比更早等待的兄弟结点先被取出。",
+      "把后继压入栈顶，再从栈顶弹出，正好实现‘最后进入、最先离开’的LIFO规则，对应B‘先进后出’。",
+      "若用FIFO队列，较早进入的浅层结点先展开，算法行为变成BFS；因此A不是DFS。",
+      "若按路径代价g、启发式h或评价函数f重排OPEN，则是UCS、贪心最佳优先或A*一类优先队列策略，对应C而非DFS。",
+      "图搜索还需explored/seen集合防止环和重复状态；递归实现可不显式命名OPEN，但程序调用栈仍提供LIFO语义。"
+    ],
+    "terminology": [
+      {"term": "OPEN表", "definition": "存放已生成但尚未被展开的候选结点的集合，也常称frontier或todo list。", "mechanism": "搜索循环不断按策略取出结点、测试目标并把后继加入OPEN。", "boundary": "OPEN的容器类型决定展开顺序，但完整性和最优性还依赖图、代价和去重规则。", "relatedConcepts": ["frontier", "结点扩展", "CLOSED表", "搜索策略"]},
+      {"term": "LIFO栈", "definition": "最后压入的元素最先弹出的线性数据结构。", "mechanism": "PUSH把后继放到栈顶，POP取走栈顶，使最新生成的深结点先展开。", "boundary": "兄弟结点的具体访问左右顺序还取决于后继压栈顺序。", "relatedConcepts": ["push", "pop", "栈顶", "调用栈"]},
+      {"term": "深度优先搜索", "definition": "优先展开当前frontier中最深结点的无信息搜索策略。", "mechanism": "借助显式栈或递归调用栈持续深入一条分支，无法继续时回溯。", "boundary": "树搜索遇到无限深度或环可能不完备，且一般不保证最短/最低代价解。", "relatedConcepts": ["回溯", "递归", "深度限制", "迭代加深"]},
+      {"term": "图搜索去重", "definition": "用explored/seen集合记录已处理状态，避免重复扩展和环。", "mechanism": "生成或弹出结点时检查状态是否出现过，重复状态被跳过或按代价规则更新。", "boundary": "何时标记seen会影响重复入栈和某些路径性质，但不改变DFS的LIFO取出规则。", "relatedConcepts": ["CLOSED表", "visited", "环检测", "重复状态"]}
+    ],
+    "optionAnalyses": [
+      {"optionKey": "A", "conclusion": "incorrect", "reason": "先进先出是FIFO队列，会先展开较早生成的浅层结点，对应广度优先搜索。"},
+      {"optionKey": "B", "conclusion": "correct", "reason": "先进后出即LIFO栈，使最近生成的深层后继最先展开，直接实现深度优先策略。"},
+      {"optionKey": "C", "conclusion": "incorrect", "reason": "根据g/h/f等估价函数重排是优先队列策略，属于一致代价、贪心最佳优先或A*。"},
+      {"optionKey": "D", "conclusion": "incorrect", "reason": "随机取出不能保证沿当前分支优先深入，不是标准DFS定义。"}
+    ],
+    "relatedKnowledgePoints": ["BFS", "UCS", "贪心最佳优先", "A*", "CLOSED表", "递归", "回溯", "深度限制搜索", "迭代加深DFS", "完整性与最优性"],
+    "commonPitfalls": ["把‘先进后出’误读成先进入的先处理。", "只记栈，不理解最新深结点为何先展开。", "把CLOSED/seen集合与OPEN容器混为一谈。", "看到递归代码没有显式OPEN，就误以为它不是栈语义。"],
+    "memoryAid": "Depth First：新来的深结点先处理；最后压入、最先弹出，所以选B先进后出。"
+  },
+  "evidence": [
+    {"evidenceId": "q191-evidence-01", "sourceId": "berkeley-cs188-dfs-q191", "evidenceUse": "answer-fact", "sourceUrl": "https://inst.eecs.berkeley.edu/~cs188/textbook/search/uninformed.html", "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "1.3.1 Depth-First Search"}, "excerpt": "A last-in, first-out (LIFO) stack does exactly this, and is what is traditionally used to represent the frontier when implementing DFS.", "excerptSha256": "sha256:259c872eddab7bc6bc63f35a5e868d8659545d902f37cbc4889361195ed128d8", "sourceArtifactSha256": "sha256:a65af7a83b397018eed11f045cf7acfa50b9bebb7718d1c2c48b8cc3399f5006", "localRelativePath": "data/ai-trainer-content/questions/q191/evidence/dfs-open-stack.txt", "retrievedAt": "2026-07-17T00:00:00Z", "usageBoundary": "课程称frontier；传统OPEN表为同类待展开集合。", "supportsClaims": ["DFS使用LIFO栈", "B唯一符合"]},
+    {"evidenceId": "q191-evidence-02", "sourceId": "berkeley-cs188-dfs-q191", "evidenceUse": "answer-fact", "sourceUrl": "https://inst.eecs.berkeley.edu/~cs188/textbook/search/uninformed.html", "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "1.3.2 Breadth-First Search"}, "excerpt": "For this, BFS uses a first-in, first-out (FIFO) queue, which does exactly this.", "excerptSha256": "sha256:9a6ee062294023074330a9bfc1c7aa590b05c3b039a068de34d675c24f5e769a", "sourceArtifactSha256": "sha256:a65af7a83b397018eed11f045cf7acfa50b9bebb7718d1c2c48b8cc3399f5006", "localRelativePath": "data/ai-trainer-content/questions/q191/evidence/dfs-open-stack.txt", "retrievedAt": "2026-07-17T00:00:00Z", "usageBoundary": "等边权时BFS有额外最短步数性质，但这里只用于容器对比。", "supportsClaims": ["A对应BFS", "FIFO不是DFS"]},
+    {"evidenceId": "q191-evidence-03", "sourceId": "berkeley-cs188-dfs-q191", "evidenceUse": "curriculum-scope", "sourceUrl": "https://inst.eecs.berkeley.edu/~cs188/textbook/search/uninformed.html", "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "1.3.3 Uniform Cost Search"}, "excerpt": "To represent the frontier for UCS, the choice is usually a heap-based priority queue.", "excerptSha256": "sha256:570eb9dc08863522e9820e4ddb2aa4461763d8a096669e69377b5c3dd939c534", "sourceArtifactSha256": "sha256:a65af7a83b397018eed11f045cf7acfa50b9bebb7718d1c2c48b8cc3399f5006", "localRelativePath": "data/ai-trainer-content/questions/q191/evidence/dfs-open-stack.txt", "retrievedAt": "2026-07-17T00:00:00Z", "usageBoundary": "UCS按路径代价g排序；贪心/A*分别使用h或f等不同优先级。", "supportsClaims": ["C描述优先队列类策略", "按估价重排不是DFS"]},
+    {"evidenceId": "q191-evidence-04", "sourceId": "stanford-cs106b-search-q191", "evidenceUse": "curriculum-scope", "sourceUrl": "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1164/handouts/search.html", "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "Think about the todo-list collection"}, "excerpt": "The fundamental difference between Depth First Search, Breadth First Search, Dijkstra and A Star is the collection used to represent the “todo” list of paths to process.", "excerptSha256": "sha256:2a0045da7ca5bddd0155b9c16b2e4ba6f2476d3523987422522c3906510d14e7", "sourceArtifactSha256": "sha256:a65af7a83b397018eed11f045cf7acfa50b9bebb7718d1c2c48b8cc3399f5006", "localRelativePath": "data/ai-trainer-content/questions/q191/evidence/dfs-open-stack.txt", "retrievedAt": "2026-07-17T00:00:00Z", "usageBoundary": "容器差异解释展开顺序；最优性还需要边权和启发式条件。", "supportsClaims": ["搜索策略由待处理集合纪律区分", "栈/队列/优先队列不能混用"]}
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {"concept": "DFS路径与栈快照", "teachingPurpose": "让先进后出的出入顺序可见。", "visualElement": "S→B→D→G搜索树和五步TOP栈快照。"},
+      {"concept": "搜索容器对比", "teachingPurpose": "逐项区分A/B/C/D并绑定真实选项键。", "visualElement": "B-DFS栈、A-BFS队列、C-优先队列、D-随机四行表。"},
+      {"concept": "树搜索与图搜索边界", "teachingPurpose": "解释环、seen集合和递归调用栈。", "visualElement": "A↔B环、explored剪枝和调用栈帧。"}
+    ],
+    "retrievalDecision": {"searched": true, "candidates": [{"sourceUrl": "https://inst.eecs.berkeley.edu/~cs188/textbook/search/uninformed.html", "decision": "rejected", "reason": "课程页面图文分散，不能单屏展示中文选项键、连续栈快照和图搜索边界。"}, {"sourceUrl": "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1164/handouts/search.html", "decision": "rejected", "reason": "交互讲义无法直接作为静态中文题解图，且不含本题原选项。"}], "rejectionSummary": "高校课程用于定义证据，另生成横版搜索树、栈快照、容器对比和去重板书。"},
+    "coursewareSource": null,
+    "generatedSource": {"promptVersion": "ai-board-v1", "promptRelativePath": "data/ai-trainer-content/questions/q191/visuals/prompt-v1.txt", "sourceAssetPath": "data/ai-trainer-content/questions/q191/visuals/teaching-source.png", "sourceAssetSha256": "sha256:a69658bd95a770900f916f59f5c444ec05e4b60b00f41e68704506d0eace2518", "requiredStructures": ["flow", "process", "comparison", "data-relationship", "relationships", "arrows"]},
+    "publishedWebpPath": "data/raw/images/ai-trainer-q191-teaching.webp",
+    "publishedWebpSha256": "sha256:b82d3e34b84e10dcf0583494a05645283e1ad561eb3b926d28da459de111b79d",
+    "instructionalSummary": "用搜索树、连续栈快照、真实选项键容器表与去重边界确认B。"
+  },
+  "createdAt": "2026-07-17T00:00:00Z"
+}

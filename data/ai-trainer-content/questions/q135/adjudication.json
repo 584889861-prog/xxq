@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 135,
+  "inputContentHash": "sha256:2a3a260e1cd769053ad373f713e9d1957bf2bf7db609ec2f2877d18b922f3a70",
+  "authorAgent": "author:q135-content-20260716",
+  "reviewerAgent": "reviewer:q135-zero-contact-blind-20260716",
+  "adjudicatorAgent": "adjudicator:q135-third-party-20260716",
+  "analysisContentHash": "sha256:3735fcaeb1b42db9378c17fee244119d6f1f5249daeb9768f83742ee69d212de",
+  "reviewContentHash": "sha256:d7800b7248459dd3c986c161ccb45136b392690370b5846736b006595094a2d3",
+  "issueSummary": "源答案为C，盲审独立答案为D。现代 scikit-learn 官方预处理 API 正式支持标准化、离散化、函数变换和独热编码，故广义预处理下A-D均常见；按狭义连续数值变换分类则A/B/C同组、D为类别编码。题干未定义‘数据变换’范围及‘常见’频率口径，无法唯一判定。",
+  "competingAnswers": [
+    {"role": "source", "answer": "C", "rationale": "原题来源答案键为C。"},
+    {"role": "author", "answer": null, "rationale": "作者分析认定A-D均有正规预处理组件，但狭义数值变换将D视为异类，题干口径不足，保留歧义。"},
+    {"role": "reviewer", "answer": "D", "rationale": "盲审按传统教材狭义分类选择D，同时指出现代广义预处理语境下独热编码同样常见。"}
+  ],
+  "decision": {
+    "status": "ambiguous",
+    "originalAnswer": "C",
+    "finalAnswer": null,
+    "gradingAnswer": null,
+    "correction": {"required": false, "originalAnswer": "C", "newAnswer": null, "reason": null, "evidenceIds": []},
+    "rationale": "证据链哈希与当前 analysis/review 规范化内容一致。官方 API 证据明确四者均为正式预处理方法；但题干‘数据变换’可狭义限定连续数值变换，也可广义涵盖类别编码，且‘常见’无频率标准。因此源答案C与盲审D均依赖未声明口径，问题不具唯一评分答案，保持ambiguous并将finalAnswer、gradingAnswer置null。"
+  },
+  "adjudicationGates": {
+    "agentIdentitySeparated": true,
+    "evidenceSufficient": true,
+    "questionHasUniqueAnswer": false,
+    "correctionAuditComplete": true
+  },
+  "resolvedAt": "2026-07-16T18:00:00+08:00"
+}

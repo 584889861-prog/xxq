@@ -1,0 +1,495 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 71,
+  "inputContentHash": "sha256:b17d1cbd0a1b050578d1809807ff14c8e4b38ebf9f091f3e71f8769bb183fccd",
+  "authorAgent": "author:q071-strict-blind",
+  "reviewerAgent": "reviewer:q071-fresh-blind-20260715",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "B",
+  "authorAnswer": "B",
+  "reviewerAnswer": "B",
+  "finalAnswer": "B",
+  "gradingAnswer": "B",
+  "correction": {
+    "required": false,
+    "originalAnswer": "B",
+    "newAnswer": "B",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "人工智能训练师综合知识",
+    "knowledgePoint": "ETL 任务调度策略",
+    "secondaryChapter": "ETL 工作流与控制流",
+    "difficulty": "中等",
+    "tags": [
+      "ETL",
+      "任务调度",
+      "条件驱动",
+      "控制流",
+      "依赖关系"
+    ]
+  },
+  "explanation": {
+    "examPoint": "辨别 ETL 的调度控制层与数据处理层。调度策略回答“何时或是否启动任务”，抽取、转换、加工回答“任务启动后对数据做什么”。",
+    "reasoningSteps": [
+      "先抓住题干中的“任务调度算法”和“策略”：考查对象是工作流控制，而不是某个数据处理步骤。",
+      "在控制流中，调度器会检查可判定前置条件，例如时间是否到点、上游依赖是否完成、前序结果是成功还是失败、数据与资源是否就绪；条件满足才触发相应后继任务，否则等待、跳过或进入失败处理。",
+      "Pentaho 的 Job hop 明确把执行顺序与条件绑定到前一 Job entry 的结果；Airflow 同样在依赖完成后触发任务，并支持按 timetable、cron 或 timedelta 创建运行。这些实现都符合广义的条件驱动。",
+      "Microsoft 对 control flow 与 data flow 的区分表明，前置约束负责安排任务顺序，而抽取、转换、装载发生在 data flow task 内。由此 A、C、D 属于处理内容，只有 B 属于调度策略。",
+      "结论是 B。其唯一性来自选项层级，而不是断言时间驱动、依赖驱动或状态驱动彼此排斥；它们都可作为条件驱动的具体触发条件。"
+    ],
+    "terminology": [
+      {
+        "term": "条件驱动调度",
+        "definition": "调度器依据预先定义且可判定的条件，决定任务是否进入可执行状态以及走哪条后继分支。",
+        "mechanism": "常见条件包括时间窗口、依赖完成、前序成功或失败、数据到达、资源可用和人工或事件信号。条件满足时触发任务，不满足时等待或跳过，异常时进入告警、重试或补偿分支。",
+        "boundary": "这是对调度控制机制的概括，不是所有 ETL 产品统一使用的专有算法名；时间驱动、依赖驱动和状态驱动可以视为不同条件来源。",
+        "relatedConcepts": [
+          "触发规则",
+          "前置条件",
+          "任务状态",
+          "时间表",
+          "重试策略"
+        ]
+      },
+      {
+        "term": "控制流",
+        "definition": "控制流负责组织任务的执行顺序、依赖、分支及失败路径。",
+        "mechanism": "任务节点通过有向依赖或 hop 相连，调度器根据前序结果和约束选择可执行节点，形成触发、等待、跳过或失败处理路径。",
+        "boundary": "控制流关注任务编排；它不等同于记录在节点之间如何被抽取、转换或装载的数据流。",
+        "relatedConcepts": [
+          "DAG",
+          "依赖关系",
+          "Job hop",
+          "成功分支",
+          "失败分支"
+        ]
+      },
+      {
+        "term": "数据流",
+        "definition": "数据流描述数据在抽取、转换、装载或其他加工步骤中的移动和处理。",
+        "mechanism": "数据从来源进入处理节点，经过过滤、清洗、转换、聚合等操作后写入目标；多个处理步骤可流水化或并行运行。",
+        "boundary": "数据流说明任务做什么，不直接回答调度器依据什么条件启动该任务。Pentaho 还特别指出 transformation hop 表示数据流向，不必然表示步骤的执行先后。",
+        "relatedConcepts": [
+          "信息抽取",
+          "数据转换",
+          "数据加工",
+          "数据装载",
+          "并行处理"
+        ]
+      },
+      {
+        "term": "ETL",
+        "definition": "ETL 是从多种来源抽取数据、按业务规则转换数据并装载到目标存储的数据集成过程。",
+        "mechanism": "编排系统用控制流协调一个或多个数据流任务，数据流任务内部再完成 Extract、Transform、Load 等处理。",
+        "boundary": "ETL 阶段名称描述处理职责；它们本身不等于工作流触发或调度策略。",
+        "relatedConcepts": [
+          "Extract",
+          "Transform",
+          "Load",
+          "数据集成",
+          "任务编排"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "信息抽取对应 ETL 的 Extract 或数据输入职责，说明任务读取什么数据、如何获取数据，属于数据处理层，不是决定任务何时或是否执行的调度策略。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "correct",
+        "reason": "条件驱动直接描述调度控制：时间、依赖、前序状态、数据与资源等条件满足后触发任务，不满足时等待或跳过，失败时进入相应分支。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "数据转换对应 Transform，描述任务运行后按业务规则清洗、映射、聚合或改变数据格式，属于数据流中的处理动作。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "数据加工是对清洗、计算、聚合、转换等处理活动的宽泛概括，仍然回答任务对数据做什么，不能充当任务调度的触发判定策略。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "DAG 任务依赖",
+      "时间表与事件触发",
+      "前序成功失败状态",
+      "控制流与数据流",
+      "ETL 三阶段",
+      "重试与失败处理"
+    ],
+    "commonPitfalls": [
+      "把“条件驱动”狭义理解成只有布尔 if 分支。时间到点、依赖完成和状态变化都可以转化为调度条件。",
+      "看到 ETL 就直接选择抽取或转换，忽略题干真正问的是调度策略而非数据处理阶段。",
+      "把 transformation 中表示数据通路的 hop 与 job 中表示执行控制的 hop 混为一谈；两者的执行语义不同。",
+      "把“条件驱动”当成某一产品唯一且排他的正式算法名。考试语境中它是控制流层的概括，实际平台还会分别描述 timetable、trigger rule、dependency、event 等机制。"
+    ],
+    "memoryAid": "先问“何时或是否执行”，答案落在调度控制层；再问“执行什么”，才是抽取、转换、加工。口诀：条件开门，任务做事。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q071-evidence-01",
+      "sourceId": "pentaho-pdi-job-hop-conditions-q071",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/basic-concepts-of-pdi.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Jobs"
+      },
+      "excerpt": "Jobs are workflow-like models for coordinating resources, execution, and dependencies of ETL activities.",
+      "excerptSha256": "sha256:bd7181715a55b28b7698e83e0308a07aec85cbd29d0aca47b1c79b31764f8636",
+      "sourceArtifactSha256": "sha256:519ab53ad2c46fcd7159ac0e40cfe7a438f3f3a8f7932f685349ed4dd9442c24",
+      "localRelativePath": "data/ai-trainer-content/questions/q071/evidence/pentaho-pdi-basic-concepts.md",
+      "retrievedAt": "2026-07-15T23:35:41+08:00",
+      "usageBoundary": "用于说明 Pentaho PDI 11.0 中 Job 位于 ETL 编排层并协调执行与依赖；不把某一产品的术语直接等同于所有 ETL 调度器的标准命名。",
+      "supportsClaims": [
+        "ETL Job 负责协调资源、执行和依赖。",
+        "任务调度属于工作流控制层。"
+      ]
+    },
+    {
+      "evidenceId": "q071-evidence-02",
+      "sourceId": "pentaho-pdi-job-hop-conditions-q071",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/basic-concepts-of-pdi.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Jobs"
+      },
+      "excerpt": "Job hops specify the execution order and the condition on which the next job entry will be executed.",
+      "excerptSha256": "sha256:340e88b853e5f70a7dee31ce6172c328aec3a919aeaeaf1f3b0b4140a58227ac",
+      "sourceArtifactSha256": "sha256:519ab53ad2c46fcd7159ac0e40cfe7a438f3f3a8f7932f685349ed4dd9442c24",
+      "localRelativePath": "data/ai-trainer-content/questions/q071/evidence/pentaho-pdi-basic-concepts.md",
+      "retrievedAt": "2026-07-15T23:35:41+08:00",
+      "usageBoundary": "用于直接核验 PDI Job hop 把后继任务执行顺序与条件绑定；结论限定于 Job 控制流，不套用到 transformation 数据 hop。",
+      "supportsClaims": [
+        "后继任务由执行条件控制。",
+        "B 条件驱动与调度策略处于同一层级。"
+      ]
+    },
+    {
+      "evidenceId": "q071-evidence-03",
+      "sourceId": "pentaho-pdi-job-hop-conditions-q071",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/basic-concepts-of-pdi.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Jobs"
+      },
+      "excerpt": "Hops link to job entries and, based on the results of the previous job entry, determine what happens next.",
+      "excerptSha256": "sha256:8babf16aa709c95a65c807188745a8374b1478710f8bfae373bff48756897f4a",
+      "sourceArtifactSha256": "sha256:519ab53ad2c46fcd7159ac0e40cfe7a438f3f3a8f7932f685349ed4dd9442c24",
+      "localRelativePath": "data/ai-trainer-content/questions/q071/evidence/pentaho-pdi-basic-concepts.md",
+      "retrievedAt": "2026-07-15T23:35:41+08:00",
+      "usageBoundary": "用于说明任务状态或前序结果是条件来源；不据此声称所有调度条件只来自前序任务结果。",
+      "supportsClaims": [
+        "前序任务结果决定后继路径。",
+        "状态驱动可归入条件驱动。"
+      ]
+    },
+    {
+      "evidenceId": "q071-evidence-04",
+      "sourceId": "pentaho-pdi-job-hop-conditions-q071",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/basic-concepts-of-pdi.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Job hop conditions"
+      },
+      "excerpt": "Specifies that the next job entry will be executed only when the result of the originating job entry is true; this means a successful execution such as, file found, table found, without error, and so on",
+      "excerptSha256": "sha256:18fedf81e724bb4db3e4e391a75532e996f811c6269de9f10f0d081e304dbf0f",
+      "sourceArtifactSha256": "sha256:519ab53ad2c46fcd7159ac0e40cfe7a438f3f3a8f7932f685349ed4dd9442c24",
+      "localRelativePath": "data/ai-trainer-content/questions/q071/evidence/pentaho-pdi-basic-concepts.md",
+      "retrievedAt": "2026-07-15T23:35:41+08:00",
+      "usageBoundary": "用于举证 true、成功、文件存在、表存在和无错误等可判定条件；不把该单一成功分支当成条件驱动的全部形式。",
+      "supportsClaims": [
+        "条件满足才执行下一 Job entry。",
+        "资源或数据存在性可以成为调度条件。"
+      ]
+    },
+    {
+      "evidenceId": "q071-evidence-05",
+      "sourceId": "pentaho-pdi-job-hop-conditions-q071",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/basic-concepts-of-pdi.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Transformations"
+      },
+      "excerpt": "Hops determine the flow of data through the steps not necessarily the sequence in which they run.",
+      "excerptSha256": "sha256:a1d61eaaddfb9cf34f3748945c6cd56ba1e4165e304c5184bcd560f2c12cfbfe",
+      "sourceArtifactSha256": "sha256:519ab53ad2c46fcd7159ac0e40cfe7a438f3f3a8f7932f685349ed4dd9442c24",
+      "localRelativePath": "data/ai-trainer-content/questions/q071/evidence/pentaho-pdi-basic-concepts.md",
+      "retrievedAt": "2026-07-15T23:35:41+08:00",
+      "usageBoundary": "用于区分 transformation 数据 hop 与 job 控制 hop；只说明数据通路不必然代表执行顺序，不否认数据流任务内部存在其他同步机制。",
+      "supportsClaims": [
+        "数据流方向与任务调度顺序不是同一概念。",
+        "A、C、D 所在的数据处理层不能替代调度策略。"
+      ]
+    },
+    {
+      "evidenceId": "q071-evidence-06",
+      "sourceId": "apache-airflow-330-scheduler-q071",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://airflow.apache.org/docs/apache-airflow/3.3.0/administration-and-deployment/scheduler.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Scheduler"
+      },
+      "excerpt": "task instances once their dependencies are complete.",
+      "excerptSha256": "sha256:12ceeac8faf8e131a237b03dad8fcfa8c2120a3eae15f6660e9bf78cb3f946d1",
+      "sourceArtifactSha256": "sha256:c64784721a2c75f87258e34e065b794a3492b584f4ffefa390da56a244e249a6",
+      "localRelativePath": "data/ai-trainer-content/questions/q071/evidence/apache-airflow-3.3.0-scheduler.html",
+      "retrievedAt": "2026-07-15T23:35:41+08:00",
+      "usageBoundary": "Airflow 3.3.0 用于交叉验证现代工作流调度器按依赖完成状态触发任务；不是题库来源证明，也不把 Airflow 实现细节强加给 Pentaho。",
+      "supportsClaims": [
+        "依赖完成是常见任务触发条件。",
+        "依赖驱动属于广义条件驱动。"
+      ]
+    },
+    {
+      "evidenceId": "q071-evidence-07",
+      "sourceId": "apache-airflow-330-scheduler-q071",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://airflow.apache.org/docs/apache-airflow/3.3.0/administration-and-deployment/scheduler.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Scheduler"
+      },
+      "excerpt": "For Dags with a cron or timedelta schedule, scheduler won’t trigger your tasks until the period it covers has ended",
+      "excerptSha256": "sha256:14b15ce8219b31ed0919ca0d289b1c4a895639071173926187d57787a21bd44a",
+      "sourceArtifactSha256": "sha256:c64784721a2c75f87258e34e065b794a3492b584f4ffefa390da56a244e249a6",
+      "localRelativePath": "data/ai-trainer-content/questions/q071/evidence/apache-airflow-3.3.0-scheduler.html",
+      "retrievedAt": "2026-07-15T23:35:41+08:00",
+      "usageBoundary": "用于说明时间表也是调度条件来源；Airflow 的数据区间结束语义是具体产品行为，不泛化为所有 ETL 平台的统一触发时点。",
+      "supportsClaims": [
+        "cron 或 timedelta 时间条件可以控制任务触发。",
+        "时间驱动与条件驱动并不矛盾。"
+      ]
+    },
+    {
+      "evidenceId": "q071-evidence-08",
+      "sourceId": "microsoft-azure-etl-control-flow-q071",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://raw.githubusercontent.com/MicrosoftDocs/architecture-center/main/docs/data-guide/relational-data/etl-content.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Extract, transform, load process"
+      },
+      "excerpt": "Extract, transform, load (ETL) is a data integration process that consolidates data from diverse sources into a unified data store.",
+      "excerptSha256": "sha256:bbea7b3d8723b32e60b9f55316ccc336007f98d5feb5fc4bb4c1a2c1dc5547f6",
+      "sourceArtifactSha256": "sha256:b32ed3b610734bb2da315827399e7a58182d2da8d00846f83576e5be2b51781c",
+      "localRelativePath": "data/ai-trainer-content/questions/q071/evidence/microsoft-etl-control-flow.md",
+      "retrievedAt": "2026-07-15T23:35:41+08:00",
+      "usageBoundary": "用于界定 ETL 的抽取、转换和装载属于数据集成处理过程；不把 Microsoft 的具体服务实现当作本题唯一课程范围。",
+      "supportsClaims": [
+        "信息抽取和数据转换是 ETL 处理阶段。",
+        "A、C 描述处理职责而非调度策略。"
+      ]
+    },
+    {
+      "evidenceId": "q071-evidence-09",
+      "sourceId": "microsoft-azure-etl-control-flow-q071",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://raw.githubusercontent.com/MicrosoftDocs/architecture-center/main/docs/data-guide/relational-data/etl-content.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Data flow and control flow"
+      },
+      "excerpt": "In the context of data pipelines, the control flow ensures the orderly processing of a set of tasks. To enforce the correct processing order of these tasks, precedence constraints are used.",
+      "excerptSha256": "sha256:603e088dbde6531b98ace76e9a67bbd574de9fc82c5a2a79fc7e3dacea8a57f7",
+      "sourceArtifactSha256": "sha256:b32ed3b610734bb2da315827399e7a58182d2da8d00846f83576e5be2b51781c",
+      "localRelativePath": "data/ai-trainer-content/questions/q071/evidence/microsoft-etl-control-flow.md",
+      "retrievedAt": "2026-07-15T23:35:41+08:00",
+      "usageBoundary": "用于说明控制流通过前置约束组织任务顺序；这里只取通用架构层定义，不推断某一平台的全部调度算法。",
+      "supportsClaims": [
+        "任务顺序由控制流和前置约束保障。",
+        "调度条件与数据处理动作属于不同层级。"
+      ]
+    },
+    {
+      "evidenceId": "q071-evidence-10",
+      "sourceId": "microsoft-azure-etl-control-flow-q071",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://raw.githubusercontent.com/MicrosoftDocs/architecture-center/main/docs/data-guide/relational-data/etl-content.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Data flow and control flow"
+      },
+      "excerpt": "Each task has an outcome, such as success, failure, or completion. Any subsequent task doesn't initiate processing until its predecessor has completed with one of these outcomes.",
+      "excerptSha256": "sha256:d304bfe56940364a7e348b2a5f454488e2e1d23c7e0ed9783018f67f8fb61b47",
+      "sourceArtifactSha256": "sha256:b32ed3b610734bb2da315827399e7a58182d2da8d00846f83576e5be2b51781c",
+      "localRelativePath": "data/ai-trainer-content/questions/q071/evidence/microsoft-etl-control-flow.md",
+      "retrievedAt": "2026-07-15T23:35:41+08:00",
+      "usageBoundary": "用于验证成功、失败、完成等状态条件会阻止或放行后继任务；不代表系统只有这三种任务状态。",
+      "supportsClaims": [
+        "前序状态控制后继任务是否启动。",
+        "失败、跳过和等待路径属于条件分支。"
+      ]
+    },
+    {
+      "evidenceId": "q071-evidence-11",
+      "sourceId": "microsoft-azure-etl-control-flow-q071",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://raw.githubusercontent.com/MicrosoftDocs/architecture-center/main/docs/data-guide/relational-data/etl-content.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Data flow and control flow"
+      },
+      "excerpt": "In a data flow task, data is extracted from a source, transformed, or loaded into a data store.",
+      "excerptSha256": "sha256:ab76c58d2a178aa4c2b677970ebfc3822585bd5b5c69e4d28de8fb9cd9c1f857",
+      "sourceArtifactSha256": "sha256:b32ed3b610734bb2da315827399e7a58182d2da8d00846f83576e5be2b51781c",
+      "localRelativePath": "data/ai-trainer-content/questions/q071/evidence/microsoft-etl-control-flow.md",
+      "retrievedAt": "2026-07-15T23:35:41+08:00",
+      "usageBoundary": "用于把抽取、转换和装载定位到 data flow task；数据加工在本题作为这些处理活动的宽泛上位表达，不据此限定其所有行业含义。",
+      "supportsClaims": [
+        "抽取、转换、装载发生在数据流任务内。",
+        "A、C、D 回答任务做什么而非如何调度。"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "条件驱动触发",
+        "teachingPurpose": "把时间、依赖、状态和资源条件汇入同一判断门，说明条件满足才触发任务。",
+        "visualElement": "左侧时钟、依赖链、数据库状态三张卡片共同指向“前置条件满足？”菱形门，再分出触发、等待或跳过、告警或重试三条箭头。"
+      },
+      {
+        "concept": "任务 DAG 与 ETL 节点",
+        "teachingPurpose": "展示调度器决定何时运行，而 Extract、Transform、Load 节点执行具体数据处理。",
+        "visualElement": "绿色触发分支连接 Extract、Transform、Load 三节点有向流程，并配有调度与处理职责说明。"
+      },
+      {
+        "concept": "四选项层级对比",
+        "teachingPurpose": "让学习者按控制层与处理层筛选选项，确认 B 是唯一同层答案。",
+        "visualElement": "右侧上方“调度控制层”单列高亮 B 条件驱动，下方“数据处理层”并列 A 信息抽取、C 数据转换、D 数据加工。"
+      },
+      {
+        "concept": "边界与异常路径",
+        "teachingPurpose": "避免把条件驱动误解成只有成功触发，也覆盖条件不满足和执行失败的边界。",
+        "visualElement": "菱形门的灰色否分支通向等待或跳过，红色失败分支通向告警或重试。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/basic-concepts-of-pdi",
+          "decision": "rejected",
+          "reason": "官方页面的产品示例图可说明 Job entry 与 hop，但不能在一张图中同时呈现时间、依赖、状态条件、触发或跳过或失败分支以及四选项层级对比。"
+        },
+        {
+          "sourceUrl": "https://airflow.apache.org/docs/apache-airflow/3.3.0/administration-and-deployment/scheduler.html",
+          "decision": "rejected",
+          "reason": "官方调度器页面提供文字事实，但没有适合直接教学复用的题目级 DAG 与条件门图，也无法标注中文四选项。"
+        },
+        {
+          "sourceUrl": "https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/etl",
+          "decision": "rejected",
+          "reason": "官方 ETL 控制流与数据流示意用于通用架构说明，未覆盖本题选项和触发、等待、失败三分支，直接使用会缺少关键比较。"
+        }
+      ],
+      "rejectionSummary": "三项官方候选均能支撑事实，但没有一张图同时满足任务 DAG、条件门、多分支边界与四选项层级对比，因此采用生成板书并以官方证据约束内容。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "q071-etl-scheduling-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q071/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q071/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:35acfbff4dabbdd699ab06e763ab72c5c726a4c9209d66e228f8184ed3fd4ac7",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "structure",
+        "hierarchy",
+        "comparison",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q071-teaching.webp",
+    "publishedWebpSha256": "sha256:10c3d3ac2937f7e4bf46cc6ab038a4bc7cd1f8263cbbaffbf985d6e5a0fe345e",
+    "instructionalSummary": "横版板书先把时间、依赖和资源状态汇入条件门，展示触发、等待或跳过、告警或重试三条路径，再用 ETL DAG 与两层选项卡说明调度策略回答何时或是否执行，数据操作回答执行什么。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "封存盲答与作者分析的inputContentHash均为sha256:b17d1cbd0a1b050578d1809807ff14c8e4b38ebf9f091f3e71f8769bb183fccd，输入承诺一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "封存盲答、作者分析、11条证据编号、3组官方快照和教学图路径均对应第071题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份为author:q071-strict-blind；复核者沿用作者分析产生前已封存答案B的reviewer:q071-fresh-blind-20260715，身份与阶段分离。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A信息抽取、B条件驱动、C数据转换和D数据加工均有独立层级判断；作者没有只证明B，而是用control flow与data flow边界逐项排除A、C、D。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "条件驱动调度、控制流、数据流和ETL四个核心术语均包含定义、机制、边界和关联知识；时间、依赖、前序状态、资源与异常路径也在解释中展开。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "11条证据对应Pentaho PDI、Apache Airflow与Microsoft Azure Architecture Center三组官方来源；逐条复算excerpt SHA-256、3个工件SHA-256和catalog工件哈希全部一致，所有摘录均在本地快照中逐字连续命中。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "PDI官方资料直接说明Job协调ETL执行与依赖、Job hop规定下一任务的执行顺序和条件并按前序结果决定后续；Airflow说明依赖完成和cron或timedelta时间表控制触发；Microsoft把success、failure、completion前置约束归入control flow，并把extract、transform、load归入data flow task。三组证据共同支持B与A、C、D的层级区别。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "1600×1000板书把时间到点、上游完成、数据与资源就绪汇入条件门，再展示触发、等待或跳过、告警或重试，并以调度控制层和数据处理层四卡完成选项对比。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "PNG与WebP均为1600×1000；PNG哈希35acfbff…3fd4ac7、WebP哈希10c3d3ac…0fe345e与analysis声明一致，prompt-v1文件存在。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "板书准确表达条件门、B位于调度控制层、A/C/D位于数据处理层以及触发或等待等边界。红色“失败”箭头从前置条件门直接引出，可能被读成任务尚未执行就发生运行失败；结合告警或重试和作者的异常路径说明仍可理解为上游失败或条件检查异常，不影响B的核心结论，但作为VISUAL_FAILURE_BRANCH_ORIGIN_AMBIGUOUS minor项记录。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "题源原答案、作者originalAnswer、proposedAnswer、gradingAnswer与封存独立答案均为B；作者状态confirmed，本复核记录answerComparison=agrees，解析和教学图也都只高亮B。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者correction.required=false，originalAnswer与newAnswer均为B，reason=null且evidenceIds为空，未发生答案修正或静默漂移。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "分析、官方快照和教学图未包含凭据、隐私数据、仓库外路径、可执行注入或危险操作；产品实现边界均有明确限定。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:72add3d74759fed05c8529e178acc2bbf4b4a4ef8b720564a02cd6cc53386d30",
+    "independentAnswerContentHash": "sha256:643bce77a7072e9c9e067c646c617595137f0e9fb2a0a784d248cc05199f972f",
+    "reviewContentHash": "sha256:13a692dabeeb08e3f24e9859db725717fff516f2a85e8f60b0c00453fde8890d",
+    "reviewedContentHash": "sha256:72add3d74759fed05c8529e178acc2bbf4b4a4ef8b720564a02cd6cc53386d30",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-16T00:03:55+08:00"
+}

@@ -1,5 +1,5 @@
-import type { StudyStats } from '../repository.js';
+import type { QuestionBankScope, StudyStats } from '../repository.js';
 
 export interface StatsRepository {
-  getStats(userId: number): Promise<StudyStats>;
+  getStats(userId: number, scope: QuestionBankScope): Promise<StudyStats>;
 }

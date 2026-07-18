@@ -1,0 +1,8 @@
+Use case: scientific-educational
+Asset type: 人工智能刷题解析板书图
+Primary request: 生成一张 1600×1000 横版中文手绘白板教学图，主题是“TensorFlow：Session 执行图，Variable 维护状态”。用于单选题“下面对 TensorFlow 描述不正确的是”，答案 D。必须以流程图、结构图和对比图讲清概念，不是文字海报。
+Scene/backdrop: 温暖白色实体白板，深蓝马克笔主线；绿色表示正确描述，红色表示错误描述 D，橙色表示 TF1/TF2 版本边界。
+Composition/framing: 左上画 TF1 经典结构：Python 构建 tf.Graph，图内 Operation 节点由 Tensor 边连接；Session.run(fetches) 沿依赖执行所需 Operation，返回 Tensor 值。右上画状态结构：Variable/ResourceVariable 独立状态盒，read 读值、assign/assign_add 更新值，多个 step 持续保存；明确“状态属于 Variable/Resource，不属于 Session”。中部画 TF2 对照：默认 eager 立即执行；@tf.function tracing 成图执行；不再把 Session 当现代默认入口。下部四张选项卡：A“TensorFlow 可以认为是一种编程工具”绿色正确；B“实现数值计算、机器学习、深度学习”绿色正确；C“在会话的上下文中执行图”绿色但标注“TF1.x 语境”；D“会话在运行过程中可以被改变，用于维护状态”红色错误并高亮唯一答案 D。
+Required structures: Graph 中 Operation 节点与 Tensor 边；Session.run 的 fetch/依赖执行流程；Variable read/assign 状态生命周期；Session 与 Variable 职责对比表；TF1→TF2时间线；四项选项区别。
+Text (verbatim): “TensorFlow：Session 执行图，Variable 维护状态”, “tf.Graph”, “Operation 节点”, “Tensor 数据边”, “Session.run(fetches)”, “Variable / ResourceVariable”, “read”, “assign / assign_add”, “TF1.x：Graph + Session”, “TF2：Eager / tf.function”, “Session = 执行上下文”, “Variable = 可变持久状态”, “A 编程工具”, “B 数值计算 / 机器学习 / 深度学习”, “C 会话上下文中执行图（TF1.x）”, “D 会话可被改变并维护状态”, “D 错误：维护状态的是 Variable，不是 Session”, “正确答案 D”。
+Constraints: 中文清晰可读；箭头方向准确；Variable状态循环必须可视化；Session不可画成数据存储器；仅D使用红色错误高亮，A/B/C绿色成立；不要密集小字；无人物、无Logo、无水印。

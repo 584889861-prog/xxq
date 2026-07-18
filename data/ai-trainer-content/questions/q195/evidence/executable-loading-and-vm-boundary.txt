@@ -1,0 +1,39 @@
+第195题证据包：Executable File 的装载、执行与虚拟机边界
+
+检索时间：2026-07-17T00:00:00Z
+使用边界：题干没有限定 native。结论按操作系统可直接装载的 PE/ELF 原生可执行文件解释；Java class 等中间代码另列边界。
+
+[Linux man-pages — execve(2)]
+URL: https://man7.org/linux/man-pages/man2/execve.2.html
+定位：NAME；DESCRIPTION；动态链接；NOTES
+短摘录1：execve() executes the program referred to by path.
+短摘录2：there is no new process
+核验事实：execve 让调用进程的程序映像被新程序替换，重新初始化栈、堆和数据段；动态 ELF 的 PT_INTERP 指定解释器装载共享对象。成功 execve 沿用 PID，不应误画成“总是新建进程”。
+
+[Microsoft Learn — MapAndLoad]
+URL: https://learn.microsoft.com/en-us/windows/win32/api/imagehlp/nf-imagehlp-mapandload
+定位：In this article；ImageName parameter
+短摘录：Maps an image and preloads data from the mapped file.
+核验事实：Windows 将 executable file 或 DLL 作为 image 进行映射/装载；这支持“操作系统及其加载设施负责把原生可执行映像放入可运行状态”。MapAndLoad 本身是 ImageHlp API，不应被误写成 Windows 创建进程的全部内核路径。
+
+[Oracle — Java Virtual Machine Specification, Chapter 2]
+URL: https://docs.oracle.com/en/java/javase/26/docs/specs/jvms/jvms-2.html
+定位：2.1 The class File Format；2.13 Public Design, Private Implementation
+短摘录：Compiled code to be executed by the Java Virtual Machine is represented using a hardware- and operating system-independent binary format.
+核验事实：class 文件承载由 JVM 执行语义的中间代码；实现可解释，也可在装载期或运行时 JIT 为主机 CPU 指令。因此“虚拟机执行”只适用于相应中间代码，不足以概括原生 PE/ELF。
+
+[RISC-V International — RV32I Base Integer ISA]
+URL: https://docs.riscv.org/reference/isa/v20260120/unpriv/rv32.html
+定位：2.1.1 Programmers' Model for Base Integer ISA
+短摘录：The program counter pc holds the address of the current instruction.
+核验事实：处理器体系结构用程序计数器保存当前指令地址，控制转移指令更新 PC；这为“CPU最终取指和执行机器指令、OS不逐条执行应用指令”的分层提供ISA层一手依据。
+
+[Arm — Cortex-R82 Processor Datasheet]
+URL: https://developer.arm.com/-/media/Arm%20Developer%20Community/PDF/Arm_Cortex-R82_Processor_Datasheet.pdf
+定位：第5页，Instruction Fetch Unit；Data Processing Unit
+短摘录1：The Instruction Fetch Unit (IFU) fetches instructions
+短摘录2：The DPU decodes and executes instructions.
+核验事实：处理器内部IFU从指令存储路径取指并交给DPU，DPU负责译码和执行；该硬件资料直接支持“CPU最终取指、译码并执行机器指令”。
+
+[综合裁决]
+教材语境下 D 是唯一最佳：用户程序/应用程序是被执行对象或触发者，虚拟机只覆盖特定中间代码，操作系统负责识别与装载原生可执行映像、建立/替换进程映像并调度。严格硬件层面最终取指的是 CPU，解析必须明确“OS 负责装载、进程与调度；CPU 执行机器指令”。

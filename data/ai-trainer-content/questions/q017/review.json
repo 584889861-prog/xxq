@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 17,
+  "inputContentHash": "sha256:4875101aebc69098fdf662983fc34fba15b5a86ecfda6ac1a5a165572b11f09e",
+  "authorAgent": "author:q017-author-v2",
+  "reviewerAgent": "reviewer:codex-q017-independent-20260714",
+  "reviewedContentHash": "sha256:363c62e3a827ca313638f7d7962bc62d369d8e407666c0744f6b0181657cfaa9",
+  "independentAnswerDocumentHash": "sha256:9e3bef1cc6335b0dc6c4bd89c03b7e3cbeb97724eca9b275629f5799b04c1aab",
+  "independentAnswer": "D",
+  "authorProposedAnswer": "D",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "作者分析与封存盲答的 inputContentHash 均为 sha256:4875101aebc69098fdf662983fc34fba15b5a86ecfda6ac1a5a165572b11f09e；analysis 阶段校验已依据当前原题数据复算并通过。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "作者分析、盲答文件、正式教学图命名和本次复核记录均明确对应第 17 题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份 author:q017-author-v2 与复核身份 reviewer:codex-q017-independent-20260714 不同；盲答在读取作者产物前已由封存器创建。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A、B、C、D 四个选项均有独立结论和具体理由；D 被拆为前句为真、后句为假并按合取命题判断整体为假，A 的措辞边界也已单独澄清。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "道德、法律、规范形式性和合取命题四个术语均包含定义、作用机制、适用边界及关联概念，并与产生条件、调整范围、国家强制力和真值判断相连接。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "7 条证据均具有稳定 sourceId、HTTPS 地址、章节或页码、短摘录、摘录哈希、获取时间和使用边界；4 个来源在目录中均为 available 且允许 answer-fact。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "云南人大转载法制讲座直接支撑道德与人类社会同步、法律产生条件、表现形式和国家强制力；教育部材料独立支撑法律随阶级和国家产生；官方课件支撑道德的劳动与社会关系起源；中央纪委国家监委文章支撑调整范围及自律他律差异。7 条摘录哈希均复算一致。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "教学图把产生时间绑定到箭头时间轴，把四个比较维度绑定到矩阵，把 D 的两个分句绑定到真、假实体及合取汇合，并补充定义、A 的限定含义和易错边界。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "PNG 源图实际哈希为 sha256:3967191c04184bc184bb90ff01b49da73c2d8c7f76f02ad1c66e767dcee54267，正式 WebP 实际哈希为 sha256:b2f4a73a2573f601d1daa6aaaa5018556bcec5532d75dd5ae464b036bdf057ce，均与作者登记一致；源图为 1672×941 的横向板书。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "目视复核 PNG 与正式 WebP 后，时间顺序、道德与法律四维区别、D 的真且假等于假、国家强制力边界和 A 不等于道德要求不严格均表达准确，无裁切、水印或与答案相反的标注。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "独立盲答、原答案、作者建议答案和计分答案均为 D；选项分析将 D 标为部分正确且整体为错误表述，推理步骤与记忆口诀也一致指向 D。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "本题状态为 confirmed，原答案与建议答案同为 D；correction.required 为 false，未伪造纠错原因或证据，符合无需纠错的审计约束。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "分析、提示词与资产路径均使用纯文本和仓库相对路径，未发现 HTML、脚本、绝对路径、父目录跳转、密钥、Cookie 或个人敏感信息。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "D",
+    "reason": "独立盲审与作者答案一致，且权威来源足以证明道德早于法律、原始社会已存在道德规范，因此 D 前真后假、整体不正确。其余三项在通常教材语境下成立，A 的不规范措辞已被准确限定，不影响唯一答案。内容、证据与板书图全部通过门禁。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-14T03:34:16.403Z"
+}

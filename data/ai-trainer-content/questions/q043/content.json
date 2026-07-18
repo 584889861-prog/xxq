@@ -1,0 +1,473 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 43,
+  "inputContentHash": "sha256:8a4d7c1d98b8e54e2a98c8d0204612c18ce6670bded444b46885713701f838ad",
+  "authorAgent": "author:q043-computer-science-founders-audit-20260715",
+  "reviewerAgent": "reviewer:q043-strict-blind",
+  "adjudicatorAgent": "adjudicator:root/q043-adjudicator",
+  "status": "ambiguous",
+  "originalAnswer": "B",
+  "authorAnswer": null,
+  "reviewerAnswer": "B",
+  "finalAnswer": null,
+  "gradingAnswer": null,
+  "correction": {
+    "required": false,
+    "originalAnswer": "B",
+    "newAnswer": null,
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "计算机与网络基础",
+    "knowledgePoint": "计算机基础",
+    "secondaryChapter": null,
+    "difficulty": "中等",
+    "tags": [
+      "人工智能训练师初赛"
+    ]
+  },
+  "explanation": {
+    "examPoint": "识别人物荣誉称谓与可核验技术事实的区别，按可计算性理论、可编程机器设计、电子数字实现和存储程序体系四个维度审查“计算机科学的奠基人”能否唯一对应某一选项。",
+    "reasoningSteps": [
+      "先拆题干。题目只有“计算机科学”和“奠基人”，没有指定理论基础、机器设计、电子实现、体系结构、人工智能或某一机构的原文口径。“奠基人”不是像年份、结构部件那样有统一操作定义的技术属性，不能把历史答案 B 反向补成题干缺失的限定条件。",
+      "核对 B 的最强证据。剑桥大学国王学院图灵数字档案称图灵是计算机科学和人工智能的奠基者之一；这里的one of既肯定图灵的奠基性，也明确否定“只有图灵一人”的读法。图灵在1936年用抽象机器形式化算法与可计算性，并提出通用机模型，这属于计算理论的基础。",
+      "检查学科形成是否被权威来源视为多人过程。普林斯顿大学工程学院页面把图灵与冯·诺依曼称为多位计算机科学奠基者中的两位，并同时列出Veblen和Church。名单不需要穷尽全球人物，只要权威机构明确承认多位奠基者，就足以反证当前单选题的宽泛称谓天然唯一。",
+      "检查 A。计算机历史博物馆把巴贝奇1834年的分析机称为通用可编程计算机器，并说明其“第一位计算机先驱”地位主要建立在该设计上。分析机的存储区、运算区和穿孔卡控制思想具有奠基性，但完整机器未在巴贝奇生前建成，因此A属于机器设计与机械自动计算谱系，不能无条件覆盖整个现代学科。",
+      "检查 C。爱荷华州立大学校园历史标记称Atanasoff与Berry在1939至1942年建造电子数字计算机，并把Atanasoff称为father of the computer。ABC以电子、数字和二进制工程实现求解线性方程，但用途专一且不是通用可编程存储程序机。C展示的是电子数字工程谱系，也说明相近荣誉称谓存在机构与维度差异。",
+      "检查 D。高等研究院资料记载冯·诺依曼与工程团队从1945年起设计建造早期存储程序电子数字计算机，项目目标是实现图灵1936年的通用机理论，并发展了影响现代系统的von Neumann architecture。D代表存储程序与体系结构谱系；资料写的是团队项目，不能扩写成他单独发明全部思想或唯一奠定计算机科学。",
+      "因此四项都能在不同限定维度下得到部分权威支持，现题干却没有选择维度，进入ambiguous：proposedAnswer和gradingAnswer均为空，correction.required保持false。若明确引用国王学院档案的“计算机科学和人工智能奠基者之一”原文，B才成为可唯一计分答案。"
+    ],
+    "terminology": [
+      {
+        "term": "奠基人或之父称谓",
+        "definition": "对某人在一门学科、技术路线或历史阶段中开创性作用的概括性荣誉表达，而不是自带统一判定规则的工程术语。",
+        "mechanism": "机构通常按自身叙事对象选择侧重点，例如以理论模型、机器设计、电子实现或体系结构作为“奠基”依据，因此相近称谓可能对应多位人物。",
+        "boundary": "只有题目给出来源、原文、贡献维度或唯一化条件时，荣誉称谓才适合单选计分；看到“公认”或“之父”不能替代来源核验。",
+        "relatedConcepts": [
+          "历史口径",
+          "机构叙事",
+          "必要条件",
+          "唯一性"
+        ]
+      },
+      {
+        "term": "可计算性",
+        "definition": "研究哪些问题可以由有限、明确的机械步骤求解，以及哪些问题原则上不存在此类算法的理论领域。",
+        "mechanism": "图灵机用有限状态控制、可读写纸带和逐步转移规则形式化算法；通用图灵机能够模拟任意给定图灵机，从而给出通用计算模型。",
+        "boundary": "可计算性模型回答“什么能被算法计算”，不等于已经制造一台电子计算机，也不规定现代处理器必须采用某种电路或存储器。",
+        "relatedConcepts": [
+          "图灵机",
+          "通用图灵机",
+          "算法",
+          "停机问题"
+        ]
+      },
+      {
+        "term": "通用可编程计算机器",
+        "definition": "通过改变控制序列或程序，使同一机器能够处理广泛类别任务，而不是只执行一个固定问题流程的机器。",
+        "mechanism": "巴贝奇的分析机设计以存储区保存数值、运算区执行算术，并用穿孔卡控制操作和顺序，逻辑上出现了通用可编程机器的关键组成。",
+        "boundary": "设计具有奠基意义不等于整机已在设计者生前建成，也不等于机械分析机与后来的电子存储程序计算机在实现上相同。",
+        "relatedConcepts": [
+          "分析机",
+          "穿孔卡",
+          "存储区",
+          "运算区"
+        ]
+      },
+      {
+        "term": "电子数字计算机",
+        "definition": "核心计算使用电子器件，并以离散状态表示和处理数值或符号的计算机器。",
+        "mechanism": "ABC采用电子管逻辑、二进制表示和再生式电容存储来自动求解线性方程组，展示了电子数字工程实现的一条早期路径。",
+        "boundary": "电子和数字不自动意味着通用、可编程或存储程序；用途专一的机器也可以是电子数字计算机。",
+        "relatedConcepts": [
+          "ABC",
+          "二进制",
+          "真空管",
+          "专用计算机"
+        ]
+      },
+      {
+        "term": "存储程序体系",
+        "definition": "把编码后的指令和数据放入可寻址存储器，由控制器按取指、译码、执行过程组织计算的系统思想。",
+        "mechanism": "存储器、算术单元、控制器与输入输出通过数据和控制路径协作；改程序主要转化为装入不同指令，而非重新插接整套控制线路。",
+        "boundary": "“冯·诺依曼体系结构”是影响深远的通称，但早期存储程序思想和机器由多支团队共同发展，不能把通称改写成单人独占全部发明。",
+        "relatedConcepts": [
+          "指令与数据",
+          "取指译码执行",
+          "IAS计算机",
+          "EDVAC"
+        ]
+      },
+      {
+        "term": "计算机科学",
+        "definition": "研究计算、信息处理、算法、程序、机器系统及其应用的一组理论与工程领域。",
+        "mechanism": "现代学科由数学逻辑和可计算性、程序设计、电子数字硬件、体系结构、操作系统和人工智能等多条路线共同形成。",
+        "boundary": "学科范围大于“第一台计算机”或“某一种体系结构”，因此单一机器里程碑不能自动等同于整门学科的唯一奠基人。",
+        "relatedConcepts": [
+          "计算理论",
+          "计算机工程",
+          "程序设计",
+          "人工智能"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "partially-correct",
+        "reason": "巴贝奇在分析机中提出通用可编程计算机器的关键逻辑结构，计算机历史博物馆称其为第一位计算机先驱；这能支持机器设计维度的奠基性，但不能由宽泛题干推出A是整门计算机科学唯一答案。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "partially-correct",
+        "reason": "图灵以可计算性、通用机和人工智能研究奠定重要理论基础，国王学院档案明确称他是计算机科学与人工智能奠基者之一；历史B有来源基础，但“之一”不能被删成无条件唯一。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "partially-correct",
+        "reason": "阿塔诺索夫与Berry的ABC属于早期电子数字计算工程谱系，爱荷华州立大学甚至记录其被称为father of the computer；但ABC用途专一且不是通用存储程序机，C只在电子数字实现维度成立。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "partially-correct",
+        "reason": "冯·诺依曼领导高等研究院电子计算机项目，存储程序逻辑框架和体系结构对现代计算机影响深远；D能代表体系结构维度，但项目与思想均有团队和多源发展背景，不能据此独占“计算机科学奠基人”称号。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "图灵机与Church–Turing论题",
+      "巴贝奇分析机",
+      "Atanasoff–Berry Computer",
+      "存储程序概念",
+      "冯·诺依曼体系结构",
+      "计算机史称谓的判据化"
+    ],
+    "commonPitfalls": [
+      "把教材或机构中的“之一”记忆成“唯一”，再用记忆补齐题干没有写出的限定。",
+      "把理论模型、机器设计、电子实现和体系结构四类不同贡献压成同一条“谁最早”的时间线。",
+      "看到“之父”就当成全球统一技术标准，忽略该称谓依赖机构、语境和评价维度。",
+      "把可编程与存储程序当成同义词；分析机可编程设计、图灵通用机理论与电子存储程序机器是不同层次。",
+      "把体系结构通称理解为单人独占发明，忽略工程团队和同期多条研究路线。"
+    ],
+    "memoryAid": "先问四个字：理、机、电、构。理是图灵的可计算性，机是巴贝奇的通用可编程机器设计，电是阿塔诺索夫的电子数字实现，构是冯·诺依曼的存储程序体系；题干不说考哪一维，就不能用一个荣誉称谓强行单选。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q043-evidence-01",
+      "sourceId": "kings-turing-digital-archive",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://turingarchive.kings.cam.ac.uk/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Alan Turing (1912-54)"
+      },
+      "excerpt": "Turing is best-known for helping decipher the code created by German Enigma machines in the Second World War, and for being one of the founders of computer science and artificial intelligence.",
+      "excerptSha256": "sha256:bf9d504bbfec5a490c07895b5b4db72ceaa5a2dfeba5b951112145bf7a6c968f",
+      "sourceArtifactSha256": "sha256:58d392b6a6700c09116a2e14429982c873a288c3b6902d917a34ac2f8c2f8fe8",
+      "localRelativePath": "data/ai-trainer-content/questions/q043/evidence/kings-turing-archive.html",
+      "retrievedAt": "2026-07-15T14:35:50+08:00",
+      "usageBoundary": "该档案能证明图灵的奠基性和计算机科学、人工智能双重范围；one of是原文边界，不能删去后用于证明唯一答案。",
+      "supportsClaims": [
+        "选项B在计算理论和人工智能史维度具有权威机构支持。",
+        "国王学院采用的是奠基者之一而非唯一奠基人措辞。"
+      ]
+    },
+    {
+      "evidenceId": "q043-evidence-02",
+      "sourceId": "princeton-engineering-computer-science-history-2021",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://engineering.princeton.edu/news/2021/10/26/part-seven-computer-science-princeton-engineering",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Part Seven: Computer Science at Princeton Engineering"
+      },
+      "excerpt": "They were just two of several founders of computer science with ties to Princeton, who also include the man who brought von Neumann to Princeton, Oswald Veblen, as well as Turing’s mentor at Princeton, Alonzo Church.",
+      "excerptSha256": "sha256:c552574964baf8043a739dfbb5e7288a1f42103d10390cbd8bd7e832acce011c",
+      "sourceArtifactSha256": "sha256:bb8fc4fbe091f78204f716ee2dab1530f5895ccd62ef8e70293b828b5bb5f14d",
+      "localRelativePath": "data/ai-trainer-content/questions/q043/evidence/princeton-cs-history.html",
+      "retrievedAt": "2026-07-15T14:35:50+08:00",
+      "usageBoundary": "页面列举的是普林斯顿关联人物而非全球穷尽名单；它用于证明权威机构明确采用多位奠基者框架，不用于建立唯一人物排名。",
+      "supportsClaims": [
+        "计算机科学的形成可以由权威大学史叙述为多位奠基者共同贡献。",
+        "宽泛的单数“奠基人”题干缺乏唯一性。"
+      ]
+    },
+    {
+      "evidenceId": "q043-evidence-03",
+      "sourceId": "chm-babbage-engine-history",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.computerhistory.org/babbage/history/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "The Analytical Engine"
+      },
+      "excerpt": "In 1834, with the Difference Engine project stalled, Babbage conceived of a new more ambitious machine, later called the Analytical Engine - a general-purpose programmable computing machine.",
+      "excerptSha256": "sha256:f2d39d8c7417661e989974db1c0e64ed6584ed80f221ba26999b4899896a89dd",
+      "sourceArtifactSha256": "sha256:01bd6f01a4097ee2347812543fbbdb0a332806f32b8156dbbed855c53f4cc243",
+      "localRelativePath": "data/ai-trainer-content/questions/q043/evidence/chm-babbage-history.html",
+      "retrievedAt": "2026-07-15T14:35:50+08:00",
+      "usageBoundary": "该片段确认分析机的通用可编程设计性质；它描述的是设计概念，不能据此声称巴贝奇生前完成了整机或独自奠定现代计算机科学。",
+      "supportsClaims": [
+        "选项A代表通用可编程机器设计谱系。",
+        "巴贝奇的奠基性贡献不同于电子实现和存储程序机器。"
+      ]
+    },
+    {
+      "evidenceId": "q043-evidence-04",
+      "sourceId": "chm-babbage-engine-history",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.computerhistory.org/babbage/history/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "The Analytical Engine"
+      },
+      "excerpt": "It is on the Analytical Engine that Babbage's standing as 'the first computer pioneer' largely rests.",
+      "excerptSha256": "sha256:d3d5879cc8c1e1bf3cd39b944c48c9cc5aea2e05d93dd85a703972890e7f8572",
+      "sourceArtifactSha256": "sha256:01bd6f01a4097ee2347812543fbbdb0a332806f32b8156dbbed855c53f4cc243",
+      "localRelativePath": "data/ai-trainer-content/questions/q043/evidence/chm-babbage-history.html",
+      "retrievedAt": "2026-07-15T14:35:50+08:00",
+      "usageBoundary": "博物馆把称谓明确系于分析机，因此该称谓只支撑计算机先驱维度；它不能替代对“计算机科学奠基人”范围和唯一性的单独定义。",
+      "supportsClaims": [
+        "巴贝奇也拥有权威机构给出的奠基性先驱称谓。",
+        "人物称谓依赖所评价的具体贡献对象。"
+      ]
+    },
+    {
+      "evidenceId": "q043-evidence-05",
+      "sourceId": "iastate-birthplace-computer-marker",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.fpm.iastate.edu/maps/memorials/marker.asp?id=16-03",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Plaque Text"
+      },
+      "excerpt": "The world's first electronic digital computer was built on the Iowa State campus from 1939 through 1942 by John V. Atanasoff, a professor of physics and mathematics, and Clifford Berry, an engineering graduate student.",
+      "excerptSha256": "sha256:f7156a9942bf99d0210f630790ab9fbda7d82cd4fcf11ed2706ae4c9a00eab51",
+      "sourceArtifactSha256": "sha256:da8e211e07911e199c8154463bafe4e6adea76afbe43fd54f49f449cb9d97a88",
+      "localRelativePath": "data/ai-trainer-content/questions/q043/evidence/iastate-birthplace-computer-marker.html",
+      "retrievedAt": "2026-07-15T14:35:50+08:00",
+      "usageBoundary": "这是爱荷华州立大学官方历史标记的机构口径，用于定位ABC的电子数字工程里程碑；不把“电子数字”扩写为通用、可编程或存储程序。",
+      "supportsClaims": [
+        "选项C代表1939至1942年的ABC电子数字计算谱系。",
+        "ABC贡献维度与图灵的可计算性理论不同。"
+      ]
+    },
+    {
+      "evidenceId": "q043-evidence-06",
+      "sourceId": "iastate-birthplace-computer-marker",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.fpm.iastate.edu/maps/memorials/marker.asp?id=16-03",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Plaque Text"
+      },
+      "excerpt": "Principles used in the Atanasoff-Berry Computer are the basis for modern computing, and Atanasoff is now considered the 'father of the computer.'",
+      "excerptSha256": "sha256:c0f14a6ab1de2b2a72b97582a94971e655c51b2b909d08c0508abc20317f0bf2",
+      "sourceArtifactSha256": "sha256:da8e211e07911e199c8154463bafe4e6adea76afbe43fd54f49f449cb9d97a88",
+      "localRelativePath": "data/ai-trainer-content/questions/q043/evidence/iastate-birthplace-computer-marker.html",
+      "retrievedAt": "2026-07-15T14:35:50+08:00",
+      "usageBoundary": "该称谓属于大学历史标记原文，能证明存在与图灵口径竞争的“之父”称号；不据此宣称全球学界已经形成唯一共识。",
+      "supportsClaims": [
+        "权威机构会把相近奠基称谓用于阿塔诺索夫。",
+        "未注明来源和维度的荣誉称谓不适合唯一单选。"
+      ]
+    },
+    {
+      "evidenceId": "q043-evidence-07",
+      "sourceId": "ias-faculty-members-2023-2024",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.ias.edu/sites/default/files/FacMem%202324_WEB.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 86,
+        "sectionTitle": "Legacy Programs — Electronic Computer Project (1945–1957)"
+      },
+      "excerpt": "The Electronic Computer Project started in late 1945 when John von Neumann, IAS Faculty from 1933–55, joined forces with a group of engineers to design and build one of the first stored-program electronic digital computers at the Institute.",
+      "excerptSha256": "sha256:6282f575a968b97ac6418e3641f366b056187ce21860f7fad07ad47fbe40b20c",
+      "sourceArtifactSha256": "sha256:f303125b2fe249424a06da2ff487abe4ba36b37edf208a2b589f313322800f89",
+      "localRelativePath": "data/ai-trainer-content/questions/q043/evidence/ias-faculty-members-2023-24.pdf",
+      "retrievedAt": "2026-07-15T14:35:50+08:00",
+      "usageBoundary": "片段明确写冯·诺依曼与工程团队共同工作，支撑D的存储程序机器贡献；不把团队项目改写为单人独占发明。",
+      "supportsClaims": [
+        "选项D代表存储程序电子数字计算机与体系结构谱系。",
+        "高等研究院项目是多人协作而非单人事实。"
+      ]
+    },
+    {
+      "evidenceId": "q043-evidence-08",
+      "sourceId": "ias-faculty-members-2023-2024",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.ias.edu/sites/default/files/FacMem%202324_WEB.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 86,
+        "sectionTitle": "Legacy Programs — Electronic Computer Project (1945–1957)"
+      },
+      "excerpt": "The ECP’s goal was to create the physical realization of Alan Turing’s Universal Machine, theoretically conceived in 1936.",
+      "excerptSha256": "sha256:0cf258328b94d71907feccb3fea957b64f036b2223140bb4301a9a13c778e47d",
+      "sourceArtifactSha256": "sha256:f303125b2fe249424a06da2ff487abe4ba36b37edf208a2b589f313322800f89",
+      "localRelativePath": "data/ai-trainer-content/questions/q043/evidence/ias-faculty-members-2023-24.pdf",
+      "retrievedAt": "2026-07-15T14:35:50+08:00",
+      "usageBoundary": "该句用于区分图灵的理论模型与冯·诺依曼项目的工程实现关系；“目标”不表示ECP是图灵模型唯一或首次可能的物理实现。",
+      "supportsClaims": [
+        "图灵和冯·诺依曼的贡献处于理论与体系结构实现的不同层次。",
+        "现代计算机科学的形成包含可连接但不可互相替代的多条路径。"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "四人物时间轴",
+        "teachingPurpose": "先固定1834、1936、1939至1942和1945至1952四个历史节点，防止把不同类型贡献压成单一“谁最早”。",
+        "visualElement": "板面顶部用一条深蓝横向时间轴依次连接巴贝奇分析机、图灵通用机、ABC电子数字工程和冯·诺依曼存储程序体系节点。"
+      },
+      {
+        "concept": "巴贝奇的机器设计分支",
+        "teachingPurpose": "把通用可编程设计具体化，并同时呈现未完整建成的边界。",
+        "visualElement": "A区以齿轮、打孔卡、机械构件和存储区—运算区—控制序列框图组成结构实体，箭头收束到通用可编程机器设计。"
+      },
+      {
+        "concept": "图灵的可计算性分支",
+        "teachingPurpose": "说明B的强项在理论模型，而“奠基者之一”不能改成唯一。",
+        "visualElement": "B区画分格纸带、读写头、状态圆和状态转移箭头，再经过形式化算法、可计算性边界汇入通用计算模型。"
+      },
+      {
+        "concept": "ABC的电子数字工程分支",
+        "teachingPurpose": "区分电子、数字、二进制实现与通用可编程、存储程序属性。",
+        "visualElement": "C区以真空管逻辑、0/1二进制、再生电容存储鼓和一般系数矩阵连成实体链；矩阵标题只写“线性方程组表示”，并明确写出十进制系数以二进制表示，保持一般线性方程含义。"
+      },
+      {
+        "concept": "冯·诺依曼的存储程序体系分支",
+        "teachingPurpose": "展示D的核心是指令与数据同存以及控制器、ALU、I/O协作，而不是独占整门学科。",
+        "visualElement": "D区把含指令与数据的内存通过双向系统总线连接控制器、ALU和输入输出，再以取指—译码—执行流程指向现代体系结构。"
+      },
+      {
+        "concept": "多条奠基路径汇合",
+        "teachingPurpose": "用视觉关系直接表达理论、工程和体系结构共同形成现代计算机科学。",
+        "visualElement": "四种颜色的粗箭头从四个人物分支并列汇入中央圆形“现代计算机科学｜多条奠基路径”，下接理论+工程+体系结构等式。"
+      },
+      {
+        "concept": "四选项边界与唯一性决策",
+        "teachingPurpose": "把每项可成立的维度、非唯一定位和题干修复方法放在同一收束区。",
+        "visualElement": "底部四列表对比A至D的贡献维度和技术要点，右侧条件菱形分向无唯一答案与按限定维度作答，并给出B的唯一化引用改写。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://turingarchive.kings.cam.ac.uk/",
+          "decision": "rejected",
+          "reason": "国王学院档案能核验图灵的“奠基者之一”措辞，但首页是人物档案入口，没有可直接解释巴贝奇、阿塔诺索夫和冯·诺依曼贡献边界的结构图。"
+        },
+        {
+          "sourceUrl": "https://www.computerhistory.org/babbage/history/",
+          "decision": "rejected",
+          "reason": "Babbage Engine专题包含分析机图片和历史叙述，只覆盖A的机械与设计路线，无法同时承担图灵机、ABC和存储程序结构的四项对比。"
+        },
+        {
+          "sourceUrl": "https://www.fpm.iastate.edu/maps/memorials/marker.asp?id=16-03",
+          "decision": "rejected",
+          "reason": "爱荷华州立大学页面是校园标记照片和铭文，适合证明ABC口径，不具备电子数字、专用性和其余三条路线的教学关系图。"
+        },
+        {
+          "sourceUrl": "https://www.ias.edu/sites/default/files/FacMem%202324_WEB.pdf",
+          "decision": "rejected",
+          "reason": "高等研究院资料能说明ECP与图灵通用机的理论—实现关系，但对应页面主要是文字介绍，缺少四人物时间轴、选项边界和疑义决策结构。"
+        }
+      ],
+      "rejectionSummary": "检索到的官方档案、大学历史页和博物馆专题各自只覆盖一位人物或一条技术路线，没有单张现成课件同时呈现四个时间节点、图灵机状态转移、ABC电子数字实体、存储程序体系、四路汇合和单选唯一性门槛；因此采用面向本题重新组织的生成板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q043/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q043/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:dda2d911d9df68590c43566168fe5f84a22f2e8d3fcdd485b0ab629d74abaccf",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "structure",
+        "hierarchy",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q043-teaching.webp",
+    "publishedWebpSha256": "sha256:e26acd41eee64333a576b5b85dad5954980d6414aa7429077824ecdc9344dbc5",
+    "instructionalSummary": "横版板书以时间轴固定四个历史节点，再用机械分析机、图灵机状态转移、ABC电子数字链和存储程序总线四套实体结构解释不同贡献；ABC区的矩阵标题只写“线性方程组表示”，并用一般系数矩阵和“十进制系数以二进制表示”区分数值表示方式与方程类型。四路箭头汇入现代计算机科学，底部对照表和条件菱形把“荣誉称谓非唯一”与可唯一计分改写闭环。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "使用仓库computeInputContentHash重新计算题干、A至D选项和历史原答案B，得到sha256:8a4d7c1d98b8e54e2a98c8d0204612c18ce6670bded444b46885713701f838ad，与正式input、analysis和封存盲答携带的输入承诺完全一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "正式input、analysis、封存独立答案、q043-evidence-01至08、五份本地证据工件、视觉提示词、PNG源图、正式WebP和本复核均绑定第43题；A巴贝奇、B图灵、C阿塔诺索夫、D冯·诺依曼的键值和顺序一致。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份为author:q043-computer-science-founders-audit-20260715，复核身份为reviewer:q043-strict-blind，二者不同。复核者第一阶段只通过受限blind-input取得题干、题型和选项，独立选择B并由固定脚本封存；封存声明authorAnalysisRead=false、authorIdentityKnown=false，封存成功后才读取作者材料。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "作者逐项覆盖A至D并限定贡献对象：A是分析机与通用可编程机械设计先驱，B是可计算性与通用机理论奠基者之一，C是ABC电子数字工程先驱，D是存储程序机器与体系结构先驱。作者没有把A或C的计算机先驱称谓偷换成计算机科学唯一奠基人，也指出D被普林斯顿直接列入多位计算机科学奠基者，足以与B形成唯一性竞争。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "奠基人或之父称谓、可计算性、通用可编程计算机器、电子数字计算机、存储程序体系和计算机科学六个术语均给出定义、机制、边界及关联概念，并明确区分荣誉称谓、理论模型、机器设计、电子实现和体系结构。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "8条证据映射到source-catalog中5个status=available且允许answer-fact的官方机构来源，均含HTTPS地址、章节或物理页定位、短摘录、用途边界、获取时间和受限相对路径。8个excerptSha256逐条复算一致；五份工件实算哈希分别为sha256:58d392b6a6700c09116a2e14429982c873a288c3b6902d917a34ac2f8c2f8fe8、sha256:bb8fc4fbe091f78204f716ee2dab1530f5895ccd62ef8e70293b828b5bb5f14d、sha256:01bd6f01a4097ee2347812543fbbdb0a332806f32b8156dbbed855c53f4cc243、sha256:da8e211e07911e199c8154463bafe4e6adea76afbe43fd54f49f449cb9d97a88和sha256:f303125b2fe249424a06da2ff487abe4ba36b37edf208a2b589f313322800f89，与analysis及目录完全一致。IAS PDF实测97个物理页，evidence-07与08均可在物理第86页、书内第84页连续定位。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "evidence-01明确使用one of the founders，evidence-02在同一上下文把图灵和冯·诺依曼称为several founders中的两位，直接反证宽泛单数称谓天然唯一。evidence-03与04把巴贝奇限定为通用可编程分析机设计和first computer pioneer；evidence-05与06把阿塔诺索夫限定为ABC电子数字工程及爱荷华州立机构口径下的father of the computer；evidence-07与08把冯·诺依曼限定为与工程团队共同建设早期存储程序机器，并连接到图灵1936年的通用机理论。八条证据足以支持作者的核心疑义结论和四条贡献边界，且没有把A或C的相近称谓扩写成计算机科学奠基人。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书实际包含四人物时间轴、分析机机械结构、图灵机纸带与状态转移、ABC电子数字实体链、存储程序内存与总线结构、四路贡献汇合、A至D对比表和唯一性条件菱形；flow、process、structure、hierarchy、comparison、entities、relationships、data-relationship及arrows均有实质教学作用。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "最新PNG源图与正式WebP均存在、可解码，均为1600×1000、sRGB三通道且无透明通道。PNG实算sha256:dda2d911d9df68590c43566168fe5f84a22f2e8d3fcdd485b0ab629d74abaccf，WebP实算sha256:e26acd41eee64333a576b5b85dad5954980d6414aa7429077824ecdc9344dbc5，与最新analysis登记完全一致；正式提示词实算sha256:13ef3d818b162fe9ce0bbb9253764143d76e8135c5903f46407a8f030e346828。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "最新PNG与WebP目视语义一致，1834、1936、1939至1942及1945至1952时间线可分别对应分析机提出、图灵通用机理论、ABC建设期和IAS机器从项目启动到正式献机的节点；A、B、D的贡献链及多路径汇合边界准确。C区矩阵标题现严格为“线性方程组表示”，矩阵采用一般系数a_ij，结果框写“解线性方程／十进制系数以二进制表示”，已正确区分方程类型与数值表示；两图未再出现模2、GF(2)、GF2、有限域或异或表述，也无裁切、乱码、反向箭头或其他新语义问题。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "input保留历史答案B，封存盲答为B；作者保留originalAnswer=B，但将status置为ambiguous并把proposedAnswer、gradingAnswer置空，解析、选项边界、提示词和板书均一致表达宽泛题干无唯一答案并暂停计分。本复核如实记录为answerComparison=ambiguous，没有把盲答B或历史B静默恢复成计分答案。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者未实施答案纠错：correction.required=false、originalAnswer=B，newAnswer与reason均为null且evidenceIds为空；同时proposedAnswer和gradingAnswer保持null，符合疑义题保留历史答案审计但不强行改成另一字母的契约。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "analysis、证据元数据、提示词和资产记录使用纯文本、公开HTTPS地址及仓库相对路径，未发现HTML注入、数据URL、父目录跳转、仓库外绝对路径、密钥、Cookie、内部地址、个人敏感信息或危险执行指令；教学图无二维码、水印和外部品牌标记。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:304b92ff027a96dffb70f852b33bbf28b337e58ef09c1c7d110cfcbbebb3e5e7",
+    "independentAnswerContentHash": "sha256:31d2c79933376301ab300b3b28782a65ee75aaf0b8680b226d49ecd48414c83c",
+    "reviewContentHash": "sha256:d1755e33a6cb9a51b88c072a2fdffc552939aa32bf3dca6fb8197b712347aea8",
+    "reviewedContentHash": "sha256:304b92ff027a96dffb70f852b33bbf28b337e58ef09c1c7d110cfcbbebb3e5e7",
+    "adjudicationContentHash": "sha256:5d70b213e7d3d05e402142407815f87d40537ea1b4d15c3c18afa615eb875b4c"
+  },
+  "resolvedAt": "2026-07-15T16:04:14.7441385+08:00"
+}

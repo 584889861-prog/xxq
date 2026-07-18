@@ -1,0 +1,16 @@
+Source: DTensor concepts
+Publisher: TensorFlow
+URL: https://www.tensorflow.org/guide/dtensor_overview?hl=en
+Retrieved: 2026-07-16T07:34:11.1251859+08:00
+
+Overview
+This colab introduces DTensor, an extension to TensorFlow for synchronous distributed computing.
+DTensor distributes the program and tensors according to the sharding directives through a procedure called Single program, multiple data (SPMD) expansion.
+By decoupling the application from sharding directives, DTensor enables running the same application on a single device, multiple devices, or even multiple clients, while preserving its global semantics.
+
+Mesh and Layout
+DTensor introduces two concepts: dtensor.Mesh and dtensor.Layout.
+They are abstractions to model the sharding of tensors across topologically related devices.
+Mesh defines the device list for computation.
+Layout defines how to shard the Tensor dimension on a Mesh.
+

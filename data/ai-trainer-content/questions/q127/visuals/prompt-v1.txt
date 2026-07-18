@@ -1,0 +1,8 @@
+Use case: scientific-educational
+Asset type: 人工智能刷题解析板书图
+Primary request: 生成一张 1600×1000 横版中文手绘白板教学图，主题是“TensorFlow 调试：困难主要发生在图执行与分布式场景”。用于单选题解析，教材预期答案 C，但必须明确 TF2 eager 已改善调试。必须画调试流程、执行模式对比和选项区别，不是文字海报。
+Scene/backdrop: 温暖白色实体白板，深蓝主线；红色突出C作为教材局限，绿色表示A/B/D的正向特性，橙色表示版本/场景边界。
+Composition/framing: 左上画 TF1 静态图：构Graph→Session.run→错误在运行时暴露→节点/shape/设备定位困难。右上画 TF2 eager：逐操作执行→断点/print/检查shape/dtype/value→快速定位。中部两条复杂分支：@tf.function tracing/AutoGraph/Graph execution，说明Python print只在tracing而tf.print每次执行；tf.distribute跨CPU/GPU/多机/TPU，说明并发、设备和复现增加调试复杂度。画调试工具路径：run_functions_eagerly(True)、tf.print、TensorBoard Debugger V2。下部四项：A“支持多种语言”绿色特性；B“可以快速修改”绿色eager优势；C“调试困难”红色教材局限并标“图模式/分布式相对困难”；D“开源”绿色特性。
+Required structures: TF1与TF2双泳道；错误暴露/定位流程；eager调试工具链；tf.function tracing与执行阶段区别；分布式设备拓扑；四项对比；版本时间线。
+Text (verbatim): “TensorFlow 调试：困难主要发生在图执行与分布式场景”, “TF1.x：Graph + Session.run”, “运行时才暴露部分错误”, “TF2 Eager：逐步检查”, “shape / dtype / value”, “@tf.function：Tracing → Graph Execution”, “Python print：常在 tracing”, “tf.print：每次图执行”, “tf.config.run_functions_eagerly(True)”, “TensorBoard Debugger V2”, “tf.distribute：CPU / GPU / 多机 / TPU”, “A 支持多种语言”, “B 可以快速修改”, “C 调试困难”, “D 开源”, “教材语境答案 C”, “边界：Eager易调试，图模式/分布式相对复杂”。
+Constraints: 流程和图形面积大于文字；仅C作为本题局限红色突出，不得写成所有TF2场景都难调试；A/B/D应标特性或优势；清楚区分tracing与每次执行；无人物、无Logo、无水印。

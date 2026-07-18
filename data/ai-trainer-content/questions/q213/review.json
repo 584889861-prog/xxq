@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 213,
+  "inputContentHash": "sha256:1a2bc474883be60bba3eed2676d27ee114f804ed52d882f62b90c7fe21cf826b",
+  "authorAgent": "author:q213-rfc4180-csv-delimiter",
+  "reviewerAgent": "reviewer:q213-blind",
+  "reviewedContentHash": "sha256:9f23df311ad28193484c90d7a6da657c0373886a42c90b9ed38b1ad5f9b4ed3c",
+  "independentAnswerDocumentHash": "sha256:ac054d0a52cd56e16b528bdf664d892ad02d784da96507934d9ec9d30d039c91",
+  "independentAnswer": "A",
+  "authorProposedAnswer": "A",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "正式500题库、封存盲答与分析均绑定第213题输入哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "题号、CSV默认分隔符题干、四项和历史A一致。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "作者、盲答、IETF RFC资料与写后复核身份分离。"},
+    "optionCoverageComplete": {"passed": true, "notes": "逗号、分号、制表符和空格按RFC语法与相邻格式逐项核验。"},
+    "terminologyComplete": {"passed": true, "notes": "CSV、字段分隔、引号转义和TSV均含定义与边界。"},
+    "evidenceTraceable": {"passed": true, "notes": "RFC 4180有URL、页码、短摘录、ABNF与SHA-256。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "RFC正文与ABNF都直接规定字段以COMMA分隔。"},
+    "visualConceptBound": {"passed": true, "notes": "板书绑定记录—字段—逗号分隔流程并对比四种候选符号。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "1600×1000源PNG、提示词、WebP和声明哈希一致。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "修订后的图仅将A标为正确，D以非选状态呈现。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "历史、盲答、作者、复核和计分答案均为A。"},
+    "correctionAuditComplete": {"passed": true, "notes": "原答案A保留，没有答案修正。"},
+    "noUnsafeContent": {"passed": true, "notes": "仅展示通用文本数据格式，不含公式注入示例或敏感数据。"}
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "A",
+    "reason": "RFC 4180正文及ABNF均直接规定CSV字段以逗号分隔；分号是地区或软件变体，制表符对应TSV，空格不是CSV默认分隔符，因此唯一答案为A。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-17T18:33:00+08:00"
+}

@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 200,
+  "inputContentHash": "sha256:23088b14a2e96588a4b352e198f1067bb2f32f14e03886b71228fb8c0fdf6f3a",
+  "authorAgent": "author:q200-video-source-data-management",
+  "classification": {
+    "chapter": "数据管理与多媒体基础",
+    "knowledgePoint": "视频源数据管理",
+    "secondaryChapter": "元数据、编目、索引与检索",
+    "difficulty": "中等",
+    "tags": ["视频源数据", "媒体资产管理", "元数据", "视频信息", "目录管理", "编目", "索引", "检索", "asset_id"]
+  },
+  "answerDecision": {
+    "originalAnswer": "C",
+    "proposedAnswer": "C",
+    "gradingAnswer": "C",
+    "status": "confirmed",
+    "reason": "电子工业出版社官方目录确认《数据标注工程——概念、方法、工具与案例》第4章在第77页设有“4.1.3 视频源数据管理”，由此可将题干限定在该教材课程口径；国家广电行业标准再交叉证明媒体资源管理包含基本/媒体/运营信息记录、基础编目、编目管理与检索，IPTC也把视频管理建立在统一视频元数据属性之上。在四个选项中，C“视频信息管理和视频目录管理”最完整地概括先描述、再组织定位的链路。公开目录和行业标准都没有逐字规定该二分，因此解析不把它扩张为所有视频系统的唯一行业分类。",
+    "correction": {"required": false, "originalAnswer": "C", "newAnswer": "C", "reason": null, "evidenceIds": []}
+  },
+  "explanation": {
+    "examPoint": "把视频文件、描述其内容与技术属性的信息层，以及组织定位资源的目录层分开，理解信息管理与目录管理如何共同支持检索。",
+    "reasoningSteps": [
+      "视频源文件入库后，系统既保存媒体比特流，也提取格式、编码、分辨率、时长和码率等技术元数据。",
+      "人工或自动编目继续记录标题、人物、地点、主题、版权和使用范围等内容/管理信息，这部分属于视频信息管理。",
+      "目录管理按媒体库、业务类型、年度、栏目等层级建立目录项，并用唯一asset_id指向视频资产，而不是复制一份文件。",
+      "索引把元数据字段和目录路径组织成可查询结构，用户才能用‘2026+深圳+4K+可商用’等组合条件定位素材。",
+      "行业标准把基本信息、媒体信息、运营元数据、编目和检索放在同一媒体资源管理链路中，与信息+目录的课程二分一致。",
+      "质量审核位于流程中的控制环节，档案管理侧重生命周期后段的长期保存；时间码和字幕通常是字段或关联轨，因此A、B、D都不如C完整。"
+    ],
+    "terminology": [
+      {
+        "term": "视频信息管理",
+        "definition": "对视频资产的内容、技术、权利、管理和版本等描述信息进行采集、维护、校验与关联。",
+        "mechanism": "从文件自动提取技术元数据，并通过编目标注标题、人物、地点、主题、版权和关键字。",
+        "boundary": "信息管理处理的是描述与关系，不等于只保存视频文件或只维护字幕。",
+        "relatedConcepts": ["metadata", "technical metadata", "content metadata", "rights", "version"]
+      },
+      {
+        "term": "视频目录管理",
+        "definition": "按业务分类、层级、栏目或时间组织视频目录项，使资产可导航、定位和检索。",
+        "mechanism": "目录节点保存路径和分类关系，目录项通过asset_id引用唯一视频资产并参与索引。",
+        "boundary": "目录通常是逻辑组织，不应因移动分类就复制或改变原始视频比特流。",
+        "relatedConcepts": ["catalog", "taxonomy", "folder tree", "asset_id", "逻辑路径"]
+      },
+      {
+        "term": "编目与元数据",
+        "definition": "编目是按标准和规则记录资源描述的过程，元数据是这些描述字段及其值。",
+        "mechanism": "字段模式约束名称、类型、词表和必填项，审核后写入数据库并建立索引。",
+        "boundary": "编目不是视频编码/转码；后者改变媒体表示，前者描述和组织资产。",
+        "relatedConcepts": ["cataloging", "schema", "controlled vocabulary", "索引", "数据质量"]
+      },
+      {
+        "term": "媒体资产与唯一标识",
+        "definition": "媒体资产是文件、描述、权利、版本和关联轨共同构成的可管理对象，唯一标识用于贯穿全链路。",
+        "mechanism": "video_asset主记录以asset_id关联技术信息、内容信息、rights、version和subtitle等表。",
+        "boundary": "文件名和目录路径可变，不能替代稳定的主键；接口和日志也不应泄露内部绝对路径。",
+        "relatedConcepts": ["MAM", "primary key", "foreign key", "版本控制", "权限"]
+      }
+    ],
+    "optionAnalyses": [
+      {"optionKey": "A", "conclusion": "incorrect", "reason": "档案管理偏向生命周期后段的长期保存、保管期限和归档策略；它可以是子系统，但不替代用于日常组织定位的目录管理。"},
+      {"optionKey": "B", "conclusion": "incorrect", "reason": "质量管理是审核环节，若缺少视频内容、技术和权利元数据，目录也无法被理解和组合检索。"},
+      {"optionKey": "C", "conclusion": "correct", "reason": "信息管理负责描述资产，目录管理负责组织和定位资产，两者合起来支撑编目、索引、检索和分发。"},
+      {"optionKey": "D", "conclusion": "incorrect", "reason": "时间码是元数据字段，字幕是关联文本轨或文件，二者只是具体信息类型，不是视频源数据管理的总括二分。"}
+    ],
+    "relatedKnowledgePoints": ["媒体资产管理MAM", "元数据模式", "技术/内容/权利元数据", "编目审核", "分类法与受控词表", "倒排索引", "组合条件检索", "唯一标识", "版本与权限", "归档生命周期"],
+    "commonPitfalls": [
+      "把视频目录当作复制文件的物理文件夹，而忽略逻辑引用与asset_id。",
+      "只保存文件名和路径，不维护内容、技术和版权元数据。",
+      "把质量审核或归档保存这一阶段性能力当成完整的信息管理。",
+      "使用可变文件名作主键，导致版本、权限和检索关联断裂。"
+    ],
+    "memoryAid": "信息回答‘这是什么’，目录回答‘放在哪、怎么找’；先描述再组织定位，所以选C。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q200-evidence-01",
+      "sourceId": "nrta-gyt344-media-resource-q200",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.gov.cn/zhengce/zhengceku/2021-01/30/5583736/files/55d7c6c6e4e54e9cab53e4e0c39e761a.pdf",
+      "locator": {"kind": "page", "pageNumber": 5, "sectionTitle": "4.1 系统功能架构"},
+      "excerpt": "媒体资源管理系统：提供内容合作方节目的汇聚、节目的生产制作和基础编目，主要包括素材管理、节目编辑、合成转码、节目分发、技术审核、编目管理、编目审核、节目检索、合作方管理等功能模块；",
+      "excerptSha256": "sha256:62fb854907f6d1c02fd045d3ef34cda2e1b1c4cfebf224e919743287f3496900",
+      "sourceArtifactSha256": "sha256:227314fca43b780c36687a945fc9949e0b61827b9b1de0610d52d9b79d0dea99",
+      "localRelativePath": "data/ai-trainer-content/questions/q200/evidence/video-source-data-management.txt",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "标准直接支持媒体资源管理包含基础编目、编目管理和检索；没有逐字规定本题二分名称。",
+      "supportsClaims": ["目录/编目是视频源数据管理核心环节", "检索依赖编目"]
+    },
+    {
+      "evidenceId": "q200-evidence-02",
+      "sourceId": "nrta-gyt344-media-resource-q200",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.gov.cn/zhengce/zhengceku/2021-01/30/5583736/files/55d7c6c6e4e54e9cab53e4e0c39e761a.pdf",
+      "locator": {"kind": "page", "pageNumber": 6, "sectionTitle": "4.2.6 编目管理"},
+      "excerpt": "应支持对节目的基本信息、媒体信息及运营需要的元数据按照一定标准和规则进行记录。",
+      "excerptSha256": "sha256:3ddef6119f111566efd7d027bbdd6bb78305c32599bfb41ee92f3683f937bb45",
+      "sourceArtifactSha256": "sha256:227314fca43b780c36687a945fc9949e0b61827b9b1de0610d52d9b79d0dea99",
+      "localRelativePath": "data/ai-trainer-content/questions/q200/evidence/video-source-data-management.txt",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "支持信息/元数据记录与目录编目相连；标准术语为节目，不局限于原始拍摄文件。",
+      "supportsClaims": ["视频信息管理包含基本、媒体和运营元数据", "信息与目录共同支撑定位"]
+    },
+    {
+      "evidenceId": "q200-evidence-03",
+      "sourceId": "iptc-video-metadata-hub-q200",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://iptc.org/standards/video-metadata-hub/",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "Video Metadata Hub"},
+      "excerpt": "A common ground for video management: a set of video metadata properties which can be expressed using multiple technical standards.",
+      "excerptSha256": "sha256:339be4d3799901d26ce488a80ebdae4336c9e86e97775739a1e46b029c9e05c2",
+      "sourceArtifactSha256": "sha256:227314fca43b780c36687a945fc9949e0b61827b9b1de0610d52d9b79d0dea99",
+      "localRelativePath": "data/ai-trainer-content/questions/q200/evidence/video-source-data-management.txt",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "支持视频管理依赖统一元数据属性；IPTC不规定本题中文二分名称。",
+      "supportsClaims": ["信息管理是视频管理基础", "元数据可跨技术标准表达"]
+    },
+    {
+      "evidenceId": "q200-evidence-04",
+      "sourceId": "iptc-video-metadata-hub-q200",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://iptc.org/standards/video-metadata-hub/",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "Finding Common Ground"},
+      "excerpt": "These properties can be used for describing the visible and audible content, rights data, administrative details and technical characteristics of a video.",
+      "excerptSha256": "sha256:9141d5f960d801933343717152818c86bfa196a0220bcac173995d7c0e78da6b",
+      "sourceArtifactSha256": "sha256:227314fca43b780c36687a945fc9949e0b61827b9b1de0610d52d9b79d0dea99",
+      "localRelativePath": "data/ai-trainer-content/questions/q200/evidence/video-source-data-management.txt",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "用于划分内容、权利、管理和技术元数据；不把所有字段强制放入单一数据库表。",
+      "supportsClaims": ["视频信息不止时间码和字幕", "内容/权利/管理/技术信息均需管理"]
+    },
+    {
+      "evidenceId": "q200-evidence-05",
+      "sourceId": "phei-data-annotation-textbook-q200",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://cbjj.phei.com.cn/module/goods/wssd_content.jsp?bookid=57527",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "官方目录—第4章 视频数据标注"},
+      "excerpt": "第4章 视频数据标注 76；4.1.3 视频源数据管理 77。",
+      "excerptSha256": "sha256:9a67893feef4fc601197e9a39afff2880f04463d7251fbcb5e1218637047d165",
+      "sourceArtifactSha256": "sha256:3a82b02e4073c4c395b65193ad903088f9763497c63e4441c369026d84d92b88",
+      "localRelativePath": "data/ai-trainer-content/questions/q200/evidence/textbook-course-context.txt",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "只确认题干术语对应教材4.1.3的课程上下文；公开图书页没有第77页正文，不能伪称目录直接定义答案。",
+      "supportsClaims": ["题干具有具体教材课程口径", "视频源数据管理位于视频数据标注章节"]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {"concept": "端到端媒体流程", "teachingPurpose": "看清文件入库后如何变成可检索资产。", "visualElement": "摄像机/上传—入库—元数据—审核—目录ID—索引—检索—预览/分发八步箭头。"},
+      {"concept": "信息数据关系", "teachingPurpose": "理解asset_id如何连接内容、技术、权利、版本和字幕。", "visualElement": "video_asset中心表与technical_metadata、content_metadata、rights、version关系图。"},
+      {"concept": "目录逻辑组织", "teachingPurpose": "区分目录项与视频文件副本。", "visualElement": "媒体库—新闻/教育/广告—年度/栏目树及asset_id指针。"},
+      {"concept": "检索与选项边界", "teachingPurpose": "把元数据和目录如何共同命中素材落到实例。", "visualElement": "2026+深圳+4K+可商用组合查询、三条结果及质量/档案/时间码/字幕支线。"}
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {"sourceUrl": "https://cbjj.phei.com.cn/module/goods/wssd_content.jsp?bookid=57527", "decision": "rejected", "reason": "出版社官方目录精确定位4.1.3和第77页，但公开页面没有原页正文可供可靠裁剪圈注。"},
+        {"sourceUrl": "https://www.gov.cn/zhengce/zhengceku/2021-01/30/5583736/files/55d7c6c6e4e54e9cab53e4e0c39e761a.pdf", "decision": "rejected", "reason": "行业标准提供权威功能文字，但没有能单屏展示资产关系、目录指针、索引和组合检索的数据图。"},
+        {"sourceUrl": "https://iptc.org/standards/video-metadata-hub/", "decision": "rejected", "reason": "标准页面解释元数据范围，但没有覆盖本题四项边界的中文教学流程。"}
+      ],
+      "rejectionSummary": "权威标准用于证据，另生成媒体资产入库、ER关系、目录树、索引检索和选项边界的一屏板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q200/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q200/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:5f8ab87627ef26130e370772e1be758b30762262b8ac23c7e41c0cb4de1eb76a",
+      "requiredStructures": ["flow", "process", "comparison", "data-relationship", "relationships", "arrows"]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q200-teaching.webp",
+    "publishedWebpSha256": "sha256:ef587f82b0cd2f776029f4da30e9e0db050b94dc632acefa4d132c6af12b5ed1",
+    "instructionalSummary": "按本题教材课程口径，用入库—元数据—目录—索引—检索全链、含字幕的asset_id关系示意和选项支线解释C。"
+  },
+  "createdAt": "2026-07-17T00:00:00Z"
+}

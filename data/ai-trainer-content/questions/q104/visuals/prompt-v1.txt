@@ -1,0 +1,55 @@
+Use case: scientific-educational
+Asset type: 1600×1000 landscape teaching board for an algorithm-complexity multiple-choice question
+Primary request: Create a precise modern chalkboard-style infographic in Simplified Chinese that distinguishes time complexity, space complexity, executability, and computer efficiency, and shows why storage units required to implement an algorithm correspond to space complexity.
+Scene/backdrop: dark navy-blue classroom board with generous margins
+Style/medium: crisp vector-like chalk diagram; off-white text, cyan structure lines, amber boundary notes, green only for the correct answer
+Composition/framing: landscape slide, strong top-to-bottom hierarchy, large readable Chinese, no decorative clutter
+
+Top title, exact text:
+“实现算法所需的存储单元，度量什么？”
+
+Top-center source node:
+“输入规模 n”
+
+From “输入规模 n”, draw two thick downward branches of equal visual weight.
+
+Left branch, exact labels and arrows:
+“运行步骤 / 基本操作次数” → “运行时间 T(n)” → “时间复杂度”
+Add a small exact note under it:
+“问：随 n 增长，要执行多少步、耗费多少时间？”
+
+Right branch, exact labels and arrows:
+Start with three parallel sub-cards:
+1. “局部变量｜辅助数组”
+2. “递归调用栈｜栈帧”
+3. “临时数据结构｜中间结果”
+Merge the three sub-cards with arrows into:
+“所需存储单元 S(n)” → “空间复杂度”
+Add a large cyan bracket around this right branch with exact label:
+“内存 / 空间资源”
+Add a small exact note:
+“问：随 n 增长，需要多少存储空间？”
+
+Between the two branches, add one amber bidirectional arrow labeled exactly:
+“可能用空间换时间”
+
+Add a compact bottom-left boundary note with exact text:
+“口径提示：总空间可含输入/程序；辅助空间只计额外存储。”
+
+Bottom-right, add two neutral concept cards:
+“可执行性：步骤可实现，并能按有限过程执行”
+“计算机的效率：受硬件、系统与实现影响的笼统表现”
+Use no green, red, check, or cross on these two neutral cards.
+
+Bottom full-width row: four equal-width multiple-choice cards, exact text:
+“A 可执行性｜能否执行”
+“B 时间复杂度｜步骤 / 时间”
+“C 空间复杂度｜存储单元 / 内存”
+“D 计算机的效率｜设备 / 系统表现”
+
+Only option C has a green border, one green checkmark, and exact green badge “正确”. Options A, B, D are neutral gray with no crosses and no colored warning icons.
+
+Centered final conclusion below the choices, exact text:
+“题干量度的是存储空间，因此选 C 空间复杂度。”
+
+Required visual logic: one input node, two measurement chains, three space-source entities merging into S(n), explicit arrows, hierarchy, comparison, relationships, data relationship, and four-option mapping. Keep every Chinese label verbatim and readable. No logos, no watermark, no extra text.

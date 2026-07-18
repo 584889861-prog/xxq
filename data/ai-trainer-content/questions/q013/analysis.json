@@ -1,0 +1,365 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 13,
+  "inputContentHash": "sha256:3d61d4073e628f04873e9f9c83e0803971f155ec56a1bf4bad6b1adeb74d0b10",
+  "authorAgent": "author:q013-network-operating-system-service-boundary",
+  "classification": {
+    "chapter": "计算机与网络基础",
+    "knowledgePoint": "网络操作系统服务与应用软件边界",
+    "secondaryChapter": "文件服务、打印服务、通信服务与办公自动化应用",
+    "difficulty": "中等",
+    "tags": [
+      "人工智能训练师初赛",
+      "计算机基础",
+      "网络操作系统",
+      "文件服务",
+      "打印服务",
+      "通信服务",
+      "办公自动化",
+      "系统服务",
+      "应用软件",
+      "软件分层",
+      "服务边界"
+    ]
+  },
+  "answerDecision": {
+    "originalAnswer": "D",
+    "proposedAnswer": "D",
+    "gradingAnswer": "D",
+    "status": "confirmed",
+    "reason": "清华大学出版社教材在网络操作系统语境中直接列出文件服务、打印服务、通信服务和数据库服务等增值服务，因此A、B、C均属于该教材口径下由网络操作系统环境提供的基础网络服务。另一份教材把办公自动化软件Office系列明确列为实现特定用户功能的应用软件包，说明D位于业务应用层，而不是网络操作系统基础服务层。Microsoft当前文档说明Windows Server可以运行和保护应用、服务及工作负载，这只证明服务器平台能够承载办公自动化系统，不等于网络操作系统直接提供办公自动化业务功能。题干采用传统教材的单选分类口径，D是唯一不属于网络操作系统直接提供服务的一项，历史答案D确认，无需纠错。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "D",
+      "newAnswer": "D",
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "识别网络操作系统环境提供的基础共享与通信服务，并区分操作系统或系统服务直接提供的能力、服务器平台可承载的应用，以及办公自动化这类面向用户业务的应用软件。",
+    "reasoningSteps": [
+      "第一步固定题目语义。设问是“不是网络操作系统提供的服务”，要比较的是服务层级，而不是判断某种软件能否安装在服务器上。历史答案D只作为待核记录，不能替代独立证据。",
+      "第二步建立网络操作系统的职责边界。网络操作系统在进程、内存、文件和设备管理等普通操作系统能力之上，增加网络通信、远程用户、访问控制、共享资源和服务协调，使多台计算机能够通过网络请求并使用资源。",
+      "第三步核对教材服务清单。清华大学出版社教材明确写出网络操作系统支持文件服务、打印服务、通信服务和数据库服务等增值服务，A、B、C均被同一句教材证据直接覆盖。",
+      "第四步理解文件服务机制。客户端发起读写请求，服务端先进行身份认证和目录或文件权限检查，再调用本地文件系统与存储设备完成访问并返回数据。共享目录是远程入口，底层仍依赖操作系统文件系统。",
+      "第五步理解打印服务机制。多个客户端提交打印作业，服务器接收、暂存并放入队列，按调度策略调用打印驱动和设备，最后返回完成或失败状态。打印机是硬件，打印队列和共享控制才是网络打印服务。",
+      "第六步理解通信服务机制。网络协议栈、连接管理、报文收发和错误处理为远程程序交换数据提供基础能力。具体聊天、邮件或协同办公应用会使用这些通信能力，但使用者不因此变成操作系统服务。",
+      "第七步定位办公自动化。办公自动化系统面向文档、表格、审批、流程、协作和信息管理等业务任务，属于为特定用户需求开发的应用软件或应用系统；它运行在操作系统和网络服务之上。",
+      "第八步处理现代部署边界。Windows Server、Linux等服务器操作系统可以运行办公自动化、协同门户或文档管理系统，也可能提供认证、文件共享和数据库等底层支撑。“可安装、可运行、可承载”描述平台能力，“操作系统直接提供”描述服务归属，两者不能互换。",
+      "第九步逐项判断。A文件服务、B打印服务、C通信服务都是传统网络操作系统教材明确列出的共享或通信能力；D办公自动化服务是上层业务应用，故D不属于题干所指的网络操作系统基础服务。",
+      "第十步执行唯一性审计。只有在把“提供”宽泛解释为“服务器可以承载”时D才可能被包含，但这种解释会把几乎所有服务器应用都错误归入操作系统服务。题干与选项采用稳定教材分类，D唯一成立，结论为confirmed。"
+    ],
+    "terminology": [
+      {
+        "term": "网络操作系统",
+        "definition": "面向联网计算机和共享资源，在普通操作系统资源管理基础上增加网络通信、远程访问、用户与权限管理及共享服务能力的操作系统软件或服务器部署环境。",
+        "mechanism": "客户端请求经网络协议栈到达服务器，系统完成认证授权、进程调度、文件或设备访问和状态返回，使远程资源能够安全共享。",
+        "boundary": "具体服务可以由用户态系统进程实现，不必全部位于内核；但它们依赖操作系统核心资源管理并构成系统级网络服务环境。",
+        "relatedConcepts": [
+          "NOS",
+          "客户机或服务器",
+          "网络资源共享",
+          "访问控制"
+        ]
+      },
+      {
+        "term": "系统服务",
+        "definition": "随系统长期运行、为本机或远程程序提供基础能力的后台进程或服务组件，如认证、文件共享、打印队列和网络协议服务。",
+        "mechanism": "系统服务接收请求，借助内核提供的进程、内存、文件、设备和网络能力执行受控操作，再返回数据、状态或错误。",
+        "boundary": "系统服务不等于所有安装在服务器上的软件；面向特定业务流程的办公系统通常属于应用服务。",
+        "relatedConcepts": [
+          "守护进程",
+          "用户态",
+          "内核态",
+          "服务管理"
+        ]
+      },
+      {
+        "term": "文件服务",
+        "definition": "允许网络用户在权限控制下远程访问共享目录和文件的服务。",
+        "mechanism": "客户端提交路径和操作请求，服务端进行身份与访问权限检查，调用文件系统读取、写入或锁定数据，再通过网络返回结果。",
+        "boundary": "文件服务是网络共享机制；文件编辑器、文档管理流程或协同创作界面属于使用文件能力的上层应用。",
+        "relatedConcepts": [
+          "共享目录",
+          "文件系统",
+          "权限",
+          "远程访问"
+        ]
+      },
+      {
+        "term": "打印服务",
+        "definition": "集中接收、排队、调度和跟踪多个网络用户打印作业的共享服务。",
+        "mechanism": "服务端把打印作业暂存到队列，按顺序和权限调用打印驱动与打印设备，并向客户端报告作业状态。",
+        "boundary": "打印机是硬件，驱动负责控制设备，打印服务负责任务共享与队列；三者不是同一个层级。",
+        "relatedConcepts": [
+          "SPOOLing",
+          "打印队列",
+          "设备驱动",
+          "共享设备"
+        ]
+      },
+      {
+        "term": "通信服务",
+        "definition": "支持联网节点建立连接、发送和接收报文、寻址、传输及错误处理的系统级网络能力。",
+        "mechanism": "应用数据进入套接字和协议栈后被封装、传送、接收和解封装，再交给目标进程；系统还负责缓冲、超时和连接状态。",
+        "boundary": "通信服务提供通道和传输机制；邮件客户端、即时通信或办公协作平台是利用该通道完成业务的应用。",
+        "relatedConcepts": [
+          "协议栈",
+          "套接字",
+          "报文",
+          "请求响应"
+        ]
+      },
+      {
+        "term": "办公自动化",
+        "definition": "利用计算机和网络处理文档、表格、审批、日程、协作和信息流转等办公业务的应用系统或软件集合。",
+        "mechanism": "办公自动化应用调用操作系统界面、文件服务、通信服务、身份认证和数据库，把底层技术组合成面向用户的业务流程。",
+        "boundary": "它可以部署在网络服务器上，也可以由云平台交付，但部署位置不改变其应用软件属性。",
+        "relatedConcepts": [
+          "OA",
+          "应用软件",
+          "工作流",
+          "协同办公"
+        ]
+      },
+      {
+        "term": "承载应用与直接提供服务",
+        "definition": "承载应用表示平台为软件提供运行、存储、网络和安全基础；直接提供服务表示该能力属于操作系统或其系统服务职责。",
+        "mechanism": "服务器操作系统启动应用进程并分配资源，应用再实现审批、协作等业务逻辑；两层通过系统调用、网络接口和数据存储连接。",
+        "boundary": "服务器能运行某应用，不能推出该应用就是操作系统组成部分；否则数据库业务、网站和办公系统都会被错误归入操作系统。",
+        "relatedConcepts": [
+          "平台",
+          "运行时",
+          "应用层",
+          "职责分层"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "文件服务让网络用户在认证和权限控制下访问共享目录或文件，教材明确把它列为网络操作系统支持的增值服务。它依赖文件系统、网络协议栈和访问控制，属于题干所指服务，因此A不是应选项。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "打印服务负责接收、暂存、排队和调度网络打印作业，并协调打印驱动与共享设备，教材同样明确列出该服务。打印机本体是硬件，但网络打印服务属于系统级共享能力，因此B不是应选项。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "通信服务提供联网节点之间的协议处理、连接和报文传输基础，是网络操作系统区别于孤立单机环境的核心扩展能力之一，且被教材直接列入服务清单，因此C不是应选项。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "correct",
+        "reason": "办公自动化面向文档、表格、审批和协作等特定用户业务，教材把Office系列作为应用软件包示例。服务器操作系统可以承载这类软件，但承载应用不等于直接提供应用业务，故D是不属于网络操作系统基础服务的一项。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "计算机软件的系统软件与应用软件分层",
+      "网络操作系统对普通操作系统资源管理能力的继承",
+      "客户机或服务器请求、认证、授权和响应流程",
+      "文件共享与本地文件系统的关系",
+      "打印服务、打印队列、设备驱动和打印机的区别",
+      "通信服务、网络协议栈、套接字和业务应用的关系",
+      "系统服务进程与内核资源管理的协作",
+      "办公自动化、工作流和协同办公的应用层属性",
+      "服务器操作系统承载应用与直接提供系统服务的边界",
+      "传统教材NOS口径与现代服务器平台描述的兼容理解",
+      "部署位置、实现主体和软件类别之间的区别"
+    ],
+    "commonPitfalls": [
+      "看到办公自动化系统部署在服务器上，就把它判为网络操作系统服务。部署位置只说明运行环境，不改变应用软件类别。",
+      "把“网络操作系统提供”理解成“这台服务器上能访问到”。服务器可以提供网站、数据库业务和OA，但其中很多能力来自另行安装的应用。",
+      "把通信服务误解为某个聊天软件。协议栈和报文传输是基础通信服务，聊天或协同工具是使用它的应用。",
+      "把打印机硬件等同于打印服务。网络打印服务还包含作业接收、暂存、排队、调度、权限和状态反馈。",
+      "认为文件服务只是一个共享文件夹。真正的文件服务包含身份验证、路径解析、访问控制、并发处理和底层存储访问。",
+      "因系统服务常运行在用户态就把它们归为普通应用。运行特权级与软件职责不是同一个分类维度。",
+      "认为现代系统不再使用“网络操作系统”概念就否定教材答案。工程上常说服务器操作系统或通用OS加角色，但本题服务分类仍有稳定含义。",
+      "只背诵A、B、C而不建立机制。用客户端请求、认证、选择服务、访问共享资源和返回结果的流程更不易混淆。",
+      "把办公软件使用文件、打印和通信能力理解为它直接属于这些系统服务。依赖关系不等于包含关系。",
+      "因Microsoft文档说Windows Server运行应用和服务，就把所有应用都归为操作系统服务。该措辞描述平台承载范围，而不是软件分类归属。"
+    ],
+    "memoryAid": "先问两件事：它是在提供网络基础能力，还是在完成用户业务？文件共享、打印队列、报文通信属于网络操作系统基础服务；文档、审批、协同组成的OA属于应用。记忆句：系统搭台，OA唱戏；能承载，不等于直接提供。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q013-evidence-00",
+      "sourceId": "shenzhen-2026-ai-trainer-notice",
+      "evidenceUse": "question-provenance",
+      "sourceUrl": "https://hrss.sz.gov.cn/tzgg/content/post_12861257.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "通知正文与附件列表"
+      },
+      "excerpt": "现公布竞赛实施方案、技术文件，请结合实际组织开展。",
+      "excerptSha256": "sha256:3847b7452a241d0871b88bd80ee53ded7ee65bc380179075d98162f14839d1db",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T08:49:21.718+08:00",
+      "usageBoundary": "该官方通知只证明深圳市2026年人工智能训练师职业技能竞赛及实施方案、技术文件真实发布；页面没有第013题逐题文本或官方答案，项目原始PDF也未取得，故本条只作题库来源线索，不能支持答案D。",
+      "supportsClaims": [
+        "人工智能训练师职业技能竞赛及官方附件真实存在",
+        "当前第013题逐题来源仍缺可独立核验的官方原题工件",
+        "历史答案D需要由独立教材和技术资料复核"
+      ]
+    },
+    {
+      "evidenceId": "q013-evidence-01",
+      "sourceId": "tup-database-systems-engineer-tutorial-preview-053667",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/053667-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 55,
+        "sectionTitle": "3.7.1 网络操作系统（PDF物理第55页，书内印刷第162页）"
+      },
+      "excerpt": "支持多种增值服务，如文件服务、打印服务、通信服务和数据库服务等。",
+      "excerptSha256": "sha256:13281b87c505301d528d6f4cb61126fd95aa0cf14e636c710f0ab23329c568be",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T08:49:21.718+08:00",
+      "usageBoundary": "出版社公开样章共65个PDF物理页，本条已按物理第55页渲染并目视核对，页面可见书内印刷页162。只用于确认传统教材明确列出的文件、打印和通信服务，不把“增值服务”解释为每项都由内核态代码实现，也不把清单视为所有现代服务的穷尽集合。",
+      "supportsClaims": [
+        "网络操作系统支持文件服务",
+        "网络操作系统支持打印服务",
+        "网络操作系统支持通信服务",
+        "A、B、C均属于题干教材口径内的服务"
+      ]
+    },
+    {
+      "evidenceId": "q013-evidence-02",
+      "sourceId": "tup-computer-basics-textbook-preview-078838",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/078838-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 37,
+        "sectionTitle": "1.2.3 计算机软件系统（PDF物理第37页，书内印刷第29页）"
+      },
+      "excerpt": "应用软件包是为实现某种特殊功能或计算的独立软件系统，如办公自动化软件Office系列、图形图像处理软件Photoshop等。",
+      "excerptSha256": "sha256:82984e5c5cab0268102ff8f3ac686496fbd76da02cf78129e94ecede41de9a4d",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T08:49:21.718+08:00",
+      "usageBoundary": "出版社公开样章共50个PDF物理页，本条已按物理第37页渲染并目视核对，页面可见书内印刷页29。只用于确认办公自动化软件位于面向特定功能的应用软件层；Office为教材示例，不表示所有办公自动化系统只能采用该产品或桌面部署。",
+      "supportsClaims": [
+        "办公自动化软件属于面向特定功能的应用软件包",
+        "D位于业务应用层而不是网络操作系统基础服务层",
+        "办公自动化可以调用文件、打印和通信服务但不等于这些服务"
+      ]
+    },
+    {
+      "evidenceId": "q013-evidence-03",
+      "sourceId": "microsoft-windows-server-overview-2025",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://learn.microsoft.com/en-us/windows-server/get-started/overview",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "What is Windows Server?"
+      },
+      "excerpt": "Windows Server is Microsoft's enterprise server platform that enables organizations to run and secure applications, services, and workloads across on-premises, hybrid, and cloud environments.",
+      "excerptSha256": "sha256:45ab7177f6a2eabf52b51e9fce852cd7362b7c80c67e9b33435a2cbe5619fd75",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T08:49:21.718+08:00",
+      "usageBoundary": "Microsoft Learn当前概览用于说明服务器平台可以运行和保护应用、服务与工作负载，从而校准“承载应用”与“直接提供操作系统服务”的现代边界。该句不用于宣称Windows Server自带任何特定OA产品，也不把Microsoft产品实现外推为全部网络操作系统。",
+      "supportsClaims": [
+        "现代服务器操作系统可以作为应用和服务的运行平台",
+        "平台能够运行办公自动化应用不改变应用的软件层级",
+        "承载应用与操作系统直接提供业务功能必须区分"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "客户端请求到网络服务返回流程",
+        "teachingPurpose": "把网络操作系统服务还原成有方向的请求、认证、选择服务、资源处理和返回过程。",
+        "visualElement": "板书中央从客户端发出请求，经登录认证和权限校验进入服务选择，再分别流向共享文件、打印队列与报文通信，箭头返回数据、打印状态或通信响应。"
+      },
+      {
+        "concept": "身份认证与访问控制",
+        "teachingPurpose": "说明远程共享不是无条件开放，网络操作系统需要先确认用户身份和资源权限。",
+        "visualElement": "流程中间画用户、锁和权限检查关卡，所有文件、打印和通信请求均须先通过该关卡。"
+      },
+      {
+        "concept": "文件服务机制",
+        "teachingPurpose": "展示共享目录、权限与底层存储的关系，避免只背一个名词。",
+        "visualElement": "A卡连接共享文件夹、目录树和磁盘，画出读写请求进入以及文件数据返回的双向箭头。"
+      },
+      {
+        "concept": "打印服务机制",
+        "teachingPurpose": "区分打印服务软件、作业队列和打印机硬件。",
+        "visualElement": "B卡画多个作业进入J1、J2、J3队列，再由调度箭头送到打印机并返回作业状态。"
+      },
+      {
+        "concept": "通信服务机制",
+        "teachingPurpose": "说明通信服务提供报文通道和协议能力，而不是某个具体办公应用。",
+        "visualElement": "C卡画两台节点、协议报文和双向箭头，标出发送、接收与响应。"
+      },
+      {
+        "concept": "网络操作系统层与办公自动化应用层",
+        "teachingPurpose": "用上下分层直接解释D为何不属于基础网络服务。",
+        "visualElement": "板书上层放文档、表格、审批和协作组成的OA应用，下层放认证、文件、打印和通信组成的NOS基础服务，中间用依赖箭头连接。"
+      },
+      {
+        "concept": "A至D选项映射",
+        "teachingPurpose": "让教材服务清单与四个选项逐一对应，完成唯一答案判断。",
+        "visualElement": "A、B、C三卡分别映射文件、打印和通信并标为基础服务，D卡映射OA应用层并高亮为本题答案。"
+      },
+      {
+        "concept": "承载应用不等于直接提供应用",
+        "teachingPurpose": "处理现代服务器可以部署OA造成的概念混淆。",
+        "visualElement": "右下画服务器托住OA应用的分层关系，旁边写“可部署、可承载 ≠ NOS直接提供”和“承载应用 ≠ 提供应用”。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/053667-01.pdf",
+          "decision": "rejected",
+          "reason": "清华大学出版社样章物理第55页已渲染并目视核对，能权威列出文件、打印和通信服务，但页面以教材段落为主，没有客户端请求、认证、文件读写、打印队列、报文往返、OA应用层和四选项映射，不能单独承担机制教学。"
+        },
+        {
+          "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/078838-01.pdf",
+          "decision": "rejected",
+          "reason": "教材物理第37页已渲染并目视核对，能够确认Office系列等办公自动化软件属于应用软件包，但原页是软件分类文字和表格，没有网络服务流程或承载应用与直接提供服务的边界图。"
+        },
+        {
+          "sourceUrl": "https://learn.microsoft.com/en-us/windows-server/get-started/overview",
+          "decision": "rejected",
+          "reason": "Microsoft Learn当前概览可以核对服务器平台运行应用、服务和工作负载的现代边界，但页面没有教材A至D选项、三类网络服务机制或面向本题的分层流程图。"
+        }
+      ],
+      "rejectionSummary": "已优先检查两份清华大学出版社合法样章和Microsoft当前官方技术文档。资料分别覆盖网络操作系统服务清单、办公自动化的应用软件属性和服务器承载应用的现代边界，但没有一张合法原图能同时呈现客户端请求与认证、文件读写、打印队列、通信报文、OA应用层、A至D映射及承载边界，因此生成无品牌原创板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q013/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q013/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:ae73784b72070fdcae0a1d5e56375fe548be2386090bc909d532256716f380d8",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q013-teaching.webp",
+    "publishedWebpSha256": "sha256:69c70e9587d4c1db634831f900beadd1993b6df1e4356663eec44b27764121ac",
+    "instructionalSummary": "板书以客户端请求为起点，经登录认证、权限检查和服务选择分流到共享文件、打印队列与报文通信，分别画出目录和磁盘读写、J1至J3作业排队、两端报文往返及结果返回。上层单独画文档、表格、审批与协作组成的OA应用，下层画网络操作系统基础服务，并用依赖箭头和“可部署、可承载不等于NOS直接提供”说明现代服务器能够运行OA但不改变其应用层归属。右侧A、B、C映射基础服务，D映射OA应用层并高亮为答案；源PNG与发布WebP均以1672×941原始分辨率实际查看，流程、分层、选项和边界文字一致。"
+  },
+  "createdAt": "2026-07-14T08:49:21.718+08:00"
+}

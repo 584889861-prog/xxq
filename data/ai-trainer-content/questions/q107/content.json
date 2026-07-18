@@ -1,0 +1,610 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 107,
+  "inputContentHash": "sha256:77a0c93db139543dfc5b5a6941d7eb9797268ac9d182d4cce529f59a4a84ee80",
+  "authorAgent": "author:q107-qualification-test-traceability-20260716",
+  "reviewerAgent": "reviewer:q107-zero-contact-blind-20260716",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "B",
+  "authorAnswer": "B",
+  "reviewerAnswer": "B",
+  "finalAnswer": "B",
+  "gradingAnswer": "B",
+  "correction": {
+    "required": false,
+    "originalAnswer": "B",
+    "newAnswer": "B",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "软件工程与测试",
+    "knowledgePoint": "需求与合格性测试规范的一致性",
+    "secondaryChapter": "测试文档与双向可追踪性",
+    "difficulty": "中等",
+    "tags": [
+      "软件需求",
+      "合格性测试",
+      "测试规范",
+      "测试用例",
+      "双向追踪",
+      "追踪矩阵",
+      "测试结果",
+      "测试分析报告",
+      "文档生命周期"
+    ]
+  },
+  "explanation": {
+    "examPoint": "本题考查软件测试文档名称及需求—测试用例双向可追踪性。判断空格时不能只看‘一致性、可靠性、正确性’都是软件质量词，而要识别哪个词能与‘软件……测试规范’组成负责定义合格性测试用例的正式文档。",
+    "reasoningSteps": [
+      "先拆句法：题干中的‘确保一致性’是动作目标，后半句要求确定测试用例位于哪一种‘软件……测试规范’中。空格应补文档类别修饰语，而不是重复前面的关系属性。",
+      "建立需求基线：软件需求规格 SRS 说明软件必须做什么，并给出可验证的功能、性能、接口和质量要求；后续设计、实现和测试都以这些需求为依据。",
+      "识别合格性测试规范：用于软件合格性测试的测试描述或测试过程文档在执行前定义测试准备、用例、输入、步骤、预期结果和通过/失败准则，因此测试用例实际存在于这一规范层。",
+      "解释正向追踪：每项软件需求都应映射到一个或多个测试用例，确保没有需求漏测；关键需求可以由多个正常、边界和异常用例覆盖。",
+      "解释反向追踪：每个测试用例都应回溯到一个或多个需求，确保用例有明确验证目标；无法回溯的测试可能是无来源测试、范围蔓延或需要补录的新需求。",
+      "区分执行后产物：测试执行产生实际输出、PASS/FAIL 状态、异常和日志；软件测试报告记录合格性测试执行及其结果，它不能反向替代执行前定义用例的测试规范。",
+      "区分分析产物：测试分析报告针对测试计划、过程或结果进行评估，汇总发现、风险和纠正措施；它位于分析与保证层，不是原始测试用例的规范载体。",
+      "区分更上游文档：可行性研究在项目早期比较方案、成本、技术和运行可行性，决定是否以及如何开展项目，不负责维护软件需求到合格性测试用例的逐项追踪。",
+      "逐项判断 A、C、D：一致性是需建立的关系，可靠性是可测试质量属性，正确性是可用于审查需求或结果的判断；它们都不是本句中承载测试用例的正式文档类别。",
+      "把文档流和追踪矩阵合并检查：SRS 的 REQ 标识与合格性测试规范中的 TC 标识双向连接，TC 执行后产生结果与报告，再由分析报告提炼结论；这一链路唯一支持 B。"
+    ],
+    "terminology": [
+      {
+        "term": "软件需求规格（SRS）",
+        "definition": "记录软件必须满足的功能、性能、接口、质量和约束要求的基线文档或受控记录。",
+        "mechanism": "每项需求使用唯一标识并写成清晰、可验证的陈述，后续设计、代码、测试用例和验证结果通过追踪关系与之关联。",
+        "boundary": "SRS 定义要实现和验证什么，不直接给出完整测试步骤；测试准备、输入、操作和预期结果属于测试规范或过程文档。",
+        "relatedConcepts": [
+          "需求基线",
+          "可验证性",
+          "配置管理",
+          "需求标识"
+        ]
+      },
+      {
+        "term": "软件合格性测试",
+        "definition": "为判定软件配置项、系统或子系统是否满足规定需求而执行的正式测试活动。",
+        "mechanism": "依据批准的测试规范准备环境和数据，执行需求导出的测试用例，以预期结果和通过/失败准则评价实际行为。",
+        "boundary": "合格性测试不同于开发者随手进行的调试，也不等于只测某一种质量属性；它面向规定需求的正式符合性证据。",
+        "relatedConcepts": [
+          "验证",
+          "验收准则",
+          "软件配置项",
+          "测试就绪评审"
+        ]
+      },
+      {
+        "term": "软件合格性测试规范",
+        "definition": "在执行前规定软件合格性测试的准备、测试用例、测试过程、预期结果和判定准则的受控文档。",
+        "mechanism": "文档为每个 TC 分配唯一标识，记录其验证的需求、前置条件、输入、步骤、预期结果和通过/失败准则，并维护需求与用例追踪。",
+        "boundary": "它定义计划如何测试，不记录全部实际执行结果；实际结果、异常和日志进入测试记录或测试报告。不同标准可能称 Software Test Description 或 Software Test Procedures，但职责一致。",
+        "relatedConcepts": [
+          "测试描述",
+          "测试过程",
+          "测试用例规范",
+          "合格性测试"
+        ]
+      },
+      {
+        "term": "测试用例",
+        "definition": "为验证一个或多个需求而规定的输入、前置条件、执行步骤、预期结果和判定准则的测试单元。",
+        "mechanism": "执行者按 TC 标识运行步骤，将实际结果与预期结果比较，并记录通过、失败、阻塞或异常状态。",
+        "boundary": "测试用例是执行前的定义，不是执行产生的实际结果；一个用例可覆盖多个需求，一个需求也可由多个用例覆盖。",
+        "relatedConcepts": [
+          "测试数据",
+          "预期结果",
+          "通过失败准则",
+          "测试步骤"
+        ]
+      },
+      {
+        "term": "双向可追踪性",
+        "definition": "两个或多个工程实体之间的关联可从任一方向识别和导航的性质。",
+        "mechanism": "正向从 REQ 查到验证它的 TC，反向从 TC 查到其需求来源；变更任一侧时可定位受影响的对应项。",
+        "boundary": "双向追踪不要求一对一关系；一对多和多对一都允许，但不得存在未覆盖需求或无合理需求来源的测试。",
+        "relatedConcepts": [
+          "正向追踪",
+          "反向追踪",
+          "影响分析",
+          "需求覆盖"
+        ]
+      },
+      {
+        "term": "需求—测试追踪矩阵",
+        "definition": "以需求标识和测试用例标识为行列，记录二者覆盖关系的矩阵或等价电子关联视图。",
+        "mechanism": "矩阵中的交叉标记表示某 TC 验证某 REQ；按需求扫描发现漏测，按用例扫描发现无来源或范围外测试。",
+        "boundary": "矩阵是常用实现而非唯一实现；需求管理工具中的链接也可提供同等追踪能力，关键是关系完整、受控且可查询。",
+        "relatedConcepts": [
+          "RTM",
+          "覆盖矩阵",
+          "缺口分析",
+          "变更影响"
+        ]
+      },
+      {
+        "term": "测试结果",
+        "definition": "执行某测试用例后采集的实际输出、状态、日志、异常和通过/失败判定。",
+        "mechanism": "运行时把实际结果与测试规范中的预期结果和判定准则比较，并绑定用例标识、软件版本、环境和时间。",
+        "boundary": "测试结果是执行后的证据，不等同于测试用例定义；脱离用例、版本和环境的孤立结果无法形成可靠审计链。",
+        "relatedConcepts": [
+          "实际输出",
+          "PASS/FAIL",
+          "测试日志",
+          "异常"
+        ]
+      },
+      {
+        "term": "软件测试报告",
+        "definition": "记录已执行测试、详细结果、问题、偏差、环境和测试日志，并给出总体测试结论的文档。",
+        "mechanism": "报告按测试和用例标识汇总完成状态，引用失败或偏差详情，并让采购方或评审者评价测试及其结果。",
+        "boundary": "测试报告主要回答做了什么、结果如何，不能替代执行前的测试规范；报告中的分析也不等同于软件保证活动产生的测试分析报告。",
+        "relatedConcepts": [
+          "测试日志",
+          "详细结果",
+          "偏差",
+          "测试结论"
+        ]
+      },
+      {
+        "term": "测试分析报告",
+        "definition": "对测试计划、测试过程、测试结果或测试报告进行分析后，记录评价、发现、风险和纠正措施的保证工作产物。",
+        "mechanism": "分析者说明对象与版本、采用的方法、发现数量和严重性、总体风险、纠正措施及关闭状态。",
+        "boundary": "它评价已有测试工件或活动，不负责首次定义执行用的 TC；测试规范、测试报告和分析报告处于不同职责层。",
+        "relatedConcepts": [
+          "软件保证",
+          "发现",
+          "风险评估",
+          "纠正措施"
+        ]
+      },
+      {
+        "term": "可行性研究",
+        "definition": "项目早期对候选方案的技术、经济、进度、运行和资源可行性进行比较与评估的文档活动。",
+        "mechanism": "通过方案比较、成本收益、技术准备度和风险分析，形成是否推进以及采用何种方案的建议。",
+        "boundary": "可行性研究位于需求与详细测试设计之前，不保存需求到合格性测试用例的逐项执行追踪。",
+        "relatedConcepts": [
+          "方案比较",
+          "成本收益",
+          "技术可行性",
+          "项目启动"
+        ]
+      },
+      {
+        "term": "一致性",
+        "definition": "两个或多个工程工件在内容、约束和关系上不互相矛盾且相互对应的质量。",
+        "mechanism": "在本题中通过需求—用例双向追踪、覆盖检查和变更同步来确保 SRS 与测试规范一致。",
+        "boundary": "一致性是被检查的关系，不是本句所缺的测试文档类别；不能因题干出现‘确保一致性’就选 A 形成同义反复。",
+        "relatedConcepts": [
+          "可追踪性",
+          "完整性",
+          "一致性检查",
+          "变更控制"
+        ]
+      },
+      {
+        "term": "可靠性与正确性",
+        "definition": "可靠性关注软件在规定条件和时间内持续执行所需功能的能力；正确性关注工件或行为是否符合规定要求。",
+        "mechanism": "二者可以转化为可验证需求，再由合格性测试用例、分析或审查提供证据。",
+        "boundary": "可靠性和正确性是质量目标或判断维度，不是题干中承载完整测试用例并与所有软件需求建立追踪的文档名称。",
+        "relatedConcepts": [
+          "质量属性",
+          "可靠性测试",
+          "符合性",
+          "需求验证"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "‘一致性’是题干要确保的关系：需求与测试用例应双向对应、不漏测且无无来源用例。把空格填成一致性会把关系属性误作测试规范的正式类别，并形成‘确保一致性是确保需求与软件一致性测试规范一致’的概念混淆。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "correct",
+        "reason": "软件合格性测试规范在执行前包含测试准备、用例、步骤、预期结果和判定准则，并要求每项需求与覆盖它的测试用例双向可追踪，逐字对应题干，因此 B 是唯一正确答案。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "可靠性可以是软件需求和测试目标，也可形成专门的可靠性测试，但题干讨论的是全部软件需求与正式合格性测试用例的追踪文档，不能用一个质量属性替代该生命周期产物名称。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "正确性是对需求表述、实现行为或测试结论是否符合规定的质量判断。它不是本题所指的执行前测试规范类型，也不专门承载需求—用例双向追踪。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "软件需求规格及需求基线",
+      "软件配置项合格性测试",
+      "测试用例与测试过程的结构",
+      "正向和反向需求追踪",
+      "需求覆盖与无来源测试",
+      "追踪矩阵及唯一标识",
+      "预期结果与实际结果",
+      "测试报告与测试分析报告",
+      "可行性研究的生命周期位置",
+      "配置管理与变更影响分析"
+    ],
+    "commonPitfalls": [
+      "看到题干两次出现‘一致性’就选择 A。第一次是一种关系目标，空格要求的是承载测试用例的文档类别。",
+      "只检查需求是否有测试，不检查测试是否有需求来源。完整一致性要求 REQ→TC 和 TC→REQ 两个方向。",
+      "把测试结果当成测试用例。用例在执行前定义输入、步骤和预期结果；结果在执行后记录实际输出与状态。",
+      "把软件测试报告和测试分析报告混成同一文档。前者记录测试执行及结果，后者评价测试工件并提出发现、风险和纠正措施。",
+      "把可行性研究放入测试执行链。可行性研究在项目早期比较方案，并不维护详细需求—用例映射。",
+      "认为一个需求只能对应一个用例。正常、边界、异常和安全场景常使一个需求对应多个用例，一个综合用例也可覆盖多个需求。",
+      "把可靠性或正确性视为无意义概念。它们是重要质量维度，只是不是本题要求补出的正式测试规范名称。",
+      "只保留文本名称而没有唯一标识。没有稳定的 REQ 和 TC 标识，追踪、变更影响和审计都难以可靠进行。"
+    ],
+    "memoryAid": "一条链记住职责：可行性研究决定要不要做，SRS 写要做到什么，合格性测试规范写用什么 TC 验证，执行产生实际结果，测试报告记发生了什么，分析报告说发现和风险。题干问需求与用例一致，选 B 合格性。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q107-evidence-01",
+      "sourceId": "samr-gbt8567-q107",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=84C42B6277D2714B7176B10C6E6B1A44",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "国家标准题录"
+      },
+      "excerpt": "中文标准名称：计算机软件文档编制规范",
+      "excerptSha256": "sha256:ced554c034c3f6463593ee78dae5a7c6e1e78339753c5c45e4a3af14aedc693d",
+      "sourceArtifactSha256": "sha256:d0e062ff16c4fe4d10eef6fb4c667380da48cb7e26ac7e64f07cf09e4d1d19a0",
+      "localRelativePath": "data/ai-trainer-content/questions/q107/evidence/samr-gbt8567-documentation-standard.txt",
+      "retrievedAt": "2026-07-16T04:37:32.1457840+08:00",
+      "usageBoundary": "用于建立中国计算机软件文档编制规范的官方标准语境；题录不包含详细模板，不能单独支撑所有测试文档字段。",
+      "supportsClaims": [
+        "本题属于正式软件文档规范语境",
+        "测试规范应按生命周期文档职责理解"
+      ]
+    },
+    {
+      "evidenceId": "q107-evidence-02",
+      "sourceId": "dla-software-test-description-q107",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=205918",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Description and Purpose"
+      },
+      "excerpt": "The Software Test Description (STD) describes the test preparations, test cases, and test procedures to be used to perform qualification testing of a Computer Software Configuration Item (CSCI) or a software system or subsystem.",
+      "excerptSha256": "sha256:d31c581e7bd91bb6b5909cd5fdb27c47c1affd0085e0b01001ebd49ad3ff0257",
+      "sourceArtifactSha256": "sha256:0ff59b4aa0d9b591993f120c09a92ab32921b95d1177fd30e3b1995cdc0e7fae",
+      "localRelativePath": "data/ai-trainer-content/questions/q107/evidence/dla-software-test-description.txt",
+      "retrievedAt": "2026-07-16T04:37:32.1457840+08:00",
+      "usageBoundary": "用于确认 qualification testing 的测试描述包含测试准备、测试用例与测试过程；英文名称用于职责交叉核对，不宣称与中文模板逐字同名。",
+      "supportsClaims": [
+        "B 合格性测试规范包含测试用例",
+        "测试规范位于执行之前"
+      ]
+    },
+    {
+      "evidenceId": "q107-evidence-03",
+      "sourceId": "dla-software-test-description-q107",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=205918",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Content Requirements — Traceability"
+      },
+      "excerpt": "Traceability from each test case in this STD to the system or CSCI requirement(s) it addresses. Traceability from each system or CSCI requirement covered by this STD to the test case(s) that address it.",
+      "excerptSha256": "sha256:8eb8cc4678a9fd49bd61cae94a5c75106cfb6b337a8c309f24b46179c11e6313",
+      "sourceArtifactSha256": "sha256:0ff59b4aa0d9b591993f120c09a92ab32921b95d1177fd30e3b1995cdc0e7fae",
+      "localRelativePath": "data/ai-trainer-content/questions/q107/evidence/dla-software-test-description.txt",
+      "retrievedAt": "2026-07-16T04:37:32.1457840+08:00",
+      "usageBoundary": "用于证明需求到用例、用例回需求两个方向都必须存在；不把双向追踪误解为只能一对一。",
+      "supportsClaims": [
+        "需求与合格性测试用例需要双向一致",
+        "追踪可发现漏测和无来源测试"
+      ]
+    },
+    {
+      "evidenceId": "q107-evidence-04",
+      "sourceId": "nasa-requirements-test-traceability-q107",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://swehb.nasa.gov/spaces/7150/pages/16449898/SWE-072+-+Bidirectional+Traceability+Between+Software+Test+Procedures+and+Software+Requirements",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Requirement"
+      },
+      "excerpt": "The project shall provide and maintain bidirectional traceability from the Software Test Procedures to the software requirements.",
+      "excerptSha256": "sha256:adc828bef521607d3546e284cf1bc38384a11b2fc11710885b0bba6b222da119",
+      "sourceArtifactSha256": "sha256:80489a095ce8a8e7cfa49683c179446ad3bee3b1d494d6d4517da32ef2226750",
+      "localRelativePath": "data/ai-trainer-content/questions/q107/evidence/nasa-requirements-test-traceability.txt",
+      "retrievedAt": "2026-07-16T04:37:32.1457840+08:00",
+      "usageBoundary": "用于确认需求与软件测试过程必须保持双向可追踪；NASA 工程要求不限定必须使用某种矩阵软件。",
+      "supportsClaims": [
+        "确保一致性的工程机制是双向追踪",
+        "需求和测试过程都应有稳定关联"
+      ]
+    },
+    {
+      "evidenceId": "q107-evidence-05",
+      "sourceId": "nasa-requirements-test-traceability-q107",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://swehb.nasa.gov/spaces/7150/pages/16449898/SWE-072+-+Bidirectional+Traceability+Between+Software+Test+Procedures+and+Software+Requirements",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Rationale"
+      },
+      "excerpt": "Traceability is important because it can point out software requirements that are not tested (i.e., missing tests) as well as tests that do not serve to test requirements (i.e., extra tests).",
+      "excerptSha256": "sha256:80ad1b587e22df1ba27c56c4a99d9ce5cd31f270b6e62e7d08b7a9bf13bafa07",
+      "sourceArtifactSha256": "sha256:80489a095ce8a8e7cfa49683c179446ad3bee3b1d494d6d4517da32ef2226750",
+      "localRelativePath": "data/ai-trainer-content/questions/q107/evidence/nasa-requirements-test-traceability.txt",
+      "retrievedAt": "2026-07-16T04:37:32.1457840+08:00",
+      "usageBoundary": "用于解释追踪缺口的两类结果；新增合理测试可能暴露新需求，不能把所有暂时无来源用例直接删除。",
+      "supportsClaims": [
+        "正向追踪发现漏测需求",
+        "反向追踪发现无来源或额外测试"
+      ]
+    },
+    {
+      "evidenceId": "q107-evidence-06",
+      "sourceId": "dla-software-test-report-q107",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=205919",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Scope"
+      },
+      "excerpt": "The Software Test Report (STR) is a record of the qualification testing performed on a Computer Software Configuration Item (CSCI), a software system or subsystem, or other software-related item.",
+      "excerptSha256": "sha256:d5df0004bc665b8a62d2fbf860a96576e355467142babb5d56ca7d649e97f425",
+      "sourceArtifactSha256": "sha256:f48b86ff0ba95ffeccb6c7476107ee2055310c4e9bc87af10ee1d8fbe3428db9",
+      "localRelativePath": "data/ai-trainer-content/questions/q107/evidence/dla-software-test-report.txt",
+      "retrievedAt": "2026-07-16T04:37:32.1457840+08:00",
+      "usageBoundary": "用于把测试报告定位为已执行合格性测试的记录；报告可引用用例，但不能替代事前用例规范。",
+      "supportsClaims": [
+        "测试报告是执行后的结果产物",
+        "结果文档不是本题所指测试用例规范"
+      ]
+    },
+    {
+      "evidenceId": "q107-evidence-07",
+      "sourceId": "nasa-testing-analysis-report-q107",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://swehb.nasa.gov/spaces/SWEHBVD/pages/140641646/5.23+-+Testing+Analysis+Report+Minimum+Content",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Documenting and Reporting of Analysis Results"
+      },
+      "excerpt": "When the test plans, test procedures, or test reports are analyzed, a Software Testing Analysis work product is generated to document results capturing the findings and corrective actions that need to be addressed to improve the overall test artifact.",
+      "excerptSha256": "sha256:0a0afa28e44920f1eb8723a349d714e24d2ec5e55c47abe4992bbfd7bb5b48c9",
+      "sourceArtifactSha256": "sha256:0583f2ce1163392e90f666063d733d32dbabc4ee04b07f675dd0495c61f1bca1",
+      "localRelativePath": "data/ai-trainer-content/questions/q107/evidence/nasa-testing-analysis-report.txt",
+      "retrievedAt": "2026-07-16T04:37:32.1457840+08:00",
+      "usageBoundary": "用于定位测试分析报告的对象、发现和纠正措施职责；不把保证分析工作产物当作原始测试用例定义。",
+      "supportsClaims": [
+        "测试分析报告位于分析评估层",
+        "分析报告与合格性测试规范职责不同"
+      ]
+    },
+    {
+      "evidenceId": "q107-evidence-08",
+      "sourceId": "nist-software-document-lifecycle-q107",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/Legacy/FIPS/fipspub105.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 8,
+        "sectionTitle": "Typical Development Documents"
+      },
+      "excerpt": "Development documents include feasibility studies and initiation requests, requirements and functional specifications, design specifications, development plans, and test and implementation plans.",
+      "excerptSha256": "sha256:fe01c0757056b8454dc8dbfffb156162fb532ba47acbea03e5859ae3fac1876c",
+      "sourceArtifactSha256": "sha256:f03ab14d56a6c79295d0338db8bab188d5ddd8e18ef69a149efa182c35f33936",
+      "localRelativePath": "data/ai-trainer-content/questions/q107/evidence/nist-software-document-lifecycle.txt",
+      "retrievedAt": "2026-07-16T04:37:32.1457840+08:00",
+      "usageBoundary": "用于把可行性研究、需求规格和测试计划放入不同生命周期位置；历史指南中的具体文档组合可随方法学裁剪。",
+      "supportsClaims": [
+        "可行性研究是上游文档",
+        "需求与测试文档是后续独立产物"
+      ]
+    },
+    {
+      "evidenceId": "q107-evidence-09",
+      "sourceId": "nist-software-document-lifecycle-q107",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/Legacy/FIPS/fipspub105.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 19,
+        "sectionTitle": "Glossary — test procedure"
+      },
+      "excerpt": "A test procedure is a formal document developed from a test plan that presents detailed instructions for the setup, operation, and evaluation of the results for each defined test.",
+      "excerptSha256": "sha256:260c32931e458fa60d56bf312a0c3970576f3d34f96ce153fe77bb7b8f86f288",
+      "sourceArtifactSha256": "sha256:f03ab14d56a6c79295d0338db8bab188d5ddd8e18ef69a149efa182c35f33936",
+      "localRelativePath": "data/ai-trainer-content/questions/q107/evidence/nist-software-document-lifecycle.txt",
+      "retrievedAt": "2026-07-16T04:37:32.1457840+08:00",
+      "usageBoundary": "用于确认测试过程是执行前的正式详细指令文档；不同标准可将用例规范和过程拆分或合并。",
+      "supportsClaims": [
+        "测试用例和过程属于执行前规范",
+        "测试规范与实际结果有时序边界"
+      ]
+    },
+    {
+      "evidenceId": "q107-evidence-10",
+      "sourceId": "nist-software-document-lifecycle-q107",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/Legacy/FIPS/fipspub105.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 19,
+        "sectionTitle": "Glossary — test report"
+      },
+      "excerpt": "A test report is a document describing the results of the testing carried out for a system or system component.",
+      "excerptSha256": "sha256:66d6315f9b82c6e394edf3c240716570beb63e11fddc27fa09c41a18648ee4ed",
+      "sourceArtifactSha256": "sha256:f03ab14d56a6c79295d0338db8bab188d5ddd8e18ef69a149efa182c35f33936",
+      "localRelativePath": "data/ai-trainer-content/questions/q107/evidence/nist-software-document-lifecycle.txt",
+      "retrievedAt": "2026-07-16T04:37:32.1457840+08:00",
+      "usageBoundary": "用于定义测试报告记录已经执行的测试结果；不把测试报告当作合格性测试用例的原始规范。",
+      "supportsClaims": [
+        "测试报告属于执行后结果层",
+        "题干中的测试用例不应定位到结果报告"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "生命周期文档流",
+        "teachingPurpose": "按时间与职责分开需求、测试规范、执行、结果/报告和分析报告，防止相邻文档混淆。",
+        "visualElement": "上半部用五个文档节点和单向箭头展示 SRS→B 软件合格性测试规范→测试执行→测试结果/测试报告→测试分析报告。"
+      },
+      {
+        "concept": "合格性测试规范的用例结构",
+        "teachingPurpose": "明确 B 对应的文档在执行前承载测试用例及其完整判定信息。",
+        "visualElement": "最大青绿色规范节点内列 TC-01 至 TC-03，以及前置条件、输入、步骤、预期结果和通过/失败准则。"
+      },
+      {
+        "concept": "需求—用例双向追踪",
+        "teachingPurpose": "把题干中的‘确保一致性’落实为可检查的正向覆盖和反向来源关系。",
+        "visualElement": "下方矩阵以 REQ 为行、TC 为列显示多对多勾选关系，两侧箭头分别标正向每项需求都有用例、反向每个用例都有需求来源。"
+      },
+      {
+        "concept": "追踪缺口",
+        "teachingPurpose": "展示缺少任一方向会产生漏测或无来源测试，使一致性不成立。",
+        "visualElement": "矩阵右侧两个红色告警分别标漏测需求和无来源用例，与完整矩阵形成对照。"
+      },
+      {
+        "concept": "相邻文档职责",
+        "teachingPurpose": "区分上游可行性研究、执行后的结果/报告和分析后的发现/纠正措施。",
+        "visualElement": "可行性研究以虚线进入需求阶段；结果文档显示实际结果、PASS/FAIL、异常和日志；紫色分析报告显示发现、风险和纠正措施。"
+      },
+      {
+        "concept": "四选项定位",
+        "teachingPurpose": "说明 A、C、D 是关系或质量概念，只有 B 能组成本题正式测试规范名称。",
+        "visualElement": "右下四行分别定位一致性、合格性、可靠性和正确性，只有 B 合格性使用青绿色描边与勾号。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=84C42B6277D2714B7176B10C6E6B1A44",
+          "decision": "rejected",
+          "reason": "官方国家标准页面能确认计算机软件文档编制规范的身份和状态，但题录页没有直接呈现需求—测试用例矩阵与相邻文档职责。"
+        },
+        {
+          "sourceUrl": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=205918",
+          "decision": "rejected",
+          "reason": "官方 Software Test Description 能核证合格性测试、用例和需求双向追踪，但公开文档不是适配本题四个中文选项的单张教学图。"
+        },
+        {
+          "sourceUrl": "https://swehb.nasa.gov/spaces/7150/pages/16449898/SWE-072+-+Bidirectional+Traceability+Between+Software+Test+Procedures+and+Software+Requirements",
+          "decision": "rejected",
+          "reason": "NASA 页面提供追踪矩阵原则和缺口解释，却没有在同一图中区分可行性、测试规范、执行结果与分析报告。"
+        },
+        {
+          "sourceUrl": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=205919",
+          "decision": "rejected",
+          "reason": "官方 Software Test Report 能界定执行后结果记录，但无法单独呈现从需求到用例再到报告的完整文档流。"
+        },
+        {
+          "sourceUrl": "https://swehb.nasa.gov/spaces/SWEHBVD/pages/140641646/5.23+-+Testing+Analysis+Report+Minimum+Content",
+          "decision": "rejected",
+          "reason": "NASA 分析报告指南说明发现、风险和纠正措施，但现成页面没有题目选项和需求—用例双向追踪矩阵。"
+        },
+        {
+          "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/Legacy/FIPS/fipspub105.pdf",
+          "decision": "rejected",
+          "reason": "NIST/FIPS 指南覆盖完整文档生命周期及术语，但以长篇文档为主，不能直接用作 1600×1000 课程板书。"
+        }
+      ],
+      "rejectionSummary": "官方标准题录、政府数据项描述和 NASA/NIST 工程指南分别核证了文档名称、用例职责、需求追踪、结果报告和分析报告，但没有一张现成图能同时表现完整生命周期文档流、REQ×TC 双向矩阵、漏测/无来源缺口以及 A 至 D 四个真实选项。因此依据权威定义生成专用 1600×1000 横版科学板书，并保留提示词、源 PNG 与发布 WebP 供二阶段逐字复核。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q107/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q107/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:147003c00ab55402ffc08f6a895aa45bd6625be80e8ee57288581e11432e9cd3",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "structure",
+        "hierarchy",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q107-teaching.webp",
+    "publishedWebpSha256": "sha256:c3dd475dde2e5ca4a40cbe8955e8fab69ff72919aa433e3a5b9842742458422c",
+    "instructionalSummary": "板书以文档流和追踪矩阵为双核心：上游可行性研究进入需求阶段，SRS 的 REQ 项双向映射到 B 软件合格性测试规范中的 TC 用例，规范定义前置条件、输入、步骤、预期结果和判定准则；执行后才形成实际结果/测试报告，再由测试分析报告提炼发现、风险和纠正措施。矩阵用正反向检查揭示漏测需求与无来源用例，四选项只高亮 B。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "analysis 与预封存独立答案均登记 sha256:77a0c93d…ee80，与第107题锁定 input.json 的题干、单选题型、A 至 D 四项和原答案 B 完整一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "输入、analysis、独立答案、10 条 evidence、6 个本地证据工件及 PNG/WebP 教学资产均一致指向第107题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者为 author:q107-qualification-test-traceability-20260716，复核者为 reviewer:q107-zero-contact-blind-20260716；独立答案在读取作者材料前以高置信度预封存为 B，作者与复核者身份及阶段分离。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "分析逐项区分 A 一致性关系、B 合格性测试正式规范、C 可靠性质量属性和 D 正确性质量判断。只有 B 能与题干末尾的‘测试规范’组合成承载测试用例的生命周期文档名称。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "软件需求规格说明、软件合格性测试规范、测试用例、测试过程、预期结果、通过/失败准则、双向追踪、追踪矩阵、测试结果/测试报告、测试分析报告、可靠性与正确性均给出职责、时序或边界；没有把关系属性、质量属性和正式文档混写。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "10 条 evidence 均可在 6 个国家标准题录、政府数据项说明、NASA 工程手册或 NIST 指南的本地必要摘录中定位。片段 SHA-256、工件 SHA-256、source catalog 路径/哈希/landingPageUrl、授权用途及图片资产哈希已逐项独立核对，10/10 全部一致。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "DLA 官方 Software Test Description 明确该执行前文档用于 qualification testing 并包含测试准备、测试用例和测试过程；其公开规范摘录与 NASA SWE-072 共同支持需求与测试用例双向追踪。DLA Software Test Report、NASA 测试分析报告指南和 NIST 文档生命周期指南分别界定执行后结果记录、后续分析以及上游可行性研究，足以支撑完整追踪链和选项边界。英文 STD 仅用于职责交叉核对，analysis 没有宣称其与中文规范逐字同名。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书上半部按 SRS→B 软件合格性测试规范→测试执行→测试结果/测试报告→测试分析报告排列；规范节点内含 TC-01 至 TC-03、前置条件、输入、步骤、预期结果和通过/失败准则。下半部 REQ×TC 矩阵同时呈现正向覆盖、反向来源、漏测需求和无来源用例，所有图形都对应 analysis 的教学概念绑定。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "源 PNG 与发布 WebP 实测均为 1600×1000；PNG 哈希 147003c0…9cd3、WebP 哈希 c3dd475d…422c 与 analysis 登记值逐字一致，提示词、源图和发布图均存在。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "板书箭头时序准确：可行性研究仅作为需求阶段上游，SRS 定义待验证内容，测试用例在执行前的合格性测试规范中定义，执行后才记录实际结果、PASS/FAIL、异常和日志，最后由分析报告提炼发现、风险与纠正措施。双向矩阵没有把需求直接等同于测试结果；A、C、D 分别标为关系或质量概念，只有 B 被标为正式测试规范。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "预封存独立答案、作者 proposedAnswer、gradingAnswer、各选项结论、核心解析和板书底部结论均为 B；没有多选暗示或答案表示冲突。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "原答案 B 被完整记录并由两阶段复核确认；correction.required=false、originalAnswer=B、newAnswer=B，未发生静默改答。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "材料仅包含公开标准题录、政府或航天机构技术资料、规范化仓库相对路径、教学术语和板书说明；未发现凭据、个人数据、脚本注入、非 HTTPS 证据或越界路径。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:21b8c76c03e24a13826b490e1151c5751ebabad9eb71001249f5133f7f1ac002",
+    "independentAnswerContentHash": "sha256:f92833bb3774c4686b4cdcbb35d762d0e9e55aa843611e61a1e04a1c4651e23d",
+    "reviewContentHash": "sha256:6b0a750d994ba107264bfd91bb402c1f415fd11aa69e7ab413c40d480da048fb",
+    "reviewedContentHash": "sha256:21b8c76c03e24a13826b490e1151c5751ebabad9eb71001249f5133f7f1ac002",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-16T05:00:03.1346554+08:00"
+}

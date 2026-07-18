@@ -1,0 +1,10 @@
+Source: TensorFlow Agents, Introduction to RL and Deep Q Networks
+URL: https://www.tensorflow.org/agents/tutorials/0_intro_rl
+
+Reinforcement learning (RL) is a general framework where agents learn to perform actions in an environment so as to maximize a reward.
+
+The two main components are the environment, which represents the problem to be solved, and the agent, which represents the learning algorithm.
+
+The agent and environment continuously interact with each other. At each time step, the agent takes an action on the environment based on its policy π(a_t|s_t), where s_t is the current observation from the environment, and receives a reward r_{t+1} and the next observation s_{t+1} from the environment.
+
+The goal is to improve the policy so as to maximize the sum of rewards (return).

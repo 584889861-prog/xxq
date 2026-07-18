@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 212,
+  "inputContentHash": "sha256:e62f6ef957dc79900a3d7f38b08d00fea88f86d6ff2026242b7d88e9a62e1e69",
+  "reviewerAgent": "reviewer:q212-blind",
+  "reviewStage": "blind-independent-answer",
+  "independentAnswer": "C",
+  "confidence": "medium",
+  "rationale": "在已安装Microsoft Word且.docx文件关联保持默认的常见Windows环境中，双击myfile.docx会调用Word打开，因此课程预期答案是C。",
+  "uncertaintyReasons": [
+    "Windows双击实际调用的是当前文件关联的默认应用；若Word未安装、关联被修改或没有默认应用，也可能弹出选择打开方式，题干未声明这些前提。"
+  ],
+  "blindReviewDeclaration": {
+    "allowedInputs": [
+      "question",
+      "questionType",
+      "options"
+    ],
+    "authorAnalysisRead": false,
+    "authorIdentityKnown": false
+  },
+  "createdAt": "2026-07-17T00:00:00Z"
+}

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 92,
+  "inputContentHash": "sha256:1e50794bec8ebddba6c4d5c8b00002e136017ff8c615f25690a8ae16a6fcf6b3",
+  "authorAgent": "author:q092-semi-supervised-algorithm-boundary-20260716",
+  "reviewerAgent": "reviewer:q092-zero-contact-20260716",
+  "adjudicatorAgent": "adjudicator:q092-double-hit-boundary-20260716",
+  "analysisContentHash": "sha256:4010fe794c6ef8098a3128539e4ada02f3b96b786d27a2ef3724b9068df502d1",
+  "reviewContentHash": "sha256:d6858f9d71e0bd46a9552a828127df2da18934b2f377ab462ff1d848e89b1de8",
+  "issueSummary": "锁定输入是单选题，原答案为D；独立盲审在未读取作者材料时给出BD，作者也将题目判为ambiguous。争议不在原答案D是否能够命中，而在B是否同样按字面命中：标准DBSCAN是无监督密度聚类，未加限定词的普通SVM是监督学习方法，二者都不属于半监督学习。第三方需裁定能否把SVM静默解释为S3VM/TSVM以恢复唯一性，或当前题面必须暂停计分。",
+  "competingAnswers": [
+    {
+      "role": "source",
+      "answer": "D",
+      "rationale": "不可变输入登记D，按未加限定词的普通SVM理解具有事实依据：普通SVM使用带标签样本并属于监督学习。然而原答案只说明D成立，不能排除同样属于无监督聚类的B。"
+    },
+    {
+      "role": "author",
+      "answer": null,
+      "rationale": "作者逐项核验后确认A Self-training和按Co-training解释的C属于半监督；B DBSCAN属于无监督，D普通SVM属于监督，B、D同时命中否定式题干。作者因此保留原答案D但将proposedAnswer与gradingAnswer置空。"
+    },
+    {
+      "role": "reviewer",
+      "answer": "BD",
+      "rationale": "盲审者独立给出BD并记录medium置信度：DBSCAN是无监督密度聚类，普通SVM是监督方法；只有把未限定的SVM擅自改读为半监督SVM或直推式SVM变体，才可能消除D命中，而题面没有这一限定。"
+    }
+  ],
+  "decision": {
+    "status": "ambiguous",
+    "originalAnswer": "D",
+    "finalAnswer": null,
+    "gradingAnswer": null,
+    "correction": {
+      "required": false,
+      "originalAnswer": "D",
+      "newAnswer": null,
+      "reason": null,
+      "evidenceIds": []
+    },
+    "rationale": "裁决为ambiguous。A 自训练通过伪标签循环让无标签样本参与迭代训练，属于半监督方法；C 在本组选项语境中按协同训练 Co-training 理解时，通过两个视图上的分类器交换未标记样本标签，也属于半监督方法。B DBSCAN 的标准机制是不使用类别真值 y、按密度可达关系扩展簇，因此属于无监督聚类，明确满足‘不属于半监督’。D 未加限定词时指普通 SVM，标准分类实现使用训练样本 X 与类别标签 y，属于监督学习，也明确满足题干。S3VM/TSVM 确实是利用有标签与无标签样本的半监督最大间隔变体，但它们有独立名称、数据契约和优化目标，不能反向把普通 SVM 静默改写成半监督算法。故 B、D 同时命中，当前单选题没有唯一答案；不能把盲审的 BD 直接塞入单选计分字段，也不能机械改成唯一 B。finalAnswer 与 gradingAnswer 均置 null。原答案 D 本身仍是一个成立项，当前失败是唯一性而不是确认了另一个替代答案，所以 correction.required 保持 false。若要恢复计分，应修改选项或改为多选后重新审定。"
+  },
+  "adjudicationGates": {
+    "agentIdentitySeparated": true,
+    "evidenceSufficient": true,
+    "questionHasUniqueAnswer": false,
+    "correctionAuditComplete": true
+  },
+  "resolvedAt": "2026-07-16T03:49:31.6196006+08:00"
+}

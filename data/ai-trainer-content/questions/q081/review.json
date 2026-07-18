@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 81,
+  "inputContentHash": "sha256:e18e88b457c19c2e1275a112859eaeee5ec2b85d5104616a03fa2785323cc427",
+  "authorAgent": "author:q081-transformation-settings-research",
+  "reviewerAgent": "reviewer:q081-fresh-blind-20260716",
+  "reviewedContentHash": "sha256:57d2d1fd6737aab29e7f5603fcfe485c59e345991f2b63c717bbb5f51cb43320",
+  "independentAnswerDocumentHash": "sha256:727f425a9140af055d14fc83eeab264b904542226b5e74fdb623813846a2a68b",
+  "independentAnswer": "D",
+  "authorProposedAnswer": "D",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "作者分析与封存盲答登记相同的 q081 inputContentHash，题面快照一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "作者分析、封存盲答、12 条证据编号、4 个官方工件及全部视觉资产均归属于第081题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者为 author:q081-transformation-settings-research，盲答与复核者为 reviewer:q081-fresh-blind-20260716，身份明确分离。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A、B、C、D 均有独立分析：名称、命名参数和日志逐一对应工程级属性，函数被定位为 Calculator 或脚本步骤的局部逻辑。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "解析定义了 Transformation Properties、Transformation name、Parameter、Logging 和 Step function，并分别说明机制、层级边界与关联概念。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "12 条证据可追溯到 4 个 Pentaho 官方 Markdown 工件；本地工件、摘录、SHA-256 和 source-catalog 条目全部一致。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "Transformation Properties 工件直接列出 Transformation、Parameters、Logging 页签及名称、参数、日志字段；参数运行文档补充其转换级定义；Calculator 与 Modified Java Script Value 工件直接证明函数用于步骤级字段计算和脚本表达式。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书从 PDI Transformation 根节点分出工程级 Transformation Properties 与步骤级 Step 或 Expression，并逐项绑定 A、B、C、D。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "PNG 源图和发布 WebP 均为 1600×1000，文件路径、格式和 SHA-256 与作者分析登记值完全一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "板书正确把名称、参数、日志置于工程级属性分支，把 Calculator 或 Script Step、输入输出字段和函数置于步骤级分支，并明确函数可用于转换但不是工程级属性，未发现错误连接或误导性结论。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "封存盲答、作者 proposedAnswer、gradingAnswer、选项分析、记忆口诀和板书结论均为 D，且题目要求选择描述不正确项，答案表示一致。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "原答案 D 被作者确认，correction.required 为 false，originalAnswer 与 newAnswer 均为 D，reason 为 null 且 evidenceIds 为空，不存在静默改答。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "证据来自公开 HTTPS 官方文档，路径限定在当前题目证据目录和规范化发布图目录；未发现敏感信息、脚本注入、越界路径或其他不安全内容。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "D",
+    "reason": "盲答 D 与作者结论一致，且官方证据形成清晰的层级闭环。Pentaho Transformation Properties 文档直接把 Transformation、Parameters、Logging 列为转换属性页签：Transformation name 是工程元数据，Parameter 是可在单个转换全部步骤间共享的本地变量，Logging 配置日志捕获方式、连接和表。相对地，Calculator 是画布步骤，预定义函数作用于输入字段；Modified Java Script Value 也是逐行运行的步骤，其 functions pane 提供 Transform Functions 来创建或修改字段。因此函数可以出现在转换内部，但属于步骤级局部处理逻辑，不是与名称、参数、日志并列的工程级属性。12 条证据、四项分析和横版板书均准确保留这一边界，D 是题干要求的唯一不正确描述。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-16T01:58:19.651+08:00"
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 157,
+  "inputContentHash": "sha256:4843321cebab34ac42f97e61413c36d272ea035f9c87c6e53340301c5b655be8",
+  "authorAgent": "author:q157-annotation-tool-boundary",
+  "reviewerAgent": "reviewer:q157-blind",
+  "reviewedContentHash": "sha256:bec63b66e5dc1e90a15dfc61a7cbe0ed97ad4fa3a3376a5b514687b8d75a8e1e",
+  "independentAnswerDocumentHash": "sha256:94226da211c7527155c69cde0aaa5e535d081d17ef8e17944228bcfc3cc2d6af",
+  "independentAnswer": "D",
+  "authorProposedAnswer": "D",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "分析和封存盲答均绑定第157题输入。"},
+    "questionNumberMatches": {"passed": true, "notes": "题号与q157目录一致。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "作者和盲审者身份分离，盲审未读取作者分析或身份。"},
+    "optionCoverageComplete": {"passed": true, "notes": "四项均按直接对象、输出和工程阶段分析。"},
+    "terminologyComplete": {"passed": true, "notes": "预标注、ASR、OCR、初检和模型构建均具备定义、机制、边界和关联概念。"},
+    "evidenceTraceable": {"passed": true, "notes": "Google、Microsoft、Python和MathWorks官方资料均有定位、逐字摘录和完整哈希。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "官方资料直接支持ASR转写、OCR手写提取和Deep Learning Toolbox网络构建定位。"},
+    "visualConceptBound": {"passed": true, "notes": "板书把三类标注辅助与模型构建置于同一数据生命周期比较。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "1600×1000源图、提示词和WebP路径及哈希完整。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "图中A/B输出候选、C输出错误清单、D输出模型，边界准确。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "原答案、作者答案、盲审答案和计分答案均为D。"},
+    "correctionAuditComplete": {"passed": true, "notes": "无需纠错，原新答案均为D。"},
+    "noUnsafeContent": {"passed": true, "notes": "未发现HTML注入、凭据、隐私或不安全链接。"}
+  },
+  "findings": [],
+  "verdict": {"status": "approved", "gradingAnswer": "D", "reason": "盲审与作者独立一致，官方功能证据、工程阶段边界、术语、逐项分析和板书均通过复核。", "requiredActions": []},
+  "reviewedAt": "2026-07-16T23:25:00+08:00"
+}

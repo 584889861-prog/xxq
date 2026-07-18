@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 91,
+  "inputContentHash": "sha256:2aad20c15fc767f8ad1cf3e6f9b74fd4a8efe08292e64fabb920fdaceb0de9dc",
+  "authorAgent": "author:q091-independent-research",
+  "reviewerAgent": "reviewer:q091-zero-contact-blind-20260716",
+  "reviewedContentHash": "sha256:8dba924f23f50f1e81846b3d293b99b861d8a61f68596c27b63e05b89a20c3a9",
+  "independentAnswerDocumentHash": "sha256:aeaa7b9398cf3b539eb452c73c870520b93385bd797386f944d68c126a9fa216",
+  "independentAnswer": "D",
+  "authorProposedAnswer": "D",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "analysis 与预封存独立答案均登记 sha256:2aad20c1…de9dc，与第091题锁定 input.json 完整一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "输入、analysis、独立答案、5 条证据、2 个本地证据工件和视觉资产均一致指向第091题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者为 author:q091-independent-research，复核者为 reviewer:q091-zero-contact-blind-20260716；独立答案声明确认预封存阶段未读取作者分析且不知道作者身份，作者与复核阶段隔离成立。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A 无监督、B 监督、C 强化、D 半监督均逐项回到训练信号比较；A、B 各只覆盖一侧，C 使用环境奖惩，D 联合利用有标签与无标签样本，排除链完整。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "监督、无监督、半监督、强化和训练信号五个术语均包含定义、机制、边界与关联概念；尤其明确区分目标标签、无标签结构与环境奖惩。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "5 条 evidence 均能在 Google 与 scikit-learn 两个本地摘录工件中逐字定位；摘录哈希、工件哈希、source catalog 登记、HTTPS 来源与 evidenceUse 授权均复算一致。q091-evidence-05 的两句来自同一官方 Label Propagation 小节，在线页面中间隔一幅说明图，但两句文本均逐字存在且未改变原意。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "Google 官方课程分别给出监督学习的 known correct results、无监督学习的 meaningful patterns 和强化学习的 environment rewards or penalties；scikit-learn 明确说明半监督训练数据中部分样本无标签，并让少量有标签与大量无标签样本共同参与。标签传播证据还证明二者在同一相似图中相互作用，而非两套独立算法输出拼接。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书按统一训练信号维度展开四条流程：监督支路含 X+y 与误差回传，无监督支路含 X 与结构发现，半监督支路把少量 X+y 和大量 X 合流到一个图模型，强化支路形成环境—状态—动作—奖惩—策略更新闭环。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "teaching-source.png 与正式 WebP 实测均为 1600×1000；PNG 哈希 9406aff4…d416、WebP 哈希 c6087461…5467 与 analysis 登记完全一致，提示词、源图和发布图均存在。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "图中半监督支路明确标出‘联合利用’、标签传播或伪标签反馈和‘不是两套算法简单拼接’，没有把监督模型与无监督模型画成两个独立结果后再拼接；强化学习支路的实际反馈来自环境奖惩闭环，未与静态类别标签混淆。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "预封存独立答案、作者 proposedAnswer、originalAnswer、gradingAnswer、D 选项分析、记忆口诀与板书底部结论均为 D；不存在静默改答或视觉答案漂移。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "原答案 D 得到确认，correction.required 为 false、originalAnswer 与 newAnswer 均为 D，未虚构修正原因或证据；符合无需答案修正的审计状态。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "分析、提示词和证据仅包含公开官方机器学习材料与仓库相对路径；未发现密钥、个人数据、脚本注入、越界路径、非 HTTPS 来源或危险操作。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "D",
+    "reason": "预封存独立答案与作者答案均为 D，且官方训练信号证据形成完整互斥关系：监督学习依赖已知正确结果，无监督学习从无标签数据寻找模式，强化学习依赖环境中的动作后奖惩；半监督学习则在同一训练问题中让部分有标签样本与额外无标签样本共同参与建模。作者进一步用标签传播、伪标签和一致性约束解释这种联合利用，明确否定‘先独立跑一套监督算法和一套无监督算法再拼接结果’的错误理解。A、B 各只覆盖一侧，C 的反馈结构不同，只有 D 完整满足题干，因此原答案可唯一确认。证据短摘录、哈希、目录登记和 1600×1000 新板书均通过复核。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-16T03:21:26.3557582+08:00"
+}

@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 172,
+  "inputContentHash": "sha256:fd79623c36e73714fd3983a91caaa35e92de796e56d1724be28e69fc92ae3cca",
+  "authorAgent": "author:q172-python-dict-hashability-values",
+  "classification": {
+    "chapter": "Python编程基础",
+    "knowledgePoint": "字典的键和值",
+    "secondaryChapter": "内置容器与可哈希性",
+    "difficulty": "容易",
+    "tags": ["dict", "可哈希", "重复键", "可变对象", "映射"]
+  },
+  "answerDecision": {
+    "originalAnswer": "D",
+    "proposedAnswer": null,
+    "gradingAnswer": null,
+    "status": "ambiguous",
+    "reason": "Python官方文档规定字典把可哈希键映射到任意对象，因此D‘值不可变’明确错误；但严格条件是键必须hashable，并非字面上的一切字典键都‘不可变’，用户定义对象等反例使C的绝对表述也不严谨。A正确，B应理解为最终相等键唯一且后值覆盖。C、D均存在错误，故保留历史D但不计分。",
+    "correction": {"required": false, "originalAnswer": "D", "newAnswer": null, "reason": null, "evidenceIds": []}
+  },
+  "explanation": {
+    "examPoint": "理解dict的严格规则并识别题干歧义：键必须可哈希而非简单等同不可变，值可以是任意对象。",
+    "reasoningSteps": [
+      "字典是映射：给定key，先计算hash并定位桶，再用相等比较找到对应value。",
+      "{}和dict()都可创建不含任何键值对的空字典，所以A正确。",
+      "最终字典中每个相等键只保留一个条目；构造时同一键重复出现不会形成两个键，而是后出现的值覆盖前值，所以B按结果语义正确。",
+      "严格条件不是文字上的‘键不可变’，而是键必须hashable：哈希值在生命周期内稳定且满足相等对象哈希相同。大多数常见可变内置容器因不可哈希不能作键。",
+      "官方文档明确说hashable values映射到arbitrary objects，因此值既可以是整数、字符串，也可以是列表、字典、集合和自定义对象。",
+      "D断言值不可变与官方语义相反；C把可哈希绝对化为不可变也不严谨，因此单选无法唯一。"
+    ],
+    "terminology": [
+      {
+        "term": "字典",
+        "definition": "Python中把唯一键映射到值的可变内置映射类型。",
+        "mechanism": "通常通过键的哈希值定位存储位置，再用相等比较确认键并读写对应值。",
+        "boundary": "字典保持插入顺序，但按键访问而非按整数位置索引；字典本身可变。",
+        "relatedConcepts": ["映射", "哈希表", "键值对", "插入顺序"]
+      },
+      {
+        "term": "可哈希",
+        "definition": "对象具有生命周期内稳定的哈希值，并可与其他对象进行相等比较。",
+        "mechanism": "字典以hash(key)缩小查找范围，相等对象必须给出相同哈希以保证定位一致。",
+        "boundary": "不可变通常有利于可哈希，但二者不是同义词；包含不可哈希元素的tuple也不能作键，用户类规则取决于__hash__和__eq__。",
+        "relatedConcepts": ["__hash__", "__eq__", "哈希冲突", "不可变对象"]
+      },
+      {
+        "term": "重复键覆盖",
+        "definition": "构造或更新字典时，相等键后写入的值替换原有值。",
+        "mechanism": "重复键定位到同一映射条目，赋值操作更新value而不是新增第二个相等key。",
+        "boundary": "重复键不是语法错误；B‘键不能相同’应理解为最终结果不会同时保留两个相等键。",
+        "relatedConcepts": ["键唯一", "赋值", "update", "后值优先"]
+      },
+      {
+        "term": "可变值",
+        "definition": "作为字典value存储后，内部状态仍能被修改的对象。",
+        "mechanism": "字典保存对象引用，例如d['a']指向列表，append会改变该列表并从字典读取到新内容。",
+        "boundary": "允许可变不等于共享引用没有风险；dict.fromkeys等场景多个键可能指向同一可变对象。",
+        "relatedConcepts": ["列表", "对象引用", "浅拷贝", "共享状态"]
+      }
+    ],
+    "optionAnalyses": [
+      {"optionKey": "A", "conclusion": "incorrect", "reason": "题目问不正确项；{}或dict()都能创建空字典，因此A本身正确。"},
+      {"optionKey": "B", "conclusion": "incorrect", "reason": "题目问不正确项；最终字典中的相等键唯一，重复写入时后值覆盖前值，因此B按教材语义正确，但并非重复键会报错。"},
+      {"optionKey": "C", "conclusion": "partially-correct", "reason": "常见内置可变容器不能作键，所以入门教材常说‘键不可变’；但严格规则是hashable，二者不等价，C的绝对表述可能判错。"},
+      {"optionKey": "D", "conclusion": "partially-correct", "reason": "作为题目要求找出的错误说法，D确实错误：值可为列表、字典、集合或自定义可变对象；但C也不够严谨，D不具排他性。"}
+    ],
+    "relatedKnowledgePoints": ["哈希表", "hashable", "__hash__", "__eq__", "键冲突", "重复键覆盖", "对象引用", "可变与不可变", "dict.update"],
+    "commonPitfalls": [
+      "把‘键必须可哈希’机械背成‘所有不可变对象都能作键’；包含list的tuple仍不可哈希。",
+      "认为重复键会抛异常；字典构造和赋值通常以后值覆盖。",
+      "认为值必须可哈希或不可变；value没有这个限制。",
+      "把{}误认为空集合；Python中{}是空字典，空集合要写set()。"
+    ],
+    "memoryAid": "严格说键要可哈希，不是只背不可变；值可任意、也可改变。C与D都可能错，原题不唯一。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q172-evidence-01",
+      "sourceId": "python-dict-types-q172",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.python.org/3/library/stdtypes.html#mapping-types-dict",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "Mapping Types — dict"},
+      "excerpt": "A mapping object maps hashable values to arbitrary objects. Mappings are mutable objects.",
+      "excerptSha256": "sha256:958201e2bbb61b26e9ef7c03f48c153173abd307dcd4a69de0d632e7a12748d5",
+      "sourceArtifactSha256": "sha256:e60d64a6c749453b3215718b148c3eb7a2c6fe987d281bcac2c913198b3b844c",
+      "localRelativePath": "data/ai-trainer-content/questions/q172/evidence/python-dictionary-rules.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "arbitrary objects直接支持值可为可变对象；键仍需满足可哈希规则。",
+      "supportsClaims": ["字典键必须可哈希", "字典值可以是任意对象", "D错误"]
+    },
+    {
+      "evidenceId": "q172-evidence-02",
+      "sourceId": "python-dict-types-q172",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.python.org/3/library/stdtypes.html#mapping-types-dict",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "Mapping Types — dict"},
+      "excerpt": "If no positional argument is given, an empty dictionary is created.",
+      "excerptSha256": "sha256:2841d7bd40962506039e10c684c2193a22393a7b21b3d076c1de8e9701df6cf4",
+      "sourceArtifactSha256": "sha256:e60d64a6c749453b3215718b148c3eb7a2c6fe987d281bcac2c913198b3b844c",
+      "localRelativePath": "data/ai-trainer-content/questions/q172/evidence/python-dictionary-rules.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持dict()空字典；{}空字典另由语言参考dictionary display语法支持。",
+      "supportsClaims": ["字典可以为空", "A正确"]
+    },
+    {
+      "evidenceId": "q172-evidence-03",
+      "sourceId": "python-dict-types-q172",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.python.org/3/library/stdtypes.html#mapping-types-dict",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "Mapping Types — dict"},
+      "excerpt": "If a key occurs more than once, the last value for that key becomes the corresponding value in the new dictionary.",
+      "excerptSha256": "sha256:e4a9171424d782298d938bd2f146f5dae13ab3646708e4789733491dcac61400",
+      "sourceArtifactSha256": "sha256:e60d64a6c749453b3215718b148c3eb7a2c6fe987d281bcac2c913198b3b844c",
+      "localRelativePath": "data/ai-trainer-content/questions/q172/evidence/python-dictionary-rules.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "说明重复输入键由后值覆盖；B应解释为最终键唯一，而不是重复键输入会被禁止。",
+      "supportsClaims": ["最终字典不会同时保留两个相等键", "重复键后值覆盖"]
+    },
+    {
+      "evidenceId": "q172-evidence-04",
+      "sourceId": "python-dict-display-q172",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.python.org/3/reference/expressions.html#dictionary-displays",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "Dictionary displays"},
+      "excerpt": "The key type should be hashable, which excludes all mutable objects.",
+      "excerptSha256": "sha256:306a161fb7a95a15c4d64dafeabb56beae0233fa5ff332d1c33808ffc2400ac0",
+      "sourceArtifactSha256": "sha256:e60d64a6c749453b3215718b148c3eb7a2c6fe987d281bcac2c913198b3b844c",
+      "localRelativePath": "data/ai-trainer-content/questions/q172/evidence/python-dictionary-rules.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "严格规则是hashable；C的‘不可变’只可作为入门简化，不应用于推导所有不可变对象均可作键。",
+      "supportsClaims": ["字典键需要可哈希", "常见可变内置对象不能作键"]
+    },
+    {
+      "evidenceId": "q172-evidence-05",
+      "sourceId": "python-dict-display-q172",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.python.org/3/reference/expressions.html#dictionary-displays",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "Dictionary displays"},
+      "excerpt": "Clashes between duplicate keys are not detected; the last value stored for a given key value prevails.",
+      "excerptSha256": "sha256:1e84e9da326ce71e7bfb3380eb958e8c69e63c0ba16b7f5446a9ecb161e7561d",
+      "sourceArtifactSha256": "sha256:e60d64a6c749453b3215718b148c3eb7a2c6fe987d281bcac2c913198b3b844c",
+      "localRelativePath": "data/ai-trainer-content/questions/q172/evidence/python-dictionary-rules.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "用于精确解释B的重复覆盖语义，不把‘键不能相同’解释为语法检查。",
+      "supportsClaims": ["重复键不报冲突且后值胜出"]
+    },
+    {
+      "evidenceId": "q172-evidence-06",
+      "sourceId": "python-hashable-glossary-q172",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.python.org/3/glossary.html#term-hashable",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "hashable"},
+      "excerpt": "Objects which are instances of user-defined classes are hashable by default. They all compare unequal (except with themselves), and their hash value is derived from their id().",
+      "excerptSha256": "sha256:edfed30cbe22b9d7050c55cf9f803f9a2fa6e4f43cdf28077ff6290a25322fec",
+      "sourceArtifactSha256": "sha256:e60d64a6c749453b3215718b148c3eb7a2c6fe987d281bcac2c913198b3b844c",
+      "localRelativePath": "data/ai-trainer-content/questions/q172/evidence/python-dictionary-rules.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "默认用户类实例以身份语义可哈希，其普通字段仍可修改；若类重写相等或哈希方法，必须重新满足哈希契约。",
+      "supportsClaims": ["可哈希不等同对象所有状态不可变", "C的绝对表述不严谨", "用户定义对象可提供反例"]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {"concept": "哈希映射", "teachingPurpose": "把键为何需要可哈希与桶定位联系起来。", "visualElement": "顶部key—hash—bucket—value箭头和桶数组。"},
+      {"concept": "重复键覆盖", "teachingPurpose": "纠正‘键不能相同=重复键报错’的误解。", "visualElement": "左中{'x':1,'x':2}到{'x':2}的覆盖过程。"},
+      {"concept": "键值边界", "teachingPurpose": "列举可/不可作键对象，展示可变值，并明确C、D都存在错误口径。", "visualElement": "下方可哈希分组、右侧值修改流程、C/D汇合歧义结论和键/值对比表。"}
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {"sourceUrl": "https://docs.python.org/3/library/stdtypes.html#mapping-types-dict", "decision": "rejected", "reason": "官方文档提供完整语义和代码，但没有单屏哈希桶、重复覆盖、键值边界综合图。"},
+        {"sourceUrl": "https://docs.python.org/3/reference/expressions.html#dictionary-displays", "decision": "rejected", "reason": "语言参考是纵向规范文本，不适合直接作为四选项板书。"}
+      ],
+      "rejectionSummary": "官方资料足以核验规则但缺少可直接圈注的综合课件图，因此生成包含哈希机制和可变值示例的横版板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q172/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q172/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:95b85df8d26462a2031ab62ec3857859e53c9d69dda7b5ef6b8b0c0e4417cb6c",
+      "requiredStructures": ["flow", "process", "comparison", "data-relationship", "relationships", "arrows"]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q172-teaching.webp",
+    "publishedWebpSha256": "sha256:dd1fcab28d4b888de9d3c75cc401abce4a334dd0ca1e3c6975d7dcd18e8777f9",
+    "instructionalSummary": "用哈希桶流程解释严格键规则，用可变value证明D错误，并通过可哈希反例说明C也不严谨，保留历史D但不计分。"
+  },
+  "createdAt": "2026-07-16T00:00:00Z"
+}

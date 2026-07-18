@@ -1,0 +1,2303 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="topic">
+      <meta name="DC.Title" content="Mapping and Manipulating Data">
+      <meta name="DC.Contributor" content="Priyanka Deondi">
+      <meta name="DC.Creator" content="Alex Lima">
+      <meta name="DC.Creator" content="Mack Bell">
+      <meta name="DC.Creator" content="Nick Wagner">
+      <meta name="DC.Creator" content="Richard Johnston">
+      <meta name="DC.Creator" content="Volker Kuhr">
+      <meta name="DC.Creator" content="Werner He">
+      <meta name="DC.Creator" content="Preeti Shukla">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-02F373B0-8643-4E13-95B9-3F3C4976700C">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <title>Mapping and Manipulating Data</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="Microservices Architecture Documentation">
+      <meta property="og:description" content>
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="Microservices Architecture Documentation">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="microservices-architecture-documentation.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-08T03:04:55-07:00">
+      <meta name="dcterms.title" content="Microservices Architecture Documentation">
+      <meta name="dcterms.dateCopyrighted" content="2017, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G49008-05">
+      
+      <meta name="dcterms.product" content="en/database/goldengate/core/26">
+      
+      <link rel="prev" href="administer-additional-sqlexec-guidelines.html" title="Previous" type="text/html">
+      <link rel="next" href="administer-configuring-bi-directional-replication.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"goldengate","element_name":"GoldenGate","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not Applicable","display_in_url":false},"product":{"short_name":"core","element_name":"Oracle GoldenGate","display_in_url":true},"release":{"short_name":"26","element_name":"Release 26","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.release" content="Release 26">
+    <meta name="dcterms.isVersionOf" content="GGABB">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Mapping and Manipulating Data","datePublished":"2026-05-10 CST","dateModified":"2026-05-10 CST"}</script>
+    <script>window.ohcglobal || document.write('<script src="/en/dcommon/js/global.js">\x3C/script>')</script></head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="administer-additional-sqlexec-guidelines.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="administer-configuring-bi-directional-replication.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-02F373B0-8643-4E13-95B9-3F3C4976700C" name="GUID-02F373B0-8643-4E13-95B9-3F3C4976700C"></a>
+         
+         <h2 id="GGABB-GUID-02F373B0-8643-4E13-95B9-3F3C4976700C" class="sect2">Mapping and Manipulating Data</h2>
+         <div class="ind">
+            <div>
+               <div><span></span></div>
+               <p>Learn about tasks, functions, commands, and processes used for integrating data between
+            source and target tables. </p>
+            </div>
+            <div class="props_rev_3"><a id="GUID-8A5ECBAD-886D-429B-9BC7-7641820DB439" name="GUID-8A5ECBAD-886D-429B-9BC7-7641820DB439"></a><h3 id="GGABB-GUID-8A5ECBAD-886D-429B-9BC7-7641820DB439" class="sect3">Parameters that Control Mapping and Data Integration</h3>
+               <div>
+                  <div class="section">
+                     <p>All data selection, mapping, and manipulation that Oracle GoldenGate performs is accomplished by using one or more options of the <code class="codeph">TABLE</code> and <code class="codeph">MAP</code> parameters. 
+                     </p>
+                  </div>
+                  <div class="section">
+                     <ul style="list-style-type: disc;">
+                        <li>
+                           <p>Use <code class="codeph">TABLE</code> in the Extract parameter file.
+                           </p>
+                        </li>
+                        <li>
+                           <p>Use <code class="codeph">MAP</code> in the Replicat parameter file.
+                           </p>
+                        </li>
+                     </ul>
+                     <p><code class="codeph">TABLE</code> and <code class="codeph">MAP</code> specify the database objects that
+                are affected by the other parameters in the parameter file. See <a href="administer-specifying-object-names-oracle-goldengate-input.html#GUID-4E47A83D-CA00-4589-9253-7ED7A622D2C8">Specifying Object Names in Oracle GoldenGate Input</a> for instructions for specifying object names in these parameters.
+                     </p>
+                  </div>
+               </div>
+            </div>
+            <div class="props_rev_3"><a id="GUID-7D078BF6-1DE6-4C50-BF6A-2EF4A0378E6D" name="GUID-7D078BF6-1DE6-4C50-BF6A-2EF4A0378E6D"></a><h3 id="GGABB-GUID-7D078BF6-1DE6-4C50-BF6A-2EF4A0378E6D" class="sect3">Mapping between Dissimilar Databases</h3>
+               <div>
+                  <p>Mapping and conversion between tables that have different data structures requires
+            either a source-definitions file, a target-definitions file, or in some cases both.
+            Mapping between dissimilar databases is controlled by the self-describing trails, and
+            mapping is done by column name, regardless of the data type for the source or target
+            column. </p>
+                  <p>If you don't want automatic mapping based on the self-describing trails or want
+            backward compatibility then you can use <code class="codeph">SOURCEDEFS</code> or
+                <code class="codeph">TARGETDEFS</code>.
+                  </p>
+               </div>
+               <div class="props_rev_3"><a id="GUID-3AAE4DCF-0F37-46E6-9826-B10988F132E8" name="GUID-3AAE4DCF-0F37-46E6-9826-B10988F132E8"></a><h4 id="GGABB-GUID-3AAE4DCF-0F37-46E6-9826-B10988F132E8" class="sect4">Mapping and Conversion on NonStop Systems</h4>
+                  <div>
+                     <p>If you are mapping or converting data from a Windows or UNIX system to a NonStop Enscribe target, the mapping or conversion must be performed on the Windows or UNIX source system. Replicat for NonStop cannot convert three-part or two-part SQL table names and data types to the three-part file names that are used for the Enscribe platform. Extract can format the trail data with Enscribe names and target data types.</p>
+                  </div>
+               </div>
+               <div class="props_rev_3"><a id="GUID-1D127645-79A0-4A7E-91E0-F9B7821F4F3C" name="GUID-1D127645-79A0-4A7E-91E0-F9B7821F4F3C"></a><h4 id="GGABB-GUID-1D127645-79A0-4A7E-91E0-F9B7821F4F3C" class="sect4">Mapping and Conversion on Windows and UNIX Systems</h4>
+                  <div>
+                     <p>When Oracle GoldenGate is operating only on Windows-based and UNIX-based
+            systems, column mapping and conversion can be performed in the Extract process, or in
+            the Replicat process. To prevent the added overhead of this processing on the Extract
+            process, you can configure the mapping and conversion to be performed on the Replicat
+            process or on an intermediary system.</p>
+                     <p>In the case where there are multiple sources and one target, it might be more
+            efficient to perform the mapping and conversion on the source.  </p>
+                  </div>
+               </div>
+            </div>
+            <div class="props_rev_3"><a id="GUID-53F1F0F5-AB6B-4B8D-AC64-A884CBCE574F" name="GUID-53F1F0F5-AB6B-4B8D-AC64-A884CBCE574F"></a><h3 id="GGABB-GUID-53F1F0F5-AB6B-4B8D-AC64-A884CBCE574F" class="sect3">Globalization Considerations when Mapping Data</h3>
+               <div>
+                  <p>When planning to map and convert data between databases and platforms, take into
+            consideration what is supported or not supported by Oracle GoldenGate in terms of
+            globalization. </p>
+               </div>
+               <div class="props_rev_3"><a id="GUID-7C452E25-9FE1-4AD4-B3D0-A5C3A622708F" name="GUID-7C452E25-9FE1-4AD4-B3D0-A5C3A622708F"></a><h4 id="GGABB-GUID-7C452E25-9FE1-4AD4-B3D0-A5C3A622708F" class="sect4">Conversion between Character Sets</h4>
+                  <div>
+                     <p>Oracle GoldenGate converts between source and target character sets if they are
+            different, so that object names and column data are compared, mapped, and manipulated
+            properly from one database to another. See <a href="reference-supported-character-sets.html#GUID-2C0B399D-F97F-42C9-8568-7F5E36405156">Supported Character Sets</a>, for a list of supported character sets.
+                     </p>
+                     <p>To ensure accurate character representation from one database to another, the following must be true:</p>
+                     <ul style="list-style-type: disc;">
+                        <li>
+                           <p>The character set of the target database must be a superset or equivalent of the character set of the source database. <span class="italic">Equivalent</span> means not equal, but having the same set of characters. For example, Shift-JIS and EUC-JP technically are not completely equal, but have the same characters in most cases.
+                           </p>
+                        </li>
+                        <li>
+                           <p>If your client applications use different character sets, the database character set must also be a superset or equivalent of the character sets of the client applications.</p>
+                        </li>
+                        <li>
+                           
+                           <p>In many databases, including Oracle, it is possible to force a
+                    character into a database that is not part of the Character Set. Oracle
+                    GoldenGate considers this as an invalid value, and may not map this character
+                    correctly when replicating data. For these types of situations you can use the
+                        <a href="/pls/topic/lookup?ctx=en/database/goldengate/core/26/coredoc&amp;id=GWURF-GUID-AA450CE3-389D-469B-A53B-C294A808CE1C" target="_blank"><code class="codeph">REPLACEBADCHAR</code></a>
+                    parameter as described in the <span id="GUID-7C452E25-9FE1-4AD4-B3D0-A5C3A622708F__GWURF"><cite>Parameters and Functions Reference
+                    for Oracle GoldenGate</cite></span>. 
+                           </p>
+                           
+                        </li>
+                     </ul>
+                     <p>In this configuration, every character is represented when converting from a client or source character set to the local database character set.</p>
+                     <p>A Replicat process can support conversion from one source character set to one target character set.</p>
+                  </div>
+                  <div class="props_rev_3"><a id="GUID-3A1EA746-B942-448C-B37A-4353EE0CF36F" name="GUID-3A1EA746-B942-448C-B37A-4353EE0CF36F"></a><h5 id="GGABB-GUID-3A1EA746-B942-448C-B37A-4353EE0CF36F" class="sect5">Database Object Names</h5>
+                     <div>
+                        <p>Oracle GoldenGate processes catalog, schema, table and column names in their native language as determined by the character set encoding of the source and target databases. This support preserves single-byte and multibyte names, symbols, accent characters, and case-sensitivity with locale taken into account where available, at all levels of the database hierarchy.</p>
+                     </div>
+                  </div>
+                  <div class="props_rev_3"><a id="GUID-FAEFDB9C-9231-4BCE-9DF1-7E1C5A750E3B" name="GUID-FAEFDB9C-9231-4BCE-9DF1-7E1C5A750E3B"></a><h5 id="GGABB-GUID-FAEFDB9C-9231-4BCE-9DF1-7E1C5A750E3B" class="sect5">Column Data</h5>
+                     <div>
+                        <p>Oracle GoldenGate supports the conversion of column data between character
+            sets when the data is contained in the following column types:</p>
+                        <ul style="list-style-type: disc;">
+                           <li>
+                              
+                              <p>Character-type columns: <code class="codeph">CHAR/VARCHAR/CLOB</code> to
+                        <code class="codeph">CHAR/VARCHAR/CLOB</code> of another character set; and
+                        <code class="codeph">CHAR/VARCHAR/CLOB</code> to and from
+                        <code class="codeph">NCHAR/NVARCHAR/NCLOB.</code></p>
+                              
+                           </li>
+                           <li>
+                              
+                              <p>Columns that contain string-based numbers and date-time data.
+                    Conversions of these columns is performed between z/OS EBCDIC and non-z/OS ASCII
+                    data. Conversion is not performed between ASCII and ASCII versions of this data,
+                    nor between EBCDIC and EBCDIC versions, because the data are compatible in these
+                    cases.</p>
+                              
+                              <div class="infoboxnote" id="GUID-FAEFDB9C-9231-4BCE-9DF1-7E1C5A750E3B__GUID-2AA3A7FC-B524-4008-A272-7C7482EC279C">
+                                 <p class="notep1">Note:</p>
+                                 
+                                 <p>Oracle GoldenGate supports timestamp data from
+                            <code class="codeph">0001-01-03 00:00:00</code> to <code class="codeph">9999-12-31
+                            23:59:59</code>. If a timestamp is converted from GMT to local time,
+                        these limits also apply to the resulting timestamp. A value of zero month,
+                        zero day field, or an all zero date value isn't supported. For example,
+                        values such as  0000-00-00 00:00:00, or any date value that includes a zero
+                        month or zero day field isn't supported.
+                                 </p>
+                                 
+                              </div>
+                              
+                           </li>
+                        </ul>
+                        <p>Character-set conversion for column data is limited to a direct mapping of a
+            source column and a target column in the <code class="codeph">COLMAP</code> or
+                <code class="codeph">USEDEFAULTS</code> clauses of the Replicat <code class="codeph">MAP</code> parameter.
+            A direct mapping is a name-to-name mapping without the use of a stored procedure or
+            column-conversion function. Replicat performs the character-set conversion. No
+            conversion is performed by Extract.
+                        </p>
+                     </div>
+                  </div>
+               </div>
+               <div class="props_rev_3"><a id="GUID-CB1C518A-7E28-4620-B041-BE03A7D84DD3" name="GUID-CB1C518A-7E28-4620-B041-BE03A7D84DD3"></a><h4 id="GGABB-GUID-CB1C518A-7E28-4620-B041-BE03A7D84DD3" class="sect4">Preservation of Locale</h4>
+                  <div>
+                     <p>Oracle GoldenGate takes the locale of the database into account when comparing
+            case-insensitive object names. See <a href="supported-locales.html#GUID-59A10044-85B0-42B2-87DB-BDB73B61F7EA">Supported Locales</a> for a list of supported locales.
+                     </p>
+                  </div>
+               </div>
+               <div class="props_rev_3"><a id="GUID-558A6B3C-37B9-4A53-9A93-D64FAD5C7F70" name="GUID-558A6B3C-37B9-4A53-9A93-D64FAD5C7F70"></a><h4 id="GGABB-GUID-558A6B3C-37B9-4A53-9A93-D64FAD5C7F70" class="sect4">Support for Escape Sequences</h4>
+                  <div>
+                     <p>Oracle GoldenGate supports the use of an escape sequence to represent a string column, literal text, or object name in the parameter file. You can use an escape sequence if the operating system does not support the required character, such as a control character, or for any other purpose that requires a character that cannot be used in a parameter file.</p>
+                     <p>An escape sequence can be used anywhere in the parameter file, but is particularly useful in the following elements within a <code class="codeph">TABLE</code> or <code class="codeph">MAP</code> statement:
+                     </p>
+                     <ul style="list-style-type: disc;">
+                        <li>
+                           <p>An object name</p>
+                        </li>
+                        <li>
+                           <p><code class="codeph">WHERE</code> clause
+                           </p>
+                        </li>
+                        <li>
+                           <p><code class="codeph">COLMAP</code> clause to assign a Unicode character to a Unicode column, or to assign a native-encoded character to a column.
+                           </p>
+                        </li>
+                        <li>
+                           <p>Oracle GoldenGate column conversion functions within a <code class="codeph">COLMAP</code> clause.
+                           </p>
+                        </li>
+                     </ul>
+                     <p>Oracle GoldenGate supports the following types of escape sequence:</p>
+                     <ul style="list-style-type: disc;">
+                        <li>
+                           <p><code class="codeph">\uFFFF</code> Unicode escape sequence. Any <code class="codeph">UNICODE</code> code point can be used except surrogate pairs.
+                           </p>
+                        </li>
+                        <li>
+                           <p><code class="codeph">\377</code> Octal escape sequence
+                           </p>
+                        </li>
+                        <li>
+                           <p><code class="codeph">\xFF</code> Hexadecimal escape sequence
+                           </p>
+                        </li>
+                     </ul>
+                     <p>The following rules apply:</p>
+                     <ul style="list-style-type: disc;">
+                        <li>
+                           <p>If used for mapping of an object name in <code class="codeph">TABLE</code> or <code class="codeph">MAP</code>, no restriction apply. For example, the following <code class="codeph">TABLE</code> specification is valid:
+                           </p><pre class="oac_no_warn" dir="ltr">TABLE schema."\u3000ABC";
+</pre></li>
+                        <li>
+                           <p>If used with a column-mapping function, any code point can be used, but only for an <code class="codeph">NCHAR/NVARCHAR</code> column. For an <code class="codeph">CHAR/VARCHAR</code> column, the code point is limited to the equivalent of 7-bit ASCII.
+                           </p>
+                        </li>
+                        <li>
+                           <p>The source and target data types must be identical (for example, <code class="codeph">NCHAR</code> to <code class="codeph">NCHAR</code> ).
+                           </p>
+                        </li>
+                        <li>
+                           <p>Begin each escape sequence with a reverse solidus (code point <code class="codeph">U+005C</code>), followed by the character code point. (A solidus is more commonly known as the backslash symbol.) Use the escape sequence, instead of the actual character, within your input string in the parameter statement or column-conversion function.
+                           </p>
+                        </li>
+                     </ul>
+                     <div class="infoboxnote" id="GUID-558A6B3C-37B9-4A53-9A93-D64FAD5C7F70__GUID-F08F18E2-1BA7-4A74-B089-F14D1CB265AD">
+                        <p class="notep1">Note:</p>
+                        <p>To specify an actual backslash in the parameter file, specify a double backslash. For example, the following finds a backslash in <code class="codeph">COL1: @STRFIND (COL1, '\\' )</code>.
+                        </p>
+                     </div>
+                     <div class="section">
+                        <p class="subhead3" id="GUID-558A6B3C-37B9-4A53-9A93-D64FAD5C7F70__GUID-6116A1B4-6F56-4F01-BDB9-AAF82D68461F">To Use the \uFFFF Unicode Escape Sequence</p>
+                     </div>
+                     <div class="section">
+                        <ul style="list-style-type: disc;">
+                           <li>
+                              <p>The <code class="codeph">\uFFFF</code> Unicode escape sequence must begin with a lowercase <code class="codeph">u</code>, followed by exactly four hexadecimal digits.
+                              </p>
+                           </li>
+                           <li>
+                              <p>Supported ranges are as follows:</p>
+                              <ul style="list-style-type: disc;">
+                                 <li>
+                                    <p><code class="codeph">0</code> to <code class="codeph">9</code> (<code class="codeph">U+0030</code> to <code class="codeph">U+0039</code>)
+                                    </p>
+                                 </li>
+                                 <li>
+                                    <p><code class="codeph">A</code> to <code class="codeph">F</code> (<code class="codeph">U+0041</code> to <code class="codeph">U+0046</code>)
+                                    </p>
+                                 </li>
+                                 <li>
+                                    <p><code class="codeph">a</code> to <code class="codeph">f</code> (<code class="codeph">U+0061</code> to <code class="codeph">U+0066</code>)
+                                    </p>
+                                 </li>
+                              </ul>
+                           </li>
+                        </ul>
+                        <p><code class="codeph">\u20ac</code> is the Unicode escape sequence for the Euro currency sign.
+                        </p>
+                        <div class="infoboxnote" id="GUID-558A6B3C-37B9-4A53-9A93-D64FAD5C7F70__GUID-244543EC-C8DF-40BD-A3B2-2F64600B46FA">
+                           <p class="notep1">Note:</p>
+                           <p>For reliable cross-platform support, use the Unicode escape sequence. Octal and hexadecimal escape sequences are not standardized on different operating systems.</p>
+                        </div>
+                     </div>
+                     <div class="section">
+                        <p class="subhead3" id="GUID-558A6B3C-37B9-4A53-9A93-D64FAD5C7F70__GUID-FC34431D-1EBD-4053-97E6-0C0928C3FF53">To Use the \377 Octal Escape Sequence</p>
+                     </div>
+                     <div class="section">
+                        <ul style="list-style-type: disc;">
+                           <li>
+                              <p>Must contain exactly three octal digits.</p>
+                           </li>
+                           <li>
+                              <p>Supported ranges:</p>
+                              <ul style="list-style-type: disc;">
+                                 <li>
+                                    <p>Range for first digit is <code class="codeph">0</code> to <code class="codeph">3</code> (<code class="codeph">U+0030</code> to <code class="codeph">U+0033</code>)
+                                    </p>
+                                 </li>
+                                 <li>
+                                    <p>Range for second and third digits is <code class="codeph">0</code> to <code class="codeph">7</code> (<code class="codeph">U+0030</code> to <code class="codeph">U+0037</code>)
+                                    </p>
+                                    <p><code class="codeph">\200</code> is the octal escape sequence for the Euro currency sign on Microsoft Windows
+                                    </p>
+                                 </li>
+                              </ul>
+                           </li>
+                        </ul>
+                     </div>
+                     <div class="section">
+                        <p class="subhead3" id="GUID-558A6B3C-37B9-4A53-9A93-D64FAD5C7F70__GUID-D04914A2-6153-497F-9C82-89E6084DEBFB">To Use the \xFF Hexadecimal Escape Eequence</p>
+                     </div>
+                     <div class="section">
+                        <ul style="list-style-type: disc;">
+                           <li>
+                              <p>Must begin with a lowercase <code class="codeph">x</code> followed by exactly two hexadecimal digits.
+                              </p>
+                           </li>
+                           <li>
+                              <p>Supported ranges:</p>
+                              <ul style="list-style-type: disc;">
+                                 <li>
+                                    <p><code class="codeph">0</code> to <code class="codeph">9</code> (<code class="codeph">U+0030</code> to <code class="codeph">U+0039</code>)
+                                    </p>
+                                 </li>
+                                 <li>
+                                    <p><code class="codeph">A</code> to <code class="codeph">F</code> (<code class="codeph">U+0041</code> to <code class="codeph">U+0046</code>)
+                                    </p>
+                                 </li>
+                                 <li>
+                                    <p><code class="codeph">a</code> to <code class="codeph">f</code> (<code class="codeph">U+0061</code> to <code class="codeph">U+0066</code>)
+                                    </p>
+                                 </li>
+                              </ul>
+                           </li>
+                        </ul>
+                        <p><code class="codeph">\x80</code> is the hexadecimal escape sequence for the Euro currency sign on Microsoft Windows 1252 Latin1 code page.
+                        </p>
+                     </div>
+                  </div>
+               </div>
+            </div>
+            <div class="props_rev_3"><a id="GUID-55DB767F-12AF-4A3A-8337-7EF8DB46F0F9" name="GUID-55DB767F-12AF-4A3A-8337-7EF8DB46F0F9"></a><h3 id="GGABB-GUID-55DB767F-12AF-4A3A-8337-7EF8DB46F0F9" class="sect3">Mapping Columns Using TABLE and MAP</h3>
+               <div>
+                  <p>Oracle GoldenGate provides for column mapping at the table level and at the global level. Default column mapping is also provided in the absence of explicit column mapping rules.</p>
+                  <p>This section contains the following guidelines for mapping columns:</p>
+               </div>
+               <div class="props_rev_3"><a id="GUID-2ED9EA22-A562-4EF1-8F62-8F46D7E804F6" name="GUID-2ED9EA22-A562-4EF1-8F62-8F46D7E804F6"></a><h4 id="GGABB-GUID-2ED9EA22-A562-4EF1-8F62-8F46D7E804F6" class="sect4">Supporting Case and Special Characters in Column Names</h4>
+                  <div>
+                     <p>By default, Oracle GoldenGate follows SQL-92 rules for specifying column names and
+            literals. In Oracle GoldenGate parameter files, conversion functions, user exits, and
+            commands, case-sensitive column names must be enclosed within double quotes if double
+            quotes are required by the database to enforce case-sensitivity. For other
+            case-sensitive databases that do not require quotes, case-sensitive column names must be
+            specified as they are stored in the database. Literals must be enclosed within single
+            quotes. See <a href="administer-specifying-object-names-oracle-goldengate-input.html#GUID-71FC9028-CBB8-4B6C-AB19-9C4831314E30">Differentiating Case-Sensitive Column Names from Literals</a> for more information.
+                     </p>
+                  </div>
+               </div>
+               <div class="props_rev_3"><a id="GUID-F8AFA5FB-3F53-4D7F-9982-024C9432269B" name="GUID-F8AFA5FB-3F53-4D7F-9982-024C9432269B"></a><h4 id="GGABB-GUID-F8AFA5FB-3F53-4D7F-9982-024C9432269B" class="sect4">Configuring Table-level Column Mapping with COLMAP</h4>
+                  <div>
+                     <div class="section">
+                        <p>If you are using self-describing trails then any column on the source object is
+                mapped to the same column name on the target object. You only need to manage column
+                names that are different between source and target or if you need to transform a
+                column. </p>
+                        
+                        <p>However, if not using self-describing trails then the default mapping is done by
+                column order and not the column name. So column 1 on the source will be mapped to
+                column 1 on the target, column 2 to column 2 and so on.</p>
+                        
+                        <p>Use the <code class="codeph">COLMAP</code> option of the <code class="codeph">MAP</code> and
+                    <code class="codeph">TABLE</code> parameters to:
+                        </p>
+                     </div>
+                     <div class="section">
+                        <ul style="list-style-type: disc;">
+                           <li>
+                              <p>map individual source columns to target columns that have different names.</p>
+                           </li>
+                           <li>
+                              <p>specify default column mapping when an explicit column mapping is not needed.</p>
+                           </li>
+                           <li>
+                              <p>Provide instructions for selecting, mapping, translating, and moving data from a source column into a target column.</p>
+                           </li>
+                        </ul>
+                     </div>
+                  </div>
+                  <div class="sect4"><a id="GUID-A1713F11-9E0A-4207-924D-4F5C6E503D13" name="GUID-A1713F11-9E0A-4207-924D-4F5C6E503D13"></a><h5 id="GGABB-GUID-A1713F11-9E0A-4207-924D-4F5C6E503D13" class="sect5">Using USEDEFAULTS to Enable Default Column Mapping</h5>
+                     <div>
+                        <p>You can use the <code class="codeph">USEDEFAULTS</code> option of
+                <code class="codeph">COLMAP</code> to specify automatic default column mapping for any
+            corresponding source and target columns that have identical names.
+                <code class="codeph">USEDEFAULTS</code> can save you time by eliminating the need to map every
+            target column explicitly. 
+                        </p>
+                        <p>Default mapping causes Oracle GoldenGate to map those columns and, if
+            required, translate the data types based on the data-definitions file. Do not specify
+            default mapping for columns that are mapped already with an explicit mapping
+            statement.</p>
+                        <p>The following example of a column mapping illustrates the use of both default
+            and explicit column mapping for a source table <code class="codeph">ACCTBL</code> and a target
+            table <code class="codeph">ACCTTAB</code>. Most columns are the same in both tables, except for the
+            following differences:
+                        </p>
+                        <ul style="list-style-type: disc;">
+                           <li>
+                              
+                              <p>The source table has a <code class="codeph">CUST_NAME</code> column, whereas
+                    the target table has a <code class="codeph">NAME</code> column.
+                              </p>
+                              
+                           </li>
+                           <li>
+                              
+                              <p>A ten-digit <code class="codeph">PHONE_NO</code> column in the source table
+                    corresponds to separate <code class="codeph">AREA_CODE</code>,
+                        <code class="codeph">PHONE_PREFIX</code>, and <code class="codeph">PHONE_NUMBER</code> columns in
+                    the target table.
+                              </p>
+                              
+                           </li>
+                           <li>
+                              
+                              <p>Separate <code class="codeph">YY, MM</code>, and <code class="codeph">DD</code> columns in
+                    the source table correspond to a single <code class="codeph">TRANSACTION_DATE</code> column
+                    in the target table.
+                              </p>
+                              
+                           </li>
+                        </ul>
+                        <p>To address those differences, <code class="codeph">USEDEFAULTS</code> is used to map the
+            similar columns automatically, while explicit mapping and conversion functions are used
+            for dissimilar columns.
+                        </p>
+                        <p>The following sample shows the column mapping using the <code class="codeph">COLMAP</code> option of
+            the <code class="codeph">MAP</code> and <code class="codeph">TABLE</code> parameters. It describes the mapping
+            of the source table <code class="codeph">ACCTBL</code> to the target table
+            <code class="codeph">ACCTTAB</code>.
+                        </p><pre class="pre codeblock"><code>MAP SALES.ACCTBL, TARGET SALES.ACCTTAB,
+                COLMAP (   USEDEFAULTS,
+                           NAME = CUST_NAME,
+                           TRANSACTION_DATE = @DATE ('YYYY-MM-DD', 'YY',YEAR, 'MM', MONTH, 'DD', DAY),
+                           AREA_CODE = @STREXT (PHONE_NO, 1, 3),
+                           PHONE_PREFIX = @STREXT (PHONE_NO, 4, 6),
+                           PHONE_NUMBER = @STREXT (PHONE_NO, 7, 10)
+)
+;</code></pre><div class="tblformal" id="GUID-A1713F11-9E0A-4207-924D-4F5C6E503D13__GUID-77DF6905-09A0-4D7F-B676-2311D55867CA">
+                           <p class="titleintable">Table 9-3 Sample Column Mapping</p>
+                           <table cellpadding="4" cellspacing="0" class="Formal" title="Sample Column Mapping" summary="This table provides the explanation for each of the parameters used in&#xA;                the sample." width="100%" frame="hsides" border="1" rules="rows">
+                              <thead>
+                                 <tr align="left" valign="top">
+                                    <th align="left" valign="bottom" width="38%" id="d117947e1022">
+                            Parameter statement
+                        </th>
+                                    <th align="left" valign="bottom" width="62%" id="d117947e1027">
+                            Description
+                        </th>
+                                 </tr>
+                              </thead>
+                              <tbody>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="38%" id="d117947e1034" headers="d117947e1022 ">
+                                       <pre class="pre codeblock"><code>COLMAP</code></pre>
+                                       </td>
+                                    <td align="left" valign="top" width="62%" headers="d117947e1034 d117947e1027 ">
+                                       
+                                       <p>Begins the<code class="codeph"> COLMAP</code> statement.
+                                       </p>
+                                       
+                                    </td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="38%" id="d117947e1048" headers="d117947e1022 ">
+                                       <pre class="pre codeblock"><code>USEDEFAULTS,</code></pre>
+                                       </td>
+                                    <td align="left" valign="top" width="62%" headers="d117947e1048 d117947e1027 ">
+                                       
+                                       <p>Maps source columns as-is when the target column names
+                                are identical.</p>
+                                       
+                                    </td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="38%" id="d117947e1059" headers="d117947e1022 ">
+                                       <pre class="pre codeblock"><code>NAME = CUST_NAME,</code></pre>
+                                       </td>
+                                    <td align="left" valign="top" width="62%" headers="d117947e1059 d117947e1027 ">
+                                       
+                                       <p>Maps the source column <code class="codeph">CUST_NAME </code>to the
+                                target column <code class="codeph">NAME</code>.
+                                       </p>
+                                       
+                                    </td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="38%" id="d117947e1076" headers="d117947e1022 ">
+                                       <pre class="pre codeblock"><code>TRANSACTION_DATE =
+@DATE ('YYYY-MM-DD', 'YY', YEAR, 'MM', MONTH, 'DD', DAY),</code></pre>
+                                       </td>
+                                    <td align="left" valign="top" width="62%" headers="d117947e1076 d117947e1027 ">
+                                       
+                                       <p>Converts the transaction date from the source date
+                                columns to the target column <code class="codeph">TRANSACTION_DATE</code> by
+                                using the <code class="codeph">@DATE </code>column conversion function.
+                                       </p>
+                                       
+                                    </td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="38%" id="d117947e1093" headers="d117947e1022 ">
+                                       <pre class="pre codeblock"><code>AREA_CODE =
+@STREXT (PHONE_NO, 1, 3),
+PHONE_PREFIX =
+@STREXT (PHONE_NO, 4, 6),
+PHONE_NUMBER =
+@STREXT (PHONE_NO, 7, 10))
+;</code></pre>
+                                       </td>
+                                    <td align="left" valign="top" width="62%" headers="d117947e1093 d117947e1027 ">
+                                       
+                                       <p>Converts the source column <code class="codeph">PHONE_NO</code>
+                                into the separate target columns of <code class="codeph">AREA_CODE</code>,
+                                    <code class="codeph">PHONE_PREFIX</code>, and <code class="codeph">PHONE_NUMBER</code>
+                                by using the <code class="codeph">@STREXT </code>column conversion
+                                function.
+                                       </p>
+                                       
+                                    </td>
+                                 </tr>
+                              </tbody>
+                           </table>
+                        </div>
+                        <p>See <a href="administer-mapping-and-manipulating-data.html#GUID-54D774C4-B7B5-473E-B015-C3532D92E51F">Understanding Default Column Mapping</a> for more information about the rules followed by Oracle GoldenGate for default column
+            mapping. 
+                        </p>
+                     </div>
+                  </div>
+                  <div class="props_rev_3"><a id="GUID-383FBDD4-1FF4-4B59-A094-EC3C44BD2A4D" name="GUID-383FBDD4-1FF4-4B59-A094-EC3C44BD2A4D"></a><h5 id="GGABB-GUID-383FBDD4-1FF4-4B59-A094-EC3C44BD2A4D" class="sect5">Specifying the Columns to be Mapped in the COLMAP Clause</h5>
+                     <div>
+                        <div class="section">
+                           <p>The <code class="codeph">COLMAP</code> syntax is the following:
+                           </p>
+                           <pre class="pre codeblock"><code>COLMAP ([USEDEFAULTS, ] <span class="italic"><code class="codeph">target_column</code></span> = <span class="italic"><code class="codeph">source_expression</code></span>)</code></pre><p>In this syntax, <span class="italic"><code class="codeph">target_column</code></span> is the name of the target
+    column and <span class="italic"><code class="codeph">source_expression</code></span>. Some examples of
+     <code class="codeph">source_expressions</code> are: 
+                           </p>
+                        </div>
+                        <div class="section">
+                           <ul style="list-style-type: disc;">
+                              <li>
+                                 <p>The name of a source column, such as <code class="codeph">ORD_DATE</code>.
+                                 </p>
+                              </li>
+                              <li>
+                                 <p>Numeric constant, such as <code class="codeph">123</code>.
+                                 </p>
+                              </li>
+                              <li>
+                                 <p>String constant enclosed within single quotes, such as <code class="codeph">'ABCD'</code>.
+                                 </p>
+                              </li>
+                              <li>
+                                 <p>An expression using an Oracle GoldenGate column-conversion function. Within a
+       <code class="codeph">COLMAP</code> statement, you can use any of the Oracle GoldenGate column-conversion
+      functions to transform data for the mapped columns, for example:
+                                 </p>
+                                 <pre class="pre codeblock"><code>@STREXT (COL1, 1, 3)</code></pre></li>
+                              <li>
+                                 
+                                 <p>Here's an example of using <code class="codeph">BEFORE column_name</code>: <code class="codeph">BEFORE
+       ORD_DATE</code></p>
+                                 
+                              </li>
+                              <li>
+                                 
+                                 <p>Here's an example of using <code class="codeph">AFTER column_name </code>: <code class="codeph">AFTER
+       ORD_DATE</code>. This is the default option if a column name is listed.
+                                 </p>
+                                 
+                              </li>
+                           </ul>
+                           <p>If the column mapping involves case-sensitive columns from different database types, specify each column as it is stored in the database. </p>
+                           <ul style="list-style-type: disc;">
+                              <li>
+                                 <p>If the database requires double quotes to enforce case-sensitivity, specify the case-sensitive column name within double quotes.</p>
+                              </li>
+                              <li>
+                                 <p> If the database is case-sensitive without requiring double quotes, specify the column name as it is stored in the database. </p>
+                              </li>
+                           </ul>
+                           <p>The following shows a mapping between a target column in an Oracle database and a source column in a case-sensitive SQL Server database.</p>
+                           <pre class="pre codeblock"><code>COLMAP ("ColA" = ColA)</code></pre><p>See <a href="administer-specifying-object-names-oracle-goldengate-input.html#GUID-4E47A83D-CA00-4589-9253-7ED7A622D2C8">Specifying Object Names in Oracle GoldenGate Input</a> for more information about specifying names to Oracle GoldenGate.
+                           </p>
+                           <p>See <a href="administer-mapping-and-manipulating-data.html#GUID-53F1F0F5-AB6B-4B8D-AC64-A884CBCE574F">Globalization Considerations when Mapping Data</a> for globalization considerations when mapping source and target columns in databases that
+        have different character sets and locales.
+                           </p>
+                           <p>Avoid using <code class="codeph">COLMAP</code> to map a value to a key column (which causes the
+    operation to become a primary key update), The <code class="codeph">WHERE</code> clause that Oracle
+    GoldenGate uses to locate the target row will not use the correct before image of the key
+    column. Instead, it will use the after image. This will cause errors if you are using any
+    functions based on that key column, such as a <code class="codeph">SQLEXEC</code> statement.
+                           </p>
+                        </div>
+                        <div class="section">
+                           <p class="subhead3" id="GUID-383FBDD4-1FF4-4B59-A094-EC3C44BD2A4D__GUID-62996D6E-BA30-450E-91B0-32F090D1AD8F">Column Mapping Limitations</p>
+                           
+                           
+                           <div class="p">Here are the column mapping limitations:
+                              <ul style="list-style-type: disc;" id="GUID-383FBDD4-1FF4-4B59-A094-EC3C44BD2A4D__UL_XJD_GJX_CJB">
+                                 <li>
+                                    
+                                    <p><code class="codeph">LOB</code> columns cannot be used in <code class="codeph">FILTER</code>,
+        <code class="codeph">WHERE</code> columns, or as a <code class="codeph">source_expression</code> in a
+        <code class="codeph">COLMAP</code> statement. <code class="codeph">LOB</code> columns are <code class="codeph">BLOB</code>,
+        <code class="codeph">CLOB</code>, <code class="codeph">NCLOB</code>, <code class="codeph">XMLType</code>, User-Defined Data
+       Types, Nested Tables, <code class="codeph">VARRAYs</code> and other special data types.
+                                    </p>
+                                    
+                                 </li>
+                                 <li>
+                                    
+                                    <p>If the source column contains more than 4000 bytes, it cannot be used in transformation
+       routines, as the value is stored in the trail as an <code class="codeph">LOB</code> record. For example
+       a <code class="codeph">VARCHAR2(4000 CHAR</code>) in Oracle and the Japanese character set is stored as
+       3 bytes for each character. This implies that the column could be 12000 bytes long and Oracle
+       GoldenGate would store this value as an <code class="codeph">LOB</code> field.
+                                    </p>
+                                    
+                                 </li>
+                                 <li>
+                                    
+                                    <p>The full SQL statement that Oracle GoldenGate would execute would exceed 4MB in size. For
+       example, if you have a table with thousands of <code class="codeph">VARCHAR2(4000)</code> columns and
+       you want to put 4000 bytes in each one, this could cause the total SQL statement that Oracle
+       GoldenGate is going to execute to exceed the maximum size of 4MB.
+                                    </p>
+                                    
+                                 </li>
+                              </ul>
+                           </div>
+                           
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               <div class="props_rev_3"><a id="GUID-0358BEC4-8994-4109-A442-5068180C2ABF" name="GUID-0358BEC4-8994-4109-A442-5068180C2ABF"></a><h4 id="GGABB-GUID-0358BEC4-8994-4109-A442-5068180C2ABF" class="sect4">Configuring Global Column Mapping with COLMATCH</h4>
+                  <div>
+                     <div class="section">
+                        <p>Use the <code class="codeph">COLMATCH</code> parameter to create global rules for column mapping. With <code class="codeph">COLMATCH</code>, you can map between similarly structured tables that have different column names for the same sets of data. <code class="codeph">COLMATCH</code> provides a more convenient way to map columns of this type than does using table-level mapping with a <code class="codeph">COLMAP</code> clause in individual <code class="codeph">TABLE</code> or <code class="codeph">MAP</code> statements.
+                        </p>
+                        <p>Case-sensitivity is supported as follows:</p>
+                     </div>
+                     <div class="section">
+                        <ul style="list-style-type: disc;">
+                           <li>
+                              <p>For MySQL, SQL Server if the database is case-sensitive, <code class="codeph">COLMATCH</code>
+                                                  looks for an exact case and name match regardless
+                                                  of whether or not a name is specified in
+                                                  quotes.
+                              </p>
+                           </li>
+                           <li>
+                              <p>For Oracle Database and Db2 databases, where names can be either case-sensitive or
+                                                  case-insensitive in the same database and double
+                                                  quotes are required to show case-sensitivity,
+                                                  <code class="codeph">COLMATCH</code> requires an exact case
+                                                  and name match when a name is in quotes in the
+                                                  database.
+                              </p>
+                           </li>
+                        </ul>
+                     </div>
+                     <div class="section">
+                        <p class="subhead3" id="GUID-0358BEC4-8994-4109-A442-5068180C2ABF__GUID-34B36C67-1D0B-497C-AE90-3A722F1F8623">Syntax </p>
+                     </div>
+                     <div class="section">
+                        <pre class="pre codeblock"><code>COLMATCH
+{NAMES <span class="italic">target_column</span> = <span class="italic">source_column</span> |
+PREFIX <span class="italic">prefix</span> |
+SUFFIX <span class="italic">suffix</span> |
+RESET}
+</code></pre><div class="tblformal" id="GUID-0358BEC4-8994-4109-A442-5068180C2ABF__GUID-3C19D695-9988-4DC3-AF5D-FA0979141493">
+                           <table cellpadding="4" cellspacing="0" class="Formal" title summary="This table describes the COLMATCH options." width="100%" frame="hsides" border="1" rules="rows">
+                              <thead>
+                                 <tr align="left" valign="top">
+                                    <th align="left" valign="bottom" width="50%" id="d117947e1438">Argument</th>
+                                    <th align="left" valign="bottom" width="50%" id="d117947e1441">Description</th>
+                                 </tr>
+                              </thead>
+                              <tbody>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="50%" id="d117947e1446" headers="d117947e1438 ">
+                                       <pre class="pre codeblock"><code>NAMES <span class="italic">target_column</span> = <span class="italic">source_column</span></code></pre>
+                                       </td>
+                                    <td align="left" valign="top" width="50%" headers="d117947e1446 d117947e1441 ">
+                                       <p>Maps based on column names.</p>
+                                       <p>Put double quotes around the column name if it is case-sensitive and the database requires quotes to enforce case-sensitivity. For these database types, an unquoted column name is treated as case-insensitive by Oracle GoldenGate. </p>
+                                       <p>For databases that support case-sensitivity without requiring quotes, specify the column name as it is stored in the database. </p>
+                                       <p>If the <code class="codeph">COLMATCH</code> is between columns in different database types, make certain the names reflect the appropriate case representation for each one. For example, the following specifies a case-sensitive target column name <code class="codeph">"aBc</code>" in an Oracle Database and a case-sensitive source column name <code class="codeph">aBc</code> in a case-sensitive SQL Server database.
+                                       </p>
+                                       <pre class="pre codeblock"><code>COLMATCH NAMES "aBc" = aBc</code></pre></td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="50%" id="d117947e1478" headers="d117947e1438 ">
+                                       <pre class="pre codeblock"><code>PREFIX <span class="italic"><code class="codeph">prefix</code></span> | SUFFIX <span class="italic"><code class="codeph">suffix</code></span></code></pre>
+                                       </td>
+                                    <td align="left" valign="top" width="50%" headers="d117947e1478 d117947e1441 ">
+                                       <p>Ignores the specified name prefix or suffix.</p>
+                                       <p>Put double quotes around the prefix or suffix if the database requires quotes to enforce case-sensitivity, for example "<code class="codeph">P_"</code>. For those database types, an unquoted prefix or suffix is treated as case-insensitive. 
+                                       </p>
+                                       <p>For databases that support case-sensitivity without requiring quotes, specify the prefix or suffix as it is stored in the database.  For example, <code class="codeph">P_</code>  specifies a capital <code class="codeph">P</code> prefix. 
+                                       </p>
+                                       <p>The following example specifies a case-insensitive prefix to ignore. The target column name <code class="codeph">P_ABC</code> is mapped to source column name <code class="codeph">ABC</code>, and target column name<code class="codeph"> P_abc</code> is mapped to source column name <code class="codeph">abc</code>.
+                                       </p><pre class="oac_no_warn" dir="ltr">COLMATCH PREFIX p_
+</pre><p>The following example specifies a case-sensitive <code class="codeph">suffix </code>to ignore. The target column name <code class="codeph">ABC_k</code> is mapped to the source column name <code class="codeph">ABC</code>, and the target column name "<code class="codeph">abc_k</code>" is mapped to the source column name "abc".
+                                       </p><pre class="oac_no_warn" dir="ltr">SUFFIX "_k"</pre></td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="50%" id="d117947e1539" headers="d117947e1438 ">
+                                       <pre class="pre codeblock"><code>RESET</code></pre>
+                                       </td>
+                                    <td align="left" valign="top" width="50%" headers="d117947e1539 d117947e1441 ">
+                                       <p>Turns off previously defined <code class="codeph">COLMATCH</code> rules for subsequent <code class="codeph">TABLE</code> or <code class="codeph">MAP</code> statements.
+                                       </p>
+                                    </td>
+                                 </tr>
+                              </tbody>
+                           </table>
+                        </div>
+                        <p>The following example illustrates when to use <code class="codeph">COLMATCH. </code>The source and target tables are identical except for slightly different table and column names.The database is case-insensitive.
+                        </p>
+                        <div class="tblformal" id="GUID-0358BEC4-8994-4109-A442-5068180C2ABF__GUID-8EC5C2A7-9BB0-483B-8318-FB272E6ED1D7">
+                           <table cellpadding="4" cellspacing="0" class="Formal" title summary="This table shows a COLMATCH example table for the source database." width="100%" frame="hsides" border="1" rules="rows">
+                              <thead>
+                                 <tr align="left" valign="top">
+                                    <th align="left" valign="bottom" width="47%" id="d117947e1569">ACCT Table</th>
+                                    <th align="left" valign="bottom" width="53%" id="d117947e1572">ORD Table</th>
+                                 </tr>
+                              </thead>
+                              <tbody>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="47%" id="d117947e1577" headers="d117947e1569 ">
+                                       <pre class="pre codeblock"><code>CUST_CODE
+CUST_NAME
+CUST_ADDR
+PHONE
+S_REP
+S_REPCODE</code></pre>
+                                       </td>
+                                    <td align="left" valign="top" width="53%" headers="d117947e1577 d117947e1572 ">
+                                       <pre class="pre codeblock"><code>CUST_CODE
+CUST_NAME
+ORDER_ID
+ORDER_AMT
+S_REP
+S_REPCODE</code></pre>
+                                       </td>
+                                 </tr>
+                              </tbody>
+                           </table>
+                        </div>
+                        <div class="tblformal" id="GUID-0358BEC4-8994-4109-A442-5068180C2ABF__GUID-5BD96367-47B7-4E63-886C-ACC3F93DA2DA">
+                           <table cellpadding="4" cellspacing="0" class="Formal" title summary="This table shows a COLMATCH example table for the target database." width="100%" frame="hsides" border="1" rules="rows">
+                              <thead>
+                                 <tr align="left" valign="top">
+                                    <th align="left" valign="bottom" width="52%" id="d117947e1595">ACCOUNT Table</th>
+                                    <th align="left" valign="bottom" width="48%" id="d117947e1598">ORDER Table</th>
+                                 </tr>
+                              </thead>
+                              <tbody>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="52%" id="d117947e1603" headers="d117947e1595 ">
+                                       <pre class="pre codeblock"><code>CUSTOMER_CODE
+CUSTOMER_NAME
+CUSTOMER_ADDRESS
+PHONE
+REP
+REPCODE</code></pre>
+                                       </td>
+                                    <td align="left" valign="top" width="48%" headers="d117947e1603 d117947e1598 ">
+                                       <pre class="pre codeblock"><code>CUSTOMER_CODE
+CUSTOMER_NAME
+ORDER_ID
+ORDER_AMT
+REP
+REPCODE</code></pre>
+                                       </td>
+                                 </tr>
+                              </tbody>
+                           </table>
+                        </div>
+                        <p>To map the source columns to the target columns in this example, as well as to handle subsequent maps for other tables, the syntax is:</p>
+                        <pre class="pre codeblock"><code>COLMATCH NAMES CUSTOMER_CODE = CUST_CODE
+COLMATCH NAMES CUSTOMER_NAME = CUST_NAME
+COLMATCH NAMES CUSTOMER_ADDRESS = CUST_ADDR
+COLMATCH PREFIX S_
+MAP SALES.ACCT, TARGET SALES.ACCOUNT, COLMAP (USEDEFAULTS);
+MAP SALE.ORD, TARGET SALES.ORDER, COLMAP (USEDEFAULTS);
+COLMATCH RESET
+MAP SALES.REG, TARGET SALE.REG;
+MAP SALES.PRICE, TARGET SALES.PRICE;</code></pre><p>Based on the rules in the example, the following occurs:</p>
+                        <ul style="list-style-type: disc;">
+                           <li>
+                              <p>Data is mapped from the <code class="codeph">CUST_CODE</code> columns in the source <code class="codeph">ACCT</code> and <code class="codeph">ORD</code> tables to the <code class="codeph">CUSTOMER_CODE</code> columns in the target <code class="codeph">ACCOUNT</code> and <code class="codeph">ORDER </code>tables.
+                              </p>
+                           </li>
+                           <li>
+                              <p>The <code class="codeph">S_ </code>prefix will be ignored.
+                              </p>
+                           </li>
+                           <li>
+                              <p>Columns with the same names, such as the <code class="codeph">PHONE</code> and
+                                                  <code class="codeph">ORDER_AMT</code> columns, are
+                                                  automatically mapped by means of
+                                                  <code class="codeph">USEDEFAULTS</code> without requiring
+                                                  explicit rules. See <a href="administer-mapping-and-manipulating-data.html#GUID-54D774C4-B7B5-473E-B015-C3532D92E51F">Understanding Default Column Mapping</a> for more information.
+                              </p>
+                           </li>
+                           <li>
+                              <p>The previous global column mapping is turned off for the tables <code class="codeph">REG</code> and <code class="codeph">PRICE</code>. Source and target columns in those tables are automatically mapped because all of the names are identical.
+                              </p>
+                           </li>
+                        </ul>
+                     </div>
+                  </div>
+               </div>
+               <div class="props_rev_3"><a id="GUID-54D774C4-B7B5-473E-B015-C3532D92E51F" name="GUID-54D774C4-B7B5-473E-B015-C3532D92E51F"></a><h4 id="GGABB-GUID-54D774C4-B7B5-473E-B015-C3532D92E51F" class="sect4">Understanding Default Column Mapping</h4>
+                  <div>
+                     <p>For self-describing trails, if an explicit column mapping does not exist, either by
+            using <code class="codeph">COLMATCH</code> or <code class="codeph">COLMAP</code>, Oracle GoldenGate maps
+            source and target columns by default according to the following rules. 
+                     </p>
+                     <p>This doesn't apply if you are using <code class="codeph">SOURCEDEFS</code> or
+                <code class="codeph">TARGETDEFS</code>.
+                     </p>
+                     <ul style="list-style-type: disc;">
+                        <li>
+                           <p>If a source column is found whose name and case exactly match those of the target column, the two are mapped.</p>
+                        </li>
+                        <li>
+                           <p>If no case match is found, fallback name mapping is used. Fallback mapping performs
+                    a case-insensitive target table mapping to find a name match. Inexact column
+                    name matching is applied using upper cased names. This behavior is controlled by
+                    the <code class="codeph">GLOBALS</code> parameter <code class="codeph">NAMEMATCHIGNORECASE</code>. You
+                    can disable fallback name matching with the <code class="codeph">NAMEMATCHEXACT</code>
+                    parameter, or you can keep it enabled but with a warning message by using the
+                        <code class="codeph">NAMEMATCHNOWARNING</code> parameter.
+                           </p>
+                        </li>
+                        <li>
+                           <p>Target columns that do not correspond to any source column take default values determined by the database.</p>
+                        </li>
+                     </ul>
+                     <p>If the default mapping cannot be performed, the target column defaults to one of the
+            values shown in the following table.</p>
+                     <div class="tblformal" id="GUID-54D774C4-B7B5-473E-B015-C3532D92E51F__BCGFABFD">
+                        <table cellpadding="4" cellspacing="0" class="Formal" title summary="This table lists the default values for target columns." width="100%" frame="hsides" border="1" rules="rows">
+                           <thead>
+                              <tr align="left" valign="top">
+                                 <th align="left" valign="bottom" width="50%" id="d117947e1752">Column Type</th>
+                                 <th align="left" valign="bottom" width="50%" id="d117947e1755">Value</th>
+                              </tr>
+                           </thead>
+                           <tbody>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="50%" id="d117947e1760" headers="d117947e1752 ">
+                                    <p>Numeric</p>
+                                 </td>
+                                 <td align="left" valign="top" width="50%" headers="d117947e1760 d117947e1755 ">
+                                    <p>Zero (0)</p>
+                                 </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="50%" id="d117947e1767" headers="d117947e1752 ">
+                                    <p>Character or <code class="codeph">VARCHAR</code></p>
+                                 </td>
+                                 <td align="left" valign="top" width="50%" headers="d117947e1767 d117947e1755 ">
+                                    <p>Spaces</p>
+                                 </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="50%" id="d117947e1776" headers="d117947e1752 ">
+                                    <p>Date or Datetime</p>
+                                 </td>
+                                 <td align="left" valign="top" width="50%" headers="d117947e1776 d117947e1755 ">
+                                    <p>Current date and time</p>
+                                 </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="50%" id="d117947e1783" headers="d117947e1752 ">
+                                    <p>Columns that can take a <code class="codeph">NULL</code> value
+                                    </p>
+                                 </td>
+                                 <td align="left" valign="top" width="50%" headers="d117947e1783 d117947e1755 ">
+                                    <p>Null</p>
+                                 </td>
+                              </tr>
+                           </tbody>
+                        </table>
+                     </div>
+                  </div>
+               </div>
+            </div>
+            <div class="props_rev_3"><a id="GUID-473B0652-6022-415E-B3C8-4E65EAA1927F" name="GUID-473B0652-6022-415E-B3C8-4E65EAA1927F"></a><h3 id="GGABB-GUID-473B0652-6022-415E-B3C8-4E65EAA1927F" class="sect3">Data Type Conversions</h3>
+               <div>
+                  <p>Learn about how Oracle GoldenGate maps data types.</p>
+               </div>
+               <div class="props_rev_3"><a id="GUID-1064A7E1-3614-4751-A25F-6CB9460D3080" name="GUID-1064A7E1-3614-4751-A25F-6CB9460D3080"></a><h4 id="GGABB-GUID-1064A7E1-3614-4751-A25F-6CB9460D3080" class="sect4">Numeric Columns</h4>
+                  <div>
+                     <p>Numeric columns are converted to match the type and scale of the target column. If the scale of the target column is smaller than that of the source, the number is truncated on the right. If the scale of the target column is larger than that of the source, the number is padded with zeros on the right.</p>
+                     <p>You can specify a substitution value for invalid numeric data encountered when
+            mapping number columns by using the <a href="/pls/topic/lookup?ctx=en/database/goldengate/core/26/coredoc&amp;id=GWURF613" target="_blank"><code class="codeph">REPLACEBADNUM</code></a> parameter for
+            more information.
+                     </p>
+                  </div>
+               </div>
+               <div class="props_rev_3"><a id="GUID-AB1CF74E-8064-43CF-92D3-8EB6001D17D7" name="GUID-AB1CF74E-8064-43CF-92D3-8EB6001D17D7"></a><h4 id="GGABB-GUID-AB1CF74E-8064-43CF-92D3-8EB6001D17D7" class="sect4">Character-type Columns</h4>
+                  <div>
+                     <p>Character-type columns can accept character-based data types such as <code class="codeph">VARCHAR</code>, numeric in string form, date and time in string form, and string literals. If the scale of the target column is smaller than that of the source, the column is truncated on the right. If the scale of the target column is larger than that of the source, the column is padded with spaces on the right.
+                     </p>
+                     <p>Literals must be enclosed within single quotes.</p>
+                     <p>You can control the response of the Oracle GoldenGate process when a valid code point
+            does not exist for either the source or target character set when mapping character
+            columns by using the <a href="/pls/topic/lookup?ctx=en/database/goldengate/core/26/coredoc&amp;id=GWURF610" target="_blank"><code class="codeph">REPLACEBADCHAR</code></a> parameter for more information. 
+                     </p>
+                  </div>
+               </div>
+               <div class="props_rev_3"><a id="GUID-AF677C18-3076-4D6B-9228-217F6B8B4847" name="GUID-AF677C18-3076-4D6B-9228-217F6B8B4847"></a><h4 id="GGABB-GUID-AF677C18-3076-4D6B-9228-217F6B8B4847" class="sect4">Datetime Columns</h4>
+                  <div>
+                     <p>Datetime <code class="codeph">(DATE</code>, <code class="codeph">TIME</code>, and <code class="codeph">TIMESTAMP</code>) columns can accept datetime and character columns, as well as string literals. Literals must be enclosed within single quotes. To map a character column to a datetime column, make certain it conforms to the Oracle GoldenGate external SQL format of <code class="codeph">YYYY-MM-DD HH:MI:SS.FFFFFF.</code></p>
+                     <p>Oracle GoldenGate supports timestamp data from <code class="codeph">0001-01-03 00:00:00</code> to <code class="codeph">9999-12-31 23:59:59</code>. If a timestamp is converted from GMT to local time, these limits also apply to the resulting timestamp. Depending on the timezone, conversion may add or subtract hours, which can cause the timestamp to exceed the lower or upper supported limit.
+                     </p>
+                     <p>Required precision varies according to the data type and target platform. If the scale of the target column is smaller than that of the source, data is truncated on the right. If the scale of the target column is larger than that of the source, the column is extended on the right with the values for the current date and time.</p>
+                  </div>
+               </div>
+            </div>
+            <div class="props_rev_3"><a id="GUID-F67D5ED9-E7B0-48D1-AB2B-F421C884DAC4" name="GUID-F67D5ED9-E7B0-48D1-AB2B-F421C884DAC4"></a><h3 id="GGABB-GUID-F67D5ED9-E7B0-48D1-AB2B-F421C884DAC4" class="sect3">Selecting and Filtering Rows</h3>
+               <div>
+                  <div class="section">
+                     
+                     <p>Filtering can only be performed on columns that are available to Oracle GoldenGate.
+                In the <code class="codeph">TRANLOG</code> Extract Oracle GoldenGate has access to all columns
+                that are present in the redo logs and in the database. If the columns are not in the
+                redo logs, they must be explicitly fetched (using <code class="codeph">FETCHCOLS</code>) to be
+                able to filter them. In the Extract pump and in the Replicat, the columns must be
+                available in the trail file. Because of this, any column that you want to use in a
+                    <code class="codeph">FILTER</code> or <code class="codeph">WHERE</code> clause must be explicitly
+                logged using <code class="codeph">ADD TRANDATA COLS</code>, and you have to retain the default
+                of <code class="codeph">LOGALLSUPCOLS</code>.
+                     </p>
+                     <p>To filter out or select rows for extraction or replication, use the <code class="codeph">FILTER</code> and <code class="codeph">WHERE</code> clauses of the <code class="codeph">TABLE</code> and <code class="codeph">MAP</code> parameters.
+                     </p>
+                     <p>The <code class="codeph">FILTER</code> clause offers you more functionality than the <code class="codeph">WHERE</code> clause because you can employ any of the Oracle GoldenGate column conversion functions, whereas the <code class="codeph">WHERE</code> clause accepts basic <code class="codeph">WHERE</code> operators.
+                     </p>
+                  </div>
+               </div>
+               <div class="props_rev_3"><a id="GUID-64130B77-5D38-4BC3-94CE-CE9C2B56BAD0" name="GUID-64130B77-5D38-4BC3-94CE-CE9C2B56BAD0"></a><h4 id="GGABB-GUID-64130B77-5D38-4BC3-94CE-CE9C2B56BAD0" class="sect4">Selecting Rows with a FILTER Clause</h4>
+                  <div>
+                     <div class="section">
+                        <p>Use a <code class="codeph">FILTER </code>clause to select rows based on a numeric value by using basic operators or one or more Oracle GoldenGate column-conversion functions.
+                        </p>
+                        <div class="infoboxnote" id="GUID-64130B77-5D38-4BC3-94CE-CE9C2B56BAD0__GUID-15B828AB-17F4-4861-9DF4-B43B61BA5DB6">
+                           <p class="notep1">Note:</p>
+                           <p>To filter a column based on a string, use one of the Oracle GoldenGate string functions or use a <code class="codeph">WHERE</code> clause.
+                           </p>
+                        </div>
+                        <p>The syntax for <code class="codeph">FILTER</code> in a <code class="codeph">TABLE</code> statement is as follows:
+                        </p>
+                        <pre class="pre codeblock"><code>TABLE source_table,
+, FILTER (
+[, ON INSERT | ON UPDATE| ON DELETE]
+[, IGNORE INSERT | IGNORE UPDATE | IGNORE DELETE]
+, <span class="italic"><code class="codeph">filter_clause</code></span>);
+</code></pre><p>The syntax for <code class="codeph">FILTER</code> in a <code class="codeph">MAP</code> statement is as
+                follows and includes an error-handling option.
+                        </p>
+                        <pre class="pre codeblock"><code>MAP <span class="italic"><code class="codeph">source_table</code></span>, TARGET <span class="italic"><code class="codeph">target_table</code></span>,
+, FILTER (
+[, ON INSERT | ON UPDATE| ON DELETE]
+[, IGNORE INSERT | IGNORE UPDATE | IGNORE DELETE]
+[, RAISEERROR <span class="italic"><code class="codeph">error_number</code></span>]
+, <span class="italic"><code class="codeph">filter_clause</code></span>);
+</code></pre><p>Valid <code class="codeph">FILTER</code> clause elements are the following:
+                        </p>
+                     </div>
+                     <div class="section">
+                        <ul style="list-style-type: disc;">
+                           <li>
+                              <p>An Oracle GoldenGate column-conversion function. These functions are built into
+                        Oracle GoldenGate so that you can perform tests, manipulate data, retrieve
+                        values, and so forth. See <a href="administer-mapping-and-manipulating-data.html#GUID-3E89A137-F606-4AFB-9EF6-65F45E877367">Testing and Transforming Data</a> for more information about Oracle GoldenGate conversion functions.
+                              </p>
+                           </li>
+                           <li>
+                              <p>Numbers</p>
+                           </li>
+                           <li>
+                              <p>Columns that contain numbers</p>
+                           </li>
+                           <li>
+                              <p>Functions that return numbers</p>
+                           </li>
+                           <li>
+                              <p>Arithmetic operators:</p>
+                              <ul style="list-style-type: disc;">
+                                 <li>
+                                    <p><code class="codeph">+</code> (plus)
+                                    </p>
+                                 </li>
+                                 <li>
+                                    <p><code class="codeph">- </code>(minus)
+                                    </p>
+                                 </li>
+                                 <li>
+                                    <p><code class="codeph">*</code> (multiply)
+                                    </p>
+                                 </li>
+                                 <li>
+                                    <p><code class="codeph">/ </code>(divide)
+                                    </p>
+                                 </li>
+                                 <li>
+                                    <p><code class="codeph">\</code> (remainder)
+                                    </p>
+                                 </li>
+                              </ul>
+                           </li>
+                           <li>
+                              <p>Comparison operators:</p>
+                              <ul style="list-style-type: disc;">
+                                 <li>
+                                    <p><code class="codeph">&gt;</code> (greater than)
+                                    </p>
+                                 </li>
+                                 <li>
+                                    <p><code class="codeph">&gt;=</code> (greater than or equal)
+                                    </p>
+                                 </li>
+                                 <li>
+                                    <p><code class="codeph">&lt;</code> (less than)
+                                    </p>
+                                 </li>
+                                 <li>
+                                    <p><code class="codeph">&lt;=</code> (less than or equal)
+                                    </p>
+                                 </li>
+                                 <li>
+                                    <p><code class="codeph">= </code>(equal)
+                                    </p>
+                                 </li>
+                                 <li>
+                                    <p><code class="codeph">&lt;&gt;</code> (not equal)
+                                    </p>
+                                 </li>
+                                 <li>
+                                    <p>Results derived from comparisons can be zero (indicating <code class="codeph">FALSE</code>) or non-zero (indicating <code class="codeph">TRUE</code>).
+                                    </p>
+                                 </li>
+                              </ul>
+                           </li>
+                           <li>
+                              <p>Parentheses (for grouping results in the expression)</p>
+                           </li>
+                           <li>
+                              <p>Conjunction operators: <code class="codeph">AND</code>, <code class="codeph">OR</code></p>
+                           </li>
+                        </ul>
+                        <p>Use the following <code class="codeph">FILTER</code> options to specify which SQL operations a filter clause affects. Any of these options can be combined.
+                        </p>
+                        <p><code class="codeph">ON INSERT | ON UPDATE | ON DELETE</code>&nbsp;&nbsp;<code class="codeph">IGNORE INSERT | IGNORE UPDATE | IGNORE DELETE</code> 
+                        </p>
+                        <p>Use the <code class="codeph">RAISEERROR</code> option of <code class="codeph">FILTER</code> in the <code class="codeph">MAP</code> parameter to generate a user-defined error when the filter fails. This option is useful when you need to trigger an event in response to the failure.
+                        </p>
+                        <p>Use the <code class="codeph">@RANGE</code> function within a <code class="codeph">FILTER</code> clause to
+                distribute the processing workload among multiple <code class="codeph">MAP</code> or
+                    <code class="codeph">TABLE</code> statements. 
+                        </p>
+                        
+                        <div class="p">Here's a
+                sample:<pre class="pre codeblock"><code>REPERROR (9999, EXCEPTION)
+MAP OWNER.SRCTAB, TARGET OWNER.TARGTAB,
+                   SQLEXEC (ID CHECK, ON UPDATE, QUERY ' SELECT COUNT FROM TARGTAB WHERE PKCOL = :P1 ', PARAMS (P1 = PKCOL)),
+                   FILTER (BALANCE &gt; 15000),
+                   FILTER (ON UPDATE, @BEFORE (COUNT) = CHECK.COUNT)
+;
+MAP OWNER.SRCTAB, TARGET OWNER.TARGEXC,
+EXCEPTIONSONLY, 
+COLMAP (   USEDEFAULTS,
+ERRTYPE = 'UPDATE FILTER FAILED'
+)
+;
+</code></pre></div>
+                        <div class="tblformal" id="GUID-64130B77-5D38-4BC3-94CE-CE9C2B56BAD0__G1110854">
+                           <p class="titleintable">Table 9-4 Using Multiple FILTER Statements</p>
+                           <table cellpadding="4" cellspacing="0" class="Formal" title="Using Multiple FILTER Statements" summary="This table lists the parameter file and describes it." width="100%" frame="hsides" border="1" rules="rows">
+                              <thead>
+                                 <tr align="left" valign="top">
+                                    <th align="left" valign="bottom" width="58%" id="d117947e2290">Parameter file</th>
+                                    <th align="left" valign="bottom" width="42%" id="d117947e2293">Description</th>
+                                 </tr>
+                              </thead>
+                              <tbody>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="58%" id="d117947e2298" headers="d117947e2290 ">
+                                       <pre class="pre codeblock"><code>REPERROR (9999, EXCEPTION)</code></pre>
+                                       </td>
+                                    <td align="left" valign="top" width="42%" headers="d117947e2298 d117947e2293 ">
+                                       <p>Raises an exception for the specified error.</p>
+                                    </td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="58%" id="d117947e2307" headers="d117947e2290 ">
+                                       <pre class="pre codeblock"><code>MAP OWNER.SRCTAB,
+TARGET OWNER.TARGTAB,</code></pre>
+                                       </td>
+                                    <td align="left" valign="top" width="42%" headers="d117947e2307 d117947e2293 ">
+                                       <p>Starts the <code class="codeph">MAP</code> statement.
+                                       </p>
+                                    </td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="58%" id="d117947e2319" headers="d117947e2290 ">
+                                       <pre class="pre codeblock"><code>SQLEXEC (ID CHECK, ON UPDATE,
+QUERY ' SELECT COUNT FROM TARGTAB '
+'WHERE PKCOL = :P1 ',
+PARAMS (P1 = PKCOL)),</code></pre>
+                                       </td>
+                                    <td align="left" valign="top" width="42%" headers="d117947e2319 d117947e2293 ">
+                                       <p>Performs a query to retrieve the present value of the <code class="codeph">COUNT</code> column
+                                    whenever an update is encountered.  There is a
+                                        <code class="codeph">BEFOREFILTER</code> option also that allows the
+                                    query or stored procedure to be executed prior to processing the
+                                        <code class="codeph">FILTER</code> clause. This allows values from the
+                                        <code class="codeph">SQLEXEC</code> portion to be used inside the
+                                        <code class="codeph">FILTER</code> at runtime.
+                                       </p>
+                                    </td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="58%" id="d117947e2343" headers="d117947e2290 ">
+                                       <pre class="pre codeblock"><code>FILTER (BALANCE &gt; 15000),</code></pre>
+                                       </td>
+                                    <td align="left" valign="top" width="42%" headers="d117947e2343 d117947e2293 ">
+                                       <p>Uses a <code class="codeph">FILTER</code> clause to select rows where the balance is greater than 15000.
+                                       </p>
+                                    </td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="58%" id="d117947e2355" headers="d117947e2290 ">
+                                       <pre class="pre codeblock"><code>FILTER (ON UPDATE, @BEFORE (COUNT) = CHECK.COUNT)</code></pre>
+                                       </td>
+                                    <td align="left" valign="top" width="42%" headers="d117947e2355 d117947e2293 ">
+                                       <p>Uses another <code class="codeph">FILTER</code> clause to ensure that the value of the source <code class="codeph">COUNT</code> column before an update matches the value in the target column before applying the target update.
+                                       </p>
+                                    </td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="58%" id="d117947e2370" headers="d117947e2290 ">
+                                       <pre class="pre codeblock"><code>;</code></pre>
+                                       </td>
+                                    <td align="left" valign="top" width="42%" headers="d117947e2370 d117947e2293 ">
+                                       <p>The semicolon concludes the <code class="codeph">MAP</code> statement.
+                                       </p>
+                                    </td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="58%" id="d117947e2382" headers="d117947e2290 ">
+                                       <pre class="pre codeblock"><code>MAP OWNER.SRCTAB,
+TARGET OWNER.TARGEXC,
+EXCEPTIONSONLY,
+COLMAP (USEDEFAULTS,
+ERRTYPE = 'UPDATE FILTER FAILED');</code></pre>
+                                       </td>
+                                    <td align="left" valign="top" width="42%" headers="d117947e2382 d117947e2293 ">
+                                       <p>Designates an exceptions <code class="codeph">MAP</code> statement. The <code class="codeph">REPERROR</code> clause for error 9999 ensures that the exceptions map to <code class="codeph">TARGEXC</code> will be executed.
+                                       </p>
+                                    </td>
+                                 </tr>
+                              </tbody>
+                           </table>
+                        </div>
+                     </div>
+                     <div class="example" id="GUID-64130B77-5D38-4BC3-94CE-CE9C2B56BAD0__GUID-EBDC459B-D58D-404B-86C4-C27EC8662626">
+                        <p class="titleinexample">Example 9-5 Calling the @COMPUTE Function</p>
+                        <p>The following example calls the <code class="codeph">@COMPUTE</code> function to extract records in which the price multiplied by the amount exceeds 10,000.
+                        </p>
+                        <pre class="pre codeblock"><code>MAP SALES.TCUSTORD, TARGET SALES.TORD,
+FILTER (@COMPUTE (PRODUCT_PRICE * PRODUCT_AMOUNT) &gt; 10000);</code></pre></div>
+                     <div class="example" id="GUID-64130B77-5D38-4BC3-94CE-CE9C2B56BAD0__GUID-A8A5C07F-EED9-4FD1-AE88-9CE1ADCDF45A">
+                        <p class="titleinexample">Example 9-6 Calling the @STREQ Function</p>
+                        <p>The following uses the <code class="codeph">@STREQ</code> function to extract records where the value of a character column is <code class="codeph">'JOE'.</code></p>
+                        <pre class="pre codeblock"><code>TABLE ACCT.TCUSTORD, FILTER (@STREQ ("Name", 'joe') &gt; 0);</code></pre></div>
+                     <div class="example" id="GUID-64130B77-5D38-4BC3-94CE-CE9C2B56BAD0__GUID-6706FD85-7AF8-4D46-976D-A842CEEA1C3A">
+                        <p class="titleinexample">Example 9-7 Selecting Records</p>
+                        <p>The following selects records in which the <code class="codeph">AMOUNT</code> column is greater than 50 and executes the filter on <code class="codeph">UPDATE</code> and <code class="codeph">DELETE</code> operations.
+                        </p>
+                        <pre class="pre codeblock"><code>TABLE ACT.TCUSTORD, FILTER (ON UPDATE, ON DELETE, AMOUNT &gt; 50);
+</code></pre></div>
+                     <div class="example" id="GUID-64130B77-5D38-4BC3-94CE-CE9C2B56BAD0__GUID-8F01E417-2A35-4349-81CD-10AD0E331737">
+                        <p class="titleinexample">Example 9-8 Using the @RANGE Function</p>
+                        <p>(Replicat group 1 parameter file)</p>
+                        <pre class="pre codeblock"><code>MAP sales.acct, TARGET sales.acct, FILTER (@RANGE (1, 2, ID));
+</code></pre><p>(Replicat group 2 parameter file)</p>
+                        <pre class="pre codeblock"><code>MAP sales.acct, TARGET sales.acct, FILTER (@RANGE (2, 2, ID));
+</code></pre><p>You can combine several <code class="codeph">FILTER</code> clauses in one <code class="codeph">MAP</code>
+                or <code class="codeph">TABLE</code> statement, as shown in <a href="administer-mapping-and-manipulating-data.html#GUID-64130B77-5D38-4BC3-94CE-CE9C2B56BAD0__G1110854" title="This table lists the parameter file and describes it.">Table 9-4</a>, which shows part of a Replicat parameter file. Oracle GoldenGate executes the
+                filters in the order listed, until one fails or until all are passed. If one filter
+                fails, they all fail.
+                        </p>
+                     </div>
+                  </div>
+               </div>
+               <div class="props_rev_3"><a id="GUID-50A7BAC4-46AA-4C3B-A873-A67F9BEF1639" name="GUID-50A7BAC4-46AA-4C3B-A873-A67F9BEF1639"></a><h4 id="GGABB-GUID-50A7BAC4-46AA-4C3B-A873-A67F9BEF1639" class="sect4">Selecting Rows with a WHERE Clause</h4>
+                  <div>
+                     <div class="section">
+                        <p>Use any of the elements in <a href="administer-mapping-and-manipulating-data.html#GUID-50A7BAC4-46AA-4C3B-A873-A67F9BEF1639__G1110882" title="This table lists the permissible WHERE operators and gives examples of each element.">Table 9-5</a> in a <code class="codeph">WHERE </code>clause to select or exclude rows (or both) based on a
+                conditional statement. Each <code class="codeph">WHERE</code> clause must be enclosed within
+                parentheses. Literals must be enclosed within single quotes.
+                        </p>
+                        <div class="tblformal" id="GUID-50A7BAC4-46AA-4C3B-A873-A67F9BEF1639__G1110882">
+                           <p class="titleintable">Table 9-5 Permissible WHERE Operators</p>
+                           <table cellpadding="4" cellspacing="0" class="Formal" title="Permissible WHERE Operators" summary="This table lists the permissible WHERE operators and gives examples of each element." width="100%" frame="hsides" border="1" rules="rows">
+                              <thead>
+                                 <tr align="left" valign="top">
+                                    <th align="left" valign="bottom" width="25%" id="d117947e2524">Element</th>
+                                    <th align="left" valign="bottom" width="75%" id="d117947e2527">Examples</th>
+                                 </tr>
+                              </thead>
+                              <tbody>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="25%" id="d117947e2532" headers="d117947e2524 ">
+                                       <p>Column names</p>
+                                    </td>
+                                    <td align="left" valign="top" width="75%" headers="d117947e2532 d117947e2527 ">
+                                       <pre class="pre codeblock"><code>PRODUCT_AMT</code></pre>
+                                       </td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="25%" id="d117947e2541" headers="d117947e2524 ">
+                                       <p>Numeric values</p>
+                                    </td>
+                                    <td align="left" valign="top" width="75%" headers="d117947e2541 d117947e2527 ">
+                                       <pre class="pre codeblock"><code>-123, 5500.123</code></pre>
+                                       </td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="25%" id="d117947e2550" headers="d117947e2524 ">
+                                       <p>Literal strings</p>
+                                    </td>
+                                    <td align="left" valign="top" width="75%" headers="d117947e2550 d117947e2527 ">
+                                       <pre class="pre codeblock"><code>'AUTO', 'Ca'</code></pre>
+                                       </td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="25%" id="d117947e2559" headers="d117947e2524 ">
+                                       <p>Built-in column tests</p>
+                                    </td>
+                                    <td align="left" valign="top" width="75%" headers="d117947e2559 d117947e2527 ">
+                                       <p><code class="codeph">@NULL</code>, <code class="codeph">@PRESENT</code>, <code class="codeph">@ABSENT</code> (column
+                                    is null, present or absent in the row). These tests are built
+                                    into Oracle GoldenGate. See <a href="administer-mapping-and-manipulating-data.html#GUID-FBD2FD89-671A-4AAB-BE6F-60920A181533">Considerations for Selecting Rows with FILTER and WHERE</a>.
+                                       </p>
+                                    </td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="25%" id="d117947e2577" headers="d117947e2524 ">
+                                       <p>Comparison operators</p>
+                                    </td>
+                                    <td align="left" valign="top" width="75%" headers="d117947e2577 d117947e2527 ">
+                                       <p> =, &lt;&gt;, &gt;, &lt;, &gt;=, &lt;<code class="codeph">=</code></p>
+                                    </td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="25%" id="d117947e2586" headers="d117947e2524 ">
+                                       <p>Conjunctive operators</p>
+                                    </td>
+                                    <td align="left" valign="top" width="75%" headers="d117947e2586 d117947e2527 ">
+                                       <pre class="pre codeblock"><code>AND, OR</code></pre>
+                                       </td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="25%" id="d117947e2595" headers="d117947e2524 ">
+                                       <p>Grouping parentheses</p>
+                                    </td>
+                                    <td align="left" valign="top" width="75%" headers="d117947e2595 d117947e2527 ">
+                                       <p>Use open and close parentheses ( ) for logical grouping of multiple elements.</p>
+                                    </td>
+                                 </tr>
+                              </tbody>
+                           </table>
+                        </div>
+                        <p>Oracle GoldenGate does not support <code class="codeph">FILTER</code> for columns that have a multi-byte character set or a character set that is incompatible with the character set of the local operating system.
+                        </p>
+                        <p>Arithmetic operators and floating-point data types are not supported by
+                    <code class="codeph">WHERE</code>. To use more complex selection conditions, use a<code class="codeph">
+                    FILTER</code> clause or a user exit routine.
+                        </p>
+                        <p>The syntax for <code class="codeph">WHERE</code> is identical in the <code class="codeph">TABLE</code> and <code class="codeph">MAP</code> statements:
+                        </p>
+                        <pre class="pre codeblock"><code>TABLE <span class="italic">table</span>, WHERE (<span class="italic">clause</span>);</code></pre>
+                        <pre class="pre codeblock"><code>MAP <span class="italic">source_table</span>, TARGET <span class="italic">target_table</span>, WHERE (<span class="italic">clause</span>);</code></pre></div>
+                  </div>
+               </div>
+               <div class="props_rev_3"><a id="GUID-FBD2FD89-671A-4AAB-BE6F-60920A181533" name="GUID-FBD2FD89-671A-4AAB-BE6F-60920A181533"></a><h4 id="GGABB-GUID-FBD2FD89-671A-4AAB-BE6F-60920A181533" class="sect4">Considerations for Selecting Rows with FILTER and WHERE</h4>
+                  <div>
+                     <p>The following suggestions can help you create a successful selection clause.</p>
+                     <div class="infoboxnote" id="GUID-FBD2FD89-671A-4AAB-BE6F-60920A181533__GUID-6C4811C9-0BE9-4B4C-84D4-744C8651C8B3">
+                        <p class="notep1">Note:</p>
+                        <p>The examples in this section assume a case-insensitive database. </p>
+                     </div>
+                  </div>
+                  <div class="props_rev_3"><a id="GUID-4D29D7D0-035D-4C92-8F51-C9A4168552ED" name="GUID-4D29D7D0-035D-4C92-8F51-C9A4168552ED"></a><h5 id="GGABB-GUID-4D29D7D0-035D-4C92-8F51-C9A4168552ED" class="sect5">Ensuring Data Availability for Filters</h5>
+                     <div>
+                        <div class="section">
+                           <p>If the database only logs values for <span class="italic">changed</span> columns to the transaction log, there can be errors if any of the unchanged columns are referenced by selection criteria. Oracle GoldenGate ignores such row operations, outputs them to the discard file, and issues a warning.
+                           </p>
+                           <p>To avoid missing-column errors, create your selection conditions as follows:</p>
+                        </div>
+                        <div class="section">
+                           <ul style="list-style-type: disc;">
+                              <li>
+                                 <p>Use only primary-key columns as selection criteria, if possible.</p>
+                              </li>
+                              <li>
+                                 <p>Make required column values available by enabling supplemental logging for those columns. Alternatively, you can use the <code class="codeph">FETCHCOLS</code> or <code class="codeph">FETCHCOLSEXCEPT</code> option of the <code class="codeph">TABLE</code> parameter. These options are valid for all supported databases. They query the database to fetch the values if they are not present in the log. To retrieve the values before the <code class="codeph">FILTER</code> or <code class="codeph">WHERE</code> clause is executed, include the <code class="codeph">FETCHBEFOREFILTER</code> option in the <code class="codeph">TABLE</code> statement before the <code class="codeph">FILTER</code> or <code class="codeph">WHERE</code> clause. For example:
+                                 </p><pre class="oac_no_warn" dir="ltr">TABLE DEMO.PEOPLE, FETCHBEFOREFILTER, FETCHCOLS (age), FILTER (age &gt; 50);
+</pre></li>
+                              <li>
+                                 <p>Test for a column's presence first, then for the column's value. To test for a column's presence, use the following syntax.</p><pre class="oac_no_warn" dir="ltr"><span class="italic"><code class="codeph">column_name</code></span> {= | &lt;&gt;} {@PRESENT | @ABSENT}
+</pre><p>The following example returns all records when the <code class="codeph">amount</code> column is over 10,000 and does not cause a record to be discarded when <code class="codeph">amount</code> is absent.
+                                 </p><pre class="oac_no_warn" dir="ltr">WHERE (amount = @PRESENT AND amount &gt; 10000)
+</pre></li>
+                           </ul>
+                        </div>
+                     </div>
+                  </div>
+                  <div class="props_rev_3"><a id="GUID-97E5179D-2673-411D-9DED-4A4B113AD864" name="GUID-97E5179D-2673-411D-9DED-4A4B113AD864"></a><h5 id="GGABB-GUID-97E5179D-2673-411D-9DED-4A4B113AD864" class="sect5">Comparing Column Values</h5>
+                     <div>
+                        <p>To ensure that elements used in a comparison match, compare appropriate column types:</p>
+                        <ul style="list-style-type: disc;">
+                           <li>
+                              <p>Character columns to literal strings.</p>
+                           </li>
+                           <li>
+                              <p>Numeric columns to numeric values, which can include a sign and decimal point.</p>
+                           </li>
+                           <li>
+                              <p>Date and time columns to literal strings, using the format in which the column is retrieved by the application.</p>
+                           </li>
+                        </ul>
+                     </div>
+                  </div>
+                  <div class="props_rev_3"><a id="GUID-6C7AE37E-CA1A-4CCA-BE32-5CA7C2048ABC" name="GUID-6C7AE37E-CA1A-4CCA-BE32-5CA7C2048ABC"></a><h5 id="GGABB-GUID-6C7AE37E-CA1A-4CCA-BE32-5CA7C2048ABC" class="sect5">Testing for NULL Values</h5>
+                     <div>
+                        <div class="section">
+                           <p>To evaluate columns for <code class="codeph">NULL</code> values, use the following syntax.
+                           </p><pre class="oac_no_warn" dir="ltr"><span class="italic"><code class="codeph">column</code></span> {= | &lt;&gt;} @NULL
+</pre><p>The following returns <code class="codeph">TRUE</code> if the column value is
+                                        <code class="codeph">NULL</code>, and thereby replicates the row. It
+                                returns <code class="codeph">FALSE</code> for all other cases (including a
+                                column missing from the record).
+                           </p><pre class="oac_no_warn" dir="ltr">WHERE (amount = @NULL)
+</pre><p>The following returns <code class="codeph">TRUE</code> only if the column is present in the
+                                record and is not <code class="codeph">NULL</code>.
+                           </p><pre class="oac_no_warn" dir="ltr">WHERE (amount = @PRESENT AND amount &lt;&gt; @NULL)
+</pre>
+                           <div class="infoboxnote" id="GUID-6C7AE37E-CA1A-4CCA-BE32-5CA7C2048ABC__GUID-45DD911F-D828-4ED8-9EE5-BBBDF2449CEA">
+                              <p class="notep1">Note:</p>If a value in the trail contains more than 4000 bytes then the
+                    <code class="codeph">@NULL</code> function will return <code class="codeph">TRUE</code>. 
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+            <div class="props_rev_3"><a id="GUID-1C2BF1E3-95FF-4094-A5CE-FA730CD3B63C" name="GUID-1C2BF1E3-95FF-4094-A5CE-FA730CD3B63C"></a><h3 id="GGABB-GUID-1C2BF1E3-95FF-4094-A5CE-FA730CD3B63C" class="sect3">Retrieving Before and After Values</h3>
+               <div>
+                  <p>For update and delete operations, it can be useful to retrieve the
+                <code class="codeph">BEFORE</code> values of the source columns (the values before the update
+            occurred). For inserts, all column values are considered <code class="codeph">AFTER</code> images. 
+                  </p>
+                  <p>These values are stored in the trail and can be used in filters and column
+            mappings. For example, you can:</p>
+                  <ul style="list-style-type: disc;">
+                     <li>
+                        <p>Retrieve the before image of a row as part of a column-mapping specification in an exceptions <code class="codeph">MAP</code> statement, and map those values to an exceptions table for use in testing or troubleshooting conflict resolution routines.
+                        </p>
+                     </li>
+                     <li>
+                        <p>Perform delta calculations. For example, if a table has a <code class="codeph">Balance</code> column, you can calculate the net result of a particular transaction by subtracting the original balance from the new balance, as in the following example:
+                        </p>
+                        <pre class="pre codeblock"><code>MAP "owner"."src", TARGET "owner"."targ",
+COLMAP (PK1 = PK1, delta = balance &#x2013; @BEFORE (balance));</code></pre><div class="infoboxnote" id="GUID-1C2BF1E3-95FF-4094-A5CE-FA730CD3B63C__GUID-EC4F2A35-33B4-4F46-B2DB-7A563E8D2B1A">
+                           <p class="notep1">Note:</p>
+                           <p>The previous example indicates a case-sensitive database such as Oracle. The table names are in quote marks to reflect case-sensitivity.</p>
+                        </div>
+                     </li>
+                  </ul>
+                  <div class="section">
+                     <p class="subhead2" id="GUID-1C2BF1E3-95FF-4094-A5CE-FA730CD3B63C__GUID-C1B6F77F-09A8-4BCC-ACF6-0001EBF746F6">To Reference the Before Value</p>
+                  </div>
+                  <div class="section">
+                     <ol>
+                        <li>
+                           <p>Use the <code class="codeph">@BEFORE</code> column conversion function with the name of the column for which you want a before value, as follows:
+                           </p>
+                           <pre class="pre codeblock"><code>@BEFORE (<span class="italic"><code class="codeph">column_name</code></span>)</code></pre></li>
+                        <li>
+                           <p>Use the <code class="codeph">GETUPDATEBEFORES</code> parameter in the Extract parameter file to
+                        capture before images from the transaction record, or use it in the Replicat
+                        parameter file to use the before image in a column mapping or filter. If
+                        using the Conflict Resolution and Detection (CDR) feature, you can use the
+                            <code class="codeph">GETBEFORECOLS</code> option of <code class="codeph">TABLE</code>. To use
+                        these parameters, all columns must be present in the transaction log. If the
+                        database only logs the values of columns that changed, using the
+                            <code class="codeph">@BEFORE</code> function may result in a "column missing"
+                        condition and the column map is executed as if the column were not in the
+                        record. See <a href="administer-mapping-and-manipulating-data.html#GUID-4D29D7D0-035D-4C92-8F51-C9A4168552ED">Ensuring Data Availability for Filters</a> to ensure that column values are available.
+                           </p>
+                           <p>Oracle GoldenGate also provides the <code class="codeph">@AFTER</code> function to retrieve
+                        after values when needed for filtering, for use in conversion functions, or
+                        other purposes. See <a href="/pls/topic/lookup?ctx=en/database/goldengate/core/26/coredoc&amp;id=GWURF747" target="_blank"><code class="codeph">@BEFORE</code></a> and <a href="/pls/topic/lookup?ctx=en/database/goldengate/core/26/coredoc&amp;id=GWURF747" target="_blank"><code class="codeph">@AFTER</code></a> in the <span id="GUID-1C2BF1E3-95FF-4094-A5CE-FA730CD3B63C__GWURF"><cite>Parameters and Functions Reference
+                    for Oracle GoldenGate</cite></span>.
+                           </p>
+                        </li>
+                     </ol>
+                  </div>
+               </div>
+            </div>
+            <div class="props_rev_3"><a id="GUID-90538AF8-D3EF-41FA-B18A-8F78674B7E8E" name="GUID-90538AF8-D3EF-41FA-B18A-8F78674B7E8E"></a><h3 id="GGABB-GUID-90538AF8-D3EF-41FA-B18A-8F78674B7E8E" class="sect3">Selecting Columns</h3>
+               <div>
+                  <div class="section">
+                     <p>To control which columns of a source table are extracted by Oracle GoldenGate, use the <code class="codeph">COLS</code> and<code class="codeph"> COLSEXCEPT </code>options of the <code class="codeph">TABLE</code> parameter. Use <code class="codeph">COLS</code> to select columns for extraction, and use <code class="codeph">COLSEXCEPT</code> to select all columns except those designated by <code class="codeph">COLSEXCEPT</code>.
+                     </p>
+                     <p>Restricting the columns that are extracted can be useful when a target table does not contain the same columns as the source table, or when the columns contain sensitive information, such as a personal identification number or other proprietary business information.</p>
+                  </div>
+               </div>
+            </div>
+            <div class="props_rev_3"><a id="GUID-6E65BE3A-9CB8-45AA-A242-831A0A9BC2CC" name="GUID-6E65BE3A-9CB8-45AA-A242-831A0A9BC2CC"></a><h3 id="GGABB-GUID-6E65BE3A-9CB8-45AA-A242-831A0A9BC2CC" class="sect3">Selecting and Converting SQL Operations</h3>
+               <div>
+                  <div class="section">
+                     <p>By default, Oracle GoldenGate captures and applies <code class="codeph">INSERT</code>, <code class="codeph">UPDATE</code>, and <code class="codeph">DELETE</code> operations. You can use the following parameters in the Extract or Replicat parameter file to control which kind of operations are processed, such as only inserts or only inserts and updates.
+                     </p>
+                     <p><code class="codeph">GETINSERTS | IGNOREINSERTS</code></p>
+                     <p><code class="codeph">GETUPDATES | IGNOREUPDATES</code></p>
+                     <p><code class="codeph">GETDELETES | IGNOREDELETES</code></p>
+                     <p>You can convert one type of SQL operation to another by using the following parameters in the Replicat parameter file:</p>
+                  </div>
+                  <div class="section">
+                     <ul style="list-style-type: disc;">
+                        <li>
+                           <p>Use <code class="codeph">INSERTUPDATES</code> to convert source update operations to inserts into the target table. This is useful for maintaining a transaction history on that table. The transaction log record must contain all of the column values of the table, not just changed values. Some databases do not log full row values to their transaction log, but only values that changed.
+                           </p>
+                        </li>
+                        <li>
+                           <p>Use <code class="codeph">INSERTDELETES</code> to convert all source delete operations to inserts into the target table. This is useful for retaining a history of all records that were ever in the source database.
+                           </p>
+                        </li>
+                        <li>
+                           <p>Use <code class="codeph">UPDATEDELETES</code> to convert source deletes to updates on the target.
+                           </p>
+                        </li>
+                     </ul>
+                  </div>
+               </div>
+            </div>
+            <div class="props_rev_3"><a id="GUID-6F76EA45-7D5C-4D7A-B3BC-C103C5A80E06" name="GUID-6F76EA45-7D5C-4D7A-B3BC-C103C5A80E06"></a><h3 id="GGABB-GUID-6F76EA45-7D5C-4D7A-B3BC-C103C5A80E06" class="sect3">Using Transaction History</h3>
+               <div>
+                  <div class="section">
+                     <p>Oracle GoldenGate enables you to retain a history of changes made to a target record and to map information about the operation that caused each change. This history can be useful for creating a transaction-based reporting system that contains a separate record for every operation performed on a table, as opposed to containing only the most recent version of each record.</p>
+                     <p>For example, the following series of operations made to a target table named <code class="codeph">CUSTOMER</code> would leave no trace of the ID of <code class="codeph">Dave</code>. The last operation deletes the record, so there is no way to find out Dave's account history or his ending balance.
+                     </p>
+                     <div class="tblformal" id="GUID-6F76EA45-7D5C-4D7A-B3BC-C103C5A80E06__G1111011">
+                        <p class="titleintable">Table 9-6 Operation History for Table CUSTOMER</p>
+                        <table cellpadding="4" cellspacing="0" class="Formal" title="Operation History for Table CUSTOMER" summary="This table gives an example of a series of operations made to a target table named CUSTOMER that will leave no trace of the ID of Dave. There are four columns: Sequence, Operation, ID, Balance." width="100%" frame="hsides" border="1" rules="rows">
+                           <thead>
+                              <tr align="left" valign="top">
+                                 <th align="left" valign="bottom" width="24%" id="d117947e3195">Sequence</th>
+                                 <th align="left" valign="bottom" width="26%" id="d117947e3198">Operation</th>
+                                 <th align="left" valign="bottom" width="20%" id="d117947e3201">ID</th>
+                                 <th align="left" valign="bottom" width="29%" id="d117947e3204">BALANCE</th>
+                              </tr>
+                           </thead>
+                           <tbody>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="24%" id="d117947e3209" headers="d117947e3195 ">
+                                    <p><code class="codeph">1</code> 
+                                    </p>
+                                 </td>
+                                 <td align="left" valign="top" width="26%" headers="d117947e3209 d117947e3198 ">
+                                    <p><code class="codeph">Insert</code> 
+                                    </p>
+                                 </td>
+                                 <td align="left" valign="top" width="20%" headers="d117947e3209 d117947e3201 ">
+                                    <p><code class="codeph">Dave</code> 
+                                    </p>
+                                 </td>
+                                 <td align="left" valign="top" width="29%" headers="d117947e3209 d117947e3204 ">
+                                    <p><code class="codeph">1000</code> 
+                                    </p>
+                                 </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="24%" id="d117947e3230" headers="d117947e3195 ">
+                                    <p><code class="codeph">2</code> 
+                                    </p>
+                                 </td>
+                                 <td align="left" valign="top" width="26%" headers="d117947e3230 d117947e3198 ">
+                                    <p><code class="codeph">Update</code> 
+                                    </p>
+                                 </td>
+                                 <td align="left" valign="top" width="20%" headers="d117947e3230 d117947e3201 ">
+                                    <p><code class="codeph">Dave</code> 
+                                    </p>
+                                 </td>
+                                 <td align="left" valign="top" width="29%" headers="d117947e3230 d117947e3204 ">
+                                    <p><code class="codeph">900</code> 
+                                    </p>
+                                 </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="24%" id="d117947e3251" headers="d117947e3195 ">
+                                    <p><code class="codeph">3</code> 
+                                    </p>
+                                 </td>
+                                 <td align="left" valign="top" width="26%" headers="d117947e3251 d117947e3198 ">
+                                    <p><code class="codeph">Update</code> 
+                                    </p>
+                                 </td>
+                                 <td align="left" valign="top" width="20%" headers="d117947e3251 d117947e3201 ">
+                                    <p><code class="codeph">Dave</code> 
+                                    </p>
+                                 </td>
+                                 <td align="left" valign="top" width="29%" headers="d117947e3251 d117947e3204 ">
+                                    <p><code class="codeph">1250</code> 
+                                    </p>
+                                 </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="24%" id="d117947e3272" headers="d117947e3195 ">
+                                    <p><code class="codeph">4</code> 
+                                    </p>
+                                 </td>
+                                 <td align="left" valign="top" width="26%" headers="d117947e3272 d117947e3198 ">
+                                    <p><code class="codeph">Delete</code> 
+                                    </p>
+                                 </td>
+                                 <td align="left" valign="top" width="20%" headers="d117947e3272 d117947e3201 ">
+                                    <p><code class="codeph">Dave</code> 
+                                    </p>
+                                 </td>
+                                 <td align="left" valign="top" width="29%" headers="d117947e3272 d117947e3204 ">
+                                    <p><code class="codeph">1250</code> 
+                                    </p>
+                                 </td>
+                              </tr>
+                           </tbody>
+                        </table>
+                     </div>
+                     <p>Retaining this history as a series of records can be useful in many ways. For example, you can generate the net effect of transactions.</p>
+                  </div>
+                  <div class="section">
+                     <p class="subhead2" id="GUID-6F76EA45-7D5C-4D7A-B3BC-C103C5A80E06__GUID-60B9BD4A-2BAE-45DA-88DE-957847929A87">To Implement Transaction Reporting</p>
+                  </div>
+                  <ol>
+                     <li><span>To prepare Extract to capture before values, use the <code class="codeph">GETUPDATEBEFORES</code> parameter in the Extract parameter file. A before value (or before image) is the existing value of a column before an update is performed. Before images enable Oracle GoldenGate to create the transaction record.</span></li>
+                     <li><span>To prepare Replicat to post all operations as inserts, use the <code class="codeph">INSERTALLRECORDS</code> parameter in the Replicat parameter file. Each operation on a table becomes a new record in that table.</span></li>
+                     <li><span>To map the transaction history, use the return values of the <code class="codeph">GGHEADER</code> option of the <code class="codeph">@GETENV</code> column conversion function. Include the conversion function as the source expression in a <code class="codeph">COLMAP</code> statement in the <code class="codeph">TABLE</code> or <code class="codeph">MAP</code> parameter.</span></li>
+                  </ol>
+                  <div class="section">
+                     <p>Using the sample series of transactions shown in <a href="administer-mapping-and-manipulating-data.html#GUID-6F76EA45-7D5C-4D7A-B3BC-C103C5A80E06__G1111011" title="This table gives an example of a series of operations made to a target table named CUSTOMER that will leave no trace of the ID of Dave. There are four columns: Sequence, Operation, ID, Balance.">Table 9-6</a> the following parameter configurations can be created to generate a more
+                transaction-oriented view of customers, rather than the latest state of the
+                database.
+                     </p>
+                     <div class="tblformal" id="GUID-6F76EA45-7D5C-4D7A-B3BC-C103C5A80E06__GUID-2A760E07-61F1-4D9A-997B-2C79880ABBEB">
+                        <table cellpadding="4" cellspacing="0" class="Formal" title summary="This table provides sample parameter configurations." width="100%" frame="hsides" border="1" rules="rows">
+                           <thead>
+                              <tr align="left" valign="top">
+                                 <th align="left" valign="bottom" width="16%" id="d117947e3344">Process</th>
+                                 <th align="left" valign="bottom" width="84%" id="d117947e3347">Parameter statements</th>
+                              </tr>
+                           </thead>
+                           <tbody>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="16%" id="d117947e3352" headers="d117947e3344 ">
+                                    <p>Extract</p>
+                                 </td>
+                                 <td align="left" valign="top" width="84%" headers="d117947e3352 d117947e3347 ">
+                                    <pre class="pre codeblock"><code>GETUPDATEBEFORES
+TABLE ACCOUNT.CUSTOMER;</code></pre>
+                                    </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="16%" id="d117947e3361" headers="d117947e3344 ">
+                                    <p>Replicat</p>
+                                 </td>
+                                 <td align="left" valign="top" width="84%" headers="d117947e3361 d117947e3347 ">
+                                    <pre class="pre codeblock"><code>INSERTALLRECORDS
+MAP SALES.CUSTOMER, TARGET SALES.CUSTHIST,
+COLMAP (TS = @GETENV ('GGHEADER', 'COMMITTIMESTAMP'),
+BEFORE_AFTER = @GETENV ('GGHEADER', 'BEFOREAFTERINDICATOR'),
+OP_TYPE = @GETENV ('GGHEADER', 'OPTYPE'),
+ID = ID,
+BALANCE = BALANCE);</code></pre>
+                                    </td>
+                              </tr>
+                           </tbody>
+                        </table>
+                     </div>
+                     <div class="infoboxnote" id="GUID-6F76EA45-7D5C-4D7A-B3BC-C103C5A80E06__GUID-DB6ED387-54D3-4121-881B-AAA018A6949E">
+                        <p class="notep1">Note:</p>
+                        <p>This is not representative of a complete parameter file for an Oracle GoldenGate process. Also note that these examples represent a case-insensitive database.</p>
+                     </div>
+                     <p>This configuration makes possible queries such as the following, which returns the net sum of each transaction along with the time of the transaction and the customer ID.</p>
+                     <pre class="pre codeblock"><code>SELECT AFTER.ID, AFTER.TS, AFTER.BALANCE - BEFORE.BALANCE
+FROM CUSTHIST AFTER, CUSTHIST BEFORE
+WHERE AFTER.ID = BEFORE.ID AND AFTER.TS = BEFORE.TS AND
+AFTER.BEFORE_AFTER = 'A' AND BEFORE.BEFORE_AFTER = 'B';
+</code></pre></div>
+               </div>
+            </div>
+            <div class="props_rev_3"><a id="GUID-3E89A137-F606-4AFB-9EF6-65F45E877367" name="GUID-3E89A137-F606-4AFB-9EF6-65F45E877367"></a><h3 id="GGABB-GUID-3E89A137-F606-4AFB-9EF6-65F45E877367" class="sect3">Testing and Transforming Data</h3>
+               <div>
+                  <p>Data testing and transformation can be performed by either Extract or Replicat and is implemented by using the Oracle GoldenGate built-in column-conversion functions within a <code class="codeph">COLMAP</code> clause of a <code class="codeph">TABLE</code> or <code class="codeph">MAP</code> statement. With these conversion functions, you can:
+                  </p>
+                  <ul style="list-style-type: disc;">
+                     <li>
+                        <p>Transform dates.</p>
+                     </li>
+                     <li>
+                        <p>Test for the presence of column values.</p>
+                     </li>
+                     <li>
+                        <p>Perform arithmetic operations.</p>
+                     </li>
+                     <li>
+                        <p>Manipulate numbers and character strings.</p>
+                     </li>
+                     <li>
+                        <p>Handle null, invalid, and missing data.</p>
+                     </li>
+                     <li>
+                        <p>Perform tests.</p>
+                     </li>
+                  </ul>
+                  <p>If you need to use logic beyond that which is supplied by the Oracle GoldenGate
+            functions, you can call your own functions by implementing Oracle GoldenGate user
+            exits.</p>
+                  <p>Oracle GoldenGate conversion functions take the following general syntax:</p>
+                  <div class="section">
+                     <p class="subhead2" id="GUID-3E89A137-F606-4AFB-9EF6-65F45E877367__GUID-47B1050F-C9A5-4859-8707-E79951CE9A73">Syntax </p>
+                  </div>
+                  <div class="section">
+                     <pre class="pre codeblock"><code>@<span class="italic">function</span> (<span class="italic">argument</span>)</code></pre><div class="tblformal" id="GUID-3E89A137-F606-4AFB-9EF6-65F45E877367__GUID-CB63FAAC-82A7-4EE5-99B9-B11E3D01C4F0">
+                        <p class="titleintable">Table 9-7 Conversion Function Syntax</p>
+                        <table cellpadding="4" cellspacing="0" class="Formal" title="Conversion Function Syntax" summary="This table shows conversion function syntax. It lists and describes the syntax elements." width="100%" frame="hsides" border="1" rules="rows">
+                           <thead>
+                              <tr align="left" valign="top">
+                                 <th align="left" valign="bottom" width="50%" id="d117947e3466">Syntax element</th>
+                                 <th align="left" valign="bottom" width="50%" id="d117947e3469">Description</th>
+                              </tr>
+                           </thead>
+                           <tbody>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="50%" id="d117947e3474" headers="d117947e3466 ">
+                                    <p>@<span class="italic"><code class="codeph">function</code></span></p>
+                                 </td>
+                                 <td align="left" valign="top" width="50%" headers="d117947e3474 d117947e3469 ">
+                                    <p>The Oracle GoldenGate function name. Function names have the prefix <code class="codeph">@</code>, as in <code class="codeph">@COMPUTE</code> or <code class="codeph">@DATE</code>. A space between the function name and the open-parenthesis before the input argument is optional.
+                                    </p>
+                                 </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="50%" id="d117947e3493" headers="d117947e3466 ">
+                                    <p><span class="italic"><code class="codeph">argument</code></span></p>
+                                 </td>
+                                 <td align="left" valign="top" width="50%" headers="d117947e3493 d117947e3469 ">
+                                    <p>A function argument.</p>
+                                 </td>
+                              </tr>
+                           </tbody>
+                        </table>
+                     </div>
+                     <div class="tblformal" id="GUID-3E89A137-F606-4AFB-9EF6-65F45E877367__GUID-1CA33269-9CF9-45A4-86DB-CB4508732907">
+                        <p class="titleintable">Table 9-8 Function Arguments</p>
+                        <table cellpadding="4" cellspacing="0" class="Formal" title="Function Arguments" summary="This table shows function arguments and gives an example of each." width="100%" frame="hsides" border="1" rules="rows">
+                           <thead>
+                              <tr align="left" valign="top">
+                                 <th align="left" valign="bottom" width="50%" id="d117947e3511">Argument element</th>
+                                 <th align="left" valign="bottom" width="50%" id="d117947e3514">Example</th>
+                              </tr>
+                           </thead>
+                           <tbody>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="50%" id="d117947e3519" headers="d117947e3511 ">
+                                    <p>A numeric constant</p>
+                                 </td>
+                                 <td align="left" valign="top" width="50%" headers="d117947e3519 d117947e3514 ">
+                                    <pre class="pre codeblock"><code><code class="codeph">123</code></code></pre>
+                                    </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="50%" id="d117947e3529" headers="d117947e3511 ">
+                                    <p>A string literal enclosed within single quote marks</p>
+                                 </td>
+                                 <td align="left" valign="top" width="50%" headers="d117947e3529 d117947e3514 ">
+                                    <pre class="pre codeblock"><code>'ABCD'</code></pre>
+                                    </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="50%" id="d117947e3538" headers="d117947e3511 ">
+                                    <p>The name of a source column</p>
+                                 </td>
+                                 <td align="left" valign="top" width="50%" headers="d117947e3538 d117947e3514 ">
+                                    <pre class="pre codeblock"><code>PHONE_NO or phone_no, or "Phone_No" or Phone_no</code></pre><p>Depends on whether the database is case-insensitive, is case-sensitive and requires quote marks to enforce the case, or is case-sensitive and does not require quotes. </p>
+                                 </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="50%" id="d117947e3548" headers="d117947e3511 ">
+                                    <p>An arithmetic expression</p>
+                                 </td>
+                                 <td align="left" valign="top" width="50%" headers="d117947e3548 d117947e3514 ">
+                                    <pre class="pre codeblock"><code>COL2 * 100</code></pre>
+                                    </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="50%" id="d117947e3557" headers="d117947e3511 ">
+                                    <p>A comparison expression</p>
+                                 </td>
+                                 <td align="left" valign="top" width="50%" headers="d117947e3557 d117947e3514 ">
+                                    <pre class="pre codeblock"><code>((COL3 &gt; 100) AND (COL4 &gt; 0))</code></pre>
+                                    </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="50%" id="d117947e3566" headers="d117947e3511 ">
+                                    <p>Other Oracle GoldenGate functions</p>
+                                 </td>
+                                 <td align="left" valign="top" width="50%" headers="d117947e3566 d117947e3514 ">
+                                    <pre class="pre codeblock"><code>AMOUNT = @IF (@COLTEST (AMT, MISSING, INVALID), 0, AMT)</code></pre>
+                                    </td>
+                              </tr>
+                           </tbody>
+                        </table>
+                     </div>
+                  </div>
+               </div>
+               <div class="props_rev_3"><a id="GUID-4821E179-6ED2-4F82-83AA-141247DE51C1" name="GUID-4821E179-6ED2-4F82-83AA-141247DE51C1"></a><h4 id="GGABB-GUID-4821E179-6ED2-4F82-83AA-141247DE51C1" class="sect4">Handling Column Names and Literals in Functions</h4>
+                  <div>
+                     <p>By default, literal strings must be enclosed in single quotes in a column-conversion function. Case-sensitive column names must be enclosed within double quotes if required by the database, or otherwise entered in the case in which they are stored in the database.</p>
+                  </div>
+               </div>
+               <div class="props_rev_3"><a id="GUID-D8E10A51-D922-466C-8F64-530B13C683FE" name="GUID-D8E10A51-D922-466C-8F64-530B13C683FE"></a><h4 id="GGABB-GUID-D8E10A51-D922-466C-8F64-530B13C683FE" class="sect4">Using the Appropriate Function</h4>
+                  <div>
+                     <div class="section">
+                        <p>Use the appropriate function for the type of column that is being manipulated or evaluated. For example, numeric functions can be used only to compare numeric values. To compare character values, use one of the Oracle GoldenGate character-comparison functions. LOB columns cannot be used in conversion functions.</p>
+                        <p>This statement would fail because it uses <code class="codeph">@IF</code>, which is a numerical function, to compare string values.
+                        </p>
+                        <pre class="pre codeblock"><code>@IF (SR_AREA = 'Help Desk', 'TRUE', 'FALSE')</code></pre><p>The following statement would succeed because it compares a numeric value.</p>
+                        <pre class="pre codeblock"><code>@IF (SR_AREA = 20, 'TRUE', 'FALSE')</code></pre><p>See <a href="administer-mapping-and-manipulating-data.html#GUID-51BD61B9-CBA8-4ACD-9FE1-16ED76A6D27F">Manipulating Numbers and Character Strings</a> for more information.
+                        </p>
+                        <div class="infoboxnote" id="GUID-D8E10A51-D922-466C-8F64-530B13C683FE__GUID-7D45D00C-1B78-42B2-BD14-33974E9DD890">
+                           <p class="notep1">Note:</p>
+                           <p>Errors in argument parsing sometimes are not detected until records are processed. Verify syntax before starting processes.</p>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               <div class="props_rev_3"><a id="GUID-4DD64547-4BC2-4738-83F1-385D9093AFE7" name="GUID-4DD64547-4BC2-4738-83F1-385D9093AFE7"></a><h4 id="GGABB-GUID-4DD64547-4BC2-4738-83F1-385D9093AFE7" class="sect4">Transforming Dates</h4>
+                  <div>
+                     <div class="section">
+                        <p>Use the <code class="codeph">@DATE</code>, <code class="codeph">@DATEDIF</code>, and <code class="codeph">@DATENOW</code> functions to retrieve dates and times, perform computations on them, and convert them.
+                        </p>
+                        <p>This example computes the time that an order is filled</p>
+                     </div>
+                     <div class="example" id="GUID-4DD64547-4BC2-4738-83F1-385D9093AFE7__GUID-F03C5048-5755-4EAC-8AA3-2ECA6C6F2A3C">
+                        <p class="titleinexample">Example 9-9 Computing Time</p><pre class="oac_no_warn" dir="ltr">ORDER_FILLED = @DATE (
+    'YYYY-MM-DD HH:MI:SS',
+    'JTS',
+    @DATE ('JTS',
+    'YYMMDDHHMISS',
+    ORDER_TAKEN_TIME) +
+    ORDER_MINUTES * 60 * 1000000)</pre></div>
+                  </div>
+               </div>
+               <div class="props_rev_3"><a id="GUID-2313FB68-A181-426E-A890-EE722A7FFA4D" name="GUID-2313FB68-A181-426E-A890-EE722A7FFA4D"></a><h4 id="GGABB-GUID-2313FB68-A181-426E-A890-EE722A7FFA4D" class="sect4">Performing Arithmetic Operations</h4>
+                  <div>
+                     <p>To return the result of an arithmetic expression, use the <code class="codeph">@COMPUTE</code> function. The value returned from the function is in the form of a string. Arithmetic expressions can be combinations of the following elements.
+                     </p>
+                     <ul style="list-style-type: disc;">
+                        <li>
+                           <p>Numbers</p>
+                        </li>
+                        <li>
+                           <p>The names of columns that contain numbers</p>
+                        </li>
+                        <li>
+                           <p>Functions that return numbers</p>
+                        </li>
+                        <li>
+                           <p>Arithmetic operators:</p>
+                           <ul style="list-style-type: disc;">
+                              <li>
+                                 <p><code class="codeph">+</code> (plus)
+                                 </p>
+                              </li>
+                              <li>
+                                 <p><code class="codeph">-</code> (minus)
+                                 </p>
+                              </li>
+                              <li>
+                                 <p><code class="codeph">* </code>(multiply)
+                                 </p>
+                              </li>
+                              <li>
+                                 <p><code class="codeph">/ </code>(divide)
+                                 </p>
+                              </li>
+                              <li>
+                                 <p><code class="codeph">\</code> (remainder)
+                                 </p>
+                              </li>
+                           </ul>
+                        </li>
+                        <li>
+                           <p>Comparison operators:</p>
+                           <ul style="list-style-type: disc;">
+                              <li>
+                                 <p><code class="codeph">&gt; </code>(greater than)
+                                 </p>
+                              </li>
+                              <li>
+                                 <p><code class="codeph">&gt;=</code> (greater than or equal)
+                                 </p>
+                              </li>
+                              <li>
+                                 <p><code class="codeph">&lt;</code> (less than)
+                                 </p>
+                              </li>
+                              <li>
+                                 <p><code class="codeph">&lt;=</code> (less than or equal)
+                                 </p>
+                              </li>
+                              <li>
+                                 <p><code class="codeph">=</code> (equal)
+                                 </p>
+                              </li>
+                              <li>
+                                 <p><code class="codeph">&lt;&gt;</code> (not equal)
+                                 </p>
+                              </li>
+                           </ul>
+                           <p>Results that are derived from comparisons can be zero (indicating <code class="codeph">FALSE</code>) or non-zero (indicating <code class="codeph">TRUE</code>).
+                           </p>
+                        </li>
+                        <li>
+                           <p>Parentheses (for grouping results in the expression)</p>
+                        </li>
+                        <li>
+                           <p>The conjunction operators <code class="codeph">AND</code>, <code class="codeph">OR</code>. Oracle GoldenGate only evaluates the necessary part of a conjunction expression. Once a statement is <code class="codeph">FALSE</code>, the rest of the expression is ignored. This can be valuable when evaluating fields that may be missing or null. For example, if the value of <code class="codeph">COL1</code> is 25 and the value of <code class="codeph">COL2</code> is 10, then the following are possible:
+                           </p><pre class="oac_no_warn" dir="ltr"><code class="codeph">@COMPUTE ( (COL1 &gt; 0) AND (COL2 &lt; 3) )</code> returns <code class="codeph">0</code>.
+<code class="codeph">@COMPUTE ( (COL1 &lt; 0) AND (COL2 &lt; 3) ) </code>returns 0. COL2 &lt; 3 is never evaluated.
+<code class="codeph">@COMPUTE ((COL1 + COL2)/5)</code> returns 7.
+</pre></li>
+                     </ul>
+                  </div>
+                  <div class="props_rev_3"><a id="GUID-1FFD4B0E-20A1-47AE-BF02-17FE31BFE2E0" name="GUID-1FFD4B0E-20A1-47AE-BF02-17FE31BFE2E0"></a><h5 id="GGABB-GUID-1FFD4B0E-20A1-47AE-BF02-17FE31BFE2E0" class="sect5">Omitting @COMPUTE</h5>
+                     <div>
+                        <p>The <code class="codeph">@COMPUTE</code> keyword is not required when an expression is passed as a function argument.
+                        </p><pre class="oac_no_warn" dir="ltr">@STRNUM ((AMOUNT1 + AMOUNT2), LEFT)
+</pre><p>The following expression returns the same result as the previous one:</p><pre class="oac_no_warn" dir="ltr">@STRNUM ((@COMPUTE (AMOUNT1 + AMOUNT2), LEFT)
+</pre></div>
+                  </div>
+               </div>
+               <div class="props_rev_3"><a id="GUID-51BD61B9-CBA8-4ACD-9FE1-16ED76A6D27F" name="GUID-51BD61B9-CBA8-4ACD-9FE1-16ED76A6D27F"></a><h4 id="GGABB-GUID-51BD61B9-CBA8-4ACD-9FE1-16ED76A6D27F" class="sect4">Manipulating Numbers and Character Strings</h4>
+                  <div>
+                     <p>To convert numbers and character strings, Oracle GoldenGate supplies the following functions:</p>
+                     <div class="tblformal" id="GUID-51BD61B9-CBA8-4ACD-9FE1-16ED76A6D27F__GUID-DC6AF5CC-5B4A-4281-BA5C-F16826DEB98F">
+                        <p class="titleintable">Table 9-9 Conversion Functions for Numbers and Characters</p>
+                        <table cellpadding="4" cellspacing="0" class="Formal" title="Conversion Functions for Numbers and Characters" summary="This table shows conversion functions for numbers and characters. The left column gives the purpose and the right column lists the conversion function." width="100%" frame="hsides" border="1" rules="rows">
+                           <thead>
+                              <tr align="left" valign="top">
+                                 <th align="left" valign="bottom" width="65%" id="d117947e3949">Purpose</th>
+                                 <th align="left" valign="bottom" width="35%" id="d117947e3952">Conversion Function</th>
+                              </tr>
+                           </thead>
+                           <tbody>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="65%" id="d117947e3957" headers="d117947e3949 ">
+                                    <p>Convert a binary or character string to a number.</p>
+                                 </td>
+                                 <td align="left" valign="top" width="35%" headers="d117947e3957 d117947e3952 ">
+                                    <p><code class="codeph">@NUMBIN</code> 
+                                    </p>
+                                    <p><code class="codeph">@NUMSTR</code> 
+                                    </p>
+                                 </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="65%" id="d117947e3970" headers="d117947e3949 ">
+                                    <p>Convert a number to a string.</p>
+                                 </td>
+                                 <td align="left" valign="top" width="35%" headers="d117947e3970 d117947e3952 ">
+                                    <p><code class="codeph">@STRNUM</code> 
+                                    </p>
+                                 </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="65%" id="d117947e3979" headers="d117947e3949 ">
+                                    <p>Compare strings.</p>
+                                 </td>
+                                 <td align="left" valign="top" width="35%" headers="d117947e3979 d117947e3952 ">
+                                    <p><code class="codeph">@STRCMP</code> 
+                                    </p>
+                                    <p><code class="codeph">@STRNCMP</code> 
+                                    </p>
+                                 </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="65%" id="d117947e3992" headers="d117947e3949 ">
+                                    <p>Concatenate strings.</p>
+                                 </td>
+                                 <td align="left" valign="top" width="35%" headers="d117947e3992 d117947e3952 ">
+                                    <p><code class="codeph">@STRCAT</code> 
+                                    </p>
+                                    <p><code class="codeph">@STRNCAT </code></p>
+                                 </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="65%" id="d117947e4004" headers="d117947e3949 ">
+                                    <p>Extract from a string.</p>
+                                 </td>
+                                 <td align="left" valign="top" width="35%" headers="d117947e4004 d117947e3952 ">
+                                    <p><code class="codeph">@STREXT </code></p>
+                                    <p><code class="codeph">@STRFIND</code> 
+                                    </p>
+                                 </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="65%" id="d117947e4016" headers="d117947e3949 ">
+                                    <p>Return the length of a string.</p>
+                                 </td>
+                                 <td align="left" valign="top" width="35%" headers="d117947e4016 d117947e3952 ">
+                                    <p><code class="codeph">@STRLEN</code> 
+                                    </p>
+                                 </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="65%" id="d117947e4025" headers="d117947e3949 ">
+                                    <p>Substitute one string for another.</p>
+                                 </td>
+                                 <td align="left" valign="top" width="35%" headers="d117947e4025 d117947e3952 ">
+                                    <p><code class="codeph">@STRSUB</code> 
+                                    </p>
+                                 </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="65%" id="d117947e4034" headers="d117947e3949 ">
+                                    <p>Convert a string to upper case.</p>
+                                 </td>
+                                 <td align="left" valign="top" width="35%" headers="d117947e4034 d117947e3952 ">
+                                    <p><code class="codeph">@STRUP</code> 
+                                    </p>
+                                 </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="65%" id="d117947e4043" headers="d117947e3949 ">
+                                    <p>Trim leading or trailing spaces, or both.</p>
+                                 </td>
+                                 <td align="left" valign="top" width="35%" headers="d117947e4043 d117947e3952 ">
+                                    <p><code class="codeph">@STRLTRIM </code></p>
+                                    <p><code class="codeph">@STRRTRIM</code> 
+                                    </p>
+                                    <p><code class="codeph">@STRTRIM</code> 
+                                    </p>
+                                 </td>
+                              </tr>
+                           </tbody>
+                        </table>
+                     </div>
+                  </div>
+               </div>
+               <div class="props_rev_3"><a id="GUID-0336B3F5-28F9-48D8-9C6B-92E866DA7B1F" name="GUID-0336B3F5-28F9-48D8-9C6B-92E866DA7B1F"></a><h4 id="GGABB-GUID-0336B3F5-28F9-48D8-9C6B-92E866DA7B1F" class="sect4">Handling Null, Invalid, and Missing Data</h4>
+                  <div>
+                     <p>When column data is missing, invalid, or null, an Oracle GoldenGate conversion function returns a corresponding value.</p>
+                     <p>If <code class="codeph">BALANCE</code> is <code class="codeph">1000</code>, but <code class="codeph">AMOUNT</code> is <code class="codeph">NULL</code>, the following expression returns <code class="codeph">NULL</code>:
+                     </p><pre class="oac_no_warn" dir="ltr">NEW_BALANCE = @COMPUTE (BALANCE + AMOUNT)
+</pre><p>These exception conditions render the entire calculation invalid. To ensure a successful conversion, use the <code class="codeph">@COLSTAT,</code> <code class="codeph">@COLTEST </code>and <code class="codeph">@IF</code> functions to test for, and override, the exception condition.
+                     </p>
+                  </div>
+                  <div class="props_rev_3"><a id="GUID-F5AC23D7-DFFA-4FAC-BE81-55F745B77696" name="GUID-F5AC23D7-DFFA-4FAC-BE81-55F745B77696"></a><h5 id="GGABB-GUID-F5AC23D7-DFFA-4FAC-BE81-55F745B77696" class="sect5">Using @COLSTAT</h5>
+                     <div>
+                        <div class="section">
+                           <p>Use the <code class="codeph">@COLSTAT</code> function to return an indicator to Extract or Replicat that a column is missing, null, or invalid. The indicator can be used as part of a larger manipulation formula that uses additional conversion functions.
+                           </p>
+                           <p>The following example returns a <code class="codeph">NULL</code> into target column <code class="codeph">ITEM</code>.
+                           </p><pre class="oac_no_warn" dir="ltr">ITEM = @COLSTAT (NULL)
+</pre><p>The following <code class="codeph">@IF</code> calculation uses <code class="codeph">@COLSTAT</code> to return <code class="codeph">NULL</code> to the target column if <code class="codeph">PRICE</code> and <code class="codeph">QUANTITY</code> are less than zero.
+                           </p><pre class="oac_no_warn" dir="ltr">ORDER_TOTAL = PRICE * QUANTITY, @IF ((PRICE &lt; 0) AND (QUANTITY &lt; 0), @COLSTAT (NULL))
+</pre></div>
+                     </div>
+                  </div>
+                  <div class="props_rev_3"><a id="GUID-C01190EC-E71F-4142-8705-98A0A1B58F24" name="GUID-C01190EC-E71F-4142-8705-98A0A1B58F24"></a><h5 id="GGABB-GUID-C01190EC-E71F-4142-8705-98A0A1B58F24" class="sect5">Using @COLTEST</h5>
+                     <div>
+                        <div class="section">
+                           <p>Use the <code class="codeph">@COLTEST</code> function to check for the following conditions:
+                           </p>
+                        </div>
+                        <div class="section">
+                           <ul style="list-style-type: disc;">
+                              <li>
+                                 <p><code class="codeph">PRESENT</code> tests whether a column is present and not null.
+                                 </p>
+                              </li>
+                              <li>
+                                 <p><code class="codeph">NULL</code> tests whether a column is present and null.
+                                 </p>
+                              </li>
+                              <li>
+                                 <p><code class="codeph">MISSING</code> tests whether a column is not present.
+                                 </p>
+                              </li>
+                              <li>
+                                 <p><code class="codeph">INVALID</code> tests whether a column is present but contains invalid data.
+                                 </p>
+                              </li>
+                           </ul>
+                           <p>The following example checks whether the <code class="codeph">AMOUNT</code> column is present and <code class="codeph">NULL</code> and whether it is present but invalid.
+                           </p><pre class="oac_no_warn" dir="ltr">@COLTEST (AMOUNT, NULL, INVALID)
+</pre></div>
+                     </div>
+                  </div>
+                  <div class="props_rev_3"><a id="GUID-9134636D-0450-49EC-B49D-04A20A448DEB" name="GUID-9134636D-0450-49EC-B49D-04A20A448DEB"></a><h5 id="GGABB-GUID-9134636D-0450-49EC-B49D-04A20A448DEB" class="sect5">Using @IF</h5>
+                     <div>
+                        <div class="section">
+                           <p>Use the <code class="codeph">@IF</code> function to return one of two values based on a condition. Use it with the <code class="codeph">@COLSTAT</code> and <code class="codeph">@COLTEST</code> functions to begin a conditional argument that tests for one or more exception conditions and then directs processing based on the results of the test.
+                           </p><pre class="oac_no_warn" dir="ltr">NEW_BALANCE = @IF (@COLTEST (BALANCE, NULL, INVALID) OR
+@COLTEST (AMOUNT, NULL, INVALID), @COLSTAT (NULL), BALANCE + AMOUNT)
+</pre><p>This conversion returns one of the following:</p>
+                        </div>
+                        <div class="section">
+                           <ul style="list-style-type: disc;">
+                              <li>
+                                 <p><code class="codeph">NULL</code> when <code class="codeph">BALANCE</code> or <code class="codeph">AMOUNT </code>is <code class="codeph">NULL</code> or <code class="codeph">INVALID</code></p>
+                              </li>
+                              <li>
+                                 <p><code class="codeph">MISSING</code> when either column is missing
+                                 </p>
+                              </li>
+                              <li>
+                                 <p>The sum of the columns.</p>
+                              </li>
+                           </ul>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               <div class="props_rev_3"><a id="GUID-82E799A9-A2BE-4C40-B4CF-15616D51FB50" name="GUID-82E799A9-A2BE-4C40-B4CF-15616D51FB50"></a><h4 id="GGABB-GUID-82E799A9-A2BE-4C40-B4CF-15616D51FB50" class="sect4">Performing Tests</h4>
+                  <div>
+                     <p>The <code class="codeph">@CASE, @VALONEOF, </code>and <code class="codeph">@EVAL</code> functions provide additional methods for performing tests on data before manipulating or mapping it.
+                     </p>
+                  </div>
+                  <div class="props_rev_3"><a id="GUID-0F21991D-8A0B-47EF-B2D4-DC982390F71E" name="GUID-0F21991D-8A0B-47EF-B2D4-DC982390F71E"></a><h5 id="GGABB-GUID-0F21991D-8A0B-47EF-B2D4-DC982390F71E" class="sect5">Using @CASE</h5>
+                     <div>
+                        <div class="section">
+                           <p>Use <code class="codeph">@CASE</code> to select a value depending on a series of value tests.
+                           </p><pre class="oac_no_warn" dir="ltr"><code class="codeph">@CASE (PRODUCT_CODE, 'CAR', 'A car', 'TRUCK', 'A truck')</code>
+</pre><p>This example returns the following:</p>
+                        </div>
+                        <div class="section">
+                           <ul style="list-style-type: disc;">
+                              <li>
+                                 <p><code class="codeph">A car</code> if <code class="codeph">PRODUCT_CODE</code> is <code class="codeph">CAR</code></p>
+                              </li>
+                              <li>
+                                 <p><code class="codeph">A truck</code> if <code class="codeph">PRODUCT_CODE</code> is <code class="codeph">TRUCK</code></p>
+                              </li>
+                              <li>
+                                 <p>A <code class="codeph">FIELD_MISSING</code> indication if <code class="codeph">PRODUCT_CODE</code> fits neither of the other conditions
+                                 </p>
+                              </li>
+                           </ul>
+                        </div>
+                     </div>
+                  </div>
+                  <div class="props_rev_3"><a id="GUID-01190C88-F164-4A49-9EFD-74257C3D379D" name="GUID-01190C88-F164-4A49-9EFD-74257C3D379D"></a><h5 id="GGABB-GUID-01190C88-F164-4A49-9EFD-74257C3D379D" class="sect5">Using @VALONEOF</h5>
+                     <div>
+                        <div class="section">
+                           <p>Use <code class="codeph">@VALONEOF</code> to compare a column or string to a list of values.
+                           </p><pre class="oac_no_warn" dir="ltr"><code class="codeph">@IF (@VALONEOF (STATE, 'CA', 'NY'), 'COAST', 'MIDDLE')</code>
+</pre><p>In this example, if <code class="codeph">STATE</code> is <code class="codeph">CA</code> or <code class="codeph">NY</code>, the expression returns <code class="codeph">COAST</code>, which is the response returned by <code class="codeph">@IF</code> when the value is non-zero (meaning <code class="codeph">TRUE</code>).
+                           </p>
+                        </div>
+                     </div>
+                  </div>
+                  <div class="props_rev_3"><a id="GUID-0BAE3160-57D7-4D07-ADD1-6A39F6FB8587" name="GUID-0BAE3160-57D7-4D07-ADD1-6A39F6FB8587"></a><h5 id="GGABB-GUID-0BAE3160-57D7-4D07-ADD1-6A39F6FB8587" class="sect5">Using @EVAL</h5>
+                     <div>
+                        <div class="section">
+                           <p>Use <code class="codeph">@EVAL</code> to select a value based on a series of independent conditional tests.
+                           </p><pre class="oac_no_warn" dir="ltr"><code class="codeph">@EVAL (AMOUNT &gt; 10000, 'high amount', AMOUNT &gt; 5000, 'somewhat high')</code>
+</pre><p>This example returns the following:</p>
+                        </div>
+                        <div class="section">
+                           <ul style="list-style-type: disc;">
+                              <li>
+                                 <p><code class="codeph">high amount</code> if <code class="codeph">AMOUNT</code> is greater than <code class="codeph">10000</code></p>
+                              </li>
+                              <li>
+                                 <p><code class="codeph">somewhat high</code> if <code class="codeph">AMOUNT</code> is greater than <code class="codeph">5000</code>, and less than or equal to <code class="codeph">10000</code>, (unless the prior condition was satisfied)
+                                 </p>
+                              </li>
+                              <li>
+                                 <p>A <code class="codeph">FIELD_MISSING</code> indication if neither condition is satisfied.
+                                 </p>
+                              </li>
+                           </ul>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+            <div class="props_rev_3"><a id="GUID-4647AC27-D476-4427-9D1B-6A0B643945D9" name="GUID-4647AC27-D476-4427-9D1B-6A0B643945D9"></a><h3 id="GGABB-GUID-4647AC27-D476-4427-9D1B-6A0B643945D9" class="sect3">Using Tokens</h3>
+               <div>
+                  <p>You can capture and store data within the <span class="italic">user token </span>area<span class="italic"> </span>of a trail
+            record header. Token data can be retrieved and used in many ways to customize the way
+            that Oracle GoldenGate delivers information. 
+                  </p>
+                  <p>For example, you can use token data in:</p>
+                  <ul style="list-style-type: disc;">
+                     <li>
+                        <p>Column maps</p>
+                     </li>
+                     <li>
+                        <p>Stored procedures called by a <code class="codeph">SQLEXEC</code> statement
+                        </p>
+                     </li>
+                     <li>
+                        <p>User exits</p>
+                     </li>
+                     <li>
+                        <p>Macros</p>
+                     </li>
+                  </ul>
+               </div>
+               <div class="props_rev_3"><a id="GUID-EC3BB7E0-B9D9-4DE9-AEFA-68700A4346B7" name="GUID-EC3BB7E0-B9D9-4DE9-AEFA-68700A4346B7"></a><h4 id="GGABB-GUID-EC3BB7E0-B9D9-4DE9-AEFA-68700A4346B7" class="sect4">Defining Tokens</h4>
+                  <div>
+                     <div class="section">
+                        <p>To use tokens, you define the token name and associate it with data. The data can be any valid character data or values retrieved from Oracle GoldenGate column-conversion functions.</p>
+                        <p>The token area in the record header permits up to 16,000 bytes of data. Token names, the length of the data, and the data itself must fit into that space.</p>
+                        <p>To define a token, use the <code class="codeph">TOKENS</code> option of the <code class="codeph">TABLE</code> parameter in the Extract parameter file.
+                        </p>
+                     </div>
+                     <div class="section">
+                        <p class="subhead3" id="GUID-EC3BB7E0-B9D9-4DE9-AEFA-68700A4346B7__GUID-29351985-E6D1-4284-B9BF-F8B9A304CD68">Syntax </p>
+                     </div>
+                     <div class="section"><pre class="oac_no_warn" dir="ltr">TABLE <span class="italic"><code class="codeph">table_spec</code></span>, TOKENS (<span class="italic"><code class="codeph">token_name</code></span> = <span class="italic"><code class="codeph">token_data</code></span> [, ...]);
+</pre><p>Where:</p>
+                        <ul style="list-style-type: disc;">
+                           <li>
+                              <p><span class="italic"><code class="codeph">table_spec</code></span> is the name of the source table. A container or catalog name, if applicable, and an owner name must precede the table name.
+                              </p>
+                           </li>
+                           <li>
+                              <p><span class="italic"><code class="codeph">token_name</code></span> is a name of your choice for the token. It can be any number of alphanumeric characters and is not case-sensitive.
+                              </p>
+                           </li>
+                           <li>
+                              <p><span class="italic"><code class="codeph">token_data</code></span> is a character string of up to 2000 bytes. The data can be either a string that is enclosed within single quotes or the result of an Oracle GoldenGate column-conversion function. The character set of token data is not converted. The token must be in the character set of the source database for Extract and in the character set of the target database for Replicat. In the trail file, user tokens are stored in UTF-8.
+                              </p>
+                           </li>
+                        </ul><pre class="oac_no_warn" dir="ltr">TABLE ora.oratest, TOKENS (
+TK-OSUSER = @GETENV ('GGENVIRONMENT' , 'OSUSERNAME'),
+TK-GROUP = @GETENV ('GGENVIRONMENT' , 'GROUPNAME')
+TK-HOST =  @GETENV('GGENVIRONMENT' , 'HOSTNAME'));
+</pre><p>As shown in this example, the Oracle GoldenGate <code class="codeph">@GETENV</code> function is an effective way to populate token data. This function provides several options for capturing environment information that can be mapped to tokens and then used on the target system for column mapping.
+                        </p>
+                     </div>
+                  </div>
+               </div>
+               <div class="props_rev_3"><a id="GUID-B05FCB1A-1F2A-45FF-8C65-167E045E1597" name="GUID-B05FCB1A-1F2A-45FF-8C65-167E045E1597"></a><h4 id="GGABB-GUID-B05FCB1A-1F2A-45FF-8C65-167E045E1597" class="sect4">Using Token Data in Target Tables</h4>
+                  <div>
+                     <div class="section">
+                        <p>To map token data to a target table, use the <code class="codeph">@TOKEN</code> column-conversion function in the source expression of a <code class="codeph">COLMAP</code> clause in a Replicat <code class="codeph">MAP</code> statement. The <code class="codeph">@TOKEN</code> function provides the name of the token to map. The <code class="codeph">COLMAP</code> syntax with <code class="codeph">@TOKEN</code> is:
+                        </p>
+                     </div>
+                     <div class="section">
+                        <p class="subhead3" id="GUID-B05FCB1A-1F2A-45FF-8C65-167E045E1597__GUID-8355CB9A-C7D6-49FC-9858-E1CEA2AB33D5">Syntax </p>
+                     </div>
+                     <div class="section"><pre class="oac_no_warn" dir="ltr"><code class="codeph">COLMAP (</code><span class="italic"><code class="codeph">target_column</code></span> = @TOKEN ('<span class="italic"><code class="codeph">token_name</code></span>'))
+</pre><p>The following <code class="codeph">MAP</code> statement maps target columns <code class="codeph">host</code>, <code class="codeph">gg_group</code>, and so forth to tokens <code class="codeph">tk-host</code>, <code class="codeph">tk-group</code>, and so forth. Note that the arguments must be enclosed within single quotes.
+                        </p>
+                        <div class="tblformal" id="GUID-B05FCB1A-1F2A-45FF-8C65-167E045E1597__GUID-6B2E56D0-0EB4-4E16-8D90-B01D250337A4">
+                           <table cellpadding="4" cellspacing="0" class="Formal" title summary="This table shows user tokens and values." width="100%" frame="hsides" border="1" rules="rows">
+                              <thead>
+                                 <tr align="left" valign="top">
+                                    <th align="left" valign="bottom" width="26%" id="d117947e4822">User tokens</th>
+                                    <th align="left" valign="bottom" width="74%" id="d117947e4825">Values</th>
+                                 </tr>
+                              </thead>
+                              <tbody>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="26%" id="d117947e4830" headers="d117947e4822 "><pre class="oac_no_warn" dir="ltr">tk-host</pre></td>
+                                    <td align="left" valign="top" width="74%" headers="d117947e4830 d117947e4825 "><pre class="oac_no_warn" dir="ltr">:sysA</pre></td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="26%" id="d117947e4837" headers="d117947e4822 "><pre class="oac_no_warn" dir="ltr">tk-group</pre></td>
+                                    <td align="left" valign="top" width="74%" headers="d117947e4837 d117947e4825 "><pre class="oac_no_warn" dir="ltr">:extora</pre></td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="26%" id="d117947e4844" headers="d117947e4822 "><pre class="oac_no_warn" dir="ltr">tk-osuser</pre></td>
+                                    <td align="left" valign="top" width="74%" headers="d117947e4844 d117947e4825 "><pre class="oac_no_warn" dir="ltr">:jad</pre></td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="26%" id="d117947e4851" headers="d117947e4822 "><pre class="oac_no_warn" dir="ltr">tk-domain</pre></td>
+                                    <td align="left" valign="top" width="74%" headers="d117947e4851 d117947e4825 "><pre class="oac_no_warn" dir="ltr">:admin</pre></td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="26%" id="d117947e4858" headers="d117947e4822 "><pre class="oac_no_warn" dir="ltr">tk-ba_ind</pre></td>
+                                    <td align="left" valign="top" width="74%" headers="d117947e4858 d117947e4825 "><pre class="oac_no_warn" dir="ltr">:B</pre></td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="26%" id="d117947e4865" headers="d117947e4822 "><pre class="oac_no_warn" dir="ltr">tk-commit_ts</pre></td>
+                                    <td align="left" valign="top" width="74%" headers="d117947e4865 d117947e4825 "><pre class="oac_no_warn" dir="ltr">:2011-01-24 17:08:59.000000</pre></td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="26%" id="d117947e4872" headers="d117947e4822 "><pre class="oac_no_warn" dir="ltr">tk-pos</pre></td>
+                                    <td align="left" valign="top" width="74%" headers="d117947e4872 d117947e4825 "><pre class="oac_no_warn" dir="ltr">:3604496</pre></td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="26%" id="d117947e4879" headers="d117947e4822 "><pre class="oac_no_warn" dir="ltr">tk-rba</pre></td>
+                                    <td align="left" valign="top" width="74%" headers="d117947e4879 d117947e4825 "><pre class="oac_no_warn" dir="ltr">:4058</pre></td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="26%" id="d117947e4886" headers="d117947e4822 "><pre class="oac_no_warn" dir="ltr">tk-table</pre></td>
+                                    <td align="left" valign="top" width="74%" headers="d117947e4886 d117947e4825 "><pre class="oac_no_warn" dir="ltr">:oratest</pre></td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="26%" id="d117947e4893" headers="d117947e4822 "><pre class="oac_no_warn" dir="ltr">tk-optype</pre></td>
+                                    <td align="left" valign="top" width="74%" headers="d117947e4893 d117947e4825 "><pre class="oac_no_warn" dir="ltr">:insert</pre></td>
+                                 </tr>
+                              </tbody>
+                           </table>
+                        </div>
+                     </div>
+                     <div class="example" id="GUID-B05FCB1A-1F2A-45FF-8C65-167E045E1597__GUID-75D95A68-7DB3-4A11-A937-38A9192C4A97">
+                        <p class="titleinexample">Example 9-10 MAP Statement</p><pre class="oac_no_warn" dir="ltr">MAP ora.oratest, TARGET ora.rpt,
+COLMAP (USEDEFAULTS,
+host = @token ('tk-host'),
+gg_group = @token ('tk-group'),
+osuser= @token ('tk-osuser'),
+domain = @token ('tk-domain'),
+ba_ind= @token ('tk-ba_ind'),
+commit_ts = @token ('tk-commit_ts'),
+pos = @token ('tk-pos'),
+rba = @token ('tk-rba'),
+tablename = @token ('tk-table'),
+optype = @token ('tk-optype'));
+</pre><p>The tokens in this example will look similar to the following within the record header in the trail:</p>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </article>
+   </body>
+</html>

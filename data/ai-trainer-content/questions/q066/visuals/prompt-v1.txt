@@ -1,0 +1,19 @@
+Use case: scientific-educational
+Asset type: 1600×1000 横向中文课程教学板
+Primary request: 制作一张原创 ETL 三阶段机制板，解释 E、T、L 的标准全称、数据状态变化，并审计单选题中的拼写陷阱。
+Scene/backdrop: 白色或极浅灰网格背景，现代数据工程课堂信息图，深蓝主色，Extract 用蓝色、Transform 用紫色、Load 用绿色，错误项用红色。
+Style/medium: 清晰的矢量感教学信息图，扁平图标，专业但不拥挤，中文标签优先，英文术语必须逐字准确。
+Composition/framing: 横向 16:10。顶部标题，中上部占主要面积的三阶段箭头管线；中下部是数据状态变化；右侧或底部是 A-D 选项审计和拼写放大镜。所有文字有足够字号和留白。
+Text (verbatim):
+标题：“ETL = Extract → Transform → Load”
+副标题：“三阶段顺序 + 数据状态变化 + 拼写陷阱”
+第一阶段：“E · Extract”“抽取”“数据库 / API / CSV”“复制源数据”“输出：原始数据进入暂存区”
+第二阶段：“T · Transform”“转换”“清洗 · 去重 · 校验 · 格式统一 · 业务规则”“输出：标准化、可分析的数据”
+第三阶段：“L · Load”“加载”“写入数据仓库 / 数据湖 / 目标库”“全量或增量”“输出：目标系统中的可用数据”
+数据状态带：“异构源数据 → 原始暂存数据 → 清洗标准化数据 → 目标模型数据”
+选项区标题：“题目问：哪一项不正确？”
+选项：“A Extract ✓”“B Transimit ✕”“C Transform ✓”“D Load ✓”
+拼写区：“标准：T r a n s f o r m”“题中：T r a n s i m i t”“多出的 i + 错误词形”“即使写成 Transmit，也不是 ETL 的 T”
+结论：“唯一不正确：B · Transimit”
+Constraints: 只把 B 标红和打叉；A、C、D 均为正确项。三阶段必须由粗箭头从左到右连接。明确区分 Extract 是从源读取/复制，Transform 是改变结构或质量，Load 是写入目标。单词 Extract、Transform、Load、Transimit 必须逐字准确，尤其不要把 Transform 写错。图中不出现真实厂商标识、密钥、个人数据或水印。
+Avoid: 不要把 ETL 顺序画成 ELT；不要把 Transform 写成 Transfer、Transmit 或 Translation；不要新增第四阶段；不要用装饰性 3D、照片背景或难读小字；不要把 B 显示为正确。

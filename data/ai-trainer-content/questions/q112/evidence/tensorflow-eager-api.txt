@@ -1,0 +1,11 @@
+来源：TensorFlow 官方 API 文档，tf.executing_eagerly
+网址：https://www.tensorflow.org/api_docs/python/tf/executing_eagerly
+检索日期：2026-07-16
+
+必要摘录：
+
+“Eager execution is enabled by default”
+
+官方列出的例外之一为：“Executing inside tf.function”
+
+核验说明：TensorFlow 2 通常默认立即执行；进入 tf.function 时通常转入图执行。因此“基于数据流图”的架构描述仍成立，但不能写成所有现代代码都必须先手工建立静态符号图。

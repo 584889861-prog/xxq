@@ -1,0 +1,20 @@
+Source: TensorFlow API, “tf.Operation”
+Publisher: TensorFlow
+URL: https://www.tensorflow.org/api_docs/python/tf/Operation
+Status: Current official TensorFlow API documentation, v2.16.1 page
+Retrieved: 2026-07-16
+
+[Verbatim evidence — operation input and output]
+An Operation is a node in a tf.Graph that takes zero or more Tensor objects as input, and produces zero or more Tensor objects as output.
+
+[Verbatim evidence — concrete producer example]
+For example, within a tf.function, c = tf.matmul(a, b) creates an Operation of type "MatMul" that takes tensors a and b as input, and produces c as output.
+
+[Verbatim evidence — data inputs]
+The sequence of Tensor objects representing the data inputs of this op.
+
+[Verbatim evidence — required upstream operations]
+Calling this method will execute all preceding operations that produce the inputs needed for this operation.
+
+[Use boundary]
+This page directly supports B: a source or upstream Operation produces output Tensor objects, and downstream Operations receive those tensors as data inputs. “Source op” is used here as a topological role, not as a distinct TensorFlow API class; an Operation may have zero or more inputs and zero or more outputs.

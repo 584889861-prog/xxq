@@ -1,0 +1,329 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 185,
+  "inputContentHash": "sha256:f3eaf57fe161fbbd7b2bb6435d4b879565cd8dae120c33b2c77419a945750b1d",
+  "authorAgent": "author:q185-uncertainty-evidence-knowledge",
+  "reviewerAgent": "reviewer:q185-blind",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "A",
+  "authorAnswer": "A",
+  "reviewerAnswer": "A",
+  "finalAnswer": "A",
+  "gradingAnswer": "A",
+  "correction": {
+    "required": false,
+    "originalAnswer": "A",
+    "newAnswer": "A",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "知识表示与推理",
+    "knowledgePoint": "不确定性推理的定义与传播链",
+    "secondaryChapter": "可信度、概率与模糊推理",
+    "difficulty": "中等",
+    "tags": [
+      "不确定性推理",
+      "证据",
+      "知识规则",
+      "可信度",
+      "概率",
+      "模糊度"
+    ]
+  },
+  "explanation": {
+    "examPoint": "掌握不确定性推理的三段结构：不确定证据、不确定知识以及不确定结论的传播与合成。",
+    "reasoningSteps": [
+      "现实初始证据可能有噪声、不完整、模糊或来源可信度不足，因此证据本身带不确定量。",
+      "知识或规则也可能只在一定条件、频率或专家信度下成立，不能视为100%可靠。",
+      "推理系统必须按选定框架传播和合成这些不确定量，形成结论的概率、信度、信任区间或隶属程度。",
+      "结论可以是合理或近乎合理的，但仍带不确定性，不等于绝对真。",
+      "A同时覆盖证据与知识两类不确定来源；B是确定性推理，C和D各漏掉一类来源。",
+      "概率、CF可信度、D-S信任函数和模糊隶属度的语义与合成规则不同，不能把数值直接互换。"
+    ],
+    "terminology": [
+      {
+        "term": "不确定性推理",
+        "definition": "在证据或知识不完全、不精确或不可靠时，传播并合成不确定量以得到带程度结论的推理。",
+        "mechanism": "为证据和规则赋予相应量度，按特定模型进行匹配、传递与合成。",
+        "boundary": "合理结论不等于确定结论；不同框架的量度语义和运算规则不可混用。",
+        "relatedConcepts": [
+          "概率推理",
+          "可信度方法",
+          "D-S证据理论",
+          "模糊推理"
+        ]
+      },
+      {
+        "term": "证据不确定性",
+        "definition": "观测、事实或输入证据的真实性、精度、完整性或可靠程度不确定。",
+        "mechanism": "可由测量误差、样本不足、传感器噪声、来源可信度或模糊描述引起。",
+        "boundary": "证据不确定不一定等同随机性，也可能是不完全、模糊或冲突。",
+        "relatedConcepts": [
+          "观测噪声",
+          "置信度",
+          "似然",
+          "证据冲突"
+        ]
+      },
+      {
+        "term": "知识不确定性",
+        "definition": "规则、关系或专家知识并非在所有条件下必然成立。",
+        "mechanism": "用条件概率、规则强度、CF或信任分配表达其支持程度。",
+        "boundary": "确定知识配不确定证据只是部分场景，不构成本题给出的完整定义。",
+        "relatedConcepts": [
+          "规则强度",
+          "条件概率",
+          "专家系统",
+          "知识库"
+        ]
+      },
+      {
+        "term": "可信度因子CF",
+        "definition": "某些专家系统中用于表示证据对假设支持或反对程度的量。",
+        "mechanism": "经典CF通常取[-1,1]，正值支持、负值反对，并按专门规则传播合成。",
+        "boundary": "CF不是自动校准概率，两个CF也不能在所有系统中直接相乘。",
+        "relatedConcepts": [
+          "MYCIN",
+          "信度传播",
+          "支持度",
+          "反对度"
+        ]
+      },
+      {
+        "term": "模糊隶属度",
+        "definition": "对象属于某模糊概念的程度μ∈[0,1]。",
+        "mechanism": "通过隶属函数和模糊规则表达‘高、热、接近’等概念边界。",
+        "boundary": "μ表示概念符合程度，不等于事件发生概率。",
+        "relatedConcepts": [
+          "模糊集合",
+          "隶属函数",
+          "模糊规则",
+          "去模糊化"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "correct",
+        "reason": "同时满足不确定初始证据和不确定知识这两个定义要素。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "确定证据加确定知识属于经典确定性推理，不需要传播不确定量。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "只承认知识不确定而把初始证据限定为确定，漏掉题干定义的证据不确定性。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "只承认证据不确定而把知识限定为确定，同样漏掉一类来源；原选项缺逗号不改变语义。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "贝叶斯推理",
+      "条件概率",
+      "可信度方法",
+      "D-S证据理论",
+      "模糊集合",
+      "不确定性传播",
+      "证据合成",
+      "专家系统"
+    ],
+    "commonPitfalls": [
+      "把不确定性只理解为随机概率。",
+      "把证据不确定和知识不确定漏掉其中一个。",
+      "把CF、概率和模糊隶属度当成同一种数值。",
+      "认为带高信度的结论就是绝对真实。",
+      "看到题干换行或D缺逗号就误判为答案纠错。"
+    ],
+    "memoryAid": "证据不确定，规则也不确定，推出来的结论仍带程度；两个空都填不确定性，选A。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q185-evidence-01",
+      "sourceId": "phei-uncertain-reasoning-q185",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.phei.com.cn/module/goods/wssd_content.jsp?bookid=57290",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "不确定性推理定义"
+      },
+      "excerpt": "从不确定的初始证据出发，通过运用不确定性知识，最终推出具有一定程度不确定性但又是合理或基本合理的结论。",
+      "excerptSha256": "sha256:34e57155a9f524953f8b2da58709e1b775e261fd15822dba4b44d0bc847c3d11",
+      "sourceArtifactSha256": "sha256:059a3629bf17c7205f8925135971955f66c6789c4df4057ee0aa8b7a317c1f0c",
+      "localRelativePath": "data/ai-trainer-content/questions/q185/evidence/uncertain-reasoning-definition.txt",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "‘基本合理’与题干‘近乎合理’措辞不同但概念一致。",
+      "supportsClaims": [
+        "两个空均为不确定性",
+        "结论仍带不确定性"
+      ]
+    },
+    {
+      "evidenceId": "q185-evidence-02",
+      "sourceId": "hdu-uncertain-reasoning-courseware-q185",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://faculty.hdu.edu.cn/_upload/article/files/13/d3/7edf42a345ddab5a383b47a4703f/688b9d3f-f08e-476c-b4c3-943aef316bb3.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 42,
+        "sectionTitle": "不确定性推理的特点"
+      },
+      "excerpt": "不确定性推理的结果仍含有信度，其结果仍然是不确定性的。",
+      "excerptSha256": "sha256:1a4c3bc239cb85f3c072204074d277fb91084debe6382abd6d698efa0573b68d",
+      "sourceArtifactSha256": "sha256:059a3629bf17c7205f8925135971955f66c6789c4df4057ee0aa8b7a317c1f0c",
+      "localRelativePath": "data/ai-trainer-content/questions/q185/evidence/uncertain-reasoning-definition.txt",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "支持结论信度；不规定所有不确定推理必须使用CF。",
+      "supportsClaims": [
+        "结论仍含不确定量",
+        "不确定性需要传播"
+      ]
+    },
+    {
+      "evidenceId": "q185-evidence-03",
+      "sourceId": "hdu-uncertain-reasoning-courseware-q185",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://faculty.hdu.edu.cn/_upload/article/files/13/d3/7edf42a345ddab5a383b47a4703f/688b9d3f-f08e-476c-b4c3-943aef316bb3.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 43,
+        "sectionTitle": "确定性与不确定性推理对比"
+      },
+      "excerpt": "不确定性推理比确定性推理多了一个不确定性的计算，即信度计算。",
+      "excerptSha256": "sha256:363c76a5e2966dfb3199a1eeb590eef76ad0ea0410fa7c12e0456074ddc127b7",
+      "sourceArtifactSha256": "sha256:059a3629bf17c7205f8925135971955f66c6789c4df4057ee0aa8b7a317c1f0c",
+      "localRelativePath": "data/ai-trainer-content/questions/q185/evidence/uncertain-reasoning-definition.txt",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "该段使用信度教学口径；贝叶斯、D-S和模糊推理各有专门量度。",
+      "supportsClaims": [
+        "不确定推理需计算程度",
+        "B不属于不确定性推理"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "证据—知识—结论链",
+        "teachingPurpose": "展示两类不确定来源如何传播到带信度结论。",
+        "visualElement": "E→R→传播/合成→H横向流程与0.80、0.70、0.56示例。"
+      },
+      {
+        "concept": "量度语义边界",
+        "teachingPurpose": "防止把概率、CF和模糊隶属度混用。",
+        "visualElement": "三列区间、含义和反例对比。"
+      },
+      {
+        "concept": "方法与选项真值",
+        "teachingPurpose": "关联贝叶斯、CF、D-S、模糊推理并逐项判断A-D。",
+        "visualElement": "方法地图、不可混用警示和四行真值表。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://faculty.hdu.edu.cn/_upload/article/files/13/d3/7edf42a345ddab5a383b47a4703f/688b9d3f-f08e-476c-b4c3-943aef316bb3.pdf",
+          "decision": "rejected",
+          "reason": "高校课件为多页纵向内容，相关定义、CF与模糊度分散，无法单屏圈出完整选项关系。"
+        },
+        {
+          "sourceUrl": "https://www.phei.com.cn/module/goods/wssd_content.jsp?bookid=57290",
+          "decision": "rejected",
+          "reason": "出版社页面只有文字定义，没有传播流程和量度差异图。"
+        }
+      ],
+      "rejectionSummary": "已找到高校课件并用于证据，另生成横版单屏板书整合流程、方法和四选项。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q185/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q185/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:07e00d4df5a3b22043e937b518d3c8f95d3e4253becc8a1129a05d59453a063b",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "data-relationship",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q185-teaching.webp",
+    "publishedWebpSha256": "sha256:16c9e31da645cdbbd5a24b670a99d45a426358adfcc40f6e762ff557547c926c",
+    "instructionalSummary": "用不确定证据→不确定知识→带信度结论链、三种量度对比和真值表确认A。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "分析与封存盲答均绑定正式500题库第185题输入哈希。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "题号、定义填空和四个组合选项与正式500题输入一致；换行和D缺逗号仅作排版瑕疵记录。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者、盲审、资料检索和写后独立审校身份分离。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "不确定/确定证据与知识的四种组合均通过真值表逐项核验。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "不确定性推理、证据/知识不确定性、CF及模糊隶属度均具定义和边界。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "出版社教材定义和杭州电子科技大学课件含URL、页码、摘录与SHA-256。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "教材直接给出两空均为不确定性，高校课件支持结论仍含信度与不确定量计算。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书把证据→知识→传播→结论链、量度对比、方法地图和四选项真值表绑定。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "1600×1000源图、提示词、WebP及哈希完整。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "独立审校确认0.56明确标为示例值，且图中警示不同量度与组合规则不可混用。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "历史答案、作者判断、封存盲答、写后审校和计分答案均为A。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "无需纠错；排版瑕疵不构成答案修正。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "无注入、凭据、隐私或不安全链接。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:3ece47fac2d29fe3952418dcbec9d1141a3ff8e6488be5ab2075766bc1b3e86a",
+    "independentAnswerContentHash": "sha256:6a0261d7d2ce8b80aa023dc25345a2ed99f357e8350bd28eb59727bba4aee92d",
+    "reviewContentHash": "sha256:335e7d02cc014b61084fd736bcf2dd4e02ba5b3c5acc58ce763d75b64d87895e",
+    "reviewedContentHash": "sha256:3ece47fac2d29fe3952418dcbec9d1141a3ff8e6488be5ab2075766bc1b3e86a",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-17T07:14:00+08:00"
+}

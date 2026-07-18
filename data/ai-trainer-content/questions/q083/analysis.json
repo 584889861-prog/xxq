@@ -1,0 +1,499 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 83,
+  "inputContentHash": "sha256:4a255fa5f36620e8a8212da0b83da2fac4118acbbca33badaf23fe42f1932c65",
+  "authorAgent": "author:q083-transformation-object-layer-20260716",
+  "classification": {
+    "chapter": "数据集成与转换流程",
+    "knowledgePoint": "转换处理对象的抽象层级",
+    "secondaryChapter": "PDI 行流、字段与字段值",
+    "difficulty": "中等",
+    "tags": [
+      "PDI",
+      "Transformation",
+      "Step",
+      "Hop",
+      "数据流",
+      "记录",
+      "字段",
+      "字段值",
+      "题目歧义"
+    ]
+  },
+  "answerDecision": {
+    "originalAnswer": "C",
+    "proposedAnswer": null,
+    "gradingAnswer": null,
+    "status": "ambiguous",
+    "reason": "原答案 C 代表命题者可能采用的上位口径：Pentaho 将 Transformation 概括为 data flow，并说明 data stream 在各 Step 间流动，因此说转换总体处理数据并没有错。但 B 同样有直接官方依据：Transformation Executor 默认对每个 input row 执行，并可传入 group of records；Python Executor 还明确按 row by row 处理，每个 input row 包含 fields。记录/行是 Step 间流动并被逐条处理的基本载体，数据是包含记录、字段和值的上位总称。题干只写‘主要针对’，没有限定是在总体对象层还是运行时处理单位层，因此 B、C 都可成立，唯一 C 不可靠；也不能反向改判唯一 B。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "C",
+      "newAnswer": null,
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "本题表面考查转换处理对象，实质考查对象层级。Transformation 总体是对数据进行处理的数据流；在 PDI 的执行模型里，Step 之间沿 Hop 传递并逐条处理的是 rows/records，行内再包含 fields 和 field values。没有明确抽象层级时，‘数据’与‘记录’不是互斥答案。",
+    "reasoningSteps": [
+      "先识别题干语境：‘一个转换可以包含多个组件’对应 PDI 一类图形化数据集成模型，Transformation 由多个 Step 组成，Hop 连接 Step 并决定数据流方向。",
+      "从总体对象层看，Pentaho 把 Transformation 称为 data flow，并说明 data stream 沿各 Step 流动。此时用 C 数据概括整个处理目标符合宽口径。",
+      "再从运行时载体层看，官方步骤总览反复使用 input row、filter rows、fields in a row 和 value of a field；这些不是偶然措辞，而是明确的行流处理模型。",
+      "Transformation Executor 默认针对每个 input row 执行，把它作为 result row 传给转换，还允许依据字段值传递一组 records；因此选项 B 的‘记录’有直接技术含义。",
+      "Python Executor 的逐行模式进一步给出层级链：process your data row by row，每个 input row 的 fields 映射到变量。也就是数据包含行，行包含字段，字段承载字段值。",
+      "文本只是字段值的一种 String 类型或输入输出表示。部分专用步骤会修剪、填充 string value，不能据此把文本提升为所有转换的主要处理对象。",
+      "组件/Step 是执行读取、过滤、计算、替换或输出的处理者，不是题干所问的被处理业务对象，所以 A 不成立。",
+      "最终应保留两个同时为真的命题：总体上处理数据，对具体行流则处理记录/行。题面未说明要选哪个层级，故不能以唯一 C 计分，也没有充分理由改成唯一 B。"
+    ],
+    "terminology": [
+      {
+        "term": "数据",
+        "definition": "被采集、传递、转换和存储的信息及其结构化表示的上位总称。",
+        "mechanism": "在数据集成流程中，数据从来源进入转换，经多个处理节点后形成目标输出。",
+        "boundary": "数据可以包含数据集、记录、字段和字段值等多个层级；它比‘记录’更宽，但宽并不意味着能排除记录层表述。",
+        "relatedConcepts": ["数据集", "记录", "字段", "数据流"]
+      },
+      {
+        "term": "数据集",
+        "definition": "按共同模式组织的一组记录，可对应表、文件内容、查询结果或流式批次。",
+        "mechanism": "数据集通过模式或元数据约束各记录所含字段及字段类型，并作为来源或目标的整体集合。",
+        "boundary": "数据集是集合层；单条记录是集合中的成员，不能把两者当成同一处理粒度。",
+        "relatedConcepts": ["记录", "模式", "元数据"]
+      },
+      {
+        "term": "记录/行",
+        "definition": "由一组相关字段组成的一条数据实例；在表格和 PDI 行流语境中常称 row，在更通用语境中常称 record。",
+        "mechanism": "记录沿 Hop 在 Step 之间传递，Step 可以逐行过滤、计算、映射、分组或输出。",
+        "boundary": "记录是数据的运行时载体之一，不是数据的全部；但在问组件逐条处理什么时，它可以是直接答案。",
+        "relatedConcepts": ["行流", "字段", "Hop", "批处理"]
+      },
+      {
+        "term": "字段",
+        "definition": "记录中的命名结构单元，例如 id、name 或 score，对应一列或一个属性。",
+        "mechanism": "字段由元数据规定名称、类型、长度和精度，运行时在每条记录中承载具体字段值。",
+        "boundary": "字段是结构，字段值是实例内容；选择、删除字段属于结构处理，替换字段值属于内容处理。",
+        "relatedConcepts": ["字段值", "元数据", "记录"]
+      },
+      {
+        "term": "字段值",
+        "definition": "某条记录在某个字段上的具体内容，例如 score 字段在一条记录中的值 92。",
+        "mechanism": "计算器、替换、字符串处理等 Step 可读取或改写字段值，并把结果放入原字段或新字段。",
+        "boundary": "字段值是更细粒度的处理对象；存在值级操作不代表所有 Transformation 只处理字段值。",
+        "relatedConcepts": ["字段", "数据类型", "值转换"]
+      },
+      {
+        "term": "文本/String",
+        "definition": "以字符序列表示的一类字段值和数据类型。",
+        "mechanism": "专用字符串步骤可执行修剪、大小写转换、填充和字符清理，文本文件也可作为输入输出表示。",
+        "boundary": "String 只是数值、日期、布尔等多种字段值类型之一；文本不能代表全部转换数据。",
+        "relatedConcepts": ["字段值", "数据类型", "字符串操作"]
+      },
+      {
+        "term": "Transformation",
+        "definition": "由多个逻辑处理 Step 及其连接构成的数据转换流程；Pentaho 将其概括为 data flow。",
+        "mechanism": "输入数据沿 Hop 进入各 Step，执行读取、过滤、映射、计算、合并和输出等任务。",
+        "boundary": "Transformation 是流程整体，不等同于其中某个 Step，也不等同于单个字段值操作。",
+        "relatedConcepts": ["Step", "Hop", "数据流"]
+      },
+      {
+        "term": "Step/组件",
+        "definition": "Transformation 中承担特定逻辑任务的处理节点，题目中的‘组件’可理解为这种节点。",
+        "mechanism": "Step 接收行流，按配置过滤、选择字段、修改值或写出结果，再把输出交给后续 Step。",
+        "boundary": "组件是处理者，不是被处理的数据对象；多个组件组成转换并不意味着转换主要针对组件本身。",
+        "relatedConcepts": ["Transformation", "Hop", "处理节点"]
+      },
+      {
+        "term": "Hop",
+        "definition": "连接两个 Step 的有向关系，在 Spoon 中以箭头表示。",
+        "mechanism": "Hop 传递行流并规定数据从哪个 Step 流向哪个 Step，可形成分支或汇合。",
+        "boundary": "Hop 是连接和路由，不是处理逻辑本身，也不是记录或字段的同义词。",
+        "relatedConcepts": ["Step", "行流", "有向图"]
+      },
+      {
+        "term": "数据流/行流",
+        "definition": "数据按既定方向连续通过处理节点的运行过程；在 PDI 中具体载荷常表现为 rows。",
+        "mechanism": "上游 Step 产生行，下游 Step 消费并转换行，Hop 决定传递方向和路径。",
+        "boundary": "data flow 是总体描述，row stream 是载荷层描述；两者处于不同抽象层级而非互相否定。",
+        "relatedConcepts": ["Transformation", "记录", "Hop"]
+      },
+      {
+        "term": "元数据",
+        "definition": "描述字段名称、类型、长度、精度和结构约束的数据。",
+        "mechanism": "Step 根据字段元数据解析输入行、校验类型，并确定输出行的字段结构。",
+        "boundary": "元数据描述数据结构，不等同于字段值本身；某些 Step 会修改元数据而不必修改每个业务值。",
+        "relatedConcepts": ["字段", "模式", "数据类型"]
+      },
+      {
+        "term": "处理粒度",
+        "definition": "描述一个处理动作直接面向的对象层级，例如数据集级、记录级、字段级或字段值级。",
+        "mechanism": "同一 Transformation 内可以同时出现批次分组、逐行过滤、字段选择和字段值计算。",
+        "boundary": "总体对象与直接操作单位可以同时正确；题目若不限定粒度，就可能出现多个可辩护答案。",
+        "relatedConcepts": ["抽象层级", "记录", "字段值"]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "组件/Step 是 Transformation 内执行读取、过滤、选择字段、替换值和输出等任务的处理节点，属于处理者，而不是被转换处理的业务对象。题干后半句‘一个转换可以包含多个组件’恰好在说明组成关系，不能反推转换主要针对组件。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "partially-correct",
+        "reason": "若把‘主要针对’理解为 Step 间传递并逐条处理的运行时载体，记录是成立的。官方明确说明转换可按每个 input row 执行、传递 result row，也可传入 group of records，逐行模式还把每个输入行的字段映射到变量。因此 B 不能被判为纯错误；但记录是数据的下位层级，也不宜改判为无条件唯一答案。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "partially-correct",
+        "reason": "若从 Transformation 的总体目标层概括，转换处理数据，Pentaho 也把 Transformation 称为 data flow，并说明 data stream 沿 Step 流动，所以 C 符合命题者的宽口径。问题在于 C 的上位性不能排除更具体且有官方依据的 B，当前题面不足以保证唯一。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "文本既可能是文件表示，也可能是 String 字段值类型。官方确有 trimming、padding 等字符串值操作，但数值、日期等非文本数据同样可以进入转换，字段结构和整行也可能被处理，因此 D 的范围过窄。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "PDI Transformation 与 Step",
+      "Hop 与有向数据流",
+      "数据集、记录、字段和值的层级",
+      "逐行处理与记录分组",
+      "字段元数据",
+      "字符串类型与文本文件",
+      "总体对象与直接处理单位",
+      "单选题唯一性审查"
+    ],
+    "commonPitfalls": [
+      "看到官方写 data flow 就直接排除记录。data 是上位概念，rows/records 可以是 data flow 的具体载荷，两者并不矛盾。",
+      "把记录与字段值混为一谈。一条记录包含多个字段，每个字段在该记录中才有具体值。",
+      "把文本当成全部数据。String 只是字段值类型之一，文本文件也只是众多输入输出形式之一。",
+      "把组件当成转换对象。Step 是加工数据的机器，行/记录是传送带上的载荷。",
+      "为了迁就原答案而忽略题干层级缺失。若要唯一选 C，应明确问‘从总体对象层面，转换处理的上位对象是什么’；若要选 B，应明确问‘Step 间传递并逐条处理的基本单位是什么’。"
+    ],
+    "memoryAid": "把转换想成工厂：数据是整批货物，记录/行是传送带上的一箱，字段是箱内格子，字段值是格中物品，文本只是物品类型；Step 是机器，Hop 是传送带。问整厂处理什么可答数据，问机器逐箱处理什么可答记录，所以原题缺层级。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q083-evidence-01",
+      "sourceId": "pentaho-pdi-transformation-dataflow-q083",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/basic-concepts-of-pdi",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "What is a transformation?"
+      },
+      "excerpt": "A transformation is a network of logical tasks called steps. Transformations are essentially data flows.",
+      "excerptSha256": "sha256:da5b558fab1002de88dd70a9c52fe198604f187ae16acbaa995323a0e04d5d0d",
+      "sourceArtifactSha256": "sha256:377b2e85e2bfcad990adbf24f7325376f68a203b145adbd256802cd942817842",
+      "localRelativePath": "data/ai-trainer-content/questions/q083/evidence/pentaho-pdi-transformation-dataflow.txt",
+      "retrievedAt": "2026-07-16T02:10:00+08:00",
+      "usageBoundary": "用于定义 Transformation 的总体 data flow 属性及 Step 组成；data flow 是上位表述，不能据此排除行/记录载荷。",
+      "supportsClaims": [
+        "Transformation 由逻辑任务 Step 组成。",
+        "Transformation 总体上是数据流。",
+        "C 有上位对象口径依据。"
+      ]
+    },
+    {
+      "evidenceId": "q083-evidence-02",
+      "sourceId": "pentaho-pdi-transformation-dataflow-q083",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/basic-concepts-of-pdi",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Transformation steps"
+      },
+      "excerpt": "Each step in a transformation is designed to perform a specific task, such as reading data from a flat file, filtering rows, and logging to a database as shown in the example above.",
+      "excerptSha256": "sha256:23713eda1fec071b7b98d70433f30f740eb55ffcd24e5188133e1f7bda72f605",
+      "sourceArtifactSha256": "sha256:377b2e85e2bfcad990adbf24f7325376f68a203b145adbd256802cd942817842",
+      "localRelativePath": "data/ai-trainer-content/questions/q083/evidence/pentaho-pdi-transformation-dataflow.txt",
+      "retrievedAt": "2026-07-16T02:10:00+08:00",
+      "usageBoundary": "用于说明 Step 是处理者且具体任务可以过滤 rows；示例不穷尽所有 Step 类型。",
+      "supportsClaims": [
+        "A 组件是处理节点而非被处理对象。",
+        "Step 可以直接过滤行。",
+        "B 具有运行时处理依据。"
+      ]
+    },
+    {
+      "evidenceId": "q083-evidence-03",
+      "sourceId": "pentaho-pdi-transformation-dataflow-q083",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/basic-concepts-of-pdi",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Transformation hops"
+      },
+      "excerpt": "The data stream flows through steps to the various steps in a transformation. Hops are represented in Spoon as arrows. Hops allow data to be passed from step to step, and also determine the direction and flow of data through the steps.",
+      "excerptSha256": "sha256:ca22e72386648156186da4bdd6971e1bb555b5354f901ed16f5fbc7bb06e096c",
+      "sourceArtifactSha256": "sha256:377b2e85e2bfcad990adbf24f7325376f68a203b145adbd256802cd942817842",
+      "localRelativePath": "data/ai-trainer-content/questions/q083/evidence/pentaho-pdi-transformation-dataflow.txt",
+      "retrievedAt": "2026-07-16T02:10:00+08:00",
+      "usageBoundary": "用于定义 Hop 在 Step 间传递数据并决定方向；不用于断言所有流程都只能是单一路径。",
+      "supportsClaims": [
+        "数据沿 Step 流动。",
+        "Hop 是 Step 间的有向连接。",
+        "组件与被传递数据属于不同角色。"
+      ]
+    },
+    {
+      "evidenceId": "q083-evidence-04",
+      "sourceId": "pentaho-pdi-step-row-field-value-q083",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Select Values"
+      },
+      "excerpt": "Select or remove fields in a row. Optionally, set the field meta-data: type, length and precision.",
+      "excerptSha256": "sha256:5cb75defe4c7a09d64f413db4289091f73cbb911b2008498354f5bd309558353",
+      "sourceArtifactSha256": "sha256:98eebf6da76677a6dc34d0a0b9756a41773cc02a83d677669d3eeb1d353a69f7",
+      "localRelativePath": "data/ai-trainer-content/questions/q083/evidence/pentaho-pdi-step-row-field-value.txt",
+      "retrievedAt": "2026-07-16T02:10:00+08:00",
+      "usageBoundary": "用于建立 row 包含 fields 且字段带元数据的层级；Select Values 是代表性步骤，不代表所有步骤都修改字段元数据。",
+      "supportsClaims": [
+        "行由字段构成。",
+        "字段具有类型、长度和精度元数据。",
+        "转换可在字段结构层处理。"
+      ]
+    },
+    {
+      "evidenceId": "q083-evidence-05",
+      "sourceId": "pentaho-pdi-step-row-field-value-q083",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Set Field Value"
+      },
+      "excerpt": "Replace value of a field with another value field.",
+      "excerptSha256": "sha256:cbb84062d2fb5be2a48bb47122a255e87833f26ab1c0ce35a50977ac063bd3bc",
+      "sourceArtifactSha256": "sha256:98eebf6da76677a6dc34d0a0b9756a41773cc02a83d677669d3eeb1d353a69f7",
+      "localRelativePath": "data/ai-trainer-content/questions/q083/evidence/pentaho-pdi-step-row-field-value.txt",
+      "retrievedAt": "2026-07-16T02:10:00+08:00",
+      "usageBoundary": "用于确认字段值是部分 Step 的直接操作对象；不把值级处理扩大为全部 Transformation 的唯一粒度。",
+      "supportsClaims": [
+        "转换可替换字段值。",
+        "字段与字段值是不同层级。"
+      ]
+    },
+    {
+      "evidenceId": "q083-evidence-06",
+      "sourceId": "pentaho-pdi-step-row-field-value-q083",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "String Operations"
+      },
+      "excerpt": "Apply certain operations like trimming, padding, and others to string value.",
+      "excerptSha256": "sha256:7fc58c550311bccdd824f746cf0e2a4dbd16d6495dbccf964061564c639e31f7",
+      "sourceArtifactSha256": "sha256:98eebf6da76677a6dc34d0a0b9756a41773cc02a83d677669d3eeb1d353a69f7",
+      "localRelativePath": "data/ai-trainer-content/questions/q083/evidence/pentaho-pdi-step-row-field-value.txt",
+      "retrievedAt": "2026-07-16T02:10:00+08:00",
+      "usageBoundary": "用于界定 String 是专用步骤处理的值类型；不据此把文本等同于全部数据。",
+      "supportsClaims": [
+        "文本可以作为字符串字段值被处理。",
+        "D 只覆盖值类型子集，范围过窄。"
+      ]
+    },
+    {
+      "evidenceId": "q083-evidence-07",
+      "sourceId": "pentaho-transformation-executor-records-q083",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/10.2-data-integration/pdi-transformation-steps-reference-overview/transformation-executor",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "General"
+      },
+      "excerpt": "By default, the specified transformation will be executed once for each input row. You can use the input row to set parameters and variables. The executor step then passes this row to the transformation in the form of a result row.",
+      "excerptSha256": "sha256:d98b8a16cd02e0de1d1d2a1a3bba336cc717d2b7fd5bdb396700b2ed3261287e",
+      "sourceArtifactSha256": "sha256:67d0f085f9e5262e2549b9ca42aa7ea832a5e39b7eff0acc5ce2a6e77b9bda4c",
+      "localRelativePath": "data/ai-trainer-content/questions/q083/evidence/pentaho-transformation-executor-rows-records.txt",
+      "retrievedAt": "2026-07-16T02:10:00+08:00",
+      "usageBoundary": "用于证明特定 Executor 默认以 input row 为执行与传递单位；不声称每个普通 Transformation 都为每行启动一次子转换。",
+      "supportsClaims": [
+        "输入行可以作为转换执行单位。",
+        "行可以被传为 result row。",
+        "B 有直接官方依据。"
+      ]
+    },
+    {
+      "evidenceId": "q083-evidence-08",
+      "sourceId": "pentaho-transformation-executor-records-q083",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/10.2-data-integration/pdi-transformation-steps-reference-overview/transformation-executor",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Grouping records"
+      },
+      "excerpt": "You can also pass a group of records based on the value in a field, so that when the field value changes dynamically, the specified transformation is executed.",
+      "excerptSha256": "sha256:f6dad432651fdf5513394de817684b628fef4daa859fa703bb332820b9aa1a0a",
+      "sourceArtifactSha256": "sha256:67d0f085f9e5262e2549b9ca42aa7ea832a5e39b7eff0acc5ce2a6e77b9bda4c",
+      "localRelativePath": "data/ai-trainer-content/questions/q083/evidence/pentaho-transformation-executor-rows-records.txt",
+      "retrievedAt": "2026-07-16T02:10:00+08:00",
+      "usageBoundary": "用于确认 records、field 与 field value 在同一执行机制中的层级；分组功能不代表所有转换都必须分组。",
+      "supportsClaims": [
+        "官方直接使用 records 表述。",
+        "记录可按字段值分组。",
+        "记录包含字段及其值。"
+      ]
+    },
+    {
+      "evidenceId": "q083-evidence-09",
+      "sourceId": "pentaho-python-row-processing-q083",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/10.2-data-integration/pdi-transformation-steps-reference-overview/python-executor/options-python-executor/input-tab/row-by-row-processing",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Row by row processing"
+      },
+      "excerpt": "Select the Row by row option to process your data row by row. Each input row will have its fields mapped to the variables as defined in the Mapping table, below. Your Python script will be executed once for each incoming row.",
+      "excerptSha256": "sha256:73e18c6e59a678ab63b16f605da86ebfce4f2f35fc9d3798556ff9e51f30b1c2",
+      "sourceArtifactSha256": "sha256:52ab02edae57eac5d166ff50e43b01081cd64ab0922292db074b3456596c93bc",
+      "localRelativePath": "data/ai-trainer-content/questions/q083/evidence/pentaho-python-executor-row-by-row.txt",
+      "retrievedAt": "2026-07-16T02:10:00+08:00",
+      "usageBoundary": "用于建立 data、row、fields 的明确层级和逐行执行实例；只适用于所述 row-by-row 选项。",
+      "supportsClaims": [
+        "数据可以逐行处理。",
+        "输入行包含字段。",
+        "B 与 C 对应不同抽象层级。"
+      ]
+    },
+    {
+      "evidenceId": "q083-evidence-10",
+      "sourceId": "pentaho-result-rows-fields-q083",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview/get-rows-from-result",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Get rows from result"
+      },
+      "excerpt": "This step returns rows that were previously generated by another transformation in a job.",
+      "excerptSha256": "sha256:6783feff49275a16242a878b1f78ee418ac04f786760660ab416b6cbc078b496",
+      "sourceArtifactSha256": "sha256:e32604896d7788801175e6bb98e6ca0881e668a6ea3e048415dd960804aafe1d",
+      "localRelativePath": "data/ai-trainer-content/questions/q083/evidence/pentaho-get-rows-fields-types.txt",
+      "retrievedAt": "2026-07-16T02:10:00+08:00",
+      "usageBoundary": "用于确认转换可以生成并返回 rows；该作业结果机制不等同于普通 Hop 的全部实现。",
+      "supportsClaims": [
+        "转换结果可表现为行。",
+        "记录/行是可被生成和传递的单位。"
+      ]
+    },
+    {
+      "evidenceId": "q083-evidence-11",
+      "sourceId": "pentaho-result-rows-fields-q083",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview/get-rows-from-result",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Fields"
+      },
+      "excerpt": "Use the Fields table to enter the metadata of the fields you expect from the previous transformation.",
+      "excerptSha256": "sha256:97273f93e9fcef1c0121f11bcac8d5967275dcc524fa215dbe65ea8ce99e324d",
+      "sourceArtifactSha256": "sha256:e32604896d7788801175e6bb98e6ca0881e668a6ea3e048415dd960804aafe1d",
+      "localRelativePath": "data/ai-trainer-content/questions/q083/evidence/pentaho-get-rows-fields-types.txt",
+      "retrievedAt": "2026-07-16T02:10:00+08:00",
+      "usageBoundary": "用于确认返回行需要字段元数据；不据此推断所有字段值都必须预先静态声明。",
+      "supportsClaims": [
+        "行中包含带元数据的字段。",
+        "记录与字段属于父子层级。"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "数据到字段值的层级",
+        "teachingPurpose": "把数据、记录、字段、字段值和文本类型放在父子层级中，避免把四个不同粒度当成互斥同级概念。",
+        "visualElement": "左侧用数据表、单行卡片、字段格和字段值类型框依次向下展开，并用箭头连接。"
+      },
+      {
+        "concept": "Step 间行流",
+        "teachingPurpose": "直观看到 Transformation 是数据流，而实际沿 Hop 流动并被逐条加工的是记录/行。",
+        "visualElement": "中部以输入源、三个 Step 机器和输出目标组成流水线，三张记录卡片沿粗箭头流动并发生字段值变化。"
+      },
+      {
+        "concept": "组件与处理对象的角色",
+        "teachingPurpose": "区分 Step 处理者、Hop 连接和 row/record 载荷，排除 A 的角色混淆。",
+        "visualElement": "图例把机器人盒子标为 Step、粗箭头标为 Hop、卡片标为行/记录。"
+      },
+      {
+        "concept": "四选项边界",
+        "teachingPurpose": "逐项标出 A、D 为什么不成立，以及 B、C 为什么会在不同抽象层级同时成立。",
+        "visualElement": "右侧四格比较用灰色叉标 A、D，用同等琥珀勾标 B、C，并配处理者、记录卡、数据库和字符串类型图标。"
+      },
+      {
+        "concept": "双口径歧义结论",
+        "teachingPurpose": "让学习者掌握总体对象与运行时单位的提问差异，并理解为什么本题不能唯一计分。",
+        "visualElement": "底部两条问题路径分别指向 C 数据和 B 记录/行，再汇入红框歧义结论。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/basic-concepts-of-pdi",
+          "decision": "rejected",
+          "reason": "官方页面提供 Transformation、Step、Hop 与 rows 的权威文字关系，但没有一张现成图同时展开数据、记录、字段、字段值层级及四选项边界。"
+        },
+        {
+          "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview",
+          "decision": "rejected",
+          "reason": "官方步骤总览能证明行级、字段级和值级操作并存，但它是参考目录，不是适合本题一屏教学的层级流程图。"
+        },
+        {
+          "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/10.2-data-integration/pdi-transformation-steps-reference-overview/transformation-executor",
+          "decision": "rejected",
+          "reason": "官方页直接支持 input row 和 group of records，但现成页面视觉不呈现 B 与 C 的双层正确性。"
+        },
+        {
+          "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/10.2-data-integration/pdi-transformation-steps-reference-overview/python-executor/options-python-executor/input-tab/row-by-row-processing",
+          "decision": "rejected",
+          "reason": "官方页文字清楚给出 data、row、fields 链条，但没有可直接复用的完整层级板书和选项比较图。"
+        },
+        {
+          "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-transformation-steps-reference-overview/get-rows-from-result",
+          "decision": "rejected",
+          "reason": "官方页可确认转换结果行和字段元数据关系，但无法单独覆盖总体数据流、处理者角色和歧义结论。"
+        }
+      ],
+      "rejectionSummary": "五个官方页面共同提供了数据流、记录/行、字段与值层级的文字证据，但没有现成素材能在同一画面中表现数据集→记录→字段→字段值、Step/Hop 行流、四选项边界和双口径歧义。因此依据官方证据生成横版板书，并保留原始 PNG 与提示词供复核。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "q083-transformation-object-layer-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q083/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q083/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:857a61500cbba35e93355c6275a119c3c3ae9ba68a2226b3c85646513485980c",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "structure",
+        "hierarchy",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q083-teaching.webp",
+    "publishedWebpSha256": "sha256:7147400868e887948a4593030642380c0e7e96a304927714ad318016aacd7e7d",
+    "instructionalSummary": "板书先把数据集拆为记录/行、字段、字段值和文本等值类型，再让记录卡片沿 Step 与 Hop 流动并发生字段变换；右侧将组件、记录、数据、文本逐项定位，底部用‘总体处理数据’与‘逐条处理记录’两条问题路径说明原题缺少抽象层级，B、C 均可辩护。"
+  },
+  "createdAt": "2026-07-16T02:10:30+08:00"
+}

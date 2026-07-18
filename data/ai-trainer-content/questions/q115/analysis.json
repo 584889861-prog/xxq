@@ -1,0 +1,571 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 115,
+  "inputContentHash": "sha256:d2364f7e951b27558eb7c9ca43293450f9882d2534c03bcd77daf4fe7075b112",
+  "authorAgent": "author:q115-tensorflow-distributed-computing-20260716",
+  "classification": {
+    "chapter": "人工智能开发平台与工具",
+    "knowledgePoint": "TensorFlow 分布式计算与并行训练",
+    "secondaryChapter": "分布式训练策略与计算资源",
+    "difficulty": "中等",
+    "tags": [
+      "TensorFlow",
+      "分布式计算",
+      "分布式训练",
+      "数据并行",
+      "模型并行",
+      "MultiWorkerMirroredStrategy",
+      "ParameterServerStrategy",
+      "All-Reduce",
+      "DTensor",
+      "流水线"
+    ]
+  },
+  "answerDecision": {
+    "originalAnswer": "A",
+    "proposedAnswer": "A",
+    "gradingAnswer": "A",
+    "status": "confirmed",
+    "reason": "TensorFlow 官方分布式训练指南明确说明 tf.distribute.Strategy 可把训练分发到多个 GPU、多台机器或 TPU；多 worker 教程进一步说明集群中的不同 worker 处理不同数据分片并同步聚合梯度，参数服务器教程也给出 coordinator、worker 与 parameter server 组成的多机器架构。因此四个选项中，能概括多设备、多节点协同完成计算任务的上位概念是 A 分布式计算。题干把“跨平台运行”和“分布式计算”直接相连不够严谨：软件能在不同硬件或系统平台运行属于可移植性/平台兼容性，单凭这一点不能逻辑推出某次任务正在分布式执行；本题保留 A，是因为 TensorFlow 确有明确的多设备、多机器分布式能力，而不是把“跨平台”当成分布式的定义。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "A",
+      "newAnswer": "A",
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "考点是从计算资源的组织方式判断上位概念：一个训练任务被拆分并协调到多个 GPU、多个 worker 或多台机器上执行，属于分布式计算/分布式训练。作答时还要区分跨平台兼容性、数据并行、模型并行、参数服务器和流水线各自所在层级。",
+    "reasoningSteps": [
+      "先确定空格要填的是一种计算组织方式。A、C、D 都在描述任务如何执行，B 不是 TensorFlow 官方分布式策略分类，因此应寻找最能概括多设备、多节点协同的上位术语。",
+      "处理题干措辞边界：跨平台表示软件可在不同硬件、设备或系统环境运行；分布式表示同一任务的工作和状态在多个计算资源之间被拆分、通信与协调。前者不必然推出后者。",
+      "查 TensorFlow 官方分布式训练指南：tf.distribute.Strategy 的用途就是把训练分发到多个 GPU、多台机器或 TPU，这直接证明 TensorFlow 具备选项 A 所说的分布式计算能力。",
+      "看同步数据并行：不同 worker/副本处理输入数据的不同分片，并在每一步聚合梯度。MultiWorkerMirroredStrategy 会在各 worker 的设备上创建模型变量副本，典型同步通信使用 collective all-reduce。",
+      "理解 All-Reduce：各设备先独立得到局部梯度，再通过集合通信把张量聚合，并把聚合结果提供给每个设备，使各副本用一致更新继续训练；它不是由普通业务 coordinator 集中代算梯度。",
+      "再看参数服务器路径：ParameterServerStrategy 把变量放在 parameter server，由远程 worker 读取和更新；coordinator 创建资源、调度训练任务并处理失败。默认情况下 worker 可独立更新，因此常见为异步数据并行。",
+      "区分两种并行对象：数据并行切分训练样本、复制模型；模型并行切分模型变量或计算到不同设备。DTensor 通过 Mesh 和 Layout 描述设备拓扑与张量分片，两者都是分布式训练的下位方案。",
+      "排除流水线：流水线强调相邻阶段在时间上重叠，例如 tf.data 预取让步骤 s+1 的预处理与步骤 s 的模型执行并行。它可以出现在分布式系统里，但不是“多设备、多节点协同”的总称。",
+      "因此按题库意图和官方能力选择 A 分布式计算；同时记住严谨表达应改成“TensorFlow 可将计算/训练分发到多个设备或节点”，不能只靠“跨平台”三个字下结论。"
+    ],
+    "terminology": [
+      {
+        "term": "分布式计算",
+        "definition": "把同一计算目标的工作、数据或状态分配到多个相互通信的计算资源上，并通过协调得到一致或可组合结果的计算方式。",
+        "mechanism": "系统对任务或张量进行切分，把子任务调度到多个设备/节点执行，通过集合通信、远程变量访问或消息传递交换中间结果，再汇总或同步状态。",
+        "boundary": "多设备存在不等于已经分布式执行；只有任务确实跨资源拆分并发生协调时才成立。分布式也不保证线性加速，通信、同步和容错都会产生开销。",
+        "relatedConcepts": [
+          "集群",
+          "节点",
+          "任务调度",
+          "集合通信",
+          "容错"
+        ]
+      },
+      {
+        "term": "跨平台",
+        "definition": "同一软件或模型能够在不同硬件、操作系统、设备形态或运行环境中部署和运行的兼容性能力。",
+        "mechanism": "框架通过统一 API、设备后端和运行时适配，把计算映射到 CPU、GPU、TPU 或不同主机环境。",
+        "boundary": "跨平台讨论“能在哪里运行”，分布式讨论“一次任务如何跨多个资源协同运行”。单设备程序也可以跨平台，二者不能画等号。",
+        "relatedConcepts": [
+          "可移植性",
+          "设备后端",
+          "异构计算",
+          "运行时",
+          "分布式执行"
+        ]
+      },
+      {
+        "term": "Worker、设备与节点",
+        "definition": "worker 是执行训练任务的进程或任务角色；设备通常指 CPU、GPU、TPU 等计算单元；节点通常指集群中的一台主机或逻辑计算实体。",
+        "mechanism": "一台节点可以运行一个或多个 worker，一个 worker 又可使用一个或多个设备；TF_CONFIG 描述多 worker 集群的 job、task 和地址。",
+        "boundary": "worker、设备、节点不是同义词。多 GPU 可发生在单机，多 worker 可分布于多机，具体拓扑必须由集群配置和策略共同确定。",
+        "relatedConcepts": [
+          "TF_CONFIG",
+          "job",
+          "task",
+          "chief",
+          "GPU"
+        ]
+      },
+      {
+        "term": "数据并行",
+        "definition": "把训练样本分片到多个设备或 worker，同时在各处保存完整或逻辑等价的模型副本进行计算。",
+        "mechanism": "每个副本对不同 mini-batch 分片执行前向和反向传播，产生局部梯度；同步方式在每步聚合梯度，异步方式可让 worker 独立更新共享变量。",
+        "boundary": "数据并行切的是样本维度，不是把模型层拆到不同设备。模型太大而单设备放不下时，仅增加数据副本不能解决模型容量问题。",
+        "relatedConcepts": [
+          "数据分片",
+          "模型副本",
+          "全局批量",
+          "梯度聚合",
+          "同步训练"
+        ]
+      },
+      {
+        "term": "模型并行",
+        "definition": "把模型变量、层或计算图的不同部分分片到不同设备，使多个设备共同承载和计算一个模型。",
+        "mechanism": "设备之间传递激活、梯度或分片张量；DTensor 可用 Mesh 表示设备拓扑，用 Layout 指定张量各轴如何在 Mesh 上分片或复制。",
+        "boundary": "模型并行不等于 MultiWorkerMirroredStrategy 默认的数据并行。它解决的核心通常是模型容量或单步计算拆分，但设备间通信可能成为瓶颈。",
+        "relatedConcepts": [
+          "张量分片",
+          "层切分",
+          "DTensor",
+          "Mesh",
+          "Layout"
+        ]
+      },
+      {
+        "term": "MultiWorkerMirroredStrategy",
+        "definition": "TensorFlow 用于多个 worker 同步分布式训练的策略，在所有 worker 的设备上维护模型变量副本。",
+        "mechanism": "不同 worker 同步处理不同输入分片，每一步通过集合通信聚合梯度或变量更新，使各模型副本保持一致。",
+        "boundary": "它主要体现同步数据并行，不表示 coordinator 充当梯度服务器，也不自动等同于参数服务器或模型并行。",
+        "relatedConcepts": [
+          "MirroredVariable",
+          "副本",
+          "CollectiveOps",
+          "TF_CONFIG",
+          "同步数据并行"
+        ]
+      },
+      {
+        "term": "All-Reduce",
+        "definition": "一种集合通信操作，把多个设备上的张量按指定运算聚合，并把聚合结果提供给参与设备。",
+        "mechanism": "训练中常把每个副本的局部梯度求和或求平均，再把结果分发到所有副本，使各副本执行一致的参数更新。",
+        "boundary": "All-Reduce 是通信原语，不是完整训练策略；它通常用于同步训练，也不是 ParameterServerStrategy 默认异步变量更新的同义词。",
+        "relatedConcepts": [
+          "集合通信",
+          "梯度求和",
+          "梯度平均",
+          "环形 All-Reduce",
+          "同步更新"
+        ]
+      },
+      {
+        "term": "ParameterServerStrategy 与 ClusterCoordinator",
+        "definition": "ParameterServerStrategy 是把训练扩展到 worker 和 parameter server 集群的 TensorFlow 策略；ClusterCoordinator 是调度远程训练步骤的协调组件。",
+        "mechanism": "parameter server 保存或分片变量，worker 读取变量、计算梯度并更新变量，coordinator 创建资源、分发训练任务、写检查点并处理任务失败。",
+        "boundary": "coordinator、worker、parameter server 角色不同；参数服务器只是分布式训练的一种架构，不能代表 TensorFlow 所有分布式策略。默认独立更新常见为异步，但实现可有更具体的一致性设计。",
+        "relatedConcepts": [
+          "参数服务器",
+          "远程 worker",
+          "异步训练",
+          "变量分片",
+          "任务容错"
+        ]
+      },
+      {
+        "term": "流水线与预取",
+        "definition": "把处理拆成有先后依赖的阶段，并让不同样本或不同步骤在多个阶段中重叠执行，以减少资源空闲。",
+        "mechanism": "tf.data.prefetch 可在模型执行步骤 s 时并行准备步骤 s+1 的数据，形成生产者—消费者式阶段重叠。",
+        "boundary": "流水线描述阶段和时间重叠，不是分布式计算的上位定义；流水线既可在单机出现，也可与分布式系统组合。",
+        "relatedConcepts": [
+          "prefetch",
+          "生产者—消费者",
+          "阶段重叠",
+          "吞吐量",
+          "流水线并行"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "correct",
+        "reason": "TensorFlow 官方明确把 tf.distribute.Strategy 定义为可将训练分发到多个 GPU、多台机器或 TPU，并给出同步 all-reduce、MultiWorkerMirroredStrategy 和参数服务器等多种实现。它们共同符合“多个设备/节点协同完成任务”的分布式计算定义，因此 A 是四项中的上位正确答案。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "“垂直式计算”不是本题所引 TensorFlow 官方分布式训练策略的分类。若把它理解为垂直扩展（scale up），通常是增强单个节点的 CPU、内存或加速器能力，关注单节点资源变强；题目要表达的是工作跨多个设备或节点分配与协调。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "单独计算强调一个任务由单一设备或进程独立完成，没有跨 worker 的任务拆分、通信和状态协调。TensorFlow 当然也能在单设备运行，但“也支持单机”不能否定其官方明确提供的多设备、多机器分布式能力，本题问的是后者。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "流水式计算强调相邻阶段在时间上重叠。TensorFlow 的 tf.data 预取会让步骤 s+1 的数据准备与步骤 s 的模型执行重叠，这是流水线的典型例子；但流水线可在单机存在，也可嵌入分布式系统，不能概括多 GPU、多机器协同这一上位能力。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "tf.distribute.Strategy 的策略体系",
+      "同步训练与异步训练",
+      "MultiWorkerMirroredStrategy 的模型副本",
+      "Collective All-Reduce 梯度聚合",
+      "ParameterServerStrategy 的集群角色",
+      "ClusterCoordinator 远程任务调度",
+      "数据并行与模型并行的分片对象",
+      "DTensor Mesh 与 Layout",
+      "TF_CONFIG、job 与 task",
+      "tf.data.prefetch 流水线",
+      "跨平台兼容性与分布式执行的区别",
+      "分布式训练的通信、同步与容错开销"
+    ],
+    "commonPitfalls": [
+      "看到“跨平台”就直接把它当作分布式定义。跨平台回答运行环境兼容性，分布式回答一次任务是否跨资源拆分和协调。",
+      "认为多个 GPU 一定属于多机。多个 GPU 可以位于同一节点；是否跨机器要看集群拓扑和策略配置。",
+      "把 worker、节点和设备当成同一个层级。一个节点可承载多个 worker，一个 worker 也可能使用多个设备。",
+      "把 MultiWorkerMirroredStrategy 说成参数服务器架构。前者典型为同步数据并行与集合通信，后者由 coordinator、worker 和 parameter server 分工。",
+      "把 All-Reduce 画成普通 coordinator 收集全部梯度。All-Reduce 是参与设备之间的集合通信原语，不需要把业务协调器解释为中央梯度计算节点。",
+      "认为模型并行就是把同一个模型复制多份。复制模型、切分样本是数据并行；切分模型变量或计算才是模型并行。",
+      "认为参数服务器必然同步。官方教程说明 worker 默认可独立读取和更新变量，参数服务器式训练常被称为异步训练。",
+      "认为流水线与分布式互斥或完全相同。流水线可与分布式组合，但它强调阶段重叠，不能替代分布式这一资源组织上位概念。",
+      "因为 TensorFlow 能在单设备运行就选 C。题目比较的是它具备何种扩展能力，而不是声称它只能采用一种运行方式。"
+    ],
+    "memoryAid": "先看资源关系：多设备/多机器协同＝分布式；同模型切数据＝数据并行；切模型变量/计算＝模型并行；每步聚合常用 All-Reduce，集中变量可用 Parameter Server；只强调阶段 s 与 s+1 重叠才叫流水线。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q115-evidence-01",
+      "sourceId": "tensorflow-distributed-training-q115",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/guide/distributed_training?hl=en",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Overview"
+      },
+      "excerpt": "tf.distribute.Strategy is a TensorFlow API to distribute training across multiple GPUs, multiple machines, or TPUs.",
+      "excerptSha256": "sha256:2fde1703f37ce664374b57bcd956f30b9f0473599226d10e3e4e817b840ce630",
+      "sourceArtifactSha256": "sha256:1c232e84098a666e09e661caef7b305b622b1c1158aac21e0179dbbe83658993",
+      "localRelativePath": "data/ai-trainer-content/questions/q115/evidence/tensorflow-distributed-training-guide.txt",
+      "retrievedAt": "2026-07-16T07:34:11.1251859+08:00",
+      "usageBoundary": "用于直接证明 TensorFlow 可把训练分发到多个 GPU、多台机器或 TPU；training 是分布式计算的具体机器学习场景，不据此声称 TensorFlow 的每次运行都自动分布式。",
+      "supportsClaims": [
+        "TensorFlow 官方提供分布式训练 API",
+        "计算可跨多个 GPU、多台机器或 TPU",
+        "四项中 A 分布式计算最符合"
+      ]
+    },
+    {
+      "evidenceId": "q115-evidence-02",
+      "sourceId": "tensorflow-distributed-training-q115",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/guide/distributed_training?hl=en",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Types of strategies — synchronous vs asynchronous training"
+      },
+      "excerpt": "In sync training, all workers train over different slices of input data in sync, and aggregating gradients at each step.",
+      "excerptSha256": "sha256:bcb7814682da735f9bc45984d8c91dfb45c24ecd5bb90685d3025d8fa35bb3a9",
+      "sourceArtifactSha256": "sha256:1c232e84098a666e09e661caef7b305b622b1c1158aac21e0179dbbe83658993",
+      "localRelativePath": "data/ai-trainer-content/questions/q115/evidence/tensorflow-distributed-training-guide.txt",
+      "retrievedAt": "2026-07-16T07:34:11.1251859+08:00",
+      "usageBoundary": "用于同步/异步数据并行和常见通信架构的区别；typically 表示典型实现而不是不可更改的唯一方案。",
+      "supportsClaims": [
+        "同步 worker 处理不同数据分片并逐步聚合梯度",
+        "数据并行可以通过不同数据分片扩展",
+        "同步训练要求每一步协调各 worker"
+      ]
+    },
+    {
+      "evidenceId": "q115-evidence-03",
+      "sourceId": "tensorflow-distributed-training-q115",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/guide/distributed_training?hl=en",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Hardware platform"
+      },
+      "excerpt": "Hardware platform: You may want to scale your training onto multiple GPUs on one machine, or multiple machines in a network (with 0 or more GPUs each), or on Cloud TPUs.",
+      "excerptSha256": "sha256:a67a4a292e13d44dfb79b84e9ec781919b4a63c201f839b89ba379928d5f51df",
+      "sourceArtifactSha256": "sha256:1c232e84098a666e09e661caef7b305b622b1c1158aac21e0179dbbe83658993",
+      "localRelativePath": "data/ai-trainer-content/questions/q115/evidence/tensorflow-distributed-training-guide.txt",
+      "retrievedAt": "2026-07-16T07:34:11.1251859+08:00",
+      "usageBoundary": "用于区分单机多 GPU、多机网络和 Cloud TPU 三种硬件拓扑；不把单机多 GPU 错写成必然跨节点。",
+      "supportsClaims": [
+        "分布式训练可发生在单机多 GPU",
+        "分布式训练也可跨网络中的多台机器",
+        "节点、设备与平台层级需要分别判断"
+      ]
+    },
+    {
+      "evidenceId": "q115-evidence-04",
+      "sourceId": "tensorflow-distributed-training-q115",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/guide/distributed_training?hl=en",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "MirroredStrategy — All-reduce"
+      },
+      "excerpt": "All-reduce aggregates tensors across all the devices by adding them up, and makes them available on each device.",
+      "excerptSha256": "sha256:3980d73f96855ba58f4fb3ca1792dab0ba46b0f19731082942a08433b90b287b",
+      "sourceArtifactSha256": "sha256:1c232e84098a666e09e661caef7b305b622b1c1158aac21e0179dbbe83658993",
+      "localRelativePath": "data/ai-trainer-content/questions/q115/evidence/tensorflow-distributed-training-guide.txt",
+      "retrievedAt": "2026-07-16T07:34:11.1251859+08:00",
+      "usageBoundary": "用于解释 all-reduce 的张量聚合和全设备可见结果；训练中可对梯度求和或进一步求平均，但原文只直接描述相加聚合。",
+      "supportsClaims": [
+        "All-Reduce 是跨设备集合通信",
+        "它把张量聚合后提供给每个设备",
+        "板书的梯度聚合回传流程有官方机制依据"
+      ]
+    },
+    {
+      "evidenceId": "q115-evidence-05",
+      "sourceId": "tensorflow-multi-worker-training-q115",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/tutorials/distribute/multi_worker_with_keras?hl=en",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Choose the right strategy"
+      },
+      "excerpt": "If you are looking for multi-worker synchronous training without TPU, then tf.distribute.MultiWorkerMirroredStrategy is your choice.\nIt creates copies of all variables in the model's layers on each device across all workers.",
+      "excerptSha256": "sha256:99ab40d2708b6d1e2b6d94bfb8534b5d390c7b337752ea16a416539be1a552a2",
+      "sourceArtifactSha256": "sha256:95aff42101180ce2bfa8866408ceec0d0b9f542c455ff53ad0c5717f7f01cd97",
+      "localRelativePath": "data/ai-trainer-content/questions/q115/evidence/tensorflow-multi-worker-training.txt",
+      "retrievedAt": "2026-07-16T07:34:11.1251859+08:00",
+      "usageBoundary": "用于 MultiWorkerMirroredStrategy 的同步数据并行机制；变量副本不表示模型变量被切成多份，也不代表参数服务器集中保存变量。",
+      "supportsClaims": [
+        "MultiWorkerMirroredStrategy 用于多 worker 同步训练",
+        "模型变量副本存在于所有 worker 的设备上",
+        "同步数据并行与参数服务器架构需要区分"
+      ]
+    },
+    {
+      "evidenceId": "q115-evidence-06",
+      "sourceId": "tensorflow-multi-worker-training-q115",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/tutorials/distribute/multi_worker_with_keras?hl=en",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Multi-worker configuration — cluster with jobs and tasks"
+      },
+      "excerpt": "In TensorFlow, distributed training involves a 'cluster' with several jobs, and each of the jobs may have one or more 'task's.\nYou will need the TF_CONFIG configuration environment variable for training on multiple machines, each of which possibly has a different role.",
+      "excerptSha256": "sha256:ed31834fc2336ba10a7492063d676833eac3fe319085593a3742a27eee8b1e0d",
+      "sourceArtifactSha256": "sha256:95aff42101180ce2bfa8866408ceec0d0b9f542c455ff53ad0c5717f7f01cd97",
+      "localRelativePath": "data/ai-trainer-content/questions/q115/evidence/tensorflow-multi-worker-training.txt",
+      "retrievedAt": "2026-07-16T07:34:11.1251859+08:00",
+      "usageBoundary": "用于 cluster、job、task 和 TF_CONFIG 的角色层级；教程指出每台机器可能有不同角色，不能把机器、任务和设备当成同义词。",
+      "supportsClaims": [
+        "TensorFlow 分布式训练以 cluster 组织 jobs 和 tasks",
+        "TF_CONFIG 描述多机器集群配置",
+        "不同机器可能承担不同角色"
+      ]
+    },
+    {
+      "evidenceId": "q115-evidence-07",
+      "sourceId": "tensorflow-parameter-server-training-q115",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/tutorials/distribute/parameter_server_training?hl=en",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Overview — parameter server cluster"
+      },
+      "excerpt": "Parameter server training is a common data-parallel method to scale up model training on multiple machines.\nA parameter server training cluster consists of workers and parameter servers.",
+      "excerptSha256": "sha256:f1dd8f5cba70df722db06dca97ed03a4671b86e136a9349336316301637c41b4",
+      "sourceArtifactSha256": "sha256:7174c1d40313e671d2b362df31740ee9ac148b423060a82fe397dcc106e49f54",
+      "localRelativePath": "data/ai-trainer-content/questions/q115/evidence/tensorflow-parameter-server-training.txt",
+      "retrievedAt": "2026-07-16T07:34:11.1251859+08:00",
+      "usageBoundary": "用于参数服务器多机器数据并行、worker 与变量服务器分工；不把这一架构误写成 MultiWorkerMirroredStrategy 的默认结构。",
+      "supportsClaims": [
+        "参数服务器训练是常见的多机器数据并行方法",
+        "集群包含 workers 和 parameter servers",
+        "参数服务器训练属于数据并行方法"
+      ]
+    },
+    {
+      "evidenceId": "q115-evidence-08",
+      "sourceId": "tensorflow-parameter-server-training-q115",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/tutorials/distribute/parameter_server_training?hl=en",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Overview — asynchronous updates"
+      },
+      "excerpt": "By default, workers read and update these variables independently without synchronizing with each other.\nThis is why sometimes parameter server-style training is called asynchronous training.",
+      "excerptSha256": "sha256:0dad743b8378ba8f02ca0546da32e1662336e7c4194c7005efe8f9372d272814",
+      "sourceArtifactSha256": "sha256:7174c1d40313e671d2b362df31740ee9ac148b423060a82fe397dcc106e49f54",
+      "localRelativePath": "data/ai-trainer-content/questions/q115/evidence/tensorflow-parameter-server-training.txt",
+      "retrievedAt": "2026-07-16T07:34:11.1251859+08:00",
+      "usageBoundary": "用于默认参数服务器式训练的异步性质；sometimes 和 by default 都要求避免绝对化为所有参数服务器实现必然异步。",
+      "supportsClaims": [
+        "worker 默认可独立读取和更新变量",
+        "参数服务器式训练常被称为异步训练",
+        "同步 All-Reduce 与默认异步参数服务器需要区分"
+      ]
+    },
+    {
+      "evidenceId": "q115-evidence-09",
+      "sourceId": "tensorflow-parameter-server-training-q115",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/tutorials/distribute/parameter_server_training?hl=en",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "A cluster with jobs and tasks — coordinator responsibilities"
+      },
+      "excerpt": "The coordinator creates resources, dispatches training tasks, writes checkpoints, and deals with task failures.\nThe ClusterCoordinator object then dispatches the execution of these training steps to remote workers.",
+      "excerptSha256": "sha256:4aadc8db4ed7d6319b1f2b1d1039d707b30724c00f9b04bd71bc59cc8044d85f",
+      "sourceArtifactSha256": "sha256:7174c1d40313e671d2b362df31740ee9ac148b423060a82fe397dcc106e49f54",
+      "localRelativePath": "data/ai-trainer-content/questions/q115/evidence/tensorflow-parameter-server-training.txt",
+      "retrievedAt": "2026-07-16T07:34:11.1251859+08:00",
+      "usageBoundary": "用于 coordinator、worker、ps 的角色和调度职责；coordinator 调度远程步骤不等于它在同步数据并行中充当 All-Reduce 节点。",
+      "supportsClaims": [
+        "coordinator 负责资源、任务、检查点与失败处理",
+        "ClusterCoordinator 把训练步骤分发到远程 workers",
+        "调度职责与梯度集合通信不是同一角色"
+      ]
+    },
+    {
+      "evidenceId": "q115-evidence-10",
+      "sourceId": "tensorflow-dtensor-concepts-q115",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/guide/dtensor_overview?hl=en",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Overview"
+      },
+      "excerpt": "By decoupling the application from sharding directives, DTensor enables running the same application on a single device, multiple devices, or even multiple clients, while preserving its global semantics.",
+      "excerptSha256": "sha256:bd70859406e1c826d2e5f85483f59eb9482480c0e84da74e21be43ecc869d963",
+      "sourceArtifactSha256": "sha256:49f1ee3e1321a1b58a04750d5229c8e31e158df15f4f2c559a3b74919a06250b",
+      "localRelativePath": "data/ai-trainer-content/questions/q115/evidence/tensorflow-dtensor-concepts.txt",
+      "retrievedAt": "2026-07-16T07:34:11.1251859+08:00",
+      "usageBoundary": "用于程序和张量按分片指令跨设备/客户端运行的机制；DTensor 是分布式能力之一，不把它等同于整个 tf.distribute API。",
+      "supportsClaims": [
+        "DTensor 把分片指令与应用逻辑解耦",
+        "同一应用可运行在单设备、多设备或多客户端",
+        "跨设备执行可以保持全局语义"
+      ]
+    },
+    {
+      "evidenceId": "q115-evidence-11",
+      "sourceId": "tensorflow-dtensor-distributed-training-q115",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/tutorials/distribute/dtensor_ml_tutorial?hl=en",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Distributed training schemes"
+      },
+      "excerpt": "The example demonstrates three distributed training schemes: Data Parallel training, where the training samples are sharded (partitioned) to devices.\nModel Parallel training, where the model variables are sharded to devices.",
+      "excerptSha256": "sha256:4d16f70578c005de7d90dcf3ab59267b796bfad0367f80eb1336e65e1ec6eb28",
+      "sourceArtifactSha256": "sha256:ef4a9becdf083c60699b92a2392ead1f8bb599dfa8c85c1ef0c96e0119ec967a",
+      "localRelativePath": "data/ai-trainer-content/questions/q115/evidence/tensorflow-dtensor-distributed-training.txt",
+      "retrievedAt": "2026-07-16T07:34:11.1251859+08:00",
+      "usageBoundary": "用于三种分片对象的直接区别；数据并行、模型并行和空间并行都是分布式训练下位方案，不取代 A 的上位概念。",
+      "supportsClaims": [
+        "数据并行切分训练样本",
+        "模型并行切分模型变量",
+        "两种并行的关键区别是被分片对象"
+      ]
+    },
+    {
+      "evidenceId": "q115-evidence-12",
+      "sourceId": "tensorflow-data-pipeline-q115",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/guide/data_performance?hl=en",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Prefetching"
+      },
+      "excerpt": "Prefetching overlaps the preprocessing and model execution of a training step.\nWhile the model is executing training step s, the input pipeline is reading the data for step s+1.\nThe tf.data API provides the tf.data.Dataset.prefetch transformation.",
+      "excerptSha256": "sha256:9977c11c4e5d4d42bb5796b5d59b59af1caf30da5618727747242f1003a7d150",
+      "sourceArtifactSha256": "sha256:73f47cc1eb62404031424b741e2d376af8818167d21f671fc17205f0d4b99609",
+      "localRelativePath": "data/ai-trainer-content/questions/q115/evidence/tensorflow-data-pipeline-performance.txt",
+      "retrievedAt": "2026-07-16T07:34:11.1251859+08:00",
+      "usageBoundary": "用于流水线阶段重叠的 TensorFlow 官方例子；预取可发生在单机或分布式环境，不能由此把流水线当作多节点协同的总称。",
+      "supportsClaims": [
+        "预取会重叠前处理和模型执行",
+        "步骤 s 执行时可读取步骤 s+1 的数据",
+        "D 流水式计算描述的是阶段重叠而非上位分布式概念"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "多设备、多机器与分布式计算",
+        "teachingPurpose": "把官方 multiple GPUs、multiple machines、TPUs 直接映射到答案 A，同时修正跨平台与分布式混淆。",
+        "visualElement": "顶部以 GPU、联网服务器、TPU 三类图标汇入“多个 GPU / 多台机器 / TPU 协同”，再箭头指向绿色“分布式计算（A）”，右侧保留跨平台边界提示。"
+      },
+      {
+        "concept": "MultiWorkerMirroredStrategy 同步数据并行",
+        "teachingPurpose": "显示数据如何切分、模型如何复制以及每一步为何需要同步梯度。",
+        "visualElement": "左侧把全局 Batch 分成三份，分别送到 Worker 0/1/2 的 GPU 与相同模型副本，各自产生 g0/g1/g2。"
+      },
+      {
+        "concept": "Collective All-Reduce 梯度聚合",
+        "teachingPurpose": "说明同步分布式训练中的通信闭环，并避免把 coordinator 误画成梯度中央服务器。",
+        "visualElement": "三个局部梯度以粗箭头汇入独立圆形 All-Reduce 集合通信节点，聚合后的同步参数再返回全部副本。"
+      },
+      {
+        "concept": "ParameterServerStrategy 集群角色",
+        "teachingPurpose": "展示 TensorFlow 分布式训练的第二条架构路径，理解调度、计算和变量存储分工。",
+        "visualElement": "右上独立面板以 Coordinator 调度 Worker A/B，worker 读取并更新 Parameter Server 0/1 上的 θ 变量，并标注默认可异步。"
+      },
+      {
+        "concept": "数据并行与模型并行",
+        "teachingPurpose": "按被切分对象区分两个常见下位方案，关联 DTensor。",
+        "visualElement": "中右区域并列画出完整模型副本接收不同数据分片，以及一个大模型的层块被拆到设备 0/1/2；二者共同归入“分布式训练”。"
+      },
+      {
+        "concept": "流水线阶段重叠",
+        "teachingPurpose": "用时间轴排除 D，并说明流水线可以与分布式组合但不是其总称。",
+        "visualElement": "左下时间轴让 Stage 1 的步骤 s+1 预处理与 Stage 2 的步骤 s 模型执行重叠，旁注“流水线不是上位答案”。"
+      },
+      {
+        "concept": "四个选项的定义边界",
+        "teachingPurpose": "让学习者不仅记答案，还能逐项解释为何 B/C/D 不满足题目目标。",
+        "visualElement": "底部四张等宽卡仅将 A 置绿并打勾；B 标注非此处官方分类，C 标注无跨节点协同，D 标注只描述阶段重叠。"
+      },
+      {
+        "concept": "完整分布式训练记忆链",
+        "teachingPurpose": "把分片、计算、同步/更新和结果收束成一条可复述流程。",
+        "visualElement": "最底部以数据/模型分片 → 多 Worker/GPU 计算 → 同步聚合或参数服务器更新 → 同一训练结果的图标箭头链收束。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.tensorflow.org/guide/distributed_training?hl=en",
+          "decision": "rejected",
+          "reason": "官方指南可逐字证明多 GPU、多机器、TPU、同步/异步和 all-reduce，但页面没有一张图同时呈现两类集群架构、并行对象与四选项边界。"
+        },
+        {
+          "sourceUrl": "https://www.tensorflow.org/tutorials/distribute/multi_worker_with_keras?hl=en",
+          "decision": "rejected",
+          "reason": "官方教程完整描述 MultiWorkerMirroredStrategy 的数据分片和变量副本，却没有与 ParameterServerStrategy、模型并行、流水线和干扰项组成统一复习图。"
+        },
+        {
+          "sourceUrl": "https://www.tensorflow.org/tutorials/distribute/parameter_server_training?hl=en",
+          "decision": "rejected",
+          "reason": "官方教程提供 coordinator、worker、parameter server 的准确职责，但其局部架构无法单独承担同步 All-Reduce 路径及四选项对比。"
+        }
+      ],
+      "rejectionSummary": "权威文档能分别核验事实，却没有单张现成课件同时覆盖多设备定义、同步 All-Reduce、参数服务器、数据/模型并行、流水线和四个选项。依据六份官方材料生成统一板书，板书只负责教学表达，不作为事实来源。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "q115-tensorflow-distributed-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q115/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q115/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:f282c9f75ec237a738be775e077b4924952f4ee991d3a2187c8d2147d7ace573",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "hierarchy",
+        "entities",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q115-teaching.webp",
+    "publishedWebpSha256": "sha256:2f84e40a1f65aabd24ea65a0243adb31412fcb8dfdbac95d54fd9cb6bf25ad3f",
+    "instructionalSummary": "1600×1000 横版板书先用 GPU、多台机器和 TPU 协同锁定 A，再分别画出 MultiWorkerMirroredStrategy 的同步数据并行/All-Reduce 闭环与 ParameterServerStrategy 的 coordinator—worker—parameter server 角色链；中部按样本和模型变量的分片对象区分数据并行、模型并行，左下时间轴解释流水线阶段重叠，底部逐项排除 B/C/D。"
+  },
+  "createdAt": "2026-07-16T07:50:00.0000000+08:00"
+}

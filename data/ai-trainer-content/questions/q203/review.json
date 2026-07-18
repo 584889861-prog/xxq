@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 203,
+  "inputContentHash": "sha256:3ea178824aa5bc4c132c2f16da2b3d364251910bafa06dcec4f54bed59a7e1d2",
+  "authorAgent": "author:q203-region-annotation-era-boundary",
+  "reviewerAgent": "reviewer:q203-blind",
+  "reviewedContentHash": "sha256:36864c24c12422b717cc7209e229f1cb9a9e8dc3ec8c233875123d985ccc98e0",
+  "independentAnswerDocumentHash": "sha256:ab4cde9b7bd7b572404853bf95d423e3323e1b0d5acc8a0cb95a3eb3dffa35db",
+  "independentAnswer": "A",
+  "authorProposedAnswer": null,
+  "answerComparison": "ambiguous",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "正式500题库、封存盲答与分析均绑定第203题输入哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "题号、区域标注方式题干、四项与历史A一致。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "作者、盲答、教材定位、现代工具检索和写后复核身份分离。"},
+    "optionCoverageComplete": {"passed": true, "notes": "手动、自动、半自动和人工智能分类维度均逐项核验。"},
+    "terminologyComplete": {"passed": true, "notes": "手动、预标注、人机协同、提示式分割及时效歧义均含定义、机制与边界。"},
+    "evidenceTraceable": {"passed": true, "notes": "出版社书目、CVAT、Label Studio和ICCV论文均含URL、定位、短摘录与SHA-256。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "出版社仅定位2021课程；现代官方资料直接证明自动预标注和人工复核修正已存在。"},
+    "visualConceptBound": {"passed": true, "notes": "图绑定时代轴、三种工作流、人机闭环、风险与场景决策树。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "1600×1000源PNG、提示词、WebP和声明哈希一致。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "图未把A或C伪装成跨场景事实，历史答案和开放语义裁决均明确。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "历史与盲答A保留；作者、复核和计分答案因时效与场景不唯一而置空。"},
+    "correctionAuditComplete": {"passed": true, "notes": "未宣称改答；历史A与不计分裁决都有记录。"},
+    "noUnsafeContent": {"passed": true, "notes": "示例图使用通用车辆与虚构任务列表，不含真实个人数据、凭据或内部端点。"}
+  },
+  "findings": [
+    {
+      "code": "TEMPORAL_AND_SCENARIO_AMBIGUITY",
+      "message": "‘现在主要是’缺少年份、行业、模型可用性和占比证据；A、B、C会随项目条件变化。",
+      "severity": "minor",
+      "requiredAction": "保持gradingAnswer为null；若修题，应限定‘按2021教材传统项目口径’或改问三种工作流的区别。"
+    },
+    {
+      "code": "OPTION_D_TAXONOMY_MISMATCH",
+      "message": "D人工智能是技术来源，A/B/C是操作自动化程度，选项分类轴不一致。",
+      "severity": "minor",
+      "requiredAction": "未来修题时统一选项维度。"
+    }
+  ],
+  "verdict": {
+    "status": "ambiguous",
+    "gradingAnswer": null,
+    "reason": "A可保留为2021教材传统口径，但2026官方工具链已同时支持自动预标注和人机协同；题干无场景与统计，不能唯一计A或擅改C。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-17T16:25:00+08:00"
+}

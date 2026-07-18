@@ -1,0 +1,15 @@
+Source: CS229 Lecture Notes
+Authors: Andrew Ng; updated by Tengyu Ma
+Publisher: Stanford University
+URL: https://cs229.stanford.edu/notes2022fall/main_notes.pdf
+Locator: PDF physical pages 117–118, section 8.3 “The Bias-Complexity Tradeoff”
+Retrieved: 2026-07-16T06:26:23.9631144+08:00
+
+Exact excerpts:
+1. We call this process empirical risk minimization (ERM), and the resulting hypothesis output by the learning algorithm is ĥ = h_{θ̂}.
+2. Empirical risk minimization can now be thought of as a minimization over the class of functions H, in which the learning algorithm picks the hypothesis:
+3. ĥ = arg min_{h∈H} ε̂(h)
+4. H is just a set of k functions mapping from X to {0, 1}, and empirical risk minimization selects ĥ to be whichever of these k functions has the smallest training error.
+
+Transcription note: PDF 中的断行公式、帽号与上下标已规范为 plain Unicode；第4条从有限假设类语境中截取，省略前一句对 H={h_1,...,h_k} 的重复介绍，未改写引文措辞。
+Use boundary: 用于交叉确认函数类 H、最小化选择准则、学习算法动作和输出假设的关系。二分类有限 H 是教学实例，不把所有模型限制为 X→{0,1} 的函数，也不把经验风险最小化当作所有统计学习策略的唯一形式。

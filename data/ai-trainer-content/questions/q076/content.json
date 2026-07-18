@@ -1,0 +1,553 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 76,
+  "inputContentHash": "sha256:e2b089eb22bf42e0dddefe59e1093b197a45e30fb28d48f3b1b0e4f09b0752e3",
+  "authorAgent": "author:q076-transformation-tools-research",
+  "reviewerAgent": "reviewer:q076-fresh-blind-20260716",
+  "adjudicatorAgent": "adjudicator:q076-third-party-product-scope-20260716",
+  "status": "ambiguous",
+  "originalAnswer": "B",
+  "authorAnswer": null,
+  "reviewerAnswer": "B",
+  "finalAnswer": null,
+  "gradingAnswer": null,
+  "correction": {
+    "required": false,
+    "originalAnswer": "B",
+    "newAnswer": null,
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "人工智能训练师综合知识",
+    "knowledgePoint": "数据整合工具与转换工程对象模型",
+    "secondaryChapter": "数据集成工具对象模型",
+    "difficulty": "中等",
+    "tags": [
+      "人工智能训练师初赛",
+      "数据整合",
+      "ETL",
+      "Kettle",
+      "Informatica",
+      "Oracle GoldenGate",
+      "DataPipeline",
+      "题目疑义"
+    ]
+  },
+  "explanation": {
+    "examPoint": "区分数据整合产品的能力集合、正式设计对象和执行编排对象；识别 PDI Transformation、Informatica Mapping、DataPipeline 数据任务以及 GoldenGate Extract/Replicat 不是同名对象，并审查单选题是否给出了足以唯一定位产品和初始操作的限定。",
+    "reasoningSteps": [
+      "先审题面：题干问“在什么工具中最先操作”，但没有给出产品课程、客户端、版本、菜单路径或前后步骤。“转换工程”也不是四个产品共同采用的统一正式对象名，因此不能先把它默认为 Kettle Transformation 再反推 B。",
+      "再拆层级：数据整合需求是业务目标；Transformation、Mapping、数据任务、Extract/Replicat 是不同产品里的设计或运行对象；Spoon、Designer、Workflow Manager 等才是界面或客户端。产品、客户端、设计对象与执行对象必须分别比较。",
+      "核对 B：PDI 官方把 Transformation 定义为由 Steps 组成的逻辑任务网络和数据流，Spoon 中开发的 Transformation 保存为 KTR。若教材前文已经限定 Kettle/PDI/Spoon，“转换工程”很可能是对 Transformation 的中文化称呼，B 因而是合理预期。",
+      "核对 D：Informatica 官方把 Mapping 定义为由源、目标和 Transformation objects 连接而成的转换规则与数据流，并明确称创建 Mapping 是源到目标数据移动流程的第一步。Session 基于 Mapping，Workflow 再连接任务，所以 D 同样能够建立和运行转换工程。",
+      "核对 A：DataPipeline 官方定位为企业级数据融合平台，可管理异构节点的实时同步和批量处理任务，提供链路定义、数据映射和数据任务。它的正式对象名不是 PDI Transformation，但能力上不能被排除。",
+      "核对 C：GoldenGate 的主要识别特征是日志型 CDC 和事务复制，设计与运行对象通常是 Extract、Trail、Replicat；但官方也把持续转换与加载列入平台能力，并明确说明 Extract 或 Replicat 可通过 COLMAP 执行数据转换。因此 C 是词面较弱的候选，不是完全不具备转换能力。",
+      "回到唯一性：若判据是“哪个产品的正式对象直接叫 Transformation”，B 最贴合；若判据是“哪个产品能创建数据转换或整合逻辑”，A、B、C、D 均有对应能力；若判据是“哪个产品把创建转换逻辑称为第一步”，D 的官方 Mapping 文档也有直接表述。当前题面没有选择其中任何判据。",
+      "可计分修复必须补限定，例如“在 Pentaho Data Integration 的 Spoon 客户端中，新建 Transformation 使用的是哪一产品工具？”才可稳定选 B；若要比较产品定位，则应明确问正式对象名、主要用途或具体流程，而不是使用未定义的“转换工程”和“最先操作”。"
+    ],
+    "terminology": [
+      {
+        "term": "转换工程",
+        "definition": "当前题干使用的中文表述，可能指某产品中的具体转换设计对象，也可能泛指从源到目标的数据转换与整合工程。",
+        "mechanism": "作为专名时应能映射到具体产品对象、文件格式和客户端；作为泛称时则可由多个产品用不同对象组合实现。",
+        "boundary": "四家官方文档没有共享一个统一名为“转换工程”的跨产品对象。题干不说明它是 PDI Transformation 的教材译称时，不能据名称唯一定位 Kettle。",
+        "relatedConcepts": [
+          "数据整合",
+          "ETL",
+          "设计对象",
+          "术语消歧"
+        ]
+      },
+      {
+        "term": "Kettle、PDI 与 Spoon",
+        "definition": "Kettle 是 Pentaho Data Integration 的常用名称；PDI 是产品体系，Spoon 是其图形客户端，Transformation 是客户端中开发的数据流对象。",
+        "mechanism": "用户在 Spoon 中把 Steps 放入 Transformation 并用 Hops 连接，形成数据流，随后保存为 KTR 并运行或由 Job 调用。",
+        "boundary": "产品名、客户端名、Transformation 对象和 KTR 文件不是同一层级。选项 B 写 Kettle，而题干问“转换工程”，只有在课程已隐含 PDI 时才能完成这层映射。",
+        "relatedConcepts": [
+          "Transformation",
+          "Steps",
+          "KTR",
+          "Spoon"
+        ]
+      },
+      {
+        "term": "PDI Transformation",
+        "definition": "由一组逻辑 Steps 构成的 PDI 数据流对象，用于读取、转换并输出数据。",
+        "mechanism": "每个 Step 执行输入、过滤、计算、排序、加载等单项活动，Hops 传递行数据，Transformation 组合这些配置形成有向数据流。",
+        "boundary": "Transformation 是 PDI 的正式对象名，不等同于 PDI Job，也不能把其他厂商的 Mapping、数据任务或复制进程统称为同一个对象。",
+        "relatedConcepts": [
+          "data flow",
+          "Steps",
+          "Hops",
+          "Job"
+        ]
+      },
+      {
+        "term": "Informatica Mapping、Session 与 Workflow",
+        "definition": "Mapping 承载源、目标和 Transformation objects 形成的数据流规则；Session 是运行 Mapping 的任务；Workflow 连接、排序和控制 Session 等任务。",
+        "mechanism": "Designer 创建 Mapping，Workflow Manager 基于 Mapping 创建 Session，再用条件链接把任务组成 Workflow，Integration Service 按这些元数据执行。",
+        "boundary": "Mapping、Transformation object、Session 和 Workflow 是四个层级。它们证明 Informatica 能建立转换工程，却不能被压缩成一个叫 Transformation 的文件对象。",
+        "relatedConcepts": [
+          "Mapping Designer",
+          "Transformation object",
+          "Session",
+          "Workflow Manager"
+        ]
+      },
+      {
+        "term": "Oracle GoldenGate Extract 与 Replicat",
+        "definition": "Extract 负责从源端捕获变更，Trail 保存传输中的变更记录，Replicat 将记录应用到目标；MAP、COLMAP 等参数可承载映射和列转换。",
+        "mechanism": "GoldenGate 从事务日志持续捕获 DML 或 DDL，经 Trail 传输，并由 Replicat 应用；Extract 或 Replicat 可执行数据测试和转换。",
+        "boundary": "GoldenGate 的首要产品心智仍是 CDC、事务复制和低延迟数据管道。具有转换能力不代表它的核心设计对象叫 Transformation，也不代表所有传统批量 ETL 场景优先选它。",
+        "relatedConcepts": [
+          "CDC",
+          "Trail",
+          "MAP",
+          "COLMAP"
+        ]
+      },
+      {
+        "term": "DataPipeline 数据映射与数据任务",
+        "definition": "DataPipeline 用数据节点描述源与目标，通过数据映射关联异构结构，再以数据任务运行实时或批量数据融合链路。",
+        "mechanism": "用户选择或注册数据节点，配置链路与语义映射，创建数据任务并设置同步策略，平台负责采集、清洗、融合和加载。",
+        "boundary": "这些对象证明 A 有转换和整合能力，但对象名称、配置粒度和运行机制不同于 PDI Transformation，也不能仅凭产品名判断“最先操作”步骤。",
+        "relatedConcepts": [
+          "数据节点",
+          "数据映射",
+          "数据任务",
+          "批流一体"
+        ]
+      },
+      {
+        "term": "产品能力与对象名称",
+        "definition": "产品能力回答能否完成数据集成、转换、复制或编排；对象名称回答这些能力在特定产品中由什么配置实体承载。",
+        "mechanism": "不同产品可能用 Transformation、Mapping、数据任务、Extract/Replicat 等不同对象实现相近目标，再由各自客户端和运行服务执行。",
+        "boundary": "能力有交集不意味着对象同名；对象名最贴合也不意味着产品能力唯一。单选题必须明确比较维度，才能从四项中形成排他答案。",
+        "relatedConcepts": [
+          "能力集合",
+          "对象模型",
+          "产品定位",
+          "单选唯一性"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "partially-correct",
+        "reason": "DataPipeline 是正式的数据融合平台，具有数据节点、数据映射、链路定义和数据任务，能完成实时与批量数据整合。A 的不足只在于其对象不叫 PDI Transformation；若题干比较一般转换能力或工程构建，不能排除 A。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "partially-correct",
+        "reason": "Kettle/PDI 的正式设计对象直接叫 Transformation，由 Steps 构成并保存为 KTR，Spoon 用于开发它，因此 B 是教材语境下最强预期。当前题干未限定 Kettle/PDI/Spoon，B 的成立依赖未写出的课程上下文，不能作为严格唯一计分答案。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "partially-correct",
+        "reason": "Oracle GoldenGate 主要用于日志型 CDC、事务复制和实时数据管道，词面上不如 B 接近“Transformation 工程”；但官方明确支持持续转换与加载，Extract 或 Replicat 还能通过 COLMAP 执行转换，不能说 C 与转换工程无关。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "partially-correct",
+        "reason": "Informatica PowerCenter 用 Mapping 承载 Transformation objects 和数据流规则，Session 运行 Mapping，Workflow 负责编排。官方还明确称创建 Mapping 是源到目标数据移动流程的第一步，因此 D 在一般数据转换工程语境中是实质候选。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "ETL 与 ELT 数据流",
+      "Pentaho Data Integration Transformation 与 Job",
+      "Spoon、Pan 与 Kitchen 的角色",
+      "Informatica Mapping、Session 与 Workflow",
+      "Oracle GoldenGate CDC、Extract、Trail 与 Replicat",
+      "DataPipeline 数据节点、映射与任务",
+      "数据集成产品的设计对象与运行对象",
+      "单选题的产品语境与术语唯一性"
+    ],
+    "commonPitfalls": [
+      "看到中文“转换工程”就直接按字面联想到 PDI Transformation，却不检查题干是否限定 Kettle 或 Spoon。",
+      "把产品、客户端、设计对象、文件格式和执行编排对象混为一层，例如把 Kettle、Spoon、Transformation 与 KTR 当作同义词。",
+      "认为对象名不同就表示产品没有转换能力，忽略 Informatica Mapping、DataPipeline 数据任务和 GoldenGate COLMAP 的正式能力。",
+      "只按产品最典型定位排除 GoldenGate，误把“主要用于 CDC 与复制”扩大成“不能进行任何转换”。",
+      "看到官方文档中出现 first step 就忽略其对象和流程语境；Informatica 的 first step 指创建 Mapping，不是对全部产品的统一步骤。",
+      "用教材答案反推题目缺失的上下文，把合理预期误写成产品无关的严格唯一结论。"
+    ],
+    "memoryAid": "先问三层：在哪个产品或客户端，创建的正式对象叫什么，接下来由什么对象执行或编排。PDI 是 Transformation→Steps→KTR；Informatica 是 Mapping→Session→Workflow；DataPipeline 是节点→映射→任务；GoldenGate 是 Extract→Trail→Replicat。能力可重叠，对象名不能混用。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q076-evidence-01",
+      "sourceId": "pentaho-pdi-transformation-object-q076",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/basic-concepts-of-pdi",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Transformations"
+      },
+      "excerpt": "A transformation is a network of logical tasks called steps. Transformations are essentially data flows.",
+      "excerptSha256": "sha256:da5b558fab1002de88dd70a9c52fe198604f187ae16acbaa995323a0e04d5d0d",
+      "sourceArtifactSha256": "sha256:519ab53ad2c46fcd7159ac0e40cfe7a438f3f3a8f7932f685349ed4dd9442c24",
+      "localRelativePath": "data/ai-trainer-content/questions/q076/evidence/pentaho-pdi-basic-concepts.md",
+      "retrievedAt": "2026-07-16T00:58:38+08:00",
+      "usageBoundary": "用于确认 PDI Transformation 的正式定义和数据流属性；不能据此把任何产品无关的中文“转换工程”都唯一解释为 PDI。",
+      "supportsClaims": [
+        "Kettle/PDI 的正式设计对象叫 Transformation",
+        "Transformation 由 Steps 构成并表示数据流"
+      ]
+    },
+    {
+      "evidenceId": "q076-evidence-02",
+      "sourceId": "pentaho-pdi-spoon-transformations-q076",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/10.2-data-integration/data-integration-perspective-in-the-pdi-client/work-with-transformations-cp",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Work with transformations"
+      },
+      "excerpt": "The steps used in your transformations define the individual ETL activities. The transformations containing your steps are stored in KTR files.",
+      "excerptSha256": "sha256:991c09d1837d626dce7ae79503695d617c9b49071d2c17e252c98e07e7bc6af2",
+      "sourceArtifactSha256": "sha256:2485f8942b29d79166f83b71b0a8eb54fe92ade9982b1f65114ba25e898ec46c",
+      "localRelativePath": "data/ai-trainer-content/questions/q076/evidence/pentaho-pdi-work-with-transformations.md",
+      "retrievedAt": "2026-07-16T00:58:38+08:00",
+      "usageBoundary": "用于确认 PDI 中 Steps、Transformation 和 KTR 的对象关系；页面同时提到 Spoon，但不证明题干已给出 Spoon 语境。",
+      "supportsClaims": [
+        "PDI Transformation 中的 Steps 定义具体 ETL 活动",
+        "Transformation 可保存为 KTR 文件"
+      ]
+    },
+    {
+      "evidenceId": "q076-evidence-03",
+      "sourceId": "informatica-powercenter-designer-q076",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.informatica.com/content/dam/source/GUID-B/GUID-B54ED1F4-60B8-4F11-8E22-48C4BECE109A/34/en/PC_1056_DesignerGuide_en.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 108,
+        "sectionTitle": "Mappings Overview"
+      },
+      "excerpt": "A mapping is a set of source and target definitions linked by transformation objects that define the rules for data transformation. Mappings represent the data flow between sources and targets.",
+      "excerptSha256": "sha256:37f9598c8522ae5abca7fdb5a8033e3f7c42aad04f22a23ed1e33d0d5f133745",
+      "sourceArtifactSha256": "sha256:2703fb1db265b0026acd70c38dddcaae13d1a78ae0ade3795a8102125cd75a62",
+      "localRelativePath": "data/ai-trainer-content/questions/q076/evidence/informatica-powercenter-designer-guide.pdf",
+      "retrievedAt": "2026-07-16T00:58:38+08:00",
+      "usageBoundary": "用于确认 PowerCenter Mapping 承载 Transformation objects 和转换规则；对象模型限定于该 PowerCenter 版本，不代表所有 Informatica 产品完全相同。",
+      "supportsClaims": [
+        "Informatica Mapping 能定义数据转换规则",
+        "Mapping 表示源与目标之间的数据流"
+      ]
+    },
+    {
+      "evidenceId": "q076-evidence-04",
+      "sourceId": "informatica-powercenter-designer-q076",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.informatica.com/content/dam/source/GUID-B/GUID-B54ED1F4-60B8-4F11-8E22-48C4BECE109A/34/en/PC_1056_DesignerGuide_en.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 110,
+        "sectionTitle": "Creating a Mapping"
+      },
+      "excerpt": "The first step in the process of moving data between sources and targets is to create a mapping in the Mapping Designer.",
+      "excerptSha256": "sha256:0b7314101fffd142ee3b60e4d40cbf1449afd7d95d0ad99a83fb8d4133d77c1a",
+      "sourceArtifactSha256": "sha256:2703fb1db265b0026acd70c38dddcaae13d1a78ae0ade3795a8102125cd75a62",
+      "localRelativePath": "data/ai-trainer-content/questions/q076/evidence/informatica-powercenter-designer-guide.pdf",
+      "retrievedAt": "2026-07-16T00:58:38+08:00",
+      "usageBoundary": "first step 只针对 PowerCenter 源到目标数据移动流程和 Mapping Designer，不外推为所有数据整合产品的共同首步。",
+      "supportsClaims": [
+        "PowerCenter 官方把创建 Mapping 称为数据移动流程第一步",
+        "D 在题干未限定产品时构成实质候选"
+      ]
+    },
+    {
+      "evidenceId": "q076-evidence-05",
+      "sourceId": "informatica-powercenter-workflow-q076",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.informatica.com/content/dam/source/GUID-7/GUID-7D547585-D0CF-4692-9CB1-9AEF344711E5/30/en/PC_102HF2_WorkflowBasicsGuide_en.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 17,
+        "sectionTitle": "Workflow Manager Tools"
+      },
+      "excerpt": "To create a workflow, you first create tasks such as a session, which contains the mapping you build in the Designer. You then connect tasks with conditional links to specify the order of execution for the tasks you created.",
+      "excerptSha256": "sha256:391ca38a623a79f813d21fe9a0f14199d4d84c1e7fe48f01e322f50b0e61da72",
+      "sourceArtifactSha256": "sha256:e57b70c1c4c1f1c38e3c6d377580031d996a95bac2770dc831ce1c9e65945acc",
+      "localRelativePath": "data/ai-trainer-content/questions/q076/evidence/informatica-powercenter-workflow-basics.pdf",
+      "retrievedAt": "2026-07-16T00:58:38+08:00",
+      "usageBoundary": "用于说明 PowerCenter 的 Mapping、Session 与 Workflow 层级；不把 Workflow 本身等同于数据转换规则。",
+      "supportsClaims": [
+        "PowerCenter Session 包含 Designer 中构建的 Mapping",
+        "Workflow 用条件链接规定任务执行顺序"
+      ]
+    },
+    {
+      "evidenceId": "q076-evidence-06",
+      "sourceId": "informatica-powercenter-workflow-q076",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.informatica.com/content/dam/source/GUID-7/GUID-7D547585-D0CF-4692-9CB1-9AEF344711E5/30/en/PC_102HF2_WorkflowBasicsGuide_en.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 37,
+        "sectionTitle": "Step 2. Create a Session"
+      },
+      "excerpt": "In the second step of the Workflow Wizard, you create a session based on a mapping. You can add tasks later in the Workflow Designer workspace.",
+      "excerptSha256": "sha256:a15fe2899936737bdb65a9fd398980f1c20448ab0886313f5b11b98e085879b2",
+      "sourceArtifactSha256": "sha256:e57b70c1c4c1f1c38e3c6d377580031d996a95bac2770dc831ce1c9e65945acc",
+      "localRelativePath": "data/ai-trainer-content/questions/q076/evidence/informatica-powercenter-workflow-basics.pdf",
+      "retrievedAt": "2026-07-16T00:58:38+08:00",
+      "usageBoundary": "该步骤位于 PowerCenter Workflow Wizard 内，证明 Session 基于 Mapping；不能把这里的第二步误作跨产品统一顺序。",
+      "supportsClaims": [
+        "PowerCenter Session 基于 Mapping 创建",
+        "转换设计与执行编排是不同对象层"
+      ]
+    },
+    {
+      "evidenceId": "q076-evidence-07",
+      "sourceId": "oracle-goldengate-overview-q076",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.oracle.com/en/database/goldengate/core/26/coredoc/overview-oracle-goldengate.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "About Oracle GoldenGate"
+      },
+      "excerpt": "The Oracle GoldenGate platform excels at change data capture (CDC), transactional data replication, data ingestion, data pipelines for continuous transformation and loading (CTL), and a wide variety of analytics on streaming data.",
+      "excerptSha256": "sha256:8484e4b2fb3555db02dd3795cd4a0141bd5ef5a794e33da343d86efabcaf62e7",
+      "sourceArtifactSha256": "sha256:4cba09a904aa9bdb352dc3177c8911e3878e4c28bbec6fa632b2ccb201cf4760",
+      "localRelativePath": "data/ai-trainer-content/questions/q076/evidence/oracle-goldengate-overview.html",
+      "retrievedAt": "2026-07-16T00:58:38+08:00",
+      "usageBoundary": "用于确认 GoldenGate 的主要定位和持续转换加载能力集合；不据此把它等同为传统批量 ETL 或 PDI Transformation。",
+      "supportsClaims": [
+        "GoldenGate 主要覆盖 CDC 与事务复制",
+        "GoldenGate 平台也包含持续转换与加载数据管道"
+      ]
+    },
+    {
+      "evidenceId": "q076-evidence-08",
+      "sourceId": "oracle-goldengate-transformations-q076",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.oracle.com/en/database/goldengate/core/26/coredoc/administer-mapping-and-manipulating-data.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Testing and Transforming Data"
+      },
+      "excerpt": "Data testing and transformation can be performed by either Extract or Replicat and is implemented by using the Oracle GoldenGate built-in column-conversion functions within a COLMAP clause of a TABLE or MAP statement.",
+      "excerptSha256": "sha256:abea6e8a64f9404c474680893e6d8beaa87d638041283012a00db7579f292a5d",
+      "sourceArtifactSha256": "sha256:048c79b682dea00d42bc46e95b0cbab7326a666046c6f4a5992aed14b446e351",
+      "localRelativePath": "data/ai-trainer-content/questions/q076/evidence/oracle-goldengate-mapping-transforming.html",
+      "retrievedAt": "2026-07-16T00:58:38+08:00",
+      "usageBoundary": "用于确认 Extract 或 Replicat 的内建列转换机制；不表示 GoldenGate 的设计对象名为 Transformation，也不覆盖所有复杂 ETL 变换。",
+      "supportsClaims": [
+        "GoldenGate 的 Extract 或 Replicat 可执行数据转换",
+        "COLMAP、TABLE 与 MAP 承载列映射和转换配置"
+      ]
+    },
+    {
+      "evidenceId": "q076-evidence-09",
+      "sourceId": "datapipeline-415-integration-q076",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.datapipeline.com/v4.15/ezlshku7ygi8rigg/vbof36qmw1kr65gv/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "1.1 产品概览"
+      },
+      "excerpt": "DataPipeline 数据融合产品致力于为用户提供企业级数据融合解决方案，为用户提供统一的平台，同时管理异构数据节点的实时同步与批量数据处理任务",
+      "excerptSha256": "sha256:a86cc44e169bc2e1855dba36a4793615ed601f33fbac29f1e051a3ff44a657b5",
+      "sourceArtifactSha256": "sha256:a09830d68896b811dc9078fa6e0ef9807cafebe84cadc6562fe2188b481512bd",
+      "localRelativePath": "data/ai-trainer-content/questions/q076/evidence/datapipeline-415-product-overview.html",
+      "retrievedAt": "2026-07-16T00:58:38+08:00",
+      "usageBoundary": "用于确认 DataPipeline 的数据融合、实时同步与批量任务定位；不说明其正式对象与 PDI Transformation 同名。",
+      "supportsClaims": [
+        "DataPipeline 是企业级数据融合平台",
+        "DataPipeline 管理实时同步与批量数据处理任务"
+      ]
+    },
+    {
+      "evidenceId": "q076-evidence-10",
+      "sourceId": "datapipeline-product-capabilities-q076",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.datapipeline.com/productDetail/product",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "配置式 敏捷管理"
+      },
+      "excerpt": "配置式链路定义，无代码任务构建，丰富策略应对复杂场景需求，大大缩短数据交付周期。",
+      "excerptSha256": "sha256:430ea8e9fafbfe025763724f5a9545675914e0194e2c39b0a27ceb62c661f61e",
+      "sourceArtifactSha256": "sha256:447c597d7228331c65b00e19bf0eb33d859f9c44d82e8ac58e7053eeb0aaa025",
+      "localRelativePath": "data/ai-trainer-content/questions/q076/evidence/datapipeline-product-page.html",
+      "retrievedAt": "2026-07-16T00:58:38+08:00",
+      "usageBoundary": "用于确认 DataPipeline 可定义链路并构建任务；无代码是产品页的能力表述，不外推为所有复杂场景均不需要脚本。",
+      "supportsClaims": [
+        "DataPipeline 支持配置式链路定义",
+        "DataPipeline 支持任务构建"
+      ]
+    },
+    {
+      "evidenceId": "q076-evidence-11",
+      "sourceId": "datapipeline-product-capabilities-q076",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.datapipeline.com/productDetail/product",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "自动映射"
+      },
+      "excerpt": "支持一对多、多对一数据映射，支持异构数据之间丰富的语义映射策略。",
+      "excerptSha256": "sha256:05abf2d8afc42043fd73bf8961b5d1a9787ecd3ce394eea056fdc1663a424a14",
+      "sourceArtifactSha256": "sha256:447c597d7228331c65b00e19bf0eb33d859f9c44d82e8ac58e7053eeb0aaa025",
+      "localRelativePath": "data/ai-trainer-content/questions/q076/evidence/datapipeline-product-page.html",
+      "retrievedAt": "2026-07-16T00:58:38+08:00",
+      "usageBoundary": "用于确认 DataPipeline 的数据映射能力；映射策略不等同于 PDI Transformation 对象，也不证明题干的首步顺序。",
+      "supportsClaims": [
+        "DataPipeline 支持一对多和多对一数据映射",
+        "A 具备构建异构数据转换关系的能力"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "转换工程判断主链",
+        "teachingPurpose": "先把业务需求、产品内设计对象和执行编排分成三层，避免用一个模糊词跨层选产品。",
+        "visualElement": "板书顶部以转换需求→产品内的设计对象→执行或编排画出横向主流程，并用粗箭头标示先后关系。"
+      },
+      {
+        "concept": "四产品对象模型对比",
+        "teachingPurpose": "逐项对齐四个选项真正使用的对象名和层级，说明不同产品都能承载数据整合但命名不同。",
+        "visualElement": "中央四张等宽卡分别展示 DataPipeline 的节点→映射→任务、PDI 的 Transformation→Steps→KTR、GoldenGate 的 Extract→Trail→Replicat、PowerCenter 的 Mapping→Session→Workflow。"
+      },
+      {
+        "concept": "能力交集与术语差异",
+        "teachingPurpose": "防止把能做转换误写成对象同名，也防止把名称最贴近误写成能力唯一。",
+        "visualElement": "四卡下方以双向箭头连接“均可完成数据转换或集成逻辑”和“正式对象名与层级术语不同”，再用结论条写能力有交集不等于对象名称相同。"
+      },
+      {
+        "concept": "B 的教材语境预期",
+        "teachingPurpose": "保留原答案为什么看起来合理，同时明确它依赖 Kettle/PDI/Spoon 的隐含上下文。",
+        "visualElement": "B 卡用青色边框轻度突出，在 Transformation、Steps、KTR 下标注教材词面最贴近“转换工程”，但不使用正确对号。"
+      },
+      {
+        "concept": "题干缺失限定",
+        "teachingPurpose": "把疑义来源具体化为可修题的三个字段，而不是笼统说题目不严谨。",
+        "visualElement": "底部左侧橙色框列出未限定产品或客户端、未定义转换工程、未说明最先操作的界面与步骤。"
+      },
+      {
+        "concept": "当前计分状态",
+        "teachingPurpose": "区分历史答案、教材预期和当前严格计分结论。",
+        "visualElement": "底部右侧青色判定框写 B 是教材语境预期，当前题面不构成严格唯一答案，并由题干缺失限定框箭头指向该结论。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/basic-concepts-of-pdi",
+          "decision": "rejected",
+          "reason": "Pentaho 官方页面能定义 Transformation、Steps 和数据流，但不能单图对比 DataPipeline、GoldenGate 与 Informatica 的对象层级，也不能呈现当前题干缺失的限定。"
+        },
+        {
+          "sourceUrl": "https://docs.informatica.com/content/dam/source/GUID-B/GUID-B54ED1F4-60B8-4F11-8E22-48C4BECE109A/34/en/PC_1056_DesignerGuide_en.pdf",
+          "decision": "rejected",
+          "reason": "Informatica 官方指南提供 Mapping 与 Transformation objects 的权威文字和界面章节，但只覆盖单一产品，不能承担四选项能力与对象名称对比。"
+        },
+        {
+          "sourceUrl": "https://docs.oracle.com/en/database/goldengate/core/26/coredoc/overview-oracle-goldengate.html",
+          "decision": "rejected",
+          "reason": "Oracle 官方概览可证明 GoldenGate 的 CDC、复制和持续转换加载能力，却没有与其他三项并列的课程化对象关系图。"
+        },
+        {
+          "sourceUrl": "https://www.datapipeline.com/productDetail/product",
+          "decision": "rejected",
+          "reason": "DataPipeline 官方产品页包含链路、映射与任务信息，但现有产品图不解释 PDI、PowerCenter 和 GoldenGate 的对象命名差异，也不呈现单选疑义。"
+        }
+      ],
+      "rejectionSummary": "四家一手资料分别定义各自产品定位与设计对象，但不存在一张可合法复用的图同时展示需求到对象到执行的主链、四项对象模型、能力交集、B 的教材语境和题干三项缺失限定，因此生成专用 1600×1000 横版板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q076/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q076/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:98b0e143ab8bb5c2f6e62d25eaf77f5d8a8859b7514851be9067e0ca75000c92",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "hierarchy",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q076-teaching.webp",
+    "publishedWebpSha256": "sha256:9daacb76069b8a83f8ab4312d0fa103ee5ea52ae4eeea6c79acf38d71f75cd58",
+    "instructionalSummary": "板书先把转换需求、产品内设计对象和执行编排分层，再并排展示 DataPipeline、Kettle/PDI、GoldenGate 与 Informatica PowerCenter 的正式对象链；随后用能力交集不等于对象同名解释四项均有对应能力，最后列出产品或客户端、转换工程定义、最先操作界面与步骤三项缺失限定，明确 B 只是教材语境预期，当前题面不构成严格唯一答案。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "作者分析与封存盲答登记了相同的 inputContentHash，且均对应第076题输入快照。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "作者分析、封存盲答、11 条证据编号及全部本地资产均归属于第076题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者为 author:q076-transformation-tools-research，复核者为 reviewer:q076-fresh-blind-20260716，身份明确分离。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A、B、C、D 四个选项均有独立分析，并分别核对 DataPipeline、Kettle/PDI、Oracle GoldenGate 与 Informatica PowerCenter 的产品定位和对象模型。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "解析区分了产品、客户端、设计对象、文件格式和执行编排对象，并说明 Transformation、Mapping、数据任务、Extract/Replicat 的层级边界。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "11 条证据均能追溯到来源目录中的 8 个官方产品工件；本地工件、短摘录和目录哈希全部一致。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "Pentaho 证据支持 B 的 Transformation、Steps、KTR 对象链；Informatica 证据支持 Mapping、Session、Workflow 及 first step；DataPipeline 与 GoldenGate 证据分别支持映射任务能力和转换能力边界。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书把转换需求、产品内设计对象、执行或编排分层，并把四项对象链、能力交集、题干缺失限定与歧义判定逐一绑定。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "PNG 源图与发布 WebP 均为 1600×1000，文件格式、路径和 SHA-256 与作者分析登记值一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "板书准确表达 B 在教材词面最贴近但不构成能力唯一，并正确展示 A 的节点映射任务、C 的 Extract/Trail/Replicat、D 的 Mapping/Session/Workflow。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "封存盲答为 B 且置信度中等，作者将 proposedAnswer 与 gradingAnswer 置空并标记 ambiguous；对照结果应为 ambiguous，不存在静默改答。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者保留原答案 B，但因题目疑义未提出新答案；correction.required 为 false，newAnswer 为 null，原因和证据列表符合未纠错状态。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "分析与证据路径均限制在当前题目目录或规范化发布图路径，来源为公开 HTTPS 地址，未发现脚本注入、敏感信息或越界引用。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:7e30a7715b5a880aff39a89ef8f42cb551370bd97762975b9fe14ff472a299c5",
+    "independentAnswerContentHash": "sha256:26ecf02d312ad2c326038dfcc31556117af374e173388ba38e89197c882b2e06",
+    "reviewContentHash": "sha256:19f48c044a8d91744703446b2d0119773f4edcd8a1693b78914d5fdef7547ea5",
+    "reviewedContentHash": "sha256:7e30a7715b5a880aff39a89ef8f42cb551370bd97762975b9fe14ff472a299c5",
+    "adjudicationContentHash": "sha256:a27d9a4c815812654bf133c7de906e6487d682e47094452363334fc09077f52b"
+  },
+  "resolvedAt": "2026-07-16T01:42:58.832+08:00"
+}

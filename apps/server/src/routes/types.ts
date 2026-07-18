@@ -12,6 +12,7 @@ export interface CreateAppInput {
   repository: StudyRepository;
   sessionSecret: string;
   questionImagesDir?: string;
+  questionImageDirs?: readonly string[];
   aiAssistant?: StudyAiAssistant;
   sessionStore?: Store;
   secureCookies?: boolean;

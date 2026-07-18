@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 24,
+  "inputContentHash": "sha256:d5a61cf83257b55d599a334257b479db2e951a52d33ca34bb8c9b28cfddd1f73",
+  "authorAgent": "author:codex-q024-20260714",
+  "reviewerAgent": "reviewer:codex-q024-blind-review",
+  "reviewedContentHash": "sha256:8373fcc9ca8e6e682a513d7e2d8352c3fafcb37b9da95c88b53cd21bd7f2999c",
+  "independentAnswerDocumentHash": "sha256:77bf0940f6825146dd4bb889d6fc4b6b44433620bb81eddd76a291b5c1d49051",
+  "independentAnswer": "A",
+  "authorProposedAnswer": "A",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "临时只读输入、作者分析和封存盲答均登记同一 inputContentHash：sha256:d5a61cf83257b55d599a334257b479db2e951a52d33ca34bb8c9b28cfddd1f73；analysis 阶段校验未发现输入漂移。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "输入快照、作者分析、封存盲答、三份本地证据、视觉文件名和本复核均对应第 24 题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者为 author:codex-q024-20260714，复核者为 reviewer:codex-q024-blind-review，身份和职责分离；盲答 A 已在读取原答案、作者分析、证据和教学图之前封存。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "作者逐项覆盖 A 至 D：A 是参与网络寻址和路由的IP地址，B是需经DNS解析的名称，C是通信格式、语义与时序规则，D是系统提供的功能；四项层级和排除依据完整。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "地址、IP地址、域名与DNS、网络协议、网络服务、路由六个术语均包含定义、机制、边界和关联概念；重点保留逻辑拓扑位置不等于地理坐标、IP地址不等于永久身份以及地址和路由不是同一概念。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "6 条证据均有稳定 evidenceId、HTTPS地址、页码或章节、短摘录、获取时间、用途边界和支持结论。RFC 791、RFC 2101及清华教材样章三份本地原件实算SHA-256分别为 sha256:6cfb387fcecfc1b72f2f69343c5b6951b5d263d708162e2b5c66ab8f394f6265、sha256:51c019fefddc906ab86f10f967795db565772b4e97e611f9a069ec608301f5cc、sha256:afb3ba45b9432014c5de7099197006329317eceb4db685dd585acecf0c9dc3cc，与证据和来源目录一致；全部 sourceId 为 available 且允许 answer-fact。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "RFC 791第7页直接区分名称找什么、地址在哪里、路由如何到达；RFC 2101第2页把定位符限定为Internet拓扑中的交付位置，并说明目的IPv4地址传统上承担此角色。清华教材物理第15至17页确认IP地址标识主机、域名需先解析为IP地址以及同一计算机可提供多个服务；另一部教材物理第9页定义协议为通信标准和规则。6条摘录逐字复核且excerptSha256全部匹配，足以唯一支持A并排除B、C、D。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "返工板书用域名框、IP地址牌、路由表、R1与R2、目标主机、协议齿轮、Web与邮件服务等实体绑定名称、地址、路由、规则和功能，并以DNS解析、查路由表、逐跳转发和响应返回构成完整过程，不是纯文字海报。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "返工后的源PNG和发布WebP均为1672×941。实算源图哈希 sha256:97e987ff8bc23f201bde72180ea1f847ef2723d7b742c9be9e263f3ebe0cb829，发布图哈希 sha256:99242ac32c425740ac2e8ba2ccc828554db543912d625d2ea55a2a274cd4a8a1，均与analysis登记一致；正式prompt-v1哈希为 sha256:02fc704c72b88b77811dfe60ce066aa84eebd7fc7386e2c98bdc96fc6e2b16d8，路径均为受限相对路径。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "全部关键箭头已按原始分辨率复核：浏览器依次指向DNS、IP地址、路由表、R1、R2和目标主机；蓝色响应线从目标侧经R2返回浏览器；绿色查路由表折线从地址框明确落到路由表外框；橙色逐跳转发折线从路由框明确上接R1至R2链；顶部绿色答案箭头独立指向A。底部用拓扑图钉和带叉地球明确说明IP地址表示逻辑拓扑位置而非地理坐标，且地址可随接入或配置改变。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "原答案A、作者proposedAnswer A、作者gradingAnswer A、封存独立答案A和本复核gradingAnswer A完全一致，answerComparison为agrees。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "最终答案未改变；correction.required为false，originalAnswer与newAnswer均为A，原因和证据ID为空，符合未纠错审计约束。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "作者产物与复核文本未发现HTML、绝对路径、父目录跳转、明文HTTP、密钥、Cookie、内部地址或敏感身份信息；证据及视觉路径均限制在本题仓库目录。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "A",
+    "reason": "RFC 791与RFC 2101直接支持地址表示对象在网络拓扑中的逻辑位置，并说明目的IPv4地址承担定位和路由依据；出版社教材进一步确认域名需解析为IP地址、协议是规则、服务是功能。独立盲答、作者结论和原答案均为A，返工后的全部关键箭头及逻辑位置边界也已通过复核，因此可唯一计分。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-14T15:53:27.545+08:00"
+}

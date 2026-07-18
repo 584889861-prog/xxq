@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 125,
+  "inputContentHash": "sha256:481d88d63aea725aaa1a52c0a62b01e1ea7a32530b26e94af9904ce9067490a6",
+  "authorAgent": "author:q125-tensorboard-20260716",
+  "reviewerAgent": "reviewer:q125-zero-contact-blind-20260716",
+  "reviewedContentHash": "sha256:3d557f9026656ea822447023f16961e19f2495fe298592cc16d8d28b02d89ef9",
+  "independentAnswerDocumentHash": "sha256:86ac647ae892b8be4db9a39d622ab27988c101769f7c8f1407d56222f38f1f67",
+  "independentAnswer": "A",
+  "authorProposedAnswer": "A",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "input、analysis 与独立答案哈希一致。"},
+    "questionNumberMatches": {"passed": true, "notes": "题号均为125。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "作者与复核者身份分离，盲审声明未读取作者分析。"},
+    "optionCoverageComplete": {"passed": true, "notes": "A-D均逐项判定；仅A为TensorBoard可视化优势，B/C/D分别与多语言、Apache开源、跨平台事实相反。"},
+    "terminologyComplete": {"passed": true, "notes": "TensorBoard、summary/event、Graphs、Embedding Projector均含定义、机制、边界与关联概念。"},
+    "evidenceTraceable": {"passed": true, "notes": "6份证据均有evidenceId、官方HTTPS来源、定位、摘录及哈希；source-catalog登记一致。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "官方资料支持TensorBoard面板、日志输入、Graphs/Projector/Profiler及Apache2.0与平台/GPU版本边界。"},
+    "visualConceptBound": {"passed": true, "notes": "1600x1000板书绑定训练→logdir→TensorBoard流程及六类面板、开源/多语言/平台边界。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "PNG 1600x1000，sha256:785cd1db70e380863bb6d1ef7e87b37c542616409cff19f7d2f623a8bb412edb；WebP哈希与source-catalog一致。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "流程箭头、分支面板和比较边界语义准确，未将未记录数据或GPU支持绝对化。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "独立答案、analysis proposed/original/grading及题库sourceAnswer均为A。"},
+    "correctionAuditComplete": {"passed": true, "notes": "confirmed且无需纠错，原新答案均A。"},
+    "noUnsafeContent": {"passed": true, "notes": "未见敏感信息、不安全URL或外部绝对路径。"}
+  },
+  "findings": [],
+  "verdict": {"status": "approved", "gradingAnswer": "A", "reason": "独立答案与作者答案一致；TensorBoard可视化能力及开源、多语言、跨平台边界证据充分，全部资产哈希和安全门禁通过。", "requiredActions": []},
+  "reviewedAt": "2026-07-16T11:00:00+08:00"
+}

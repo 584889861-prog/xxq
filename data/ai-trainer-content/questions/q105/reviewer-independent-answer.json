@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 105,
+  "inputContentHash": "sha256:0b7b0bc7179bf7cf25321bc76bf2bb4416effc46fef9a364d5e52680e2cbd6d1",
+  "reviewerAgent": "reviewer:q105-zero-contact-blind-20260716",
+  "reviewStage": "blind-independent-answer",
+  "independentAnswer": "D",
+  "confidence": "high",
+  "rationale": "正则化通过约束模型复杂度降低过拟合风险，交叉验证可用于选择泛化更好的模型或超参数，增加训练样本通常也有助于改善泛化。增加模型复杂度会扩大可拟合函数的范围并提高学习噪声的能力，不能作为避免过拟合的操作，因此选择 D。",
+  "uncertaintyReasons": [
+    "交叉验证本身主要负责评估与模型选择，并非直接改变已训练模型；但在本题所列操作的标准教学口径下，它用于识别并选择较少过拟合的方案，不影响 D 作为唯一最佳答案。"
+  ],
+  "blindReviewDeclaration": {
+    "authorAnalysisRead": false,
+    "authorIdentityKnown": false,
+    "allowedInputs": [
+      "question",
+      "questionType",
+      "options"
+    ]
+  },
+  "createdAt": "2026-07-16T03:57:31.6613024+08:00"
+}

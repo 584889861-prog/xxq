@@ -1,0 +1,16 @@
+Source: Introduction to graphs and tf.function
+Publisher: TensorFlow
+URL: https://www.tensorflow.org/guide/intro_to_graphs?hl=en
+Retrieved: 2026-07-16T07:52:21.1782360+08:00
+
+Graph execution
+While eager execution has several unique advantages, graph execution enables portability outside Python and tends to offer better performance.
+
+The benefits of graphs
+With a graph, you have a great deal of flexibility.
+You can use your TensorFlow graph in environments that don't have a Python interpreter, like mobile applications, embedded devices, and backend servers.
+Since these graphs are data structures, they can be saved, run, and restored all without the original Python code.
+Graphs are also easily optimized, allowing the compiler to do transformations like:
+Separate sub-parts of a computation that are independent and split them between threads or devices.
+In short, graphs are extremely useful and let your TensorFlow run fast, run in parallel, and run efficiently on multiple devices.
+

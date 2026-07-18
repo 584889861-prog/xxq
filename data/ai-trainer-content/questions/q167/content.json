@@ -1,0 +1,342 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 167,
+  "inputContentHash": "sha256:c0b1105a93813b631b942f8c740663c966f8160807867712c7231f96440c296b",
+  "authorAgent": "author:q167-ai-application-task-loop",
+  "reviewerAgent": "reviewer:q167-blind",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "C",
+  "authorAnswer": "C",
+  "reviewerAnswer": "C",
+  "finalAnswer": "C",
+  "gradingAnswer": "C",
+  "correction": {
+    "required": false,
+    "originalAnswer": "C",
+    "newAnswer": "C",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "人工智能基础",
+    "knowledgePoint": "人工智能应用领域识别",
+    "secondaryChapter": "智能系统与行业应用",
+    "difficulty": "容易",
+    "tags": [
+      "医疗AI",
+      "游戏AI",
+      "自动驾驶",
+      "应用边界"
+    ]
+  },
+  "explanation": {
+    "examPoint": "判断是否为AI应用要看是否存在感知/数据、模型推断或学习、预测/决策和输出动作，而不是只看某个行业能否使用电脑。",
+    "reasoningSteps": [
+      "典型AI应用把数据或传感器输入交给模型，完成识别、预测、决策或学习，并输出建议或动作，再由反馈持续评估。",
+      "医疗诊断可用医学影像、检验和病历数据辅助识别风险与病灶；WHO明确支持科学采用AI for health，但临床输出仍需验证、监管和医生监督。",
+      "游戏开发可在仿真环境训练智能体；Unity ML-Agents官方文档直接列出NPC行为控制、游戏构建自动测试和设计决策评估。",
+      "自动驾驶系统把摄像头、雷达等输入用于感知、定位、规划与控制；NHTSA把驾驶辅助和自动驾驶系统列为持续演进的汽车技术。",
+      "传统手工编织的核心流程是人依据图样和经验操纵针线，活动本身不要求数据输入、模型推断或自动决策。",
+      "AI可以辅助生成编织花样、识别断线或控制纺织设备，但那是AI辅助设计/机器视觉/工业自动化应用，不能反向证明‘手工编织本身’是AI应用领域。",
+      "因此A、B、D都是典型应用，题目问‘不是’，选C。"
+    ],
+    "terminology": [
+      {
+        "term": "人工智能应用",
+        "definition": "把机器学习、知识推理、搜索规划、感知或自然语言等智能能力用于具体任务的系统。",
+        "mechanism": "通过数据/环境输入、模型推断或学习、决策/生成输出和反馈评估形成任务闭环。",
+        "boundary": "使用软件、电子设备或自动化机械不必然等于AI；关键是是否包含智能模型或推理能力。",
+        "relatedConcepts": [
+          "机器学习",
+          "推理",
+          "感知",
+          "决策"
+        ]
+      },
+      {
+        "term": "医疗AI",
+        "definition": "将AI用于医学影像、临床文本、风险预测、分诊、决策支持或健康管理。",
+        "mechanism": "从受治理的健康数据学习模式，为医护人员提供风险评分、检测候选或辅助建议。",
+        "boundary": "模型输出不是自动等同最终诊断；安全、偏差、可解释性、隐私和临床责任必须管理。",
+        "relatedConcepts": [
+          "辅助诊断",
+          "医学影像",
+          "临床决策支持",
+          "人机协同"
+        ]
+      },
+      {
+        "term": "游戏智能体",
+        "definition": "在游戏或仿真环境中观察状态并选择动作的自主实体。",
+        "mechanism": "可用强化学习、模仿学习、规划或规则系统控制NPC、自动测试和评估关卡。",
+        "boundary": "游戏开发还包括美术、音频、剧情和引擎工程，并非所有环节都是AI。",
+        "relatedConcepts": [
+          "NPC",
+          "强化学习",
+          "奖励",
+          "仿真环境"
+        ]
+      },
+      {
+        "term": "自动驾驶系统",
+        "definition": "利用传感器、计算系统和控制执行器承担部分或全部动态驾驶任务的系统。",
+        "mechanism": "经历感知、定位、预测、规划和控制链路，并持续进行安全监测。",
+        "boundary": "驾驶辅助不等于完全自动驾驶；可用能力受自动化等级、运行设计域和法规限制。",
+        "relatedConcepts": [
+          "ADAS",
+          "感知",
+          "路径规划",
+          "车辆控制"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "医疗诊断具有影像/病历输入、风险识别与医生复核闭环，是公认的AI健康应用；题目问‘不是’，A不选。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "Unity官方工具直接用于训练游戏智能体、控制NPC和自动测试，因此游戏开发包含典型AI应用。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "correct",
+        "reason": "传统手工编织由人按工艺逐针执行，活动本身没有必需的模型推断/学习闭环；AI辅助工具不改变其本体分类。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "自动驾驶包含传感器感知、预测、规划和控制，是人工智能与自动化的重要应用方向。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "智能体",
+      "机器视觉",
+      "临床决策支持",
+      "强化学习",
+      "ADAS",
+      "感知—规划—控制",
+      "人机协同"
+    ],
+    "commonPitfalls": [
+      "把任何用电脑完成的工作都归为AI应用。",
+      "认为AI能辅助某个传统活动，就把传统活动本身改称AI领域。",
+      "把驾驶辅助功能等同于完全自动驾驶。",
+      "忽略医疗AI需要医生复核、临床验证和监管边界。"
+    ],
+    "memoryAid": "有数据进模型、有智能决策出结果，才是AI任务闭环；手工逐针本身没有闭环。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q167-evidence-01",
+      "sourceId": "who-ai-health-q167",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.who.int/publications/m/item/artificial-intelligence-for-health",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Overview"
+      },
+      "excerpt": "At the World Health Organization (WHO), we support the science-based adoption of Artificial Intelligence (AI) for health.",
+      "excerptSha256": "sha256:a182b07f31e1c8be48d84b0c876e95d260530d9d1552b954a79d5e7ac3ed434a",
+      "sourceArtifactSha256": "sha256:2a5645e8a05fca2e0c5a1e5bf8a48bc4bb3211ad51cf36f9f6f3b4be7026d541",
+      "localRelativePath": "data/ai-trainer-content/questions/q167/evidence/official-ai-application-fields.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持健康领域采用AI；不意味着AI可替代医生或绕过监管。",
+      "supportsClaims": [
+        "医疗健康是AI应用领域"
+      ]
+    },
+    {
+      "evidenceId": "q167-evidence-02",
+      "sourceId": "unity-ml-agents-q167",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://unity-technologies.github.io/ml-agents/ML-Agents-Overview/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "ML-Agents Toolkit Overview"
+      },
+      "excerpt": "The Unity Machine Learning Agents Toolkit (ML-Agents Toolkit) is an open-source project that enables games and simulations to serve as environments for training intelligent agents.",
+      "excerptSha256": "sha256:5b0e3cc4df11a7c57e48aa6c23a39a33cb823ee29a57497a7cc8aa16bab53949",
+      "sourceArtifactSha256": "sha256:2a5645e8a05fca2e0c5a1e5bf8a48bc4bb3211ad51cf36f9f6f3b4be7026d541",
+      "localRelativePath": "data/ai-trainer-content/questions/q167/evidence/official-ai-application-fields.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "直接支持游戏/仿真训练智能体；不主张所有游戏开发都依赖机器学习。",
+      "supportsClaims": [
+        "游戏开发是AI可实际应用的领域",
+        "游戏环境可训练智能体"
+      ]
+    },
+    {
+      "evidenceId": "q167-evidence-03",
+      "sourceId": "unity-ml-agents-q167",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://unity-technologies.github.io/ml-agents/ML-Agents-Overview/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "ML-Agents Toolkit Overview"
+      },
+      "excerpt": "These trained agents can be used for multiple purposes, including controlling NPC behavior, automated testing of game builds and evaluating different game design decisions pre-release.",
+      "excerptSha256": "sha256:aa406a06e296d568bcca36f459fc1da100e982d173070cb671ddaed5e129a8be",
+      "sourceArtifactSha256": "sha256:2a5645e8a05fca2e0c5a1e5bf8a48bc4bb3211ad51cf36f9f6f3b4be7026d541",
+      "localRelativePath": "data/ai-trainer-content/questions/q167/evidence/official-ai-application-fields.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "列出具体游戏AI用途；不把NPC、测试或设计评估限定为只能使用ML-Agents。",
+      "supportsClaims": [
+        "AI可控制NPC并自动测试游戏构建"
+      ]
+    },
+    {
+      "evidenceId": "q167-evidence-04",
+      "sourceId": "nhtsa-automated-vehicles-q167",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.nhtsa.gov/vehicle-safety/automated-vehicles-safety",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "The Evolution of Automated Safety Technologies"
+      },
+      "excerpt": "The continuing evolution of automotive technology, including driver assistance technologies and automated driving systems, aim to deliver even greater safety benefits.",
+      "excerptSha256": "sha256:f33b4f42043dc18061ee363666ef1e1bd42ab6db5013835a4488b7be0cbc1915",
+      "sourceArtifactSha256": "sha256:2a5645e8a05fca2e0c5a1e5bf8a48bc4bb3211ad51cf36f9f6f3b4be7026d541",
+      "localRelativePath": "data/ai-trainer-content/questions/q167/evidence/official-ai-application-fields.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持自动驾驶系统是汽车技术应用方向；当前在售功能不等于完全自动驾驶。",
+      "supportsClaims": [
+        "自动驾驶是智能汽车的重要应用领域"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "AI任务闭环",
+        "teachingPurpose": "用感知、模型、输出和反馈定义应用判据。",
+        "visualElement": "顶部数据/传感器→模型→输出/动作→反馈流程。"
+      },
+      {
+        "concept": "三类真实应用",
+        "teachingPurpose": "展示医疗、游戏和自动驾驶各自智能任务。",
+        "visualElement": "医学影像诊断、游戏智能体和感知—规划—控制三条链。"
+      },
+      {
+        "concept": "传统手工边界",
+        "teachingPurpose": "区分手工活动本身与AI辅助设计/质检。",
+        "visualElement": "逐针编织流程、被划掉AI闭环和边界提示。"
+      },
+      {
+        "concept": "四项结论",
+        "teachingPurpose": "把每项与识别、智能体、人工技艺和规划任务对应。",
+        "visualElement": "底部A/B/D绿勾与C红叉。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.who.int/publications/m/item/artificial-intelligence-for-health",
+          "decision": "rejected",
+          "reason": "WHO资料仅覆盖健康AI，不能同时展示游戏、自动驾驶和手工活动边界。"
+        },
+        {
+          "sourceUrl": "https://unity-technologies.github.io/ml-agents/ML-Agents-Overview/",
+          "decision": "rejected",
+          "reason": "Unity图示适合游戏智能体，但无法覆盖四个选项的共同判据。"
+        },
+        {
+          "sourceUrl": "https://www.nhtsa.gov/vehicle-safety/automated-vehicles-safety",
+          "decision": "rejected",
+          "reason": "NHTSA页面聚焦车辆自动化，不能解释AI闭环与传统手工边界。"
+        }
+      ],
+      "rejectionSummary": "以三类官方资料核验应用事实，生成横版白板用统一AI闭环比较四个选项。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q167/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q167/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:00a6b03ba11a11af66f730b70181c0f5ae3ab085d37920a6a5f7b3b5ccd3f542",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "data-relationship",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q167-teaching.webp",
+    "publishedWebpSha256": "sha256:9668f67a0d8efe7a4398f37d03a4c920294034a0972c2832272ee6b1adb848d2",
+    "instructionalSummary": "横版板书用统一AI闭环串联医疗、游戏和自动驾驶，并把传统手工活动与AI辅助工具分开。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "分析和封存盲答均绑定第167题输入哈希。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "题号与q167目录一致。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者与盲审者身份分离，盲审只使用题干、题型和选项。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "医疗诊断、游戏开发、手工编织和自动驾驶均按是否存在AI任务闭环逐项区分。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "AI应用领域、医疗AI、智能体和自动驾驶具备定义、机制、边界与关联概念。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "WHO、Unity ML-Agents和NHTSA官方资料含URL、章节、逐字摘录与哈希。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "三类官方资料分别支持医疗、游戏智能体和自动驾驶作为AI应用领域。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书绑定感知—推理—决策—行动闭环，并把四个选项放入对应任务边界。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "1600×1000源图、提示词和发布WebP路径及SHA-256完整。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "图中医疗、游戏和自动驾驶均展示可执行AI任务，手工编织被准确标为活动本身不等于AI领域。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "原答案、作者答案、盲审答案和计分答案均为C。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "无需纠错，原新答案均为C。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "未发现HTML注入、凭据、隐私或不安全链接。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:c298ea5e2aff215579db69a77111d707d75878ee4915ea875f6d669af0731ea6",
+    "independentAnswerContentHash": "sha256:b2d8d08c1714f6f6915f7adfbc41a76a6cffe2fb065d7cbcb0e50cf5cc0590ba",
+    "reviewContentHash": "sha256:a16e598f9362f08c96eeea89c8aae9d05e43475492bdbb8c1d38dc33fd89efa6",
+    "reviewedContentHash": "sha256:c298ea5e2aff215579db69a77111d707d75878ee4915ea875f6d669af0731ea6",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-17T02:14:00+08:00"
+}

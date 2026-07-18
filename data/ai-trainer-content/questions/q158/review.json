@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 158,
+  "inputContentHash": "sha256:b8f3f0fe1896862311f72fa55ba550ffad7afbe974a751d57af9d8abc441f04f",
+  "authorAgent": "author:q158-annotation-role-boundary",
+  "reviewerAgent": "reviewer:q158-blind",
+  "reviewedContentHash": "sha256:a383e33fb289369ff8c399f89c4ea93dbdd2596b384a8dae9b814c4ea61003b2",
+  "independentAnswerDocumentHash": "sha256:2202d5b0149791afa7e0a4a0acca89acf59d1b50c5a935d5447f783bdec5ffc4",
+  "independentAnswer": "A",
+  "authorProposedAnswer": null,
+  "answerComparison": "ambiguous",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "分析与封存盲答绑定同一第158题输入哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "题号158在输入、分析、盲答与复核中一致。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "作者、盲审和第三方裁决身份分离，盲审只使用题干、题型和选项。"},
+    "optionCoverageComplete": {"passed": true, "notes": "A-D均按标准角色职责与题面词语映射分析。"},
+    "terminologyComplete": {"passed": true, "notes": "数据需求方、标注管理方、标注方和标注规范均具备定义、机制、边界及关联概念。"},
+    "evidenceTraceable": {"passed": true, "notes": "国家数据局案例和国家标准征求意见稿含HTTPS来源、页码/章节、逐字摘录和完整哈希。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "证据分别支持需求方提出需求、管理方优化规则、标注方执行，但不能证明题面客户/负责人和标准主体一一等价。"},
+    "visualConceptBound": {"passed": true, "notes": "板书展示完整角色链、三层职责、术语映射矩阵和A/C竞争。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "1600×1000源图、提示词和发布WebP均有路径和SHA-256。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "图中历史C保留、本题不计分以及来源/管理/执行边界与分析一致。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "历史C保留为originalAnswer，封存盲答A作为独立意见，作者及计分答案置空并统一为ambiguous。"},
+    "correctionAuditComplete": {"passed": true, "notes": "未宣布答案纠错；历史C、盲审A和不计分裁决均完整记录。"},
+    "noUnsafeContent": {"passed": true, "notes": "未发现HTML注入、凭据、隐私或不安全链接。"}
+  },
+  "findings": [
+    {
+      "code": "ROLE_MAPPING_AND_GRAMMAR_AMBIGUITY",
+      "message": "题干未区分规范来源与规范执行者，并用客户/项目负责人替代标准中的数据需求方/标注管理方，造成历史C与盲审A竞争。",
+      "severity": "minor",
+      "requiredAction": "保持gradingAnswer为null，以标准角色链展示歧义；如取得原始教材对角色映射的明确定义，再重新审理。"
+    }
+  ],
+  "verdict": {
+    "status": "ambiguous",
+    "gradingAnswer": null,
+    "reason": "标准证据同时支持需求方提供需求与验收标准、管理方优化规则、标注方严格执行；题面没有定义客户/负责人到标准角色的映射，也没有说明在问规范来源还是执行者，因此保留历史C但不计分。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-16T23:45:00+08:00"
+}

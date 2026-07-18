@@ -1,0 +1,659 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 97,
+  "inputContentHash": "sha256:9e10cb99f01fd4127005ae518e66af543873b67951fc057ef1ccac7a87c58e94",
+  "authorAgent": "author:q097-supervised-model-representation-20260716",
+  "reviewerAgent": "reviewer:q097-zero-contact-blind-20260716",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "A",
+  "authorAnswer": "A",
+  "reviewerAnswer": "A",
+  "finalAnswer": "A",
+  "gradingAnswer": "A",
+  "correction": {
+    "required": false,
+    "originalAnswer": "A",
+    "newAnswer": "A",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "机器学习与深度学习",
+    "knowledgePoint": "监督学习模型的两种表示",
+    "secondaryChapter": "模型、输入、输出与分布的概念层级",
+    "difficulty": "容易",
+    "tags": [
+      "统计学习",
+      "监督学习",
+      "模型",
+      "假设空间",
+      "概率模型",
+      "非概率模型",
+      "条件概率分布",
+      "决策函数",
+      "输入空间",
+      "输出空间",
+      "概念层级"
+    ]
+  },
+  "explanation": {
+    "examPoint": "本题考查监督学习中‘所要学习的对象’与该对象的表示形式。模型是输入到输出映射的上位概念；条件概率分布和决策函数是两种模型表示，输入与输出则是映射两端的变量。",
+    "reasoningSteps": [
+      "先抓题干的并列结构：空格后的谓语是‘就是所要学习的条件概率分布或决策函数’，因此要寻找能够同时统摄 P(Y|X) 和 f(X) 的上位概念，而不是只与其中一个词重复的选项。",
+      "建立监督学习基本对象：训练集 T={(x_i,y_i)} 给出输入—输出样本，学习系统利用这些样本学习输入到输出的规律，再把规律用于新的输入。数据是依据，规律的表示才是学习产物。",
+      "教材直接定义监督学习目的：学习输入到输出的映射，这一映射由模型表示；候选模型构成假设空间，学习在给定准则下选择合适模型。",
+      "概率模型路线可写为 P(Y|X)：对给定输入 x，模型给出 Y 各可能取值的条件概率；在分类中可进一步用 ŷ=argmax_y P(y|x) 作出决策。条件分布在此是模型的概率表示。",
+      "非概率模型路线可写为 Y=f(X)：决策函数直接规定输入到输出的映射，对具体输入得到 ŷ=f(x)。它不必先给出一个完整的输出概率分布。",
+      "两条路线的共同上位概念是模型。清华大学出版社官方样章逐字写明监督学习模型可由条件概率分布 P(Y|X) 或决策函数 Y=f(X) 表示，与题干完全对应。",
+      "排除 B 输入：X 表示输入随机变量或输入空间，x 是一个具体实例。输入进入模型，但输入本身不是由训练得到的条件分布或决策函数。",
+      "排除 C 输出：Y 是输出随机变量，y 是观测标签，ŷ 是模型给出的预测。输出是模型作用后的结果或训练目标，不是统摄 P(Y|X) 和 f(X) 的学习对象。",
+      "排除 D 分布：P(Y|X) 的确是分布，但题干还并列了决策函数。未限定的‘分布’既不能覆盖 f(X)，也可能指联合分布、输入分布或经验数据分布，因此层级过窄且含义不唯一。",
+      "结合假设空间检查：学习者先规定候选预测器集合 H，每个 h∈H 把 X 映射到 Y，再依据数据和评价准则选择 h。这里被选择的是预测器/模型，不是 X、Y 或一个无条件限定的‘分布’名词。",
+      "区分模型与参数：具体模型常由参数 θ 和结构共同描述，例如 h_θ(x) 或 p(y|x;θ)。参数可能都是数字，但数字只是模型的内部表示成分，不能取代模型这一学习对象。",
+      "完成唯一性检查：A 同时覆盖概率与非概率表示；B、C 分别位于映射入口和出口；D 只覆盖概率分支。四项没有同义候选，故 A 唯一。"
+    ],
+    "terminology": [
+      {
+        "term": "监督学习",
+        "definition": "利用带有输入—输出对应关系的训练数据学习预测规律的机器学习范式。",
+        "mechanism": "学习算法根据样本 (x_i,y_i) 调整模型，在给定输入 x 时产生输出预测或条件概率。",
+        "boundary": "监督学习要求训练阶段具有目标信息；题目只讨论监督学习模型表示，不覆盖无监督学习或强化学习的全部形式。",
+        "relatedConcepts": [
+          "训练集",
+          "标签",
+          "预测",
+          "泛化"
+        ]
+      },
+      {
+        "term": "模型",
+        "definition": "表示输入到输出统计规律或映射关系的数学对象，是监督学习所要获得的核心产物。",
+        "mechanism": "模型可由条件概率分布 P(Y|X) 表示，也可由决策函数 Y=f(X) 表示；学习算法在假设空间中确定具体模型。",
+        "boundary": "模型不等于输入、输出、单个参数或某个预测值；概率分布只是模型的一种可能表示。",
+        "relatedConcepts": [
+          "假设",
+          "概率模型",
+          "决策函数",
+          "参数"
+        ]
+      },
+      {
+        "term": "假设空间",
+        "definition": "学习开始前规定的所有候选模型或预测器的集合，通常记为 H。",
+        "mechanism": "学习策略定义评价标准，算法依据训练数据从 H 中选择或逼近表现合适的 h。",
+        "boundary": "假设空间是模型集合，具体训练结果是其中一个模型；输入空间 X 和输出空间 Y 是映射两端，不是 H 本身。",
+        "relatedConcepts": [
+          "模型选择",
+          "经验风险",
+          "归纳偏置"
+        ]
+      },
+      {
+        "term": "条件概率分布",
+        "definition": "在给定输入 X 条件下，输出随机变量 Y 各可能取值的概率规律，写作 P(Y|X)。",
+        "mechanism": "对具体 x，P(y|x) 可给出各类别概率，再通过最大后验或其他决策规则得到预测。",
+        "boundary": "条件分布是概率模型表示，不等于输入分布 P(X)、联合分布 P(X,Y) 或未经限定的任何‘分布’。",
+        "relatedConcepts": [
+          "概率模型",
+          "后验概率",
+          "最大后验决策"
+        ]
+      },
+      {
+        "term": "决策函数",
+        "definition": "直接把输入映射为输出或决策的函数，常写为 Y=f(X)。",
+        "mechanism": "对具体输入 x，函数计算 ŷ=f(x)；线性分类器、支持向量机决策函数等可采用此类表示。",
+        "boundary": "决策函数可以由概率模型派生，也可以不输出完整概率分布；它不能被笼统等同为‘分布’。",
+        "relatedConcepts": [
+          "非概率模型",
+          "判别函数",
+          "预测规则"
+        ]
+      },
+      {
+        "term": "概率模型",
+        "definition": "用概率分布描述变量关系与不确定性的模型。",
+        "mechanism": "监督学习中常用 P(Y|X) 直接建模输出在输入条件下的概率，或由联合模型推导该条件分布。",
+        "boundary": "概率模型是模型类别；‘分布’是其数学表示，不能覆盖所有非概率决策函数。",
+        "relatedConcepts": [
+          "条件分布",
+          "生成模型",
+          "判别模型"
+        ]
+      },
+      {
+        "term": "非概率模型",
+        "definition": "不以完整概率分布作为必要输出、而以函数或决策规则表示映射的模型。",
+        "mechanism": "通过 f:X→Y 直接产生预测，训练通常优化损失、间隔或其他准则。",
+        "boundary": "非概率不等于没有统计依据；它只说明模型表示不要求输出 P(Y|X)。",
+        "relatedConcepts": [
+          "决策函数",
+          "支持向量机",
+          "损失函数"
+        ]
+      },
+      {
+        "term": "输入",
+        "definition": "模型接收的实例、特征向量或随机变量，通常记为 x 或 X。",
+        "mechanism": "训练时 x_i 与标签 y_i 配对；预测时新输入 x 被送入已学习模型。",
+        "boundary": "输入是映射的起点和数据角色，不是由训练学习出的映射本身。",
+        "relatedConcepts": [
+          "输入空间",
+          "特征",
+          "实例"
+        ]
+      },
+      {
+        "term": "输出",
+        "definition": "模型要预测的目标变量、观测标签或预测结果，常记为 Y、y 或 ŷ。",
+        "mechanism": "训练时 y_i 提供监督信号；预测时模型由 x 产生 ŷ 或 Y 的条件概率。",
+        "boundary": "真实标签 y 与预测 ŷ 应区分；二者都是结果侧变量，不是完整模型。",
+        "relatedConcepts": [
+          "输出空间",
+          "标签",
+          "预测值"
+        ]
+      },
+      {
+        "term": "训练集",
+        "definition": "由有限输入—输出样本组成、用于拟合或选择模型的数据集合。",
+        "mechanism": "算法从 T={(x_i,y_i)} 提取信息，估计参数或选择假设，使模型在新数据上具有预测能力。",
+        "boundary": "训练集是学习依据，不是模型本身；记住样本也不等同于获得可泛化模型。",
+        "relatedConcepts": [
+          "样本",
+          "经验分布",
+          "测试集"
+        ]
+      },
+      {
+        "term": "模型参数",
+        "definition": "在模型结构给定时由训练确定、控制具体映射或概率规律的数值。",
+        "mechanism": "例如 h_θ(x) 与 p(y|x;θ) 中的 θ 通过损失最小化或似然最大化估计。",
+        "boundary": "参数通常是数字，但模型还包含结构和语义；不能因此把学习对象回答为‘输入’‘输出’或‘分布’。",
+        "relatedConcepts": [
+          "权重",
+          "似然",
+          "优化"
+        ]
+      },
+      {
+        "term": "数据分布",
+        "definition": "描述样本产生规律的概率分布，如真实分布或由训练样本形成的经验分布。",
+        "mechanism": "训练损失常在经验分布上求平均，泛化目标则关心未知数据分布上的性能。",
+        "boundary": "数据分布与模型的条件分布 P(Y|X) 可能相关但不是同一概念；这也是 D‘分布’过于宽泛的原因。",
+        "relatedConcepts": [
+          "经验分布",
+          "联合分布",
+          "泛化误差"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "correct",
+        "reason": "模型是监督学习所要获得的输入到输出映射；它可表示为条件概率分布 P(Y|X)，也可表示为决策函数 Y=f(X)，完整覆盖题干并列的两种形式。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "输入 X/x 是模型接收的变量或实例，位于映射起点。训练使用输入数据学习模型，但输入自身不是条件概率分布或决策函数。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "输出 Y/y/ŷ 是目标变量、观测标签或模型预测，位于映射结果端；它不是统摄概率表示和函数表示的学习对象。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "条件概率分布确属概率模型表示，但决策函数不是分布；且未限定的‘分布’还可能指输入、联合或经验分布，无法完整替代模型。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "监督学习的输入—模型—输出链",
+      "模型与假设空间",
+      "概率模型与非概率模型",
+      "条件概率分布 P(Y|X)",
+      "决策函数 Y=f(X)",
+      "最大后验决策",
+      "训练集与测试集",
+      "模型参数与模型结构",
+      "经验风险最小化",
+      "数据分布与模型分布的区别"
+    ],
+    "commonPitfalls": [
+      "看到题干中有‘条件概率分布’就选 D。题干还有‘或决策函数’，D 只能覆盖半条定义，A 才是共同上位概念。",
+      "把输入 X 当作学习结果。输入是数据进入模型的变量，学习得到的是处理输入并产生预测的映射。",
+      "把输出 Y 与模型混为一谈。Y 是随机变量或标签，ŷ 是一次预测；模型定义怎样从 X 得到它们。",
+      "把 P(Y|X) 误写成 P(X|Y)。二者条件方向不同，后者常见于生成式建模的中间步骤，不能直接替代题干形式。",
+      "认为所有监督模型都必须输出概率。决策函数可直接输出类别、分数或数值，不要求给出完整概率分布。",
+      "把参数 θ 等同于模型。参数是模型的一部分，模型还包含函数形式、结构和变量语义。",
+      "把数据的经验分布 p̂_data 与条件模型 P(Y|X) 混为一谈。前者描述训练样本权重，后者描述给定输入时的输出规律。",
+      "忽略假设空间与具体模型的区别。H 是候选模型集合，训练最后得到或选定的是其中的具体 h。"
+    ],
+    "memoryAid": "X 是入口，Y 是结果；P(Y|X) 与 f(X) 是两条路线，模型是共同上位。看到‘条件分布或决策函数’，就选能同时装下二者的 A 模型。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q097-evidence-01",
+      "sourceId": "tup-supervised-model-representation-q097",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/081329-01.pdf",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "1.2.1 基本分类 —（3）假设空间"
+      },
+      "excerpt": "监督学习的目的在于学习一个由输入到输出的映射，这一映射由模型来表示。换句话说，学习的目的就在于找到最好的这样的模型。",
+      "excerptSha256": "sha256:b76fb8a30615689b56e7dc8d76ae0e881b3ab54397a03b1ec8f5907c0cc81efe",
+      "sourceArtifactSha256": "sha256:cce443fa364e6f6cb1109c075df2a1644c9c3c7d1f52b38efab0ff0b50f2e19f",
+      "localRelativePath": "data/ai-trainer-content/questions/q097/evidence/tup-supervised-model-representation.txt",
+      "retrievedAt": "2026-07-16T04:49:29.6526695+08:00",
+      "usageBoundary": "用于直接定义监督学习目的和模型角色；该段不单独规定模型必须是概率形式还是非概率形式。",
+      "supportsClaims": [
+        "A 模型是学习对象",
+        "模型表示输入到输出映射",
+        "B 与 C 是映射两端"
+      ]
+    },
+    {
+      "evidenceId": "q097-evidence-02",
+      "sourceId": "tup-supervised-model-representation-q097",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/081329-01.pdf",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "1.2.1 基本分类 —（3）假设空间"
+      },
+      "excerpt": "监督学习的模型可以是概率模型或非概率模型，由条件概率分布 P(Y|X) 或决策函数（decision function）Y = f(X) 表示，随具体学习方法而定。",
+      "excerptSha256": "sha256:31ed121252488bc631d9ef351b28e61615eabf9dd4e31b725306b0f312b55e0d",
+      "sourceArtifactSha256": "sha256:cce443fa364e6f6cb1109c075df2a1644c9c3c7d1f52b38efab0ff0b50f2e19f",
+      "localRelativePath": "data/ai-trainer-content/questions/q097/evidence/tup-supervised-model-representation.txt",
+      "retrievedAt": "2026-07-16T04:49:29.6526695+08:00",
+      "usageBoundary": "本题措辞的直接教材依据；两种表示限定于监督学习，不能据此断言其他学习范式也只有这两种形式。",
+      "supportsClaims": [
+        "A 同时统摄 P(Y|X) 与 f(X)",
+        "D 只覆盖概率路线",
+        "题目答案唯一"
+      ]
+    },
+    {
+      "evidenceId": "q097-evidence-03",
+      "sourceId": "tup-supervised-model-representation-q097",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/081329-01.pdf",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "1.2.1 基本分类 —（4）问题的形式化"
+      },
+      "excerpt": "在学习过程中，学习系统利用给定的训练数据集，通过学习（或训练）得到一个模型，表示为条件概率分布 P̂(Y|X) 或决策函数 Y = f̂(X)。",
+      "excerptSha256": "sha256:0e223a1e1b1b963b95c0ef314bf09ce097f424543e7997c1f167de3f02ad217a",
+      "sourceArtifactSha256": "sha256:cce443fa364e6f6cb1109c075df2a1644c9c3c7d1f52b38efab0ff0b50f2e19f",
+      "localRelativePath": "data/ai-trainer-content/questions/q097/evidence/tup-supervised-model-representation.txt",
+      "retrievedAt": "2026-07-16T04:49:29.6526695+08:00",
+      "usageBoundary": "用于训练数据到学习模型的流程；帽号表示学习得到的估计，不要求板书逐处保留帽号。",
+      "supportsClaims": [
+        "训练集是依据而模型是产物",
+        "概率与函数都是模型表示",
+        "板书顶层流程"
+      ]
+    },
+    {
+      "evidenceId": "q097-evidence-04",
+      "sourceId": "tup-supervised-model-representation-q097",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/081329-01.pdf",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "1.2.1 基本分类 —（4）问题的形式化"
+      },
+      "excerpt": "条件概率分布 P̂(Y|X) 或决策函数 Y = f̂(X) 描述输入与输出随机变量之间的映射关系。",
+      "excerptSha256": "sha256:a93ff278c682b1a1cdc9e603d286eca614fb18f6b7be193a6536e5f1386878c9",
+      "sourceArtifactSha256": "sha256:cce443fa364e6f6cb1109c075df2a1644c9c3c7d1f52b38efab0ff0b50f2e19f",
+      "localRelativePath": "data/ai-trainer-content/questions/q097/evidence/tup-supervised-model-representation.txt",
+      "retrievedAt": "2026-07-16T04:49:29.6526695+08:00",
+      "usageBoundary": "用于解释两种表示的共同语义是 X 到 Y 的关系；不把一次具体预测值等同于完整映射。",
+      "supportsClaims": [
+        "B 输入与 C 输出是变量角色",
+        "A 模型描述二者关系",
+        "两条路线汇入模型"
+      ]
+    },
+    {
+      "evidenceId": "q097-evidence-05",
+      "sourceId": "stanford-cs229-hypothesis-function-q097",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://cs229.stanford.edu/notes2022fall/main_notes.pdf",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Part I Supervised learning — notation"
+      },
+      "excerpt": "To establish notation for future use, we’ll use x^(i) to denote the “input” variables (living area in this example), also called input features, and y^(i) to denote the “output” or target variable that we are trying to predict (price).",
+      "excerptSha256": "sha256:479327141dc6405d91e22acd2eb70c1987106319ebc5238a2ae6b3b9651d32ab",
+      "sourceArtifactSha256": "sha256:64cdc318ba911031a989482923c291010a014bdc06315c830f2155dd4dc17f8c",
+      "localRelativePath": "data/ai-trainer-content/questions/q097/evidence/stanford-cs229-hypothesis-function.txt",
+      "retrievedAt": "2026-07-16T04:49:29.6526695+08:00",
+      "usageBoundary": "用于区分 x 输入和 y 输出/目标变量；住房示例只是记号引入，不限制数据领域。",
+      "supportsClaims": [
+        "B 是输入变量",
+        "C 是输出或目标变量",
+        "输入输出不是模型本身"
+      ]
+    },
+    {
+      "evidenceId": "q097-evidence-06",
+      "sourceId": "stanford-cs229-hypothesis-function-q097",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://cs229.stanford.edu/notes2022fall/main_notes.pdf",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Part I Supervised learning — formal goal"
+      },
+      "excerpt": "To describe the supervised learning problem slightly more formally, our goal is, given a training set, to learn a function h : X → Y so that h(x) is a “good” predictor for the corresponding value of y.",
+      "excerptSha256": "sha256:ea5586e037e40413b3473a058b5e83e06e6c6bd9365e6fe046c3f4fa48fbf5b6",
+      "sourceArtifactSha256": "sha256:64cdc318ba911031a989482923c291010a014bdc06315c830f2155dd4dc17f8c",
+      "localRelativePath": "data/ai-trainer-content/questions/q097/evidence/stanford-cs229-hypothesis-function.txt",
+      "retrievedAt": "2026-07-16T04:49:29.6526695+08:00",
+      "usageBoundary": "用于函数模型路线 h:X→Y；该句不排除概率模型，h 是监督学习的函数式基础表示。",
+      "supportsClaims": [
+        "学习对象可为输入到输出函数",
+        "决策函数属于模型路线",
+        "B 与 C 是映射两端"
+      ]
+    },
+    {
+      "evidenceId": "q097-evidence-07",
+      "sourceId": "stanford-cs229-model-types-q097",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://cs229.stanford.edu/notes2022fall/CS_229_Fall_2022_TA_Lecture__Midterm_Review.pdf",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Supervised Learning: Recap — Types of models"
+      },
+      "excerpt": "Directly estimate p(y|x) by learning decision boundary",
+      "excerptSha256": "sha256:16e6a0b4949fc3045395323e0d693de01b2e75c42cc18a52e174e9d6662c1bfd",
+      "sourceArtifactSha256": "sha256:b2381b0f0381f86cef6ab816c0cdcc5f5dcb4cb91dd8f138d5884f0136da8e87",
+      "localRelativePath": "data/ai-trainer-content/questions/q097/evidence/stanford-cs229-model-types.txt",
+      "retrievedAt": "2026-07-16T04:49:29.6526695+08:00",
+      "usageBoundary": "用于 p(y|x) 概率路线的具体课程实例；不据此声称所有判别方法都输出经校准概率。",
+      "supportsClaims": [
+        "条件分布可表示模型",
+        "概率路线能导出决策",
+        "D 只是其中一条路线"
+      ]
+    },
+    {
+      "evidenceId": "q097-evidence-08",
+      "sourceId": "stanford-cs229-model-types-q097",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://cs229.stanford.edu/notes2022fall/CS_229_Fall_2022_TA_Lecture__Midterm_Review.pdf",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Linear Regression"
+      },
+      "excerpt": "Model: h_θ(x) = θ^T x",
+      "excerptSha256": "sha256:9919218d399f1d24e3dcd27a4b6e3bb11eca3fd6ba95597ee99849d972a01a33",
+      "sourceArtifactSha256": "sha256:b2381b0f0381f86cef6ab816c0cdcc5f5dcb4cb91dd8f138d5884f0136da8e87",
+      "localRelativePath": "data/ai-trainer-content/questions/q097/evidence/stanford-cs229-model-types.txt",
+      "retrievedAt": "2026-07-16T04:49:29.6526695+08:00",
+      "usageBoundary": "用于函数式模型的具体例子；线性回归不代表所有决策函数都线性。",
+      "supportsClaims": [
+        "函数 hθ(x) 被称为模型",
+        "函数路线不要求完整分布",
+        "参数与模型需区分"
+      ]
+    },
+    {
+      "evidenceId": "q097-evidence-09",
+      "sourceId": "huji-hypothesis-class-selection-q097",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/understanding-machine-learning-theory-algorithms.pdf",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "2.3 Empirical Risk Minimization with Inductive Bias"
+      },
+      "excerpt": "Formally, the learner should choose in advance (before seeing the data) a set of predictors. This set is called a hypothesis class and is denoted by H.",
+      "excerptSha256": "sha256:81c6315f5eb94430f2cfbf3c5527c29736a8c2f4032c5edfbff11403cd1c7bad",
+      "sourceArtifactSha256": "sha256:475a9716a78219e3395d8e1e83a96e71bafb6aee25cc05929e416d52398a425c",
+      "localRelativePath": "data/ai-trainer-content/questions/q097/evidence/huji-hypothesis-class-selection.txt",
+      "retrievedAt": "2026-07-16T04:49:29.6526695+08:00",
+      "usageBoundary": "用于假设空间 H 的候选预测器集合含义；该段讨论监督 ERM，不外推为所有算法唯一策略。",
+      "supportsClaims": [
+        "H 是候选模型集合",
+        "模型是预测器而非输入输出",
+        "板书假设空间层级"
+      ]
+    },
+    {
+      "evidenceId": "q097-evidence-10",
+      "sourceId": "huji-hypothesis-class-selection-q097",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/understanding-machine-learning-theory-algorithms.pdf",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "2.3 Empirical Risk Minimization with Inductive Bias"
+      },
+      "excerpt": "For a given class H, and a training sample, S, the ERM_H learner uses the ERM rule to choose a predictor h ∈ H, with the lowest possible error over S. Formally, ERM_H(S) ∈ argmin_{h∈H} L_S(h),",
+      "excerptSha256": "sha256:d067b40f0c4c588cdf073594814c43437261c146f41cc3acf68e65097e4cf808",
+      "sourceArtifactSha256": "sha256:475a9716a78219e3395d8e1e83a96e71bafb6aee25cc05929e416d52398a425c",
+      "localRelativePath": "data/ai-trainer-content/questions/q097/evidence/huji-hypothesis-class-selection.txt",
+      "retrievedAt": "2026-07-16T04:49:29.6526695+08:00",
+      "usageBoundary": "用于训练样本驱动的模型选择；最低经验错误是该段规则，不能当作所有模型选择标准。",
+      "supportsClaims": [
+        "训练从 H 中选择预测器",
+        "模型是学习产物",
+        "输入输出不是被选择对象"
+      ]
+    },
+    {
+      "evidenceId": "q097-evidence-11",
+      "sourceId": "google-model-input-output-q097",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://developers.google.com/machine-learning/glossary",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "model"
+      },
+      "excerpt": "In supervised machine learning, a model takes an example as input and infers a prediction as output.",
+      "excerptSha256": "sha256:b585f316609ae90be6bb9121a1f47ba8f68b4bda2a24d62d2dff31b0b7d6729e",
+      "sourceArtifactSha256": "sha256:a6fdc96cd1a01d9a52418c85999b3c6187a52f3bdb2725188c4a30b05b533b35",
+      "localRelativePath": "data/ai-trainer-content/questions/q097/evidence/google-model-input-output.txt",
+      "retrievedAt": "2026-07-16T04:49:29.6526695+08:00",
+      "usageBoundary": "用于独立官方术语确认模型接收输入并产生输出；精确的概率/函数二分仍以教材样章为准。",
+      "supportsClaims": [
+        "B 输入进入模型",
+        "C 输出由模型产生",
+        "A 模型居于两者之间"
+      ]
+    },
+    {
+      "evidenceId": "q097-evidence-12",
+      "sourceId": "deep-learning-book-prediction-roles-q097",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://www.deeplearningbook.org/contents/optimization.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Equation 8.1 definitions"
+      },
+      "excerpt": "f(x; θ) is the predicted output when the input is x, and p̂_data is the empirical distribution.",
+      "excerptSha256": "sha256:0c4058ba8326aee9ece4326eb6d77d3de8afb3cdff7ff389e388abb529eb3f63",
+      "sourceArtifactSha256": "sha256:6bd56127e8e36bba394d083ee26cacc256f82aacf8fc531f7a3916687f2fc925",
+      "localRelativePath": "data/ai-trainer-content/questions/q097/evidence/deep-learning-book-prediction-roles.txt",
+      "retrievedAt": "2026-07-16T04:49:29.6526695+08:00",
+      "usageBoundary": "用于同一公式区分函数模型、输入和经验数据分布；该章聚焦深度模型优化，不将所有监督模型限定为神经网络。",
+      "supportsClaims": [
+        "f(x;θ) 是预测函数",
+        "x 是输入",
+        "分布还可能指经验数据分布",
+        "D 语义过宽"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "模型作为共同上位概念",
+        "teachingPurpose": "让学习者先看到 A 模型统摄两条表示路线，而不是在 P(Y|X) 和 f(X) 中二选一。",
+        "visualElement": "顶部训练数据经过学习/选择进入紫色 A 模型总括框，总括框再分叉到概率模型与决策函数。"
+      },
+      {
+        "concept": "条件概率分布路线",
+        "teachingPurpose": "说明概率模型给出 Y 在 X 条件下的概率，还需要决策规则才能产生具体预测。",
+        "visualElement": "左侧流程为输入 X→P(Y|X)→ŷ=argmax_y P(y|x)→预测输出 ŷ。"
+      },
+      {
+        "concept": "决策函数路线",
+        "teachingPurpose": "说明非概率模型可以直接给出输入到输出映射，不要求完整概率分布。",
+        "visualElement": "右侧流程为输入 X→f:X→Y→ŷ=f(x)→预测输出 ŷ。"
+      },
+      {
+        "concept": "输入、输出与模型边界",
+        "teachingPurpose": "把 B 和 C 分别定位在模型前后，防止把变量角色误认为学习所得模型。",
+        "visualElement": "两条路线都以蓝色 X 框开始、绿色 ŷ 框结束，中间模型框与它们分离。"
+      },
+      {
+        "concept": "分布的表示层级",
+        "teachingPurpose": "解释 D 只覆盖概率模型路线，并提示分布还可能指经验数据分布，不能统摄决策函数。",
+        "visualElement": "P(Y|X) 下方写分布只是模型的一种表示；D 卡片明确写不能涵盖决策函数。"
+      },
+      {
+        "concept": "四选项唯一性检查",
+        "teachingPurpose": "把 A 至 D 放在同一层级表中逐项定位，完成答案唯一性复核。",
+        "visualElement": "底部四张卡片分别标注学习对象、数据入口、模型结果和单一路线，仅 A 带绿色勾。"
+      },
+      {
+        "concept": "假设空间与学习流程",
+        "teachingPurpose": "补足训练数据并非模型本身，学习是在候选模型集合中确定具体模型。",
+        "visualElement": "模型框上方写假设空间 H：候选模型的集合，训练集经学习/选择箭头进入模型框。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/081329-01.pdf",
+          "decision": "rejected",
+          "reason": "官方样章给出最精确的模型、P(Y|X) 与 f(X) 定义，但原始书页没有在一屏中画出两条预测流程和 A 至 D 层级表。"
+        },
+        {
+          "sourceUrl": "https://cs229.stanford.edu/notes2022fall/main_notes.pdf",
+          "decision": "rejected",
+          "reason": "讲义含 h:X→Y、输入、输出和函数空间，但相关内容分散在多页，无法同时呈现概率模型路线。"
+        },
+        {
+          "sourceUrl": "https://cs229.stanford.edu/notes2022fall/CS_229_Fall_2022_TA_Lecture__Midterm_Review.pdf",
+          "decision": "rejected",
+          "reason": "复习课件分别给出 p(y|x;θ) 与 hθ(x) 示例，却没有把二者汇入统一模型概念并逐项审查真实选项。"
+        },
+        {
+          "sourceUrl": "https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/understanding-machine-learning-theory-algorithms.pdf",
+          "decision": "rejected",
+          "reason": "教材准确说明 H、h:X→Y 与从假设类选择预测器，但不含本题要求的条件分布和四选项视觉定位。"
+        },
+        {
+          "sourceUrl": "https://developers.google.com/machine-learning/glossary",
+          "decision": "rejected",
+          "reason": "官方术语表能区分 model、input 和 output，但缺少概率模型与决策函数两条并行路线。"
+        }
+      ],
+      "rejectionSummary": "权威教材、大学课程和官方术语表分别提供了模型定义、P(Y|X)、f(X)、假设空间以及输入输出边界，但没有一张现成课件同时满足两条表示路线、预测方向与 A 至 D 层级审查。因此依据这些来源生成 1600×1000 横版板书，并保存提示词、源 PNG 和发布 WebP 供逐字复核。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "q097-supervised-model-two-representations-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q097/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q097/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:7dd47d59f204df19045a3fd64129aba51d51fdbd6edf7aa2b6f95582ea7cfeee",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "structure",
+        "hierarchy",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q097-teaching.webp",
+    "publishedWebpSha256": "sha256:a93b72515ea193d78bbc57b8367422c0fca79817579a61b85a9bca53bb87110e",
+    "instructionalSummary": "板书先用训练集、假设空间和 A 模型建立上位概念，再从模型分出两条路线：左侧 P(Y|X) 给出条件概率并经 argmax 产生预测，右侧 f:X→Y 直接计算 ŷ=f(x)。两条路线都以 X 为输入、ŷ 为输出；底部四项卡片只高亮 A，并明确 D 分布不能涵盖决策函数。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "不可变输入、作者分析和封存盲答均声明同一输入哈希 sha256:9e10cb99f01fd4127005ae518e66af543873b67951fc057ef1ccac7a87c58e94；题号、题型、题干、A 至 D 选项及原答案 A 一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "不可变输入、作者分析、封存盲答、十二条证据、提示词、PNG 源图、发布 WebP 和本复核文档均绑定第 097 题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份 author:q097-supervised-model-representation-20260716 与复核者身份 reviewer:q097-zero-contact-blind-20260716 不同；复核者在读取作者分析前已封存独立答案 A、high 置信度及零接触声明。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A 模型、B 输入、C 输出、D 分布均有逐项分析。A 是条件概率分布与决策函数的共同上位概念；B/C 分别位于映射入口与结果端；D 只能覆盖概率模型路线，不能统摄 f(X)。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "监督学习、模型、假设空间、条件概率分布、决策函数、概率模型、非概率模型、输入、输出、训练集、模型参数及数据分布均给出定义、机制、边界和关联概念，完整覆盖题目所需层级。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "十二条证据均关联 source catalog 中六个有效 sourceId，具有公开 HTTPS 地址、章节或公式定位、必要摘录、摘录哈希、本地工件哈希、检索时间、用途边界和支持主张。逐字复核修复后的 q097-evidence-05 至 10：Stanford 主讲义完整保留 living area、price 括注及正式问题引导语；复习课件只截取原始内容行，不再拼接标题；HUJI 教材完整保留 Formally、h ∈ H 后逗号及 ERM 公式。十二个摘录哈希、六个证据工件哈希与 source catalog 的 artifactSha256 全部复算匹配。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "原始权威来源仍充分支持全部关键主张。清华大学出版社样章逐字说明监督学习模型可由条件概率分布 P(Y|X) 或决策函数 Y=f(X) 表示；Stanford CS229 区分输入 x、输出 y 与假设函数 h；HUJI 教材定义 H 为候选预测器集合；Google 官方术语表及 Deep Learning 在线教材独立确认模型、输入、输出和经验分布层级。证据文字完整性问题不改变答案 A。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "七组概念绑定均有正式图对应：训练集与假设空间、A 模型总括框、概率模型分支、非概率决策函数分支、两端的输入与预测输出、D 分布的局部层级以及 A 至 D 唯一性卡片。requiredStructures 要求的流程、过程、结构、层级、比较、实体、关系、数据关系和箭头均可见。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "提示词、PNG 源图和发布 WebP 均存在且可解码；PNG 与 WebP 均为 1600×1000、sRGB、无透明通道。PNG 实算哈希为 sha256:7dd47d59f204df19045a3fd64129aba51d51fdbd6edf7aa2b6f95582ea7cfeee，WebP 实算哈希为 sha256:a93b72515ea193d78bbc57b8367422c0fca79817579a61b85a9bca53bb87110e，与作者分析一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "已按原始分辨率逐字核对 PNG 与 WebP：训练集经学习或选择得到 A 模型，模型再分为 P(Y|X) 概率表示与 f:X→Y 决策函数表示；左支的 ŷ=argmax_y P(y|x) 是条件分布产生具体预测的 MAP 决策，右支 ŷ=f(x) 直接映射输入到输出；全部箭头方向正确。输入 X、输出 Y/ŷ、模型及分布层级清楚，底部仅 A 标为正确，无乱码、断箭头或公式符号错误。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "原答案、作者 proposedAnswer、作者 gradingAnswer、A 项解析、推理结论、记忆口诀、板书结论和封存独立答案均指向 A，answerComparison 为 agrees。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者记录 correction.required=false、originalAnswer=A、newAnswer=A；原答案与独立判断一致，且清华样章直接支持 A，因此不涉及计分答案变更或第三方答案裁决。此前证据摘录的逐字完整性问题已修复并复算全链哈希。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "分析、证据、提示词和视觉说明只使用公开教育资料、普通教学文本及仓库相对资产路径；未发现 HTML 脚本、敏感凭据、Cookie、密钥、父目录跳转、危险 URL 或可执行注入。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:8a862602294bca746fab6cb19ebd13663d048a0d2f9a4266134febb0ca153dfa",
+    "independentAnswerContentHash": "sha256:08c5a5f60066f7fbfdabd290afcb2d27118c40bb2cd194c1327a0810d771a785",
+    "reviewContentHash": "sha256:13064c88858bfd01030eadd7b754ade24109791103b8e2ac502bfc099ed73294",
+    "reviewedContentHash": "sha256:8a862602294bca746fab6cb19ebd13663d048a0d2f9a4266134febb0ca153dfa",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-16T05:16:46.9639004+08:00"
+}

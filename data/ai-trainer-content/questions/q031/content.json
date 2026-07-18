@@ -1,0 +1,617 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 31,
+  "inputContentHash": "sha256:9200fee455084c2d3fd4339188711b49dc4aaf905b82c2107016cf234e3be36b",
+  "authorAgent": "author:codex-q031-20260714",
+  "reviewerAgent": "reviewer:q031-strict-blind",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "D",
+  "authorAnswer": "D",
+  "reviewerAnswer": "D",
+  "finalAnswer": "D",
+  "gradingAnswer": "D",
+  "correction": {
+    "required": false,
+    "originalAnswer": "D",
+    "newAnswer": "D",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "计算机与网络基础",
+    "knowledgePoint": "开机自检与固件启动时序",
+    "secondaryChapter": "POST、UEFI初始化与操作系统引导",
+    "difficulty": "中等",
+    "tags": [
+      "人工智能训练师初赛",
+      "POST",
+      "系统自检",
+      "UEFI",
+      "固件初始化",
+      "设备检测",
+      "启动设备选择",
+      "引导加载器",
+      "蜂鸣码",
+      "故障灯"
+    ]
+  },
+  "explanation": {
+    "examPoint": "本题考查的是开机早期设备检查过程的名称，而不是要求把整条现代固件启动链压缩成一个严格的第一步。标准术语POST对应系统自检；电源与复位是前置触发，UEFI初始化与设备连接可跨阶段展开，启动设备选择、引导加载器和操作系统启动则属于后续环节。",
+    "reasoningSteps": [
+      "先识别问法：“进行设备检测，称为”要求选择过程名称。Power-On Self-Test的通用缩写是POST，中文语境对应开机自检或系统自检，因此D直接命中。",
+      "按下电源并不等于立即执行一轮完整设备扫描。电源稳定、处理器复位、固件入口以及建立早期执行环境位于更前面，所以题干“首先”只能按入门教材中的早期主任务理解，不能解释成上电后的第一条机器动作。",
+      "POST会检查或初始化启动所需的关键硬件。个人计算机厂商资料列出CPU、RAM和显卡等检查；关键故障可以通过POST状态码、蜂鸣模式或LED故障灯反馈，并可能阻止继续加载软件。",
+      "现代UEFI没有把POST规定成一个名称固定、边界完全一致的独立规范阶段。PI架构以SEC、PEI、DXE、BDS组织固件工作；PEI建立永久内存，DXE驱动继续初始化处理器、芯片组、平台、控制台和启动设备。",
+      "DXE驱动是否执行受依赖条件约束，BDS还可以连接全部设备，也可以为缩短启动时间只连接建立控制台和引导操作系统所需的最少设备。因此不能把教材图理解成所有设备必然逐个、完整、串行扫描。",
+      "固件初始化完成后，Boot Manager依据NVRAM中的BootOrder等策略选择和加载UEFI驱动或应用，其中包括操作系统引导加载器；引导加载器再进入内核或操作系统启动路径。",
+      "逐项排除时，A是跨越多个后续阶段的总过程，B只是动作描述，C是触发事件，只有D是对早期自检过程的命名。现代UEFI的阶段化和最小连接策略只修正“首先”的精度，不改变四选一结果。",
+      "因此作者阶段确认历史答案D并继续计分，不触发纠错或暂停计分；教学时应同时提示经典POST术语与现代UEFI实现边界。"
+    ],
+    "terminology": [
+      {
+        "term": "POST（Power-On Self-Test）",
+        "definition": "POST是设备上电后由固件执行的一组早期自检，用来确认关键硬件和必要组件是否具备继续启动的基本条件，中文常称开机自检或系统自检。",
+        "mechanism": "固件执行处理器、内存、显示与其他关键组件的检查或初始化，并把结果用于决定继续启动还是进入故障路径；具体测试项目、顺序和覆盖范围由平台与厂商实现决定。",
+        "boundary": "POST不是按下电源本身，也不是启动设备选择、操作系统加载的总称；在现代UEFI中，POST还是常用用户与教材术语，而不是UEFI规范定义的一个边界完全固定的独立阶段。",
+        "relatedConcepts": [
+          "开机自检",
+          "系统自检",
+          "固件",
+          "硬件初始化",
+          "故障诊断"
+        ]
+      },
+      {
+        "term": "BIOS与UEFI固件",
+        "definition": "固件是上电复位后最早获得控制权的软件层，负责建立处理器与平台的基本运行环境，并为后续启动管理器和操作系统加载准备硬件。",
+        "mechanism": "传统PC常用BIOS描述固件接口，现代平台多采用UEFI与PI架构；固件读取平台策略、初始化组件、建立控制台和启动设备访问能力，再把控制权交给启动管理器或操作系统加载路径。",
+        "boundary": "BIOS和UEFI不是操作系统，也不能把两者的所有实现细节视为相同；POST是跨传统与现代语境常用的功能名称，不等同于UEFI规范的全部固件阶段。",
+        "relatedConcepts": [
+          "复位向量",
+          "UEFI",
+          "PI架构",
+          "Boot Manager",
+          "OS loader"
+        ]
+      },
+      {
+        "term": "SEC、PEI、DXE与BDS",
+        "definition": "这些名称描述PI架构固件从安全与早期环境、预EFI初始化、驱动执行环境到启动设备选择的阶段性组织。",
+        "mechanism": "SEC建立最初执行入口，PEI准备永久内存并形成交接信息，DXE调度满足依赖的驱动并初始化平台与设备抽象，随后BDS实施平台启动策略、加载驱动并尝试执行启动项。",
+        "boundary": "阶段轨道是理解现代UEFI的架构模型，不应被机械地等同为“SEC就是开机、PEI就是POST”等一一映射；不同平台可采用不同实现路径。",
+        "relatedConcepts": [
+          "Hand-Off Blocks",
+          "DXE Dispatcher",
+          "依赖表达式",
+          "控制台",
+          "Boot Device Selection"
+        ]
+      },
+      {
+        "term": "设备检测、初始化与枚举",
+        "definition": "设备检测是发现硬件存在或状态的动作，初始化是把设备和控制器置于可用状态，枚举则建立可识别的设备实例、路径或资源关系。",
+        "mechanism": "固件和驱动通过平台总线、控制器和协议逐步发现设备、分配必要资源并建立启动所需的访问路径；这些工作可以跨多个固件阶段发生。",
+        "boundary": "“设备检测”是动作类别而不是POST的唯一规范名称；检测到设备也不必然表示已加载完整驱动、已连接所有子设备或已选定它作为启动设备。",
+        "relatedConcepts": [
+          "硬件探测",
+          "驱动绑定",
+          "设备路径",
+          "资源分配",
+          "POST"
+        ]
+      },
+      {
+        "term": "BDS、BootOrder与启动设备选择",
+        "definition": "BDS是Boot Device Selection的缩写，负责执行平台启动策略；BootOrder是UEFI中规定普通启动项尝试顺序的NVRAM变量。",
+        "mechanism": "固件启动管理器读取BootOrder和Boot####等变量，连接相应设备路径并尝试加载指定的UEFI映像；一个启动项失败时可继续尝试其他项或进入恢复策略。",
+        "boundary": "启动设备选择发生在平台已具备必要初始化条件之后，不是POST的同义词；选择了设备也不等于操作系统已经完成启动。",
+        "relatedConcepts": [
+          "NVRAM",
+          "Boot####",
+          "BootNext",
+          "设备路径",
+          "启动策略"
+        ]
+      },
+      {
+        "term": "引导加载器（boot loader）",
+        "definition": "引导加载器是由固件启动管理器加载并执行、用于继续装载操作系统内核及其启动配置的程序。",
+        "mechanism": "UEFI Boot Manager定位并启动UEFI OS boot loader；以Windows为例，Bootmgfw.efi根据NVRAM和BCD相关配置进入后续Windows加载路径，其他操作系统有各自的EFI加载器。",
+        "boundary": "引导加载器不是固件POST，也不是操作系统全部功能；它位于固件启动策略与内核接管之间，具体文件和配置因操作系统而异。",
+        "relatedConcepts": [
+          "EFI应用",
+          "Bootmgfw.efi",
+          "BCD",
+          "内核",
+          "控制权交接"
+        ]
+      },
+      {
+        "term": "操作系统启动",
+        "definition": "操作系统启动是引导加载器把内核和必要启动数据载入后，由内核初始化内存管理、驱动、服务和用户空间的后续过程。",
+        "mechanism": "固件先把硬件置于约定状态并提供启动设备访问，引导加载器装入并启动内核，随后操作系统建立自己的设备与服务环境。",
+        "boundary": "操作系统启动晚于POST和启动项选择；“启动系统”可以泛指整条链，但过于宽泛，不能作为题干所述设备检测阶段的名称。",
+        "relatedConcepts": [
+          "OS loader",
+          "内核加载",
+          "ExitBootServices",
+          "设备驱动",
+          "用户空间"
+        ]
+      },
+      {
+        "term": "POST状态码、蜂鸣码与故障灯",
+        "definition": "这些是固件或主板在无法正常显示完整错误信息时，用数字、声音序列或LED闪烁模式报告早期硬件故障的反馈通道。",
+        "mechanism": "自检发现关键故障后，固件可停止继续加载并输出状态码，驱动蜂鸣器发出特定模式，或点亮和闪烁诊断LED；维护人员再按具体机型文档解释报码。",
+        "boundary": "报码含义不是跨厂商统一字典，同一蜂鸣次数或十六进制代码在不同平台上可能不同；板书只表达反馈机制，不给出虚构的通用代码释义。",
+        "relatedConcepts": [
+          "故障隔离",
+          "诊断LED",
+          "蜂鸣器",
+          "十六进制状态码",
+          "停止启动"
+        ]
+      },
+      {
+        "term": "最小连接与快速启动",
+        "definition": "最小连接是BDS为缩短启动时间，只把建立控制台和引导操作系统所必需的驱动连接到设备，而非无条件连接平台上的全部设备。",
+        "mechanism": "固件依据目标启动路径和平台策略选择需要连接的控制器、驱动和设备层级；未参与当前启动路径的设备可以延后到操作系统阶段再完成初始化。",
+        "boundary": "最小连接不等于跳过所有自检，也不证明每台机器都并行初始化；它只说明“完整扫描全部设备”不是UEFI启动链的统一强制口径。",
+        "relatedConcepts": [
+          "Fast Boot",
+          "BDS",
+          "ConnectController",
+          "启动路径",
+          "延迟初始化"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "“启动系统”是从固件准备、启动设备选择、引导加载器到操作系统接管的一条宽泛过程，不能专指早期设备检测。UEFI规范还把Boot Manager和OS boot loader放在固件初始化之后，因此A的范围和时序都不匹配。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "“设备检测”描述了正在做什么，却没有回答这个过程叫什么；它还可能涵盖POST之外的设备枚举、驱动连接或操作系统探测。题干既已使用该动作描述，目标术语应是POST或系统自检。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "“开机”是按下电源并触发上电、复位和固件执行的事件或通俗总称，不是对设备检查过程的命名；自检通过与失败都发生在开机之后。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "correct",
+        "reason": "系统自检与Power-On Self-Test直接对应，能够准确概括上电后的早期硬件检查及故障反馈。虽然现代UEFI把初始化分布到多个阶段，POST仍是四个选项中唯一符合题干命名意图的术语。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "按下电源、复位、固件入口与POST的前后关系",
+      "传统BIOS术语与UEFI PI阶段模型的映射边界",
+      "SEC、PEI、DXE、BDS的职责分工",
+      "DXE驱动依赖调度与设备初始化",
+      "BootOrder、BootNext和UEFI启动项",
+      "固件启动管理器、引导加载器与内核的控制权交接",
+      "POST状态码、蜂鸣码和诊断LED",
+      "最小设备连接与快速启动策略"
+    ],
+    "commonPitfalls": [
+      "把题干中的“首先”理解为按下电源后的绝对第一条机器动作，忽略电源稳定、复位和固件入口。",
+      "因为现代UEFI没有名为POST的强制独立阶段，就错误地否认POST这一通用硬件自检术语。",
+      "把POST画成扫描所有外设的固定串行清单，忽略阶段化、依赖调度和最小设备连接。",
+      "把“设备检测”这个动作描述当成过程专名，没有回答题干的“称为”。",
+      "把启动设备选择、引导加载器和操作系统启动合并到POST中，导致A与D边界混乱。",
+      "把某一厂商蜂鸣次数或POST十六进制码当作全行业统一含义。",
+      "看到自检通过就认为操作系统必然能启动，忽略启动项、引导加载器、文件系统或内核仍可能失败。"
+    ],
+    "memoryAid": "电源是触发，固件先接管；POST做自检，失败报码停；通过再选启动项，加载器带内核进系统。四项只问自检之名，所以选D。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q031-evidence-01",
+      "sourceId": "ibm-power-on-self-test",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.ibm.com/docs/en/flashsystem-v840/1.3.0?topic=reporting-power-self-test",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Power-on self-test"
+      },
+      "excerpt": "This series of tests is called the power-on self-test (POST).",
+      "excerptSha256": "sha256:5583fc59bc1495f66f917808e466b660fc6cce9890980dcc7b02543402c28db1",
+      "sourceArtifactSha256": "sha256:a3a8a1e59f5db1d21b9a11b641f3083aea40a5309ec65e2f2747d760e76a1942",
+      "localRelativePath": "data/ai-trainer-content/questions/q031/evidence/ibm-power-on-self-test.html",
+      "retrievedAt": "2026-07-14T19:23:49+08:00",
+      "usageBoundary": "用于确认POST全称和过程命名；该页面向IBM存储设备，具体测试项目不能无条件外推到所有PC。",
+      "supportsClaims": [
+        "Power-On Self-Test的缩写是POST。",
+        "设备首次上电时的一系列测试具有明确过程名称。",
+        "D系统自检与题干命名意图相符。"
+      ]
+    },
+    {
+      "evidenceId": "q031-evidence-02",
+      "sourceId": "ibm-power-on-self-test",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.ibm.com/docs/en/flashsystem-v840/1.3.0?topic=reporting-power-self-test",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Power-on self-test — critical failure behavior"
+      },
+      "excerpt": "If a critical failure is detected during the POST, the software is not loaded and the fault LED is illuminated.",
+      "excerptSha256": "sha256:840859c1ecf5cfebc12f028750c971e426f9b0bab25252f85964e3d7e78ead92",
+      "sourceArtifactSha256": "sha256:a3a8a1e59f5db1d21b9a11b641f3083aea40a5309ec65e2f2747d760e76a1942",
+      "localRelativePath": "data/ai-trainer-content/questions/q031/evidence/ibm-power-on-self-test.html",
+      "retrievedAt": "2026-07-14T19:23:49+08:00",
+      "usageBoundary": "用于支撑POST失败、停止后续软件加载和故障灯反馈；不声称所有平台都采用同色或同模式LED。",
+      "supportsClaims": [
+        "关键POST故障可以阻止后续软件加载。",
+        "故障LED是早期自检反馈方式之一。",
+        "板书中的失败状态分支具有厂商文档依据。"
+      ]
+    },
+    {
+      "evidenceId": "q031-evidence-03",
+      "sourceId": "dell-post-troubleshooting-2025",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.dell.com/support/contents/en-us/article/product-support/self-support-knowledgebase/fix-common-issues/no-post",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "What is POST?"
+      },
+      "excerpt": "POST stands for Power-On Self-Test. It’s like a quick check-up your computer does every time you turn it on to make sure everything is working properly.",
+      "excerptSha256": "sha256:fe5ce51ea1c87d40e5f355e0fd3f5671916fb7e05cf182bbbcaabd848742c6e5",
+      "sourceArtifactSha256": "sha256:78001d45d10a85de384aef77ec6ebe4ef7656bf41a26447734e123f055e21768",
+      "localRelativePath": "data/ai-trainer-content/questions/q031/evidence/dell-post.html",
+      "retrievedAt": "2026-07-14T19:23:49+08:00",
+      "usageBoundary": "用于个人计算机场景中的POST定义和上电关联；页面的通俗表达不替代UEFI规范阶段定义。",
+      "supportsClaims": [
+        "个人计算机厂商同样把POST展开为Power-On Self-Test。",
+        "POST属于每次开机时进行的早期检查。",
+        "D不是只适用于服务器或存储设备的术语。"
+      ]
+    },
+    {
+      "evidenceId": "q031-evidence-04",
+      "sourceId": "dell-post-troubleshooting-2025",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.dell.com/support/contents/en-us/article/product-support/self-support-knowledgebase/fix-common-issues/no-post",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "How does POST work? — Hardware Check；Beep or LED Codes"
+      },
+      "excerpt": "The computer checks all its important components like the CPU (processor), RAM (memory), and graphics card (for the display). If something is wrong, the computer might make a series of beeps or flashes LED status lights.",
+      "excerptSha256": "sha256:2866d8e1c2271f362f8843edbd70a9e1dffe306a9f0d2d171e24d2d1378bd5e5",
+      "sourceArtifactSha256": "sha256:78001d45d10a85de384aef77ec6ebe4ef7656bf41a26447734e123f055e21768",
+      "localRelativePath": "data/ai-trainer-content/questions/q031/evidence/dell-post.html",
+      "retrievedAt": "2026-07-14T19:23:49+08:00",
+      "usageBoundary": "用于列举典型关键硬件和反馈通道；CPU、RAM、显卡列表不是穷尽清单，蜂鸣与LED含义按机型解释。",
+      "supportsClaims": [
+        "POST可以检查CPU、内存和显卡等关键组件。",
+        "蜂鸣码和LED状态灯可报告自检问题。",
+        "教学图中的硬件实体和故障反馈不是纯装饰。"
+      ]
+    },
+    {
+      "evidenceId": "q031-evidence-05",
+      "sourceId": "uefi-pi-1-9-dxe-overview",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://uefi.org/specs/PI/1.9/V2_Overview.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "2.1 Driver Execution Environment (DXE) Phase"
+      },
+      "excerpt": "The DXE drivers are responsible for initializing the processor, chipset, and platform components as well as providing software abstractions for system services, console devices, and boot devices.",
+      "excerptSha256": "sha256:b2d0cf528d53609b3f66ceba30f1f79ecda7902de4f0ec67463238fcf087ee16",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T19:23:49+08:00",
+      "usageBoundary": "用于说明现代UEFI平台初始化在DXE仍持续并涉及启动设备；不把DXE全部职责等同于传统POST，也不虚构本地工件哈希。",
+      "supportsClaims": [
+        "现代固件初始化并非只有一个笼统设备检测动作。",
+        "DXE驱动承担处理器、芯片组、平台和启动设备初始化。",
+        "题干主流程是教学抽象。"
+      ]
+    },
+    {
+      "evidenceId": "q031-evidence-06",
+      "sourceId": "uefi-pi-1-9-dxe-overview",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://uefi.org/specs/PI/1.9/V2_Overview.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "2.4 DXE Dispatcher"
+      },
+      "excerpt": "The DXE Dispatcher does not allow a DXE driver to execute until all of the DXE driver’s dependencies have been satisfied.",
+      "excerptSha256": "sha256:12b514b6406cd43288527cfc5901a06f86c95417de1d574d0bca339d83d789c3",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T19:23:49+08:00",
+      "usageBoundary": "用于说明DXE按依赖条件调度；该句不证明具体平台采用多少并行线程或怎样重叠初始化。",
+      "supportsClaims": [
+        "DXE驱动执行受依赖关系约束。",
+        "现代初始化顺序不能简化为固定外设清单。",
+        "并行或重叠属于实现选择而非该规范摘录的保证。"
+      ]
+    },
+    {
+      "evidenceId": "q031-evidence-07",
+      "sourceId": "uefi-pi-1-9-dxe-overview",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://uefi.org/specs/PI/1.9/V2_Overview.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "2.2.2 UEFI Boot Services Table — Driver Support"
+      },
+      "excerpt": "These services are used by the BDS phase to either connect all drivers to all devices or to connect only the minimum number of drivers to devices required to establish the consoles and boot an operating system.",
+      "excerptSha256": "sha256:7bb7483aed3e1ee3c4bd8e1e279976a8d12de5887f5cec53ed524198a62d5c5f",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T19:23:49+08:00",
+      "usageBoundary": "用于说明全部连接与最小连接都是BDS可用策略；最小连接不被解释成完全跳过POST或所有硬件检查。",
+      "supportsClaims": [
+        "UEFI启动不必无条件连接全部设备。",
+        "启动所需最少设备可优先建立。",
+        "完整逐项扫描不是统一强制口径。"
+      ]
+    },
+    {
+      "evidenceId": "q031-evidence-08",
+      "sourceId": "uefi-pi-1-9-boot-manager",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://uefi.org/specs/PI/1.9/V2_Boot_Manager.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "3.1 Boot Manager — BDS responsibilities"
+      },
+      "excerpt": "The BDS phase is responsible for the following: Initializing console devices; Loading device drivers; Attempting to load and execute boot selections.",
+      "excerptSha256": "sha256:4aadf0bf36b0c90950468634e599804d6780a8af5f958fec3638e835cec64584",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T19:23:49+08:00",
+      "usageBoundary": "把官方项目符号压成单行短摘录，仅用于BDS职责；不把BDS与传统BIOS菜单或POST画等号。",
+      "supportsClaims": [
+        "BDS承担控制台初始化和驱动加载。",
+        "BDS尝试加载并执行启动选择。",
+        "启动设备选择是可与POST区分的后续概念。"
+      ]
+    },
+    {
+      "evidenceId": "q031-evidence-09",
+      "sourceId": "uefi-2-11-boot-manager",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://uefi.org/specs/UEFI/2.11/03_Boot_Manager.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "3 Boot Manager"
+      },
+      "excerpt": "The boot manager will attempt to load UEFI drivers and UEFI applications (including UEFI OS boot loaders) in an order defined by the global NVRAM variables.",
+      "excerptSha256": "sha256:413d97df11f5104eda63831e0d780a04710f7036170a4ec04ff533651eede3da",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T19:23:49+08:00",
+      "usageBoundary": "用于说明Boot Manager依据NVRAM顺序加载驱动、应用和OS boot loader；不把具体启动项内容外推为固定操作系统。",
+      "supportsClaims": [
+        "UEFI启动管理器按全局NVRAM变量规定的顺序工作。",
+        "操作系统引导加载器是被Boot Manager加载的UEFI应用之一。",
+        "A启动系统覆盖比POST更晚的环节。"
+      ]
+    },
+    {
+      "evidenceId": "q031-evidence-10",
+      "sourceId": "microsoft-uefi-platform-requirements-2023",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://learn.microsoft.com/en-us/windows-hardware/drivers/bringup/uefi-requirements-that-apply-to-all-windows-platforms",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Platform setup requirements"
+      },
+      "excerpt": "The firmware is responsible for putting the system hardware into a well-defined state before handing-off to the OS loader.",
+      "excerptSha256": "sha256:db182f2e69e55903ce60a90e05f3650dd71b3257bbf8f53053e4f7bf6d2b4b79",
+      "sourceArtifactSha256": "sha256:f0ab8617c1aa48bdb471754e175a4e7887817c7814356aa0676d78052887ff6c",
+      "localRelativePath": "data/ai-trainer-content/questions/q031/evidence/microsoft-uefi-platform-requirements.html",
+      "retrievedAt": "2026-07-14T19:23:49+08:00",
+      "usageBoundary": "用于Windows on SoC平台的固件与OS loader交接边界；不作为所有PC POST项目或顺序的通用规范。",
+      "supportsClaims": [
+        "固件先把硬件置于明确状态。",
+        "OS loader接管发生在固件准备之后。",
+        "引导加载器与POST必须区分。"
+      ]
+    },
+    {
+      "evidenceId": "q031-evidence-11",
+      "sourceId": "microsoft-bcd-uefi-boot-settings-2021",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/bcd-system-store-settings-for-uefi?view=windows-11",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Windows Boot Manager Settings for UEFI"
+      },
+      "excerpt": "Windows Boot Manager ({bootmgr}) manages the boot process. UEFI-based systems contain a firmware boot manager, Bootmgfw.efi, that loads an EFI application that is based on variables that are stored in NVRAM.",
+      "excerptSha256": "sha256:bfae246fb415025f2ac2a82f40a165d842d3b9b896683751290573ce5cd12d0c",
+      "sourceArtifactSha256": "sha256:6eb816881f8da5f88a5d0aef6fd5024b8d43dace17bfbe9b80d75f1e561b41be",
+      "localRelativePath": "data/ai-trainer-content/questions/q031/evidence/microsoft-bcd-uefi.html",
+      "retrievedAt": "2026-07-14T19:23:49+08:00",
+      "usageBoundary": "用于给出Windows的Boot Manager和EFI应用实例；Bootmgfw.efi与BCD不代表其他操作系统的加载器名称或配置。",
+      "supportsClaims": [
+        "Windows Boot Manager管理后续启动过程。",
+        "UEFI系统可由基于NVRAM变量的Bootmgfw.efi加载EFI应用。",
+        "启动管理器不是早期设备检测的名称。"
+      ]
+    },
+    {
+      "evidenceId": "q031-evidence-12",
+      "sourceId": "microsoft-oem-uefi-requirements-2017",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/oem-uefi",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "UEFI firmware requirements — overview"
+      },
+      "excerpt": "When the devices starts, the firmware interface controls the booting process of the PC, and then passes control to Windows or another operating system.",
+      "excerptSha256": "sha256:80a099d3d9068a54a27ae62d4223ccdcaeb6b7e5a89072f5b4ac95c7e528fd39",
+      "sourceArtifactSha256": "sha256:6270a5c8b2b7a1b034962bd17c7049e1d2d93684af66f7d8d70dff701a42278e",
+      "localRelativePath": "data/ai-trainer-content/questions/q031/evidence/microsoft-uefi-firmware-requirements.html",
+      "retrievedAt": "2026-07-14T19:23:49+08:00",
+      "usageBoundary": "保留Microsoft页面原文中的语法形式，只用于高层控制权交接；不以概览替代PI和UEFI规范的具体阶段职责。",
+      "supportsClaims": [
+        "PC启动早期由固件接口控制。",
+        "固件随后把控制权交给Windows或其他操作系统。",
+        "开机、固件阶段和操作系统阶段是不同概念层次。"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "从电源到操作系统的完整主时序",
+        "teachingPurpose": "让学习者把触发事件、固件入口、POST、启动设备选择、引导加载器和操作系统启动依次放入正确层级。",
+        "visualElement": "上方主流程用电源按钮、闪电与固件芯片、CPU/内存/显卡/存储检查区、SSD/USB/网络选择器、文件齿轮和内核窗口六组实体，以粗蓝箭头从左到右连接。"
+      },
+      {
+        "concept": "现代UEFI阶段与教学抽象边界",
+        "teachingPurpose": "保留入门题的POST术语，同时避免把现代固件描述成单一、固定、完整串行的设备扫描。",
+        "visualElement": "顶端以SEC、PEI、DXE、BDS阶段轨道贯穿主流程，并用黄色注记说明初始化可分阶段、按依赖调度且快速启动可只连接必要设备，旁边明确标注主流程为教学抽象。"
+      },
+      {
+        "concept": "POST通过与失败的状态分支",
+        "teachingPurpose": "说明自检不是装饰性步骤，它会产生决定是否进入启动设备选择的控制结果。",
+        "visualElement": "POST下方设置“通过？”菱形，绿色“是”箭头回接启动设备选择，红色“否”箭头进入停止启动和定位故障区域。"
+      },
+      {
+        "concept": "早期故障反馈通道",
+        "teachingPurpose": "把抽象的自检失败转化为维护人员可观察的状态码、声音和灯光反馈，并提示后续加载可能停止。",
+        "visualElement": "红框内并列十六进制POST CODE显示器、带声波扬声器、发光故障灯和STOP标志，组成实体化诊断分支。"
+      },
+      {
+        "concept": "四个选项的概念边界",
+        "teachingPurpose": "用同一表格区分宽泛过程、动作描述、触发事件和规范术语，帮助学习者理解为何只有D命中。",
+        "visualElement": "右下四行表将A启动系统标为后续整体过程、B设备检测标为动作描述、C开机标为触发事件，并用绿色高亮D系统自检等于POST。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.dell.com/support/contents/en-us/article/product-support/self-support-knowledgebase/fix-common-issues/no-post",
+          "decision": "rejected",
+          "reason": "Dell页面能定义POST并列出硬件检查、蜂鸣和LED反馈，但以故障排查文字为主，无法在一屏中完整表现UEFI阶段、启动设备选择、引导加载器和四项边界。"
+        },
+        {
+          "sourceUrl": "https://uefi.org/specs/PI/1.9/V2_Overview.html",
+          "decision": "rejected",
+          "reason": "UEFI PI概览包含严谨阶段和服务说明，但规范图聚焦固件架构，没有把经典POST名称、故障反馈与本题四个选项组织成教学状态图。"
+        },
+        {
+          "sourceUrl": "https://uefi.org/specs/UEFI/2.11/03_Boot_Manager.html",
+          "decision": "rejected",
+          "reason": "UEFI 2.11 Boot Manager章节适合核对BootOrder与OS boot loader，页面结构不足以直接讲清按下电源到POST失败分支的完整前半段。"
+        },
+        {
+          "sourceUrl": "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/bcd-system-store-settings-for-uefi?view=windows-11",
+          "decision": "rejected",
+          "reason": "Microsoft BCD文档提供Windows引导加载器实例，但范围局限于Windows后续启动配置，不能替代跨平台的POST、BDS与故障反馈教学图。"
+        }
+      ],
+      "rejectionSummary": "已检索UEFI Forum PI 1.9与UEFI 2.11规范、Dell和IBM厂商POST资料以及Microsoft固件与引导文档；这些资料分别覆盖术语、固件阶段、启动策略或故障反馈，却没有一张可直接复用的图同时表达按下电源到OS的完整时序、POST通过或失败分支、蜂鸣码与故障灯、现代UEFI精度提示及四个选项边界，因此生成结构化板书图。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q031/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q031/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:fbb7389af8d44c80a499e2a9eb8416a266234c387b0214041ac4b2e098b41f1c",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "structure",
+        "hierarchy",
+        "comparison",
+        "entities",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q031-teaching.webp",
+    "publishedWebpSha256": "sha256:3633a33275fbe6d61dec24f384fd447ff8fb119bcb2420e168e10b1c5abf8534",
+    "instructionalSummary": "板书先沿按下电源、复位或固件入口、POST系统自检、启动设备选择、引导加载器和操作系统启动建立主时序；POST区把CPU、内存、显卡和存储变成可观察实体，并用通过或失败菱形分支连接到继续启动或POST CODE、蜂鸣码、故障灯和停止启动。顶端SEC、PEI、DXE、BDS轨道提醒学习者现代UEFI采用分阶段与依赖调度，快速启动可只连接必要设备，主线只是教学抽象。右下四项边界表最终锁定D：A是后续整体过程，B是动作描述，C是触发事件，D才是POST的中文术语。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "作者分析与已封存独立答案使用同一输入内容哈希；封存流程已校验准备输入的内容承诺，未发现输入漂移。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "作者分析、已封存独立答案和本复核文档的题号均为31。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份为author:codex-q031-20260714，复核者身份为reviewer:q031-strict-blind，角色和代理实例已分离。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A至D四项均有独立结论和边界说明：A是更宽且更晚的启动总过程，B只是动作描述，C是触发事件，D才是POST对应的系统自检名称。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "POST、BIOS与UEFI固件、SEC至BDS阶段、检测与初始化、启动设备选择、引导加载器、操作系统启动、故障反馈和最小连接等术语均包含定义、机制、边界与关联概念。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "12条证据均具备稳定evidenceId、对应sourceId、HTTPS来源、章节定位、短摘录及一致的摘录哈希；8个来源目录条目全部存在并与用途、URL、本地路径和工件哈希一致。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "IBM与Dell官方资料直接支持POST命名、关键硬件检查以及蜂鸣或故障灯反馈；UEFI规范支持DXE初始化、依赖调度、最小连接、BDS与Boot Manager时序；Microsoft资料支持固件、引导加载器和操作系统的交接边界。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书把电源、固件入口、POST、启动设备选择、引导加载器和操作系统串成主流程，并用通过或失败分支、UEFI阶段轨道及四项对照表直接绑定本题考点。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "生成源图为1672乘941的PNG，正式图为同尺寸WebP；两者内容一致，源图与正式图SHA-256分别匹配分析中记录的哈希。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "板书正确呈现POST通过后进入启动设备选择、失败后通过状态码、蜂鸣或故障灯定位并可能停止启动；顶部同时注明现代UEFI分阶段、依赖调度、最小连接及主流程属于教学抽象，未把“首先”绝对化。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "盲审独立答案、作者原答案、作者建议答案、计分答案、D项结论和板书选中项全部一致为D。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者确认原答案D，无需纠错；纠错对象保留原答案和新答案均为D，原因与证据列表按无变更状态置空。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "分析、证据元数据和板书未包含HTML注入、模板占位、仓库外绝对路径、凭据、隐私信息或其他不安全内容。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:bd61a05b7bf80faaecf6ca795b68a1063f0622f9ae57cae5ff45d6f76d133245",
+    "independentAnswerContentHash": "sha256:d75a11332724b7064fa0211e63279403e99f4a01ebe259ce60433c678b1e976c",
+    "reviewContentHash": "sha256:2798ccc105fc9e60d5f5c43f08d97828a11173a000660b1d2e0d95b5409fda24",
+    "reviewedContentHash": "sha256:bd61a05b7bf80faaecf6ca795b68a1063f0622f9ae57cae5ff45d6f76d133245",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-14T11:49:14.4067855Z"
+}

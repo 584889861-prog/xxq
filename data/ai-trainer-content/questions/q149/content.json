@@ -1,0 +1,308 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 149,
+  "inputContentHash": "sha256:614deb549a7066e4954ef0f91eed00b2f9dc9c2b86daf1e8df0b16d3bfa4dfcc",
+  "authorAgent": "author:q149-vision-to-semantics",
+  "reviewerAgent": "reviewer:q149-zero-contact-20260716",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "C",
+  "authorAnswer": "C",
+  "reviewerAnswer": "C",
+  "finalAnswer": "C",
+  "gradingAnswer": "C",
+  "correction": {
+    "required": false,
+    "originalAnswer": "C",
+    "newAnswer": "C",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "数据采集清洗与标注",
+    "knowledgePoint": "数据处理与标注质量",
+    "secondaryChapter": null,
+    "difficulty": "中等",
+    "tags": [
+      "人工智能训练师初赛",
+      "图像标注",
+      "视觉语义"
+    ]
+  },
+  "explanation": {
+    "examPoint": "图像标注把视觉世界中的对象、属性、位置和关系转换为机器可读语义或符号表示；完整输入是视觉而不是单一色彩或空间。",
+    "reasoningSteps": [
+      "图像像素先承载视觉信息，包括对象、属性、空间、关系和整体场景；色彩和空间都只是其中一个维度。",
+      "标注员依据ontology或标注规范选择语义概念，再用类别、bbox、mask、关键点或caption表达这些概念。",
+      "自然语言caption是视觉到语言的一种直接形式，视觉grounding还能把具体词语与图中区域对齐。",
+      "但题干“语言表示化”不能狭义理解成所有标注都输出句子；在本题中应理解为广义语义/符号表示，所以C最完整。"
+    ],
+    "terminology": [
+      {
+        "term": "视觉语义标注",
+        "definition": "把图像中可观察的对象、属性、位置、关系或场景映射为预先定义的机器可读语义。",
+        "mechanism": "标注员观察像素内容，按类别体系和规则选择概念，再生成结构化标记或描述文本。",
+        "boundary": "标注表达的是任务所需语义，不是对现实世界的完整复制；规范决定哪些内容可标、如何处理不确定性。",
+        "relatedConcepts": [
+          "对象",
+          "属性",
+          "关系",
+          "场景理解"
+        ]
+      },
+      {
+        "term": "Ontology（本体/概念体系）",
+        "definition": "规定类别、属性、关系及层级边界的概念集合，是标注员选择语义标签的共同词表。",
+        "mechanism": "它把自然视觉中的连续变化约束为一致类别，并定义同义词、父子类和互斥规则。",
+        "boundary": "ontology不是模型本身，也不是文件格式；同一图像在不同任务本体下可能得到不同但都合理的标注。",
+        "relatedConcepts": [
+          "标签体系",
+          "类别层级",
+          "标注规范",
+          "一致性"
+        ]
+      },
+      {
+        "term": "视觉语言对齐（grounding）",
+        "definition": "把描述中的词或短语与图像中的具体对象、区域或关系建立对应。",
+        "mechanism": "可通过bbox、mask、鼠标轨迹或注意区域把“狗”“球”等词连接到视觉位置。",
+        "boundary": "grounding是图像标注的一种多模态形式；普通分类、检测和分割并不要求自然语言句子。",
+        "relatedConcepts": [
+          "图像描述",
+          "多模态标注",
+          "区域-文本对齐",
+          "caption"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "partially-correct",
+        "reason": "色彩可以作为视觉属性被标注，但无法覆盖对象、形状、位置、关系和场景等完整视觉信息。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "partially-correct",
+        "reason": "空间位置可由bbox、关键点或坐标表达，但只是视觉内容的一个维度，不能概括图像标注的完整输入。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "correct",
+        "reason": "视觉是包含对象、属性、空间、关系和场景的完整信息源，能被转换为多种语义或符号标注。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "文件是图像和标注的存储或交换载体，不是从现实内容到语义表示的转换起点。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "图像分类",
+      "目标检测",
+      "图像分割",
+      "关键点标注",
+      "图像描述",
+      "多模态grounding"
+    ],
+    "commonPitfalls": [
+      "把题干“语言表示化”理解成只能输出自然语言句子，忽略类别、框、掩码和关键点也是符号表示。",
+      "看到颜色或坐标也是标注内容就选A或B，忽略它们只是视觉信息子集。",
+      "把JSON、XML或图片文件格式当成标注本质；格式只承载已经确定的语义。",
+      "没有先定义ontology和边界规则，导致相同视觉内容被不同标注员用不一致概念表示。"
+    ],
+    "memoryAid": "视觉是源头，语义是桥梁，标注是机器可读结果。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q149-evidence-01",
+      "sourceId": "google-conceptual-captions-q149",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://research.google/blog/conceptual-captions-a-new-dataset-and-challenge-for-image-captioning/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Conceptual Captions"
+      },
+      "excerpt": "accurate image captioning is a challenging task that requires advancing the state of the art of both computer vision and natural language processing.",
+      "excerptSha256": "sha256:b51ea3c3033f36d0cf15d599ff2b4c178036be00f268e65534e1bb98c12bf2f5",
+      "sourceArtifactSha256": "sha256:d0d48784dbc6aea3083e25b526db3b85def55dd95329e87b648dcca26d3c9ad5",
+      "localRelativePath": "data/ai-trainer-content/questions/q149/evidence/official-vision-language-annotation.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持图像描述连接计算机视觉与自然语言；不代表所有图像标注都必须是caption。",
+      "supportsClaims": [
+        "图像视觉内容可以转换为自然语言描述"
+      ]
+    },
+    {
+      "evidenceId": "q149-evidence-02",
+      "sourceId": "google-localized-narratives-q149",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://google.github.io/localized-narratives/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Abstract"
+      },
+      "excerpt": "We propose Localized Narratives, a new form of multimodal image annotations connecting vision and language.",
+      "excerptSha256": "sha256:45091f6f568ad7fd228163092e5260a581c9d2b9cc6c309144eed8942dab6662",
+      "sourceArtifactSha256": "sha256:d0d48784dbc6aea3083e25b526db3b85def55dd95329e87b648dcca26d3c9ad5",
+      "localRelativePath": "data/ai-trainer-content/questions/q149/evidence/official-vision-language-annotation.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "直接支持视觉与语言连接的多模态标注；不把该数据集形式当成全部图像标注类型。",
+      "supportsClaims": [
+        "图像标注可以连接视觉内容和语言表示"
+      ]
+    },
+    {
+      "evidenceId": "q149-evidence-03",
+      "sourceId": "google-localized-narratives-q149",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://google.github.io/localized-narratives/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Abstract"
+      },
+      "excerpt": "We ask annotators to describe an image with their voice while simultaneously hovering their mouse over the region they are describing.",
+      "excerptSha256": "sha256:f8a966bdc07c251d4716cc1076f4f74fff721eac91072facc12b03d38f45206f",
+      "sourceArtifactSha256": "sha256:d0d48784dbc6aea3083e25b526db3b85def55dd95329e87b648dcca26d3c9ad5",
+      "localRelativePath": "data/ai-trainer-content/questions/q149/evidence/official-vision-language-annotation.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持将描述词语与图像区域对齐的grounding机制；鼠标轨迹只是实现方式之一。",
+      "supportsClaims": [
+        "视觉区域可以与语言描述同步对齐"
+      ]
+    },
+    {
+      "evidenceId": "q149-evidence-04",
+      "sourceId": "coco-structured-annotation-q149",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.microsoft.com/en-us/research/wp-content/uploads/2014/09/LinECCV14coco.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 1,
+        "sectionTitle": "Abstract"
+      },
+      "excerpt": "Objects are labeled using per-instance segmentations to aid in precise object localization.",
+      "excerptSha256": "sha256:09c6f064cd953980833c86041a62ab25518779dfd6cb93212c7691b08ade0b45",
+      "sourceArtifactSha256": "sha256:d0d48784dbc6aea3083e25b526db3b85def55dd95329e87b648dcca26d3c9ad5",
+      "localRelativePath": "data/ai-trainer-content/questions/q149/evidence/official-vision-language-annotation.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "支持图像标注可输出实例分割等结构化结果；不否定caption作为另一类标注。",
+      "supportsClaims": [
+        "图像标注不一定输出自然语言句子"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "视觉信息层次",
+        "teachingPurpose": "把对象、属性、空间、关系和场景从街景中拆出，说明色彩与空间只是视觉子集。",
+        "visualElement": "左侧街景用五条引线连接对象、属性、空间、关系和场景卡片。"
+      },
+      {
+        "concept": "视觉到机器可读标注",
+        "teachingPurpose": "展示像素经观察、ontology和规范转换为class、bbox、mask、keypoints、caption。",
+        "visualElement": "中部流程分出五种标注形式，并用大括号归为广义语义/符号表示。"
+      },
+      {
+        "concept": "视觉语言grounding",
+        "teachingPurpose": "用狗追球实例说明词语如何对齐图像区域，同时保留结构化标注不等于自然语言的边界。",
+        "visualElement": "中下dog/ball框与caption中的“狗”“球”通过鼠标轨迹和虚线相连。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://google.github.io/localized-narratives/",
+          "decision": "rejected",
+          "reason": "项目页提供视觉语言对齐实例，但不能覆盖本题四选项、五种标注输出和视觉信息层次的完整中文板书。"
+        }
+      ],
+      "rejectionSummary": "以Google和COCO资料核验事实，专用板书整合视觉层次、语义转换、多种标注形式和模型任务。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q149/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q149/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:426bc394ffe69686a5167324de549482b0004918e87d464d9fcce7bc375b60f3",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q149-teaching.webp",
+    "publishedWebpSha256": "sha256:10e3cdd60b78897ac2cca57c779b7a656ad8d0bfd6a914bb2c30b5cd1d55e884",
+    "instructionalSummary": "板书从街景拆解视觉层次，经ontology映射到五种机器可读标注，并用grounding实例和四选项对比解释C。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "blind-input封存哈希与analysis一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "题号149及各工作流文件一致。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "author:q149-vision-to-semantics与reviewer:q149-zero-contact-20260716不同。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A色彩、B空间、C视觉、D文件均逐项核验；C为完整视觉输入，A/B为子集，D为载体。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "analysis区分广义语义/符号表示与狭义自然语言caption，并说明ontology、grounding和标注形式边界。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "Google Conceptual Captions、Localized Narratives及COCO引文均有URL、定位和摘录。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "Google支持视觉-语言连接，COCO支持实例分割等结构化标注；证据边界未泛化为所有标注均为caption。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "图片含视觉层次拆解、视觉到五种标注形式流程、grounding对齐和A-D比较。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "源图与发布WEBP均记录sha256，结构与analysis声明一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "图示明确色彩/空间为视觉子集、文件为存储载体，未误称所有标注都是自然语言。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "盲答、作者original/proposed/grading及图示答案均为C。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者status confirmed且无需纠错；复核保留C。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "未发现不安全内容。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:02215fef5986920d2dd3d33fae08e337d48273c25cdfd7a6069a9b6f9b4075bc",
+    "independentAnswerContentHash": "sha256:1e0951528ea456f1ade0acddeac373c294630f8849d7f3ed7966c0aa8ed2aa04",
+    "reviewContentHash": "sha256:c0d63a06cc2ba9f7b4b67918f723502901a17dd3647819d26371ec03f64423b7",
+    "reviewedContentHash": "sha256:02215fef5986920d2dd3d33fae08e337d48273c25cdfd7a6069a9b6f9b4075bc",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-16T20:35:00.000+08:00"
+}

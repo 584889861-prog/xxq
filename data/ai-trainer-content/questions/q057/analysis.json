@@ -1,0 +1,486 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 57,
+  "inputContentHash": "sha256:58e1b5df7f96cae5ef8c7529ab0e1ca8d2c4da069b061eb2917ae9aaa4b6e788",
+  "authorAgent": "author:q057-realtime-quality-control-boundary-20260715",
+  "classification": {
+    "chapter": "数据采集清洗与标注",
+    "knowledgePoint": "文本标注实时检验、反馈返工闭环与流程保证边界",
+    "secondaryChapter": "人员配置、质量管理、吞吐量与绝对化表述",
+    "difficulty": "困难",
+    "tags": [
+      "文本标注",
+      "实时检验",
+      "质量控制",
+      "反馈闭环",
+      "返工",
+      "重复错误",
+      "人员配置",
+      "流程吞吐",
+      "绝对化表述",
+      "教材口径",
+      "疑义题"
+    ]
+  },
+  "answerDecision": {
+    "originalAnswer": "C",
+    "proposedAnswer": null,
+    "gradingAnswer": null,
+    "status": "ambiguous",
+    "reason": "历史答案C有清楚的教材来源：文泉学堂托管的《数据标注工程》节选逐字把A、B、D列为实时检验优点，并把“对于人员的配备及管理要求较高”列为缺点，因此若题目明确限定按该教材背诵，C是唯一预期答案。但当前题干没有标明教材、版本或对“优点”的操作性定义。严格按通用专业语义，C确实不是优点；同时D的“保证”是无条件结果承诺，也不能成立。AWS官方文档把验证与调整分成不同动作，并要求按任务复杂度和质量目标调整人员；Label Studio官方流程包含复核角色、绩效管理和暂停标注员；Klie等人的同行评审论文则明确质量不足时要增加纠正、培训或修改指南步骤。这些机制说明实时检验可以提前暴露问题、反馈并减少下游返工，却仍可能形成质检队列、返工和主动暂停，只能改善流程连续性，不能保证整体任务始终流畅。故在未指定教材口径时，C与D均可回答“不包括”，单选不唯一，应暂停普通计分并交独立复核与裁决。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "C",
+      "newAnswer": null,
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "本题需要把三层口径分开：教材所称“实时检验”是在标注进行中或分段批次完成时由质检员检查，合格放行、不合格立即返工；其机制性收益是缩短错误发现与反馈延迟。人员配置和管理成本是代价而非收益。至于流程流畅性，早检可能减少错误扩散和末端集中返工，但质检、反馈、返工、再检本身需要容量并可能形成队列，所以只能说“有助于改善或维持”，不能说“保证”。教材记忆题可选C，未限定教材的严格单选则因C、D同时不成立而有疑义。",
+    "reasoningSteps": [
+      "第一步识别题型。题干问“优点不包括”，单选成立必须恰有一项不属于优点；只要另有一项也在通常语义下不成立，就不能靠“最像教材”的选项强行建立唯一答案。",
+      "第二步还原教材定义。教材节选说明，标注员开始处理分段数据时质检员即可检验；阶段数据完成后，合格结果进入已完成数据集，不合格结果立即交回返工。这是过程内、批次化的人机质检闭环，不等于每个字符提交后零延迟检查，也不限定为自动规则检验。",
+      "第三步核对历史答案来源。教材紧接着逐字列出四项优点：及时发现并解决问题、减少重复错误、保证整体任务流畅、实时掌握进度；随后写明缺点是人员配备及管理要求较高。题目A、B、D与前三项对应，C则把“较高”反写为“较低”，因此历史答案C的命题意图可确认。",
+      "第四步检验A的机制。检查靠近标注发生点，能缩短错误被看见和反馈给标注员的时间；但AWS把标签验证和标签调整分为不同工作，说明“发现”不自动等于“解决”。只有责任人、指南、返工权限和处理容量到位，问题才可能及时闭环，因此A是有条件收益。",
+      "第五步检验B的机制。早期反馈能在同类错误扩散到后续批次前提醒标注员，专家还可指出常见错误、开展培训或修订指南，因此重复错误出现的概率和数量可以下降；它不是零重复错误保证，模糊指南、难例或不同人员仍会再次出错。",
+      "第六步检验C。实时检查至少增加质检或复核职责、任务路由、规则版本、绩效监测、返工跟踪和必要仲裁。教材明确称人员配备及管理要求较高，AWS也建议按复杂度与质量要求调整每个对象的人员数量，Label Studio则设置独立复核和管理角色。故“要求较低”不是可泛化优点。",
+      "第七步拆解D的谓词。“保证”表示只要采用实时检验，就能排除整体流程不流畅这一结果；要成立需覆盖人员短缺、质检拥堵、返工激增、指南变更、系统故障、任务暂停、预算和期限等所有失败路径，题干没有任何这样的前提。",
+      "第八步用质量闭环反证D。Klie等人的推荐流程在质量不足时增加纠正标注、培训或调整指南，Label Studio还允许按表现暂停标注员。这些都是合理质量措施，却会消耗时间、改变节奏或暂时中断生产；因此实时质量控制和流程连续性存在权衡。",
+      "第九步区分局部改善与全局保证。早检减少错误传播和末端大批返工，可能提高一次通过率并降低总周期；但如果质检服务率低于标注到达率，等待队列仍会增长，甚至比事后抽检更频繁地打断标注。D若改为“有助于保持整体任务衔接”才是合理的条件性优点。",
+      "第十步检查选项唯一性。A、B可作为带条件的机制性收益；C在教材和通用实践中都明显不成立；D在教材口径中被列为优点，但严格语义的绝对承诺不成立。因此教材内只有C，开放专业语义下则C和D都可选。",
+      "第十一步给出审计结论。不能把精确发现的教材来源当成题干已经明示的定义，也不能忽略D的绝对量词。保留C作为历史与课程预期，不产生新的普通计分答案，状态设为疑义。",
+      "第十二步给出可判重写。若要保留答案C，应写“按教材所述实时检验方法，下列哪项不属于其列举的优点”，并把D改为“有助于保持整体标注任务衔接”；若要考工程边界，可把D单独改成判断题，问实时检验能否无条件保证任务流畅。"
+    ],
+    "terminology": [
+      {
+        "term": "文本标注实时检验",
+        "definition": "在文本标注生产尚未全部结束时，由质检员、复核者或规则系统对当前批次结果进行检查，并尽快把不合格项和问题类型反馈回生产环节的质量控制方法。",
+        "mechanism": "标注结果按小批次进入检查，合格项放行，不合格项返回原标注员或调整人员返工，再经复核后进入下一阶段；缺陷信息还可触发培训和指南修订。",
+        "boundary": "“实时”在该教材中是过程内和阶段批次内的及时检查，不必是逐字符、零延迟或纯自动检查；不同项目必须定义批次大小、抽检率、响应时限和放行规则。",
+        "relatedConcepts": [
+          "过程内质检",
+          "批次检验",
+          "反馈",
+          "返工",
+          "放行"
+        ]
+      },
+      {
+        "term": "标签验证",
+        "definition": "对既有标签是否正确、是否满足质量标准或质量等级进行判断和记录的活动。",
+        "mechanism": "复核者根据标注指南、参考答案、重叠标注或质量规则检查结果，可给出通过、拒绝、评分和评论。",
+        "boundary": "验证负责发现和判定问题，不必拥有直接修改标签的权限；AWS官方流程把verification与adjustment明确分开，因此不能把“检验”自动等同“解决”。",
+        "relatedConcepts": [
+          "复核",
+          "验收标准",
+          "质量评分",
+          "评论",
+          "标签调整"
+        ]
+      },
+      {
+        "term": "标签调整与返工",
+        "definition": "依据质检结果修改先前标注、补齐遗漏或重新执行标注，使结果达到规定标准的纠正活动。",
+        "mechanism": "系统把失败项连同原因路由给有权限的人员，人员按当前版本指南修改，之后执行再检并保留变更记录。",
+        "boundary": "返工能纠正实例，但会占用人员和时间；如果根因是指南含糊或标签体系错误，只改单个实例会继续产生重复缺陷。",
+        "relatedConcepts": [
+          "纠正措施",
+          "再检",
+          "根因",
+          "版本记录",
+          "返工率"
+        ]
+      },
+      {
+        "term": "反馈闭环",
+        "definition": "把质量检查发现的问题、原因和改进要求及时送回标注人员、指南负责人或项目管理者，并验证改进效果的循环。",
+        "mechanism": "检查形成结构化缺陷信息，负责人反馈、培训或调整规则，后续批次再次测量错误率；若指标未改善则继续纠正。",
+        "boundary": "单向通知不是完整闭环；没有责任人、时限、再测量和升级路径时，反馈可能被忽略，也不能保证问题解决。",
+        "relatedConcepts": [
+          "缺陷分类",
+          "培训",
+          "指南修订",
+          "再测量",
+          "持续改进"
+        ]
+      },
+      {
+        "term": "重复错误",
+        "definition": "相同标注员或团队因同一误解、模糊规则、工具缺陷或系统性偏差，在多个样本或批次中反复产生的同类缺陷。",
+        "mechanism": "错误若在早期批次被识别并反馈，可在后续样本前纠正认知或规则，从而减少同一错误继续扩散。",
+        "boundary": "早检只能降低重复概率，不能消除新难例、偶发失误或合理分歧；必须按缺陷类型和根因统计，不能把所有不一致都算作重复错误。",
+        "relatedConcepts": [
+          "系统性错误",
+          "错误扩散",
+          "根因分析",
+          "缺陷率",
+          "指南歧义"
+        ]
+      },
+      {
+        "term": "人员配备与职责分离",
+        "definition": "根据任务复杂度、质量目标和工作量配置标注、复核、管理、指南维护及仲裁角色，并明确其权限和交接关系。",
+        "mechanism": "独立复核降低自检盲区，管理者跟踪进度和质量，专家处理难例；人数、重叠标注和复核比例随风险与复杂度调整。",
+        "boundary": "工具自动化可降低部分人工检查量，但不能推出管理要求必然较低；高风险任务即使人数少，也可能需要严格权限、培训和审计。",
+        "relatedConcepts": [
+          "质检员",
+          "复核者",
+          "项目经理",
+          "专家仲裁",
+          "角色权限"
+        ]
+      },
+      {
+        "term": "吞吐量",
+        "definition": "单位时间内完成并通过质量门槛、可正式放行的标注任务数量，而不是标注员最初提交的原始数量。",
+        "mechanism": "吞吐取决于标注、质检、返工和再检各环节的服务能力；最慢或波动最大的环节通常限制整体放行速度。",
+        "boundary": "提高标注提交速度不一定提高合格吞吐；如果缺陷率或质检等待上升，最终放行量可能下降。质量和速度必须在同一口径下测量。",
+        "relatedConcepts": [
+          "一次通过率",
+          "周期时间",
+          "返工率",
+          "服务能力",
+          "放行量"
+        ]
+      },
+      {
+        "term": "队列与瓶颈",
+        "definition": "队列是等待某环节处理的任务集合；瓶颈是有效处理能力最低、最容易限制全流程吞吐的环节。",
+        "mechanism": "当标注到达质检的速率长期高于质检处理速率，待检任务积压、等待时间增长；返工回流还会增加第二次到达负荷。",
+        "boundary": "实时检验缩短反馈延迟不等于没有队列；批次大小、人员班次、难例比例和返工流量都会改变瓶颈位置。",
+        "relatedConcepts": [
+          "在制品",
+          "等待时间",
+          "服务率",
+          "返工回流",
+          "容量规划"
+        ]
+      },
+      {
+        "term": "流程流畅性",
+        "definition": "标注、检查、反馈、返工和放行之间衔接稳定，等待、阻塞、反复切换和大规模末端返工处于可接受范围的过程状态。",
+        "mechanism": "早期发现可减少缺陷向下游传播并平滑末端验收压力；合理批次、容量和升级规则可缩短停留时间。",
+        "boundary": "流畅性是受人员、系统、质量、预算和期限共同影响的结果指标，不是采用某一种质检方法即可无条件保证的内在属性。",
+        "relatedConcepts": [
+          "流程连续性",
+          "等待时间",
+          "中断",
+          "在制品",
+          "流程韧性"
+        ]
+      },
+      {
+        "term": "条件性收益与绝对保证",
+        "definition": "条件性收益表示某措施在明确前提下提高期望结果或降低风险；绝对保证表示措施足以排除所有相反结果。",
+        "mechanism": "审题时识别“有助于、可以、通常、减少”与“保证、必然、完全、从不”的强度，再检查是否给出了覆盖失败路径的条件。",
+        "boundary": "教材为便于记忆可能用“能够保证”概括预期效果，但专业审计不能把倾向性改善当成逻辑保证；若无SLA、容量和异常前提，应使用较弱表述。",
+        "relatedConcepts": [
+          "必要条件",
+          "充分条件",
+          "风险",
+          "概率性效果",
+          "绝对量词"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "partially-correct",
+        "reason": "过程内检查缩短缺陷发现和反馈延迟，因此“及时发现”是合理收益；教材也把整句列为优点。但检验只完成判定，真正解决还依赖调整权限、责任人、指南、返工能力和再检，AWS官方文档也把标签验证与标签调整分开。严格表达应改为“能及时发现问题并推动纠正”。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "partially-correct",
+        "reason": "早期反馈、专家指出常见错误、培训和指南修订可以在后续批次前消除同一根因，因此能减少重复错误，是教材和专业机制都支持的条件性收益。但“减少”不等于消除；新难例、主观分歧、人员变更或未修复的规则歧义仍会造成重复缺陷。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "C把教材原文的“要求较高”反写成“要求较低”。实时质检增加质检或复核职责、任务路由、培训、规则维护、绩效监控、返工跟踪和仲裁；AWS要求按复杂度和质量目标调整人员，Label Studio也设置复核、管理和暂停机制。因此C明确不是普遍优点，并且是历史答案的教材意图。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "教材确实把D逐字列为优点，但“保证”在严格语义下过强。Klie等人的质量闭环在不合格时增加纠正、培训或指南调整，Label Studio还允许主动暂停标注员；若质检容量不足，等待和返工回流也会形成瓶颈。实时检验可能改善衔接、减少末端集中返工，却不能排除中断和拥堵。D应改成“有助于保持整体标注任务的衔接性”。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "过程内检验、全样检验与抽样检验",
+      "标签验证与标签调整的职责边界",
+      "反馈、返工、再检与放行闭环",
+      "系统性重复错误与根因分析",
+      "标注员、质检员、复核者和仲裁者",
+      "标注指南版本与培训",
+      "一次通过率、返工率和合格吞吐量",
+      "队列、在制品、瓶颈与容量规划",
+      "任务暂停、预算、超时和异常路径",
+      "条件性收益与绝对量词",
+      "教材记忆口径与开放专业语义",
+      "单选题选项互斥性"
+    ],
+    "commonPitfalls": [
+      "只看标准答案C，不核对题目是否逐字来自特定教材。此题确有教材来源，但题干没有明示按教材背诵。",
+      "把“实时”理解为每个字符都由系统瞬时自动校验。教材描述的是生产过程中和阶段批次完成后的及时人工质检。",
+      "把发现问题等同解决问题。验证、调整、返工和再检是不同动作，缺少权限或容量时问题不会自动闭环。",
+      "把“减少重复错误”误读为“不再出错”。早期反馈只降低同类错误扩散，不能消除难例、分歧和新缺陷。",
+      "认为增加实时质检会降低人员要求。独立检查、管理、规则维护和返工跟踪通常增加角色与协调负担。",
+      "把标注员提交量当成整体吞吐量。真正有价值的是通过质量门槛后的放行量，返工和等待必须计入。",
+      "忽略质检队列。当到达率超过质检处理能力时，越及时提交越可能积压，返工回流还会放大负荷。",
+      "看到教材写“保证”就当成无条件工程事实。教学概括可以表达预期改善，专业判断仍要检查人员、系统、预算和异常路径。",
+      "因为D有措辞问题就直接把答案改成D。C也明显不成立，所以严格语义下不是答案替换，而是两个可选项造成疑义。",
+      "用自动标注平台的停止条件直接定义人工实时质检。自动流程只能作为吞吐风险的相关反例，不能取代题干方法定义。",
+      "用一个固定质检员比例套用所有项目。人员数量应随复杂度、风险、质量目标、重叠标注和批次规模调整。",
+      "修正选项却不修题干来源边界。最稳妥的改法是明确“按教材所述”，并把D的“保证”降为“有助于”。"
+    ],
+    "memoryAid": "实时检验走一圈：标注→检查→反馈；合格放行，不合格返工再检。早发现、少重复错是条件收益；QA和管理成本会上升；流程可改善，但不能保证。教材背诵选C，严格审题看出C+D疑义。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q057-evidence-01",
+      "sourceId": "wqxuetang-data-annotation-engineering-realtime-inspection",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://wqxuetang.oss-cn-beijing.aliyuncs.com/upload/source/b9/b9b998029aa873b82980d0de94ef80cb",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 15,
+        "sectionTitle": "3.3.3 数据标注质量检验方法——实时检验方法"
+      },
+      "excerpt": "实时检验方法的优点如下。(1) 能够及时发现问题并解决问题。(2) 能够有效减少标注过程中重复错误的重复出现。(3) 能够保证整体标注任务的流畅性。(4) 能够实时掌握数据标注的任务进度。",
+      "excerptSha256": "sha256:c8eb9a0378b51a50e7352b7b116c33b5884e2444e659ee335cf987b2cba168c2",
+      "sourceArtifactSha256": "sha256:8da95f4cb78440e41df799eb6801e6bd37f39adc4bb1829083cff0647894aa26",
+      "localRelativePath": "data/ai-trainer-content/questions/q057/evidence/data-annotation-engineering-realtime-inspection.pdf",
+      "retrievedAt": "2026-07-15T19:49:58+08:00",
+      "usageBoundary": "用于还原教材列举的A、B、D和历史命题口径；PDF内缺少完整书目信息，题干也未明示采用该教材，因此不能用教材列举本身证明D在所有工程场景都能无条件保证流程流畅。",
+      "supportsClaims": [
+        "A、B、D与教材列出的前三项优点逐字对应",
+        "历史答案C来自明确的教材记忆口径",
+        "D的原始措辞确实来自课程材料而非录入改写"
+      ]
+    },
+    {
+      "evidenceId": "q057-evidence-02",
+      "sourceId": "wqxuetang-data-annotation-engineering-realtime-inspection",
+      "evidenceUse": "question-provenance",
+      "sourceUrl": "https://wqxuetang.oss-cn-beijing.aliyuncs.com/upload/source/b9/b9b998029aa873b82980d0de94ef80cb",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 15,
+        "sectionTitle": "3.3.3 数据标注质量检验方法——实时检验方法"
+      },
+      "excerpt": "实时检验方法的缺点主要是对于人员的配备及管理要求较高。",
+      "excerptSha256": "sha256:944ac8c9b6a65001e2124324ecb6d581d8c83c1e53769edf4e89f6ccedb6e862",
+      "sourceArtifactSha256": "sha256:8da95f4cb78440e41df799eb6801e6bd37f39adc4bb1829083cff0647894aa26",
+      "localRelativePath": "data/ai-trainer-content/questions/q057/evidence/data-annotation-engineering-realtime-inspection.pdf",
+      "retrievedAt": "2026-07-15T19:49:58+08:00",
+      "usageBoundary": "用于证明C把教材缺点中的“较高”反写为“较低”，并解释C作为原答案；教材没有给出固定人员比例、成本模型或跨行业调查，不能由此量化任何具体项目的管理成本。",
+      "supportsClaims": [
+        "教材明确把人员配备及管理要求较高列为缺点",
+        "C不是教材所列优点",
+        "C是历史答案的直接措辞依据"
+      ]
+    },
+    {
+      "evidenceId": "q057-evidence-03",
+      "sourceId": "aws-sagemaker-label-verification-adjustment",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms-verification-data.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Label verification and adjustment"
+      },
+      "excerpt": "When the labels on a dataset need to be validated, Amazon SageMaker Ground Truth provides functionality to have workers verify that labels are correct or to adjust previous labels.",
+      "excerptSha256": "sha256:aefa08be9266f933ca51b73de98cc5837f2e7e851ff853fe579906dc57b11fd5",
+      "sourceArtifactSha256": "sha256:a5bcd832d4c147953dfc054fcfe1aa87958605caeb05e54c3c9d3211aee0f603",
+      "localRelativePath": "data/ai-trainer-content/questions/q057/evidence/aws-sagemaker-label-verification-adjustment.html",
+      "retrievedAt": "2026-07-15T19:49:58+08:00",
+      "usageBoundary": "用于区分验证既有标签与调整先前标签两个动作，说明发现问题后仍需纠正环节；AWS产品文档不是教材定义，也不证明所有文本标注项目必须使用两个独立作业。",
+      "supportsClaims": [
+        "质量检验与标签纠正是可分离动作",
+        "A的及时解决需要额外调整或返工能力",
+        "质量闭环包含检查后的后续工作"
+      ]
+    },
+    {
+      "evidenceId": "q057-evidence-04",
+      "sourceId": "aws-sagemaker-mechanical-turk-workforce",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms-workforce-management-public.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Use Mechanical Turk with Ground Truth"
+      },
+      "excerpt": "When you create a labeling job, we recommend you adjust the number of workers that annotate each data object based on the complexity of the job and the quality that you need.",
+      "excerptSha256": "sha256:40f8d25de2e6a24991ab64b67614985fe81f18c48651fa8db42ffce497795b83",
+      "sourceArtifactSha256": "sha256:dde524b9131062cbde23d6724b0d63dd1463ae6f6569e94f8c41640f55afcff1",
+      "localRelativePath": "data/ai-trainer-content/questions/q057/evidence/aws-sagemaker-workforce-management.html",
+      "retrievedAt": "2026-07-15T19:49:58+08:00",
+      "usageBoundary": "用于证明标注人数需要随复杂度和质量目标进行容量配置，支持C不是普遍低要求；Mechanical Turk每对象人数不等于实时质检员人数，也不给出所有团队通用比例。",
+      "supportsClaims": [
+        "人员配置是受任务复杂度和质量目标影响的管理变量",
+        "高质量要求可能需要更多人员与整合",
+        "C不能作为无条件优点"
+      ]
+    },
+    {
+      "evidenceId": "q057-evidence-05",
+      "sourceId": "klie-et-al-2024-annotation-quality-management",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://aclanthology.org/2024.cl-3.1.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 8,
+        "sectionTitle": "Figure 2 and Annotation Process"
+      },
+      "excerpt": "If the quality is sufficient, it can be adjudicated. If not, several corrective measures can be taken, e.g., correcting the annotations in an additional step, annotator training, or adjusting the annotation scheme or guidelines.",
+      "excerptSha256": "sha256:a8ebde233478e5a8ad2c9cbded40731759948878a661f9b19227b98df6e392a8",
+      "sourceArtifactSha256": "sha256:293b88918ae37e679a33d096192965fa359e5eeb90fe807b2e180dbfa36ac6fd",
+      "localRelativePath": "data/ai-trainer-content/questions/q057/evidence/klie-et-al-2024-data-annotation-best-practices.pdf",
+      "retrievedAt": "2026-07-15T19:49:58+08:00",
+      "usageBoundary": "用于证明批次评估在质量不足时会触发纠正、培训或指南调整，并据此限制D的“保证”；论文给出推荐的文本数据集质量管理闭环，不量化特定实时检验项目的吞吐损失。",
+      "supportsClaims": [
+        "质量闭环包含不合格时的额外纠正步骤",
+        "人员培训和指南调整属于质量管理负担",
+        "实时检查不能排除返工与流程变更"
+      ]
+    },
+    {
+      "evidenceId": "q057-evidence-06",
+      "sourceId": "klie-et-al-2024-annotation-quality-management",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://aclanthology.org/2024.cl-3.1.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 17,
+        "sectionTitle": "Annotator Training through Feedback"
+      },
+      "excerpt": "After annotators complete a batch, experts can manually inspect the data and give annotators feedback. Thereby, common errors can be pointed out, and aspects to improve can be discussed.",
+      "excerptSha256": "sha256:034ed8097a4a7a6a946c0980fe0edf586090ed6344d5c62e04330a03cf010ee3",
+      "sourceArtifactSha256": "sha256:293b88918ae37e679a33d096192965fa359e5eeb90fe807b2e180dbfa36ac6fd",
+      "localRelativePath": "data/ai-trainer-content/questions/q057/evidence/klie-et-al-2024-data-annotation-best-practices.pdf",
+      "retrievedAt": "2026-07-15T19:49:58+08:00",
+      "usageBoundary": "用于支持B的机制：专家检查批次并反馈常见错误可改善后续标注；论文同时提示详细反馈对较小标注员池更可行，因此不能把减少重复错误解释为无成本、无条件效果。",
+      "supportsClaims": [
+        "批次检查后的反馈可指出常见错误",
+        "反馈和讨论能改善后续标注",
+        "B是条件性收益而非零错误保证"
+      ]
+    },
+    {
+      "evidenceId": "q057-evidence-07",
+      "sourceId": "label-studio-enterprise-quality-management",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://labelstud.io/guide/enterprise_features",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Low-trust annotator guardrails"
+      },
+      "excerpt": "Low-trust annotator guardrails Annotator pausing: Manual and automatic pausing based on performance criteria Annotation limits: Configure maximum annotations per user to prevent spam",
+      "excerptSha256": "sha256:cc64cb161991bd1160c367fff1872eff54f93ff2985ef201e0e716f7a4d959c4",
+      "sourceArtifactSha256": "sha256:2a6a7663e25fcae7fb58934d66852319ab37b2b385700ba0be052b9e0c9f0ec6",
+      "localRelativePath": "data/ai-trainer-content/questions/q057/evidence/label-studio-enterprise-quality-management.html",
+      "retrievedAt": "2026-07-15T19:49:58+08:00",
+      "usageBoundary": "用于证明实时质量管理可为质量主动暂停标注员或限制产量，从而反驳D的无中断保证，并显示C忽略管理动作；这是企业版平台护栏，不代表每个项目都会启用暂停。",
+      "supportsClaims": [
+        "质量管理可能主动暂停标注人员",
+        "质量控制可能与短期连续吞吐发生权衡",
+        "D的保证性措辞缺少异常路径"
+      ]
+    },
+    {
+      "evidenceId": "q057-evidence-08",
+      "sourceId": "aws-sagemaker-automated-data-labeling",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms-automated-labeling.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "How It Works"
+      },
+      "excerpt": "The process is repeated until the dataset is fully labeled or until another stopping condition is met. For example, auto-labeling stops if your human annotation budget is reached.",
+      "excerptSha256": "sha256:988ed96500a214e7f5862fae31964376f606742cb9c8118a8bd6fb1bad94a243",
+      "sourceArtifactSha256": "sha256:62053705dd1933f7726989e3e85e05ee0921982bcea13487786094403aea160a",
+      "localRelativePath": "data/ai-trainer-content/questions/q057/evidence/aws-sagemaker-automated-data-labeling.html",
+      "retrievedAt": "2026-07-15T19:49:58+08:00",
+      "usageBoundary": "仅作为相关官方标注流程存在预算停止条件的辅助证据，用于教学图中的预算与中断风险；自动数据标注不是题干的人工实时检验，不能单独据此判D错误。",
+      "supportsClaims": [
+        "标注工作流可能受预算停止条件约束",
+        "流程连续性依赖外部资源条件",
+        "D需要明确适用条件而不能写成普遍保证"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "实时检查与返工闭环",
+        "teachingPurpose": "把教材定义转换为可追踪的标注、检查、反馈、放行、返工和再检流程。",
+        "visualElement": "上方由标注到实时检查再到反馈的粗箭头主线，反馈分为合格放行与不合格返工，红色再检箭头回到质检台。"
+      },
+      {
+        "concept": "人员配置与管理成本",
+        "teachingPurpose": "直观说明实时质检需要独立角色、培训、规则、监控和仲裁，C为何不是优点。",
+        "visualElement": "左下人员与管理面板用QA角色、手册、规则版本、绩效屏和仲裁槌组成，并以成本上升箭头收束。"
+      },
+      {
+        "concept": "吞吐改善与中断风险",
+        "teachingPurpose": "区分减少错误扩散的预期改善与质检队列、返工、暂停、预算或超时造成的失败路径。",
+        "visualElement": "中下天平左侧列早发现、少重复错、少下游返工，右侧列质检队列、返工、暂停、预算与超时，中央写“可改善≠必然保证”。"
+      },
+      {
+        "concept": "A至D语义审计",
+        "teachingPurpose": "同时保留教材答案来源和严格语义下的第二无效项，避免把历史答案画成无条件结论。",
+        "visualElement": "右下A、B绿色条件收益卡，C红色人员管理卡，D琥珀绝对化警示卡，下方结论带并列“教材意图C”和“严格语义C+D有疑义”。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://wqxuetang.oss-cn-beijing.aliyuncs.com/upload/source/b9/b9b998029aa873b82980d0de94ef80cb",
+          "decision": "rejected",
+          "reason": "教材页能直接核对原始定义和优缺点列表，但只有排版文字，没有人员、队列、返工闭环和A至D边界的统一机制图。"
+        },
+        {
+          "sourceUrl": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms-verification-data.html",
+          "decision": "rejected",
+          "reason": "AWS官方文档提供验证与调整的权威文字机制，但页面没有适合课程直接复用的完整实时质检流转图。"
+        },
+        {
+          "sourceUrl": "https://aclanthology.org/2024.cl-3.1.pdf",
+          "decision": "rejected",
+          "reason": "论文Figure 2呈现批次评估和纠正循环，但未同时表达人员管理成本、吞吐中断风险和本题A至D措辞审计。"
+        },
+        {
+          "sourceUrl": "https://labelstud.io/guide/enterprise_features",
+          "decision": "rejected",
+          "reason": "官方页面列出角色、实时指标与暂停护栏，缺少单张可复用图来说明合格放行、不合格返工和教材口径差异。"
+        }
+      ],
+      "rejectionSummary": "一手资料分别提供教材措辞、验证调整、人员配置、暂停护栏和迭代质量管理证据，但没有单一来源图同时覆盖完整闭环、成本、吞吐风险与选项唯一性；因此保留来源作事实依据，并用内置imagegen生成原创教学板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "q057-realtime-inspection-loop-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q057/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q057/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:ac4a4c7d189f80c486d295321bca1dc67737272a8ce95abf1917343155d55694",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q057-teaching.webp",
+    "publishedWebpSha256": "sha256:b5e0ed4f1fa4b9faae9bcb8e11eb2b8f6300011e0748806f01cbb74925878039",
+    "instructionalSummary": "1600×1000横版板书以上方粗箭头展示标注、实时检查、反馈、合格放行与不合格返工再检闭环；下方用人员管理成本面板和吞吐风险天平解释C、D边界，并以四张选项卡并列保留“教材意图C”与“严格语义C+D有疑义”，没有把任何一项画成未限定条件下的唯一计分答案。"
+  },
+  "createdAt": "2026-07-15T19:55:57+08:00"
+}

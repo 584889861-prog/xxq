@@ -2,10 +2,82 @@ import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import { createPracticeAiPresentation, focusExplanationContainer } from './PracticePanel';
 
 const practicePanelPath = resolve(dirname(fileURLToPath(import.meta.url)), 'PracticePanel.tsx');
+const questionViewerPath = resolve(dirname(fileURLToPath(import.meta.url)), '../components/QuestionViewer.tsx');
 
 describe('PracticePanel source contracts', () => {
+  it('does not import or mount the study companion while keeping practice progress', () => {
+    const source = readFileSync(practicePanelPath, 'utf8');
+
+    expect(source.toLowerCase()).not.toContain('live2d');
+    expect(source).not.toContain('看板娘');
+    expect(source).not.toContain('陪伴');
+    expect(source).not.toContain('correctAnswerStreak');
+    expect(source).toContain('const answeredInCurrentGroupCount =');
+    expect(source).toContain('answeredCount={answeredInCurrentGroupCount}');
+  });
+
+  it('separates formal explanations from AI supplemental content without write-back', () => {
+    const explainPresentation = createPracticeAiPresentation('explain');
+
+    expect(explainPresentation.formalExplanationLabel).toBe('正式解析');
+    expect(explainPresentation.actionLabel).toBe('AI 补充讲解');
+    expect(explainPresentation.resultTitle).toBe('AI 补充讲解');
+    expect(explainPresentation.disclaimer).toBe('AI 生成内容仅用于辅助理解，不写回题库、不覆盖正式解析');
+    expect(explainPresentation.writesBackToQuestionBank).toBe(false);
+    expect(createPracticeAiPresentation('similar').resultTitle).toBe('类似题');
+    expect(createPracticeAiPresentation('summary').resultTitle).toBe('章节总结');
+    expect(createPracticeAiPresentation('memory').resultTitle).toBe('记忆辅助');
+
+    const questionViewerSource = readFileSync(questionViewerPath, 'utf8');
+    expect(questionViewerSource).toContain('可生成 AI 补充讲解');
+  });
+
+  it('uses one full-width structured explanation placement without duplicate rendering', () => {
+    const source = readFileSync(practicePanelPath, 'utf8');
+
+    expect(source).toContain('structuredExplanationPlacement="answer-panel"');
+    expect(source).toContain('showTags={false}');
+    expect(source.match(/<StructuredExplanationCard/gu) ?? []).toHaveLength(0);
+    expect(source).toContain('explanationFocusTargetRef={desktopExplanationFocusTargetRef}');
+    expect(source).toMatch(/\{isMobile && \(\s*<Drawer\s+className="mobileAnswerSheet"/u);
+  });
+
+  it('routes answer review to the mobile drawer or the focused desktop explanation', () => {
+    const source = readFileSync(practicePanelPath, 'utf8');
+    const openAnswerReviewSource = source.match(
+      /function openAnswerDrawer\(\)[\s\S]*?function handleAnswerResultFinishAction/u,
+    )?.[0];
+
+    expect(openAnswerReviewSource).toBeDefined();
+    expect(openAnswerReviewSource).toMatch(/if \(isMobile\) \{\s*setIsAnswerDrawerOpen\(true\);\s*return;\s*\}/u);
+    expect(openAnswerReviewSource).toContain('focusDesktopExplanation();');
+    expect(openAnswerReviewSource).not.toMatch(/\}\s*setIsAnswerDrawerOpen\(true\);\s*\}/u);
+  });
+
+  it.each([
+    { prefersReducedMotion: false, expectedScrollBehavior: 'smooth' },
+    { prefersReducedMotion: true, expectedScrollBehavior: 'auto' },
+  ])(
+    'scrolls and focuses the desktop explanation with $expectedScrollBehavior behavior',
+    ({ prefersReducedMotion, expectedScrollBehavior }) => {
+      const events: string[] = [];
+      const target = {
+        scrollIntoView: (options: ScrollIntoViewOptions) => events.push(`scroll:${JSON.stringify(options)}`),
+        focus: (options: FocusOptions) => events.push(`focus:${JSON.stringify(options)}`),
+      } as unknown as HTMLDivElement;
+
+      expect(focusExplanationContainer(target, prefersReducedMotion)).toBe(true);
+      expect(events).toEqual([
+        `scroll:{"block":"start","inline":"nearest","behavior":"${expectedScrollBehavior}"}`,
+        'focus:{"preventScroll":true}',
+      ]);
+      expect(focusExplanationContainer(null, prefersReducedMotion)).toBe(false);
+    },
+  );
+
   it('keeps chapter, type and difficulty filters independent', () => {
     const source = readFileSync(practicePanelPath, 'utf8');
 
@@ -27,22 +99,49 @@ describe('PracticePanel source contracts', () => {
     expect(source).not.toContain('skipMastered: true }, \'memorize\'');
   });
 
-  it('keeps filtered practice navigation focused on filters and the answer card', () => {
+  it('loads only the active memorize question or an explicitly revealed answer, never nearby answer details', () => {
+    const source = readFileSync(practicePanelPath, 'utf8');
+    const warmQuestionSideDataSource = source.match(
+      /function warmQuestionSideData\(anchorIndex: number\)[\s\S]*?function loadQuestionInteractions/u,
+    )?.[0];
+    const warmNearbyQuestionImagesSource = source.match(
+      /function warmNearbyQuestionImages\(anchorIndex: number\)[\s\S]*?function getNearbyQuestionsForImagePrefetch/u,
+    )?.[0];
+    const memorizeDetailEffectSource = source.match(
+      /useEffect\(\(\) => \{\s*if \(!isMemorizeMode \|\| !currentQuestion\)[\s\S]*?questionDetailCache,\s*\n\s*\]\);/u,
+    )?.[0];
+
+    expect(warmQuestionSideDataSource).toBeDefined();
+    expect(warmQuestionSideDataSource).not.toContain('ensureQuestionDetail');
+    expect(warmQuestionSideDataSource).not.toContain('loadQuestionDetail');
+    expect(warmNearbyQuestionImagesSource).toBeDefined();
+    expect(warmNearbyQuestionImagesSource).not.toContain('ensureQuestionDetail');
+    expect(source).not.toContain('MEMORIZE_DETAIL_PREFETCH_LOOKAHEAD');
+    expect(source).not.toContain('function loadQuestionDetail');
+    expect(source).toMatch(/async function revealCurrentAnswer\(\)[\s\S]*?await ensureQuestionDetail\(targetQuestion\)/u);
+    expect(memorizeDetailEffectSource).toBeDefined();
+    expect(memorizeDetailEffectSource).toContain('ensureQuestionDetail(targetQuestion)');
+    expect(memorizeDetailEffectSource).not.toContain('/answers');
+    expect(memorizeDetailEffectSource).not.toContain('submitAnswer');
+    expect(source).toContain('const canShowAnswerDrawer = isMemorizeMode');
+    expect(source).toMatch(/className="mobileRevealButton"[^>]*loading=\{isCurrentAnswerDetailLoading\}/u);
+  });
+
+  it('keeps the approved filters, jump controls and answer card navigation together', () => {
     const source = readFileSync(practicePanelPath, 'utf8');
 
-    expect(source).toContain("const PRACTICE_NAVIGATOR_ADVANCED_TITLE = '筛选';");
+    expect(source).toContain("const PRACTICE_NAVIGATOR_ADVANCED_TITLE = '筛选与跳题';");
     expect(source).toContain('aria-label="题号导航答题卡"');
     expect(source).toContain('aria-label="移动端题号导航答题卡"');
-    expect(source).not.toContain("const PRACTICE_JUMP_SECTION_TITLE = '跳题';");
-    expect(source).not.toContain('practiceJumpGrid');
-    expect(source).not.toContain('practiceJumpControl');
-    expect(source).not.toContain('jumpGroupPosition');
-    expect(source).not.toContain('jumpQuestionNumber');
-    expect(source).not.toContain('onJumpGroupPosition');
-    expect(source).not.toContain('onJumpQuestionNumber');
-    expect(source).not.toContain('按序号');
-    expect(source).not.toContain('按题号');
-    expect(source).not.toContain('筛选与跳题');
+    expect(source).toContain("const PRACTICE_JUMP_SECTION_TITLE = '跳题';");
+    expect(source).toContain('practiceJumpGrid');
+    expect(source).toContain('practiceJumpControl');
+    expect(source).toContain('jumpGroupPosition');
+    expect(source).toContain('jumpQuestionNumber');
+    expect(source).toContain('onJumpGroupPosition');
+    expect(source).toContain('onJumpQuestionNumber');
+    expect(source).toContain('按序号');
+    expect(source).toContain('按题号');
   });
 
   it('auto-dismisses transient answer notices and auto-advance review notices', () => {

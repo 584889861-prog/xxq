@@ -1,0 +1,526 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 74,
+  "inputContentHash": "sha256:26713418aae4665093589ac848b60c5f267e0bfd3a168c4220078e507705620e",
+  "authorAgent": "author:q074-deployment-boundary-20260716",
+  "classification": {
+    "chapter": "数据采集、清洗与转换",
+    "knowledgePoint": "数据埋点与部署形态的概念边界",
+    "secondaryChapter": "Tracker SDK、采集器与托管模型",
+    "difficulty": "中等",
+    "tags": [
+      "数据埋点",
+      "事件采集",
+      "Tracker SDK",
+      "Collector",
+      "托管云",
+      "私有化部署",
+      "自托管",
+      "数据平面",
+      "概念辨析"
+    ]
+  },
+  "answerDecision": {
+    "originalAnswer": "C",
+    "proposedAnswer": null,
+    "gradingAnswer": null,
+    "status": "ambiguous",
+    "reason": "原答案C体现了命题者可能引用的固定表述，但不能作为现代技术语境下的唯一规范答案。数据埋点描述的是应用侧或服务端通过Tracker SDK定义、产生并发送事件的采集机制；部署形态描述Collector、流、存储和控制面由谁托管、运行在哪个云账户或基础设施中。Snowplow官方资料明确说明同一套Tracker SDK把事件发送到Collector endpoint，并同时提供供应商托管Cloud、客户云中的Private Managed Cloud以及Self-Hosted三类平台。因此私有化只是埋点链路的一种可选部署边界，并非埋点的固有属性。A“公有化”不是规范的部署术语，但若命题者实际想表达公有云或供应商托管云，则同样存在可运行实例；C虽是规范且可成立的场景，却不能由题干推出唯一性。B“公开化”属于信息开放语义，D“自助式”属于服务交互语义，均不等于部署边界。题目缺少场景、数据边界、托管主体或“以下哪项是规范部署术语”等限定，也没有“多种形态均可”选项，故严格评分应暂停，而不是仅凭历史答案确认C。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "C",
+      "newAnswer": null,
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "本题应辨析两个维度：数据埋点是事件采集方式，部署形态是采集服务和数据基础设施的托管边界。私有化部署可以承载埋点，但埋点也可连接供应商托管云、客户云私有托管或自建采集链路，所以不能把C当成由技术机制决定的唯一答案。",
+    "reasoningSteps": [
+      "先拆开题干中的两个概念。埋点回答采什么事件、何时触发、用什么SDK发送；部署回答Collector、流、存储和分析服务运行在哪里、由谁维护。",
+      "官方sources文档把Tracker SDK定义为客户端或服务端库，用于从自己的应用采集事件，并说明事件发送到Collector endpoint。这个定义没有绑定某个部署边界。",
+      "Collector文档进一步给出传输链：tracker通过HTTP发送原始事件，Collector序列化后写入sink。由此可以把埋点、网络传输、采集服务和下游存储分层。",
+      "官方平台说明并列Private Managed Cloud与Cloud：前者托管在客户自己的云账户并由供应商管理，后者由供应商托管和管理。两者都可承载同一行为数据采集能力。",
+      "同一说明还列出Self-Hosted，并明确自托管时由用户部署和托管全部组件；因此自建或自托管也是事件采集后端的可选形态。",
+      "C“私有化”是现实存在且术语相对规范的部署选择，在数据主权、网络隔离或定制需求下可能合适，但这些条件没有写入题干。",
+      "A“公有化”不是“公有云部署”的标准写法；若严格按字面，它不规范。若按命题意图把它解释为供应商托管云，官方Cloud实例又使它技术上可成立，造成解释依赖。",
+      "B“公开化”讨论信息是否公开或开放，不说明系统部署在哪里；D“自助式”讨论用户自行操作的服务方式，也不等同Self-Hosted或自建基础设施。",
+      "因此题目不是简单的四个同层部署术语比较：A和C受部署语义解释影响，B和D则处在其他概念层，选项体系不齐整。",
+      "严格评分结论应为歧义。若要保留C，需要把题干改成带有内网、数据不出域、客户自有基础设施等明确条件的问题；若考一般埋点，则应允许托管云、私有托管和自托管多种形态。"
+    ],
+    "terminology": [
+      {
+        "term": "数据埋点",
+        "definition": "在客户端或服务端代码中定义触发点，把页面、点击、业务动作或状态变化记录为结构化事件的数据采集方法。",
+        "mechanism": "应用在事件发生时调用Tracker SDK，附加事件名称、属性、时间和上下文，再发送到配置的采集端点。",
+        "boundary": "埋点描述采集机制，不自动规定Collector、消息流、仓库或分析平台必须私有化、公有云化或自建。",
+        "relatedConcepts": [
+          "事件模型",
+          "Tracker SDK",
+          "采集端点",
+          "行为数据"
+        ]
+      },
+      {
+        "term": "Tracker SDK",
+        "definition": "嵌入Web、移动端或服务端应用，用于构造并发送事件的客户端或服务端库。",
+        "mechanism": "SDK封装事件结构、批量、重试和网络发送，并把数据投递给配置的Collector endpoint。",
+        "boundary": "SDK运行在数据产生侧；后端端点由谁托管是独立配置，不能从SDK存在推断部署形态。",
+        "relatedConcepts": [
+          "客户端埋点",
+          "服务端埋点",
+          "事件发送",
+          "Collector"
+        ]
+      },
+      {
+        "term": "事件",
+        "definition": "对一次用户行为、系统动作或业务状态变化的结构化记录。",
+        "mechanism": "事件通常包含类型、属性、时间戳、主体和上下文，经SDK生成后进入采集链路。",
+        "boundary": "事件定义属于数据模型层；相同事件模型可以进入不同托管边界的采集服务。",
+        "relatedConcepts": [
+          "事件属性",
+          "上下文",
+          "Schema",
+          "行为分析"
+        ]
+      },
+      {
+        "term": "Collector",
+        "definition": "接收Tracker或Webhook经网络发送的原始事件，并把事件序列化后写入下游sink的采集服务。",
+        "mechanism": "Collector暴露HTTP端点，处理请求后将事件写入流、队列或自定义下游。",
+        "boundary": "Collector可以由供应商托管、运行在客户云账户或由团队自建；组件职责不等于部署位置。",
+        "relatedConcepts": [
+          "HTTP",
+          "采集网关",
+          "Sink",
+          "消息流"
+        ]
+      },
+      {
+        "term": "采集端点",
+        "definition": "Tracker发送事件时配置的网络目标地址，通常由Collector提供。",
+        "mechanism": "SDK通过HTTPS把事件交给端点，端点再进入验证、序列化和下游投递。",
+        "boundary": "端点域名或地址可指向不同基础设施；配置某个端点不代表采集方式天然属于某种托管模型。",
+        "relatedConcepts": [
+          "Endpoint",
+          "HTTPS",
+          "DNS",
+          "Collector"
+        ]
+      },
+      {
+        "term": "数据平面",
+        "definition": "实际接收、传输、处理和保存事件数据的运行组件集合。",
+        "mechanism": "Collector、流或队列、处理器以及仓库或数据湖组成事件流经的主要路径。",
+        "boundary": "数据平面可以位于供应商云或客户云；它与用于管理配置的控制平面可以采用不同托管边界。",
+        "relatedConcepts": [
+          "Collector",
+          "Pipeline",
+          "数据仓库",
+          "数据湖"
+        ]
+      },
+      {
+        "term": "控制平面",
+        "definition": "用于定义数据、配置管道、管理基础设施和查看状态的管理界面与API。",
+        "mechanism": "控制平面保存配置并协调数据平面资源，但不一定承载所有原始事件数据。",
+        "boundary": "控制平面与数据平面可能分别托管；仅说私有化而不说明是哪一层，边界仍不完整。",
+        "relatedConcepts": [
+          "管理控制台",
+          "API",
+          "数据平面",
+          "共享责任"
+        ]
+      },
+      {
+        "term": "托管云",
+        "definition": "由服务供应商在其云账户或基础设施中部署并维护平台的服务形态。",
+        "mechanism": "供应商负责基础设施、升级和运行维护，客户配置SDK并使用采集、存储或分析能力。",
+        "boundary": "托管云不是“公开化”；数据访问仍受账号、权限、合同和安全控制约束。",
+        "relatedConcepts": [
+          "SaaS",
+          "供应商托管",
+          "公有云",
+          "共享责任"
+        ]
+      },
+      {
+        "term": "私有托管",
+        "definition": "数据平面位于客户自己的云账户或受控环境，但由供应商持续管理的部署形态。",
+        "mechanism": "客户提供云环境和数据目的地，供应商负责管道部署、升级与维护。",
+        "boundary": "私有托管不等同完全自建，也不保证天然合规；网络、权限、密钥和责任边界仍需设计。",
+        "relatedConcepts": [
+          "客户云",
+          "数据平面",
+          "托管服务",
+          "私有化部署"
+        ]
+      },
+      {
+        "term": "自建或自托管",
+        "definition": "由使用方自行部署、运行和维护采集管道及相关基础设施的形态。",
+        "mechanism": "团队负责Collector、流、存储、扩缩容、升级、监控和故障处理。",
+        "boundary": "Self-Hosted强调基础设施与运维责任，不等同选项D的“自助式”用户交互方式。",
+        "relatedConcepts": [
+          "Self-Hosted",
+          "基础设施即代码",
+          "运维责任",
+          "私有云"
+        ]
+      },
+      {
+        "term": "私有化部署",
+        "definition": "把全部或部分系统部署在客户控制的账户、网络或基础设施边界内的概括性说法。",
+        "mechanism": "通过客户云、专有网络、自有服务器或混合架构控制数据平面与访问路径。",
+        "boundary": "私有化是部署选择，不是数据埋点的定义；是否适合取决于数据治理、成本、运维和合规条件。",
+        "relatedConcepts": [
+          "客户云",
+          "本地部署",
+          "数据主权",
+          "网络隔离"
+        ]
+      },
+      {
+        "term": "公开化与自助式",
+        "definition": "公开化通常指信息或能力对外开放，自助式通常指用户无需人工协助即可操作服务。",
+        "mechanism": "前者由访问与披露规则实现，后者由产品流程和自动化界面实现。",
+        "boundary": "两者都不是与托管云、客户云和自托管同层的基础设施部署边界，不能分别替代公有云或自建。",
+        "relatedConcepts": [
+          "信息公开",
+          "Self-Service",
+          "访问控制",
+          "服务模式"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "partially-correct",
+        "reason": "“公有化”不是规范的部署术语；若严格按字面不能作为标准答案。但若命题者实际指供应商托管的公有云，官方Cloud形态证明埋点采集可以这样运行，使A在意图解释下成为技术反例。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "公开化描述信息或能力是否开放，并不说明Collector、流、仓库部署在哪里或由谁维护；它与题干中的部署边界概念错层。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "partially-correct",
+        "reason": "私有化是现实且规范的可选部署形态，埋点也适合在客户控制的数据平面中运行；但官方资料同时给出Cloud与Self-Hosted，题干没有任何条件把私有化限定为唯一答案。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "自助式描述服务使用或交互方式，不等于自建或Self-Hosted。即使用户能自助配置埋点，也不能据此判断采集后端的基础设施边界。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "客户端埋点与服务端埋点",
+      "事件Schema与上下文",
+      "HTTP事件传输",
+      "采集网关与消息队列",
+      "数据平面与控制平面",
+      "SaaS与供应商托管云",
+      "客户云私有托管",
+      "Self-Hosted与自建运维",
+      "数据主权与共享责任",
+      "题干概念层级一致性"
+    ],
+    "commonPitfalls": [
+      "看到历史答案C就把“可用于私有化”误写成“只能私有化”，遗漏题干没有排他条件。",
+      "把客户端SDK所在位置当成整个采集平台的部署位置，忽略Collector、流和仓库可能跨越不同边界。",
+      "把“公有化”自动改写成“公有云”却不声明解释，导致A的判断依赖隐含术语修正。",
+      "把“公开化”理解成公有云；信息开放和基础设施托管是两个不同维度。",
+      "把“自助式”理解成Self-Hosted；前者是服务交互方式，后者是部署与运维责任。",
+      "认为私有化天然安全或合规；部署边界只能改变控制面，仍需权限、加密、审计和治理措施。",
+      "只画采集SDK，不画Collector与sink，因而无法看出采集机制和部署形态可以解耦。",
+      "为强行保留单选唯一性而按词语搭配作答，却把题目包装成普遍技术规律。"
+    ],
+    "memoryAid": "先分两问：埋点回答“事件怎么采”，部署回答“后端在哪、谁来管”。SDK到Collector的箭头可以接托管云、客户云或自托管；C是可选场景，不是埋点的唯一属性。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q074-evidence-01",
+      "sourceId": "snowplow-tracker-sources-q074",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://raw.githubusercontent.com/snowplow/documentation/b6408473c87639198a7b6650c6a918d9c2e4184f/docs/sources/index.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Snowplow sources overview"
+      },
+      "excerpt": "Snowplow supports a wide range of sources which send events to your Collector endpoint.",
+      "excerptSha256": "sha256:95e491a9beef95011b2e53bc5302030f16edce50aff8f63b4c10179f2f5386c1",
+      "sourceArtifactSha256": "sha256:b8d3b37134762dbe3e12bd9a8bf2381f792b2bc2d7f9cb95b97ab0d70e10a16a",
+      "localRelativePath": "data/ai-trainer-content/questions/q074/evidence/snowplow-sources.md.txt",
+      "retrievedAt": "2026-07-16T00:22:28+08:00",
+      "usageBoundary": "用于证明事件源把数据发送到可配置Collector端点；产品术语作为事件采集实例，不外推为唯一实现。",
+      "supportsClaims": [
+        "数据埋点的发送目标是采集端点。",
+        "采集源与后端Collector可以分层理解。"
+      ]
+    },
+    {
+      "evidenceId": "q074-evidence-02",
+      "sourceId": "snowplow-tracker-sources-q074",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://raw.githubusercontent.com/snowplow/documentation/b6408473c87639198a7b6650c6a918d9c2e4184f/docs/sources/index.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Snowplow sources overview"
+      },
+      "excerpt": "Snowplow tracker SDKs are client- or server-side libraries that enable you to collect events from your own applications. For tracking events from third-party applications, use [webhooks](/docs/sources/webhooks/index.md).",
+      "excerptSha256": "sha256:da778d7f8ad31a306c526f34b0eed698a0cb2ea5563eea99f37143cb01c3d6b7",
+      "sourceArtifactSha256": "sha256:b8d3b37134762dbe3e12bd9a8bf2381f792b2bc2d7f9cb95b97ab0d70e10a16a",
+      "localRelativePath": "data/ai-trainer-content/questions/q074/evidence/snowplow-sources.md.txt",
+      "retrievedAt": "2026-07-16T00:22:28+08:00",
+      "usageBoundary": "用于定义Tracker SDK的客户端或服务端事件采集职责；不把某个SDK等同所有埋点产品。",
+      "supportsClaims": [
+        "埋点SDK是事件采集库。",
+        "采集方式定义在应用侧，未限定后端部署位置。"
+      ]
+    },
+    {
+      "evidenceId": "q074-evidence-03",
+      "sourceId": "snowplow-deployment-options-q074",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://raw.githubusercontent.com/snowplow/documentation/b6408473c87639198a7b6650c6a918d9c2e4184f/docs/get-started/index.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Deployment options"
+      },
+      "excerpt": "We offer two fully featured Customer Data Infrastructure (CDI) platforms:\n* **Snowplow CDI Private Managed Cloud**: hosted in your own cloud, managed by Snowplow\n* **Snowplow CDI Cloud**: hosted and managed by Snowplow",
+      "excerptSha256": "sha256:b9a8b14ec88d76215ff6d2cd137624a93fc190055fc8fdb49336ab1ab187084a",
+      "sourceArtifactSha256": "sha256:55b035734bf4cbe96ac6f6f9e5f107dc419c7a3d6ae4969a967d321e8c2be1c6",
+      "localRelativePath": "data/ai-trainer-content/questions/q074/evidence/snowplow-deployment-options.md.txt",
+      "retrievedAt": "2026-07-16T00:22:28+08:00",
+      "usageBoundary": "用于证明同一事件数据基础设施并列客户云私有托管和供应商托管Cloud；不比较商业功能优劣。",
+      "supportsClaims": [
+        "私有托管与供应商托管云是并列选择。",
+        "C不是由埋点机制决定的唯一部署边界。"
+      ]
+    },
+    {
+      "evidenceId": "q074-evidence-04",
+      "sourceId": "snowplow-deployment-options-q074",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://raw.githubusercontent.com/snowplow/documentation/b6408473c87639198a7b6650c6a918d9c2e4184f/docs/get-started/index.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Deployment options"
+      },
+      "excerpt": "For self-hosted deployments, we have:\n* **Snowplow Community Edition**: not for production use, hosted and managed by you\n* **Snowplow Self-Hosted**: for production use, for existing Snowplow users",
+      "excerptSha256": "sha256:90fc80eb52bbc1c1c6df70eb0a346dab98810d3f4cc00c6230b4c4af04e260d7",
+      "sourceArtifactSha256": "sha256:55b035734bf4cbe96ac6f6f9e5f107dc419c7a3d6ae4969a967d321e8c2be1c6",
+      "localRelativePath": "data/ai-trainer-content/questions/q074/evidence/snowplow-deployment-options.md.txt",
+      "retrievedAt": "2026-07-16T00:22:28+08:00",
+      "usageBoundary": "用于证明事件采集平台存在自托管形态；Community Edition生产许可限制按原文保留，不据此推荐具体版本。",
+      "supportsClaims": [
+        "自托管是另一种部署形态。",
+        "Self-Hosted与选项D的自助式不是同一概念。"
+      ]
+    },
+    {
+      "evidenceId": "q074-evidence-05",
+      "sourceId": "snowplow-deployment-options-q074",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://raw.githubusercontent.com/snowplow/documentation/b6408473c87639198a7b6650c6a918d9c2e4184f/docs/get-started/index.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Customer Data Infrastructure"
+      },
+      "excerpt": "Snowplow CDI is our full infrastructure offering. Choose whether you'd like the **data plane** to be entirely hosted in your cloud account, or whether you'd prefer Snowplow to host the pipeline infrastructure for you.",
+      "excerptSha256": "sha256:0c12ffca0b718516da5e6b947fc83b462d6fe1ef598be6c4369ed3dc8a2141bb",
+      "sourceArtifactSha256": "sha256:55b035734bf4cbe96ac6f6f9e5f107dc419c7a3d6ae4969a967d321e8c2be1c6",
+      "localRelativePath": "data/ai-trainer-content/questions/q074/evidence/snowplow-deployment-options.md.txt",
+      "retrievedAt": "2026-07-16T00:22:28+08:00",
+      "usageBoundary": "用于区分数据平面托管边界；不把Snowplow具体控制平面设计当作所有平台的统一架构。",
+      "supportsClaims": [
+        "数据平面可位于客户云或由供应商托管。",
+        "部署形态是独立于埋点事件定义的选择。"
+      ]
+    },
+    {
+      "evidenceId": "q074-evidence-06",
+      "sourceId": "snowplow-deployment-options-q074",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://raw.githubusercontent.com/snowplow/documentation/b6408473c87639198a7b6650c6a918d9c2e4184f/docs/get-started/index.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "CDI Private Managed Cloud"
+      },
+      "excerpt": "Private Managed Cloud is a version of [Snowplow](https://snowplow.io) hosted in your own cloud account, using your data warehouse or lake. Ongoing pipeline maintenance, such as upgrades and security patches, are managed by Snowplow.",
+      "excerptSha256": "sha256:a66d22605d4db5b200aea6d35bb411641150b647a9e78811be772e047ad36d3a",
+      "sourceArtifactSha256": "sha256:55b035734bf4cbe96ac6f6f9e5f107dc419c7a3d6ae4969a967d321e8c2be1c6",
+      "localRelativePath": "data/ai-trainer-content/questions/q074/evidence/snowplow-deployment-options.md.txt",
+      "retrievedAt": "2026-07-16T00:22:28+08:00",
+      "usageBoundary": "用于说明客户云内的数据平面仍可由供应商管理；私有托管不等同完全自建，也不推断天然合规。",
+      "supportsClaims": [
+        "C描述的私有化场景客观存在。",
+        "托管主体与基础设施所在账户是可拆分维度。"
+      ]
+    },
+    {
+      "evidenceId": "q074-evidence-07",
+      "sourceId": "snowplow-deployment-options-q074",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://raw.githubusercontent.com/snowplow/documentation/b6408473c87639198a7b6650c6a918d9c2e4184f/docs/get-started/index.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "CDI Cloud"
+      },
+      "excerpt": "Cloud is a hosted version of Snowplow designed to get your organization up and running and delivering value from behavioral data as quickly as possible. With Cloud, you don't need to set up any cloud infrastructure yourself.",
+      "excerptSha256": "sha256:ca692bc4a7d7e423043475826806824fede353d5336396b3ce4aeddcfdd661d2",
+      "sourceArtifactSha256": "sha256:55b035734bf4cbe96ac6f6f9e5f107dc419c7a3d6ae4969a967d321e8c2be1c6",
+      "localRelativePath": "data/ai-trainer-content/questions/q074/evidence/snowplow-deployment-options.md.txt",
+      "retrievedAt": "2026-07-16T00:22:28+08:00",
+      "usageBoundary": "用于证明供应商托管Cloud也能处理行为数据；不把选项A不规范的“公有化”直接改写为标准术语。",
+      "supportsClaims": [
+        "行为数据采集可以运行在供应商托管Cloud。",
+        "若A意指公有云，其技术语义会与C形成竞争。"
+      ]
+    },
+    {
+      "evidenceId": "q074-evidence-08",
+      "sourceId": "snowplow-deployment-options-q074",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://raw.githubusercontent.com/snowplow/documentation/b6408473c87639198a7b6650c6a918d9c2e4184f/docs/get-started/index.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "CDI Cloud"
+      },
+      "excerpt": "All data processed and collected with Snowplow Cloud is undertaken within Snowplow's own cloud account.",
+      "excerptSha256": "sha256:c066412e584ba92f9824d438e45dc85bf916ed0af671f628c9afcad2d1138b9a",
+      "sourceArtifactSha256": "sha256:55b035734bf4cbe96ac6f6f9e5f107dc419c7a3d6ae4969a967d321e8c2be1c6",
+      "localRelativePath": "data/ai-trainer-content/questions/q074/evidence/snowplow-deployment-options.md.txt",
+      "retrievedAt": "2026-07-16T00:22:28+08:00",
+      "usageBoundary": "用于直接定位Cloud采集和处理所在账户；不据此评价具体数据保护水平。",
+      "supportsClaims": [
+        "事件数据可在供应商云账户中采集和处理。",
+        "私有化不是埋点采集的必要条件。"
+      ]
+    },
+    {
+      "evidenceId": "q074-evidence-09",
+      "sourceId": "snowplow-deployment-options-q074",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://raw.githubusercontent.com/snowplow/documentation/b6408473c87639198a7b6650c6a918d9c2e4184f/docs/get-started/index.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Self-Hosted"
+      },
+      "excerpt": "With Self-Hosted, you deploy and host everything. Many features, including the **control plane**, are not available in Self-Hosted.",
+      "excerptSha256": "sha256:80db53a16fff84514f72522a1cf1dc42efa4edeb66cd40a0e832e2d5e1b89a17",
+      "sourceArtifactSha256": "sha256:55b035734bf4cbe96ac6f6f9e5f107dc419c7a3d6ae4969a967d321e8c2be1c6",
+      "localRelativePath": "data/ai-trainer-content/questions/q074/evidence/snowplow-deployment-options.md.txt",
+      "retrievedAt": "2026-07-16T00:22:28+08:00",
+      "usageBoundary": "用于定义Self-Hosted的部署和托管责任；具体可用功能与许可仍按原产品文档判断。",
+      "supportsClaims": [
+        "完全自建是独立部署形态。",
+        "自建不等于自助式服务交互。"
+      ]
+    },
+    {
+      "evidenceId": "q074-evidence-10",
+      "sourceId": "snowplow-stream-collector-q074",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://raw.githubusercontent.com/snowplow/documentation/b6408473c87639198a7b6650c6a918d9c2e4184f/docs/api-reference/stream-collector/index.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Introduction to Snowplow Collector"
+      },
+      "excerpt": "The collector receives raw Snowplow events sent over HTTP by [trackers](/docs/sources/index.md) or [webhooks](/docs/sources/webhooks/index.md). It serializes them, and then writes them to a sink. Currently supported sinks are:",
+      "excerptSha256": "sha256:4e55d23a1af206776c8f1db49dfd5820b08e819ad209907ee6c663973dd303d5",
+      "sourceArtifactSha256": "sha256:953f2197032224cd7cd40c38f8b4d1457c60cdf0a001db62e730532c310bfd68",
+      "localRelativePath": "data/ai-trainer-content/questions/q074/evidence/snowplow-collector.md.txt",
+      "retrievedAt": "2026-07-16T00:22:28+08:00",
+      "usageBoundary": "用于还原Tracker、HTTP、Collector与sink的组件链路；sink列表仅是实现示例。",
+      "supportsClaims": [
+        "埋点事件经HTTP进入Collector再写入下游。",
+        "采集链路包含可分别部署的多个组件。"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "埋点事件采集链",
+        "teachingPurpose": "从客户端或服务端SDK开始，展示事件经HTTPS、Collector、流或队列进入存储和分析。",
+        "visualElement": "顶部横向流程用手机、浏览器、服务器、锁、采集网关、队列、数据库和分析图表配合蓝色箭头。"
+      },
+      {
+        "concept": "部署边界可替换",
+        "teachingPurpose": "说明相同SDK事件可以连接供应商托管云、客户云私有托管或团队自建后端。",
+        "visualElement": "中部三个并列虚线框都包含采集网关、流或队列与存储分析，并由同一SDK分出事件箭头。"
+      },
+      {
+        "concept": "采集方式与部署形态分层",
+        "teachingPurpose": "避免把埋点这一应用侧机制直接等同私有化部署。",
+        "visualElement": "主标题写明数据埋点不等于单一部署形态，中部标注同一埋点机制可连接不同部署边界。"
+      },
+      {
+        "concept": "四选项术语辨析",
+        "teachingPurpose": "同时呈现A与C需要限定、B与D概念错层，解释为什么不能机械确认C。",
+        "visualElement": "底部A至D四卡分别标注公有化、公开化、私有化和自助式的语义边界，并用黄警示与红叉分类。"
+      },
+      {
+        "concept": "严格评分结论",
+        "teachingPurpose": "明确C是可选场景但不是唯一技术答案，题目应暂停自动计分。",
+        "visualElement": "最底部红色结论条写明题干混淆采集方式与部署形态，C不能唯一计分。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://docs.snowplow.io/docs/sources/",
+          "decision": "rejected",
+          "reason": "官方页面定义Tracker SDK并标明多平台可用，但现成页面没有把客户端埋点、Collector、部署边界和四选项同屏组织成教学图。"
+        },
+        {
+          "sourceUrl": "https://docs.snowplow.io/docs/get-started/",
+          "decision": "rejected",
+          "reason": "官方页面完整比较Cloud、Private Managed Cloud与Self-Hosted，可证明多种形态并存，但没有针对本题A至D术语错层的视觉对照。"
+        },
+        {
+          "sourceUrl": "https://docs.snowplow.io/docs/api-reference/stream-collector/",
+          "decision": "rejected",
+          "reason": "官方Collector页面说明HTTP事件输入和sink输出，却没有呈现同一采集链跨三种托管边界的关系。"
+        }
+      ],
+      "rejectionSummary": "三份官方资料分别提供SDK定义、部署形态和Collector链路，没有单一现成图同时呈现客户端埋点到存储分析的流程、供应商云与客户云及自建边界、四项术语辨析和歧义结论，因此基于已核验事实生成原创横版板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "event-tracking-deployment-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q074/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q074/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:de3e41f86344c4b59653890ac1a3329b6259109e6a97ac40740decb6a366cbf6",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "structure",
+        "comparison",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q074-teaching.webp",
+    "publishedWebpSha256": "sha256:f2cd3918ef01703b8ede5f29592c3729b148d145aab08f69a6bf41695794366c",
+    "instructionalSummary": "1600×1000横版板书先画客户端或服务端埋点SDK经HTTPS事件到Collector、流或队列、存储和分析的完整链路，再从同一SDK把事件分送到供应商托管云、客户云私有托管和团队自建或自托管三个边界。三个边界内部都保留相同的网关、队列和存储结构，直观说明采集机制与部署形态解耦。底部四卡指出A“公有化”若指公有云需限定，B“公开化”不是部署边界，C“私有化”是可选形态而非唯一属性，D“自助式”不等同自建。原尺寸目检确认所有标题、链路、箭头、部署框、术语卡和歧义结论清晰，未发现错字、概念错置或与证据冲突。"
+  },
+  "createdAt": "2026-07-16T00:28:43+08:00"
+}

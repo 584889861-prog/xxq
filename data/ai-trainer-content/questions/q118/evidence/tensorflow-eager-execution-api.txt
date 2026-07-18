@@ -1,0 +1,15 @@
+Source: TensorFlow API, “tf.executing_eagerly”
+Publisher: TensorFlow
+URL: https://www.tensorflow.org/api_docs/python/tf/executing_eagerly
+Status: Current official TensorFlow API documentation, v2.16.1 page
+Retrieved: 2026-07-16
+
+[Verbatim evidence — default execution mode]
+Eager execution is enabled by default and this API returns True in most of cases.
+
+[Verbatim evidence — graph context exception]
+However, this API might return False in the following use cases.
+Executing inside tf.function, unless under tf.init_scope or tf.config.run_functions_eagerly(True) is previously called.
+
+[Use boundary]
+This page is used to prevent an obsolete absolute interpretation of the question. TF2 normally executes eagerly, while code inside tf.function normally executes in graph context; explicit debug/configuration exceptions remain possible.

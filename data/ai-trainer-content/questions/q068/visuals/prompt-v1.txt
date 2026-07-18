@@ -1,0 +1,33 @@
+Use case: scientific-educational
+Asset type: 1600×1000 中文课程教学板书
+Primary request: 解释 PDI / Kettle 的 Generate Rows 步骤按配置生成 N 行记录，并区分行、列、字段、数字以及 null、空字符串和静态常量。
+Scene/backdrop: 白色与极浅灰网格背景，深蓝主色，青色流程箭头，绿色正确结论，橙色边界提示；原创数据工程信息图，无人物、无品牌标志、无水印、无代码截图。
+Style/medium: 清晰、专业的横版技术板书，圆角卡片，字段表格和行记录卡片；中文必须准确、字号足够大，避免密集小字。
+
+Text and composition requirements:
+
+顶部主标题，逐字：“PDI Generate Rows：按配置生成 N 行”。
+
+上半区绘制从左到右的粗箭头流程：
+1. 左侧“配置”面板：
+   - “Limit = N = 4”
+   - 小型 Fields 表格，列名为“Name / Type / Value”
+   - 三个字段示例：batch / String / DEMO；score / Number / null；note / String / 空字符串
+2. 中央深蓝圆角模块：“Generate Rows 行生成器”，内部写“输出单位：Row”。
+3. 右侧“N 行输出”，纵向画 Row 1、Row 2、Row 3、Row 4 四张记录卡；每行都有相同字段结构，并显示 batch=DEMO、score=null、note=“”。用绿色大标识强调“共 4 行”。
+
+主流程下方放一句：“Limit 控制行数；Fields 定义每行的结构和值”。
+
+中下部放两个边界卡：
+- “默认与常量”：左半画“未配置静态字段 → N 个空行”；右半画“配置静态字段 → N 个结构相同、值相同的行”。
+- “null ≠ 空字符串”：写“Set empty string? = N：保留 null”和“Set empty string? = Y：null 替换为 “””。
+
+底部放四项区别对比，四张并列卡：
+- “A 列 Column”：竖向结构位置，标注“不是生成数量单位”。
+- “B 字段 Field”：一行内的命名属性，标注“由 Name / Type / Value 配置”。
+- “C 数字 Number”：字段类型或字段值，标注“不是结构单位”。
+- “D 行 Row”：绿色高亮与对勾，标注“正确：生成 N 行”。
+
+最底部窄提示条：“边界：启用 Never stop generating rows 时会持续生成，但输出单位仍然是行。”
+
+Constraints: 所有箭头关系必须明确为“配置 → 行生成器 → N 行输出”；不要暗示生成的是 N 个字段、N 列或 N 个数字；不要把 null 与空字符串画成同一值；不要写成每行随机值；不出现拼写错误、乱码或被裁切文字。

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 26,
+  "inputContentHash": "sha256:53800f3f67c26581071805cdfd91b1b43a7fa4c410442fb88888d7c52fcbf699",
+  "authorAgent": "author:codex-q026-20260714",
+  "reviewerAgent": "reviewer:codex-q026-20260714",
+  "reviewedContentHash": "sha256:b39e7bf01d416e6fa1e5f70848670ed5311765d4896ca9bc1cebee19c3263c98",
+  "independentAnswerDocumentHash": "sha256:6f1328e6e85a8e724a827d8ac93bb4b0d8ae2f84d4d7510d026a8cff51b1ab0d",
+  "independentAnswer": null,
+  "authorProposedAnswer": null,
+  "answerComparison": "ambiguous",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "输入快照、作者分析和封存盲答均登记同一 inputContentHash：sha256:53800f3f67c26581071805cdfd91b1b43a7fa4c410442fb88888d7c52fcbf699；题干、单选题型和 A 至 D 四个选项一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "输入快照、作者分析、封存盲答、证据目录、视觉提示词、PNG 源图、正式 WebP 和本复核均绑定第 26 题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份为 author:codex-q026-20260714，复核者身份为 reviewer:codex-q026-20260714，身份不同；复核者先通过受限脚本仅读取题干、题型和选项，形成 null 独立答案并完成封存，随后才读取作者材料。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "作者逐项覆盖 A 至 D：A 的 56 位对应有效或独立密钥位，B 的 64 位对应含校验位的密钥表示及数据分组，C 的 112 位归入两密钥 TDEA 常见名义口径，D 的 128 位归入 AES 常见参数；成立条件与排除边界完整。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "DES、有效密钥长度、密钥表示长度、奇偶校验位、分组长度、Feistel 网络、TDEA 与 AES 均包含定义、作用机制、适用边界和关联概念，并明确区分 56 位、64 位和每轮 48 位子密钥。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "七条证据均具备稳定 evidenceId、sourceId、HTTPS 地址、页码或网页片段、短摘录、获取时间、用途边界和支持主张；三项来源在来源目录中均为 available 且允许 answer-fact。七个摘录哈希已逐条复算匹配，三份本地证据工件哈希也与分析和来源目录一致。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "NIST FIPS 46-3 直接规定 DES 密钥由 64 个二进制位表示，其中 56 位直接供算法使用、另 8 位可作错误检测，并明确算法处理 64 位数据分组；标准的奇校验说明、清华大学出版社教材和国家密码管理局材料相互独立地支持 56 位有效密钥、64 位表示与 64 位分组三个不同口径。证据足以证明 A 与 B 在不同限定下均成立。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书用八个字节的 7+1 位格、64 位明文至密文数据流程、PC-1 去除校验位与 PC-2 生成轮密钥的密钥流程、Feistel 左右半块结构、三个长度边界框及 A 至 D 选项对照绑定考点，包含结构、过程、实体、关系、对比和方向箭头。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "PNG 源图实算哈希为 sha256:b7152b4e9d715f02fb11517fbe0796785e2848dedf1bd6f9ecbb81576b817c8e，正式 WebP 实算哈希为 sha256:e0dea6bf4b7d2704563be0240f8be61908ba13350c2b459a27226a42e2e60f25，均与分析登记一致；两份图和提示词路径均位于受限仓库目录。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "以原始分辨率分别目视复核 PNG 与 WebP：八个密钥字节均呈现每字节 7 个有效位加 1 个 P 校验位；64 位数据流、左右各 32 位的 16 轮 Feistel 结构、56 位有效密钥和每轮 48 位子密钥关系方向正确；A 与 B 均使用问号且没有唯一对勾，C、D 分别归入 TDEA 与 AES 后排除，顶部暂停计分和底部 DES 已撤销警示清晰，无裁切、水印或相反语义。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "输入快照如实保留历史原答案 A；作者 proposedAnswer 与 gradingAnswer 均为 null、状态为 ambiguous，封存独立答案也为 null。选项解析把 A、B 都标为条件成立，文字解释和板书均明确不提供唯一字母，因此 answerComparison 按疑义契约记录为 ambiguous。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者没有把疑义判断伪装成从 A 改为 B 的纠错；correction.required=false，originalAnswer 保留 A，newAnswer 与 reason 为 null，evidenceIds 为空，同时暂停计分，符合保留历史答案和禁止静默改答的审计要求。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "分析、证据、提示词和资产记录采用纯文本、公开 HTTPS 地址及仓库相对路径，未发现 HTML 注入、明文 HTTP、父目录跳转、绝对路径、密钥、Cookie、内部地址或个人敏感信息；教学图无二维码和水印。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "needs-adjudication",
+    "gradingAnswer": null,
+    "reason": "独立盲审与作者分析均认定题干不足以产生唯一答案。NIST FIPS 46-3 在同一标准中同时给出 64 位数据分组、64 位密钥表示以及其中 56 位直接参与算法、8 位用于校验：若补入‘有效密钥长度’应选 A，若补入‘密钥表示长度’或‘数据分组长度’应选 B。题干只有‘DES 采用多少位’，无法合法替其补入对象；当前必须保留历史原答案 A 供审计并暂停计分，由不同真实代理完成独立裁决。",
+    "requiredActions": [
+      "由身份同时区别于 author:codex-q026-20260714 和 reviewer:codex-q026-20260714 的第三方裁决者，基于 NIST FIPS 46-3 与教材证据明确 answerUnique、evidenceSufficient 和 gradingSafe，并把结论写入 q026/adjudication.json。",
+      "第三方裁决前保持 gradingAnswer 为 null，将第 26 题排除普通计分，不得依命题习惯强行选择 A 或 B。",
+      "若后续把题干改写为‘有效密钥长度’、‘含校验位的密钥表示长度’或‘数据分组长度’，须生成新的 inputContentHash 并重跑作者、盲答、复核和裁决流程。"
+    ]
+  },
+  "reviewedAt": "2026-07-14T17:02:21.8127830+08:00"
+}

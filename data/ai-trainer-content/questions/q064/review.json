@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 64,
+  "inputContentHash": "sha256:c86c3a0e45fbf4528366b503f05f732639780da5d5e0e0c0a50eb6e189c6716d",
+  "authorAgent": "author:root/q049-strict-blind",
+  "reviewerAgent": "reviewer:q064-record-oriented-transform-blind-20260715",
+  "reviewedContentHash": "sha256:5069fd9f44a251a23828885d63b39d199762039cab72b68f5597ed2314645f9c",
+  "independentAnswerDocumentHash": "sha256:9d4925869b03c61de24557e2d3746908f065bdd6fbcb99bb0366e316f1743669",
+  "independentAnswer": "A",
+  "authorProposedAnswer": "A",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "作者分析与封存盲答的 inputContentHash 均为 sha256:c86c3a0e45fbf4528366b503f05f732639780da5d5e0e0c0a50eb6e189c6716d。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "作者分析、封存盲答和本次复核均对应第 64 题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者为 author:root/q049-strict-blind，复核者为封存盲答者 reviewer:q064-record-oriented-transform-blind-20260715，角色和身份分离。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A 至 D 均有独立分析：记录是基础载体，字段属于记录内部，分组是跨行聚合特例，文件是输入或输出容器。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "记录、字段、分组和文件四个术语均包含定义、机制、边界与相关概念，并明确记录模型不等于所有步骤严格一进一出。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "10 条证据均能在 5 个已登记 Pentaho 官方 Markdown 工件中逐字连续定位；摘录哈希、工件哈希、目录哈希、路径、URL、available 状态和 answer-fact 用途全部匹配。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "官方步骤索引与 Modified Java Script Value 支持 input row 和 incoming row stream；Select Values 把字段置于 PDI stream 内；Group By 说明多行形成组并每组输出新行；Text File Input 与 Output 证明文件是来源或目标而转换内生成、传递 rows。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书分别绑定记录流主流程、字段行内修改、Group By 跨行聚合、文本文件输入输出边界及非一进一出提醒，与作者分析的五个教学目的一一对应。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "生成源图为 1600×1000 PNG，源图哈希 sha256:f5459a84ee972d1ab6c63b94b0eb8947781445a4f6866e6ba352af8e5117f169；发布 WebP 哈希 sha256:cbb3f71a1d511df5ee1623ba690090c94d7dea2d9c5d431bcd5fea88f60f0259，均与作者分析登记一致，提示词文件存在。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "目视复核确认图中记录沿步骤流动、字段只在当前记录内变化、Group By 多行汇聚为每组一行、CSV 位于输入输出两端；底部明确提示过滤、分组、排序和连接可能丢弃、缓存或合并多行，没有一进一出的绝对化错误。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "来源答案、作者原答案、作者建议答案、作者评分答案和封存盲答均为 A，复核比较状态为 agrees。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者将答案状态设为 confirmed，纠错 required 为 false，originalAnswer 与 newAnswer 均为 A，reason 为 null 且 evidenceIds 为空，审计表示完整一致。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "分析、证据与视觉引用均为纯文本或安全的项目相对路径，来源 URL 使用公开 HTTPS；未发现 HTML 注入、不安全路径或敏感信息。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "A",
+    "reason": "封存盲答 A 与作者建议答案 A 一致。官方材料共同证明 row 或 row stream 是 PDI 转换中的基础载体；字段属于记录内部结构，Group By 是跨记录聚合特例，文件是输入来源或输出目标。作者同时保留输入步骤、过滤、排序、连接、分组等步骤并非严格一进一出的边界，10 条证据和教学图均可追溯且语义准确，满足批准条件。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-15T23:15:15+08:00"
+}

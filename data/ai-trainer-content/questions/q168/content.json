@@ -1,0 +1,334 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 168,
+  "inputContentHash": "sha256:d6bf595d0d6273e45fe948eaafc684ae42b5727fe624f41fa47d00d54192ed90",
+  "authorAgent": "author:q168-model-parameter-training-loop",
+  "reviewerAgent": "reviewer:q168-blind",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "A",
+  "authorAnswer": "A",
+  "reviewerAnswer": "A",
+  "finalAnswer": "A",
+  "gradingAnswer": "A",
+  "correction": {
+    "required": false,
+    "originalAnswer": "A",
+    "newAnswer": "A",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "机器学习与深度学习",
+    "knowledgePoint": "模型参数与训练更新",
+    "secondaryChapter": "优化与反向传播",
+    "difficulty": "容易",
+    "tags": [
+      "模型参数",
+      "权重",
+      "偏置",
+      "梯度下降",
+      "超参数"
+    ]
+  },
+  "explanation": {
+    "examPoint": "区分训练自动学习的模型参数、人工设定的超参数、计算资源与外设设置；题干所问‘模型训练过程中调整的参数’通常指权重W和偏置b。",
+    "reasoningSteps": [
+      "模型用权重W控制各输入对输出的影响强度，用偏置b平移神经元或线性模型的决策边界，前向计算可写为ŷ=f(x;W,b)。",
+      "训练先比较预测ŷ与真实标签y得到损失L，再由反向传播计算L对W、b的梯度。",
+      "优化器依据梯度和学习率更新W与b，例如W←W−η∂L/∂W、b←b−η∂L/∂b，并重复直到损失趋于稳定。",
+      "学习率、批大小和训练轮数是超参数：它们控制更新幅度、梯度估计和迭代次数，但不是模型从数据中直接算出的权重或偏置。",
+      "内存大小只影响模型能否装入设备、批大小上限和训练速度；显示器分辨率与鼠标灵敏度只影响人机交互，均不进入损失优化。",
+      "因此A描述可学习模型参数，B、C、D描述资源或外设属性，答案为A。"
+    ],
+    "terminology": [
+      {
+        "term": "权重",
+        "definition": "模型中乘在输入或上一层激活值上的可学习系数，表示连接或特征影响强度。",
+        "mechanism": "反向传播得到损失对权重的梯度，优化器按梯度方向和学习率更新权重。",
+        "boundary": "权重是模型参数；初始化方法、学习率和训练轮数是训练配置或超参数。",
+        "relatedConcepts": [
+          "梯度",
+          "连接强度",
+          "线性组合",
+          "参数矩阵"
+        ]
+      },
+      {
+        "term": "偏置",
+        "definition": "在线性组合后额外加入的可学习常数，使模型不必被迫通过坐标原点。",
+        "mechanism": "每个神经元或输出单元可拥有偏置，训练通过∂L/∂b更新其数值。",
+        "boundary": "偏置不是统计学中的算法偏见，也不是人为设置的显示或系统偏好。",
+        "relatedConcepts": [
+          "截距",
+          "决策边界",
+          "神经元",
+          "仿射变换"
+        ]
+      },
+      {
+        "term": "模型参数",
+        "definition": "模型内部、在训练中由数据和优化目标估计的变量。",
+        "mechanism": "参数参与前向预测，损失梯度通过训练循环反馈到参数更新。",
+        "boundary": "不同模型还可有嵌入向量、归一化尺度等参数；本题用最常见的权重和偏置概括。",
+        "relatedConcepts": [
+          "可学习参数",
+          "状态字典",
+          "反向传播",
+          "优化器"
+        ]
+      },
+      {
+        "term": "超参数",
+        "definition": "由训练者或调参程序设定、用于控制模型结构或训练过程的配置。",
+        "mechanism": "学习率决定单次步长，批大小决定一次估计梯度的样本数，epochs决定数据重复遍数。",
+        "boundary": "超参数会影响最终参数和效果，但通常不由一次标准反向传播直接更新。",
+        "relatedConcepts": [
+          "学习率",
+          "批大小",
+          "训练轮数",
+          "超参数搜索"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "correct",
+        "reason": "权重和偏置直接参与前向计算，并由损失梯度和优化器在训练中反复更新。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "内存大小是计算资源容量，影响可用批大小、速度和能否运行，不是损失函数学习出的模型参数。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "显示器分辨率属于输出设备配置，既不参与模型前向计算，也不接收训练梯度。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "鼠标灵敏度属于输入外设设置，不属于训练数据、模型结构或优化器更新对象。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "前向传播",
+      "损失函数",
+      "反向传播",
+      "梯度下降",
+      "优化器",
+      "学习率",
+      "模型收敛",
+      "参数与超参数"
+    ],
+    "commonPitfalls": [
+      "把‘人工智能训练师调参’理解为只调超参数，忽略题干限定的是模型训练过程中更新的参数。",
+      "认为GPU显存或内存越大就会被模型‘学成’某个值；资源只改变运行约束。",
+      "把偏置b与不公平的算法偏见bias混为一谈。",
+      "只记住权重，遗漏线性层和神经元通常还包含可学习偏置。"
+    ],
+    "memoryAid": "前向用W、b，反向算梯度，优化器更新W、b；资源和外设只管运行，不参加学习。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q168-evidence-01",
+      "sourceId": "google-gradient-descent-q168",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Gradient descent"
+      },
+      "excerpt": "Gradient descent is a mathematical technique that iteratively finds the weights and bias that produce the model with the lowest loss.",
+      "excerptSha256": "sha256:470f8c92bc4788938ebfc7583adc605f3a30d2147ece93d69e5a23979c4ed0ba",
+      "sourceArtifactSha256": "sha256:d712cb413387cf796cd31f82326955d4b3a1ca82de43c0f355f4ccfd059d9c69",
+      "localRelativePath": "data/ai-trainer-content/questions/q168/evidence/official-model-parameter-training.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "线性回归例子说明通用参数优化闭环；其他模型可能还有不同类型的可学习参数。",
+      "supportsClaims": [
+        "训练反复寻找降低损失的权重和偏置",
+        "权重和偏置是训练更新目标"
+      ]
+    },
+    {
+      "evidenceId": "q168-evidence-02",
+      "sourceId": "google-hyperparameters-q168",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://developers.google.com/machine-learning/crash-course/linear-regression/hyperparameters",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Hyperparameters"
+      },
+      "excerpt": "In contrast, parameters are the variables, like the weights and bias, that are part of the model itself.",
+      "excerptSha256": "sha256:ab8fd7939044bcf491601773347c370d90d379ccac8b07ad0e112a8b2d789e83",
+      "sourceArtifactSha256": "sha256:d712cb413387cf796cd31f82326955d4b3a1ca82de43c0f355f4ccfd059d9c69",
+      "localRelativePath": "data/ai-trainer-content/questions/q168/evidence/official-model-parameter-training.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "直接支持模型参数定义，不把权重和偏置解释为全部模型的唯一参数。",
+      "supportsClaims": [
+        "权重和偏置属于模型自身参数"
+      ]
+    },
+    {
+      "evidenceId": "q168-evidence-03",
+      "sourceId": "google-hyperparameters-q168",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://developers.google.com/machine-learning/crash-course/linear-regression/hyperparameters",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Hyperparameters"
+      },
+      "excerpt": "Hyperparameters are values that you control; parameters are values that the model calculates during training.",
+      "excerptSha256": "sha256:f3c5915a3d6c90c213ed960ca549f87099d5a7fced732c1b422a29974901eeb7",
+      "sourceArtifactSha256": "sha256:d712cb413387cf796cd31f82326955d4b3a1ca82de43c0f355f4ccfd059d9c69",
+      "localRelativePath": "data/ai-trainer-content/questions/q168/evidence/official-model-parameter-training.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "用于区分标准训练中的模型参数和人为控制的超参数；自动调参系统可自动搜索超参数。",
+      "supportsClaims": [
+        "模型参数与超参数层级不同",
+        "训练计算模型参数"
+      ]
+    },
+    {
+      "evidenceId": "q168-evidence-04",
+      "sourceId": "pytorch-optimization-q168",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pytorch.org/tutorials/beginner/basics/optimization_tutorial.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Optimizer"
+      },
+      "excerpt": "Optimization is the process of adjusting model parameters to reduce model error in each training step.",
+      "excerptSha256": "sha256:8f1df7791f91198311eff9509480a6141347d8c8d9d22449db74fab1f1c9ecbb",
+      "sourceArtifactSha256": "sha256:d712cb413387cf796cd31f82326955d4b3a1ca82de43c0f355f4ccfd059d9c69",
+      "localRelativePath": "data/ai-trainer-content/questions/q168/evidence/official-model-parameter-training.txt",
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "PyTorch训练循环是实现例证，其他框架也可执行等价优化。",
+      "supportsClaims": [
+        "优化过程调整模型参数以降低误差"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "参数更新闭环",
+        "teachingPurpose": "把前向、损失、反向传播和优化器更新连成可复述流程。",
+        "visualElement": "顶部五步箭头闭环及右侧下降损失曲线。"
+      },
+      {
+        "concept": "权重与偏置",
+        "teachingPurpose": "把W放在神经连接上、b放在神经元旁，避免只背名词。",
+        "visualElement": "中部神经网络连接权重和节点偏置示意。"
+      },
+      {
+        "concept": "参数层级区别",
+        "teachingPurpose": "区分模型参数、超参数、运行资源和外设。",
+        "visualElement": "底部作用对比表及A-D选项卡。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent",
+          "decision": "rejected",
+          "reason": "官方课程图只覆盖线性回归梯度下降，没有同时呈现神经网络参数、超参数与三个干扰项。"
+        },
+        {
+          "sourceUrl": "https://docs.pytorch.org/tutorials/beginner/basics/optimization_tutorial.html",
+          "decision": "rejected",
+          "reason": "官方教程是代码和纵向网页，缺少适合单屏解析的参数层级对照图。"
+        }
+      ],
+      "rejectionSummary": "找到可靠课程文字和局部图示，但没有一张现成课件能完整覆盖训练闭环与四选项区别，因此生成横版板书整合官方结论。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q168/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q168/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:71c58ceb2659083fe96decbfff50a0ee3242254cba2a44856ab340dfdefc6a0e",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "data-relationship",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q168-teaching.webp",
+    "publishedWebpSha256": "sha256:81d43f903d42c2b1b5a0359d737c9cc8d180ec487b31e6e8c0f0e4dfa75252c1",
+    "instructionalSummary": "用前向—损失—反向—优化闭环解释W、b为何被更新，再用表格排除超参数、资源和外设。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "分析和封存盲答均绑定第168题输入哈希。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "题号与q168目录一致。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者、盲审和写后审校身份分离，盲审只使用题干、题型和选项。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "权重/偏置、内存、显示器分辨率和鼠标灵敏度均按参数、资源与外设层级覆盖。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "权重、偏置、模型参数和超参数均具备定义、机制、边界与关联概念。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "Google课程与PyTorch官方教程包含URL、网页章节、逐字摘录和SHA-256。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "证据直接说明梯度下降和优化器更新模型权重、偏置及参数/超参数边界。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书包含前向—损失—反向—优化闭环、W/b神经网络位置和四层对比。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "1600×1000源图、提示词和发布WebP路径及SHA-256完整。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "更新公式、损失曲线、神经元偏置和参数/超参数/资源边界准确。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "历史答案、作者答案、盲审答案和计分答案均为A。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "无需纠错，原新答案均为A。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "未发现HTML注入、凭据、隐私或不安全链接。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:b47fe79b8f7510d60dcf014171dc4c442884ecc6da111eb7ed60c3531cbc5dd4",
+    "independentAnswerContentHash": "sha256:985288dbee2ac2f7fc2f559fb694fa666c25e8f43e711d92f3b90520cb04e635",
+    "reviewContentHash": "sha256:f6a467468ce5165a19623b27849ec48464932d8d7a78062c6eee3bf647ea92e1",
+    "reviewedContentHash": "sha256:b47fe79b8f7510d60dcf014171dc4c442884ecc6da111eb7ed60c3531cbc5dd4",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-17T03:10:00+08:00"
+}

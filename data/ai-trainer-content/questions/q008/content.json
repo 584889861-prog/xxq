@@ -1,0 +1,540 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 8,
+  "inputContentHash": "sha256:6dba9027df00d4a1878553520985e32c8089f4280ce52f5c0fb6d7e8294ccad7",
+  "authorAgent": "author:q008-hardware-software-boundary",
+  "reviewerAgent": "reviewer:codex-blind-q008-exact",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "B",
+  "authorAnswer": "B",
+  "reviewerAnswer": "B",
+  "finalAnswer": "B",
+  "gradingAnswer": "B",
+  "correction": {
+    "required": false,
+    "originalAnswer": "B",
+    "newAnswer": "B",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "计算机系统组成",
+    "knowledgePoint": "计算机硬件、系统软件、应用软件与外部设备分类",
+    "secondaryChapter": "硬件与软件边界及系统层次",
+    "difficulty": "中等",
+    "tags": [
+      "人工智能训练师初赛",
+      "计算机基础",
+      "计算机系统组成",
+      "硬件",
+      "软件",
+      "应用软件",
+      "串口",
+      "光驱",
+      "设备驱动程序",
+      "显示器",
+      "系统层次",
+      "否定式单选"
+    ]
+  },
+  "explanation": {
+    "examPoint": "本题考查的不是记住四个名词，而是先用“物理实体还是程序指令”确定硬件与软件的上位分类，再把硬件中的接口、驱动设备和输出设备放回系统结构。还要识别题干中的否定词“不属于”：A、C、D作为硬件是事实正确项，但只有软件B满足题目所问。",
+    "reasoningSteps": [
+      "第一步锁定问题方向。题干问的是“不属于计算机硬件”，所以要寻找软件项；不能因为A、C、D都能归入某种硬件类别，就把它们误标为事实错误，它们只是与否定式设问不匹配。",
+      "第二步建立上位判据。硬件是构成计算机系统的物理设备及部件，具有客观物理形态；软件是程序、数据和相关文档的集合。日常口诀“摸得到的是硬件”便于速判，但专业边界是是否属于物理装置，而不是人是否方便直接触摸。",
+      "第三步放入系统栈验证。硬件在底层提供CPU、内存、存储和接口，操作系统向下管理硬件、向上为其他软件提供服务，应用软件再利用操作系统能力完成用户任务。电脑管家需要被下载、安装和执行，调用操作系统的存储清理、启动项管理或安全检查能力，因此它位于软件层而不是硬件层。",
+      "第四步判断A串口。基础硬件语境中的串口是串行通信接口，由连接器、收发或控制电路等物理部分承担信号传输；教材也把主板边缘的串口与其他接口并列并归入BIOS识别的硬件。只有题干明确写“虚拟串口”时，才是在讨论由驱动或软件模拟的逻辑端口。",
+      "第五步判断C光驱。光驱是光盘驱动器，内部包含激光头、光学机构、电机、伺服和电子电路，用来装载、旋转、定位并读取或写入光盘。它是实体设备；名称中的“驱”指驱动介质的装置，不等同于操作系统里的设备驱动程序。",
+      "第六步判断D显示器。显示器把计算机产生的图像信号转换为可见画面，教材将其列为输出设备。显示器内部即使包含固件、缓冲或控制软件，整体仍按主要功能和物理装置属性归为硬件，显示驱动程序则是与它配合的软件。",
+      "第七步审计B的下位分类。电脑管家常被称为工具软件、实用程序、安全软件或系统优化应用，不同教材可能把实用程序放在应用软件或系统工具一侧；这种差异只影响软件内部的细分类，不会把可执行程序变成硬件，因此不造成答案歧义。",
+      "第八步执行单选唯一性检查：A是接口硬件，C是光机电驱动设备，D是输出硬件，B是运行在操作系统之上的程序。只有B满足“不属于硬件”，历史答案、独立判断和计分答案均为B。"
+    ],
+    "terminology": [
+      {
+        "term": "计算机硬件",
+        "definition": "组成计算机系统的物理设备、部件和连接结构的总称，例如处理器、存储器、主板、接口、光驱和显示器。",
+        "mechanism": "硬件用电路、机械、光学或电磁结构承载计算、存储、传输和呈现等功能，并接受软件通过指令和控制信号的调度。",
+        "boundary": "硬件可以包含固件或控制逻辑，但不能因为内部存在软件就把整个物理设备改判为软件；反过来，程序保存在硬盘上也不等于程序本身成为硬件。",
+        "relatedConcepts": [
+          "物理设备",
+          "电子电路",
+          "外部设备",
+          "固件"
+        ]
+      },
+      {
+        "term": "计算机软件",
+        "definition": "指挥计算机工作并处理数据的程序、数据及相关文档集合，是建立在硬件物质基础之上的逻辑内容。",
+        "mechanism": "程序被装入内存后由CPU解释或执行，通过操作系统、驱动程序和接口控制硬件完成任务。",
+        "boundary": "软件需要硬件介质保存和硬件处理器执行，但载体与内容不能混同；安装包、可执行文件和运行中的进程仍属于软件。",
+        "relatedConcepts": [
+          "程序",
+          "数据",
+          "指令",
+          "进程"
+        ]
+      },
+      {
+        "term": "系统软件与操作系统",
+        "definition": "系统软件为计算机运行和其他软件执行提供基础服务，操作系统是其中直接管理处理器、内存、存储、设备和进程的核心部分。",
+        "mechanism": "操作系统通过调度、内存管理、文件系统和设备驱动把应用请求转换为受控的硬件操作，并向上提供统一接口。",
+        "boundary": "操作系统是软件而不是硬件；BIOS或固件虽靠近硬件并存储在芯片中，逻辑上仍是程序。电脑管家也不会因为管理系统资源就自动成为操作系统。",
+        "relatedConcepts": [
+          "资源管理",
+          "系统调用",
+          "文件系统",
+          "设备驱动程序"
+        ]
+      },
+      {
+        "term": "应用软件、实用程序与电脑管家",
+        "definition": "应用软件面向用户任务；电脑管家是提供清理、启动项管理、安全检查或优化等功能的工具类程序，官方产品文档也直接称其为app。",
+        "mechanism": "电脑管家以进程形式运行，调用操作系统公开能力扫描文件与配置、读取系统状态并在获得权限后执行清理或管理操作。",
+        "boundary": "有些教材把实用程序归入系统软件或单列工具软件，这只影响软件内部层级；无论称应用软件、实用程序还是系统工具，它都不是物理硬件。",
+        "relatedConcepts": [
+          "工具软件",
+          "安全软件",
+          "系统优化",
+          "权限"
+        ]
+      },
+      {
+        "term": "计算机系统层次",
+        "definition": "把完整系统理解为硬件、操作系统、其他软件和用户程序或文档逐层组织的结构。",
+        "mechanism": "上层通过下层提供的抽象与接口工作；应用不直接操纵任意电路，而由操作系统和驱动把请求转换为设备操作。",
+        "boundary": "层次关系表示依赖和控制方向，不代表上层与下层完全隔绝；软件可影响硬件状态，但不会因此取得物理实体属性。",
+        "relatedConcepts": [
+          "抽象",
+          "接口",
+          "依赖关系",
+          "用户程序"
+        ]
+      },
+      {
+        "term": "I/O接口与串口",
+        "definition": "I/O接口连接计算机与外围设备；物理串口按约定的电气与帧格式逐位发送和接收数据，常见教学实例包括RS-232相关接口。",
+        "mechanism": "发送侧把数据序列化为比特流，经连接器和线路传送；接收侧按时序恢复数据并交给控制器或处理器。",
+        "boundary": "物理串口、串口协议、串口驱动和虚拟串口是不同层次。题目未写“虚拟”，且与光驱、显示器并列时，裸称“串口”按基础硬件中的物理接口理解。",
+        "relatedConcepts": [
+          "串行通信",
+          "RS-232",
+          "连接器",
+          "虚拟串口"
+        ]
+      },
+      {
+        "term": "光驱与设备驱动程序",
+        "definition": "光驱是通过激光、光学机构、电机和电子电路访问光盘的物理驱动设备；设备驱动程序是操作系统控制该设备的软件。",
+        "mechanism": "光驱旋转光盘并定位激光头，把反射信号转换为数据；驱动程序负责向操作系统暴露控制命令并协调数据传输。",
+        "boundary": "“光驱”中的驱动器是硬件名词，不是“驱动程序”的简称。光盘是可移除存储介质，光驱是访问介质的设备，两者也不能混成同一实体。",
+        "relatedConcepts": [
+          "激光头",
+          "光盘",
+          "驱动器",
+          "驱动程序"
+        ]
+      },
+      {
+        "term": "输出设备与显示器",
+        "definition": "输出设备把计算机处理结果转换为人或其他系统可接收的形式；显示器把像素或图像信号呈现为可见画面。",
+        "mechanism": "显示控制链生成帧数据并传送到显示器，显示面板按照刷新时序控制像素发光或透光，最终形成视觉输出。",
+        "boundary": "显示器硬件与显示驱动软件相互配合但不是同一对象；触摸显示器可同时包含触摸输入部件，也不会让其物理显示部分变成软件。",
+        "relatedConcepts": [
+          "像素",
+          "显示控制器",
+          "显示驱动",
+          "触摸屏"
+        ]
+      },
+      {
+        "term": "按主要功能与上位属性分类",
+        "definition": "先判断对象是物理装置还是逻辑程序，再在同一上位类别内按主要功能细分为接口、存储、输入、输出或工具软件。",
+        "mechanism": "分类时锁定题干层级和对象本体，避免用内部附属成分替代整体角色，再检查单选题是否只有一个选项满足条件。",
+        "boundary": "设备含软件、软件占用硬件资源、接口含缓冲区都不改变上位属性；只有题干明确询问内部部件或复合设备时才下钻到更细层级。",
+        "relatedConcepts": [
+          "分类层级",
+          "对象本体",
+          "主要功能",
+          "单选唯一性"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "串口在本题基础硬件语境中指主板或设备上的物理串行接口，教材把主板边缘串口与其他接口并列并归入可识别硬件。它负责信号传输，虽需协议和驱动软件配合，接口实体仍是硬件，所以A不符合“不属于硬件”。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "correct",
+        "reason": "电脑管家需要下载、安装并作为程序运行，官方支持文档直接称PC Manager为app。它通过操作系统完成清理、启动项管理或优化等任务，属于应用、工具或实用程序这一软件范畴，是四项中唯一不属于物理硬件的选项。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "光驱是结合光学、机械与电子技术的光盘驱动设备，包含激光头、电机和电路等物理结构，属于硬件。不能因中文中都有“驱动”二字，就把光驱与操作系统中的设备驱动程序混为软件，所以C不符合设问。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "显示器是具有面板、接口和控制电路的物理输出设备，把图像信号呈现给人。显示驱动或内部固件属于软件成分，但显示器整体仍是硬件，因此D不是本题所找的软件项。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "冯·诺依曼体系中的运算、控制、存储、输入和输出功能",
+      "硬件—操作系统—应用软件—用户的系统层次",
+      "系统软件、应用软件、实用程序和工具软件的分类口径",
+      "程序、进程、数据与物理存储介质的区别",
+      "I/O接口、物理串口、协议、驱动和虚拟串口的分层",
+      "光盘介质、光盘驱动器和设备驱动程序的区别",
+      "显示器、显示控制器、显示驱动与触摸输入的关系",
+      "固件存储位置与软件属性的区别",
+      "按对象本体和主要功能分类",
+      "否定式题干与单选唯一性审计"
+    ],
+    "commonPitfalls": [
+      "漏看题干中的“不”，把A、C或D作为常见硬件直接选出；本题要选的是唯一的软件B。",
+      "把“电脑管家能管理硬盘、内存或系统”误推成它是硬件；管理对象是硬件不等于管理程序本身是硬件。",
+      "看到电脑管家可能被教材称为系统工具，就质疑B。应用软件、实用程序和系统工具的细分可以不同，但全部属于软件。",
+      "把安装软件时占用的硬盘空间当成软件的物理属性；硬盘是载体，程序内容仍是软件。",
+      "把裸称串口自动解释成虚拟COM口；只有题干明确写虚拟串口或软件模拟时，才应按逻辑端口讨论。",
+      "把光驱与驱动程序混淆。光驱是光机电设备，驱动程序是操作系统控制设备的软件。",
+      "因显示器内部存在固件、缓存或控制芯片就把整体改判为软件；复合设备仍按对象本体和主要功能分类。",
+      "只背“摸得到就是硬件”而不理解边界。芯片内部结构未必能直接触摸，云端软件也看不见，可靠判据是物理装置与程序指令的区别。"
+    ],
+    "memoryAid": "先分实体与程序，再看各自职责：串口是实体接口，负责传；光驱是实体设备，负责转、定位和读；显示器是实体输出，负责显；电脑管家要下载并运行，是程序。口诀：串口传，光驱读，显示器显；电脑管家是软件。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q008-evidence-00",
+      "sourceId": "shenzhen-2026-theory-question-bank-500",
+      "evidenceUse": "question-provenance",
+      "sourceUrl": "https://hrss.sz.gov.cn/tzgg/content/post_12861257.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "通知正文与附件列表"
+      },
+      "excerpt": "决定开展人工智能训练师项目职业技能竞赛。现公布竞赛实施方案、技术文件，请结合实际组织开展。",
+      "excerptSha256": "sha256:9ecdf4992eaecc1f22474154d076313af5ad9603d37ca7d7454226eeb8af003c",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T06:44:26.415+08:00",
+      "usageBoundary": "该官方通知只证明人工智能训练师竞赛及其附件存在，公开页面没有第008题原题、500题原始文件或逐题答案；只能作为题库来源线索，不能支持答案B。",
+      "supportsClaims": [
+        "人工智能训练师竞赛及官方附件真实存在",
+        "当前第008题逐题来源仍缺可核验原始题库工件",
+        "历史答案B需要独立专业事实证据复核"
+      ]
+    },
+    {
+      "evidenceId": "q008-evidence-01",
+      "sourceId": "tup-university-computer-basics-095945",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/095945-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 1,
+        "sectionTitle": "第3章 计算机系统组成；硬件系统与软件系统"
+      },
+      "excerpt": "一个完整的微型计算机系统包含计算机硬件系统和计算机软件系统两大部分。组成一台计算机的物理设备的全体称为计算机硬件系统,硬件是计算机系统的物质基础。指挥计算机工作的各种程序的集合称为计算机软件系统,软件是控制和操作计算机工作的核心。",
+      "excerptSha256": "sha256:59a5088abf3d64b17143abc19266b1eb1dbe7fc375121a0d5152862b642148e4",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T06:44:26.415+08:00",
+      "usageBoundary": "清华大学出版社公开样章直接给出本题上位分类判据；只用于区分物理设备与程序集合，不据此推断电脑管家品牌功能，也不把教材样章当作当前题库原始出处。",
+      "supportsClaims": [
+        "硬件是组成计算机的物理设备全体",
+        "软件是指挥计算机工作的程序集合",
+        "判断B应先区分物理实体和程序"
+      ]
+    },
+    {
+      "evidenceId": "q008-evidence-02",
+      "sourceId": "tup-university-computer-basics-095945",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/095945-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 2,
+        "sectionTitle": "图3-4 计算机系统的层次结构"
+      },
+      "excerpt": "最内层是硬件,然后是系统软件中的操作系统,而操作系统的外层是其他软件,最外层是用户程序或文档。操作系统向下控制硬件,向上支持软件,它是直接管理和控制硬件的系统软件,其自身又是系统软件的核心。",
+      "excerptSha256": "sha256:b8088af4b07918d17ab34db2c3f2d26b3c3356af4c393712de004800cc359c9d",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T06:44:26.415+08:00",
+      "usageBoundary": "该段用于建立硬件、操作系统与其他软件的依赖层次，支持电脑管家运行于操作系统之上；它不对所有工具软件的教材下位分类作唯一规定。",
+      "supportsClaims": [
+        "硬件位于计算机系统层次的基础层",
+        "操作系统向下控制硬件并向上支持其他软件",
+        "运行和管理硬件的软件仍属于软件层"
+      ]
+    },
+    {
+      "evidenceId": "q008-evidence-03",
+      "sourceId": "microsoft-support-pc-manager-app",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://support.microsoft.com/en-us/windows/tips-to-improve-pc-performance-in-windows-b3b3ef5b-5953-fb6a-2528-4bbed82fba96",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Summary"
+      },
+      "excerpt": "you can use the Microsoft PC Manager app, which provides tools to clean up storage, manage startup apps, and optimize system performance.",
+      "excerptSha256": "sha256:1910269b2d547210bfce1e1e56b166caffa7aa9722ec1626118f325d13c37898",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T06:44:26.415+08:00",
+      "usageBoundary": "Microsoft官方支持文档明确把PC Manager称为app，并列举其程序功能；品牌实例用于证明电脑管家属于软件，不表示所有同类产品必须具有完全相同的功能。",
+      "supportsClaims": [
+        "Microsoft PC Manager被官方称为app",
+        "电脑管家提供清理、启动应用管理和性能优化等软件功能",
+        "B不是物理设备"
+      ]
+    },
+    {
+      "evidenceId": "q008-evidence-04",
+      "sourceId": "microsoft-pc-manager-official",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://pcmanager.microsoft.com/zh-cn",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "微软电脑管家产品首页"
+      },
+      "excerpt": "微软电脑管家\n全面兼容Windows 10 (19042.0) 以上操作系统\n请在PC端免费下载使用",
+      "excerptSha256": "sha256:7fd7cf4684ebd97188f3a8ae34a54ee1c6573eac6eadd5a560ee789d4af96beb",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T06:44:26.415+08:00",
+      "usageBoundary": "中文官方页面只用于把选项中的中文名称与需要在Windows PC端下载使用的产品对应；不复制其品牌图形，也不把下载要求当成软件定义的唯一判据。",
+      "supportsClaims": [
+        "“微软电脑管家”是官方中文产品名称",
+        "该产品需要在兼容Windows系统的PC端下载使用",
+        "B所指对象是可安装运行的软件产品"
+      ]
+    },
+    {
+      "evidenceId": "q008-evidence-05",
+      "sourceId": "tup-university-computer-basics-095945",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/095945-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 9,
+        "sectionTitle": "3.1.3 主板"
+      },
+      "excerpt": "当主机加电时,电流会在瞬间通过CPU、南北桥芯片、内存插槽、AGP插槽、PCI插槽、IDE接口,以及主板边缘的串口、并口、PS/2接口等。随后,主板会根据BIOS(基本输入输出系统)来识别硬件",
+      "excerptSha256": "sha256:3f9c3d02a1ed771dae24796116a6790b4e169f1f9d24961a130e389b528d8abc",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T06:44:26.415+08:00",
+      "usageBoundary": "教材把主板边缘串口置于通电的物理主板结构并归入硬件识别语境，只支持普通物理串口是硬件；不外推已淘汰总线细节，也不否认明确标注的虚拟串口属于软件模拟。",
+      "supportsClaims": [
+        "串口可作为主板边缘的物理接口",
+        "A在普通计算机硬件语境中属于硬件",
+        "物理串口与虚拟串口需要显式区分"
+      ]
+    },
+    {
+      "evidenceId": "q008-evidence-06",
+      "sourceId": "tup-storage-hardware-preview-100002",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/100002-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 19,
+        "sectionTitle": "5.3.2 光盘驱动器"
+      },
+      "excerpt": "光盘驱动器简称光驱,是一个结合光学、机械及电子技术的产品,是一种读取光盘信息的设备,也是在台式机和笔记本电脑中比较常见的一个部件。",
+      "excerptSha256": "sha256:7acef1271a1eee395645a164f9151e8b7f302462b819889e30d89897c4b19f83",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T06:44:26.415+08:00",
+      "usageBoundary": "该定义确认光驱是结合光学、机械和电子技术的实体部件并负责读取光盘；只读光驱和刻录光驱能力不同，不把所有光驱都说成可写，也不与设备驱动程序混同。",
+      "supportsClaims": [
+        "光驱是光盘驱动器的简称",
+        "光驱是光机电结合的实体设备",
+        "C属于硬件而非驱动程序软件"
+      ]
+    },
+    {
+      "evidenceId": "q008-evidence-07",
+      "sourceId": "tup-computer-basics-second-edition-062916",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/062916-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 18,
+        "sectionTitle": "输出设备"
+      },
+      "excerpt": "微型计算机常见的输出设备有显示器、打印机、绘图机和声音输出设备等。",
+      "excerptSha256": "sha256:c9958de4c80348c0fa372c8052b296eb78cadf0b2ba1eb34904312029936d422",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T06:44:26.415+08:00",
+      "usageBoundary": "教材句子用于D的整体主功能分类；不否认显示器内部可含固件、控制电路或缓冲，也不把普通显示器擅自扩写为触摸显示器。",
+      "supportsClaims": [
+        "显示器属于常见输出设备",
+        "D是物理输出硬件",
+        "显示器与显示驱动软件必须区分"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "硬件与软件上位分类",
+        "teachingPurpose": "把抽象定义转化为物理实体与程序指令的可视分叉，建立判断四个选项的统一判据。",
+        "visualElement": "左上由计算机系统分成硬件物理设备和软件程序与数据两支，硬件支画主板、CPU、硬盘、风扇、键盘、鼠标和串口，软件支画代码窗口、文件和数据，并以物理实体VS程序指令对照。"
+      },
+      {
+        "concept": "硬件—操作系统—应用软件—用户系统栈",
+        "teachingPurpose": "说明电脑管家虽然管理硬件资源，却必须作为应用通过操作系统调用硬件，不能因管理对象而改判为硬件。",
+        "visualElement": "中央四层栈从硬件实体、操作系统、应用软件到用户上下连箭头，电脑管家用无品牌扫帚、盾牌和工具箱程序窗口表示，并由红色说明框强调要安装和运行。"
+      },
+      {
+        "concept": "A串口的接口硬件属性",
+        "teachingPurpose": "用实体连接器和比特传输区别物理串口、通信功能与虚拟端口软件。",
+        "visualElement": "中下左画主板边缘和DB9式连接器，二进制比特沿箭头传输，标签为A串口、接口硬件和信号传输。"
+      },
+      {
+        "concept": "C光驱与驱动程序边界",
+        "teachingPurpose": "展示光驱的光学、机械和电子结构，避免把物理驱动器与操作系统设备驱动程序混同。",
+        "visualElement": "中下画带托盘和光盘的光驱、激光束、激光头、电机以及旋转、定位、读取箭头；下方再用实体光驱与文件齿轮图标组成不等式。"
+      },
+      {
+        "concept": "D显示器的输出关系",
+        "teachingPurpose": "把显示器的物理设备属性与向人呈现结果的输出主功能同时表达。",
+        "visualElement": "中下右画显示面板、像素网格和眼睛，以从屏幕到眼睛的箭头表示视觉输出，并标D显示器、输出设备。"
+      },
+      {
+        "concept": "否定式题干与A至D映射",
+        "teachingPurpose": "防止把未被选中的硬件项误认为事实错误，让学习者看清只有B满足“不属于硬件”。",
+        "visualElement": "右侧四张等高卡分别画A串口、B电脑管家、C光驱和D显示器；A、C、D标硬件，B高亮标软件与本题答案，红色不属于硬件问号只指向B。"
+      },
+      {
+        "concept": "历史答案与独立复核",
+        "teachingPurpose": "保留历史答案并展示经过定义、系统栈和选项唯一性审计后确认，而不是直接照抄原答案。",
+        "visualElement": "底部清单依次写历史答案B、独立核对B、计分答案B，旁边盖确认、无需纠错印章，并用四个实体图标形成记忆口决。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/095945-01.pdf",
+          "decision": "rejected",
+          "reason": "清华大学出版社公开样章的图3-3和图3-4合法可访问，能够呈现硬件、系统软件、应用软件和系统层次；但单张课件图没有电脑管家实例、A至D同层映射、串口信号、光驱与驱动程序边界以及否定式答案审计，直接采用会留下关键教学缺口。"
+        },
+        {
+          "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/062916-01.pdf",
+          "decision": "rejected",
+          "reason": "教材样章分别提供串口作为接口和显示器作为输出设备的短段落与局部插图，但内容分散在不同页，也没有硬件软件系统栈或电脑管家程序层，无法形成一张完整解析图。"
+        },
+        {
+          "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/100002-01.pdf",
+          "decision": "rejected",
+          "reason": "出版社样章对光驱的光机电结构和光盘读取机制足够权威，却只覆盖C及其邻近知识点，不能承担硬件软件二分、串口、显示器和B电脑管家的四项比较。"
+        },
+        {
+          "sourceUrl": "https://pcmanager.microsoft.com/zh-cn",
+          "decision": "rejected",
+          "reason": "微软中文官网能够确认电脑管家需下载并运行以及主要工具功能，但页面是品牌产品介绍，不含计算机系统分层、物理设备对照和A至D教学关系；为避免商标素材再利用，板书只采用无品牌通用应用图标。"
+        },
+        {
+          "sourceUrl": "https://support.microsoft.com/en-us/windows/tips-to-improve-pc-performance-in-windows-b3b3ef5b-5953-fb6a-2528-4bbed82fba96",
+          "decision": "rejected",
+          "reason": "Microsoft Support正文直接称PC Manager为app，可作为事实证据，但页面主要是性能优化文字步骤，没有适合基础学习者的硬件软件分层图、部件剖面或选项映射。"
+        }
+      ],
+      "rejectionSummary": "权威出版社课件和微软官方页面能够分别支撑硬件软件定义、系统层次、串口、光驱、显示器与电脑管家产品属性，但没有一张合法可直接复用的图同时覆盖物理实体与程序指令二分、系统栈、A至D映射、光驱与驱动程序区别、输入输出或信号关系和历史答案审计，因此生成无品牌专用板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q008/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q008/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:b20ec64f4a6909aae8e3a029242490e7cf1e8efb663ddbdfecd620ecf2514cb2",
+      "requiredStructures": [
+        "process",
+        "structure",
+        "hierarchy",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q008-teaching.webp",
+    "publishedWebpSha256": "sha256:e4af12e3f2fb2ed60d493897f89ebb923578abf6c3ca48ffa657fe4545df092d",
+    "instructionalSummary": "板书先以物理设备与程序数据分叉建立硬件软件判据，再用硬件实体、操作系统、应用软件和用户四层栈说明电脑管家要通过操作系统使用CPU、内存和存储。中下区把A串口画成主板接口和信号比特链，把C光驱拆成托盘、光盘、激光头、电机及旋转定位读取过程，并与驱动程序文件图标作不等式，把D显示器连接到像素网格和眼睛表示输出。右侧四张卡明确A、C、D都是硬件，B是软件且唯一响应“不属于硬件”；底部保留历史答案B、独立核对B和计分答案B一致。源PNG与发布WebP均已按原始分辨率逐图查看，文字、选项、高亮和箭头语义一致。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "原始第008题与不可变 input.json 的题型、题干、A至D选项顺序及原答案B一致；使用仓库 computeInputContentHash 复算得到 sha256:6dba9027df00d4a1878553520985e32c8089f4280ce52f5c0fb6d7e8294ccad7，与输入、作者分析和封存盲答完全一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "原始输入、不可变输入、作者分析、封存盲答和本复核均为 questionNumber 8，正式目录为 q008；提示词、PNG源图和发布WebP路径也都固定使用 q008。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者为 author:q008-hardware-software-boundary，复核者为 reviewer:codex-blind-q008-exact，身份和值不同。复核者先仅通过指定盲题命令取得题干、题型和选项，独立检索并固定答案B、high置信度及两项非阻断歧义说明，封存成功后才读取作者分析、原答案、目录、证据和图片。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "optionAnalyses完整且仅覆盖A、B、C、D：A串口按普通物理串行接口归为硬件，B电脑管家按需安装运行的工具程序归为软件，C光驱按光机电实体设备归为硬件，D显示器按物理输出设备归为硬件；每项均说明为何符合或不符合否定式设问。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "9组术语均包含definition、mechanism、boundary和relatedConcepts，覆盖硬件、软件、系统软件与操作系统、电脑管家、系统层次、串口、光驱与设备驱动程序、显示器以及分类方法；尤其明确物理串口与虚拟串口、光驱与驱动程序、显示器与显示驱动的层次边界。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "8条证据均有稳定evidenceId、目录内sourceId、HTTPS URL、页码或网页章节、短摘录、excerptSha256、retrievedAt、usageBoundary、evidenceUse和supportsClaims；8/8短摘哈希复算一致。三份清华大学出版社PDF已从目录登记URL重新下载，实算SHA-256分别为 sha256:377096369ca0f71ee7eedef09dedb730307ff2e65c516e21d7422afb799aa662、sha256:922fe14adecd4e8d1d52e4c4857ceac86e0a0c9a3f125873764805940350ef95、sha256:ac3a4c846d97c64a88d34577d9d742b81e758343e290cee493a1922017e103e9，与source-catalog.json完全一致；两个Microsoft网页实时可访问，题库通知严格限于question-provenance且未伪造原题文件哈希。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "清华大学出版社样章直接给出硬件是物理设备、软件是程序集合及硬件—操作系统—其他软件层次，并分别把主板边缘串口置于硬件语境、把光驱定义为光机电设备、把显示器列为输出设备；Microsoft Support明确称PC Manager为app，中文官网明确要求在Windows PC端下载使用。证据共同支持B唯一不属于硬件，且光驱实体与设备驱动程序软件的边界可由物理设备定义和程序集合定义直接区分。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "7项conceptBindings均能在板书中定位：硬件与软件分叉、硬件—操作系统—应用软件—用户四层栈、A串口连接器与比特传输、C光驱托盘及激光头电机并与驱动程序作不等式、D显示器至像素和眼睛的输出链、右侧A至D映射卡及否定式指向、底部历史答案到独立核对再到计分答案的审计流程。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "generated-board使用ai-board-v1，提示词、PNG源图和正式WebP均为受限仓库相对路径且文件存在。两图均为1672×941、sRGB、三通道、无透明层；源PNG实算 sha256:b20ec64f4a6909aae8e3a029242490e7cf1e8efb663ddbdfecd620ecf2514cb2，发布WebP实算 sha256:e4af12e3f2fb2ed60d493897f89ebb923578abf6c3ca48ffa657fe4545df092d，与分析登记一致；提示词实算 sha256:c227f1854bd4d4860aa62b98f62fa76a2f5bc373f84c71f4bbce210d3592ce5b。requiredStructures包含arrows及process、structure、hierarchy、comparison、entities、relationships和data-relationship等多种实质结构。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "源PNG与发布WebP已分别按原始分辨率目视，内容一致且无乱码、无选项错位。板书正确呈现硬件物理实体与软件程序指令的上位分类，四层系统栈中的调用关系，串口信号传输、光驱旋转定位读取、显示器向人的输出方向，以及B唯一响应“不属于硬件”。在414像素宽等比缩放复核中，核心判据、层级标签、A/B/C/D映射、B高亮和光驱不等于驱动程序边界仍可辨；图标、箭头和配色层级清楚，没有用品牌标识或装饰图替代教学关系。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "原始输入referenceAnswer、不可变输入sourceAnswer、作者originalAnswer、proposedAnswer、gradingAnswer、封存盲答independentAnswer、B项分析、推理结论、记忆口诀、教学板书和本复核gradingAnswer均为B；A、C、D始终标为硬件而非事实错误项，无静默换答或否定式选项反转。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者answerDecision.status为confirmed；correction.required=false，correction.originalAnswer与correction.newAnswer均为B，reason为null且evidenceIds为空，符合历史答案经独立事实核验后无需修正的审计契约。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "作者分析、证据、提示词、视觉说明和封存盲答均为纯文本或受限仓库相对路径，未发现HTML标签、父目录跳转、仓库外绝对路径、密钥、Cookie、内部地址或个人敏感信息；证据URL均为HTTPS，教学图无品牌Logo、水印、二维码或危险操作引导。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:40fb931ad1c93025401a8eb9975f2152df321a4db34194d4104ea5f80a7942d3",
+    "independentAnswerContentHash": "sha256:39715cb1ebfad390d93f0715ee76c69dad12553f2bdee854ab59367f3bcdf5e8",
+    "reviewContentHash": "sha256:2090e8947fe30f87b3136599a55720feb1798562d4c786318caf399582a23cde",
+    "reviewedContentHash": "sha256:40fb931ad1c93025401a8eb9975f2152df321a4db34194d4104ea5f80a7942d3",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-13T23:11:49.7738439Z"
+}

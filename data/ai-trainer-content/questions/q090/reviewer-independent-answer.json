@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 90,
+  "inputContentHash": "sha256:1f13e148a85bda0cec16c8d0dd1620de7d576dc45d1312116afdd26032be54d6",
+  "reviewerAgent": "reviewer:q090-zero-contact-blind-20260716",
+  "reviewStage": "blind-independent-answer",
+  "independentAnswer": "A",
+  "confidence": "medium",
+  "rationale": "按常见机器学习教材分类，A 生成模型算法可以利用少量有标签样本与大量无标签样本联合估计类别条件分布或潜变量结构，是半监督学习的一类典型方法。B K-means、C CURE 和 D BIRCH 都是依据样本相似性、代表点或聚类特征树发现簇结构的聚类算法，通常归入无监督学习。四项对比下 A 是唯一符合半监督学习类别的预期答案。",
+  "uncertaintyReasons": [
+    "‘生成模型算法’是宽泛方法家族，并非所有生成模型都天然采用半监督训练；A 只有在利用有标签与无标签数据联合学习的生成式半监督语境中成立。"
+  ],
+  "blindReviewDeclaration": {
+    "authorAnalysisRead": false,
+    "authorIdentityKnown": false,
+    "allowedInputs": [
+      "question",
+      "questionType",
+      "options"
+    ]
+  },
+  "createdAt": "2026-07-16T02:52:39.322+08:00"
+}

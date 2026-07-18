@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 9,
+  "inputContentHash": "sha256:c9a6d35bf391f5094e9dab404fa53b92a38020a430eb467aafb39b6cdcded78f",
+  "authorAgent": "author:q009-operating-system-resource-manager",
+  "reviewerAgent": "reviewer:blind-q009-fresh",
+  "reviewedContentHash": "sha256:ccabd2f22ac7a089824e5935a9d1b1a192dc577c1df7fcde084d2d0f4b5289e5",
+  "independentAnswerDocumentHash": "sha256:d47bb11565b86457db66719be3fd16fb6a99f56aeca68f705fa429b6031fe7ec",
+  "independentAnswer": "C",
+  "authorProposedAnswer": "C",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "不可变 input.json 的精确题面为单选题“（ ）是管理计算机硬件与软件资源的计算机程序。”，选项依次为 A键盘、B鼠标、C操作系统、D应用系统，sourceAnswer 为 C；使用仓库 computeInputContentHash 复算得到 sha256:c9a6d35bf391f5094e9dab404fa53b92a38020a430eb467aafb39b6cdcded78f，与输入、作者分析和封存盲答完全一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "不可变输入、作者分析、封存盲答和本复核文档的 questionNumber 均为 9，正式目录为 q009；提示词、PNG源图和发布WebP也均固定使用 q009。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者为 author:q009-operating-system-resource-manager，复核者为 reviewer:blind-q009-fresh，角色前缀、身份和值均不同。复核者先仅通过指定盲题入口取得题干和选项，使用IBM官方操作系统资料独立确定C、high置信度且无歧义，封存成功后才读取作者分析、原答案、来源目录、证据和图片。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "optionAnalyses完整且仅覆盖A、B、C、D：A键盘和B鼠标均为被操作系统管理的输入硬件，C操作系统同时满足“计算机程序”和“管理软硬件资源”两个限定，D应用系统面向用户领域任务并依赖操作系统取得资源；每项均有明确结论、职责层级和排除理由。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "11组术语均包含definition、mechanism、boundary和relatedConcepts，覆盖操作系统、系统软件、应用系统与应用软件、系统调用、内核与特权边界、进程与处理器调度、内存管理、文件系统、设备与I/O管理、硬件抽象及软硬件资源；尤其明确API不必与系统调用一一对应、应用是资源请求者而非全机管理者、驱动只是设备管理链的一环。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "10条证据均有稳定evidenceId、目录内sourceId、HTTPS URL、页码或网页章节、短摘录、excerptSha256、retrievedAt、usageBoundary、evidenceUse和supportsClaims；10/10摘录哈希复算一致，7个sourceId均存在且用途落在allowedEvidenceUses内。三份清华大学出版社PDF已从目录登记URL实时重新下载：国产操作系统样章1747451字节、UML样章1203549字节、计算机基础样章1090358字节，实算SHA-256分别为 sha256:8d78f53c488392090de2b28cafecbeded26aac061d3b8ed8c40b3d6c40fd3e68、sha256:7bb74c860226ed2226e69252b8a299b0f8319f545f31f82a4d6cbe7dcf1ff236、sha256:ac3a4c846d97c64a88d34577d9d742b81e758343e290cee493a1922017e103e9，与来源目录完全一致；物理第2至5页、第11页和第13页均已渲染目视命中摘录。NIST、Microsoft和深圳市人社局网页也已实时访问核对，题库通知严格限于question-provenance；分析内sourceArtifactSha256和localRelativePath成对为null，符合二进制未保存到仓库时的证据契约。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "清华大学出版社《国产操作系统（统信UOS）》样章直接给出与题干同文的操作系统定义，并在相邻页展开文件、进程或处理器、设备和存储器管理，足以确认C；同社UML样章把应用软件定位为满足用户不同领域问题的程序集合，计算机基础样章把键盘和鼠标列为常见输入设备，分别支撑D与A、B的层级排除。NIST独立确认操作系统管理硬件资源并向程序提供公共服务，Microsoft官方文档交叉支持内存、进程线程、I/O管理及用户态经系统调用请求内核服务。各来源用途边界清楚，没有把题库通知、产品专有架构或应用业务管理越权用作答案定义。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "9项conceptBindings均能在板书中定位：用户与应用经系统调用跨用户态和内核态进入操作系统并取得返回结果的受控路径，进程或处理器、内存、文件、设备与I/O四个管理面板，读取a.txt的五步往返闭环，A至D选项层级卡，应用—操作系统—硬件三层职责台阶，以及历史答案C、独立核对C、计分答案C的审计夹板。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "generated-board使用ai-board-v1，提示词、PNG源图和正式WebP均为受限仓库相对路径且文件存在。PNG与WebP均为1672×941、RGB三通道、无透明层；实算哈希分别为 sha256:52036c35e402395bf3d485d5062e2998c64dcf2ff357ca43b2b87ecdb5bfb364 和 sha256:71a860944d7d43223af4c51b4a45003cec84ba301a41ca6391e1be9fd1d0b098，与作者声明一致；提示词实算哈希为 sha256:d95594909c721f5290d590d1542258d4a29c71b5e97e628934568ff33e4e1e51。requiredStructures除arrows外还包含process、structure、hierarchy、comparison、entities、relationships和data-relationship等实质结构。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "源PNG与发布WebP已分别按1672×941原始分辨率实际查看，内容一致、中文清晰且无乱码。顶部完整呈现用户到应用或应用系统、系统调用入口、用户态与内核态边界、操作系统资源管理器、CPU或内存或存储或I/O硬件及结果返回；四个管理面板分别可见就绪队列和时间片调度、页面到RAM映射及分配回收保护、目录树和文件系统到磁盘、I/O请求队列和驱动及缓冲。读取文件示例含请求、入内核、文件定位、驱动读盘和数据返回五步；A键盘、B鼠标正确标为输入硬件，C标为系统软件与答案，D明确为使用资源但不统管全机资源，底部口诀和C至C至C审计均一致。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "不可变输入sourceAnswer、作者originalAnswer、proposedAnswer、gradingAnswer、封存盲答independentAnswer、C项分析、推理结论、记忆提示、教学板书和本复核gradingAnswer均为C；A、B始终是输入硬件，D始终是应用层资源使用者，无静默换答、选项错位或答案分歧。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者answerDecision.status为confirmed；correction.required=false，correction.originalAnswer与correction.newAnswer均为C，reason为null且evidenceIds为空，符合历史答案经独立事实核验后无需修正的审计契约。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "作者分析、证据、提示词、视觉说明和封存盲答均为纯文本或受限仓库相对路径，未发现HTML标签、父目录跳转、仓库外绝对路径、密钥、Cookie、内部地址或个人敏感信息；证据URL均为HTTPS，教学图无官方徽标、机构Logo、水印、二维码或危险操作引导。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "C",
+    "reason": "独立盲答、作者答案、历史答案和计分答案一致为C。清华大学出版社样章直接给出与题干同文的操作系统定义，并与NIST和Microsoft官方资料共同支撑操作系统对硬件资源、进程、内存和I/O的管理及系统调用边界；应用系统是任务层资源使用者，键盘和鼠标是输入硬件。输入、作者内容、封存盲答、10条证据、来源目录、三份PDF下载物和两份视觉资产的哈希全部吻合，完整调用链、四类资源管理机制、选项映射和答案审计均经实图核验，13项质量门禁全部通过，无需纠错或裁决。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-14T07:37:46.0435665+08:00"
+}

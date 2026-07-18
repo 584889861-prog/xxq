@@ -1,0 +1,449 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 101,
+  "inputContentHash": "sha256:bd0ebe5a00105b7af1dec50adfe80686c950a3874e61c05d6d7badbc7f6e9d65",
+  "authorAgent": "author:q101-loss-function-hierarchy-20260716",
+  "reviewerAgent": "reviewer:q101-zero-contact-blind-20260716",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "A",
+  "authorAnswer": "A",
+  "reviewerAnswer": "A",
+  "finalAnswer": "A",
+  "gradingAnswer": "A",
+  "correction": {
+    "required": false,
+    "originalAnswer": "A",
+    "newAnswer": "A",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "机器学习与深度学习",
+    "knowledgePoint": "损失函数与风险",
+    "secondaryChapter": "具体损失实例与输入管线",
+    "difficulty": "容易",
+    "tags": [
+      "损失函数",
+      "输入函数",
+      "对数损失",
+      "平方损失",
+      "经验风险",
+      "期望风险",
+      "上位概念",
+      "模型训练"
+    ]
+  },
+  "explanation": {
+    "examPoint": "本题考查按功能与概念层级识别损失函数。判定时先问该项是否把预测与真实标签的差异映射为数值代价，再区分上位类别名、具体损失实例和训练数据入口。",
+    "reasoningSteps": [
+      "先确定损失函数的功能边界：模型产生预测 ŷ，真实标签为 y，损失函数计算 ℓ(y, ŷ)，并让较好的预测得到较小损失。它评价预测结果，不负责提供原始训练数据。",
+      "再判断 B：二分类对数损失可写为正确类别概率 p 上的 −log p。p 越接近 1，损失越接近 0；对错误类别极度自信时，正确类别概率接近 0，损失会陡增。因此 B 是常用损失函数实例。",
+      "判断 D：平方损失把预测误差 e=ŷ−y 平方，写作 e²。正负等幅误差得到相同损失，较大误差因平方而受到更强惩罚。因此 D 是常用回归损失实例。",
+      "判断 C：‘损失函数’是对 B、D 等具体函数的上位类别名。它不是一个额外的具体公式，作为选项不够同层级，但题干问集合归属而不是‘哪个不是具体损失公式’，所以不能把上位类别判为不属于自身类别。",
+      "判断 A：输入函数或输入管线返回特征与标签，负责批处理、打乱、重复或数据读取等供给工作。它位于模型和损失计算之前，职责不是比较预测与标签，因此 A 不属于损失函数。",
+      "把单样本损失与风险层级分开：训练集上多个样本损失的平均构成经验风险；对未知数据分布取损失期望构成期望风险。训练通常优化经验目标，以期在总体分布上保持较低风险。",
+      "四项按‘数据供给、类别名称、具体实例’对照后，A 是唯一明确处于损失函数家族之外的选项，因此确认原答案 A。"
+    ],
+    "terminology": [
+      {
+        "term": "损失函数",
+        "definition": "把模型预测与真实目标之间的不匹配映射为数值代价的数学函数，通常记为 ℓ(y, ŷ)。",
+        "mechanism": "训练时先由模型产生 ŷ，再计算每个样本或一批样本的损失；优化算法依据该目标调整参数，使损失降低。",
+        "boundary": "损失函数评价预测质量，不负责读取或批处理数据；它也不等同于包含正则项、约束项后的完整训练目标。",
+        "relatedConcepts": [
+          "预测误差",
+          "目标函数",
+          "经验风险",
+          "优化"
+        ]
+      },
+      {
+        "term": "输入函数",
+        "definition": "组织并返回模型训练或评估所需特征、标签及批次的数据供给函数。",
+        "mechanism": "输入函数可把原始特征和标签转换为数据集，并执行批处理、打乱、重复、预取等输入管线操作。",
+        "boundary": "输入函数提供 X 和 y，但不依据预测 ŷ 计算代价，因此不是损失函数；‘输入函数’也不能与模型内部从 X 到 ŷ 的预测映射混同。",
+        "relatedConcepts": [
+          "数据管线",
+          "特征",
+          "标签",
+          "批处理"
+        ]
+      },
+      {
+        "term": "对数损失",
+        "definition": "基于预测概率的分类损失，二分类时可用正确类别概率 p 表示为 −log p。",
+        "mechanism": "正确类别概率越高，损失越低；若模型对错误结果非常自信，正确类别概率接近 0，对数损失会快速增大。",
+        "boundary": "对数损失要求概率或可转为概率的输出；它不是预测准确率，也不能把概率未经数值稳定处理直接代入对数。",
+        "relatedConcepts": [
+          "交叉熵",
+          "负对数似然",
+          "逻辑回归",
+          "概率校准"
+        ]
+      },
+      {
+        "term": "平方损失",
+        "definition": "把预测值与真实值之差平方的损失函数，单样本形式为 (ŷ−y)²。",
+        "mechanism": "平方消除误差正负号，并使大误差增长更快；样本平方损失取平均可形成均方误差。",
+        "boundary": "平方损失不是绝对值损失；它对异常大误差较敏感，也不能与参数的 L2 正则化项无条件等同。",
+        "relatedConcepts": [
+          "均方误差",
+          "回归",
+          "残差",
+          "L2 损失"
+        ]
+      },
+      {
+        "term": "经验风险",
+        "definition": "在有限训练样本上计算并聚合损失得到的经验目标，常见形式是样本损失平均。",
+        "mechanism": "对训练集中的每个 (xᵢ,yᵢ) 计算 ℓ(yᵢ,f(xᵢ))，再求和除以样本数；实际目标还可加入正则项。",
+        "boundary": "经验风险只由当前样本估计，不等于总体分布上的真实期望风险；训练误差很低也不保证泛化良好。",
+        "relatedConcepts": [
+          "经验风险最小化",
+          "训练集",
+          "泛化",
+          "正则化"
+        ]
+      },
+      {
+        "term": "期望风险",
+        "definition": "在真实数据联合分布上对损失取期望得到的总体风险，也称总体风险或期望损失。",
+        "mechanism": "若样本来自分布 P(x,y)，则 R(f)=E[ℓ(y,f(x))]；学习希望获得较小的期望风险。",
+        "boundary": "真实分布通常未知，无法仅靠有限样本直接精确计算；它与训练集上的经验平均是目标与估计的关系。",
+        "relatedConcepts": [
+          "总体分布",
+          "泛化误差",
+          "统计学习理论",
+          "经验风险"
+        ]
+      },
+      {
+        "term": "上位概念与实例",
+        "definition": "上位概念表示一个类别，实例表示属于该类别的具体对象；损失函数是类别，对数损失和平方损失是具体成员。",
+        "mechanism": "用包含关系判断归属：若 B、D 都满足损失函数定义，它们应位于‘损失函数’集合内；类别名 C 则是容器本身。",
+        "boundary": "上位概念不是具体公式，但不能因此被判为‘不属于’自身类别；只有题干明确要求‘具体函数实例’时，层级不一致才可能使 C 成为问题。",
+        "relatedConcepts": [
+          "概念层级",
+          "集合归属",
+          "类别",
+          "实例"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "correct",
+        "reason": "输入函数负责返回或组织 features 与 labels，使数据进入训练流程；它不接收模型预测来度量预测与真实标签的不匹配，因此不属于损失函数，是本题唯一应选项。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "对数损失是分类模型常用的具体损失函数，二分类时等价于负对数似然或交叉熵形式；正确类别概率越低，惩罚越大，所以不能选 B。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "C 是损失函数这一上位类别的名称，不是具体公式，选项层级确实不如 B、D 整齐；但题干问‘不属于’而非‘不是具体实例’，类别本身不能被排除在自身集合之外，所以 C 不是本题答案。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "平方损失用预测与标签之差的平方衡量不匹配，是回归中常见的具体损失函数；其抛物线形状会放大大误差，所以不能选 D。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "模型预测与真实标签的比较",
+      "负对数似然与交叉熵",
+      "平方损失与均方误差",
+      "单样本损失与批量损失",
+      "经验风险最小化",
+      "期望风险与泛化",
+      "训练目标中的正则化项",
+      "类别与实例的概念层级"
+    ],
+    "commonPitfalls": [
+      "把 C 也判成不属于，因为它不是一个具体公式。题干检验的是类别归属；C 是上位类别名，不能被排除在自身集合之外。",
+      "把输入函数误解为模型的预测函数。输入函数提供 features 和 labels，预测函数 f(x) 才负责把特征映射为预测。",
+      "把损失函数与完整训练目标完全等同。实际优化目标可能是经验损失、正则项和约束项的组合。",
+      "把对数损失看成随正确类别概率增大的函数。−log p 在 p 从 0 增至 1 时下降，p 接近 0 时惩罚最大。",
+      "把平方损失画成 V 形绝对值损失。平方损失关于零误差是光滑抛物线，正负等幅误差对应同一高度。",
+      "把单样本损失、经验风险和期望风险混成一个概念。它们分别是一次预测的代价、有限样本平均和总体分布期望。",
+      "认为训练集平均损失低就必然意味着总体风险低。两者之间还受样本代表性、模型复杂度和泛化能力影响。"
+    ],
+    "memoryAid": "先看职责，再看层级：输入函数送来 X、y；模型给出 ŷ；损失函数比较 y 与 ŷ；B 对数损失、D 平方损失都在 C 损失函数这个容器内，只有 A 在容器外。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q101-evidence-01",
+      "sourceId": "google-ml-loss-hierarchy-q101",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://developers.google.com/machine-learning/glossary/fundamentals",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "loss function"
+      },
+      "excerpt": "During training or testing, a mathematical function that calculates the loss on a batch of examples. A loss function returns a lower loss for models that makes good predictions than for models that make bad predictions.",
+      "excerptSha256": "sha256:41b5259dbfb12c2afdd6f4268cf176ee5bacae93ec0b53ccf39297fd87c1615b",
+      "sourceArtifactSha256": "sha256:c18e7584ea963298871446e2d81a9cefebd09b20b1fa7fa892ec699111f68f84",
+      "localRelativePath": "data/ai-trainer-content/questions/q101/evidence/google-ml-loss-hierarchy.txt",
+      "retrievedAt": "2026-07-16T04:01:38.9911526+08:00",
+      "usageBoundary": "用于界定损失函数负责评价预测质量；不把批损失定义外推为输入数据处理函数，也不据此断言所有模型使用同一种损失。",
+      "supportsClaims": [
+        "损失函数以数值代价评价预测质量",
+        "输入函数的职责不符合损失函数定义"
+      ]
+    },
+    {
+      "evidenceId": "q101-evidence-02",
+      "sourceId": "google-ml-loss-hierarchy-q101",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://developers.google.com/machine-learning/glossary/fundamentals",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Log Loss"
+      },
+      "excerpt": "Log Loss is the loss function used in binary logistic regression.",
+      "excerptSha256": "sha256:65806dfd28981400e42c00e27507a0164bc4ee1bdd9ac73e535e703285a85e47",
+      "sourceArtifactSha256": "sha256:c18e7584ea963298871446e2d81a9cefebd09b20b1fa7fa892ec699111f68f84",
+      "localRelativePath": "data/ai-trainer-content/questions/q101/evidence/google-ml-loss-hierarchy.txt",
+      "retrievedAt": "2026-07-16T04:01:38.9911526+08:00",
+      "usageBoundary": "用于确认 B 对数损失是二分类逻辑回归使用的具体损失函数；不把二分类表述限制为对数损失的全部适用范围。",
+      "supportsClaims": [
+        "B 属于常用损失函数",
+        "对数损失是具体实例而非数据输入函数"
+      ]
+    },
+    {
+      "evidenceId": "q101-evidence-03",
+      "sourceId": "google-ml-loss-hierarchy-q101",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://developers.google.com/machine-learning/glossary/fundamentals",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "L2 loss and squared loss"
+      },
+      "excerpt": "L2 loss is a loss function that calculates the square of the difference between actual label values and the values that a model predicts. Squared loss is another name for L2 loss.",
+      "excerptSha256": "sha256:d9debc19c8cc9965d852f135a75dfe342b2b882c4c0b656d7037b6f702fb9e39",
+      "sourceArtifactSha256": "sha256:c18e7584ea963298871446e2d81a9cefebd09b20b1fa7fa892ec699111f68f84",
+      "localRelativePath": "data/ai-trainer-content/questions/q101/evidence/google-ml-loss-hierarchy.txt",
+      "retrievedAt": "2026-07-16T04:01:38.9911526+08:00",
+      "usageBoundary": "用于确认 D 平方损失按预测与标签差异的平方计价；不把单样本平方损失与包含聚合方式或正则项的完整目标混同。",
+      "supportsClaims": [
+        "D 属于常用损失函数",
+        "平方损失比较真实标签和模型预测"
+      ]
+    },
+    {
+      "evidenceId": "q101-evidence-04",
+      "sourceId": "tensorflow-input-function-q101",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/tutorials/estimator/premade",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Create input functions"
+      },
+      "excerpt": "An input function is a function that returns a tf.data.Dataset object which outputs a two-element tuple: features and label.",
+      "excerptSha256": "sha256:27dee861cbe447ceacdf3f56eebe8e198161ecc777fe34a8ad756b4a07a02486",
+      "sourceArtifactSha256": "sha256:afda2915409f18116e7f9c46ee9aac90c3732447c9618b3cb08d2f399dc9d8a4",
+      "localRelativePath": "data/ai-trainer-content/questions/q101/evidence/tensorflow-input-function.txt",
+      "retrievedAt": "2026-07-16T04:01:38.9911526+08:00",
+      "usageBoundary": "用于确认 A 输入函数提供 features 与 label 的数据管线职责；具体返回类型属于 TensorFlow Estimator 语境，不外推为所有框架必须使用相同 API。",
+      "supportsClaims": [
+        "A 负责训练数据供给",
+        "A 不负责比较预测与标签的误差"
+      ]
+    },
+    {
+      "evidenceId": "q101-evidence-05",
+      "sourceId": "scikit-empirical-risk-q101",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://scikit-learn.org/stable/modules/sgd.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Mathematical formulation"
+      },
+      "excerpt": "To find the model parameters, scikit-learn minimizes the regularized training error: E(w,b) = (1/n) sum_i L(y_i, f(x_i)) + alpha R(w).",
+      "excerptSha256": "sha256:287b4e36eb651ed456f34d538ef7eef1cae55afcdf4414f619b9b31b7cf7792b",
+      "sourceArtifactSha256": "sha256:2f3f7ecf2c0c095db6347eaeeceab0cd7e473d7ffb8f61a9e0498041f0abb9c2",
+      "localRelativePath": "data/ai-trainer-content/questions/q101/evidence/scikit-empirical-risk.txt",
+      "retrievedAt": "2026-07-16T04:01:38.9911526+08:00",
+      "usageBoundary": "用于说明训练目标可由样本损失平均和正则项组成；公式中的 E 是该文档的正则化训练误差记号，不能直接替代总体期望风险。",
+      "supportsClaims": [
+        "单样本损失可汇聚为经验训练目标",
+        "损失项与正则项在完整目标中职责不同"
+      ]
+    },
+    {
+      "evidenceId": "q101-evidence-06",
+      "sourceId": "stanford-expected-risk-q101",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://web.stanford.edu/class/cs229t/scribe_notes/09_24_final.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 1,
+        "sectionTitle": "Expected risk and loss"
+      },
+      "excerpt": "The expected risk, also called expected loss or population risk, is: L(f) = E_(x,y)~P [l(f(x), y)].",
+      "excerptSha256": "sha256:d2c152967218489215b2d90691608844f2135b29a6397d26f83d134435d7b36e",
+      "sourceArtifactSha256": "sha256:f4d03206adba69fea5792d40d6ffb2065da4c10af0acbdadaa808c989e5990a7",
+      "localRelativePath": "data/ai-trainer-content/questions/q101/evidence/stanford-expected-risk.txt",
+      "retrievedAt": "2026-07-16T04:01:38.9911526+08:00",
+      "usageBoundary": "用于定义数据分布上的期望风险，并与有限训练集平均区分；课程讲义中的符号次序不影响损失以预测和标签为参数的语义。",
+      "supportsClaims": [
+        "期望风险是总体分布上的损失期望",
+        "经验风险与期望风险属于不同统计层级"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "输入函数与损失函数职责边界",
+        "teachingPurpose": "让学习者先区分数据供给与预测评价，直接定位 A 为家族外成员。",
+        "visualElement": "左侧红色虚线数据管线展示 features 与 labels：X 单独进入模型主流程，真实标签 y 沿下方独立线路绕过模型并只进入损失节点；整个 A 输入函数框位于损失函数容器之外并带唯一红叉。"
+      },
+      {
+        "concept": "预测到单样本损失",
+        "teachingPurpose": "明确损失在模型产生预测之后，同时接收预测与真实标签进行比较。",
+        "visualElement": "上半部唯一模型主流程为输入 X→模型 f(x)→预测 ŷ→单样本损失；真实标签 y 不触碰模型或预测框，只在单样本损失 ℓ(y,ŷ) 节点与 ŷ 首次汇合。"
+      },
+      {
+        "concept": "经验风险与期望风险",
+        "teachingPurpose": "把一次预测的代价、有限训练集平均和总体分布期望分成三个层次。",
+        "visualElement": "多个 ℓᵢ 节点汇聚为经验风险，数据分布 P(x,y) 云连接期望风险，两者以训练集平均与总体分布期望标注区分。"
+      },
+      {
+        "concept": "平方损失几何",
+        "teachingPurpose": "用曲线说明误差平方、正负对称和大误差放大的性质。",
+        "visualElement": "左下以 e=ŷ−y 为横轴绘制 ℓ=e² 抛物线，±e 的同高点和橙色提示共同展示平方惩罚。"
+      },
+      {
+        "concept": "对数损失曲线",
+        "teachingPurpose": "展示正确类别概率越低时对数损失越高，避免把曲线方向记反。",
+        "visualElement": "中下以正确类别概率 p 为横轴绘制 ℓ=−log p 下降曲线，并突出 p 接近 0 时的陡峭惩罚。"
+      },
+      {
+        "concept": "损失函数的上位与实例关系",
+        "teachingPurpose": "解决 C 与 B、D 不同层级造成的干扰，维持题面唯一性。",
+        "visualElement": "右下大容器标 C 损失函数（上位概念），内部只包含 B 对数损失与 D 平方损失两个具体成员。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://developers.google.com/machine-learning/glossary/fundamentals",
+          "decision": "rejected",
+          "reason": "官方术语表能分别核证损失函数、对数损失和平方损失，但没有在单张图中呈现输入管线、类别与实例包含关系以及风险层级。"
+        },
+        {
+          "sourceUrl": "https://www.tensorflow.org/tutorials/estimator/premade",
+          "decision": "rejected",
+          "reason": "官方教程能说明输入函数返回特征和标签，但现成页面以代码和 API 为主，不能承担四选项边界与两种损失曲线教学。"
+        },
+        {
+          "sourceUrl": "https://scikit-learn.org/stable/modules/sgd.html",
+          "decision": "rejected",
+          "reason": "官方指南提供经验训练目标公式，但没有同时展示数据入口、预测汇合、总体期望风险和 C 对 B、D 的上位包含关系。"
+        },
+        {
+          "sourceUrl": "https://web.stanford.edu/class/cs229t/scribe_notes/09_24_final.pdf",
+          "decision": "rejected",
+          "reason": "官方课程讲义可定义期望风险，却没有适合本题四选项的完整中文流程板书，也没有对数与平方损失的并列几何解释。"
+        }
+      ],
+      "rejectionSummary": "官方资料分别给出损失函数定义、输入函数职责、经验训练目标和期望风险公式，但没有一张现成图能同时呈现 X→f(x)→ŷ、y 汇合到损失、样本损失汇聚为风险、两种典型曲线以及 A 在损失家族外、C 包含 B/D 的概念层级。因此依据这些证据生成专用 1600×1000 横版科学板书，并保留提示词、源 PNG 与发布 WebP 供二阶段复核。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q101/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q101/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:42442b2e93334708ad321a200afdcaa1398b4cfabd00c8e66470976cb7262a4a",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "structure",
+        "hierarchy",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q101-teaching.webp",
+    "publishedWebpSha256": "sha256:4c299e485f10d6e41c020e577cdb3dc2720800503142844b0028422ad967c0f1",
+    "instructionalSummary": "板书以数据到风险的因果链为主体：唯一模型主流程是 X→f(x)→ŷ，真实标签 y 完全绕过模型并只在 ℓ(y,ŷ) 节点与预测首次汇合；单样本损失随后汇聚为经验风险，并与数据分布定义的期望风险分层呈现。下方用抛物线和负对数曲线解释 D、B，再以 C 上位容器包住 B、D，唯一把 A 放在家族之外。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "analysis 与预封存独立答案均登记 sha256:bd0ebe5a…9d65，与第101题锁定 input.json 的题干、单选题型及 A 至 D 四项完整一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "输入、analysis、独立答案、6 条 evidence、4 个本地证据工件及 PNG/WebP 教学资产均一致指向第101题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者为 author:q101-loss-function-hierarchy-20260716，复核者为 reviewer:q101-zero-contact-blind-20260716；独立答案在读取作者材料前以高置信度封存为 A，作者与复核者身份及阶段严格分离。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "分析逐项覆盖 A 输入函数、B 对数损失、C 损失函数上位类别和 D 平方损失。既按职责区分数据供给与预测评价，也处理了 C 与 B/D 不同概念层级造成的干扰。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "损失函数、输入函数、对数损失、平方损失、经验风险、期望风险及上位概念与实例均给出定义、机制、边界和关联概念；单样本损失、训练集平均与总体分布期望没有混写。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "6 条 evidence 均可在 4 个本地官方或大学课程工件中定位；第05、06条仅因本地必要摘录的公式前换行而需进行空白规范化，文字与公式连续内容一致。摘录 SHA-256、工件 SHA-256、source catalog 路径、landingPageUrl、授权用途及资产哈希均已独立核对。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "Google 官方术语表直接将 Log Loss 和 squared/L2 loss 定义为损失函数，并说明损失用于比较预测与标签；TensorFlow 官方教程把 input function 定位为向 Estimator 提供 features 与 label 的数据来源；scikit-learn 公式明确训练目标由样本损失平均与正则项组成；Stanford 课程讲义定义总体分布上的期望风险。证据完整支撑答案 A 和风险层级。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书确实呈现 X→f(x)→ŷ→单样本损失→经验风险→期望风险的主链，配有平方损失抛物线、正确类别概率上的负对数曲线，以及 C 上位容器包含 B、D 的概念层级；A 也被单独放在损失家族之外。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "修订后的源 PNG 与发布 WebP 实测均为 1600×1000；PNG 哈希 42442b2e…2a4a、WebP 哈希 4c299e48…c0f1 与 analysis 新登记值逐字一致，提示词、源图和发布图均存在。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "修订板书的唯一模型主流程为 X→f(x)→ŷ→ℓ(y,ŷ)：X 单独进入模型，真实标签 y 沿下方独立线路完全绕过模型与预测框，仅以向上箭头进入单样本损失节点并与 ŷ 首次汇合。单样本损失之后才分出 ℓ₁ 至 ℓₙ 并汇聚训练集平均的经验风险，再连接总体分布期望风险；平方损失抛物线、−log p 下降曲线及 C 包含 B/D 的上位关系均准确。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "预封存独立答案、作者 proposedAnswer、gradingAnswer、各选项结论和教学板书底部结论均为 A。C 被明确处理为包含 B/D 的上位类别而非第二个非损失项，答案表示一致。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "原答案 A 被完整记录并由两阶段复核确认；correction.required=false、originalAnswer=A、newAnswer=A，未发生静默改答。当前要求修订的是教学图的连线语义，不是题库答案。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "材料仅包含公开官方技术资料、大学课程讲义、规范化仓库相对路径、数学公式与教学说明；未发现凭据、个人数据、脚本注入、非 HTTPS 证据或越界文件引用。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:a25eb8a9c72751d3ee7adf6c8bb0ae6b1b4b5e33bffdb3d43ab1d07550bd4647",
+    "independentAnswerContentHash": "sha256:13f3c9985d7419311b01968d79fdaf078bd54181d488fd7fd6f068af1864ac3f",
+    "reviewContentHash": "sha256:1e024eb7b828599c4dea2bc4d2cff543b52052bc11cf7e4129c442ec47207011",
+    "reviewedContentHash": "sha256:a25eb8a9c72751d3ee7adf6c8bb0ae6b1b4b5e33bffdb3d43ab1d07550bd4647",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-16T04:33:47.0073691+08:00"
+}

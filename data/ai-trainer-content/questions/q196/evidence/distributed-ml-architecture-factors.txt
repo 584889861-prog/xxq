@@ -1,0 +1,25 @@
+第196题证据包：分布式机器学习架构的通信、同步、容错与成本
+
+检索时间：2026-07-17T00:00:00Z
+使用边界：来源证明四项都是现实架构考量；“D 不属于”只能代表狭窄教材把经济目标排除在技术机制之外的命题意图，不能作为唯一客观答案。
+
+[TensorFlow — Distributed training guide]
+URL: https://www.tensorflow.org/guide/distributed_training
+定位：Synchronous vs asynchronous training；MirroredStrategy
+短摘录：Typically sync training is supported via all-reduce and async through parameter server architecture.
+核验事实：同步训练在每步聚合梯度；异步训练由 worker 独立更新变量。all-reduce 的实现和通信方式影响同步开销，因此参数同步与网络传输效率都是架构核心。
+
+[TensorFlow — Parameter server training]
+URL: https://www.tensorflow.org/tutorials/distribute/parameter_server_training
+定位：Callbacks and training；Input data
+短摘录：provides fault tolerance by backing up the model and current epoch number
+核验事实：BackupAndRestore 在集群中断、抢占或作业故障后恢复训练状态；参数服务器训练还涉及 worker、parameter server、coordinator 的拓扑与 RPC 性能。
+
+[Google Cloud Architecture Center — AI and ML cost optimization]
+URL: https://docs.cloud.google.com/architecture/framework/perspectives/ai-ml/cost-optimization
+定位：Overview；Define strategic objectives；Optimize resource allocation
+短摘录：Costs for training, inference, storage, and network resources
+核验事实：官方 Well-Architected 指南把成本优化覆盖到整个 ML 生命周期，并要求优化资源分配、监控 CPU/GPU/网络/存储、使用弹性伸缩避免空闲付费。成本不是与技术架构无关的纯财务标签。
+
+[综合裁决]
+A 决定带宽、延迟和通信拓扑；B 决定同步/异步语义与收敛行为；C 决定故障检测、重试、checkpoint 和恢复；D 决定机型、节点数、利用率、训练时间及网络/存储费用。四项都应考虑，原单选不唯一，保留历史 D 作为命题意图但不计分。

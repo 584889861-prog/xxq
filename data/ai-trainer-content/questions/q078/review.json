@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 78,
+  "inputContentHash": "sha256:6782661ab5b9542c02a2d3745058b1cd211ad589df436385e64545410b9018c6",
+  "authorAgent": "author:q078-integration-boundary-20260716",
+  "reviewerAgent": "reviewer:q078-data-integration-solutions-blind-20260716",
+  "reviewedContentHash": "sha256:b132b18d075beaa489d721147b54bf33908033df09ec802bb53639e4a742dfd2",
+  "independentAnswerDocumentHash": "sha256:29c7c4d28b6fb3e66e9cbd3513cd073ed7c15b55d6b2f560c3e0f90341c3e664",
+  "independentAnswer": "A",
+  "authorProposedAnswer": "A",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "analysis 与封存盲答的 inputContentHash 完全一致，均为题号 78 的锁定输入哈希。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "analysis、封存盲答、九条证据和视觉资产路径均指向第 78 题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者标识为 author:q078-integration-boundary-20260716，复核者标识为 reviewer:q078-data-integration-solutions-blind-20260716，身份分离。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A 数据爬虫、B ETL 工具、C 数据仓库、D 数据虚拟化均有独立选项分析，并按获取、物理整合、整合型目标和逻辑整合区分。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "术语部分覆盖数据整合、获取层、爬虫、ETL、数据仓库、数据虚拟化、物理与逻辑整合以及主职责分类，边界表述完整。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "四个 catalog 来源与本地工件一一对应；九条摘录均能在工件中逐字定位，摘录 SHA-256、工件 SHA-256 和路径全部复算一致。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "Scrapy 证据支持爬虫以获取和抽取为主且管道可清洗、校验和持久化；AWS 支持 ETL 的多源物理整合及数据虚拟化的逻辑整合；Oracle 支持数据仓库的多源汇聚与一致格式。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书包含获取层、ETL、数据仓库、数据虚拟化、四项比较和答案 A；A 后从同一节点并列分出物理整合与逻辑整合路径，并明确写出参与整合链路不等于自身就是整合解决方案。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "prompt-v2 指向的新 teaching-source.png 与发布 WebP 哈希分别匹配 analysis，二者均为 1600×1000；目视检查文字完整清晰、无裁切。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "修复后的板书从 A 后同一分叉节点分别进入 B 和 D：物理路径仅为 B ETL → C 数据仓库，逻辑路径仅为 D 数据虚拟化 → 统一视图/按需访问；图中明确标注 D 可与 ETL 并用或作为替代逻辑路径，且不存在 B → D 强制箭头。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "封存盲答、作者 proposedAnswer、gradingAnswer、选项分析、记忆提示和板书结论均一致指向 A。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "原答案、建议答案和计分答案均为 A，correction.required 为 false，未伪造答案纠错。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "内容只涉及通用数据技术分类，不含凭据、敏感数据、危险操作或不安全指导。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "A",
+    "reason": "独立盲答与作者答案一致，A 的唯一性、四选项职责边界及九条证据均成立。修复后的教学图将 B → C 的物理整合路径与 D → 统一视图的逻辑整合路径并列呈现，明确 D 可与 ETL 并用或作为替代方法，原视觉层级问题已关闭。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-16T01:43:35.848+08:00"
+}

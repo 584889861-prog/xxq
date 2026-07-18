@@ -1,0 +1,54 @@
+Use case: scientific-educational
+Asset type: 人工智能训练师第 29 题解析中的 16:9 横向 Linux 文件系统教学板书
+Primary request: 制作一张真正的中文 Linux 课堂黑板板书，解释为什么在四个选项中应选 /bin，同时讲清传统 FHS 的 /bin、现代 merged-/usr 的 /bin 到 /usr/bin 兼容关系、Shell 通过 PATH 查找外部命令的过程，以及 /tmp、/root、/home 的职责边界。
+Scene/backdrop: 一整块深墨绿色真实黑板，有克制的粉笔擦痕与少量粉尘，窄木框；没有人物、照片、纸张卡片或教室摆设。
+Style/medium: 中文 Linux 教师使用米黄、白、青绿、蓝、橙黄和橙红粉笔手写；必须真实画出目录树、文件夹、终端、命令文件、符号链接链路、PATH 搜索箭头、传统与现代对照和四选项判断；像现场精心板书，不是 PPT、网页 UI 或现代信息图海报。
+Composition/framing: 严格 16:9 横向画布。顶部为标题与答案；左侧为从根目录展开的真实目录树和四选项；中上为传统启动／修复命令路径；中下为用户输入命令后经过 Shell 与 PATH 的查找流程；右上为传统布局与 merged-/usr 的结构对比；右下为选项边界与记忆公式。全部文字足够大，无裁切，留安全边距。
+
+Text (verbatim; render every Chinese character, English token and slash exactly; do not invent extra text):
+标题：“Linux 常用命令在哪里？”
+标题下结论框：“答案 B：/bin”
+结论旁边：“现代 usrmerge：/bin → /usr/bin（兼容入口）”
+
+左侧目录树：
+画出根目录“/”，用树枝分别连接五个真实文件夹：
+“/bin｜基本命令：ls、cp、mv、cat、sh”
+“/usr/bin｜多数用户命令”
+“/tmp｜临时文件”
+“/root｜root 用户的家目录”
+“/home｜普通用户的家目录”
+在 /bin 文件夹内画 ls、cp、mv、cat、sh 五个小型命令文件；在 /tmp 内画会被清理的临时纸片；在 /root 内画一把管理员钥匙和个人文件；在 /home 下真实展开“alice/”与“bob/”两个子目录。必须通过树枝表达层级，不要把目录做成互不相干的卡片。
+
+中上“传统 FHS 语义”启动／修复路径：
+“根文件系统可用” → “/bin” → “sh、ls、mount、cp” → “启动／修复”
+用硬盘根分区、/bin 文件夹、四个命令文件和扳手实体表现流程，明确箭头方向；写：“/bin：所有用户可用的基本命令”。
+
+中下“输入命令后怎样找到程序？”流程：
+画终端提示符：“$ ls”
+“Shell” → “函数／内建？” → “不是” → “按 $PATH 顺序搜索” → “命中 /usr/bin/ls” → “执行程序”
+在“按 $PATH 顺序搜索”下画一条真实路径轨道：“/usr/local/bin → /usr/bin → /bin”
+旁注：“PATH 顺序依系统配置”
+从“/bin”与“/usr/bin”画线连到右侧 usrmerge 兼容结构，说明现代系统可能命中同一文件；不能暗示所有命令都是外部程序，必须保留函数／内建判断节点。
+
+右上“传统布局与现代布局”结构对比：
+左半：“传统 FHS”
+画两个分开的文件夹：“/bin｜基本命令”与“/usr/bin｜多数命令”，在 /bin 中画“ls”。
+右半：“现代 merged-/usr”
+画“/bin”符号链接文件夹，用粗实线箭头标“符号链接”指向“/usr/bin”；在 /usr/bin 内画唯一一个“ls”命令文件。
+在两条访问路径下写：“/bin/ls”与“/usr/bin/ls”，用两条箭头汇入同一个 ls 文件，最后写：“路径都可访问，实际目标相同”。
+边界框：“usrmerge 改变存放结构，不改变 /bin 的兼容入口”
+
+右下四选项区别：
+“A tmp｜临时文件｜不是标准命令目录”
+“B bin｜基本命令／兼容入口｜正确”
+“C root｜root 的家目录｜不是命令目录”
+“D home｜普通用户家目录｜不是命令目录”
+B 用青绿色边框与对勾；A、C、D 用灰白边框与橙红叉号。选项中的 tmp、bin、root、home 前不加多余字母，说明它们对应根目录下的 /tmp、/bin、/root、/home。
+
+底部记忆：
+“bin 看命令；tmp 放临时；root／home 放家目录”
+“路径可兼容，目录职责要分清”
+
+Color palette: 深墨绿黑板；米黄用于标题；青绿色用于正确的 /bin 与启动／修复流程；蓝色用于 /usr/bin、PATH 和符号链接；橙黄色用于现代兼容提示；白色用于目录树与定义；橙红色只用于 A、C、D 排除。
+Constraints: 必须是关系板书而非文字堆砌；至少完整呈现 hierarchy、flow、process、comparison、entities、relationships、data-relationship、arrows；必须画出根目录树、启动／修复路径、终端到 PATH 的搜索轨道、传统与 merged-/usr 对照、/bin 到 /usr/bin 的符号链接和四选项差异；/bin 与 /usr/bin 的关系必须符合现代 usrmerge；中文、英文命令与路径逐字正确；不得出现水印、logo、真实品牌、人物、照片、3D、渐变卡片、装饰性图标或额外标题。
+Avoid: 纯文字海报；PPT 模板；网页卡片；没有树枝的目录列表；把 /tmp 画成命令目录；把 /root 当成根目录“/”；把 /home 当成系统命令目录；把 /bin 与 /usr/bin 画成两个不同目标后又称为 usrmerge；把符号链接箭头画反；声称所有发行版的 PATH 顺序完全相同；遗漏 Shell 内建判断；错误汉字；错误斜杠；重复文字；小字；模糊文字；裁切边缘。

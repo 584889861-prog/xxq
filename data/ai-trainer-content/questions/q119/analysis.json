@@ -1,0 +1,636 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 119,
+  "inputContentHash": "sha256:a63363175175d71466dce01df2d41d58a3778557fa6879221b2c5f33246631ac",
+  "authorAgent": "author:q119-tensorflow-computation-representation-20260716",
+  "classification": {
+    "chapter": "机器学习与深度学习",
+    "knowledgePoint": "TensorFlow以计算图表述计算及数据与结构分层",
+    "secondaryChapter": "Operation节点、Tensor边、依赖执行与TF1/TF2版本边界",
+    "difficulty": "中等",
+    "tags": [
+      "TensorFlow",
+      "计算图",
+      "数据流图",
+      "tf.Graph",
+      "tf.Operation",
+      "Tensor",
+      "控制依赖",
+      "Eager Execution",
+      "tf.function",
+      "TF1与TF2"
+    ]
+  },
+  "answerDecision": {
+    "originalAnswer": "C",
+    "proposedAnswer": "C",
+    "gradingAnswer": "C",
+    "status": "confirmed",
+    "reason": "TensorFlow官方2015白皮书直接说明，TensorFlow计算由一个有向图描述，该图表示数据流计算；现行官方指南也把图执行定义为以TensorFlow graph/tf.Graph执行Tensor计算，并说明图中tf.Operation代表计算单元、tf.Tensor代表操作之间流动的数据。因此题干问‘通过何种形式表述计算’，唯一对应C‘计算图’。A文本、B数字和D图片都可以成为Tensor承载的数据内容或输入模态，却不负责组织Operation节点、Tensor数据边和控制依赖。版本上，题干使用的是经典图模型措辞：TF1.x显式构建Graph并通过Session.run执行；TF2默认eager逐操作立即执行，但tf.function仍把计算用于图执行。所以C仍是唯一考试答案，同时不能扩大为‘任何TF2操作都必须先进入用户可见的显式计算图’。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "C",
+      "newAnswer": "C",
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "本题考查TensorFlow经典编程模型的结构抽象：计算以有向数据流图组织，Operation是计算节点，Tensor沿普通边传递数据，控制依赖规定无数据流的先后顺序。作答还应区分数据内容和计算结构，并保留TF1显式图、TF2默认eager及tf.function图执行的版本边界。",
+    "reasoningSteps": [
+      "先定位题干中心：‘表述计算的形式’问的是组织计算关系的结构，不是计算处理的数据内容、数据类型或媒体模态。",
+      "TensorFlow官方白皮书给出直接定义：TensorFlow computation由一个有向图描述，这个图表示数据流计算，因此候选项中计算图与题干逐字对应。",
+      "计算图的节点表示Operation实例，例如Decode、MatMul、Add；每个Operation可以接收零个或多个Tensor输入，并产生零个或多个Tensor输出。",
+      "普通有向边连接上游Operation输出与下游Operation输入，沿边流动的值是Tensor；所以Tensor是数据对象，Operation是计算节点，Graph是组织二者的结构。",
+      "图还能表达控制依赖：目标Operation执行前，control_inputs中的Operation必须先完成；这种依赖只规定顺序，不沿虚线边传递Tensor。",
+      "图执行通常根据目标结果或可观察效果确定所需依赖，只执行产生该效果必要的Operation，而不是因为节点存在就无条件执行整张图。",
+      "判断A：字符串可以是Tensor的数据类型，文本也能编码后参与计算，但文本属于输入或Tensor内容，不描述Operation之间的图结构。",
+      "判断B：整数、浮点数等数值可以构成Tensor元素，数字回答‘数据是什么’，不能回答‘计算关系怎样组织’。",
+      "判断C：计算图同时容纳Operation节点、Tensor数据边和控制依赖，直接对应TensorFlow表述数据流计算的形式，所以正确。",
+      "判断D：官方图像教程把一批RGB图片表示为具有批次、高、宽和通道维度的Tensor；图片是数据模态，不是表述计算关系的结构。",
+      "补充TF1边界：TF1.x通过tf.*调用手工构图，再把输入和目标输出交给Session.run执行依赖子图，题干最贴近这种显式Graph模型。",
+      "补充TF2边界：TF2默认eager，由Python逐操作调用并立即取得结果；tf.function仍可把TensorFlow计算追踪并作为图执行。题目答案不变，但不应把经典措辞绝对化到所有TF2运行场景。"
+    ],
+    "terminology": [
+      {
+        "term": "计算图",
+        "definition": "以节点和有向边表示计算单元、数据流与依赖关系的结构；TensorFlow中的对应抽象是tf.Graph。",
+        "mechanism": "Operation节点接收Tensor输入并产生Tensor输出，普通边承载Tensor，控制依赖边约束先后；运行时按目标效果的依赖执行所需节点。",
+        "boundary": "TF2默认eager不要求用户先显式构图；图执行通常由tf.function等机制建立，直接Graph加Session属于TF1式兼容范式。",
+        "relatedConcepts": [
+          "有向图",
+          "数据流图",
+          "tf.Graph",
+          "Operation",
+          "Tensor"
+        ]
+      },
+      {
+        "term": "有向数据流图",
+        "definition": "边具有方向、数据从生产者节点输出流向消费者节点输入的计算表示。",
+        "mechanism": "方向编码生产消费关系，数据依赖满足后下游节点才可执行，互不依赖的节点可并行调度。",
+        "boundary": "图中并非所有边都承载数据；控制依赖只规定执行先后。图也不是原始文本、数字或图片本身。",
+        "relatedConcepts": [
+          "生产者",
+          "消费者",
+          "数据依赖",
+          "拓扑关系",
+          "并行调度"
+        ]
+      },
+      {
+        "term": "tf.Operation / Op",
+        "definition": "tf.Graph中执行计算或产生副作用的节点对象，可以接收零个或多个Tensor并产生零个或多个Tensor。",
+        "mechanism": "在tf.function或Graph上下文调用tf.matmul、tf.add等构造器时创建Operation，运行时选择相应kernel完成计算。",
+        "boundary": "Operation不是Tensor数据，也不等同于具体设备kernel；有副作用的Operation可能没有Tensor输出。",
+        "relatedConcepts": [
+          "图节点",
+          "输入端口",
+          "输出端口",
+          "Kernel",
+          "副作用"
+        ]
+      },
+      {
+        "term": "tf.Tensor",
+        "definition": "具有数据类型和形状的多维数据对象；在图执行中表示Operation之间流动的数据单元。",
+        "mechanism": "上游Operation产生输出Tensor，下游Operation消费该Tensor作为输入，从而建立数据边与数据依赖。",
+        "boundary": "Tensor可以包含数值、字符串或编码后的图片数据，但Tensor及其内容都不是组织整个计算的Graph。",
+        "relatedConcepts": [
+          "dtype",
+          "shape",
+          "多维数组",
+          "符号Tensor",
+          "数据边"
+        ]
+      },
+      {
+        "term": "数据边",
+        "definition": "从上游Operation输出端口指向下游Operation输入端口、并承载Tensor的有向连接。",
+        "mechanism": "下游节点等待所需输入Tensor可用；一个输出Tensor可以被多个消费者复用。",
+        "boundary": "数据边既传输数据又形成数据依赖，但不能单独表达没有Tensor传输的顺序约束。",
+        "relatedConcepts": [
+          "Tensor流",
+          "输入输出",
+          "生产消费",
+          "数据依赖",
+          "扇出"
+        ]
+      },
+      {
+        "term": "控制依赖",
+        "definition": "不传输Tensor、只要求源Operation先完成后目标Operation再执行的图依赖。",
+        "mechanism": "执行目标Operation前，TensorFlow确保其control_inputs对应的Operation已经完成，常用于副作用和资源操作排序。",
+        "boundary": "控制依赖不能替代缺失的数据输入；在普通eager代码中，Python调用本身通常已经按语句顺序立即执行。",
+        "relatedConcepts": [
+          "control_inputs",
+          "执行顺序",
+          "副作用",
+          "资源操作",
+          "无数据流"
+        ]
+      },
+      {
+        "term": "依赖执行",
+        "definition": "为了产生指定目标或可观察效果，只调度目标节点及其必要上游数据依赖和控制依赖的执行方式。",
+        "mechanism": "运行时从目标结果反向找到依赖子图，待输入和控制条件满足后调度Operation，最后返回目标Tensor或完成副作用。",
+        "boundary": "选择一个目标不等于执行图中全部无关节点；有副作用但未连接到目标或控制依赖的节点也不会仅因存在而运行。",
+        "relatedConcepts": [
+          "可观察效果",
+          "依赖子图",
+          "fetch",
+          "图裁剪",
+          "运行时调度"
+        ]
+      },
+      {
+        "term": "Eager Execution",
+        "definition": "TensorFlow操作由Python逐操作发起并立即执行、结果立即返回Python的模式，是TF2默认编程体验。",
+        "mechanism": "调用tf.add、tf.matmul等操作时马上计算，便于查看中间值、使用调试器和编写自然的Python控制流程。",
+        "boundary": "默认eager不表示TF2没有计算图；进入tf.function等图化上下文时仍使用图执行。",
+        "relatedConcepts": [
+          "即时执行",
+          "Python调试",
+          "TF2",
+          "Graph Execution",
+          "tf.executing_eagerly"
+        ]
+      },
+      {
+        "term": "图执行",
+        "definition": "将Tensor计算组织为TensorFlow graph，并由运行时按照数据和控制依赖执行Operation的模式。",
+        "mechanism": "运行时可分析图、确定必要节点、进行优化与设备调度，再执行目标依赖子图。",
+        "boundary": "图执行存在追踪或构图成本，也不能自动捕获任意Python行为；普通Python副作用可能仅在追踪阶段发生。",
+        "relatedConcepts": [
+          "tf.Graph",
+          "图优化",
+          "设备放置",
+          "并行执行",
+          "Tracing"
+        ]
+      },
+      {
+        "term": "tf.function",
+        "definition": "TF2中将Python函数里的TensorFlow计算用于图执行的主要机制。",
+        "mechanism": "函数按输入签名追踪TensorFlow操作并生成具体图表示，后续兼容调用复用图执行。",
+        "boundary": "tf.function不是任意Python编译器；输入签名或Python参数变化可能重追踪并生成不同图。",
+        "relatedConcepts": [
+          "Tracing",
+          "ConcreteFunction",
+          "输入签名",
+          "Retracing",
+          "AutoGraph"
+        ]
+      },
+      {
+        "term": "TF1 Graph / Session",
+        "definition": "TensorFlow 1.x中先通过tf.*调用显式建立Graph，再使用Session.run指定输入输出并执行的编程范式。",
+        "mechanism": "Session.run以fetches定位目标、以feed提供输入，从依赖关系中调度必要Operation并返回结果。",
+        "boundary": "TF2惯用代码不再要求显式Session；这套范式主要用于理解历史题干、兼容代码和迁移场景。",
+        "relatedConcepts": [
+          "TF1.x",
+          "session.run",
+          "fetches",
+          "feed_dict",
+          "兼容API"
+        ]
+      },
+      {
+        "term": "文本与数字数据",
+        "definition": "可被TensorFlow编码或直接表示为Tensor元素的内容，例如string、float32和int32。",
+        "mechanism": "文本经词元化、查表或字符串操作参与计算，数值以指定dtype和shape组成Tensor并输入Operation。",
+        "boundary": "它们描述Tensor承载什么，不描述多个Operation如何连接、依赖和执行，因此A、B不能替代计算图。",
+        "relatedConcepts": [
+          "string",
+          "float32",
+          "int32",
+          "编码",
+          "Tensor内容"
+        ]
+      },
+      {
+        "term": "图片数据",
+        "definition": "通常以批次、高、宽、通道等维度编码成Tensor的视觉数据。",
+        "mechanism": "解码后的RGB像素可形成形如batch×height×width×channels的Tensor，再由卷积、缩放等Operation处理。",
+        "boundary": "具体图像Tensor的形状和通道取决于数据与预处理；图片是输入模态，不是计算关系的图结构。",
+        "relatedConcepts": [
+          "RGB",
+          "像素",
+          "批次",
+          "通道",
+          "图像Tensor"
+        ]
+      },
+      {
+        "term": "数据与结构分层",
+        "definition": "把‘计算处理的内容’与‘计算关系的组织方式’区分开的抽象层次。",
+        "mechanism": "文本、数字和图片先表示为Tensor数据，Operation消费并产生Tensor，Graph再组织Operation和依赖。",
+        "boundary": "某种数据可以出现在图中不意味着该数据模态就是图；内容层和结构层不可互换。",
+        "relatedConcepts": [
+          "数据模态",
+          "Tensor",
+          "Operation",
+          "Graph",
+          "抽象层次"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "文本可以被编码为Tensor，Tensor的dtype也可以是string，因此文本与TensorFlow输入内容有关；但文本不定义Operation节点、Tensor边和执行依赖，不能作为表述计算的结构形式。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "数字可以作为float32、int32等Tensor元素参与运算，却只回答数据值和类型是什么。数字本身不能组织Decode、MatMul、Add等Operation的生产消费和控制依赖关系。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "correct",
+        "reason": "官方白皮书直接说明TensorFlow计算由有向图描述，官方现行指南说明图由代表计算单元的Operation和在操作之间流动的数据Tensor组成。计算图与题干‘表述计算的形式’完全对应。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "图片可被解码成具有批次、高、宽和颜色通道维度的Tensor，是TensorFlow可处理的数据模态；图片不负责表达Operation节点之间的计算关系，因此不是题干所问的结构。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "有向数据流图的节点、边和方向",
+      "Operation输入输出端口与Tensor生产消费关系",
+      "普通Tensor数据边与控制依赖边",
+      "从目标效果确定必要依赖子图",
+      "TF1.x显式Graph和Session.run",
+      "TF2默认Eager Execution",
+      "tf.function与图执行",
+      "Tracing、输入签名和Retracing",
+      "图优化、设备调度与并行执行",
+      "文本和数值的Tensor dtype",
+      "图片的批次、高、宽、通道Tensor表示",
+      "数据内容层与计算结构层的区分"
+    ],
+    "commonPitfalls": [
+      "把TensorFlow能处理的内容误当成表述计算的结构。文本、数字和图片都可成为Tensor数据，只有计算图组织计算关系。",
+      "把Tensor说成计算节点。Operation代表计算单元，Tensor代表Operation之间流动的数据单元。",
+      "认为计算图只是一串按书写顺序执行的操作。图还编码数据依赖和控制依赖，运行时按依赖调度。",
+      "把所有图边都说成Tensor流。普通边传Tensor，控制依赖边不传数据，只规定先完成再执行。",
+      "认为执行一个输出会遍历并运行整张图。图执行只需执行产生可观察效果的必要Operation。",
+      "绝对化TF1教材表述，声称所有TF2代码都先显式建图。TF2默认eager，通常通过tf.function进入图执行。",
+      "反过来认为TF2已经取消计算图。官方迁移指南明确说明tf.function可让TensorFlow作为单个图运行。",
+      "把示例图片Tensor的(32, 180, 180, 3)形状当成固定规则。该形状只对应特定批次和RGB尺寸。",
+      "混淆图的结构抽象和输入的媒体格式。改变文本、数值或图片输入，不会把Graph这一计算组织形式改成对应模态。"
+    ],
+    "memoryAid": "一句话：内容可文字、数字、图片；结构选计算图。图里Op作节点，Tensor沿边走，控制依赖定先后。版本再补一句：TF1显式Graph+Session，TF2默认eager，tf.function仍图执行。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q119-evidence-01",
+      "sourceId": "tensorflow-whitepaper-computation-graph-q119",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/static/extras/tensorflow-whitepaper2015.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 2,
+        "sectionTitle": "Programming Model and Basic Concepts — computation representation"
+      },
+      "excerpt": "A TensorFlow computation is described by a directed graph, which is composed of a set of nodes. The graph represents a dataflow computation.",
+      "excerptSha256": "sha256:e9d7814064e050a62923e93ba76cdd3f8d987261f67943ca6559e2b5c39b6272",
+      "sourceArtifactSha256": "sha256:7a36c76f60c2b4a9e6d178681b75db4858138456d5c7ca78ce27fdb7ccd8da08",
+      "localRelativePath": "data/ai-trainer-content/questions/q119/evidence/tensorflow-whitepaper-computation-graph.txt",
+      "retrievedAt": "2026-07-16T08:41:31.3252544+08:00",
+      "usageBoundary": "用于直接确认C计算图；白皮书早于TF2，当前默认eager和tf.function边界由现行官方资料另行限定。",
+      "supportsClaims": [
+        "TensorFlow计算由有向图描述",
+        "该图表示数据流计算",
+        "C计算图与题干直接对应"
+      ]
+    },
+    {
+      "evidenceId": "q119-evidence-02",
+      "sourceId": "tensorflow-whitepaper-computation-graph-q119",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/static/extras/tensorflow-whitepaper2015.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 2,
+        "sectionTitle": "Programming Model and Basic Concepts — nodes and normal edges"
+      },
+      "excerpt": "In a TensorFlow graph, each node has zero or more inputs and zero or more outputs, and represents the instantiation of an operation. Values that flow along normal edges in the graph (from outputs to inputs) are tensors.",
+      "excerptSha256": "sha256:a0db92a1f1a8930bbf178b2736ddd522b5438c6a62f2657abec743167d0c0198",
+      "sourceArtifactSha256": "sha256:7a36c76f60c2b4a9e6d178681b75db4858138456d5c7ca78ce27fdb7ccd8da08",
+      "localRelativePath": "data/ai-trainer-content/questions/q119/evidence/tensorflow-whitepaper-computation-graph.txt",
+      "retrievedAt": "2026-07-16T08:41:31.3252544+08:00",
+      "usageBoundary": "用于经典图模型的Operation节点和Tensor普通边；不把控制依赖边误说成数据传输边。",
+      "supportsClaims": [
+        "图节点表示Operation实例",
+        "普通图边承载Tensor",
+        "节点可有零个或多个输入输出"
+      ]
+    },
+    {
+      "evidenceId": "q119-evidence-03",
+      "sourceId": "tensorflow-introduction-to-graphs-q119",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://www.tensorflow.org/guide/intro_to_graphs",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "What are graphs? — eager execution"
+      },
+      "excerpt": "In the previous three guides, you ran TensorFlow eagerly. This means TensorFlow operations are executed by Python, operation by operation, and return results back to Python.",
+      "excerptSha256": "sha256:4d2629eabf556c111b05db3e5e15e69be4b537977dff6310f641493fdb5c2d99",
+      "sourceArtifactSha256": "sha256:c5621f46344c61742ceb127c6f2b05116dc654f7b6175a82bc7fdca31a8b3b4f",
+      "localRelativePath": "data/ai-trainer-content/questions/q119/evidence/tensorflow-introduction-to-graphs.txt",
+      "retrievedAt": "2026-07-16T08:41:31.3252544+08:00",
+      "usageBoundary": "用于说明当前TF2 eager逐操作执行体验；不表示图执行抽象已消失。",
+      "supportsClaims": [
+        "eager由Python逐操作执行",
+        "结果立即返回Python",
+        "经典题干需要TF2版本边界"
+      ]
+    },
+    {
+      "evidenceId": "q119-evidence-04",
+      "sourceId": "tensorflow-introduction-to-graphs-q119",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/guide/intro_to_graphs",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "What are graphs? — graph structure"
+      },
+      "excerpt": "Graphs are data structures that contain a set of tf.Operation objects, which represent units of computation; and tf.Tensor objects, which represent the units of data that flow between operations.",
+      "excerptSha256": "sha256:9a04213796ec754ce80758d63952c8577b2c8a2aa4722ed2eecf7842ef38d549",
+      "sourceArtifactSha256": "sha256:c5621f46344c61742ceb127c6f2b05116dc654f7b6175a82bc7fdca31a8b3b4f",
+      "localRelativePath": "data/ai-trainer-content/questions/q119/evidence/tensorflow-introduction-to-graphs.txt",
+      "retrievedAt": "2026-07-16T08:41:31.3252544+08:00",
+      "usageBoundary": "用于当前官方角色划分；不能把任意Python对象或输入媒体都当作Graph元素。",
+      "supportsClaims": [
+        "Graph包含Operation对象",
+        "Operation代表计算单元",
+        "Tensor代表操作之间流动的数据单元"
+      ]
+    },
+    {
+      "evidenceId": "q119-evidence-05",
+      "sourceId": "tensorflow-introduction-to-graphs-q119",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://www.tensorflow.org/guide/intro_to_graphs",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Non-strict execution"
+      },
+      "excerpt": "Graph execution only executes the operations necessary to produce the observable effects.",
+      "excerptSha256": "sha256:ed5e0bdd8a603cbd4c7c15d0eb36f453878d004f8f09c6dfa2b7d5214f003f41",
+      "sourceArtifactSha256": "sha256:c5621f46344c61742ceb127c6f2b05116dc654f7b6175a82bc7fdca31a8b3b4f",
+      "localRelativePath": "data/ai-trainer-content/questions/q119/evidence/tensorflow-introduction-to-graphs.txt",
+      "retrievedAt": "2026-07-16T08:41:31.3252544+08:00",
+      "usageBoundary": "用于说明按目标效果执行必要Operation；不把存在于图中等同于每次都会执行。",
+      "supportsClaims": [
+        "图执行具有非严格执行语义",
+        "只执行产生可观察效果所需的Operation",
+        "无关节点不会仅因存在自动运行"
+      ]
+    },
+    {
+      "evidenceId": "q119-evidence-06",
+      "sourceId": "tensorflow-operation-api-q119",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/api_docs/python/tf/Operation",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "tf.Operation definition"
+      },
+      "excerpt": "An Operation is a node in a tf.Graph that takes zero or more Tensor objects as input, and produces zero or more Tensor objects as output.",
+      "excerptSha256": "sha256:46db06929fb9e80399225efa1d5eec356b4256b5a9a86d5568bf45a6ef664725",
+      "sourceArtifactSha256": "sha256:dcd89dacce345a1930e68f91cd62e735a860f27cea55507b6ace2cafcda66e15",
+      "localRelativePath": "data/ai-trainer-content/questions/q119/evidence/tensorflow-operation-api.txt",
+      "retrievedAt": "2026-07-16T08:41:31.3252544+08:00",
+      "usageBoundary": "用于Operation节点定义；Operation与Tensor角色不可互换，文本、数字和图片也不因此成为节点结构。",
+      "supportsClaims": [
+        "Operation是tf.Graph中的节点",
+        "Operation接收Tensor输入",
+        "Operation产生Tensor输出"
+      ]
+    },
+    {
+      "evidenceId": "q119-evidence-07",
+      "sourceId": "tensorflow-operation-api-q119",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://www.tensorflow.org/api_docs/python/tf/Operation",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "control_inputs"
+      },
+      "excerpt": "Before this op is executed, TensorFlow will ensure that the operations in self.control_inputs have finished executing.",
+      "excerptSha256": "sha256:6b8347786f598a26d90a8fedcb38e9c111d9d8ff02ec6ca419e200f16a5c062f",
+      "sourceArtifactSha256": "sha256:dcd89dacce345a1930e68f91cd62e735a860f27cea55507b6ace2cafcda66e15",
+      "localRelativePath": "data/ai-trainer-content/questions/q119/evidence/tensorflow-operation-api.txt",
+      "retrievedAt": "2026-07-16T08:41:31.3252544+08:00",
+      "usageBoundary": "用于控制依赖的先完成后执行语义；control_inputs不表示向目标Operation传递Tensor。",
+      "supportsClaims": [
+        "控制输入Operation必须先完成",
+        "控制依赖可以规定执行顺序",
+        "控制依赖不等同于Tensor数据流"
+      ]
+    },
+    {
+      "evidenceId": "q119-evidence-08",
+      "sourceId": "tensorflow-tensor-data-execution-q119",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/api_docs/python/tf/Tensor",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Tensor properties"
+      },
+      "excerpt": "A tf.Tensor has the following properties:\na single data type (float32, int32, or string, for example)\na shape",
+      "excerptSha256": "sha256:d0503e2bd3c5b65f524aea3f2baf243d9096f1b0359cd94d78997d0cc3865f84",
+      "sourceArtifactSha256": "sha256:a8a3e9d97aa77e347db06f827d1c87c35aeba057ceeeb7c0fed90f5745d1ef70",
+      "localRelativePath": "data/ai-trainer-content/questions/q119/evidence/tensorflow-tensor-data-and-execution.txt",
+      "retrievedAt": "2026-07-16T08:41:31.3252544+08:00",
+      "usageBoundary": "用于把A文本和B数字定位为Tensor的数据类型或内容；不能据此把string、float32或int32称为计算结构。",
+      "supportsClaims": [
+        "Tensor具有单一dtype和shape",
+        "Tensor可使用数值dtype",
+        "Tensor可使用string dtype"
+      ]
+    },
+    {
+      "evidenceId": "q119-evidence-09",
+      "sourceId": "tensorflow-image-tensor-data-q119",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/tutorials/load_data/images",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Visualize the data — image_batch"
+      },
+      "excerpt": "The image_batch is a tensor of the shape (32, 180, 180, 3). This is a batch of 32 images of shape 180x180x3 (the last dimension refers to color channels RGB).",
+      "excerptSha256": "sha256:4b6100328088afc49a0b3ba0ca61d48250af483e16ef7a302ca893b128b54a25",
+      "sourceArtifactSha256": "sha256:87dad4a75c8ba6ab1c168c8cee97c12a940f174f19026b07f978a53712013f61",
+      "localRelativePath": "data/ai-trainer-content/questions/q119/evidence/tensorflow-image-data-as-tensor.txt",
+      "retrievedAt": "2026-07-16T08:41:31.3252544+08:00",
+      "usageBoundary": "用于说明D图片可编码为Tensor数据；示例形状只对应该批次和RGB尺寸，不是所有图片Tensor的固定形状。",
+      "supportsClaims": [
+        "图片批次可表示为Tensor",
+        "图片Tensor可含批次、高、宽和RGB通道维度",
+        "图片属于数据模态而非计算结构"
+      ]
+    },
+    {
+      "evidenceId": "q119-evidence-10",
+      "sourceId": "tensorflow-tf1-vs-tf2-execution-q119",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://www.tensorflow.org/guide/migrate/tf1_vs_tf2",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Eager execution — TF1.x graph and session.run"
+      },
+      "excerpt": "TF1.x required you to manually stitch together an abstract syntax tree (the graph) by making tf.* API calls and then manually compile the abstract syntax tree by passing a set of output tensors and input tensors to a session.run call.",
+      "excerptSha256": "sha256:fad357f4d811dc0bb9df79beab7d713f43d8dd29b4cad0a151b633c5935dbec0",
+      "sourceArtifactSha256": "sha256:f080ecd0b98da5918467b9e5b1aee3bb8150df72d2dca6c6b21c984be5c4c494",
+      "localRelativePath": "data/ai-trainer-content/questions/q119/evidence/tensorflow-tf1-vs-tf2-execution.txt",
+      "retrievedAt": "2026-07-16T08:41:31.3252544+08:00",
+      "usageBoundary": "用于TF1显式构图和Session.run范式；abstract syntax tree是迁移指南类比，不把tf.Graph等同于Python AST实现。",
+      "supportsClaims": [
+        "TF1.x要求手工建立Graph",
+        "TF1.x通过Session.run指定输入输出",
+        "题干最贴近TF1显式图语义"
+      ]
+    },
+    {
+      "evidenceId": "q119-evidence-11",
+      "sourceId": "tensorflow-tf1-vs-tf2-execution-q119",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://www.tensorflow.org/guide/migrate/tf1_vs_tf2",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Eager execution — TF2"
+      },
+      "excerpt": "TF2 executes eagerly (like Python normally does) and makes graphs and sessions feel like implementation details.",
+      "excerptSha256": "sha256:d1faaeba48f04639e8aefc32f429a4c7dd877abfd01503ff014ca2fe64d5d23b",
+      "sourceArtifactSha256": "sha256:f080ecd0b98da5918467b9e5b1aee3bb8150df72d2dca6c6b21c984be5c4c494",
+      "localRelativePath": "data/ai-trainer-content/questions/q119/evidence/tensorflow-tf1-vs-tf2-execution.txt",
+      "retrievedAt": "2026-07-16T08:41:31.3252544+08:00",
+      "usageBoundary": "用于TF2默认eager编程体验；图和Session成为实现细节不表示图执行不存在。",
+      "supportsClaims": [
+        "TF2默认采用eager编程范式",
+        "TF2通常不要求用户显式管理图和Session",
+        "经典题干具有版本边界"
+      ]
+    },
+    {
+      "evidenceId": "q119-evidence-12",
+      "sourceId": "tensorflow-tf1-vs-tf2-execution-q119",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://www.tensorflow.org/guide/migrate/tf1_vs_tf2",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Functions, not sessions"
+      },
+      "excerpt": "In TF2, you can decorate a Python function using tf.function to mark it for JIT compilation so that TensorFlow runs it as a single graph.",
+      "excerptSha256": "sha256:0cac6f3ac8bce95b09791a9dc96b573f6949689f7149d94f18d1df489e25b1c6",
+      "sourceArtifactSha256": "sha256:f080ecd0b98da5918467b9e5b1aee3bb8150df72d2dca6c6b21c984be5c4c494",
+      "localRelativePath": "data/ai-trainer-content/questions/q119/evidence/tensorflow-tf1-vs-tf2-execution.txt",
+      "retrievedAt": "2026-07-16T08:41:31.3252544+08:00",
+      "usageBoundary": "用于TF2通过tf.function进行具体图执行；不同输入签名仍可能对应多个具体图。",
+      "supportsClaims": [
+        "TF2可通过tf.function进入图执行",
+        "具体函数可作为单个图运行",
+        "TF2图执行不要求显式Session"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "数据内容与计算结构",
+        "teachingPurpose": "先拆开A、B、D与C所在的抽象层次，避免把TensorFlow可处理的数据误当成表述计算的结构。",
+        "visualElement": "左侧文本、数字、图片共同汇入Tensor；左下明确三者是数据内容或模态，计算图是表述计算的结构。"
+      },
+      {
+        "concept": "Operation节点",
+        "teachingPurpose": "把计算图中的计算单元具体化，说明Decode、MatMul、Add怎样成为节点。",
+        "visualElement": "中央tf.Graph大框内用三个琥珀描边圆角框呈现Decode Op、MatMul Op和Add Op，顶部标注节点等于Operation。"
+      },
+      {
+        "concept": "Tensor数据流",
+        "teachingPurpose": "区分计算节点和数据对象，理解图的普通有向边。",
+        "visualElement": "Tensor数据沿白色实线箭头进入各Operation，节点之间标注Tensor流，最后输出Result Tensor。"
+      },
+      {
+        "concept": "控制依赖",
+        "teachingPurpose": "说明图可表达没有Tensor数据传输的先后顺序关系。",
+        "visualElement": "Init Op以白色虚线箭头指向MatMul Op，旁注明确控制依赖先完成、再执行。"
+      },
+      {
+        "concept": "依赖执行",
+        "teachingPurpose": "纠正存在于图中就必然执行的误解。",
+        "visualElement": "Result Tensor右侧写明只执行目标结果所依赖的节点，与中央有向链路形成目标依赖关系。"
+      },
+      {
+        "concept": "TF1与TF2执行模型",
+        "teachingPurpose": "保留经典答案同时准确限定现代版本行为。",
+        "visualElement": "右上对照TF1显式Graph加Session.run与TF2默认eager、tf.function仍可图执行，并画出Python到Op到立即结果流程。"
+      },
+      {
+        "concept": "四选项辨析",
+        "teachingPurpose": "把唯一答案与数据模态干扰项形成清晰视觉对应。",
+        "visualElement": "右下A文本、B数字、C计算图、D图片四项中，只有C使用绿色边框、绿色文字和绿色勾号。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.tensorflow.org/guide/intro_to_graphs",
+          "decision": "rejected",
+          "reason": "官方指南提供计算图和tf.function示例，但没有单张图同时呈现三种输入模态、Operation/Tensor角色、控制依赖、TF1/TF2对照与本题选项。"
+        },
+        {
+          "sourceUrl": "https://www.tensorflow.org/api_docs/python/tf/Operation",
+          "decision": "rejected",
+          "reason": "官方API有节点和control_inputs的精确定义，却是参考文字页，缺少完整数据流、依赖执行和版本对照教学图。"
+        },
+        {
+          "sourceUrl": "https://www.tensorflow.org/static/extras/tensorflow-whitepaper2015.pdf",
+          "decision": "rejected",
+          "reason": "白皮书图可说明早期数据流模型，但早于TF2，无法承担默认eager、tf.function和四选项层级辨析。"
+        }
+      ],
+      "rejectionSummary": "官方资料分别提供原始图模型定义、现行Graph/Operation说明和版本迁移边界，但没有一张现成图覆盖本题所需的计算结构、Tensor流、控制依赖、目标依赖执行、eager对照和选项区别。依据逐字官方证据生成1600×1000综合板书；图只组织教学关系，不作为答案事实来源。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "q119-tensorflow-computation-representation-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q119/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q119/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:c2b4eacc2b6883c71d8c685200329372dea47944f0746971b1a1552ce4e54454",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "structure",
+        "hierarchy",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q119-teaching.webp",
+    "publishedWebpSha256": "sha256:743069c517491a6b6ff599e86c4bf2d4bb216061a11b501a811b8d5b3ac76fc0",
+    "instructionalSummary": "1600×1000横版板书把文本、数字和图片先归入Tensor数据层，再以Decode、MatMul、Add Operation节点及Tensor实线箭头构成tf.Graph；Init Op虚线表示控制依赖，结果侧强调只执行目标依赖节点，右上对照TF1显式图与TF2 eager/tf.function，右下仅高亮C计算图。"
+  },
+  "createdAt": "2026-07-16T08:47:21.8851715+08:00"
+}

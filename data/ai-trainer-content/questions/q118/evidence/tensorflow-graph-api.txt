@@ -1,0 +1,17 @@
+Source: TensorFlow API, “tf.Graph”
+Publisher: TensorFlow
+URL: https://www.tensorflow.org/api_docs/python/tf/Graph
+Status: Current official TensorFlow API documentation, v2.16.1 page
+Retrieved: 2026-07-16
+
+[Verbatim evidence — graph contents]
+Graphs are used by tf.functions to represent the function's computations. Each graph contains a set of tf.Operation objects, which represent units of computation; and tf.Tensor objects, which represent the units of data that flow between operations.
+
+[Verbatim evidence — direct graph use and version boundary]
+A tf.Graph can be constructed and used directly without a tf.function, as was required in TensorFlow 1, but this is deprecated and it is recommended to use a tf.function instead.
+
+[Verbatim evidence — Session boundary]
+If a graph is directly used, other deprecated TensorFlow 1 classes are also required to execute the graph, such as a tf.compat.v1.Session.
+
+[Use boundary]
+This API page confirms the current TF2 recommendation and the legacy TF1 direct-graph/Session model. “Deprecated” applies to constructing and using tf.Graph directly without tf.function, not to graph execution itself.

@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 33,
+  "inputContentHash": "sha256:73ebe88b9cf7bbbe52425efb982d4890d5f69b1be8ab501894b488fb9ba78da5",
+  "authorAgent": "author:q033-bit-binary-digit",
+  "reviewerAgent": "reviewer:q033-strict-blind",
+  "reviewedContentHash": "sha256:a8620bf4594d94014f444533600614237bad73ba0a65e8edb7e505cc9aa34428",
+  "independentAnswerDocumentHash": "sha256:f4a5a0866a8a163649dfb97fd97b7d4d14317a06a1da5ef6f2b3fa5e1c77d587",
+  "independentAnswer": "A",
+  "authorProposedAnswer": "A",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "临时只读输入、作者分析和封存后的独立答案均登记同一 inputContentHash：sha256:73ebe88b9cf7bbbe52425efb982d4890d5f69b1be8ab501894b488fb9ba78da5；盲答在读取作者分析、证据和板书前完成并封存。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "输入快照、作者分析、封存盲答、证据工件、教学图和本复核均对应第 33 题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份为 author:q033-bit-binary-digit，复核者身份为 reviewer:q033-strict-blind，身份与职责分离；复核者封存的独立答案文档哈希为 sha256:f4a5a0866a8a163649dfb97fd97b7d4d14317a06a1da5ef6f2b3fa5e1c77d587。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "作者逐项覆盖 A 至 D：A 是 bit 的直接释义，C 是由 8 个 bit 组成的 byte，D 是体系结构语境中的 word，B 是体系结构命名的 doubleword；四项边界和唯一性排除完整。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "八个术语条目均包含定义、机制、边界和关联概念，覆盖 bit、binary digit、byte、word、doubleword、数据宽度与字长、按字节寻址和二进制表示；同时明确 byte 的现代 8-bit 口径与 word、dword 的架构约定边界。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "7 条证据均记录 evidenceId、sourceId、官方 HTTPS 地址、页码或术语编号、短摘录、用途边界和支持结论；全部摘录哈希复算一致。NIST、清华样章和 Intel 三份本地 PDF 的实算 SHA-256 分别为 sha256:62c86eb567f13edb8f71826e985da870b04ef6381634f303cdb16e84d47becd1、sha256:b68d04c0af5d6d3b8bb0ba903b2d8a1292a37c555bec53caa8abe85a7d14f380、sha256:9d862bd7592d9fdd9f747c91d5e85be23ae3103f77185d1dcf7c5eb7277e5bdb，与登记值一致；IEC 动态页按边界不伪造本地工件哈希，题库来源线索仅用于 question-provenance。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "NIST FIPS 197 物理第 10 页直接写明 Bit 是取值 0 或 1 的 binary digit，并把 Byte 定义为 8 个 bit；IEC IEV 171-02-11 将 bit 定义为对应一个 binary digit 的数据量单位，171-02-12 将 byte 定义为作为整体操作的 8 个有序 binary digits；清华样章物理第 3 页给出位、比特、0 或 1 及 1 B 等于 8 bit 的中文教学口径；Intel 手册物理第 89 页只在 Intel 64 与 IA-32 语境下规定 word 为 16 bits、doubleword 为 32 bits、quadword 为 64 bits。证据足以唯一支持 A，并完整排除 B、C、D，且分析未把 AES 或 x86 的局部 word 定义外推为通用规则。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "教学板书把 0 和 1 开关、单个 bit 方格、8 格 byte、N 至 N+2 地址栅格、x86 word/dword/qword 阶梯、16/32/64 位 CPU 与数据通路以及四个选项连成可追踪关系，所有关键概念均绑定可见实体和方向箭头。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "提示词、PNG 源图和正式 WebP 均存在。源 PNG 与发布 WebP 均为 1672×941；实算源图哈希 sha256:431f477b2d6265d5bb71437e1828cb92d389a269d366a7dfa50bfe46e7dd9b83，发布图哈希 sha256:ec053d248c32df8102aa48884473914bc7ecb135ac6886f061604db35aaff2f3，均与作者分析登记一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "源 PNG 与发布 WebP 目视语义一致，文字清晰且无裁切、水印或乱码。主流程正确呈现 0 或 1 到 bit、8 bits 到 byte、byte 地址单元到读写；右侧明确把 16/32/64 位与特定寄存器和数据通路对象绑定，并注明 x86 示例不能外推为所有架构；底部 A 绿色勾选，B、C、D 分别回连双字、字节和字的对应实体，没有把干扰项画成 bit 的同义词。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "原答案 A、作者 proposedAnswer A、作者 gradingAnswer A、封存独立答案 A 和本复核 gradingAnswer A 完全一致，answerComparison 为 agrees。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "答案未发生纠错；correction.required 为 false，originalAnswer 与 newAnswer 均为 A，reason 为 null 且 evidenceIds 为空，符合未纠错审计约束。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "作者分析、证据记录、提示词和图片说明未发现 HTML、父目录跳转、明文 HTTP、密钥、Cookie、内部地址或敏感身份信息；本地证据与视觉资产均使用题目目录内的受限相对路径。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "A",
+    "reason": "NIST、IEC 和清华出版社样章均直接确认 bit 对应一个 binary digit 或二进制位，byte 则由 8 个 bit 组成；Intel 官方手册进一步证明 word 与 doubleword 是绑定具体架构的数据宽度名称。独立盲答、作者结论和原答案均为 A，教学板书也准确呈现 16/32/64 位对象边界和四项排除，因此本题可唯一计分为 A。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-15T01:32:43.485Z"
+}

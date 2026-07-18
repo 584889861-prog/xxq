@@ -1,0 +1,53 @@
+Use case: scientific-educational
+Asset type: project teaching board for an ambiguous machine-learning exam question
+Primary request: create one original 1600×1000 landscape classroom whiteboard diagram in Chinese explaining the hierarchy from a real object/event to features, a feature vector, one sample/instance/example, and a dataset. The board must clearly show that the correct term is missing from the four provided options, so no existing option is highlighted as correct.
+Style/medium: neat teacher-drawn marker board on a warm off-white surface; dark navy headings, blue structure lines, teal process arrows, purple feature/value annotations, amber ambiguity/correction callouts, muted red incorrect-option boundaries. Use diagrams, arrows, row/column brackets, vector notation, object icons and table structure. Dense but legible. No corporate logos, no mascot, no photo, no watermark, no decorative filler, not a text-only poster.
+
+Exact main title: “一条记录到底叫什么？样本 / 实例 / 示例”
+
+Top full-width ambiguity banner in amber, exact text:
+“独立结论：现有选项无唯一正确答案；应答术语‘样本 / 实例 / 示例’缺失”
+Do not use a green check mark anywhere. Do not make A, B, C or D look correct.
+
+Main center flow, occupying the upper 55% of the board, title: “从现实对象到数据集”. Draw a left-to-right mechanism with thick arrows:
+1. Three real-world icons grouped in a box labeled “事件 / 对象”: a house, a person, and a flower.
+2. A feature-extraction magnifying glass labeled “特征提取”. Around it show properties such as “面积”, “温度”, “颜色”, “花瓣长度”.
+3. A vector box labeled “特征向量 x” containing a visible vector like x = [120, 3, 0.8]. Each component has a small arrow back to one property. Add an optional label circle “标签 y（可选）”.
+4. Combine x and optional y into a bordered row card labeled exactly “一个样本 / 实例 / 示例”. Add synonym tags below: “sample / instance / example / data point / observation”.
+5. Repeat several row cards and stack them into a data table labeled “数据集 Dataset”. Draw a large horizontal bracket around one row labeled “一条记录 = 一个样本/实例/示例”. Draw a large vertical bracket around one column labeled “一列/一个属性 = 一个特征”.
+6. Draw a smaller bracket around several selected rows labeled “训练集 = 用于学习的一组样本”, clearly showing that a training set is a collection, not one record.
+
+Inside the dataset table use exact column headers:
+“特征1 面积”, “特征2 房间数”, “特征3 距离”, “标签 房价”
+Show at least four rows of plausible numeric values. Color one full row blue, one full feature column purple, and the label column orange. The brackets must make row versus column impossible to confuse.
+
+Lower-left definition panel, title: “四层术语不要串位”. Build a nested visual hierarchy rather than paragraphs:
+- top/outer box “数据集：许多样本的集合”
+- inside show multiple “样本 / 实例 / 示例：一行；一个对象的描述” cards
+- inside one sample show “特征向量：该样本的多个特征值组成的数组”
+- inside the vector show individual beads “特征：对象某方面的属性/量；矩阵中的一列”
+Use arrows labeled “集合包含”, “一行包含多个值”, “列在所有样本上取值”.
+
+Lower-middle modality panel, title: “数字、图片、视频是什么层级？”. Draw three cards:
+- calculator/digit card “数字：某个特征值、标签值或编码”
+- image card “图片：原始输入模态；可作为样本内容”
+- video filmstrip card “视频：时序输入模态；可作为样本内容”
+All three arrows must point into the “样本内容 / 组件” side of a sample container. Add exact note: “数据形态 ≠ 记录的通用角色名称”.
+
+Lower-right correction panel in amber, title: “修题建议”. Draw an original question card with a missing puzzle-piece slot, then an arrow to a corrected question card:
+“数据集中每条记录……称为一个（样本 / 实例 / 示例）。”
+Add two concise rules:
+“若必须单选：新增‘样本（实例）’选项”
+“不得把整行误叫成单个特征”
+
+Bottom full-width four equal option cards, exact order and text. All four must be muted red or neutral gray with an X; none green:
+- “A 特征” with caption “属性/列/向量元素，不是整条记录”
+- “B 数字” with caption “值或编码，不是通用角色名”
+- “C 图片” with caption “数据模态，可是样本内容”
+- “D 视频” with caption “数据模态，可是样本内容”
+Centered directly above the cards add an amber answer boundary: “标准术语：样本 / 实例 / 示例（四项均未给出）”.
+
+At the very bottom add a compact memory formula with icons and arrows:
+“对象 → 提取多个特征 → 特征向量 x（+ 可选标签 y）→ 一个样本/实例/示例 → 多个样本组成数据集”
+
+Semantic constraints: Do not highlight A. Do not choose any existing option. A feature is an attribute/function, individual vector element, or data-matrix column; one record/row is a sample, instance, or example. A feature vector represents one sample. A dataset is a collection/sequence of samples or elements. An image or video may be the raw content/component of a sample, not the universal name for every record. A supervised example may include a label, but the label is optional in the general example definition. Chinese typography must be correctly spelled and readable.

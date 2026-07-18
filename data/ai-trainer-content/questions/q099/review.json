@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 99,
+  "inputContentHash": "sha256:da18ebce646badffe2868b55ad4b5a5fdefc36060891ef64bb1825906c412213",
+  "authorAgent": "author:q099-hypothesis-space-model-selection-20260716",
+  "reviewerAgent": "reviewer:q099-zero-contact-blind-20260716",
+  "reviewedContentHash": "sha256:d1423ae1e728783b2dca192b862d252b87cf0797e4178f5ea8ec0a0806b4378a",
+  "independentAnswerDocumentHash": "sha256:32aef21dd2b8b85434d6db3cd767dd72ddb35ca59d752137e09bed81e8765b81",
+  "independentAnswer": "A",
+  "authorProposedAnswer": "A",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "不可变输入、作者分析和封存盲答均声明同一输入哈希 sha256:da18ebce646badffe2868b55ad4b5a5fdefc36060891ef64bb1825906c412213；题号、题型、题干、A 至 D 选项及原答案 A 一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "不可变输入、作者分析、封存盲答、十条证据、提示词、PNG 源图、发布 WebP 和本复核文档均绑定第 099 题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份 author:q099-hypothesis-space-model-selection-20260716 与复核者身份 reviewer:q099-zero-contact-blind-20260716 不同；复核者在读取作者分析前已封存独立答案 A、high 置信度及零接触声明。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A 模型、B 输入、C 输出、D 分布均有逐项分析。统计学习在候选假设构成的假设空间中依据评价准则选择最优模型；输入和输出分别是模型映射两端，分布是生成数据及定义风险的环境对象，并非从假设空间中直接选取的成员。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "统计学习、联合分布 P(X,Y)、独立同分布样本、训练数据集、假设空间 H、模型或假设 h、损失函数、期望风险、经验风险、经验风险最小化、argmin、学习算法及最终预测均给出定义、机制和边界，完整覆盖题目所需因果链。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "十条证据均关联 source catalog 中三个有效 sourceId，具有官方公开 HTTPS 地址、章节或公式定位、逐字连续摘录、摘录哈希、本地工件哈希、检索时间、用途边界和支持主张。逐条复核清华大学出版社样章 q099-evidence-01 至 06、Stanford CS229 q099-evidence-07 至 08、MIT OpenCourseWare q099-evidence-09 至 10；十个 excerptSha256、三个本地工件 SHA-256 及 source catalog 的 artifactSha256 全部复算匹配。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "清华大学出版社样章直接给出统计学习从假设空间选择最优模型并由算法实现的表述，并依次界定输入空间、输出空间、联合分布 P(X,Y)、训练样本、假设空间和模型表示；Stanford CS229 定义假设类 H 及经验风险最小化选择假设；MIT OpenCourseWare 独立说明把分类器限制在 H 中并在 H 内最小化真实风险。三组官方证据共同充分支持答案 A 与完整因果链。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "最终三轮修正版板书完整绑定联合分布、样本生成、训练集 D、假设空间 H、候选模型、损失、期望风险、经验风险、学习算法、argmin、最优 h*、新输入和预测输出；A 至 D 的唯一性判断在同一图中明确呈现。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "提示词、PNG 源图和发布 WebP 均存在且可解码；PNG 与 WebP 均为 1600×1000、sRGB、三通道、无透明通道。PNG 实算哈希为 sha256:60e616ae8f0d20f33b845011fbad850e01d1df37e59cdf12f8cfeaf95e5e7e5c，WebP 实算哈希为 sha256:9687f350aca5f1575e1e0bbb6c2eedde38fc23d16a201dee8589a93652b10557，与作者分析一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "已按原始分辨率逐字核对最终 PNG 与 WebP：未知 P(X,Y) 一路生成含 (x_i,y_i) 的样本集 D，另一路定义 R(h)=E[L(Y,h(X))]；H 内 h1、h2、h3 均是候选模型，逐样本损失聚合为经验风险，学习算法执行 h*=argmin_{h∈H} Rhat(h)，根据 .31、.12、.18 选出 h2，再对 x_new 输出预测。箭头方向、公式、对象层级和 model/strategy/algorithm 链均正确；仅 A 勾选，B/C/D 排除，无乱码、断箭头或符号错误。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "原答案、作者 proposedAnswer、作者 gradingAnswer、A 项解析、推理结论、记忆口诀、板书结论和封存独立答案均指向 A，answerComparison 为 agrees。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者记录 correction.required=false、originalAnswer=A、newAnswer=A；原答案与封存独立判断一致，清华样章又直接给出从假设空间选择最优模型的定义，因此不涉及计分答案变更或第三方答案裁决。最终三轮修正版板书的公式、方向和因果关系均已独立复核通过。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "分析、证据、提示词和视觉说明只使用公开教育资料、普通教学文本及仓库相对资产路径；未发现 HTML 脚本、敏感凭据、Cookie、密钥、父目录跳转、危险 URL 或可执行注入。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "A",
+    "reason": "封存盲答与作者分析独立一致选择 A。清华大学出版社样章直接定义统计学习依据评价准则从假设空间选择最优模型，并由算法实现；Stanford CS229 与 MIT OpenCourseWare 对 H、经验风险最小化和 H 内风险最小化的独立表述补强了完整机制。十条摘录、三个证据工件、source catalog、analysis 内容哈希及两张正式图资产均复算一致。最终三轮修正版板书准确呈现 P(X,Y)→样本 D、H 内候选模型、损失→期望或经验风险、argmin→h*→预测的因果链，无未解决问题。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-16T05:37:41.5668424+08:00"
+}

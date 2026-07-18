@@ -1,0 +1,524 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 45,
+  "inputContentHash": "sha256:397420d5532c9ec555988b531f91b19e2153f0593cc91cf45f90780d507a1a34",
+  "authorAgent": "author:q045-storage-unit-addressability-audit-20260715",
+  "classification": {
+    "chapter": "计算机与网络基础",
+    "knowledgePoint": "数据表示单位与可寻址粒度",
+    "secondaryChapter": "计算机组成与字符编码",
+    "difficulty": "中等",
+    "tags": [
+      "人工智能训练师初赛",
+      "bit",
+      "byte",
+      "位",
+      "字节",
+      "可寻址单元",
+      "字节寻址",
+      "位寻址",
+      "字符编码",
+      "记录",
+      "题干歧义"
+    ]
+  },
+  "answerDecision": {
+    "originalAnswer": "B",
+    "proposedAnswer": null,
+    "gradingAnswer": null,
+    "status": "ambiguous",
+    "reason": "历史答案 B 对应一个常见但未写入题干的限定：Unicode术语表把byte定义为某一特定计算机体系结构的最小可寻址存储单元，RISC-V规范也明确采用byte-addressable地址空间，因此在“按字节寻址体系中的最小可寻址存储单元”口径下应选B。可是原题只说“存储数据的最小单位”，没有“可寻址”或具体ISA。NIST把bit定义为取值0或1的binary digit，清华大学出版社公开样章更直接把位称为数据存储的最小单位、把字节称为存储容量基本单位，因此按二进制信息或数据表示的最小单位口径应选A。Keil的8051文档又证明真实系统存在可直接赋予地址的bit-addressable RAM/SFR，不能把字节寻址外推为所有计算机。C记录和D字符属于更高层逻辑组织，但A与B已分别在两种权威且常见的语境下成立。故现题不能唯一计分：历史B仅保留审计，proposedAnswer与gradingAnswer均为空，不实施答案纠错。可唯一计分改写之一是“二进制信息的最小单位是（ ）”，答案A；另一种是“RISC-V体系结构中最小可寻址的存储单元是（ ）”，答案B。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "B",
+      "newAnswer": null,
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "本题考查bit、byte、character、record所在层级，以及“最小信息单位”和“最小可寻址存储单元”不是同一个问题。答题前必须先识别题干究竟在问信息表示、容量计量、地址选择还是应用数据组织。",
+    "reasoningSteps": [
+      "第一步拆分“最小单位”的比较对象。任何“最小”都必须有集合和判据：可以是二进制信息中最小的数字位置、地址能够独立选择的最小对象、容量计量的基本单位、文本处理的字符，或文件与数据库程序处理的记录。原题没有给出判据，不能把历史答案反向补成“可寻址”。",
+      "第二步核对A的直接定义。NIST FIPS 197把bit定义为取值0或1的binary digit；这说明一个bit描述二进制信息中的一个位置，具有两种可能值。bit是逻辑信息单位，物理实现可以用电压、电荷、磁化方向等状态承载，不能把bit等同于某一种固定器件。",
+      "第三步核对中文课程口径。清华大学出版社公开样章明确写“位(bit)……是数据存储的最小单位”，紧接着把字节写成“计算机存储容量基本单位”，并给出1B=8bit。该教材把本题原句更自然地指向A，而不是B，已经足以说明历史B并非无条件唯一。",
+      "第四步核对B在何种限定下成立。Unicode术语表把byte的第一层定义写成“某一特定计算机体系结构的最小可寻址存储单元”，同时说明现代行业几乎统一把byte等同于8-bit octet。也就是说，B需要“addressable”和“particular architecture”两个条件，不是只看到“存储”二字就自动成立。",
+      "第五步观察典型字节寻址体系。RISC-V非特权ISA规范规定hart具有单一的byte-addressable地址空间；在这个具体模型中，一个内存地址选择一个byte，word再由4 bytes组成。因此若题干明确写“RISC-V中最小可寻址存储单元”，B可以唯一成立。",
+      "第六步检查是否所有机器都只能按字节寻址。Keil的8051汇编器文档规定，BIT语句可以把地址赋给20H至2FH范围或bit-addressable SFR中的位，并示例23H.2、P3.3等位地址。它证明位可寻址空间并非假想反例；因此“计算机中”这种全称范围不能默认等于RISC-V式字节寻址。",
+      "第七步区分bit、物理存储状态和地址。bit回答“二进制信息有几个可能值”，物理存储元件回答“用什么状态实现”，地址回答“程序接口一次能够选择哪个对象”。三者经常关联，却不是同义词；一个8-bit byte内部有8个bit，也不意味着普通字节地址一定能逐位选择。",
+      "第八步排除D字符。Unicode把character定义为具有语义价值的书写语言抽象组成部分；Unicode标准D92把UTF-8定义为将每个Unicode标量值映射到1至4 bytes无符号字节序列的编码形式。字符处在抽象文本层，UTF-8字节数随标量值范围变化，因此字符不是固定物理容量或通用最小存储单元。",
+      "第九步复现U+0041到41的UTF-8编码。U+0041的十六进制0041写成16位二进制是00000000 01000001，符合Unicode Table 3-6第一行“00000000 0xxxxxxx → 0xxxxxxx”。去掉前导零并把后8位原样放入单字节模板，得到01000001₂，即0x41。这个推导由规范位分布表完成，不依赖某个编码器的输出。",
+      "第十步复现U+4E2D到E4 B8 AD的UTF-8编码。U+4E2D的十六进制4E2D写成二进制是0100 1110 0010 1101，按Table 3-6三字节行的zzzz｜yyyyyy｜xxxxxx切成0100｜111000｜101101；分别加前缀1110、10、10后得到11100100₂、10111000₂、10101101₂，即E4、B8、AD。因此同为一个抽象字符，A使用1 byte而“中”使用3 bytes。",
+      "第十一步排除C记录。IBM z/OS文档把record解释为包含数据的若干bytes，并常用于聚合一项相关信息。记录可以是某个程序或数据集的基本处理单位，却是由字段、字符、数值和字节组成的逻辑集合，显然不是二进制表示或通用存储硬件的最小粒度。",
+      "第十二步执行唯一性审计。A在NIST定义和中文教材“数据存储最小单位”口径下成立，B在Unicode“最小可寻址存储单元”和RISC-V字节寻址口径下成立，且8051位地址反例阻止把B普遍化。由于题干没有选择这两种口径，结果进入ambiguous并暂停计分。"
+    ],
+    "terminology": [
+      {
+        "term": "bit（位、比特）",
+        "definition": "bit是binary digit的缩写，表示一个取值为0或1的二进制位，是二进制信息和数据表示的基本逻辑单位。",
+        "mechanism": "一个bit有两个可能状态；n个相互独立的bit能够形成2的n次方种位模式，8个有序bit在现代常见术语中组成1 byte。",
+        "boundary": "bit不是某一种晶体管、电容或磁畴的名称，也不自动表示程序能用普通内存地址单独访问该位；物理实现和寻址接口需要另行说明。",
+        "relatedConcepts": [
+          "binary digit",
+          "0与1",
+          "位模式",
+          "信息量"
+        ]
+      },
+      {
+        "term": "byte（字节）",
+        "definition": "现代未加特殊限定的byte通常是8个有序bit组成的整体，也是许多体系结构采用的最小可寻址存储单元。",
+        "mechanism": "在按字节寻址的地址空间中，相邻地址N、N+1、N+2分别选择相邻byte；更宽的halfword、word和doubleword由多个bytes组合。",
+        "boundary": "“8 bits组成byte”是组成关系，“一个地址选择byte”是寻址关系；两者不能混为同一命题。历史byte宽度和专用体系结构的寻址粒度还需查具体规范。",
+        "relatedConcepts": [
+          "octet",
+          "8 bit",
+          "地址空间",
+          "存储容量"
+        ]
+      },
+      {
+        "term": "可寻址存储单元",
+        "definition": "在给定体系结构或程序接口中，能够由一个地址值独立选中的最小存储对象。",
+        "mechanism": "地址译码逻辑根据地址选择存储位置；在字节寻址模型中选中整个byte，在具有独立位地址空间的模型中可直接选中某个bit。",
+        "boundary": "可寻址粒度不等于物理芯片内部最小元件尺寸，也不等于一次总线传输、缓存行、磁盘扇区或文件记录大小。",
+        "relatedConcepts": [
+          "字节寻址",
+          "位寻址",
+          "地址译码",
+          "ISA"
+        ]
+      },
+      {
+        "term": "字节寻址",
+        "definition": "每个架构地址标识一个byte，较宽对象占用多个连续byte地址的寻址方式。",
+        "mechanism": "RISC-V规范中的地址N选择一个byte，32-bit word占4 bytes；load或store指令再根据宽度组合或拆分这些连续bytes。",
+        "boundary": "处理器支持位运算、掩码或bit-manipulation指令不等于其主存采用位地址；位操作可以先读byte或word再在寄存器内修改。",
+        "relatedConcepts": [
+          "RISC-V",
+          "load/store",
+          "连续地址",
+          "对齐"
+        ]
+      },
+      {
+        "term": "位寻址",
+        "definition": "体系结构提供能够直接标识某个bit的地址或位地址语法，使单个位成为架构可见的操作对象。",
+        "mechanism": "8051的特定位寻址RAM和SFR允许用20H.0至2FH.7、P3.3或PSW.7等形式定位单个位，相关指令可直接测试、置位或清零。",
+        "boundary": "位寻址通常只覆盖规定的RAM区域或SFR，不表示整个主存的每一位都拥有独立普通地址；必须查具体地址空间边界。",
+        "relatedConcepts": [
+          "8051",
+          "SFR",
+          "BIT语句",
+          "置位与清零"
+        ]
+      },
+      {
+        "term": "character（字符）",
+        "definition": "字符是用于组织、控制或表示文本数据的抽象单位，也是书写语言中具有语义价值的组成部分。",
+        "mechanism": "字符编码把抽象字符映射到代码点、代码单元和最终字节序列；UTF-8根据代码点范围使用不同数量的bytes。",
+        "boundary": "字符不是glyph字形，也不是固定一个byte；ASCII字符、汉字、组合字符和表情符号的编码与用户感知边界都可能不同。",
+        "relatedConcepts": [
+          "Unicode",
+          "代码点",
+          "UTF-8",
+          "字节序列"
+        ]
+      },
+      {
+        "term": "record（记录）",
+        "definition": "记录是程序、文件或数据库把一组相关字段作为整体处理的逻辑数据对象。",
+        "mechanism": "例如员工记录可由姓名、工号和部门字段组成；字段再由字符、数值或其他数据类型编码为若干bytes。",
+        "boundary": "某个操作系统把记录称为程序处理的基本信息单位，只说明该接口层级；记录长度可以固定或可变，不能据此称为计算机存储的物理最小单位。",
+        "relatedConcepts": [
+          "字段",
+          "数据集",
+          "文件组织",
+          "数据库行"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "partially-correct",
+        "reason": "NIST定义bit为0或1的binary digit，清华大学出版社样章直接把位称为数据存储的最小单位；8051位可寻址空间还证明单个bit有时可以被直接定位。因此若题干问信息或数据表示的最小单位，A正确，但原题没有明确该口径。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "partially-correct",
+        "reason": "Unicode把byte定义为特定体系结构的最小可寻址存储单元，RISC-V采用byte-addressable地址空间，所以历史B有明确技术来源；但它依赖“可寻址”和具体体系结构，不能覆盖题干未限定的bit信息单位与位寻址系统。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "记录是由若干bytes和字段组成、供程序或数据集作为整体处理的逻辑对象。IBM z/OS中的“基本信息单位”是接口语境，不是二进制数据表示或存储硬件的最小粒度。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "字符是抽象文本单位，必须经过字符编码形成字节序列；UTF-8中A可占1 byte而“中”占3 bytes。编码长度不固定，字符不能作为通用最小存储单位。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "二进制数字与位模式",
+      "bit和byte的组成关系",
+      "信息单位与容量单位",
+      "可寻址粒度",
+      "RISC-V字节寻址",
+      "8051位寻址RAM与SFR",
+      "物理存储状态与逻辑bit",
+      "Unicode抽象字符",
+      "UTF-8可变长编码",
+      "字段与记录的数据层级",
+      "题干限定与唯一计分"
+    ],
+    "commonPitfalls": [
+      "背诵“字节是最小存储单位”却漏掉“可寻址”或“存储容量基本单位”，把带条件的教材句压缩成无条件真理。",
+      "看到bit比byte小，就完全否认B；在RISC-V等字节寻址体系中，byte确实是最小可寻址存储单元。",
+      "把支持位运算等同于按位寻址。普通字节寻址处理器也能通过掩码修改某一位，但地址仍可能选择整个byte。",
+      "认为所有计算机地址空间结构都一样，忽略8051的bit-addressable RAM和SFR等真实架构例外。",
+      "把物理存储元件、逻辑bit和架构地址当成同一层概念；它们分别回答实现、信息和接口问题。",
+      "把一个字符固定当作一个字节。UTF-8是可变长编码，同一个“字符”概念不能直接推出固定存储长度。",
+      "因为z/OS把record称为程序的基本信息单位，就把C提升为硬件最小单位；同一个“单位”词在不同抽象层含义不同。",
+      "在题干歧义时强行把原答案改成A。这里不是B被简单证伪，而是A、B分别对应两个缺失限定，应暂停唯一计分而不是制造第二个武断答案。"
+    ],
+    "memoryAid": "先补两个字再作答：问“信息量”看bit，问“可寻址”看体系结构；RISC-V地址选byte，8051特定位区能选bit。字符要编码，记录装字段，都在更高层。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q045-evidence-01",
+      "sourceId": "nist-fips-197-upd1-aes",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197-upd1.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 10,
+        "sectionTitle": "2.1 Terms and Acronyms"
+      },
+      "excerpt": "Bit A binary digit: 0 or 1. Byte A sequence of eight bits.",
+      "excerptSha256": "sha256:60d2c4fc54246160609e716fd7b5b3121ee748339c57ded505f8815617490525",
+      "sourceArtifactSha256": "sha256:62c86eb567f13edb8f71826e985da870b04ef6381634f303cdb16e84d47becd1",
+      "localRelativePath": "data/ai-trainer-content/questions/q045/evidence/nist-fips-197-upd1.pdf",
+      "retrievedAt": "2026-07-14T19:58:53+08:00",
+      "usageBoundary": "该术语表用于确认bit的0/1二进制定义和byte由8 bits组成；FIPS 197服务AES算法，不规定所有处理器的内存寻址粒度，也不把其算法处理单位扩展成所有计算机实现。",
+      "supportsClaims": [
+        "bit是取值0或1的binary digit。",
+        "现代byte由8个bits组成。",
+        "A与B是相邻但不同层级的术语。"
+      ]
+    },
+    {
+      "evidenceId": "q045-evidence-02",
+      "sourceId": "tup-information-technology-practice-ch1-095879",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/095879-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 3,
+        "sectionTitle": "1.1.2 数据的表示、存储与处理；信息编码"
+      },
+      "excerpt": "位(bit)。位简记为 b，也称为比特，是数据存储的最小单位。一个二进制位只能表示 0 或 1。字节(byte)。字节简记为 B，是计算机存储容量基本单位。一个字节由 8 位二进制数组成，即 1B=8bit。",
+      "excerptSha256": "sha256:afead2239198c3267fd7b1a2607f015a170a1a69283f4638f9c5e7a7d1fff0f1",
+      "sourceArtifactSha256": "sha256:b68d04c0af5d6d3b8bb0ba903b2d8a1292a37c555bec53caa8abe85a7d14f380",
+      "localRelativePath": "data/ai-trainer-content/questions/q045/evidence/tup-computer-basics-ch1.pdf",
+      "retrievedAt": "2026-07-15T09:05:38+08:00",
+      "usageBoundary": "公开样章提供中文基础课程对位、字节和容量单位的直接区分；教材句可证明原题措辞存在A口径，但不被扩大为所有物理介质、ISA或历史系统都采用完全相同的存储组织。",
+      "supportsClaims": [
+        "中文教材把位称为数据存储的最小单位。",
+        "中文教材把字节称为存储容量基本单位。",
+        "原题未写容量或可寻址时，历史B不是唯一教材口径。"
+      ]
+    },
+    {
+      "evidenceId": "q045-evidence-03",
+      "sourceId": "unicode-glossary-byte-character-20260715",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.unicode.org/glossary/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Byte"
+      },
+      "excerpt": "Byte. (1) The minimal unit of addressable storage for a particular computer architecture. (2) An octet.",
+      "excerptSha256": "sha256:6c53903f2abbe07bfcdf8b1e0db55dfb29febbdddec31042c9108cdc75b503f4",
+      "sourceArtifactSha256": "sha256:3803680631c16f4d19f9f35e725e1fc7a452a7e19a5a311266bd065207738d45",
+      "localRelativePath": "data/ai-trainer-content/questions/q045/evidence/unicode-glossary.html",
+      "retrievedAt": "2026-07-15T15:04:26+08:00",
+      "usageBoundary": "该定义直接支持B在特定体系结构、可寻址存储语境下成立；particular computer architecture和addressable两个限定必须保留，不能删去后宣称所有计算机的所有最小单位都是byte。",
+      "supportsClaims": [
+        "byte可以定义为特定体系结构的最小可寻址存储单元。",
+        "B的成立依赖可寻址和体系结构限定。",
+        "原题缺少决定性限定。"
+      ]
+    },
+    {
+      "evidenceId": "q045-evidence-04",
+      "sourceId": "unicode-glossary-byte-character-20260715",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.unicode.org/glossary/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Byte——历史与现代用法说明"
+      },
+      "excerpt": "Note that many early computer architectures used bytes larger than 8 bits in size, but the industry has now standardized almost uniformly on 8-bit bytes.",
+      "excerptSha256": "sha256:42f03418488e8b91a53e629219b962d268d3c69d844702e9ff36dedc9e742329",
+      "sourceArtifactSha256": "sha256:3803680631c16f4d19f9f35e725e1fc7a452a7e19a5a311266bd065207738d45",
+      "localRelativePath": "data/ai-trainer-content/questions/q045/evidence/unicode-glossary.html",
+      "retrievedAt": "2026-07-15T15:04:26+08:00",
+      "usageBoundary": "该说明用于区分现代8-bit byte惯例与早期不同宽度byte；almost uniformly不是逻辑上的所有系统，且byte宽度历史边界不直接决定某架构是否支持位地址。",
+      "supportsClaims": [
+        "现代byte几乎统一为8 bits。",
+        "历史byte宽度存在例外。",
+        "术语惯例不能替代具体ISA核验。"
+      ]
+    },
+    {
+      "evidenceId": "q045-evidence-05",
+      "sourceId": "riscv-unprivileged-isa-introduction-20250508",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.riscv.org/reference/isa/v20250508/unpriv/intro.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "1.4. Memory"
+      },
+      "excerpt": "A RISC-V hart has a single byte-addressable address space of 2^XLEN bytes for all memory accesses.",
+      "excerptSha256": "sha256:557934140a35e7d6b0d3218630f22c9029e90e212c9332452da65dc2afe4360b",
+      "sourceArtifactSha256": "sha256:ccc0a2f92af402d0496d8cc52654fcdbd65a512bbfb401f24467d60481bcc665",
+      "localRelativePath": "data/ai-trainer-content/questions/q045/evidence/riscv-unprivileged-introduction.html",
+      "retrievedAt": "2026-07-15T15:04:26+08:00",
+      "usageBoundary": "该句只证明RISC-V软件可见地址空间采用字节寻址，并不代表每个RISC-V实现的物理存储阵列结构相同，也不能被外推为8051等其他ISA。",
+      "supportsClaims": [
+        "RISC-V是字节寻址的真实体系结构实例。",
+        "在明确RISC-V限定时B可以唯一成立。",
+        "地址粒度属于ISA语义。"
+      ]
+    },
+    {
+      "evidenceId": "q045-evidence-06",
+      "sourceId": "keil-ax51-8051-bit-statement",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.keil.com/support/man/docs/a51/a51_st_bit.asp",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "BIT Assembler Statement——Description"
+      },
+      "excerpt": "The BIT statement assigns an address (in the range 20h-2Fh or an 8051 bit-addressable SFR) to the specified symbol.",
+      "excerptSha256": "sha256:3962e095ee3af66d5ede73f580136def0a712182dfb9133ac6bf6f87ccb852c1",
+      "sourceArtifactSha256": "sha256:3b8e3ad5b8a6ec8bd4bd3aae94c2599198be328fec34a98c3d695438b280daf6",
+      "localRelativePath": "data/ai-trainer-content/questions/q045/evidence/keil-8051-bit-statement.html",
+      "retrievedAt": "2026-07-15T15:04:26+08:00",
+      "usageBoundary": "该文档证明8051规定区域和SFR存在位地址，并示例BIT符号绑定；位可寻址范围有限，不能扩写为8051所有内存或所有bit都由同一普通地址机制访问。",
+      "supportsClaims": [
+        "真实体系结构工具链支持直接位地址。",
+        "23H.2和SFR位可成为独立操作对象。",
+        "最小可寻址对象并非跨所有计算机固定为byte。"
+      ]
+    },
+    {
+      "evidenceId": "q045-evidence-07",
+      "sourceId": "unicode-glossary-byte-character-20260715",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.unicode.org/glossary/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Character"
+      },
+      "excerpt": "Character. (1) The smallest component of written language that has semantic value; refers to the abstract meaning and/or shape, rather than a specific shape.",
+      "excerptSha256": "sha256:cb7d41f947aa2ee11725c214597a5e06e30f1e6d875c5ad1d5796c10d3eb86c4",
+      "sourceArtifactSha256": "sha256:3803680631c16f4d19f9f35e725e1fc7a452a7e19a5a311266bd065207738d45",
+      "localRelativePath": "data/ai-trainer-content/questions/q045/evidence/unicode-glossary.html",
+      "retrievedAt": "2026-07-15T15:04:26+08:00",
+      "usageBoundary": "该定义用于把字符定位在抽象文本层；“smallest component”限定于具有语义价值的书写语言组成，不被转写为存储硬件的最小单元，也不把character与glyph或byte混同。",
+      "supportsClaims": [
+        "字符是抽象文本单位。",
+        "D与bit或byte不在同一抽象层。",
+        "Character定义针对书写语言的语义组成，而不是特定字节宽度。"
+      ]
+    },
+    {
+      "evidenceId": "q045-evidence-08",
+      "sourceId": "ibm-zos-basic-skills-data-sets-records",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.ibm.com/docs/en/zos-basic-skills?topic=more-what-is-data-set",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "What is a data set?"
+      },
+      "excerpt": "In simplest terms, a record is a fixed number of bytes containing data. Often, a record collects related information that is treated as a unit.",
+      "excerptSha256": "sha256:f13b807c5c74839f900e2e79e6a53f561964f47178b4573f20d88f6b0d12afa1",
+      "sourceArtifactSha256": "sha256:c788acdffededd32ae25f6c45806fdd1d657caa3b4e055dda8b013f0e0dd953a",
+      "localRelativePath": "data/ai-trainer-content/questions/q045/evidence/ibm-zos-data-set-records.html",
+      "retrievedAt": "2026-07-15T15:04:26+08:00",
+      "usageBoundary": "该页面描述z/OS数据集和程序处理语境中的记录；固定字节数是最简单概括，其他系统可有可变长记录，因此只用于说明记录由bytes与字段组成而不是硬件最小粒度。",
+      "supportsClaims": [
+        "记录由若干bytes承载数据。",
+        "记录把相关信息作为逻辑整体处理。",
+        "C位于应用或文件组织层。"
+      ]
+    },
+    {
+      "evidenceId": "q045-evidence-09",
+      "sourceId": "unicode-standard-17-chapter-3-utf8",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-3/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "3.9.3 UTF-8；D92"
+      },
+      "excerpt": "The Unicode encoding form that assigns each Unicode scalar value to an unsigned byte sequence of one to four bytes in length, as specified in Table 3-6 and Table 3-7.",
+      "excerptSha256": "sha256:f68ce320f6a3298e1be71fb68e6a255e0cbfaa165144c24abb2e95b37e2cc97c",
+      "sourceArtifactSha256": "sha256:69fef5215c021368a1880d91bc59d7935d13a5455f1373eda17b8818d41b7b41",
+      "localRelativePath": "data/ai-trainer-content/questions/q045/evidence/unicode-standard-17-chapter-3.html",
+      "retrievedAt": "2026-07-15T16:00:10+08:00",
+      "usageBoundary": "D92只定义UTF-8把Unicode标量值映射为1至4 bytes的编码形式；它不表示所有用户感知字符都恰好对应一个标量值，也不把character定义成固定字节数。",
+      "supportsClaims": [
+        "UTF-8是1至4 bytes的可变长编码形式。",
+        "Unicode标量值经UTF-8映射为字节序列。",
+        "字符不能被概括为固定一个byte。"
+      ]
+    },
+    {
+      "evidenceId": "q045-evidence-10",
+      "sourceId": "unicode-standard-17-chapter-3-utf8",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-3/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Table 3-6. UTF-8 Bit Distribution；first row"
+      },
+      "excerpt": "00000000 0xxxxxxx 0xxxxxxx",
+      "excerptSha256": "sha256:ee04debfbb54fe537e02139147b8613511e34f2a951265aec11a69315be4a184",
+      "sourceArtifactSha256": "sha256:69fef5215c021368a1880d91bc59d7935d13a5455f1373eda17b8818d41b7b41",
+      "localRelativePath": "data/ai-trainer-content/questions/q045/evidence/unicode-standard-17-chapter-3.html",
+      "retrievedAt": "2026-07-15T16:00:10+08:00",
+      "usageBoundary": "该行只规定前导位为0的标量值如何装入单字节UTF-8模板；U+0041到0x41是把其位模式代入该模板的可复现推导，不把ASCII示例扩展到更大代码点。",
+      "supportsClaims": [
+        "Table 3-6第一行给出单字节UTF-8位分布。",
+        "U+0041代入该行得到字节0x41。",
+        "A的UTF-8编码使用1 byte。"
+      ]
+    },
+    {
+      "evidenceId": "q045-evidence-11",
+      "sourceId": "unicode-standard-17-chapter-3-utf8",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-3/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Table 3-6. UTF-8 Bit Distribution；third row"
+      },
+      "excerpt": "zzzzyyyy yyxxxxxx 1110zzzz 10yyyyyy 10xxxxxx",
+      "excerptSha256": "sha256:8bc10f21f492f1be0e1f0da1039b4b6fddceb58c9d540501f23beea4c9647814",
+      "sourceArtifactSha256": "sha256:69fef5215c021368a1880d91bc59d7935d13a5455f1373eda17b8818d41b7b41",
+      "localRelativePath": "data/ai-trainer-content/questions/q045/evidence/unicode-standard-17-chapter-3.html",
+      "retrievedAt": "2026-07-15T16:00:10+08:00",
+      "usageBoundary": "该行只规定适用范围内标量值的三字节UTF-8位分布；U+4E2D到E4 B8 AD由其二进制位分组和前缀拼接推出，不把三字节结论扩展为所有汉字或所有字符。",
+      "supportsClaims": [
+        "Table 3-6第三行给出三字节UTF-8位分布。",
+        "U+4E2D代入该行得到E4 B8 AD。",
+        "汉字“中”的UTF-8编码使用3 bytes。"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "物理状态、bit与byte组成层级",
+        "teachingPurpose": "先把承载状态、一个0/1信息位和八位打包分层，避免把逻辑单位、器件和地址混为一体。",
+        "visualElement": "左上由真实拨动开关进入单bit方格，再由八个b7至b0位格组成byte并进入地址N抽屉；侧栏以SRAM、DRAM、磁性和闪存实体说明实现可以不同。"
+      },
+      {
+        "concept": "两种最小问题的条件分支",
+        "teachingPurpose": "把A与B各自成立的完整问题写成两条流程，让疑义来自缺失限定而不是凭感觉争论术语。",
+        "visualElement": "原题问号向左分支为二进制信息最小单位并落到A位，向右分支先经过ISA或寻址模型条件再进入可寻址存储单元。"
+      },
+      {
+        "concept": "RISC-V字节寻址",
+        "teachingPurpose": "说明历史答案B并非无根据，而是在明确字节寻址体系后成立。",
+        "visualElement": "中央黄色RISC-V分支把地址N箭头指向完整八位byte，并以绿色结论框标明按字节寻址时选B。"
+      },
+      {
+        "concept": "8051位寻址",
+        "teachingPurpose": "用真实位地址反例阻止把某一常见架构外推成所有计算机。",
+        "visualElement": "中央8051网格用23H.2箭头准确指向b2；下方位寻址示例把20H.7至20H.0逐一映射到b7至b0。"
+      },
+      {
+        "concept": "字节地址与位地址的结构对比",
+        "teachingPurpose": "直观看到地址选择整个8-bit组或其中一个bit时，最小可寻址对象会改变。",
+        "visualElement": "中下部左侧三只N、N+1、N+2抽屉各装八个位，右侧八根位地址箭头分别落在单个位格，中间双向箭头标出最小对象不同。"
+      },
+      {
+        "concept": "字符编码与可变字节长度",
+        "teachingPurpose": "排除字符是固定存储单位的误解，并把抽象字符、编码和字节序列连接起来。",
+        "visualElement": "右上把“中”经UTF-8编码为E4、B8、AD三个bytes，把A编码为41一个byte，两条路径再进入字段。"
+      },
+      {
+        "concept": "字段与记录的逻辑层级",
+        "teachingPurpose": "说明记录可作为程序处理整体，却由更小的数据对象组成。",
+        "visualElement": "员工记录实体内部有姓名、工号和部门三个字段，并由字符到编码、字节序列、字段和记录的连续箭头连接。"
+      },
+      {
+        "concept": "四项边界、暂停计分与题干修复",
+        "teachingPurpose": "将每个选项放回其正确层级，并给出两种可执行的唯一化改写。",
+        "visualElement": "底部四行矩阵分别绑定bit开关、byte抽屉、记录字段和字符编码；红色缺口框汇总A/B双口径，再分流到唯一A和唯一B改写。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/095879-01.pdf",
+          "decision": "rejected",
+          "reason": "出版社样章能在同一页区分位是数据存储最小单位、字节是容量基本单位，适合课程口径证据；但原页以文字定义为主，没有可寻址条件分支、RISC-V与8051对照、字符编码或记录层级。"
+        },
+        {
+          "sourceUrl": "https://docs.riscv.org/reference/isa/v20250508/unpriv/intro.html",
+          "decision": "rejected",
+          "reason": "RISC-V规范1.4节能权威证明byte-addressable地址空间，但页面只展示该ISA的一条地址模型，无法同时说明bit的信息定义、8051位地址反例和C、D逻辑层级。"
+        },
+        {
+          "sourceUrl": "https://www.keil.com/support/man/docs/a51/a51_st_bit.asp",
+          "decision": "rejected",
+          "reason": "Keil手册的23H.2与SFR示例适合核验位寻址，却是汇编语法说明页，没有字节抽屉、字符编码、记录结构及A/B题干修复流程。"
+        },
+        {
+          "sourceUrl": "https://www.unicode.org/glossary/",
+          "decision": "rejected",
+          "reason": "Unicode术语表能分别定义byte和character并给出历史边界，但属于长篇文字术语列表，不能直接承担一屏内的8-bit组成、两类地址映射和UTF-8实体流程。"
+        }
+      ],
+      "rejectionSummary": "已找到NIST、Unicode、RISC-V、Keil、IBM和清华大学出版社的可核验证据，但没有单张现成课件同时覆盖信息单位、可寻址粒度、两种真实ISA、字符编码、记录层级和题干歧义修复，因此按这些来源重新组织为1600×1000横版板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q045/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q045/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:fcbc1d7dfdcce9aa2bd398f4099e524b9f15c3e3e1630630772b948615accc75",
+      "requiredStructures": [
+        "flow",
+        "structure",
+        "hierarchy",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q045-teaching.webp",
+    "publishedWebpSha256": "sha256:85b00d68c3068128f28805a5f031d66d177b39a3c1872c5e0ef685169e44339b",
+    "instructionalSummary": "横版板书先以二态开关、单bit、八位byte和地址抽屉建立实现—信息—组成—地址层级，再把原题分成信息最小单位与可寻址最小单元两条路径；RISC-V字节地址和8051位地址形成真实架构对照，右侧用UTF-8与员工记录排除字符和记录，底部矩阵及红色缺口框给出暂停计分原因和两种唯一化改写。"
+  },
+  "createdAt": "2026-07-15T15:17:17+08:00"
+}

@@ -1,0 +1,27 @@
+Question 193 evidence pack — XML elements, tags, attributes, and information items
+Retrieved: 2026-07-17T00:00:00Z
+
+[1] W3C. Extensible Markup Language (XML) 1.0 (Fifth Edition).
+Landing page: https://www.w3.org/TR/xml/
+Locator: Section 3 Logical Structures; Section 3.1 Start-Tags, End-Tags, and Empty-Element Tags.
+Excerpt: Each XML document contains one or more elements, the boundaries of which are either delimited by start-tags and end-tags, or, for empty elements, by an empty-element tag.
+Excerpt: Each element has a type, identified by name, sometimes called its “generic identifier” (GI), and may have a set of attribute specifications.
+Excerpt: An element with no content is said to be empty. The representation of an empty element is either a start-tag immediately followed by an end-tag, or an empty-element tag.
+Use boundary: Elements are the central logical structure and most non-empty elements are visibly bounded by a start/end tag pair. Empty elements may use a single self-closing empty-element tag, so “标签对” is an introductory simplification rather than a complete grammar.
+
+[2] W3C. XML Information Set (Second Edition).
+Landing page: https://www.w3.org/TR/xml-infoset/
+Locator: Sections 2.1–2.3 Information Items.
+Excerpt: An information set can contain up to eleven different types of information item.
+Excerpt: The list contains exactly one element information item. The list also contains one processing instruction information item for each processing instruction outside the document element, and one comment information item for each comment outside the document element.
+Excerpt: This list contains element, processing instruction, unexpanded entity reference, character, and comment information items.
+Excerpt: An unordered set of attribute information items, one for each of the attributes of this element.
+Use boundary: The Infoset shows that an XML document is not literally made only of tag pairs; it can also expose attributes, character data, comments, processing instructions, namespaces, and other information items.
+
+Question-specific synthesis:
+- Among the four choices, B is the unique intended and best answer: XML is element-centered and non-empty element boundaries are normally written as paired start and end tags.
+- A “属性” is metadata attached to an element and is optional; it cannot alone constitute an XML document.
+- C “键值对” is a useful abstraction for some parsed data but is the characteristic surface model of JSON/object notation, not XML syntax.
+- D “逗号分隔字符串” describes CSV-style rows and fields, not XML’s nested markup tree.
+- A precise teaching sentence is: “XML文档由嵌套元素构成；普通元素用开始/结束标签界定，空元素可用自闭合标签，元素还可含属性、文本、注释和处理指令。”
+

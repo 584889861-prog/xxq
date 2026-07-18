@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 136,
+  "inputContentHash": "sha256:d97a416ed272a2b708b0c2acf154d747aed9801242837c9c4809f0e44151488f",
+  "authorAgent": "author:q136-content-20260716",
+  "reviewerAgent": "reviewer:q136-zero-contact-blind-20260716",
+  "reviewedContentHash": "sha256:d6f09f3c357b5a6d941d4e76cd40f7531169eaf42981119bfc1a4562dfe19bd9",
+  "independentAnswerDocumentHash": "sha256:79cb400e12177af00469ce06f25672b5aba5e47ec730e37ca8d837c7a512be4a",
+  "independentAnswer": "C",
+  "authorProposedAnswer": null,
+  "answerComparison": "ambiguous",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "analysis and sealed blind answer inputContentHash match."},
+    "questionNumberMatches": {"passed": true, "notes": "All documents identify question 136."},
+    "agentIdentitySeparated": {"passed": true, "notes": "Author and reviewer identities are distinct."},
+    "optionCoverageComplete": {"passed": true, "notes": "Analysis explicitly covers A-D and the annotation versus label encoding boundary."},
+    "terminologyComplete": {"passed": true, "notes": "Cleaning, integration, transformation and human annotation are defined with boundaries."},
+    "evidenceTraceable": {"passed": true, "notes": "IBM/OpenStax text includes source URL, local path and SHA-256 metadata; PNG/WebP hashes verified."},
+    "evidenceSupportsClaims": {"passed": true, "notes": "Evidence supports A/B/D as preprocessing and separately defines labeling, exposing scope ambiguity."},
+    "visualConceptBound": {"passed": true, "notes": "Bindings cover narrow A/B/D flow, C annotation branch, broad-definition overlap, and encoding distinction."},
+    "visualAssetIntegrity": {"passed": true, "notes": "teaching-source.png and published WebP SHA-256 values match analysis metadata."},
+    "visualSemanticsAccurate": {"passed": true, "notes": "Visual specification represents both narrow and broad preprocessing semantics."},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "Blind C is valid under narrow taxonomy; author records unresolved broad-scope ambiguity with null grading answer."},
+    "correctionAuditComplete": {"passed": true, "notes": "No correction required; ambiguity explicitly documented."},
+    "noUnsafeContent": {"passed": true, "notes": "Educational data-preprocessing content only."}
+  },
+  "findings": [],
+  "verdict": {
+    "status": "ambiguous",
+    "gradingAnswer": null,
+    "reason": "独立盲审在狭义教材分类下选择C合理：A清洗、B合并/集成、D变换属于典型预处理，C人工标注通常独立。作者证据同时引用IBM广义训练数据准备定义，明确labeling/annotation可纳入preprocessing stage；题干未限定范围，且人工标注不同于已有标签的编码变换，因此无法唯一排除C。需第三方裁决。",
+    "requiredActions": ["提交第三方裁决，明确采用狭义预处理还是IBM广义训练数据准备定义；裁决前保持gradingAnswer为null。"]
+  },
+  "reviewedAt": "2026-07-16T17:30:00+08:00"
+}

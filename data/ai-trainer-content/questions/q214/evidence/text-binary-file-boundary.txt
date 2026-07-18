@@ -1,0 +1,13 @@
+第214题证据包：文本文件、二进制文件与底层字节
+
+来源：Python Standard Library — io: Core tools for working with streams
+URL：https://docs.python.org/3/library/io.html
+定位：Overview / Text I/O / Binary I/O
+摘录1：Text I/O expects and produces str objects.
+摘录2：whenever the backing store is natively made of bytes (such as in the case of a file), encoding and decoding of data is made transparently
+摘录3：Binary I/O ... expects bytes-like objects and produces bytes objects. No encoding, decoding, or newline translation is performed.
+核验说明：文件系统底层读写字节；文本流把字节按UTF-8等字符编码解码为字符串，二进制流保持原始字节并由具体格式解析。
+
+概念边界：所有文件最终都是字节/位序列，所以B“二进制编码方式”是入门课的粗略说法，不应理解为二进制文件有一种统一字符编码。图片、音频、视频、压缩包和程序同样能被计算机按各自格式解析。
+
+结论：D“计算机只能识别文本文件”明确错误；A、C可成立，B按课程文本/二进制文件分类可接受但措辞不严谨。

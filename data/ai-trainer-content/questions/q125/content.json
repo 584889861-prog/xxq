@@ -1,0 +1,354 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 125,
+  "inputContentHash": "sha256:481d88d63aea725aaa1a52c0a62b01e1ea7a32530b26e94af9904ce9067490a6",
+  "authorAgent": "author:q125-tensorboard-20260716",
+  "reviewerAgent": "reviewer:q125-zero-contact-blind-20260716",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "A",
+  "authorAnswer": "A",
+  "reviewerAnswer": "A",
+  "finalAnswer": "A",
+  "gradingAnswer": "A",
+  "correction": {
+    "required": false,
+    "originalAnswer": "A",
+    "newAnswer": "A",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "深度学习框架 TensorFlow",
+    "knowledgePoint": "TensorBoard 可视化与平台边界",
+    "difficulty": "中等",
+    "tags": [
+      "TensorFlow",
+      "TensorBoard",
+      "Scalars",
+      "Graphs",
+      "Histograms",
+      "Projector",
+      "Profiler",
+      "Apache 2.0",
+      "跨平台"
+    ],
+    "secondaryChapter": "模型训练监控与性能分析"
+  },
+  "explanation": {
+    "examPoint": "TensorBoard读取已记录summary/event日志并按面板展示标量、图、分布、嵌入、多媒体及性能数据；开源、多语言和跨平台均有版本边界。",
+    "reasoningSteps": [
+      "训练代码写summary/event到logdir后TensorBoard读取",
+      "Scalars显示loss/accuracy等标量，Graphs显示已记录计算图，Histograms显示分布",
+      "Projector降维嵌入；Images/Text/Audio展示对应摘要；Profiler展示采集的性能轨迹",
+      "TensorFlow为Apache 2.0开源，Python/C++主API并有其他语言边界",
+      "Linux/macOS/Windows/WSL2及浏览器可用，但Android与GPU支持随版本平台变化"
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "correct",
+        "reason": "官方TensorBoard定位为训练运行检查和理解工具，提供多种可视化面板。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "存在Python/C++及Java、Go、JavaScript等生态，但API覆盖并非完全等同。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "TensorFlow采用Apache License 2.0。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "官方安装支持多种桌面操作系统并通过浏览器访问；硬件/GPU支持需按版本核对。"
+      }
+    ],
+    "terminology": [
+      {
+        "term": "TensorBoard",
+        "definition": "用于检查和理解 TensorFlow 运行的 Web 应用套件。",
+        "mechanism": "读取 logdir 中 event/summary 数据并渲染可视化面板。",
+        "boundary": "只能展示已记录的数据，不能恢复未写入的内容。",
+        "relatedConcepts": [
+          "summary",
+          "event file",
+          "logdir"
+        ]
+      },
+      {
+        "term": "summary/event 日志",
+        "definition": "训练期间写入磁盘的结构化摘要事件。",
+        "mechanism": "tf.summary API 写入，TensorBoard 从 logdir 读取。",
+        "boundary": "未记录的指标不会出现在面板。",
+        "relatedConcepts": [
+          "tf.summary",
+          "logdir",
+          "Scalars"
+        ]
+      },
+      {
+        "term": "Graphs dashboard",
+        "definition": "TensorBoard 中检查模型计算图的面板。",
+        "mechanism": "读取 tracing 期间记录的图和元数据。",
+        "boundary": "未追踪或未记录的图无法展示。",
+        "relatedConcepts": [
+          "计算图",
+          "tracing",
+          "metadata"
+        ]
+      },
+      {
+        "term": "Embedding Projector",
+        "definition": "将高维嵌入投影到低维空间的 TensorBoard 插件。",
+        "mechanism": "使用 PCA、t-SNE 等方法可视化嵌入。",
+        "boundary": "需先提供嵌入数据，不能替代训练或推理。",
+        "relatedConcepts": [
+          "embedding",
+          "PCA",
+          "t-SNE"
+        ]
+      }
+    ],
+    "memoryAid": "先写日志再看板；A正确，其余是把边界说成绝对。",
+    "relatedKnowledgePoints": [
+      "Summary API",
+      "TensorBoard plugins",
+      "TensorFlow安装平台"
+    ],
+    "commonPitfalls": [
+      "把任意文件当作TensorBoard输入",
+      "把多语言API当作完全同等",
+      "把跨平台误解为所有GPU同等支持"
+    ]
+  },
+  "evidence": [
+    {
+      "evidenceId": "q125-evidence-01",
+      "sourceId": "tensorboard-overview",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/tensorboard/get_started",
+      "locator": {
+        "kind": "web-fragment",
+        "sectionTitle": "Get started with TensorBoard",
+        "pageNumber": null
+      },
+      "excerpt": "TensorBoard is a suite of web applications for inspecting and understanding your TensorFlow runs.",
+      "localRelativePath": "data/ai-trainer-content/questions/q125/evidence/tensorboard-overview.txt",
+      "excerptSha256": "sha256:712832620dc8e70571128dbda27ccb42afa59af1b61c02a7fe884f6d0f7c1364",
+      "sourceArtifactSha256": "sha256:a3bd3128695cdc35651b779546107e65ac1e8db0f2269a7f5e7d51093034e080",
+      "retrievedAt": "2026-07-16T10:00:00+08:00",
+      "supportsClaims": [
+        "TensorBoard定位为运行检查与理解工具",
+        "提供多种可视化面板"
+      ],
+      "usageBoundary": "仅支持TensorBoard定位与面板能力。"
+    },
+    {
+      "evidenceId": "q125-evidence-02",
+      "sourceId": "tensorboard-summaries",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/tensorboard/scalars",
+      "locator": {
+        "kind": "web-fragment",
+        "sectionTitle": "Scalars dashboard",
+        "pageNumber": null
+      },
+      "excerpt": "tf.summary APIs write summary data; TensorBoard reads event files from a logdir.",
+      "localRelativePath": "data/ai-trainer-content/questions/q125/evidence/tensorboard-summaries.txt",
+      "usageBoundary": "仅支持日志输入边界。",
+      "excerptSha256": "sha256:419617e21832f30d31692fd0e15a0dc634184e649526db330b14357b6c5a1cb8",
+      "sourceArtifactSha256": "sha256:99dc4037b33c1cb4641e77cae85523efa6b3c4140f054ad5414f23e4610e0147",
+      "retrievedAt": "2026-07-16T10:00:00+08:00",
+      "supportsClaims": [
+        "仅支持日志输入边界。"
+      ]
+    },
+    {
+      "evidenceId": "q125-evidence-03",
+      "sourceId": "tensorboard-graphs",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/tensorboard/graphs",
+      "locator": {
+        "kind": "web-fragment",
+        "sectionTitle": "Graphs dashboard",
+        "pageNumber": null
+      },
+      "excerpt": "The Graphs dashboard helps inspect a TensorFlow model's graph.",
+      "localRelativePath": "data/ai-trainer-content/questions/q125/evidence/tensorboard-graphs.txt",
+      "usageBoundary": "仅支持Graphs条件。",
+      "excerptSha256": "sha256:ab0327d68ef28f011e9452a32bf65c2d1f58b55079e5fe0e1e702a25bcd5ef5f",
+      "sourceArtifactSha256": "sha256:86d8d12c164a288e4cf71d62a3844dcdb8b6b71a4b2512af6a1c1500caada93a",
+      "retrievedAt": "2026-07-16T10:00:00+08:00",
+      "supportsClaims": [
+        "仅支持Graphs条件。"
+      ]
+    },
+    {
+      "evidenceId": "q125-evidence-04",
+      "sourceId": "tensorboard-projector",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/tensorboard/tensorboard_projector_plugin",
+      "locator": {
+        "kind": "web-fragment",
+        "sectionTitle": "Embedding Projector",
+        "pageNumber": null
+      },
+      "excerpt": "visualizes high-dimensional data by projecting embeddings",
+      "localRelativePath": "data/ai-trainer-content/questions/q125/evidence/tensorboard-projector.txt",
+      "usageBoundary": "仅支持Projector功能。",
+      "excerptSha256": "sha256:d3ea39bdc5bdfbc91611cbf90fcae8300039011783ebc19628af73c055ed8be8",
+      "sourceArtifactSha256": "sha256:96a61fd75dc556cc9008a923316ce27b90bbce8f8cd1b2d8b249acb3df8abe5f",
+      "retrievedAt": "2026-07-16T10:00:00+08:00",
+      "supportsClaims": [
+        "仅支持Projector功能。"
+      ]
+    },
+    {
+      "evidenceId": "q125-evidence-05",
+      "sourceId": "tensorboard-profiler",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/tensorboard/tensorboard_profiling_keras",
+      "locator": {
+        "kind": "web-fragment",
+        "sectionTitle": "Profiler",
+        "pageNumber": null
+      },
+      "excerpt": "presents host/device traces and performance information",
+      "localRelativePath": "data/ai-trainer-content/questions/q125/evidence/tensorboard-profiler.txt",
+      "usageBoundary": "仅支持Profiler需先采集。",
+      "excerptSha256": "sha256:56b8f7801f392d704d5c4df07081c9650838d14c94a60c4c949351f2e0ab29f2",
+      "sourceArtifactSha256": "sha256:f01da052b75c2ab000e94a985e2102079d526298755a797674decf66386f9d15",
+      "retrievedAt": "2026-07-16T10:00:00+08:00",
+      "supportsClaims": [
+        "仅支持Profiler需先采集。"
+      ]
+    },
+    {
+      "evidenceId": "q125-evidence-06",
+      "sourceId": "tensorflow-license-platform",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/install",
+      "locator": {
+        "kind": "web-fragment",
+        "sectionTitle": "Install TensorFlow",
+        "pageNumber": null
+      },
+      "excerpt": "Apache License 2.0; support varies by release, platform and hardware",
+      "localRelativePath": "data/ai-trainer-content/questions/q125/evidence/tensorflow-license-platform.txt",
+      "usageBoundary": "支持开源和平台边界，不宣称等同支持。",
+      "excerptSha256": "sha256:4c0b2f2ced6f7f8ea873a0dab0646958de7ac81a397dffaeafad70b2e1018f1b",
+      "sourceArtifactSha256": "sha256:ea446970ee81dafe34985739bbf7df4cf5b2270971ecbb2507c68bd856c9f397",
+      "retrievedAt": "2026-07-16T10:00:00+08:00",
+      "supportsClaims": [
+        "支持开源和平台边界，不宣称等同支持。"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "generatedSource": {
+      "promptVersion": "q125-tensorboard-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q125/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q125/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:785cd1db70e380863bb6d1ef7e87b37c542616409cff19f7d2f623a8bb412edb",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q125-teaching.webp",
+    "publishedWebpSha256": "sha256:1765b9b56570e6c9524d15d115e1eeadabcdc93f343b0680a031e62cdb1c307b",
+    "instructionalSummary": "板书展示训练到日志到TensorBoard及六类面板，并标注开源、多语言和平台/GPU边界。",
+    "conceptBindings": [
+      {
+        "concept": "训练日志到面板",
+        "teachingPurpose": "展示先写summary/event再由TensorBoard读取。",
+        "visualElement": "训练→logdir→TensorBoard箭头流程。"
+      },
+      {
+        "concept": "六类面板",
+        "teachingPurpose": "区分Scalars、Graphs、Histograms、Projector、Images/Text/Audio、Profiler。",
+        "visualElement": "中心dashboard分支面板节点。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.tensorflow.org/tensorboard/get_started",
+          "decision": "rejected",
+          "reason": "官方概览覆盖TensorBoard定位和面板。"
+        }
+      ],
+      "rejectionSummary": "生成图仅作教学组织，不作为事实来源。"
+    },
+    "coursewareSource": null
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "input、analysis 与独立答案哈希一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "题号均为125。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者与复核者身份分离，盲审声明未读取作者分析。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A-D均逐项判定；仅A为TensorBoard可视化优势，B/C/D分别与多语言、Apache开源、跨平台事实相反。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "TensorBoard、summary/event、Graphs、Embedding Projector均含定义、机制、边界与关联概念。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "6份证据均有evidenceId、官方HTTPS来源、定位、摘录及哈希；source-catalog登记一致。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "官方资料支持TensorBoard面板、日志输入、Graphs/Projector/Profiler及Apache2.0与平台/GPU版本边界。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "1600x1000板书绑定训练→logdir→TensorBoard流程及六类面板、开源/多语言/平台边界。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "PNG 1600x1000，sha256:785cd1db70e380863bb6d1ef7e87b37c542616409cff19f7d2f623a8bb412edb；WebP哈希与source-catalog一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "流程箭头、分支面板和比较边界语义准确，未将未记录数据或GPU支持绝对化。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "独立答案、analysis proposed/original/grading及题库sourceAnswer均为A。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "confirmed且无需纠错，原新答案均A。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "未见敏感信息、不安全URL或外部绝对路径。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:3d557f9026656ea822447023f16961e19f2495fe298592cc16d8d28b02d89ef9",
+    "independentAnswerContentHash": "sha256:86ac647ae892b8be4db9a39d622ab27988c101769f7c8f1407d56222f38f1f67",
+    "reviewContentHash": "sha256:a36822ace408f85d724bb365dc57acbb88e0018cf480de2e3f2cbcd8843b35d1",
+    "reviewedContentHash": "sha256:3d557f9026656ea822447023f16961e19f2495fe298592cc16d8d28b02d89ef9",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-16T11:00:00+08:00"
+}

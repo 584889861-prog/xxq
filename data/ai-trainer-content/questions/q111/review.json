@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 111,
+  "inputContentHash": "sha256:fe637b49431d2a48879954fc60921c1c288675b7e07885b0957406e1e181c121",
+  "authorAgent": "author:q111-software-environment-stack-20260716",
+  "reviewerAgent": "reviewer:q111-zero-contact-20260716",
+  "reviewedContentHash": "sha256:f99e708538b5893273a91be224b5dd4ac6dad353ab85d52b76d9ba115215add9",
+  "independentAnswerDocumentHash": "sha256:eeb70b589a04d667ca0ad331444e48aa2a85a974ee9587a5ddf2b05ae4da6ad6",
+  "independentAnswer": "A",
+  "authorProposedAnswer": "A",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "不可变题干、A至D选项和原答案经analysis阶段校验，inputContentHash为sha256:fe637b49431d2a48879954fc60921c1c288675b7e07885b0957406e1e181c121，与输入快照、作者分析及封存盲答一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "输入快照、封存盲答、作者分析、十二条证据、七个证据工件、视觉说明、PNG/WebP资产和本复核文档均绑定第111题，证据ID、目录与发布文件名题号一致。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份author:q111-software-environment-stack-20260716与复核者身份reviewer:q111-zero-contact-20260716不同；复核者在作者内容开放前已封存独立答案A及high置信度，二阶段才读取作者分析。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A软件环境、B数据、C模型、D算法四项均有独立结论、机制和边界。A是操作系统、数据库软件、中间件/运行时/依赖及其他应用软件共同构成的运行条件集合；B是被存储或处理的信息，C是从输入产生输出的系统组件，D是产生规定结果的计算过程或规则。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "软件环境、操作系统、数据库软件、中间件/运行时/依赖库、数据、模型、算法和硬件八组术语均包含定义、机制、边界及关联概念；尤其区分数据库软件与数据库中的数据、被测软件与承载其运行的环境集合。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "十二条证据均登记sourceId、公开HTTPS地址、定位、短摘录、摘录SHA-256、本地工件SHA-256、检索时间、用途边界及支持主张。十二个摘录哈希、七个本地证据工件哈希、catalog路径、catalog工件哈希和answer-fact用途授权全部复算通过；第03条的四行层级摘录另与深圳政府公报附录四原文逐行核对，本地工件也保留同一软件环境下操作系统、数据库系统、应用软件的层级关系。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "深圳市政府公报附录二直接写明软件环境包括操作系统、数据库系统和应用软件，附录四再次把三者列在软件环境下，并将硬件环境另列。国家保密局技术文章把服务器、计算机、网络设备、存储系统归入物理资源，把操作系统、数据库、应用软件归入软件资源。苏州市政府采购文件在软件环境及应用软件运行环境中列出操作系统、数据库管理系统、中间件和开发工具。NIST分别把操作系统界定为承载其他程序且管理硬件的软件平台，把数据界定为信息表示、模型界定为从输入产生输出的系统组件、算法界定为计算过程或规则；这些来源共同支持A且排除B、C、D，作者使用均未越界。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "七组视觉概念绑定覆盖六层运行栈、软件环境边界、硬件与被测对象排除、数据的内容角色、模型与算法职责、四选项映射和单选结论；层级、比较、流程、实体关系、数据关系及箭头均实际出现。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "提示词、PNG源图和正式WebP均存在且可正常解码。PNG与WebP实测均为1600×1000；PNG哈希sha256:9905d3471361430e0951db74b04df123c4e66505958431a5d7ecab1490a3048b，WebP哈希sha256:082000ec76f1d746e4a3e2973cffc11a1d5d49f52fab9343f6841e26e9c2ebfc，与作者声明完全一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "已逐张目视核对修正版源PNG与发布WebP：左侧六层按1硬件、2操作系统、3数据库软件、4中间件/运行时/依赖库、5其他应用软件/外部服务、6被测软件连续编号。青色软件环境括号只覆盖第2至5层，明确排除第1层硬件与第6层被测对象；右侧正确区分数据、模型和算法，底部只有A使用绿色边框、勾和‘正确’标签，中文、箭头及选项均清晰。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "原答案、作者proposedAnswer、作者gradingAnswer、逐项分析、记忆口诀、教学图与封存独立答案均指向A；作者状态为confirmed，本复核answerComparison为agrees，未发生静默纠错或答案漂移。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者完整保留originalAnswer=A，correction.required为false，newAnswer=A，reason为null且evidenceIds为空；本题不改变计分答案，不需要第三方纠错裁决。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "作者分析、证据、提示词和视觉说明只引用公开HTTPS来源与仓库相对路径；未发现脚本注入、敏感凭据、密钥、Cookie、父目录跳转、不安全URL或将生产数据复制到测试环境的危险建议。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "A",
+    "reason": "封存盲答与作者分析独立一致选择A，内容、证据、哈希和视觉门禁全部通过。决定性证据来自深圳市政府公报：附录二直接把操作系统、数据库系统、应用软件写入软件环境括号，附录四又将三者列在软件环境字段下并与硬件环境分列。国家保密局技术文章进一步把服务器、计算机、网络和存储归为物理资源，把操作系统、数据库、应用软件归为软件资源；苏州市政府采购文件则确认应用软件运行环境还可包含中间件和开发工具。NIST术语材料与此边界一致：操作系统是承载其他程序并管理硬件的软件平台，数据是信息表示，模型是从输入产生输出的组件，算法是计算过程或规则，因此B、C、D均不能概括题干所列运行条件集合。修正版板书六层完整，软件环境括号只覆盖第2至5层，排除第1层硬件和第6层被测软件，且仅A标为正确。故本题按A计分，原答案唯一且无需纠错。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-16T06:49:08.7310409+08:00"
+}

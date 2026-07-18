@@ -1,0 +1,19 @@
+Source: TensorFlow API, “tf.Variable”
+Publisher: TensorFlow
+URL: https://www.tensorflow.org/api_docs/python/tf/Variable
+Status: Current official TensorFlow API documentation, v2.16.1 page
+Retrieved: 2026-07-16
+
+[Verbatim evidence — persistent state]
+A variable maintains shared, persistent state manipulated by a program.
+
+[Verbatim evidence — state update]
+After construction, the type and shape of the variable are fixed. The value can be changed using one of the assign methods.
+
+Assigns a new value to the variable.
+
+[Verbatim evidence — Variable as operation input]
+Just like any Tensor, variables created with Variable() can be used as inputs to operations.
+
+[Use boundary]
+The mutable part is the Variable value, changed with assign-family methods while its normal type and shape remain fixed. A Session may execute the update operation in TF1, but execution does not transfer the state-maintenance role from Variable to Session.

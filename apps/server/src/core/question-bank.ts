@@ -34,11 +34,21 @@ const ANSWER_IMAGE_FIELD = 'answerHtml';
 const EXPLANATION_IMAGE_FIELD = 'explanationHtml';
 const OPTION_IMAGE_FIELD_PREFIX = 'option:';
 const QUESTION_IMAGE_PUBLIC_PATH_PREFIX = '/question-images/';
+const IMAGE_TAG_PATTERN = /<img\b[^>]*>/giu;
+const IMAGE_SOURCE_ATTRIBUTE_PATTERN = /(\bsrc\s*=\s*)(?:(["'])([^"']*)\2|([^\s>]+))/giu;
+const IMAGE_SOURCE_SUFFIX_PATTERN = /[?#]/u;
 const ANSWER_CONSTRAINT_PATTERN = /[（(]([^（）()]*?(中文|英文|大小写|缩写|标准术语|全大写|全小写)[^（）()]*)[）)]/u;
 const REFERENCE_ANSWER_PATTERN = /参考答案[：:]\s*([^<\r\n]+)/u;
+const SHA256_CONTENT_HASH_PATTERN = /^sha256:[a-f0-9]{64}$/u;
+const AUDITED_AMBIGUOUS_ANSWER_TEXT = '暂不计分：本题存在尚未解决的疑义。';
+const AUDITED_AMBIGUOUS_ANSWER_HTML = `<p>${AUDITED_AMBIGUOUS_ANSWER_TEXT}</p>`;
 
 export function loadQuestionBankFromFile(fileUrlOrPath: URL | string): QuestionBank {
   const rawContent = readProjectTextFile(fileUrlOrPath);
+  return loadQuestionBankFromText(rawContent);
+}
+
+export function loadQuestionBankFromText(rawContent: string): QuestionBank {
   const rawQuestionBank = normalizeRawQuestionBankPayload(safeJsonParse(rawContent) as RawQuestionBankPayload);
   const questions = rawQuestionBank.questions.map((rawQuestion) => normalizeQuestion(rawQuestion));
   const typeCounts = countQuestionTypes(questions);
@@ -260,30 +270,49 @@ function normalizeHtmlWithImages(html: string, allImages: QuestionImage[], field
 }
 
 function rewriteImageReferences(html: string, images: QuestionImage[]): string {
-  let rewrittenHtml = html;
-  const processedReferences = new Set<string>();
+  const publicPathByImageReference = createPublicPathByImageReference(images);
+  return html.replace(IMAGE_TAG_PATTERN, (imageTag) => imageTag.replace(
+    IMAGE_SOURCE_ATTRIBUTE_PATTERN,
+    (sourceAttribute, attributePrefix: string, quote: string | undefined, quotedSource: string | undefined, unquotedSource: string | undefined) => {
+      const source = quotedSource ?? unquotedSource ?? '';
+      const normalizedSource = normalizeQuestionImageSource(source, publicPathByImageReference);
+      if (normalizedSource === source) {
+        return sourceAttribute;
+      }
+      return quote
+        ? `${attributePrefix}${quote}${normalizedSource}${quote}`
+        : `${attributePrefix}${normalizedSource}`;
+    },
+  ));
+}
 
+function createPublicPathByImageReference(images: QuestionImage[]): ReadonlyMap<string, string> {
+  const publicPathByImageReference = new Map<string, string>();
   for (const image of images) {
-    if (!processedReferences.has(image.relativePath)) {
-      rewrittenHtml = replaceRelativeImageReference(rewrittenHtml, image.relativePath, image.publicPath);
-      processedReferences.add(image.relativePath);
-    }
-    if (!processedReferences.has(image.url)) {
-      rewrittenHtml = rewrittenHtml.split(image.url).join(image.publicPath);
-      processedReferences.add(image.url);
+    for (const imageReference of [image.publicPath, image.relativePath, image.url]) {
+      const normalizedReference = imageReference.trim();
+      if (normalizedReference && !publicPathByImageReference.has(normalizedReference)) {
+        publicPathByImageReference.set(normalizedReference, image.publicPath);
+      }
     }
   }
-
-  return rewrittenHtml;
+  return publicPathByImageReference;
 }
 
-function replaceRelativeImageReference(html: string, relativePath: string, publicPath: string): string {
-  const relativePathPattern = new RegExp(`(?<!/question-)${escapeRegExp(relativePath)}`, 'gu');
-  return html.replace(relativePathPattern, publicPath);
-}
-
-function escapeRegExp(value: string): string {
-  return value.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&');
+function normalizeQuestionImageSource(
+  source: string,
+  publicPathByImageReference: ReadonlyMap<string, string>,
+): string {
+  const normalizedSource = source.trim();
+  const suffixStartIndex = normalizedSource.search(IMAGE_SOURCE_SUFFIX_PATTERN);
+  const sourcePath = suffixStartIndex >= 0
+    ? normalizedSource.slice(0, suffixStartIndex)
+    : normalizedSource;
+  const sourceSuffix = suffixStartIndex >= 0
+    ? normalizedSource.slice(suffixStartIndex)
+    : '';
+  const publicPath = publicPathByImageReference.get(sourcePath);
+  return publicPath ? `${publicPath}${sourceSuffix}` : normalizedSource;
 }
 
 function appendMissingImageTags(html: string, images: QuestionImage[]): string {
@@ -355,6 +384,10 @@ function normalizeReferenceAnswer(rawQuestion: RawQuestion): string {
     return referenceAnswer;
   }
 
+  if (isAuditedAmbiguousQuestion(rawQuestion)) {
+    return '';
+  }
+
   const answerMatch = (rawQuestion.answerHtml ?? rawQuestion.answerText ?? '').match(REFERENCE_ANSWER_PATTERN);
   const extractedReferenceAnswer = answerMatch?.[1]?.trim();
   if (!extractedReferenceAnswer) {
@@ -362,6 +395,19 @@ function normalizeReferenceAnswer(rawQuestion: RawQuestion): string {
   }
 
   return extractedReferenceAnswer;
+}
+
+function isAuditedAmbiguousQuestion(rawQuestion: RawQuestion): boolean {
+  return rawQuestion.referenceAnswer === null
+    && rawQuestion.gradingEligible === false
+    && rawQuestion.contentStatus === 'ambiguous'
+    && rawQuestion.answerText?.trim() === AUDITED_AMBIGUOUS_ANSWER_TEXT
+    && rawQuestion.answerHtml?.trim() === AUDITED_AMBIGUOUS_ANSWER_HTML
+    && typeof rawQuestion.sourceAnswer === 'string'
+    && rawQuestion.sourceAnswer.trim().length > 0
+    && SHA256_CONTENT_HASH_PATTERN.test(rawQuestion.sourceInputContentHash ?? '')
+    && SHA256_CONTENT_HASH_PATTERN.test(rawQuestion.compiledContentHash ?? '')
+    && rawQuestion.options.every((option) => option.isReference !== true);
 }
 
 function extractAnswerConstraint(questionText: string): string | null {

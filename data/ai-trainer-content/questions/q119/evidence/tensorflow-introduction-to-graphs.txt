@@ -1,0 +1,20 @@
+Source: TensorFlow Core, “Introduction to graphs and tf.function”
+Publisher: TensorFlow
+URL: https://www.tensorflow.org/guide/intro_to_graphs
+Status: Current official TensorFlow guide
+Retrieved: 2026-07-16
+
+[Verbatim evidence — eager execution]
+In the previous three guides, you ran TensorFlow eagerly. This means TensorFlow operations are executed by Python, operation by operation, and return results back to Python.
+
+[Verbatim evidence — graph execution]
+Graph execution means that tensor computations are executed as a TensorFlow graph, sometimes referred to as a tf.Graph or simply a "graph."
+
+[Verbatim evidence — graph structure]
+Graphs are data structures that contain a set of tf.Operation objects, which represent units of computation; and tf.Tensor objects, which represent the units of data that flow between operations.
+
+[Verbatim evidence — non-strict execution]
+Graph execution only executes the operations necessary to produce the observable effects.
+
+[Use boundary]
+This guide confirms the current graph representation and contrasts it with eager execution. The question’s answer is the computation structure, not a claim that idiomatic TF2 always requires a user-visible graph before each operation.
