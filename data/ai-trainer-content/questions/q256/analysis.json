@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 256,
+  "inputContentHash": "sha256:1e746b6bb7e989f386d234dd5c232ae02bf8c0bd5f30c10e19bec00e3c46e3c8",
+  "authorAgent": "author:q256-ai-cognitive-loop",
+  "classification": {
+    "chapter": "人工智能基础概念",
+    "knowledgePoint": "人工智能的学习、判断与决策能力",
+    "secondaryChapter": "认知能力与行动输出",
+    "difficulty": "中等",
+    "tags": ["自主学习", "判断", "决策", "执行", "智能行为", "认知闭环", "最佳答案边界"]
+  },
+  "answerDecision": {
+    "originalAnswer": "D",
+    "proposedAnswer": "D",
+    "gradingAnswer": "D",
+    "status": "confirmed",
+    "reason": "在题库的固定三词组合中，自主学习负责从数据和经验中改进，判断负责依据证据形成结论，决策负责在目标和方案之间选择，D完整覆盖这三个认知环节。A缺决策、B缺自主学习、C缺判断；执行属于决策后的行动输出，仍是完整智能系统的一部分，但不是本题所考的三项组合。",
+    "selectionCaveat": "现代AI能力框架通常也把行动或执行列入系统能力；本题选择D是因为课程固定组合最完整，不应理解为执行永远不属于智能行为。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "D",
+      "newAnswer": "D",
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "把三个词放进认知闭环：自主学习负责更新能力，判断负责形成结论，决策负责选择方案；执行是把方案落地的后续输出层，因此本题按固定组合选D。",
+    "reasoningSteps": [
+      "先识别题干问的是训练计算机后具备的典型人类认知行为，而不是要求列出一个智能系统的全部模块。",
+      "自主学习使系统能依据新数据、反馈或经验调整模型和策略，是持续改进的来源。",
+      "判断把观察和证据加工为对状态、类别、风险或真假的结论；决策再结合目标与约束，在候选行动中作选择。",
+      "D按‘学习—判断—决策’形成连续的认知链，三个关键词均在；A用执行替代决策，B缺学习，C缺判断。",
+      "执行并非与AI无关，它把已选方案转成动作，通常位于决策之后；现代官方能力清单也会把acting与learning、reasoning、decision-making并列。",
+      "因此按通常、最直接的单选口径选择D，同时保留边界：本题考固定三词组合，不把‘执行’绝对排除出智能系统。"
+    ],
+    "terminology": [
+      {
+        "term": "自主学习",
+        "definition": "系统利用数据、经验或反馈改进表示、参数或策略的能力。",
+        "mechanism": "训练算法比较预测与目标或奖励信号，更新模型，使后续任务表现逐步改善。",
+        "boundary": "自主不等于没有人类目标、数据治理和安全约束，也不保证模型能在任意新场景可靠学习。",
+        "relatedConcepts": ["机器学习", "在线学习", "强化学习", "反馈"]
+      },
+      {
+        "term": "判断",
+        "definition": "依据观察、规则和证据，对对象状态、类别、真假或风险形成结论。",
+        "mechanism": "系统通过分类、估计、推理或规则匹配，把输入转化为可供选择行动使用的结论。",
+        "boundary": "判断回答‘情况是什么’，不等同于已经决定‘接下来做什么’。",
+        "relatedConcepts": ["推理", "分类", "证据", "风险评估"]
+      },
+      {
+        "term": "决策",
+        "definition": "在给定目标、约束和候选方案下选择行动或策略。",
+        "mechanism": "系统比较效用、成本、风险或长期回报，输出最符合目标的方案。",
+        "boundary": "决策依赖判断结果，但结论相同也可能因目标和约束不同而选择不同方案。",
+        "relatedConcepts": ["规划", "优化", "策略", "效用"]
+      },
+      {
+        "term": "执行",
+        "definition": "把已确定的指令、计划或策略转化为实际动作或系统操作。",
+        "mechanism": "控制器、软件接口或执行机构接收决策输出并作用于环境，随后产生反馈。",
+        "boundary": "执行属于完整智能闭环，但在本题固定三词口径中是决策后的输出层，不能据此否认其智能系统地位。",
+        "relatedConcepts": ["行动", "控制", "执行机构", "反馈闭环"]
+      },
+      {
+        "term": "认知闭环",
+        "definition": "从感知和学习，经判断、决策、行动，再由结果反馈持续改进的循环结构。",
+        "mechanism": "环境数据进入模型，推理与规划产生动作，动作结果被重新观测并用于更新知识或策略。",
+        "boundary": "真实系统可能并行或迭代运行这些环节，板书中的线性顺序是便于理解的抽象。",
+        "relatedConcepts": ["感知—决策—行动", "反馈控制", "智能体", "规划"]
+      },
+      {
+        "term": "智能体",
+        "definition": "能够感知环境、形成内部状态并采取行动以实现目标的人工系统。",
+        "mechanism": "智能体利用感知、学习、推理、规划、决策和行动模块与环境循环交互。",
+        "boundary": "具备某些模块不代表系统拥有人的意识或全部通用智能。",
+        "relatedConcepts": ["理性智能体", "环境", "目标", "行动"]
+      }
+    ],
+    "optionAnalyses": [
+      {"optionKey": "A", "conclusion": "incorrect", "reason": "包含自主学习和判断，但从判断直接跳到执行，缺少在目标与方案之间作选择的决策环节。"},
+      {"optionKey": "B", "conclusion": "incorrect", "reason": "包含判断、决策和执行，却缺少通过数据与经验持续改进的自主学习能力。"},
+      {"optionKey": "C", "conclusion": "incorrect", "reason": "包含学习、决策和执行，但缺少先依据证据形成状态结论的判断环节。"},
+      {"optionKey": "D", "conclusion": "correct", "reason": "自主学习、判断、决策依次覆盖能力更新、结论形成和方案选择，是本题课程口径下最完整的三项组合。"}
+    ],
+    "relatedKnowledgePoints": ["机器学习", "推理与判断", "决策与规划", "智能体", "感知—决策—行动", "反馈控制", "强化学习"],
+    "commonPitfalls": [
+      "看到‘执行’是现实系统必要环节，就忽略题目考的是固定三词组合。",
+      "把判断和决策当成同义词：前者形成结论，后者选择方案。",
+      "只数三个词是否都像AI能力，不检查每个选项缺失的认知环节。",
+      "把自主学习理解为完全无人设定目标、数据或安全边界。",
+      "把板书的顺序当成所有AI系统都必须严格串行运行。"
+    ],
+    "memoryAid": "先学会，再看清，后决定；决定之后才执行。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q256-evidence-01",
+      "sourceId": "tup-ai-marketing-capabilities-q256",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/094241-01.pdf",
+      "locator": {"kind": "page", "pageNumber": 2, "sectionTitle": "人工智能的定义与能力"},
+      "excerpt": "人工智能是指用人工的方法在智能机器上实现类似于人类智能的行为，包括感知识别、学习思考、判断证明、推理设计、规划行动等。",
+      "excerptSha256": "sha256:dd60872035dffcbf34bd2066e6c30a66f47855e071001420d528a6fc2cb48663",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T10:55:00+08:00",
+      "usageBoundary": "用于说明学习、判断、规划行动属于可区分的能力层；教材未逐字给出本题固定三词答案，最终仍按题干通常口径选择。",
+      "supportsClaims": ["学习和判断属于AI典型认知行为", "规划行动与结论形成可以分层理解"]
+    },
+    {
+      "evidenceId": "q256-evidence-02",
+      "sourceId": "nasa-ai-capabilities-q256",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.nasa.gov/what-is-artificial-intelligence/",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "Defining Artificial Intelligence"},
+      "excerpt": "Any artificial system designed to act rationally, including an intelligent software agent or embodied robot that achieves goals using perception, planning, reasoning, learning, communicating, decision-making, and acting.",
+      "excerptSha256": "sha256:6fee76945feb88a57c67a56f74ca50fe8aef70023dc308514f0ef077501adb78",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T10:55:00+08:00",
+      "usageBoundary": "用于以现代官方口径区分learning、reasoning、decision-making与acting；不用于宣称执行不是智能行为。",
+      "supportsClaims": ["学习、推理判断、决策和行动是可区分环节", "执行可以属于完整AI能力框架"]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {"concept": "学习—判断—决策认知链", "teachingPurpose": "建立D所覆盖的三个核心环节。", "visualElement": "环境输入、自主学习、判断推理、决策规划、执行行动和反馈构成的带箭头闭环。"},
+      {"concept": "四选项缺环", "teachingPurpose": "用结构而非死记排除A、B、C。", "visualElement": "A缺决策、B缺自主学习、C缺判断的红色断链与D绿色完整链。"},
+      {"concept": "判断、决策与执行区别", "teachingPurpose": "解决三个近义词混淆。", "visualElement": "证据秤、路线分叉和机械臂三张机制卡。"},
+      {"concept": "执行的现代边界", "teachingPurpose": "避免把考试组合绝对化。", "visualElement": "橙色行动输出层与包含感知、学习、推理、规划、决策、行动的边界卡。"}
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {"sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/094241-01.pdf", "decision": "rejected", "reason": "教材能提供能力词义，但没有四选项缺环和反馈闭环的整合图。"},
+        {"sourceUrl": "https://www.nasa.gov/what-is-artificial-intelligence/", "decision": "rejected", "reason": "官方网页能说明现代能力边界，但没有中文板书式判断、决策、执行机制对比。"}
+      ],
+      "rejectionSummary": "权威资料负责能力边界，生成板书把认知链、四选项缺环、三个近义词和现代行动边界组合成一张教学图。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q256/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q256/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:66d094f5af9ddf9003ed1aadb82be3cc6200c27c250c0f652f4620a179bf303f",
+      "requiredStructures": ["flow", "comparison", "process", "relationships", "arrows"]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q256-teaching.webp",
+    "publishedWebpSha256": "sha256:eb7c84f4201246b9952d9c3cb26b0d26f6fb75cdfb5e6dc90c4a47e4ef124b0f",
+    "instructionalSummary": "用认知反馈闭环和四选项断链说明D最完整，并明确执行是决策后的行动层而不是被排除出AI。"
+  },
+  "createdAt": "2026-07-18T12:10:00+08:00"
+}

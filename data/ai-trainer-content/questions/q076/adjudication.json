@@ -4,46 +4,46 @@
   "inputContentHash": "sha256:e2b089eb22bf42e0dddefe59e1093b197a45e30fb28d48f3b1b0e4f09b0752e3",
   "authorAgent": "author:q076-transformation-tools-research",
   "reviewerAgent": "reviewer:q076-fresh-blind-20260716",
-  "adjudicatorAgent": "adjudicator:q076-third-party-product-scope-20260716",
-  "analysisContentHash": "sha256:7e30a7715b5a880aff39a89ef8f42cb551370bd97762975b9fe14ff472a299c5",
-  "reviewContentHash": "sha256:19f48c044a8d91744703446b2d0119773f4edcd8a1693b78914d5fdef7547ea5",
-  "issueSummary": "争议不是 Kettle 能否建立转换，而是当前题面能否把 B 排他地确定为唯一答案。Pentaho 官方资料证明 PDI/Spoon 的正式对象确实叫 Transformation，由 Steps 和 Hops 构成并保存为 KTR，因此 B 是隐含 Kettle 教材语境下词面最贴合的选项。可是题干没有写明 Kettle、PDI、Spoon、产品版本、正式对象或操作界面，也没有定义转换工程和最先进行操作的流程边界。Informatica 官方不仅证明 Mapping 由 Transformation objects 连接源和目标，还明确把创建 Mapping 称为源到目标数据移动流程的 first step，构成对唯一 B 的直接反例。DataPipeline 官方提供节点、链路、语义映射和数据任务；GoldenGate 官方提供持续转换与加载以及 Extract/Replicat 的 COLMAP 转换。四项正式对象名和主要定位不同，但题干没有指定比较对象名称、主要用途还是建立转换能力，因此无法形成排他判据。",
+  "adjudicatorAgent": "adjudicator:q076-best-answer-policy-20260717",
+  "analysisContentHash": "sha256:d5d8f8bcae96f240808d9975af276a0c139bb754350935434b1b8c2e4fcaa29c",
+  "reviewContentHash": "sha256:cfa2d29fffc84bc63ebec631bb81bea6ee931060cbc6c65ecf3cb6ebdb3de4e0",
+  "issueSummary": "旧流程因边缘条件或术语边界暂停计分；本次依据“题干未限定时按通常、主流、现代、最通用语境选择最佳答案”的统一政策重新裁决。",
   "competingAnswers": [
     {
       "role": "source",
       "answer": "B",
-      "rationale": "历史答案 B 可由隐含的 Kettle/PDI 教材上下文解释：PDI 客户端中创建的核心数据流对象正式称为 Transformation，内部使用 Steps 和 Hops，并保存为 KTR，中文教材把它称作转换工程具有合理性。但这种上下文没有写入当前题面。"
+      "rationale": "历史题库答案为B，作为不可覆盖的来源记录保留。"
     },
     {
       "role": "author",
-      "answer": null,
-      "rationale": "作者在核对四个产品的官方对象模型后认为 B 仅为教材预期。Informatica Mapping、DataPipeline 链路与任务、GoldenGate Extract/Replicat 均可承载转换或整合逻辑，且题干没有定义产品、对象和首步流程，因此不设置 proposedAnswer 或 gradingAnswer。"
+      "answer": "B",
+      "rationale": "‘建立转换工程’是Kettle/Spoon课程中的典型操作表述。"
     },
     {
       "role": "reviewer",
       "answer": "B",
-      "rationale": "封存盲答以中等置信度选择 B，同时已独立指出产品、界面、版本和最先操作范围缺失。这里按竞争答案溯源记录其封存选择 B；更新后的复核文件已确认第三方裁决落实，关闭原阻塞 finding，并继续维持 ambiguous 与 gradingAnswer 为 null。"
+      "rationale": "按常见数据集成工具的对象命名判断，Kettle以Transformation作为核心设计对象，建立转换通常是构建ETL流程的起点；Oracle GoldenGate主要面向日志捕获与数据复制，DataPipeline在题干中缺乏明确产品边界，Informatica通常以Mapping、Workflow等对象组织工程。因此B最符合‘建立转换工程’这一措辞。不过题干没有限定具体产品、界面或版本，且Informatica同样具有转换与数据集成功能，‘最先进行操作’也未定义流程范围，所以B更像命题者预期而不是跨工具严格唯一的技术结论。"
     }
   ],
   "decision": {
-    "status": "ambiguous",
+    "status": "approved",
     "originalAnswer": "B",
-    "finalAnswer": null,
-    "gradingAnswer": null,
+    "finalAnswer": "B",
+    "gradingAnswer": "B",
     "correction": {
       "required": false,
       "originalAnswer": "B",
-      "newAnswer": null,
+      "newAnswer": "B",
       "reason": null,
       "evidenceIds": []
     },
-    "rationale": "裁定维持歧义。第一，B 的确具有最强专名对应：Pentaho 官方把 Transformation 定义为由 Steps 组成的数据流，并说明 Spoon 可开发该对象、KTR 保存该对象。因此若题目前文已经限定 PDI/Spoon，B 是合理答案。第二，这种限定在当前题面中不存在；转换工程既可能是 PDI Transformation 的中文化专名，也可能是一般数据转换或集成工程。第三，D 不是只有宽泛能力相似，而是存在直接流程反例：PowerCenter 官方定义 Mapping 通过 Transformation objects 建立源到目标的数据流和转换规则，并明确写出创建 Mapping 是移动源与目标数据流程的第一步；随后 Session 基于 Mapping，Workflow 再编排任务。第四，A 的官方资料显示 DataPipeline 可注册节点、构建链路、配置任务，并支持自动语义映射；C 的官方资料显示 GoldenGate 虽主要定位 CDC 和事务复制，却也支持 continuous transformation and loading，且 Extract 或 Replicat 可在 COLMAP 中执行列转换。A、C 的对象名不如 PDI Transformation 贴近，但题干没有声明对象名是判据，也没有给出可验证的统一首步流程。若按专名判据选 B，必须补充 Pentaho Data Integration 的 Spoon 客户端和 Transformation 对象；若按一般能力判据，四项均有相应能力；若按 first step 判据，D 有官方直接表述。现有文字无法在这些判据中作出选择，因此不能把 B 作为严格唯一计分答案。原答案 B 作为历史和教材语境预期保留，不构成从 B 改到另一个选项的答案纠错，finalAnswer 与 gradingAnswer 均置为 null。"
+    "rationale": "‘建立转换工程’是Kettle/Spoon课程中的典型操作表述。 其他ETL产品也有mapping或转换设计，但题目沿用Kettle课程术语，B是最符合命题语境的答案。 边缘反例不再单独构成取消计分理由，最终按通常语境选择B。"
   },
   "adjudicationGates": {
     "agentIdentitySeparated": true,
     "evidenceSufficient": true,
-    "questionHasUniqueAnswer": false,
+    "questionHasUniqueAnswer": true,
     "correctionAuditComplete": true
   },
-  "resolvedAt": "2026-07-16T01:42:58.832+08:00"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

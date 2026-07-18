@@ -1,0 +1,319 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 246,
+  "inputContentHash": "sha256:48cbf6341e96c245099cd6fb8d14afa7643aacbc112ac1aa9b970540e92e0920",
+  "authorAgent": "author:q246-second-speaker-invalid",
+  "reviewerAgent": "reviewer:q246-blind-agent",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "A",
+  "authorAnswer": "A",
+  "reviewerAnswer": "A",
+  "finalAnswer": "A",
+  "gradingAnswer": "A",
+  "correction": {
+    "required": false,
+    "originalAnswer": "A",
+    "newAnswer": "A",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "selectionCaveat": "会议、电话或明确的多说话人任务可启用说话人分离并分别标注；题干没有该任务前提，不能把C当作普通单人样本的默认处理。",
+  "classification": {
+    "chapter": "语音数据质检",
+    "knowledgePoint": "单人语音样本的第二说话人污染",
+    "secondaryChapter": "说话人纯度、串音、重叠与说话人分离",
+    "difficulty": "容易",
+    "tags": [
+      "单人语音",
+      "第二说话人",
+      "说话人纯度",
+      "串音",
+      "重叠语音",
+      "无效样本",
+      "speaker diarization"
+    ]
+  },
+  "explanation": {
+    "examPoint": "先识别任务边界：普通单人样本中可辨第二人语音是说话人污染，不是普通背景噪声，应拒收。",
+    "reasoningSteps": [
+      "题干只给出一句语音，没有会议、电话或多说话人标注等特殊任务说明，因此按通常单人语音样本判断。",
+      "检查时间轴可发现主说话人之外又出现第二人的可辨词语，片段中的说话人数变为2。",
+      "若只写主说话人，第二人的词没有文本对应；若只写第二人，则会漏掉主说话人。",
+      "把两人内容直接连在一起仍缺少说话人归属，也改变了单人样本的数据结构。",
+      "多说话人语料需要另行启用说话人分离，为每段或每个词附加Speaker 1/2标签。",
+      "本题不具备该前提，所以普通单人语料的最合适处理是A判无效。"
+    ],
+    "terminology": [
+      {
+        "term": "单人语音样本",
+        "definition": "一个音频片段只包含一个目标说话人的可辨语音，并配一份对应文本或标签。",
+        "mechanism": "采集和质检控制说话人数、音频清晰度及音文一致，使模型学习稳定的一对一映射。",
+        "boundary": "环境声可以存在但不得遮挡目标内容；可辨的第二人词语不是普通无语义噪声。",
+        "relatedConcepts": [
+          "ASR语料",
+          "音文一致",
+          "目标说话人",
+          "样本纯度"
+        ]
+      },
+      {
+        "term": "第二说话人污染",
+        "definition": "目标说话人之外的另一人语音进入本应为单人的音频片段。",
+        "mechanism": "第二人的可辨词语与主语音在时间上串入或重叠，导致单一文本无法忠实覆盖全部内容。",
+        "boundary": "只有咳嗽、脚步或不可辨远声等非目标声音时，应按背景噪声规则另行评估。",
+        "relatedConcepts": [
+          "串音",
+          "背景对话",
+          "非目标说话人",
+          "拒收"
+        ]
+      },
+      {
+        "term": "说话人纯度",
+        "definition": "片段中可辨语音是否只来自预期的单一目标说话人。",
+        "mechanism": "人工听辨或说话人检测模型统计说话人数、变化位置和重叠区，形成质检结论。",
+        "boundary": "它是任务质量概念，不是统一的百分比阈值；具体接受标准由数据项目规定。",
+        "relatedConcepts": [
+          "speaker count",
+          "单说话人窗口",
+          "质检",
+          "数据一致性"
+        ]
+      },
+      {
+        "term": "串音与重叠语音",
+        "definition": "串音是另一人语音被录入目标通道；重叠语音是两个或更多说话人在同一时间段发声。",
+        "mechanism": "串音可前后插入，也可与主语音同时出现；重叠使声学特征和词归属更难分离。",
+        "boundary": "第二人先后出现也会破坏单人纯度，不必等到两人同时说话才判定问题。",
+        "relatedConcepts": [
+          "cross-talk",
+          "overlap",
+          "混合语音",
+          "说话人变化"
+        ]
+      },
+      {
+        "term": "说话人分离（speaker diarization）",
+        "definition": "检测音频中说话人何时变化，并把词或时间段归属到不同说话人标签的技术。",
+        "mechanism": "提取说话人特征、聚类或分类语音段，再输出Speaker 1、Speaker 2等标签。",
+        "boundary": "分离回答‘谁在何时说’，不等于从混合波形中完全恢复每个人的独立干净音轨。",
+        "relatedConcepts": [
+          "说话人识别",
+          "分段",
+          "聚类",
+          "多说话人转写"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "correct",
+        "reason": "在通常单人语音任务中，可辨第二人语音破坏一个片段、一个说话人、一个文本的结构，应拒收。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "只写主说话人会让第二人的可辨词语没有文本对应，造成音频与标签不一致。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "两人内容都写需要明确的多说话人任务和说话人标签；题干没有该前提，普通拼接文本无法表示归属。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "只写第二人会遗漏主说话人的主要语音，信息缺失更严重。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "单人ASR语料",
+      "目标说话人",
+      "第二说话人",
+      "音文一致",
+      "串音",
+      "重叠语音",
+      "说话人数检测",
+      "说话人纯度",
+      "speaker diarization",
+      "多说话人转写"
+    ],
+    "commonPitfalls": [
+      "把可辨第二人词语当成普通背景噪声，忽略它携带独立语言内容。",
+      "只写主说话人，以为忽略第二人就能恢复单人样本。",
+      "把两人的文字直接拼接，却没有说话人标签和时间归属。",
+      "认为只有两人同时说话才算污染，忽略第二人在句尾先后串入也会破坏纯度。",
+      "因为存在说话人分离技术，就默认所有项目都应保留多说话人片段。"
+    ],
+    "memoryAid": "单人样本混入第二人就拒收；多人任务要分离并分角色标注。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q246-evidence-01",
+      "sourceId": "mozilla-commonvoice-single-speaker-q246",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.mozillafoundation.org/en/blog/guidance-for-splinter-datasets-on-mcv/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Background Noise"
+      },
+      "excerpt": "It is important that in an audio recording, you can only hear one person speaking distinct words.",
+      "excerptSha256": "sha256:c497c809d2e59e56855f19b705754150ea1a7385ba5bbaa9297fed6cfc8729ba",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T08:30:00+08:00",
+      "usageBoundary": "Mozilla指南面向Common Voice类单人ASR数据；用于通常单人样本口径，不代表会议或电话任务。",
+      "supportsClaims": [
+        "单人录音只应听到一人说清晰词语",
+        "可辨背景对话会干扰模型训练"
+      ]
+    },
+    {
+      "evidenceId": "q246-evidence-02",
+      "sourceId": "google-speaker-diarization-q246",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://docs.cloud.google.com/speech-to-text/docs/multiple-voices",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Speaker diarization"
+      },
+      "excerpt": "This feature, called speaker diarization, detects when speakers change and labels by number the individual voices detected in the audio.",
+      "excerptSha256": "sha256:3e306aa8adae2111f2ac0ea9bff9852fb5ac591d731c452a44167f04757bf2a0",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T08:30:00+08:00",
+      "usageBoundary": "Google文档说明多说话人是独立配置和输出结构；不把它反推为普通单人样本必须保留。",
+      "supportsClaims": [
+        "多说话人音频需要检测说话人变化",
+        "多说话人转写应附说话人标签"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "第二说话人污染",
+        "teachingPurpose": "看见主语音之外的可辨词如何进入同一通道。",
+        "visualElement": "Speaker 1蓝色时间轴、Speaker 2红色串入/重叠和混合波形。"
+      },
+      {
+        "concept": "说话人纯度检测",
+        "teachingPurpose": "把speaker_count=2与单人样本拒收规则连接。",
+        "visualElement": "检测卡和purity曲线未通过→Reject。"
+      },
+      {
+        "concept": "单人质检决策",
+        "teachingPurpose": "区分普通不可辨噪声与可辨第二人语音。",
+        "visualElement": "左侧只听到一人？以及环境声/第二人语音分支树。"
+      },
+      {
+        "concept": "单人与多人任务边界",
+        "teachingPurpose": "理解A为何正确、C为何需要题干未给的任务前提。",
+        "visualElement": "底部单人ASR拒收链与多人speaker diarization保留链。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.mozillafoundation.org/en/blog/guidance-for-splinter-datasets-on-mcv/",
+          "decision": "rejected",
+          "reason": "指南只有文字要求，没有双说话人时间轴、重叠波形和选项决策图。"
+        },
+        {
+          "sourceUrl": "https://docs.cloud.google.com/speech-to-text/docs/multiple-voices",
+          "decision": "rejected",
+          "reason": "产品文档侧重API配置，不能直接教学单人拒收与多人保留的对照。"
+        }
+      ],
+      "rejectionSummary": "检索资料承担单说话人要求和多人分离定义，另生成双轨波形与任务边界原创板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q246/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q246/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:8d6a2662f0a8a3aa415e16f95054726232ff7dde6aa5d1fa96f2909e474b3882",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "hierarchy",
+        "entities",
+        "data-relationship",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q246-teaching.webp",
+    "publishedWebpSha256": "sha256:59b52feabe2e90e90beacca41229d4f3c78ebe8728d3dbc7e466977773b8d2d2",
+    "instructionalSummary": "用双说话人时间轴、纯度检测、质检决策树和单人/多人任务对照说明A。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "题库、作者稿和封存盲答均绑定第246题同一输入哈希。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "A无效、B只写主说话人、C两人都写、D只写第二人与原题一致。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "盲答先封存，作者完成后由另一独立代理复核单人/多人任务边界。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "四项均按音文一致、说话人归属和任务结构逐项分析。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "单人样本、第二说话人、纯度、串音/重叠和diarization均有定义、机制与边界。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "Mozilla与Google来源均有URL、章节、摘录、哈希和任务边界。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "Mozilla直接支持单录音只听到一人；Google说明多人音频需独立说话人标签。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "双说话人时间轴、混合波形、纯度检测、决策树和任务对照均绑定图示。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "源图sha256:8d6a2662f0a8a3aa415e16f95054726232ff7dde6aa5d1fa96f2909e474b3882与WebP sha256:59b52feabe2e90e90beacca41229d4f3c78ebe8728d3dbc7e466977773b8d2d2匹配。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "第二人先后串入是题干主情形，小段重叠和cross-talk仅作相邻知识扩展，不改变A。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "原答案、作者答案、盲答、板书和计分答案均为A。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "维持原答案A；多人任务只作为题干未给的相邻任务边界。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "板书使用合成示意波形和虚构语句，不含真实录音或个人信息。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:2477274252e0aa7e68e96f49ad4e33d1c15aeded9aabcd2ee942cf8f0701aa5e",
+    "independentAnswerContentHash": "sha256:21f0fadd80f793e06b4e0972d29d1ab817119248afa73fc76e339654a0eb1a7b",
+    "reviewContentHash": "sha256:f987976c32acb02c8bc39749472cef4631a2e48d7e3cdde5d3daa5baa957fb31",
+    "reviewedContentHash": "sha256:2477274252e0aa7e68e96f49ad4e33d1c15aeded9aabcd2ee942cf8f0701aa5e",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-18T09:00:00+08:00"
+}

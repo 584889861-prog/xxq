@@ -106,38 +106,6 @@ export function savePracticeSettings(practiceSettings: PracticeSettings): void {
   }));
 }
 
-export function createPracticeSettingsSummaryItems(practiceSettings: PracticeSettings, isSpeechSupported: boolean): string[] {
-  const summaryItems = [`每组 ${normalizePracticeBatchSize(practiceSettings.batchSize)} 题`];
-  if (practiceSettings.autoAdvanceOnCorrect) {
-    summaryItems.push('答对自动下一题');
-  }
-  if (practiceSettings.revealAnswerOnWrong) {
-    summaryItems.push('答错显示解析');
-  }
-  if (practiceSettings.celebrationEffectsEnabled) {
-    summaryItems.push('答对烟花');
-  }
-  if (practiceSettings.successSoundEnabled) {
-    summaryItems.push('胜利提示音');
-  }
-  if (!isSpeechSupported) {
-    summaryItems.push('语音不可用');
-    return summaryItems;
-  }
-
-  const speechSummaryItems: string[] = [];
-  if (practiceSettings.autoReadQuestion) {
-    speechSummaryItems.push('自动读题');
-  }
-  if (practiceSettings.revealAnswerOnWrong && practiceSettings.autoReadExplanationOnWrong) {
-    speechSummaryItems.push('错题读解析');
-  }
-  if (speechSummaryItems.length > 0) {
-    summaryItems.push(speechSummaryItems.join('、'));
-  }
-  return summaryItems;
-}
-
 export function normalizePracticeBatchSize(value: unknown): number {
   const numericValue = typeof value === 'number' ? value : Number(value);
   if (!Number.isFinite(numericValue)) {

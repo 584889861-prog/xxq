@@ -1,8 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  createStructuredExplanationDisplayModel,
-  createStructuredExplanationReviewPresentation,
-} from './structuredExplanation';
+import { createStructuredExplanationDisplayModel } from './structuredExplanation';
 import { createStructuredExplanation } from '../testFixtures/structuredExplanation';
 
 describe('structuredExplanation display model', () => {
@@ -13,8 +10,15 @@ describe('structuredExplanation display model', () => {
   it('normalizes text and sorts option analysis by option key without changing reasoning order', () => {
     const displayModel = createStructuredExplanationDisplayModel(createStructuredExplanation(), true);
 
-    expect(displayModel?.coreConclusion).toBe('应选择 B');
+    expect(displayModel?.examPoint).toBe('区分职业伦理原则');
     expect(displayModel?.optionAnalysis.map((option) => option.optionKey)).toEqual(['A', 'B', 'C', 'D']);
+    expect(displayModel?.answerDecision).toEqual({
+      sourceAnswer: 'B',
+      gradingAnswer: 'B',
+      status: 'confirmed',
+      reason: '题干描述的是诚实守信原则。',
+      selectionCaveat: null,
+    });
     expect(displayModel?.reasoningSteps).toEqual(['先识别职业伦理边界', '再比较四个选项']);
     expect(displayModel?.relatedKnowledge).toEqual(['职业伦理', '可信 AI']);
   });
@@ -54,42 +58,37 @@ describe('structuredExplanation display model', () => {
     expect(createStructuredExplanationDisplayModel(explanation, true)?.visual.assetPublicPath).toBeNull();
   });
 
-  it('approves a review only when the independent analysis anchor matches and all review gates pass', () => {
-    const explanation = createStructuredExplanation();
-
-    expect(explanation.contentHash).not.toBe(explanation.analysisContentHash);
-    expect(createStructuredExplanationReviewPresentation(explanation)).toEqual({
-      answerStatusLabel: '原答案已核验',
-      detail: '答案、选项、术语、证据与教学图均已完成独立复核。',
-      label: '独立复核通过',
-      tone: 'success',
-    });
-
-    explanation.review.evidenceVerified = false;
-    expect(createStructuredExplanationReviewPresentation(explanation).label).toBe('复核记录待校验');
-  });
-
-  it('does not claim review approval when the analysis anchor is missing or inconsistent', () => {
-    const explanation = createStructuredExplanation();
-    explanation.review.reviewedContentHash = `sha256:${'b'.repeat(64)}`;
-
-    expect(createStructuredExplanationReviewPresentation(explanation)).toEqual({
-      answerStatusLabel: '原答案已核验',
-      detail: '复核记录与当前解析版本不一致，暂不标记为通过。',
-      label: '复核记录待校验',
-      tone: 'warning',
-    });
-
-    delete explanation.analysisContentHash;
-    explanation.review.reviewedContentHash = `sha256:${'a'.repeat(64)}`;
-    expect(createStructuredExplanationReviewPresentation(explanation).label).toBe('复核记录待校验');
-  });
-
-  it('keeps raw agent identities out of the product display model', () => {
+  it('keeps internal review metadata out of the product display model', () => {
     const displayModel = createStructuredExplanationDisplayModel(createStructuredExplanation(), true);
 
-    expect(displayModel?.review).not.toHaveProperty('authorAgent');
-    expect(displayModel?.review).not.toHaveProperty('reviewerAgent');
-    expect(displayModel?.review.label).toBe('独立复核通过');
+    expect(displayModel).not.toHaveProperty('review');
+    expect(displayModel).not.toHaveProperty('coreConclusion');
+    expect(displayModel?.answerDecision).not.toHaveProperty('independentAnswer');
+  });
+
+  it('keeps the no-scoring decision for ambiguous questions', () => {
+    const explanation = createStructuredExplanation();
+    explanation.answerDecision = {
+      sourceAnswer: 'D',
+      gradingAnswer: null,
+      status: 'ambiguous',
+      reason: 'B 与 D 同时成立，无法形成唯一答案。',
+    };
+
+    expect(createStructuredExplanationDisplayModel(explanation, true)?.answerDecision).toEqual({
+      sourceAnswer: 'D',
+      gradingAnswer: null,
+      status: 'ambiguous',
+      reason: 'B 与 D 同时成立，无法形成唯一答案。',
+      selectionCaveat: null,
+    });
+  });
+
+  it('keeps the best-answer caveat separate from a normal scoring decision', () => {
+    const explanation = createStructuredExplanation();
+    explanation.answerDecision.selectionCaveat = 'C 在管理岗位可成立，但普通标注员通常不以管理能力为基础要求。';
+
+    expect(createStructuredExplanationDisplayModel(explanation, true)?.answerDecision.selectionCaveat)
+      .toBe('C 在管理岗位可成立，但普通标注员通常不以管理能力为基础要求。');
   });
 });

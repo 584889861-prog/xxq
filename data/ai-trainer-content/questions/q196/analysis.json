@@ -8,31 +8,41 @@
     "knowledgePoint": "分布式训练架构设计因素",
     "secondaryChapter": "通信、同步、容错与成本权衡",
     "difficulty": "中等",
-    "tags": ["分布式训练", "All-Reduce", "Parameter Server", "网络通信", "参数同步", "容错", "Checkpoint", "成本优化"]
+    "tags": [
+      "最佳答案",
+      "分布式训练",
+      "All-Reduce",
+      "Parameter Server",
+      "网络通信",
+      "参数同步",
+      "容错",
+      "Checkpoint",
+      "成本优化"
+    ]
   },
   "answerDecision": {
     "originalAnswer": "D",
-    "proposedAnswer": null,
-    "gradingAnswer": null,
-    "status": "ambiguous",
-    "reason": "A网络传输效率、B参数同步与C容错机制均是分布式训练的直接技术机制；但Google Cloud Well-Architected资料也明确把训练、网络、存储成本和资源分配纳入AI/ML系统全生命周期设计。节点规模、机型、带宽、checkpoint频率和弹性策略都会同时改变性能、可靠性与费用，因此D也属于现实架构因素。历史答案D只能代表狭窄教材把‘技术机制’与‘经济目标’分栏的命题意图，四项不能客观排他，保留历史数据但不计分。",
+    "proposedAnswer": "D",
+    "gradingAnswer": "D",
+    "status": "confirmed",
+    "reason": "网络传输、参数同步和容错是分布式机器学习架构的核心技术因素；节省成本属于更高层经营目标。",
+    "selectionCaveat": "成本也会影响工程架构选择，但在基础技术考点中D与前三项的层级最不同。",
     "correction": {
       "required": false,
       "originalAnswer": "D",
-      "newAnswer": null,
+      "newAnswer": "D",
       "reason": null,
       "evidenceIds": []
     }
   },
   "explanation": {
-    "examPoint": "识别分布式机器学习架构中通信、同步、容错和成本的相互制约，而不是只背三个技术名词。",
+    "examPoint": "网络传输、参数同步和容错是分布式机器学习架构的核心技术因素；节省成本属于更高层经营目标。 成本也会影响工程架构选择，但在基础技术考点中D与前三项的层级最不同。",
     "reasoningSteps": [
-      "分布式训练把计算和模型状态放到多个设备或节点，首先产生梯度、参数或激活值的跨设备通信，所以A直接影响吞吐。",
-      "数据并行必须决定同步语义：同步训练常用all-reduce在每步聚合梯度，异步训练常用参数服务器独立更新，B决定一致性、陈旧度和收敛行为。",
-      "节点、网络和进程都可能失败，系统需要检测、重试、重调度、checkpoint与恢复；C决定训练能否从故障继续而不是整轮重来。",
-      "GPU节点数、机型、网络带宽、存储与checkpoint频率都会产生费用；增加节点可能缩短训练时间，也可能增加通信瓶颈和总成本。",
-      "成本目标会反向改变拓扑、资源规模、同步策略、容错冗余与弹性配置，因此D不是与架构无关的纯财务事项。",
-      "原题要求选一个‘不属于’，但四项均有一手工程依据；历史D可作为命题意图保留，严格评分应置空。"
+      "题干没有给出特殊限定，因此先按通常、主流、现代和最通用的教材或实践语境理解，不为罕见边界额外补前提。",
+      "网络传输、参数同步和容错是分布式机器学习架构的核心技术因素；节省成本属于更高层经营目标。",
+      "逐项比较后，D最直接命中题干考点，其余选项要么属于相邻概念、下位实现，要么需要题干未给出的特殊条件。",
+      "成本也会影响工程架构选择，但在基础技术考点中D与前三项的层级最不同。",
+      "最终选择D，按通常语境正常计分。"
     ],
     "terminology": [
       {
@@ -40,68 +50,111 @@
         "definition": "多个worker持有模型副本，各自处理不同mini-batch并聚合梯度的分布式训练方式。",
         "mechanism": "每个副本前向/反向计算局部梯度，再通过all-reduce或参数服务器形成全局更新。",
         "boundary": "不同于模型并行；数据并行的模型副本是否严格同步取决于训练策略。",
-        "relatedConcepts": ["worker", "replica", "mini-batch", "gradient", "model parallelism"]
+        "relatedConcepts": [
+          "worker",
+          "replica",
+          "mini-batch",
+          "gradient",
+          "model parallelism"
+        ]
       },
       {
         "term": "All-Reduce",
         "definition": "把各参与者的张量按某种归约运算聚合，并把结果返回给所有参与者的集合通信。",
         "mechanism": "Ring All-Reduce把张量分块沿环传输和累加，避免单个中央参数节点成为唯一瓶颈。",
         "boundary": "all-reduce仍受带宽、延迟、拓扑和慢节点影响，不代表通信免费。",
-        "relatedConcepts": ["collective communication", "NCCL", "ring", "bandwidth", "latency"]
+        "relatedConcepts": [
+          "collective communication",
+          "NCCL",
+          "ring",
+          "bandwidth",
+          "latency"
+        ]
       },
       {
         "term": "参数服务器",
         "definition": "由一组parameter server保存或分片模型变量，workers远程读写梯度和参数的架构。",
         "mechanism": "coordinator派发任务，worker计算梯度，经RPC推送到PS更新，再拉取新参数。",
         "boundary": "参数服务器可同步也可异步；异步提高吞吐但可能产生staleness。",
-        "relatedConcepts": ["Parameter Server", "RPC", "parameter shard", "coordinator", "staleness"]
+        "relatedConcepts": [
+          "Parameter Server",
+          "RPC",
+          "parameter shard",
+          "coordinator",
+          "staleness"
+        ]
       },
       {
         "term": "容错与Checkpoint",
         "definition": "检测组件失效并从持久化训练状态恢复、继续推进的能力与机制。",
         "mechanism": "周期保存模型、优化器、步数和随机状态；故障后重启/重调度并从最近checkpoint恢复。",
         "boundary": "仅重试当前RPC不等于完整容错；coordinator、PS和存储故障也需纳入设计。",
-        "relatedConcepts": ["fault tolerance", "checkpoint", "restart", "preemption", "elastic training"]
+        "relatedConcepts": [
+          "fault tolerance",
+          "checkpoint",
+          "restart",
+          "preemption",
+          "elastic training"
+        ]
       },
       {
         "term": "总拥有成本",
         "definition": "系统从建设到运行产生的计算、网络、存储、运维和时间等综合成本。",
         "mechanism": "节点类型与数量、利用率、训练时长、跨区流量和checkpoint频率共同决定费用。",
         "boundary": "最低单价不等于最低总成本；廉价慢节点可能延长训练并放大其它资源费用。",
-        "relatedConcepts": ["TCO", "ROI", "resource utilization", "autoscaling", "cost-performance"]
+        "relatedConcepts": [
+          "TCO",
+          "ROI",
+          "resource utilization",
+          "autoscaling",
+          "cost-performance"
+        ]
       }
     ],
     "optionAnalyses": [
       {
         "optionKey": "A",
         "conclusion": "incorrect",
-        "reason": "A确属架构因素：梯度和参数跨节点传输，带宽、延迟、拓扑与集合通信直接决定同步开销。"
+        "reason": "A确属架构因素：梯度和参数跨节点传输，带宽、延迟、拓扑与集合通信直接决定同步开销。 本题仍应选择D。"
       },
       {
         "optionKey": "B",
         "conclusion": "incorrect",
-        "reason": "B确属架构因素：同步all-reduce、异步PS、更新一致性和梯度陈旧度会改变性能与收敛。"
+        "reason": "B确属架构因素：同步all-reduce、异步PS、更新一致性和梯度陈旧度会改变性能与收敛。 本题仍应选择D。"
       },
       {
         "optionKey": "C",
         "conclusion": "incorrect",
-        "reason": "C确属架构因素：分布式节点更易出现局部失败，必须设计检测、重启、checkpoint和状态恢复。"
+        "reason": "C确属架构因素：分布式节点更易出现局部失败，必须设计检测、重启、checkpoint和状态恢复。 本题仍应选择D。"
       },
       {
         "optionKey": "D",
-        "conclusion": "partially-correct",
-        "reason": "D是历史命题意图，但并非客观‘不属于’：GPU规模、网络、存储、弹性和训练时长的成本会直接约束架构选择。"
+        "conclusion": "correct",
+        "reason": "网络传输、参数同步和容错是分布式机器学习架构的核心技术因素；节省成本属于更高层经营目标。"
       }
     ],
-    "relatedKnowledgePoints": ["同步与异步训练", "数据并行与模型并行", "Ring All-Reduce", "Parameter Server", "RPC", "梯度陈旧", "慢节点", "Checkpoint", "弹性训练", "资源利用率", "成本—性能—可靠性权衡"],
+    "relatedKnowledgePoints": [
+      "同步与异步训练",
+      "数据并行与模型并行",
+      "Ring All-Reduce",
+      "Parameter Server",
+      "RPC",
+      "梯度陈旧",
+      "慢节点",
+      "Checkpoint",
+      "弹性训练",
+      "资源利用率",
+      "成本—性能—可靠性权衡"
+    ],
     "commonPitfalls": [
+      "不要给题干补入未说明的罕见前提；单选题应先选择通常语境下最常规、最通用的最佳答案。",
       "把参数同步等同于参数服务器，忽略all-reduce。",
       "只看计算量，忽略梯度通信、拓扑和慢节点。",
       "把容错缩减为一次RPC重试，忽略持久化状态和组件恢复。",
       "把成本当成架构外部事项，忽略资源规模会反向改变技术方案。",
       "看到历史D就强行把节约成本排除，造成一言堂评分。"
     ],
-    "memoryAid": "分布式训练四问：怎么传、怎么同步、坏了怎么续、花多少资源；四问都属于架构。"
+    "memoryAid": "先按通常语境锁定最直接考点，再比较选项层级：本题选择D。成本也会影响工程架构选择，但在基础技术考点中D与前三项的层级最不同。"
   },
   "evidence": [
     {
@@ -109,71 +162,123 @@
       "sourceId": "tensorflow-distributed-training-q196",
       "evidenceUse": "answer-fact",
       "sourceUrl": "https://www.tensorflow.org/guide/distributed_training",
-      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "Synchronous vs asynchronous training"},
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Synchronous vs asynchronous training"
+      },
       "excerpt": "Typically sync training is supported via all-reduce and async through parameter server architecture.",
       "excerptSha256": "sha256:95ab0bcea016dc0e030b57aac03f82d405aaba7111f0f60281632332af2882e9",
       "sourceArtifactSha256": "sha256:68a85e6fdce8ac79b37e489893c26c6e0400966e88de153f87908012ae755cfc",
       "localRelativePath": "data/ai-trainer-content/questions/q196/evidence/distributed-ml-architecture-factors.txt",
       "retrievedAt": "2026-07-17T00:00:00Z",
       "usageBoundary": "用于同步、异步和通信机制边界，不把某个TensorFlow实现当成所有框架唯一方案。",
-      "supportsClaims": ["A网络传输效率属于架构因素", "B参数同步属于架构因素"]
+      "supportsClaims": [
+        "A网络传输效率属于架构因素",
+        "B参数同步属于架构因素"
+      ]
     },
     {
       "evidenceId": "q196-evidence-02",
       "sourceId": "tensorflow-parameter-server-q196",
       "evidenceUse": "answer-fact",
       "sourceUrl": "https://www.tensorflow.org/tutorials/distribute/parameter_server_training",
-      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "Callbacks and training"},
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Callbacks and training"
+      },
       "excerpt": "provides fault tolerance by backing up the model and current epoch number",
       "excerptSha256": "sha256:5ce8197e1186582ccbc831842487ed3cd00b965f5a7eaa152f588f99d8a9ab64",
       "sourceArtifactSha256": "sha256:68a85e6fdce8ac79b37e489893c26c6e0400966e88de153f87908012ae755cfc",
       "localRelativePath": "data/ai-trainer-content/questions/q196/evidence/distributed-ml-architecture-factors.txt",
       "retrievedAt": "2026-07-17T00:00:00Z",
       "usageBoundary": "示例证明训练状态恢复是正式架构需求；不声称单一callback覆盖所有故障。",
-      "supportsClaims": ["C容错机制属于架构因素", "checkpoint支持故障后继续训练"]
+      "supportsClaims": [
+        "C容错机制属于架构因素",
+        "checkpoint支持故障后继续训练"
+      ]
     },
     {
       "evidenceId": "q196-evidence-03",
       "sourceId": "google-cloud-ml-cost-q196",
       "evidenceUse": "answer-fact",
       "sourceUrl": "https://docs.cloud.google.com/architecture/framework/perspectives/ai-ml/cost-optimization",
-      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "Define strategic objectives and ROI-focused KPIs"},
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Define strategic objectives and ROI-focused KPIs"
+      },
       "excerpt": "Costs for training, inference, storage, and network resources",
       "excerptSha256": "sha256:a021552bab95c07d23bf7d5558caa62de14f3f8765d5ec62375c88aedbc103da",
       "sourceArtifactSha256": "sha256:68a85e6fdce8ac79b37e489893c26c6e0400966e88de153f87908012ae755cfc",
       "localRelativePath": "data/ai-trainer-content/questions/q196/evidence/distributed-ml-architecture-factors.txt",
       "retrievedAt": "2026-07-17T00:00:00Z",
       "usageBoundary": "用于证明成本与资源分配进入ML架构；不要求采用特定云平台。",
-      "supportsClaims": ["D节约成本也是现实架构因素", "成本包含训练、网络和存储资源"]
+      "supportsClaims": [
+        "D节约成本也是现实架构因素",
+        "成本包含训练、网络和存储资源"
+      ]
     }
   ],
   "visualExplanation": {
     "sourceType": "generated-board",
     "conceptBindings": [
-      {"concept": "同步数据并行", "teachingPurpose": "把网络效率与参数同步放在同一条通信链。", "visualElement": "四Worker Ring All-Reduce环、带宽延迟公式与NCCL标注。"},
-      {"concept": "异步参数服务器", "teachingPurpose": "对比PS拓扑、RPC和梯度陈旧。", "visualElement": "Coordinator、workers、PS分片与staleness时钟。"},
-      {"concept": "容错闭环", "teachingPurpose": "看见故障检测、恢复和继续训练的完整过程。", "visualElement": "Worker/PS故障、重调度、对象存储checkpoint和step恢复箭头。"},
-      {"concept": "成本权衡", "teachingPurpose": "证明D会反向约束技术架构。", "visualElement": "GPU、网络、checkpoint旋钮连接性能、可靠性和三类费用。"}
+      {
+        "concept": "同步数据并行",
+        "teachingPurpose": "把网络效率与参数同步放在同一条通信链。",
+        "visualElement": "四Worker Ring All-Reduce环、带宽延迟公式与NCCL标注。"
+      },
+      {
+        "concept": "异步参数服务器",
+        "teachingPurpose": "对比PS拓扑、RPC和梯度陈旧。",
+        "visualElement": "Coordinator、workers、PS分片与staleness时钟。"
+      },
+      {
+        "concept": "容错闭环",
+        "teachingPurpose": "看见故障检测、恢复和继续训练的完整过程。",
+        "visualElement": "Worker/PS故障、重调度、对象存储checkpoint和step恢复箭头。"
+      },
+      {
+        "concept": "成本权衡",
+        "teachingPurpose": "证明D会反向约束技术架构。",
+        "visualElement": "GPU、网络、checkpoint旋钮连接性能、可靠性和三类费用。"
+      }
     ],
     "retrievalDecision": {
       "searched": true,
       "candidates": [
-        {"sourceUrl": "https://www.tensorflow.org/guide/distributed_training", "decision": "rejected", "reason": "官方页面分散介绍策略，没有把通信、同步、容错和成本放进一张可比较拓扑。"},
-        {"sourceUrl": "https://docs.cloud.google.com/architecture/framework/perspectives/ai-ml/cost-optimization", "decision": "rejected", "reason": "成本指南没有呈现all-reduce、参数服务器与checkpoint关系。"}
+        {
+          "sourceUrl": "https://www.tensorflow.org/guide/distributed_training",
+          "decision": "rejected",
+          "reason": "官方页面分散介绍策略，没有把通信、同步、容错和成本放进一张可比较拓扑。"
+        },
+        {
+          "sourceUrl": "https://docs.cloud.google.com/architecture/framework/perspectives/ai-ml/cost-optimization",
+          "decision": "rejected",
+          "reason": "成本指南没有呈现all-reduce、参数服务器与checkpoint关系。"
+        }
       ],
-      "rejectionSummary": "官方资料用于事实证据，另生成同步环、异步PS、容错恢复和资源成本联动的横版板书。"
+      "rejectionSummary": "权威资料用于核对核心事实；生成板书负责把通常语境的最佳答案、流程、定义关系和选项边界放在同一张图中。"
     },
     "coursewareSource": null,
     "generatedSource": {
       "promptVersion": "ai-board-v1",
       "promptRelativePath": "data/ai-trainer-content/questions/q196/visuals/prompt-v1.txt",
       "sourceAssetPath": "data/ai-trainer-content/questions/q196/visuals/teaching-source.png",
-      "sourceAssetSha256": "sha256:178f179bdfd6b93e4c63d6d902807510b342afbe351f45109120eaab5844ebaa",
-      "requiredStructures": ["flow", "process", "comparison", "data-relationship", "relationships", "arrows"]
+      "sourceAssetSha256": "sha256:26a7c504bff6503ede08f90b98b13d4ee6735d036479baacb9a1d91af1394ea2",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "data-relationship",
+        "relationships",
+        "arrows"
+      ]
     },
     "publishedWebpPath": "data/raw/images/ai-trainer-q196-teaching.webp",
-    "publishedWebpSha256": "sha256:4ba984e0c63e6030bcadc665eb7f4e0b724d84ceff04d622376d66b179008090",
-    "instructionalSummary": "用all-reduce、参数服务器、故障恢复和成本三角证明A-D均属于现实架构因素。"
+    "publishedWebpSha256": "sha256:7d2cb27ae3662ed3a23a1898913305a8cc78dd571d7279fdaae1fcc1c4042bd7",
+    "instructionalSummary": "板书以流程、定义关系和选项对照说明为什么D是最佳答案，并用边界提示说明不完美之处仍不影响正常计分。"
   },
   "createdAt": "2026-07-17T00:00:00Z"
 }

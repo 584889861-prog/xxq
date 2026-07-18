@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 15,
+  "inputContentHash": "sha256:d03b79c05c5dbadda95a987c75205468c40e509923b1137ae65c9db83c6a475d",
+  "authorAgent": "author:q015_author_recovery",
+  "reviewerAgent": "reviewer:codex-q015-independent-v2",
+  "adjudicatorAgent": "adjudicator:q017-author-v2",
+  "analysisContentHash": "sha256:d6b00357ae881883bc15f1a13ec1e01927dfc2fa00cff169714e6df8032a691f",
+  "reviewContentHash": "sha256:f87c9b77586a38ed124967bcdff06394b47fa4c62fa29047ee38f7accad39788",
+  "issueSummary": "题干要求从四个陈述中单选错误项。历史答案记录为 D；独立盲审按常规教材意图也选择 D，但指出 C 存在范围歧义。作者依据权威资料认为，C 将“运行外来程序”写成无条件的一般传播结论，遗漏引导区启动、受感染文档中的宏或脚本由应用解释，以及网络传播等路径；D 又以“确保”作绝对保证。因此当前锁定题面至少有 C、D 两个错误项，单选答案不唯一。",
+  "competingAnswers": [
+    {
+      "role": "source",
+      "answer": "D",
+      "rationale": "锁定输入把 D 记录为历史来源答案，但现有来源仅能证明该答案曾被收录，未提供原始命题说明或可核验的唯一性论证；原始 500 题工件仍未取得。"
+    },
+    {
+      "role": "author",
+      "answer": null,
+      "rationale": "作者判定题目歧义：C 的无条件表述把一种常见触发路径写成一般性传播结论，D 的“确保”则是明确错误的绝对保证，故不能给出唯一答案。"
+    },
+    {
+      "role": "reviewer",
+      "answer": "D",
+      "rationale": "独立盲审按常规教材语境选择 D，因为防病毒工具不能作零风险保证；同时明确保留 C 可能因表述过窄而错误的不确定性。"
+    }
+  ],
+  "decision": {
+    "status": "ambiguous",
+    "originalAnswer": "D",
+    "finalAnswer": null,
+    "gradingAnswer": null,
+    "correction": {
+      "required": false,
+      "originalAnswer": "D",
+      "newAnswer": null,
+      "reason": null,
+      "evidenceIds": []
+    },
+    "rationale": "按当前题面通常、无附加条件地理解各选项。财政部资料明确说明病毒可以通过不同途径传播，并分别列出引导型病毒在系统启动时运行、文件型病毒在感染文件执行时发作、网络病毒通过网络传播；NIST 也只称病毒“经常”由打开文件或运行程序等用户交互触发，并区分引导区病毒与宏、脚本等解释型病毒。这些资料足以否定 C 所暗示的单一路径或无条件一般结论，且 C 还遗漏外来程序须已受感染这一关键条件。D 使用“确保不受病毒危害”的绝对措辞，NIST 关于更新后的防病毒软件仍可能无法识别或遏制恶意软件的说明，以及 Microsoft 将防恶意软件表述为“有助于防御”并同时要求补丁、筛选、最小权限等措施，均证明 D 明确错误。A 可作为病毒的类型属性理解，B 是教材列示的常见特征；但 C、D 同时错误已使单选不唯一。历史答案 D 只保留为来源记录，不是答案纠错；因此 finalAnswer 与 gradingAnswer 必须保持 null。原始题库工件缺失属于轻微溯源缺口，只阻止恢复唯一计分答案，不削弱对当前锁定题面歧义的裁决。新板书把受感染引导区的触发限定为“从该介质启动”，把可移动介质中的感染内容限定为“打开、执行或由应用解释”，两条路径与证据一致。"
+  },
+  "adjudicationGates": {
+    "agentIdentitySeparated": true,
+    "evidenceSufficient": true,
+    "questionHasUniqueAnswer": false,
+    "correctionAuditComplete": true
+  },
+  "resolvedAt": "2026-07-14T10:47:17.741+08:00"
+}

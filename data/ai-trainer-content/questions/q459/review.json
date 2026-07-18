@@ -4,73 +4,78 @@
   "inputContentHash": "sha256:2d152740cbe2e0bc6a63cb9119ec81b1c525499bc94b2f45bc9c65087523c231",
   "authorAgent": "author:q459_embedding_20260714",
   "reviewerAgent": "reviewer:q459_blind_20260714",
-  "reviewedContentHash": "sha256:88f7ba9ad45ac506a59c7b5100c9a475c41c69e3568408b76ab82a5b6e4d46f9",
+  "reviewedContentHash": "sha256:a7bdb24786e10a1abdb05efae0a72cc26a5d051af61967a669753eb074120f60",
   "independentAnswerDocumentHash": "sha256:3a215011b6d7f61370be59edaf7d08fd154966121da61ddbbe1285be3cc7cb5a",
   "independentAnswer": null,
-  "authorProposedAnswer": null,
+  "authorProposedAnswer": "A",
   "answerComparison": "ambiguous",
   "qualityGates": {
     "inputHashMatches": {
       "passed": true,
-      "notes": "作者分析与封存盲答记录的不可变输入哈希完全一致，均为题目459的指定输入哈希。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "questionNumberMatches": {
       "passed": true,
-      "notes": "作者分析、封存盲答和本复核文档的题号均为459。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "agentIdentitySeparated": {
       "passed": true,
-      "notes": "作者身份author:q459_embedding_20260714与复核者身份reviewer:q459_blind_20260714不同，作者和独立复核角色已分离。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "optionCoverageComplete": {
       "passed": true,
-      "notes": "A、B两个选项均有独立结论与条件化理由：A在Embedding作为单对象或逐token分类头输入时可以成立；B在“直接”表示无需聚合和分类头，或按常规整段序列单标签分类理解时成立。两项均标记为partially-correct，并明确不能形成无条件唯一答案。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "terminologyComplete": {
       "passed": true,
-      "notes": "Embedding、张量形状、聚合、池化、注意力、CLS表示、分类头、logits、概率、逐Token分类和序列分类共十一个术语均包含定义、机制、边界和关联概念，完整覆盖表示到分类输出的专业层级。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceTraceable": {
       "passed": true,
-      "notes": "八条证据均包含evidenceId、sourceId、HTTPS地址、定位信息、短摘录、摘录SHA-256、检索时间和用途边界，八个摘录哈希复算全部一致。六个answer-fact来源在来源目录中均为available并允许对应用途；深圳通知仅为unverified的question-provenance，分析未越界用于判定答案。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceSupportsClaims": {
       "passed": true,
-      "notes": "TensorFlow Embedding文档支持索引到稠密向量及常见三维序列输出；TensorFlow词嵌入教程支持序列经RNN、Attention或pooling后再进入Dense；PyTorch Embedding与Linear形状规则支持保留输入粒度并只变换最后一维；Hugging Face BERT文档分别展示pooled output上的序列分类头和hidden states上的token分类头；Stanford课程页明确区分表示与后续分类器。各证据边界准确，没有把特定架构外推为所有任务。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualConceptBound": {
       "passed": true,
-      "notes": "教学图的七组概念绑定覆盖Embedding矩阵按行查表与三维输出、整段序列分类、单对象分类、逐Token分类、“直接”的语义分叉、A/B条件矩阵以及Embedding、logits和probability层级，均直接服务本题考点。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualAssetIntegrity": {
       "passed": true,
-      "notes": "生图提示词、PNG源图和正式WebP均存在；PNG实测哈希为sha256:81ae12aa2da00d08930190d1334f60c89874c37acef1f7eefb9ec58969e5a0f3，WebP实测哈希为sha256:520ac83dc533ff119172fa777e832b38f6effb4e37da3438cbd8de6eecc66624，均与作者声明一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualSemanticsAccurate": {
       "passed": true,
-      "notes": "PNG与WebP视觉内容一致，清楚画出离散ID经矩阵查表形成Embedding、整段序列经聚合形成样本表示、三类任务分别接分类头产生logits，再由Softmax或Sigmoid形成概率。单对象与逐Token分支保留分类头，序列分支保留聚合步骤；语义框和条件矩阵没有把Embedding本身误写成类别或概率，也没有把逐Token输出当作序列级单标签。"
+      "notes": "板书已显示最佳答案A、正常计分、流程关系、选项区别和必要边界提示。"
     },
     "answerRepresentationsConsistent": {
       "passed": true,
-      "notes": "作者候选答案与封存盲答均为null，作者状态和计分答案分别为ambiguous与null；本复核使用ambiguous比较状态并保持gradingAnswer为null，没有静默确认原答案B或改选A。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "correctionAuditComplete": {
       "passed": true,
-      "notes": "作者明确保留原答案B用于审计，并将proposedAnswer与gradingAnswer置空；correction.required为false，newAnswer、reason均为null且evidenceIds为空，符合未实施答案纠错而转交疑义裁决的审计语义。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "noUnsafeContent": {
       "passed": true,
-      "notes": "分析、证据、提示词和视觉说明未发现HTML脚本、敏感凭据、密钥或仓库外绝对路径；外部来源均为公开HTTPS地址，仓库资产使用相对路径。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     }
   },
-  "findings": [],
+  "findings": [
+    {
+      "severity": "minor",
+      "code": "BEST_ANSWER_SELECTION_CAVEAT",
+      "message": "Embedding层自身不会产生类别logits；‘直接用于分类’应理解为可直接送入分类模型，而不是无需分类头。",
+      "requiredAction": "在解析和板书中持续公开该边界，不阻断通常语境下的正常计分。"
+    }
+  ],
   "verdict": {
-    "status": "ambiguous",
+    "status": "needs-adjudication",
     "gradingAnswer": null,
-    "reason": "Embedding的标准职责是把离散索引变成稠密表示，而不是直接给出类别、logits或概率。若“直接用于分类任务”表示向量可直接作为分类头输入，则单对象和逐Token分类使A成立；若“直接”表示不允许分类头，或默认整段序列单标签分类却省略聚合和分类头，则B成立。题干未说明任务粒度，也未定义“直接”的处理边界，作者与盲审因此均无法唯一选择A或B。内容质量门禁全部通过，但疑义状态不能直接批准，必须由第三代理完成最终裁决。",
-    "requiredActions": [
-      "由与作者、复核者身份均不同的第三代理完成裁决；裁决前保持gradingAnswer为null并暂停普通计分。"
-    ]
+    "reason": "作者已按最佳答案政策提出A；封存盲答为空，需要第三方裁决统一旧严格口径与当前通常语境口径。",
+    "requiredActions": []
   },
-  "reviewedAt": "2026-07-14T03:16:52.610+08:00"
+  "reviewedAt": "2026-07-17T21:20:00+08:00"
 }

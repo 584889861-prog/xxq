@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 241,
+  "inputContentHash": "sha256:5d4aa2931fd47759ea8f90309ec056cbe3de1a583b331809a7642d0bc0422bb5",
+  "authorAgent": "author:q241-chart-selection-pie",
+  "reviewerAgent": "reviewer:q241-blind-agent",
+  "reviewedContentHash": "sha256:179d65aee8cbc58ac94cd24b4afb6a7a6c99e33a3910dc877bd8e9cf505ff042",
+  "independentAnswerDocumentHash": "sha256:fa41ca3a9b88370417c8f5ec432e058c19113575059d20c2f77a9d97d9bfa800",
+  "independentAnswer": "D",
+  "authorProposedAnswer": "D",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "题库、作者稿和封存盲答均绑定第241题同一输入哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "题号及A散点图、B柱形图、C直方图、D饼图逐项核对。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "盲答先于作者稿封存，作者稿完成后又由独立代理检查文本、证据与图片。"},
+    "optionCoverageComplete": {"passed": true, "notes": "四个选项均按输入数据、主要任务和输出图形完成对比。"},
+    "terminologyComplete": {"passed": true, "notes": "部分—整体、饼图、柱形图、直方图和散点图均有定义、机制、边界和关联概念。"},
+    "evidenceTraceable": {"passed": true, "notes": "ONS与UC Davis来源均有URL、章节定位、短摘录、哈希和使用边界。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "ONS直接支持单一总量的各部分，UC Davis直接区分类别比较与总量相对份额。"},
+    "visualConceptBound": {"passed": true, "notes": "占比计算、角度、四类图形、选择树和饼图限制均绑定具体图示。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "源图sha256:d7385a2b692690840085fbd52b77cab682f235ce77f98b899de9d0dcf7f7788b与WebP sha256:615d700450275872fa4c15af93ad6e0a2bb396fb7d07a11eca3f584fdd48dbcc匹配。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "40/30/20/10%、144°/108°/72°/36°、合计100%及图表边界计算正确；类别数量提示按经验范围理解。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "原答案、作者答案、盲答、板书和计分答案均为D。"},
+    "correctionAuditComplete": {"passed": true, "notes": "维持原答案D，无答案修正；真实图表可读性限制已单独说明。"},
+    "noUnsafeContent": {"passed": true, "notes": "板书使用虚构统计数据，不含敏感信息或误导性自动决策。"}
+  },
+  "findings": [],
+  "verdict": {"status": "approved", "gradingAnswer": "D", "reason": "题干询问各部分占同一总和的比例，属于饼图的典型部分—整体用途。", "requiredActions": []},
+  "reviewedAt": "2026-07-18T08:20:00+08:00"
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 134,
+  "inputContentHash": "sha256:82e03e716cc545494638d29fab7a902eb115d490cacf9a5a3f67243bb3bb9b38",
+  "authorAgent": "author:q134-dimensions-units-20260716",
+  "reviewerAgent": "reviewer:q134-zero-contact-blind-20260716",
+  "adjudicatorAgent": "adjudicator:q134-third-party-20260716",
+  "analysisContentHash": "sha256:2147a3d53034d6e015c8adb2983de61141539ee8dc09a776729e5057d66b7442",
+  "reviewContentHash": "sha256:4c04aca898bf93f7f3236dfd99c9319b56551e09b5cd19353b396145e32d1f30",
+  "issueSummary": "作者与盲审均偏向教材惯用答案B（量纲），但题干未限定术语。NIST定义量纲为基本量幂次关系；BIPM VIM定义单位为同类量比较的约定标尺，米与厘米等同量纲不同单位会改变数值尺度。StandardScaler证据仅说明标准化消除均值和尺度，不把原因限定为量纲。因此C在一般计量语境下同样可成立，题目无法唯一评分。",
+  "competingAnswers": [
+    {"role": "source", "answer": "B", "rationale": "原题教材预期将特征尺度差异归因于不同量纲，故答案键为B。"},
+    {"role": "author", "answer": null, "rationale": "作者分析将B视为教材预期，但明确指出单位差异也可造成数值尺度差异，故保留歧义。"},
+    {"role": "reviewer", "answer": "B", "rationale": "盲审按常见机器学习教材表述选择B，同时记录C因换单位改变数值尺度而存在语义重叠。"}
+  ],
+  "decision": {
+    "status": "ambiguous",
+    "originalAnswer": "B",
+    "finalAnswer": null,
+    "gradingAnswer": null,
+    "correction": {"required": false, "originalAnswer": "B", "newAnswer": null, "reason": null, "evidenceIds": []},
+    "rationale": "证据链完整且哈希与当前分析、复核一致。量纲与单位是不同层级概念：量纲描述物理性质，单位是同类量的约定标尺；同量纲换单位会产生比例不同的特征数值。题干只说尺度或分布差异，未排除单位因素，故不能唯一计分。教材语境下应把B记录为预期答案，但发布时finalAnswer与gradingAnswer必须为null并标记ambiguous。"
+  },
+  "adjudicationGates": {
+    "agentIdentitySeparated": true,
+    "evidenceSufficient": true,
+    "questionHasUniqueAnswer": false,
+    "correctionAuditComplete": true
+  },
+  "resolvedAt": "2026-07-16T18:00:00+08:00"
+}

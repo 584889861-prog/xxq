@@ -108,6 +108,16 @@
     "correction": {
       "$ref": "#/$defs/correctionAudit"
     },
+    "selectionCaveat": {
+      "oneOf": [
+        {
+          "$ref": "https://yvzhu.cn/schemas/ai-trainer-content/v1/analysis.schema.json#/$defs/plainText"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
     "classification": {
       "$ref": "https://yvzhu.cn/schemas/ai-trainer-content/v1/analysis.schema.json#/$defs/classification"
     },

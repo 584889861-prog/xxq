@@ -1,0 +1,351 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 229,
+  "inputContentHash": "sha256:36682cca84c6ea3d090775e79fc103a87f85019e519ad1798bae9023c7efacbe",
+  "authorAgent": "author:q229-voice-interaction-loop",
+  "reviewerAgent": "reviewer:q229-blind-agent",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "B",
+  "authorAnswer": "B",
+  "reviewerAnswer": "B",
+  "finalAnswer": "B",
+  "gradingAnswer": "B",
+  "correction": {
+    "required": false,
+    "originalAnswer": "B",
+    "newAnswer": "B",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "selectionCaveat": "外部同源题库可能把选项顺序排成“语音交互”为A，但本库实际B项才是语音交互；答案必须绑定本题选项文本而不是机械照抄外部字母。",
+  "classification": {
+    "chapter": "智能交互与自然语言处理",
+    "knowledgePoint": "语音交互的定义与处理闭环",
+    "secondaryChapter": "ASR、NLU、NLG与TTS",
+    "difficulty": "容易",
+    "tags": [
+      "语音交互",
+      "语音识别",
+      "语义理解",
+      "语音合成",
+      "情感交互",
+      "体感交互",
+      "脑机交互"
+    ]
+  },
+  "explanation": {
+    "examPoint": "抓住交互输入载体：自然语音对应语音交互；情绪线索、身体动作和脑电信号分别属于另外三类。",
+    "reasoningSteps": [
+      "题干中的“自然语言同计算机交互”说明人需要用语言表达问题或命令，计算机要识别并理解语言，再作出回应。",
+      "语音进入麦克风后，ASR把声波转成文字，NLU从文字中提取意图和槽位，系统据此查询或执行任务。",
+      "系统产生结果后，NLG组织回复文本，TTS把文本合成为语音，由扬声器反馈给人，形成双向闭环。",
+      "A情感交互的核心是感知和回应情绪；语音可以承载情绪，但不是情感交互的唯一媒介。",
+      "C体感交互以手势、姿态、动作等身体信号控制系统；D脑机交互以脑电或神经信号直接通信。",
+      "四项中只有B的输入载体、处理链和目标都与题干完全一致。"
+    ],
+    "terminology": [
+      {
+        "term": "语音交互",
+        "definition": "人通过自然语音或机器合成语音与计算机交换信息、发出命令并获得反馈的综合技术。",
+        "mechanism": "输入侧通常经历采集、ASR和NLU，业务侧执行查询或动作，输出侧经NLG和TTS返回语音。",
+        "boundary": "只播放录音或只采集声音不构成完整智能语音交互；系统要能识别、理解或产生面向任务的反馈。",
+        "relatedConcepts": [
+          "人机交互",
+          "对话系统",
+          "自然语言",
+          "多模态交互"
+        ]
+      },
+      {
+        "term": "ASR（自动语音识别）",
+        "definition": "把麦克风采集的语音波形转换为文字或符号序列的技术。",
+        "mechanism": "声学特征与语言模型共同估计最可能的文字序列，现代系统常由端到端神经网络实现。",
+        "boundary": "ASR回答“说了什么”，不负责理解用户最终想办什么事。",
+        "relatedConcepts": [
+          "声学模型",
+          "语音转写",
+          "唤醒词",
+          "字错误率"
+        ]
+      },
+      {
+        "term": "NLU（自然语言理解）",
+        "definition": "从文字或语音转写中识别用户意图、实体、槽位和上下文含义的技术。",
+        "mechanism": "系统对文本进行分类、序列标注、语义解析或大模型推理，形成可执行的结构化意图。",
+        "boundary": "NLU处理含义，不等于ASR的声波转文字，也不等于TTS的文字转声音。",
+        "relatedConcepts": [
+          "意图识别",
+          "槽位填充",
+          "语义解析",
+          "上下文"
+        ]
+      },
+      {
+        "term": "NLG（自然语言生成）",
+        "definition": "把系统数据、查询结果或内部表示组织成人可理解语言的技术。",
+        "mechanism": "依据内容计划、模板或生成模型构造回复文本，再交给显示界面或TTS呈现。",
+        "boundary": "NLG产生语言内容；TTS只把已有文字转换成语音波形。",
+        "relatedConcepts": [
+          "回复生成",
+          "模板",
+          "大语言模型",
+          "对话管理"
+        ]
+      },
+      {
+        "term": "TTS（语音合成）",
+        "definition": "把文字序列转换为可播放语音波形的技术。",
+        "mechanism": "模型预测发音、韵律和声学表示，再由声码器生成音频。",
+        "boundary": "扬声器播放是物理呈现，TTS是生成音频内容的智能处理。",
+        "relatedConcepts": [
+          "声码器",
+          "韵律",
+          "合成语音",
+          "扬声器"
+        ]
+      },
+      {
+        "term": "多模态交互",
+        "definition": "组合语音、视觉、手势、触觉、情绪或神经信号等多种通道的人机交互方式。",
+        "mechanism": "系统对不同模态分别感知并融合上下文，选择最合适的输入和反馈通道。",
+        "boundary": "多模态是上位概念；本题仍要求根据主要输入载体识别具体交互类型。",
+        "relatedConcepts": [
+          "情感交互",
+          "体感交互",
+          "脑机交互",
+          "模态融合"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "情感交互重点是情绪的感知、理解和回应，可使用表情、语调和文字等多种线索，不等同于题干的自然语音交互定义。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "correct",
+        "reason": "语音交互正是人用自然语音与计算机通信，并综合语音处理、语言学、心理学、工程和计算机技术。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "体感交互以摄像头或传感器获取手势、姿态和动作来控制系统，主要输入不是自然语言。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "脑机交互读取脑电或其他神经信号并解码为设备指令，信号来源和处理机制都不同于语音交互。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "音频采样",
+      "语音增强",
+      "端点检测",
+      "ASR",
+      "意图识别",
+      "槽位填充",
+      "对话管理",
+      "NLG",
+      "TTS",
+      "多模态融合"
+    ],
+    "commonPitfalls": [
+      "看到“心理学”就误选情感交互，忽略题干的决定性短语“自然语言”。",
+      "把语音识别等同于完整语音交互，漏掉理解、执行和语音反馈。",
+      "混淆NLU与NLG：前者理解输入，后者组织输出。",
+      "把TTS与扬声器播放当成同一步，忽略内容生成与物理呈现的层级。",
+      "照抄外部题库字母而不核对本库选项顺序。"
+    ],
+    "memoryAid": "声波进、文字出；理解意图去办事；组织回复，再用声音答。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q229-evidence-01",
+      "sourceId": "china-ai-standard-system-speech-q229",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.ncsti.gov.cn/zcfg/zcwj/202008/P020210303434593363360.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 12,
+        "sectionTitle": "关键技术标准—智能语音标准"
+      },
+      "excerpt": "规范人机语言通信的技术和方法，确保语音识别、语音合成及其应用的准确性、一致性、高效性和可用性。",
+      "excerptSha256": "sha256:b7bfae16237d94aa1becb2c136dcbd02a6c41d9051121549748e74ab888b552e",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T04:45:00+08:00",
+      "usageBoundary": "五部门指南用于界定人机语言通信、语音识别和语音合成；不限定所有产品采用同一内部架构。",
+      "supportsClaims": [
+        "B属于人机语言通信",
+        "语音识别和语音合成是语音交互处理环节"
+      ]
+    },
+    {
+      "evidenceId": "q229-evidence-02",
+      "sourceId": "china-ai-standard-system-speech-q229",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.ncsti.gov.cn/zcfg/zcwj/202008/P020210303434593363360.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 14,
+        "sectionTitle": "关键领域技术标准建设重点—人机交互标准"
+      },
+      "excerpt": "语音交互、情感交互、体感交互、脑机交互、全双工交互等多模态交互标准研制。",
+      "excerptSha256": "sha256:dcb2a2fe6b8615f39c0abf74fdf36c3ccfd371532c7cbc50d8b7819fa2e5d353",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T04:45:00+08:00",
+      "usageBoundary": "该并列关系用于区分四个选项，不表示各类交互永不组合。",
+      "supportsClaims": [
+        "A/B/C/D是不同交互方向",
+        "B不是情感、体感或脑机交互的别名"
+      ]
+    },
+    {
+      "evidenceId": "q229-evidence-03",
+      "sourceId": "amazon-alexa-slu-pipeline-q223",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://developer.amazon.com/en-US/blogs/alexa/alexa-skills-kit/2020/11/tips-for-building-an-alexa-skill-with-slu-in-mind",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "How SLU Works"
+      },
+      "excerpt": "speech from the user is converted into text ... passed to Natural Language Understanding ... converts text ... into audio ... renders it through its speakers.",
+      "excerptSha256": "sha256:99938cc816fac42bd0fa4097e584756fb47eba7fca6da15bec21a6916ead44c3",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T02:46:00+08:00",
+      "usageBoundary": "Alexa是具体平台实例，只用于说明ASR、NLU、TTS和扬声器反馈的常见顺序。",
+      "supportsClaims": [
+        "语音交互包含识别、理解和合成",
+        "语音交互可形成双向处理链"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "语音交互双向闭环",
+        "teachingPurpose": "把从人说话到系统回答的每个处理层串起来。",
+        "visualElement": "人→麦克风→ASR→NLU→执行→NLG→TTS→扬声器→人的主流程与反馈箭头。"
+      },
+      {
+        "concept": "示例数据变换",
+        "teachingPurpose": "看清声波、文字、意图、系统结果和回复声波之间的变化。",
+        "visualElement": "“明天会下雨吗”贯穿的声波、文本、天气查询意图与回复卡。"
+      },
+      {
+        "concept": "四类交互边界",
+        "teachingPurpose": "按输入信号与目标区分A/B/C/D。",
+        "visualElement": "情绪、自然语音、身体动作、脑电信号四行对比卡。"
+      },
+      {
+        "concept": "跨学科支撑",
+        "teachingPurpose": "理解题干为什么同时提语言学、心理学、工程和计算机技术。",
+        "visualElement": "四块拼图共同支撑语音交互闭环。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.ncsti.gov.cn/zcfg/zcwj/202008/P020210303434593363360.pdf",
+          "decision": "rejected",
+          "reason": "官方指南给出标准分类与组件，但没有完整ASR—NLU—NLG—TTS教学闭环。"
+        },
+        {
+          "sourceUrl": "https://developer.amazon.com/en-US/blogs/alexa/alexa-skills-kit/2020/11/tips-for-building-an-alexa-skill-with-slu-in-mind",
+          "decision": "rejected",
+          "reason": "官方平台文章可验证处理顺序，却没有本题四种交互输入信号的同屏比较。"
+        }
+      ],
+      "rejectionSummary": "官方资料承担定义和机制证据，另生成包含完整处理链、跨学科拼图和四选项辨析的原创板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q229/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q229/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:dcf31b117d1345849f4b1637e83f5ec5682d3aa1c843fcf20c14eed577320058",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "entities",
+        "data-relationship",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q229-teaching.webp",
+    "publishedWebpSha256": "sha256:e336faa7e931bf8b062bba7eeaf948387d3c10f387bdd1c5cf82f4206ec36358",
+    "instructionalSummary": "用ASR、NLU、执行、NLG、TTS的双向闭环和四类输入信号对比，锁定B语音交互。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "AI专用题库、作者稿和封存盲答均绑定第229题输入哈希。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "本库实际选项顺序A情感、B语音、C体感、D脑机已核对，未照抄外部题库字母。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者与封存盲审身份不同，第二轮代理另行检查选项顺序和板书。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "四类交互按输入信号、处理机制和目标逐项区分，B被明确锁定。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "语音交互、ASR、NLU、NLG、TTS和多模态交互均含定义、机制、边界与关联概念。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "五部门指南和Amazon官方课程均有source-catalog记录、页码或章节、短摘录、哈希与边界。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "指南直接并列四类交互并界定人机语言通信，平台课程支持ASR、NLU、TTS和扬声器链。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "处理闭环、示例数据变换、跨学科拼图和四类交互差异均绑定到图中实体和箭头。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "源图sha256:dcf31b117d1345849f4b1637e83f5ec5682d3aa1c843fcf20c14eed577320058与WebP sha256:e336faa7e931bf8b062bba7eeaf948387d3c10f387bdd1c5cf82f4206ec36358匹配。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "人说话→ASR→NLU→执行→NLG→TTS→扬声器顺序、B绿色答案及A/C/D边界经独立复核正确。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "原答案、作者答案、封存盲答、板书结论和计分答案均为本库B。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "维持原答案B，correction.required=false；外部选项顺序差异只作防错提示。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "内容仅含公开教学流程和资料URL，不包含账号、凭据或敏感用户数据。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:a41308b89ec3682702514b32a2c38f4d5d2e35c0f4bee6ff2be96acd8104732d",
+    "independentAnswerContentHash": "sha256:2d9db46af41b42f509a2894ff4f7a85372626cf7208e9542b7be7c5191d9f1d8",
+    "reviewContentHash": "sha256:b6d88f55895420e350490e867366548f8ebb5f3303148930d7d1f1e3f90f32ee",
+    "reviewedContentHash": "sha256:a41308b89ec3682702514b32a2c38f4d5d2e35c0f4bee6ff2be96acd8104732d",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-18T05:15:00+08:00"
+}

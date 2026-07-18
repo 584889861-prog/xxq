@@ -1,0 +1,551 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 63,
+  "inputContentHash": "sha256:48d467d63086d48a5f9aaa0bec981c7d3854641217d6e2dcee97e09032720648",
+  "authorAgent": "author:q063-kettle-superlative-scope-audit",
+  "classification": {
+    "chapter": "数据采集、清洗与转换",
+    "knowledgePoint": "Kettle/PDI 组件、许可与工具优势评价",
+    "secondaryChapter": "ETL 工具选型与评价边界",
+    "difficulty": "中等",
+    "tags": [
+      "Kettle",
+      "Pentaho Data Integration",
+      "ETL",
+      "Spoon",
+      "开源许可",
+      "图形化界面",
+      "易用性",
+      "最高级表述",
+      "版本边界",
+      "多指标决策"
+    ]
+  },
+  "answerDecision": {
+    "originalAnswer": "A",
+    "proposedAnswer": null,
+    "gradingAnswer": null,
+    "status": "ambiguous",
+    "reason": "A 具有可辨认的历史教材命题意图：2022 年中文教材把 Kettle 描述为开源 ETL 工具，上游也公开源代码和社区版构建路径。然而，同一教材还明确写出图形化界面、部署非常简单和鼠标拖动步骤；Pentaho 当前官方文档同样直接确认图形界面与拖放式入门流程。当前上游 LICENSE.TXT 又显示 Pentaho Developer Edition 10.3 采用 BSL 1.1，使“不带版本的开源”成为许可口径敏感表述。题干没有给定产品版本、用户角色、使用场景、评价指标、权重或基准，因而无法在开源、安装、操作和图形化这些不同维度之间定义“最大”。严格评分不能唯一锁定 A，也没有证据把唯一答案改成 B、C 或 D，应暂停本题单选评分。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "A",
+      "newAnswer": null,
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "本题同时考查 Kettle/PDI 的产品属性和比较命题的完备性。事实层需要区分源代码与许可、Spoon 图形客户端、命令行执行组件、部署门槛和操作门槛；逻辑层需要判断“最大优势”是否给出了同一评价尺度。只证明某项是真实特性，不能证明它在未定义权重的多指标比较中是最大值。",
+    "reasoningSteps": [
+      "先拆解题干：四个选项分别涉及许可或分发属性、部署成本、交互学习成本和界面形态，并不是天然处于同一量纲。",
+      "核对历史课程口径：2022 年出版社托管教材明确称 Kettle 为开源 ETL 工具，因此 A 不是凭空设定，可能是原题预期答案。",
+      "继续检查同一教材：其还称部署非常简单、采用图形化用户界面，并说明可用鼠标拖动方式添加转换环节，所以 B、D 以及受场景限制的 C 也有事实基础。",
+      "用官方文档交叉验证 D：Pentaho 明确说 PDI 用图形用户界面设计和管理复杂 ETL 工作负载，因此“图形化”是受到高质量来源支持的特性。",
+      "用官方教程审计 C：基础教程要求把输入步骤拖到画布，说明可视化拖放能降低入门门槛，但它不能代表连接配置、脚本、调优和生产部署都容易。",
+      "检查组件边界：官方文档同时把 Kitchen、Pan、Carte 定义为命令行工具，因此不能把图形化外推为全部组件的唯一形态。",
+      "检查 A 的时间边界：当前仓库许可文本显示 Developer Edition 10.3 使用 BSL 1.1；源代码公开、历史开源和当前具体发行版的授权范围不能互相替代。",
+      "检查 B 的语义边界：教材所说“解压并运行”支持部署简单，但实际安装体验仍受 Java、操作系统、驱动、连接器和企业环境约束。",
+      "建立“最大”的判定条件：至少应指定版本、目标用户、任务场景、可观测指标、比较基准与权重；题干全部缺失。",
+      "因此四项都可构成某些条件下的优势，却没有可复核的唯一排序。A 可作为历史教材意图记录，但不能作为严格评分答案。"
+    ],
+    "terminology": [
+      {
+        "term": "Kettle / PDI",
+        "definition": "Kettle 是 Pentaho Data Integration 的常用别名，是用于构建和执行数据抽取、转换、装载流程的工具体系。",
+        "mechanism": "用户在设计端创建 transformation 或 job，再由本地或服务端执行组件读取定义、连接数据源、处理数据并输出结果。",
+        "boundary": "Kettle/PDI 包含多个客户端、引擎和命令行组件；讨论某一界面或许可时必须说明具体版本与发行形态。",
+        "relatedConcepts": [
+          "ETL",
+          "Spoon",
+          "Pan",
+          "Kitchen",
+          "Carte"
+        ]
+      },
+      {
+        "term": "ETL",
+        "definition": "ETL 是 Extract、Transform、Load 的缩写，即从数据源抽取数据、按规则转换并装载到目标系统。",
+        "mechanism": "多个步骤按数据流或作业控制流连接，逐步完成读取、清洗、连接、映射、校验和输出。",
+        "boundary": "ETL 流程的易用性取决于数据规模、数据质量、连接器、业务规则、性能和运维要求，不能只由拖放界面决定。",
+        "relatedConcepts": [
+          "数据抽取",
+          "数据转换",
+          "数据装载",
+          "数据管道"
+        ]
+      },
+      {
+        "term": "Spoon",
+        "definition": "Spoon 是 PDI 的图形化设计客户端，用于创建、编辑、运行和调试转换与作业。",
+        "mechanism": "用户从设计面板选取步骤并拖到画布，通过跳线连接，再在属性对话框中配置字段、连接和处理规则。",
+        "boundary": "Spoon 的图形化降低了常见任务的表达门槛，但复杂脚本、数据库语义、性能调优和故障排查仍要求专业知识。",
+        "relatedConcepts": [
+          "图形化界面",
+          "拖放",
+          "转换",
+          "作业"
+        ]
+      },
+      {
+        "term": "Pan",
+        "definition": "Pan 是用于从命令行执行 PDI 转换的工具。",
+        "mechanism": "它接收转换位置、参数、日志等命令行选项，加载转换定义并调用执行引擎。",
+        "boundary": "Pan 的存在说明 PDI 不只依赖图形界面；它面向自动化执行，不等于图形化设计体验。",
+        "relatedConcepts": [
+          "命令行",
+          "转换",
+          "自动化"
+        ]
+      },
+      {
+        "term": "Kitchen",
+        "definition": "Kitchen 是用于从命令行执行 PDI 作业的工具。",
+        "mechanism": "它加载作业定义和运行参数，调度作业内的转换、条件分支及其他条目。",
+        "boundary": "Kitchen 服务于作业执行，与 Spoon 的图形设计职责不同；不能因为 Spoon 图形化就忽略命令行运行形态。",
+        "relatedConcepts": [
+          "命令行",
+          "作业",
+          "调度"
+        ]
+      },
+      {
+        "term": "Carte",
+        "definition": "Carte 是 PDI 的轻量级远程执行服务组件，可承载转换和作业的远程运行。",
+        "mechanism": "客户端或自动化系统向服务提交执行任务，服务侧调用引擎并提供运行控制或状态能力。",
+        "boundary": "Carte 的具体部署、接口和安全配置受版本影响；它不是证明“易安装”或“图形化最大”的直接依据。",
+        "relatedConcepts": [
+          "远程执行",
+          "服务部署",
+          "PDI 引擎"
+        ]
+      },
+      {
+        "term": "开源与源代码公开",
+        "definition": "开源通常要求具体许可授予符合开源定义的使用、修改和再分发权；能查看源代码只是事实状态之一。",
+        "mechanism": "权利由特定版本附带的许可文本、附加使用授权、变更许可日期等条款界定，而不是由仓库是否公开单独决定。",
+        "boundary": "历史版本、社区版、开发者版和商业版可能采用不同许可；本题未给版本，因此 A 的适用范围不完整。",
+        "relatedConcepts": [
+          "许可证",
+          "BSL 1.1",
+          "社区版",
+          "版本"
+        ]
+      },
+      {
+        "term": "易安装",
+        "definition": "易安装描述获得软件、满足依赖、完成配置并达到可运行状态所需的时间、步骤和失败成本较低。",
+        "mechanism": "压缩包解压即运行可以减少安装器步骤，但 Java 环境、驱动、连接器、权限和服务化配置仍影响总体成本。",
+        "boundary": "教材中的“部署非常简单”支持特定发行包和入门场景，不能无条件覆盖所有操作系统、企业环境与生产拓扑。",
+        "relatedConcepts": [
+          "部署",
+          "依赖",
+          "配置成本",
+          "可移植性"
+        ]
+      },
+      {
+        "term": "易操作",
+        "definition": "易操作描述用户完成目标任务时的学习成本、交互步骤、出错率、效率与可恢复性。",
+        "mechanism": "图形化拖放、组件面板和属性对话框能降低基础流程的表达门槛，但底层业务与数据复杂度仍然存在。",
+        "boundary": "入门教程的可完成性不等于复杂任务、生产调优或异常处理都容易；还必须说明用户经验和任务类型。",
+        "relatedConcepts": [
+          "可用性",
+          "学习成本",
+          "拖放",
+          "任务复杂度"
+        ]
+      },
+      {
+        "term": "图形化",
+        "definition": "图形化指用画布、图标、连线和配置面板表达数据流、控制流及步骤参数。",
+        "mechanism": "Spoon 把 ETL 步骤显示为可连接节点，用户可拖放步骤并在界面中配置转换。",
+        "boundary": "图形化是界面形态，不自动等于更快、更准或更易维护；PDI 还包含 Pan、Kitchen、Carte 等非图形交互组件。",
+        "relatedConcepts": [
+          "Spoon",
+          "可视化编排",
+          "画布",
+          "命令行"
+        ]
+      },
+      {
+        "term": "最大优势",
+        "definition": "最大优势是相对于明确备选对象，在统一指标或明确加权效用函数下取得最高评价的属性。",
+        "mechanism": "先固定版本、用户和场景，再选择成本、效率、学习时间、授权自由度等指标，归一化后按权重比较。",
+        "boundary": "没有指标、权重和比较基准时，不同维度无法形成唯一序；“每项都真实”与“某项最大”是两个不同命题。",
+        "relatedConcepts": [
+          "评价指标",
+          "权重",
+          "比较基准",
+          "多指标决策"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "partially-correct",
+        "reason": "历史课程材料明确把 Kettle 称为开源工具，上游也有公开仓库和社区版构建路径，所以 A 有教材意图和历史依据。但当前 Developer Edition 10.3 的仓库许可为 BSL 1.1，且题干未限定版本；即使开源属性成立，也没有评价尺度证明它必然是“最大”优势。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "partially-correct",
+        "reason": "中文教材明确说 Kettle 部署非常简单，并描述解压压缩包后运行脚本，说明 B 在该发行包和入门环境中有依据。实际安装仍受 Java、驱动、权限和生产配置影响，而且“易安装”与其他属性没有共同量化尺度，不能判为唯一最大。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "partially-correct",
+        "reason": "官方教程和中文教材都展示了把步骤拖到画布的操作方式，能支持基础流程具有较低交互门槛。但复杂连接、规则、脚本、调优和运维不一定容易；题干又未指定用户与任务，所以 C 只能在受限场景成立，不能唯一胜出。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "partially-correct",
+        "reason": "Pentaho 官方文档直接确认 PDI 可通过图形用户界面设计和管理 ETL 工作负载，教材也作相同描述，因此 D 是明确特性。但 Pan、Kitchen、Carte 是命令行或服务组件，图形化并不覆盖全部形态；更没有给出权重证明它是最大优势。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "Kettle 与 Pentaho Data Integration 的名称关系",
+      "转换与作业的区别",
+      "Spoon、Pan、Kitchen、Carte 的职责分工",
+      "ETL 数据流与作业控制流",
+      "社区版、开发者版与商业发行版",
+      "源代码可见性与开源许可权利的区别",
+      "图形化交互与自动化执行的互补",
+      "易用性测试的用户、任务和指标",
+      "最高级命题的评价尺度",
+      "多指标工具选型"
+    ],
+    "commonPitfalls": [
+      "看到公开 GitHub 仓库就直接断言所有当前发行版均为开源，而不核对具体版本许可。",
+      "把历史教材中的产品属性无时间边界地外推到当前版本。",
+      "因为 Spoon 是图形客户端，就把 Pan、Kitchen、Carte 等组件也统称为图形化工具。",
+      "把解压即运行等同于任何环境都易安装，忽略 Java、驱动、连接器、权限与服务配置。",
+      "把拖放式入门流程等同于所有 ETL 任务都易操作，忽略数据和业务复杂度。",
+      "只证明一个选项是真特性，就跳过“最大”所要求的比较指标、基准和权重。",
+      "用 2022 年教材代替当前官方许可文本判断法律授权范围。",
+      "发现原答案不唯一后，强行改判为另一个同样缺少唯一性依据的选项。"
+    ],
+    "memoryAid": "先分清“是什么”，再判断“谁最大”：Kettle 可有公开源代码、便捷部署、拖放操作和图形界面；但最大值必须补齐版本、用户、场景、指标和权重。口诀：五条件不齐，最高级不判唯一。若要保留 A，可改问“历史社区版本的源代码与许可属性是哪项”；若要比较优势，则必须给定可测指标。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q063-evidence-01",
+      "sourceId": "pentaho-kettle-upstream-readme-q063",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://raw.githubusercontent.com/pentaho/pentaho-kettle/master/README.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Project heading"
+      },
+      "excerpt": "Pentaho Data Integration ( ETL ) a.k.a Kettle",
+      "excerptSha256": "sha256:ed05ffe310cd39b5ccc494c61cdc98a4cca57610f6601b347a2f1037367ccc16",
+      "sourceArtifactSha256": "sha256:87cb9c1eef211dd6d342666f610fe49a54e30e5f00bfcdada01fd5ba275598a0",
+      "localRelativePath": "data/ai-trainer-content/questions/q063/evidence/pentaho-kettle-readme.md",
+      "retrievedAt": "2026-07-15T21:49:23+08:00",
+      "usageBoundary": "只用于确认官方项目名称和 Kettle 别名，不据此推导当前具体发行版的许可属性或优势排序。",
+      "supportsClaims": [
+        "Kettle 是 Pentaho Data Integration 的常用别名。"
+      ]
+    },
+    {
+      "evidenceId": "q063-evidence-02",
+      "sourceId": "pentaho-kettle-upstream-readme-q063",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://raw.githubusercontent.com/pentaho/pentaho-kettle/master/README.md",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Packaging"
+      },
+      "excerpt": "For example, a distribution of the Desktop Client (CE) can then be found in: assemblies/client/target/pdi-ce-*-SNAPSHOT.zip.",
+      "excerptSha256": "sha256:f1e19b7cfb89ec0a500e46c6781040afd875a505331d6e961054ad384c29f4e6",
+      "sourceArtifactSha256": "sha256:87cb9c1eef211dd6d342666f610fe49a54e30e5f00bfcdada01fd5ba275598a0",
+      "localRelativePath": "data/ai-trainer-content/questions/q063/evidence/pentaho-kettle-readme.md",
+      "retrievedAt": "2026-07-15T21:49:23+08:00",
+      "usageBoundary": "CE 构建产物路径只证明上游仓库存在社区版命名与构建渠道；许可权利仍需读取对应版本的许可文本。",
+      "supportsClaims": [
+        "上游仓库记录了 Desktop Client 社区版构建产物路径。",
+        "社区版名称本身不足以证明任意版本的许可范围。"
+      ]
+    },
+    {
+      "evidenceId": "q063-evidence-03",
+      "sourceId": "pentaho-kettle-license-q063",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://raw.githubusercontent.com/pentaho/pentaho-kettle/master/LICENSE.TXT",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "License header"
+      },
+      "excerpt": "Pentaho Developer Edition 10.3 Copyright 2024 Hitachi Vantara, LLC; licensed under the Business Source License 1.1 (BSL).",
+      "excerptSha256": "sha256:41ababf06a820b2e9c27fe4aa7045b51a8c2db591f00f431eb4aae99c04ed094",
+      "sourceArtifactSha256": "sha256:8892ddb27f3e908f008e88acfda34574f312d7c1065e12df6298a533c31dab23",
+      "localRelativePath": "data/ai-trainer-content/questions/q063/evidence/pentaho-kettle-license.txt",
+      "retrievedAt": "2026-07-15T21:49:23+08:00",
+      "usageBoundary": "该句仅界定仓库当前许可文件明示的 Developer Edition 10.3，不外推到历史 Kettle 版本、其他分支或商业许可。",
+      "supportsClaims": [
+        "当前上游许可文本把 Pentaho Developer Edition 10.3 标为 BSL 1.1。",
+        "A 项需要版本与许可口径。"
+      ]
+    },
+    {
+      "evidenceId": "q063-evidence-04",
+      "sourceId": "pentaho-kettle-license-q063",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://raw.githubusercontent.com/pentaho/pentaho-kettle/master/LICENSE.TXT",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Business Source License terms"
+      },
+      "excerpt": "The Licensor hereby grants you the right to copy, modify, create derivative works, redistribute, and make non-production use of the Licensed Work.",
+      "excerptSha256": "sha256:aca03c3d4393695327c03900f7316303a2b4024833e0c9aa1571f1c3ce30560e",
+      "sourceArtifactSha256": "sha256:8892ddb27f3e908f008e88acfda34574f312d7c1065e12df6298a533c31dab23",
+      "localRelativePath": "data/ai-trainer-content/questions/q063/evidence/pentaho-kettle-license.txt",
+      "retrievedAt": "2026-07-15T21:49:23+08:00",
+      "usageBoundary": "这里只引用许可授予范围的短句；完整权利还受全文定义、限制和变更许可条款约束，不构成法律意见。",
+      "supportsClaims": [
+        "源代码可复制修改不等于不受用途限制。",
+        "许可属性必须依据具体条款而不是仓库可见性。"
+      ]
+    },
+    {
+      "evidenceId": "q063-evidence-05",
+      "sourceId": "pentaho-pdi-graphical-interface-q063",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/install/pentaho-configuration",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "PDI design tools and utilities"
+      },
+      "excerpt": "Pentaho Data Integration allows users to design and manage complex ETL workloads with a graphical user interface.",
+      "excerptSha256": "sha256:32bb6e0b9e195f64ebedaf6208cedeaaffc383c81bf7d389c8dd77d70934c1b1",
+      "sourceArtifactSha256": "sha256:426a4ca6355eff2eebca051df91d3e2b591c988c7a6daa87bd828edec8c27755",
+      "localRelativePath": "data/ai-trainer-content/questions/q063/evidence/pentaho-configuration.html",
+      "retrievedAt": "2026-07-15T21:49:23+08:00",
+      "usageBoundary": "官方句子证明图形界面是 PDI 的设计管理能力，但不证明该属性相对许可、安装或易用性具有最高权重。",
+      "supportsClaims": [
+        "D 图形化有直接官方依据。",
+        "图形界面可用于设计和管理复杂 ETL 工作负载。"
+      ]
+    },
+    {
+      "evidenceId": "q063-evidence-06",
+      "sourceId": "pentaho-pdi-graphical-interface-q063",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/install/pentaho-configuration",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "PDI design tools and utilities"
+      },
+      "excerpt": "Kitchen, Pan, and Carte are command-line tools for executing jobs and transformations modeled in the PDI client.",
+      "excerptSha256": "sha256:364dac314a5efd319e62aaee2c1216d06a5e204fc7d6d2abc594133a0812c1a8",
+      "sourceArtifactSha256": "sha256:426a4ca6355eff2eebca051df91d3e2b591c988c7a6daa87bd828edec8c27755",
+      "localRelativePath": "data/ai-trainer-content/questions/q063/evidence/pentaho-configuration.html",
+      "retrievedAt": "2026-07-15T21:49:23+08:00",
+      "usageBoundary": "该句用于限定组件交互形态；不据此否认 Spoon 图形界面的价值，也不推导命令行组件一定更难使用。",
+      "supportsClaims": [
+        "PDI 组件栈并非全部采用图形界面。",
+        "Kitchen、Pan、Carte 属于命令行执行工具。"
+      ]
+    },
+    {
+      "evidenceId": "q063-evidence-07",
+      "sourceId": "pentaho-pdi-getting-started-q063",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-try-pdia/getting-started-with-pdi",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "PDI tutorial"
+      },
+      "excerpt": "The tutorial consists of six basic steps, demonstrating how to build a data integration transformation and a job using the features and tools provided by Pentaho Data Integration (PDI).",
+      "excerptSha256": "sha256:527bbeebc194932006c326e58f5fa0a21a073c282842453e75d9d0238b00b054",
+      "sourceArtifactSha256": "sha256:4f49614fe7c47470e892472240f81ed6d4f3223f6ac9a8301940e419c4a7ecb5",
+      "localRelativePath": "data/ai-trainer-content/questions/q063/evidence/getting-started-with-pdi.html",
+      "retrievedAt": "2026-07-15T21:49:23+08:00",
+      "usageBoundary": "六步教程只覆盖特定入门转换与作业，不代表所有真实项目都能用六步完成。",
+      "supportsClaims": [
+        "官方提供面向基础转换与作业的分步入门路径。",
+        "易操作判断必须限定任务复杂度。"
+      ]
+    },
+    {
+      "evidenceId": "q063-evidence-08",
+      "sourceId": "pentaho-pdi-getting-started-q063",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia-try-pdia/getting-started-with-pdi",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Create a new transformation"
+      },
+      "excerpt": "Under the Design tab, expand the Input node, then select and drag a Text File Input step onto the canvas.",
+      "excerptSha256": "sha256:86001a4ffa8d17d67c1b6ecdeedf0ee02c06829b72da2ac0e09279d123468269",
+      "sourceArtifactSha256": "sha256:4f49614fe7c47470e892472240f81ed6d4f3223f6ac9a8301940e419c4a7ecb5",
+      "localRelativePath": "data/ai-trainer-content/questions/q063/evidence/getting-started-with-pdi.html",
+      "retrievedAt": "2026-07-15T21:49:23+08:00",
+      "usageBoundary": "拖放步骤证明基础界面交互机制，不等同于复杂转换的规则设计、性能调优和生产运维都简单。",
+      "supportsClaims": [
+        "Spoon/PDI 入门流程采用从设计面板拖动步骤到画布的交互。",
+        "C 和 D 在基础场景中均有事实基础。"
+      ]
+    },
+    {
+      "evidenceId": "q063-evidence-09",
+      "sourceId": "electronic-industry-press-kettle-textbook-q063",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://oss0.changxianggu.com/book/chapter/35_9787121432934.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 46,
+        "sectionTitle": "2.4.1 Kettle 概述"
+      },
+      "excerpt": "Kettle 是一个由 Java 编写的开源 ETL 工具，通过一个图形化的用户界面管理来自不同数据源的数据，可以简化数据仓库的创建、更新和维护。",
+      "excerptSha256": "sha256:bededcefc5e154a86f3322c3c05b5028f23c52d19224be25f4a2b5460f726523",
+      "sourceArtifactSha256": "sha256:b2ffcdde7ba51b6cae7299cac9a3c00202b557bb287f720ed1811313b9593a21",
+      "localRelativePath": "data/ai-trainer-content/questions/q063/evidence/chinese-publisher-kettle-chapter.pdf",
+      "retrievedAt": "2026-07-15T21:49:23+08:00",
+      "usageBoundary": "该教材句子代表 2022 年职业教育语境，可解释 A 的原题意图并证明 D 也成立；不能替代当前版本许可或建立最大值排序。",
+      "supportsClaims": [
+        "历史教材把 Kettle 描述为开源 ETL 工具。",
+        "同一句也把图形化用户界面列为产品特性。",
+        "同一课程来源同时支持 A 与 D。"
+      ]
+    },
+    {
+      "evidenceId": "q063-evidence-10",
+      "sourceId": "electronic-industry-press-kettle-textbook-q063",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://oss0.changxianggu.com/book/chapter/35_9787121432934.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 46,
+        "sectionTitle": "Kettle 部署"
+      },
+      "excerpt": "Kettle 的部署非常简单。Kettle 作为一个独立压缩包发布，将下载的 Kettle 压缩包解压到指定目录即可。",
+      "excerptSha256": "sha256:4759420ac46eab4f0604c4a8ca9c7f430ec58ed7ab39f90448f07ba0900c1d00",
+      "sourceArtifactSha256": "sha256:b2ffcdde7ba51b6cae7299cac9a3c00202b557bb287f720ed1811313b9593a21",
+      "localRelativePath": "data/ai-trainer-content/questions/q063/evidence/chinese-publisher-kettle-chapter.pdf",
+      "retrievedAt": "2026-07-15T21:49:23+08:00",
+      "usageBoundary": "教材描述的是压缩包部署路径；企业环境中的 Java、驱动、连接器、权限、服务化和高可用配置不在这句话覆盖范围内。",
+      "supportsClaims": [
+        "B 易安装或部署简单在教材入门场景中有直接依据。",
+        "原题同一知识来源并非只支持 A。"
+      ]
+    },
+    {
+      "evidenceId": "q063-evidence-11",
+      "sourceId": "electronic-industry-press-kettle-textbook-q063",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://oss0.changxianggu.com/book/chapter/35_9787121432934.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 48,
+        "sectionTitle": "创建转换"
+      },
+      "excerpt": "通过鼠标拖动的方式能够将转换需要的环节添加到右边的操作界面中，从而完成转换。",
+      "excerptSha256": "sha256:aa197c9a084c33b325ebd12dfaceef93570514bd05d24cf13ac7ee232cbfe721",
+      "sourceArtifactSha256": "sha256:b2ffcdde7ba51b6cae7299cac9a3c00202b557bb287f720ed1811313b9593a21",
+      "localRelativePath": "data/ai-trainer-content/questions/q063/evidence/chinese-publisher-kettle-chapter.pdf",
+      "retrievedAt": "2026-07-15T21:49:23+08:00",
+      "usageBoundary": "鼠标拖动能完成教材示例中的步骤添加，但不评价复杂规则、调优、异常恢复或团队协作成本。",
+      "supportsClaims": [
+        "教材也记录了拖放式转换设计。",
+        "C 的基础易用性和 D 的图形化在受限场景中都有依据。"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "ETL 数据流",
+        "teachingPurpose": "先建立 Kettle/PDI 处理多源数据并输出目标系统的整体心智模型。",
+        "visualElement": "顶部用 CSV、数据库、API 经 Spoon 节点链到执行引擎和数据仓库的横向箭头流程。"
+      },
+      {
+        "concept": "组件职责",
+        "teachingPurpose": "区分图形设计、命令行执行和远程服务，避免把全部组件都等同为图形界面。",
+        "visualElement": "组件结构区并列 Spoon GUI、Pan/Kitchen 命令行和 Carte 远程执行。"
+      },
+      {
+        "concept": "四个候选特性",
+        "teachingPurpose": "展示 A 至 D 都可能是受条件限制的真实特性，而不是只验证原答案。",
+        "visualElement": "四张选项卡分别标出源代码与许可、部署、拖放操作、图形界面的依据与边界。"
+      },
+      {
+        "concept": "跨指标比较",
+        "teachingPurpose": "说明许可自由、部署成本、学习成本和可视化效率属于不同量纲。",
+        "visualElement": "中部比较表按特性、证据、收益、边界和可测指标对齐四个选项。"
+      },
+      {
+        "concept": "最大值判定条件",
+        "teachingPurpose": "让学习者看到最高级结论依赖版本、用户、场景、指标和权重。",
+        "visualElement": "底部漏斗将五个条件汇入结论“条件缺失，无法唯一排序”。"
+      },
+      {
+        "concept": "历史意图与严格评分",
+        "teachingPurpose": "保留 A 的课程来源背景，同时把命题意图与可执行评分规则分开。",
+        "visualElement": "底部双栏对照历史教材意图 A 与严格评分所缺少的限定条件。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://github.com/pentaho/pentaho-kettle",
+          "decision": "rejected",
+          "reason": "官方仓库适合核实项目身份和源码结构，但没有一张同时表达四项比较与最高级判定条件的教学图。"
+        },
+        {
+          "sourceUrl": "https://github.com/pentaho/pentaho-kettle/blob/master/LICENSE.TXT",
+          "decision": "rejected",
+          "reason": "许可文本能界定 A 的版本边界，但不是可直接用于课堂解释 ETL 结构和多指标比较的视觉素材。"
+        },
+        {
+          "sourceUrl": "https://docs.pentaho.com/install/pentaho-configuration",
+          "decision": "rejected",
+          "reason": "官方页面说明 GUI 与命令行组件，未提供覆盖 A、B、C、D 及权重漏斗的统一图示。"
+        },
+        {
+          "sourceUrl": "https://docs.pentaho.com/pdia-try-pdia/getting-started-with-pdi",
+          "decision": "rejected",
+          "reason": "官方教程的界面示例只覆盖入门拖放流程，不能独立呈现许可、部署和“最大优势”缺条件的逻辑。"
+        },
+        {
+          "sourceUrl": "https://oss0.changxianggu.com/book/chapter/35_9787121432934.pdf",
+          "decision": "rejected",
+          "reason": "教材截图能证明历史课程口径，但版面分散且未对四项做结构化对比；直接裁切不能清楚解释歧义。"
+        }
+      ],
+      "rejectionSummary": "检索到的官方仓库、许可、产品文档、教程和中文教材分别覆盖局部事实，没有单一现成视觉同时呈现 ETL 流程、组件结构、四项证据边界和最高级比较条件。因此生成原创横向教学板，并把所有事实判断绑定到独立文本证据。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "kettle-advantage-audit-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q063/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q063/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:fd67517214f288f8be0b52da09dea688898a4e24e60d99cdb2772f5d61bb5fcc",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "structure",
+        "hierarchy",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q063-teaching.webp",
+    "publishedWebpSha256": "sha256:72a774759c663f433969bd695d724f7d3e2ebc369ee62fd67128e489503f93f8",
+    "instructionalSummary": "这张 1600×1000 横向板先用箭头展示数据源经 Spoon 设计与引擎执行到目标仓库的流程，再分解图形端、命令行和远程服务的组件结构。四项比较表把事实依据、实际收益、适用边界和可测指标并列，最后用五条件漏斗说明：版本、用户、场景、指标、权重缺失时，“最大优势”没有唯一答案。图中保留 A 的历史课程意图，但明确当前许可应按具体版本核对。"
+  },
+  "createdAt": "2026-07-15T22:05:00+08:00"
+}

@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 243,
+  "inputContentHash": "sha256:fe64f799e1efadbcd86b7effc0d7a0f7dc8d05ffdb82cc5bf2c3ff876822d52d",
+  "authorAgent": "author:q243-transcription-insertion-error",
+  "classification": {
+    "chapter": "语音数据标注",
+    "knowledgePoint": "音文对齐中的插入错误及纠正",
+    "secondaryChapter": "插入、删除、替代错误与质检闭环",
+    "difficulty": "容易",
+    "tags": ["语音转写", "音文对齐", "插入错误", "WER", "数据标注", "复听", "质检"]
+  },
+  "answerDecision": {
+    "originalAnswer": "B",
+    "proposedAnswer": "B",
+    "gradingAnswer": "B",
+    "status": "confirmed",
+    "reason": "语音转写应以实际听到的音频为准。文本比语音多一个字，说明该字在音频中没有对应发音，属于插入型错误；音频清晰可辨时应删除多余字并复听确认，因此B是通常最佳答案。",
+    "selectionCaveat": "若音频本身缺失、严重失真或无法辨认，才按项目规则判无效或反馈语音问题；题干只说明文本多字，没有给出这些前提，不能额外假设。",
+    "correction": {"required": false, "originalAnswer": "B", "newAnswer": "B", "reason": null, "evidenceIds": []}
+  },
+  "explanation": {
+    "examPoint": "按音频事实做最小编辑：文本多字是插入错误，删除多余字后复听，不擅自改写音频。",
+    "reasoningSteps": [
+      "先播放音频并把实际发音与文本按时间或字词逐项对齐。",
+      "若文本中的某个字找不到任何对应发音片段，就确定它是多出的转写内容。",
+      "从错误类型看，假设转写比参考内容多出的字词属于插入错误I。",
+      "对清晰可辨的音频采用最小编辑，只删除这个多余字，不改动其余正确内容。",
+      "编辑后重新播放并复核音文一致，再按流程提交或进入第二人复核。",
+      "只有音频缺失、严重失真或无法辨认时，才考虑A无效或C反馈；D忽略会把错误带入训练数据。"
+    ],
+    "terminology": [
+      {
+        "term": "语音转写",
+        "definition": "把音频中的实际语音内容记录为符合项目规范的文字序列。",
+        "mechanism": "标注员播放、分段、逐字词记录，并根据数字、标点、语气词等规则规范化。",
+        "boundary": "转写应忠于音频，不能用更通顺的表达替代说话人真实说法。",
+        "relatedConcepts": ["ASR", "人工标注", "规范化", "标准答案"]
+      },
+      {
+        "term": "音文对齐",
+        "definition": "把文本中的字词与音频时间轴上的发音片段建立对应关系。",
+        "mechanism": "逐段播放并检查每个文本单元是否有对应发音、顺序是否一致。",
+        "boundary": "标点等无声符号可按项目规则处理，但有无语音内容不能凭文本常识判断。",
+        "relatedConcepts": ["时间戳", "强制对齐", "波形", "复听"]
+      },
+      {
+        "term": "插入错误（Insertion）",
+        "definition": "转写文本中出现了音频或参考答案里不存在的额外字词。",
+        "mechanism": "序列对齐时，该字词只能作为转写侧的新增项匹配，因此计为I。",
+        "boundary": "本题说文本多一个字，正是插入；不要与文本少字的删除错误混淆。",
+        "relatedConcepts": ["WER", "最小编辑距离", "多字", "序列对齐"]
+      },
+      {
+        "term": "删除错误（Deletion）",
+        "definition": "音频或参考答案中存在的字词没有出现在转写文本中，即文本少字。",
+        "mechanism": "序列对齐需要在转写侧补入缺失项才能与参考序列一致，因此计为D。",
+        "boundary": "名称从转写假设相对参考答案的编辑动作定义，不是把错误文本再删除。",
+        "relatedConcepts": ["少字", "漏标", "补录", "WER"]
+      },
+      {
+        "term": "替代错误（Substitution）",
+        "definition": "转写与实际发音在对应位置都有字词，但内容写成了另一个字词。",
+        "mechanism": "对齐后用正确字词替换错误字词，可视为一次删除加一次插入的组合。",
+        "boundary": "同音字或近音字仍需依据音频、上下文和项目规则复核，不能只看拼写。",
+        "relatedConcepts": ["错字", "同音字", "替换", "编辑距离"]
+      },
+      {
+        "term": "字词错误率（WER）",
+        "definition": "用插入I、删除D和替代S的总编辑数除以参考答案字词数衡量转写错误。",
+        "mechanism": "常写为WER=(S+D+I)/N，N为参考转写中的字词数。",
+        "boundary": "中文项目可能按字、词或字符切分计算，比较不同系统时必须统一口径。",
+        "relatedConcepts": ["准确率", "参考转写", "编辑距离", "质量评估"]
+      }
+    ],
+    "optionAnalyses": [
+      {"optionKey": "A", "conclusion": "incorrect", "reason": "仅有一个可纠正的文本多字问题，不足以判整句无效；音频缺失、严重失真或无法辨认才可能走无效流程。"},
+      {"optionKey": "B", "conclusion": "correct", "reason": "多出的字没有对应发音，属于插入错误；删除该字并复听是忠实音频的最小纠正。"},
+      {"optionKey": "C", "conclusion": "incorrect", "reason": "题干没有说明语音缺失或有误，问题发生在文本侧，直接反馈‘语音有误’会误判责任来源。"},
+      {"optionKey": "D", "conclusion": "incorrect", "reason": "忽略多字会污染标准答案并影响模型训练和WER评估，违反音文一致的质检要求。"}
+    ],
+    "relatedKnowledgePoints": ["人工转写", "参考答案", "音文对齐", "时间轴", "编辑距离", "插入错误", "删除错误", "替代错误", "WER", "双人复核", "规则回流"],
+    "commonPitfalls": [
+      "看到音文不一致就直接判无效，没有先判断音频是否清晰可辨。",
+      "把文本多字称为删除错误；错误名称是相对参考答案编辑假设转写的方向定义。",
+      "为了让句子更通顺而增删原音频没有说出的词，破坏所听即所写。",
+      "改完不复听，导致删错位置或遗漏其他对齐问题。",
+      "不同项目使用不同标点、数字和语气词规则时，仍套用个人习惯而不看任务规范。"
+    ],
+    "memoryAid": "文本多字删、文本少字补、对应字错就改；听不清才无效或反馈。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q243-evidence-01",
+      "sourceId": "aishell-transcription-consistency-q243",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://aishell-doc.oss-cn-beijing.aliyuncs.com/AISHELL-TTS0006.pdf",
+      "locator": {"kind": "page", "pageNumber": 5, "sectionTitle": "5 标注转写规范"},
+      "excerpt": "转写的内容必须和听到的语音完全一致，不能多字、少字、错字。",
+      "excerptSha256": "sha256:734b86f9db0cdca0a7bbaa90dc7128a4e934f27a9e3891343a68075e96e568e5",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T08:00:00+08:00",
+      "usageBoundary": "AISHELL是具体数据集规范；数字、符号和语气词细节可随项目变化，但音文一致原则直接适用于本题。",
+      "supportsClaims": ["转写必须与实际听到的语音一致", "文本不能多字"]
+    },
+    {
+      "evidenceId": "q243-evidence-02",
+      "sourceId": "google-stt-insertion-error-q243",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.cloud.google.com/speech-to-text/docs/v1/speech-accuracy?hl=zh-cn",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "字词错误率 (WER)"},
+      "excerpt": "插入错误 (I)：假设转写文本中存在的字词，但它们并不存在于标准答案中。",
+      "excerptSha256": "sha256:3dc66234d9da6c409640b6c27337f08d075d08a4614ab7b00a79ae5bb533b90b",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T08:00:00+08:00",
+      "usageBoundary": "文档按字词定义WER；中文可采用字或词口径，但文本额外出现内容仍属于插入型错误。",
+      "supportsClaims": ["文本比参考内容多出的字词属于插入错误", "插入、删除和替代是不同错误类型"]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {"concept": "插入错误定位", "teachingPurpose": "看见文本多字如何在音频时间轴上暴露为无对应片段。", "visualElement": "人工智能波形与‘人工的智能’逐字对齐，红框圈出无发音的‘的’。"},
+      {"concept": "最小编辑与复听", "teachingPurpose": "建立删除多余字后必须再次确认音文一致的操作习惯。", "visualElement": "剪除‘的’→绿色‘人工智能’→播放复听→确认无误。"},
+      {"concept": "I/D/S三类错误", "teachingPurpose": "区分多字、少字和错字对应的删、补、改。", "visualElement": "左侧三组参考序列与文本序列对齐小图。"},
+      {"concept": "无效与反馈边界", "teachingPurpose": "不为单选制造题干未给出的前置条件。", "visualElement": "音频清晰可辨决策树与A/C/D红叉分支。"},
+      {"concept": "质检闭环", "teachingPurpose": "理解单次编辑如何进入第二人复核、问题记录和规则回流。", "visualElement": "转写→音文对齐→复核/抽检→问题记录→规则回流流程。"}
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {"sourceUrl": "https://aishell-doc.oss-cn-beijing.aliyuncs.com/AISHELL-TTS0006.pdf", "decision": "rejected", "reason": "PDF提供规范文字，没有波形、逐字对齐、I/D/S对照和异常决策树。"},
+        {"sourceUrl": "https://docs.cloud.google.com/speech-to-text/docs/v1/speech-accuracy?hl=zh-cn", "decision": "rejected", "reason": "网页定义WER错误类型，但缺少人工标注操作闭环和本题选项对照。"}
+      ],
+      "rejectionSummary": "检索资料承担转写一致性和插入错误定义证据，另生成波形对齐与纠错决策原创板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q243/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q243/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:356791dccefe3ec0ecfe532feba5f2395a4e67319f49d46f7a65c6e626347837",
+      "requiredStructures": ["flow", "process", "comparison", "hierarchy", "entities", "data-relationship", "relationships", "arrows"]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q243-teaching.webp",
+    "publishedWebpSha256": "sha256:cb4205649f9e697d814a5f9c6b9b247c76dc2fa639ac4ea83821126be53372b2",
+    "instructionalSummary": "用波形逐字对齐、I/D/S最小编辑、清晰度决策树和复核闭环说明B。"
+  },
+  "createdAt": "2026-07-18T08:10:00+08:00"
+}

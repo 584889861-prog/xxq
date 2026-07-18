@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 84,
+  "inputContentHash": "sha256:293435763f410f7502819de30197aa04570412d0c2597019bdbbe07aa4b021ea",
+  "authorAgent": "author:q084-supervised-compute-scope-20260716",
+  "reviewerAgent": "reviewer:q084-fresh-blind-20260716",
+  "adjudicatorAgent": "adjudicator:q084-supervised-performance-scope-20260716",
+  "analysisContentHash": "sha256:a320df3785c747163211254ed9a74ccb5e5592f49eaa8b3e448309ce7c99ef07",
+  "reviewContentHash": "sha256:547e377125ffc73fc8e931d93c8c301d9d332afd376b638642d06372e5a837bf",
+  "issueSummary": "争议在于题干用宽泛的‘监督学习计算速度’要求单选，却没有限定训练或推理、单机或分布式、远程 I/O、算法结构及输出含义。A 特征数量是最直接的教材答案，但 B 网络带宽在分布式同步中、D 输出目标数量在多输出学习中都能改变墙钟时间；C 的 TCP 只是协议名称，必须落到实现与参数后才具备可量化的性能语义。需要裁定原 A 是否具有跨场景排他性。",
+  "competingAnswers": [
+    {
+      "role": "source",
+      "answer": "A",
+      "rationale": "原答案采用常见单机算法工作量口径：输入特征数增加会扩大样本维度、内存访问与基本运算量，因此直接影响训练或预测速度。A 有明确事实基础，也是最可能的入门命题意图。"
+    },
+    {
+      "role": "author",
+      "answer": null,
+      "rationale": "作者确认 A 成立，但官方材料同时给出 B 在多工作器梯度聚合与网络互连场景、D 在每目标一个分类器的多输出场景中的直接反例。题干未限定执行场景，故至少 A、B、D 都可能影响总耗时，不能设置唯一 gradingAnswer。"
+    },
+    {
+      "role": "reviewer",
+      "answer": "A",
+      "rationale": "复核者盲答封存 A，并已提示分布式网络和多输出维度可能破坏唯一性；解除盲态读取证据后，正式 review 判为 ambiguous，确认 A 是教材预期而非跨场景唯一答案。"
+    }
+  ],
+  "decision": {
+    "status": "ambiguous",
+    "originalAnswer": "A",
+    "finalAnswer": null,
+    "gradingAnswer": null,
+    "correction": {
+      "required": false,
+      "originalAnswer": "A",
+      "newAnswer": null,
+      "reason": null,
+      "evidenceIds": []
+    },
+    "rationale": "独立裁定原题不具备唯一答案。A 明确成立：scikit-learn 官方性能指南指出预测时间通常至少随特征数线性增长，输入维度会改变运算和内存工作量。但证明 A 会影响不等于证明只有 A 会影响。B 在真实监督学习系统中也成立：TensorFlow 多工作器训练需要每步聚合梯度，官方明确把集群网络互连列为通信实现的性能条件；因此分布式同步或远程数据路径中的网络带宽会进入墙钟时间。D 若解释为输出目标数、标签维度或输出头数量，同样成立：MultiOutputClassifier 为每个目标拟合一个分类器，并维护 n_output 个估计器，输出数量会改变模型、预测和结果处理工作。C 的裸表述不能独立给出方向或量级，因为‘TCP 协议’只是协议名称，没有版本、实现、拥塞控制、缓冲区、socket 并行、链路或比较基准；NVIDIA NCCL 资料只证明具体 socket 线程数、每线程 socket 数和单 socket 速度限制能改变通信性能，正好说明 C 必须落到实现参数后才可量化。纯单机本地路径可能主要受 A 影响，分布式路径会受 A 与 B 影响，多输出路径还会受 D 影响；题干却没有限定这些场景，也没有定义‘输出的特征数量’。故至少 A、B、D 存在可验证成立场景，C 又有术语边界缺失，原 A 不能作为严格唯一计分答案。裁决应保持 ambiguous，finalAnswer 与 gradingAnswer 为 null；这不是把答案改为某个其他选项，所以 correction.required 为 false。"
+  },
+  "adjudicationGates": {
+    "agentIdentitySeparated": true,
+    "evidenceSufficient": true,
+    "questionHasUniqueAnswer": false,
+    "correctionAuditComplete": true
+  },
+  "resolvedAt": "2026-07-16T02:49:13.507+08:00"
+}

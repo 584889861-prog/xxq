@@ -374,7 +374,7 @@ button:not(.ant-btn):not(.adm-button) {
 }
 
 .appGlobalError.ant-alert {
-  width: min(100%, var(--desktop-content-max-width, 1440px));
+  width: min(100%, var(--desktop-content-max-width, 1680px));
   margin: 0 auto 14px;
   border-radius: 8px;
 }
@@ -417,7 +417,7 @@ body[data-xqq-theme='dark'] .ant-notification-notice-close:hover {
 }
 
 .proAppShell {
-  --desktop-content-max-width: 1440px;
+  --desktop-content-max-width: 1680px;
   --desktop-page-inline-padding: clamp(16px, 2vw, 28px);
   --sider-menu-divider-color: #e3e9ef;
   --sider-menu-guide-color: rgba(22, 115, 111, 0.24);
@@ -1186,8 +1186,8 @@ body[data-xqq-theme='dark'] .ant-notification-notice-close:hover {
 }
 
 section {
-  width: min(100%, var(--desktop-content-max-width, 1440px));
-  max-width: var(--desktop-content-max-width, 1440px);
+  width: min(100%, var(--desktop-content-max-width, 1680px));
+  max-width: var(--desktop-content-max-width, 1680px);
   margin: 0 auto;
   min-width: 0;
 }
@@ -4785,8 +4785,7 @@ section {
   grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.85fr);
 }
 
-.structuredExplanationReasoningGrid,
-.structuredExplanationReviewGrid {
+.structuredExplanationReasoningGrid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
@@ -4804,10 +4803,14 @@ section {
   background: #edf7f8;
 }
 
+.structuredExplanationOverviewPanel > .structuredExplanationAdjudication {
+  border-color: #efcc8c;
+  background: #fff9ed;
+}
+
 @container structured-explanation (max-width: 920px) {
   .structuredExplanationOverviewGrid,
-  .structuredExplanationReasoningGrid,
-  .structuredExplanationReviewGrid {
+  .structuredExplanationReasoningGrid {
     grid-template-columns: 1fr;
   }
 }
@@ -4895,17 +4898,6 @@ section {
 
 .structuredExplanationTermIndex .ant-tag {
   white-space: normal;
-}
-
-.structuredExplanationKnowledgePath {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 12px;
-  color: #547084;
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1.5;
 }
 
 .structuredExplanationConclusion .structuredExplanationSectionBody > p {
@@ -5103,7 +5095,6 @@ section {
 }
 
 .structuredExplanationOptions li > div,
-.structuredExplanationReviewStatus,
 .structuredExplanationEvidenceHeader {
   display: flex;
   flex-wrap: wrap;
@@ -5170,17 +5161,67 @@ section {
   background: #fff9ee;
 }
 
-.structuredExplanationReview .structuredExplanationSectionBody {
+.structuredExplanationAdjudication .structuredExplanationSectionBody,
+.structuredExplanationAdjudicationReason,
+.structuredExplanationDisputedOptions {
   display: grid;
-  gap: 10px;
+  gap: 9px;
 }
 
-.structuredExplanationReviewStatus {
-  justify-content: flex-start;
+.structuredExplanationAdjudicationStatus {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
 }
 
-.structuredExplanationReviewStatus strong {
+.structuredExplanationAdjudicationStatus strong,
+.structuredExplanationAdjudicationReason > strong,
+.structuredExplanationDisputedOptions > strong {
   color: #17212b;
+}
+
+.structuredExplanationAdjudicationReason {
+  border-left: 4px solid #bf7b20;
+  border-radius: 7px;
+  padding: 10px 12px;
+  background: #fffdf8;
+}
+
+.structuredExplanationAdjudicationReason p {
+  margin: 0;
+  color: #4c5d6b;
+}
+
+.structuredExplanationDisputedOptions ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.structuredExplanationDisputedOptions li {
+  min-width: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  border: 1px solid #ead8b7;
+  border-radius: 7px;
+  padding: 9px 10px;
+  background: #ffffff;
+}
+
+.structuredExplanationDisputedOptions li > div {
+  min-width: 0;
+}
+
+.structuredExplanationDisputedOptions li p {
+  margin: 3px 0 0;
+  color: #617083;
+  font-size: 12px;
+  line-height: 1.55;
 }
 
 .structuredExplanationDecision {
@@ -5201,11 +5242,6 @@ section {
   color: #17212b;
   font-size: 16px;
   font-weight: 800;
-}
-
-.structuredExplanationDecisionReason {
-  color: #617083 !important;
-  font-size: 12px;
 }
 
 .structuredExplanationEvidence li {
@@ -5258,11 +5294,16 @@ section {
   grid-template-columns: 1fr;
 }
 
+.mobileAnswerSheet .structuredExplanationDisputedOptions ul {
+  grid-template-columns: 1fr;
+}
+
 .dark .structuredExplanationCard.ant-pro-card,
 .dark .structuredExplanationOptions li,
 .dark .structuredExplanationTerm,
 .dark .structuredExplanationEvidence li,
-.dark .structuredExplanationDecision > div {
+.dark .structuredExplanationDecision > div,
+.dark .structuredExplanationDisputedOptions li {
   border-color: #2d3b48;
   background: #111820;
 }
@@ -5281,8 +5322,11 @@ section {
 .dark .structuredExplanationSection h3,
 .dark .structuredExplanationTerm h4,
 .dark .structuredExplanationOptions strong,
-.dark .structuredExplanationReviewStatus strong,
-.dark .structuredExplanationDecision dd {
+  .dark .structuredExplanationDecision dd,
+.dark .structuredExplanationAdjudicationStatus strong,
+.dark .structuredExplanationAdjudicationReason > strong,
+.dark .structuredExplanationDisputedOptions > strong,
+.dark .structuredExplanationDisputedOptions li strong {
   color: #e6edf3;
 }
 
@@ -5290,8 +5334,9 @@ section {
 .dark .structuredExplanationVisual figcaption,
 .dark .structuredExplanationTerm dt,
 .dark .structuredExplanationDecision dt,
-.dark .structuredExplanationDecisionReason,
-.dark .structuredExplanationEvidence li > span {
+  .dark .structuredExplanationEvidence li > span,
+.dark .structuredExplanationAdjudicationReason p,
+.dark .structuredExplanationDisputedOptions li p {
   color: #9fb1c3 !important;
 }
 
@@ -5323,10 +5368,6 @@ section {
   color: #d9f2f0;
 }
 
-.dark .structuredExplanationKnowledgePath {
-  color: #9fb1c3;
-}
-
 .dark .structuredExplanationOptions li[data-option-conclusion='success'] {
   border-left-color: #4ade80;
   background: #102219;
@@ -5335,6 +5376,12 @@ section {
 .dark .structuredExplanationOptions li[data-option-conclusion='warning'],
 .dark .structuredExplanationMemoryAid .structuredExplanationSectionBody {
   border-left-color: #f2b35f;
+  background: #2b2112;
+}
+
+.dark .structuredExplanationOverviewPanel > .structuredExplanationAdjudication,
+.dark .structuredExplanationAdjudicationReason {
+  border-color: #725022;
   background: #2b2112;
 }
 
@@ -5745,30 +5792,9 @@ section {
   min-width: 0;
 }
 
-.practiceSettingsSummary {
-  min-width: 220px;
-  flex: 1 1 360px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-}
-
-.practiceSettingsSummary span {
-  max-width: 100%;
-  border: 1px solid #dce8f2;
-  border-radius: 999px;
-  padding: 4px 10px;
-  background: #ffffff;
-  color: #435366;
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 1.35;
-  overflow-wrap: anywhere;
-}
-
 .practiceSettingsTrigger.ant-btn {
   min-height: 36px;
+  margin-inline-start: auto;
   border-radius: 6px;
   font-weight: 800;
 }
@@ -8092,13 +8118,11 @@ section {
   color: #e6edf3;
 }
 
-.dark .practiceSettingsSummary span,
 .dark .practiceSettingsModalSection {
   background: #111820;
   border-color: #2d3b48;
 }
 
-.dark .practiceSettingsSummary span,
 .dark .practiceSettingsSectionHeader span {
   color: #9fb1c3;
 }
@@ -10164,13 +10188,9 @@ section {
     padding: 10px;
   }
 
-  .practiceSettingsSummary {
-    min-width: 0;
-    flex: none;
-  }
-
   .practiceSettingsTrigger.ant-btn {
     width: 100%;
+    margin-inline-start: 0;
   }
 
   .speechControlGrid {

@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 224,
+  "inputContentHash": "sha256:578da79a58c478624011b99def406b1ebb3be82c8caa65fd28bf66432bc5bba9",
+  "authorAgent": "author:q224-data-unit-order",
+  "reviewerAgent": "reviewer:q224-blind-agent",
+  "reviewedContentHash": "sha256:e71870dfcbfe35c092f4b074ff9f257a7a377c71a2688a5e0c30ff08b2e00585",
+  "independentAnswerDocumentHash": "sha256:eef785a4b92d7c314205b8409c0ccd4783f73aea4a96686667e34c8eff4181d5",
+  "independentAnswer": "B",
+  "authorProposedAnswer": "B",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "AI专用500题库、作者稿与封存盲答均绑定第224题输入哈希。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "题号、题干、单选题型、四个单位序列和历史答案已逐项核对。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者与封存盲审身份不同，盲审声明未读取作者分析。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A、B、C、D均按相邻单位的上升或下降点完成分析，B是唯一单调递增序列。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "bit、Byte、十进制前缀、二进制前缀和单调递增均包含定义、机制、边界和关联概念。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "NIST官方单位页已登记来源ID、HTTPS地址、章节定位、短摘录、哈希、时间和使用边界。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "NIST页面给出B、十进制前缀和二进制前缀的数量级；KB教材写法与KiB严格写法的边界已说明，均支持B<K级<M级。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "bit到Byte结构、双前缀阶梯、容量容器和四项高低轨迹均与解析概念绑定。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "修正后源图sha256:dfe1871a83be97a9cdcf907203a1793530230b541b957a3ccf3bcaa0940cc243与WebP sha256:114d956047ff077ca7bfd805e61ea46fbeaeda7748765fe26de1173854a9f71b均已实算并匹配。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "独立终检确认kibibyte等IEC全称、A高低中轨迹、B递增、C/D下降点、答案B和1000/1024边界全部准确。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "历史答案、作者答案、封存盲答和计分答案均为B。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "维持原答案B，correction.required=false；前缀记法边界不改变计分答案。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "内容仅含教学知识、NIST官方HTTPS来源和仓库相对路径，无秘密信息、HTML注入或危险载荷。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "B",
+    "reason": "独立盲答与作者及原答案一致；B→KB→MB在十进制和二进制教材口径下都严格递增，A/C/D各有下降步骤，修正后的板书与证据均通过终检。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-18T04:02:00+08:00"
+}

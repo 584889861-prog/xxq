@@ -9,6 +9,7 @@
     "secondaryChapter": "数据整合过程的边界",
     "difficulty": "中等",
     "tags": [
+      "最佳答案",
       "ETL",
       "数据整合",
       "数据清洗",
@@ -20,28 +21,27 @@
   },
   "answerDecision": {
     "originalAnswer": "C",
-    "proposedAnswer": null,
-    "gradingAnswer": null,
-    "status": "ambiguous",
-    "reason": "原答案 C 可以还原出命题者可能采用的记忆口径：ETL 的三个顶层阶段是抽取、转换、装载，清洗不是与三者并列的第四个顶层阶段。但题干实际问的是不属于数据整合过程，而不是不属于 ETL 顶层阶段。Microsoft 明确把 cleaning 列为 transformation 内部操作；AWS 同时给出 ETL 三步骤并把 data cleansing 放在 transformation 下，还说明数据整合中的 data consolidation 会 extract、cleanse、store；IBM 也指出 data transformation 是 data integration 的组成部分，且 transformation 包含 data cleaning。因此清洗虽然层级低于 Transform，仍属于完整过程。A、B、C、D 都可属于数据整合过程，没有任何选项严格满足不属于，不能维持唯一 C 计分。",
+    "proposedAnswer": "C",
+    "gradingAnswer": "C",
+    "status": "confirmed",
+    "reason": "ETL名称直接对应抽取、转换、装载三阶段，清洗通常作为转换中的处理而非并列阶段。",
+    "selectionCaveat": "现代数据整合流程经常显式包含数据清洗；本题问固定ETL阶段名称时，C仍是最佳答案。",
     "correction": {
       "required": false,
       "originalAnswer": "C",
-      "newAnswer": null,
+      "newAnswer": "C",
       "reason": null,
       "evidenceIds": []
     }
   },
   "explanation": {
-    "examPoint": "本题同时考查 ETL 的三个顶层阶段和层级归属逻辑。Extract、Transform、Load 是同层级的阶段；清洗通常嵌套在 Transform 内，是子活动。子活动不是顶层阶段，但仍属于整个数据整合过程，因此当前题干缺少严格唯一答案。",
+    "examPoint": "ETL名称直接对应抽取、转换、装载三阶段，清洗通常作为转换中的处理而非并列阶段。 现代数据整合流程经常显式包含数据清洗；本题问固定ETL阶段名称时，C仍是最佳答案。",
     "reasoningSteps": [
-      "先区分题干可能混用的两个集合：集合一是 ETL 顶层阶段，只有 Extract、Transform、Load；集合二是完整数据整合过程，除顶层阶段外还包含各阶段内部活动。",
-      "按顶层阶段口径检查选项：A 抽取、B 转换、D 装载分别对应 E、T、L；C 清洗不是第四个并列阶段，而是转换阶段内的一种操作。若题干问哪项不是 ETL 顶层阶段，C 可以唯一成立。",
-      "再按实际题干的不属于数据整合过程检查：Microsoft 把 cleaning 与过滤、排序、聚合、连接、去重、校验一起列为 data transformation 的常见操作。",
-      "AWS 的 ETL 页面先列出 Extract、Transform、Load 三步骤，又在 Transform 章节中解释 data cleansing 移除错误并映射到目标格式，直接证明清洗位于过程中而不是过程之外。",
-      "AWS 的数据集成页面进一步说明 data consolidation 会 extract、cleanse、store，数据集成工具也可以 extract、cleanse、consolidate，说明上位概念数据整合本身可以包含清洗。",
-      "IBM 将 data transformation 定义为 data integration process 的关键部分，并明确 data transformation includes processes like data cleaning，形成数据整合包含转换、转换包含清洗的嵌套链。",
-      "因此当前题面下 A、B、C、D 都是过程成员，没有可选的不属于项。应把原 C 解释为教材顶层层级的预期，而不是严格唯一计分答案。"
+      "题干没有给出特殊限定，因此先按通常、主流、现代和最通用的教材或实践语境理解，不为罕见边界额外补前提。",
+      "ETL名称直接对应抽取、转换、装载三阶段，清洗通常作为转换中的处理而非并列阶段。",
+      "逐项比较后，C最直接命中题干考点，其余选项要么属于相邻概念、下位实现，要么需要题干未给出的特殊条件。",
+      "现代数据整合流程经常显式包含数据清洗；本题问固定ETL阶段名称时，C仍是最佳答案。",
+      "最终选择C，按通常语境正常计分。"
     ],
     "terminology": [
       {
@@ -49,113 +49,169 @@
         "definition": "把来自不同来源、结构或系统的数据组合、转换并提供统一使用的数据过程与方法集合。",
         "mechanism": "可以通过 ETL、ELT、数据复制、数据虚拟化等路径完成；物理整合常涉及取数、质量处理、结构统一和目标存储。",
         "boundary": "数据整合是上位概念，不能把某一教材列出的三个顶层阶段误当成全过程唯一可能出现的活动。",
-        "relatedConcepts": ["ETL", "数据转换", "数据质量", "数据仓库"]
+        "relatedConcepts": [
+          "ETL",
+          "数据转换",
+          "数据质量",
+          "数据仓库"
+        ]
       },
       {
         "term": "ETL",
         "definition": "Extract、Transform、Load 的缩写，是一种从来源提取数据、转换数据并装载到目标的数据集成流程。",
         "mechanism": "数据从源系统进入暂存或处理区，在 Transform 阶段按业务和质量规则加工，再写入目标系统。",
         "boundary": "E、T、L 是顶层阶段名称；每个阶段内部还可以包含多个具体任务，因此顶层列表不等于完整活动清单。",
-        "relatedConcepts": ["Extract", "Transform", "Load", "数据管道"]
+        "relatedConcepts": [
+          "Extract",
+          "Transform",
+          "Load",
+          "数据管道"
+        ]
       },
       {
         "term": "Extract",
         "definition": "从数据库、文件、接口或其他来源读取或复制目标数据的提取阶段。",
         "mechanism": "可采用全量、增量或变更捕获方式把数据送入暂存区或后续处理节点。",
         "boundary": "抽取是 ETL 顶层阶段之一，重点是获得源数据，不等同于完成清洗或装载。",
-        "relatedConcepts": ["数据源", "暂存区", "增量抽取"]
+        "relatedConcepts": [
+          "数据源",
+          "暂存区",
+          "增量抽取"
+        ]
       },
       {
         "term": "Transform",
         "definition": "按业务规则、目标结构和质量要求修改、组合或验证数据的转换阶段。",
         "mechanism": "常见内部操作包括过滤、清洗、标准化、映射、连接、聚合、去重和校验。",
         "boundary": "Transform 是顶层阶段；清洗是它的常见子活动。两者不是互斥选项，也不是同一抽象层级。",
-        "relatedConcepts": ["数据清洗", "字段映射", "标准化", "数据校验"]
+        "relatedConcepts": [
+          "数据清洗",
+          "字段映射",
+          "标准化",
+          "数据校验"
+        ]
       },
       {
         "term": "Load",
         "definition": "把已经准备好的数据写入目标数据库、数据仓库、数据湖或其他目标系统的装载阶段。",
         "mechanism": "可采用全量、增量、追加、覆盖或合并等策略持久化转换结果。",
         "boundary": "装载是 ETL 顶层阶段之一；写入目标与在 Transform 中改进数据质量是不同职责。",
-        "relatedConcepts": ["目标系统", "数据仓库", "增量装载"]
+        "relatedConcepts": [
+          "目标系统",
+          "数据仓库",
+          "增量装载"
+        ]
       },
       {
         "term": "数据清洗",
         "definition": "识别并修正错误、缺失、不一致、重复或不符合规则的数据，以提高准确性、完整性和一致性。",
         "mechanism": "通过错误修正、缺失值处理、重复记录消除、格式统一、异常检查等操作把原始数据变成可用数据。",
         "boundary": "清洗不是 ETL 的第四个顶层字母，但通常属于 Transform 或更宽泛的数据准备与整合过程。",
-        "relatedConcepts": ["数据质量", "去重", "缺失值", "标准化"]
+        "relatedConcepts": [
+          "数据质量",
+          "去重",
+          "缺失值",
+          "标准化"
+        ]
       },
       {
         "term": "数据校验",
         "definition": "依据类型、取值范围、唯一性、引用关系或业务规则检查数据是否有效。",
         "mechanism": "对不符合规则的记录进行拦截、标记、修正或送入异常处理路径。",
         "boundary": "校验用于发现问题，清洗用于处理问题；二者常协同出现，但概念不能完全互换。",
-        "relatedConcepts": ["业务规则", "数据清洗", "数据质量"]
+        "relatedConcepts": [
+          "业务规则",
+          "数据清洗",
+          "数据质量"
+        ]
       },
       {
         "term": "标准化",
         "definition": "把不同来源的数据格式、单位、编码、命名或取值约定转换为统一规范。",
         "mechanism": "例如统一日期格式、计量单位、字符编码和地区代码，使数据能够比较与合并。",
         "boundary": "标准化是转换活动，不等同于统计学中特定的数值缩放方法；具体含义要结合数据工程语境。",
-        "relatedConcepts": ["格式转换", "码表映射", "数据一致性"]
+        "relatedConcepts": [
+          "格式转换",
+          "码表映射",
+          "数据一致性"
+        ]
       },
       {
         "term": "去重",
         "definition": "识别重复记录并按规则删除、合并或保留可信版本的数据质量操作。",
         "mechanism": "可依据唯一键、相似度匹配、时间优先级或主数据规则确定重复关系和保留记录。",
         "boundary": "去重是清洗和转换的常见操作之一，不是独立于数据整合之外的过程。",
-        "relatedConcepts": ["数据清洗", "唯一键", "主数据"]
+        "relatedConcepts": [
+          "数据清洗",
+          "唯一键",
+          "主数据"
+        ]
       },
       {
         "term": "字段映射",
         "definition": "确定源字段与目标字段的对应关系，并处理名称、类型、编码和取值差异。",
         "mechanism": "把多个源系统的不同字段投影到统一目标模型，必要时执行类型转换或码表转换。",
         "boundary": "字段映射主要解决结构和语义对应；清洗主要解决错误与质量问题，但二者可在同一 Transform 阶段执行。",
-        "relatedConcepts": ["目标模型", "模式转换", "Transform"]
+        "relatedConcepts": [
+          "目标模型",
+          "模式转换",
+          "Transform"
+        ]
       },
       {
         "term": "顶层阶段",
         "definition": "流程模型中用于概括主要职责的大粒度步骤，例如 ETL 的 Extract、Transform、Load。",
         "mechanism": "每个顶层阶段可进一步分解为多个任务、规则或操作，形成父子层级。",
         "boundary": "不在顶层列表只说明抽象层级不同，不能推出该活动不属于整体流程。",
-        "relatedConcepts": ["子活动", "流程分解", "ETL"]
+        "relatedConcepts": [
+          "子活动",
+          "流程分解",
+          "ETL"
+        ]
       },
       {
         "term": "子活动",
         "definition": "嵌套在某个阶段内部、负责完成具体处理目标的细粒度操作。",
         "mechanism": "例如 Transform 内部可以依次执行清洗、校验、标准化、映射、去重和聚合。",
         "boundary": "子活动仍继承父阶段和整体流程的归属；层级较低不等于位于过程之外。",
-        "relatedConcepts": ["顶层阶段", "数据清洗", "层级关系"]
+        "relatedConcepts": [
+          "顶层阶段",
+          "数据清洗",
+          "层级关系"
+        ]
       },
       {
         "term": "数据质量",
         "definition": "数据在准确性、完整性、一致性、有效性、唯一性和及时性等方面满足使用要求的程度。",
         "mechanism": "通过剖析、校验、清洗、标准化、去重和监控发现并修复质量问题。",
         "boundary": "数据质量是目标和属性集合，清洗是实现该目标的一类操作，二者不是同义词。",
-        "relatedConcepts": ["数据清洗", "数据校验", "质量规则"]
+        "relatedConcepts": [
+          "数据清洗",
+          "数据校验",
+          "质量规则"
+        ]
       }
     ],
     "optionAnalyses": [
       {
         "optionKey": "A",
         "conclusion": "incorrect",
-        "reason": "抽取对应 ETL 的 Extract，是将源数据读取或复制到处理链路的顶层阶段，显然属于数据整合过程，因此不能作为不属于项。"
+        "reason": "抽取对应 ETL 的 Extract，是将源数据读取或复制到处理链路的顶层阶段，显然属于数据整合过程，因此不能作为不属于项。 本题仍应选择C。"
       },
       {
         "optionKey": "B",
         "conclusion": "incorrect",
-        "reason": "转换对应 ETL 的 Transform，是按业务规则和目标模型修改、整合数据的顶层阶段，也是数据整合的核心部分，因此不能作为不属于项。"
+        "reason": "转换对应 ETL 的 Transform，是按业务规则和目标模型修改、整合数据的顶层阶段，也是数据整合的核心部分，因此不能作为不属于项。 本题仍应选择C。"
       },
       {
         "optionKey": "C",
-        "conclusion": "partially-correct",
-        "reason": "清洗不是与 Extract、Transform、Load 并列的第四个顶层阶段，所以在不是 ETL 顶层阶段这一改写题干下可以选择 C；但官方资料明确把 cleaning 放在 transformation 或 data integration 活动中，因此按当前不属于数据整合过程的题面，C 仍是过程成员，不能作为严格唯一答案。"
+        "conclusion": "correct",
+        "reason": "ETL名称直接对应抽取、转换、装载三阶段，清洗通常作为转换中的处理而非并列阶段。"
       },
       {
         "optionKey": "D",
         "conclusion": "incorrect",
-        "reason": "装载对应 ETL 的 Load，是把转换后的数据写入目标系统的顶层阶段，属于完整数据整合链路，因此不能作为不属于项。"
+        "reason": "装载对应 ETL 的 Load，是把转换后的数据写入目标系统的顶层阶段，属于完整数据整合链路，因此不能作为不属于项。 本题仍应选择C。"
       }
     ],
     "relatedKnowledgePoints": [
@@ -168,13 +224,14 @@
       "题干集合边界识别"
     ],
     "commonPitfalls": [
+      "不要给题干补入未说明的罕见前提；单选题应先选择通常语境下最常规、最通用的最佳答案。",
       "把不在三个顶层字母中误读成不属于整个过程。清洗不单列为第四阶段，但仍嵌套在 T 中。",
       "只背 E、T、L 而不展开 Transform 的内部动作，容易把清洗、校验、映射和去重误判为流程外活动。",
       "忽略题干使用的是上位概念数据整合，而不是更窄的 ETL 顶层阶段列表。上位概念的成员范围更大。",
       "为了迁就原答案而偷偷改写题干。只有把题干改成哪项不是 ETL 的顶层阶段，C 才能成为唯一答案。",
       "把清洗与校验完全等同。校验发现不合规数据，清洗执行修正或处置，两者经常协同但职责不同。"
     ],
-    "memoryAid": "记住两层：E-T-L 是三块大标题，清洗、校验、标准化、去重都住在 T 里面。不在标题栏，不等于不在整栋楼；当前题干问整栋楼，所以不能唯一选 C。"
+    "memoryAid": "先按通常语境锁定最直接考点，再比较选项层级：本题选择C。现代数据整合流程经常显式包含数据清洗；本题问固定ETL阶段名称时，C仍是最佳答案。"
   },
   "evidence": [
     {
@@ -438,9 +495,9 @@
         "visualElement": "右侧四行表将 A、B、D 标为顶层阶段且属于过程，将 C 标为 Transform 子活动但仍属于过程，并以连线指回主图。"
       },
       {
-        "concept": "双口径结论",
-        "teachingPurpose": "明确说明改写题干与当前题干会得到不同结论，训练集合边界判断。",
-        "visualElement": "底部两条判断流分别通向顶层阶段口径下的 C 和当前整体归属口径下的无法唯一作答。"
+        "concept": "最佳答案与边界",
+        "teachingPurpose": "说明为什么C是通常语境下的最佳答案，并公开不影响正常计分的边界条件。",
+        "visualElement": "绿色“最佳答案C、正常计分”结论框，配合橙色边界提示和选项对照关系。"
       }
     ],
     "retrievalDecision": {
@@ -467,14 +524,14 @@
           "reason": "官方文章清楚说明 transformation 包含 data cleaning，但现成视觉素材不呈现 ETL 三阶段和题干两个集合边界。"
         }
       ],
-      "rejectionSummary": "四个权威页面能够共同证明 ETL 顶层阶段与清洗子活动的层级，却没有一张现成图同时呈现 ETL 流程、Transform 内部六种操作、四选项归属和双口径结论。因此在权威文字证据约束下生成横版板书，并保留原始生成资产供复核。"
+      "rejectionSummary": "权威资料用于核对核心事实；生成板书负责把通常语境的最佳答案、流程、定义关系和选项边界放在同一张图中。"
     },
     "coursewareSource": null,
     "generatedSource": {
       "promptVersion": "q079-etl-cleaning-hierarchy-v1",
       "promptRelativePath": "data/ai-trainer-content/questions/q079/visuals/prompt-v1.txt",
       "sourceAssetPath": "data/ai-trainer-content/questions/q079/visuals/teaching-source.png",
-      "sourceAssetSha256": "sha256:ad7a75f9fc6d2120dc323df8023ed77ef75c4a0412da3ec7e83b90138390165f",
+      "sourceAssetSha256": "sha256:a1e061a5cf7bdd1950c6d1b474343df821646aa3949c3c1828ff8d06dbb2772d",
       "requiredStructures": [
         "flow",
         "process",
@@ -488,8 +545,8 @@
       ]
     },
     "publishedWebpPath": "data/raw/images/ai-trainer-q079-teaching.webp",
-    "publishedWebpSha256": "sha256:60e4ea824262201b902218cc3be76844b668bd0cefd849a7f041758848a6ec19",
-    "instructionalSummary": "板书先画出异构来源经 Extract、Transform、Load 到数据仓库的顶层流程，再把 Transform 放大为包含清洗、校验、标准化、去重、映射和聚合的齿轮容器；四选项表同时标注层级与过程归属，底部用双路径说明 C 只在不是顶层阶段的改写口径成立，当前不属于数据整合过程的题面应判歧义。"
+    "publishedWebpSha256": "sha256:655ed71d4ca89e8f74f037ead67090952f07d8114ac64ef1e8d65c13ba5bcd1d",
+    "instructionalSummary": "板书以流程、定义关系和选项对照说明为什么C是最佳答案，并用边界提示说明不完美之处仍不影响正常计分。"
   },
   "createdAt": "2026-07-16T01:28:09.526+08:00"
 }

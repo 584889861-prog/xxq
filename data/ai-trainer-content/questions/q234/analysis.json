@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 234,
+  "inputContentHash": "sha256:00651887f06748ad9d92ee415fc0d3db5ca2c298e2136d1fff35df1dfaf7ee3d",
+  "authorAgent": "author:q234-neurodegenerative-mri",
+  "classification": {
+    "chapter": "人工智能与医学影像",
+    "knowledgePoint": "神经退行性疾病的结构影像选择",
+    "secondaryChapter": "MRI、CT、X光与内镜的成像边界",
+    "difficulty": "容易",
+    "tags": ["神经退行性疾病", "MRI", "CT", "医学影像", "脑结构", "鉴别诊断"]
+  },
+  "answerDecision": {
+    "originalAnswer": "D",
+    "proposedAnswer": "D",
+    "gradingAnswer": "D",
+    "status": "confirmed",
+    "reason": "在窥镜、CT、X光和MRI四项中，MRI对脑软组织的对比度更高，可用多序列观察海马与皮层萎缩、白质改变及部分血管性改变，而且没有电离辐射，因此是神经退行性疾病结构评估中通常、最直接的最佳选项。CT在急诊、MRI禁忌或不可及时仍很重要，但本题问一般检测手段，应选D。",
+    "selectionCaveat": "题干用“主要的检测手段”作入门概括，不应理解成MRI能单独确诊所有神经退行性疾病。真实临床还要结合病史、神经系统和认知评估、实验室检查，并按疾病类型使用PET、脑脊液或血液生物标志物。",
+    "correction": {"required": false, "originalAnswer": "D", "newAnswer": "D", "reason": null, "evidenceIds": []}
+  },
+  "explanation": {
+    "examPoint": "先判断要观察的组织：神经退行性疾病主要累及脑实质和脑网络；四项中MRI最能显示脑软组织与萎缩模式。",
+    "reasoningSteps": [
+      "神经退行性疾病常表现为记忆、认知、运动或行为逐步异常，临床首先结合病史、查体、认知量表和基础化验确认是否存在认知或神经功能下降。",
+      "结构影像用于排除肿瘤、梗死、脑积水等可逆或其他原因，并观察海马缩小、皮层变薄、脑沟增宽、脑室相对扩大和白质病变等结构线索。",
+      "D MRI利用强磁场和射频脉冲获取氢核信号，可形成T1、T2、FLAIR、DWI、SWI等多序列脑切片，软组织对比度高且没有电离辐射。",
+      "B CT同样能获得断层图像，速度快，适合急诊出血、骨性结构以及MRI禁忌或不可及的场景；但一般脑软组织和细微退行性改变的显示不如MRI。",
+      "C普通X光是投影成像，组织重叠且脑软组织分辨有限；A窥镜观察可进入腔道的表面，不能常规观察颅内脑实质。",
+      "因此按题目未附加特殊条件时采用通常、主流的选择规则，D是唯一最佳答案，而不是为了制造歧义额外假设急诊或MRI禁忌。"
+    ],
+    "terminology": [
+      {
+        "term": "神经退行性疾病",
+        "definition": "神经元及其连接随时间逐渐受损、功能持续下降的一类疾病，包括阿尔茨海默病、帕金森病相关疾病和部分额颞叶变性等。",
+        "mechanism": "不同疾病可涉及异常蛋白聚集、突触功能障碍、神经炎症和特定脑区神经元丢失，最终形成认知、运动或行为症状。",
+        "boundary": "它是疾病类别而不是单一诊断；不同疾病需要不同的临床标准、影像模式和生物标志物。",
+        "relatedConcepts": ["阿尔茨海默病", "帕金森病", "脑萎缩", "认知下降"]
+      },
+      {
+        "term": "核磁共振成像（MRI）",
+        "definition": "利用强磁场、射频脉冲和组织中氢核信号重建人体断层图像的医学影像技术。",
+        "mechanism": "射频激发后，不同组织的纵向与横向弛豫特性产生对比，经空间编码和重建得到多平面、多序列图像。",
+        "boundary": "MRI没有电离辐射，但检查时间较长，并受植入物安全、幽闭恐惧、运动伪影和可及性限制。",
+        "relatedConcepts": ["T1", "T2", "FLAIR", "DWI", "软组织对比"]
+      },
+      {
+        "term": "计算机断层扫描（CT）",
+        "definition": "使用旋转X射线采集多角度衰减数据并重建断层图像的技术。",
+        "mechanism": "探测器记录X射线穿过组织后的衰减，算法重建为不同CT值的横断面或三维图像。",
+        "boundary": "CT速度快且适合急诊和骨性结构，但使用电离辐射；在多数退行性脑病的精细软组织评价中通常不如MRI。",
+        "relatedConcepts": ["X射线", "断层重建", "CT值", "急诊出血"]
+      },
+      {
+        "term": "结构影像",
+        "definition": "主要显示器官解剖形态、组织结构和病灶位置的影像检查。",
+        "mechanism": "通过MRI或CT呈现体积、形状、信号或密度变化，帮助排除其他病因并支持疾病分型。",
+        "boundary": "结构正常不能完全排除早期疾病，结构异常也不必然等于某一特定神经退行性疾病。",
+        "relatedConcepts": ["脑体积", "海马萎缩", "皮层厚度", "白质病变"]
+      },
+      {
+        "term": "生物标志物",
+        "definition": "可客观测量、反映病理过程或疾病状态的指标，例如淀粉样蛋白、Tau及神经损伤相关指标。",
+        "mechanism": "可通过PET、脑脊液或血液检测补充结构影像，提供代谢、蛋白沉积或分子层证据。",
+        "boundary": "标志物需按适应证、检测性能和临床背景解释，不能脱离症状与其他检查单独下结论。",
+        "relatedConcepts": ["Amyloid PET", "Tau PET", "脑脊液", "血液检测"]
+      }
+    ],
+    "optionAnalyses": [
+      {"optionKey": "A", "conclusion": "incorrect", "reason": "窥镜适合观察消化道、呼吸道等可进入腔道的表面，不是查看颅内脑实质退行性变化的常规工具。"},
+      {"optionKey": "B", "conclusion": "incorrect", "reason": "CT可做脑断层并在急诊、MRI禁忌或不可及时替代，但通常软组织对比和细微退行性结构显示不及MRI，故不是本题一般条件下的最佳项。"},
+      {"optionKey": "C", "conclusion": "incorrect", "reason": "普通X光是二维投影，组织重叠且脑软组织信息有限，主要用于骨骼和胸部等场景。"},
+      {"optionKey": "D", "conclusion": "correct", "reason": "MRI提供高脑软组织对比、多序列和多平面结构成像，且无电离辐射，是四项中通常最匹配神经退行性疾病检测的手段。"}
+    ],
+    "relatedKnowledgePoints": ["海马萎缩", "皮层变薄", "脑室扩大", "白质高信号", "弥散成像", "结构影像", "功能影像", "生物标志物", "鉴别诊断"],
+    "commonPitfalls": [
+      "把‘MRI通常优先’误读为‘MRI单独确诊’，忽略临床综合诊断。",
+      "因为CT也能看脑就认为B、D同等，忽略题目问一般条件下最优选择。",
+      "额外假设患者装有MRI禁忌植入物或正处于急诊，从而人为制造题干不存在的歧义。",
+      "把没有电离辐射误解为完全没有任何风险或限制。",
+      "混淆结构影像与PET等分子或代谢影像提供的证据层级。"
+    ],
+    "memoryAid": "看脑软组织与萎缩，四项里通常先想MRI；快查急症或MRI不能做，再考虑CT。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q234-evidence-01",
+      "sourceId": "nice-dementia-structural-imaging-q234",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.nice.org.uk/guidance/ng97/chapter/recommendations",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "Recommendation 1.2.13"},
+      "excerpt": "Offer structural imaging to rule out reversible causes of cognitive decline and to assist with subtype diagnosis, unless dementia is well established and the subtype is clear.",
+      "excerptSha256": "sha256:8dab2d37744bbf5c902341e4f44346f8036ebaca1ab00926f9bed11491132aac",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T06:10:00+08:00",
+      "usageBoundary": "用于说明结构影像的临床作用；不把结构影像等同于单独确诊。",
+      "supportsClaims": ["结构影像用于排除可逆原因", "结构影像辅助痴呆亚型诊断"]
+    },
+    {
+      "evidenceId": "q234-evidence-02",
+      "sourceId": "nice-dementia-structural-imaging-q234",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.nice.org.uk/guidance/ng97/chapter/recommendations",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "Recommendation 1.2.26"},
+      "excerpt": "If the dementia subtype is uncertain and vascular dementia is suspected, use MRI. If MRI is unavailable or contraindicated, use CT.",
+      "excerptSha256": "sha256:4a6ab429d60bbbdf3f20d41eba07eccc3221e31f6996068f430468986e035ac4",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T06:10:00+08:00",
+      "usageBoundary": "该条针对疑似血管性痴呆，作为MRI优先与CT替代边界的直接例证，不推广成所有亚型的唯一流程。",
+      "supportsClaims": ["MRI在相关脑退行性评估中通常优先", "MRI不可用或禁忌时可使用CT"]
+    },
+    {
+      "evidenceId": "q234-evidence-03",
+      "sourceId": "acr-dementia-mri-q234",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://acsearch.acr.org/docs/3111292/Narrative",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "Variant 2 — Suspect Alzheimer disease with typical clinical presentation"},
+      "excerpt": "MRI head without IV contrast Usually Appropriate O",
+      "excerptSha256": "sha256:4172cd1e6076c815914d72f7d93521ae002e6755ef3b482d18a6130f80f1f0ef",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T06:10:00+08:00",
+      "usageBoundary": "ACR适宜性表说明典型临床场景中的影像选择；O表示无电离辐射等级，不代表检查没有其他限制。",
+      "supportsClaims": ["脑MRI无对比剂通常适宜", "MRI没有电离辐射"]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {"concept": "临床检测主线", "teachingPurpose": "把MRI放回综合诊断流程而不是神化成单独确诊工具。", "visualElement": "症状→病史查体→认知量表→脑结构MRI→形态观察→化验与生物标志物的中央流程。"},
+      {"concept": "退行性结构改变", "teachingPurpose": "直观看懂海马缩小、脑沟增宽和脑室相对扩大的含义。", "visualElement": "正常脑与退行性改变脑的轴位、冠状位、矢状位对照及红色圈注。"},
+      {"concept": "四种成像机制", "teachingPurpose": "按输入能量、成像形式、辐射和组织对象区分A/B/C/D。", "visualElement": "内镜、旋转X射线CT、投影X光和磁场射频MRI四条图示。"},
+      {"concept": "选项与临床边界", "teachingPurpose": "理解D通常最优，同时记住CT及分子标志物的补充角色。", "visualElement": "右侧四项矩阵和底部MRI禁忌、PET、脑脊液、血液标志物边界框。"}
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {"sourceUrl": "https://www.nice.org.uk/guidance/ng97/chapter/recommendations", "decision": "rejected", "reason": "临床指南能给出流程和边界，但没有面向四选项的成像机制及萎缩形态教学图。"},
+        {"sourceUrl": "https://acsearch.acr.org/docs/3111292/Narrative", "decision": "rejected", "reason": "适宜性表能比较检查，却不能直观解释MRI原理、脑结构变化与综合诊断链。"}
+      ],
+      "rejectionSummary": "NICE与ACR承担医学事实和使用边界，另生成四种成像机制、脑萎缩对照和临床流程的原创板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q234/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q234/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:5b84961c76e9759824485bf12a0f4b6b1d3282c48b9cc8d98e28ba45cc1a88b6",
+      "requiredStructures": ["flow", "process", "comparison", "entities", "data-relationship", "relationships", "arrows"]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q234-teaching.webp",
+    "publishedWebpSha256": "sha256:945a32cf90d132a6c37045c1d8c0c90cceebfb8b260a9f5af3e2a0c8bd1e0c14",
+    "instructionalSummary": "用综合诊断链、正常与退行性脑结构对照、四种成像机制矩阵说明：通常条件下D最佳，CT和标志物各有补充边界。"
+  },
+  "createdAt": "2026-07-18T06:25:00+08:00"
+}

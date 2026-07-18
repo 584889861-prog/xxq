@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 228,
+  "inputContentHash": "sha256:920a2aaf5b47d667e44ed48489de04ad6a1f3545d8e3bac40d2ffc57f3a76744",
+  "authorAgent": "author:q228-real-ai-vs-magic",
+  "reviewerAgent": "reviewer:q228-blind-agent",
+  "reviewedContentHash": "sha256:b92d478a0cfe812e0282513ec204e50fb270fcaf5d830692fdb52f2b89a2aa26",
+  "independentAnswerDocumentHash": "sha256:9b5ab0915f72d6774153758e092a8de6cf33d65c4f0e1bd673c618ff4a5d4839",
+  "independentAnswer": "D",
+  "authorProposedAnswer": "D",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "AI专用题库、作者稿和封存盲答均绑定第228题输入哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "题号、题干、单选题型及A机器猫、B无人机、C微信客服、D哈利波特的扫帚均已核对。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "作者、封存盲答者与第二轮视觉复核任务相互分离，盲答未读取作者稿。"},
+    "optionCoverageComplete": {"passed": true, "notes": "A/B/C分别解释现实AI链路，D解释魔法设定，并按通常语境处理机器猫泛称。"},
+    "terminologyComplete": {"passed": true, "notes": "人工智能系统、感知决策闭环、智能客服、智能无人机和虚构设定均含定义、机制、边界与关联概念。"},
+    "evidenceTraceable": {"passed": true, "notes": "DJI、腾讯云和HarryPotter官方页面均有source-catalog记录、定位、短摘录、哈希与使用边界。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "官方资料分别证明无人机AI、微信渠道客服NLU和魔法扫帚设定；未外推所有具体产品。"},
+    "visualConceptBound": {"passed": true, "notes": "现实AI闭环、三类应用、魔法排除分支和单选边界均绑定到具体图形与箭头。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "源图sha256:327f287526408c07d447fa1ea4e8e3ba8d029e996fcd8758e0a0e6cb5bcc1869与WebP sha256:600313a8688979f10da91f2afe624665437dde86280f7fabb9b83762f7d0f059匹配。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "图片A/B/C为现实AI支路、D为魔法红叉，字母、中文、数据流和选项映射经独立复核无阻断错误。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "原答案、作者答案、封存盲答、板书结论和计分答案均为D。"},
+    "correctionAuditComplete": {"passed": true, "notes": "维持原答案D，correction.required=false；机器猫泛称只作通常语境边界，不伪造纠错。"},
+    "noUnsafeContent": {"passed": true, "notes": "内容仅含公开教学事实、产品能力边界和作品设定，不含密钥、隐私数据或内部地址。"}
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "D",
+    "reason": "按通常考试语境，A/B/C均可形成现实AI的输入、计算与输出链，D属于魔法世界设定，是唯一最佳排除项。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-18T05:15:00+08:00"
+}

@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 226,
+  "inputContentHash": "sha256:c9dd24a805aaf1ed9d8e14684f74dbf4617b29ad01426cca7cebd7e6b0b0dde8",
+  "authorAgent": "author:q226-dehazing-applications",
+  "classification": {
+    "chapter": "计算机视觉与图像处理",
+    "knowledgePoint": "图像去雾的成像模型和应用边界",
+    "secondaryChapter": "监控、遥感、自动驾驶与人像美化",
+    "difficulty": "容易",
+    "tags": ["图像去雾", "大气散射", "透射率", "视频监控", "遥感", "自动驾驶", "美颜"]
+  },
+  "answerDecision": {
+    "originalAnswer": "D",
+    "proposedAnswer": "D",
+    "gradingAnswer": "D",
+    "status": "confirmed",
+    "reason": "图像去雾针对悬浮粒子造成的对比度下降、颜色偏移和远景不可见，常作为视频监控、遥感和自动驾驶视觉的预处理。美颜相机通常关注磨皮、肤色、五官与风格滤镜，不以恢复大气散射退化为核心，所以D是不包括项。",
+    "selectionCaveat": "题目“远程感应”按通常课程语境理解为遥感；个别相机软件可能附带除雾滤镜，但“美颜相机”的通用核心用途仍是人像美化，D是最佳答案。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "D",
+      "newAnswer": "D",
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "先识别去雾解决的是大气散射导致的场景退化，再看应用是否依赖雾天能见度；不要把一般图像增强都叫去雾。",
+    "reasoningSteps": [
+      "雾中悬浮粒子会衰减场景光并引入大气光，使图像低对比、低饱和、远处发白。",
+      "经典模型写作I(x)=J(x)t(x)+A[1−t(x)]：I是有雾观测图，J是清晰场景，t是透射率，A是大气光。",
+      "去雾算法估计A和t，再反演J，恢复可见度、对比度和颜色，为后续识别提供更可靠输入。",
+      "视频监控要看清人员和车辆，遥感要恢复地表细节，自动驾驶要识别车道、车辆和行人，三者都受雾影响。",
+      "美颜相机的常规目标是人像外观优化，不是恢复远景大气退化，因此D最不属于去雾应用。"
+    ],
+    "terminology": [
+      {
+        "term": "图像去雾",
+        "definition": "从受雾霾或大气散射影响的图像中恢复场景可见度、对比度和颜色的低层视觉任务。",
+        "mechanism": "利用物理先验、统计先验或学习模型估计退化参数，并重建清晰场景辐射。",
+        "boundary": "去雾不是所有图像增强的统称；普通锐化、磨皮或调色若不针对大气退化，不应自动归为去雾。",
+        "relatedConcepts": ["图像复原", "低层视觉", "对比度增强", "退化模型"]
+      },
+      {
+        "term": "大气散射模型",
+        "definition": "描述场景光衰减和环境大气光共同形成有雾观测图的物理模型。",
+        "mechanism": "场景项Jt随传播衰减，大气散射项A(1−t)随雾浓度增加，二者相加得到I。",
+        "boundary": "该简化模型适合常见均匀散射近似；复杂非均匀雾、夜间光源和水下场景可能需要扩展模型。",
+        "relatedConcepts": ["场景辐射", "环境光", "图像形成", "逆问题"]
+      },
+      {
+        "term": "透射率",
+        "definition": "场景光经过介质后仍到达相机的比例，通常记为t(x)。",
+        "mechanism": "距离更远或雾更浓时t往往更小，场景细节衰减更强，大气光占比更高。",
+        "boundary": "透射率估计错误会导致光晕、颜色失真或过度增强；它不是简单的全图固定对比度参数。",
+        "relatedConcepts": ["深度", "消光系数", "大气光", "光晕"]
+      },
+      {
+        "term": "遥感",
+        "definition": "通过卫星、飞机或无人机传感器在非接触条件下获取地表或目标信息。",
+        "mechanism": "大气散射会削弱地表纹理和光谱信息，去雾可作为图像复原步骤改善观测质量。",
+        "boundary": "题目写“远程感应”是宽泛表述；本题按remote sensing即遥感理解，不扩张到所有远程控制。",
+        "relatedConcepts": ["卫星影像", "无人机航拍", "地表观测", "大气校正"]
+      },
+      {
+        "term": "美颜滤镜",
+        "definition": "面向人像的肤色、纹理、五官或风格优化算法。",
+        "mechanism": "常先做人脸检测与关键点定位，再进行磨皮、亮肤、形变或色彩映射。",
+        "boundary": "某些相机应用可同时提供除雾功能，但人像美颜和大气去雾的目标、退化模型与评价标准不同。",
+        "relatedConcepts": ["人脸关键点", "磨皮", "肤色调整", "风格滤镜"]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "视频监控在雾天需要恢复人员、车辆和环境轮廓，属于论文直接列举的surveillance应用，因此不能选。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "按遥感理解，卫星和无人机影像会受大气散射影响，remote sensing是去雾的典型应用，因此不能选。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "自动驾驶视觉依赖车道、车辆和行人的清晰可见，autonomous driving是论文直接列举的去雾应用，因此不能选。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "correct",
+        "reason": "美颜相机通常改变人像外观和风格，不以去除大气散射、恢复远景能见度为核心，是最佳不包括项。"
+      }
+    ],
+    "relatedKnowledgePoints": ["图像复原", "暗通道先验", "大气光估计", "深度与透射率", "低照度增强", "恶劣天气感知", "遥感大气校正", "人脸美化"],
+    "commonPitfalls": [
+      "把去雾当成任何提高清晰度的滤镜。",
+      "漏掉模型中的A(1−t)项，把大气光误写成单独常量A。",
+      "认为去雾只用于交通，不用于监控和遥感。",
+      "把“远程感应”理解为任意远程控制而不是遥感。",
+      "因某个相机软件附带除雾功能，就把美颜相机当成通常去雾应用。"
+    ],
+    "memoryAid": "雾遮真实场景，去雾恢复能见；监控、遥感、驾驶要看清，磨皮美颜不在此列。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q226-evidence-01",
+      "sourceId": "ieee-tip-ihdcp-dehazing-q226",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/41610348/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Abstract"
+      },
+      "excerpt": "Image dehazing, a crucial task in low-level vision, supports numerous practical applications, such as autonomous driving, remote sensing, and surveillance.",
+      "excerptSha256": "sha256:47089298864710fb0d2fa267be744cffbaee19c367bb45d52f19f89a078f9907",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T04:10:00+08:00",
+      "usageBoundary": "同行评议论文摘要直接列举自动驾驶、遥感和监控；它未讨论美颜相机，D由去雾任务定义与选项排除得到。",
+      "supportsClaims": ["A视频监控属于去雾应用", "B遥感属于去雾应用", "C自动驾驶属于去雾应用", "D是最佳排除项"]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "大气散射成像",
+        "teachingPurpose": "理解有雾图为什么低对比以及去雾需要估计什么。",
+        "visualElement": "有雾实景、完整I=Jt+A(1−t)公式、散射粒子与太阳光箭头。"
+      },
+      {
+        "concept": "从模型到复原",
+        "teachingPurpose": "把参数估计、反演和清晰输出串成可执行流程。",
+        "visualElement": "估计A→估计t→恢复对比颜色→输出J的四步流程。"
+      },
+      {
+        "concept": "三类真实应用",
+        "teachingPurpose": "直观看到监控、遥感和自动驾驶为何都依赖能见度恢复。",
+        "visualElement": "三组有雾/去雾前后图像和绿色任务卡。"
+      },
+      {
+        "concept": "去雾与美颜边界",
+        "teachingPurpose": "区分恢复大气退化和改变人像外观。",
+        "visualElement": "D人脸前后图与磨皮/肤色/五官清单，红叉隔离于去雾流程。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/41610348/",
+          "decision": "rejected",
+          "reason": "论文摘要能直接核验三类应用，却没有中文成像公式、前后实景、四步算法和美颜对比的单页教学图。"
+        }
+      ],
+      "rejectionSummary": "论文承担应用事实证据，另生成完整成像机制、复原流程和四项边界板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q226/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q226/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:ce7b99ac5278befb7d46fe5bb7e1c46250855141c4b9608d27fc119b15def9cd",
+      "requiredStructures": ["flow", "process", "comparison", "entities", "data-relationship", "relationships", "arrows"]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q226-teaching.webp",
+    "publishedWebpSha256": "sha256:3dc3d81de6fe7640d6ba46313e1effd3c6fd7079fc6f7de7e87da65f4c2ea965",
+    "instructionalSummary": "用大气散射模型、去雾反演流程和三类应用前后对比，说明美颜处理目标不同，D是不包括项。"
+  },
+  "createdAt": "2026-07-18T04:22:00+08:00"
+}

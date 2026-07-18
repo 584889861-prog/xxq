@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 173,
+  "inputContentHash": "sha256:a6ecbe64616f1f782d0389385c274d4fa14098ec176ad00e6392fdd41a5815ab",
+  "authorAgent": "author:q173-data-mining-first-step-scope",
+  "reviewerAgent": "reviewer:q173-blind",
+  "adjudicatorAgent": "adjudicator:q173-independent-audit",
+  "analysisContentHash": "sha256:353ef0b8c18b77e9f77331ee84f9b37c525d47188762b038f24fdd4f6395f183",
+  "reviewContentHash": "sha256:6c9beeeffba931474651994a1d5e010ca8d22d9ab2505c0364dd0db4b0f6d814",
+  "issueSummary": "历史题库和盲审选择给定选项中相对最早的C数据清洗；写后独立裁决发现题干问的是完整数据挖掘‘第一步’，而IBM CRISP-DM与Microsoft官方流程都把业务理解或定义问题放在清洗之前，正确步骤未出现在选项中。",
+  "competingAnswers": [
+    {"role": "source", "answer": "C", "rationale": "历史题库登记C，若只比较四个给定技术步骤，数据清洗通常早于特征工程、模型训练和模型评估。"},
+    {"role": "author", "answer": null, "rationale": "作者依据完整项目流程确认真正第一步是业务理解或定义问题，四项均不满足原题字面。"},
+    {"role": "reviewer", "answer": "C", "rationale": "盲审选择C但主动记录范围前提：若按完整CRISP-DM或KDD流程，业务理解/目标定义才是更早步骤。"}
+  ],
+  "decision": {
+    "status": "ambiguous",
+    "originalAnswer": "C",
+    "finalAnswer": null,
+    "gradingAnswer": null,
+    "correction": {"required": false, "originalAnswer": "C", "newAnswer": null, "reason": null, "evidenceIds": []},
+    "rationale": "IBM CRISP-DM正文首先列出Business understanding，之后才是Data understanding和Data preparation；Microsoft官方数据挖掘流程明确称Defining the Problem为first step，并称Cleaning and Consolidating Data为second step。C只能在题干额外限定‘进入数据准备后’或只比较给定四项时成立，但原题没有这个限制，也未提供真正第一步选项。故保留历史C，不生成替代答案并停止计分；这不是把C改成A、B或D。"
+  },
+  "adjudicationGates": {"agentIdentitySeparated": true, "evidenceSufficient": true, "questionHasUniqueAnswer": false, "correctionAuditComplete": true},
+  "resolvedAt": "2026-07-16T19:38:00.000Z"
+}

@@ -1,47 +1,7 @@
-Create an original 16:9 Chinese teaching-board infographic for a computer architecture exam-audit lesson. The image must be a genuine visual explanation, not a collection of text cards. Use a dark charcoal classroom blackboard, crisp high-resolution chalk lines, hand-drawn hardware icons, nested system boxes, thick directional arrows, a branching bottleneck flow, a small Amdahl diagram, and workload comparison timelines. Keep every Chinese label large, correctly spelled, and legible at normal screen size. No logos, no watermarks, no photorealism, no decorative clutter.
+中文粉笔黑板，16:10。标题“整机档次的核心：最佳答案 D CPU”。
 
-Title across the top in large white chalk:
-“第32题审计：CPU能单独决定整机‘档次’吗？”
+展示不同负载下CPU、内存、存储、GPU与互连的瓶颈变化，保留Amdahl上限和整机组件关系。
 
-At the top-right, a red chalk stamp with exactly:
-“结论：题干歧义｜D仅为历史意图｜暂停计分”
+选项：A内存影响容量与带宽；B主机是包含CPU、内存等的上位集合；C硬盘影响I/O；D CPU决定指令集、核心性能和平台代际，是基础教材判断整机档次的核心指标，绿色正确。
 
-Color legend used consistently throughout the board: CPU cyan-blue; memory green; storage orange; GPU violet; interconnect yellow; ambiguity/caps red; neutral structure white. Every arrow should have a clear direction and arrowhead.
-
-LEFT AND CENTER — draw a large visual pipeline titled “工作负载 → 数据路径 → 当前瓶颈”. Start with one illustrated “工作负载” clipboard and split it through four thick arrows into four distinct hardware paths:
-
-1. A code/compiler icon labelled “单线程编译” → cyan “CPU前端/执行单元” → green “缓存与内存” → output clock. Put a cyan bottleneck ring around CPU and label “CPU受限”.
-2. A table/grid data icon labelled “大表扫描” → cyan “CPU” ↔ green “缓存” ↔ green “DRAM带宽/时延” → output. Put a green bottleneck ring around DRAM and label “内存墙”. The arrows between CPU, cache and DRAM must visibly show data travelling back and forth.
-3. A database/file icon labelled “数据库冷启动/大文件加载” → orange “SSD/HDD与块I/O” → green “内存” → cyan “CPU”. Add a stopwatch beside the orange segment and label “I/O等待”. Put the orange bottleneck ring on storage.
-4. An AI-chip or 3D scene icon labelled “AI推理/3D渲染” → cyan “CPU调度” → yellow “PCIe/互连” → violet “GPU计算” ↔ violet “显存带宽”. Put violet and yellow bottleneck rings around GPU/VRAM and the interconnect; label “GPU/显存/互连受限”.
-
-Directly below these paths, draw four compact horizontal workload timelines with colored segment lengths; label them clearly “示意：占比随任务变化，不是通用实测”. The rows must be:
-“单线程编译：CPU主导”
-“大表扫描：内存主导”
-“文件冷启动：存储I/O主导”
-“AI推理/3D：GPU或互连主导”
-Use the same CPU/memory/storage/GPU/interconnect colors so the comparison is visual rather than text-only.
-
-CENTER-BOTTOM — draw an Amdahl upper-bound sketch titled “Amdahl上限：只加速一段，整体仍受其余部分限制”. Show one total-time bar split into a cyan “可由CPU加速的部分 p” and a multicolor “其余部分 1−p”. Beside it write exactly:
-“S总 = 1 / ((1−p) + p/s)”
-Then draw an arrow from “CPU加速 s↑” to a visibly shrinking cyan segment while the multicolor remainder stays fixed, ending at a red ceiling line labelled:
-“s→∞ 时，S总≤1/(1−p)”
-Also add a tiny wooden-barrel sketch whose shortest stave is labelled “当前瓶颈”, with the note “瓶颈会随负载变化”. Do not present any invented universal percentages.
-
-RIGHT — draw a large nested hardware hierarchy, not a flat option list. Outer white enclosure labelled “一台计算机/整机系统”. Inside it, draw a green-and-cyan inner enclosure labelled “B 主机（上位集合）”. Inside B place two connected components: cyan “D CPU” and green “A 内存”. Outside B but still inside the overall system place orange “C 硬盘/存储”, violet “GPU”, and yellow “互连/外设”. Use braces and arrows to make the containment relationship unmistakable. Add the exact red note:
-“B包含A与D：四个选项层级不一致”
-
-Under the hierarchy, draw a concise four-row audit strip with icons and arrows:
-“A 内存：数据密集负载可主导”
-“B 主机：包含CPU与内存，形成上位竞争项”
-“C 硬盘：I/O负载可主导”
-“D CPU：CPU密集负载常主导，但不能跨负载单独决定”
-All four rows feed through arrows into a red warning triangle labelled:
-“‘档次’未定义 + 层级混选 = 无唯一答案”
-
-BOTTOM-RIGHT — draw a green correction box titled “可唯一计分的改写”. Put this exact rewritten question inside, with D highlighted in cyan:
-“在同平台、同内存/存储/GPU配置下，对CPU密集型单线程任务，主要影响执行时间的部件是？ D CPU”
-Below it add a second small hierarchy rewrite:
-“CPU和内存合称什么？ B 主机”
-
-The final composition must visually teach that performance is workload-dependent, the bottleneck moves along CPU/memory/storage/GPU/interconnect paths, Amdahl’s law caps single-part acceleration, and option B contains A and D. Preserve wide margins, avoid cropped text, and keep all exact conclusions visible. Do not mark D as the universally correct answer.
+底部写“最佳答案 D｜按基础计算机教材口径正常计分”。橙色提示“真实应用瓶颈会随内存、存储、GPU和负载变化，但不改变本题教材主线”。不要出现疑义、不计分、null。

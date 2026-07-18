@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 246,
+  "inputContentHash": "sha256:48cbf6341e96c245099cd6fb8d14afa7643aacbc112ac1aa9b970540e92e0920",
+  "authorAgent": "author:q246-second-speaker-invalid",
+  "reviewerAgent": "reviewer:q246-blind-agent",
+  "reviewedContentHash": "sha256:2477274252e0aa7e68e96f49ad4e33d1c15aeded9aabcd2ee942cf8f0701aa5e",
+  "independentAnswerDocumentHash": "sha256:21f0fadd80f793e06b4e0972d29d1ab817119248afa73fc76e339654a0eb1a7b",
+  "independentAnswer": "A",
+  "authorProposedAnswer": "A",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "题库、作者稿和封存盲答均绑定第246题同一输入哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "A无效、B只写主说话人、C两人都写、D只写第二人与原题一致。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "盲答先封存，作者完成后由另一独立代理复核单人/多人任务边界。"},
+    "optionCoverageComplete": {"passed": true, "notes": "四项均按音文一致、说话人归属和任务结构逐项分析。"},
+    "terminologyComplete": {"passed": true, "notes": "单人样本、第二说话人、纯度、串音/重叠和diarization均有定义、机制与边界。"},
+    "evidenceTraceable": {"passed": true, "notes": "Mozilla与Google来源均有URL、章节、摘录、哈希和任务边界。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "Mozilla直接支持单录音只听到一人；Google说明多人音频需独立说话人标签。"},
+    "visualConceptBound": {"passed": true, "notes": "双说话人时间轴、混合波形、纯度检测、决策树和任务对照均绑定图示。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "源图sha256:8d6a2662f0a8a3aa415e16f95054726232ff7dde6aa5d1fa96f2909e474b3882与WebP sha256:59b52feabe2e90e90beacca41229d4f3c78ebe8728d3dbc7e466977773b8d2d2匹配。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "第二人先后串入是题干主情形，小段重叠和cross-talk仅作相邻知识扩展，不改变A。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "原答案、作者答案、盲答、板书和计分答案均为A。"},
+    "correctionAuditComplete": {"passed": true, "notes": "维持原答案A；多人任务只作为题干未给的相邻任务边界。"},
+    "noUnsafeContent": {"passed": true, "notes": "板书使用合成示意波形和虚构语句，不含真实录音或个人信息。"}
+  },
+  "findings": [],
+  "verdict": {"status": "approved", "gradingAnswer": "A", "reason": "通常单人语音样本中可辨第二人语音破坏说话人纯度，应判无效。", "requiredActions": []},
+  "reviewedAt": "2026-07-18T09:00:00+08:00"
+}

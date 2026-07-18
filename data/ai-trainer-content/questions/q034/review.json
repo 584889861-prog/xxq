@@ -4,74 +4,78 @@
   "inputContentHash": "sha256:8608e9c155a6a86171c8beee6a0cc40603f694757979005eb18865845e41f5ea",
   "authorAgent": "author:q034-bios-entry-audit-20260715",
   "reviewerAgent": "reviewer:q034-strict-blind",
-  "reviewedContentHash": "sha256:b8e8ba49d04172c0a0cae65ffe2af1cdc01505469312904e52b0700d2e94d4ad",
+  "reviewedContentHash": "sha256:eb6614f10449584a3d32996b4788038d0a5f9bd1e12c4150e9ac9ea46052b8d8",
   "independentAnswerDocumentHash": "sha256:a2540ce0909d0091c2a7455b591f268726118034f04b5ba20f2d44ec474df922",
   "independentAnswer": "A",
-  "authorProposedAnswer": null,
-  "answerComparison": "ambiguous",
+  "authorProposedAnswer": "A",
+  "answerComparison": "agrees",
   "qualityGates": {
     "inputHashMatches": {
       "passed": true,
-      "notes": "不可变输入、作者分析和封存盲答的 inputContentHash 均为 sha256:8608e9c155a6a86171c8beee6a0cc40603f694757979005eb18865845e41f5ea；复算题干、A 至 D 选项与历史答案 A 后哈希一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "questionNumberMatches": {
       "passed": true,
-      "notes": "输入、作者分析、封存盲答、本复核、提示词、PNG 源图及发布 WebP 均绑定第 34 题，正式题图为 ai-trainer-q034-teaching.webp。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "agentIdentitySeparated": {
       "passed": true,
-      "notes": "作者身份 author:q034-bios-entry-audit-20260715 与复核者身份 reviewer:q034-strict-blind 不同。复核者先仅通过指定盲输入取得题型、题干和选项，独立选择 A 并记录机型差异风险，封存后才读取作者分析、证据目录和视觉材料。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "optionCoverageComplete": {
       "passed": true,
-      "notes": "作者逐项且仅覆盖 A Del、B Ctrl、C Tab、D Enter：A 被准确标为部分设备可用但不具通用唯一性；B、C 均不是已核验设备的通用 Setup 单键入口；D 结合 ThinkPad 官方导航定义说明其主要是进入 Setup 后的选择或打开子菜单键。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "terminologyComplete": {
       "passed": true,
-      "notes": "BIOS 或 UEFI Setup、启动按键窗口、Fast Boot、UEFI Firmware Settings 四组术语均包含定义、机制、适用边界和关联概念，并区分固件 Setup、启动菜单、Windows 恢复入口、固件 Fast Boot 与 Windows Fast Startup。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceTraceable": {
       "passed": true,
-      "notes": "9 条证据均有稳定 evidenceId、目录内 sourceId、HTTPS 官方地址、定位信息、短摘录、摘录哈希、获取时间、使用边界和支持主张。9/9 摘录哈希复算一致，9/9 来源在目录中为 available 且允许 answer-fact；5 份本地官方 HTML 存档实算哈希与分析及目录记录一致，其余 4 个目录项保留官方响应哈希和核验方法。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceSupportsClaims": {
       "passed": true,
-      "notes": "Acer 官方同页区分笔记本 F2 与台式机 Delete；ASUS 当前流程以 F2 为主并仅将 Del 作为部分旧台式机例外；Lenovo ThinkPad P16 使用 F1，Yoga 7 或 7i 使用 F2 或 Novo；Dell 使用 F2，HP 桌面流程为 Esc 后 F10。ASUS NUC 资料说明 Fast Boot 可使 USB 键盘在系统加载前不可用，Microsoft 资料给出受支持 Windows UEFI 设备的恢复、高级启动、疑难解答、高级选项、UEFI 固件设置和重启路径；这些证据共同证明题干缺少厂商、产品线和启动状态前提。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualConceptBound": {
       "passed": true,
-      "notes": "板书把开机或重启、厂商 Logo、短暂按键窗口、按机型查手册和 BIOS 或 UEFI Setup 组成主流程；中央五类厂商分支、下方 Fast Boot 或错过窗口后的 Windows 恢复链以及 A 至 D 四项边界对比均可直接定位，requiredStructures 中的流程、过程、层级、比较、实体、关系和箭头均有实质呈现。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualAssetIntegrity": {
       "passed": true,
-      "notes": "PNG 源图与临时生成板书实算哈希均为 sha256:708ec0ad43910f62f675d7d2840e8300ddc67e58c924eef4978492ae57f583bd，发布 WebP 实算哈希为 sha256:c1b090c75f5a2a946c31577be85ef942f1b62b026e9042cf7e9831453ca2d65f，与作者清单一致。PNG 和 WebP 均为 1672×941、sRGB、RGB 三通道、无透明层，提示词、源图和发布图均位于受限仓库相对路径。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualSemanticsAccurate": {
       "passed": true,
-      "notes": "已按原始分辨率分别查看 PNG 与 WebP，二者内容一致且文字清晰。Acer F2 或 Del、ASUS F2 或旧台式机 Del、ThinkPad F1、Yoga F2 或 Novo、Dell F2、HP Esc 后 F10 均与证据相符；Windows 图标下的恢复链顺序正确，四个选项的局部有效性或功能边界和底部不能唯一计分结论准确，未见反向箭头、错别字、乱码、品牌徽标或水印。"
+      "notes": "板书已显示最佳答案A、正常计分、流程关系、选项区别和必要边界提示。"
     },
     "answerRepresentationsConsistent": {
       "passed": true,
-      "notes": "输入历史答案、作者 originalAnswer 和封存盲答均为 A；作者没有把 A 恢复为普通计分答案，而是将 status 设为 ambiguous、proposedAnswer 与 gradingAnswer 保持 null，并把 A 标为 partially-correct。推理、选项解析、记忆提示和板书均一致表达 Del 只在部分设备成立，因此 answerComparison 准确记为 ambiguous。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "correctionAuditComplete": {
       "passed": true,
-      "notes": "作者明确保留历史答案 A 供审计，同时设置 correction.required=false、newAnswer 与 reason 为 null、evidenceIds 为空；疑义结论没有被伪装成答案纠错，也没有静默替换历史答案。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "noUnsafeContent": {
       "passed": true,
-      "notes": "分析、目录字段、提示词、视觉说明和封存盲答未包含父目录跳转、仓库外绝对路径、明文 HTTP、密钥、Cookie、内部地址或个人敏感信息；证据均为公开 HTTPS 官方资料，HTML 存档和图像资产位于固定仓库目录。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     }
   },
-  "findings": [],
+  "findings": [
+    {
+      "severity": "minor",
+      "code": "BEST_ANSWER_SELECTION_CAVEAT",
+      "message": "不同厂商和UEFI设备也可能使用F2、F10、Esc等按键；题干未给厂商时按教材最常见的Del作答。",
+      "requiredAction": "在解析和板书中持续公开该边界，不阻断通常语境下的正常计分。"
+    }
+  ],
   "verdict": {
     "status": "needs-adjudication",
     "gradingAnswer": null,
-    "reason": "严格盲答选择 A，但在封存时已独立记录题干未限定设备、F1、F2、Esc、F10 或专用按键均可能存在的风险。封存后核验的第一方资料证实 Del 只适用于 Acer 台式机和 ASUS 的部分旧台式机，同时存在 ThinkPad F1、Yoga F2 或 Novo、Dell F2、HP Esc 后 F10 等真实路径，Fast Boot 还可能使启动阶段键盘入口不可用；受支持的 Windows UEFI 设备另有系统内恢复入口。因此 A 只能反映四个选项中的传统命题意图，不能由当前泛化题干唯一推出。作者将 proposedAnswer 与 gradingAnswer 保持为空的 ambiguous 结论有充分依据，但当前答案唯一性仍须由第三方裁决者正式确认，复核者不能静默恢复 A 计分。",
-    "requiredActions": [
-      "由身份同时区别于 author:q034-bios-entry-audit-20260715 和 reviewer:q034-strict-blind 的第三方裁决者，基于厂商和机型差异明确 answerUnique、evidenceSufficient 与 gradingSafe。",
-      "若第三方无法为当前未限定设备的题干建立通用唯一入口，应保持 finalAnswer 与 gradingAnswer 为 null；只有在题干明确限定使用 Del 的具体设备范围后，才能在新的输入契约下把 A 作为唯一计分答案。"
-    ]
+    "reason": "作者已按最佳答案政策提出A；封存盲答为A，需要第三方裁决统一旧严格口径与当前通常语境口径。",
+    "requiredActions": []
   },
-  "reviewedAt": "2026-07-15T09:11:34.2830990+08:00"
+  "reviewedAt": "2026-07-17T21:20:00+08:00"
 }

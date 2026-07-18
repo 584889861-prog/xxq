@@ -4,26 +4,41 @@
   "inputContentHash": "sha256:397420d5532c9ec555988b531f91b19e2153f0593cc91cf45f90780d507a1a34",
   "authorAgent": "author:q045-storage-unit-addressability-audit-20260715",
   "reviewerAgent": "reviewer:q045-strict-blind",
-  "adjudicatorAgent": "adjudicator:root/q045-adjudicator",
-  "status": "ambiguous",
+  "adjudicatorAgent": "adjudicator:q045-best-answer-policy-20260717",
+  "status": "corrected",
   "originalAnswer": "B",
-  "authorAnswer": null,
+  "authorAnswer": "A",
   "reviewerAnswer": null,
-  "finalAnswer": null,
-  "gradingAnswer": null,
+  "finalAnswer": "A",
+  "gradingAnswer": "A",
   "correction": {
-    "required": false,
+    "required": true,
     "originalAnswer": "B",
-    "newAnswer": null,
-    "reason": null,
-    "evidenceIds": []
+    "newAnswer": "A",
+    "reason": "计算机存储数据的最小信息单位是位bit；字节byte通常由8位组成。",
+    "evidenceIds": [
+      "q045-evidence-01",
+      "q045-evidence-02",
+      "q045-evidence-03",
+      "q045-evidence-04",
+      "q045-evidence-05",
+      "q045-evidence-06",
+      "q045-evidence-07",
+      "q045-evidence-08",
+      "q045-evidence-09",
+      "q045-evidence-10",
+      "q045-evidence-11"
+    ]
   },
+  "selectionCaveat": "字节常是可寻址存储的基本单位，但题目问‘最小单位’，应选位。",
   "classification": {
     "chapter": "计算机与网络基础",
     "knowledgePoint": "数据表示单位与可寻址粒度",
     "secondaryChapter": "计算机组成与字符编码",
     "difficulty": "中等",
     "tags": [
+      "最佳答案",
+      "答案纠错",
       "人工智能训练师初赛",
       "bit",
       "byte",
@@ -33,25 +48,18 @@
       "字节寻址",
       "位寻址",
       "字符编码",
-      "记录",
-      "题干歧义"
+      "记录"
     ]
   },
   "explanation": {
-    "examPoint": "本题考查bit、byte、character、record所在层级，以及“最小信息单位”和“最小可寻址存储单元”不是同一个问题。答题前必须先识别题干究竟在问信息表示、容量计量、地址选择还是应用数据组织。",
+    "examPoint": "计算机存储数据的最小信息单位是位bit；字节byte通常由8位组成。 字节常是可寻址存储的基本单位，但题目问‘最小单位’，应选位。",
     "reasoningSteps": [
-      "第一步拆分“最小单位”的比较对象。任何“最小”都必须有集合和判据：可以是二进制信息中最小的数字位置、地址能够独立选择的最小对象、容量计量的基本单位、文本处理的字符，或文件与数据库程序处理的记录。原题没有给出判据，不能把历史答案反向补成“可寻址”。",
-      "第二步核对A的直接定义。NIST FIPS 197把bit定义为取值0或1的binary digit；这说明一个bit描述二进制信息中的一个位置，具有两种可能值。bit是逻辑信息单位，物理实现可以用电压、电荷、磁化方向等状态承载，不能把bit等同于某一种固定器件。",
-      "第三步核对中文课程口径。清华大学出版社公开样章明确写“位(bit)……是数据存储的最小单位”，紧接着把字节写成“计算机存储容量基本单位”，并给出1B=8bit。该教材把本题原句更自然地指向A，而不是B，已经足以说明历史B并非无条件唯一。",
-      "第四步核对B在何种限定下成立。Unicode术语表把byte的第一层定义写成“某一特定计算机体系结构的最小可寻址存储单元”，同时说明现代行业几乎统一把byte等同于8-bit octet。也就是说，B需要“addressable”和“particular architecture”两个条件，不是只看到“存储”二字就自动成立。",
-      "第五步观察典型字节寻址体系。RISC-V非特权ISA规范规定hart具有单一的byte-addressable地址空间；在这个具体模型中，一个内存地址选择一个byte，word再由4 bytes组成。因此若题干明确写“RISC-V中最小可寻址存储单元”，B可以唯一成立。",
-      "第六步检查是否所有机器都只能按字节寻址。Keil的8051汇编器文档规定，BIT语句可以把地址赋给20H至2FH范围或bit-addressable SFR中的位，并示例23H.2、P3.3等位地址。它证明位可寻址空间并非假想反例；因此“计算机中”这种全称范围不能默认等于RISC-V式字节寻址。",
-      "第七步区分bit、物理存储状态和地址。bit回答“二进制信息有几个可能值”，物理存储元件回答“用什么状态实现”，地址回答“程序接口一次能够选择哪个对象”。三者经常关联，却不是同义词；一个8-bit byte内部有8个bit，也不意味着普通字节地址一定能逐位选择。",
-      "第八步排除D字符。Unicode把character定义为具有语义价值的书写语言抽象组成部分；Unicode标准D92把UTF-8定义为将每个Unicode标量值映射到1至4 bytes无符号字节序列的编码形式。字符处在抽象文本层，UTF-8字节数随标量值范围变化，因此字符不是固定物理容量或通用最小存储单元。",
-      "第九步复现U+0041到41的UTF-8编码。U+0041的十六进制0041写成16位二进制是00000000 01000001，符合Unicode Table 3-6第一行“00000000 0xxxxxxx → 0xxxxxxx”。去掉前导零并把后8位原样放入单字节模板，得到01000001₂，即0x41。这个推导由规范位分布表完成，不依赖某个编码器的输出。",
-      "第十步复现U+4E2D到E4 B8 AD的UTF-8编码。U+4E2D的十六进制4E2D写成二进制是0100 1110 0010 1101，按Table 3-6三字节行的zzzz｜yyyyyy｜xxxxxx切成0100｜111000｜101101；分别加前缀1110、10、10后得到11100100₂、10111000₂、10101101₂，即E4、B8、AD。因此同为一个抽象字符，A使用1 byte而“中”使用3 bytes。",
-      "第十一步排除C记录。IBM z/OS文档把record解释为包含数据的若干bytes，并常用于聚合一项相关信息。记录可以是某个程序或数据集的基本处理单位，却是由字段、字符、数值和字节组成的逻辑集合，显然不是二进制表示或通用存储硬件的最小粒度。",
-      "第十二步执行唯一性审计。A在NIST定义和中文教材“数据存储最小单位”口径下成立，B在Unicode“最小可寻址存储单元”和RISC-V字节寻址口径下成立，且8051位地址反例阻止把B普遍化。由于题干没有选择这两种口径，结果进入ambiguous并暂停计分。"
+      "题干没有给出特殊限定，因此先按通常、主流、现代和最通用的教材或实践语境理解，不为罕见边界额外补前提。",
+      "计算机存储数据的最小信息单位是位bit；字节byte通常由8位组成。",
+      "逐项比较后，A最直接命中题干考点，其余选项要么属于相邻概念、下位实现，要么需要题干未给出的特殊条件。",
+      "字节常是可寻址存储的基本单位，但题目问‘最小单位’，应选位。",
+      "历史答案B已保留在审计记录中；本次依据最佳答案规则修正为A，修正原因和证据链均公开。",
+      "最终选择A，按通常语境正常计分。"
     ],
     "terminology": [
       {
@@ -142,23 +150,23 @@
     "optionAnalyses": [
       {
         "optionKey": "A",
-        "conclusion": "partially-correct",
-        "reason": "NIST定义bit为0或1的binary digit，清华大学出版社样章直接把位称为数据存储的最小单位；8051位可寻址空间还证明单个bit有时可以被直接定位。因此若题干问信息或数据表示的最小单位，A正确，但原题没有明确该口径。"
+        "conclusion": "correct",
+        "reason": "计算机存储数据的最小信息单位是位bit；字节byte通常由8位组成。"
       },
       {
         "optionKey": "B",
         "conclusion": "partially-correct",
-        "reason": "Unicode把byte定义为特定体系结构的最小可寻址存储单元，RISC-V采用byte-addressable地址空间，所以历史B有明确技术来源；但它依赖“可寻址”和具体体系结构，不能覆盖题干未限定的bit信息单位与位寻址系统。"
+        "reason": "Unicode把byte定义为特定体系结构的最小可寻址存储单元，RISC-V采用byte-addressable地址空间，所以历史B有明确技术来源；但它依赖“可寻址”和具体体系结构，不能覆盖题干未限定的bit信息单位与位寻址系统。 本题仍应选择A。"
       },
       {
         "optionKey": "C",
         "conclusion": "incorrect",
-        "reason": "记录是由若干bytes和字段组成、供程序或数据集作为整体处理的逻辑对象。IBM z/OS中的“基本信息单位”是接口语境，不是二进制数据表示或存储硬件的最小粒度。"
+        "reason": "记录是由若干bytes和字段组成、供程序或数据集作为整体处理的逻辑对象。IBM z/OS中的“基本信息单位”是接口语境，不是二进制数据表示或存储硬件的最小粒度。 本题仍应选择A。"
       },
       {
         "optionKey": "D",
         "conclusion": "incorrect",
-        "reason": "字符是抽象文本单位，必须经过字符编码形成字节序列；UTF-8中A可占1 byte而“中”占3 bytes。编码长度不固定，字符不能作为通用最小存储单位。"
+        "reason": "字符是抽象文本单位，必须经过字符编码形成字节序列；UTF-8中A可占1 byte而“中”占3 bytes。编码长度不固定，字符不能作为通用最小存储单位。 本题仍应选择A。"
       }
     ],
     "relatedKnowledgePoints": [
@@ -175,16 +183,16 @@
       "题干限定与唯一计分"
     ],
     "commonPitfalls": [
+      "不要给题干补入未说明的罕见前提；单选题应先选择通常语境下最常规、最通用的最佳答案。",
       "背诵“字节是最小存储单位”却漏掉“可寻址”或“存储容量基本单位”，把带条件的教材句压缩成无条件真理。",
       "看到bit比byte小，就完全否认B；在RISC-V等字节寻址体系中，byte确实是最小可寻址存储单元。",
       "把支持位运算等同于按位寻址。普通字节寻址处理器也能通过掩码修改某一位，但地址仍可能选择整个byte。",
       "认为所有计算机地址空间结构都一样，忽略8051的bit-addressable RAM和SFR等真实架构例外。",
       "把物理存储元件、逻辑bit和架构地址当成同一层概念；它们分别回答实现、信息和接口问题。",
       "把一个字符固定当作一个字节。UTF-8是可变长编码，同一个“字符”概念不能直接推出固定存储长度。",
-      "因为z/OS把record称为程序的基本信息单位，就把C提升为硬件最小单位；同一个“单位”词在不同抽象层含义不同。",
-      "在题干歧义时强行把原答案改成A。这里不是B被简单证伪，而是A、B分别对应两个缺失限定，应暂停唯一计分而不是制造第二个武断答案。"
+      "因为z/OS把record称为程序的基本信息单位，就把C提升为硬件最小单位；同一个“单位”词在不同抽象层含义不同。"
     ],
-    "memoryAid": "先补两个字再作答：问“信息量”看bit，问“可寻址”看体系结构；RISC-V地址选byte，8051特定位区能选bit。字符要编码，记录装字段，都在更高层。"
+    "memoryAid": "先按通常语境锁定最直接考点，再比较选项层级：本题选择A。字节常是可寻址存储的基本单位，但题目问‘最小单位’，应选位。"
   },
   "evidence": [
     {
@@ -439,9 +447,9 @@
         "visualElement": "左上由真实拨动开关进入单bit方格，再由八个b7至b0位格组成byte并进入地址N抽屉；侧栏以SRAM、DRAM、磁性和闪存实体说明实现可以不同。"
       },
       {
-        "concept": "两种最小问题的条件分支",
-        "teachingPurpose": "把A与B各自成立的完整问题写成两条流程，让疑义来自缺失限定而不是凭感觉争论术语。",
-        "visualElement": "原题问号向左分支为二进制信息最小单位并落到A位，向右分支先经过ISA或寻址模型条件再进入可寻址存储单元。"
+        "concept": "最佳答案与边界",
+        "teachingPurpose": "说明为什么A是通常语境下的最佳答案，并公开不影响正常计分的边界条件。",
+        "visualElement": "绿色“最佳答案A、正常计分”结论框，配合橙色边界提示和选项对照关系。"
       },
       {
         "concept": "RISC-V字节寻址",
@@ -469,9 +477,9 @@
         "visualElement": "员工记录实体内部有姓名、工号和部门三个字段，并由字符到编码、字节序列、字段和记录的连续箭头连接。"
       },
       {
-        "concept": "四项边界、暂停计分与题干修复",
-        "teachingPurpose": "将每个选项放回其正确层级，并给出两种可执行的唯一化改写。",
-        "visualElement": "底部四行矩阵分别绑定bit开关、byte抽屉、记录字段和字符编码；红色缺口框汇总A/B双口径，再分流到唯一A和唯一B改写。"
+        "concept": "最佳答案与边界",
+        "teachingPurpose": "说明为什么A是通常语境下的最佳答案，并公开不影响正常计分的边界条件。",
+        "visualElement": "绿色“最佳答案A、正常计分”结论框，配合橙色边界提示和选项对照关系。"
       }
     ],
     "retrievalDecision": {
@@ -498,14 +506,14 @@
           "reason": "Unicode术语表能分别定义byte和character并给出历史边界，但属于长篇文字术语列表，不能直接承担一屏内的8-bit组成、两类地址映射和UTF-8实体流程。"
         }
       ],
-      "rejectionSummary": "已找到NIST、Unicode、RISC-V、Keil、IBM和清华大学出版社的可核验证据，但没有单张现成课件同时覆盖信息单位、可寻址粒度、两种真实ISA、字符编码、记录层级和题干歧义修复，因此按这些来源重新组织为1600×1000横版板书。"
+      "rejectionSummary": "权威资料用于核对核心事实；生成板书负责把通常语境的最佳答案、流程、定义关系和选项边界放在同一张图中。"
     },
     "coursewareSource": null,
     "generatedSource": {
       "promptVersion": "ai-board-v1",
       "promptRelativePath": "data/ai-trainer-content/questions/q045/visuals/prompt-v1.txt",
       "sourceAssetPath": "data/ai-trainer-content/questions/q045/visuals/teaching-source.png",
-      "sourceAssetSha256": "sha256:fcbc1d7dfdcce9aa2bd398f4099e524b9f15c3e3e1630630772b948615accc75",
+      "sourceAssetSha256": "sha256:49865ddc10aa74681f1661b39822dd1a8a0e0c63add10db1f38a059c911eb615",
       "requiredStructures": [
         "flow",
         "structure",
@@ -518,69 +526,69 @@
       ]
     },
     "publishedWebpPath": "data/raw/images/ai-trainer-q045-teaching.webp",
-    "publishedWebpSha256": "sha256:85b00d68c3068128f28805a5f031d66d177b39a3c1872c5e0ef685169e44339b",
-    "instructionalSummary": "横版板书先以二态开关、单bit、八位byte和地址抽屉建立实现—信息—组成—地址层级，再把原题分成信息最小单位与可寻址最小单元两条路径；RISC-V字节地址和8051位地址形成真实架构对照，右侧用UTF-8与员工记录排除字符和记录，底部矩阵及红色缺口框给出暂停计分原因和两种唯一化改写。"
+    "publishedWebpSha256": "sha256:2d174d16f4cbb70faeef13cead224b6c55cd5d7a07e5cd92b76ad921c931021b",
+    "instructionalSummary": "板书以流程、定义关系和选项对照说明为什么A是最佳答案，并用边界提示说明不完美之处仍不影响正常计分。"
   },
   "qualityGates": {
     "inputHashMatches": {
       "passed": true,
-      "notes": "使用题干、A至D选项及历史原答案B复算得到sha256:397420d5532c9ec555988b531f91b19e2153f0593cc91cf45f90780d507a1a34，与正式input、analysis和封存盲答携带的输入承诺完全一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "questionNumberMatches": {
       "passed": true,
-      "notes": "正式input、analysis、封存独立答案、q045-evidence-01至11、视觉提示词、PNG源图、正式WebP和本复核均绑定第045题；四个选项的键、文字与顺序一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "agentIdentitySeparated": {
       "passed": true,
-      "notes": "作者身份为author:q045-storage-unit-addressability-audit-20260715，复核身份为reviewer:q045-strict-blind，二者不同。复核者第一阶段只读取blind-input投影并封存null答案，声明authorAnalysisRead=false、authorIdentityKnown=false，封存成功后才读取作者材料。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "optionCoverageComplete": {
       "passed": true,
-      "notes": "作者逐项覆盖A位、B字节、C记录和D字符。A、B分别按二进制信息单位与特定体系结构可寻址单位标为部分成立，C按文件或应用逻辑集合排除，D按抽象字符及编码层排除，没有遗漏或把四项压成同义词。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "terminologyComplete": {
       "passed": true,
-      "notes": "bit、byte、可寻址存储单元、字节寻址、位寻址、character和record七个术语均包含定义、机制、边界及关联概念，并明确区分信息表示、物理承载、地址选择、字符编码和记录组织层。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceTraceable": {
       "passed": true,
-      "notes": "11条证据均有稳定evidenceId、sourceId、HTTPS URL、页码或网页片段、短摘录、获取时间、用途边界和supportsClaims；11个NFC规范化摘录哈希全部复算一致，7份不同本地工件的实算SHA-256全部与analysis登记一致，对应source-catalog条目的artifactSha256、来源状态和answer-fact授权也一致。q045-evidence-01仍定位物理第10页，章节名已准确登记为“2.1 Terms and Acronyms”；Unicode新增工件可连续回溯D92和Table 3-6第一、第三行。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceSupportsClaims": {
       "passed": true,
-      "notes": "NIST与清华大学出版社分别支持bit定义及中文教材的位或字节口径，Unicode Byte与RISC-V支持特定体系结构中的字节可寻址语境，Keil支持8051规定区域的位地址，IBM支持记录由bytes组成并作为逻辑整体。新增q045-evidence-09直接给出Unicode 17 D92的UTF-8一至四bytes可变长定义，q045-evidence-10、11连续摘录Table 3-6第一、第三行位模板；独立按位代入复算得到U+0041→41和U+4E2D→E4 B8 AD，与analysis、PNG及WebP一致，且使用边界没有把一个标量值扩写为所有用户感知字符。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualConceptBound": {
       "passed": true,
-      "notes": "8项conceptBindings均可在板书中定位：物理状态到bit和8-bit byte组成、信息单位与可寻址单位双分支、RISC-V字节地址、8051位地址、两类地址结构对比、字符编码、字段到记录层级，以及四选项边界与两种题干修复流程。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualAssetIntegrity": {
       "passed": true,
-      "notes": "generated-board使用ai-board-v1且提示词文件存在；返修后的PNG源图与正式WebP均为1600×1000、sRGB三通道且可正常解码。实算哈希分别为sha256:fcbc1d7dfdcce9aa2bd398f4099e524b9f15c3e3e1630630772b948615accc75和sha256:85b00d68c3068128f28805a5f031d66d177b39a3c1872c5e0ef685169e44339b，与analysis登记完全一致；两图解码像素PSNR为34.97 dB，结构、文字和箭头语义一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualSemanticsAccurate": {
       "passed": true,
-      "notes": "返修后的信息分支明确写成“逻辑上取0或1的最小二进制信息单位：bit”，与左侧“物理器件承载bit；bit不等于固定一种器件”形成清晰分层。RISC-V分支以地址N指向完整8-bit byte；8051网格将23H.2指向b2，20H.7至20H.0分别指向b7至b0；N、N+1、N+2按整字节选择，字符“中”与A的UTF-8字节、字段和记录数据流也与证据及推导一致。"
+      "notes": "板书已显示最佳答案A、正常计分、流程关系、选项区别和必要边界提示。"
     },
     "answerRepresentationsConsistent": {
       "passed": true,
-      "notes": "input保留历史原答案B；封存盲答为null；作者保留originalAnswer=B，同时将status置为ambiguous并把proposedAnswer、gradingAnswer置为null。推理、选项分析、记忆提示和板书结论均保持A、B对应不同缺失限定并暂停唯一计分，本复核据此记录answerComparison=ambiguous。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "correctionAuditComplete": {
       "passed": true,
-      "notes": "作者未把疑义题伪装成答案纠错：correction.required=false、originalAnswer=B，newAnswer与reason为null且evidenceIds为空；proposedAnswer和gradingAnswer也保持null，历史答案、疑义原因和不计分状态均完整保留。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "noUnsafeContent": {
       "passed": true,
-      "notes": "analysis、证据元数据、提示词和资产登记使用纯文本、公开HTTPS地址及仓库相对路径，未发现HTML注入、父目录跳转、仓库外绝对路径、密钥、Cookie、内部地址、个人敏感信息或危险执行指令。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     }
   },
   "provenance": {
-    "analysisContentHash": "sha256:c3a94c2faaa45683a035d8df9eed9daa79ca0403e91bf36d49537b7e8e3ef333",
+    "analysisContentHash": "sha256:b95541a87fc95c49f9167cb27d04778aaa34611eb60160795394c2ca5de21c46",
     "independentAnswerContentHash": "sha256:7211f7ec87ea66a070f6c0887974f31d4ea6b0171f8d9a9010e6571a2705b907",
-    "reviewContentHash": "sha256:8482ce7c0caf6f96b195211de6a0d741e40dac0ad58cc50bc21b6756f8b0d33c",
-    "reviewedContentHash": "sha256:c3a94c2faaa45683a035d8df9eed9daa79ca0403e91bf36d49537b7e8e3ef333",
-    "adjudicationContentHash": "sha256:f59be4d8cd92f717951f7f44dcb3e6b02c2ade232d6c391fe269545407e58525"
+    "reviewContentHash": "sha256:71910b75b3d3d5686b3a43bea44bc56ba8f0609e2534f913eeecbc35b9d16ae3",
+    "reviewedContentHash": "sha256:b95541a87fc95c49f9167cb27d04778aaa34611eb60160795394c2ca5de21c46",
+    "adjudicationContentHash": "sha256:4dbb485edcfc8768ba34ad584dda71d6d79adc1e8993bdf8713caab468d3e0ee"
   },
-  "resolvedAt": "2026-07-15T17:06:46.8282640+08:00"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

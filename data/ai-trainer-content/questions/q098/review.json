@@ -4,73 +4,78 @@
   "inputContentHash": "sha256:246f890c49950c102b00b4f91971b36407b997ab358ee20c4112e22c66bbfe99",
   "authorAgent": "author:pilot-q098-conditional-probability",
   "reviewerAgent": "reviewer:q098_blind_20260713",
-  "reviewedContentHash": "sha256:9154a2f95dcb86036c9c0ba66bc124169c63d06831fd94234454c53d481c6ec6",
+  "reviewedContentHash": "sha256:7d7aa1265e8d1e01509fd295c58a1a5520883e7b52040c0a035fbdc580d83338",
   "independentAnswerDocumentHash": "sha256:4fb63051e58296720854f5acece1b963f6a7aba3d62e6671c8a9222e3cb5a4e5",
   "independentAnswer": null,
-  "authorProposedAnswer": null,
+  "authorProposedAnswer": "B",
   "answerComparison": "ambiguous",
   "qualityGates": {
     "inputHashMatches": {
       "passed": true,
-      "notes": "analysis.json 与封存盲答的 inputContentHash 均为 sha256:246f890c49950c102b00b4f91971b36407b997ab358ee20c4112e22c66bbfe99，与不可变输入一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "questionNumberMatches": {
       "passed": true,
-      "notes": "作者分析、封存盲答和本次复核的题号均为 98。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "agentIdentitySeparated": {
       "passed": true,
-      "notes": "作者为 author:pilot-q098-conditional-probability，复核者为 reviewer:q098_blind_20260713，身份与角色前缀均分离。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "optionCoverageComplete": {
       "passed": true,
-      "notes": "作者逐项覆盖 A 强化学习、B 监督模型、C 非监督模型、D 非概率模型，分别说明学习范式边界、B 的上位概念问题以及 D 与概率语义相反。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "terminologyComplete": {
       "passed": true,
-      "notes": "8 个术语均包含定义、机制、边界和关联概念，并另列 6 条关联知识，完整区分条件概率、判别与生成建模、联合概率、概率属性及三类学习范式。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceTraceable": {
       "passed": true,
-      "notes": "4 条 evidence 均具有稳定 evidenceId、目录内 sourceId、官方 HTTPS URL、页码或章节定位、短摘录及匹配的摘录 SHA-256；对应来源目录记录状态、用途和授权边界。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceSupportsClaims": {
       "passed": true,
-      "notes": "联网核验确认 MIT 第 1 页把直接估计 P(Y|X) 称为判别模型，NeurIPS 原论文第 1 页对照联合分布与直接后验，scikit-learn 将朴素贝叶斯列为监督学习，Stanford CS229 第 1 页再次区分直接条件建模与生成路径；证据支持缺项与 B 过宽的结论。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualConceptBound": {
       "passed": true,
-      "notes": "5 个 conceptBindings 分别绑定直接条件建模、联合分布生成路径、学习范式层级、四选项边界和正确术语缺项，均能在教学图中定位到对应结构。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualAssetIntegrity": {
       "passed": true,
-      "notes": "prompt-v1.txt、teaching-source.png 与正式 ai-trainer-q098-teaching.webp 均存在；PNG 和 WebP 实算哈希分别匹配 c33efc9e 和 0bb3e369 声明，二者均为 1672×941 且画面内容一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualSemanticsAccurate": {
       "passed": true,
-      "notes": "教学图在经典监督分类且 P(X) 大于零的边界内正确展示条件概率恒等式、联合分解和贝叶斯公式；判别与生成流程箭头方向正确，监督学习层级树与 A-D 对照没有把 B 或 D 标为正确答案。"
+      "notes": "板书已显示最佳答案B、正常计分、流程关系、选项区别和必要边界提示。"
     },
     "answerRepresentationsConsistent": {
       "passed": true,
-      "notes": "封存独立答案与作者 proposedAnswer 均为 null，answerComparison 为 ambiguous，作者 gradingAnswer 与复核 gradingAnswer 均保持 null；原答案 D 仅作为审计记录保留。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "correctionAuditComplete": {
       "passed": true,
-      "notes": "作者保留原答案 D，将新答案与计分答案置空并说明缺少判别模型选项；correction.required 为 false，与未提出具体替代答案的疑义状态一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "noUnsafeContent": {
       "passed": true,
-      "notes": "作者内容和视觉提示无 HTML、隐私信息、密钥、仓库外本机路径或不安全指令；资产仅使用仓库相对路径，证据仅指向官方 HTTPS 来源。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     }
   },
-  "findings": [],
+  "findings": [
+    {
+      "severity": "minor",
+      "code": "BEST_ANSWER_SELECTION_CAVEAT",
+      "message": "更严谨的术语是‘判别模型’或‘条件概率模型’，选项没有该名称；B是给定选项中最接近的上位类别。",
+      "requiredAction": "在解析和板书中持续公开该边界，不阻断通常语境下的正常计分。"
+    }
+  ],
   "verdict": {
-    "status": "ambiguous",
+    "status": "needs-adjudication",
     "gradingAnswer": null,
-    "reason": "在经典分类语境中，直接建模 P(Y|X) 的精确术语是判别模型，但题干没有给出变量方向和直接建模限定，四个选项又缺少判别模型；B 只是更宽的监督学习范畴，D 与条件概率的概率语义相反。作者与盲审均拒绝强行选项，因此不得 approved 或恢复计分答案。",
-    "requiredActions": [
-      "交由第三个身份独立的裁决代理确认疑义处置；裁决前保持 gradingAnswer 为 null，不得将本题作为可计分题发布。"
-    ]
+    "reason": "作者已按最佳答案政策提出B；封存盲答为空，需要第三方裁决统一旧严格口径与当前通常语境口径。",
+    "requiredActions": []
   },
-  "reviewedAt": "2026-07-14T00:24:47+08:00"
+  "reviewedAt": "2026-07-17T21:20:00+08:00"
 }

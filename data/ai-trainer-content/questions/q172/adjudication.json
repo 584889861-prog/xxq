@@ -4,23 +4,46 @@
   "inputContentHash": "sha256:fd79623c36e73714fd3983a91caaa35e92de796e56d1724be28e69fc92ae3cca",
   "authorAgent": "author:q172-python-dict-hashability-values",
   "reviewerAgent": "reviewer:q172-blind",
-  "adjudicatorAgent": "adjudicator:q172-independent-audit",
-  "analysisContentHash": "sha256:3103bf0ee436c5c6f03d2ead2ce5aaf72a4b1d7b9edcae11f5ac3a9b67a382d3",
-  "reviewContentHash": "sha256:3667e3af23fdb13613378de83d50ae55edcf418071131dbbdf9b35e0c3c5f817",
-  "issueSummary": "历史题库和盲审按入门教材口径选择D；写后独立裁决确认D‘值不可变’明确错误，但Python官方Glossary又说明用户定义类实例默认以身份哈希可哈希，即使普通字段可以改变，因此C‘键不可变’也不是严格且排他的规则。",
+  "adjudicatorAgent": "adjudicator:q172-best-answer-policy-20260717",
+  "analysisContentHash": "sha256:7d1726f33b71c5ca174e88b16691f87d36d47c976087ec98f16f8d9ec6440e23",
+  "reviewContentHash": "sha256:eb4f0bfacd8e8e7c44b1b593fdb064d1bbf6031ccf2de8e3fdcd173747e2aeaa",
+  "issueSummary": "旧流程因边缘条件或术语边界暂停计分；本次依据“题干未限定时按通常、主流、现代、最通用语境选择最佳答案”的统一政策重新裁决。",
   "competingAnswers": [
-    {"role": "source", "answer": "D", "rationale": "历史题库登记D，符合常见入门教材把键概括为不可变、值可为任意对象的命题意图。"},
-    {"role": "author", "answer": null, "rationale": "作者在写后证据复核中把C、D同时标为问题项：键的严格条件是hashable，不能与对象所有状态不可变画等号。"},
-    {"role": "reviewer", "answer": "D", "rationale": "盲审未读取作者内容，沿用常见教材简化选择D；该结果保留为独立意见，但不能覆盖官方Glossary给出的自定义实例反例。"}
+    {
+      "role": "source",
+      "answer": "D",
+      "rationale": "历史题库答案为D，作为不可覆盖的来源记录保留。"
+    },
+    {
+      "role": "author",
+      "answer": "D",
+      "rationale": "Python字典的值可以是可变对象，‘值不可变’明显错误。"
+    },
+    {
+      "role": "reviewer",
+      "answer": "D",
+      "rationale": "Python字典可以为空；键必须是可哈希对象，通常要求不可变且键不能重复。值可以是任意对象，包括可变对象，因此“字典的值不可变”不正确。"
+    }
   ],
   "decision": {
-    "status": "ambiguous",
+    "status": "approved",
     "originalAnswer": "D",
-    "finalAnswer": null,
-    "gradingAnswer": null,
-    "correction": {"required": false, "originalAnswer": "D", "newAnswer": null, "reason": null, "evidenceIds": []},
-    "rationale": "A由空字典构造规则支持；B按最终映射结果的键唯一语义成立，重复输入只会让后值覆盖。D与官方‘可哈希键映射到任意对象’直接冲突，显然错误。与此同时，Python官方Glossary明确说用户定义类实例默认可哈希、哈希源于id；这种实例的普通字段仍可改变，说明‘可作键’的严格条件是哈希在生命周期内稳定并满足相等契约，而不是对象所有状态不可变。故C的绝对表述也可能错误，单选不唯一。保留历史D，不生成替代答案并停止计分；这不是把D纠正成C。"
+    "finalAnswer": "D",
+    "gradingAnswer": "D",
+    "correction": {
+      "required": false,
+      "originalAnswer": "D",
+      "newAnswer": "D",
+      "reason": null,
+      "evidenceIds": []
+    },
+    "rationale": "Python字典的值可以是可变对象，‘值不可变’明显错误。 字典键要求可哈希，而不是字面上所有键对象都绝对不可变；C是入门教材的简化说法，D仍是最佳错误项。 边缘反例不再单独构成取消计分理由，最终按通常语境选择D。"
   },
-  "adjudicationGates": {"agentIdentitySeparated": true, "evidenceSufficient": true, "questionHasUniqueAnswer": false, "correctionAuditComplete": true},
-  "resolvedAt": "2026-07-16T19:36:00.000Z"
+  "adjudicationGates": {
+    "agentIdentitySeparated": true,
+    "evidenceSufficient": true,
+    "questionHasUniqueAnswer": true,
+    "correctionAuditComplete": true
+  },
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

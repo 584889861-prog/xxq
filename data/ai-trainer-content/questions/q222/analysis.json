@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 222,
+  "inputContentHash": "sha256:6bd3e1afe7c77797f07c2cbda5087f58461a66e926497693049fde5c92af184f",
+  "authorAgent": "author:q222-rule-lifecycle",
+  "classification": {
+    "chapter": "数据采集清洗与标注",
+    "knowledgePoint": "标注规则的一致执行与受控迭代",
+    "secondaryChapter": "需求约束、质量门禁和版本管理",
+    "difficulty": "中等",
+    "tags": ["标注规则", "一致性", "持续改进", "需求方", "质检", "版本控制", "质量门禁"]
+  },
+  "answerDecision": {
+    "originalAnswer": "A",
+    "proposedAnswer": "A",
+    "gradingAnswer": "A",
+    "status": "confirmed",
+    "reason": "同一有效版本的标注规则必须被一致执行，规则又应根据需求变化、边界样本和质检反馈持续完善；需求方定义业务目标与验收口径，质检负责阻止不合格数据交付。①②③④可以同时成立，⑤“不能改变”把受控更新误写成绝对禁止，因此A是唯一完整组合。",
+    "selectionCaveat": "不同项目对需求方与质检方的具体审批顺序可另行约定；本题按通常数据标注治理语境理解为“需求定目标、质检守质量”，不是两方无条件争夺同一优先权。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "A",
+      "newAnswer": "A",
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "区分“同一版本内统一执行”和“跨版本受控完善”：一致性不等于规则永远冻结，需求与质检共同构成标注质量约束。",
+    "reasoningSteps": [
+      "①正确：多人处理同类数据时必须使用同一有效规则、标签定义和边界示例，否则相同样本会因个人理解不同而产生标签噪声。",
+      "②正确：边界样本、漏规则、需求变化和质检缺陷会暴露旧规则不足，正式评审后应发布新版本并回溯受影响数据。",
+      "③正确：需求方确定业务目标、标注对象、标签语义和验收口径；脱离目标的“高一致率”也可能得到不可用数据。",
+      "④正确：质检依据当前规则抽检或全检，并把准确性、完整性和一致性作为交付门禁；未达标数据不能直接发布。",
+      "⑤错误：规则不能由个人随意改，但可以经过问题留痕、影响分析、评审、版本发布和全员校准后受控改变。",
+      "A恰好包含四条正确陈述且排除⑤；B、C、D都引入⑤，并分别漏掉①、②、③中的一项。"
+    ],
+    "terminology": [
+      {
+        "term": "标注规则",
+        "definition": "规定标签定义、适用边界、操作步骤、正反例、异常处理和验收方法的受控说明。",
+        "mechanism": "把业务语义转化为可重复执行的判断标准，让标注、质检和仲裁使用同一口径。",
+        "boundary": "规则不是个人经验，也不是永不变化的静态文本；任何修改都应走正式变更流程。",
+        "relatedConcepts": ["标签体系", "标注指南", "边界样本", "验收标准"]
+      },
+      {
+        "term": "标注一致性",
+        "definition": "不同标注员或同一标注员在不同时间，依据同一规则对同类样本给出兼容结果的程度。",
+        "mechanism": "通过统一版本、培训校准、双标抽检、分歧仲裁和回溯修正降低人员差异。",
+        "boundary": "一致不自动代表正确；如果规则本身偏离业务目标，所有人一致执行仍会形成系统性偏差。",
+        "relatedConcepts": ["互标一致性", "Cohen's kappa", "标签噪声", "系统偏差"]
+      },
+      {
+        "term": "规则版本控制",
+        "definition": "为每次规则变更保存版本号、变更原因、生效时间、影响范围和批准记录的治理方法。",
+        "mechanism": "问题单触发评审，批准后发布新版本、通知人员并回溯同类历史样本，保证结果可复现。",
+        "boundary": "持续改进不允许边做边私改；未发布的新口径不能只靠口头通知替代受控版本。",
+        "relatedConcepts": ["变更单", "审计日志", "回滚", "数据血缘"]
+      },
+      {
+        "term": "需求方优先",
+        "definition": "标注目标、标签语义和交付标准首先服务于经确认的业务或模型需求。",
+        "mechanism": "需求方给出任务目标和验收口径，标注团队据此设计规则与样例，变更时进行影响评估。",
+        "boundary": "需求方不能要求绕过法律、伦理或质量底线；“优先”指目标约束，不是任意指令都无条件执行。",
+        "relatedConcepts": ["业务目标", "验收口径", "需求基线", "变更管理"]
+      },
+      {
+        "term": "质量门禁",
+        "definition": "在数据交付前依据明确指标决定通过、返工或拒收的控制节点。",
+        "mechanism": "质检通过抽检、全检、一致性检查和错误分类发现缺陷，并把问题反馈到规则和培训环节。",
+        "boundary": "质检不能脱离需求自行改标签语义；它守住准确性与完整性，不替代需求定义。",
+        "relatedConcepts": ["抽样检验", "准确率", "完整性", "缺陷闭环"]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "correct",
+        "reason": "①保证同版一致，②允许受控完善，③由需求定义目标，④由质检守住交付质量；四条共同构成常规标注治理闭环。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "B漏掉①并包含⑤；没有一致规则会产生人员差异，而“不能改变”又否定了必要的版本迭代。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "C漏掉②并包含⑤，把同版统一误解成永久冻结，无法处理新边界样本、需求变化和质检反馈。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "D漏掉③并包含⑤；标注与质检若没有需求目标作为基线，可能得到一致但不适用的数据。"
+      }
+    ],
+    "relatedKnowledgePoints": ["标签体系设计", "边界样本升级", "双标与仲裁", "规则变更单", "数据版本", "质量抽检", "需求基线", "标签噪声", "审计追踪"],
+    "commonPitfalls": [
+      "把“一致”误解为“规则永不更新”。",
+      "标注员发现例外后直接按个人理解修改口径。",
+      "只追求质检通过率，却没有核对业务标签语义。",
+      "发布新规则后不通知全员，也不回溯受影响的历史样本。",
+      "把需求方优先和质检优先理解成互相排斥。"
+    ],
+    "memoryAid": "同版要统一，问题要留痕；需求定目标，质检守出口；评审后升级，新版再统一。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q222-evidence-01",
+      "sourceId": "nda-high-quality-data-labeling-draft-q219",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.nda.gov.cn/sjj/zwgk/tzgg/0407/ff808081-9b5e8626-019d-68550241-0dda.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 14,
+        "sectionTitle": "7 总则"
+      },
+      "excerpt": "规范统一，确保不同标注员对同一数据的标注结果一致，避免主观差异。",
+      "excerptSha256": "sha256:21a90c55e1a6c68565458f25fd80765e56d54fcdeabb4a586d2c5ae3e632ac89",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-17T19:20:00+08:00",
+      "usageBoundary": "官方文件仍为征求意见稿；只用于统一规范和避免主观差异的技术口径，不冒充已发布强制标准。",
+      "supportsClaims": ["①数据标注规则需要一致", "一致规则降低主观差异"]
+    },
+    {
+      "evidenceId": "q222-evidence-02",
+      "sourceId": "nda-high-quality-data-labeling-draft-q219",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.nda.gov.cn/sjj/zwgk/tzgg/0407/ff808081-9b5e8626-019d-68550241-0dda.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 13,
+        "sectionTitle": "6.4 数据交付"
+      },
+      "excerpt": "记录数据标注过程中遇到的问题及按新修订规范标注的数据。",
+      "excerptSha256": "sha256:12d09b5654ceec795bad9536b622cf3bdab41e847fcae29d981490d0f2864cfc",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-17T19:20:00+08:00",
+      "usageBoundary": "用于说明问题记录、新规范和交付闭环；具体审批角色仍以项目治理制度为准。",
+      "supportsClaims": ["②规则需要持续完善", "⑤规则不能改变是绝对化错误", "问题与版本变更应留痕"]
+    },
+    {
+      "evidenceId": "q222-evidence-03",
+      "sourceId": "nda-high-quality-data-labeling-draft-q219",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.nda.gov.cn/sjj/zwgk/tzgg/0407/ff808081-9b5e8626-019d-68550241-0dda.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 11,
+        "sectionTitle": "6.2.6 数据试标与规则优化"
+      },
+      "excerpt": "标注管理方通过数据试标结果，调整和优化标注规则，确保标注规则易理解、易操作且与数据需求方一致。",
+      "excerptSha256": "sha256:f01cc6adab484e2d8e2b59dc1bb52d6bff7a22c52eca31770d9c0ea312ec6980",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-17T19:20:00+08:00",
+      "usageBoundary": "文件仍为征求意见稿；只用于说明规则应与经确认的数据需求一致，不把题干“需求方优先”扩张为法律上的绝对优先权。",
+      "supportsClaims": ["③需求方定义任务目标和口径", "标注规则应与数据需求一致"]
+    },
+    {
+      "evidenceId": "q222-evidence-04",
+      "sourceId": "mohrss-ai-trainer-standard-2021",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.mohrss.gov.cn/xxgk2020/fdzdgknr/rcrs_4225/jnrc/202112/W020211227626977039770.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 9,
+        "sectionTitle": "3.2 四级/中级工 — 标注数据审核"
+      },
+      "excerpt": "能够审核标注数据的准确性和完整性，并输出审核报告。",
+      "excerptSha256": "sha256:4dccdfb99974deaa72dd1e314c6761c435e2e9ceeef4403c4ed06b8f31b943ac",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-17T19:20:00+08:00",
+      "usageBoundary": "国家职业技能标准用于说明标注数据审核的准确性、完整性和报告职责；题干“质检优先”在解析中收窄为交付前质量门禁，不推导无限审批权。",
+      "supportsClaims": ["④质检对准确性和完整性实施审核", "质检结果构成交付质量门禁"]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "同版一致与跨版迭代",
+        "teachingPurpose": "看清统一执行和持续完善并不矛盾。",
+        "visualElement": "规则V1.0—标注—质检—问题—评审—规则V1.1的闭环箭头。"
+      },
+      {
+        "concept": "需求与质检双层门禁",
+        "teachingPurpose": "区分需求定义目标和质检守住质量的不同职责。",
+        "visualElement": "底部需求门与质检门两道实体闸门。"
+      },
+      {
+        "concept": "五条陈述和选项差异",
+        "teachingPurpose": "直接定位⑤的绝对化错误以及B、C、D各自漏掉的正确项。",
+        "visualElement": "五项判定条和A绿色、B/C/D缺项错项对比卡。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.nda.gov.cn/sjj/zwgk/tzgg/0407/ff808081-9b5e8626-019d-68550241-0dda.pdf",
+          "decision": "rejected",
+          "reason": "官方草案可承担事实证据，但没有一页同时把角色、版本闭环、双层门禁和四组选项差异组织成可直接学习的图。"
+        }
+      ],
+      "rejectionSummary": "保留官方草案作为事实证据，另生成能同屏解释一致性、持续改进、需求与质检职责及选项差异的原创板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q222/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q222/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:f033cef411cbe89d23ee4bd6a1dd594ebb3989aedce868da21107d7bf3cf09bb",
+      "requiredStructures": ["flow", "process", "comparison", "entities", "data-relationship", "relationships", "arrows"]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q222-teaching.webp",
+    "publishedWebpSha256": "sha256:8accaf04843e23c1801cc1c072997eb4f142bfaf1fddf7ed89867b71a1150ff1",
+    "instructionalSummary": "用角色化版本闭环、需求与质检双层门禁以及缺项/错项卡，说明A同时满足一致、完善、需求目标和质量门禁，⑤的绝对化表述错误。"
+  },
+  "createdAt": "2026-07-18T03:40:00+08:00"
+}

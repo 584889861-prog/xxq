@@ -1,0 +1,337 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 263,
+  "inputContentHash": "sha256:d501922a05a7c61443d58527e66ac464364e39615f78ce186078478442d7c772",
+  "authorAgent": "author:q263-speech-command-pipeline",
+  "reviewerAgent": "reviewer:q263-blind-agent",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "C",
+  "authorAnswer": "C",
+  "reviewerAnswer": "C",
+  "finalAnswer": "C",
+  "gradingAnswer": "C",
+  "correction": {
+    "required": false,
+    "originalAnswer": "C",
+    "newAnswer": "C",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "人工智能感知与交互",
+    "knowledgePoint": "智能语音命令与声学事件检测的区别",
+    "secondaryChapter": "ASR、关键词检测、意图解析与环境传感",
+    "difficulty": "容易",
+    "tags": [
+      "智能语音",
+      "自动语音识别",
+      "ASR",
+      "关键词检测",
+      "意图解析",
+      "声学事件检测",
+      "智能家居"
+    ]
+  },
+  "explanation": {
+    "examPoint": "区分输入和任务：‘说开灯’要完成语音→文字→意图→控制；天黑和下雨是环境传感，宝宝哭是声音事件分类，所以只有C直接应用智能语音技术。",
+    "reasoningSteps": [
+      "先判断每项输入的是人类语言、环境物理量，还是非语言声音事件。",
+      "C的麦克风采集语音后，ASR需要确定说了什么，得到‘开灯’文字或等价符号。",
+      "系统再通过语义与意图解析确定设备是夜灯、动作是打开，经过权限和状态检查后发出控制指令。",
+      "A只需读取光照或太阳辐射数值并触发窗帘规则，B只需读取雨量信号并触发关窗规则，二者不识别语言内容。",
+      "D可以使用音频分类模型识别婴儿哭声事件，但哭声不必转写成一句有词义的语言，因此它是声学事件检测而非典型ASR语音命令。",
+      "所以按通常、最直接的单选口径选择C；听到声音只是感知，识别语言内容并理解意图才是本题所说智能语音。"
+    ],
+    "terminology": [
+      {
+        "term": "智能语音技术",
+        "definition": "让机器检测、识别、理解或生成人类语音的相关技术集合。",
+        "mechanism": "典型链路包括麦克风采集、语音活动或唤醒检测、ASR、语义理解、对话与语音合成。",
+        "boundary": "不是所有声音识别都属于语音理解；雨声、哭声和设备噪声可由一般音频分类处理。",
+        "relatedConcepts": [
+          "ASR",
+          "NLU",
+          "语音合成",
+          "对话系统"
+        ]
+      },
+      {
+        "term": "自动语音识别",
+        "definition": "接受人类语音输入并确定说了什么，把声学信号转成文字或语言符号。",
+        "mechanism": "声学特征和语言模型共同估计最可能的词、字或子词序列。",
+        "boundary": "ASR回答‘说了什么’，不自动等于理解用户意图或获得设备控制权限。",
+        "relatedConcepts": [
+          "ASR",
+          "语音转写",
+          "声学模型",
+          "语言模型"
+        ]
+      },
+      {
+        "term": "语音活动检测",
+        "definition": "判断一段音频中哪些时间区间包含人声活动。",
+        "mechanism": "根据能量、频谱或学习模型区分语音片段与静音、噪声。",
+        "boundary": "SAD只回答有没有语音，不知道说了什么，也不判断用户想做什么。",
+        "relatedConcepts": [
+          "SAD",
+          "端点检测",
+          "降噪",
+          "分段"
+        ]
+      },
+      {
+        "term": "关键词检测",
+        "definition": "检测音频中是否出现预设唤醒词或命令关键词。",
+        "mechanism": "轻量模型持续匹配目标发音模式，命中后启动更完整的识别链。",
+        "boundary": "KWS可不输出完整句子，对开放词汇和复杂意图仍需ASR与NLU。",
+        "relatedConcepts": [
+          "KWS",
+          "唤醒词",
+          "小词汇识别",
+          "低功耗监听"
+        ]
+      },
+      {
+        "term": "意图解析",
+        "definition": "从用户话语中识别想完成的动作以及所涉及的对象和参数。",
+        "mechanism": "NLU模型或规则把‘开灯’映射为动作=打开、设备=夜灯等结构化意图。",
+        "boundary": "意图正确也要检查设备状态、用户权限、歧义和高风险操作确认。",
+        "relatedConcepts": [
+          "NLU",
+          "槽位填充",
+          "语义解析",
+          "设备控制"
+        ]
+      },
+      {
+        "term": "声学事件检测",
+        "definition": "识别音频中出现了哪类非语言或环境声音，例如哭声、警报、玻璃破碎。",
+        "mechanism": "模型从时频特征判断声音类别和发生时间，并触发相应事件。",
+        "boundary": "事件分类回答‘是什么声音’，通常不把音频转成自然语言文本。",
+        "relatedConcepts": [
+          "音频分类",
+          "AudioSet",
+          "声音事件",
+          "频谱"
+        ]
+      },
+      {
+        "term": "环境传感自动化",
+        "definition": "根据光照、雨量、温度等物理传感器读数触发预设控制规则。",
+        "mechanism": "传感器数值与阈值或状态机比较，满足条件时控制窗帘、窗户或其他执行器。",
+        "boundary": "它可以很智能，但输入不是人类语音，不能据此归为语音识别。",
+        "relatedConcepts": [
+          "光照传感器",
+          "雨量传感器",
+          "阈值",
+          "智能家居"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "天黑通常由光照或太阳辐射传感器和阈值规则判断，不需要识别人类说话。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "下雨关窗通常由雨量传感器触发，是环境感知自动化而非语音技术。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "correct",
+        "reason": "系统必须识别‘开灯’这段人类语音并解析成夜灯打开意图，直接使用ASR和语义理解。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "宝宝哭可由音频分类识别为哭声事件，不要求把声音转成含词义的句子。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "语音活动检测",
+      "唤醒词",
+      "自动语音识别",
+      "自然语言理解",
+      "声学事件检测",
+      "智能家居",
+      "权限控制"
+    ],
+    "commonPitfalls": [
+      "把任何声音输入都叫智能语音，忽略语言内容与一般音频事件的差别。",
+      "认为ASR识别出文字后就已完成设备控制，漏掉意图、权限和状态检查。",
+      "把天黑和下雨的传感器自动化误认为语音识别。",
+      "把关键词检测、语音活动检测和完整语音转写混为同一任务。",
+      "忽略误唤醒、他人误操作和设备离线等控制风险。"
+    ],
+    "memoryAid": "ASR问‘说了什么’，音频分类问‘什么声音’，传感器问‘环境多少’。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q263-evidence-01",
+      "sourceId": "nist-asr-definition-q263",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.nist.gov/glossary-term/18936",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Automatic Speech Recognition"
+      },
+      "excerpt": "The process or technology which accepts speech as input and determines what wasspoken.",
+      "excerptSha256": "sha256:03690a41fff2172b4750b2c53ef3190d793caccc84743fdb754c9e0ec55be8eb",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T14:10:00+08:00",
+      "usageBoundary": "用于支持C需要接受语音并确定说了什么；NIST定义不涵盖后续意图解析和设备权限。",
+      "supportsClaims": [
+        "C直接使用自动语音识别",
+        "ASR任务是确定说了什么"
+      ]
+    },
+    {
+      "evidenceId": "q263-evidence-02",
+      "sourceId": "google-audioset-baby-cry-q263",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://research.google.com/audioset/eval/baby_cry_infant_cry.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Baby cry, infant cry"
+      },
+      "excerpt": "The sound of a young child crying or bawling.",
+      "excerptSha256": "sha256:f5d0781443bc7e3ecbebee4640275aba44e3a2400e8f8c48cbfe4e8800001911",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T14:10:00+08:00",
+      "usageBoundary": "用于说明婴儿哭声可作为音频事件类别；不代表题目中的具体床铃采用Google数据或模型。",
+      "supportsClaims": [
+        "D可由声音事件分类实现",
+        "哭声分类不要求语音文字转写"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "智能语音命令链",
+        "teachingPurpose": "理解C从声音到动作的完整路径。",
+        "visualElement": "说开灯、麦克风、关键词、ASR、文字、意图、权限、灯控和反馈的箭头链。"
+      },
+      {
+        "concept": "语音与声学事件区别",
+        "teachingPurpose": "区分C和D。",
+        "visualElement": "C的语音转写意图链与D的哭声频谱分类支路并排对照。"
+      },
+      {
+        "concept": "环境传感与语音区别",
+        "teachingPurpose": "排除A和B。",
+        "visualElement": "光照传感器控制窗帘和雨量传感器控制窗户两条灰色规则链。"
+      },
+      {
+        "concept": "SAD、KWS、ASR、NLU关系",
+        "teachingPurpose": "建立专业名词层级。",
+        "visualElement": "有没有人声、是否唤醒、说了什么、想做什么的底部流水线。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.nist.gov/glossary-term/18936",
+          "decision": "rejected",
+          "reason": "NIST定义可证明ASR，但不能展示ASR、意图、设备控制与其他三项机制的差异。"
+        },
+        {
+          "sourceUrl": "https://research.google.com/audioset/eval/baby_cry_infant_cry.html",
+          "decision": "rejected",
+          "reason": "数据集页面能证明哭声是声音事件类别，但没有智能家居四项对照流程。"
+        }
+      ],
+      "rejectionSummary": "官方定义承担任务边界，生成板书用四条机制链和底部术语流水线完成直观区分。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q263/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q263/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:ef0f94bcaca1f6ebb3908f5348e380ded7514972c66299d1a58ddc804fd02d31",
+      "requiredStructures": [
+        "flow",
+        "comparison",
+        "process",
+        "entities",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q263-teaching.webp",
+    "publishedWebpSha256": "sha256:ccdff238563f6a4bbde65469899e0963ace8eb90fbb0546fb36de8102658ea00",
+    "instructionalSummary": "用语音转写意图链、哭声分类支路和光照雨量传感链区分四项，并串联SAD、KWS、ASR与NLU。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "作者解析与封存盲答绑定第263题同一输入哈希。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "天黑拉窗帘、下雨关窗、说开灯和宝宝哭四项与人工智能题库原题一致。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "盲答在作者解析前封存，作者与复核身份分离并独立选择C。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A、B按环境传感，C按语音命令，D按声学事件检测逐项区分。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "智能语音、ASR、SAD、关键词检测、意图解析、声学事件和环境传感均含定义、机制、边界与关联。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "NIST与AudioSet来源均有页面、章节、短摘录哈希、时间和使用边界。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "NIST定义直接支持ASR确定说了什么，AudioSet将婴儿哭声作为非语言声音事件类别。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "语音命令链、哭声分类支路、光照雨量传感链和SAD至NLU层级均绑定正文。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "源图sha256:ef0f94bcaca1f6ebb3908f5348e380ded7514972c66299d1a58ddc804fd02d31与WebP sha256:ccdff238563f6a4bbde65469899e0963ace8eb90fbb0546fb36de8102658ea00匹配。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "板书准确区分C的人类语音转写和意图链、D的哭声事件分类以及A、B的传感器规则。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "原答案、作者答案、盲答、选项结论、板书和计分答案均为C。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "答案未修正，correction.required=false，语音与一般声音的边界已显式说明。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "智能家居示意为合成教学图，不含真实录音、个人语音数据或品牌资产。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:8a06d7a56ab93c5578a608665c704ac7403c3b70d24bf750aeae7bf3b70532ea",
+    "independentAnswerContentHash": "sha256:6ce5c97e51ef6321b13fda2fa1908130630034cee6e355730271a5a29e766527",
+    "reviewContentHash": "sha256:bd8f750dab34122a9720a24287617219ec23f564ca3e6ca347ec50b8528fb384",
+    "reviewedContentHash": "sha256:8a06d7a56ab93c5578a608665c704ac7403c3b70d24bf750aeae7bf3b70532ea",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-18T15:50:00+08:00"
+}

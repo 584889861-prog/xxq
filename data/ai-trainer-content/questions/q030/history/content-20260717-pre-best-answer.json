@@ -1,0 +1,589 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 30,
+  "inputContentHash": "sha256:66a23e8ebfdf8aa90fe042bdda8996099821f7a677167ab300a298e80ceda6ef",
+  "authorAgent": "author:codex-q030-20260714",
+  "reviewerAgent": "reviewer:q030-final-strict-blind",
+  "adjudicatorAgent": "adjudicator:q030-independent-third-party-20260715",
+  "status": "ambiguous",
+  "originalAnswer": "C",
+  "authorAnswer": null,
+  "reviewerAnswer": "C",
+  "finalAnswer": null,
+  "gradingAnswer": null,
+  "correction": {
+    "required": false,
+    "originalAnswer": "C",
+    "newAnswer": null,
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "计算机与网络基础",
+    "knowledgePoint": "Linux文件系统、VFS与跨平台挂载",
+    "secondaryChapter": "操作系统与存储基础",
+    "difficulty": "中等",
+    "tags": [
+      "Linux文件系统",
+      "VFS",
+      "ext3",
+      "文件系统驱动",
+      "题干歧义"
+    ]
+  },
+  "explanation": {
+    "examPoint": "本题真正考查两层概念是否被区分：一是磁盘格式的家族与典型平台归属，二是Linux通过VFS和具体驱动能够挂载哪些格式。ext3在第一层命中Linux extended家族；FAT16、FAT32和NTFS虽分别处于DOS或Windows语境，在第二层同样可由Linux驱动支持。题干未限定层次，因此不能安全保留唯一计分答案。",
+    "reasoningSteps": [
+      "先拆解“Linux的文件系统”可能指向的两种命题：其一是为Linux生态形成、在Linux中传统原生或典型的磁盘格式；其二是Linux内核能够识别、挂载和访问的磁盘格式。只有前一种命题天然指向C。",
+      "Linux内核的VFS向用户程序提供统一open、read、write等接口，并在内核中抽象不同文件系统实现。挂载时，VFS把操作分派给注册的具体文件系统驱动，所以“能在Linux上挂载”是驱动能力，不是格式家族归属。",
+      "ext3是ext2加入journaling能力后的磁盘格式，属于Linux extended文件系统演进链。日志边界还要按模式拆分：data=journal让文件数据和元数据都经过日志；data=ordered只记录元数据，并要求文件数据先写入主文件系统；data=writeback同样只记录元数据，但不保证文件数据与元数据提交的先后。板书中的完整数据事务只代表data=journal，不能外推到另外两种模式；RHEL 7的ext3支持范围又进一步限定为data=ordered。",
+      "Linux主线固定提交的源码给出完整FAT实现链：MSDOS_FS和VFAT_FS都select公共FAT_FS，msdos与vfat前端分别调用fat_fill_super，公共FAT结构用fat_bits取12、16或32并提供is_fat16、is_fat32判断。因此FAT16和FAT32在“Linux能够挂载”的解释下都有直接驱动依据；两个前端的主要区别是8.3短文件名与Windows长文件名语义，不应把前端名称误画成位宽互斥关系。",
+      "Linux内核NTFS3文档把NTFS3定义为NTFS读写驱动并给出ntfs3挂载类型；Microsoft又把NTFS称为现代Windows的默认文件系统。两条事实可以同时成立：NTFS原生归属Windows，但Linux能够支持它。",
+      "因此C是传统出题意图下的答案，却不是原题字面唯一为真的选项。作者阶段不把历史答案静默改成另一个选项，而是将本题标记为疑义、暂停普通单选计分，并给出可恢复唯一性的改写限定。"
+    ],
+    "terminology": [
+      {
+        "term": "VFS（虚拟文件系统）",
+        "definition": "VFS是Linux内核向用户态提供统一文件操作接口、并让不同文件系统实现能够共存的抽象层。",
+        "mechanism": "应用调用open、read或write后，VFS依据挂载点和文件对象把请求分派给具体文件系统实现；挂载时相应驱动向内核注册文件系统类型，并构造对应的超级块与操作方法。",
+        "boundary": "VFS不是一种写在磁盘上的格式，也不等于某个文件系统驱动。某格式进入Linux的VFS支持集合，只能说明内核具备相应实现，不能反推该格式原生属于Linux。",
+        "relatedConcepts": [
+          "系统调用",
+          "挂载点",
+          "文件系统驱动",
+          "超级块",
+          "/proc/filesystems"
+        ]
+      },
+      {
+        "term": "ext3",
+        "definition": "ext3是ext2磁盘格式加入日志能力后的Linux extended文件系统成员，历史上常作为Linux日志文件系统的典型代表。",
+        "mechanism": "ext3在主文件系统结构之外维护日志事务；修改先形成可提交事务，再写回最终的inode、位图和数据块位置，异常启动时可根据已提交日志恢复一致状态。",
+        "boundary": "ext3不是Linux唯一文件系统。当前内核可以用ext4驱动访问ext3磁盘格式，驱动实现复用不等于磁盘格式已转换，也不意味着所有ext4特性都存在于ext3。",
+        "relatedConcepts": [
+          "ext2",
+          "ext4",
+          "journaling",
+          "JBD2",
+          "inode"
+        ]
+      },
+      {
+        "term": "日志文件系统（journaling filesystem）",
+        "definition": "日志文件系统在把关键修改写入最终磁盘位置前，先把事务及提交状态记录到日志区域，以降低崩溃造成元数据处于半更新状态的风险。",
+        "mechanism": "data=journal把文件数据和元数据都写入Journal，再经Commit与checkpoint写回主文件系统；data=ordered只把元数据写入Journal，并要求文件数据先到主文件系统；data=writeback也只记录元数据，但不保证文件数据与元数据提交的先后。异常启动时只回放日志中已有Commit的内容。",
+        "boundary": "日志主要保护文件系统一致性，不等同于备份，也不承诺断电前应用层所有最新数据都已持久化。ordered和writeback的文件数据不在日志中；具体模式是否可用还受驱动与发行版支持范围约束，例如RHEL 7的ext3只支持data=ordered。",
+        "relatedConcepts": [
+          "data=journal",
+          "data=ordered",
+          "data=writeback",
+          "Commit",
+          "崩溃恢复"
+        ]
+      },
+      {
+        "term": "FAT16与FAT32",
+        "definition": "FAT16和FAT32属于File Allocation Table家族，名称中的位数反映用于簇索引的FAT变体；它们长期处于DOS、Windows与可移动介质兼容语境。",
+        "mechanism": "Linux主线中MSDOS_FS与VFAT_FS都select公共FAT_FS；msdos和vfat前端分别进入同一个fat_fill_super，公共core依据fat_bits识别12、16或32位FAT，再把目录项和簇链转换成VFS对象。",
+        "boundary": "FAT16与FAT32不是同一容量和结构变体；msdos与vfat前端主要区分8.3短文件名和Windows长文件名语义，不能据前端名反推仅支持某一FAT位宽。Linux能够挂载这些格式也不改变其DOS或Windows家族背景。",
+        "relatedConcepts": [
+          "簇",
+          "MSDOS_FS",
+          "VFAT_FS",
+          "FAT_FS",
+          "fat_bits"
+        ]
+      },
+      {
+        "term": "NTFS与NTFS3",
+        "definition": "NTFS是现代Windows默认文件系统；NTFS3是Linux内核中用于访问NTFS磁盘格式的读写驱动及挂载类型。",
+        "mechanism": "在Linux挂载NTFS卷时，VFS把文件操作交给ntfs3实现，由驱动解释NTFS磁盘结构、属性与日志回放能力，再向上提供统一文件接口。",
+        "boundary": "NTFS和NTFS3不是同一个概念：前者是磁盘格式，后者是Linux驱动。NTFS3存在说明Linux支持NTFS，不说明NTFS原生归属Linux，也不保证每个发行版内核都启用该驱动。",
+        "relatedConcepts": [
+          "Windows默认文件系统",
+          "ntfs3挂载类型",
+          "读写驱动",
+          "跨平台互操作",
+          "文件属性映射"
+        ]
+      },
+      {
+        "term": "磁盘格式与文件系统驱动",
+        "definition": "磁盘格式规定数据、目录项、索引、位图或日志在存储介质上的组织；文件系统驱动是操作系统中解释并操作该格式的代码。",
+        "mechanism": "VFS选择驱动，驱动把统一文件操作转换成对特定on-disk结构的读写。一个驱动可以兼容多个相近格式，一个格式也可能在不同操作系统中各有实现。",
+        "boundary": "不能用驱动名称直接判定磁盘格式，也不能用某操作系统拥有驱动来判定格式的原生家族。题目若不说明考查格式归属还是支持集合，就可能产生多个合理选项。",
+        "relatedConcepts": [
+          "on-disk format",
+          "VFS分派",
+          "ext4.ko",
+          "vfat",
+          "ntfs3"
+        ]
+      },
+      {
+        "term": "FHS（Filesystem Hierarchy Standard）",
+        "definition": "FHS是面向类UNIX系统的文件和目录放置规范，用来约定根目录下各目录的职责与内容。",
+        "mechanism": "FHS通过对目录区域、必需目录和文件放置规则建立共同约定，使应用、管理工具、脚本与发行版之间更易互操作。",
+        "boundary": "FHS描述的是挂载后看到的目录层级，不规定磁盘块、簇、inode或日志的on-disk格式；因此/bin、/home属于层级概念，ext3、NTFS、FAT属于磁盘格式概念。",
+        "relatedConcepts": [
+          "目录层级",
+          "/bin",
+          "/home",
+          "挂载点",
+          "on-disk格式"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "partially-correct",
+        "reason": "FAT16不属于Linux extended原生家族，因此在传统“典型Linux磁盘格式”意图下不是目标答案；但Linux主线源码显示MSDOS_FS与VFAT_FS都进入公共FAT_FS，公共core明确识别fat_bits=16，所以在题干字面被理解为“Linux支持的文件系统”时，A具有直接成立路径。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "partially-correct",
+        "reason": "Microsoft把NTFS定义为现代Windows默认文件系统，故它不是Linux原生格式；同时Linux内核提供可读写NTFS的ntfs3驱动，因此在“Linux能够挂载或支持”解释下B也成立，这正是原题不唯一的直接反例。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "correct",
+        "reason": "ext3是ext2加入日志能力后的Linux extended家族磁盘格式，既符合传统原生或典型Linux格式的出题意图，也能由Linux当前驱动访问；C本身为真，但“C为真”不等于原题已经排除了其他可挂载格式。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "partially-correct",
+        "reason": "FAT32处于DOS或Windows文件系统家族与跨设备兼容语境，不是Linux extended原生格式；然而Linux主线源码的公共FAT_FS明确识别fat_bits=32，vfat前端又进入该公共core。若题干把“Linux的”理解成Linux可挂载支持，D同样无法排除。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "系统调用到VFS、具体驱动再到磁盘格式的三层路径",
+      "文件系统原生归属与操作系统支持集合的区别",
+      "ext2、ext3、ext4演进关系与统一extN驱动",
+      "data=journal、data=ordered、data=writeback的内容与时序边界",
+      "MSDOS_FS、VFAT_FS到公共FAT_FS及fat_bits识别链",
+      "FAT、NTFS在Linux上的跨平台挂载",
+      "/proc/filesystems与内核编译配置",
+      "FHS目录层级与on-disk文件系统格式的区别"
+    ],
+    "commonPitfalls": [
+      "把“Linux能挂载”直接等同于“该格式原生属于Linux”，从而混淆支持集合与家族归属。",
+      "只凭旧题库记忆选择C，却不检查题干是否明确写了“原生”“典型”或“extended家族”。",
+      "因为FAT和NTFS常见于Windows就断言Linux完全不能使用，忽略vfat、msdos和ntfs3驱动。",
+      "看到内核消息或模块名ext4.ko就断言磁盘一定已经是ext4，忽略驱动兼容ext3 on-disk格式。",
+      "把data=journal中的“数据和元数据都进日志”外推到ordered或writeback；后二者只记录元数据，区别在文件数据的先后保证。",
+      "把journaling理解为完整备份或绝不丢数据；日志解决的核心是事务一致性与恢复边界。",
+      "把FHS目录规范与ext3、NTFS、FAT等磁盘格式放在同一分类层级比较。"
+    ],
+    "memoryAid": "先问三层：谁家格式、哪个驱动、Linux能否挂载。FAT前端管长短文件名，公共core识别12/16/32；ext3日志再问模式：journal记数据和元数据，ordered与writeback只记元数据、差在先后保证。题干若不写清归属还是支持，就不要把支持集合强行压成单选。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q030-evidence-01",
+      "sourceId": "linux-kernel-vfs-latest",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.kernel.org/filesystems/vfs.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Introduction；Registering and Mounting a Filesystem"
+      },
+      "excerpt": "The Virtual File System (also known as the Virtual Filesystem Switch) is the software layer in the kernel that provides the filesystem interface to userspace programs. It also provides an abstraction within the kernel which allows different filesystem implementations to coexist.",
+      "excerptSha256": "sha256:9fc99a054189b548f13596c1317b514d4eea5241bb75fb0beb30728703b076a2",
+      "sourceArtifactSha256": "sha256:970fb6f131002813124141530f1ba6fd7e14d5f4c096e6551f485266a3835ad8",
+      "localRelativePath": "data/ai-trainer-content/questions/q030/evidence/linux-kernel-vfs.html",
+      "retrievedAt": "2026-07-14T18:36:00+08:00",
+      "usageBoundary": "用于证明Linux VFS统一接口、分派和多实现共存；不据此断言所有内核构建均启用相同驱动，也不把内核支持集合当作格式原生归属。",
+      "supportsClaims": [
+        "Linux通过VFS抽象让不同文件系统实现共存。",
+        "能否挂载取决于具体实现或驱动，而不是只看磁盘格式的原生平台。",
+        "原题中的“Linux的”存在支持集合解释。"
+      ]
+    },
+    {
+      "evidenceId": "q030-evidence-02",
+      "sourceId": "linux-kernel-ext3-latest",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.kernel.org/filesystems/ext3.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Ext3 Filesystem"
+      },
+      "excerpt": "Ext3 is the ext2 filesystem enhanced with journalling capabilities. The filesystem is a subset of ext4 filesystem so use ext4 driver for accessing ext3 filesystems.",
+      "excerptSha256": "sha256:40afb0f7dd11f65f38d37be4c66fb1ed60d1d471d677f65662e8d7d5b18b7528",
+      "sourceArtifactSha256": "sha256:ef1e22b0e5ab19ac41c28216db896d551a41f833608f91765a6c279e0e4c2e5d",
+      "localRelativePath": "data/ai-trainer-content/questions/q030/evidence/linux-kernel-ext3.html",
+      "retrievedAt": "2026-07-14T18:36:00+08:00",
+      "usageBoundary": "用于定义ext3及当前访问驱动边界；不把ext3描述成Linux唯一文件系统，也不把所有ext4功能倒推给ext3。",
+      "supportsClaims": [
+        "ext3是ext2加入journaling能力后的磁盘格式。",
+        "当前ext3格式可由ext4驱动访问。",
+        "驱动名与on-disk格式名需要分开判断。"
+      ]
+    },
+    {
+      "evidenceId": "q030-evidence-03",
+      "sourceId": "linux-kernel-ext4-journal-latest",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.kernel.org/filesystems/ext4/journal.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "3.6. Journal (jbd2)"
+      },
+      "excerpt": "ext4 by default only writes filesystem metadata through the journal. … If data=journal, all data and metadata are written to disk through the journal. … If data=writeback, dirty data blocks are not flushed to the disk before the metadata are written to disk through the journal.",
+      "excerptSha256": "sha256:67f24057e266ed4975189e44916d223d7b5774092755f140cbe048b79521d6a8",
+      "sourceArtifactSha256": "sha256:93a525427430e90363101fd3e763f6ff51efa240596ddba5e0403f2d949c9d64",
+      "localRelativePath": "data/ai-trainer-content/questions/q030/evidence/linux-kernel-ext4-journal.html",
+      "retrievedAt": "2026-07-14T18:36:00+08:00",
+      "usageBoundary": "用于区分data=journal、data=ordered默认语义和data=writeback的记录内容及时序；页面主体是ext4/JBD2文档，本文只采用其明确说明源自ext3的传统日志模式，不把fast commit、校验和等后续特性归为ext3必有能力。",
+      "supportsClaims": [
+        "data=journal让文件数据和元数据都经过日志。",
+        "data=ordered默认只记录元数据，并要求文件数据先写入主文件系统。",
+        "data=writeback只记录元数据且不保证文件数据先于元数据提交。"
+      ]
+    },
+    {
+      "evidenceId": "q030-evidence-04",
+      "sourceId": "linux-mainline-fat-kconfig-3b029c0",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://github.com/torvalds/linux/blob/3b029c035b34bbc693405ddf759f0e9b920c27f1/fs/fat/Kconfig",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "fs/fat/Kconfig：FAT_FS、MSDOS_FS、VFAT_FS"
+      },
+      "excerpt": "If you want to use one of the FAT-based file systems (the MS-DOS and VFAT (Windows 95) file systems), then you must say Y or M here to include FAT support. … config MSDOS_FS … select FAT_FS … config VFAT_FS … select FAT_FS",
+      "excerptSha256": "sha256:c8d7605570b188625ba303c86afcf0d00b66c9799859b03a9887c64173cb3212",
+      "sourceArtifactSha256": "sha256:5331da2995a4f08018c23b16ab9adbfdc10dc6a1173cb117234d25c747d61274",
+      "localRelativePath": "data/ai-trainer-content/questions/q030/evidence/linux-kernel-fat-Kconfig.txt",
+      "retrievedAt": "2026-07-14T19:27:50+08:00",
+      "usageBoundary": "用于证明MSDOS_FS和VFAT_FS都依赖公共FAT_FS；Kconfig只表达可配置依赖和帮助语义，不据此声称某个发行版内核一定启用这些选项，也不把前端名称误当作FAT位宽限制。",
+      "supportsClaims": [
+        "MSDOS_FS配置项select公共FAT_FS。",
+        "VFAT_FS配置项select公共FAT_FS。",
+        "msdos和vfat不是各自独立实现FAT位宽识别的两个core。"
+      ]
+    },
+    {
+      "evidenceId": "q030-evidence-05",
+      "sourceId": "linux-kernel-ntfs3-latest",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.kernel.org/filesystems/ntfs3.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Summary and Features"
+      },
+      "excerpt": "NTFS3 is fully functional NTFS Read-Write driver. The driver works with NTFS versions up to 3.1. File system type to use on mount is ntfs3.",
+      "excerptSha256": "sha256:203e000773240f0f43c5d2bfd10af8b8a6129892cbee52f55c042b8887cc0b77",
+      "sourceArtifactSha256": "sha256:8200ff46d861ea90ef67336a31c2af64a189648b6a2ad3367d4c7ed912d6b0e5",
+      "localRelativePath": "data/ai-trainer-content/questions/q030/evidence/linux-kernel-ntfs3.html",
+      "retrievedAt": "2026-07-14T18:36:00+08:00",
+      "usageBoundary": "用于证明Linux内核具有NTFS3读写和挂载类型；不承诺所有发行版默认启用，也不改变NTFS的Windows默认格式归属。",
+      "supportsClaims": [
+        "Linux内核提供NTFS读写驱动。",
+        "B在“Linux支持或可挂载”解释下具有直接依据。",
+        "NTFS格式与ntfs3驱动必须区分。"
+      ]
+    },
+    {
+      "evidenceId": "q030-evidence-06",
+      "sourceId": "red-hat-rhel7-ext3-storage-guide",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/7/html/storage_administration_guide/ch-ext3",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Chapter 4. The ext3 File System"
+      },
+      "excerpt": "The only journaling mode in ext3 supported by Red Hat is data=ordered (default). … You can choose from three journaling modes to optimize speed, but doing so means trade-offs in regards to data integrity if the system was to fail.",
+      "excerptSha256": "sha256:2747aeaac070364978dd647ae4061fe7a9cd8e262c126c7305e9aa852232c371",
+      "sourceArtifactSha256": "sha256:e667ea1629975419b407500d791042f46239449899411cdc35359144f1494d3e",
+      "localRelativePath": "data/ai-trainer-content/questions/q030/evidence/red-hat-rhel7-ext3.html",
+      "retrievedAt": "2026-07-14T18:36:00+08:00",
+      "usageBoundary": "用于核对RHEL 7对ext3日志模式的产品支持边界；其“只支持data=ordered”不能外推为所有Linux发行版、所有内核版本或ext4的通用限制。",
+      "supportsClaims": [
+        "ext3概念上具有三种日志模式可供权衡。",
+        "RHEL 7对ext3只支持默认data=ordered模式。",
+        "日志模式可用性需要区分上游机制与发行版支持范围。"
+      ]
+    },
+    {
+      "evidenceId": "q030-evidence-07",
+      "sourceId": "microsoft-ntfs-overview-2025",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://learn.microsoft.com/en-us/windows-server/storage/file-server/ntfs-overview",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "NTFS overview；In this article"
+      },
+      "excerpt": "New Technology File System (NTFS) is the default file system for modern Windows-based operating system (OS).",
+      "excerptSha256": "sha256:ba830444a4e61501db8454d44761f2401671dc887e52c41a3c870a2b9591693c",
+      "sourceArtifactSha256": "sha256:468940cbc9cb3b3df4baa08b651de5346d893b31f67b4d0c6ab3f03a53161bd7",
+      "localRelativePath": "data/ai-trainer-content/questions/q030/evidence/microsoft-ntfs-overview.html",
+      "retrievedAt": "2026-07-14T18:36:00+08:00",
+      "usageBoundary": "用于确定NTFS的现代Windows默认归属；不以此否认Linux或其他系统可以实现NTFS驱动。",
+      "supportsClaims": [
+        "NTFS原生和默认平台语境是现代Windows。",
+        "原生归属与Linux支持可同时成立。",
+        "B不能仅凭归属被解释成Linux完全不支持。"
+      ]
+    },
+    {
+      "evidenceId": "q030-evidence-08",
+      "sourceId": "microsoft-windows-file-system-drivers-2025",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://learn.microsoft.com/en-us/windows-hardware/drivers/ifs/about-file-system-drivers",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "About file system drivers"
+      },
+      "excerpt": "Every system-supplied Windows file system is designed to provide reliable data storage with varying features to meet the user's requirements. The four main file systems available for Windows are: NTFS, ExFAT, UDF, and FAT32.",
+      "excerptSha256": "sha256:0fc68f9e3ecf33e979f8ddbf0e6cf1814f9603c1b406646d544d4d4a4b2ce467",
+      "sourceArtifactSha256": "sha256:dccfdd193b4f9e6365965474c8c6d84f19483de0b5b086b83f03212ed65d52b8",
+      "localRelativePath": "data/ai-trainer-content/questions/q030/evidence/microsoft-file-system-drivers.html",
+      "retrievedAt": "2026-07-14T18:36:00+08:00",
+      "usageBoundary": "用于交叉核对FAT32和NTFS在现代Windows驱动文档中的位置；该四类列表不穷尽历史FAT变体，也不单独证明格式发明史。",
+      "supportsClaims": [
+        "FAT32和NTFS处于Windows主要文件系统语境。",
+        "操作系统以驱动实现对磁盘格式的支持。",
+        "支持对象列表与原生家族概念不能混用。"
+      ]
+    },
+    {
+      "evidenceId": "q030-evidence-09",
+      "sourceId": "linux-foundation-fhs-3-0",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://refspecs.linuxfoundation.org/FHS_3.0/fhs-3.0.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Filesystem Hierarchy Standard；Introduction"
+      },
+      "excerpt": "This standard consists of a set of requirements and guidelines for file and directory placement under UNIX-like operating systems.",
+      "excerptSha256": "sha256:4df44308f7b3846388b80187692d0c7fb34f77009bf5b17fa05672ebac9fdabd",
+      "sourceArtifactSha256": "sha256:05268acaf6ff17aa5f54228967831f2c60f4914ae3101767dcd70acb36cd821c",
+      "localRelativePath": "data/ai-trainer-content/questions/q030/evidence/linux-foundation-fhs-3.0.html",
+      "retrievedAt": "2026-07-14T18:39:00+08:00",
+      "usageBoundary": "用于说明FHS规范的是文件与目录放置，而非磁盘块布局；不把FHS当作ext3、NTFS或FAT的格式规范。",
+      "supportsClaims": [
+        "FHS属于目录层级与文件放置规范。",
+        "FHS和on-disk文件系统格式是不同分类层次。",
+        "板书中对FHS的边界提示具有标准依据。"
+      ]
+    },
+    {
+      "evidenceId": "q030-evidence-10",
+      "sourceId": "linux-mainline-fat-header-3b029c0",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://github.com/torvalds/linux/blob/3b029c035b34bbc693405ddf759f0e9b920c27f1/fs/fat/fat.h",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "fs/fat/fat.h：msdos_sb_info.fat_bits与is_fat16/is_fat32"
+      },
+      "excerpt": "unsigned char fats, fat_bits; /* number of FATs, FAT bits (12,16 or 32) */ … static inline bool is_fat16(...) { return sbi->fat_bits == 16; } … static inline bool is_fat32(...) { return sbi->fat_bits == 32; }",
+      "excerptSha256": "sha256:dcb3e0f1aea9b945420cfc24858d4c7a3811fc63939b7bfbf2b66a15a7b5d7cc",
+      "sourceArtifactSha256": "sha256:3bd284feaa2d67991d23548bf3091b41cd1452ba2c7d9ee358792ec287905f28",
+      "localRelativePath": "data/ai-trainer-content/questions/q030/evidence/linux-kernel-fat.h",
+      "retrievedAt": "2026-07-14T19:27:50+08:00",
+      "usageBoundary": "用于证明公共FAT实现直接表示12、16、32位变体并提供FAT16/FAT32判断；头文件本身不说明每个发行版的编译配置、用户态挂载策略或所有磁盘兼容细节。",
+      "supportsClaims": [
+        "公共FAT core的fat_bits可取12、16或32。",
+        "公共实现提供直接的FAT16与FAT32判定。",
+        "FAT16和FAT32不是从vfat名称间接推断，而是由上游源码明确覆盖。"
+      ]
+    },
+    {
+      "evidenceId": "q030-evidence-11",
+      "sourceId": "linux-mainline-vfat-frontend-3b029c0",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://github.com/torvalds/linux/blob/3b029c035b34bbc693405ddf759f0e9b920c27f1/fs/fat/namei_vfat.c",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "fs/fat/namei_vfat.c：vfat_fill_super与vfat_init_fs_context"
+      },
+      "excerpt": "static int vfat_fill_super(...) { return fat_fill_super(sb, fc, setup); } … err = fat_init_fs_context(fc, true); … static struct file_system_type vfat_fs_type = { … .name = \"vfat\", … };",
+      "excerptSha256": "sha256:74952e1f823f1beb637552d915d417c8deba66a8a6ab25fa8d3bd1e063dbe6d0",
+      "sourceArtifactSha256": "sha256:e2735c721ae728f89d187325483cf439abfbb3b53c0902b3aa5a3d6625c58b9a",
+      "localRelativePath": "data/ai-trainer-content/questions/q030/evidence/linux-kernel-namei-vfat.c",
+      "retrievedAt": "2026-07-14T19:27:50+08:00",
+      "usageBoundary": "用于证明vfat文件系统类型进入公共fat_fill_super，并以is_vfat=true初始化名称语义；不据此承诺所有发行版启用VFAT_FS，也不把长文件名语义等同于FAT32位宽。",
+      "supportsClaims": [
+        "vfat前端调用公共fat_fill_super。",
+        "vfat通过is_vfat=true选择长文件名语义。",
+        "vfat前端与FAT16/FAT32位宽识别是不同维度。"
+      ]
+    },
+    {
+      "evidenceId": "q030-evidence-12",
+      "sourceId": "linux-mainline-msdos-frontend-3b029c0",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://github.com/torvalds/linux/blob/3b029c035b34bbc693405ddf759f0e9b920c27f1/fs/fat/namei_msdos.c",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "fs/fat/namei_msdos.c：msdos_fill_super与msdos_init_fs_context"
+      },
+      "excerpt": "static int msdos_fill_super(...) { return fat_fill_super(sb, fc, setup); } … err = fat_init_fs_context(fc, false); … static struct file_system_type msdos_fs_type = { … .name = \"msdos\", … };",
+      "excerptSha256": "sha256:9807bd1e685af189ba137dfbc1034ac5dd7c9258219bbc15c0413feefdc9c7d9",
+      "sourceArtifactSha256": "sha256:d86926f799d22d2daa5f31c147a43fd3760ccaf56b0cf952d0d424489e7cf9af",
+      "localRelativePath": "data/ai-trainer-content/questions/q030/evidence/linux-kernel-namei-msdos.c",
+      "retrievedAt": "2026-07-14T19:27:50+08:00",
+      "usageBoundary": "用于证明msdos文件系统类型同样进入公共fat_fill_super，并以is_vfat=false初始化短文件名语义；源码没有把msdos前端限制为只识别FAT12或FAT16，因此不作该限制性外推。",
+      "supportsClaims": [
+        "msdos前端调用公共fat_fill_super。",
+        "msdos通过is_vfat=false选择短文件名语义。",
+        "不能把msdos前端画成与公共core割裂或无源码依据地排除FAT32。"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "VFS分派层级",
+        "teachingPurpose": "把Linux VFS、具体驱动或前端、公共实现和磁盘格式实体串成可追踪流程，直观看出支持能力发生在哪一层。",
+        "visualElement": "左上VFS分叉到历史ext3独立驱动、当前ext4兼容挂载、MSDOS_FS与VFAT_FS前端、ntfs3驱动；ext3与ext4共同落到ext3 on-disk，两个FAT前端各自select公共FAT_FS，公共core依据fat_bits分到FAT16和FAT32，ntfs3落到NTFS。"
+      },
+      {
+        "concept": "四个选项的原生归属与Linux支持",
+        "teachingPurpose": "对同一选项同时标注家族和Linux驱动状态，避免把非原生误判为不可挂载。",
+        "visualElement": "右上四行板书表分别列出A至D、DOS或Windows与Linux extended家族、vfat或msdos、ntfs3和日志文件系统状态，并以原生命中和支持也命中区分。"
+      },
+      {
+        "concept": "ext3三种日志模式",
+        "teachingPurpose": "把data=journal、data=ordered与data=writeback的记录内容和文件数据时序并排展示，避免把‘数据和元数据都进日志’误当成所有模式的共同规则。",
+        "visualElement": "下方三行分别画出data=journal的数据与元数据完整Journal事务、data=ordered的数据先落主文件系统且元数据进入Journal、data=writeback的元数据Journal与无先后保证的数据写回；各行保留Descriptor、Commit和checkpoint。"
+      },
+      {
+        "concept": "崩溃恢复边界",
+        "teachingPurpose": "说明异常后只回放日志中具有Commit的内容，未完整提交事务被丢弃，并明确ordered与writeback的文件数据不在日志。",
+        "visualElement": "红色断电闪电连接启动读取Journal，再分叉为只replay日志中已Commit内容与红叉丢弃无Commit事务；右侧短注标出ordered、writeback文件数据不在日志及RHEL 7支持边界。"
+      },
+      {
+        "concept": "题干歧义的两条结论",
+        "teachingPurpose": "把传统答案C和字面支持集合A、B、C、D同时保留，明确作者为何暂停计分而非随意改答案。",
+        "visualElement": "底部两条蓝框分别写若问原生或典型则C、若问Linux可挂载则A至D均可能，并由黄色框收束为原题缺少限定、暂停单选计分。"
+      },
+      {
+        "concept": "FHS与磁盘格式的分类边界",
+        "teachingPurpose": "防止学习者把目录层级标准和磁盘数据结构混为同一种文件系统概念。",
+        "visualElement": "右下角短注把FHS的/bin与/home目录层级同ext3、NTFS、FAT磁盘格式并列辨析。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://docs.kernel.org/filesystems/vfs.html",
+          "decision": "rejected",
+          "reason": "VFS官方页提供接口和注册说明，但没有把ext3、FAT、NTFS选项、驱动分派与日志恢复放在一张可直接教学的图中。"
+        },
+        {
+          "sourceUrl": "https://docs.kernel.org/filesystems/ext4/journal.html",
+          "decision": "rejected",
+          "reason": "日志页严谨说明data=journal、data=ordered、data=writeback与JBD2内部结构，但没有把三种模式时序、四选项归属和VFS挂载边界放入同一张教学图。"
+        },
+        {
+          "sourceUrl": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/7/html/storage_administration_guide/ch-ext3",
+          "decision": "rejected",
+          "reason": "发行版指南能核对ext3和统一extN驱动，却以纵向文字说明为主，缺少适合一屏理解的三层流程、对比和断电回放关系。"
+        },
+        {
+          "sourceUrl": "https://refspecs.linuxfoundation.org/FHS_3.0/fhs-3.0.html",
+          "decision": "rejected",
+          "reason": "FHS只适合说明目录层级边界，不能替代磁盘格式、驱动分派和ext3日志结构教学图。"
+        }
+      ],
+      "rejectionSummary": "已检索Linux内核VFS、ext3与JBD2文档、Red Hat发行版指南和FHS标准；各官方资料只能覆盖部分机制且版式偏文字或单一结构，无法在一张图中同时表达VFS到驱动再到磁盘格式、ext3日志恢复、四选项差异以及原生归属与可挂载支持边界，因此生成结构化板书图。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q030/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q030/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:913f6bf2a3fda24830b400156d3caad3fcc72965dcc84b598ffb5ec0072a95a7",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "structure",
+        "hierarchy",
+        "comparison",
+        "entities",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q030-teaching.webp",
+    "publishedWebpSha256": "sha256:016cbbcd3dcb4b13c3304e056ce87a45caf6e7f9e32e1d746a303c5354e3b328",
+    "instructionalSummary": "板书先沿VFS、具体驱动或前端、公共实现、磁盘格式的箭头辨认支持发生在哪一层，其中FAT链明确拆成MSDOS_FS与VFAT_FS各自select公共FAT_FS、公共core再识别FAT16与FAT32，并把短文件名或长文件名语义同位宽区分开。右上表比较四个选项的家族归属和Linux现状；下方并排画出data=journal、data=ordered、data=writeback的记录内容、先后关系、Commit、checkpoint与断电回放边界。最终保留两条结论：若问Linux原生或典型格式，C成立；若按Linux可挂载理解，其他选项也有驱动依据，所以原题应暂停单选计分并补充限定。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "作者分析与已封存盲答均引用相同输入哈希 sha256:66a23e8ebfdf8aa90fe042bdda8996099821f7a677167ab300a298e80ceda6ef；盲答由固定封存命令注入该哈希。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "作者分析、已封存盲答和本复核文档的题号均为30，选项覆盖对应A至D。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份 author:codex-q030-20260714 与复核者身份 reviewer:q030-final-strict-blind 不同；复核者在读取作者材料前已独立作答并封存。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A FAT16、B NTFS、C ext3、D FAT32均有独立选项分析；内容分别说明原生或典型归属与Linux驱动支持两层语义，没有把非原生格式误写成Linux完全不能挂载。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "VFS、ext3、日志文件系统、FAT16与FAT32、NTFS与NTFS3、磁盘格式与驱动、FHS共7个术语均具备定义、机制、边界和关联概念。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "12条证据均有稳定sourceId、HTTPS地址、章节定位、短摘录、摘录哈希、获取时间、用途边界和题内相对路径；对应目录项均为available且允许answer-fact，逐项重算的摘录与本地工件哈希全部匹配。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "上游VFS文档支撑多实现共存；ext3文档支撑ext2加日志及ext4驱动兼容；Kconfig、fat.h、vfat与msdos前端源码共同闭合MSDOS_FS和VFAT_FS到FAT_FS再到fat_bits 12、16、32的链路，并将长短文件名语义与位宽分开；NTFS3文档支撑Linux读写挂载，Microsoft文档支撑Windows归属；内核与Red Hat文档支撑三种日志模式及发行版边界。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "生成板书把VFS层、具体驱动或前端、公共FAT core和磁盘格式用箭头连接，并以表格、三种日志流程、恢复分叉、结论分支和FHS边界绑定六类考点；requiredStructures含箭头及流程、层级、对比、实体、关系等多种实质结构。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "源PNG与发布WebP均为1672×941；实算哈希分别为 sha256:913f6bf2a3fda24830b400156d3caad3fcc72965dcc84b598ffb5ec0072a95a7 和 sha256:016cbbcd3dcb4b13c3304e056ce87a45caf6e7f9e32e1d746a303c5354e3b328，与分析声明一致，提示词及资产路径均为题内或仓库相对路径。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "板书准确区分历史ext3驱动与当前ext4兼容访问同一ext3 on-disk格式；MSDOS_FS和VFAT_FS各自进入公共FAT_FS，fat_bits覆盖12、16、32，短文件名与长文件名不是位宽互斥；ntfs3指向NTFS。data=journal显示数据与元数据都经过日志，ordered显示数据先落主文件系统且只记录元数据，writeback显示无先后保证；恢复箭头只回放已有Commit的日志内容并丢弃无Commit事务。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "已封存独立答案为C；作者将proposedAnswer与gradingAnswer均置空并标记ambiguous，原答案仍为C。两者关系按协议记录为ambiguous且未静默选边，所需第三方裁决已体现在verdict中。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者没有把疑义伪装成已批准纠错：原答案保留C，proposedAnswer、gradingAnswer与correction.newAnswer均为null，correction.required为false，原因和证据ID为空；计分答案保持暂停状态。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "分析与复核内容为纯文本结构化JSON，不含HTML注入、明文HTTP、绝对路径、父目录跳转、账号凭据或敏感配置；证据与视觉路径均受限在仓库相对路径。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:6389d97049bf4120173602e9458f16c396eb94661c82c3c847a7db7e161e335d",
+    "independentAnswerContentHash": "sha256:fbe7d2adb1fb46836115cb5f9dc6ac53e4156ecedbb4e55ff91a8bf8cc8e8951",
+    "reviewContentHash": "sha256:bc6bb7d6add1178758d75891717c290764276b999b2b117951f27dd97b127ec7",
+    "reviewedContentHash": "sha256:6389d97049bf4120173602e9458f16c396eb94661c82c3c847a7db7e161e335d",
+    "adjudicationContentHash": "sha256:e1c2e20771c06eb04061f91e5aa4882772c8707c5ab557b383baf80549aab6ba"
+  },
+  "resolvedAt": "2026-07-15T09:00:17.2586781+08:00"
+}

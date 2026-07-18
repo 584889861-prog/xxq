@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 37,
+  "inputContentHash": "sha256:18adee8f901454645b1495687b4766979f6aab35c806a055a444527396251dab",
+  "authorAgent": "author:root/q037-author",
+  "reviewerAgent": "reviewer:q037-strict-blind",
+  "adjudicatorAgent": "adjudicator:root/q037-adjudicator",
+  "analysisContentHash": "sha256:081ce79b6f17d998492cb8ffd19c21a08567b325d21245f63bc2f963883c38b5",
+  "reviewContentHash": "sha256:d9f87ca4ff756417d48488a83ea4b162603af89c817bcf055bfdf84e970ce0c1",
+  "issueSummary": "第037题历史答案为C，严格盲答者在只看题干和选项时也选择C，但置信度仅为medium，并明确记录真实处理器中存在目标寄存器写回与显式内存写入两条路径。作者据此把答案置空并判为ambiguous，更新后的复核也要求第三方裁决。争议在于题干未限定指令类型、目的操作数或存储层级时，能否把运算器结果唯一归入C存储器；同时需要排除A指令寄存器、B控制器以及D CPU上位集合，并审计缺失的目标寄存器或累加器选项是否导致无正确项。",
+  "competingAnswers": [
+    {
+      "role": "source",
+      "answer": "C",
+      "rationale": "输入快照保留历史答案C。按基础教材把运算器、控制器和存储器作为功能部件并列的宽泛命题意图，存储器负责保存程序、数据和结果，C看似是四项中的预期选择；但历史字母与命题惯例都没有说明此处的存储器是否包含CPU内部目标寄存器，也没有补足具体指令语义。"
+    },
+    {
+      "role": "author",
+      "answer": null,
+      "rationale": "作者依据RV32I规范、开放教材和五阶段数据通路资料指出，普通寄存器型算术结果写入目标寄存器rd；store才写数据存储器，且待存值来自源寄存器rs2，ALU通常提供有效地址。A保存当前指令，B生成控制信号，D只是包含相关部件的上位集合，因此当前四项缺少精确目的寄存器或累加器，作者暂停计分。"
+    },
+    {
+      "role": "reviewer",
+      "answer": "C",
+      "rationale": "复核者在盲审阶段按给定选项选择C并给出medium置信度，同时主动指出题干未区分寄存器写回与数据存储器写入，C只是基础教材宽泛层级下的最佳选择。封存后核验作者证据，复核者维持历史C仅反映常见命题意图的判断，将gradingAnswer置空并要求第三方裁决。"
+    }
+  ],
+  "decision": {
+    "status": "ambiguous",
+    "originalAnswer": "C",
+    "finalAnswer": null,
+    "gradingAnswer": null,
+    "correction": {
+      "required": false,
+      "originalAnswer": "C",
+      "newAnswer": null,
+      "reason": null,
+      "evidenceIds": []
+    },
+    "rationale": "裁决为ambiguous。q037-evidence-01中的RV32I 2.1.4.2明确规定寄存器—寄存器型运算读取rs1、rs2并把结果写入rd，说明普通算术存在直接的目标寄存器写回路径。q037-evidence-02的定位已统一为2.1.6 Load and Store Instructions；该节说明有效地址由rs1与偏移相加得到，而store把rs2中的值写到内存，所以只有显式store路径修改C，且写入内存的数据并非无条件就是ALU运算结果。q037-evidence-03明确概括结果可保存到寄存器或送回内存，q037-evidence-04又区分仅load和store访问外部数据存储器，以及ALU或load结果写回寄存器文件。q037-evidence-05、06分别证明IR保存当前指令、控制器解释指令并生成控制信号，因此A、B不成立。目标寄存器通常位于CPU内，使D在集合包含意义上可能笼统涵盖结果，但CPU不是指令指定的可写目的位置；这种上位集合也不能替代缺失选项。由此，C只在附加内存写语义时成立，D只在宽泛包含关系下成立，而普通算术的精确答案“目标寄存器或累加器”根本未列出。盲答C的medium置信度及其不确定性记录准确反映了命题意图与技术语义的冲突，不能据此恢复唯一计分。历史C仅保留为来源审计，finalAnswer与gradingAnswer均为null，correction.required为false。可唯一计分改写为：“在RISC-V RV32I的ADD rd, rs1, rs2指令中，运算结果写入（ ）中。A 指令寄存器；B 控制器；C 数据存储器；D 目标寄存器rd。”此时唯一答案为D。"
+  },
+  "adjudicationGates": {
+    "agentIdentitySeparated": true,
+    "evidenceSufficient": true,
+    "questionHasUniqueAnswer": false,
+    "correctionAuditComplete": true
+  },
+  "resolvedAt": "2026-07-15T10:24:31.3885587+08:00"
+}

@@ -56,6 +56,28 @@ test('deploy-host publishes and rolls back audited AI content artifacts with que
   assert.match(deployHostScript, /cp -a "\$\{STAGING_DIR\}\/data\/raw\/images" "\$\{PUBLIC_QUESTION_IMAGES_DIR\}"/u);
 });
 
+test('deploy-host keeps only the two newest deployment backups after a successful release', async () => {
+  const deployHostScript = await readFile(DEPLOY_HOST_SCRIPT_PATH, 'utf8');
+
+  assert.match(deployHostScript, /BACKUP_RETENTION_COUNT="\$\{BACKUP_RETENTION_COUNT:-2\}"/u);
+  assert.match(deployHostScript, /cleanup_old_backups\(\)/u);
+  assert.match(deployHostScript, /find "\$\{backup_root_real\}" -mindepth 1 -maxdepth 1 -type d/u);
+  assert.match(deployHostScript, /sort -z -nr/u);
+  assert.match(deployHostScript, /refusing to remove backup outside backup root/u);
+  assert.match(deployHostScript, /refusing to remove the current deployment backup/u);
+  assert.match(deployHostScript, /rm -rf -- "\$\{old_backup_real\}"/u);
+  assert.match(deployHostScript, /mktemp -d "\$\{BACKUP_ROOT\}\/\$\(date \+%Y%m%d-%H%M%S\)-flow-XXXXXX"/u);
+  assert.match(deployHostScript, /validate_deployment_paths/u);
+  assert.equal(
+    deployHostScript.lastIndexOf('cleanup_old_backups') < deployHostScript.lastIndexOf('log "completed"'),
+    true,
+  );
+  assert.equal(
+    deployHostScript.lastIndexOf('cleanup_old_backups') < deployHostScript.lastIndexOf('rm -rf "${NODE_MODULES_OLD}"'),
+    true,
+  );
+});
+
 function extractShellFunctionBody(scriptText, functionName) {
   const functionStart = scriptText.indexOf(`${functionName}() {`);
   assert.notEqual(functionStart, -1, `missing shell function: ${functionName}`);

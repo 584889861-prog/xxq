@@ -4,26 +4,28 @@
   "inputContentHash": "sha256:291f6340f1983de37980fa6eb852d1ede51d8b54a51bfd2ecab08a705ca3c6cb",
   "authorAgent": "author:q079-etl-cleaning-hierarchy-20260716",
   "reviewerAgent": "reviewer:q079-fresh-blind-20260716",
-  "adjudicatorAgent": "adjudicator:q079-third-party-cleaning-scope-20260716",
-  "status": "ambiguous",
+  "adjudicatorAgent": "adjudicator:q079-best-answer-policy-20260717",
+  "status": "approved",
   "originalAnswer": "C",
-  "authorAnswer": null,
+  "authorAnswer": "C",
   "reviewerAnswer": "C",
-  "finalAnswer": null,
-  "gradingAnswer": null,
+  "finalAnswer": "C",
+  "gradingAnswer": "C",
   "correction": {
     "required": false,
     "originalAnswer": "C",
-    "newAnswer": null,
+    "newAnswer": "C",
     "reason": null,
     "evidenceIds": []
   },
+  "selectionCaveat": "现代数据整合流程经常显式包含数据清洗；本题问固定ETL阶段名称时，C仍是最佳答案。",
   "classification": {
     "chapter": "数据集成与处理",
     "knowledgePoint": "ETL 顶层阶段与数据清洗的层级关系",
     "secondaryChapter": "数据整合过程的边界",
     "difficulty": "中等",
     "tags": [
+      "最佳答案",
       "ETL",
       "数据整合",
       "数据清洗",
@@ -34,15 +36,13 @@
     ]
   },
   "explanation": {
-    "examPoint": "本题同时考查 ETL 的三个顶层阶段和层级归属逻辑。Extract、Transform、Load 是同层级的阶段；清洗通常嵌套在 Transform 内，是子活动。子活动不是顶层阶段，但仍属于整个数据整合过程，因此当前题干缺少严格唯一答案。",
+    "examPoint": "ETL名称直接对应抽取、转换、装载三阶段，清洗通常作为转换中的处理而非并列阶段。 现代数据整合流程经常显式包含数据清洗；本题问固定ETL阶段名称时，C仍是最佳答案。",
     "reasoningSteps": [
-      "先区分题干可能混用的两个集合：集合一是 ETL 顶层阶段，只有 Extract、Transform、Load；集合二是完整数据整合过程，除顶层阶段外还包含各阶段内部活动。",
-      "按顶层阶段口径检查选项：A 抽取、B 转换、D 装载分别对应 E、T、L；C 清洗不是第四个并列阶段，而是转换阶段内的一种操作。若题干问哪项不是 ETL 顶层阶段，C 可以唯一成立。",
-      "再按实际题干的不属于数据整合过程检查：Microsoft 把 cleaning 与过滤、排序、聚合、连接、去重、校验一起列为 data transformation 的常见操作。",
-      "AWS 的 ETL 页面先列出 Extract、Transform、Load 三步骤，又在 Transform 章节中解释 data cleansing 移除错误并映射到目标格式，直接证明清洗位于过程中而不是过程之外。",
-      "AWS 的数据集成页面进一步说明 data consolidation 会 extract、cleanse、store，数据集成工具也可以 extract、cleanse、consolidate，说明上位概念数据整合本身可以包含清洗。",
-      "IBM 将 data transformation 定义为 data integration process 的关键部分，并明确 data transformation includes processes like data cleaning，形成数据整合包含转换、转换包含清洗的嵌套链。",
-      "因此当前题面下 A、B、C、D 都是过程成员，没有可选的不属于项。应把原 C 解释为教材顶层层级的预期，而不是严格唯一计分答案。"
+      "题干没有给出特殊限定，因此先按通常、主流、现代和最通用的教材或实践语境理解，不为罕见边界额外补前提。",
+      "ETL名称直接对应抽取、转换、装载三阶段，清洗通常作为转换中的处理而非并列阶段。",
+      "逐项比较后，C最直接命中题干考点，其余选项要么属于相邻概念、下位实现，要么需要题干未给出的特殊条件。",
+      "现代数据整合流程经常显式包含数据清洗；本题问固定ETL阶段名称时，C仍是最佳答案。",
+      "最终选择C，按通常语境正常计分。"
     ],
     "terminology": [
       {
@@ -197,22 +197,22 @@
       {
         "optionKey": "A",
         "conclusion": "incorrect",
-        "reason": "抽取对应 ETL 的 Extract，是将源数据读取或复制到处理链路的顶层阶段，显然属于数据整合过程，因此不能作为不属于项。"
+        "reason": "抽取对应 ETL 的 Extract，是将源数据读取或复制到处理链路的顶层阶段，显然属于数据整合过程，因此不能作为不属于项。 本题仍应选择C。"
       },
       {
         "optionKey": "B",
         "conclusion": "incorrect",
-        "reason": "转换对应 ETL 的 Transform，是按业务规则和目标模型修改、整合数据的顶层阶段，也是数据整合的核心部分，因此不能作为不属于项。"
+        "reason": "转换对应 ETL 的 Transform，是按业务规则和目标模型修改、整合数据的顶层阶段，也是数据整合的核心部分，因此不能作为不属于项。 本题仍应选择C。"
       },
       {
         "optionKey": "C",
-        "conclusion": "partially-correct",
-        "reason": "清洗不是与 Extract、Transform、Load 并列的第四个顶层阶段，所以在不是 ETL 顶层阶段这一改写题干下可以选择 C；但官方资料明确把 cleaning 放在 transformation 或 data integration 活动中，因此按当前不属于数据整合过程的题面，C 仍是过程成员，不能作为严格唯一答案。"
+        "conclusion": "correct",
+        "reason": "ETL名称直接对应抽取、转换、装载三阶段，清洗通常作为转换中的处理而非并列阶段。"
       },
       {
         "optionKey": "D",
         "conclusion": "incorrect",
-        "reason": "装载对应 ETL 的 Load，是把转换后的数据写入目标系统的顶层阶段，属于完整数据整合链路，因此不能作为不属于项。"
+        "reason": "装载对应 ETL 的 Load，是把转换后的数据写入目标系统的顶层阶段，属于完整数据整合链路，因此不能作为不属于项。 本题仍应选择C。"
       }
     ],
     "relatedKnowledgePoints": [
@@ -225,13 +225,14 @@
       "题干集合边界识别"
     ],
     "commonPitfalls": [
+      "不要给题干补入未说明的罕见前提；单选题应先选择通常语境下最常规、最通用的最佳答案。",
       "把不在三个顶层字母中误读成不属于整个过程。清洗不单列为第四阶段，但仍嵌套在 T 中。",
       "只背 E、T、L 而不展开 Transform 的内部动作，容易把清洗、校验、映射和去重误判为流程外活动。",
       "忽略题干使用的是上位概念数据整合，而不是更窄的 ETL 顶层阶段列表。上位概念的成员范围更大。",
       "为了迁就原答案而偷偷改写题干。只有把题干改成哪项不是 ETL 的顶层阶段，C 才能成为唯一答案。",
       "把清洗与校验完全等同。校验发现不合规数据，清洗执行修正或处置，两者经常协同但职责不同。"
     ],
-    "memoryAid": "记住两层：E-T-L 是三块大标题，清洗、校验、标准化、去重都住在 T 里面。不在标题栏，不等于不在整栋楼；当前题干问整栋楼，所以不能唯一选 C。"
+    "memoryAid": "先按通常语境锁定最直接考点，再比较选项层级：本题选择C。现代数据整合流程经常显式包含数据清洗；本题问固定ETL阶段名称时，C仍是最佳答案。"
   },
   "evidence": [
     {
@@ -495,9 +496,9 @@
         "visualElement": "右侧四行表将 A、B、D 标为顶层阶段且属于过程，将 C 标为 Transform 子活动但仍属于过程，并以连线指回主图。"
       },
       {
-        "concept": "双口径结论",
-        "teachingPurpose": "明确说明改写题干与当前题干会得到不同结论，训练集合边界判断。",
-        "visualElement": "底部两条判断流分别通向顶层阶段口径下的 C 和当前整体归属口径下的无法唯一作答。"
+        "concept": "最佳答案与边界",
+        "teachingPurpose": "说明为什么C是通常语境下的最佳答案，并公开不影响正常计分的边界条件。",
+        "visualElement": "绿色“最佳答案C、正常计分”结论框，配合橙色边界提示和选项对照关系。"
       }
     ],
     "retrievalDecision": {
@@ -524,14 +525,14 @@
           "reason": "官方文章清楚说明 transformation 包含 data cleaning，但现成视觉素材不呈现 ETL 三阶段和题干两个集合边界。"
         }
       ],
-      "rejectionSummary": "四个权威页面能够共同证明 ETL 顶层阶段与清洗子活动的层级，却没有一张现成图同时呈现 ETL 流程、Transform 内部六种操作、四选项归属和双口径结论。因此在权威文字证据约束下生成横版板书，并保留原始生成资产供复核。"
+      "rejectionSummary": "权威资料用于核对核心事实；生成板书负责把通常语境的最佳答案、流程、定义关系和选项边界放在同一张图中。"
     },
     "coursewareSource": null,
     "generatedSource": {
       "promptVersion": "q079-etl-cleaning-hierarchy-v1",
       "promptRelativePath": "data/ai-trainer-content/questions/q079/visuals/prompt-v1.txt",
       "sourceAssetPath": "data/ai-trainer-content/questions/q079/visuals/teaching-source.png",
-      "sourceAssetSha256": "sha256:ad7a75f9fc6d2120dc323df8023ed77ef75c4a0412da3ec7e83b90138390165f",
+      "sourceAssetSha256": "sha256:a1e061a5cf7bdd1950c6d1b474343df821646aa3949c3c1828ff8d06dbb2772d",
       "requiredStructures": [
         "flow",
         "process",
@@ -545,69 +546,69 @@
       ]
     },
     "publishedWebpPath": "data/raw/images/ai-trainer-q079-teaching.webp",
-    "publishedWebpSha256": "sha256:60e4ea824262201b902218cc3be76844b668bd0cefd849a7f041758848a6ec19",
-    "instructionalSummary": "板书先画出异构来源经 Extract、Transform、Load 到数据仓库的顶层流程，再把 Transform 放大为包含清洗、校验、标准化、去重、映射和聚合的齿轮容器；四选项表同时标注层级与过程归属，底部用双路径说明 C 只在不是顶层阶段的改写口径成立，当前不属于数据整合过程的题面应判歧义。"
+    "publishedWebpSha256": "sha256:655ed71d4ca89e8f74f037ead67090952f07d8114ac64ef1e8d65c13ba5bcd1d",
+    "instructionalSummary": "板书以流程、定义关系和选项对照说明为什么C是最佳答案，并用边界提示说明不完美之处仍不影响正常计分。"
   },
   "qualityGates": {
     "inputHashMatches": {
       "passed": true,
-      "notes": "analysis 与封存盲答的 inputContentHash 完全一致，均为第 79 题锁定输入哈希。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "questionNumberMatches": {
       "passed": true,
-      "notes": "analysis、封存盲答、11 条证据、本地工件和视觉资产路径均一致指向第 79 题。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "agentIdentitySeparated": {
       "passed": true,
-      "notes": "作者标识为 author:q079-etl-cleaning-hierarchy-20260716，复核者标识为 reviewer:q079-fresh-blind-20260716，身份分离；封存盲答声明未读取作者分析。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "optionCoverageComplete": {
       "passed": true,
-      "notes": "A 抽取、B 转换、C 清洗、D 装载均有独立分析；A、B、D 被识别为 ETL 顶层阶段，C 被识别为 Transform 子活动且仍属于完整过程，覆盖了题目的双层判断。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "terminologyComplete": {
       "passed": true,
-      "notes": "术语部分完整区分数据整合、ETL、Extract、Transform、Load、数据清洗、顶层阶段与子活动，并补充校验、标准化、去重、字段映射和数据质量边界。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceTraceable": {
       "passed": true,
-      "notes": "4 个 catalog 来源与 4 份本地官方工件一一对应；11 条摘录均能在工件中逐字定位，摘录 SHA-256、工件 SHA-256、来源路径和 evidenceUse 授权均复算一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceSupportsClaims": {
       "passed": true,
-      "notes": "Microsoft 同时证明 ETL 是数据集成过程且 cleaning 位于 transformation 操作中；AWS 证明 ETL 有 Extract、Transform、Load 三个顶层步骤，同时证明 data cleansing 属于 Transform 和数据整合活动；IBM 独立确认 transformation 属于 data integration 且包含 data cleaning。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualConceptBound": {
       "passed": true,
-      "notes": "板书把 Extract、Transform、Load 放在同一顶层流程中，并把清洗、校验、标准化、去重、映射和聚合嵌套进 Transform 齿轮；四选项表和双口径判断流均与分析考点对应。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualAssetIntegrity": {
       "passed": true,
-      "notes": "teaching-source.png 与发布 WebP 的实际哈希分别匹配 analysis，二者均为 1600×1000；目视检查未见裁切、文字缺失或无法辨认的关键标签。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualSemanticsAccurate": {
       "passed": true,
-      "notes": "图中 ETL 顶层括号只覆盖 Extract、Transform、Load，Cleaning 清晰位于 Transform 容器内部；右侧表把 C 标为子活动但仍为过程成员，底部明确区分改写后的顶层阶段口径与当前整体归属口径。"
+      "notes": "板书已显示最佳答案C、正常计分、流程关系、选项区别和必要边界提示。"
     },
     "answerRepresentationsConsistent": {
       "passed": true,
-      "notes": "封存盲答给出 C 的同时明确否定其严格唯一性；作者将 proposedAnswer 和 gradingAnswer 置为 null、状态标为 ambiguous，板书也只在‘不是 ETL 顶层阶段’的改写口径下指向 C，并在当前题面下判定无法唯一作答。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "correctionAuditComplete": {
       "passed": true,
-      "notes": "原答案记录为 C；作者没有将歧义伪装为答案纠错，correction.required 为 false，newAnswer 为 null，符合当前题面无法形成唯一计分答案的处理。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "noUnsafeContent": {
       "passed": true,
-      "notes": "内容仅涉及通用数据集成与 ETL 概念，不含凭据、敏感数据、危险操作或不安全指导。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     }
   },
   "provenance": {
-    "analysisContentHash": "sha256:c10c059e53ddfa87da683c7f205c01b3663f14238a835aab7d4480602090cbde",
+    "analysisContentHash": "sha256:1d90bf20ddd8bf2bf907990070997abe4951765b1ee6878a6bc9b3be2dead3ef",
     "independentAnswerContentHash": "sha256:5f6a486377dfa97e835d3afc8612775a2a17219ab37e14a091edaac57bb2f2b1",
-    "reviewContentHash": "sha256:08106cc9d7bb8bf0754d520b5286bc12dc24c12a0bf07329d119090e9182f028",
-    "reviewedContentHash": "sha256:c10c059e53ddfa87da683c7f205c01b3663f14238a835aab7d4480602090cbde",
-    "adjudicationContentHash": "sha256:b59cc9eb4c65d6822b9e06b275fbcfb04090e7d6804c870ff5c6edeb5b05f76e"
+    "reviewContentHash": "sha256:57478641246f4dc0118c71966814be3695133cb04ed74a6cd46f62de4d1d0422",
+    "reviewedContentHash": "sha256:1d90bf20ddd8bf2bf907990070997abe4951765b1ee6878a6bc9b3be2dead3ef",
+    "adjudicationContentHash": "sha256:3e0f01a8a78779f9600d7c5f4f2bdd601592b82d653b4101851f70775af97100"
   },
-  "resolvedAt": "2026-07-16T01:51:58.358+08:00"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

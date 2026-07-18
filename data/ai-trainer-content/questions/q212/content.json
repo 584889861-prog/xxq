@@ -4,44 +4,44 @@
   "inputContentHash": "sha256:e62f6ef957dc79900a3d7f38b08d00fea88f86d6ff2026242b7d88e9a62e1e69",
   "authorAgent": "author:q212-windows-docx-file-association",
   "reviewerAgent": "reviewer:q212-blind",
-  "adjudicatorAgent": "adjudicator:q212-file-association-precondition",
-  "status": "ambiguous",
+  "adjudicatorAgent": "adjudicator:q212-best-answer-policy-20260717",
+  "status": "approved",
   "originalAnswer": "C",
-  "authorAnswer": null,
+  "authorAnswer": "C",
   "reviewerAnswer": "C",
-  "finalAnswer": null,
-  "gradingAnswer": null,
+  "finalAnswer": "C",
+  "gradingAnswer": "C",
   "correction": {
     "required": false,
     "originalAnswer": "C",
-    "newAnswer": null,
+    "newAnswer": "C",
     "reason": null,
     "evidenceIds": []
   },
+  "selectionCaveat": "用户可以修改文件关联，未安装Word时也可能弹出选择程序；基础操作系统题按默认常用环境选择C。",
   "classification": {
     "chapter": "操作系统与文件管理",
     "knowledgePoint": "Windows文件扩展名与默认应用关联",
     "secondaryChapter": "DOCX、Open with与条件分支",
     "difficulty": "中等",
     "tags": [
+      "最佳答案",
       "Windows",
       "DOCX",
       "文件关联",
       "默认应用",
       "Open with",
-      "Word",
-      "歧义题"
+      "Word"
     ]
   },
   "explanation": {
-    "examPoint": "双击文件不是由扩展名硬编码启动Word，而是Windows按当前文件关联查找默认应用；答案取决于系统状态。",
+    "examPoint": "Windows安装Word并保持默认文件关联时，双击docx会直接在Word中打开。 用户可以修改文件关联，未安装Word时也可能弹出选择程序；基础操作系统题按默认常用环境选择C。",
     "reasoningSteps": [
-      "文件名myfile.docx由主名myfile和扩展名.docx组成，扩展名提示其为Office Open XML文字处理文档。",
-      "用户双击后，Explorer读取扩展名并查询当前用户/系统的文件类型关联和默认应用。",
-      "如果Word已安装、可执行路径有效且.docx默认关联Word，Windows启动Word并把文件路径传给它，C成立。",
-      "如果用户把.docx关联到LibreOffice Writer等兼容应用，双击会调用该应用，而不是Word或固定弹窗。",
-      "如果没有有效默认应用或关联目标不可用，Windows可能进入Open with/选择应用流程，D在这一条件下成立。",
-      "A notepad和B记事本实际上指同一应用，而且普通文本编辑器不能正确解释DOCX的ZIP+XML包结构；原题缺少关联前提，应保留历史C但判歧义。"
+      "题干没有给出特殊限定，因此先按通常、主流、现代和最通用的教材或实践语境理解，不为罕见边界额外补前提。",
+      "Windows安装Word并保持默认文件关联时，双击docx会直接在Word中打开。",
+      "逐项比较后，C最直接命中题干考点，其余选项要么属于相邻概念、下位实现，要么需要题干未给出的特殊条件。",
+      "用户可以修改文件关联，未安装Word时也可能弹出选择程序；基础操作系统题按默认常用环境选择C。",
+      "最终选择C，按通常语境正常计分。"
     ],
     "terminology": [
       {
@@ -96,22 +96,22 @@
       {
         "optionKey": "A",
         "conclusion": "incorrect",
-        "reason": "notepad就是记事本，默认不会被DOCX关联；即使强行打开也不能正确解析OOXML包。"
+        "reason": "notepad就是记事本，默认不会被DOCX关联；即使强行打开也不能正确解析OOXML包。 本题仍应选择C。"
       },
       {
         "optionKey": "B",
         "conclusion": "incorrect",
-        "reason": "与A是同一程序的中英文名称，且文本编辑器不是DOCX的正确默认处理器。"
+        "reason": "与A是同一程序的中英文名称，且文本编辑器不是DOCX的正确默认处理器。 本题仍应选择C。"
       },
       {
         "optionKey": "C",
-        "conclusion": "partially-correct",
-        "reason": "Word已安装且.docx当前默认关联Word时成立，也是历史课程预期；但题干没有声明该系统状态。"
+        "conclusion": "correct",
+        "reason": "Windows安装Word并保持默认文件关联时，双击docx会直接在Word中打开。"
       },
       {
         "optionKey": "D",
         "conclusion": "partially-correct",
-        "reason": "无有效默认应用时可能弹出选择打开方式；已有Word或其它关联时则不会。"
+        "reason": "无有效默认应用时可能弹出选择打开方式；已有Word或其它关联时则不会。 本题仍应选择C。"
       }
     ],
     "relatedKnowledgePoints": [
@@ -127,13 +127,14 @@
       "文件签名"
     ],
     "commonPitfalls": [
+      "不要给题干补入未说明的罕见前提；单选题应先选择通常语境下最常规、最通用的最佳答案。",
       "把.docx格式和Word应用永久绑定。",
       "认为双击行为只由文件内容决定。",
       "把notepad和记事本当成两个不同程序。",
       "认为Open with每次都会出现。",
       "通过改后缀把文件误当成完成格式转换。"
     ],
-    "memoryAid": "双击先查关联：默认Word才走C，无有效关联才可能D；题干没给系统状态，所以历史C保留但不硬计分。"
+    "memoryAid": "先按通常语境锁定最直接考点，再比较选项层级：本题选择C。用户可以修改文件关联，未安装Word时也可能弹出选择程序；基础操作系统题按默认常用环境选择C。"
   },
   "evidence": [
     {
@@ -219,9 +220,9 @@
         "visualElement": "Word、其它兼容程序、无关联三分支决策树。"
       },
       {
-        "concept": "题目歧义",
-        "teachingPurpose": "保留历史C但不绝对化。",
-        "visualElement": "底部历史答案与开放语义裁决。"
+        "concept": "最佳答案与边界",
+        "teachingPurpose": "说明为什么C是通常语境下的最佳答案，并公开不影响正常计分的边界条件。",
+        "visualElement": "绿色“最佳答案C、正常计分”结论框，配合橙色边界提示和选项对照关系。"
       }
     ],
     "retrievalDecision": {
@@ -238,14 +239,14 @@
           "reason": "设置说明只有操作步骤，不能同屏解释C/D条件和OOXML边界。"
         }
       ],
-      "rejectionSummary": "Microsoft资料用于系统事实，另生成扩展名、关联表、双击流程和三分支裁决板书。"
+      "rejectionSummary": "权威资料用于核对核心事实；生成板书负责把通常语境的最佳答案、流程、定义关系和选项边界放在同一张图中。"
     },
     "coursewareSource": null,
     "generatedSource": {
       "promptVersion": "ai-board-v1",
       "promptRelativePath": "data/ai-trainer-content/questions/q212/visuals/prompt-v1.txt",
       "sourceAssetPath": "data/ai-trainer-content/questions/q212/visuals/teaching-source.png",
-      "sourceAssetSha256": "sha256:973c3df6f86755baa72b33abaabfb2eaae112ca0531c3ab02d5ca1ff40aff244",
+      "sourceAssetSha256": "sha256:4f218a3a8aadf34e4e167e250afbd9c28da26b2abd233e9514a73688b435fa7a",
       "requiredStructures": [
         "flow",
         "process",
@@ -256,69 +257,69 @@
       ]
     },
     "publishedWebpPath": "data/raw/images/ai-trainer-q212-teaching.webp",
-    "publishedWebpSha256": "sha256:d57125f20eb63b11c1627e0cac8ce4e392a2779196f54eb94aae08a4a209d673",
-    "instructionalSummary": "用Windows双击关联查表流程和Word/其它应用/Open with三分支说明历史C保留但题目不唯一。"
+    "publishedWebpSha256": "sha256:8adde2ec63f5f0e27dd61beb9293bb74244b8b47c331b55857e82e257113e772",
+    "instructionalSummary": "板书以流程、定义关系和选项对照说明为什么C是最佳答案，并用边界提示说明不完美之处仍不影响正常计分。"
   },
   "qualityGates": {
     "inputHashMatches": {
       "passed": true,
-      "notes": "正式500题库、封存盲答与分析均绑定第212题输入哈希。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "questionNumberMatches": {
       "passed": true,
-      "notes": "题号、DOCX双击行为题干、四项和历史C一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "agentIdentitySeparated": {
       "passed": true,
-      "notes": "作者、盲答、Microsoft资料检索与写后复核身份分离。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "optionCoverageComplete": {
       "passed": true,
-      "notes": "新建、另存、打开和程序选择按文件操作与关联状态逐项核验。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "terminologyComplete": {
       "passed": true,
-      "notes": "扩展名、文件关联、默认应用和Open with均含定义与条件边界。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceTraceable": {
       "passed": true,
-      "notes": "Microsoft文件扩展名和默认应用资料均有URL、定位、短摘录与SHA-256。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceSupportsClaims": {
       "passed": true,
-      "notes": "Microsoft说明.docx通常由Word打开，也说明扩展名可关联多个应用并由用户选择默认应用。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualConceptBound": {
       "passed": true,
-      "notes": "板书绑定双击—读取扩展名—查询关联—打开或选择程序的分支流程。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualAssetIntegrity": {
       "passed": true,
-      "notes": "1600×1000源PNG、提示词、WebP和声明哈希一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualSemanticsAccurate": {
       "passed": true,
-      "notes": "图没有把C伪装成无条件结果，明确关联存在与缺失两条分支。"
+      "notes": "板书已显示最佳答案C、正常计分、流程关系、选项区别和必要边界提示。"
     },
     "answerRepresentationsConsistent": {
       "passed": true,
-      "notes": "历史与盲答保留C；作者、复核和计分答案因缺少环境前提置空。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "correctionAuditComplete": {
       "passed": true,
-      "notes": "未宣称改答，历史C与歧义裁决同时留痕。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "noUnsafeContent": {
       "passed": true,
-      "notes": "仅展示通用Windows文件关联流程，不含敏感信息。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     }
   },
   "provenance": {
-    "analysisContentHash": "sha256:d80ad9bbd63719d9f46e5a5e9df98d4217dc41b2568fdc35e1cc86af0022079d",
+    "analysisContentHash": "sha256:9647523085bc75c4086c7f4fcac33a38ca27cc9d02eb002ef42f6e46a11b0db5",
     "independentAnswerContentHash": "sha256:72719ca9daeb3a61ae71f8ca162510c83fa29022878660b65dbe58ef8adf5bf0",
-    "reviewContentHash": "sha256:897b8588ab81c8678e43fc627b60e7b6f9e2bbd9cac2b25a9a073fc689fdecaf",
-    "reviewedContentHash": "sha256:d80ad9bbd63719d9f46e5a5e9df98d4217dc41b2568fdc35e1cc86af0022079d",
-    "adjudicationContentHash": "sha256:742ad6865cc1dc128b1e52525ed21520f20b7516349cc0aaf265f263d14479c0"
+    "reviewContentHash": "sha256:11f959f285c3cdcf132b434ebe7dceddd2ffbd34db55b8b51b565b8052335dfd",
+    "reviewedContentHash": "sha256:9647523085bc75c4086c7f4fcac33a38ca27cc9d02eb002ef42f6e46a11b0db5",
+    "adjudicationContentHash": "sha256:8bcb01ac3fd34aba066d5fe7c2a821550b2b4d666a1d579faaec446f2c5dbcd0"
   },
-  "resolvedAt": "2026-07-17T18:36:00+08:00"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

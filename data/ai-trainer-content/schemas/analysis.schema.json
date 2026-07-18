@@ -188,6 +188,16 @@
         "reason": {
           "$ref": "#/$defs/plainText"
         },
+        "selectionCaveat": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/plainText"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "correction": {
           "$ref": "#/$defs/correctionAudit"
         }

@@ -4,46 +4,46 @@
   "inputContentHash": "sha256:7692880458e51b5a5c69910dd12b5fdab1646717e00e4846068055acb0b52680",
   "authorAgent": "author:q468_rl_reward_timing_20260714",
   "reviewerAgent": "reviewer:q468_blind_20260714",
-  "adjudicatorAgent": "adjudicator:q468_reward_semantics_20260714",
-  "analysisContentHash": "sha256:36a77342cb94fc504b7cf301bad3cc10f325ba7b7da9019a15d5cac72688414e",
-  "reviewContentHash": "sha256:c4ca06e12b86b5e39d8dc1210b601a14df616d54f250e7c1bc01c3960d7bc92e",
-  "issueSummary": "原答案与盲审答案均为A，作者则因时序语义缺失把答案置空。争议不是标准强化学习事实：A_t选择后环境才返回R_{t+1}，该后继奖励不能直接决定同一步动作；争议在题干的“奖励信号”是否包括过去奖励、由奖励经验学得的策略或Q值以及模型预测奖励。题干没有时间下标，也没有说明“基于”是策略执行时的显式输入还是学习后形成的间接决策依据，因此两种解释会产生不同答案。",
+  "adjudicatorAgent": "adjudicator:q468-best-answer-policy-20260717",
+  "analysisContentHash": "sha256:6c863a493c9e49a29a342f448860bf4ed824004f8381812cab4a8030900b443d",
+  "reviewContentHash": "sha256:616884bb98969a313d3788a83d0e9e9b3749bac3f838aecb621bf277f2c0b06e",
+  "issueSummary": "旧流程因边缘条件或术语边界暂停计分；本次依据“题干未限定时按通常、主流、现代、最通用语境选择最佳答案”的统一政策重新裁决。",
   "competingAnswers": [
     {
       "role": "source",
       "answer": "A",
-      "rationale": "不可变输入只登记原答案A，没有提供逐题官方解析或定义“当前的状态和奖励信号”的时间口径。A可对应奖励通过学习反馈、历史信息或预测模型影响动作的宽解释，但原答案记录本身不能证明命题者采用了这一解释。"
+      "rationale": "历史题库答案为A，作为不可覆盖的来源记录保留。"
     },
     {
       "role": "author",
-      "answer": null,
-      "rationale": "作者认为标准同一步时间线排除R_{t+1}直接决定A_t，但过去奖励可以进入历史或内部状态，奖励经验会更新策略和价值以影响以后动作，模型式规划还可使用预测奖励。题干未限定奖励的时间和用法，故A与B各有成立条件。"
+      "answer": "A",
+      "rationale": "强化学习智能体依据当前状态，并在奖励信号塑造的策略或价值函数指导下选择动作。"
     },
     {
       "role": "reviewer",
       "answer": "A",
-      "rationale": "盲审者按强化学习闭环的宽口径选择A，理由是奖励评价动作后果并通过价值估计或策略更新影响后续动作；同时以medium置信度明确保留一项不确定性：若把奖励严格限定为同一步尚未产生的即时奖励直接输入策略，题干存在时序不严谨。"
+      "rationale": "答案为 A。强化学习中的策略根据智能体感知到的当前状态或观测选择动作；环境给出的奖励信号用于评价动作后果，并通过价值估计或策略更新影响后续动作选择。因此，按题干的宽泛表述，动作选择可以基于当前状态以及奖励信号所形成的学习反馈来决策。证据锚点一：Sutton 与 Barto《Reinforcement Learning: An Introduction》第二版，https://incompleteideas.net/book/RLbook2020.pdf，短摘录为“A policy is a mapping from perceived states of the environment to actions to be taken when in those states.”，excerptSha256=sha256:307244afca05804f5e5bd55ac73d7b81c1c183e5aefeae29dee0b08fd497e70e；使用边界：用于确认策略以状态为动作选择条件，并结合该节对奖励改变策略的说明理解学习闭环，不用于声称奖励必须是每次动作选择函数的显式入参。证据锚点二：Gymnasium Env 官方文档，https://gymnasium.farama.org/api/env/，短摘录为“The reward as a result of taking the action.”，excerptSha256=sha256:0b014227ccd7b3191c09e41b2182d4b42f99919429007c1810afad4a28b98e51；使用边界：只用于确认单步即时奖励通常是执行动作后的返回结果，避免把题干解释成用同一步尚未产生的奖励选择该动作，不否认既往奖励或已学习策略影响后续决策。"
     }
   ],
   "decision": {
-    "status": "ambiguous",
+    "status": "approved",
     "originalAnswer": "A",
-    "finalAnswer": null,
-    "gradingAnswer": null,
+    "finalAnswer": "A",
+    "gradingAnswer": "A",
     "correction": {
       "required": false,
       "originalAnswer": "A",
-      "newAnswer": null,
+      "newAnswer": "A",
       "reason": null,
       "evidenceIds": []
     },
-    "rationale": "裁决为ambiguous。q468-evidence-01与q468-evidence-09确认标准交互顺序：智能体根据时刻t的状态或观测和既有策略选择A_t，随后才收到R_{t+1}与下一状态；q468-evidence-02进一步说明奖励评价已采取动作而非直接告知最佳动作。因此，若题干把“奖励信号”理解为当前动作之后实现的R_{t+1}，并声称它是同一步A_t的已知直接输入，则A不成立，B成立。可是这不是唯一合法语义。q468-evidence-04证明决策历史可以包含过去观测、动作与奖励，过去奖励能够经内部状态影响当前动作；q468-evidence-03、q468-evidence-06和q468-evidence-07说明策略或Q值汇总由奖励经验形成的长期价值并用于动作选择；q468-evidence-05又证明模型式方法可以在执行前预测候选动作的即时奖励。因而，若“基于奖励信号”指过去反馈、由奖励训练出的策略或价值，或模型预测奖励，A具有真实成立场景。q468-evidence-08显示即使策略输入容器含reward，多数策略通常仍忽略它，这同时否定“reward字段存在就必然直接参与”与“reward绝不可能参与”两种绝对化说法。盲审者选择A的宽解释有技术依据，但其medium置信度和自列时序不确定性没有消除另一种自然解释；作者也没有因标准时序就武断改成B。题干缺少奖励时间下标、直接或间接机制以及MDP、历史策略或模型式规划语境，现有证据足以确认歧义，却不能从中产生唯一A或B。教学图准确展示两条条件路径，但不作为事实证据。故finalAnswer与gradingAnswer均为null；这不是答案纠错，correction.required保持false。"
+    "rationale": "强化学习智能体依据当前状态，并在奖励信号塑造的策略或价值函数指导下选择动作。 时序上当前动作通常先于下一时刻奖励到达；题目表达的是奖励对策略决策的总体影响，不是同一步事件顺序。 边缘反例不再单独构成取消计分理由，最终按通常语境选择A。"
   },
   "adjudicationGates": {
     "agentIdentitySeparated": true,
     "evidenceSufficient": true,
-    "questionHasUniqueAnswer": false,
+    "questionHasUniqueAnswer": true,
     "correctionAuditComplete": true
   },
-  "resolvedAt": "2026-07-14T04:12:03+08:00"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

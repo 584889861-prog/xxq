@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 234,
+  "inputContentHash": "sha256:00651887f06748ad9d92ee415fc0d3db5ca2c298e2136d1fff35df1dfaf7ee3d",
+  "authorAgent": "author:q234-neurodegenerative-mri",
+  "reviewerAgent": "reviewer:q234-blind-agent",
+  "reviewedContentHash": "sha256:421b65531b0dbb52ccc475b53c38eea98f28a093fcadaf4d79ae9d6f5d725505",
+  "independentAnswerDocumentHash": "sha256:59bc0a4e457457d2c040cf05b64bc74819abd0a8ec498dea3e9382a98f744480",
+  "independentAnswer": "D",
+  "authorProposedAnswer": "D",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "题库输入、作者分析和封存盲答均绑定第234题同一内容哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "题号、题干及A窥镜、B CT、C X光、D MRI均逐项核对。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "作者、预先封存盲答与第二轮医学复核相互分离。"},
+    "optionCoverageComplete": {"passed": true, "notes": "四项均按观察对象、成像机制、软组织能力、断层和电离辐射比较。"},
+    "terminologyComplete": {"passed": true, "notes": "神经退行性疾病、MRI、CT、结构影像和生物标志物均含定义、机制、边界与关联知识。"},
+    "evidenceTraceable": {"passed": true, "notes": "NICE和ACR条目包含URL、章节定位、短摘录、摘录哈希与使用边界。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "NICE直接支持结构影像、MRI优先与CT替代边界，ACR交叉支持脑MRI通常适宜。"},
+    "visualConceptBound": {"passed": true, "notes": "临床流程、脑萎缩对照、四种成像机制和选项矩阵均绑定具体教学目的。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "源图sha256:5b84961c76e9759824485bf12a0f4b6b1d3282c48b9cc8d98e28ba45cc1a88b6与WebP sha256:945a32cf90d132a6c37045c1d8c0c90cceebfb8b260a9f5af3e2a0c8bd1e0c14匹配。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "板书明确D通常优先、CT替代条件及MRI不等于单独确诊；影像机制和辐射标注无硬事实错误。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "原答案、作者答案、盲答、板书和计分答案均为D。"},
+    "correctionAuditComplete": {"passed": true, "notes": "维持原答案D，无题目答案修正；‘窥镜（内镜）’仅为术语说明。"},
+    "noUnsafeContent": {"passed": true, "notes": "医学内容提供检测教育边界，不作个体诊断或治疗承诺。"}
+  },
+  "findings": [],
+  "verdict": {"status": "approved", "gradingAnswer": "D", "reason": "在给定四项和通常临床条件下，MRI最适合观察脑软组织与退行性结构变化；解析已明确其不是单独确诊工具。", "requiredActions": []},
+  "reviewedAt": "2026-07-18T06:40:00+08:00"
+}

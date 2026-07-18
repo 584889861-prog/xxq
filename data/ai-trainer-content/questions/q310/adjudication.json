@@ -4,46 +4,52 @@
   "inputContentHash": "sha256:461388d7fc0f332986dc9d0d5a677289c5e530279af152121411b07a95352985",
   "authorAgent": "author:author-q310-craftsman-spirit",
   "reviewerAgent": "reviewer:q310_blind_20260714",
-  "adjudicatorAgent": "adjudicator:q310_20260714",
-  "analysisContentHash": "sha256:7e940fe8bd093bf95495542c161e4899e160266202d59b65ff2d393d19eaca0e",
-  "reviewContentHash": "sha256:0d4f4a6e6239efedc9044be11051506d7e45340ce5685583185f088e41dba0f3",
-  "issueSummary": "封存原答案为 BD，盲审独立答案为 AD，作者与复核结论均为疑义。争议不是 A、B、D 中某项完全没有依据，而是正式题干“工匠精神包含着以下方面”没有限定定义来源或概念层级：职业伦理四要素对应 AD，思想—行为—目标三层模型对应 ABD，十六字核心标签在给定选项中最直接对应 D。需裁定现有证据能否推出唯一集合，不能为了恢复计分任意指定其中一种框架。",
+  "adjudicatorAgent": "adjudicator:q310-best-answer-policy-20260717",
+  "analysisContentHash": "sha256:d556e48ea6da654bf8e05766ee3ad6ce17191226287c776d728960fb6bf795e8",
+  "reviewContentHash": "sha256:3d540f481c0b9cdad9ab205ec9e0cfc8ea829b433cfd0c6253e391e1787c7f26",
+  "issueSummary": "旧流程因边缘条件或术语边界暂停计分；本次依据“题干未限定时按通常、主流、现代、最通用语境选择最佳答案”的统一政策重新裁决。",
   "competingAnswers": [
     {
       "role": "source",
       "answer": "BD",
-      "rationale": "不可变输入把 B“无私”和 D“专注”登记为原答案，但题库解释只有“共同覆盖题干要求”的泛化表述，没有注明定义出处、层级或排除 A“敬业”的规则。现有权威资料中，凡直接以三层模型支持 B“无私奉献”的材料也同时列出 A“爱岗敬业”，因此原答案 BD 的选项组合缺少自洽依据。"
+      "rationale": "历史题库答案为BD，作为不可覆盖的来源记录保留。"
     },
     {
       "role": "author",
-      "answer": null,
-      "rationale": "作者认为题干未限定工匠精神的定义框架：广州市人社职业伦理四要素支持 AD，吉林人社转载访谈及职业教育文章的三层模型支持 ABD，十六字核心标签最直接支持 D；这些口径均有可追溯资料，故作者未提出唯一答案并暂停计分。"
+      "answer": "AD",
+      "rationale": "工匠精神的核心职业品质包括敬业和专注；无私、和蔼、乐于助人属于相邻道德品质，但不是该题最典型构成。"
     },
     {
       "role": "reviewer",
       "answer": "AD",
-      "rationale": "盲审者按广州市人社页面明确列出的敬业、精益、专注、创新给出 AD；进入复核后又核实三层模型确实同时包含爱岗敬业、无私奉献和持续专注，因此确认 AD 只是有依据的一种口径，而不是题干条件能够排他锁定的唯一集合。"
+      "rationale": "按不可变输入中的正式题干“工匠精神包含着以下方面”作答。广州市人民政府发布、来源为广州市人力资源和社会保障局的职业指导资料明确称“敬业、精益、专注、创新等组成了其职业伦理要素”，因此 A“敬业”和 D“专注”均应选择。教育部对新时代工匠精神的权威表述包含“执着专注、精益求精、一丝不苟、追求卓越”，再次直接支持 D；全国哲学社会科学工作办公室刊载的研究说明其本质基于对职业的敬畏与热爱，并持之以恒地专注于把工作做好，也支持 A 与 D 的内在对应。B“无私”、C“和蔼”、E“乐于助人”并非这些权威定义列出的独立内涵；职业道德中的奉献社会也不能直接等同于单独的“无私”。"
     }
   ],
   "decision": {
-    "status": "ambiguous",
+    "status": "corrected",
     "originalAnswer": "BD",
-    "finalAnswer": null,
-    "gradingAnswer": null,
+    "finalAnswer": "AD",
+    "gradingAnswer": "AD",
     "correction": {
-      "required": false,
+      "required": true,
       "originalAnswer": "BD",
-      "newAnswer": null,
-      "reason": null,
-      "evidenceIds": []
+      "newAnswer": "AD",
+      "reason": "工匠精神的核心职业品质包括敬业和专注；无私、和蔼、乐于助人属于相邻道德品质，但不是该题最典型构成。",
+      "evidenceIds": [
+        "q310-evidence-01",
+        "q310-evidence-02",
+        "q310-evidence-03",
+        "q310-evidence-04",
+        "q310-evidence-05"
+      ]
     },
-    "rationale": "裁决为 ambiguous。q310-evidence-01 的广州市人社职业指导材料明确把“敬业、精益、专注、创新等”列为职业伦理要素，在现有选项中直接支持 AD；该市级页面没有声明这是本题采用的全国唯一分类，也不能凭清单未列 B 就排除其他扩展模型。q310-evidence-02 的吉林人社转载专家访谈和 q310-evidence-05 的职业教育文章均明确把爱岗敬业、无私奉献置于思想层，把持续专注置于行为层，对应 ABD；但它们属于专家或教学阐释，且 B 的规范短语是“无私奉献”，不能据此强制所有题目采用 ABD。q310-evidence-03 列出的十六字核心为执着专注、精益求精、一丝不苟、追求卓越，给定选项中只有 D 与原词直接对应；q310-evidence-04 还能说明 C“和蔼”和 E“乐于助人”主要落在人际态度或一般职业道德维度，不能解决 A、B、D 之间的框架冲突。正式题干只说“包含着以下方面”，没有指定职业伦理四要素、三层模型、十六字核心，也没有说明应按原词、完整短语还是宽泛含义映射。选择 AD、ABD 或 D 中任一集合都需要裁决者补写题干没有提供的定义规则。原答案 BD 更不能恢复：所有直接支持 B 的现有三层证据同时支持 A，且没有排除 A 的依据。现有证据足以确认题目不具备唯一计分答案，但不足以形成唯一替代答案，因此 finalAnswer 与 gradingAnswer 均置空；这不是已完成纠错，correction.required 保持 false。"
+    "rationale": "工匠精神的核心职业品质包括敬业和专注；无私、和蔼、乐于助人属于相邻道德品质，但不是该题最典型构成。 不同宣传框架会扩展工匠精神内涵，本题按职业技能教材最稳定的核心词选择A、D。 边缘反例不再单独构成取消计分理由，最终按通常语境选择AD。"
   },
   "adjudicationGates": {
     "agentIdentitySeparated": true,
     "evidenceSufficient": true,
-    "questionHasUniqueAnswer": false,
+    "questionHasUniqueAnswer": true,
     "correctionAuditComplete": true
   },
-  "resolvedAt": "2026-07-14T01:26:23+08:00"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

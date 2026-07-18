@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 98,
+  "inputContentHash": "sha256:246f890c49950c102b00b4f91971b36407b997ab358ee20c4112e22c66bbfe99",
+  "authorAgent": "author:pilot-q098-conditional-probability",
+  "reviewerAgent": "reviewer:q098_blind_20260713",
+  "adjudicatorAgent": "adjudicator:q098_20260714",
+  "analysisContentHash": "sha256:9154a2f95dcb86036c9c0ba66bc124169c63d06831fd94234454c53d481c6ec6",
+  "reviewContentHash": "sha256:3aa7661237b4ef2e5e534dc483d1310bf53d201a9ba39224e898af8a5675e87d",
+  "issueSummary": "封存原答案为 D，但作者与盲审者均认为现有选项无法形成唯一答案。争议核心是题干缺少变量方向和“直接学习”限定，也没有给出规范术语“判别模型”；D 与条件概率的概率语义相反，B 则是同时容纳判别方法和生成方法的上位学习范畴。",
+  "competingAnswers": [
+    {
+      "role": "source",
+      "answer": "D",
+      "rationale": "封存输入把 D“非概率模型”登记为原答案，但没有提供支持该答案的理由或可核验证据。"
+    },
+    {
+      "role": "author",
+      "answer": null,
+      "rationale": "作者认为直接建模 P(Y|X) 通常对应判别模型，但该术语不在选项中；D 与概率表示相矛盾，B 只是包含生成和判别方法的更宽学习范畴，且题干缺少变量方向和“直接建模”限定，因此没有可用于唯一判分的现有选项。"
+    },
+    {
+      "role": "reviewer",
+      "answer": null,
+      "rationale": "盲审者认为条件概率通常用于表示条件模型或判别模型，但选项没有这一标准术语；强化学习、监督模型和非监督模型属于学习范式，不能仅凭条件概率表示唯一确定，非概率模型又与题干矛盾，因此无法形成唯一正确答案。"
+    }
+  ],
+  "decision": {
+    "status": "ambiguous",
+    "originalAnswer": "D",
+    "finalAnswer": null,
+    "gradingAnswer": null,
+    "correction": {
+      "required": false,
+      "originalAnswer": "D",
+      "newAnswer": null,
+      "reason": null,
+      "evidenceIds": []
+    },
+    "rationale": "原答案 D 不能成立：题干明确讨论条件概率，条件概率本身具有概率语义；MIT 证据 q098-evidence-01、NeurIPS 证据 q098-evidence-03 和 Stanford 课程讲义均把直接学习 P(Y|X) 或输入到标签的映射称为判别学习。B 也不能提升为答案：NeurIPS 证据 q098-evidence-02 说明生成分类器学习联合概率，scikit-learn 证据 q098-evidence-04 又确认朴素贝叶斯属于监督学习，表明监督学习同时包含生成路径与判别路径。作者与盲审者独立给出的 null 结论因此有充分的选项边界依据。不过，题干只说“由条件概率表示”，没有指定 P(Y|X)、变量角色或是否直接建模；生成模型和强化学习策略也可涉及条件分布。现有证据能够排除 D 并说明 B 过宽，却不能把缺失限定和缺失选项补成一个可计分答案。教学图正确呈现这些关系和缺项结论，但生图只作教学表达，不作为事实证据。故本题答案不唯一，应暂停计分，不得把疑义伪装成纠错或批准。"
+  },
+  "adjudicationGates": {
+    "agentIdentitySeparated": true,
+    "evidenceSufficient": true,
+    "questionHasUniqueAnswer": false,
+    "correctionAuditComplete": true
+  },
+  "resolvedAt": "2026-07-14T00:32:24+08:00"
+}

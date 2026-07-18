@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 164,
+  "inputContentHash": "sha256:f0268039738b37fe41de46a346e83d58749400c12c39c360109917cde20c062f",
+  "authorAgent": "author:q164-complexity-scope",
+  "reviewerAgent": "reviewer:q164-blind",
+  "adjudicatorAgent": "adjudicator:q164-third-party",
+  "analysisContentHash": "sha256:e4ca55414ed1f73f58390182f40881c2351ef8d5743027c2c935cc23a23d7993",
+  "reviewContentHash": "sha256:3fcfcb3792036c7e168555ddd3b5f2dd8c6834c9f88ae3537ec30b4873e2c9f8",
+  "issueSummary": "历史来源以最直接的标准手段选择A；作者与盲审都认为题干没有限定复杂性口径，C可通过冗余剔除减少特征，D可通过少量字典原子减少表示复杂性。",
+  "competingAnswers": [
+    {"role": "source", "answer": "A", "rationale": "历史题库登记A，NIST也明确支持降维降低计算时间、噪声和复杂性，因此A是最符合常见教材意图的直接选项。"},
+    {"role": "author", "answer": null, "rationale": "作者承认A最直接，但官方特征选择和稀疏编码机制说明C、D在宽口径下同样有效，故不强行提出唯一答案。"},
+    {"role": "reviewer", "answer": null, "rationale": "盲审在未读作者材料时独立指出A、C、D分别降低维数、冗余或表示复杂性，题干未给出排他语境。"}
+  ],
+  "decision": {
+    "status": "ambiguous",
+    "originalAnswer": "A",
+    "finalAnswer": null,
+    "gradingAnswer": null,
+    "correction": {"required": false, "originalAnswer": "A", "newAnswer": null, "reason": null, "evidenceIds": []},
+    "rationale": "NIST资料明确证明降维以更少预测变量保留信息，并可降低计算时间、噪声和复杂性，因而历史A具有充分根据。scikit-learn资料同时表明特征选择会移除低信息列，C‘剔除冗余’可成为选择型降维；SparseCoder则用尽量少的字典原子表示样本，D可降低非零项和表示复杂性，虽不保证名义维数下降。B更新操作不具有必然降低效果。题干没有写明只问‘特征维数复杂性’，也没有排除冗余与稀疏表示口径，A、C、D存在多个合理答案，故保留历史A但不计分；这不是将A纠正为另一选项。"
+  },
+  "adjudicationGates": {
+    "agentIdentitySeparated": true,
+    "evidenceSufficient": true,
+    "questionHasUniqueAnswer": false,
+    "correctionAuditComplete": true
+  },
+  "resolvedAt": "2026-07-16T17:25:00.000Z"
+}

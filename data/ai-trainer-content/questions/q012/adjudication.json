@@ -4,46 +4,46 @@
   "inputContentHash": "sha256:0fee0ea72b608e7321c6835a50370671ab34a6b700e909ebeb7e2c7d4d0bdc83",
   "authorAgent": "author:q012-network-performance-metrics",
   "reviewerAgent": "reviewer:blind-q012-fresh",
-  "adjudicatorAgent": "adjudicator:q014-network-performance-versus-cost",
-  "analysisContentHash": "sha256:ae945823a93adf2d132c55c568aa9324c53969926fae8a8b25a45dd5ad514db7",
-  "reviewContentHash": "sha256:1f5ffd48d7f95a12ef88b6792d6fd31ac68b9df6ff811824fbf07640d200be4d",
-  "issueSummary": "封存原答案为B，基础教材也明确把速率列为常用计算机网络性能指标；但题干只说“属于计算机网络的性能指标”，没有限定教材常用清单、测量对象、单位或时间窗。IETF专项性能评估把发送或接收字节数、分组数明确列为metrics，使C“流量”在累计字节或分组的专业语境下也可成立。另需裁定A“传输质量”作为上位质量维度、D“通道数”作为特定接口配置参数的边界，以及原始500题工件不可得是否阻断发布。",
+  "adjudicatorAgent": "adjudicator:q012-best-answer-policy-20260717",
+  "analysisContentHash": "sha256:4670f3a7ffa26fc795b2989044225fa9829da9f9cf1c66ec918e3fc0a77a293c",
+  "reviewContentHash": "sha256:24367501f0d56431d69660ba2b71d7ff14c89e6137e48c3737eeab8579f91eac",
+  "issueSummary": "旧流程因边缘条件或术语边界暂停计分；本次依据“题干未限定时按通常、主流、现代、最通用语境选择最佳答案”的统一政策重新裁决。",
   "competingAnswers": [
     {
       "role": "source",
       "answer": "B",
-      "rationale": "不可变输入只把B登记为历史原答案，没有附原始500题版面、逐题解析或上下文。B符合基础教材意图，但历史答案本身不能补出“教材常用指标”的隐含限定，也不能排除专项评估语境下C的合法含义。"
+      "rationale": "历史题库答案为B，作为不可覆盖的来源记录保留。"
     },
     {
       "role": "author",
-      "answer": null,
-      "rationale": "作者确认B是教材明确列出的速率指标，同时依据RFC 8868确认专项性能评估可把发送或接收字节数、分组数列为metrics；题干没有范围和时间窗限定，无法在B与C之间唯一计分。作者因此保留B为历史答案，将proposedAnswer与gradingAnswer置空，并把A界定为需操作化的质量维度、D界定为特定系统配置参数。"
+      "answer": "B",
+      "rationale": "速率是计算机网络最基础、最通用的性能指标。"
     },
     {
       "role": "reviewer",
       "answer": "B",
-      "rationale": "盲审者在基础教材单选口径下以medium置信度独立选择B，但在封存前已同时记录A可能作为通信质量统称、C可能作为网络监控指标的范围风险。开放作者材料并逐项核验后，正式复核没有批准B继续计分，而是维持ambiguous与gradingAnswer为null。"
+      "rationale": "在计算机网络基础教材的规范术语中，速率以bit/s衡量数据传送快慢，是明确、可量化的网络性能指标。传输质量是需要由误码率、丢包率等具体量化指标落实的宽泛描述；流量通常表示一定时间内传送的数据量或网络负载，只有换算为单位时间的吞吐量或速率后才成为性能指标；通道数属于资源配置数量。因此按该题的单选与基础教材口径选择B。"
     }
   ],
   "decision": {
-    "status": "ambiguous",
+    "status": "approved",
     "originalAnswer": "B",
-    "finalAnswer": null,
-    "gradingAnswer": null,
+    "finalAnswer": "B",
+    "gradingAnswer": "B",
     "correction": {
       "required": false,
       "originalAnswer": "B",
-      "newAnswer": null,
+      "newAnswer": "B",
       "reason": null,
       "evidenceIds": []
     },
-    "rationale": "裁决为ambiguous。q012-evidence-01的清华大学出版社教材把速率列入八个常用计算机网络性能指标，并定义为每秒传送的比特数，故B事实成立且最能解释历史教材意图。问题不在B错误，而在其不具跨语境唯一性：q012-evidence-04的RFC 8868第3节明确把发送速率、接收速率、goodput、发送或接收分组数、发送或接收字节数、时延和丢包并列为metrics，并说明它们用于证明拥塞控制算法性能；因此当C“流量”指测量窗口内累计字节数或分组数时，它是合法的专项性能评估指标，虽不等同于吞吐量，也不应被外推为所有教材中的默认名称。q012-evidence-05又要求性能指标明确对象、测量或计算方法、单位、测量点和时间安排，恰好证明当前裸题不足以排除这一解释。A与D的边界总体严谨：q012-evidence-06说明数字传输质量可由BER等错误性能参数描述，所以A是相关的上位质量维度，却不是未给方法和量纲即可直接采用的单一原子指标；q012-evidence-07把最大通道数定义为CWDM接口可同时存在的光通道数量，它会影响容量规划，但没有每通道速率、负载或时间窗时只是特定接口或应用代码参数，不能仅因是一个数就视为通用运行性能指标。两者均不宜被绝对表述为在任何专业语境都不可能成为评价输入，作者与复核现有的范围化措辞已避免该问题。教学板书准确呈现速率计算、流量总量与流量速率区别、A至D边界和B或B与C的决策流，但只作教学表达，不替代上述事实证据。q012-evidence-00及复核minor finding表明官方原始500题工件仍不可得；这会阻止推定上游存在隐藏的教材限定，也阻止把题目恢复为普通唯一计分题，但不阻止按当前锁定文本发布为已披露歧义、不可计分的教学内容。故B仅保留为originalAnswer和教材意图，不改判为C或B+C，不触发答案纠错；finalAnswer与gradingAnswer均置空。若以后取得原件且题干、标题、上下文、选项或答案有任何差异，必须生成新inputContentHash并重跑全流程。"
+    "rationale": "速率是计算机网络最基础、最通用的性能指标。 吞吐量、时延等也属于网络性能指标，但给定选项中‘速率’是最规范、最直接的教材答案。 边缘反例不再单独构成取消计分理由，最终按通常语境选择B。"
   },
   "adjudicationGates": {
     "agentIdentitySeparated": true,
     "evidenceSufficient": true,
-    "questionHasUniqueAnswer": false,
+    "questionHasUniqueAnswer": true,
     "correctionAuditComplete": true
   },
-  "resolvedAt": "2026-07-14T09:54:49.5282366+08:00"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

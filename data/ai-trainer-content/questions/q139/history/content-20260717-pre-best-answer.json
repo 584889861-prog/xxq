@@ -1,0 +1,272 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 139,
+  "inputContentHash": "sha256:6a3d1303831d4fc3b4c7f3fba7f3cac350f1d97ec9bd1e9b53999c3ec1fe1a0f",
+  "authorAgent": "author:q139-content-author",
+  "reviewerAgent": "reviewer:q139-zero-contact-blind-20260716",
+  "adjudicatorAgent": "adjudicator:q139-third-party-20260716",
+  "status": "ambiguous",
+  "originalAnswer": "D",
+  "authorAnswer": null,
+  "reviewerAnswer": "D",
+  "finalAnswer": null,
+  "gradingAnswer": null,
+  "correction": {
+    "required": false,
+    "originalAnswer": "D",
+    "newAnswer": null,
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "数据采集清洗与标注",
+    "knowledgePoint": "数据处理与标注质量",
+    "secondaryChapter": null,
+    "difficulty": "中等",
+    "tags": [
+      "人工智能训练师初赛"
+    ]
+  },
+  "explanation": {
+    "examPoint": "区分缺失值专门处理方法与一般数据变换、数据标注语义，并识别题干分类口径歧义。",
+    "reasoningSteps": [
+      "确认删除和插补直接作用于缺失值。",
+      "将数据标注界定为向数据添加标签，功能不同于缺失值清理。",
+      "检查数据变换：其通常改变表示/尺度，部分工具却把缺失清洗实现归入transform流水线。",
+      "因题干未说明是否采用严格专门方法分类，不能在C与D间唯一确定。"
+    ],
+    "terminology": [
+      {
+        "term": "缺失值处理",
+        "definition": "针对缺失字段或记录进行删除、替换或插补。",
+        "mechanism": "识别缺失模式后删除记录/字段，或用统计、模型等值填补。",
+        "boundary": "不等同于给样本添加监督学习标签。",
+        "relatedConcepts": [
+          "数据清洗",
+          "数据插补",
+          "删除"
+        ]
+      },
+      {
+        "term": "数据变换",
+        "definition": "将数据转换为另一种表示、尺度或结构以便分析。",
+        "mechanism": "标准化、归一化、编码等转换；部分平台将清洗操作封装为transform。",
+        "boundary": "不必然针对缺失值。",
+        "relatedConcepts": [
+          "预处理",
+          "特征工程"
+        ]
+      },
+      {
+        "term": "数据标注",
+        "definition": "为数据添加类别、属性或目标标签。",
+        "mechanism": "人工或自动为样本赋予标签供监督学习使用。",
+        "boundary": "标签赋予不是缺失字段的删除或插补。",
+        "relatedConcepts": [
+          "监督学习",
+          "标签"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "删除缺失行/列是常见缺失值处理。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "数据插补是以统计或模型估计替换缺失值的标准方法。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "partially-correct",
+        "reason": "严格定义下数据变换不是专门缺失值修复；但工具流水线中可能以transform实现清洗，存在口径重叠。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "partially-correct",
+        "reason": "数据标注语义通常不同于缺失值处理，按常见分类应排除；但题干证据不足以排除C的同等风险。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "缺失值机制与插补",
+      "数据清洗",
+      "数据变换",
+      "数据标注"
+    ],
+    "commonPitfalls": [
+      "把所有预处理transform都当成缺失值专门处理。",
+      "忽略数据标注是标签赋予而非缺失修复。",
+      "在题干未限定分类口径时强行接受单一来源答案。"
+    ],
+    "memoryAid": "删/补直接治缺失；标注负责贴标签；变换是否算缺失处理取决于工具和题目口径。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q139-evidence-01",
+      "sourceId": "azure-ml-clean-missing-data",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://learn.microsoft.com/zh-cn/azure/machine-learning/component-reference/clean-missing-data?view=azureml-api-2",
+      "locator": {
+        "kind": "web-fragment",
+        "sectionTitle": "“清理缺失数据”组件",
+        "pageNumber": null
+      },
+      "excerpt": "使用此组件删除、替换或推断缺失值。",
+      "excerptSha256": "sha256:5479f813b0e83894f4f56f26774ef33dcd7cc2873bf3cff8ff0b62cdf99b7c31",
+      "sourceArtifactSha256": "sha256:f24d274a9c6a8a559a4da50ab858f4d80965f4a115c3add959008706bcc6eee9",
+      "localRelativePath": "data/ai-trainer-content/questions/q139/evidence/official-missing-values.txt",
+      "retrievedAt": "2026-07-16T18:00:00+08:00",
+      "usageBoundary": "直接支持删除与替换或插补属于缺失值处理；不据此断言所有变换都用于缺失值。",
+      "supportsClaims": [
+        "删除和替换或插补是缺失值处理"
+      ]
+    },
+    {
+      "evidenceId": "q139-evidence-02",
+      "sourceId": "azure-ml-clean-missing-data",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://learn.microsoft.com/zh-cn/azure/machine-learning/component-reference/clean-missing-data?view=azureml-api-2",
+      "locator": {
+        "kind": "web-fragment",
+        "sectionTitle": "“清理缺失数据”组件",
+        "pageNumber": null
+      },
+      "excerpt": "此组件还会输出用来清理缺失值的转换的定义。可以通过应用转换组件在具有相同架构的其他数据集上重复使用此转换。",
+      "excerptSha256": "sha256:47af6b23a2d81df8455f9246f6fbe884dd02b07cdd25db5dd9e1e626f60dedda",
+      "sourceArtifactSha256": "sha256:f24d274a9c6a8a559a4da50ab858f4d80965f4a115c3add959008706bcc6eee9",
+      "localRelativePath": "data/ai-trainer-content/questions/q139/evidence/official-missing-values.txt",
+      "retrievedAt": "2026-07-16T18:00:00+08:00",
+      "usageBoundary": "仅用于证明产品实现可把缺失值清理封装为转换，从而形成C项分类口径风险。",
+      "supportsClaims": [
+        "缺失值清理可在工具中输出为转换"
+      ]
+    },
+    {
+      "evidenceId": "q139-evidence-03",
+      "sourceId": "aws-data-labeling",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://aws.amazon.com/cn/what-is/data-labeling/",
+      "locator": {
+        "kind": "web-fragment",
+        "sectionTitle": "什么是数据标注？",
+        "pageNumber": null
+      },
+      "excerpt": "在机器学习中，数据标签是识别原始数据（图像、文本文件、视频等）并添加一个或多个有意义且内容丰富的标签以提供上下文的过程，以便机器学习模型可以从中学习。",
+      "excerptSha256": "sha256:e3e4cb8cfdbc457a2c10574f97d5116195f8b4ee9c740ba195f14de0b93388d0",
+      "sourceArtifactSha256": "sha256:f24d274a9c6a8a559a4da50ab858f4d80965f4a115c3add959008706bcc6eee9",
+      "localRelativePath": "data/ai-trainer-content/questions/q139/evidence/official-missing-values.txt",
+      "retrievedAt": "2026-07-16T18:00:00+08:00",
+      "usageBoundary": "用于区分标签赋予和缺失值修复，不扩展到数据标注流程的全部类型。",
+      "supportsClaims": [
+        "数据标注的核心语义是添加标签"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "缺失值处理边界",
+        "teachingPurpose": "把直接修复缺失单元格的方法与一般变换、标签赋予分开。",
+        "visualElement": "绿色删除与插补流程、橙色数据变换区和红色数据标注区通过箭头连接到含缺失单元格的数据表。"
+      },
+      {
+        "concept": "C/D双重风险",
+        "teachingPurpose": "解释题干未限定分类层级时为何不能唯一排除一项。",
+        "visualElement": "底部选项归属卡同时标出C严格分类风险与D语义排除理由。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://learn.microsoft.com/zh-cn/azure/machine-learning/component-reference/clean-missing-data?view=azureml-api-2",
+          "decision": "rejected",
+          "reason": "官方页面提供组件操作说明，但没有覆盖四个选项语义边界与缺失机制的可直接复用教学图。"
+        }
+      ],
+      "rejectionSummary": "检索到的权威材料以文字和产品界面说明为主，因此生成专用流程板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q139/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q139/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:70cfeaa8ae29f663c23c7bc838985d5513d5a18ddf740867d5e48391e85175a3",
+      "requiredStructures": [
+        "flow",
+        "comparison",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q139-teaching.webp",
+    "publishedWebpSha256": "sha256:da9e259f229e344278d73e338efd3760b1aebf4bc0e766c69d49aa6101e4c5c1",
+    "instructionalSummary": "数据表、缺失机制和四选项归属共同展示删除、插补、变换与标注的机制差异，并醒目标出C/D双重风险。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "analysis inputContentHash matches sealed workflow input hash."
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "All q139 documents identify question 139."
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "Author and reviewer identities are distinct."
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "Analysis covers options A through D."
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "Missing-value handling, data transformation, and data labeling are defined with boundaries."
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "Evidence excerpts include source URLs, locators, hashes, and retrieval metadata."
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "Azure supports deletion/imputation and transformation-output overlap; AWS defines labeling as adding labels."
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "Visual manifest binds missing-value flow and C/D ambiguity concepts."
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "Manifest records source and published asset SHA-256 values."
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "Visual prompt preserves the distinction between labeling and missing-value repair and marks C/D double risk."
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "Author status ambiguous, gradingAnswer null, and review verdict are consistent."
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "Author correction.required is false with no proposed replacement; no correction is warranted while ambiguity remains."
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "Content is educational and contains no unsafe instructions."
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:c042514856948da83c91422c01af96afff2f6ddb73ed626a51e9dbb1c446caa1",
+    "independentAnswerContentHash": "sha256:6be89b84c4e1d1dddf258f63cd99e50975cc67d783583440a298c9e6c710b036",
+    "reviewContentHash": "sha256:8414a773f4609863068c8073d9177fb11ddbdb8ee3fe79026df1d91d74f5155d",
+    "reviewedContentHash": "sha256:c042514856948da83c91422c01af96afff2f6ddb73ed626a51e9dbb1c446caa1",
+    "adjudicationContentHash": "sha256:d3f03c4090e0655a48f07ea55f7c65873137ca00204f97c55ddc87db0771b59c"
+  },
+  "resolvedAt": "2026-07-16T20:00:00+08:00"
+}

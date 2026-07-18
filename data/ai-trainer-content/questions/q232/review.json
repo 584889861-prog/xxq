@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 232,
+  "inputContentHash": "sha256:b3c6736db57219d4f83e48baf7f5a49aeeadb502758d904ed249484493faa675",
+  "authorAgent": "author:q232-image-processing-foundation",
+  "reviewerAgent": "reviewer:q232-blind-agent",
+  "reviewedContentHash": "sha256:612528bb96c05693af4fc2ad774d9f3706b02a0afb5f51be57357a54dc9f1218",
+  "independentAnswerDocumentHash": "sha256:cc11ddac0f4c098b5a3050f170698312cb72c14bee1066cabd03f137234377dc",
+  "independentAnswer": "A",
+  "authorProposedAnswer": "A",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "题库输入、作者稿和封存盲答均绑定第232题哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "题号、题干及A数字图像处理、B美术学、C计算机绘图、D物理学均核对。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "作者与封存盲答身份分离，第二轮代理独立检查任务方向。"},
+    "optionCoverageComplete": {"passed": true, "notes": "A直接方法工具与B/C/D相关但不最匹配的边界全部说明。"},
+    "terminologyComplete": {"passed": true, "notes": "图像处理、视觉、采样量化、卷积、图形学和图像形成均有完整四维解释。"},
+    "evidenceTraceable": {"passed": true, "notes": "MIT开放教材来源有目录记录、章节、短摘录、哈希和使用边界。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "MIT教材直接称信号与图像处理是计算机视觉基础，足以支持A。"},
+    "visualConceptBound": {"passed": true, "notes": "从成像到语义、六类工具、四学科边界和三种任务方向均绑定图形。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "源图sha256:e34169ca1bab6e5ff8f163f6cc40375196880f4e9bc977014f210843c2373575与WebP sha256:22f4b2a657fedf741f020cdd1955687ee72f52be1b0fd1fcea9b562d7e15e2d5匹配。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "像素→像素/特征、像素→语义、模型→图像三条箭头及A高亮经独立复核正确。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "原答案、作者答案、盲答、板书和计分答案均为A。"},
+    "correctionAuditComplete": {"passed": true, "notes": "维持原答案A，correction.required=false；B/C/D贡献以边界说明处理。"},
+    "noUnsafeContent": {"passed": true, "notes": "内容只含公开教学知识与示例图，不包含隐私或内部信息。"}
+  },
+  "findings": [],
+  "verdict": {"status": "approved", "gradingAnswer": "A", "reason": "数字图像处理直接提供像素采样、增强、去噪、滤波和分割等方法与工具，A最符合题干。", "requiredActions": []},
+  "reviewedAt": "2026-07-18T05:45:00+08:00"
+}

@@ -1,0 +1,359 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 253,
+  "inputContentHash": "sha256:1f7fdabaf76bad11cd05ee9677dc83783f6b25fe2a6c5e08657c97634393aad2",
+  "authorAgent": "author:q253-specialized-ai-boundary",
+  "reviewerAgent": "reviewer:q253-blind-agent",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "A",
+  "authorAnswer": "A",
+  "reviewerAnswer": "A",
+  "finalAnswer": "A",
+  "gradingAnswer": "A",
+  "correction": {
+    "required": false,
+    "originalAnswer": "A",
+    "newAnswer": "A",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "人工智能基础概念",
+    "knowledgePoint": "专用人工智能的任务与领域边界",
+    "secondaryChapter": "专用人工智能、通用人工智能与超级智能",
+    "difficulty": "容易",
+    "tags": [
+      "专用人工智能",
+      "窄人工智能",
+      "特定领域",
+      "任务边界",
+      "通用人工智能",
+      "知识迁移",
+      "超级智能"
+    ]
+  },
+  "explanation": {
+    "examPoint": "专用人工智能看的是能力边界：它可以在一个领域或一类任务中很强，但知识通常不能自动迁移到完全陌生的领域；跨领域迁移和科幻式全面智能属于另外的概念层级。",
+    "reasoningSteps": [
+      "先抓题干中的分类对象‘专用人工智能’，判断标准应是任务和领域范围，而不是能力高低或是否超过人类。",
+      "A把范围限定在某一个特定领域，与教材‘面向特定领域’及NIST的application specific、task limited描述一致。",
+      "B讨论的是本轮AI浪潮由谁产生现实影响，并且结论方向错误：课程白皮书明确把专用AI称为现实主角。",
+      "C强调把已掌握技能用于新问题，核心是跨任务知识迁移，属于通用人工智能的目标能力。",
+      "D强调颠覆人类社会的科幻形象，更接近通用人工智能或超级智能的文化叙事，不是专用AI定义。",
+      "因此按通常、最直接的单选语境选择A；专用AI在围棋、识别或推荐等单项任务超过人类，也不会因此自动变成通用AI。"
+    ],
+    "terminology": [
+      {
+        "term": "专用人工智能",
+        "definition": "围绕特定领域、明确任务或受限问题空间构建的人工智能系统，也常称窄人工智能。",
+        "mechanism": "使用面向目标任务的数据、模型和评价指标进行训练或规则设计，使系统在限定输入输出范围内形成专长。",
+        "boundary": "专用不等于能力弱；它可以单项超过人类，但通常不能把知识无条件迁移到任意陌生领域。",
+        "relatedConcepts": [
+          "窄人工智能",
+          "任务专用模型",
+          "领域模型",
+          "能力边界"
+        ]
+      },
+      {
+        "term": "窄人工智能",
+        "definition": "英文Narrow AI或ANI，指应用特定、任务受限并在固定领域内运行的AI。",
+        "mechanism": "系统围绕预定义目标识别模式、预测结果或执行动作，超出任务分布时性能可能明显下降。",
+        "boundary": "‘窄’描述适用范围，不描述模型参数规模、交互形式或单项性能上限。",
+        "relatedConcepts": [
+          "ANI",
+          "应用特定",
+          "任务受限",
+          "固定领域"
+        ]
+      },
+      {
+        "term": "特定领域",
+        "definition": "具有相对稳定对象、数据、任务规则和评价标准的应用范围，例如医疗影像、围棋或推荐。",
+        "mechanism": "领域数据和先验约束限定模型学习内容，并决定输入分布、输出形式及可接受误差。",
+        "boundary": "同一领域可以包含多个相关任务；跨领域仍可能因数据和目标变化产生分布偏移。",
+        "relatedConcepts": [
+          "领域知识",
+          "领域模型",
+          "数据分布",
+          "任务范围"
+        ]
+      },
+      {
+        "term": "任务受限",
+        "definition": "系统针对预设问题和输出目标工作，能力主要在已定义的任务边界内成立。",
+        "mechanism": "训练目标、规则接口和评测指标共同约束系统只优化特定行为。",
+        "boundary": "增加几个相近任务并不自动形成开放世界的通用能力，遇到新目标仍可能需要重新训练或适配。",
+        "relatedConcepts": [
+          "任务定义",
+          "目标函数",
+          "封闭世界",
+          "适用范围"
+        ]
+      },
+      {
+        "term": "通用人工智能",
+        "definition": "能够在广泛任务和领域中学习、适应、迁移知识并解决新问题的人工智能目标。",
+        "mechanism": "理想系统会抽象并组合已有知识，把技能迁移到陌生任务，而不是为每个场景完全独立开发。",
+        "boundary": "目前没有全球唯一公认的AGI定义和测试；能力覆盖广也不能仅凭一次演示直接定性。",
+        "relatedConcepts": [
+          "AGI",
+          "强人工智能",
+          "知识迁移",
+          "组合泛化"
+        ]
+      },
+      {
+        "term": "知识迁移",
+        "definition": "把一个任务或领域中学到的表示、规律和策略用于新的任务或环境。",
+        "mechanism": "通过共享表示、迁移学习、少样本适配或技能组合降低新任务的学习成本。",
+        "boundary": "有限迁移技术已经广泛使用，但具备某种迁移能力不等于已经实现完整AGI。",
+        "relatedConcepts": [
+          "迁移学习",
+          "少样本学习",
+          "元学习",
+          "泛化"
+        ]
+      },
+      {
+        "term": "超级智能",
+        "definition": "在几乎所有重要认知领域显著超过最优秀人类的假设性智能形态。",
+        "mechanism": "理论讨论通常假设其具备极强学习、推理、规划和自主改进能力。",
+        "boundary": "超级智能是未来假设和文化叙事，不等同于当前专用AI，也不等同于所有AGI定义。",
+        "relatedConcepts": [
+          "ASI",
+          "AGI",
+          "超人类能力",
+          "AI安全"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "correct",
+        "reason": "特定领域或受限任务正是专用人工智能的定义性边界，直接回答题干。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "它讨论现实影响主体而非定义，并且课程白皮书明确说专用AI才是本轮浪潮的现实主角。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "利用已掌握技能解决新问题体现跨任务迁移，属于通用人工智能目标，不是专用AI。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "颠覆人类社会是科幻中的通用或超级智能形象，不能作为专用AI的技术定义。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "ANI与AGI",
+      "任务专用模型",
+      "领域模型",
+      "迁移学习",
+      "分布偏移",
+      "组合泛化",
+      "超级智能",
+      "AI能力评测"
+    ],
+    "commonPitfalls": [
+      "把‘专用’误解成能力低；窄域系统完全可能在单项任务上超过人类。",
+      "只看到C中的‘超过人类’就判断为专用AI，忽略其更关键的跨任务知识迁移。",
+      "把B的产业影响判断当成专用AI的定义，并忽略B的结论方向与课程来源相反。",
+      "把科幻作品中的全面或颠覆性智能与当前任务受限系统混为一谈。",
+      "用模型参数量、聊天能力或产品名称代替任务边界来判断是否通用。"
+    ],
+    "memoryAid": "专用AI是一扇窄门：一域一任务可以很强；能把知识带过多扇门，才进入通用AI讨论。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q253-evidence-01",
+      "sourceId": "nist-narrow-general-ai-q253",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.nist.gov/system/files/documents/2018/05/22/nist_michael_garris.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 14,
+        "sectionTitle": "Narrow AI vs General AI"
+      },
+      "excerpt": "Artificial Intelligence that addresses application specific or task limited needs.",
+      "excerptSha256": "sha256:74d3c89c232b8f8131810e81f9605afac361a0138a7503cb8f178f84ea4eac0f",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T08:40:00+08:00",
+      "usageBoundary": "用于支持专用AI的应用特定和任务受限边界；NIST演示文稿不是对所有AI系统的强制分类标准。",
+      "supportsClaims": [
+        "A符合专用AI定义",
+        "专用AI通常受任务和领域边界约束"
+      ]
+    },
+    {
+      "evidenceId": "q253-evidence-02",
+      "sourceId": "tup-digital-management-ai-q253-q255",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/091759-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 64,
+        "sectionTitle": "专用人工智能"
+      },
+      "excerpt": "专用人工智能也称弱人工智能，是面向特定领域的人工智能。",
+      "excerptSha256": "sha256:5eed0e79db716117b4a002f7601896f98b721f8df09df2513bb2e64b07450d2e",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T08:40:00+08:00",
+      "usageBoundary": "用于还原题库课程语境中的直接定义；面向特定领域不表示系统单项性能必然低。",
+      "supportsClaims": [
+        "A直接复述课程定义",
+        "专用人工智能也称弱人工智能"
+      ]
+    },
+    {
+      "evidenceId": "q253-evidence-03",
+      "sourceId": "rolandberger-china-ai-whitepaper-q250-q252",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://www.rolandberger.com/publications/publication_pdf/1124b.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 6,
+        "sectionTitle": "专用人工智能"
+      },
+      "excerpt": "专用人工智能才是真正在这次人工智能浪潮中起到影响的主角。",
+      "excerptSha256": "sha256:8075eb6698f2c460e0175d958ba57d1c320355125d646c687e88d011277586e9",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T07:50:00+08:00",
+      "usageBoundary": "用于判断B在题源时期与课程语境中的方向错误；不把2017年的‘这次浪潮’扩张为永久不变的历史结论。",
+      "supportsClaims": [
+        "B否认专用AI是现实主角，与课程来源相反",
+        "当前落地应用主要属于专用AI范畴"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "特定领域与任务边界",
+        "teachingPurpose": "直接建立专用AI的定义。",
+        "visualElement": "医疗影像、围棋、推荐和语音四个独立任务岛，每个岛内形成专长。"
+      },
+      {
+        "concept": "专用AI与AGI对比",
+        "teachingPurpose": "区分A和C。",
+        "visualElement": "左侧固定领域任务，右侧跨语言、视觉、规划和机器人迁移的双向网络。"
+      },
+      {
+        "concept": "四个选项归类",
+        "teachingPurpose": "快速排除B、C、D。",
+        "visualElement": "A绿色定义卡，B现实主角反向判断、C通用迁移、D科幻超级智能三张红色边界卡。"
+      },
+      {
+        "concept": "窄不等于弱",
+        "teachingPurpose": "避免按能力高低误判。",
+        "visualElement": "单项性能高但跨域迁移受阻的能力坐标与提示箭头。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.nist.gov/system/files/documents/2018/05/22/nist_michael_garris.pdf",
+          "decision": "rejected",
+          "reason": "官方对照页能证明概念，但不能同时用中文呈现四选项、任务岛和跨域迁移路径。"
+        },
+        {
+          "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/091759-01.pdf",
+          "decision": "rejected",
+          "reason": "教材原页只有定义文字，缺少任务边界、选项对照和知识迁移的可视化结构。"
+        }
+      ],
+      "rejectionSummary": "权威资料承担定义和课程事实，生成横向板书把任务岛、迁移网络、四选项边界和现代提醒整合为一张教学图。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q253/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q253/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:993723b5c7f6fd325ceb7645bea2d2300aece1fc9946269f5eed3912502e0039",
+      "requiredStructures": [
+        "comparison",
+        "hierarchy",
+        "entities",
+        "relationships",
+        "flow",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q253-teaching.webp",
+    "publishedWebpSha256": "sha256:5e5602941402a3a9f3574df15b0acf3cf30766c1e7a06b91371ca276eabd7a08",
+    "instructionalSummary": "用任务岛与跨域迁移网络说明A为什么是专用AI定义，并把B的现实主角判断、C的AGI能力和D的科幻形象分层排除。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "作者解析和封存盲答均绑定第253题同一输入哈希。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "题干、A特定领域、B现实主角、C跨任务迁移和D科幻形象与原题一致。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "盲答在未读取作者解析时独立选择A，作者与复核身份不同。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A至D分别按专用定义、现实影响、AGI迁移和超级智能文化形象解释。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "专用/窄AI、领域、任务受限、AGI、迁移和超级智能均包含定义、机制、边界与关联。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "NIST第14页、清华教材第64页和白皮书第6页均有来源目录、定位、摘录哈希和用途边界。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "NIST和教材直接支持A，白皮书直接反证B，C/D由定义边界排除。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "任务岛、跨域迁移网络、四选项卡和窄不等于弱均与正文概念绑定。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "源图sha256:993723b5c7f6fd325ceb7645bea2d2300aece1fc9946269f5eed3912502e0039与WebP sha256:5e5602941402a3a9f3574df15b0acf3cf30766c1e7a06b91371ca276eabd7a08匹配。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "板书把A标为专用AI定义，把C归入AGI、D归入科幻/超级智能，并明确窄AI可单项很强。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "原答案、作者答案、盲答、板书和计分答案均为A。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "答案未修正，correction.required=false，无需新增答案纠错记录。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "任务岛与能力网络为合成概念图，不含真实个人、敏感数据或危险操作。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:dd9682e731431ed46bf0cb926057e27c9c9ca63c9313031c7da7147e9e7b3f50",
+    "independentAnswerContentHash": "sha256:30fe5fcd02f720ced15d38b508955e9609a8852ff195229d23f1f56c0d9180f8",
+    "reviewContentHash": "sha256:9350d435d020abe1f95baabd530f6b7bb014c844df9a260843b02e55d88a2c0f",
+    "reviewedContentHash": "sha256:dd9682e731431ed46bf0cb926057e27c9c9ca63c9313031c7da7147e9e7b3f50",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-18T10:20:00+08:00"
+}

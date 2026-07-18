@@ -1,0 +1,370 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 251,
+  "inputContentHash": "sha256:52b3d6e2c3a3b6bbfc7ea5d74e33dd8bdc06d8db9ef79d3c9e881aed3e3cbf50",
+  "authorAgent": "author:q251-unmanned-store-technology",
+  "reviewerAgent": "reviewer:q251-blind-agent",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "D",
+  "authorAnswer": "D",
+  "reviewerAnswer": "D",
+  "finalAnswer": "D",
+  "gradingAnswer": "D",
+  "correction": {
+    "required": false,
+    "originalAnswer": "D",
+    "newAnswer": "D",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "selectionCaveat": "D是命题语境下的最佳但不绝对选项：现代无人结账系统的摄像头数据必然会经过采集、校正、压缩或边缘处理等图像处理步骤；这里只能说D不属于白皮书列举的同层级语义技术名称，不能说无人超市从不使用图像处理。",
+  "classification": {
+    "chapter": "人工智能行业应用",
+    "knowledgePoint": "无人超市的感知、学习、定位与视觉分析技术链",
+    "secondaryChapter": "智慧零售与多传感器融合",
+    "difficulty": "中等",
+    "tags": [
+      "无人超市",
+      "计算机视觉",
+      "深度学习",
+      "传感器定位",
+      "图像分析",
+      "图像处理",
+      "传感器融合",
+      "题干转录修正"
+    ]
+  },
+  "explanation": {
+    "examPoint": "无人超市不是靠单一模型完成，而是用计算机视觉和深度学习理解人货行为、用传感器定位或融合建立空间关联，再用图像分析形成可结算事件；本题按白皮书原词区分图像分析与图像处理。",
+    "reasoningSteps": [
+      "先还原题目来源：白皮书明确列出计算机视觉、深度学习算法、传感器定位、图像分析四项。",
+      "题库A原转录为“技术机视觉”，结合来源应为“计算机视觉”；B原转录为“深度算法学习”，应为“深度学习算法”，两处只修文字顺序并保留原文审计。",
+      "计算机视觉是让系统从摄像头图像或视频中识别人、商品、动作和轨迹的上位领域。",
+      "深度学习算法为检测、跟踪、重识别和行为识别提供可学习模型。",
+      "传感器定位或传感器融合把顾客、货架、商品拿取和空间位置关联起来。",
+      "图像分析把视觉结果解释为“谁拿了什么、是否放回、何时离店”等语义事件，连接结算系统。",
+      "图像处理偏向去噪、校正、缩放、增强等像素级变换。现实系统会使用它，但原报告列的是图像分析，所以D仍是单选最佳答案。"
+    ],
+    "terminology": [
+      {
+        "term": "无人超市",
+        "definition": "借助身份、视觉、货架和支付等系统，使顾客可自助进店、选购并自动或快速结算的零售门店。",
+        "mechanism": "系统持续关联顾客、商品和动作，生成虚拟购物篮，在离店或结算节点完成计费。",
+        "boundary": "“无人”通常指减少固定收银环节，不代表没有远程运营、补货、客服或异常复核人员。",
+        "relatedConcepts": [
+          "无人结账",
+          "智慧零售",
+          "虚拟购物篮",
+          "异常复核"
+        ]
+      },
+      {
+        "term": "计算机视觉",
+        "definition": "研究如何让计算机从图像和视频中获取对象、位置、动作和场景含义的人工智能领域。",
+        "mechanism": "摄像头数据经过预处理后进入检测、分割、跟踪或识别模型，输出结构化视觉结果。",
+        "boundary": "计算机视觉是上位领域，不等同于某个单一算法，也不保证在遮挡和拥挤条件下绝对准确。",
+        "relatedConcepts": [
+          "目标检测",
+          "多目标跟踪",
+          "姿态估计",
+          "人脸识别"
+        ]
+      },
+      {
+        "term": "深度学习算法",
+        "definition": "以多层神经网络从数据中学习特征表示和任务映射的一类机器学习方法。",
+        "mechanism": "模型通过训练样本和损失函数更新参数，用于识别商品、跟踪顾客或判断拿放动作。",
+        "boundary": "深度学习不是无人店全部技术；规则、数据库、传感器、支付和人工复核同样重要。",
+        "relatedConcepts": [
+          "卷积神经网络",
+          "Transformer",
+          "训练数据",
+          "推理"
+        ]
+      },
+      {
+        "term": "传感器定位",
+        "definition": "利用摄像头、重量、RFID、蓝牙或其他传感器推断对象在空间中的位置或区域。",
+        "mechanism": "系统依据单传感器观测或多源融合，建立顾客、货架位置与商品变化的时空对应。",
+        "boundary": "具体无人店不一定采用同一种定位硬件；课程枚举描述技术方向，不是统一产品清单。",
+        "relatedConcepts": [
+          "空间坐标",
+          "货架传感器",
+          "RFID",
+          "时空关联"
+        ]
+      },
+      {
+        "term": "传感器融合",
+        "definition": "联合多个传感器的互补信息，得到比单一来源更稳定的状态估计。",
+        "mechanism": "视觉轨迹、货架重量变化和时间戳被对齐，用于确认商品拿取者并降低遮挡误判。",
+        "boundary": "融合不能自动消除数据延迟、传感器故障和身份关联错误，仍需置信度与异常处理。",
+        "relatedConcepts": [
+          "多模态",
+          "时间同步",
+          "状态估计",
+          "置信度"
+        ]
+      },
+      {
+        "term": "图像处理",
+        "definition": "对图像像素或信号进行去噪、增强、几何校正、压缩、变换等操作。",
+        "mechanism": "算法改变或规范化像素表示，为显示、传输、存储或后续视觉分析提供更合适输入。",
+        "boundary": "它常是视觉系统底层步骤；本题选D只因白皮书列举词是“图像分析”，不是因为现代无人店完全不用图像处理。",
+        "relatedConcepts": [
+          "去噪",
+          "畸变校正",
+          "图像增强",
+          "边缘处理"
+        ]
+      },
+      {
+        "term": "图像分析",
+        "definition": "从图像或视频中提取对象、关系、行为和场景语义，并形成可用于决策的结构化结果。",
+        "mechanism": "在像素处理基础上结合视觉模型，输出商品类别、人物轨迹、拿放事件或异常行为。",
+        "boundary": "工程语境中图像处理与分析有重叠；题目按白皮书枚举的层级和原词作答。",
+        "relatedConcepts": [
+          "语义理解",
+          "行为识别",
+          "事件检测",
+          "结构化数据"
+        ]
+      },
+      {
+        "term": "人—货关联",
+        "definition": "把一次商品拿取、放回或移动事件准确归属到具体顾客或购物篮的过程。",
+        "mechanism": "系统联合人员轨迹、手部动作、货架变化和商品识别结果，在时间窗口内完成匹配。",
+        "boundary": "拥挤、遮挡、相似商品和多人同时拿取会增加不确定性，需要融合和异常复核。",
+        "relatedConcepts": [
+          "多目标跟踪",
+          "事件关联",
+          "虚拟购物篮",
+          "数据关联"
+        ]
+      },
+      {
+        "term": "边缘处理",
+        "definition": "在摄像头、门店网关或邻近设备上就近处理数据，而不是全部上传远端云端。",
+        "mechanism": "端侧完成视频筛选、特征提取或部分推理，减少带宽、延迟与原始数据外传。",
+        "boundary": "边缘处理描述计算位置，不等于只做图像处理，也不排除云端训练、管理和汇总分析。",
+        "relatedConcepts": [
+          "边缘计算",
+          "低延迟",
+          "带宽",
+          "隐私保护"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "修正转录错序后为“计算机视觉”，它负责理解摄像头中的人、货、动作和轨迹，且是白皮书明确列项。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "修正转录错序后为“深度学习算法”，它支撑检测、跟踪和行为识别，且是白皮书明确列项。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "传感器定位把人物、货架和商品变化建立时空关联，属于白皮书明确列出的无人超市技术。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "correct",
+        "reason": "来源原词是“图像分析”而非“图像处理”，因此D是命题语境下最佳错误项；现实系统仍会使用像素级图像处理。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "智慧零售",
+      "无人结账",
+      "目标检测",
+      "多目标跟踪",
+      "行为识别",
+      "传感器融合",
+      "人货关联",
+      "虚拟购物篮",
+      "图像处理与图像分析",
+      "边缘计算",
+      "异常复核"
+    ],
+    "commonPitfalls": [
+      "把题库转录错序“技术机视觉”“深度算法学习”当成新的专业术语。",
+      "认为选D就等于断言无人超市绝对不使用任何图像处理。",
+      "把计算机视觉、图像处理和图像分析当成互不相交或完全同义的概念。",
+      "只看摄像头而忽略货架传感器、定位、支付和人货关联共同组成系统。",
+      "脱离白皮书清单追加极端前置条件，导致单选题无法给出通常、最通用的答案。"
+    ],
+    "memoryAid": "原文四件套：视觉看、深度学、传感定位、图像分析；D把“分析”换成“处理”。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q251-evidence-01",
+      "sourceId": "rolandberger-china-ai-whitepaper-q250-q252",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.rolandberger.com/publications/publication_pdf/1124b.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 29,
+        "sectionTitle": "无人超市采用的智能技术"
+      },
+      "excerpt": "无人超市采用了计算机视觉、深度学习算法、传感器定位、图像分析等多种智能技术。",
+      "excerptSha256": "sha256:cb48f5b016540c0cfdc1a72b5673644b027f2b20952ae68ddc340477d2ef5b22",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T07:50:00+08:00",
+      "usageBoundary": "用于还原命题清单、修正A/B转录错序并区分D；不表示报告已穷举无人店的全部工程组件。",
+      "supportsClaims": [
+        "A、B、C与白皮书清单一致",
+        "来源列的是图像分析而非图像处理",
+        "A和B的原转录应修正词序"
+      ]
+    },
+    {
+      "evidenceId": "q251-evidence-02",
+      "sourceId": "aws-just-walk-out-q251",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://aws.amazon.com/blogs/industries/elevate-your-retail-experience-with-just-walk-out-technology/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "How Just Walk Out technology works"
+      },
+      "excerpt": "Just Walk Out technology uses computer vision, sensor fusion, and deep learning.",
+      "excerptSha256": "sha256:02aae9384b08c7c1851b22afb742b0d6f2ea7385b37989b0b3b1cf07a309dab9",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T07:50:00+08:00",
+      "usageBoundary": "用于说明现代无人结账系统的工程技术链与D的非绝对边界；Amazon具体架构不代表所有无人店。",
+      "supportsClaims": [
+        "现代无人结账使用计算机视觉、传感器融合和深度学习",
+        "图像处理可作为实际视觉管线的底层步骤"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "无人店事件链",
+        "teachingPurpose": "理解多项技术如何协作。",
+        "visualElement": "顾客进店→拿取商品→传感器变化→人货关联→虚拟购物篮→自动结算流程。"
+      },
+      {
+        "concept": "四项来源清单",
+        "teachingPurpose": "直接定位D的词语替换。",
+        "visualElement": "计算机视觉、深度学习、传感器定位、图像分析四张绿色技术卡和D红色替换卡。"
+      },
+      {
+        "concept": "图像处理与图像分析",
+        "teachingPurpose": "避免把最佳答案解释成绝对不用。",
+        "visualElement": "像素级去噪校正→对象检测跟踪→语义事件分析的分层管线。"
+      },
+      {
+        "concept": "题干文字修正",
+        "teachingPurpose": "公开保留A、B原转录与修正原因。",
+        "visualElement": "技术机视觉→计算机视觉、深度算法学习→深度学习算法两张转录纠错卡。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.rolandberger.com/publications/publication_pdf/1124b.pdf",
+          "decision": "rejected",
+          "reason": "原页可证明技术清单，但无法清楚展示人货数据流和处理/分析的层级区别。"
+        },
+        {
+          "sourceUrl": "https://aws.amazon.com/blogs/industries/elevate-your-retail-experience-with-just-walk-out-technology/",
+          "decision": "rejected",
+          "reason": "官方架构图聚焦单一产品，不承担题库转录修正和D为不完美最佳项的教学说明。"
+        }
+      ],
+      "rejectionSummary": "官方资料承担事实与现代边界，生成板书同时呈现无人店流程、术语分层、选项差异和转录修正。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q251/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q251/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:91e8b4b0995b7640013568fc0bd5ae8c421f29511e7f7888222a15a5fec69216",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "entities",
+        "data-relationship",
+        "hierarchy",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q251-teaching.webp",
+    "publishedWebpSha256": "sha256:4edfc265fea4f8baa1feb31ac2ee8d376074e907721bd948dc0b698d0284b786",
+    "instructionalSummary": "用无人店人货流程和视觉分层说明D是来源语境下最佳错误项，同时保留现代系统确会使用图像处理的边界。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "作者解析与封存盲答均绑定A/B转录修正后的第251题输入哈希。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "A/B显示文本已按来源纠正词序，sourceText和textCorrectionReason保留原转录及修正原因。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "独立盲答未读取作者解析并选择D，且主动指出D不是现实工程中的绝对排除项。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A计算机视觉、B深度学习、C传感器定位和D图像处理均按来源清单与现代技术链解释。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "无人超市、计算机视觉、深度学习、传感定位/融合、图像处理/分析、人货关联和边缘处理均有四要素说明。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "白皮书物理第29页与AWS官方工程文章均有定位、短摘录、哈希、来源目录和用途边界。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "白皮书直接列出计算机视觉、深度学习算法、传感器定位、图像分析；AWS资料支撑现代系统确有底层处理。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "无人店流程、四项技术卡、处理—分析分层和A/B转录纠错卡均与解析字段绑定。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "最终源图sha256:91e8b4b0995b7640013568fc0bd5ae8c421f29511e7f7888222a15a5fec69216与WebP sha256:4edfc265fea4f8baa1feb31ac2ee8d376074e907721bd948dc0b698d0284b786匹配。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "板书明确标注D为‘最佳但不绝对’，没有错误宣称现代无人超市完全不用图像处理。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "原答案、作者答案、独立答案、板书和计分答案均为D；不完美边界同步一致。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "答案未修正；A/B题面转录修正通过sourceText和textCorrectionReason单独完整披露。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "顾客、商品、货架和轨迹均为合成教学示意，不含真实生物特征、支付或监控数据。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:0f62517ff3d2b130af49ef0a7b079a0f271e258c6940692881d31730777ed754",
+    "independentAnswerContentHash": "sha256:9106fa57cb59476c09b8cfeb894d88776991c8dca15e4fd33302f01a9043d41e",
+    "reviewContentHash": "sha256:44826f87b7a94dcff3788f8b1ef1ccf26f8b8421e577a062e933a77e437ba5c3",
+    "reviewedContentHash": "sha256:0f62517ff3d2b130af49ef0a7b079a0f271e258c6940692881d31730777ed754",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-18T08:30:00+08:00"
+}

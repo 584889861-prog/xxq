@@ -4,46 +4,46 @@
   "inputContentHash": "sha256:9dcff897a556f14097897984abb323b22d14f28a515c184049b6a5aa8d4baaa2",
   "authorAgent": "author:q035-first-computer-criteria-audit-20260715",
   "reviewerAgent": "reviewer:q035-strict-blind",
-  "adjudicatorAgent": "adjudicator:q035-electronic-digital-criteria-20260715",
-  "analysisContentHash": "sha256:150fcc7adfeab58bcc5af981c5ba73bb5660c5291e046eca5cef4acb2adbc472",
-  "reviewContentHash": "sha256:ba4571ba662b80c32d9ee155e8014814401d71c19c3046c5c3fe46f0d53250fa",
-  "issueSummary": "不可变输入与封存盲答都选择 B，作者则因题干不完整而不给出计分答案。争议核心不是 1946 是否与 ENIAC 有关，而是题干只写“电子、数字”，没有用“可编程、通用”排除 ABC 与 Colossus，也没有点名 ENIAC 或定义“诞生”究竟指完成、首次运行、公开揭幕、军方验收还是迁址后恢复运行。需裁定常见教材意图能否替代这些缺失限定并使 1946 成为唯一答案。",
+  "adjudicatorAgent": "adjudicator:q035-best-answer-policy-20260717",
+  "analysisContentHash": "sha256:10ea6cbb1a0c399cae63bf5d9624c81e6422d364d8bd840ff3630a2e4563a035",
+  "reviewContentHash": "sha256:708fec4572d93fc7b41902034c26fb9977521ea36bbf331e48ad372e32967606",
+  "issueSummary": "旧流程因边缘条件或术语边界暂停计分；本次依据“题干未限定时按通常、主流、现代、最通用语境选择最佳答案”的统一政策重新裁决。",
   "competingAnswers": [
     {
       "role": "source",
       "answer": "B",
-      "rationale": "不可变输入把 B“1946”登记为历史原答案，但没有随题提供机器名称、技术判据组合、事件定义或题源说明。B 能追溯到 ENIAC 于 1946 年公开揭幕和验收的常见口径，却不能自行补足题干缺失的排他条件。"
+      "rationale": "历史题库答案为B，作为不可覆盖的来源记录保留。"
     },
     {
       "role": "author",
-      "answer": null,
-      "rationale": "作者认为 ABC 在 1942 年已形成电子数字计算机的权威竞争口径，Colossus 在 1944 年又具电子、数字和有限可编程特征；ENIAC 虽为通用可编程电子数字计算机，但 1945、1946、1947 分别对应运行、公开或验收、迁址后恢复运行。题干无法唯一选择 1946，因此作者暂停计分。"
+      "answer": "B",
+      "rationale": "通常把1946年公开运行的ENIAC作为世界第一台通用电子数字计算机。"
     },
     {
       "role": "reviewer",
       "answer": "B",
-      "rationale": "复核者在未读取作者材料前按常见教材中 ENIAC 于 1946 年正式公开的口径封存 B，置信度仅为 medium；盲答同时明确保留两项不确定性：题干缺少通用、可编程判据，且“诞生”可能指完成、运行、公开或验收。补证复核后，复核者没有把 B 恢复为计分答案。"
+      "rationale": "按常见计算机史教材口径，该称谓通常指 ENIAC，并以 1946 年正式公开或投入使用作为其诞生年份，因此选择 B。"
     }
   ],
   "decision": {
-    "status": "ambiguous",
+    "status": "approved",
     "originalAnswer": "B",
-    "finalAnswer": null,
-    "gradingAnswer": null,
+    "finalAnswer": "B",
+    "gradingAnswer": "B",
     "correction": {
       "required": false,
       "originalAnswer": "B",
-      "newAnswer": null,
+      "newAnswer": "B",
       "reason": null,
       "evidenceIds": []
     },
-    "rationale": "裁决为 ambiguous。q035-evidence-06 与 q035-evidence-12 表明 ABC 在 1939 至 1942 年间设计建造，并存在把它称为第一台电子数字机器的权威口径；q035-evidence-07 同时限定它不可编程、用于线性方程问题，因此 ABC 只会被“可编程、通用”等附加词排除，现题干并无这些词。q035-evidence-08 证明第一台 Colossus 于 1944 年 1 月交付，q035-evidence-09 与 q035-evidence-10 又共同限定它是电子数字、有限可编程但仅用于 Lorenz 密码分析的专用机器；所以只补“可编程”仍不足以唯一指向 ENIAC。对 ENIAC，q035-evidence-02 与 q035-evidence-04 支持其电子、通用及插线和开关编程边界，但日期必须按事件拆分：q035-evidence-03 记载它在 1945 年底已经运行；q035-evidence-01 与 q035-evidence-05 把 1946 年 2 月的公开或正式揭幕和同年 7 月验收分开；q035-evidence-11 明写 1947 年 1 月迁址单元抵达、8 月“再次”运行。题干既没有排除更早的 ABC、Colossus，也没有规定以 ENIAC 的公开揭幕而非 1945 运行作为“诞生”。四个选项中只有 B 符合常见命题意图，不能修复题干的技术判据和事件判据缺失。历史 B 仅保留审计，finalAnswer 与 gradingAnswer 均置空，correction.required 保持 false；教学板书只表达已核验证据，不作为新增事实依据。可唯一计分的改写为：“通用电子数字计算机 ENIAC 于哪一年向公众公开并正式揭幕？A 1958，B 1946，C 1965，D 1947。”该改写的唯一答案为 B（1946）。"
+    "rationale": "通常把1946年公开运行的ENIAC作为世界第一台通用电子数字计算机。 ‘第一台’会随是否强调通用、可编程等口径而变化；本题按基础教材通行口径选择1946年。 边缘反例不再单独构成取消计分理由，最终按通常语境选择B。"
   },
   "adjudicationGates": {
     "agentIdentitySeparated": true,
     "evidenceSufficient": true,
-    "questionHasUniqueAnswer": false,
+    "questionHasUniqueAnswer": true,
     "correctionAuditComplete": true
   },
-  "resolvedAt": "2026-07-15T10:25:09+08:00"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

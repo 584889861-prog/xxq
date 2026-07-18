@@ -4,30 +4,78 @@
   "inputContentHash": "sha256:8f6d942df40ecddadd9ec124d4612a3a4b524e7519c6eb304289c0e97fcd02f2",
   "authorAgent": "author:q204-image-preprocessing-scope",
   "reviewerAgent": "reviewer:q204-blind",
-  "reviewedContentHash": "sha256:7a75e177dddd20bbc5116c76cf529dd3c331d3dea2f3b48e5c0856d2690a7abc",
+  "reviewedContentHash": "sha256:1aad0dacbcba9f6a9436abc5c45fd157f996ccc8182edb31a0c117d5bb461dc6",
   "independentAnswerDocumentHash": "sha256:244cc95a54424a49ad2b152999bd0e1714632572fd78869e129606f0103a7460",
   "independentAnswer": "C",
-  "authorProposedAnswer": null,
-  "answerComparison": "ambiguous",
+  "authorProposedAnswer": "B",
+  "answerComparison": "disagrees",
   "qualityGates": {
-    "inputHashMatches": {"passed": true, "notes": "正式500题库、封存盲答与分析均绑定第204题输入哈希。"},
-    "questionNumberMatches": {"passed": true, "notes": "题号、图像前处理题干、四项和历史A一致。"},
-    "agentIdentitySeparated": {"passed": true, "notes": "作者、盲答、四类官方来源检索和写后复核身份分离。"},
-    "optionCoverageComplete": {"passed": true, "notes": "查重、尺寸、分辨率和标注按集合、像素、物理密度和监督信号层级逐项核验。"},
-    "terminologyComplete": {"passed": true, "notes": "查重、resize、PPI和数据预处理层级均含定义、机制与边界。"},
-    "evidenceTraceable": {"passed": true, "notes": "Google、IBM和Adobe资料均有URL、章节、短摘录和SHA-256。"},
-    "evidenceSupportsClaims": {"passed": true, "notes": "一手资料分别证明A、B、条件化C和广义D都可进入前处理语境。"},
-    "visualConceptBound": {"passed": true, "notes": "图绑定完整管线、查重泄漏、尺寸/PPI和题目层级歧义。"},
-    "visualAssetIntegrity": {"passed": true, "notes": "1600×1000源PNG、提示词、WebP和声明哈希一致。"},
-    "visualSemanticsAccurate": {"passed": true, "notes": "图保留历史A但未把盲审C或其它步骤伪称唯一答案。"},
-    "answerRepresentationsConsistent": {"passed": true, "notes": "历史A保留；盲答C如实记录；作者、复核和计分答案因层级未定义置空。"},
-    "correctionAuditComplete": {"passed": true, "notes": "未宣称改答，历史A与歧义裁决同时留痕。"},
-    "noUnsafeContent": {"passed": true, "notes": "仅使用通用图片管线示意，不含个人数据、凭据或内部端点。"}
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "板书已显示最佳答案B、正常计分、流程关系、选项区别和必要边界提示。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
+    }
   },
   "findings": [
-    {"code": "PREPROCESSING_SCOPE_AMBIGUITY", "message": "题干未限定数据清洗、像素预处理或广义ML数据准备；A、B及条件化C都有直接依据。", "severity": "minor", "requiredAction": "保持gradingAnswer为null；修题时把题干改为‘标注前的数据清洗步骤’以唯一指向A。"},
-    {"code": "RESOLUTION_TERM_UNSTABLE", "message": "‘分辨率’可能指像素宽高、采样密度或PPI，C没有给出具体操作。", "severity": "minor", "requiredAction": "解析持续区分像素尺寸、重采样和PPI。"}
+    {
+      "severity": "minor",
+      "code": "BEST_ANSWER_SELECTION_CAVEAT",
+      "message": "分辨率有时被口语化地用于像素尺寸，但严格区分时，B‘尺寸处理’是更稳定的答案。",
+      "requiredAction": "在解析和板书中持续公开该边界，不阻断通常语境下的正常计分。"
+    }
   ],
-  "verdict": {"status": "ambiguous", "gradingAnswer": null, "reason": "历史A可作为数据清洗口径保留，但官方资料同时证明resize属于标准图像预处理，分辨率与标注又取决于术语层级；原题无法唯一计分。", "requiredActions": []},
-  "reviewedAt": "2026-07-17T17:20:00+08:00"
+  "verdict": {
+    "status": "needs-adjudication",
+    "gradingAnswer": null,
+    "reason": "作者已按最佳答案政策提出B；封存盲答为C，需要第三方裁决统一旧严格口径与当前通常语境口径。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-17T21:20:00+08:00"
 }

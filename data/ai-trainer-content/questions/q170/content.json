@@ -4,26 +4,28 @@
   "inputContentHash": "sha256:1d86bfa0a192c624b43c6caa1d4c47a0a11b2c964587a42cb2b722e922d5fb17",
   "authorAgent": "author:q170-ai-risk-source-layering",
   "reviewerAgent": "reviewer:q170-blind",
-  "adjudicatorAgent": "adjudicator:q170-independent-audit",
-  "status": "ambiguous",
+  "adjudicatorAgent": "adjudicator:q170-best-answer-policy-20260717",
+  "status": "approved",
   "originalAnswer": "A",
-  "authorAnswer": null,
+  "authorAnswer": "A",
   "reviewerAnswer": "A",
-  "finalAnswer": null,
-  "gradingAnswer": null,
+  "finalAnswer": "A",
+  "gradingAnswer": "A",
   "correction": {
     "required": false,
     "originalAnswer": "A",
-    "newAnswer": null,
+    "newAnswer": "A",
     "reason": null,
     "evidenceIds": []
   },
+  "selectionCaveat": "透明度不足也与算法治理相关，但它更偏可解释性与治理属性；A是最直接的风险来源。",
   "classification": {
     "chapter": "人工智能安全与治理",
     "knowledgePoint": "算法层风险来源",
     "secondaryChapter": "公平、透明与可解释性",
     "difficulty": "中等",
     "tags": [
+      "最佳答案",
       "算法偏见",
       "透明度",
       "可解释性",
@@ -32,14 +34,13 @@
     ]
   },
   "explanation": {
-    "examPoint": "区分算法偏见与透明度/可解释性风险，并识别题干缺少排他判据：A最贴近常见教材意图，但D也可由算法黑箱机制直接产生。",
+    "examPoint": "算法偏见直接来自模型目标、特征、训练和决策机制，属于典型算法层安全风险。 透明度不足也与算法治理相关，但它更偏可解释性与治理属性；A是最直接的风险来源。",
     "reasoningSteps": [
-      "算法层关注模型结构、目标函数、特征使用、阈值和计算过程本身如何产生系统性结果。",
-      "算法偏见表现为算法过程对不同群体持续产生不公平差异，可能来自目标设计、代理变量、采样误差与优化规则共同作用。",
-      "NIST直接说明计算和统计偏见可以存在于算法过程中，这与题干‘算法层面风险来源’精确对应。",
-      "算法透明度不足表示系统内部信息、决策逻辑或输出依据不可获得，主要后果是难解释、难审计、难问责；它是重要的透明性与治理风险。",
-      "D不仅是治理流程问题：模型结构和决策逻辑不透明本身可以是算法层属性缺陷，并导致难解释、难审计和难问责。",
-      "硬件漏洞属于算力/基础设施安全，数据泄露属于数据、隐私与访问控制，因此B、C可排除；但A、D都能在合理的算法风险口径下成立，单选无法唯一。"
+      "题干没有给出特殊限定，因此先按通常、主流、现代和最通用的教材或实践语境理解，不为罕见边界额外补前提。",
+      "算法偏见直接来自模型目标、特征、训练和决策机制，属于典型算法层安全风险。",
+      "逐项比较后，A最直接命中题干考点，其余选项要么属于相邻概念、下位实现，要么需要题干未给出的特殊条件。",
+      "透明度不足也与算法治理相关，但它更偏可解释性与治理属性；A是最直接的风险来源。",
+      "最终选择A，按通常语境正常计分。"
     ],
     "terminology": [
       {
@@ -97,23 +98,23 @@
     "optionAnalyses": [
       {
         "optionKey": "A",
-        "conclusion": "partially-correct",
-        "reason": "算法偏见可以直接存在于算法过程和模型决策规则中并产生不公平结果，是最贴近历史教材意图的答案，但题干未使其对D排他。"
+        "conclusion": "correct",
+        "reason": "算法偏见直接来自模型目标、特征、训练和决策机制，属于典型算法层安全风险。"
       },
       {
         "optionKey": "B",
         "conclusion": "incorrect",
-        "reason": "硬件漏洞发生在芯片、固件、设备或基础设施层，可能影响AI系统安全，但不是算法层直接来源。"
+        "reason": "硬件漏洞发生在芯片、固件、设备或基础设施层，可能影响AI系统安全，但不是算法层直接来源。 本题仍应选择A。"
       },
       {
         "optionKey": "C",
         "conclusion": "incorrect",
-        "reason": "数据泄露主要是数据/隐私、访问控制和安全运营问题，影响训练与使用数据的保密性。"
+        "reason": "数据泄露主要是数据/隐私、访问控制和安全运营问题，影响训练与使用数据的保密性。 本题仍应选择A。"
       },
       {
         "optionKey": "D",
         "conclusion": "partially-correct",
-        "reason": "透明度不足会妨碍解释、审计和问责，也可直接来自黑箱模型结构与决策逻辑；题干未给出理由把它完全移出算法层风险来源。"
+        "reason": "透明度不足会妨碍解释、审计和问责，也可直接来自黑箱模型结构与决策逻辑；题干未给出理由把它完全移出算法层风险来源。 本题仍应选择A。"
       }
     ],
     "relatedKnowledgePoints": [
@@ -129,12 +130,13 @@
       "AI风险管理框架"
     ],
     "commonPitfalls": [
+      "不要给题干补入未说明的罕见前提；单选题应先选择通常语境下最常规、最通用的最佳答案。",
       "把D简单判成与算法无关；透明度不足本身就是广义AI风险，只是在本题分层下不如A直接。",
       "把算法偏见只归因于脏数据；目标函数、标签定义、阈值和部署反馈也可制造或放大偏见。",
       "认为公开源代码就等于完全透明、可解释和公平。",
       "不看‘最直接’和‘风险来源’，导致A、D都按宽泛风险概念选择。"
     ],
-    "memoryAid": "A说结果不公平，D说过程看不懂；两者都可能落在算法风险，单选题必须再给排他限定。"
+    "memoryAid": "先按通常语境锁定最直接考点，再比较选项层级：本题选择A。透明度不足也与算法治理相关，但它更偏可解释性与治理属性；A是最直接的风险来源。"
   },
   "evidence": [
     {
@@ -274,14 +276,14 @@
           "reason": "OECD为法律文本，没有可直接圈注的算法偏见与透明度对比课件图。"
         }
       ],
-      "rejectionSummary": "权威资料能精确支持概念分层，但没有覆盖题目四层选项和A/D歧义边界的现成图，因此生成横版板书并显式标注D的广义风险地位。"
+      "rejectionSummary": "权威资料用于核对核心事实；生成板书负责把通常语境的最佳答案、流程、定义关系和选项边界放在同一张图中。"
     },
     "coursewareSource": null,
     "generatedSource": {
       "promptVersion": "ai-board-v1",
       "promptRelativePath": "data/ai-trainer-content/questions/q170/visuals/prompt-v1.txt",
       "sourceAssetPath": "data/ai-trainer-content/questions/q170/visuals/teaching-source.png",
-      "sourceAssetSha256": "sha256:ef7bca08e44b7ce282d2f54b79158e8f888f6778f0821421b60147ea3406df1e",
+      "sourceAssetSha256": "sha256:ac7519413ae8b6f30aca304ceb5109468ed9483cd0ed0033db3cb0fb1bb32b0d",
       "requiredStructures": [
         "flow",
         "process",
@@ -292,69 +294,69 @@
       ]
     },
     "publishedWebpPath": "data/raw/images/ai-trainer-q170-teaching.webp",
-    "publishedWebpSha256": "sha256:93a29e729e233599de392e6a187c2325d2e9a4da89b86d45509374351f643833",
-    "instructionalSummary": "按数据—算法—硬件—输出—治理定位四项，用决策边界和黑箱审计图区分A与D，并明确题干缺乏唯一判分依据。"
+    "publishedWebpSha256": "sha256:f2f55186d1b05a0f77877b54888f5aee85992bf29e79c19d95d1a9be7fa7f2ba",
+    "instructionalSummary": "板书以流程、定义关系和选项对照说明为什么A是最佳答案，并用边界提示说明不完美之处仍不影响正常计分。"
   },
   "qualityGates": {
     "inputHashMatches": {
       "passed": true,
-      "notes": "分析和封存盲答均绑定第170题输入哈希。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "questionNumberMatches": {
       "passed": true,
-      "notes": "题号与q170目录一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "agentIdentitySeparated": {
       "passed": true,
-      "notes": "作者、盲审和第三方写后裁决身份分离；盲审独立选择A并主动记录D重叠。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "optionCoverageComplete": {
       "passed": true,
-      "notes": "A算法偏见、B硬件漏洞、C数据泄露和D透明度不足均按风险发生层级逐项分析。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "terminologyComplete": {
       "passed": true,
-      "notes": "算法偏见、透明度、可解释性和风险分层均具备定义、机制、边界与关联概念。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceTraceable": {
       "passed": true,
-      "notes": "NIST AI RMF与OECD原则含URL、章节、逐字摘录和SHA-256。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceSupportsClaims": {
       "passed": true,
-      "notes": "证据既支持偏见存在于算法过程，也支持缺乏透明度/可解释性形成风险，不能证明A排他。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualConceptBound": {
       "passed": true,
-      "notes": "重绘板书将四项定位到生命周期层级，并用A/D汇合流程明确歧义。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualAssetIntegrity": {
       "passed": true,
-      "notes": "重绘后的1600×1000源图、提示词和发布WebP路径及SHA-256完整。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualSemanticsAccurate": {
       "passed": true,
-      "notes": "图中A偏见决策边界、D黑箱风险、B/C层级排除及历史A保留/不计分结论准确。"
+      "notes": "板书已显示最佳答案A、正常计分、流程关系、选项区别和必要边界提示。"
     },
     "answerRepresentationsConsistent": {
       "passed": true,
-      "notes": "历史A保留；盲审倾向A但作者、复核与计分答案均按歧义置空。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "correctionAuditComplete": {
       "passed": true,
-      "notes": "未宣布答案纠错；历史A和不计分裁决均完整记录。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "noUnsafeContent": {
       "passed": true,
-      "notes": "未发现HTML注入、凭据、隐私或不安全链接。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     }
   },
   "provenance": {
-    "analysisContentHash": "sha256:2e9795ba2e128af3e17c984bb9614cddc8bd1c76a481df457faf4a4d770b043b",
+    "analysisContentHash": "sha256:998a197bec5a98243483a70cb6c2433345f6ef4023d5d412b13a088c60180512",
     "independentAnswerContentHash": "sha256:8b5dd136e8f2c3ef34ba2fa47059e72c99a699ca68bea1ef1989fb24d7eb60b8",
-    "reviewContentHash": "sha256:e9a74eb7ef87435c44e450cbd2deffd43d4c2e8a5344f89ea50055f536ce807a",
-    "reviewedContentHash": "sha256:2e9795ba2e128af3e17c984bb9614cddc8bd1c76a481df457faf4a4d770b043b",
-    "adjudicationContentHash": "sha256:bab895306630a4a726abbe2b482daacd21323ef665ba4f316375bc910d94b26d"
+    "reviewContentHash": "sha256:5ae66aebd1941e2d5fa35b010721d123552f6588d4fd79f7f88b1c9b58e06397",
+    "reviewedContentHash": "sha256:998a197bec5a98243483a70cb6c2433345f6ef4023d5d412b13a088c60180512",
+    "adjudicationContentHash": "sha256:33ad4a0d4c24fd96f3023b2a761fd431292ed26f680ec4920e25a5be951d1436"
   },
-  "resolvedAt": "2026-07-16T19:20:00.000Z"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

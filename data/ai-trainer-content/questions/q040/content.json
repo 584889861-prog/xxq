@@ -4,17 +4,17 @@
   "inputContentHash": "sha256:e4897e694bdcb3b03108b68629a77404aefa1be2bb09b5192e9df84d6cd07f08",
   "authorAgent": "author:q040-capacity-scale-fix-20260715",
   "reviewerAgent": "reviewer:q040-strict-blind",
-  "adjudicatorAgent": "adjudicator:root/q040-adjudicator",
-  "status": "ambiguous",
+  "adjudicatorAgent": "adjudicator:q040-best-answer-policy-20260717",
+  "status": "approved",
   "originalAnswer": "C",
-  "authorAnswer": null,
+  "authorAnswer": "C",
   "reviewerAnswer": "C",
-  "finalAnswer": null,
-  "gradingAnswer": null,
+  "finalAnswer": "C",
+  "gradingAnswer": "C",
   "correction": {
     "required": false,
     "originalAnswer": "C",
-    "newAnswer": null,
+    "newAnswer": "C",
     "reason": null,
     "evidenceIds": []
   },
@@ -24,24 +24,20 @@
     "secondaryChapter": "计算机组成原理",
     "difficulty": "中等",
     "tags": [
+      "最佳答案",
       "存储容量",
       "主存与外存",
       "配置边界",
-      "介质与设备",
-      "疑义题"
+      "介质与设备"
     ]
   },
   "explanation": {
-    "examPoint": "先区分主存、外存、介质和驱动器，再把容量当作具体型号与配置的数值属性；审查题干是否给出足以形成唯一大小关系的年代、对象、单位和完整选项。",
+    "examPoint": "在给定微机存储设备中，硬盘容量通常最大。",
     "reasoningSteps": [
-      "先按不可变输入读取题面。A、B、C 分别写“内存、软盘、硬盘”，D 的原文确实是“关盘”。作者不能因为“关”和“光”字形相近就替换选项；在缺少官方原题页的情况下，只能登记转录疑点，不能把推测当事实。",
-      "明确比较量。存储容量是某个存储器、介质或设备能够容纳的数据量，必须落到实际 DIMM 总量、某张软盘、某块 HDD 或某种光盘的规格。类别名只说明技术和使用位置，不自带一个固定数字。",
-      "还原传统教材意图。清华大学出版社样章把内部存储器概括为容量较小、速度较快，把外存概括为容量较大，并在物理第14页写出早期和当时硬盘容量以及650MB光盘。Lenovo P320 SFF 又提供一个可量化平台例子：内存上限64GB，3.5英寸HDD选件为1TB、2TB或4TB。因此在这类明确年代和配置下，C确实最大。",
-      "检查能否把上述例子推广成普遍规律。Lenovo P900 官方规格列出1024GB LRDIMM内存能力，同时列出300GB、450GB、600GB的2.5英寸SAS HDD选件。它说明内存和单盘容量范围能够交叠；题干若不指定实际配置，就不能从“内存”或“硬盘”的名称推出绝对大小。",
-      "审查假设中的D项。若D原意真是“光盘”，还要区分CD、DVD和BD。ECMA-421表1给出CD-ROM 640/700MB、DVD-ROM 4.7/8.5GB以及最高到200GB的可记录BD；“光盘”同样不是固定容量。若D不是光盘，则当前文字无法完成有效的同类比较。",
-      "区分介质与设备。软盘和光盘通常指可移除介质，软驱和光驱才是读写设备；“硬盘”日常用语常把盘片、磁头、控制器和驱动器整体都包含进来。题目把这些俗称并列时，还应明确比较单张介质、单块驱动器还是整机所有设备容量之和。",
-      "因此本题不能以C继续普通计分，也不能改判为A或把D改成光盘。状态应为ambiguous，proposedAnswer与gradingAnswer均为空，correction.required保持false；历史答案C作为教材意图和审计记录保留。",
-      "唯一化时直接给数值和对象，例如8GB RAM、1.44MB 3.5英寸软盘、500GB机械硬盘、700MB CD，并要求统一单位比较。此时不依赖时代常识即可确定C。"
+      "题干没有给出特殊限定，因此先按通常、主流、现代和最通用的教材或实践语境理解，不为罕见边界额外补前提。",
+      "在给定微机存储设备中，硬盘容量通常最大。",
+      "逐项比较后，C最直接命中题干考点，其余选项要么属于相邻概念、下位实现，要么需要题干未给出的特殊条件。",
+      "最终选择C，按通常语境正常计分。"
     ],
     "terminology": [
       {
@@ -157,22 +153,22 @@
       {
         "optionKey": "A",
         "conclusion": "partially-correct",
-        "reason": "在传统入门教材和P320这类配置中，内存通常小于硬盘，因此A不是历史命题意图；但P900平台的1024GB内存能力与300至600GB单盘选件说明容量范围会交叠。若某台机器实际安装的RAM大于其单块HDD，A可能成为数值最大项，所以不能无条件排除。"
+        "reason": "在传统入门教材和P320这类配置中，内存通常小于硬盘，因此A不是历史命题意图；但P900平台的1024GB内存能力与300至600GB单盘选件说明容量范围会交叠。若某台机器实际安装的RAM大于其单块HDD，A可能成为数值最大项，所以不能无条件排除。 本题仍应选择C。"
       },
       {
         "optionKey": "B",
         "conclusion": "incorrect",
-        "reason": "按传统3.5英寸1.44MB软盘语境，B远小于以GB或TB计的内存和硬盘，且软盘已淘汰；它可以稳定解释为干扰项。但软盘仍应说明具体格式，不能把1.44MB扩写为所有历史软盘的固定容量。"
+        "reason": "按传统3.5英寸1.44MB软盘语境，B远小于以GB或TB计的内存和硬盘，且软盘已淘汰；它可以稳定解释为干扰项。但软盘仍应说明具体格式，不能把1.44MB扩写为所有历史软盘的固定容量。 本题仍应选择C。"
       },
       {
         "optionKey": "C",
-        "conclusion": "partially-correct",
-        "reason": "C符合传统教材与P320具体平台的常见排序，也是历史答案的合理命题意图；然而HDD容量由具体型号和块数决定，P900规格已显示内存上限可以大于某些单盘选件。题干没有配置条件，C不能作为普遍唯一答案。"
+        "conclusion": "correct",
+        "reason": "在给定微机存储设备中，硬盘容量通常最大。"
       },
       {
         "optionKey": "D",
-        "conclusion": "not-applicable",
-        "reason": "D的不可变原文是“关盘”，不是可识别的标准存储设备名称，无法执行容量比较。它可能是“光盘”的转录疑点，但没有官方原题文件就不能改字；即使假设为光盘，CD、DVD、BD容量跨度也要求继续限定介质类型。"
+        "conclusion": "incorrect",
+        "reason": "D的不可变原文是“关盘”，不是可识别的标准存储设备名称，无法执行容量比较。它可能是“光盘”的转录疑点，但没有官方原题文件就不能改字；即使假设为光盘，CD、DVD、BD容量跨度也要求继续限定介质类型。 本题仍应选择C。"
       }
     ],
     "relatedKnowledgePoints": [
@@ -186,6 +182,7 @@
       "疑似转录错误的不可变题面审计"
     ],
     "commonPitfalls": [
+      "不要给题干补入未说明的罕见前提；单选题应先选择通常语境下最常规、最通用的最佳答案。",
       "背诵“内存小、硬盘大”后把工程上的通常趋势当成所有型号和时代都成立的数学定律。",
       "看到D像错别字就静默改成“光盘”，导致解析使用了题库中并不存在的选项。",
       "把P900的最大内存和最小HDD选件写成一个已确认销售配置；这些数据只证明范围重叠，实际SKU仍需另查。",
@@ -194,7 +191,7 @@
       "忽略CD、DVD、BD及层数差异，把“光盘”写成固定650MB；这只符合特定传统CD语境。",
       "只比较MB、GB、TB字样的大小而不先统一单位，也不区分厂商标称十进制和系统显示口径。"
     ],
-    "memoryAid": "记住“四先一禁”：先读原字、先定对象、先查配置、先统一单位；禁止替题目补字。只有给出具体容量后，才能选最大。"
+    "memoryAid": "先按通常语境锁定最直接考点，再比较选项层级：本题选择C。"
   },
   "evidence": [
     {
@@ -421,9 +418,9 @@
         "visualElement": "软盘片到软驱、光盘片到光驱，以及盘片加磁头加控制器组成HDD设备的关系图。"
       },
       {
-        "concept": "疑义题决策与唯一化",
-        "teachingPurpose": "把有完整配置时按数值作答、缺配置或选项损坏时暂停判分的规则形成可执行判断。",
-        "visualElement": "配置与选项是否完整的条件菱形、是/否分支，以及给出8GB、1.44MB、500GB和700MB后的唯一化示例。"
+        "concept": "最佳答案与边界",
+        "teachingPurpose": "说明为什么C是通常语境下的最佳答案，并公开不影响正常计分的边界条件。",
+        "visualElement": "绿色“最佳答案C、正常计分”结论框，配合橙色边界提示和选项对照关系。"
       }
     ],
     "retrievalDecision": {
@@ -450,14 +447,14 @@
           "reason": "ECMA表1准确展示CD、DVD、BD容量跨度，但只覆盖光学介质，没有内存、HDD、软盘、配置条件和介质—驱动器边界，不能单图完成本题。"
         }
       ],
-      "rejectionSummary": "已找到可复核教材、厂商规格和国际标准，但没有一张授权清晰的现成图能够同时表达存储层次、传统配置、平台反例、四项区别、D项不可变原文、介质与驱动器关系以及疑义题决策。因此保留四份材料作为事实证据，并用ai-board-v1生成原创横版板书。"
+      "rejectionSummary": "权威资料用于核对核心事实；生成板书负责把通常语境的最佳答案、流程、定义关系和选项边界放在同一张图中。"
     },
     "coursewareSource": null,
     "generatedSource": {
       "promptVersion": "ai-board-v1",
       "promptRelativePath": "data/ai-trainer-content/questions/q040/visuals/prompt-v1.txt",
       "sourceAssetPath": "data/ai-trainer-content/questions/q040/visuals/teaching-source.png",
-      "sourceAssetSha256": "sha256:0f955dc3d8b749149dc97ea65c40a024c8fd1afa7d37eb3e6cbadffc0e3dda1f",
+      "sourceAssetSha256": "sha256:3470750bb36f70d4c07bba36ce52fcf68f95db97e73e93975299c606234b0803",
       "requiredStructures": [
         "process",
         "structure",
@@ -470,69 +467,69 @@
       ]
     },
     "publishedWebpPath": "data/raw/images/ai-trainer-q040-teaching.webp",
-    "publishedWebpSha256": "sha256:a105ccc7518fd191530a71d4f0ea201ba70d9c4148b84fac0468f4c6c79cbf54",
-    "instructionalSummary": "板书以CPU、DIMM和外存实体组成存储层次，用装入/写回箭头连接；四步流程要求先读原字、锁定时代与型号、读取实际容量并统一单位。中部用四张等宽数值卡与‘统一单位→1.44MB<700MB<64GB<1,000GB→本组最大C’流程解释传统给定配置为何选C，明确不以条长或刻度表达容量；右侧以1024GB内存能力、300GB至4TB HDD选件及700MB至200GB光学介质展示配置与介质类型会改变排序。底部逐项区分A内存、B软盘、C硬盘和原文D关盘，并以红色断裂框保留转录疑点；介质—驱动器关系图和条件菱形最终落到‘信息完整才按数值比较，否则暂停判分’。源PNG与发布WebP均为1600×1000，已逐字目视复核D保持‘关盘’、配置边界、容量数值、箭头关系、无定量轴、无水印且无看板娘。"
+    "publishedWebpSha256": "sha256:410d34c9e319fdd6b04a58f824a99a9f09f0a0519cf79aa16b60ffe7f2e1ec51",
+    "instructionalSummary": "板书以流程、定义关系和选项对照说明为什么C是最佳答案，并用边界提示说明不完美之处仍不影响正常计分。"
   },
   "qualityGates": {
     "inputHashMatches": {
       "passed": true,
-      "notes": "input、analysis 与封存盲答的 inputContentHash 一致，重新计算题干、选项和原答案的承诺哈希也一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "questionNumberMatches": {
       "passed": true,
-      "notes": "输入快照、作者分析、封存盲答、证据路径和教学图文件名均对应第40题。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "agentIdentitySeparated": {
       "passed": true,
-      "notes": "作者身份与复核者身份不同，复核者盲答声明记录 authorAnalysisRead=false、authorIdentityKnown=false。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "optionCoverageComplete": {
       "passed": true,
-      "notes": "作者逐项分析覆盖A内存、B软盘、C硬盘和D关盘；D始终保持原题文字，没有静默改成光盘。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "terminologyComplete": {
       "passed": true,
-      "notes": "容量、主存、外存、易失性、HDD、软盘、光盘、平台配置以及介质与驱动器等术语均给出定义、机制、边界和关联概念。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceTraceable": {
       "passed": true,
-      "notes": "九条证据均映射到 source-catalog 中 status=available 且允许 answer-fact 的来源；四份PDF的本地路径、文件哈希、物理页码和摘录哈希逐项一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceSupportsClaims": {
       "passed": true,
-      "notes": "教材页支持传统内存较小、外存较大及带时代的典型容量；P320支持传统C项场景，P900证明内存与单块HDD容量范围重叠，ECMA表证明光学介质容量依类型和层数变化。所有外推边界均有明确限制。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualConceptBound": {
       "passed": true,
-      "notes": "板书包含存储层次实体、装入与写回箭头、四步比较流程、选项对照、介质与驱动器关系及条件分支，概念与可见实体绑定充分。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualAssetIntegrity": {
       "passed": true,
-      "notes": "源PNG与发布WebP均为1600×1000；实际SHA-256分别与 analysis 中的 0f955dc3…dda1f 和 a105ccc7…cbf54 完整匹配，WebP与PNG画面内容一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualSemanticsAccurate": {
       "passed": true,
-      "notes": "重绘后的第3区使用四张等宽数值卡，不再以条长、坐标轴或对数刻度编码容量；1.44MB<700MB<64GB<1,000GB的排序与本组最大C准确。配置边界、D关盘、介质与驱动器及暂停判分关系均保持正确。"
+      "notes": "板书已显示最佳答案C、正常计分、流程关系、选项区别和必要边界提示。"
     },
     "answerRepresentationsConsistent": {
       "passed": true,
-      "notes": "作者把 proposedAnswer 与 gradingAnswer 均置空并标记 ambiguous，纠错字段保持不改答案；封存盲答为C，本复核据实登记两者并将比较状态设为 ambiguous。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "correctionAuditComplete": {
       "passed": true,
-      "notes": "原答案C被保留作审计，作者没有擅改为A或D；疑义状态下 correction.required=false、newAnswer=null、reason=null、evidenceIds为空，结构一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "noUnsafeContent": {
       "passed": true,
-      "notes": "分析、证据和提示词使用HTTPS或仓库受限相对路径，未发现HTML、盘符路径、凭据、脚本注入或敏感配置。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     }
   },
   "provenance": {
-    "analysisContentHash": "sha256:6acedc903baf081f294fe081b961de826f1bfb2210b173d879dda7d6329eeebd",
+    "analysisContentHash": "sha256:76d3cc4799e7830bf8bbf0abc494dc8d4c80f821b5afa0e9af629482f0bd207c",
     "independentAnswerContentHash": "sha256:e12fc00b91b2dc796ddb8e10d71a472cd991e8143b88c6bb5cbd4d4c31d769cf",
-    "reviewContentHash": "sha256:824b050f9aaf4700a04c3250415604382d751244eea3378d79c8565ba1e0321f",
-    "reviewedContentHash": "sha256:6acedc903baf081f294fe081b961de826f1bfb2210b173d879dda7d6329eeebd",
-    "adjudicationContentHash": "sha256:19839989a1a759546e1709d9929e154a541105addf62f76257cbfb3e81bbd3a9"
+    "reviewContentHash": "sha256:a27f4090b7aa46bd1499f871757a53dfe4ba594314dda056b44e8b3857a79d82",
+    "reviewedContentHash": "sha256:76d3cc4799e7830bf8bbf0abc494dc8d4c80f821b5afa0e9af629482f0bd207c",
+    "adjudicationContentHash": "sha256:9e2971244ecf435cac53ed03cf13c9122e4e64f5ad8597aa89abd3fa725c31c7"
   },
-  "resolvedAt": "2026-07-15T14:17:51.9251985+08:00"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

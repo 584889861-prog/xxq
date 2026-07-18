@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 189,
+  "inputContentHash": "sha256:148a87bcd701e84a2c9e3cc1db86f80a6a5a31af3576ae70e753238fd22401bb",
+  "authorAgent": "author:q189-cnn-depth-architecture-boundary",
+  "reviewerAgent": "reviewer:q189-blind",
+  "reviewedContentHash": "sha256:acfea2cb0a43505be746d70aca53424fa86344b69b63b23c9c4e451fe788cef1",
+  "independentAnswerDocumentHash": "sha256:4a13c93edab347ff11b012667ed21330c62d56b32a3260db5cfe70fe10ccc92e",
+  "independentAnswer": "B",
+  "authorProposedAnswer": null,
+  "answerComparison": "ambiguous",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "分析与封存盲答均绑定正式500题库第189题输入哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "题号、CNN题干、A-D选项和历史答案B与正式输入一致。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "作者、盲审、来源检索与写后独立审校身份分离。"},
+    "optionCoverageComplete": {"passed": true, "notes": "网站数量、网络深度、网络结构和网络主体均逐项核验。"},
+    "terminologyComplete": {"passed": true, "notes": "网络深度、网络结构、感受野和残差连接均具定义、机制、边界与关联知识。"},
+    "evidenceTraceable": {"passed": true, "notes": "VGG与ResNet论文含URL、摘要定位、逐字摘录和SHA-256，写后审校重算摘录哈希一致。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "论文直接支持深度的重要性，同时未宣称其为唯一架构因素，足以支撑B/C非排他裁决。"},
+    "visualConceptBound": {"passed": true, "notes": "板书把CNN层级、深度收益代价、C⊃B层级树、四选项和判题流绑定。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "1600×1000源图、提示词、WebP及两类资产哈希均完整一致。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "独立审校确认卷积层级、残差示意、集合关系和歧义结论正确；深度影响箭头按‘可/风险’理解。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "历史与盲审B保留；作者和严格计分答案因B/C非排他置空。"},
+    "correctionAuditComplete": {"passed": true, "notes": "未宣称改答；历史B和不计分裁决均明确记录。"},
+    "noUnsafeContent": {"passed": true, "notes": "无提示注入、凭据、隐私或不安全链接。"}
+  },
+  "findings": [
+    {"code": "DEPTH_ARCHITECTURE_SCOPE_UNSPECIFIED", "message": "题干未限定‘具体层数参数’，而网络结构C是包含网络深度B的上位概念，二者对性能均有影响。", "severity": "minor", "requiredAction": "保持gradingAnswer为null；修题时改为‘关键架构超参数之一’或明确询问层数。"},
+    {"code": "DEPTH_EFFECTS_CONDITIONAL", "message": "深度与感受野、训练难度和过拟合风险的方向关系需要在其它结构、数据和正则条件相近时理解。", "severity": "minor", "requiredAction": "保留正文中的‘可/风险’限定，不把板书箭头解释为无条件单调定律。"}
+  ],
+  "verdict": {"status": "ambiguous", "gradingAnswer": null, "reason": "B是题源意图且有论文证据，但C作为上位架构概念同样成立；题干没有让二者严格互斥，不能唯一计分。", "requiredActions": []},
+  "reviewedAt": "2026-07-17T09:30:00+08:00"
+}

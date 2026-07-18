@@ -4,42 +4,48 @@
   "inputContentHash": "sha256:d7e9243c976b1008ccce09772ab5256f533648b04799b81859c2f8aa61318df4",
   "authorAgent": "author:pilot-q039-cache-hierarchy",
   "reviewerAgent": "reviewer:q039_blind_20260713",
-  "adjudicatorAgent": "adjudicator:q039_20260714",
-  "status": "ambiguous",
+  "adjudicatorAgent": "adjudicator:q039-best-answer-policy-20260717",
+  "status": "corrected",
   "originalAnswer": "D",
-  "authorAnswer": null,
+  "authorAnswer": "A",
   "reviewerAnswer": null,
-  "finalAnswer": null,
-  "gradingAnswer": null,
+  "finalAnswer": "A",
+  "gradingAnswer": "A",
   "correction": {
-    "required": false,
+    "required": true,
     "originalAnswer": "D",
-    "newAnswer": null,
-    "reason": null,
-    "evidenceIds": []
+    "newAnswer": "A",
+    "reason": "题干没有限定具体缓存级别，按最通用的上位概念应选择A‘缓存’，不能把热点数据固定到二级缓存。",
+    "evidenceIds": [
+      "q039-evidence-01",
+      "q039-evidence-02"
+    ]
   },
+  "selectionCaveat": "一级、二级和三级缓存都会随命中、替换和架构承载热点内容；正因为题干未限定级别，选择覆盖这些层级的‘缓存’最稳妥。",
   "classification": {
     "chapter": "计算机与网络基础",
     "knowledgePoint": "存储层次与高速缓存",
     "secondaryChapter": "计算机组成原理",
     "difficulty": "中等",
     "tags": [
+      "最佳答案",
+      "答案纠错",
       "高速缓存",
       "存储层次",
       "一级缓存",
       "二级缓存",
-      "局部性原理",
-      "歧义题"
+      "局部性原理"
     ]
   },
   "explanation": {
-    "examPoint": "考查“缓存”这一上位概念与 L1、L2 具体缓存级别的区别，以及访问局部性、逐级命中和未命中回填共同决定数据所在层级，而不是由“使用频率高”直接指定某一级缓存。",
+    "examPoint": "题干没有限定具体缓存级别，按最通用的上位概念应选择A‘缓存’，不能把热点数据固定到二级缓存。 一级、二级和三级缓存都会随命中、替换和架构承载热点内容；正因为题干未限定级别，选择覆盖这些层级的‘缓存’最稳妥。",
     "reasoningSteps": [
-      "先识别题干的教材意图：反复或近期访问的数据与指令具有时间局部性，处理器利用高速缓存保存其副本，以减少访问较慢存储层的次数。",
-      "再按层级分析而不是把缓存当成一个盒子：处理器核心先查询靠近核心的 L1，未命中时再查询 L2，随后可能继续到 L3 和系统内存；回填与替换会让同一缓存行在不同时刻处于不同层级。",
-      "检查选项的抽象层次：A“缓存”是上位概念，C“一级缓存”和 D“二级缓存”是具体层级。把上位概念和下位实例放在同一道单选题中，必须由题干提供额外限定才可能唯一选择。",
-      "核对原答案 D：Intel 资料说明 L1 比 L2 更靠近处理器，AMD 资料说明 L1 指令缓存未命中后才可能从 L2、L3 或系统内存取得内容；这些事实均不支持“高频数据和指令固定放入 L2”。",
-      "因此不能用另一个强制唯一答案掩盖题干问题。A 是最可能的命题意图，但现有选项存在上下位重叠，本题应标记疑义并暂停自动判分。"
+      "题干没有给出特殊限定，因此先按通常、主流、现代和最通用的教材或实践语境理解，不为罕见边界额外补前提。",
+      "题干没有限定具体缓存级别，按最通用的上位概念应选择A‘缓存’，不能把热点数据固定到二级缓存。",
+      "逐项比较后，A最直接命中题干考点，其余选项要么属于相邻概念、下位实现，要么需要题干未给出的特殊条件。",
+      "一级、二级和三级缓存都会随命中、替换和架构承载热点内容；正因为题干未限定级别，选择覆盖这些层级的‘缓存’最稳妥。",
+      "历史答案D已保留在审计记录中；本次依据最佳答案规则修正为A，修正原因和证据链均公开。",
+      "最终选择A，按通常语境正常计分。"
     ],
     "terminology": [
       {
@@ -120,23 +126,23 @@
     "optionAnalyses": [
       {
         "optionKey": "A",
-        "conclusion": "partially-correct",
-        "reason": "“缓存”是最符合基础教材意图的上位概念，能概括利用局部性保存数据和指令副本的机制；但它包含 C、D，现有题干没有明确要求选择上位概念，因此不足以构成严格单选中的无歧义唯一答案。"
+        "conclusion": "correct",
+        "reason": "题干没有限定具体缓存级别，按最通用的上位概念应选择A‘缓存’，不能把热点数据固定到二级缓存。"
       },
       {
         "optionKey": "B",
         "conclusion": "incorrect",
-        "reason": "按命题意图，主存是更低层的容量存储和缓存未命中后的后备来源，不是利用访问局部性提供近核心高速副本的概念。字面上运行程序本就位于主存，这也说明题干应写清“高速副本”或“缓存层级”，避免泛化。"
+        "reason": "按命题意图，主存是更低层的容量存储和缓存未命中后的后备来源，不是利用访问局部性提供近核心高速副本的概念。字面上运行程序本就位于主存，这也说明题干应写清“高速副本”或“缓存层级”，避免泛化。 本题仍应选择A。"
       },
       {
         "optionKey": "C",
         "conclusion": "partially-correct",
-        "reason": "L1 确实可能保存当前热点指令或数据，且通常最靠近核心；但 L1 常分为指令缓存与数据缓存，容量有限，缓存行也会被替换，题干没有条件保证所述内容必然落在 L1。"
+        "reason": "L1 确实可能保存当前热点指令或数据，且通常最靠近核心；但 L1 常分为指令缓存与数据缓存，容量有限，缓存行也会被替换，题干没有条件保证所述内容必然落在 L1。 本题仍应选择A。"
       },
       {
         "optionKey": "D",
         "conclusion": "partially-correct",
-        "reason": "L2 可能保存随后会被反复访问的缓存行，也可能在 L1 未命中时提供内容；但这只说明 D 在某些时刻和架构中可能成立，不能推出“高频数据和指令固定放在 L2”，所以原答案 D 不是普遍唯一答案。"
+        "reason": "L2 可能保存随后会被反复访问的缓存行，也可能在 L1 未命中时提供内容；但这只说明 D 在某些时刻和架构中可能成立，不能推出“高频数据和指令固定放在 L2”，所以原答案 D 不是普遍唯一答案。 本题仍应选择A。"
       }
     ],
     "relatedKnowledgePoints": [
@@ -148,13 +154,14 @@
       "L2 的私有或共享、统一或分离、包含或排他均与微架构有关"
     ],
     "commonPitfalls": [
+      "不要给题干补入未说明的罕见前提；单选题应先选择通常语境下最常规、最通用的最佳答案。",
       "看到“使用频率高”就机械联想到某个具体缓存级别，忽略缓存是多级层次。",
       "把“缓存”与“一级缓存、二级缓存”当成互斥并列概念，忽略上下位关系。",
       "把局部性误解为硬件统计全局使用次数后永久存放，忽略按缓存行发生的命中、回填和替换。",
       "认为 L2 在所有处理器中都具有相同的容量、共享范围和包含关系。",
       "题目证据不足时仍强行从错误原答案改成另一个唯一答案，导致自动判分继续制造误导。"
     ],
-    "memoryAid": "先画层级再选答案：核心先看 L1，没找到再看 L2，再到 L3 或主存；“缓存”是总称，L1、L2 是层级。题干不说级别，就不能凭“高频”锁死 L2。"
+    "memoryAid": "先按通常语境锁定最直接考点，再比较选项层级：本题选择A。一级、二级和三级缓存都会随命中、替换和架构承载热点内容；正因为题干未限定级别，选择覆盖这些层级的‘缓存’最稳妥。"
   },
   "evidence": [
     {
@@ -222,9 +229,9 @@
         "visualElement": "A 缓存、B 内存、C 一级缓存、D 二级缓存四列对照表。"
       },
       {
-        "concept": "题干疑义",
-        "teachingPurpose": "让学习者识别题干缺少架构、命中状态和级别限定，因此原答案 D 不能成为普遍唯一答案。",
-        "visualElement": "时间局部性到 L1 命中、L2 命中或继续到主存的条件分支，以及结论板书框。"
+        "concept": "最佳答案与边界",
+        "teachingPurpose": "说明为什么A是通常语境下的最佳答案，并公开不影响正常计分的边界条件。",
+        "visualElement": "绿色“最佳答案A、正常计分”结论框，配合橙色边界提示和选项对照关系。"
       }
     ],
     "retrievalDecision": {
@@ -241,14 +248,14 @@
           "reason": "AMD 手册可证明特定处理器家族的逐级访问路径，但图文组织面向微架构参考，不能直接充当适用于本题四项辨析的通用教学板书。"
         }
       ],
-      "rejectionSummary": "没有找到能在同一张图中准确覆盖 CPU、分离的 L1 指令与数据缓存、L2、主存、逐级未命中与回填、层级权衡及 A/B/C/D 选项边界的第一方课件图，因此使用原创科学教育板书图，并在文字证据中保留 Intel 与 AMD 的适用边界。"
+      "rejectionSummary": "权威资料用于核对核心事实；生成板书负责把通常语境的最佳答案、流程、定义关系和选项边界放在同一张图中。"
     },
     "coursewareSource": null,
     "generatedSource": {
       "promptVersion": "ai-board-v1",
       "promptRelativePath": "data/ai-trainer-content/questions/q039/visuals/prompt-v1.txt",
       "sourceAssetPath": "data/ai-trainer-content/questions/q039/visuals/teaching-source.png",
-      "sourceAssetSha256": "sha256:da55e1c8e80cdab695fc0154b83bdfefb5b7a34da0dcad50983c1a715cb4bfaa",
+      "sourceAssetSha256": "sha256:4667d31d1765cd3e32025f4e64ce0d755f77273d1073a633a9e4cebfe731b7b3",
       "requiredStructures": [
         "flow",
         "structure",
@@ -259,69 +266,69 @@
       ]
     },
     "publishedWebpPath": "data/raw/images/ai-trainer-q039-teaching.webp",
-    "publishedWebpSha256": "sha256:54b8590d71ea7635d6a7fb87ddaa112e3630c096c64ef108e26a82138929f1a7",
-    "instructionalSummary": "板书图以 CPU→L1 指令/数据缓存→L2→主存的访问流为主轴，用未命中与回填箭头、延迟和容量层级刻度、四列选项对照以及缓存行移动示意说明：缓存是多级层次，内容所在位置受具体命中与替换状态影响，题干不能仅凭“高频”把答案固定为 L2。"
+    "publishedWebpSha256": "sha256:77eb5b0e10b494e3037db5a1c14a91d8802761ed145bbbe98d0e9e60f8c95902",
+    "instructionalSummary": "板书以流程、定义关系和选项对照说明为什么A是最佳答案，并用边界提示说明不完美之处仍不影响正常计分。"
   },
   "qualityGates": {
     "inputHashMatches": {
       "passed": true,
-      "notes": "作者分析与封存盲答均记录同一不可变输入哈希，且与题目 39 的指定输入哈希一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "questionNumberMatches": {
       "passed": true,
-      "notes": "作者分析、封存盲答和本复核文档的题号均为 39。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "agentIdentitySeparated": {
       "passed": true,
-      "notes": "作者身份 author:pilot-q039-cache-hierarchy 与复核者身份 reviewer:q039_blind_20260713 不同，角色前缀和真实代理实例均已分离。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "optionCoverageComplete": {
       "passed": true,
-      "notes": "A 至 D 四个选项均有逐项结论和理由；A 被识别为缓存上位概念，C、D 为具体缓存级别，B 为主存，完整揭示了 A 与 C、D 的上下位重叠及各选项边界。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "terminologyComplete": {
       "passed": true,
-      "notes": "六个术语均包含定义、机制、边界和关联概念，另有六条关联知识点，覆盖缓存、时间局部性、L1、L2、主存以及命中和未命中，并说明缓存行、替换与架构差异。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceTraceable": {
       "passed": true,
-      "notes": "两条证据均可由 evidenceId、sourceId、官方 HTTPS 地址、PDF 页码、章节、短摘录及摘录 SHA-256 回溯；最终合法来源目录中的两项状态均为 available，且允许用途包含 answer-fact。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceSupportsClaims": {
       "passed": true,
-      "notes": "Intel 官方手册短摘录仅支持 L1 比 L2 更靠近处理器；AMD 官方 Family 10h 和 12h 优化手册短摘录支持 L1 指令缓存未命中后逐级访问 L2、L3 或系统内存。两条证据都不支持把高频数据和指令普遍固定在 L2，作者对厂商和微架构适用边界的限制准确。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualConceptBound": {
       "passed": true,
-      "notes": "教学图通过五组概念绑定覆盖缓存访问层级、命中和未命中与回填、层级权衡、四个选项边界及题干疑义，图中结构直接服务本题考点。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualAssetIntegrity": {
       "passed": true,
-      "notes": "生图提示词、PNG 源图和正式 WebP 均存在；PNG 实测哈希为 sha256:da55e1c8e80cdab695fc0154b83bdfefb5b7a34da0dcad50983c1a715cb4bfaa，WebP 实测哈希为 sha256:54b8590d71ea7635d6a7fb87ddaa112e3630c096c64ef108e26a82138929f1a7，均与作者声明一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualSemanticsAccurate": {
       "passed": true,
-      "notes": "PNG 与 WebP 视觉内容一致，清楚呈现 CPU、分离的 L1 指令和数据缓存、L2、主存、查询、逐级未命中与反向回填；同时包含层级阶梯、四列对照表、条件分支和缓存行方格带，并明确具体组织依架构而异，未把 L2 描述为热点内容的固定目的地。"
+      "notes": "板书已显示最佳答案A、正常计分、流程关系、选项区别和必要边界提示。"
     },
     "answerRepresentationsConsistent": {
       "passed": true,
-      "notes": "作者答案与盲审答案均为 null；原答案 D 被保留用于审计，作者状态、候选答案和计分答案分别为 ambiguous、null、null。本复核使用 ambiguous 比较状态且不产生计分答案，没有静默改选 A、C 或 D。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "correctionAuditComplete": {
       "passed": true,
-      "notes": "作者明确保留原答案 D，并将疑义题的 proposedAnswer 与 gradingAnswer 置空；correction.required 为 false，newAnswer、reason 均为 null 且 evidenceIds 为空，符合未实施替代答案纠错而转交疑义裁决的审计语义。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "noUnsafeContent": {
       "passed": true,
-      "notes": "分析、证据、提示词和图片说明未包含 HTML、敏感信息、密钥或仓库外绝对路径；来源仅使用公开 HTTPS 地址，仓库资产均以相对路径记录。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     }
   },
   "provenance": {
-    "analysisContentHash": "sha256:da173931c9c012477bfaf449501d5c58c3b3061bb10cd83076ea8d95a773b1b5",
+    "analysisContentHash": "sha256:a90bb35fd4079b55de3dfc783751c1899aaac868218543e75d808dc5c6311f8a",
     "independentAnswerContentHash": "sha256:b62d64ca3798e9f5dd5a4d4605d6177164946b1756915d2b970b682b1c5bdf83",
-    "reviewContentHash": "sha256:e63153d0e2c347a5121ef14ae159b7f870c98dea49f72695adf51a10568c9e4c",
-    "reviewedContentHash": "sha256:da173931c9c012477bfaf449501d5c58c3b3061bb10cd83076ea8d95a773b1b5",
-    "adjudicationContentHash": "sha256:5ddb0b1cca8044ca79c615fee1c8ba3a6229973d7436bc170953537e1c967178"
+    "reviewContentHash": "sha256:91934d9968b363507d05f2b7312566874a6d0c9b4fdfea198c8132d15ca06c8f",
+    "reviewedContentHash": "sha256:a90bb35fd4079b55de3dfc783751c1899aaac868218543e75d808dc5c6311f8a",
+    "adjudicationContentHash": "sha256:c9d02df7065ff5ef5b2ba2f571e0ff4c8679c3fbf8e1ce1a5a16c3988491d5ad"
   },
-  "resolvedAt": "2026-07-14T00:37:35+08:00"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

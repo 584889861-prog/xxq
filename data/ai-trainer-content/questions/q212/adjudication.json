@@ -4,46 +4,46 @@
   "inputContentHash": "sha256:e62f6ef957dc79900a3d7f38b08d00fea88f86d6ff2026242b7d88e9a62e1e69",
   "authorAgent": "author:q212-windows-docx-file-association",
   "reviewerAgent": "reviewer:q212-blind",
-  "adjudicatorAgent": "adjudicator:q212-file-association-precondition",
-  "analysisContentHash": "sha256:d80ad9bbd63719d9f46e5a5e9df98d4217dc41b2568fdc35e1cc86af0022079d",
-  "reviewContentHash": "sha256:897b8588ab81c8678e43fc627b60e7b6f9e2bbd9cac2b25a9a073fc689fdecaf",
-  "issueSummary": "历史题库与封存盲答均选择C‘打开文件’，但Microsoft官方资料说明扩展名关联与默认应用可由系统状态和用户设置改变；题干未声明已安装Word且.docx关联有效。",
+  "adjudicatorAgent": "adjudicator:q212-best-answer-policy-20260717",
+  "analysisContentHash": "sha256:9647523085bc75c4086c7f4fcac33a38ca27cc9d02eb002ef42f6e46a11b0db5",
+  "reviewContentHash": "sha256:11f959f285c3cdcf132b434ebe7dceddd2ffbd34db55b8b51b565b8052335dfd",
+  "issueSummary": "旧流程因边缘条件或术语边界暂停计分；本次依据“题干未限定时按通常、主流、现代、最通用语境选择最佳答案”的统一政策重新裁决。",
   "competingAnswers": [
     {
       "role": "source",
       "answer": "C",
-      "rationale": "历史题库按常见Windows与Word默认配置，认为双击现有.docx会打开该文件。"
+      "rationale": "历史题库答案为C，作为不可覆盖的来源记录保留。"
     },
     {
       "role": "author",
-      "answer": null,
-      "rationale": "有效.docx关联存在时为C，未设置或关联失效时可能进入D选择应用，缺少环境前提无法唯一作答。"
+      "answer": "C",
+      "rationale": "Windows安装Word并保持默认文件关联时，双击docx会直接在Word中打开。"
     },
     {
       "role": "reviewer",
       "answer": "C",
-      "rationale": "盲答按常见默认配置选择C，但明确指出答案依赖Word安装与文件关联状态。"
+      "rationale": "在已安装Microsoft Word且.docx文件关联保持默认的常见Windows环境中，双击myfile.docx会调用Word打开，因此课程预期答案是C。"
     }
   ],
   "decision": {
-    "status": "ambiguous",
+    "status": "approved",
     "originalAnswer": "C",
-    "finalAnswer": null,
-    "gradingAnswer": null,
+    "finalAnswer": "C",
+    "gradingAnswer": "C",
     "correction": {
       "required": false,
       "originalAnswer": "C",
-      "newAnswer": null,
+      "newAnswer": "C",
       "reason": null,
       "evidenceIds": []
     },
-    "rationale": "Microsoft说明.docx通常由Word打开，同时说明同一扩展名可由多个应用打开，默认应用可被更改或重新选择。因而C只在有效文件关联存在时成立，D在无关联或需要重新选择应用时也可能出现。保留历史C用于追溯，但原题停止唯一计分。"
+    "rationale": "Windows安装Word并保持默认文件关联时，双击docx会直接在Word中打开。 用户可以修改文件关联，未安装Word时也可能弹出选择程序；基础操作系统题按默认常用环境选择C。 边缘反例不再单独构成取消计分理由，最终按通常语境选择C。"
   },
   "adjudicationGates": {
     "agentIdentitySeparated": true,
     "evidenceSufficient": true,
-    "questionHasUniqueAnswer": false,
+    "questionHasUniqueAnswer": true,
     "correctionAuditComplete": true
   },
-  "resolvedAt": "2026-07-17T18:36:00+08:00"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

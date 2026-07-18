@@ -4,23 +4,46 @@
   "inputContentHash": "sha256:7dbe4a57029599b0d2f018e732e68b3e639e3bcbc35e65954458d4a683cbb4b8",
   "authorAgent": "author:q123-tensorflow-installation-20260716",
   "reviewerAgent": "reviewer:q123-zero-contact-blind-20260716",
-  "adjudicatorAgent": "adjudicator:q123-fresh-third-party-20260716",
-  "analysisContentHash": "sha256:b6fe23a8dd92f36e90b49563af38dcbef353533b8fbb036e04fb9f25bcfeecc6",
-  "reviewContentHash": "sha256:dce5632cfd8561117a288866307b17615033363743b7674cf4de0773b48e671b",
-  "issueSummary": "当前TensorFlow官方资料确认pip与Docker为官方安装路径，并明确仅正式发布到PyPI、不要用conda安装本体；Anaconda既可仅作环境管理后用pip，也可被题面理解为conda安装，因此C与D均可判为不属于，单选无唯一答案。",
+  "adjudicatorAgent": "adjudicator:q123-best-answer-policy-20260717",
+  "analysisContentHash": "sha256:98c2f2ff99fc49e39fbc51538bcb7dd8dba369d2a5bb52705d77ff8b6f90f5ba",
+  "reviewContentHash": "sha256:904772d0ca3ffc33e27a9409fd6dfbab41891387cc44d65830b5cc0d4dbdd92e",
+  "issueSummary": "旧流程因边缘条件或术语边界暂停计分；本次依据“题干未限定时按通常、主流、现代、最通用语境选择最佳答案”的统一政策重新裁决。",
   "competingAnswers": [
-    {"role":"source","answer":"D","rationale":"封存输入的历史答案为D，符合系统不会预装TensorFlow的教材意图。"},
-    {"role":"author","answer":null,"rationale":"作者依据当前官方边界判定C/D并列不成立，gradingAnswer置空。"},
-    {"role":"reviewer","answer":"D","rationale":"盲审在未读分析时按常见教材语义选择D，但承认Anaconda/conda支持边界需要限定。"}
+    {
+      "role": "source",
+      "answer": "D",
+      "rationale": "历史题库答案为D，作为不可覆盖的来源记录保留。"
+    },
+    {
+      "role": "author",
+      "answer": "D",
+      "rationale": "TensorFlow需要主动安装，操作系统不会自带官方TensorFlow环境。"
+    },
+    {
+      "role": "reviewer",
+      "answer": "D",
+      "rationale": "TensorFlow 不是普通电脑操作系统预装或系统自带的组件，使用者必须通过包管理、容器镜像或相应环境显式安装，因此 D 是题目预期的唯一不属于项。pip 是直接安装渠道，Docker 是官方常见容器化使用方式；Anaconda 可作为 Python 环境承载 TensorFlow 安装。"
+    }
   ],
   "decision": {
-    "status":"ambiguous",
-    "originalAnswer":"D",
-    "finalAnswer":null,
-    "gradingAnswer":null,
-    "correction":{"required":false,"originalAnswer":"D","newAnswer":null,"reason":null,"evidenceIds":[]},
-    "rationale":"裁决为ambiguous。官方安装页逐字给出pip及tensorflow/tensorflow Docker镜像；pip指南逐字称TensorFlow仅正式发布到PyPI并写明Do not install TensorFlow with conda。Anaconda可创建环境后在其中用pip安装，故选项C若指环境工具可行、若指conda安装本体则被禁止；题干未消歧。D系统自带同样不成立，因而C与D并列，无法唯一计分。历史答案D仅作为旧教材意图保留，不足以覆盖当前语义。"
+    "status": "approved",
+    "originalAnswer": "D",
+    "finalAnswer": "D",
+    "gradingAnswer": "D",
+    "correction": {
+      "required": false,
+      "originalAnswer": "D",
+      "newAnswer": "D",
+      "reason": null,
+      "evidenceIds": []
+    },
+    "rationale": "TensorFlow需要主动安装，操作系统不会自带官方TensorFlow环境。 pip和Docker是官方主推方式，Anaconda渠道的‘官方’措辞会随时期变化；D仍是明显不成立项。 边缘反例不再单独构成取消计分理由，最终按通常语境选择D。"
   },
-  "adjudicationGates": {"agentIdentitySeparated":true,"evidenceSufficient":true,"questionHasUniqueAnswer":false,"correctionAuditComplete":true},
-  "resolvedAt":"2026-07-16T08:30:00+08:00"
+  "adjudicationGates": {
+    "agentIdentitySeparated": true,
+    "evidenceSufficient": true,
+    "questionHasUniqueAnswer": true,
+    "correctionAuditComplete": true
+  },
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

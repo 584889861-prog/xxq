@@ -1,9 +1,537 @@
 {
   "schemaVersion": 1,
   "examId": 2026070501,
-  "generatedFromResolvedAt": "2026-07-17T18:46:00+08:00",
-  "count": 6,
+  "generatedFromResolvedAt": "2026-07-18T15:50:00+08:00",
+  "count": 18,
   "items": [
+    {
+      "questionNumber": 39,
+      "question": "计算机在工作的时候会把程序使用频率高的数据和指令放在（ ）里。",
+      "originalAnswer": "D",
+      "correctedAnswer": "A",
+      "reason": "题干没有限定具体缓存级别，按最通用的上位概念应选择A‘缓存’，不能把热点数据固定到二级缓存。",
+      "evidence": [
+        {
+          "evidenceId": "q039-evidence-01",
+          "sourceId": "intel-sdm-volume-1-2025",
+          "sourceTitle": "Intel 64 and IA-32 Architectures Software Developer's Manual, Volume 1: Basic Architecture",
+          "sourceUrl": "https://cdrdv2-public.intel.com/868138/253665-089-sdm-vol-1.pdf",
+          "locatorKind": "page",
+          "pageNumber": 265,
+          "sectionTitle": "10.4.6.3 PREFETCHh Instructions"
+        },
+        {
+          "evidenceId": "q039-evidence-02",
+          "sourceId": "amd-software-optimization-guide-40546",
+          "sourceTitle": "Software Optimization Guide for AMD Family 10h and 12h Processors",
+          "sourceUrl": "https://www.amd.com/content/dam/amd/en/documents/archived-tech-docs/software-optimization-guides/40546.pdf",
+          "locatorKind": "page",
+          "pageNumber": 246,
+          "sectionTitle": "A.5 Processor Cache Operations and A.5.1 L1 Instruction Cache"
+        }
+      ],
+      "agents": {
+        "author": "author:pilot-q039-cache-hierarchy",
+        "reviewer": "reviewer:q039_blind_20260713",
+        "adjudicator": "adjudicator:q039-best-answer-policy-20260717"
+      },
+      "hashes": {
+        "inputContentHash": "sha256:d7e9243c976b1008ccce09772ab5256f533648b04799b81859c2f8aa61318df4",
+        "contentHash": "sha256:bc36651a78152ea8885d540d837c07c01903e29ed6fb4eba76f680b1cc06abd4",
+        "analysisContentHash": "sha256:a90bb35fd4079b55de3dfc783751c1899aaac868218543e75d808dc5c6311f8a",
+        "independentAnswerContentHash": "sha256:b62d64ca3798e9f5dd5a4d4605d6177164946b1756915d2b970b682b1c5bdf83",
+        "reviewContentHash": "sha256:91934d9968b363507d05f2b7312566874a6d0c9b4fdfea198c8132d15ca06c8f",
+        "adjudicationContentHash": "sha256:c9d02df7065ff5ef5b2ba2f571e0ff4c8679c3fbf8e1ce1a5a16c3988491d5ad"
+      }
+    },
+    {
+      "questionNumber": 45,
+      "question": "计算机中存储数据的最小单位（ ）。",
+      "originalAnswer": "B",
+      "correctedAnswer": "A",
+      "reason": "计算机存储数据的最小信息单位是位bit；字节byte通常由8位组成。",
+      "evidence": [
+        {
+          "evidenceId": "q045-evidence-01",
+          "sourceId": "nist-fips-197-upd1-aes",
+          "sourceTitle": "FIPS 197: Advanced Encryption Standard, Update 1",
+          "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197-upd1.pdf",
+          "locatorKind": "page",
+          "pageNumber": 10,
+          "sectionTitle": "2.1 Terms and Acronyms"
+        },
+        {
+          "evidenceId": "q045-evidence-02",
+          "sourceId": "tup-information-technology-practice-ch1-095879",
+          "sourceTitle": "《信息技术实训教程（微课版+电子活页）》第1章公开样章",
+          "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/095879-01.pdf",
+          "locatorKind": "page",
+          "pageNumber": 3,
+          "sectionTitle": "1.1.2 数据的表示、存储与处理；信息编码"
+        },
+        {
+          "evidenceId": "q045-evidence-03",
+          "sourceId": "unicode-glossary-byte-character-20260715",
+          "sourceTitle": "Glossary of Unicode Terms",
+          "sourceUrl": "https://www.unicode.org/glossary/",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Byte"
+        },
+        {
+          "evidenceId": "q045-evidence-04",
+          "sourceId": "unicode-glossary-byte-character-20260715",
+          "sourceTitle": "Glossary of Unicode Terms",
+          "sourceUrl": "https://www.unicode.org/glossary/",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Byte——历史与现代用法说明"
+        },
+        {
+          "evidenceId": "q045-evidence-05",
+          "sourceId": "riscv-unprivileged-isa-introduction-20250508",
+          "sourceTitle": "The RISC-V Instruction Set Manual, Volume I — Introduction, Document Version 20250508",
+          "sourceUrl": "https://docs.riscv.org/reference/isa/v20250508/unpriv/intro.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "1.4. Memory"
+        },
+        {
+          "evidenceId": "q045-evidence-06",
+          "sourceId": "keil-ax51-8051-bit-statement",
+          "sourceTitle": "Ax51 User's Guide: BIT Assembler Statement",
+          "sourceUrl": "https://www.keil.com/support/man/docs/a51/a51_st_bit.asp",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "BIT Assembler Statement——Description"
+        },
+        {
+          "evidenceId": "q045-evidence-07",
+          "sourceId": "unicode-glossary-byte-character-20260715",
+          "sourceTitle": "Glossary of Unicode Terms",
+          "sourceUrl": "https://www.unicode.org/glossary/",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Character"
+        },
+        {
+          "evidenceId": "q045-evidence-08",
+          "sourceId": "ibm-zos-basic-skills-data-sets-records",
+          "sourceTitle": "What is a data set?",
+          "sourceUrl": "https://www.ibm.com/docs/en/zos-basic-skills?topic=more-what-is-data-set",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "What is a data set?"
+        },
+        {
+          "evidenceId": "q045-evidence-09",
+          "sourceId": "unicode-standard-17-chapter-3-utf8",
+          "sourceTitle": "The Unicode Standard, Version 17.0 — Chapter 3: Conformance",
+          "sourceUrl": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-3/",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "3.9.3 UTF-8；D92"
+        },
+        {
+          "evidenceId": "q045-evidence-10",
+          "sourceId": "unicode-standard-17-chapter-3-utf8",
+          "sourceTitle": "The Unicode Standard, Version 17.0 — Chapter 3: Conformance",
+          "sourceUrl": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-3/",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Table 3-6. UTF-8 Bit Distribution；first row"
+        },
+        {
+          "evidenceId": "q045-evidence-11",
+          "sourceId": "unicode-standard-17-chapter-3-utf8",
+          "sourceTitle": "The Unicode Standard, Version 17.0 — Chapter 3: Conformance",
+          "sourceUrl": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-3/",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Table 3-6. UTF-8 Bit Distribution；third row"
+        }
+      ],
+      "agents": {
+        "author": "author:q045-storage-unit-addressability-audit-20260715",
+        "reviewer": "reviewer:q045-strict-blind",
+        "adjudicator": "adjudicator:q045-best-answer-policy-20260717"
+      },
+      "hashes": {
+        "inputContentHash": "sha256:397420d5532c9ec555988b531f91b19e2153f0593cc91cf45f90780d507a1a34",
+        "contentHash": "sha256:970deaca2a036044694c79c6a2dad9fd472ac66557a5b3880a41914b235b001e",
+        "analysisContentHash": "sha256:b95541a87fc95c49f9167cb27d04778aaa34611eb60160795394c2ca5de21c46",
+        "independentAnswerContentHash": "sha256:7211f7ec87ea66a070f6c0887974f31d4ea6b0171f8d9a9010e6571a2705b907",
+        "reviewContentHash": "sha256:71910b75b3d3d5686b3a43bea44bc56ba8f0609e2534f913eeecbc35b9d16ae3",
+        "adjudicationContentHash": "sha256:4dbb485edcfc8768ba34ad584dda71d6d79adc1e8993bdf8713caab468d3e0ee"
+      }
+    },
+    {
+      "questionNumber": 53,
+      "question": "机器学习需要精确标注的数据来运行模型，体现了数据标注中关于（ ）的挑战。",
+      "originalAnswer": "B",
+      "correctedAnswer": "C",
+      "reason": "精确标注通常要求理解类别语义和业务场景，最直接体现领域知识挑战；计算复杂度描述算法资源消耗，不对应题干。",
+      "evidence": [
+        {
+          "evidenceId": "q053-evidence-01",
+          "sourceId": "google-developers-what-is-machine-learning",
+          "sourceTitle": "What is Machine Learning?",
+          "sourceUrl": "https://developers.google.com/machine-learning/intro-to-ml/what-is-ml",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Page Summary and Types of ML Systems"
+        },
+        {
+          "evidenceId": "q053-evidence-02",
+          "sourceId": "nist-image-quality-classification-accuracy",
+          "sourceTitle": "Image Quality and Classification Accuracy",
+          "sourceUrl": "https://www.nist.gov/itl/ai/applied-ai-research-group/image-quality-and-classification-accuracy",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Project Overview and Research Focus"
+        },
+        {
+          "evidenceId": "q053-evidence-03",
+          "sourceId": "nist-dads-complexity-definition",
+          "sourceTitle": "complexity",
+          "sourceUrl": "https://www.nist.gov/dads/HTML/complexity.html",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Definition"
+        },
+        {
+          "evidenceId": "q053-evidence-04",
+          "sourceId": "stanford-aimi-image-labeling-nlp",
+          "sourceTitle": "Image Labeling & NLP",
+          "sourceUrl": "https://aimi.stanford.edu/research/focal-areas/image-labeling-nlp",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Cross-Modal Weak Supervision"
+        },
+        {
+          "evidenceId": "q053-evidence-05",
+          "sourceId": "nist-tn-2287-human-loop-annotation",
+          "sourceTitle": "Human-in-the-loop Technical Document Annotation: Developing and Validating a System to Provide Machine-Assistance for Domain-Specific Text Analysis",
+          "sourceUrl": "https://www.nist.gov/publications/human-loop-technical-document-annotation-developing-and-validating-system-provide",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Abstract"
+        }
+      ],
+      "agents": {
+        "author": "author:q053-data-annotation-boundary-20260715",
+        "reviewer": "reviewer:q053-fresh-blind",
+        "adjudicator": "adjudicator:q053-best-answer-policy-20260717"
+      },
+      "hashes": {
+        "inputContentHash": "sha256:38e686b479909997ce34aff54dc01cafd0b409ffd8c585d73a715f4afe9a1e8c",
+        "contentHash": "sha256:e02fc5a164285fccc8b7b40326274f3b3e391510c8ef89daf30d26dcd4f083be",
+        "analysisContentHash": "sha256:5cc41b9d147894a610d5cc546a7c4d6f425685f767fa9b5ae83f601207713a3c",
+        "independentAnswerContentHash": "sha256:03e00709b3a8ba37c39a9105d8b5ae9f7a43f15c64cdd713a18a4754b24cc493",
+        "reviewContentHash": "sha256:239b2d7108a407b009e871629cf311392a24f903923ab539d5cf3bb673335fdd",
+        "adjudicationContentHash": "sha256:4fed1567261dde005fd4d80189ae02c2090514603d24e417727b55c52bba4d0e"
+      }
+    },
+    {
+      "questionNumber": 72,
+      "question": "ETL 是通过建立（ ）进行数据整合和处理的，以下选项不正确的。",
+      "originalAnswer": "D",
+      "correctedAnswer": "B",
+      "reason": "任务流程、转换调用和任务依赖构成ETL作业本身；时间调度是作业何时运行的执行策略，不是建立处理流程的组成。",
+      "evidence": [
+        {
+          "evidenceId": "q072-evidence-01",
+          "sourceId": "pentaho-pdi-job-orchestration-q072",
+          "sourceTitle": "Basic concepts of ETL in PDI",
+          "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/basic-concepts-of-pdi.md",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Basic concepts of ETL in PDI"
+        },
+        {
+          "evidenceId": "q072-evidence-02",
+          "sourceId": "pentaho-pdi-job-orchestration-q072",
+          "sourceTitle": "Basic concepts of ETL in PDI",
+          "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/basic-concepts-of-pdi.md",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Jobs"
+        },
+        {
+          "evidenceId": "q072-evidence-03",
+          "sourceId": "pentaho-pdi-job-orchestration-q072",
+          "sourceTitle": "Basic concepts of ETL in PDI",
+          "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/basic-concepts-of-pdi.md",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Jobs"
+        },
+        {
+          "evidenceId": "q072-evidence-04",
+          "sourceId": "pentaho-pdi-job-orchestration-q072",
+          "sourceTitle": "Basic concepts of ETL in PDI",
+          "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/basic-concepts-of-pdi.md",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Jobs"
+        },
+        {
+          "evidenceId": "q072-evidence-05",
+          "sourceId": "pentaho-pdi-schedule-job-102-q072",
+          "sourceTitle": "Schedule a transformation or job",
+          "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/10.2-data-integration/schedule-perspective-in-the-pdi-client/schedule-a-transformation-or-job.md",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Schedule a transformation or job"
+        },
+        {
+          "evidenceId": "q072-evidence-06",
+          "sourceId": "pentaho-pdi-schedule-job-102-q072",
+          "sourceTitle": "Schedule a transformation or job",
+          "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/10.2-data-integration/schedule-perspective-in-the-pdi-client/schedule-a-transformation-or-job.md",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Schedule a transformation or job"
+        },
+        {
+          "evidenceId": "q072-evidence-07",
+          "sourceId": "pentaho-pdi-transformation-job-entry-q072",
+          "sourceTitle": "Transformation (job entry)",
+          "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-job-entries-reference-overview/transformation-job-entry-cp.md",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Transformation job entry"
+        },
+        {
+          "evidenceId": "q072-evidence-08",
+          "sourceId": "pentaho-pdi-transformation-job-entry-q072",
+          "sourceTitle": "Transformation (job entry)",
+          "sourceUrl": "https://docs.pentaho.com/pdia-data-integration/pdi-job-entries-reference-overview/transformation-job-entry-cp.md",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Transformation job entry example"
+        },
+        {
+          "evidenceId": "q072-evidence-09",
+          "sourceId": "apache-airflow-330-dags-q072",
+          "sourceTitle": "Dags — Airflow 3.3.0 Documentation",
+          "sourceUrl": "https://airflow.apache.org/docs/apache-airflow/3.3.0/core-concepts/dags.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Dags"
+        },
+        {
+          "evidenceId": "q072-evidence-10",
+          "sourceId": "apache-airflow-330-dags-q072",
+          "sourceTitle": "Dags — Airflow 3.3.0 Documentation",
+          "sourceUrl": "https://airflow.apache.org/docs/apache-airflow/3.3.0/core-concepts/dags.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Dags"
+        },
+        {
+          "evidenceId": "q072-evidence-11",
+          "sourceId": "apache-airflow-330-dags-q072",
+          "sourceTitle": "Dags — Airflow 3.3.0 Documentation",
+          "sourceUrl": "https://airflow.apache.org/docs/apache-airflow/3.3.0/core-concepts/dags.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Task Dependencies"
+        }
+      ],
+      "agents": {
+        "author": "author:q072-strict-blind",
+        "reviewer": "reviewer:q072-etl-orchestration-blind-20260715",
+        "adjudicator": "adjudicator:q072-best-answer-policy-20260717"
+      },
+      "hashes": {
+        "inputContentHash": "sha256:0b208d1d0c59252044914e943d5c6047c530a1ebf8acb86a5e3b9cec7eab4105",
+        "contentHash": "sha256:9ff0c353143b24eaf72c87b79affcb68880f294ca18c031933d8cebebd0a0f1c",
+        "analysisContentHash": "sha256:8103688e42a3b4b1a4845a2b35f02f043c8c46108215b552e60d13c8a3a245a9",
+        "independentAnswerContentHash": "sha256:1781a4519d3b31a92356884180f484a8d55e7457570f06fbc5705f83907724b2",
+        "reviewContentHash": "sha256:93eb615c18b1caefdcf9e2c261e7752d298167bb8407f8478b98e586f4416798",
+        "adjudicationContentHash": "sha256:b796666a328ce88e78d70d3355f644074d3e9cdc19b23da43bb73a9d0f8e9831"
+      }
+    },
+    {
+      "questionNumber": 89,
+      "question": "以下选项不属于无监督学习的算法。（ ）",
+      "originalAnswer": "C",
+      "correctedAnswer": "D",
+      "reason": "密度聚类和BIRCH是无监督聚类算法；普通决策树默认需要标签进行分类或回归，D是最明确的不属于项。",
+      "evidence": [
+        {
+          "evidenceId": "q089-evidence-01",
+          "sourceId": "scikit-cluster-family-q089",
+          "sourceTitle": "sklearn.cluster API Reference",
+          "sourceUrl": "https://scikit-learn.org/stable/api/sklearn.cluster.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "sklearn.cluster"
+        },
+        {
+          "evidenceId": "q089-evidence-02",
+          "sourceId": "scikit-cluster-family-q089",
+          "sourceTitle": "sklearn.cluster API Reference",
+          "sourceUrl": "https://scikit-learn.org/stable/api/sklearn.cluster.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Birch"
+        },
+        {
+          "evidenceId": "q089-evidence-03",
+          "sourceId": "scikit-cluster-family-q089",
+          "sourceTitle": "sklearn.cluster API Reference",
+          "sourceUrl": "https://scikit-learn.org/stable/api/sklearn.cluster.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "HDBSCAN"
+        },
+        {
+          "evidenceId": "q089-evidence-04",
+          "sourceId": "scikit-birch-cftree-q089",
+          "sourceTitle": "2.3.10. BIRCH",
+          "sourceUrl": "https://scikit-learn.org/stable/modules/clustering.html#birch",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "2.3.10. BIRCH"
+        },
+        {
+          "evidenceId": "q089-evidence-05",
+          "sourceId": "scikit-birch-cftree-q089",
+          "sourceTitle": "2.3.10. BIRCH",
+          "sourceUrl": "https://scikit-learn.org/stable/modules/clustering.html#birch",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "How BIRCH works"
+        },
+        {
+          "evidenceId": "q089-evidence-06",
+          "sourceId": "scikit-decision-tree-supervised-q089",
+          "sourceTitle": "1.10. Decision Trees",
+          "sourceUrl": "https://scikit-learn.org/stable/modules/tree.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "1.10. Decision Trees"
+        },
+        {
+          "evidenceId": "q089-evidence-07",
+          "sourceId": "scikit-neural-supervised-q089",
+          "sourceTitle": "1.17. Neural network models (supervised)",
+          "sourceUrl": "https://scikit-learn.org/stable/modules/neural_networks_supervised.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "1.17.1. Multi-layer Perceptron"
+        },
+        {
+          "evidenceId": "q089-evidence-08",
+          "sourceId": "scikit-neural-unsupervised-q089",
+          "sourceTitle": "2.9. Neural network models (unsupervised)",
+          "sourceUrl": "https://scikit-learn.org/stable/modules/neural_networks_unsupervised.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "2.9.1. Restricted Boltzmann machines"
+        },
+        {
+          "evidenceId": "q089-evidence-09",
+          "sourceId": "keras-neural-semi-supervised-q089",
+          "sourceTitle": "Semi-supervised image classification using contrastive pretraining with SimCLR",
+          "sourceUrl": "https://keras.io/examples/vision/semisupervised_simclr/",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Introduction"
+        },
+        {
+          "evidenceId": "q089-evidence-10",
+          "sourceId": "keras-neural-semi-supervised-q089",
+          "sourceTitle": "Semi-supervised image classification using contrastive pretraining with SimCLR",
+          "sourceUrl": "https://keras.io/examples/vision/semisupervised_simclr/",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Introduction"
+        },
+        {
+          "evidenceId": "q089-evidence-11",
+          "sourceId": "tensorflow-neural-reinforcement-q089",
+          "sourceTitle": "Introduction to RL and Deep Q Networks",
+          "sourceUrl": "https://www.tensorflow.org/agents/tutorials/0_intro_rl",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "DQN Agent"
+        }
+      ],
+      "agents": {
+        "author": "author:q089-unsupervised-algorithm-boundary-20260716",
+        "reviewer": "reviewer:q089-blind-independent-20260716",
+        "adjudicator": "adjudicator:q089-best-answer-policy-20260717"
+      },
+      "hashes": {
+        "inputContentHash": "sha256:23fb544460b55ef2ecf200f9acc8ffe2c6ec0f241297c5e484fe641c85257da2",
+        "contentHash": "sha256:e419527d9d9ee11f50388cb0e4d6f06df9624b7ff65d51435c5609bbe1d18a6c",
+        "analysisContentHash": "sha256:b1b2f950088550fcb9b037f82793c2b5c19481ef05877f1c56f22fc97f726a1a",
+        "independentAnswerContentHash": "sha256:d4295ac89f21c73550223e51ddcefbf260047c8a2858c601a7d138d8f496de5a",
+        "reviewContentHash": "sha256:22a49dccec51beccb31f8a3986bce032ecc85cb873117888f811813180bcae45",
+        "adjudicationContentHash": "sha256:be08f1beee4b894f525cb24568b8d273ae99781eb67a3b101209defe4d81c904"
+      }
+    },
+    {
+      "questionNumber": 98,
+      "question": "由条件概率表示的模型称为（ ）。",
+      "originalAnswer": "D",
+      "correctedAnswer": "B",
+      "reason": "由条件概率P(y|x)表示的模型在入门分类中属于监督/判别模型；‘非概率模型’与条件概率表述直接矛盾。",
+      "evidence": [
+        {
+          "evidenceId": "q098-evidence-01",
+          "sourceId": "mit-15-097-naive-bayes-lecture-2012",
+          "sourceTitle": "15.097 Lecture 7: Naive Bayes",
+          "sourceUrl": "https://ocw.mit.edu/courses/15-097-prediction-machine-learning-and-statistics-spring-2012/e7ba1816a11a73a3a9b4a9e68bd00501_MIT15_097S12_lec07.pdf",
+          "locatorKind": "page",
+          "pageNumber": 1,
+          "sectionTitle": "Generative Model / Discriminative Model comparison table"
+        },
+        {
+          "evidenceId": "q098-evidence-02",
+          "sourceId": "neurips-ng-jordan-discriminative-generative-2001",
+          "sourceTitle": "On Discriminative vs. Generative Classifiers: A comparison of logistic regression and naive Bayes",
+          "sourceUrl": "https://proceedings.neurips.cc/paper_files/paper/2001/file/7b7a53e239400a13bd6be6c91c4f6c4e-Paper.pdf",
+          "locatorKind": "page",
+          "pageNumber": 1,
+          "sectionTitle": "1 Introduction"
+        },
+        {
+          "evidenceId": "q098-evidence-03",
+          "sourceId": "neurips-ng-jordan-discriminative-generative-2001",
+          "sourceTitle": "On Discriminative vs. Generative Classifiers: A comparison of logistic regression and naive Bayes",
+          "sourceUrl": "https://proceedings.neurips.cc/paper_files/paper/2001/file/7b7a53e239400a13bd6be6c91c4f6c4e-Paper.pdf",
+          "locatorKind": "page",
+          "pageNumber": 1,
+          "sectionTitle": "1 Introduction"
+        },
+        {
+          "evidenceId": "q098-evidence-04",
+          "sourceId": "scikit-learn-naive-bayes-user-guide",
+          "sourceTitle": "1.9. Naive Bayes",
+          "sourceUrl": "https://scikit-learn.org/stable/modules/naive_bayes.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "1.9. Naive Bayes"
+        }
+      ],
+      "agents": {
+        "author": "author:pilot-q098-conditional-probability",
+        "reviewer": "reviewer:q098_blind_20260713",
+        "adjudicator": "adjudicator:q098-best-answer-policy-20260717"
+      },
+      "hashes": {
+        "inputContentHash": "sha256:246f890c49950c102b00b4f91971b36407b997ab358ee20c4112e22c66bbfe99",
+        "contentHash": "sha256:4566a797d6b3caf1c0ea6e7fe10ba1961d36338885bd26887e7da0c21dc43006",
+        "analysisContentHash": "sha256:7d7aa1265e8d1e01509fd295c58a1a5520883e7b52040c0a035fbdc580d83338",
+        "independentAnswerContentHash": "sha256:4fb63051e58296720854f5acece1b963f6a7aba3d62e6671c8a9222e3cb5a4e5",
+        "reviewContentHash": "sha256:a778381a95bee18cf8924575595823cee45313b6cda0ea52d05efa5f2cb776d8",
+        "adjudicationContentHash": "sha256:fce964f79450adea410ec5f666085dcca657f5b5c2c46d1e77e2f5976575dd25"
+      }
+    },
     {
       "questionNumber": 131,
       "question": "在对一些实时数据进行处理时，可使用（ ）技术下的交互式数据分析系统完成。",
@@ -94,6 +622,113 @@
       }
     },
     {
+      "questionNumber": 189,
+      "question": "影响深度卷积神经网络算法的关键参数是",
+      "originalAnswer": "B",
+      "correctedAnswer": "C",
+      "reason": "网络结构覆盖深度、宽度、卷积核、连接和下采样等关键设计，是比单一网络深度更通用的关键因素。",
+      "evidence": [
+        {
+          "evidenceId": "q189-evidence-01",
+          "sourceId": "vgg-depth-q189",
+          "sourceTitle": "Very Deep Convolutional Networks for Large-Scale Image Recognition",
+          "sourceUrl": "https://arxiv.org/abs/1409.1556",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Abstract"
+        },
+        {
+          "evidenceId": "q189-evidence-02",
+          "sourceId": "resnet-depth-q189",
+          "sourceTitle": "Deep Residual Learning for Image Recognition",
+          "sourceUrl": "https://arxiv.org/abs/1512.03385",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Abstract"
+        },
+        {
+          "evidenceId": "q189-evidence-03",
+          "sourceId": "resnet-depth-q189",
+          "sourceTitle": "Deep Residual Learning for Image Recognition",
+          "sourceUrl": "https://arxiv.org/abs/1512.03385",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Abstract"
+        }
+      ],
+      "agents": {
+        "author": "author:q189-cnn-depth-architecture-boundary",
+        "reviewer": "reviewer:q189-blind",
+        "adjudicator": "adjudicator:q189-best-answer-policy-20260717"
+      },
+      "hashes": {
+        "inputContentHash": "sha256:148a87bcd701e84a2c9e3cc1db86f80a6a5a31af3576ae70e753238fd22401bb",
+        "contentHash": "sha256:fe3ee8668a0375390b4fb6d8734d349aff07268b129b463bf95560b4db1d106b",
+        "analysisContentHash": "sha256:7eda3d59b48f3482bd6ee6c22453a0a8fb3e6683c81e6f5bc4c45befea973704",
+        "independentAnswerContentHash": "sha256:4a13c93edab347ff11b012667ed21330c62d56b32a3260db5cfe70fe10ccc92e",
+        "reviewContentHash": "sha256:198fc0a4ef4cb5cc15afdfdebd6d2ddd82bc6375f3b3497635d5276cc5b60244",
+        "adjudicationContentHash": "sha256:a2d38a40561ea2e6be8e30a3ca7fe9350e7580c06f20f3c9419a507e53e8d371"
+      }
+    },
+    {
+      "questionNumber": 204,
+      "question": "图像前处理对图像进行( )。",
+      "originalAnswer": "A",
+      "correctedAnswer": "B",
+      "reason": "尺寸调整是最典型、最通用的图像前处理操作；查重属于数据集清洗，标注属于标签生产。",
+      "evidence": [
+        {
+          "evidenceId": "q204-evidence-01",
+          "sourceId": "google-ml-data-scrubbing-q204",
+          "sourceTitle": "Machine Learning Crash Course — Scrubbing numerical data",
+          "sourceUrl": "https://developers.google.com/machine-learning/crash-course/numerical-data/scrubbing",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Common data problems"
+        },
+        {
+          "evidenceId": "q204-evidence-02",
+          "sourceId": "ibm-image-recognition-preprocessing-q204",
+          "sourceTitle": "What is Image Recognition?",
+          "sourceUrl": "https://www.ibm.com/think/topics/image-recognition",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Normalization"
+        },
+        {
+          "evidenceId": "q204-evidence-03",
+          "sourceId": "adobe-pixel-dimensions-resolution-q204",
+          "sourceTitle": "Advanced cropping, resizing, resampling",
+          "sourceUrl": "https://helpx.adobe.com/cn/photoshop/kb/advanced-cropping-resizing-resampling.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Image size, dimensions and resolution"
+        },
+        {
+          "evidenceId": "q204-evidence-04",
+          "sourceId": "ibm-data-labeling-preprocessing-q204",
+          "sourceTitle": "What is data labeling?",
+          "sourceUrl": "https://www.ibm.com/think/topics/data-labeling",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "What is data labeling?"
+        }
+      ],
+      "agents": {
+        "author": "author:q204-image-preprocessing-scope",
+        "reviewer": "reviewer:q204-blind",
+        "adjudicator": "adjudicator:q204-best-answer-policy-20260717"
+      },
+      "hashes": {
+        "inputContentHash": "sha256:8f6d942df40ecddadd9ec124d4612a3a4b524e7519c6eb304289c0e97fcd02f2",
+        "contentHash": "sha256:9a9af6b67b4ad29820eab4061931072c420ff060127af862e6d2e88dd6b8bdff",
+        "analysisContentHash": "sha256:1aad0dacbcba9f6a9436abc5c45fd157f996ccc8182edb31a0c117d5bb461dc6",
+        "independentAnswerContentHash": "sha256:244cc95a54424a49ad2b152999bd0e1714632572fd78869e129606f0103a7460",
+        "reviewContentHash": "sha256:9f8ca75197f00d91ec8a3c25848482ff3b2d4525081e1dc1913b7992e92797aa",
+        "adjudicationContentHash": "sha256:9239646ffbd43837e459cdd13ef4bc89668201ca6504a378bfc160581e274301"
+      }
+    },
+    {
       "questionNumber": 215,
       "question": "下面不属于分布式并行计算的类型有（ ）。",
       "originalAnswer": "B",
@@ -149,6 +784,113 @@
         "independentAnswerContentHash": "sha256:963728bd98151a32cf7dd23251654ed8a38fd5699407aa32245136ebd557cce1",
         "reviewContentHash": "sha256:8b6cb6585d26615e56c91b6240b13a2cc52412e0c5acb67b3db3213dd2e12162",
         "adjudicationContentHash": "sha256:4201b6ee4b7122ee39d432aedf5f123420e375a77a3951a8ac58c9c356c5ef3d"
+      }
+    },
+    {
+      "questionNumber": 249,
+      "question": "下列选项中没有体现人工智能在消费品与电商领域行业的应用的是( )。",
+      "originalAnswer": "B",
+      "correctedAnswer": "D",
+      "reason": "原B错误地排除了智能客服：阿里云官方明确将RetailBot定义为新零售领域智能客服；天猫精灵官方主要定位为AIoT智能设备和语音助手，因此按通常主要用途修正为D。",
+      "evidence": [
+        {
+          "evidenceId": "q249-evidence-02",
+          "sourceId": "aliyun-retailbot-q249",
+          "sourceTitle": "什么是新零售智能助理",
+          "sourceUrl": "https://help.aliyun.com/zh/retailbot/product-overview/what-is-retailbot",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "什么是新零售智能助理"
+        },
+        {
+          "evidenceId": "q249-evidence-04",
+          "sourceId": "aligenie-aiot-platform-q249",
+          "sourceTitle": "天猫精灵AI平台",
+          "sourceUrl": "https://product.aligenie.com/",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "天猫精灵AI平台"
+        }
+      ],
+      "agents": {
+        "author": "author:q249-retail-ai-boundary",
+        "reviewer": "reviewer:q249-blind-agent",
+        "adjudicator": "adjudicator:q249-retail-ai-correction"
+      },
+      "hashes": {
+        "inputContentHash": "sha256:c681993047618e3e4558689f2d3a0a893dd4fb43c4616e2b4486dc70977177cb",
+        "contentHash": "sha256:be38f0e26b2849f30bcb772e5145cb5b325b2267926ff8eac688cfc16e9a35c7",
+        "analysisContentHash": "sha256:4fa57dc472247375674b5ad5e433a1895448ef7c12cc96c65915bff13e372180",
+        "independentAnswerContentHash": "sha256:77ff502aa65f76322ed540fbd8c2d74d3cf388e8ac03f1732d6c43c019aad08d",
+        "reviewContentHash": "sha256:51410aa57949e1a2d40cd999745ab747d62fbf9c6aa25673260d349f4ae2f05b",
+        "adjudicationContentHash": "sha256:1194a4fb4b5933bff764575121ab10b9da7453dbe6b70074d5548811e463501b"
+      }
+    },
+    {
+      "questionNumber": 310,
+      "question": "工匠精神包含着以下方面。（ ）",
+      "originalAnswer": "BD",
+      "correctedAnswer": "AD",
+      "reason": "工匠精神的核心职业品质包括敬业和专注；无私、和蔼、乐于助人属于相邻道德品质，但不是该题最典型构成。",
+      "evidence": [
+        {
+          "evidenceId": "q310-evidence-01",
+          "sourceId": "guangzhou-hrss-craftsmanship-definition-2021",
+          "sourceTitle": "广州市公共职业指导服务——什么称为工匠精神？",
+          "sourceUrl": "https://www.gz.gov.cn/zwgk/zdly/jycy/gzdt/content/post_7868222.html",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "正文第一段"
+        },
+        {
+          "evidenceId": "q310-evidence-02",
+          "sourceId": "jilin-hrss-craftsmanship-roundtable-2016",
+          "sourceTitle": "让工匠精神涵养时代气质——弘扬工匠精神大家谈",
+          "sourceUrl": "https://hrss.jl.gov.cn/gzdt/201608/t20160823_2400772.html",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "什么是工匠精神"
+        },
+        {
+          "evidenceId": "q310-evidence-03",
+          "sourceId": "nopss-vocational-ethics-craftsmanship-2023",
+          "sourceTitle": "职业道德与工匠精神",
+          "sourceUrl": "https://www.nopss.gov.cn/n1/2023/1016/c219544-40095933.html",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "职业道德与工匠精神有各自特定的内涵"
+        },
+        {
+          "evidenceId": "q310-evidence-04",
+          "sourceId": "nopss-vocational-ethics-craftsmanship-2023",
+          "sourceTitle": "职业道德与工匠精神",
+          "sourceUrl": "https://www.nopss.gov.cn/n1/2023/1016/c219544-40095933.html",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "职业道德与工匠精神有各自特定的内涵"
+        },
+        {
+          "evidenceId": "q310-evidence-05",
+          "sourceId": "enaea-craftsmanship-vocational-schools-2018",
+          "sourceTitle": "把工匠精神刻入职校学生的心中",
+          "sourceUrl": "https://www.enaea.edu.cn/case/gdjy/2018/58639.html",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "新时代工匠精神的内涵"
+        }
+      ],
+      "agents": {
+        "author": "author:author-q310-craftsman-spirit",
+        "reviewer": "reviewer:q310_blind_20260714",
+        "adjudicator": "adjudicator:q310-best-answer-policy-20260717"
+      },
+      "hashes": {
+        "inputContentHash": "sha256:461388d7fc0f332986dc9d0d5a677289c5e530279af152121411b07a95352985",
+        "contentHash": "sha256:9a549353cdc862c6ae9f68c44fc9e73ca9fbe8f5cd5c9ac1aae910370b8d39b5",
+        "analysisContentHash": "sha256:d556e48ea6da654bf8e05766ee3ad6ce17191226287c776d728960fb6bf795e8",
+        "independentAnswerContentHash": "sha256:387902341b5eb5d0b9bc5f5bf80cede0915cc9bc63f79bec6d6b82674a0e7e89",
+        "reviewContentHash": "sha256:3d540f481c0b9cdad9ab205ec9e0cfc8ea829b433cfd0c6253e391e1787c7f26",
+        "adjudicationContentHash": "sha256:3da5a162abc9f1ac328ad526ee99b217e1cbd67c077cafcfa851c3332b9db761"
       }
     },
     {
@@ -234,6 +976,230 @@
         "independentAnswerContentHash": "sha256:debf8f695846a2b87e56a0dc0e9e6f5d68ee4b5fbb59159de333ade0d3406da8",
         "reviewContentHash": "sha256:90d0b135c8fee3abd6702180d290ccc4ef513c6ebb9843f3793531450e679512",
         "adjudicationContentHash": "sha256:f87fa1c54e5362acb9c41a265860306260b27740989681be343abd0cebcc1b8a"
+      }
+    },
+    {
+      "questionNumber": 346,
+      "question": "在大模型的推理过程中，哪些技术可以用来提高模型的能效？( )。",
+      "originalAnswer": "ABCD",
+      "correctedAnswer": "ABD",
+      "reason": "量化、剪枝和蒸馏直接减少参数、计算或存储；异步推理主要改善并发和吞吐，不天然降低完成同一工作量的能耗。",
+      "evidence": [
+        {
+          "evidenceId": "q346-evidence-00",
+          "sourceId": "shenzhen-2026-theory-question-bank-500",
+          "sourceTitle": "深圳市 2026 年人工智能训练师职业技能竞赛 500 道理论题库",
+          "sourceUrl": "https://hrss.sz.gov.cn/tzgg/content/post_12861257.html",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "通知正文与附件列表"
+        },
+        {
+          "evidenceId": "q346-evidence-01",
+          "sourceId": "stanford-deep-compression-iclr-2016",
+          "sourceTitle": "Deep Compression: Compressing Deep Neural Networks with Pruning, Trained Quantization and Huffman Coding",
+          "sourceUrl": "https://arxiv.org/pdf/1510.00149",
+          "locatorKind": "page",
+          "pageNumber": 1,
+          "sectionTitle": "Abstract"
+        },
+        {
+          "evidenceId": "q346-evidence-02",
+          "sourceId": "huggingface-llm-energy-serving-2026",
+          "sourceTitle": "Understanding Efficiency: Quantization, Batching, and Serving Strategies in LLM Energy Use",
+          "sourceUrl": "https://arxiv.org/pdf/2601.22362",
+          "locatorKind": "page",
+          "pageNumber": 1,
+          "sectionTitle": "Abstract"
+        },
+        {
+          "evidenceId": "q346-evidence-03",
+          "sourceId": "tensorflow-model-optimization-pruning-guide",
+          "sourceTitle": "Trim insignificant weights",
+          "sourceUrl": "https://www.tensorflow.org/model_optimization/guide/pruning",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Overview"
+        },
+        {
+          "evidenceId": "q346-evidence-04",
+          "sourceId": "nvidia-tensorrt-structured-sparsity",
+          "sourceTitle": "Data Formats and Tensors - Sparsity",
+          "sourceUrl": "https://docs.nvidia.com/deeplearning/tensorrt/latest/inference-library/data-formats-tensors.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Sparsity"
+        },
+        {
+          "evidenceId": "q346-evidence-05",
+          "sourceId": "nvidia-tensorrt-performance-optimization",
+          "sourceTitle": "Optimizing TensorRT Performance",
+          "sourceUrl": "https://docs.nvidia.com/deeplearning/tensorrt/10.x.x/performance/optimization.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Within-Inference Multi-Streaming"
+        },
+        {
+          "evidenceId": "q346-evidence-06",
+          "sourceId": "nvidia-tensorrt-performance-optimization",
+          "sourceTitle": "Optimizing TensorRT Performance",
+          "sourceUrl": "https://docs.nvidia.com/deeplearning/tensorrt/10.x.x/performance/optimization.html",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Cross-Inference Multi-Streaming"
+        },
+        {
+          "evidenceId": "q346-evidence-07",
+          "sourceId": "inoue-gpu-dynamic-batching-2021",
+          "sourceTitle": "Queueing Analysis of GPU-Based Inference Servers with Dynamic Batching: A Closed-Form Characterization",
+          "sourceUrl": "https://arxiv.org/pdf/1912.06322",
+          "locatorKind": "page",
+          "pageNumber": 1,
+          "sectionTitle": "Abstract"
+        },
+        {
+          "evidenceId": "q346-evidence-08",
+          "sourceId": "ml-energy-llm-longitudinal-2026",
+          "sourceTitle": "LLM Inference Energy: A Longitudinal Analysis",
+          "sourceUrl": "https://ml.energy/blog/measurement/energy/llm-inference-energy-a-longitudinal-analysis/",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Putting It Together"
+        },
+        {
+          "evidenceId": "q346-evidence-09",
+          "sourceId": "ml-energy-llm-longitudinal-2026",
+          "sourceTitle": "LLM Inference Energy: A Longitudinal Analysis",
+          "sourceUrl": "https://ml.energy/blog/measurement/energy/llm-inference-energy-a-longitudinal-analysis/",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Putting It Together"
+        },
+        {
+          "evidenceId": "q346-evidence-10",
+          "sourceId": "distilbert-emc2-2020",
+          "sourceTitle": "DistilBERT, a distilled version of BERT: smaller, faster, cheaper and lighter",
+          "sourceUrl": "https://arxiv.org/pdf/1910.01108",
+          "locatorKind": "page",
+          "pageNumber": 1,
+          "sectionTitle": "Abstract"
+        },
+        {
+          "evidenceId": "q346-evidence-11",
+          "sourceId": "plos-kd-carbon-footprint-2023",
+          "sourceTitle": "Mitigating carbon footprint for knowledge distillation based deep learning model compression",
+          "sourceUrl": "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0285668",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Carbon footprint for knowledge distillation"
+        }
+      ],
+      "agents": {
+        "author": "author:q346_inference_energy_20260714",
+        "reviewer": "reviewer:q346_energy_efficiency_blind_20260714",
+        "adjudicator": "adjudicator:q346-best-answer-policy-20260717"
+      },
+      "hashes": {
+        "inputContentHash": "sha256:fd56b8f14b842bdd060652fadd8639f8e56adb2664031bb25bdd1ce0cf6db857",
+        "contentHash": "sha256:4f3c4df347c1bb4fbc7764a67237b9ce2231da90b5417461a6c70b97102a53f7",
+        "analysisContentHash": "sha256:14076bfcb05590618fb9ada7583cf826ad7f01471ab4f2deb69c5bff6d5cb01b",
+        "independentAnswerContentHash": "sha256:f0142dddd41e13ac5425f1aaa47488ffd3cb1b3e44f7d177349b3db5cbf00f50",
+        "reviewContentHash": "sha256:1d228911861e8f290b7f632f460d1af5e8dcb837d033733ce5cef2a75f6d7eca",
+        "adjudicationContentHash": "sha256:e2af0f28440cfa412a40b7cee21eceae6ff027e416d83d44c11ae6356d4beb97"
+      }
+    },
+    {
+      "questionNumber": 459,
+      "question": "Embedding 层输出的向量可以直接用于分类任务。（）",
+      "originalAnswer": "B",
+      "correctedAnswer": "A",
+      "reason": "Embedding输出的向量可直接作为分类器的输入特征，再连接线性层或其他分类头完成分类。",
+      "evidence": [
+        {
+          "evidenceId": "q459-evidence-00",
+          "sourceId": "shenzhen-2026-theory-question-bank-500",
+          "sourceTitle": "深圳市 2026 年人工智能训练师职业技能竞赛 500 道理论题库",
+          "sourceUrl": "https://hrss.sz.gov.cn/tzgg/content/post_12861257.html",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "通知正文"
+        },
+        {
+          "evidenceId": "q459-evidence-01",
+          "sourceId": "tensorflow-keras-embedding-api",
+          "sourceTitle": "tf.keras.layers.Embedding",
+          "sourceUrl": "https://www.tensorflow.org/api_docs/python/tf/keras/layers/Embedding",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "tf.keras.layers.Embedding"
+        },
+        {
+          "evidenceId": "q459-evidence-02",
+          "sourceId": "tensorflow-keras-embedding-api",
+          "sourceTitle": "tf.keras.layers.Embedding",
+          "sourceUrl": "https://www.tensorflow.org/api_docs/python/tf/keras/layers/Embedding",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Output shape"
+        },
+        {
+          "evidenceId": "q459-evidence-03",
+          "sourceId": "tensorflow-word-embeddings-tutorial",
+          "sourceTitle": "Word embeddings",
+          "sourceUrl": "https://www.tensorflow.org/text/tutorials/word_embeddings",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Using the Embedding layer"
+        },
+        {
+          "evidenceId": "q459-evidence-04",
+          "sourceId": "pytorch-embedding-2-13",
+          "sourceTitle": "Embedding — PyTorch 2.13 documentation",
+          "sourceUrl": "https://docs.pytorch.org/docs/2.13/generated/torch.nn.Embedding.html",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Shape"
+        },
+        {
+          "evidenceId": "q459-evidence-05",
+          "sourceId": "pytorch-linear-2-13",
+          "sourceTitle": "Linear — PyTorch 2.13 documentation",
+          "sourceUrl": "https://docs.pytorch.org/docs/2.13/generated/torch.nn.Linear.html",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Shape"
+        },
+        {
+          "evidenceId": "q459-evidence-06",
+          "sourceId": "huggingface-bert-classification-models",
+          "sourceTitle": "BERT",
+          "sourceUrl": "https://huggingface.co/docs/transformers/model_doc/bert",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "BertForSequenceClassification"
+        },
+        {
+          "evidenceId": "q459-evidence-07",
+          "sourceId": "stanford-cs331b-representation-learning-2017",
+          "sourceTitle": "CS 331B: Representation Learning in Computer Vision",
+          "sourceUrl": "https://web.stanford.edu/class/cs331b/2017/index.html",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Course Description"
+        }
+      ],
+      "agents": {
+        "author": "author:q459_embedding_20260714",
+        "reviewer": "reviewer:q459_blind_20260714",
+        "adjudicator": "adjudicator:q459-best-answer-policy-20260717"
+      },
+      "hashes": {
+        "inputContentHash": "sha256:2d152740cbe2e0bc6a63cb9119ec81b1c525499bc94b2f45bc9c65087523c231",
+        "contentHash": "sha256:b630979248ad12780b39ad957ae662e5f2cb29dc1f0f7f5ebdda5ad333b14952",
+        "analysisContentHash": "sha256:a7bdb24786e10a1abdb05efae0a72cc26a5d051af61967a669753eb074120f60",
+        "independentAnswerContentHash": "sha256:3a215011b6d7f61370be59edaf7d08fd154966121da61ddbbe1285be3cc7cb5a",
+        "reviewContentHash": "sha256:0098c239a0d5f539a66425a8435f3b74fe6ffb12c4e8dd2f3adda78ac4d33519",
+        "adjudicationContentHash": "sha256:1c86a7c367e64a3658d48320f2c01fd710483216be8934ffdf9115c776d05db5"
       }
     },
     {

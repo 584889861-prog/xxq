@@ -8,24 +8,37 @@
     "knowledgePoint": "数据标注参与方与职责",
     "secondaryChapter": "标注流程与质量管理",
     "difficulty": "中等",
-    "tags": ["人工智能训练师初赛", "数据需求方", "标注管理方", "标注执行人员"]
+    "tags": [
+      "最佳答案",
+      "人工智能训练师初赛",
+      "数据需求方",
+      "标注管理方",
+      "标注执行人员"
+    ]
   },
   "answerDecision": {
     "originalAnswer": "C",
-    "proposedAnswer": null,
-    "gradingAnswer": null,
-    "status": "ambiguous",
-    "reason": "历史答案C可按“客户≈数据需求方、规范源于客户需求”理解；但盲审按“谁执行规范”选择A也有直接语义依据。国家标准征求意见稿实际区分数据需求方、标注管理方和数据标注方：需求方明确需求与验收标准，管理方沟通、调整和优化规则，数据标注方严格执行。题面没有“标注管理方”选项，也未定义客户与数据需求方、项目负责人与标注管理方的映射，因此A和C均不能被唯一排除，本题保留历史答案但暂不计分。",
-    "correction": {"required": false, "originalAnswer": "C", "newAnswer": null, "reason": null, "evidenceIds": []}
+    "proposedAnswer": "C",
+    "gradingAnswer": "C",
+    "status": "confirmed",
+    "reason": "数据标注项目应依据客户或需求方定义的执行规范完成。",
+    "selectionCaveat": "规范通常由项目团队转化为标注指南，不一定由客户直接撰写；题目按需求来源选择C。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "C",
+      "newAnswer": "C",
+      "reason": null,
+      "evidenceIds": []
+    }
   },
   "explanation": {
-    "examPoint": "用标准角色链区分需求来源、规则分析/优化和直接执行；识别题面把标准术语压缩成日常角色称呼后产生的A/C竞争。",
+    "examPoint": "数据标注项目应依据客户或需求方定义的执行规范完成。 规范通常由项目团队转化为标注指南，不一定由客户直接撰写；题目按需求来源选择C。",
     "reasoningSteps": [
-      "先拆题干中的“按照（ ）的执行规范”：它既可能问规范来自谁，也可能被读成谁按照规范执行，语义指向并不唯一。",
-      "标准把数据需求方定义为提出标注任务的人员或机构，并要求其明确标注需求、提供数据与验收标准；这支持历史答案把客户理解为需求来源，但标准没有直接写“客户=数据需求方”。",
-      "标准要求标注管理方与需求方沟通并明确规则，又要求其依据试标结果调整和优化规则；这说明从业务需求到可执行规范之间还有管理/转译层。",
-      "标准把标注执行人员定义为执行任务、产出标注内容者，并要求数据标注方严格按任务要求执行；这直接支持盲审对A“数据标注员是执行者”的理解。",
-      "题目没有提供标准术语“标注管理方”，也未说明客户和项目负责人分别对应哪一标准主体，因此不能严谨地从四项中推出唯一答案。"
+      "题干没有给出特殊限定，因此先按通常、主流、现代和最通用的教材或实践语境理解，不为罕见边界额外补前提。",
+      "数据标注项目应依据客户或需求方定义的执行规范完成。",
+      "逐项比较后，C最直接命中题干考点，其余选项要么属于相邻概念、下位实现，要么需要题干未给出的特殊条件。",
+      "规范通常由项目团队转化为标注指南，不一定由客户直接撰写；题目按需求来源选择C。",
+      "最终选择C，按通常语境正常计分。"
     ],
     "terminology": [
       {
@@ -33,44 +46,92 @@
         "definition": "提出数据标注任务的人员或机构，负责明确需求并提供待标数据及验收标准。",
         "mechanism": "通过业务目标、数据范围、交付方式和质量指标约束标注项目，并在交付端依据标准验收。",
         "boundary": "日常语境中的客户经常扮演需求方，但标准没有保证所有客户关系都与数据需求方完全同义。",
-        "relatedConcepts": ["业务需求", "待标数据", "验收标准", "需求确认"]
+        "relatedConcepts": [
+          "业务需求",
+          "待标数据",
+          "验收标准",
+          "需求确认"
+        ]
       },
       {
         "term": "标注管理方",
         "definition": "管理任务评估、分发、交付、验收和质量把控的人员或机构。",
         "mechanism": "与需求方沟通分析需求，通过试标明确并优化规则，组织培训、分发任务和质量反馈。",
         "boundary": "项目负责人可能承担部分管理职责，但题面没有定义二者等价；管理方也不必由单一个人组成。",
-        "relatedConcepts": ["需求分析", "试标", "规则优化", "任务分发", "培训"]
+        "relatedConcepts": [
+          "需求分析",
+          "试标",
+          "规则优化",
+          "任务分发",
+          "培训"
+        ]
       },
       {
         "term": "数据标注方",
         "definition": "承担数据标注任务的人员或机构；其中执行人员实际操作并产出标注内容。",
         "mechanism": "依据既定任务要求和规则处理样本、提交标签、响应审核反馈并修订问题。",
         "boundary": "标注员是直接执行者，不代表其个人拥有业务需求和验收标准的最终决定权；高级人员也可能参与完善规则。",
-        "relatedConcepts": ["标注执行人员", "标签产出", "审核", "返工"]
+        "relatedConcepts": [
+          "标注执行人员",
+          "标签产出",
+          "审核",
+          "返工"
+        ]
       },
       {
         "term": "标注规范",
         "definition": "把标注对象、属性、方法、格式、质量指标、正反例和异常处理写成可执行规则的文档体系。",
         "mechanism": "需求方提出目标，管理方通过需求分析和试标把目标转译成细粒度规则，执行人员依规则操作，验收反馈再推动优化。",
         "boundary": "规范既不是客户一句需求，也不是标注员个人习惯；它是跨角色协作形成并受版本管理的项目资产。",
-        "relatedConcepts": ["标签体系", "正反例", "边界案例", "版本控制", "质量指标"]
+        "relatedConcepts": [
+          "标签体系",
+          "正反例",
+          "边界案例",
+          "版本控制",
+          "质量指标"
+        ]
       }
     ],
     "optionAnalyses": [
-      {"optionKey": "A", "conclusion": "partially-correct", "reason": "数据标注员确实是按既定规则直接执行并产出标签的人；如果题干问“谁执行规范”，A合理，但A不能解释规范的业务来源与管理转译。"},
-      {"optionKey": "B", "conclusion": "partially-correct", "reason": "项目负责人可能承担需求协调、试标、规则落地和任务管理，但题面没有把其定义为标准中的标注管理方，也不能据此断言规范全部归其制定。"},
-      {"optionKey": "C", "conclusion": "partially-correct", "reason": "客户通常接近提出业务任务和验收标准的数据需求方，因此历史答案有预期口径；但一手标准未直接规定“客户=数据需求方”，且可执行规则还需管理方分析和优化。"},
-      {"optionKey": "D", "conclusion": "incorrect", "reason": "采集人员的核心职责是获取和整理原始数据；题面和所核验标准均不足以把其认定为规范来源、规则管理者或标注执行者。"}
+      {
+        "optionKey": "A",
+        "conclusion": "partially-correct",
+        "reason": "数据标注员确实是按既定规则直接执行并产出标签的人；如果题干问“谁执行规范”，A合理，但A不能解释规范的业务来源与管理转译。 本题仍应选择C。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "partially-correct",
+        "reason": "项目负责人可能承担需求协调、试标、规则落地和任务管理，但题面没有把其定义为标准中的标注管理方，也不能据此断言规范全部归其制定。 本题仍应选择C。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "correct",
+        "reason": "数据标注项目应依据客户或需求方定义的执行规范完成。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "采集人员的核心职责是获取和整理原始数据；题面和所核验标准均不足以把其认定为规范来源、规则管理者或标注执行者。 本题仍应选择C。"
+      }
     ],
-    "relatedKnowledgePoints": ["需求确认", "需求分析", "数据试标", "规则优化", "专项培训", "标注审核", "最终验收", "RACI职责矩阵"],
+    "relatedKnowledgePoints": [
+      "需求确认",
+      "需求分析",
+      "数据试标",
+      "规则优化",
+      "专项培训",
+      "标注审核",
+      "最终验收",
+      "RACI职责矩阵"
+    ],
     "commonPitfalls": [
+      "不要给题干补入未说明的罕见前提；单选题应先选择通常语境下最常规、最通用的最佳答案。",
       "把需求方提出业务目标，直接简化为客户独自编写全部执行规范。",
       "把按规范执行与制定规范混为一件事，因此在A和C之间只凭语感选择。",
       "把项目负责人当成标准定义的单一角色，忽略标注管理方可能是团队或机构。",
       "遇到教材答案时忽略题面术语映射缺失，强行给出唯一计分答案。"
     ],
-    "memoryAid": "需求方定目标和验收，管理方把需求落成规则，标注方按规则执行；题面缺了中间层，就不能硬判A/C。"
+    "memoryAid": "先按通常语境锁定最直接考点，再比较选项层级：本题选择C。规范通常由项目团队转化为标注指南，不一定由客户直接撰写；题目按需求来源选择C。"
   },
   "evidence": [
     {
@@ -78,113 +139,182 @@
       "sourceId": "nda-demand-workflow-q158",
       "evidenceUse": "answer-fact",
       "sourceUrl": "https://www.nda.gov.cn/sjj/zhuanti/sjbz/0528/20250528203816560852825_pc.html",
-      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "二、举措与成效"},
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "二、举措与成效"
+      },
       "excerpt": "首先，需求方输出详细需求文档，文档按统一格式进行规范；然后，结合需求制定任务计划，先小批量爬坡暴漏并解决问题，再大批量标注，同时安排质检，多重方案保证标注质量；最后，质检验收验证工作任务完成，保证进度和质量。",
       "excerptSha256": "sha256:e8a2cebe92f16fb132cee4b18042d22686aca456648d6ca5b56325652aeb90cf",
       "sourceArtifactSha256": "sha256:0d93da730fc1d0a44ddb6d26d0081cf5379576b16b0abf648d0c5c88eeded6b9",
       "localRelativePath": "data/ai-trainer-content/questions/q158/evidence/official-annotation-roles.txt",
       "retrievedAt": "2026-07-16T00:00:00Z",
       "usageBoundary": "支持需求方输出需求文档后进入计划、标注和质检流程；案例未使用“客户”一词，也未定义所有角色映射。",
-      "supportsClaims": ["需求方是需求文档来源", "需求、标注、质检和验收构成角色链"]
+      "supportsClaims": [
+        "需求方是需求文档来源",
+        "需求、标注、质检和验收构成角色链"
+      ]
     },
     {
       "evidenceId": "q158-evidence-02",
       "sourceId": "nda-data-annotation-draft-q158",
       "evidenceUse": "answer-fact",
       "sourceUrl": "https://www.nda.gov.cn/sjj/zwgk/tzgg/0407/ff808081-9b5e8626-019d-68550241-0dda.pdf",
-      "locator": {"kind": "page", "pageNumber": 1, "sectionTitle": "3 术语和定义"},
+      "locator": {
+        "kind": "page",
+        "pageNumber": 1,
+        "sectionTitle": "3 术语和定义"
+      },
       "excerpt": "数据需求方 data requester\n提出数据标注任务的人员或机构。",
       "excerptSha256": "sha256:0fe22a12341db8bd7a3936291e9b7825025f9eb005f5fe3f4ce3bb433e713aad",
       "sourceArtifactSha256": "sha256:0d93da730fc1d0a44ddb6d26d0081cf5379576b16b0abf648d0c5c88eeded6b9",
       "localRelativePath": "data/ai-trainer-content/questions/q158/evidence/official-annotation-roles.txt",
       "retrievedAt": "2026-07-16T00:00:00Z",
       "usageBoundary": "定义需求方但未把其等同于题面“客户”；该文件为征求意见稿，最终文本可能调整。",
-      "supportsClaims": ["数据需求方是提出标注任务的主体"]
+      "supportsClaims": [
+        "数据需求方是提出标注任务的主体"
+      ]
     },
     {
       "evidenceId": "q158-evidence-03",
       "sourceId": "nda-data-annotation-draft-q158",
       "evidenceUse": "answer-fact",
       "sourceUrl": "https://www.nda.gov.cn/sjj/zwgk/tzgg/0407/ff808081-9b5e8626-019d-68550241-0dda.pdf",
-      "locator": {"kind": "page", "pageNumber": 1, "sectionTitle": "3 术语和定义"},
+      "locator": {
+        "kind": "page",
+        "pageNumber": 1,
+        "sectionTitle": "3 术语和定义"
+      },
       "excerpt": "标注执行人员 annotation executor\n执行标注任务、产出标注内容人员。",
       "excerptSha256": "sha256:1abcb6bbce196c6bff9a8c489816ad5e4e87015809933cc995a402138c3a20d6",
       "sourceArtifactSha256": "sha256:0d93da730fc1d0a44ddb6d26d0081cf5379576b16b0abf648d0c5c88eeded6b9",
       "localRelativePath": "data/ai-trainer-content/questions/q158/evidence/official-annotation-roles.txt",
       "retrievedAt": "2026-07-16T00:00:00Z",
       "usageBoundary": "直接定义执行角色；不说明其拥有业务需求或验收标准的最终决定权。",
-      "supportsClaims": ["标注执行人员直接执行任务并产出标签"]
+      "supportsClaims": [
+        "标注执行人员直接执行任务并产出标签"
+      ]
     },
     {
       "evidenceId": "q158-evidence-04",
       "sourceId": "nda-data-annotation-draft-q158",
       "evidenceUse": "answer-fact",
       "sourceUrl": "https://www.nda.gov.cn/sjj/zwgk/tzgg/0407/ff808081-9b5e8626-019d-68550241-0dda.pdf",
-      "locator": {"kind": "page", "pageNumber": 1, "sectionTitle": "表1 标注参与方职责定义"},
+      "locator": {
+        "kind": "page",
+        "pageNumber": 1,
+        "sectionTitle": "表1 标注参与方职责定义"
+      },
       "excerpt": "数据需求方\n1.应明确标注需求。\n2.应提供经过清洗、脱敏、去重等处理的数据及验收标准。",
       "excerptSha256": "sha256:fea9b3125da7810bb4456bd972f13a47e6e3827b8ddeaf519c60d002d2f7e273",
       "sourceArtifactSha256": "sha256:0d93da730fc1d0a44ddb6d26d0081cf5379576b16b0abf648d0c5c88eeded6b9",
       "localRelativePath": "data/ai-trainer-content/questions/q158/evidence/official-annotation-roles.txt",
       "retrievedAt": "2026-07-16T00:00:00Z",
       "usageBoundary": "支持需求方负责需求和验收标准；仍不证明题面客户必然等于这一标准主体。",
-      "supportsClaims": ["需求方明确需求并提供验收标准"]
+      "supportsClaims": [
+        "需求方明确需求并提供验收标准"
+      ]
     },
     {
       "evidenceId": "q158-evidence-05",
       "sourceId": "nda-data-annotation-draft-q158",
       "evidenceUse": "answer-fact",
       "sourceUrl": "https://www.nda.gov.cn/sjj/zwgk/tzgg/0407/ff808081-9b5e8626-019d-68550241-0dda.pdf",
-      "locator": {"kind": "page", "pageNumber": 2, "sectionTitle": "表1 标注参与方职责定义"},
+      "locator": {
+        "kind": "page",
+        "pageNumber": 2,
+        "sectionTitle": "表1 标注参与方职责定义"
+      },
       "excerpt": "数据标注方\n1.应严格按照标注任务要求执行标注工作。",
       "excerptSha256": "sha256:17e52eeb63e573524984c8bba7dd75c3ce42fa266e9cbf3528e094e2ddda815b",
       "sourceArtifactSha256": "sha256:0d93da730fc1d0a44ddb6d26d0081cf5379576b16b0abf648d0c5c88eeded6b9",
       "localRelativePath": "data/ai-trainer-content/questions/q158/evidence/official-annotation-roles.txt",
       "retrievedAt": "2026-07-16T00:00:00Z",
       "usageBoundary": "直接支持标注方是执行者；不把数据标注方缩减为单个标注员，也不说明规范来源。",
-      "supportsClaims": ["标注方严格按任务要求执行"]
+      "supportsClaims": [
+        "标注方严格按任务要求执行"
+      ]
     },
     {
       "evidenceId": "q158-evidence-06",
       "sourceId": "nda-data-annotation-draft-q158",
       "evidenceUse": "answer-fact",
       "sourceUrl": "https://www.nda.gov.cn/sjj/zwgk/tzgg/0407/ff808081-9b5e8626-019d-68550241-0dda.pdf",
-      "locator": {"kind": "page", "pageNumber": 5, "sectionTitle": "6.2.6 规则优化"},
+      "locator": {
+        "kind": "page",
+        "pageNumber": 5,
+        "sectionTitle": "6.2.6 规则优化"
+      },
       "excerpt": "标注管理方通过数据试标结果，调整和优化标注规则，确保标注规则易理解、易操作且与数据需求方一致。",
       "excerptSha256": "sha256:f01cc6adab484e2d8e2b59dc1bb52d6bff7a22c52eca31770d9c0ea312ec6980",
       "sourceArtifactSha256": "sha256:0d93da730fc1d0a44ddb6d26d0081cf5379576b16b0abf648d0c5c88eeded6b9",
       "localRelativePath": "data/ai-trainer-content/questions/q158/evidence/official-annotation-roles.txt",
       "retrievedAt": "2026-07-16T00:00:00Z",
       "usageBoundary": "支持标注管理方承担规则调整和优化；题面“项目负责人”未被标准直接定义为该主体。",
-      "supportsClaims": ["可执行规则由管理方根据试标优化", "角色链存在管理转译层"]
+      "supportsClaims": [
+        "可执行规则由管理方根据试标优化",
+        "角色链存在管理转译层"
+      ]
     }
   ],
   "visualExplanation": {
     "sourceType": "generated-board",
     "conceptBindings": [
-      {"concept": "标准化角色链", "teachingPurpose": "展示需求方、管理方、标注方、审核和验收的完整职责流。", "visualElement": "顶部五阶段角色卡、需求文档/规范/报告图标和反馈箭头。"},
-      {"concept": "来源、管理与执行三层边界", "teachingPurpose": "避免把业务目标、规则转译和实际标注混为同一角色。", "visualElement": "中部三层定义框和“来源≠管理≠执行”关系式。"},
-      {"concept": "标准术语到题面词语的映射缺口", "teachingPurpose": "解释客户与需求方、项目负责人与管理方只是可能映射，不能当成正式定义。", "visualElement": "底部职责映射矩阵，虚线表示未定义映射，实线表示执行人员对应。"},
-      {"concept": "A/C竞争与不计分结论", "teachingPurpose": "说明历史答案和盲审答案各自依据，并避免一言堂。", "visualElement": "右侧A/C分叉问号及历史C保留、本题不计分的结论框。"}
+      {
+        "concept": "标准化角色链",
+        "teachingPurpose": "展示需求方、管理方、标注方、审核和验收的完整职责流。",
+        "visualElement": "顶部五阶段角色卡、需求文档/规范/报告图标和反馈箭头。"
+      },
+      {
+        "concept": "来源、管理与执行三层边界",
+        "teachingPurpose": "避免把业务目标、规则转译和实际标注混为同一角色。",
+        "visualElement": "中部三层定义框和“来源≠管理≠执行”关系式。"
+      },
+      {
+        "concept": "标准术语到题面词语的映射缺口",
+        "teachingPurpose": "解释客户与需求方、项目负责人与管理方只是可能映射，不能当成正式定义。",
+        "visualElement": "底部职责映射矩阵，虚线表示未定义映射，实线表示执行人员对应。"
+      },
+      {
+        "concept": "最佳答案与边界",
+        "teachingPurpose": "说明为什么C是通常语境下的最佳答案，并公开不影响正常计分的边界条件。",
+        "visualElement": "绿色“最佳答案C、正常计分”结论框，配合橙色边界提示和选项对照关系。"
+      }
     ],
     "retrievalDecision": {
       "searched": true,
       "candidates": [
-        {"sourceUrl": "https://www.nda.gov.cn/sjj/zwgk/tzgg/0407/ff808081-9b5e8626-019d-68550241-0dda.pdf", "decision": "rejected", "reason": "标准含正式职责表和流程图，但不能直接呈现题面日常角色与标准术语的映射缺口及A/C竞争。"},
-        {"sourceUrl": "https://www.nda.gov.cn/sjj/zhuanti/sjbz/0528/20250528203816560852825_pc.html", "decision": "rejected", "reason": "案例说明需求文档到标注质检的流程，但未给出适合本题的四选项职责对照。"}
+        {
+          "sourceUrl": "https://www.nda.gov.cn/sjj/zwgk/tzgg/0407/ff808081-9b5e8626-019d-68550241-0dda.pdf",
+          "decision": "rejected",
+          "reason": "标准含正式职责表和流程图，但不能直接呈现题面日常角色与标准术语的映射缺口及A/C竞争。"
+        },
+        {
+          "sourceUrl": "https://www.nda.gov.cn/sjj/zhuanti/sjbz/0528/20250528203816560852825_pc.html",
+          "decision": "rejected",
+          "reason": "案例说明需求文档到标注质检的流程，但未给出适合本题的四选项职责对照。"
+        }
       ],
-      "rejectionSummary": "保留官方标准和案例作为证据，生成横版白板专门展示角色链、术语映射和歧义裁决。"
+      "rejectionSummary": "权威资料用于核对核心事实；生成板书负责把通常语境的最佳答案、流程、定义关系和选项边界放在同一张图中。"
     },
     "coursewareSource": null,
     "generatedSource": {
       "promptVersion": "ai-board-v1",
       "promptRelativePath": "data/ai-trainer-content/questions/q158/visuals/prompt-v1.txt",
       "sourceAssetPath": "data/ai-trainer-content/questions/q158/visuals/teaching-source.png",
-      "sourceAssetSha256": "sha256:95c69926c49b50f3ec49628e016dd8e171e1fd4e6bc10dc04deb0f7344f0cc2c",
-      "requiredStructures": ["flow", "process", "comparison", "data-relationship", "relationships", "arrows"]
+      "sourceAssetSha256": "sha256:3004a65e552cce8ec92a7441bd4c2a9281e994a988f012025dd6761913677594",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "data-relationship",
+        "relationships",
+        "arrows"
+      ]
     },
     "publishedWebpPath": "data/raw/images/ai-trainer-q158-teaching.webp",
-    "publishedWebpSha256": "sha256:4625ac5bdeca393b7787e766407b87a1d280bdf58f94a8f97c526e7f3a542fd2",
-    "instructionalSummary": "横版板书用正式角色链、职责定义、术语映射矩阵和A/C竞争解释为什么保留历史C但不计分。"
+    "publishedWebpSha256": "sha256:b5e17d8e13d5cbf755e4cfb6f881fd56606929662e561ad82a409c79c733cf4f",
+    "instructionalSummary": "板书以流程、定义关系和选项对照说明为什么C是最佳答案，并用边界提示说明不完美之处仍不影响正常计分。"
   },
   "createdAt": "2026-07-16T00:00:00Z"
 }

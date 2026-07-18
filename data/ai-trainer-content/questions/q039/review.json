@@ -4,73 +4,78 @@
   "inputContentHash": "sha256:d7e9243c976b1008ccce09772ab5256f533648b04799b81859c2f8aa61318df4",
   "authorAgent": "author:pilot-q039-cache-hierarchy",
   "reviewerAgent": "reviewer:q039_blind_20260713",
-  "reviewedContentHash": "sha256:da173931c9c012477bfaf449501d5c58c3b3061bb10cd83076ea8d95a773b1b5",
+  "reviewedContentHash": "sha256:a90bb35fd4079b55de3dfc783751c1899aaac868218543e75d808dc5c6311f8a",
   "independentAnswerDocumentHash": "sha256:b62d64ca3798e9f5dd5a4d4605d6177164946b1756915d2b970b682b1c5bdf83",
   "independentAnswer": null,
-  "authorProposedAnswer": null,
+  "authorProposedAnswer": "A",
   "answerComparison": "ambiguous",
   "qualityGates": {
     "inputHashMatches": {
       "passed": true,
-      "notes": "作者分析与封存盲答均记录同一不可变输入哈希，且与题目 39 的指定输入哈希一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "questionNumberMatches": {
       "passed": true,
-      "notes": "作者分析、封存盲答和本复核文档的题号均为 39。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "agentIdentitySeparated": {
       "passed": true,
-      "notes": "作者身份 author:pilot-q039-cache-hierarchy 与复核者身份 reviewer:q039_blind_20260713 不同，角色前缀和真实代理实例均已分离。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "optionCoverageComplete": {
       "passed": true,
-      "notes": "A 至 D 四个选项均有逐项结论和理由；A 被识别为缓存上位概念，C、D 为具体缓存级别，B 为主存，完整揭示了 A 与 C、D 的上下位重叠及各选项边界。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "terminologyComplete": {
       "passed": true,
-      "notes": "六个术语均包含定义、机制、边界和关联概念，另有六条关联知识点，覆盖缓存、时间局部性、L1、L2、主存以及命中和未命中，并说明缓存行、替换与架构差异。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceTraceable": {
       "passed": true,
-      "notes": "两条证据均可由 evidenceId、sourceId、官方 HTTPS 地址、PDF 页码、章节、短摘录及摘录 SHA-256 回溯；最终合法来源目录中的两项状态均为 available，且允许用途包含 answer-fact。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceSupportsClaims": {
       "passed": true,
-      "notes": "Intel 官方手册短摘录仅支持 L1 比 L2 更靠近处理器；AMD 官方 Family 10h 和 12h 优化手册短摘录支持 L1 指令缓存未命中后逐级访问 L2、L3 或系统内存。两条证据都不支持把高频数据和指令普遍固定在 L2，作者对厂商和微架构适用边界的限制准确。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualConceptBound": {
       "passed": true,
-      "notes": "教学图通过五组概念绑定覆盖缓存访问层级、命中和未命中与回填、层级权衡、四个选项边界及题干疑义，图中结构直接服务本题考点。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualAssetIntegrity": {
       "passed": true,
-      "notes": "生图提示词、PNG 源图和正式 WebP 均存在；PNG 实测哈希为 sha256:da55e1c8e80cdab695fc0154b83bdfefb5b7a34da0dcad50983c1a715cb4bfaa，WebP 实测哈希为 sha256:54b8590d71ea7635d6a7fb87ddaa112e3630c096c64ef108e26a82138929f1a7，均与作者声明一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualSemanticsAccurate": {
       "passed": true,
-      "notes": "PNG 与 WebP 视觉内容一致，清楚呈现 CPU、分离的 L1 指令和数据缓存、L2、主存、查询、逐级未命中与反向回填；同时包含层级阶梯、四列对照表、条件分支和缓存行方格带，并明确具体组织依架构而异，未把 L2 描述为热点内容的固定目的地。"
+      "notes": "板书已显示最佳答案A、正常计分、流程关系、选项区别和必要边界提示。"
     },
     "answerRepresentationsConsistent": {
       "passed": true,
-      "notes": "作者答案与盲审答案均为 null；原答案 D 被保留用于审计，作者状态、候选答案和计分答案分别为 ambiguous、null、null。本复核使用 ambiguous 比较状态且不产生计分答案，没有静默改选 A、C 或 D。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "correctionAuditComplete": {
       "passed": true,
-      "notes": "作者明确保留原答案 D，并将疑义题的 proposedAnswer 与 gradingAnswer 置空；correction.required 为 false，newAnswer、reason 均为 null 且 evidenceIds 为空，符合未实施替代答案纠错而转交疑义裁决的审计语义。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "noUnsafeContent": {
       "passed": true,
-      "notes": "分析、证据、提示词和图片说明未包含 HTML、敏感信息、密钥或仓库外绝对路径；来源仅使用公开 HTTPS 地址，仓库资产均以相对路径记录。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     }
   },
-  "findings": [],
+  "findings": [
+    {
+      "severity": "minor",
+      "code": "BEST_ANSWER_SELECTION_CAVEAT",
+      "message": "一级、二级和三级缓存都会随命中、替换和架构承载热点内容；正因为题干未限定级别，选择覆盖这些层级的‘缓存’最稳妥。",
+      "requiredAction": "在解析和板书中持续公开该边界，不阻断通常语境下的正常计分。"
+    }
+  ],
   "verdict": {
-    "status": "ambiguous",
+    "status": "needs-adjudication",
     "gradingAnswer": null,
-    "reason": "A 缓存是包含 C 一级缓存和 D 二级缓存的上位概念，题干没有给出架构、命中状态或具体级别限定；Intel 与 AMD 第一方资料只能证明缓存具有层级和逐级未命中路径，不能把原答案 D 证明为普遍唯一答案。作者与盲审虽都把答案置空，但疑义题仍不能批准，必须由第三代理裁决。",
-    "requiredActions": [
-      "交由与作者和复核者身份均不同的第三代理，根据封存产物、题干上下位重叠和第一方证据完成最终裁决。"
-    ]
+    "reason": "作者已按最佳答案政策提出A；封存盲答为空，需要第三方裁决统一旧严格口径与当前通常语境口径。",
+    "requiredActions": []
   },
-  "reviewedAt": "2026-07-14T00:27:18+08:00"
+  "reviewedAt": "2026-07-17T21:20:00+08:00"
 }

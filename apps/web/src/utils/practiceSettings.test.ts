@@ -1,6 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
-  createPracticeSettingsSummaryItems,
   DEFAULT_PRACTICE_SETTINGS,
   loadPracticeSettings,
   loadSavedPracticeSettings,
@@ -127,36 +126,6 @@ describe('practice settings persistence', () => {
     });
   });
 
-  it('creates compact summary items for the collapsed practice controls', () => {
-    expect(createPracticeSettingsSummaryItems({
-      ...DEFAULT_PRACTICE_SETTINGS,
-      autoAdvanceOnCorrect: true,
-      revealAnswerOnWrong: true,
-      batchSize: 30,
-      autoReadQuestion: true,
-      autoReadExplanationOnWrong: true,
-    }, true)).toEqual([
-      '每组 30 题',
-      '答对自动下一题',
-      '答错显示解析',
-      '答对烟花',
-      '胜利提示音',
-      '自动读题、错题读解析',
-    ]);
-    expect(createPracticeSettingsSummaryItems({
-      ...DEFAULT_PRACTICE_SETTINGS,
-      autoAdvanceOnCorrect: false,
-      revealAnswerOnWrong: false,
-      batchSize: 20,
-      autoReadQuestion: true,
-      autoReadExplanationOnWrong: true,
-    }, false)).toEqual([
-      '每组 20 题',
-      '答对烟花',
-      '胜利提示音',
-      '语音不可用',
-    ]);
-  });
 });
 
 function createLocalStorageStub(): Storage {

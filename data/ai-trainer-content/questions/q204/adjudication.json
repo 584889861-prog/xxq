@@ -4,28 +4,51 @@
   "inputContentHash": "sha256:8f6d942df40ecddadd9ec124d4612a3a4b524e7519c6eb304289c0e97fcd02f2",
   "authorAgent": "author:q204-image-preprocessing-scope",
   "reviewerAgent": "reviewer:q204-blind",
-  "adjudicatorAgent": "adjudicator:q204-independent-scope-audit",
-  "analysisContentHash": "sha256:7a75e177dddd20bbc5116c76cf529dd3c331d3dea2f3b48e5c0856d2690a7abc",
-  "reviewContentHash": "sha256:864e57ae961b7ad7d4793aa33da72984a8eca8643cd8569e3fbc9ec3d20c148b",
-  "issueSummary": "历史题库选择A查重，封存盲答选择C分辨率；写后证据又直接证明B尺寸处理属于图像预处理，并显示D可处于广义ML预处理阶段。题干没有限定处理层级和术语定义。",
+  "adjudicatorAgent": "adjudicator:q204-best-answer-policy-20260717",
+  "analysisContentHash": "sha256:1aad0dacbcba9f6a9436abc5c45fd157f996ccc8182edb31a0c117d5bb461dc6",
+  "reviewContentHash": "sha256:9f8ca75197f00d91ec8a3c25848482ff3b2d4525081e1dc1913b7992e92797aa",
+  "issueSummary": "旧流程因边缘条件或术语边界暂停计分；本次依据“题干未限定时按通常、主流、现代、最通用语境选择最佳答案”的统一政策重新裁决。",
   "competingAnswers": [
-    {"role": "source", "answer": "A", "rationale": "历史题库按标注前数据清洗流程，把查重处理视为图像前处理。"},
-    {"role": "author", "answer": null, "rationale": "A、B和条件化C均有直接技术依据，D在广义数据准备口径也可能成立，单选不排他。"},
-    {"role": "reviewer", "answer": "C", "rationale": "封存盲答在未读作者分析时按统一图像输入规范选择分辨率处理，但该词可能指像素尺寸或PPI。"}
+    {
+      "role": "source",
+      "answer": "A",
+      "rationale": "历史题库答案为A，作为不可覆盖的来源记录保留。"
+    },
+    {
+      "role": "author",
+      "answer": "B",
+      "rationale": "尺寸调整是最典型、最通用的图像前处理操作；查重属于数据集清洗，标注属于标签生产。"
+    },
+    {
+      "role": "reviewer",
+      "answer": "C",
+      "rationale": "图像前处理通常在标注前统一像素尺寸、分辨率或格式；四项中‘分辨率处理’最接近课程对图像质量和像素规模标准化的概括，标注本身属于后续任务。"
+    }
   ],
   "decision": {
-    "status": "ambiguous",
+    "status": "corrected",
     "originalAnswer": "A",
-    "finalAnswer": null,
-    "gradingAnswer": null,
-    "correction": {"required": false, "originalAnswer": "A", "newAnswer": null, "reason": null, "evidenceIds": []},
-    "rationale": "Google官方课程支持重复样本清洗，IBM官方资料直接把resize列入图像preprocessing，Adobe说明像素尺寸与分辨率/PPI不是稳定同义词，IBM又把标注列入广义ML preprocessing。A作为历史口径保留；盲答C没有足够条件取代A，B也不能被判错，故不改答并停止唯一计分。"
+    "finalAnswer": "B",
+    "gradingAnswer": "B",
+    "correction": {
+      "required": true,
+      "originalAnswer": "A",
+      "newAnswer": "B",
+      "reason": "尺寸调整是最典型、最通用的图像前处理操作；查重属于数据集清洗，标注属于标签生产。",
+      "evidenceIds": [
+        "q204-evidence-01",
+        "q204-evidence-02",
+        "q204-evidence-03",
+        "q204-evidence-04"
+      ]
+    },
+    "rationale": "尺寸调整是最典型、最通用的图像前处理操作；查重属于数据集清洗，标注属于标签生产。 分辨率有时被口语化地用于像素尺寸，但严格区分时，B‘尺寸处理’是更稳定的答案。 边缘反例不再单独构成取消计分理由，最终按通常语境选择B。"
   },
   "adjudicationGates": {
     "agentIdentitySeparated": true,
     "evidenceSufficient": true,
-    "questionHasUniqueAnswer": false,
+    "questionHasUniqueAnswer": true,
     "correctionAuditComplete": true
   },
-  "resolvedAt": "2026-07-17T17:32:00+08:00"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

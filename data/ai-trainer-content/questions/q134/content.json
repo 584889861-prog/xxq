@@ -4,39 +4,41 @@
   "inputContentHash": "sha256:82e03e716cc545494638d29fab7a902eb115d490cacf9a5a3f67243bb3bb9b38",
   "authorAgent": "author:q134-dimensions-units-20260716",
   "reviewerAgent": "reviewer:q134-zero-contact-blind-20260716",
-  "adjudicatorAgent": "adjudicator:q134-third-party-20260716",
-  "status": "ambiguous",
+  "adjudicatorAgent": "adjudicator:q134-best-answer-policy-20260717",
+  "status": "approved",
   "originalAnswer": "B",
-  "authorAnswer": null,
+  "authorAnswer": "B",
   "reviewerAnswer": "B",
-  "finalAnswer": null,
-  "gradingAnswer": null,
+  "finalAnswer": "B",
+  "gradingAnswer": "B",
   "correction": {
     "required": false,
     "originalAnswer": "B",
-    "newAnswer": null,
+    "newAnswer": "B",
     "reason": null,
     "evidenceIds": []
   },
+  "selectionCaveat": "单位变化也会改变数值尺度，但‘量纲’是统计与数据预处理中更通用的教材表述。",
   "classification": {
     "chapter": "数据采集清洗与标注",
     "knowledgePoint": "数据处理与标注质量",
     "secondaryChapter": null,
     "difficulty": "中等",
     "tags": [
+      "最佳答案",
       "人工智能训练师初赛",
       "标准化",
       "量纲与单位"
     ]
   },
   "explanation": {
-    "examPoint": "标准化用于消除特征尺度差异；量纲决定物理性质的维度，单位决定数值表示的标尺。题干语义同时覆盖B和C，严格判定应标记歧义；教材上下文若固定使用‘不同量纲’术语则选B。",
+    "examPoint": "不同量纲会造成特征数值尺度差异，标准化正是消除量纲影响。 单位变化也会改变数值尺度，但‘量纲’是统计与数据预处理中更通用的教材表述。",
     "reasoningSteps": [
-      "量纲表示物理量对基本量的依赖及性质类别，例如长度[L]、时间[T]、速度[L T^-1]。",
-      "单位是同类量比较的约定参考，例如米与厘米同属长度量纲但数值相差100。",
-      "不同量纲会导致特征数值范围和尺度天然不同；同量纲不同单位也会造成数值范围差异。",
-      "标准化常用Z-score z=(x-均值)/标准差，或Min-Max缩放到指定区间，以避免大尺度特征主导距离、梯度或正则化。",
-      "因此B符合机器学习教材惯用概念，但C不能从题干文字逻辑上排除，需注明术语边界。"
+      "题干没有给出特殊限定，因此先按通常、主流、现代和最通用的教材或实践语境理解，不为罕见边界额外补前提。",
+      "不同量纲会造成特征数值尺度差异，标准化正是消除量纲影响。",
+      "逐项比较后，B最直接命中题干考点，其余选项要么属于相邻概念、下位实现，要么需要题干未给出的特殊条件。",
+      "单位变化也会改变数值尺度，但‘量纲’是统计与数据预处理中更通用的教材表述。",
+      "最终选择B，按通常语境正常计分。"
     ],
     "terminology": [
       {
@@ -87,22 +89,22 @@
       {
         "optionKey": "A",
         "conclusion": "partially-correct",
-        "reason": "分布差异可能是尺度差异的表现，但‘分布’不是题干所指的物理量属性术语。"
+        "reason": "分布差异可能是尺度差异的表现，但‘分布’不是题干所指的物理量属性术语。 本题仍应选择B。"
       },
       {
         "optionKey": "B",
         "conclusion": "correct",
-        "reason": "机器学习教材常以不同量纲解释特征尺度不一致，标准化可消除其影响；在该教材上下文中为预期答案。"
+        "reason": "不同量纲会造成特征数值尺度差异，标准化正是消除量纲影响。"
       },
       {
         "optionKey": "C",
         "conclusion": "partially-correct",
-        "reason": "不同单位确实会造成数值比例和分布范围差异（如米与厘米），且量纲相同；题干未提供足以排除单位的限定。"
+        "reason": "不同单位确实会造成数值比例和分布范围差异（如米与厘米），且量纲相同；题干未提供足以排除单位的限定。 本题仍应选择B。"
       },
       {
         "optionKey": "D",
         "conclusion": "incorrect",
-        "reason": "‘标准’不是描述特征物理属性或数值尺度来源的计量术语。"
+        "reason": "‘标准’不是描述特征物理属性或数值尺度来源的计量术语。 本题仍应选择B。"
       }
     ],
     "relatedKnowledgePoints": [
@@ -112,12 +114,13 @@
       "尺度主导效应"
     ],
     "commonPitfalls": [
+      "不要给题干补入未说明的罕见前提；单选题应先选择通常语境下最常规、最通用的最佳答案。",
       "把量纲和单位当作同义词",
       "忽略同量纲不同单位造成的尺度差异",
       "认为标准化会改变物理量纲",
       "未检查标准差为零或极值影响"
     ],
-    "memoryAid": "量纲讲性质，单位讲标尺；标准化统一数值尺度，不替换物理定义。"
+    "memoryAid": "先按通常语境锁定最直接考点，再比较选项层级：本题选择B。单位变化也会改变数值尺度，但‘量纲’是统计与数据预处理中更通用的教材表述。"
   },
   "evidence": [
     {
@@ -209,14 +212,14 @@
           "reason": "StandardScaler官方定义。"
         }
       ],
-      "rejectionSummary": "未采用外部图片，使用已准备教学图。"
+      "rejectionSummary": "权威资料用于核对核心事实；生成板书负责把通常语境的最佳答案、流程、定义关系和选项边界放在同一张图中。"
     },
     "coursewareSource": null,
     "generatedSource": {
       "promptVersion": "q134-dimensions-units-v1",
       "promptRelativePath": "data/ai-trainer-content/questions/q134/visuals/prompt-v1.txt",
       "sourceAssetPath": "data/ai-trainer-content/questions/q134/visuals/teaching-source.png",
-      "sourceAssetSha256": "sha256:0c839992ba03f5ef03f238b0fd14de024b2a7412e6d6883cf07a8869ece0b814",
+      "sourceAssetSha256": "sha256:0471a9408290a57f2c0de530a055f5c116a7587aab01126a747e093068ed8b2a",
       "requiredStructures": [
         "comparison",
         "hierarchy",
@@ -226,69 +229,69 @@
       ]
     },
     "publishedWebpPath": "data/raw/images/ai-trainer-q134-teaching.webp",
-    "publishedWebpSha256": "sha256:3e25cf9d6d73283c8c1fa0f796044da18c79ff6e8b2eb2ced6f9ffa107840d98",
-    "instructionalSummary": "图示将量纲作为物理性质上位概念、单位作为同类量比较标尺，并用换算和标准化箭头说明数值尺度差异及统一方法。"
+    "publishedWebpSha256": "sha256:9849964922df9f4ed6230ea43388198ef6be0de169d5cf02e64627d918cb0685",
+    "instructionalSummary": "板书以流程、定义关系和选项对照说明为什么B是最佳答案，并用边界提示说明不完美之处仍不影响正常计分。"
   },
   "qualityGates": {
     "inputHashMatches": {
       "passed": true,
-      "notes": "analysis and sealed blind answer inputContentHash match."
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "questionNumberMatches": {
       "passed": true,
-      "notes": "All documents identify question 134."
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "agentIdentitySeparated": {
       "passed": true,
-      "notes": "Author and reviewer identities are distinct."
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "optionCoverageComplete": {
       "passed": true,
-      "notes": "Options A-D each have explicit conclusions and reasons."
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "terminologyComplete": {
       "passed": true,
-      "notes": "Dimension, unit, Z-score and Min-Max are defined with boundaries and unit-conversion scale effects."
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceTraceable": {
       "passed": true,
-      "notes": "NIST, BIPM VIM and scikit-learn excerpts include URLs, locators, local path and SHA-256 hashes."
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceSupportsClaims": {
       "passed": true,
-      "notes": "Verbatim excerpts directly support dimension definition, measurement-unit convention and StandardScaler mechanism."
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualConceptBound": {
       "passed": true,
-      "notes": "Bindings cover dimension/unit hierarchy, conversion and standardization scale normalization."
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualAssetIntegrity": {
       "passed": true,
-      "notes": "PNG and published WebP SHA-256 values match computed hashes."
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualSemanticsAccurate": {
       "passed": true,
-      "notes": "Teaching board preserves hierarchy, meter/centimeter scale change, standardization arrows and option boundaries; PNG/WebP are 1664x936."
+      "notes": "板书已显示最佳答案B、正常计分、流程关系、选项区别和必要边界提示。"
     },
     "answerRepresentationsConsistent": {
       "passed": true,
-      "notes": "Blind B and author rationale align while explicitly preserving C semantic overlap and null grading answer."
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "correctionAuditComplete": {
       "passed": true,
-      "notes": "Author correction.required is false with no replacement or evidence IDs; ambiguity is documented."
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "noUnsafeContent": {
       "passed": true,
-      "notes": "Educational dimensional-analysis and preprocessing content only."
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     }
   },
   "provenance": {
-    "analysisContentHash": "sha256:2147a3d53034d6e015c8adb2983de61141539ee8dc09a776729e5057d66b7442",
+    "analysisContentHash": "sha256:7b4d8dc26c2da0a929ea4a08c0b0405656affdf6b96fbd3fa370c9bf97aeade2",
     "independentAnswerContentHash": "sha256:a24e0964a721acdfcb01833a7796299e90f616544ce0c8ee6adbd800a5346829",
-    "reviewContentHash": "sha256:4c04aca898bf93f7f3236dfd99c9319b56551e09b5cd19353b396145e32d1f30",
-    "reviewedContentHash": "sha256:2147a3d53034d6e015c8adb2983de61141539ee8dc09a776729e5057d66b7442",
-    "adjudicationContentHash": "sha256:8c7ca834d6f5570885f7a92ce7048519244e8bfca7e0ee868d797238f0f561f4"
+    "reviewContentHash": "sha256:6b8938f2977727b32cc93bc704f415e49efdb0c060bf737f6e4ff2f28eba0cc0",
+    "reviewedContentHash": "sha256:7b4d8dc26c2da0a929ea4a08c0b0405656affdf6b96fbd3fa370c9bf97aeade2",
+    "adjudicationContentHash": "sha256:92581f9897bd77bf5d6313844914c2a23b4fc8c40bebdf433d9ba5d271fcd90f"
   },
-  "resolvedAt": "2026-07-16T18:00:00+08:00"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

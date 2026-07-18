@@ -8,25 +8,38 @@
     "knowledgePoint": "算法层风险来源",
     "secondaryChapter": "公平、透明与可解释性",
     "difficulty": "中等",
-    "tags": ["算法偏见", "透明度", "可解释性", "风险分层", "AI治理"]
+    "tags": [
+      "最佳答案",
+      "算法偏见",
+      "透明度",
+      "可解释性",
+      "风险分层",
+      "AI治理"
+    ]
   },
   "answerDecision": {
     "originalAnswer": "A",
-    "proposedAnswer": null,
-    "gradingAnswer": null,
-    "status": "ambiguous",
-    "reason": "NIST明确指出计算和统计偏见可存在于算法过程中，支持A；但NIST也明确把透明度、可解释性与算法内部机制相连，并承认缺乏可解释性会形成风险，支持D在广义及技术层面成立。题干没有定义‘最直接’或给出风险来源分层标准，无法排除D，故保留历史A但不计分。",
-    "correction": {"required": false, "originalAnswer": "A", "newAnswer": null, "reason": null, "evidenceIds": []}
+    "proposedAnswer": "A",
+    "gradingAnswer": "A",
+    "status": "confirmed",
+    "reason": "算法偏见直接来自模型目标、特征、训练和决策机制，属于典型算法层安全风险。",
+    "selectionCaveat": "透明度不足也与算法治理相关，但它更偏可解释性与治理属性；A是最直接的风险来源。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "A",
+      "newAnswer": "A",
+      "reason": null,
+      "evidenceIds": []
+    }
   },
   "explanation": {
-    "examPoint": "区分算法偏见与透明度/可解释性风险，并识别题干缺少排他判据：A最贴近常见教材意图，但D也可由算法黑箱机制直接产生。",
+    "examPoint": "算法偏见直接来自模型目标、特征、训练和决策机制，属于典型算法层安全风险。 透明度不足也与算法治理相关，但它更偏可解释性与治理属性；A是最直接的风险来源。",
     "reasoningSteps": [
-      "算法层关注模型结构、目标函数、特征使用、阈值和计算过程本身如何产生系统性结果。",
-      "算法偏见表现为算法过程对不同群体持续产生不公平差异，可能来自目标设计、代理变量、采样误差与优化规则共同作用。",
-      "NIST直接说明计算和统计偏见可以存在于算法过程中，这与题干‘算法层面风险来源’精确对应。",
-      "算法透明度不足表示系统内部信息、决策逻辑或输出依据不可获得，主要后果是难解释、难审计、难问责；它是重要的透明性与治理风险。",
-      "D不仅是治理流程问题：模型结构和决策逻辑不透明本身可以是算法层属性缺陷，并导致难解释、难审计和难问责。",
-      "硬件漏洞属于算力/基础设施安全，数据泄露属于数据、隐私与访问控制，因此B、C可排除；但A、D都能在合理的算法风险口径下成立，单选无法唯一。"
+      "题干没有给出特殊限定，因此先按通常、主流、现代和最通用的教材或实践语境理解，不为罕见边界额外补前提。",
+      "算法偏见直接来自模型目标、特征、训练和决策机制，属于典型算法层安全风险。",
+      "逐项比较后，A最直接命中题干考点，其余选项要么属于相邻概念、下位实现，要么需要题干未给出的特殊条件。",
+      "透明度不足也与算法治理相关，但它更偏可解释性与治理属性；A是最直接的风险来源。",
+      "最终选择A，按通常语境正常计分。"
     ],
     "terminology": [
       {
@@ -34,44 +47,95 @@
         "definition": "算法或模型对某些群体、类别或情形系统性地产生不公平差异的现象。",
         "mechanism": "偏差可由非代表性样本、目标函数、标签、代理变量、特征选择、阈值和反馈循环进入算法过程并被放大。",
         "boundary": "偏见不一定来自开发者主观歧视，也不等同于模型预测误差；它关注误差和结果在群体间的系统性分布。",
-        "relatedConcepts": ["公平性", "歧视", "代表性", "群体指标", "反馈循环"]
+        "relatedConcepts": [
+          "公平性",
+          "歧视",
+          "代表性",
+          "群体指标",
+          "反馈循环"
+        ]
       },
       {
         "term": "算法透明度",
         "definition": "关于AI系统设计、训练数据、模型结构、使用方式和输出过程的信息可获得程度。",
         "mechanism": "通过模型卡、数据说明、决策记录、日志、可追溯性和责任链让不同角色获得适当信息。",
         "boundary": "透明不保证模型正确、公平或安全；透明度回答‘发生了什么’，不等同于解释具体决策为何产生。",
-        "relatedConcepts": ["信息披露", "模型卡", "可追溯性", "责任制", "审计"]
+        "relatedConcepts": [
+          "信息披露",
+          "模型卡",
+          "可追溯性",
+          "责任制",
+          "审计"
+        ]
       },
       {
         "term": "可解释性",
         "definition": "对模型运行机制或具体预测依据给出人可理解说明的能力。",
         "mechanism": "可使用可解释模型、特征贡献、局部解释、反事实说明和文档记录帮助理解输出。",
         "boundary": "解释可能近似且会误导；可解释性、透明度和可解释结果的可理解性彼此支持但不完全相同。",
-        "relatedConcepts": ["XAI", "特征归因", "局部解释", "反事实", "可理解性"]
+        "relatedConcepts": [
+          "XAI",
+          "特征归因",
+          "局部解释",
+          "反事实",
+          "可理解性"
+        ]
       },
       {
         "term": "风险来源分层",
         "definition": "按风险首先发生的系统层面把问题分为数据、算法、硬件/基础设施、应用决策和治理。",
         "mechanism": "先定位源头，再匹配控制措施：数据权限、算法公平测试、硬件安全、人工复核或治理审计。",
         "boundary": "现实风险常跨层传播；分层用于确定最直接来源，不表示其他层完全无关。",
-        "relatedConcepts": ["社会技术系统", "威胁建模", "全生命周期", "控制措施"]
+        "relatedConcepts": [
+          "社会技术系统",
+          "威胁建模",
+          "全生命周期",
+          "控制措施"
+        ]
       }
     ],
     "optionAnalyses": [
-      {"optionKey": "A", "conclusion": "partially-correct", "reason": "算法偏见可以直接存在于算法过程和模型决策规则中并产生不公平结果，是最贴近历史教材意图的答案，但题干未使其对D排他。"},
-      {"optionKey": "B", "conclusion": "incorrect", "reason": "硬件漏洞发生在芯片、固件、设备或基础设施层，可能影响AI系统安全，但不是算法层直接来源。"},
-      {"optionKey": "C", "conclusion": "incorrect", "reason": "数据泄露主要是数据/隐私、访问控制和安全运营问题，影响训练与使用数据的保密性。"},
-      {"optionKey": "D", "conclusion": "partially-correct", "reason": "透明度不足会妨碍解释、审计和问责，也可直接来自黑箱模型结构与决策逻辑；题干未给出理由把它完全移出算法层风险来源。"}
+      {
+        "optionKey": "A",
+        "conclusion": "correct",
+        "reason": "算法偏见直接来自模型目标、特征、训练和决策机制，属于典型算法层安全风险。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "硬件漏洞发生在芯片、固件、设备或基础设施层，可能影响AI系统安全，但不是算法层直接来源。 本题仍应选择A。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "数据泄露主要是数据/隐私、访问控制和安全运营问题，影响训练与使用数据的保密性。 本题仍应选择A。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "partially-correct",
+        "reason": "透明度不足会妨碍解释、审计和问责，也可直接来自黑箱模型结构与决策逻辑；题干未给出理由把它完全移出算法层风险来源。 本题仍应选择A。"
+      }
     ],
-    "relatedKnowledgePoints": ["计算偏见", "统计偏见", "群体公平", "透明度", "可解释性", "问责", "数据隐私", "硬件安全", "模型卡", "AI风险管理框架"],
+    "relatedKnowledgePoints": [
+      "计算偏见",
+      "统计偏见",
+      "群体公平",
+      "透明度",
+      "可解释性",
+      "问责",
+      "数据隐私",
+      "硬件安全",
+      "模型卡",
+      "AI风险管理框架"
+    ],
     "commonPitfalls": [
+      "不要给题干补入未说明的罕见前提；单选题应先选择通常语境下最常规、最通用的最佳答案。",
       "把D简单判成与算法无关；透明度不足本身就是广义AI风险，只是在本题分层下不如A直接。",
       "把算法偏见只归因于脏数据；目标函数、标签定义、阈值和部署反馈也可制造或放大偏见。",
       "认为公开源代码就等于完全透明、可解释和公平。",
       "不看‘最直接’和‘风险来源’，导致A、D都按宽泛风险概念选择。"
     ],
-    "memoryAid": "A说结果不公平，D说过程看不懂；两者都可能落在算法风险，单选题必须再给排他限定。"
+    "memoryAid": "先按通常语境锁定最直接考点，再比较选项层级：本题选择A。透明度不足也与算法治理相关，但它更偏可解释性与治理属性；A是最直接的风险来源。"
   },
   "evidence": [
     {
@@ -79,98 +143,158 @@
       "sourceId": "nist-ai-risk-q170",
       "evidenceUse": "answer-fact",
       "sourceUrl": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/",
-      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "3.7 Fair — with Harmful Bias Managed"},
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "3.7 Fair — with Harmful Bias Managed"
+      },
       "excerpt": "Computational and statistical biases can be present in AI datasets and algorithmic processes.",
       "excerptSha256": "sha256:d4921b8c75775bec0dbd9916a5e5647333a5181d16e38e240d61331a62133d8b",
       "sourceArtifactSha256": "sha256:c3a032557fba76df29d77862617976d43fb8077a102ad8107a4146cec0f853f5",
       "localRelativePath": "data/ai-trainer-content/questions/q170/evidence/official-ai-risk-layering.txt",
       "retrievedAt": "2026-07-16T00:00:00Z",
       "usageBoundary": "直接支持偏见可存在于算法过程；同一句也提醒偏见可能来自数据，现实中常跨层。",
-      "supportsClaims": ["算法偏见可直接存在于算法过程", "A符合算法层风险来源"]
+      "supportsClaims": [
+        "算法偏见可直接存在于算法过程",
+        "A符合算法层风险来源"
+      ]
     },
     {
       "evidenceId": "q170-evidence-02",
       "sourceId": "nist-ai-risk-q170",
       "evidenceUse": "answer-fact",
       "sourceUrl": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/",
-      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "3.4 Accountable and Transparent"},
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "3.4 Accountable and Transparent"
+      },
       "excerpt": "Transparency reflects the extent to which information about an AI system and its outputs is available to individuals interacting with such a system.",
       "excerptSha256": "sha256:09e8239d3ff43c50d853f8c6eed78a0603f0c9a421e1335fc00e3a6c41888c79",
       "sourceArtifactSha256": "sha256:c3a032557fba76df29d77862617976d43fb8077a102ad8107a4146cec0f853f5",
       "localRelativePath": "data/ai-trainer-content/questions/q170/evidence/official-ai-risk-layering.txt",
       "retrievedAt": "2026-07-16T00:00:00Z",
       "usageBoundary": "用于定义透明度属性；不据此否认透明度不足会增加负面后果。",
-      "supportsClaims": ["透明度关注系统和输出信息可获得程度", "D属于透明/治理维度"]
+      "supportsClaims": [
+        "透明度关注系统和输出信息可获得程度",
+        "D属于透明/治理维度"
+      ]
     },
     {
       "evidenceId": "q170-evidence-03",
       "sourceId": "nist-ai-risk-q170",
       "evidenceUse": "answer-fact",
       "sourceUrl": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/",
-      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "3.5 Explainable and Interpretable"},
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "3.5 Explainable and Interpretable"
+      },
       "excerpt": "Risk from lack of explainability may be managed by describing how AI systems function.",
       "excerptSha256": "sha256:86453be4a7dabea6157b72e7f11fbd98fba7f6208cc10df366befe02a9377b56",
       "sourceArtifactSha256": "sha256:c3a032557fba76df29d77862617976d43fb8077a102ad8107a4146cec0f853f5",
       "localRelativePath": "data/ai-trainer-content/questions/q170/evidence/official-ai-risk-layering.txt",
       "retrievedAt": "2026-07-16T00:00:00Z",
       "usageBoundary": "明确承认缺乏可解释性会形成风险，避免把D错误描述为完全无风险。",
-      "supportsClaims": ["D是广义AI风险", "可通过功能描述和解释措施治理D"]
+      "supportsClaims": [
+        "D是广义AI风险",
+        "可通过功能描述和解释措施治理D"
+      ]
     },
     {
       "evidenceId": "q170-evidence-04",
       "sourceId": "oecd-ai-principles-q170",
       "evidenceUse": "curriculum-scope",
       "sourceUrl": "https://legalinstruments.oecd.org/public/doc/648/1df51f15-53fc-43ef-9f13-ee9f957076bc.htm",
-      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "1.3 Transparency and explainability"},
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "1.3 Transparency and explainability"
+      },
       "excerpt": "AI Actors should commit to transparency and responsible disclosure regarding AI systems.",
       "excerptSha256": "sha256:25c0d3497d3bdb2638238552015c05dc52b2d609574a40774b972dbe92077f8e",
       "sourceArtifactSha256": "sha256:c3a032557fba76df29d77862617976d43fb8077a102ad8107a4146cec0f853f5",
       "localRelativePath": "data/ai-trainer-content/questions/q170/evidence/official-ai-risk-layering.txt",
       "retrievedAt": "2026-07-16T00:00:00Z",
       "usageBoundary": "用于确认透明度是独立治理原则；不直接裁定该题唯一答案。",
-      "supportsClaims": ["透明度不足需要治理和责任披露"]
+      "supportsClaims": [
+        "透明度不足需要治理和责任披露"
+      ]
     },
     {
       "evidenceId": "q170-evidence-05",
       "sourceId": "oecd-ai-principles-q170",
       "evidenceUse": "answer-fact",
       "sourceUrl": "https://legalinstruments.oecd.org/public/doc/648/1df51f15-53fc-43ef-9f13-ee9f957076bc.htm",
-      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "1.4 Robustness, security and safety"},
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "1.4 Robustness, security and safety"
+      },
       "excerpt": "AI actors should apply a systematic risk management approach to address risks including privacy, digital security, safety and bias.",
       "excerptSha256": "sha256:1848d33d853d4e63be2f0c942b3622f8138b2ad9b12df3d46920ee18910f2033",
       "sourceArtifactSha256": "sha256:c3a032557fba76df29d77862617976d43fb8077a102ad8107a4146cec0f853f5",
       "localRelativePath": "data/ai-trainer-content/questions/q170/evidence/official-ai-risk-layering.txt",
       "retrievedAt": "2026-07-16T00:00:00Z",
       "usageBoundary": "支持bias被明确列为AI风险管理对象；OECD未使用该题的‘算法层面’选项分类。",
-      "supportsClaims": ["偏见属于需要系统管理的AI风险"]
+      "supportsClaims": [
+        "偏见属于需要系统管理的AI风险"
+      ]
     }
   ],
   "visualExplanation": {
     "sourceType": "generated-board",
     "conceptBindings": [
-      {"concept": "风险分层", "teachingPurpose": "把数据、算法、硬件、应用决策和治理放入同一生命周期定位风险源头。", "visualElement": "顶部五层箭头流程及B、C、A、D对应位置。"},
-      {"concept": "算法偏见", "teachingPurpose": "展示算法决策边界如何对群体产生系统性不公平。", "visualElement": "左中A卡的两类样本、决策边界和有利/不利组。"},
-      {"concept": "偏见与不透明区别", "teachingPurpose": "说明A与D的来源、表现、后果和治理手段不同，同时揭示两者均可进入算法层风险。", "visualElement": "中下A vs D对比表、右侧黑箱与审计问号。"}
+      {
+        "concept": "风险分层",
+        "teachingPurpose": "把数据、算法、硬件、应用决策和治理放入同一生命周期定位风险源头。",
+        "visualElement": "顶部五层箭头流程及B、C、A、D对应位置。"
+      },
+      {
+        "concept": "算法偏见",
+        "teachingPurpose": "展示算法决策边界如何对群体产生系统性不公平。",
+        "visualElement": "左中A卡的两类样本、决策边界和有利/不利组。"
+      },
+      {
+        "concept": "偏见与不透明区别",
+        "teachingPurpose": "说明A与D的来源、表现、后果和治理手段不同，同时揭示两者均可进入算法层风险。",
+        "visualElement": "中下A vs D对比表、右侧黑箱与审计问号。"
+      }
     ],
     "retrievalDecision": {
       "searched": true,
       "candidates": [
-        {"sourceUrl": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/", "decision": "rejected", "reason": "NIST框架图覆盖可信AI全景，但没有把本题四个选项按直接风险来源层级放入同一教学流程。"},
-        {"sourceUrl": "https://legalinstruments.oecd.org/public/doc/648/1df51f15-53fc-43ef-9f13-ee9f957076bc.htm", "decision": "rejected", "reason": "OECD为法律文本，没有可直接圈注的算法偏见与透明度对比课件图。"}
+        {
+          "sourceUrl": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/",
+          "decision": "rejected",
+          "reason": "NIST框架图覆盖可信AI全景，但没有把本题四个选项按直接风险来源层级放入同一教学流程。"
+        },
+        {
+          "sourceUrl": "https://legalinstruments.oecd.org/public/doc/648/1df51f15-53fc-43ef-9f13-ee9f957076bc.htm",
+          "decision": "rejected",
+          "reason": "OECD为法律文本，没有可直接圈注的算法偏见与透明度对比课件图。"
+        }
       ],
-      "rejectionSummary": "权威资料能精确支持概念分层，但没有覆盖题目四层选项和A/D歧义边界的现成图，因此生成横版板书并显式标注D的广义风险地位。"
+      "rejectionSummary": "权威资料用于核对核心事实；生成板书负责把通常语境的最佳答案、流程、定义关系和选项边界放在同一张图中。"
     },
     "coursewareSource": null,
     "generatedSource": {
       "promptVersion": "ai-board-v1",
       "promptRelativePath": "data/ai-trainer-content/questions/q170/visuals/prompt-v1.txt",
       "sourceAssetPath": "data/ai-trainer-content/questions/q170/visuals/teaching-source.png",
-      "sourceAssetSha256": "sha256:ef7bca08e44b7ce282d2f54b79158e8f888f6778f0821421b60147ea3406df1e",
-      "requiredStructures": ["flow", "process", "comparison", "data-relationship", "relationships", "arrows"]
+      "sourceAssetSha256": "sha256:ac7519413ae8b6f30aca304ceb5109468ed9483cd0ed0033db3cb0fb1bb32b0d",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "data-relationship",
+        "relationships",
+        "arrows"
+      ]
     },
     "publishedWebpPath": "data/raw/images/ai-trainer-q170-teaching.webp",
-    "publishedWebpSha256": "sha256:93a29e729e233599de392e6a187c2325d2e9a4da89b86d45509374351f643833",
-    "instructionalSummary": "按数据—算法—硬件—输出—治理定位四项，用决策边界和黑箱审计图区分A与D，并明确题干缺乏唯一判分依据。"
+    "publishedWebpSha256": "sha256:f2f55186d1b05a0f77877b54888f5aee85992bf29e79c19d95d1a9be7fa7f2ba",
+    "instructionalSummary": "板书以流程、定义关系和选项对照说明为什么A是最佳答案，并用边界提示说明不完美之处仍不影响正常计分。"
   },
   "createdAt": "2026-07-16T00:00:00Z"
 }

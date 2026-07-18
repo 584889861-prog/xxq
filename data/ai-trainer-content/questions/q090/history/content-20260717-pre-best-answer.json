@@ -1,0 +1,650 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 90,
+  "inputContentHash": "sha256:1f13e148a85bda0cec16c8d0dd1620de7d576dc45d1312116afdd26032be54d6",
+  "authorAgent": "author:q090-generative-semi-supervised-boundary-20260716",
+  "reviewerAgent": "reviewer:q090-zero-contact-blind-20260716",
+  "adjudicatorAgent": "adjudicator:q090-generative-scope-ambiguity-20260716",
+  "status": "ambiguous",
+  "originalAnswer": "A",
+  "authorAnswer": null,
+  "reviewerAnswer": "A",
+  "finalAnswer": null,
+  "gradingAnswer": null,
+  "correction": {
+    "required": false,
+    "originalAnswer": "A",
+    "newAnswer": null,
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "机器学习与深度学习",
+    "knowledgePoint": "生成式半监督学习边界",
+    "secondaryChapter": "半监督方法族与无监督聚类",
+    "difficulty": "中等",
+    "tags": [
+      "半监督学习",
+      "生成模型",
+      "生成式分类",
+      "有标签数据",
+      "无标签数据",
+      "自训练",
+      "标签传播",
+      "Co-training",
+      "K-means",
+      "CURE",
+      "BIRCH",
+      "题目歧义"
+    ]
+  },
+  "explanation": {
+    "examPoint": "本题考查半监督学习的方法族与命名限定。判断关键不是方法能否生成样本，而是训练中是否同时让少量有标签样本和大量无标签样本影响同一分类目标；‘生成式半监督算法’可以成立，未限定的‘生成模型算法’则跨越多个学习范式。",
+    "reasoningSteps": [
+      "先建立半监督数据契约：训练集通常分成少量有标签集合 L={(x,y)} 和大量无标签集合 U={x}，两者都必须实际影响分类器或共享模型的训练。",
+      "理解生成式半监督路线：模型可联合建模 p(x,y)=p(y)p(x|y)。有标签样本直接贡献 log p(x,y)，无标签样本通过对潜在类别求和贡献 log Σ_y p(x,y)，从而共同约束参数并得到 p(y|x)。",
+      "核对 A 的成立部分：同行评审研究明确展示了生成模型从小规模标注数据向大规模未标注数据泛化的半监督方法，因此‘生成式半监督算法’确实是半监督学习的一条路线。",
+      "核对 A 的名称边界：‘生成模型算法’只说明对数据分布或生成过程建模，没有说明是否存在 L、U 或分类目标。高斯混合模型可以从无标签数据通过 EM 拟合，因此生成模型家族不能整体归为半监督。",
+      "对照其他半监督路线：自训练用高置信伪标签迭代扩充训练集；图方法让初始标签沿相似图传播；Co-training 在两个视图上训练分类器并交换未标记实例的标签。这些机制说明半监督归类取决于未标签数据如何进入训练，而非某个宽泛模型名称。",
+      "判断 B K-means：它把 X 划分为 K 个互斥簇，交替执行最近质心分配与质心均值更新，以最小化簇内平方和，不使用初始类别标签 y，是标准无监督聚类。",
+      "判断 C CURE：它为每个簇选择多个分散代表点，再向簇中心收缩，以适应非球形、大小差异较大的簇并减弱异常点影响；代表点来自数据结构，不是监督类别标签，因此是无监督聚类。",
+      "判断 D BIRCH：它把样本增量压缩进 CF Tree，叶子保存子簇摘要并可进入全局聚类；标准接口不使用目标 y，是无监督聚类。",
+      "完成单选唯一性审查：B、C、D 都稳定不命中，但 A 只有在隐含‘生成式半监督’限定时才命中。原答案方向可解释，题面术语却不足以支持严谨唯一计分。",
+      "最小修题方案是把 A 改成‘生成式半监督算法’或‘基于联合概率模型的半监督算法’。这样 A 的 L/U 数据契约明确，而 B、C、D 仍是标准无监督聚类，答案才可唯一确定为 A。"
+    ],
+    "terminology": [
+      {
+        "term": "半监督学习",
+        "definition": "在同一学习任务中联合利用有标签与无标签训练样本的学习范式。",
+        "mechanism": "标签提供直接监督，无标签数据通过分布、图结构、伪标签、一致性或生成式似然等机制约束模型。",
+        "boundary": "训练数据中同时存在两类样本还不够，U 必须实际进入训练目标；只用 L 训练后再预测 U 仍是普通监督学习。",
+        "relatedConcepts": [
+          "监督学习",
+          "无监督学习",
+          "有标签数据",
+          "无标签数据"
+        ]
+      },
+      {
+        "term": "生成模型",
+        "definition": "刻画数据生成分布、联合分布或条件分布，并可用于密度估计、采样或预测的模型家族。",
+        "mechanism": "模型学习 p(x)、p(x,y) 或 p(x|y) 等概率结构，再据此估计隐变量、生成数据或通过贝叶斯规则分类。",
+        "boundary": "生成模型不是半监督学习的同义词；它可以只用无标签数据，也可以使用完整标签或部分标签。",
+        "relatedConcepts": [
+          "概率模型",
+          "密度估计",
+          "隐变量",
+          "生成式分类"
+        ]
+      },
+      {
+        "term": "生成式半监督学习",
+        "definition": "用联合或条件生成模型同时吸收有标签与无标签样本的半监督分类方法。",
+        "mechanism": "有标签样本约束 x 与 y 的联合关系，无标签样本通过边缘化未知 y 约束输入分布，二者共同更新共享参数。",
+        "boundary": "只有生成式模型同时接收 L 和 U 并服务于半监督目标时，才可称生成式半监督；仅从 U 拟合 p(x) 不足以成立。",
+        "relatedConcepts": [
+          "联合似然",
+          "边缘化",
+          "潜变量",
+          "贝叶斯分类"
+        ]
+      },
+      {
+        "term": "有标签集合 L",
+        "definition": "包含输入 x 与已知目标 y 的训练样本集合，常写为 L={(x,y)}。",
+        "mechanism": "在生成式分类中，L 可直接贡献联合对数似然 log p(x,y)，并固定类别与数据分布之间的对应。",
+        "boundary": "聚类完成后得到的簇编号不是 L 中预先给定的真实类别标签。",
+        "relatedConcepts": [
+          "监督信号",
+          "类别标签",
+          "联合似然"
+        ]
+      },
+      {
+        "term": "无标签集合 U",
+        "definition": "只有输入 x、没有已知目标 y 的训练样本集合，常写为 U={x}。",
+        "mechanism": "生成式半监督方法对未知 y 求和或积分，使 U 通过边缘似然影响共享分布参数。",
+        "boundary": "U 既可单独用于无监督学习，也可与 L 联合用于半监督；数据无标签本身不能独立决定算法范式。",
+        "relatedConcepts": [
+          "边缘似然",
+          "无监督学习",
+          "潜在类别"
+        ]
+      },
+      {
+        "term": "自训练（Self-training）",
+        "definition": "用基础分类器为未标记样本生成高置信伪标签并迭代重训的半监督方法。",
+        "mechanism": "先在 L 上拟合分类器，再预测 U，选择高置信结果加入训练集，循环直到停止条件。",
+        "boundary": "伪标签不是人工真值，错误可能累积；只运行一次普通监督预测而不重训不构成自训练。",
+        "relatedConcepts": [
+          "伪标签",
+          "置信阈值",
+          "确认偏差"
+        ]
+      },
+      {
+        "term": "图半监督学习",
+        "definition": "在样本相似图上利用少量初始标签向无标签节点传播分类信息的方法。",
+        "mechanism": "节点表示样本，边权表示相似度，标签传播或标签扩散通过图拉普拉斯与钳制约束得到类别分布。",
+        "boundary": "它与聚类都利用几何结构，但图半监督有初始标签并服务于分类，标准 K-means/CURE/BIRCH 没有这一信号。",
+        "relatedConcepts": [
+          "LabelPropagation",
+          "LabelSpreading",
+          "图拉普拉斯"
+        ]
+      },
+      {
+        "term": "Co-training",
+        "definition": "在同一对象的两个视图上训练分类器并迭代交换未标记样本标签的半监督方法。",
+        "mechanism": "两个分类器分别利用互补视图产生高置信预测，再将这些伪标签提供给另一视图训练。",
+        "boundary": "经典机制要求两个视图及相关假设；任意两个模型联合优化不自动成为 Co-training。",
+        "relatedConcepts": [
+          "多视图学习",
+          "伪标签",
+          "协同训练"
+        ]
+      },
+      {
+        "term": "K-means",
+        "definition": "把 N 个样本划分到 K 个互斥簇并以簇均值作为质心的聚类算法。",
+        "mechanism": "交替把样本分配给最近质心、再按簇内样本均值更新质心，以降低簇内平方和。",
+        "boundary": "标准 K-means 不使用类别 y；存在带约束或半监督扩展时必须明确限定，不能反向覆盖基础名称。",
+        "relatedConcepts": [
+          "质心",
+          "惯性",
+          "簇内平方和",
+          "Lloyd 算法"
+        ]
+      },
+      {
+        "term": "CURE",
+        "definition": "Clustering Using REpresentatives，一种用多个代表点描述簇的层次聚类算法。",
+        "mechanism": "从每簇选取分散代表点并按比例向中心收缩，再依据代表点距离逐步合并簇。",
+        "boundary": "代表点是簇几何摘要，不是有标签样本；CURE 也不等同于只用一个质心的 K-means。",
+        "relatedConcepts": [
+          "层次聚类",
+          "代表点",
+          "异常点",
+          "非球形簇"
+        ]
+      },
+      {
+        "term": "BIRCH",
+        "definition": "一种以聚类特征树增量压缩大规模数据的聚类算法。",
+        "mechanism": "样本沿 CF Tree 插入，节点按阈值与分支因子维护 CF=(N,LS,SS)，叶子形成可继续聚类的子簇。",
+        "boundary": "CF Tree 是子簇统计结构，不是标签传播图，也不是 CURE 的多个收缩代表点。",
+        "relatedConcepts": [
+          "CF Tree",
+          "子簇",
+          "在线聚类",
+          "数据压缩"
+        ]
+      },
+      {
+        "term": "算法名称限定",
+        "definition": "在宽泛模型或算法家族名称后补充训练数据、目标或机制，使其范式归属可判定。",
+        "mechanism": "例如把‘生成模型算法’限定为‘同时使用 L 与 U 最大化联合和边缘似然的生成式半监督算法’。",
+        "boundary": "不能因一个家族存在半监督成员，就把未限定的整个家族自动归为半监督。",
+        "relatedConcepts": [
+          "术语消歧",
+          "模型家族",
+          "学习范式",
+          "命题唯一性"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "partially-correct",
+        "reason": "生成式方法可以通过少量 L 与大量 U 的联合/边缘似然实现半监督分类，因此原答案方向可解释；但‘生成模型算法’是跨监督、无监督与半监督的宽泛家族，只有改成‘生成式半监督算法’后才稳定命中。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "标准 K-means 仅使用 X，按最近质心分配和均值更新最小化簇内平方和，是无监督聚类，不属于半监督分类算法。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "CURE 用多个分散代表点及向中心收缩描述非球形簇并降低异常点影响，代表点不是类别标签；标准 CURE 是无监督层次聚类。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "BIRCH 通过 CF Tree 将输入压缩为叶子子簇，标准接口不使用目标 y，是无监督聚类，不属于半监督学习。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "半监督学习的 L/U 数据契约",
+      "联合分布、边缘似然与生成式分类",
+      "生成模型的跨范式属性",
+      "Self-training 的伪标签循环",
+      "图标签传播与 Co-training",
+      "K-means 质心和簇内平方和",
+      "CURE 的多个收缩代表点",
+      "BIRCH 的 CF Tree 子簇压缩",
+      "宽泛算法族与具体方法的命名限定",
+      "单选题唯一性审查"
+    ],
+    "commonPitfalls": [
+      "看到‘生成’二字就直接归为半监督。生成模型可以只用无标签数据拟合 p(x)，也可以在全标签或部分标签条件下训练。",
+      "把生成模型能用于半监督偷换成所有生成模型都属于半监督。存在性结论不能外推为整个家族的排他归类。",
+      "认为半监督就是先聚类再人工解释簇。半监督分类必须有初始监督标签，并让无标签样本共同影响训练。",
+      "把 K-means 的簇编号当成类别真值。簇编号是优化后的无监督输出，不是训练前提供的 y。",
+      "把 CURE 画成 K-means。CURE 每簇使用多个分散代表点并向中心收缩，不是单质心模型。",
+      "把 BIRCH 的 CF Tree 当作监督决策树或图标签传播结构。它存储子簇统计，不传递类别标签。",
+      "只因为 B、C、D 都不成立就直接确认 A。单选题还需检查 A 自身表述是否精确；本题 A 缺少决定范式的半监督限定。"
+    ],
+    "memoryAid": "半监督先找两堆数据：少量 L 有标签，大量 U 无标签。生成式方法让 L 的联合似然和 U 的边缘似然一起训练；自训练贴伪标签，图方法沿边传播，Co-training 双视图互换。K-means 看质心，CURE 看多个收缩代表点，BIRCH 看 CF Tree——三者标准版都不看 y。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q090-evidence-01",
+      "sourceId": "neurips-generative-semi-supervised-q090",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://proceedings.neurips.cc/paper/2014/hash/6d42b1217a6996997ead5a8398c1f944-Abstract.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Abstract"
+      },
+      "excerpt": "We revisit the approach to semi-supervised learning with generative models and develop new models that allow for effective generalisation from small labelled data sets to large unlabelled ones.",
+      "excerptSha256": "sha256:f6478736c9ebcd90e00634c51225d2cc3d198981d742b672d56689c8236e7866",
+      "sourceArtifactSha256": "sha256:cbf5ca0dc5c7c6896828fdc09e8e7b0c7137245095f87078993b5310f7118bbc",
+      "localRelativePath": "data/ai-trainer-content/questions/q090/evidence/neurips-generative-semi-supervised.txt",
+      "retrievedAt": "2026-07-16T04:00:45.0034624+08:00",
+      "usageBoundary": "用于证明生成式模型可以形成从少量标注到大量未标注数据的半监督方法；不把存在性外推成所有生成模型均半监督。",
+      "supportsClaims": [
+        "A 在补充半监督限定后有事实依据",
+        "生成式半监督同时利用少量 L 与大量 U"
+      ]
+    },
+    {
+      "evidenceId": "q090-evidence-02",
+      "sourceId": "neurips-generative-semi-supervised-q090",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://proceedings.neurips.cc/paper/2014/hash/6d42b1217a6996997ead5a8398c1f944-Abstract.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Abstract"
+      },
+      "excerpt": "We show that deep generative models and approximate Bayesian inference exploiting recent advances in variational methods can be used to provide significant improvements, making generative approaches highly competitive for semi-supervised learning.",
+      "excerptSha256": "sha256:82b782c9e75effa62d1a18ad12c266e0fe1bd59c586fb98a8be80a40181cb54c",
+      "sourceArtifactSha256": "sha256:cbf5ca0dc5c7c6896828fdc09e8e7b0c7137245095f87078993b5310f7118bbc",
+      "localRelativePath": "data/ai-trainer-content/questions/q090/evidence/neurips-generative-semi-supervised.txt",
+      "retrievedAt": "2026-07-16T04:00:45.0034624+08:00",
+      "usageBoundary": "用于确认深度生成模型可用于半监督学习；论文中的特定变分方法不是所有生成式半监督算法的必要条件。",
+      "supportsClaims": [
+        "生成式方法是半监督学习的一条可行路线",
+        "A 的 intended reading 可解释"
+      ]
+    },
+    {
+      "evidenceId": "q090-evidence-03",
+      "sourceId": "scikit-generative-unlabeled-gmm-q090",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/modules/mixture.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "2.1. Gaussian mixture models"
+      },
+      "excerpt": "A Gaussian mixture model is a probabilistic model that assumes all the data points are generated from a mixture of a finite number of Gaussian distributions with unknown parameters.",
+      "excerptSha256": "sha256:e4af4f376e19b1e4a4b76eba3c0fd143ba2ca6ea805d1d9d0831344cd1c470f2",
+      "sourceArtifactSha256": "sha256:2f32ad47d73a37d4c71bb407dde5aae539d82584dfed5c483a1ef5d27697c680",
+      "localRelativePath": "data/ai-trainer-content/questions/q090/evidence/scikit-generative-unlabeled-gmm.txt",
+      "retrievedAt": "2026-07-16T04:00:45.0034624+08:00",
+      "usageBoundary": "用于给出明确生成模型实例及生成假设；不把高斯混合模型视为生成模型家族的全部。",
+      "supportsClaims": [
+        "生成模型是宽泛概率模型家族",
+        "生成模型可以用于密度估计和聚类"
+      ]
+    },
+    {
+      "evidenceId": "q090-evidence-04",
+      "sourceId": "scikit-generative-unlabeled-gmm-q090",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/modules/mixture.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Estimation algorithm expectation-maximization"
+      },
+      "excerpt": "The main difficulty in learning Gaussian mixture models from unlabeled data is that one usually doesn’t know which points came from which latent component (if one has access to this information it gets very easy to fit a separate Gaussian distribution to each set of points).",
+      "excerptSha256": "sha256:40d80a59d66610723d57e375139f371d718a88f5330448b773d92b0b8a65679d",
+      "sourceArtifactSha256": "sha256:2f32ad47d73a37d4c71bb407dde5aae539d82584dfed5c483a1ef5d27697c680",
+      "localRelativePath": "data/ai-trainer-content/questions/q090/evidence/scikit-generative-unlabeled-gmm.txt",
+      "retrievedAt": "2026-07-16T04:00:45.0034624+08:00",
+      "usageBoundary": "用于证明生成模型可以直接从无标签数据学习；GMM 的具体 EM 困难不能外推到所有生成模型。",
+      "supportsClaims": [
+        "未限定生成模型不必属于半监督",
+        "A 的家族名称不足以决定范式"
+      ]
+    },
+    {
+      "evidenceId": "q090-evidence-05",
+      "sourceId": "scikit-semi-supervised-families-q090",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/api/sklearn.semi_supervised.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "sklearn.semi_supervised"
+      },
+      "excerpt": "These algorithms utilize small amounts of labeled data and large amounts of unlabeled data for classification tasks.",
+      "excerptSha256": "sha256:af5b07e772176f30b56c2950ecc99323102c06928345999e0036a1143b94801e",
+      "sourceArtifactSha256": "sha256:71dac488c15b3286c2f0888de52455f136c30f7d5f2554a07be8cd1071613d5e",
+      "localRelativePath": "data/ai-trainer-content/questions/q090/evidence/scikit-semi-supervised-families.txt",
+      "retrievedAt": "2026-07-16T04:00:45.0034624+08:00",
+      "usageBoundary": "用于半监督分类的基础数据契约；少量/大量是典型相对关系，不是固定数值阈值。",
+      "supportsClaims": [
+        "半监督学习联合少量标注与大量未标注数据",
+        "图中 L/U 数量关系"
+      ]
+    },
+    {
+      "evidenceId": "q090-evidence-06",
+      "sourceId": "scikit-self-training-q090",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://scikit-learn.org/stable/modules/generated/sklearn.semi_supervised.SelfTrainingClassifier.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "SelfTrainingClassifier"
+      },
+      "excerpt": "This metaestimator allows a given supervised classifier to function as a semi-supervised classifier, allowing it to learn from unlabeled data. It does this by iteratively predicting pseudo-labels for the unlabeled data and adding them to the training set.",
+      "excerptSha256": "sha256:0ad37f052ba52b1c944b7a34ce456cd98dc4e1c3c61889844473363159b4815e",
+      "sourceArtifactSha256": "sha256:3e124ba8a762498a8927490687a491340539e5b05f8104d944d8a2174897bafe",
+      "localRelativePath": "data/ai-trainer-content/questions/q090/evidence/scikit-self-training.txt",
+      "retrievedAt": "2026-07-16T04:00:45.0034624+08:00",
+      "usageBoundary": "用于对照生成式路线与自训练伪标签路线；基础估计器单独训练时仍可属于监督学习。",
+      "supportsClaims": [
+        "自训练是常见半监督路线",
+        "伪标签循环让 U 参与训练"
+      ]
+    },
+    {
+      "evidenceId": "q090-evidence-07",
+      "sourceId": "scikit-label-spreading-q090",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://scikit-learn.org/stable/modules/generated/sklearn.semi_supervised.LabelSpreading.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "LabelSpreading"
+      },
+      "excerpt": "This model is similar to the basic Label Propagation algorithm, but uses affinity matrix based on the normalized graph Laplacian and soft clamping across the labels.",
+      "excerptSha256": "sha256:337c6d02aa980aace3cd1615b33a91b97a9a51afe9187a3ab86d8ceb899463d3",
+      "sourceArtifactSha256": "sha256:b6ac629f50cd06783a443016e6b5bd7ae01c8e8a62512acb001fe578abf280f4",
+      "localRelativePath": "data/ai-trainer-content/questions/q090/evidence/scikit-label-spreading.txt",
+      "retrievedAt": "2026-07-16T04:00:45.0034624+08:00",
+      "usageBoundary": "用于说明图半监督路线的相似矩阵、图拉普拉斯与标签钳制；不把所有图聚类都视为半监督。",
+      "supportsClaims": [
+        "标签传播/扩散是图半监督方法",
+        "图方法与普通无监督聚类信号不同"
+      ]
+    },
+    {
+      "evidenceId": "q090-evidence-08",
+      "sourceId": "pmlr-co-training-q090",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://proceedings.mlr.press/v70/ma17b.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Abstract"
+      },
+      "excerpt": "Co-training is a well-known semi-supervised learning approach which trains classifiers on two different views and exchanges labels of unlabeled instances in an iterative way.",
+      "excerptSha256": "sha256:696f1b2fd2c56d20bab8138460b3300365487119a144d1dd2560fbbdf4d9b93b",
+      "sourceArtifactSha256": "sha256:ce26c24bdc2cf98c57d6faa1a342331fd7071d848cf2b36ed1a5955caee296b0",
+      "localRelativePath": "data/ai-trainer-content/questions/q090/evidence/pmlr-co-training.txt",
+      "retrievedAt": "2026-07-16T04:00:45.0034624+08:00",
+      "usageBoundary": "用于界定经典 Co-training 的双视图与标签交换机制；不能把任意联合训练解释为 Co-training。",
+      "supportsClaims": [
+        "Co-training 是常见半监督路线",
+        "Co-training 迭代利用未标记实例"
+      ]
+    },
+    {
+      "evidenceId": "q090-evidence-09",
+      "sourceId": "scikit-kmeans-unsupervised-q090",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/modules/clustering.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "2.3. Clustering"
+      },
+      "excerpt": "Clustering of unlabeled data can be performed with the module sklearn.cluster.",
+      "excerptSha256": "sha256:b2459dd7767075fb176ddb9bbe0f6ecf04def8f9e12be666907ebbd86b710c71",
+      "sourceArtifactSha256": "sha256:8e1dc262fa71127354cf651ff2e0f859b57cb820d1cfb64032b17f2a00083b1c",
+      "localRelativePath": "data/ai-trainer-content/questions/q090/evidence/scikit-kmeans-birch-unsupervised.txt",
+      "retrievedAt": "2026-07-16T04:00:45.0034624+08:00",
+      "usageBoundary": "用于确认标准聚类面向无标签数据；不否认存在另有明确限定的半监督或约束聚类扩展。",
+      "supportsClaims": [
+        "B、C、D 的标准聚类语境是无监督",
+        "簇标签不同于训练类别 y"
+      ]
+    },
+    {
+      "evidenceId": "q090-evidence-10",
+      "sourceId": "scikit-kmeans-unsupervised-q090",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/modules/clustering.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "2.3.2. K-means"
+      },
+      "excerpt": "The K-means algorithm divides a set of N samples X into K disjoint clusters C, each described by the mean μ_j of the samples in the cluster.",
+      "excerptSha256": "sha256:e5b00233160359d9eed842dddf77bf8f64cda8bab43374819a373afe17c8d72d",
+      "sourceArtifactSha256": "sha256:8e1dc262fa71127354cf651ff2e0f859b57cb820d1cfb64032b17f2a00083b1c",
+      "localRelativePath": "data/ai-trainer-content/questions/q090/evidence/scikit-kmeans-birch-unsupervised.txt",
+      "retrievedAt": "2026-07-16T04:00:45.0034624+08:00",
+      "usageBoundary": "用于 K-means 的质心与互斥簇机制；标准算法还需迭代分配和更新，本摘录不单独描述收敛性质。",
+      "supportsClaims": [
+        "B 是以均值质心描述簇的聚类算法",
+        "B 不包含半监督 L/U 数据契约"
+      ]
+    },
+    {
+      "evidenceId": "q090-evidence-11",
+      "sourceId": "scikit-birch-unsupervised-q090",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/modules/generated/sklearn.cluster.Birch.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Birch"
+      },
+      "excerpt": "It constructs a tree data structure with the cluster centroids being read off the leaf.",
+      "excerptSha256": "sha256:cef71e301598df2b42b0d73697a022a1485ecfdb7a5ed97d762d84d1e702ff05",
+      "sourceArtifactSha256": "sha256:8e1dc262fa71127354cf651ff2e0f859b57cb820d1cfb64032b17f2a00083b1c",
+      "localRelativePath": "data/ai-trainer-content/questions/q090/evidence/scikit-kmeans-birch-unsupervised.txt",
+      "retrievedAt": "2026-07-16T04:00:45.0034624+08:00",
+      "usageBoundary": "用于说明 BIRCH 的树结构与叶子子簇中心；不把 CF Tree 当作监督决策树或标签传播图。",
+      "supportsClaims": [
+        "D 使用 CF Tree 压缩形成叶子子簇",
+        "D 与 CURE 的多个代表点机制不同"
+      ]
+    },
+    {
+      "evidenceId": "q090-evidence-12",
+      "sourceId": "snu-cure-clustering-q090",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://snu.elsevierpure.com/en/publications/cure-an-efficient-clustering-algorithm-for-large-databases-2/",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Abstract"
+      },
+      "excerpt": "CURE achieves this by representing each cluster by a certain fixed number of points that are generated by selecting well scattered points from the cluster and then shrinking them toward the center of the cluster by a specified fraction.",
+      "excerptSha256": "sha256:5d8644a2d79ecac52119b0c1522c3f99cbe1d622e7a962b83f4d902a536091bd",
+      "sourceArtifactSha256": "sha256:b03997caf353cb52c19fb68c09a5618f1b17fcb312007fdeede038b0a2644b6e",
+      "localRelativePath": "data/ai-trainer-content/questions/q090/evidence/snu-cure-clustering.txt",
+      "retrievedAt": "2026-07-16T04:00:45.0034624+08:00",
+      "usageBoundary": "用于说明 CURE 的多个分散代表点及向中心收缩；代表点来自簇结构，不是监督标签。",
+      "supportsClaims": [
+        "C 是多代表点聚类算法",
+        "C 可处理非球形簇并减弱异常点影响",
+        "C 不具半监督标签机制"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "生成式半监督数据流",
+        "teachingPurpose": "把半监督成立条件落到少量 L 与大量 U 同时影响共享生成模型，而不是停留在模型名称。",
+        "visualElement": "顶部左侧用少量彩色带标签样本和大量灰色无标签样本，两条箭头共同流入生成式半监督模型。"
+      },
+      {
+        "concept": "联合似然与边缘似然",
+        "teachingPurpose": "展示有标签与无标签样本如何以不同形式贡献同一训练目标，并导出分类器与密度模型。",
+        "visualElement": "中央写 p(x,y)=p(y)p(x|y)、有标签项 log p(x,y) 与无标签项 log Σ_y p(x,y)，再分流到 p(y|x) 和生成/密度输出。"
+      },
+      {
+        "concept": "半监督方法族",
+        "teachingPurpose": "把生成式、自训练、图方法、Co-training 放入并列机制层级，避免误以为只有一个算法名称。",
+        "visualElement": "右上四行路线图分别用联合分布、循环箭头、相似图和双视图交换图标呈现。"
+      },
+      {
+        "concept": "K-means 质心聚类",
+        "teachingPurpose": "说明 B 只使用 X、按最近质心分配并更新均值，属于标准无监督聚类。",
+        "visualElement": "左下画三组灰点、三枚彩色质心、Voronoi 分区和点到质心的虚线。"
+      },
+      {
+        "concept": "CURE 多代表点聚类",
+        "teachingPurpose": "准确区分 CURE 与单质心方法，突出分散代表点向中心收缩及非球形簇能力。",
+        "visualElement": "中下两块非球形簇周围放多个方形代表点，并以箭头指向簇中心。"
+      },
+      {
+        "concept": "BIRCH 的 CF Tree",
+        "teachingPurpose": "展示 D 的流式子簇压缩结构，并与 CURE 代表点和标签传播图分离。",
+        "visualElement": "右下画流式样本进入 CF Tree，节点标 CF=(N,LS,SS)，叶子形成压缩子簇。"
+      },
+      {
+        "concept": "四选项术语边界",
+        "teachingPurpose": "明确 B/C/D 不命中、A 需补限定，并给出不伪造计分答案的最小修题方案。",
+        "visualElement": "底部四行对照表与红色命题审查框，最终结论条建议把 A 改为生成式半监督算法。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://proceedings.neurips.cc/paper/2014/hash/6d42b1217a6996997ead5a8398c1f944-Abstract.html",
+          "decision": "rejected",
+          "reason": "论文准确描述生成式半监督模型和 L/U 规模关系，但页面没有与 K-means、CURE、BIRCH 同屏的算法结构图。"
+        },
+        {
+          "sourceUrl": "https://scikit-learn.org/stable/modules/mixture.html",
+          "decision": "rejected",
+          "reason": "官方指南能证明 GMM 是可从无标签数据学习的生成模型反例，却无法单独完成四选项边界教学。"
+        },
+        {
+          "sourceUrl": "https://scikit-learn.org/stable/api/sklearn.semi_supervised.html",
+          "decision": "rejected",
+          "reason": "官方 API 给出少量标注加大量未标注的数据契约和常见估计器，但缺少生成式联合似然及三种聚类结构。"
+        },
+        {
+          "sourceUrl": "https://scikit-learn.org/stable/modules/clustering.html",
+          "decision": "rejected",
+          "reason": "官方聚类指南能呈现 K-means 与 BIRCH 的机制，却没有 CURE，也不处理 A 的术语层级风险。"
+        },
+        {
+          "sourceUrl": "https://snu.elsevierpure.com/en/publications/cure-an-efficient-clustering-algorithm-for-large-databases-2/",
+          "decision": "rejected",
+          "reason": "论文摘要准确解释 CURE 的多个收缩代表点，但没有可直接用于本题完整教学的统一比较板。"
+        }
+      ],
+      "rejectionSummary": "官方框架文档与同行评审论文分别覆盖生成式半监督、无标签生成模型、自训练、图方法、Co-training、K-means、CURE 和 BIRCH，但没有一张现成图能同时画出 L/U 联合目标、三种不同聚类结构和 A 的命名限定风险。因此依据这些证据生成 1600×1000 横版科学板书，并保存提示词、源 PNG 与发布 WebP 供二阶段逐字复核。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "q090-generative-semi-supervised-boundary-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q090/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q090/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:6c3c03c12586a442e6ef2028ab9f5bc57c515bf05d29a20e4bb6d2e909773a30",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "structure",
+        "hierarchy",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q090-teaching.webp",
+    "publishedWebpSha256": "sha256:6276e9ea51b073db8404bec6120dcd76aeda38fb5221cab66e96484e769fd9a5",
+    "instructionalSummary": "板书以少量 L 和大量 U 共同进入生成式半监督模型为主线，用联合似然与边缘似然解释半监督成立条件；右上并列自训练、图方法与 Co-training，底部用质心、多个收缩代表点和 CF Tree 分别展示 K-means、CURE、BIRCH 的无监督结构，再完成 A 需补限定的命题审查。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "analysis 与预封存独立答案均登记 sha256:1f13e148…54d6，与第090题锁定 input.json 的题干、单选题型和 A 至 D 四项完整一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "输入、analysis、独立答案、12 条 evidence、8 个本地证据工件及 PNG/WebP 教学资产均一致指向第090题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者为 author:q090-generative-semi-supervised-boundary-20260716，复核者为 reviewer:q090-zero-contact-blind-20260716；独立答案在读取作者材料前封存为 A，并已独立记录‘生成模型算法’宽泛、只有在生成式半监督语境下成立的不确定性。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "分析逐项覆盖 A 生成模型算法、B K-means、C CURE 与 D BIRCH。A 同时核对其半监督成立条件和跨范式边界；B/C/D 分别回到质心迭代、收缩代表点及 CF Tree 的无监督聚类机制。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "半监督学习、生成模型、生成式半监督学习、L/U 数据集合、自训练、图半监督、Co-training、K-means、CURE、BIRCH 与名称限定均给出定义、机制、边界及关联概念。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "12 条 evidence 均可在 8 个本地官方或同行评审工件中连续逐字定位；摘录 SHA-256、工件 SHA-256、source catalog 路径、HTTPS 来源与 evidenceUse 均已独立复算一致。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "Kingma 等人的 NeurIPS 论文直接证明生成模型可从少量标注数据和大量未标注数据实施半监督学习；scikit-learn 同时把 Gaussian mixture 置于无监督学习并说明从未标注数据拟合，证明未限定的生成模型并不天然属于半监督。K-means、BIRCH 官方聚类资料和 CURE 原始论文分别支撑三者的无监督聚类机制，A 的成立条件与反例边界均有充分证据。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书顶部把 L={(x,y)} 与 U={x} 汇入生成式半监督模型；中部用 p(x,y)、有标签联合似然和无标签边缘似然说明 U 如何实际参与训练；下部以质心、代表点和 CF Tree 分别绑定 B/C/D，并以醒目限定语说明 A 必须补全为‘生成式半监督算法’。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "源 PNG 与发布 WebP 实测均为 1600×1000；PNG 哈希 6c3c03c1…3a30、WebP 哈希 6276e9ea…9a5 与 analysis 登记一致，提示词、源图和发布图均存在。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "板书准确展示 p(x,y)=p(y)p(x|y)、有标签项 log p(x,y) 与无标签项 log Σ_y p(x,y)；K-means 的质心迭代、CURE 的多代表点向中心收缩、BIRCH 的 CF Tree 均未误作半监督标签机制。底部明确区分‘生成模型’宽泛家族与‘生成式半监督算法’限定表达，没有把原答案 A 伪装为无条件成立。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "预封存独立答案 A 表示按常见教材命题意图，A 是生成式半监督路线而 B/C/D 是无监督聚类；独立答案同时主动记录 A 名称过宽。作者据此把 proposedAnswer、gradingAnswer 置 null 并将 status 置 ambiguous，answerComparison=ambiguous 与两阶段结论一致。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "原答案 A 被完整保留；作者没有静默修正题面，也没有将宽泛生成模型直接等同于半监督，而是停止计分并给出把 A 改为‘生成式半监督算法’的最小修题方案。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "材料仅包含公开官方或同行评审技术资料、规范化仓库相对路径、概率公式与教学说明；未发现凭据、个人数据、脚本注入、非 HTTPS 证据或越界文件引用。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:4ec24449e6493c656804b271ce9dcd64598d80f046313e2c262537771d367011",
+    "independentAnswerContentHash": "sha256:400f3de02cdf9199a78a9af36b0af3d0bdc27fed93c3ecc98946752081204e3b",
+    "reviewContentHash": "sha256:8a63e9b263f0647078c9de9b99dba7a5bba68d8f3850c7288f9ae750fbeb388e",
+    "reviewedContentHash": "sha256:4ec24449e6493c656804b271ce9dcd64598d80f046313e2c262537771d367011",
+    "adjudicationContentHash": "sha256:f58f56660aa831bc5e07b8c9c270e3f9a5de854c0a6c66ae71d91f61abe0c956"
+  },
+  "resolvedAt": "2026-07-16T04:21:24.9599924+08:00"
+}

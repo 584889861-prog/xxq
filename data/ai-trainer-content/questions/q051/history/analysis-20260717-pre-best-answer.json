@@ -1,0 +1,510 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 51,
+  "inputContentHash": "sha256:134f18f8f248403779e28d0a13aa507a31d8434f4118d8b60603fe6b3579b4be",
+  "authorAgent": "author:q051-ai-product-requirements-20260715",
+  "classification": {
+    "chapter": "AI 产品运营与培训",
+    "knowledgePoint": "AI 产品设计与需求定义的变化边界",
+    "secondaryChapter": "用户价值、多模态交互、数据闭环与可信AI",
+    "difficulty": "中等",
+    "tags": [
+      "AI产品需求",
+      "人本设计",
+      "价值成本",
+      "多模态交互",
+      "传感器",
+      "数据需求",
+      "机器学习需求工程",
+      "预测与因果",
+      "隐私增强",
+      "安全韧性",
+      "反馈闭环",
+      "题干时效边界"
+    ]
+  },
+  "answerDecision": {
+    "originalAnswer": "C",
+    "proposedAnswer": null,
+    "gradingAnswer": null,
+    "status": "ambiguous",
+    "reason": "C最接近历史命题意图：机器学习系统的行为通常由样本数据与优化目标共同塑造，需求还要结合业务目标、利益相关方、数据质量、可达指标、法律约束和上线反馈，不能说产品需求只来源于“确定的因果关系”；IEEE需求工程研究还指出可达准确率往往无法在项目开始前保证。可是题干问的是某项是否属于“新趋势或变化”，却没有给出比较年份、行业、产品类型或指定课件。ISO 9241-210证明人本设计早已贯穿交互系统生命周期，W3C在2003年就系统描述多模态输入输出，NIST则把收益成本、隐私和安全纳入可信AI框架；这些资料能说明A、B、D是合理实践或持续强化方向，却不能证明它们在题目所指时点一定是“新”的。A的用户投入产出比也可能被理解为传统用户价值权衡，B把多模态交互全部归因于传感器进步过于单一，D的隐私安全更是长期要求。因此现有外部证据只能确认C的表述概念上不当，不能建立C是唯一“不属于新趋势”的时间性判分结论，应暂停普通计分并交独立复核与裁决。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "C",
+      "newAnswer": null,
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "本题同时混合了两个判断轴：第一轴是选项描述在AI产品需求工程中是否合理，第二轴是它相对某个基线是否属于“新趋势”。按第一轴，C把需求来源绝对化为确定因果关系，忽略用户目标、数据、模型指标、风险和反馈，概念不当；A、B、D分别对应价值成本、多模态交互和隐私安全治理。按第二轴，题干未给年份、行业或课程口径，而人本设计、多模态和安全隐私均已有较早规范，不能从权威资料推出C是唯一非新项。因此历史答案C只能作为审计记录，当前题目应判疑义而非直接计分。",
+    "reasoningSteps": [
+      "第一步拆分谓词。‘是否合理’和‘是否新’不是同一个问题：一项长期存在的合理实践可以不是新趋势，一项概念错误的说法也不能仅凭错误就自动证明它在时间分类中是唯一非新项。",
+      "第二步核验A的人本与价值视角。ISO 9241-210把人本设计原则和活动放到计算机交互系统的整个生命周期；NIST AI RMF要求理解AI能力、目标、预期收益和成本，并在部署决策中权衡风险、影响、成本与收益。A可映射为用户价值与使用代价的权衡，但‘投入产出比’需明确是用户收益成本还是组织财务ROI。",
+      "第三步核验B的多模态交互。W3C框架列出语音、手写、键盘等输入和语音、文本、图形、音频、动画等输出，并允许扩展新模态，说明多元交互是确实存在的设计方向。相机、麦克风、触控、GPS和环境传感器扩展了可感知信号，但算法、算力、网络、交互管理和场景设计同样重要，不能把因果链压缩为只由传感器进步造成。",
+      "第四步核验C的需求来源。机器学习需求工程研究指出，许多ML方法由训练样本与适应度函数生成规则，项目还需要定义数据来源、质量、性能指标、可解释性、公平与法律约束。需求来自人的目标和约束，数据与模型用于实现和验证这些目标，不是先找到一条确定因果关系才产生需求。",
+      "第五步区分预测与因果。预测模型可从相关数据学习X到预测值Ŷ并输出概率；因果结论要求回答干预X是否改变Y，通常需要随机实验、自然实验、因果图或可辩护的识别假设。AI产品可以使用因果推断，但‘需要因果分析’不等于‘产品需求来源于确定因果关系’。",
+      "第六步建立AI闭环。论文把分析运营数据、检查偏差、重训练模型和检测数据异常列入验证与确认活动；这说明需求和验收指标会在数据探索、试验、上线监测及漂移处理中被重新校准。可达精度难以事前保证，是AI需求与一次性确定性规格的重要差异。",
+      "第七步核验D的隐私与安全。NIST把secure and resilient与privacy-enhanced列为可信AI特征，分别讨论对抗样本、数据投毒、模型或训练数据外泄，以及匿名性、机密性、控制和同意等隐私价值。D是有效的治理方向，但安全与隐私不是AI时代突然出现的概念，只能说随着数据规模、推断能力和监管要求而持续强化。",
+      "第八步审计‘新’的时间边界。W3C多模态框架发布于2003年，ISO人本设计标准当前版本发布于2019年，ML需求工程论文与NIST框架分别发表于2019年和2023年；若没有比较起点，同一实践可被称为某课程语境的新变化，也可被视为长期原则。",
+      "第九步完成选项比较。C是四项中唯一直接把需求来源绝对化为确定因果的选项，最像出题者预期排除项；但A、B、D的‘新’也无法由题干唯一判定，所以不能把命题意图替代可复核判分条件。",
+      "第十步给出可判重写。若改成‘相对于传统规则软件，以下哪项不符合AI/ML需求工程特征’，并把C改为‘需求只来源于已证实的确定因果关系’，则C可唯一排除；若要考‘新趋势’，必须给出年份、行业和指定教材定义。"
+    ],
+    "terminology": [
+      {
+        "term": "人本设计",
+        "definition": "人本设计是在系统生命周期中持续理解用户、任务和使用环境，并让设计由这些信息驱动的过程。",
+        "mechanism": "团队识别用户群与场景，形成需求和可用性目标，制作方案并由用户评价，再根据证据迭代产品。",
+        "boundary": "人本设计不等于满足用户提出的每个功能，也不是AI专属的新概念；它还要同时权衡安全、法规、组织目标和技术可行性。",
+        "relatedConcepts": [
+          "用户研究",
+          "使用情境",
+          "可用性",
+          "利益相关方"
+        ]
+      },
+      {
+        "term": "用户价值与投入产出比",
+        "definition": "用户价值是产品带来的任务收益、体验改善或风险降低与用户付出的时间、金钱、学习和失败成本之间的综合权衡。",
+        "mechanism": "先定义目标用户和基线任务，再量化完成率、时延、错误代价、学习成本和满意度，用对照实验或持续指标判断净收益。",
+        "boundary": "用户视角的收益成本不等于企业财务ROI；若不指定主体、时间窗和收益口径，‘投入产出比’只是模糊比喻，不能直接计算。",
+        "relatedConcepts": [
+          "价值主张",
+          "总拥有成本",
+          "机会成本",
+          "业务指标"
+        ]
+      },
+      {
+        "term": "多模态交互",
+        "definition": "多模态交互允许系统通过两种或更多输入或输出方式与用户协同，例如语音、视觉、触控、手写、图形和触觉。",
+        "mechanism": "各模态处理器先识别信号，解释层提取语义，融合或交互管理器结合上下文协调输入，再选择合适输出方式。",
+        "boundary": "多设备不一定是多模态，同一设备也可同时支持多种模态；传感器只是输入链的一环，识别算法、融合、延迟和交互设计同样决定体验。",
+        "relatedConcepts": [
+          "模态融合",
+          "交互管理器",
+          "语音识别",
+          "人机交互"
+        ]
+      },
+      {
+        "term": "传感器与环境上下文",
+        "definition": "传感器把光、声音、位置、运动、触碰或环境状态转换为机器可处理的信号，环境上下文描述信号产生时的设备与使用条件。",
+        "mechanism": "相机、麦克风、触摸屏、惯性器件和GPS采集数据，经过校准、同步、降噪和特征提取后进入识别与融合模块。",
+        "boundary": "传感器精度提高不会自动产生有用交互；权限、采样偏差、能耗、遮挡、噪声和误触都可能让更多信号变成更多风险。",
+        "relatedConcepts": [
+          "信号采集",
+          "传感器融合",
+          "设备能力",
+          "情境感知"
+        ]
+      },
+      {
+        "term": "机器学习需求工程",
+        "definition": "机器学习需求工程把利益相关方目标转化为数据、模型性能、质量属性、风险和运维约束，并在实验与运行中持续验证。",
+        "mechanism": "团队共同定义数据来源与标签、错误成本和性能指标，通过原型实验确认可行性，上线后分析真实数据、偏差和漂移并更新需求。",
+        "boundary": "不能只写一个准确率目标；类别分布、阈值、假阳性与假阴性成本、适用人群、失败处置和监测窗口都会改变指标含义。",
+        "relatedConcepts": [
+          "需求获取",
+          "可行性实验",
+          "质量属性",
+          "验证与确认"
+        ]
+      },
+      {
+        "term": "数据需求",
+        "definition": "数据需求规定训练、验证和运行数据应覆盖什么对象、来源、质量、标签、时间范围、权限及代表性。",
+        "mechanism": "把业务场景映射为数据分层和质量检查，记录数据血缘、缺失与异常规则、标签一致性、采集授权和版本，再用抽检与漂移监测维护。",
+        "boundary": "更多数据不必然更好；重复、泄漏、偏差、过时样本和不合法来源会同时损害性能、隐私与可复现性。",
+        "relatedConcepts": [
+          "数据质量",
+          "数据血缘",
+          "代表性",
+          "概念漂移"
+        ]
+      },
+      {
+        "term": "预测相关与因果推断",
+        "definition": "预测相关关注给定观测X时如何准确预测Y，因果推断关注主动干预X是否会改变Y及改变多少。",
+        "mechanism": "预测可用历史样本拟合条件分布；因果推断需定义处理、结果和混杂因素，并借助随机化、自然实验、结构因果模型或识别假设估计干预效应。",
+        "boundary": "高预测准确率不证明因果，因果模型也不保证所有场景预测最优；部分AI产品需要因果证据，但需求本身仍来自人的目标与约束。",
+        "relatedConcepts": [
+          "相关性",
+          "干预",
+          "混杂因素",
+          "反事实"
+        ]
+      },
+      {
+        "term": "反馈闭环与模型漂移",
+        "definition": "反馈闭环是把上线后的行为、性能与风险信号返回数据和需求环节；模型漂移是输入分布或输入到输出关系变化造成性能衰减。",
+        "mechanism": "系统记录分层指标和异常，比较训练基线与运行分布，触发复核、阈值调整、再标注、重训练或功能回退。",
+        "boundary": "反馈数据可能被产品自身决策污染，不能直接当无偏真值；重训练也必须经过版本、回归、隐私和安全门禁。",
+        "relatedConcepts": [
+          "在线监测",
+          "数据漂移",
+          "再训练",
+          "回滚"
+        ]
+      },
+      {
+        "term": "隐私增强",
+        "definition": "隐私增强要求系统在设计、开发、部署和运维中保护个人自主、身份、尊严及其对信息披露的控制。",
+        "mechanism": "通过目的限定、数据最小化、访问控制、去标识化、保留期限、同意管理和隐私风险评估降低不必要观察与推断。",
+        "boundary": "匿名化不保证绝对不可重识别，隐私也不等同安全；系统即使没有泄露，过度采集或违背使用目的仍可能构成隐私问题。",
+        "relatedConcepts": [
+          "数据最小化",
+          "同意",
+          "去标识化",
+          "隐私风险"
+        ]
+      },
+      {
+        "term": "安全与韧性",
+        "definition": "安全保护AI系统及其数据、模型和接口的机密性、完整性与可用性，韧性强调遭遇异常或攻击时维持、降级并恢复功能。",
+        "mechanism": "威胁建模覆盖数据投毒、对抗样本、模型窃取和接口滥用，再配置权限、加密、输入检测、速率限制、监控、降级与恢复计划。",
+        "boundary": "准确模型不自动安全，安全模型也不自动公平或隐私友好；可信AI需要按使用情境平衡多个质量属性。",
+        "relatedConcepts": [
+          "对抗样本",
+          "数据投毒",
+          "模型外泄",
+          "故障降级"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "partially-correct",
+        "reason": "A可对应人本设计中的用户目标、使用成本和可衡量收益，也与NIST对预期收益、成本、风险和影响的情境化权衡一致，因此是合理实践。可是用户价值权衡早于当前AI浪潮，且‘用户投入产出比’没有定义收益主体、时间窗和度量，不能仅凭题干断言它属于某一时期的新趋势。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "partially-correct",
+        "reason": "B描述了真实方向：更多传感能力让语音、视觉、触控、位置和环境信号可进入多模态交互。W3C框架在2003年已系统描述多种输入输出及可扩展模态，所以多模态并非无依据，但‘飞速进步带来’是简化因果叙述，且题干没有基线证明它在指定时点属于新变化。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "C把需求来源绝对化为确定因果关系，概念不当。AI/ML需求由用户和业务目标、场景约束、数据、性能、风险及法律要求共同形成；许多模型从样本和优化目标学习预测规则，可达精度还需实验及运行反馈验证。因果推断可作为某些产品的方法或证据，但不是所有产品需求的唯一来源。C因此最像历史命题的排除意图。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "partially-correct",
+        "reason": "D对应可信AI的重要要求。NIST分别讨论AI安全韧性中的对抗样本、数据投毒与模型或训练数据外泄，以及隐私中的匿名性、机密性和控制。但安全与隐私长期存在，只是智能产品扩大了数据收集、推断和攻击面；没有时间口径时，只能确认其持续强化，不能证明‘新’。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "人本设计生命周期",
+      "用户价值与组织ROI边界",
+      "多模态输入输出",
+      "传感器融合与情境感知",
+      "机器学习需求工程",
+      "数据质量与数据血缘",
+      "预测模型与因果推断",
+      "性能指标和错误成本",
+      "模型漂移与持续监测",
+      "隐私增强与数据最小化",
+      "AI安全与韧性",
+      "时间基线与操作性定义"
+    ],
+    "commonPitfalls": [
+      "看到C概念错误就直接认为题目必然唯一可判。题干问的是是否属于‘新趋势’，还必须先定义时间基线。",
+      "把用户投入产出比直接等同企业财务ROI。用户付出还包括时间、学习、注意力、隐私和失败风险。",
+      "把多模态交互完全归因于传感器。算法、算力、同步、融合、网络和交互设计同样构成必要链路。",
+      "把预测相关性当作因果关系。模型输出0.73只表示条件预测，不说明干预X会让Y变化。",
+      "反过来宣称AI产品完全不需要因果。医疗、政策、推荐干预和增长实验常需要因果证据，只是需求并非由确定因果唯一产生。",
+      "用一个总准确率代替AI需求。必须同时规定人群、类别、阈值、错误成本、数据时间窗和失败处理。",
+      "认为上线即完成需求。真实数据、偏差、漂移和滥用会触发监测、复核、再训练或回退。",
+      "把隐私等同安全。无泄露不代表采集与使用目的正当，访问控制也不能替代数据最小化与同意。",
+      "把有标准框架理解为‘最新趋势’。标准只能证明概念在某时点已被正式描述，不能替题干补出比较起点。",
+      "按历史答案强行纠正为C。疑义状态保留原答案审计，但当前不生成新计分答案，也不把暂停判分包装成纠错。"
+    ],
+    "memoryAid": "先分真假，再问新旧：AI需求看“人—场景—数据—模型—风险—反馈”；预测不等于因果；题干不给年份和口径，就不能凭‘新趋势’四字唯一判分。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q051-evidence-01",
+      "sourceId": "iso-9241-210-human-centred-design-2019",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.iso.org/standard/77520.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Abstract"
+      },
+      "excerpt": "This document provides requirements and recommendations for human-centred design principles and activities throughout the life cycle of computer-based interactive systems.",
+      "excerptSha256": "sha256:d5ca0a2b7de5ad3aeda1b61f5e84c9838a2d0252a187c740c1719afa47591a63",
+      "sourceArtifactSha256": "sha256:ae30c8d7e3454e3529120101443bceef9db05d70edeea140c2f5e0885b338f94",
+      "localRelativePath": "data/ai-trainer-content/questions/q051/evidence/iso-9241-210-2019.html",
+      "retrievedAt": "2026-07-15T17:56:13+08:00",
+      "usageBoundary": "用于证明人本设计原则贯穿交互系统生命周期并支持A的用户视角；ISO摘要不直接使用‘用户投入产出比’，也不能证明人本设计是题干语境中的新趋势。",
+      "supportsClaims": [
+        "交互产品需求应在生命周期中持续纳入人本设计",
+        "A可映射为用户场景和价值成本权衡，但不是AI专属概念"
+      ]
+    },
+    {
+      "evidenceId": "q051-evidence-02",
+      "sourceId": "w3c-multimodal-interaction-framework-2003",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.w3.org/TR/mmi-framework/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Abstract and Basic Components"
+      },
+      "excerpt": "The W3C Multimodal Interaction Framework describes input and output modes widely used today and can be extended to include additional modes of user input and output as they become available.",
+      "excerptSha256": "sha256:46d46f8215780389d4bf0ccabe291ac0d160cbf54fe5e5b5188664268f649696",
+      "sourceArtifactSha256": "sha256:1e98ab3ce5800f5984229b73dae9f74aa13309a53d2a9b3400f5c22bf023f88e",
+      "localRelativePath": "data/ai-trainer-content/questions/q051/evidence/w3c-multimodal-interaction-framework.html",
+      "retrievedAt": "2026-07-15T17:56:13+08:00",
+      "usageBoundary": "用于证明多模态交互包含并可扩展多种输入输出方式，支持B的技术方向；该2003年W3C Note不证明多模态由传感器进步单独造成，反而说明必须给出时间基线才能称其为‘新’。",
+      "supportsClaims": [
+        "多模态交互是可核验的系统设计方向",
+        "音频、语音、手写、键盘等输入可由交互管理器协调",
+        "B的‘新趋势’属性不能在无时间口径下唯一判定"
+      ]
+    },
+    {
+      "evidenceId": "q051-evidence-03",
+      "sourceId": "vogelsang-borg-requirements-engineering-ml-2019",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://arxiv.org/pdf/1908.04674",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 1,
+        "sectionTitle": "I. Introduction"
+      },
+      "excerpt": "Instead, most ML approaches generate rules based on a set of examples (training data) and a specific fitness function.",
+      "excerptSha256": "sha256:bbfabb35c39bcee925f75d3bd6d2847fe4490f3ea256e06e337abb38724003b5",
+      "sourceArtifactSha256": "sha256:0ce2e3bd87067a3c135ed34b0e5ad4b9312fa3c7c036710fc5370c995978bba2",
+      "localRelativePath": "data/ai-trainer-content/questions/q051/evidence/requirements-engineering-for-ml-2019.pdf",
+      "retrievedAt": "2026-07-15T17:56:13+08:00",
+      "usageBoundary": "用于说明ML行为可由训练样本与适应度函数形成并支持C的概念审计；它不表示所有AI都只依赖相关性，也不否认因果模型、显式规则或人的业务目标。",
+      "supportsClaims": [
+        "ML开发从手写全部规则转向数据和训练目标共同塑造行为",
+        "AI产品需求不能简化为来自确定因果关系"
+      ]
+    },
+    {
+      "evidenceId": "q051-evidence-04",
+      "sourceId": "vogelsang-borg-requirements-engineering-ml-2019",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://arxiv.org/pdf/1908.04674",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 2,
+        "sectionTitle": "II-B. Requirements Engineering for ML"
+      },
+      "excerpt": "This activity flow is not possible when working with ML-based systems due to the impossibility of prior estimation or assurance of achievable accuracy.",
+      "excerptSha256": "sha256:35b8de69c8469f07f2ad03f30bec19c16d1146aabb6dc80f87193e956d0b3ca2",
+      "sourceArtifactSha256": "sha256:0ce2e3bd87067a3c135ed34b0e5ad4b9312fa3c7c036710fc5370c995978bba2",
+      "localRelativePath": "data/ai-trainer-content/questions/q051/evidence/requirements-engineering-for-ml-2019.pdf",
+      "retrievedAt": "2026-07-15T17:56:13+08:00",
+      "usageBoundary": "用于说明ML系统的可达准确率往往难以在初始需求阶段保证，需求和验收需结合实验；该句转述论文引用的调查结论，不能扩写为任何ML项目都无法预估性能。",
+      "supportsClaims": [
+        "AI需求中的性能目标需要用数据与实验校准",
+        "一次性规格后仅做最终验收不足以覆盖ML系统开发"
+      ]
+    },
+    {
+      "evidenceId": "q051-evidence-05",
+      "sourceId": "vogelsang-borg-requirements-engineering-ml-2019",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://arxiv.org/pdf/1908.04674",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 6,
+        "sectionTitle": "Table I: RE for ML — Impact on RE Activities"
+      },
+      "excerpt": "Analyze operational data • Look for bias in data • Retrain ML models • Detect data anomalies",
+      "excerptSha256": "sha256:15acca0b8221e033cb43a6700a5b036961ca322fb58abb285b594c0fe47a4929",
+      "sourceArtifactSha256": "sha256:0ce2e3bd87067a3c135ed34b0e5ad4b9312fa3c7c036710fc5370c995978bba2",
+      "localRelativePath": "data/ai-trainer-content/questions/q051/evidence/requirements-engineering-for-ml-2019.pdf",
+      "retrievedAt": "2026-07-15T17:56:13+08:00",
+      "usageBoundary": "用于支持板书中的上线反馈、偏差检查、异常检测和再训练闭环；这是一项四名数据科学家访谈形成的探索性研究，不应冒充覆盖所有行业的强制标准。",
+      "supportsClaims": [
+        "ML需求验证包含运行数据分析和持续反馈",
+        "偏差、异常与再训练会反向影响数据和需求定义"
+      ]
+    },
+    {
+      "evidenceId": "q051-evidence-06",
+      "sourceId": "nist-ai-rmf-1-0-2023-pdf",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 32,
+        "sectionTitle": "MAP 3"
+      },
+      "excerpt": "MAP 3: AI capabilities, targeted usage, goals, and expected benefits and costs compared with appropriate benchmarks are understood.",
+      "excerptSha256": "sha256:effb5f4460e42ca32abb757a12a4106f89a11ca9dbfe3b10ee69dda851189d05",
+      "sourceArtifactSha256": "sha256:7576edb531d9848825814ee88e28b1795d3a84b435b4b797d3670eafdc4a89f1",
+      "localRelativePath": "data/ai-trainer-content/questions/q051/evidence/nist-ai-rmf-1.0.pdf",
+      "retrievedAt": "2026-07-15T17:56:16+08:00",
+      "usageBoundary": "用于证明AI情境化评估需要理解目标、预期收益和成本，支持A的价值成本方向；NIST面向组织AI风险管理，不能把MAP 3直接等同于选项所说的个人用户财务ROI。",
+      "supportsClaims": [
+        "AI能力、用途、目标、收益和成本应相对适当基准理解",
+        "产品价值不能只看模型精度"
+      ]
+    },
+    {
+      "evidenceId": "q051-evidence-07",
+      "sourceId": "nist-ai-rmf-1-0-2023-pdf",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 20,
+        "sectionTitle": "3.3 Secure and Resilient"
+      },
+      "excerpt": "Common security concerns relate to adversarial examples, data poisoning, and the exfiltration of models, training data, or other intellectual property through AI system endpoints.",
+      "excerptSha256": "sha256:0aa3275f94464551c9d672b473e9175fd4a884fb039ca39326a65571a1c97729",
+      "sourceArtifactSha256": "sha256:7576edb531d9848825814ee88e28b1795d3a84b435b4b797d3670eafdc4a89f1",
+      "localRelativePath": "data/ai-trainer-content/questions/q051/evidence/nist-ai-rmf-1.0.pdf",
+      "retrievedAt": "2026-07-15T17:56:16+08:00",
+      "usageBoundary": "用于支持D中的AI安全关注及板书的投毒、外泄与韧性边界；列举常见威胁不意味着这些是全部威胁，也不能证明安全只在智能产品中才重要。",
+      "supportsClaims": [
+        "AI产品安全需覆盖对抗样本、数据投毒和模型或训练数据外泄",
+        "D对应可信AI中的安全与韧性要求"
+      ]
+    },
+    {
+      "evidenceId": "q051-evidence-08",
+      "sourceId": "nist-ai-rmf-1-0-2023-pdf",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 22,
+        "sectionTitle": "3.6 Privacy-Enhanced"
+      },
+      "excerpt": "Privacy values such as anonymity, confidentiality, and control generally should guide choices for AI system design, development, and deployment.",
+      "excerptSha256": "sha256:9db7e896e530333444dd810eefb812587f7f0bcae6053955036102663888ee9f",
+      "sourceArtifactSha256": "sha256:7576edb531d9848825814ee88e28b1795d3a84b435b4b797d3670eafdc4a89f1",
+      "localRelativePath": "data/ai-trainer-content/questions/q051/evidence/nist-ai-rmf-1.0.pdf",
+      "retrievedAt": "2026-07-15T17:56:16+08:00",
+      "usageBoundary": "用于证明隐私价值应影响AI系统设计、开发和部署，支持D的隐私方向；隐私增强不等于只做加密，也不能由该段推出隐私是某年之后才出现的新趋势。",
+      "supportsClaims": [
+        "匿名性、机密性和控制应指导AI系统生命周期选择",
+        "D对应可信AI中的隐私增强要求"
+      ]
+    },
+    {
+      "evidenceId": "q051-evidence-09",
+      "sourceId": "nist-ai-rmf-1-0-2023-pdf",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 18,
+        "sectionTitle": "3. AI Risks and Trustworthiness"
+      },
+      "excerpt": "The decision to commission or deploy an AI system should be based on a contextual assessment of trustworthiness characteristics and the relative risks, impacts, costs, and benefits, and informed by a broad set of interested parties.",
+      "excerptSha256": "sha256:a082305d33ed9e5d25559f8380cd5d15f414e6caf2d3471e7337949a36d516ad",
+      "sourceArtifactSha256": "sha256:7576edb531d9848825814ee88e28b1795d3a84b435b4b797d3670eafdc4a89f1",
+      "localRelativePath": "data/ai-trainer-content/questions/q051/evidence/nist-ai-rmf-1.0.pdf",
+      "retrievedAt": "2026-07-15T17:56:16+08:00",
+      "usageBoundary": "用于说明AI产品立项和部署决策需在具体情境中权衡风险、影响、成本和收益并听取多方意见；该原则不直接规定单一产品的需求优先级或投资回报公式。",
+      "supportsClaims": [
+        "AI产品需求来自情境化目标、风险、成本和收益的综合权衡",
+        "产品需求不能归结为确定因果关系这一单一来源"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "传统规格与AI反馈闭环",
+        "teachingPurpose": "把一次性规则实现与数据、模型、上线反馈和需求再定义的循环开发方式放在同一画面比较。",
+        "visualElement": "左上灰色需求到规则、编码、验收直线流程，与左中蓝绿色用户价值、数据、模型、上线、反馈、重新定义需求及回流箭头形成对照。"
+      },
+      {
+        "concept": "用户价值与成本",
+        "teachingPurpose": "说明A不是只看企业收入，而要把用户收益、时间、学习和失败代价转为可验收指标。",
+        "visualElement": "左下A区用人物、收益金币与成本沙袋天平连接四张成本卡，并沿橙色箭头进入效果、时延、成本和满意度指标栏。"
+      },
+      {
+        "concept": "传感器到多模态交互",
+        "teachingPurpose": "展示B中的传感能力如何经过交互管理而形成多种输入输出，同时避免把传感器当成唯一原因。",
+        "visualElement": "中央B区把相机、麦克风、触控和GPS/环境传感器汇入交互管理器，再分流到语音、图形和触觉，并回接需求验收指标。"
+      },
+      {
+        "concept": "隐私与安全治理链",
+        "teachingPurpose": "把D从口号拆成数据最小化、权限加密、风险监测和安全韧性实体。",
+        "visualElement": "D区的数据表沿单向箭头经过最小必要数据、权限/加密、风险监测，最终进入盾牌锁并连接安全/隐私指标。"
+      },
+      {
+        "concept": "因果与预测的边界",
+        "teachingPurpose": "解释C为何概念不当，同时保留某些AI产品确实需要因果分析的专业边界。",
+        "visualElement": "右上红色干预X到结果Y的因果图与蓝色样本数据、模型、0.73概率输出并列，对应实验或强假设和相关不等于因果两条说明。"
+      },
+      {
+        "concept": "A-D选项审计",
+        "teachingPurpose": "让学习者同时看到每项的合理内核、历史命题意图和新旧判断的证据限制。",
+        "visualElement": "右中矩阵逐行比较A价值成本、B多模态、C确定因果、D隐私安全，并用最右列标出无时间基线、2003年已有框架、历史答案意图和长期强化。"
+      },
+      {
+        "concept": "时效口径判题流程",
+        "teachingPurpose": "训练先确定时间、行业和课程口径，再判断概念与趋势，避免凭流行词强行唯一判分。",
+        "visualElement": "底部四步箭头依次连接确定口径、核验概念、判断新变化、口径缺失暂停判分，末端使用STOP标志。"
+      },
+      {
+        "concept": "需求验收多指标",
+        "teachingPurpose": "说明AI产品不能只用总准确率验收，价值、时延、成本、公平、安全和满意度共同定义成功。",
+        "visualElement": "横贯左下的需求验收指标带依次画出效果/精度、时延/吞吐、成本/ROI、公平性/无偏、安全/隐私和用户满意度图标。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.iso.org/standard/77520.html",
+          "decision": "rejected",
+          "reason": "ISO页面能核验人本设计生命周期，但公开页只有标准摘要，没有用户价值、数据模型闭环、多模态、隐私安全和C的因果边界教学图。"
+        },
+        {
+          "sourceUrl": "https://www.w3.org/TR/mmi-framework/",
+          "decision": "rejected",
+          "reason": "W3C页面含多模态框架组件图，可支持B的事实，但图面向规范架构，不能同时解释AI需求反馈闭环、价值成本、可信AI和A-D时间口径。"
+        },
+        {
+          "sourceUrl": "https://arxiv.org/pdf/1908.04674",
+          "decision": "rejected",
+          "reason": "IEEE论文表格覆盖ML需求活动和运行反馈，适合证据核验，但没有用户价值、多模态传感、预测与因果图和四选项审计的一屏结构。"
+        },
+        {
+          "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+          "decision": "rejected",
+          "reason": "NIST框架有可信AI特征图和MAP表格，可支撑A与D，但没有题目所需的传统软件与AI闭环对照、多模态支路及‘新趋势’时间边界。"
+        }
+      ],
+      "rejectionSummary": "已检索国际标准、W3C框架、同行评议需求工程论文和NIST官方框架，事实证据充分但图示分散；没有一张合法可复用课件同时呈现传统规格与AI闭环、A/B/D三支路、C的因果预测边界、选项矩阵和时间口径判题流程，因此生成原创1600×1000横版板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q051/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q051/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:a433e7393c52f0ed17e78aff0a03227555cd721019ceb2fffe7d67dbd7644d8c",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "hierarchy",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q051-teaching.webp",
+    "publishedWebpSha256": "sha256:ad5f3f4308e3b9523a3fd61f6daa5c4852b26582ea799ccc50687d506e4a5650",
+    "instructionalSummary": "横版板书先用灰色直线流程表示传统确定性软件的需求、规则、编码和验收，再用蓝绿色回路表示AI产品从用户价值、数据可得性、模型指标、小范围上线、真实反馈与漂移回到数据和需求的持续迭代。左下三支路分别把A拆为收益与时间、学习、失败代价的天平，把B拆为相机、麦克风、触控和位置环境信号经交互管理器形成语音、图形与触觉，把D拆为数据最小化、权限加密、风险监测和盾牌锁。右上用干预X到Y的因果图对照样本到模型再到0.73概率输出，明确预测不等于因果且需求不是从确定因果唯一推导；右中矩阵同时标示A/B/D的合理内核、C的历史命题意图和各项新旧属性缺少时间基线，底部四步流程最终落到口径缺失暂停唯一判分。源PNG与发布WebP均为1600×1000。"
+  },
+  "createdAt": "2026-07-15T18:06:52+08:00"
+}

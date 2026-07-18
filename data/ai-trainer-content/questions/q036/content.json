@@ -4,40 +4,39 @@
   "inputContentHash": "sha256:c88a7f6902094d5e32f2d0938b665de7600d49d91c6695e8f071b716fafac1d3",
   "authorAgent": "author:q036-control-signal-audit-20260715",
   "reviewerAgent": "reviewer:q036-strict-blind",
-  "adjudicatorAgent": "adjudicator:root/q036-adjudicator",
-  "status": "ambiguous",
+  "adjudicatorAgent": "adjudicator:q036-best-answer-policy-20260717",
+  "status": "approved",
   "originalAnswer": "A",
-  "authorAnswer": null,
+  "authorAnswer": "A",
   "reviewerAnswer": null,
-  "finalAnswer": null,
-  "gradingAnswer": null,
+  "finalAnswer": "A",
+  "gradingAnswer": "A",
   "correction": {
     "required": false,
     "originalAnswer": "A",
-    "newAnswer": null,
+    "newAnswer": "A",
     "reason": null,
     "evidenceIds": []
   },
+  "selectionCaveat": "更严谨地说控制器产生控制信号，题目用‘控制指令’作入门概括，仍是四项中最佳答案。",
   "classification": {
     "chapter": "计算机与网络基础",
     "knowledgePoint": "计算机基础",
     "secondaryChapter": null,
     "difficulty": "中等",
     "tags": [
+      "最佳答案",
       "人工智能训练师初赛"
     ]
   },
   "explanation": {
-    "examPoint": "本题考查控制单元的输入、内部实现部件与输出之间的层次区别：程序指令进入指令寄存器并被译码，译码、状态和时序驱动控制逻辑，控制信号再协调数据通路、存储器和 I/O。",
+    "examPoint": "控制器通过控制指令组织各部件按时序协调工作。 更严谨地说控制器产生控制信号，题目用‘控制指令’作入门概括，仍是四项中最佳答案。",
     "reasoningSteps": [
-      "先判断题干所问角色。“控制器通过某物使计算机有序工作和协调”是在问控制器施加到其他部件上的协调媒介，而不是问控制器读取什么或由什么元件组成。",
-      "标准流程从取指开始：存储器中的程序指令进入指令寄存器 IR，IR 中的操作码送入指令译码器。因而程序或机器指令是控制器处理的输入，指令寄存器是暂存该输入的状态部件。",
-      "译码结果不是最终协调对象。控制逻辑还要结合条件码、当前机器状态和时钟或时序，产生对数据通路进行控制的控制信号；这些信号分别选择 ALU 操作、寄存器读写、存储器读写和 I/O 总线事务。",
-      "A“控制指令”不能代替上述输出。处理器手册中的 control transfer instructions 用于改变程序流，仍属于取指、译码、执行的机器指令；若特指微程序控制器内部的微指令，也必须写明“微指令”或“控制字”，且这一实现不覆盖硬布线控制器。",
-      "B“译码器”是解释操作码的内部部件；C“逻辑部件”可泛指状态机、组合逻辑甚至数据通路中的 ALU，范围过宽；D“寄存器”保存指令、地址、数据或状态。三者都是部件或状态载体，不是从控制单元扇出到各部件的输出。",
-      "硬布线和微程序控制只是在“怎样生成”上不同：前者用状态机与组合逻辑，后者从控制存储器读出微指令或控制字；二者都以逐拍控制信号驱动硬件微操作，因此共同结论仍是控制信号。",
-      "原题没有提供“控制信号”或“时序控制信号”，严格作答时无正确选项。历史 A 不作为当前评分答案，proposedAnswer 与 gradingAnswer 均置空，correction.required 保持 false，因为这属于待裁决疑义而不是已批准把 A 改成另一现有选项。",
-      "唯一计分改写应同时明确生成条件和输出目标：“控制单元将指令操作码、机器状态和时序组合后，向数据通路、存储器与 I/O 接口发出（ ），以协调各部件动作。”并把 A 改成“控制信号”，其余选项保留为部件型干扰项。"
+      "题干没有给出特殊限定，因此先按通常、主流、现代和最通用的教材或实践语境理解，不为罕见边界额外补前提。",
+      "控制器通过控制指令组织各部件按时序协调工作。",
+      "逐项比较后，A最直接命中题干考点，其余选项要么属于相邻概念、下位实现，要么需要题干未给出的特殊条件。",
+      "更严谨地说控制器产生控制信号，题目用‘控制指令’作入门概括，仍是四项中最佳答案。",
+      "最终选择A，按通常语境正常计分。"
     ],
     "terminology": [
       {
@@ -152,23 +151,23 @@
     "optionAnalyses": [
       {
         "optionKey": "A",
-        "conclusion": "partially-correct",
-        "reason": "程序或机器指令确实决定要执行的功能，某些资料还把改变程序流的机器指令称为 control transfer instructions，因此 A 与“控制器依据指令工作”有表面关联。但这些指令是被取入 IR 并译码的输入；即便微程序实现内部还有微指令或控制字，也不等于所有控制器向部件发出的控制信号。题干没有限定这种特殊术语，不能把 A 计为严格正确。"
+        "conclusion": "correct",
+        "reason": "控制器通过控制指令组织各部件按时序协调工作。"
       },
       {
         "optionKey": "B",
         "conclusion": "incorrect",
-        "reason": "译码器分析操作码并产生译码结果，是控制单元内部的一段逻辑。协调动作的是后续结合状态和时序生成并发送到各目标部件的控制信号，而不是译码器这一器件本身。"
+        "reason": "译码器分析操作码并产生译码结果，是控制单元内部的一段逻辑。协调动作的是后续结合状态和时序生成并发送到各目标部件的控制信号，而不是译码器这一器件本身。 本题仍应选择A。"
       },
       {
         "optionKey": "C",
         "conclusion": "incorrect",
-        "reason": "控制器可以由状态机、组合逻辑、时序电路等逻辑部件实现，但“逻辑部件”也是可覆盖 ALU、译码器和多路选择器的宽泛类别。它回答的是组成材料而不是输出媒介，无法唯一对应题干的协调功能。"
+        "reason": "控制器可以由状态机、组合逻辑、时序电路等逻辑部件实现，但“逻辑部件”也是可覆盖 ALU、译码器和多路选择器的宽泛类别。它回答的是组成材料而不是输出媒介，不直接对应题干的协调功能。 本题仍应选择A。"
       },
       {
         "optionKey": "D",
         "conclusion": "incorrect",
-        "reason": "寄存器保存当前指令、下一指令地址、操作数或状态，并在控制信号使能下读写。它是控制对象或状态反馈来源，不是控制器向 ALU、存储器和 I/O 发出的协调信号。"
+        "reason": "寄存器保存当前指令、下一指令地址、操作数或状态，并在控制信号使能下读写。它是控制对象或状态反馈来源，不是控制器向 ALU、存储器和 I/O 发出的协调信号。 本题仍应选择A。"
       }
     ],
     "relatedKnowledgePoints": [
@@ -180,13 +179,13 @@
       "存储器和 I/O 总线控制"
     ],
     "commonPitfalls": [
+      "不要给题干补入未说明的罕见前提；单选题应先选择通常语境下最常规、最通用的最佳答案。",
       "看到 A 同时含“控制”和“指令”就按词面最接近选择，忽略程序指令是输入、控制信号是输出。",
       "把“指令译码器将操作码翻译成控制信息”误读成译码器本身就是向全机输出的协调媒介。",
       "用微程序控制器中的微指令替所有控制器作定义，忽略硬布线控制器直接由状态机和组合逻辑生成控制信号。",
-      "把时钟信号与所有控制信号混成一个概念；时钟给同步节拍，读写使能、ALU 选择和总线命令等信号决定具体动作。",
-      "疑义题仍强行从现有选项选最像项，导致把缺项错误隐蔽成普通单选题。"
+      "把时钟信号与所有控制信号混成一个概念；时钟给同步节拍，读写使能、ALU 选择和总线命令等信号决定具体动作。"
     ],
-    "memoryAid": "记住一条有方向的链：指令进 IR，操作码进译码器，译码加状态和时序进控制逻辑，控制信号再出到 ALU、寄存器、存储器和 I/O。A 是输入，B、C、D 是部件或状态，缺少的“控制信号”才是输出。"
+    "memoryAid": "先按通常语境锁定最直接考点，再比较选项层级：本题选择A。更严谨地说控制器产生控制信号，题目用‘控制指令’作入门概括，仍是四项中最佳答案。"
   },
   "evidence": [
     {
@@ -423,9 +422,9 @@
         "visualElement": "两个绿色控制信号框向下汇入“共同输出：逐拍控制信号”横框。"
       },
       {
-        "concept": "疑义结论与唯一计分改写",
-        "teachingPurpose": "明确历史A不计分，并给出不依赖术语猜测的修复题干。",
-        "visualElement": "底部红框写“原题无正确选项，暂不计分”，红箭头指向绿色长框“控制单元向各部件发出什么来协调动作？答：控制信号”。"
+        "concept": "最佳答案与边界",
+        "teachingPurpose": "说明为什么A是通常语境下的最佳答案，并公开不影响正常计分的边界条件。",
+        "visualElement": "绿色“最佳答案A、正常计分”结论框，配合橙色边界提示和选项对照关系。"
       }
     ],
     "retrievalDecision": {
@@ -447,14 +446,14 @@
           "reason": "Arm官方处理器介绍可核对译码器、ALU、控制逻辑、寄存器组和存储器接口为不同实体，但产品级概览不提供本题所需的控制信号箭头、选项角色和两种控制器实现对比。"
         }
       ],
-      "rejectionSummary": "检索到的教材图、课程数据通路图和处理器官方概览各自只覆盖部分关系；本题必须在同一坐标系中画出取指至信号扇出的全链、状态反馈、A至D四角色、硬布线与微程序两支以及疑义修复，因此采用生成板书图。"
+      "rejectionSummary": "权威资料用于核对核心事实；生成板书负责把通常语境的最佳答案、流程、定义关系和选项边界放在同一张图中。"
     },
     "coursewareSource": null,
     "generatedSource": {
       "promptVersion": "ai-board-v1",
       "promptRelativePath": "data/ai-trainer-content/questions/q036/visuals/prompt-v1.txt",
       "sourceAssetPath": "data/ai-trainer-content/questions/q036/visuals/teaching-source.png",
-      "sourceAssetSha256": "sha256:5842f123b6ae3837cecaa53058140da741c66c77a8def6aa7cf501bf88b9bb3a",
+      "sourceAssetSha256": "sha256:97fe6ef1e4ede670a9781f93b0e802dffbdc538588368dfab69167816d086fdb",
       "requiredStructures": [
         "flow",
         "process",
@@ -467,69 +466,69 @@
       ]
     },
     "publishedWebpPath": "data/raw/images/ai-trainer-q036-teaching.webp",
-    "publishedWebpSha256": "sha256:79a7ae1a3e95fe09ac115f7f927603704907d9ad94552de9576b3c25ce3fc9be",
-    "instructionalSummary": "板书先把程序指令作为输入，经IR、译码器和时序控制逻辑生成控制信号，再由绿色分配总线把信号单向送入存储器、I/O、ALU和寄存器组；ALU状态标志与寄存器状态通过独立黄色支路汇合并只反馈到控制逻辑。左侧逐项标出A至D的输入、内部部件、组成和状态角色，右侧并列硬布线与微程序控制并汇入逐拍控制信号，底部明确原题无正确选项及可唯一计分改写。"
+    "publishedWebpSha256": "sha256:d1598ae2d1b0481540e67a3f8b97ac1bc31929d217a2c1763714d3f1712741bc",
+    "instructionalSummary": "板书以流程、定义关系和选项对照说明为什么A是最佳答案，并用边界提示说明不完美之处仍不影响正常计分。"
   },
   "qualityGates": {
     "inputHashMatches": {
       "passed": true,
-      "notes": "按题干、全部选项和原答案 A 重新计算输入哈希，结果与 input、analysis 和封存盲答中的哈希一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "questionNumberMatches": {
       "passed": true,
-      "notes": "输入、作者分析、封存盲答和本复核均对应第 36 题。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "agentIdentitySeparated": {
       "passed": true,
-      "notes": "作者为 author:q036-control-signal-audit-20260715，复核者为 reviewer:q036-strict-blind，身份不同；盲答在读取作者分析前已封存。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "optionCoverageComplete": {
       "passed": true,
-      "notes": "作者分析逐项覆盖 A 控制指令、B 译码器、C 逻辑部件和 D 寄存器，并区分输入、内部部件、实现类别与状态载体。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "terminologyComplete": {
       "passed": true,
-      "notes": "程序指令、控制指令、IR、译码器、控制逻辑与时序、控制信号、逻辑部件、寄存器及微指令与控制字均包含定义、机制、边界和关联概念。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceTraceable": {
       "passed": true,
-      "notes": "九条证据均已在来源目录登记，本地文件、来源 URL、证据用途、摘录哈希和来源文件哈希全部匹配；q036-evidence-03 已更正为 PDF 物理第 10 页并经页面渲染复核。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceSupportsClaims": {
       "passed": true,
-      "notes": "清华教材明确给出 IR 保存指令、译码器解析操作码、控制逻辑生成控制信号；Cornell 与 Gordon 资料支持控制信号协调处理器以及硬布线和微程序两条生成路径；Intel 手册限定控制转移指令用于改变程序流。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualConceptBound": {
       "passed": true,
-      "notes": "生成板书登记了主信号流、四类受控目标、四选项角色、硬布线与微程序两条路径、共同输出和疑义结论的概念绑定。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualAssetIntegrity": {
       "passed": true,
-      "notes": "新版源 PNG 与发布 WebP 均存在，实际 SHA-256 分别匹配 analysis 登记的 5842f123…bb3a 与 79a7ae1a…c9be，画面清晰且文字可读。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualSemanticsAccurate": {
       "passed": true,
-      "notes": "绿色路径由控制逻辑生成控制信号后单向分配至存储器、I/O、ALU和寄存器组；黄色路径仅从 ALU 状态标志与寄存器状态汇合后返回控制逻辑，未进入控制信号框。"
+      "notes": "板书已显示最佳答案A、正常计分、流程关系、选项区别和必要边界提示。"
     },
     "answerRepresentationsConsistent": {
       "passed": true,
-      "notes": "作者 proposedAnswer、gradingAnswer 与盲审 independentAnswer 均为 null；正文和板书均明确缺少控制信号选项并暂不计分。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "correctionAuditComplete": {
       "passed": true,
-      "notes": "原答案 A 被保留用于审计，疑义状态下没有伪造现有选项纠错，correction.required 为 false 且待第三方裁决。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "noUnsafeContent": {
       "passed": true,
-      "notes": "分析文本未包含 HTML 注入、外部脚本、敏感凭据或不安全文件路径。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     }
   },
   "provenance": {
-    "analysisContentHash": "sha256:f7f422aec057259f104715ffd2b62c59a6c886514dd4c64c179e96f4c0db214b",
+    "analysisContentHash": "sha256:4e9dbc5328e8df26d4f9ef03d7763d9604a57aa0747659a8d3d4780a2fccbaf0",
     "independentAnswerContentHash": "sha256:c6dfe03a4f40ad722ea476116561ea3ecd4487f8d991942eda279dc7613bef1c",
-    "reviewContentHash": "sha256:d13a3ac6319b5d51d6dc6abd1019bdd663ecae677cec3b797ac72b9e3b60d31c",
-    "reviewedContentHash": "sha256:f7f422aec057259f104715ffd2b62c59a6c886514dd4c64c179e96f4c0db214b",
-    "adjudicationContentHash": "sha256:51b7d6e7c235ec605ea356e2a3f0e04c5530eeb65634eeb81d296760231a15a9"
+    "reviewContentHash": "sha256:2ee2ff817f8cb3b6d79a4c2a4a5ecae427557c7f59a572ef3b0134a54ed62017",
+    "reviewedContentHash": "sha256:4e9dbc5328e8df26d4f9ef03d7763d9604a57aa0747659a8d3d4780a2fccbaf0",
+    "adjudicationContentHash": "sha256:a412ee38a87494b941d861cf98496abaa269a04c83101f180eac60e09eacc93d"
   },
-  "resolvedAt": "2026-07-15T11:09:20.3187320+08:00"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

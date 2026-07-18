@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 74,
+  "inputContentHash": "sha256:26713418aae4665093589ac848b60c5f267e0bfd3a168c4220078e507705620e",
+  "authorAgent": "author:q074-deployment-boundary-20260716",
+  "reviewerAgent": "reviewer:q074-private-deployment-tracking-blind-20260715",
+  "reviewedContentHash": "sha256:a967fd32485b2daae07808c20aca64f1ab092e98f1cdd3cea0533bd08b9bbb5d",
+  "independentAnswerDocumentHash": "sha256:372dd071808e47360c55a949e79feebebd8a1ef417aaf8b0ea62cf6e735c6ec9",
+  "independentAnswer": "C",
+  "authorProposedAnswer": null,
+  "answerComparison": "ambiguous",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "封存盲答与作者分析的 inputContentHash 均为 sha256:26713418aae4665093589ac848b60c5f267e0bfd3a168c4220078e507705620e，复核绑定同一题目输入。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "作者分析、封存盲答、10 条证据和教学图均明确绑定第 074 题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者为 author:q074-deployment-boundary-20260716，复核者为 reviewer:q074-private-deployment-tracking-blind-20260715；封存盲答声明未读取作者分析，身份与阶段输入分离。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "作者完整分析 A 公有化、B 公开化、C 私有化和 D 自助式，并分别标识术语解释依赖、概念错层和部署可选性。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "数据埋点、Tracker SDK、事件、Collector、采集端点、数据平面、控制平面、托管云、私有托管、自托管和公开化或自助式均给出定义、机制与边界，采集方式和部署形态分层完整。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "10 条摘录均在 Snowplow sources、deployment options 和 Collector 三份本地官方工件中逐字命中；摘录 SHA、工件 SHA、source-catalog SHA 和本地路径逐项一致。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "官方 sources 文档证明客户端或服务端 Tracker SDK 从应用采集事件并发送到 Collector endpoint；Collector 文档证明事件经 HTTP 接收、序列化并写入 sink；deployment options 同时列出供应商 Cloud、客户云 Private Managed Cloud 和 Self-Hosted，足以证明采集机制与部署边界是独立维度。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "教学图先展示 SDK、HTTPS、Collector、流或队列、存储分析的完整链路，再让同一埋点机制分流到供应商托管云、客户云私有托管和自建或自托管三种部署边界。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "源 PNG 与发布 WebP 均存在且为 1600×1000；实算 SHA 分别为 sha256:de3e41f86344c4b59653890ac1a3329b6259109e6a97ac40740decb6a366cbf6 和 sha256:f2cd3918ef01703b8ede5f29592c3729b148d145aab08f69a6bf41695794366c，与作者分析一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "源图与发布图目视清晰，组件链路、三种部署框和四选项术语卡没有关键错漏；A 若指公有云技术可运行、C 为可选形态而非唯一属性、B 和 D 概念错层的表达与证据一致。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "封存盲答为 C，作者 proposedAnswer 和 gradingAnswer 为 null、status 为 ambiguous；复核明确记录该分歧并采用 answerComparison=ambiguous，没有把分歧伪装成一致。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者没有把歧义题伪装为答案纠正：correction.required 为 false，originalAnswer 保留 C，newAnswer 和 reason 为 null，evidenceIds 为空，符合 ambiguous 审计契约。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "内容仅解释事件采集组件和部署责任边界，不包含凭据、生产配置、访问绕过或敏感数据。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "ambiguous",
+    "gradingAnswer": null,
+    "reason": "封存盲答 C 在把题目理解为“从四个词中选择最规范的部署形态”时具有表面合理性：私有化是常见部署表达，B 公开化和 D 自助式确实不属于基础设施部署边界。然而官方资料对技术事实给出了决定性反例。Tracker SDK 负责从客户端或服务端应用采集事件并发送到可配置 Collector endpoint，Collector 再经 HTTP 接收事件并写入 sink；这一采集机制没有绑定私有化。Snowplow 同一平台明确并列供应商托管 Cloud、客户云中的 Private Managed Cloud 和 Self-Hosted，且 Cloud 原文确认行为数据在供应商云账户中采集和处理。因此 C 是可成立的部署场景，却不是埋点的固有或唯一属性；A 虽然“公有化”用词不规范，但若按常见命题意图理解为公有云或供应商托管云，也具有技术可行性。B 和 D 的概念错层只能说明选项体系不齐整，不能补足题干缺失的托管主体、数据边界、网络隔离或“规范术语”限定，更不能使 C 成为由技术机制推出的唯一答案。故接受作者的 ambiguous/null 挑战并暂停评分。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-16T00:43:46+08:00"
+}

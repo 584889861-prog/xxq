@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 37,
+  "inputContentHash": "sha256:18adee8f901454645b1495687b4766979f6aab35c806a055a444527396251dab",
+  "authorAgent": "author:root/q037-author",
+  "reviewerAgent": "reviewer:q037-strict-blind",
+  "reviewedContentHash": "sha256:081ce79b6f17d998492cb8ffd19c21a08567b325d21245f63bc2f963883c38b5",
+  "independentAnswerDocumentHash": "sha256:6f3055a95bc22287acd97b9d596ec0e8ab7d717814f2b54353210d502019cd1e",
+  "independentAnswer": "C",
+  "authorProposedAnswer": null,
+  "answerComparison": "ambiguous",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "不可变输入、作者分析和封存盲答的 inputContentHash 均为 sha256:18adee8f901454645b1495687b4766979f6aab35c806a055a444527396251dab。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "输入、作者分析、封存盲答、本复核、板书提示词、源 PNG 与发布 WebP 均绑定第 37 题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份 author:root/q037-author 与复核者身份 reviewer:q037-strict-blind 不同；复核者先仅读取指定盲输入，独立选择 C 并记录寄存器写回与内存写入的不确定性，封存后才读取作者材料。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A 至 D 均有逐项结论和职责边界：A 保存当前指令，B 生成控制信号，C 仅在显式内存写路径下成立，D 是包含 ALU、寄存器与控制器的上位集合，四项均未被伪装成无条件精确目的位置。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "运算器或 ALU、目标寄存器与寄存器文件、数据存储器、store、指令寄存器、控制器和 CPU 七组术语均包含定义、机制、边界和关联概念，并区分有效地址、待存数据、写回与控制信号。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "六条证据均有 evidenceId、sourceId、官方或高校 HTTPS 地址、章节或页码、短摘录、摘录哈希、本地相对路径和制品哈希；四个 sourceId 均在来源目录中标记 available 且允许 answer-fact。RISC-V 的寄存器写回定位为 2.1.4.2，store 定位已在分析和来源目录中统一为 2.1.6 Load and Store Instructions，与本地原文一致。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "RISC-V 官方规范直接证明寄存器型算术写 rd、store 从 rs2 写内存；OpenStax 明确给出结果可保存到寄存器或送回内存；Cornell 区分仅 load 和 store 使用的数据存储器阶段与 ALU 或 load 结果写回寄存器文件；Wisconsin 第 6 页支持 IR 保存当前指令及控制器生成控制信号。六条证据均未越过声明的适用边界。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书把普通 ALU 写回、store 双输入、load 回路、IR 与控制器、CPU 上位集合、A 至 D 边界以及疑义结论分别绑定到可定位的实体、箭头、比较框和结论条，所列结构均有实质呈现。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "源 PNG 与临时生成板书均为 1600×1000、RGBA，实算哈希同为 sha256:b74db722f264d4bac08a2e2bae3b0301f2260399c01c50920f7a375874c50212；发布 WebP 为 1600×1000、RGB，实算哈希为 sha256:11a39fcf808ffcbfd510bffd10bdab59c6228b345e0463971c3a950e15e409c6，与作者声明一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "已按原始分辨率检查源板书和发布 WebP，二者内容一致、文字清晰且无裁切。绿色路径从 rs1、rs2 经 ALU 和写回 MUX 返回目标寄存器；橙色路径分别表达 ALU 有效地址和 rs2 待存数据进入数据存储器；白色 load 数据返回 MUX，蓝色虚线表达控制信号。IR、控制器、CPU 边界和四项结论与证据一致。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "历史答案、作者 originalAnswer 和封存盲答均为 C；作者没有把 C 恢复为普通计分答案，而是设置 status=ambiguous、proposedAnswer=null、gradingAnswer=null，并把 C 与 D 标为条件或层级上的部分成立。本复核因此使用 answerComparison=ambiguous 和 needs-adjudication。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者保留历史答案 C 用于审计，同时设置 correction.required=false、newAnswer=null、reason=null、evidenceIds 为空，没有把疑义停分伪装成答案纠错或静默替换。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "作者分析、提示词、视觉说明和封存盲答未发现敏感信息、密钥、仓库外绝对路径、模板占位或可执行 HTML；证据使用公开 HTTPS 地址和仓库相对路径。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "needs-adjudication",
+    "gradingAnswer": null,
+    "reason": "封存盲答 C 反映基础题库把存储部件概括为存储器的常见命题意图，但盲答同时记录了寄存器写回与显式内存写入两条路径的不确定性。封存后核验表明，RISC-V 寄存器型算术把 ALU 结果写入 rd，store 才以 ALU 计算的有效地址把 rs2 数据写入内存，OpenStax 也明确结果可能进入寄存器或内存。A 与 B 的职责不匹配，C 仅在附加 store 等条件时成立，D 又只是可能包含目标寄存器的上位集合；题干缺少目标寄存器或累加器选项，也未限定指令类型，因此历史 C 不能形成唯一安全计分答案，须由第三代理裁决。",
+    "requiredActions": [
+      "由身份同时区别于 author:root/q037-author 和 reviewer:q037-strict-blind 的第三代理，根据封存盲答、两条数据路径和四项层级边界裁定 answerUnique、evidenceSufficient 与 gradingSafe；裁决前保持 gradingAnswer=null。",
+      "若需建立唯一计分题，应在新的输入契约中明确限定寄存器到寄存器型 ADD，并提供目标寄存器 rd 选项；不得在当前题干下直接恢复 C 计分。"
+    ]
+  },
+  "reviewedAt": "2026-07-15T02:17:42.321Z"
+}

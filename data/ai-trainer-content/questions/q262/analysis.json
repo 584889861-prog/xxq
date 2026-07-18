@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 262,
+  "inputContentHash": "sha256:fd7ace68d7325ccb477a5186b6990303d544cf598a29c7c39648003e59cdfe10",
+  "authorAgent": "author:q262-smart-healthcare-chain",
+  "classification": {
+    "chapter": "人工智能行业应用",
+    "knowledgePoint": "智能医疗的诊疗、预测、影像与药物开发应用",
+    "secondaryChapter": "医疗AI应用链与临床安全边界",
+    "difficulty": "容易",
+    "tags": ["智能医疗", "辅助诊疗", "疾病预测", "医学影像", "药物开发", "临床决策支持", "医生复核"]
+  },
+  "answerDecision": {
+    "originalAnswer": "A",
+    "proposedAnswer": "A",
+    "gradingAnswer": "A",
+    "status": "confirmed",
+    "reason": "A的四项都直接以患者、疾病、医学影像或药品研发为对象，覆盖诊疗支持、风险预测、影像分析和药物全生命周期，是智能医疗的核心应用链。B属于物流，C主要属于生物识别与工业质检，D属于运维和企业服务，因此A是唯一行业对象完整匹配的选项。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "A",
+      "newAnswer": "A",
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "行业应用题先看业务对象：病历、疾病、医学影像和药物都在医疗健康链；仓储物流、生物识别质检、企业运维不属于智能医疗核心链，所以选A。",
+    "reasoningSteps": [
+      "先按业务对象分类，而不是因为其他选项也能使用AI就认为都属于智能医疗。",
+      "辅助诊疗把患者信息与医学知识、指南和药物安全信息结合，为专业人员提供候选判断和提醒。",
+      "疾病预测用历史病历、检验、生命体征或风险因素估计患病、恶化或复发概率，输出风险而非确定诊断。",
+      "医疗影像AI可对CT、MRI、超声等进行病灶检测、分割和定量分析，结果需由合格医生结合临床背景复核。",
+      "药物开发可在靶点发现、分子筛选、非临床、临床、上市后和制造等阶段使用AI支持研究与决策。",
+      "因此A四项形成完整医疗链；B、C、D的主要业务对象分别是货物、身份/产品和企业系统，不直接回答题干。"
+    ],
+    "terminology": [
+      {
+        "term": "智能医疗",
+        "definition": "把人工智能用于健康服务、医学研究、医疗产品和公共卫生等场景的技术与应用体系。",
+        "mechanism": "系统处理病历、检验、影像、生命体征和研究数据，输出预测、提示、分割、推荐或生成结果。",
+        "boundary": "医疗AI是高风险应用，必须经过用途匹配的验证、监管、隐私保护和专业人员监督。",
+        "relatedConcepts": ["数字健康", "医疗器械软件", "临床AI", "公共卫生"]
+      },
+      {
+        "term": "辅助诊疗",
+        "definition": "向医务人员提供患者信息汇总、指南匹配、风险提示或候选方案，辅助临床判断。",
+        "mechanism": "系统将患者特异数据与医学知识、规则或模型结果结合，生成可供独立审查的信息。",
+        "boundary": "辅助不等于自主诊断或处方，最终决策应由具备资质的专业人员承担。",
+        "relatedConcepts": ["临床决策支持", "指南匹配", "药物相互作用", "医生复核"]
+      },
+      {
+        "term": "疾病预测",
+        "definition": "依据个体特征和历史数据估计未来患病、恶化、复发或并发症风险。",
+        "mechanism": "统计或机器学习模型把风险因素映射为概率、风险评分或分层结果。",
+        "boundary": "风险概率不是确定诊断，必须考虑数据偏差、置信区间、基线患病率和临床验证。",
+        "relatedConcepts": ["风险评分", "预后", "筛查", "分层随访"]
+      },
+      {
+        "term": "医疗影像辅助诊断",
+        "definition": "使用AI从CT、MRI、X线、超声或病理影像中检测、分割、测量和提示异常。",
+        "mechanism": "视觉模型学习影像特征，生成病灶框、分割掩膜、定量指标或优先级提示。",
+        "boundary": "影像表现必须结合病史、检查质量和临床语境；模型结果不能替代放射科或相关医生结论。",
+        "relatedConcepts": ["计算机辅助检测", "病灶分割", "影像定量", "放射学"]
+      },
+      {
+        "term": "药物开发",
+        "definition": "从靶点发现、分子设计与筛选，到非临床、临床、制造和上市后监测的药品生命周期。",
+        "mechanism": "AI可分析生物数据、预测分子性质、优化试验设计或发现安全性与有效性信号。",
+        "boundary": "模型预测不能替代实验、临床试验和监管审评，也不能单独证明药物安全有效。",
+        "relatedConcepts": ["靶点发现", "虚拟筛选", "临床试验", "药物警戒"]
+      },
+      {
+        "term": "临床决策支持",
+        "definition": "在诊疗流程中向医疗专业人员提供经过组织的患者信息、证据和提示。",
+        "mechanism": "系统将电子病历与规则、指南或预测模型匹配，输出提醒、摘要或候选选项。",
+        "boundary": "专业人员应能理解输入、依据和局限并独立审查，不能主要依赖不透明结论。",
+        "relatedConcepts": ["CDS", "循证医学", "电子病历", "可解释性"]
+      },
+      {
+        "term": "真实世界数据",
+        "definition": "来自日常医疗过程的病历、设备、登记、理赔和患者报告等数据。",
+        "mechanism": "经治理和质量评估后，可用于模型训练、外部验证、性能监测和研究。",
+        "boundary": "观察性数据可能存在选择偏差、缺失和混杂，不能未经设计就推出因果结论。",
+        "relatedConcepts": ["RWD", "真实世界证据", "模型漂移", "持续监测"]
+      },
+      {
+        "term": "人类监督",
+        "definition": "由医疗、研究和监管专业人员审查AI输入、输出、依据和异常情况。",
+        "mechanism": "通过复核、升级、拒绝、记录和反馈机制，把模型建议纳入有责任主体的工作流。",
+        "boundary": "形式上的确认按钮不等于有效监督；人员必须有时间、信息和权限真正纠正系统。",
+        "relatedConcepts": ["Human-in-the-loop", "问责", "医生复核", "安全门"]
+      }
+    ],
+    "optionAnalyses": [
+      {"optionKey": "A", "conclusion": "correct", "reason": "辅助诊疗、疾病风险预测、医学影像分析和药物开发全部直接属于医疗健康与医学研究链。"},
+      {"optionKey": "B", "conclusion": "incorrect", "reason": "货物搬运、仓储管理和配送以货物与供应链为对象，主要属于智能物流。"},
+      {"optionKey": "C", "conclusion": "incorrect", "reason": "人脸和指纹多属身份生物识别，产品检测多属工业质检，不是智能医疗的典型组合。"},
+      {"optionKey": "D", "conclusion": "incorrect", "reason": "远程维护、企业管理和个性化定制主要属于IT运维、企业服务或制造服务。"}
+    ],
+    "relatedKnowledgePoints": ["临床决策支持", "风险预测", "医学影像AI", "计算机辅助诊断", "AI药物研发", "医疗器械监管", "隐私保护", "模型监测"],
+    "commonPitfalls": [
+      "因为B、C、D也能使用AI，就忽略题目问的是哪个组合属于医疗核心业务。",
+      "把疾病风险评分当作确定诊断或个人必然结果。",
+      "把影像模型检出的异常直接当作医生最终报告。",
+      "认为AI能预测分子性质就可以跳过实验、临床试验和监管。",
+      "忽略医疗数据隐私、数据偏差、模型漂移和人类问责。"
+    ],
+    "memoryAid": "看病、算风险、读影像、找新药——四条都围着患者和医学转。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q262-evidence-01",
+      "sourceId": "who-ai-health-guidance-q262",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.who.int/publications/i/item/9789240037403",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "Overview"},
+      "excerpt": "artificial intelligence hold great promise to improve diagnosis, treatment, health research and drug development",
+      "excerptSha256": "sha256:357228eee7521f3d56bc3a5e833fec4e5667ee8f2b8c3221a16227ee2a976ac1",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T14:10:00+08:00",
+      "usageBoundary": "用于支持A的诊断、治疗、医学研究和药物开发范围；WHO同时要求伦理、人权、问责和治理。",
+      "supportsClaims": ["辅助诊疗属于健康AI", "药物开发属于健康AI"]
+    },
+    {
+      "evidenceId": "q262-evidence-02",
+      "sourceId": "fda-ai-medical-devices-q262",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.fda.gov/medical-devices/software-medical-device-samd/artificial-intelligence-enabled-medical-devices",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "Artificial Intelligence-Enabled Medical Devices"},
+      "excerpt": "The FDA encourages the development of innovative, safe, and effective medical devices, including devices that incorporate artificial intelligence (AI).",
+      "excerptSha256": "sha256:462acaf747c96fde629310dbdd64c5035542b9f310f03836cab48e3ac50b6627",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T14:10:00+08:00",
+      "usageBoundary": "用于支持AI医疗器械和影像类设备的现实应用；清单不全面，具体器械必须按获批用途理解。",
+      "supportsClaims": ["医疗影像AI属于智能医疗器械应用", "安全有效性需要上市前审查"]
+    },
+    {
+      "evidenceId": "q262-evidence-03",
+      "sourceId": "fda-ai-drug-development-q262",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.fda.gov/about-fda/center-drug-evaluation-and-research-cder/artificial-intelligence-drug-development",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "What role is AI playing in drug development?"},
+      "excerpt": "FDA recognizes the increased use of AI throughout the drug product life cycle and across a range of therapeutic areas.",
+      "excerptSha256": "sha256:b9f5ae2e8fe8f09babc3c7233ac60bd903c0cd26b903fdecf6aac8c32cb8b899",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T14:10:00+08:00",
+      "usageBoundary": "用于支持AI在药物开发生命周期中的应用；不用于宣称模型可替代实验、审评或证明安全有效。",
+      "supportsClaims": ["药物开发是AI医疗应用", "AI可覆盖药品多个生命周期阶段"]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {"concept": "智能医疗四条应用链", "teachingPurpose": "理解A四项为何属于同一领域。", "visualElement": "患者数据分流至辅助诊疗、风险预测、医学影像和药物开发四条并行支路。"},
+      {"concept": "行业对象对比", "teachingPurpose": "按业务对象排除B、C、D。", "visualElement": "医疗、物流、生物识别/质检和企业运维四张行业归属卡。"},
+      {"concept": "AI辅助与专业复核", "teachingPurpose": "避免把模型输出等同诊断。", "visualElement": "四条支路汇聚到医生或研究者独立审核和安全有效性验证。"},
+      {"concept": "医疗安全风险", "teachingPurpose": "补充高风险应用的边界。", "visualElement": "数据偏差、隐私、漂移、误报漏报和不可解释连接多重安全门。"}
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {"sourceUrl": "https://www.who.int/publications/i/item/9789240037403", "decision": "rejected", "reason": "WHO指导能证明应用范围和治理要求，但没有四选项行业归属与并行医疗工作流图。"},
+        {"sourceUrl": "https://www.fda.gov/medical-devices/software-medical-device-samd/artificial-intelligence-enabled-medical-devices", "decision": "rejected", "reason": "FDA清单展示真实器械，却不适合作为诊疗、预测、影像和药研的一屏中文教学图。"}
+      ],
+      "rejectionSummary": "WHO和FDA承担医疗用途及监管事实，生成板书把四条应用链、行业归属和多重安全门整合。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q262/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q262/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:5658fb87340a9bc0b637f746d174e9f28c3e02df5508addf0c8d89752c2129b2",
+      "requiredStructures": ["flow", "hierarchy", "comparison", "process", "relationships", "arrows"]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q262-teaching.webp",
+    "publishedWebpSha256": "sha256:b7f6241a238d0f823ddca776093bfe2244687dfec91abeaa7d116bf90425fcf0",
+    "instructionalSummary": "用患者数据分流出的诊疗、预测、影像和药研四链说明A，并以医生复核和安全门标明医疗AI责任边界。"
+  },
+  "createdAt": "2026-07-18T14:30:00+08:00"
+}

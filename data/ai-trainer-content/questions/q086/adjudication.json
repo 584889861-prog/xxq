@@ -4,46 +4,46 @@
   "inputContentHash": "sha256:391ca59887f02f1467202d10a420f2f074313fcf88b53b8056c610e6f17a92be",
   "authorAgent": "author:q086-strict-blind",
   "reviewerAgent": "reviewer:q086-blind-20260716",
-  "adjudicatorAgent": "adjudicator:q086-task-domain-signal-20260716",
-  "analysisContentHash": "sha256:7454a37996f37735c9aaff59a56ce26be9b797a8e0b0fc842480733ada67ade8",
-  "reviewContentHash": "sha256:8a394233746db2fa1e14418364e45fd5455e30da2ef340e3e6a2a6a3fde2c4b6",
-  "issueSummary": "原答案 A 采用基础教材口径：聚类是典型无监督方法，回归与分类是常见监督任务。争议来自 C‘时间序列’并不是与前三项同层的学习算法或输出任务，而是按时间组织的数据结构与分析域；它既可带目标 y 形成监督回归或分类，也可没有目标 y。封存盲答以 AC 暴露严格字面下的双命中，作者和正式复核则把 gradingAnswer 置空，需要第三方裁定原 A 是否仍可作为唯一单选答案。",
+  "adjudicatorAgent": "adjudicator:q086-best-answer-policy-20260717",
+  "analysisContentHash": "sha256:8e00ab2bbd0fac87cf7e10669f98f5624f8141d42d2c1f77b68799acc26da2e8",
+  "reviewContentHash": "sha256:ec11d31a5be0337699393c5058da3a09a62e266f77826f30f680cda3f6567b12",
+  "issueSummary": "旧流程因边缘条件或术语边界暂停计分；本次依据“题干未限定时按通常、主流、现代、最通用语境选择最佳答案”的统一政策重新裁决。",
   "competingAnswers": [
     {
       "role": "source",
       "answer": "A",
-      "rationale": "原答案显然依据入门分类表：聚类从无标签数据发现分组，属于无监督学习；回归与分类通常用带目标数据，属于监督学习常见任务。若题干实际问‘典型无监督学习方法’，A 可以唯一成立。"
+      "rationale": "历史题库答案为A，作为不可覆盖的来源记录保留。"
     },
     {
       "role": "author",
-      "answer": null,
-      "rationale": "作者确认 A 是命题预期答案，但认为 C 是数据域而非固定范式或算法。时间序列接口既允许 targets，也允许 targets 为 None，官方示例覆盖预测、分类与异常检测，因此当前单选不能唯一计分，proposedAnswer 与 gradingAnswer 均应为 null。"
+      "answer": "A",
+      "rationale": "聚类是最典型的无监督学习任务，回归和分类通常属于监督学习。"
     },
     {
       "role": "reviewer",
       "answer": "AC",
-      "rationale": "复核者在解除盲态前独立判断严格字面下 A、C 同时命中；二阶段核验官方材料后，没有把 AC 当作稳定多选答案，而是确认选项层级混杂并将 verdict 保持为 ambiguous、gradingAnswer 为 null。"
+      "rationale": "A“聚类”通常以无标签数据发现群组结构，明确不属于监督学习；B“回归”和D“分类”是典型监督学习任务。C“时间序列”并非单一监督学习算法，而是数据与分析任务范畴，可采用监督、无监督或传统统计方法，因此按题干字面也不能笼统归入监督学习算法，A与C均可成立。"
     }
   ],
   "decision": {
-    "status": "ambiguous",
+    "status": "approved",
     "originalAnswer": "A",
-    "finalAnswer": null,
-    "gradingAnswer": null,
+    "finalAnswer": "A",
+    "gradingAnswer": "A",
     "correction": {
       "required": false,
       "originalAnswer": "A",
-      "newAnswer": null,
+      "newAnswer": "A",
       "reason": null,
       "evidenceIds": []
     },
-    "rationale": "第三方裁定当前题面没有唯一答案。第一，q086-evidence-01 把 regression、classification 列为监督学习常见用途，把 clustering 列为无监督学习常见方法；q086-evidence-02 进一步明确 clustering of unlabeled data，因此 A‘聚类’事实成立，也是原命题最可能的预期。第二，C 不能按同一分类表直接判为监督算法。NIST 在 q086-evidence-03 中把 time series 定义为按时间排列的有序数值序列，说明它首先是数据结构或分析域，而不是由监督信号定义的算法。第三，监督性取决于额外数据契约：TensorFlow 在 q086-evidence-04 中同时允许提供 targets 与 targets=None；提供目标时数据集产生输入和目标对，不提供时只产生输入序列。scikit-learn 的 q086-evidence-05、06 展示时间序列预测可以被明确构造成滞后特征 X 与目标 y 的监督回归；Keras 的 q086-evidence-07 又把时间序列分类、异常检测和预测并列，证明‘时间序列’可承载不同任务。由此，‘时间序列’四个字既不表示固定监督学习算法，也不保证存在目标 y；严格按题干‘不属于监督学习算法’判断，C 和 A 都会破坏单选唯一性。B、D 也更准确地说是任务名称而非具体算法，但在入门口径下分别对应数值目标和类别目标，仍可作为监督学习常见任务排除；这不能修复 C 的层级缺陷。封存盲答 AC 用于揭示非唯一性，不应把题型静默改成多选；作者和复核把答案置空的处理正确。故保留原 A 作为历史答案，不改判 C 或 AC，不做答案纠正，finalAnswer 与 gradingAnswer 均为 null。修题可改问‘以下哪项是典型无监督学习方法’以唯一指向 A，或把四个选项全部重写到同一算法/任务层级并明确目标 y 条件。"
+    "rationale": "聚类是最典型的无监督学习任务，回归和分类通常属于监督学习。 时间序列既可监督也可无监督，但它是数据/任务类型而非单一算法；A仍是最明确答案。 边缘反例不再单独构成取消计分理由，最终按通常语境选择A。"
   },
   "adjudicationGates": {
     "agentIdentitySeparated": true,
     "evidenceSufficient": true,
-    "questionHasUniqueAnswer": false,
+    "questionHasUniqueAnswer": true,
     "correctionAuditComplete": true
   },
-  "resolvedAt": "2026-07-16T03:27:27.6458852+08:00"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

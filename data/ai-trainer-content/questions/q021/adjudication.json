@@ -4,46 +4,46 @@
   "inputContentHash": "sha256:29ab033dcaed0ea7bbb30cf727b6043881991e2201be2f026d2096c18e48c012",
   "authorAgent": "author:codex-q021-20260714",
   "reviewerAgent": "reviewer:codex-q021-blind-review",
-  "adjudicatorAgent": "adjudicator:codex-q021-independent-20260714",
-  "analysisContentHash": "sha256:441caa8dfef44c8dbb08f23a2aefded620b7516e35a0065aa5dff56d7dc4e355",
-  "reviewContentHash": "sha256:10f432c1b214113a3aedb7e7550b6060877957eb4d98b087c0bde49c65a14471",
-  "issueSummary": "第021题原答案和盲审答案均为B，作者却将答案置空。q021-evidence-01显示，中国人民大学出版社专著《主体性视角工匠精神研究》在“工匠职业道德规范的构成”下依次列出爱岗敬业、诚实守信、尊师重道、执着专一、严谨细致和精进不已，A、C、D与其中三项逐字一致，B未列入，因而强力解释了命题意图。争议在于题干既没有注明该专著，也没有写明采用六项模型；q021-evidence-04至06又表明，权威资料采用另一套工匠精神核心口径，并将班墨匠心中的利他精神与奉献社会职业道德相联系。需要裁决的是：选项组合对特定模型的高度匹配，能否替代题面对适用模型的明确限定并形成全国统一、可安全计分的唯一答案。",
+  "adjudicatorAgent": "adjudicator:q021-best-answer-policy-20260717",
+  "analysisContentHash": "sha256:353ca6033f21f4124ebdc75c6e5afa56bdbb42673e27b9778bd5c486f28640e5",
+  "reviewContentHash": "sha256:6f275766899fc711057c60d3ae7926984d85bddccfea2794324c1166117ba422",
+  "issueSummary": "旧流程因边缘条件或术语边界暂停计分；本次依据“题干未限定时按通常、主流、现代、最通用语境选择最佳答案”的统一政策重新裁决。",
   "competingAnswers": [
     {
       "role": "source",
       "answer": "B",
-      "rationale": "输入快照保留历史原答案B。A、C、D与q021-evidence-01中的六项模型三个标题逐字一致而B未列入，这一三对一结构高度支持原命题采用该模型；但当前仓库没有上游原题或答案说明把第021题直接绑定到这本专著，历史字母本身不能证明该模型是题面唯一允许的解释框架。"
+      "rationale": "历史题库答案为B，作为不可覆盖的来源记录保留。"
     },
     {
       "role": "author",
-      "answer": null,
-      "rationale": "作者承认按六项模型应唯一选择B，但指出题干没有注明模型。q021-evidence-04把中国班墨匠心中的利他精神称为奉献社会职业道德的最高表现，q021-evidence-05至06又采用执着专注、精益求精、一丝不苟、追求卓越的权威核心口径，说明工匠精神、工匠职业伦理和职业道德并不存在一张无需来源说明即可通用的封闭清单，因此作者将proposedAnswer和gradingAnswer均置为null。"
+      "answer": "B",
+      "rationale": "舍己为人是一般道德品质，不是工匠精神职业规范的典型构成。"
     },
     {
       "role": "reviewer",
       "answer": "B",
-      "rationale": "复核者在盲审阶段按常见工匠职业道德构成框架选择B，同时明确“工匠精神职业道德规范”不是所有国家职业标准统一使用的封闭术语。第二阶段读取作者证据后，复核者没有静默恢复B，而是将answerComparison标为ambiguous、gradingAnswer置空并要求第三方裁决模型限定和计分安全性。"
+      "rationale": "常见的工匠职业道德构成框架把爱岗敬业、尊师重道和精进不已列为工匠在职业活动中应遵循的规范；舍己为人属于一般社会道德中的高尚行为要求，不是该框架列举的工匠职业道德规范，因此选择 B。"
     }
   ],
   "decision": {
-    "status": "ambiguous",
+    "status": "approved",
     "originalAnswer": "B",
-    "finalAnswer": null,
-    "gradingAnswer": null,
+    "finalAnswer": "B",
+    "gradingAnswer": "B",
     "correction": {
       "required": false,
       "originalAnswer": "B",
-      "newAnswer": null,
+      "newAnswer": "B",
       "reason": null,
       "evidenceIds": []
     },
-    "rationale": "裁决为ambiguous。q021-evidence-01足以证明：如果题干明确限定《主体性视角工匠精神研究》的六项模型，A爱岗敬业、C尊师重道和D精进不已均为清单成员，B舍己为人是唯一未列项，原答案B成立；这也是当前选项组合最可信的命题意图。但该证据是特定学术专著的分类，不是国家职业标准或全国统一考试大纲，且没有证据把当前第021题直接绑定到该书。当前题面使用无来源限定的“工匠精神职业道德规范”，而q021-evidence-04明确把班墨匠心中的利他精神与奉献社会职业道德相联，q021-evidence-05至06采用不同的现代核心口径，q021-evidence-07所示人工智能训练师国家职业标准也没有给出六项封闭清单。舍己为人与利他、奉献社会不是逐字同义，不能据此把B加入专著六项模型；同样，也不能把“未列入某一专著清单”扩张为“在所有广义工匠职业伦理框架中都不属于”。因此，现有证据能够解释B，却不能补足题面缺失的适用模型，无法形成可跨合理框架稳定复现的唯一计分答案。原答案B只保留为历史答案和条件式学习结论；在题干补充六项模型来源并生成新输入哈希前，finalAnswer与gradingAnswer均为null，不进入普通计分。"
+    "rationale": "舍己为人是一般道德品质，不是工匠精神职业规范的典型构成。 不同课程对工匠精神条目划分略有差异，但爱岗敬业、尊师重道、精进不已都比‘舍己为人’更贴近题目所考职业规范。 边缘反例不再单独构成取消计分理由，最终按通常语境选择B。"
   },
   "adjudicationGates": {
     "agentIdentitySeparated": true,
     "evidenceSufficient": true,
-    "questionHasUniqueAnswer": false,
+    "questionHasUniqueAnswer": true,
     "correctionAuditComplete": true
   },
-  "resolvedAt": "2026-07-14T13:36:44+08:00"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

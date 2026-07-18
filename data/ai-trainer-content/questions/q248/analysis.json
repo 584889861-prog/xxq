@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 248,
+  "inputContentHash": "sha256:7f0a821e43f71c8a22b2aa5d8eae01daec7445e81352d7a1c41e61bda94c0e74",
+  "authorAgent": "author:q248-composite-question-type",
+  "classification": {
+    "chapter": "数据采集清洗与标注",
+    "knowledgePoint": "混合大题的父子层级与单标签回退",
+    "secondaryChapter": "题型分类、结构化标注与噪声边界",
+    "difficulty": "容易",
+    "tags": ["题型标注", "混合题型", "父子层级", "单标签分类", "其他", "噪声", "结构化数据"]
+  },
+  "answerDecision": {
+    "originalAnswer": "C",
+    "proposedAnswer": "C",
+    "gradingAnswer": "C",
+    "status": "confirmed",
+    "reason": "选择题和填空题是并列子类型；同一父级大题同时包含二者时，父级不能只标其中一种，在给定单标签枚举中应回退为C‘其他’。",
+    "selectionCaveat": "若标注系统支持多标签或复合题型，可直接记录{选择题,填空题}或composite；本题只给一个属性且没有‘混合题’选项，因此选择‘其他’。",
+    "correction": {"required": false, "originalAnswer": "C", "newAnswer": "C", "reason": null, "evidenceIds": []}
+  },
+  "explanation": {
+    "examPoint": "先区分父级大题与子题，再按标签体系判断：多个有效子题类型汇聚到一个父节点时，单标签应使用复合/其他回退，而不是任选一个子类型。",
+    "reasoningSteps": [
+      "识别标注对象是整道大题，而不是大题中的某一个小题。",
+      "拆分子结构：大题内至少有一个选择题子节点和一个填空题子节点。",
+      "选择题与填空题是并列题型，没有任何一个能够完整覆盖父级的全部子节点。",
+      "A只描述选择题部分，B只描述填空题部分，都会丢失另一类结构信息。",
+      "这道大题结构完整、内容可作答，因此不是D噪声。",
+      "给定标签集中没有‘混合题/复合题’，按单标签回退规则选择C其他。"
+    ],
+    "terminology": [
+      {
+        "term": "父级大题（parent question）",
+        "definition": "在试卷或题库层级中容纳一个或多个子题、共享材料或统一分值说明的上层题目节点。",
+        "mechanism": "父节点保存标题、材料和子题集合，子节点分别保存题干、题型、选项或答案槽位。",
+        "boundary": "父级属性不能简单复制任一子题属性；需要依据全部子节点和标签体系确定。",
+        "relatedConcepts": ["子题", "题组", "共享材料", "层级结构"]
+      },
+      {
+        "term": "选择题",
+        "definition": "给出有限候选选项，由作答者选择一个或多个符合条件答案的题型。",
+        "mechanism": "题目以选项键和值组成候选集合，评分时把选择结果与标准答案集合比较。",
+        "boundary": "父级只要还包含非选择型子题，就不能把整个父级单独归为选择题。",
+        "relatedConcepts": ["单选题", "多选题", "选项", "客观题"]
+      },
+      {
+        "term": "填空题",
+        "definition": "在题干中保留一个或多个答案槽位，由作答者填写词语、数值、符号或短句的题型。",
+        "mechanism": "标注系统记录空位位置、答案规范化规则和可接受答案，评分时比较填写内容。",
+        "boundary": "填空题没有候选选项；包含选择子题的父级也不能只标为填空题。",
+        "relatedConcepts": ["答案槽位", "短答案", "规范化", "非选择题"]
+      },
+      {
+        "term": "混合题型（composite question）",
+        "definition": "同一父级题目下包含两种或更多不同子题类型的复合结构。",
+        "mechanism": "系统遍历children集合，汇总子题类型；若类型集合大小大于1，则父级被识别为混合结构。",
+        "boundary": "混合题型仍是有效题目，不应因不能放入单一基础类别而误标成噪声。",
+        "relatedConcepts": ["复合题", "题型集合", "children", "层级分类"]
+      },
+      {
+        "term": "单标签分类",
+        "definition": "每个标注对象只能从互斥标签集合中选择一个最终标签的分类方式。",
+        "mechanism": "分类器或标注员依据优先级、覆盖范围和回退规则输出唯一类别。",
+        "boundary": "当对象天然具有多个类别时，单标签体系必须提供复合类或‘其他’；否则会造成信息损失。",
+        "relatedConcepts": ["多标签分类", "互斥类别", "回退标签", "标签体系"]
+      },
+      {
+        "term": "其他（Other）",
+        "definition": "样本有效但不完全属于现有具体标签，或由多个基础类别组合而成时使用的兜底类别。",
+        "mechanism": "当所有具体标签均无法完整覆盖对象且样本仍满足任务有效性时，分类流程进入Other分支。",
+        "boundary": "Other不是‘不知道’或‘垃圾’，应有明确触发条件，并定期分析是否需要新增正式类别。",
+        "relatedConcepts": ["兜底类", "开放集分类", "标签扩展", "复合类"]
+      },
+      {
+        "term": "噪声（noise）",
+        "definition": "与目标任务无关、结构无法解析、内容损坏或不具备有效作答意义的数据。",
+        "mechanism": "乱码、广告、无关页面、重复碎片或严重解析失败会破坏题目结构和训练信号。",
+        "boundary": "类别复杂或包含多种题型不等于噪声；本题父子结构清晰、两类子题都有效。",
+        "relatedConcepts": ["无关数据", "乱码", "解析失败", "数据清洗"]
+      }
+    ],
+    "optionAnalyses": [
+      {"optionKey": "A", "conclusion": "incorrect", "reason": "A只覆盖选择题子节点，无法表达同一父级还包含填空题，作为整道大题属性不完整。"},
+      {"optionKey": "B", "conclusion": "incorrect", "reason": "B只覆盖填空题子节点，同样遗漏选择题部分，不能代表整个混合父节点。"},
+      {"optionKey": "C", "conclusion": "correct", "reason": "父级包含多个并列有效题型，而给定标签没有‘混合题’，单标签回退到其他最完整。"},
+      {"optionKey": "D", "conclusion": "incorrect", "reason": "题目结构完整、两类子题均可作答；混合结构是有效数据，不是乱码、广告或无关噪声。"}
+    ],
+    "relatedKnowledgePoints": ["试卷父子结构", "题组与共享材料", "单标签与多标签分类", "复合类型检测", "标签枚举设计", "Other兜底类别", "噪声识别", "JSON children数组", "结构化题库建模"],
+    "commonPitfalls": [
+      "把当前看到的第一个子题类型直接赋给整个父级大题。",
+      "认为‘其他’等于无效或未知，误把有效混合结构清洗掉。",
+      "把复杂题型标成噪声，混淆类别覆盖不足与内容不可解析。",
+      "在单标签体系中同时写A和B，却没有按契约输出唯一标签。",
+      "只看题面文字，不检查父节点children中全部子题的类型集合。"
+    ],
+    "memoryAid": "子题各归各类，父题混合归其他；有效混合不是噪声。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q248-evidence-01",
+      "sourceId": "neea-question-types-q248",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://ntce.neea.edu.cn/html1/folder/1507/1181-1.htm",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "12.题型"},
+      "excerpt": "中小学教师资格考试采用多种类型试题，强化能力考核。题型分为选择题和非选择题。",
+      "excerptSha256": "sha256:4d827be6523ad817ff696a98c734a69fb832dd90bc91242c1916faa3b6f85f77",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T07:10:00+08:00",
+      "usageBoundary": "官方页面证明题型存在多种并列类别；它没有规定本项目的Other标签，父级回退仍依据本题给定枚举。",
+      "supportsClaims": ["考试题目存在多种类型", "选择题不能覆盖所有非选择型子题"]
+    },
+    {
+      "evidenceId": "q248-evidence-02",
+      "sourceId": "gansu-exam-structure-q248",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.ganseea.cn/gaozhongxuekao/561.html",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "数学—题型、题量与分值"},
+      "excerpt": "单项选择题 12 48；填空题 5 20；解答题 3 32。",
+      "excerptSha256": "sha256:2fbf77cff53905bae01b8d7ced0c821d596bd6ad867afd288e86c8bcc9533a27",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T07:10:00+08:00",
+      "usageBoundary": "表格用于说明选择题、填空题和解答题是并列题型，不把该考试的具体数量或分值外推到本项目。",
+      "supportsClaims": ["选择题与填空题是并列子类型", "混合父题包含不止一个基础题型"]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {"concept": "父子层级", "teachingPurpose": "明确标注对象是父级大题。", "visualElement": "第1大题向下连接ChoiceQuestion和FillBlankQuestion两个子节点。"},
+      {"concept": "单标签回退", "teachingPurpose": "理解为什么多种子类型汇总后选择C。", "visualElement": "只含选择、只含填空、同时多种、非题目四分支决策树。"},
+      {"concept": "其他与噪声边界", "teachingPurpose": "避免清洗掉有效复合题。", "visualElement": "A-D判定表中C绿色正确、D红色排除和乱码实例。"},
+      {"concept": "结构化数据模型", "teachingPurpose": "把题面结构映射到可实现的数据关系。", "visualElement": "BigQuestion→children数组→类型集合→parentType=Other与单一类型对照。"}
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {"sourceUrl": "https://ntce.neea.edu.cn/html1/folder/1507/1181-1.htm", "decision": "rejected", "reason": "页面只有题型文字说明，没有父子节点、单标签决策和混合题数据结构。"},
+        {"sourceUrl": "https://www.ganseea.cn/gaozhongxuekao/561.html", "decision": "rejected", "reason": "官方表格能证明题型并列，但不能直接教学父级混合属性和Other/Noise边界。"}
+      ],
+      "rejectionSummary": "官方考试资料用于确认题型并列关系，另生成父子层级、决策树和数据结构原创板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q248/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q248/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:8db8980a401dd44d5a86035bbeb1aa6a893f9ab52570604d363162f57174de5a",
+      "requiredStructures": ["flow", "hierarchy", "comparison", "entities", "data-relationship", "relationships", "arrows"]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q248-teaching.webp",
+    "publishedWebpSha256": "sha256:19ab38a8319ab5c908d2224095b91dd70283ebc26d6906f44cd6056402376753",
+    "instructionalSummary": "以父子题卡、单标签决策树和children数据结构解释选择题+填空题为何归C其他。"
+  },
+  "createdAt": "2026-07-18T07:20:00+08:00"
+}

@@ -1,0 +1,338 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 259,
+  "inputContentHash": "sha256:e7825f4ad31bff99df5a546e77abc5df806f222aad1d842da51aa8b64f0501b8",
+  "authorAgent": "author:q259-narrow-general-ai-differences",
+  "reviewerAgent": "reviewer:q259-blind-agent",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "C",
+  "authorAnswer": "C",
+  "reviewerAnswer": "C",
+  "finalAnswer": "C",
+  "gradingAnswer": "C",
+  "correction": {
+    "required": false,
+    "originalAnswer": "C",
+    "newAnswer": "C",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "selectionCaveat": "D把‘意识’纳入专用AI与通用AI差异并不是现代AGI定义的普遍必要条件，只能按课程高阶能力口径理解；C仍是最稳妥答案，因为‘能做特定领域应用’明确是两者共同能力。",
+  "classification": {
+    "chapter": "人工智能基础概念",
+    "knowledgePoint": "专用人工智能与通用人工智能的区别",
+    "secondaryChapter": "能力迁移、跨领域推理与共同应用范围",
+    "difficulty": "中等",
+    "tags": [
+      "专用人工智能",
+      "通用人工智能",
+      "知识迁移",
+      "跨领域推理",
+      "特定领域应用",
+      "意识边界",
+      "最佳答案边界"
+    ]
+  },
+  "explanation": {
+    "examPoint": "判断是否构成区别要看该能力是否只属于一边：迁移和跨域推理能区分专用与通用目标，但完成特定领域应用两边都能做到，所以C不构成区别。",
+    "reasoningSteps": [
+      "先把题干的双重否定展开：不是找‘专用AI的特点’，而是找‘不能用来区分专用AI与通用AI的共同能力’。",
+      "专用AI围绕特定任务训练，跨出原任务通常需要重新训练、适配或增加数据；通用AI目标强调把已有知识用于广泛任务和新情境。",
+      "A知识技能迁移直接对应能否把旧知识带到新任务，属于典型能力差异。",
+      "B跨领域推理对应能否在多个领域复用概念、规则和推理过程，也是典型差异。",
+      "C实现特定领域应用并非专用AI独占：专用AI能完成，假设具备更广能力的通用AI也应能完成，因此它是共同能力而非区别。",
+      "D的意识表述在课程中可作为高阶智能讨论，但现实研究没有统一定义或已实现事实；单选不必依赖D争议，C已提供最直接、最通用的答案。"
+    ],
+    "terminology": [
+      {
+        "term": "专用人工智能",
+        "definition": "面向特定领域、任务或受限问题空间构建的人工智能，也称窄人工智能。",
+        "mechanism": "系统使用与目标任务匹配的数据、模型、规则和指标，在限定范围内形成专长。",
+        "boundary": "专用不等于能力弱；它可以在单项任务很强，但跨任务适应通常受限。",
+        "relatedConcepts": [
+          "ANI",
+          "窄人工智能",
+          "任务边界",
+          "领域模型"
+        ]
+      },
+      {
+        "term": "通用人工智能",
+        "definition": "设想中能在广泛任务和领域学习、推理、迁移知识并处理新情境的人工智能。",
+        "mechanism": "目标是抽象和组合已有知识，以较少额外训练适应不同任务和环境。",
+        "boundary": "AGI仍缺少普遍接受的定义和测试，不能把某个多任务系统直接定性为已实现AGI。",
+        "relatedConcepts": [
+          "AGI",
+          "强人工智能",
+          "广泛能力",
+          "新情境"
+        ]
+      },
+      {
+        "term": "知识技能迁移",
+        "definition": "把一个任务或领域学到的表示、规律和技能用于另一个任务或情境。",
+        "mechanism": "共享表示、迁移学习、少样本适配和技能组合可减少新任务从零训练的成本。",
+        "boundary": "有限迁移能力已经存在，但一次迁移成功不等于具备任意领域的通用智能。",
+        "relatedConcepts": [
+          "迁移学习",
+          "少样本学习",
+          "泛化",
+          "技能组合"
+        ]
+      },
+      {
+        "term": "跨领域推理",
+        "definition": "把某一领域的概念和推理结构应用到不同知识领域或新问题。",
+        "mechanism": "系统需要识别抽象关系、调用多域知识并在不同表示之间建立映射。",
+        "boundary": "跨领域回答不一定代表可靠推理，仍要检查事实、因果链和任务外泛化。",
+        "relatedConcepts": [
+          "抽象推理",
+          "知识表示",
+          "组合泛化",
+          "多任务学习"
+        ]
+      },
+      {
+        "term": "特定领域应用",
+        "definition": "在边界明确的行业、任务或业务场景中解决具体问题的AI应用。",
+        "mechanism": "系统围绕该领域数据和目标完成识别、预测、推荐、决策或生成等功能。",
+        "boundary": "能完成特定应用不是专用AI的排他条件；能力更广的系统也可以执行窄任务。",
+        "relatedConcepts": [
+          "领域任务",
+          "应用系统",
+          "业务场景",
+          "共同能力"
+        ]
+      },
+      {
+        "term": "意识",
+        "definition": "通常涉及主观体验、自我觉知以及对自身和外界状态的感受。",
+        "mechanism": "意识机制仍是哲学、神经科学和认知科学的开放问题，缺少统一可计算判定标准。",
+        "boundary": "AGI定义不普遍以意识为必要条件，现有AI也不能因语言表现就被断言拥有意识。",
+        "relatedConcepts": [
+          "自我觉知",
+          "心智理论",
+          "主观体验",
+          "认知科学"
+        ]
+      },
+      {
+        "term": "共同能力",
+        "definition": "两个待比较类别都能具备的能力或完成的任务，不能单独作为分类区分条件。",
+        "mechanism": "通过分别检验两个类别是否都能满足同一描述，判断该描述是否具有排他性。",
+        "boundary": "共同能力不代表两类系统实现机制、可靠性或适用范围完全相同。",
+        "relatedConcepts": [
+          "必要条件",
+          "充分条件",
+          "分类特征",
+          "排他性"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "知识技能能否迁移到新任务是专用AI与通用AI目标之间的典型差异。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "跨领域复用知识和推理结构体现通用性，通常可作为区别维度。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "correct",
+        "reason": "专用AI能做特定领域应用，能力更广的通用AI也应能做，所以这是一项共同能力，不构成区别。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "课程通常把意识认识放在更高阶通用智能讨论中，因而把它视为区别维度；但该口径并非现代AGI普遍必要条件，也不是现有系统事实。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "ANI与AGI",
+      "迁移学习",
+      "任务外泛化",
+      "跨领域推理",
+      "必要条件与充分条件",
+      "心智理论",
+      "AI意识边界"
+    ],
+    "commonPitfalls": [
+      "忽略‘不属于区别’的双重否定，反而选择最典型的专用AI特征。",
+      "把特定领域应用当成专用AI独占能力，忘记更通用的系统也能完成窄任务。",
+      "把一次跨任务成功直接当成已实现AGI。",
+      "把课程中的意识讨论写成现有AGI已经具备意识的事实。",
+      "因为D有争议就把整题判为无唯一答案，忽略C有清晰的共同能力逻辑。"
+    ],
+    "memoryAid": "能迁移、能跨域，才拉开范围差；特定应用两边都能做。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q259-evidence-01",
+      "sourceId": "stanford-hai-agi-definition-q259",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://hai.stanford.edu/ai-definitions/what-is-agi-artificial-general-intelligence",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "What is AGI (Artificial General Intelligence)?"
+      },
+      "excerpt": "general, human-level (or beyond) ability to learn, reason, and apply knowledge across a wide range of tasks and domains.",
+      "excerptSha256": "sha256:ca57ab393d611b39f2eaacbe7f611dd927e194ad32b4c8afbc652c594fbb87f9",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T13:05:00+08:00",
+      "usageBoundary": "用于支持A、B所涉及的广泛任务、跨领域学习推理与知识应用；页面同时说明AGI术语和测试存在争议。",
+      "supportsClaims": [
+        "知识迁移属于AGI目标",
+        "跨任务和跨领域能力是通用性核心"
+      ]
+    },
+    {
+      "evidenceId": "q259-evidence-02",
+      "sourceId": "ibm-ai-types-agi-theory-q259",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.ibm.com/think/topics/artificial-intelligence-types",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "The three kinds of AI based on capabilities"
+      },
+      "excerpt": "It can be trained to perform a single or narrow task, often far faster and better than a human mind can.",
+      "excerptSha256": "sha256:577dfc3d7490d4529faecf4a7741e897b3ecbc9637931f21719cb033ee741f0f",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T13:05:00+08:00",
+      "usageBoundary": "用于说明窄AI按任务范围受限但单项可很强；IBM分类不是唯一标准，意识类形态被明确列为理论或未实现。",
+      "supportsClaims": [
+        "窄AI以任务范围而非性能高低划分",
+        "意识不能当作现有AGI已实现事实"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "专用AI与AGI能力对照",
+        "teachingPurpose": "建立迁移和跨域推理的差异。",
+        "visualElement": "左侧三个固定任务岛与右侧共享知识核心连接多领域。"
+      },
+      {
+        "concept": "特定领域应用是共同能力",
+        "teachingPurpose": "直接解释C为何不构成区别。",
+        "visualElement": "专用AI和AGI双向进入同一绿色特定领域应用区域。"
+      },
+      {
+        "concept": "意识的科学边界",
+        "teachingPurpose": "保留课程口径但避免把理论当现实。",
+        "visualElement": "D橙色边界卡标明课程高阶讨论而非现有AGI事实。"
+      },
+      {
+        "concept": "窄不等于弱",
+        "teachingPurpose": "避免按单项性能错误分类。",
+        "visualElement": "能力范围与单项性能坐标及新任务迁移测试。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://hai.stanford.edu/ai-definitions/what-is-agi-artificial-general-intelligence",
+          "decision": "rejected",
+          "reason": "定义页能支持跨领域能力，但没有四选项共同能力判定和意识边界图。"
+        },
+        {
+          "sourceUrl": "https://www.ibm.com/think/topics/artificial-intelligence-types",
+          "decision": "rejected",
+          "reason": "分类页提供术语边界，却不能直接用于中文单选的双重否定教学。"
+        }
+      ],
+      "rejectionSummary": "权威定义承担能力边界，生成板书用双系统、共同应用区、能力坐标和意识警示完成选项对比。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q259/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q259/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:700b475475e697567336c978891d939c6b5713ea857bce289eea30e2b0e834e4",
+      "requiredStructures": [
+        "comparison",
+        "hierarchy",
+        "flow",
+        "entities",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q259-teaching.webp",
+    "publishedWebpSha256": "sha256:9cbd63115464c89b603070d033d5cb7f4402cf3d452e66a3a25cd481944d415c",
+    "instructionalSummary": "用专用AI与AGI双系统和共享应用区证明C不构成区别，并把意识限定为课程高阶讨论。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "作者解析与封存盲答绑定第259题同一输入哈希。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "题干双重否定及A迁移、B跨域推理、C特定应用、D意识均与原题一致。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "盲答在作者解析前封存，作者与复核身份不同且独立选择C。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A、B按通用能力差异，C按共同能力，D按课程高阶但有现代边界逐项解释。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "专用AI、AGI、迁移、跨域推理、特定应用、意识和共同能力均含定义、机制、边界与关联。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "Stanford HAI定义页和IBM AI类型页均有章节定位、摘录哈希、来源目录和用途边界。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "Stanford支持跨任务和跨领域能力，IBM支持窄任务边界并明确意识类形态未实现或理论化。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "双系统、共享特定应用区、能力坐标和意识警示均绑定正文。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "源图sha256:700b475475e697567336c978891d939c6b5713ea857bce289eea30e2b0e834e4与WebP sha256:9cbd63115464c89b603070d033d5cb7f4402cf3d452e66a3a25cd481944d415c匹配。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "板书明确两边都能进入特定领域应用，并把D限制为课程高阶讨论而非现有AGI事实。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "原答案、作者答案、盲答、板书和计分答案均为C。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "答案未修正；D的现代定义争议已通过selectionCaveat披露。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "合成概念板书不含真实个人、敏感数据或危险操作。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:987aa1e36d8b3be2fe25f488095614d709588786a6f6006fdbf1728050b83d2f",
+    "independentAnswerContentHash": "sha256:dff7b9df6beb8d2d7be66c95c3af581ec3086c32fda729ca9ced380f55750e6d",
+    "reviewContentHash": "sha256:a7a913988342601409768c99acb3cc657f3f45a0f0d0babb7b334f07ea6b58d3",
+    "reviewedContentHash": "sha256:987aa1e36d8b3be2fe25f488095614d709588786a6f6006fdbf1728050b83d2f",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-18T13:40:00+08:00"
+}

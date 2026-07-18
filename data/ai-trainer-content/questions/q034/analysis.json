@@ -9,32 +9,33 @@
     "secondaryChapter": null,
     "difficulty": "中等",
     "tags": [
+      "最佳答案",
       "人工智能训练师初赛"
     ]
   },
   "answerDecision": {
     "originalAnswer": "A",
-    "proposedAnswer": null,
-    "gradingAnswer": null,
-    "status": "ambiguous",
-    "reason": "历史答案 A 只能在部分设备范围内成立，不能由当前泛化题干唯一推出。Acer 官方同一页明确区分笔记本 F2 与台式机 Delete；ASUS 官方以 F2 为当前通用流程，仅把 Del 限定到部分旧台式机；Lenovo 官方手册又分别给出 ThinkPad 的 F1 与 Yoga 的 F2 或 Novo；HP 官方流程为先按 Esc 打开 Startup Menu，再按 F10，Dell 则使用 F2。由此可见，入口键由厂商、产品线、机型、固件实现和启动方式共同决定。题干没有限定任何设备，也没有把“在四个给定选项中，按某一旧式台式机教材约定选择”写成前提，因此不能因为 Del 常见或恰好是四项中最像入口键就恢复唯一计分。历史 A 仅保留审计，不实施答案纠错。可唯一计分改写为：“对于 Acer 台式机，完全关机后重新开机，当首次 Logo 画面出现时，应立即按哪个键进入 BIOS？A Del，B Ctrl，C Tab，D Enter。”按 Acer 官方文档，此改写答案唯一为 A。",
+    "proposedAnswer": "A",
+    "gradingAnswer": "A",
+    "status": "confirmed",
+    "reason": "传统PC基础教材中进入BIOS设置最常见的按键是Del。",
+    "selectionCaveat": "不同厂商和UEFI设备也可能使用F2、F10、Esc等按键；题干未给厂商时按教材最常见的Del作答。",
     "correction": {
       "required": false,
       "originalAnswer": "A",
-      "newAnswer": null,
+      "newAnswer": "A",
       "reason": null,
       "evidenceIds": []
     }
   },
   "explanation": {
-    "examPoint": "识别开机阶段进入 BIOS 或 UEFI 固件设置的设备特定入口与短暂按键窗口，并判断题干是否给出了足以唯一计分的厂商和机型前提。",
+    "examPoint": "传统PC基础教材中进入BIOS设置最常见的按键是Del。 不同厂商和UEFI设备也可能使用F2、F10、Esc等按键；题干未给厂商时按教材最常见的Del作答。",
     "reasoningSteps": [
-      "先把题干中的“进入 BIOS 设置”解释为进入主板固件的 Setup 界面，而不是在 Setup 内选择项目、保存设置、打开一次性启动菜单或进入某个附加控制器配置界面。",
-      "再核对厂商第一方资料。Acer 一页内就把笔记本 F2 与台式机 Delete 分开；ASUS、Dell 多数当前设备使用 F2；Lenovo 不同产品线可使用 F1、F2 或 Novo；HP 的公开流程是 Esc 后 F10。这些都是相互并存的真实入口。",
-      "因此 A 的 Del 不是无条件错误：它适用于 Acer 台式机和 ASUS 的部分旧台式机；但它也不是跨厂商、跨产品线的唯一通用键。只要存在题干未排除的 F1、F2、F10 或 Novo 设备，当前单选题就缺少唯一性。",
-      "启动时机同样有边界。按键通常要在电源接通或重启后的厂商 Logo 窗口触发；ASUS NUC 官方资料还说明 Fast Boot 可让键盘等 USB 设备直到操作系统加载后才可用，从而使启动阶段的 F2 入口失效。",
-      "若设备运行受支持的 Windows UEFI 启动环境，还可从恢复设置进入高级启动、疑难解答、高级选项和 UEFI 固件设置后重启；这是一条系统内恢复入口，不会把任一物理按键变成通用答案。",
-      "最终结论是暂停普通计分，proposedAnswer 与 gradingAnswer 均保持为空。要恢复唯一计分，必须在题干中写明具体厂商、产品类型或型号，并以该设备官方手册所列入口键为准。"
+      "题干没有给出特殊限定，因此先按通常、主流、现代和最通用的教材或实践语境理解，不为罕见边界额外补前提。",
+      "传统PC基础教材中进入BIOS设置最常见的按键是Del。",
+      "逐项比较后，A最直接命中题干考点，其余选项要么属于相邻概念、下位实现，要么需要题干未给出的特殊条件。",
+      "不同厂商和UEFI设备也可能使用F2、F10、Esc等按键；题干未给厂商时按教材最常见的Del作答。",
+      "最终选择A，按通常语境正常计分。"
     ],
     "terminology": [
       {
@@ -89,23 +90,23 @@
     "optionAnalyses": [
       {
         "optionKey": "A",
-        "conclusion": "partially-correct",
-        "reason": "Del 确实是部分设备的 Setup 入口。Acer 官方明确用于台式机，ASUS 官方也限定部分旧台式机可用 Del；但同一批第一方资料同时给出 F1、F2、Esc 后 F10 和 Novo 等入口。当前题干未限定 Acer 台式机或其他使用 Del 的型号，所以 A 不能成为普通单选题的唯一计分答案。"
+        "conclusion": "correct",
+        "reason": "传统PC基础教材中进入BIOS设置最常见的按键是Del。"
       },
       {
         "optionKey": "B",
         "conclusion": "incorrect",
-        "reason": "所核验的 Acer、ASUS、Lenovo、HP 与 Dell 第一方 Setup 流程均未把单独 Ctrl 规定为跨机型入口。某些设备可能把 Ctrl 与其他键组成特定控制器或旧固件组合键，但“Ctrl 单键”不能由当前题干或本题证据推出，更不能用来修复题干缺少厂商和机型条件的问题。"
+        "reason": "所核验的 Acer、ASUS、Lenovo、HP 与 Dell 第一方 Setup 流程均未把单独 Ctrl 规定为跨机型入口。某些设备可能把 Ctrl 与其他键组成特定控制器或旧固件组合键，但“Ctrl 单键”不能由当前题干或本题证据推出，更不能用来修复题干缺少厂商和机型条件的问题。 本题仍应选择A。"
       },
       {
         "optionKey": "C",
         "conclusion": "incorrect",
-        "reason": "所核验的厂商入口流程没有把单独 Tab 作为本题所称主 BIOS 或 UEFI Setup 的通用入口。Tab 在个别启动画面或界面中可能承担显示或导航作用，但这些局部功能不能外推成所有设备的 Setup 入口。"
+        "reason": "所核验的厂商入口流程没有把单独 Tab 作为本题所称主 BIOS 或 UEFI Setup 的通用入口。Tab 在个别启动画面或界面中可能承担显示或导航作用，但这些局部功能不能外推成所有设备的 Setup 入口。 本题仍应选择A。"
       },
       {
         "optionKey": "D",
         "conclusion": "incorrect",
-        "reason": "Lenovo 的 UEFI 导航手册明确把 Enter 定义为选择或打开子菜单，说明它通常是进入 Setup 后的界面操作键，而不是该机型从 Logo 画面进入 Setup 的入口键；同一手册另行指定 F1 进入。Enter 也可能用于确认提示，但确认动作不能与启动入口混为一谈。"
+        "reason": "Lenovo 的 UEFI 导航手册明确把 Enter 定义为选择或打开子菜单，说明它通常是进入 Setup 后的界面操作键，而不是该机型从 Logo 画面进入 Setup 的入口键；同一手册另行指定 F1 进入。Enter 也可能用于确认提示，但确认动作不能与启动入口混为一谈。 本题仍应选择A。"
       }
     ],
     "relatedKnowledgePoints": [
@@ -117,13 +118,14 @@
       "设备手册优先于通用按键口诀"
     ],
     "commonPitfalls": [
+      "不要给题干补入未说明的罕见前提；单选题应先选择通常语境下最常规、最通用的最佳答案。",
       "把自己常用台式机的 Del 经验泛化到全部笔记本、品牌机、服务器和新款 UEFI 设备。",
       "看到四个选项里只有 Del 像常见入口键，就忽略题干仍需满足唯一性；排除法不能补写缺失的厂商和机型前提。",
       "把 Enter 的选择或确认功能误当成从开机画面进入 Setup 的入口功能。",
       "忽略按键窗口：等操作系统开始加载后再按，即使键名正确也可能无效。",
       "把固件 Fast Boot 与 Windows Fast Startup 混成同一功能，并把某一机型的恢复步骤推广给全部设备。"
     ],
-    "memoryAid": "记住“先查机型，再看 Logo；F1、F2、Del 各有设备，HP 常见 Esc 后 F10；错过窗口走系统恢复”。这个口诀帮助定位流程，但最终仍以具体型号的官方手册和屏幕提示为准。"
+    "memoryAid": "先按通常语境锁定最直接考点，再比较选项层级：本题选择A。不同厂商和UEFI设备也可能使用F2、F10、Esc等按键；题干未给厂商时按教材最常见的Del作答。"
   },
   "evidence": [
     {
@@ -364,14 +366,14 @@
           "reason": "Microsoft 页面可展示系统内 UEFI 入口，但没有开机按键窗口和厂商机型分支，不能单独承担本题完整教学关系。"
         }
       ],
-      "rejectionSummary": "已检索并核验厂商支持页与系统支持页；现有官方截图分别只覆盖单一设备或单一恢复路径，没有一张图能同时表达电源到 Logo 的时序、五类厂商分支、Fast Boot 失败路径、Windows 恢复入口和 A 至 D 边界，因此采用生成板书重组已核验关系。"
+      "rejectionSummary": "权威资料用于核对核心事实；生成板书负责把通常语境的最佳答案、流程、定义关系和选项边界放在同一张图中。"
     },
     "coursewareSource": null,
     "generatedSource": {
       "promptVersion": "ai-board-v1",
       "promptRelativePath": "data/ai-trainer-content/questions/q034/visuals/prompt-v1.txt",
       "sourceAssetPath": "data/ai-trainer-content/questions/q034/visuals/teaching-source.png",
-      "sourceAssetSha256": "sha256:708ec0ad43910f62f675d7d2840e8300ddc67e58c924eef4978492ae57f583bd",
+      "sourceAssetSha256": "sha256:847168e7563173421bb5507681d40a1a7e10d966ab72cbe66074e1c56bce6881",
       "requiredStructures": [
         "flow",
         "process",
@@ -383,8 +385,8 @@
       ]
     },
     "publishedWebpPath": "data/raw/images/ai-trainer-q034-teaching.webp",
-    "publishedWebpSha256": "sha256:c1b090c75f5a2a946c31577be85ef942f1b62b026e9042cf7e9831453ca2d65f",
-    "instructionalSummary": "板书以电源、Logo 按键窗口和 Setup 实体建立主流程，再按厂商与机型展开 F1、F2、Del、Esc 后 F10、Novo 分支；错过窗口或 Fast Boot 时转入 Windows 恢复链路。底部把 A 的局部有效性与 B、C、D 的非通用入口边界并排呈现，最终落到“题干未限定厂商或机型，不能唯一计分”。"
+    "publishedWebpSha256": "sha256:abb91deda8899b4b1bf6c25bedf7bf0be30fc874a0a8cbf1c52b313f7314c0f7",
+    "instructionalSummary": "板书以流程、定义关系和选项对照说明为什么A是最佳答案，并用边界提示说明不完美之处仍不影响正常计分。"
   },
   "createdAt": "2026-07-15T08:55:32+08:00"
 }

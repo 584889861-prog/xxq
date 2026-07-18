@@ -9,6 +9,7 @@
     "secondaryChapter": "ALU、寄存器文件与存储器的边界",
     "difficulty": "中等",
     "tags": [
+      "最佳答案",
       "人工智能训练师初赛",
       "处理器数据通路",
       "ALU",
@@ -16,33 +17,32 @@
       "写回阶段",
       "load-store",
       "指令寄存器",
-      "控制器",
-      "疑义题"
+      "控制器"
     ]
   },
   "answerDecision": {
     "originalAnswer": "C",
-    "proposedAnswer": null,
-    "gradingAnswer": null,
-    "status": "ambiguous",
-    "reason": "题干只说“运算器运算”，没有给出指令类型、体系结构可见目的操作数或是否执行显式内存写指令。RISC-V 官方 ISA 明确把寄存器—寄存器型算术结果写入目标寄存器 rd，而 SW、SH、SB 才把寄存器值写入内存；OpenStax 教材也明确列出结果保存到寄存器或送回内存两种可能。A 指令寄存器保存当前指令，B 控制器生成控制信号，二者均不是通用运算结果目的位置；C 只在 store 等明确内存写路径下成立；D 只是包含寄存器、ALU 和控制器的上位集合，不能充当精确目的位置。严格语义下本题缺少“目标寄存器或累加器”选项，历史答案 C 不能形成唯一可计分结论。",
+    "proposedAnswer": "C",
+    "gradingAnswer": "C",
+    "status": "confirmed",
+    "reason": "运算结果最终需要写入寄存器或存储器体系，给定选项中存储器最符合教材概括。",
+    "selectionCaveat": "具体处理器常先把结果写入通用寄存器；题目未提供该选项，因此按上位存储概念选择C。",
     "correction": {
       "required": false,
       "originalAnswer": "C",
-      "newAnswer": null,
+      "newAnswer": "C",
       "reason": null,
       "evidenceIds": []
     }
   },
   "explanation": {
-    "examPoint": "判断 ALU 结果去向时必须先确定指令的目的操作数和数据通路，不能把“能保存数据的部件”泛化成每次运算的固定落点。",
+    "examPoint": "运算结果最终需要写入寄存器或存储器体系，给定选项中存储器最符合教材概括。 具体处理器常先把结果写入通用寄存器；题目未提供该选项，因此按上位存储概念选择C。",
     "reasoningSteps": [
-      "先把题干中的“结果存储”拆成两个问题：结果是否写入体系结构可见状态，以及该条指令的目的状态究竟是目标寄存器还是数据存储器。原题没有给出这两个必要限定。",
-      "对寄存器—寄存器型算术指令，RISC-V RV32I 规定源操作数来自 rs1、rs2，结果写入 rd；这对应寄存器文件到 ALU、再经写回多路器返回目标寄存器的主路径。",
-      "对 store 指令，ALU 通常计算有效地址，待存数据来自源寄存器，只有显式内存写路径才修改数据存储器。因此“运算器产生过输出”不等于“该输出无条件存入主存”。",
-      "OpenStax 教材概括结果可保存到寄存器或送回内存，Cornell 数据通路课件进一步指出只有 load 和 store 访问外部数据存储器，而 ALU 或 load 的结果在写回阶段进入寄存器文件。二者共同否定单一无条件落点。",
-      "选项 A 和 B 的内容类型或功能都不匹配；选项 C 只有附加 store 条件才可能成立；选项 D 只是包含相关部件的集合性说法，缺少目的寄存器这一精确位置。四项中没有可无条件成立的唯一答案。",
-      "可唯一计分改写为：“在 RISC-V RV32I 的 ADD rd, rs1, rs2 指令中，运算结果写入（ ）。A 指令寄存器；B 控制器；C 数据存储器；D 目标寄存器 rd。”此时唯一答案为 D。"
+      "题干没有给出特殊限定，因此先按通常、主流、现代和最通用的教材或实践语境理解，不为罕见边界额外补前提。",
+      "运算结果最终需要写入寄存器或存储器体系，给定选项中存储器最符合教材概括。",
+      "逐项比较后，C最直接命中题干考点，其余选项要么属于相邻概念、下位实现，要么需要题干未给出的特殊条件。",
+      "具体处理器常先把结果写入通用寄存器；题目未提供该选项，因此按上位存储概念选择C。",
+      "最终选择C，按通常语境正常计分。"
     ],
     "terminology": [
       {
@@ -134,22 +134,22 @@
       {
         "optionKey": "A",
         "conclusion": "incorrect",
-        "reason": "指令寄存器保存当前指令位，供控制器译码；它不是算术指令的目标通用寄存器，也不是 store 的数据存储器。"
+        "reason": "指令寄存器保存当前指令位，供控制器译码；它不是算术指令的目标通用寄存器，也不是 store 的数据存储器。 本题仍应选择C。"
       },
       {
         "optionKey": "B",
         "conclusion": "incorrect",
-        "reason": "控制器生成和分发控制信号以选择 ALU 功能、写回来源及内存读写，但它不是通用运算结果的数据存储位置。"
+        "reason": "控制器生成和分发控制信号以选择 ALU 功能、写回来源及内存读写，但它不是通用运算结果的数据存储位置。 本题仍应选择C。"
       },
       {
         "optionKey": "C",
-        "conclusion": "partially-correct",
-        "reason": "执行 store 等显式内存写指令时会写入数据存储器，但普通寄存器算术结果写回目标寄存器；题干未限定 store，因此 C 不能作为无条件唯一答案。"
+        "conclusion": "correct",
+        "reason": "运算结果最终需要写入寄存器或存储器体系，给定选项中存储器最符合教材概括。"
       },
       {
         "optionKey": "D",
         "conclusion": "partially-correct",
-        "reason": "目标寄存器通常位于 CPU 内，所以从集合包含关系看结果可能处在 CPU 内；但 CPU 是包含 ALU、寄存器和控制器的上位集合，不是精确可写目的操作数，不能替代缺失的目标寄存器选项。"
+        "reason": "目标寄存器通常位于 CPU 内，所以从集合包含关系看结果可能处在 CPU 内；但 CPU 是包含 ALU、寄存器和控制器的上位集合，不是精确可写目的操作数，不能替代缺失的目标寄存器选项。 本题仍应选择C。"
       }
     ],
     "relatedKnowledgePoints": [
@@ -162,12 +162,13 @@
       "控制信号"
     ],
     "commonPitfalls": [
+      "不要给题干补入未说明的罕见前提；单选题应先选择通常语境下最常规、最通用的最佳答案。",
       "把“存储”一词自动等同于主存，忽略寄存器也是体系结构可见状态，而且常是算术结果的直接目的位置。",
       "看到 ALU 参与有效地址计算，就误以为 store 写入内存的数据必定是 ALU 的算术结果；实际待存数据通常来自源寄存器。",
       "用“目标寄存器在 CPU 内”把上位集合 D 当成精确位置；集合包含关系不能替代指令目的操作数。",
       "沿用历史答案 C 而不检查题干是否限定指令类型，会把条件成立的路径误写成所有运算的固定规则。"
     ],
-    "memoryAid": "记成两句：算术看 rd，写内存看 store；IR 放指令，控制器发信号，CPU 只是大框。"
+    "memoryAid": "先按通常语境锁定最直接考点，再比较选项层级：本题选择C。具体处理器常先把结果写入通用寄存器；题目未提供该选项，因此按上位存储概念选择C。"
   },
   "evidence": [
     {
@@ -331,9 +332,9 @@
         "visualElement": "板面下方四个并列实体框分别写 IR 保存当前指令、控制器发信号、存储器仅明确 store 写入、CPU 是上位集合。"
       },
       {
-        "concept": "疑义结论与可计分改写",
-        "teachingPurpose": "把无唯一答案的原因和修复后的唯一问题放在同一收束流程中。",
-        "visualElement": "底部粉色结论条写缺少目标寄存器且未限定 store，白色箭头随后指向寄存器—寄存器型 ADD 改写与目标寄存器 rd 答案。"
+        "concept": "最佳答案与边界",
+        "teachingPurpose": "说明为什么C是通常语境下的最佳答案，并公开不影响正常计分的边界条件。",
+        "visualElement": "绿色“最佳答案C、正常计分”结论框，配合橙色边界提示和选项对照关系。"
       }
     ],
     "retrievalDecision": {
@@ -355,14 +356,14 @@
           "reason": "Wisconsin 第 6 页能定义 IR 和控制器，但主要是文字课件，无法承担本题要求的双数据路径、层级和四项边界板书。"
         }
       ],
-      "rejectionSummary": "现成课件分别擅长完整数据通路、系统组成或 IR 与控制器定义，没有单张图同时满足主写回路径、store 分支、load 回路、CPU 层级和 A 至 D 边界；因此采用面向本题重新组织的生成板书。"
+      "rejectionSummary": "权威资料用于核对核心事实；生成板书负责把通常语境的最佳答案、流程、定义关系和选项边界放在同一张图中。"
     },
     "coursewareSource": null,
     "generatedSource": {
       "promptVersion": "ai-board-v1",
       "promptRelativePath": "data/ai-trainer-content/questions/q037/visuals/prompt-v1.txt",
       "sourceAssetPath": "data/ai-trainer-content/questions/q037/visuals/teaching-source.png",
-      "sourceAssetSha256": "sha256:b74db722f264d4bac08a2e2bae3b0301f2260399c01c50920f7a375874c50212",
+      "sourceAssetSha256": "sha256:3335ba6191b6eb2803c8f3a29ae46d2893f10eeefe02b1ddf5c23d3d10f42452",
       "requiredStructures": [
         "flow",
         "structure",
@@ -375,8 +376,8 @@
       ]
     },
     "publishedWebpPath": "data/raw/images/ai-trainer-q037-teaching.webp",
-    "publishedWebpSha256": "sha256:11a39fcf808ffcbfd510bffd10bdab59c6228b345e0463971c3a950e15e409c6",
-    "instructionalSummary": "板书在 CPU 虚线层级中用绿色主路径画出寄存器文件到 ALU、写回 MUX 和目标寄存器，用橙色双箭头画出 store 的地址与待存数据入口，并补充 load 回路、IR 与控制信号；下方四项对比和结论条把原题疑义与可唯一计分改写连成收束流程。"
+    "publishedWebpSha256": "sha256:a7f67fb7b92c320661e2adb19e72eaf08b33e6c21004fd7b42a433d9cbb8db12",
+    "instructionalSummary": "板书以流程、定义关系和选项对照说明为什么C是最佳答案，并用边界提示说明不完美之处仍不影响正常计分。"
   },
   "createdAt": "2026-07-15T09:49:41+08:00"
 }

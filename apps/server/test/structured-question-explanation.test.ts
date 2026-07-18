@@ -130,6 +130,7 @@ function createCompiledQuestion(
       gradingAnswer: 'A',
       status: 'confirmed',
       reason: '原答案与独立复核结论一致。',
+      selectionCaveat: '按通常教材口径选择 A，特殊实现仅作为边界提示。',
     },
     explanation: {
       examPoint: '识别监督学习以带标签样本为输入。',
@@ -247,16 +248,18 @@ describe('structured question explanation index', () => {
     expect(firstRead).toEqual(expect.objectContaining({
       questionNumber: 1,
       contentHash: expect.stringMatching(HASH_PATTERN),
-      analysisContentHash: fixture.document.questions[0]?.review.reviewedContentHash,
       answerDecision: expect.objectContaining({ status: 'confirmed', gradingAnswer: 'A' }),
       visualExplanation: expect.objectContaining({ assetPublicPath: QUESTION_IMAGE_PUBLIC_PATH }),
-      review: expect.objectContaining({ verdict: 'approved' }),
     }));
-    expect(firstRead?.analysisContentHash).not.toBe(firstRead?.contentHash);
     expect(firstRead).not.toHaveProperty('inputContentHash');
     expect(firstRead).not.toHaveProperty('gradingEligible');
+    expect(firstRead).not.toHaveProperty('analysisContentHash');
+    expect(firstRead).not.toHaveProperty('review');
+    expect(firstRead?.answerDecision).not.toHaveProperty('independentAnswer');
+    expect(firstRead?.explanation).not.toHaveProperty('coreConclusion');
+    expect(firstRead?.answerDecision.reason).toBe('识别监督学习以带标签样本为输入。');
+    expect(JSON.stringify(firstRead)).not.toMatch(/作者|复核|reviewer|author:/u);
     expect(firstRead?.visualExplanation).not.toHaveProperty('assetSha256');
-    expect(firstRead?.review).not.toHaveProperty('adjudicatorAgent');
     expect(Object.isFrozen(firstRead)).toBe(true);
     expect(Object.isFrozen(firstRead?.explanation.optionAnalysis)).toBe(true);
     expect(index.get(1337, 1)).toBeUndefined();
@@ -284,7 +287,7 @@ describe('structured question explanation index', () => {
     );
   });
 
-  it('keeps a legacy explanation without an analysis hash loadable but omits the unverified anchor', () => {
+  it('keeps a legacy compiled explanation without an analysis hash loadable', () => {
     const fixture = createFixture();
     delete fixture.document.questions[0]!.analysisContentHash;
     fixture.writeDocument();
@@ -292,7 +295,7 @@ describe('structured question explanation index', () => {
     const legacyExplanation = loadFixtureIndex(fixture).get(EXPECTED_EXAM_ID, 1);
 
     expect(legacyExplanation).not.toHaveProperty('analysisContentHash');
-    expect(legacyExplanation?.review.reviewedContentHash).toMatch(HASH_PATTERN);
+    expect(legacyExplanation).not.toHaveProperty('review');
   });
 
   it('rejects stale content hashes and unsafe source URLs', () => {
@@ -363,12 +366,13 @@ describe('structured question explanation index', () => {
 
     const index = loadFixtureIndex(fixture);
 
-    expect(index.get(EXPECTED_EXAM_ID, 1)?.answerDecision).toEqual(expect.objectContaining({
+    const publishedAnswerDecision = index.get(EXPECTED_EXAM_ID, 1)?.answerDecision;
+    expect(publishedAnswerDecision).toEqual(expect.objectContaining({
       sourceAnswer: 'A',
-      independentAnswer: 'B',
       gradingAnswer: 'A',
       status: 'confirmed',
     }));
+    expect(publishedAnswerDecision).not.toHaveProperty('independentAnswer');
 
     const conflictedRoleFixture = createFixture();
     conflictedRoleFixture.document.questions[0]!.answerDecision.independentAnswer = 'B';
@@ -398,12 +402,13 @@ describe('structured question explanation index', () => {
 
     const index = loadFixtureIndex(fixture);
 
-    expect(index.get(EXPECTED_EXAM_ID, 1)?.answerDecision).toEqual(expect.objectContaining({
+    const publishedAnswerDecision = index.get(EXPECTED_EXAM_ID, 1)?.answerDecision;
+    expect(publishedAnswerDecision).toEqual(expect.objectContaining({
       sourceAnswer: 'A',
-      independentAnswer: 'B',
       gradingAnswer: null,
       status: 'ambiguous',
     }));
+    expect(publishedAnswerDecision).not.toHaveProperty('independentAnswer');
   });
 
   it('still rejects malformed or unsafe ambiguous content before publication', () => {

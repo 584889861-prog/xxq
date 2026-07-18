@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 252,
+  "inputContentHash": "sha256:83eb74dff1ec4a5ba988268aa0209c5597294caf589e612b01a7cb1599d999c8",
+  "authorAgent": "author:q252-agi-boundary",
+  "classification": {
+    "chapter": "人工智能基础概念",
+    "knowledgePoint": "通用人工智能与专用人工智能的能力边界",
+    "secondaryChapter": "知识迁移、能力广度与现实AI浪潮",
+    "difficulty": "中等",
+    "tags": ["AGI", "通用人工智能", "专用人工智能", "知识迁移", "泛化", "能力广度", "自主性", "现实影响"]
+  },
+  "answerDecision": {
+    "originalAnswer": "B",
+    "proposedAnswer": "B",
+    "gradingAnswer": "B",
+    "status": "confirmed",
+    "reason": "A知识技能迁移和快速学习、D利用既有技能解决新问题并达到或超过人类智慧，均属于白皮书对通用人工智能的描述；C是常见科幻文化形象。白皮书明确指出这轮人工智能浪潮真正产生影响的主角是专用人工智能，因此把主角说成通用人工智能的B错误。",
+    "selectionCaveat": "AGI的严格定义尚无全球唯一标准，C属于文化描述而不是技术定义；但B直接颠倒白皮书关于现实影响主体的判断，仍是通常、最直接的单选答案。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "B",
+      "newAnswer": "B",
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "判断AGI不能只看模型某一项能力强不强，而要看它能否在广泛领域迁移知识、快速学习并解决新问题；现实这轮AI影响主要来自专用或当前AI系统，不能把发展目标当成已落地主角。",
+    "reasoningSteps": [
+      "先区分专用人工智能与通用人工智能：前者在特定任务或领域表现突出，后者强调广泛任务能力和跨领域迁移。",
+      "A描述知识技能迁移和快速学习，正是从任务孤岛走向通用能力的关键特征。",
+      "D描述把已掌握技能用于新问题，并达到或超过人类智慧，符合白皮书对AGI目标状态的说明。",
+      "C源于科幻作品对AGI或超级智能的常见社会文化想象，不是严格技术定义，但在题目给定课程语境中并非反向断言。",
+      "B把“本轮人工智能浪潮中产生现实影响的主角”说成AGI，而白皮书原文明确说主角是专用人工智能。",
+      "现代资料也区分AI已经产生的广泛社会影响与AGI目标，进一步排除把现实落地成果等同于AGI。",
+      "因此选择B；当前生成式AI能力很广，也不应仅凭产品表现就无条件宣布已经达到AGI。"
+    ],
+    "terminology": [
+      {
+        "term": "专用人工智能",
+        "definition": "针对特定任务、数据分布或应用领域设计和训练的人工智能系统。",
+        "mechanism": "模型在明确目标和训练数据上优化，在语音识别、推荐、围棋或图像分类等任务中形成专长。",
+        "boundary": "某系统能处理多个相关任务，也不自动拥有跨任意领域迁移和自主解决新问题的通用能力。",
+        "relatedConcepts": ["狭义人工智能", "任务专用模型", "领域模型", "能力边界"]
+      },
+      {
+        "term": "通用人工智能",
+        "definition": "能够在广泛任务和领域中学习、迁移知识并解决新问题，整体能力具有高度通用性的人工智能目标。",
+        "mechanism": "理想系统可把一个领域获得的知识和技能组合、抽象并迁移到陌生任务，而非为每个任务从零单独训练。",
+        "boundary": "AGI没有唯一公认测试或定义；能力广、性能高和自主性是常见维度，不能以单一演示下结论。",
+        "relatedConcepts": ["AGI", "知识迁移", "泛化", "自主性"]
+      },
+      {
+        "term": "知识技能迁移",
+        "definition": "把已在一个任务、领域或环境中学到的表示、规律和操作方法用于新的问题。",
+        "mechanism": "系统抽取可复用结构，在新任务中通过少量示例、推理或组合已有技能降低重新学习成本。",
+        "boundary": "迁移学习技术已广泛存在，但有限迁移能力本身不等同于完整AGI。",
+        "relatedConcepts": ["迁移学习", "元学习", "组合泛化", "少样本学习"]
+      },
+      {
+        "term": "泛化",
+        "definition": "模型在未见过但与训练目标相关的数据、场景或任务上仍保持有效表现的能力。",
+        "mechanism": "模型学习可重复的规律而非记忆样本，并通过正则化、数据多样性和合理评测降低过拟合。",
+        "boundary": "同分布泛化、分布外泛化和跨任务迁移难度不同，不能把测试集高分直接等同于通用智能。",
+        "relatedConcepts": ["过拟合", "分布外泛化", "鲁棒性", "迁移"]
+      },
+      {
+        "term": "能力广度",
+        "definition": "一个系统能够胜任的任务、领域和环境范围，常用于区分专用能力与通用能力。",
+        "mechanism": "通过跨领域基准、技能覆盖和新任务适应性评估系统是否只在窄域有效。",
+        "boundary": "任务数量多不一定意味着真正通用；任务可能共享相同模式或训练数据。",
+        "relatedConcepts": ["generality", "跨领域评测", "技能覆盖", "任务多样性"]
+      },
+      {
+        "term": "能力水平",
+        "definition": "系统在某类任务上的表现高低，可与普通人、专家或最先进系统等基准比较。",
+        "mechanism": "使用准确率、成功率、质量、成本和稳定性等指标衡量单项或综合任务表现。",
+        "boundary": "高水平但窄范围仍可能是专用AI；AGI讨论通常需要同时看水平和广度。",
+        "relatedConcepts": ["performance", "基准测试", "人类水平", "可靠性"]
+      },
+      {
+        "term": "自主性",
+        "definition": "系统在多大程度上能自行规划、执行、监控和调整行动，而不依赖逐步人工指令。",
+        "mechanism": "智能体根据目标分解任务、调用工具、观察反馈并循环修正，形成较长行动链。",
+        "boundary": "自主性高不等于能力通用或安全可靠；权限、监督和失败恢复仍需独立治理。",
+        "relatedConcepts": ["智能体", "规划", "工具调用", "人类监督"]
+      },
+      {
+        "term": "生成式人工智能",
+        "definition": "学习数据分布并生成文本、图像、音频、代码等新内容的人工智能系统。",
+        "mechanism": "模型根据提示和上下文预测或采样后续表示，组合形成符合统计与语义规律的输出。",
+        "boundary": "生成式AI可覆盖很多任务，但覆盖面广不自动证明达到AGI，也可能产生幻觉和不稳定行为。",
+        "relatedConcepts": ["基础模型", "大语言模型", "多模态", "幻觉"]
+      },
+      {
+        "term": "现实影响主体",
+        "definition": "在特定时期实际部署并对产业、组织和社会产生可观察效果的技术系统。",
+        "mechanism": "可用系统进入产品和业务流程，通过自动化、辅助决策或新交互改变成本、产出和用户行为。",
+        "boundary": "一个长期研究目标可能影响投资和叙事，但不能因此把当期全部应用效果归因于目标已实现。",
+        "relatedConcepts": ["技术落地", "产业应用", "社会影响", "研究目标"]
+      },
+      {
+        "term": "超级智能",
+        "definition": "在几乎所有重要认知领域显著超过最优秀人类的假设性智能形态。",
+        "mechanism": "理论讨论通常涉及更强推理、学习、规划和自主改进能力，但尚无统一实现路径。",
+        "boundary": "超级智能不等同于所有AGI定义；科幻中的颠覆形象常把AGI与超级智能混合呈现。",
+        "relatedConcepts": ["ASI", "AGI", "能力超越", "AI安全"]
+      }
+    ],
+    "optionAnalyses": [
+      {"optionKey": "A", "conclusion": "incorrect", "reason": "知识和技能可跨任务迁移、快速学习新能力，是白皮书描述的AGI关键特征，A不是错误项。"},
+      {"optionKey": "B", "conclusion": "correct", "reason": "白皮书明确说本轮浪潮真正产生影响的主角是专用人工智能；把主角改成AGI直接颠倒结论。"},
+      {"optionKey": "C", "conclusion": "incorrect", "reason": "它描述科幻文化中常见的AGI/超级智能形象，并非严格技术定义，但在来源课程语境中是对常见形象的陈述。"},
+      {"optionKey": "D", "conclusion": "incorrect", "reason": "利用已有技能解决新问题体现迁移与泛化，达到或超过人类智慧符合来源对AGI目标能力的描述。"}
+    ],
+    "relatedKnowledgePoints": ["专用人工智能", "通用人工智能", "超级智能", "迁移学习", "少样本学习", "组合泛化", "能力广度", "能力水平", "自主性", "生成式AI", "AGI评测", "AI社会影响"],
+    "commonPitfalls": [
+      "把当前模型会聊天、写代码或处理多模态直接等同于已经实现AGI。",
+      "只看单项性能超过人类，忽略AGI还强调广泛任务和跨领域迁移。",
+      "把迁移学习这一已有技术与完整的通用人工智能画等号。",
+      "因为科幻描述不够严格，就忽略B与白皮书原结论的直接矛盾。",
+      "把AGI作为研究目标和现实浪潮中已部署的专用AI成果混为一谈。"
+    ],
+    "memoryAid": "专用AI当下落地，AGI追求跨域迁移；别把未来目标当成本轮主角。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q252-evidence-01",
+      "sourceId": "rolandberger-china-ai-whitepaper-q250-q252",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.rolandberger.com/publications/publication_pdf/1124b.pdf",
+      "locator": {"kind": "page", "pageNumber": 6, "sectionTitle": "通用人工智能"},
+      "excerpt": "具备知识技能迁移能力，可以快速学习，充分利用已掌握的技能来解决新问题。",
+      "excerptSha256": "sha256:31003e8c8b79b85be8fa5503dc8bdfcc16d957bf69a84c4be091110b6a45e912",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T07:50:00+08:00",
+      "usageBoundary": "用于支持A和D的课程语境；知识迁移是AGI特征之一，不表示任何具备有限迁移能力的模型就是AGI。",
+      "supportsClaims": ["A描述AGI的知识技能迁移和快速学习", "D描述AGI利用已有技能解决新问题"]
+    },
+    {
+      "evidenceId": "q252-evidence-02",
+      "sourceId": "rolandberger-china-ai-whitepaper-q250-q252",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.rolandberger.com/publications/publication_pdf/1124b.pdf",
+      "locator": {"kind": "page", "pageNumber": 6, "sectionTitle": "专用人工智能"},
+      "excerpt": "专用人工智能才是真正在这次人工智能浪潮中起到影响的主角。",
+      "excerptSha256": "sha256:8075eb6698f2c460e0175d958ba57d1c320355125d646c687e88d011277586e9",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T07:50:00+08:00",
+      "usageBoundary": "用于直接判断B；“这次浪潮”是白皮书2017年的课程叙述，不是永久排除未来AGI可能产生影响。",
+      "supportsClaims": ["本轮浪潮的现实影响主角是专用人工智能", "B把专用AI替换为AGI后错误"]
+    },
+    {
+      "evidenceId": "q252-evidence-03",
+      "sourceId": "openai-charter-agi-q252",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://openai.com/charter/",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "Long-term safety"},
+      "excerpt": "We expect AI to have broad societal impact before AGI.",
+      "excerptSha256": "sha256:ce0bf34ca2678328c059229dd37e1af584af19dc8bfd9c19f554ee1c7a45b41b",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T07:50:00+08:00",
+      "usageBoundary": "用于现代交叉说明AI现实影响早于AGI；OpenAI口径不是AGI唯一学术定义。",
+      "supportsClaims": ["现实AI可在AGI之前产生广泛社会影响", "不能把当前AI浪潮的全部影响归为AGI"]
+    },
+    {
+      "evidenceId": "q252-evidence-04",
+      "sourceId": "deepmind-levels-agi-q252",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://arxiv.org/abs/2311.02462",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "Abstract"},
+      "excerpt": "We focus on performance, generality, and autonomy as key dimensions of AGI.",
+      "excerptSha256": "sha256:29579b7dcacbf871b04e39ce99a8960c74f4484c027503101e445b5208f7eeea",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T07:50:00+08:00",
+      "usageBoundary": "用于补充现代AGI分级维度，不以单一框架断言某个现有系统已经或尚未达到所有AGI标准。",
+      "supportsClaims": ["AGI判断要同时考虑能力水平、广度和自主性", "单项能力强不等于AGI"]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {"concept": "专用AI任务孤岛", "teachingPurpose": "理解本轮应用为何主要来自专用AI。", "visualElement": "围棋、推荐、人脸识别、语音助手四个独立任务岛及跨岛迁移阻断线。"},
+      {"concept": "AGI迁移网络", "teachingPurpose": "直观看见通用能力的关键。", "visualElement": "语言、视觉、规划、科学、机器人环绕通用智能核心并双向迁移。"},
+      {"concept": "能力水平与广度", "teachingPurpose": "避免只凭单项高分判断AGI。", "visualElement": "纵轴performance、横轴generality及专用AI区和AGI理想区。"},
+      {"concept": "现实到AGI的时间线", "teachingPurpose": "区分已经产生影响与长期目标。", "visualElement": "当前专用/生成式AI→能力扩展与安全治理→AGI时间未知的路径。"},
+      {"concept": "现代边界", "teachingPurpose": "纠正板书归因并强化B的错误。", "visualElement": "“AI的广泛影响早于AGI”中性卡片，来源仅标OpenAI Charter。"}
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {"sourceUrl": "https://www.rolandberger.com/publications/publication_pdf/1124b.pdf", "decision": "rejected", "reason": "报告页可证明原题语句，但不能同时展示任务孤岛、迁移网络和能力坐标。"},
+        {"sourceUrl": "https://openai.com/charter/", "decision": "rejected", "reason": "章程提供现代边界文字，不是用于讲解专用AI与AGI结构区别的课程图。"},
+        {"sourceUrl": "https://arxiv.org/abs/2311.02462", "decision": "rejected", "reason": "论文框架专业但信息密度高，不能直接对应A至D四个选项。"}
+      ],
+      "rejectionSummary": "用三类权威资料分别承担课程原词、现代社会影响边界和AGI分级维度，再生成横向板书完成结构化教学。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q252/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q252/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:0fcfe1194150d21886bbc898614ebcb59b70625fb81e4b807d7fb85fa30d7e1a",
+      "requiredStructures": ["comparison", "data-relationship", "flow", "process", "entities", "hierarchy", "relationships", "arrows"]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q252-teaching.webp",
+    "publishedWebpSha256": "sha256:a4f31eb0102f2e11738ddd8d3f33911c2633f5c6be4b60faffec66a23407dc6c",
+    "instructionalSummary": "通过任务孤岛、能力迁移网络、水平—广度坐标和现实时间线说明B为什么把当前主角错认成AGI。"
+  },
+  "createdAt": "2026-07-18T08:10:00+08:00"
+}

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 255,
+  "inputContentHash": "sha256:063c91737ffdef0c052a4eea25bca7cbfe15f07dab6541eb6f18850e095bf537",
+  "authorAgent": "author:q255-ai-discipline-core",
+  "reviewerAgent": "reviewer:q255-blind-agent",
+  "adjudicatorAgent": "adjudicator:q255-course-context-agent",
+  "analysisContentHash": "sha256:b5a022dfeb7c81d76699e0e3c2b2fcf29c19243876add75e752f3c3a269d16a3",
+  "reviewContentHash": "sha256:de81799db1c4ef40ddba2035fc2a1ea5720456ae4e2d0f3196d44668ad053220",
+  "issueSummary": "原答案和作者均选B，封存盲答按定义完整性选择A。清华教材同页同时肯定A和B类定义，需要判断题干‘人工智能学科的基本思想和基本内容’在通常单选语境中更直接承接哪一项。",
+  "competingAnswers": [
+    {
+      "role": "source",
+      "answer": "B",
+      "rationale": "题库原答案为B，题干措辞与教材在B类温斯顿任务定义之后的‘核心思想和基本内容’总结句高度一致。"
+    },
+    {
+      "role": "author",
+      "answer": "B",
+      "rationale": "作者认为B从‘让计算机完成过去需要人类智能的工作’直接概括学科核心任务；A是成立的学科定义，但在题源句序中不如B直接。"
+    },
+    {
+      "role": "reviewer",
+      "answer": "A",
+      "rationale": "盲答认为A同时给出学科归属、研究目标和智能机器产物，在脱离题源上下文时是更完整的学科定义。"
+    }
+  ],
+  "decision": {
+    "status": "approved",
+    "originalAnswer": "B",
+    "finalAnswer": "B",
+    "gradingAnswer": "B",
+    "correction": {
+      "required": false,
+      "originalAnswer": "B",
+      "newAnswer": "B",
+      "reason": null,
+      "evidenceIds": []
+    },
+    "rationale": "按用户指定的通常、最常规和课程直接语境裁决B。教材物理第22页先给出B对应的任务导向定义，随后立即说明前述观点是对人工智能学科核心思想和基本内容的权威总结；题干几乎复用了这一总结句，因此B具有最强直接承接。A在同页后续同样被作为AI学科定义肯定，现代Google Cloud定义也把计算机科学属性、智能机器和人类智能任务结合起来，所以A不是绝对错误项。单选计分保留B，同时必须公开A成立但不如B贴合题源上下文的选择边界。"
+  },
+  "adjudicationGates": {
+    "agentIdentitySeparated": true,
+    "evidenceSufficient": true,
+    "questionHasUniqueAnswer": true,
+    "correctionAuditComplete": true
+  },
+  "resolvedAt": "2026-07-18T10:40:00+08:00"
+}

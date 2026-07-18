@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 238,
+  "inputContentHash": "sha256:353f5a754b41d5bacd334efc4fdbb6d3dddf4a87404205c6b8d27d8c4c5de255",
+  "authorAgent": "author:q238-first-order-predicate-logic",
+  "reviewerAgent": "reviewer:q238-blind-agent",
+  "reviewedContentHash": "sha256:b16a9b62ddfe06605a8aa3071eb4a78fe506aa42fa850a22d66b0999b3e21725",
+  "independentAnswerDocumentHash": "sha256:e35e84669f3179eaa9b9a66bffcebd6d5ce0f39910566d4a6f637a16b13b1342",
+  "independentAnswer": "A",
+  "authorProposedAnswer": "A",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "题库输入、作者分析和封存盲答均绑定第238题同一哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "题号及A一阶谓词、B原子公式、C二阶谓词、D全称谓词逐项核对。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "盲答在作者稿前封存，作者完成后另由独立代理复核。"},
+    "optionCoverageComplete": {"passed": true, "notes": "四项分别按量化阶次、公式结构和量词类别完成比较。"},
+    "terminologyComplete": {"passed": true, "notes": "一阶逻辑、个体变元、谓词符号/变元、原子公式、量词作用域和二阶逻辑均含定义、机制与边界。"},
+    "evidenceTraceable": {"passed": true, "notes": "ANU与UT课程资料均有URL、章节定位、摘录、哈希和使用边界。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "来源直接支持一阶只量化对象且二阶允许谓词量化。"},
+    "visualConceptBound": {"passed": true, "notes": "论域、公式搭建、一阶/二阶对照和四选项均绑定具体教学目的。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "源图sha256:7d7e8e3566f95790011b0edac549ca7ee962b3e419b35a39be6bd0515f3e70ac与WebP sha256:47c112e3ba63c4146c5f5cf063ee6241d7608caa2580f578d22c5200c6d01325匹配。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "∀x、∃x、∀P、原子公式及示例公式逐一核验，无硬公式错误。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "原答案、作者答案、盲答、板书和计分答案均为A。"},
+    "correctionAuditComplete": {"passed": true, "notes": "维持原答案A；仅规范化‘一阶谓词’为一阶谓词逻辑。"},
+    "noUnsafeContent": {"passed": true, "notes": "内容为形式逻辑教学，不含敏感数据或危险操作。"}
+  },
+  "findings": [],
+  "verdict": {"status": "approved", "gradingAnswer": "A", "reason": "只允许量词绑定个体变元是一阶谓词逻辑的定义边界，A唯一正确。", "requiredActions": []},
+  "reviewedAt": "2026-07-18T07:25:00+08:00"
+}

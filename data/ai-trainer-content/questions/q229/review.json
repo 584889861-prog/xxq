@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 229,
+  "inputContentHash": "sha256:36682cca84c6ea3d090775e79fc103a87f85019e519ad1798bae9023c7efacbe",
+  "authorAgent": "author:q229-voice-interaction-loop",
+  "reviewerAgent": "reviewer:q229-blind-agent",
+  "reviewedContentHash": "sha256:a41308b89ec3682702514b32a2c38f4d5d2e35c0f4bee6ff2be96acd8104732d",
+  "independentAnswerDocumentHash": "sha256:2d9db46af41b42f509a2894ff4f7a85372626cf7208e9542b7be7c5191d9f1d8",
+  "independentAnswer": "B",
+  "authorProposedAnswer": "B",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "AI专用题库、作者稿和封存盲答均绑定第229题输入哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "本库实际选项顺序A情感、B语音、C体感、D脑机已核对，未照抄外部题库字母。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "作者与封存盲审身份不同，第二轮代理另行检查选项顺序和板书。"},
+    "optionCoverageComplete": {"passed": true, "notes": "四类交互按输入信号、处理机制和目标逐项区分，B被明确锁定。"},
+    "terminologyComplete": {"passed": true, "notes": "语音交互、ASR、NLU、NLG、TTS和多模态交互均含定义、机制、边界与关联概念。"},
+    "evidenceTraceable": {"passed": true, "notes": "五部门指南和Amazon官方课程均有source-catalog记录、页码或章节、短摘录、哈希与边界。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "指南直接并列四类交互并界定人机语言通信，平台课程支持ASR、NLU、TTS和扬声器链。"},
+    "visualConceptBound": {"passed": true, "notes": "处理闭环、示例数据变换、跨学科拼图和四类交互差异均绑定到图中实体和箭头。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "源图sha256:dcf31b117d1345849f4b1637e83f5ec5682d3aa1c843fcf20c14eed577320058与WebP sha256:e336faa7e931bf8b062bba7eeaf948387d3c10f387bdd1c5cf82f4206ec36358匹配。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "人说话→ASR→NLU→执行→NLG→TTS→扬声器顺序、B绿色答案及A/C/D边界经独立复核正确。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "原答案、作者答案、封存盲答、板书结论和计分答案均为本库B。"},
+    "correctionAuditComplete": {"passed": true, "notes": "维持原答案B，correction.required=false；外部选项顺序差异只作防错提示。"},
+    "noUnsafeContent": {"passed": true, "notes": "内容仅含公开教学流程和资料URL，不包含账号、凭据或敏感用户数据。"}
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "B",
+    "reason": "题干定义自然语音人机通信，处理链与语音交互完全一致；情感、体感和脑机交互的主要输入信号不同。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-18T05:15:00+08:00"
+}

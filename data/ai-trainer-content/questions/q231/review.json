@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 231,
+  "inputContentHash": "sha256:ca152161c3835b6902f0e7b8b19f3b11bf25b1003e0f2c8e15bb79b2c861dc1c",
+  "authorAgent": "author:q231-biometric-vs-ocr",
+  "reviewerAgent": "reviewer:q231-blind-agent",
+  "reviewedContentHash": "sha256:7b482186c96770ac5c8ec1ce24344a13f909265c62f0e8da9a0723625880dbad",
+  "independentAnswerDocumentHash": "sha256:23cab5468f7b6c13a6972d431eee6ee247e1fb70c5ee42b2eefe3a90bf84f82a",
+  "independentAnswer": "C",
+  "authorProposedAnswer": "C",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "题库输入、作者稿和封存盲答均绑定第231题哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "题号、题干及A步态、B声纹、C文本、D虹膜均逐项核对。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "作者、封存盲答与第二轮视觉复核相互分离。"},
+    "optionCoverageComplete": {"passed": true, "notes": "A/B/D身份模板比对和C OCR内容输出均完整解释。"},
+    "terminologyComplete": {"passed": true, "notes": "生物特征、行为特征、声纹、虹膜和OCR均含定义、机制、边界与关联知识。"},
+    "evidenceTraceable": {"passed": true, "notes": "NIST与FADGI来源有目录记录、定位、短摘录和哈希。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "NIST直接列出步态、声纹和虹膜，FADGI明确OCR输出编码文本。"},
+    "visualConceptBound": {"passed": true, "notes": "身份识别链、三种生物特征、OCR链和动态笔迹边界均绑定图形。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "源图sha256:93aa1508521cd37ba2ac9b814f53e8b22aa62b43570dd68d02d1c7a79321b0f7与WebP sha256:d07b539a3862cd81daaad06cb9c7b33c149a396f54ff8c80c0632888231cd1ab匹配。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "图片字母、模板比对箭头、OCR文本输出和A/B/D绿勾、C红叉经独立复核正确。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "原答案、作者答案、盲答、板书和计分答案均为C。"},
+    "correctionAuditComplete": {"passed": true, "notes": "维持原答案C；动态笔迹仅作为边界，不制造歧义或纠错。"},
+    "noUnsafeContent": {"passed": true, "notes": "仅含公开技术定义，不包含真实生物模板、账号或敏感数据。"}
+  },
+  "findings": [],
+  "verdict": {"status": "approved", "gradingAnswer": "C", "reason": "步态、声纹和虹膜以身份为目标；普通文本识别以字符内容为目标，C是唯一不属于项。", "requiredActions": []},
+  "reviewedAt": "2026-07-18T05:45:00+08:00"
+}

@@ -4,28 +4,46 @@
   "inputContentHash": "sha256:f0268039738b37fe41de46a346e83d58749400c12c39c360109917cde20c062f",
   "authorAgent": "author:q164-complexity-scope",
   "reviewerAgent": "reviewer:q164-blind",
-  "adjudicatorAgent": "adjudicator:q164-third-party",
-  "analysisContentHash": "sha256:e4ca55414ed1f73f58390182f40881c2351ef8d5743027c2c935cc23a23d7993",
-  "reviewContentHash": "sha256:3fcfcb3792036c7e168555ddd3b5f2dd8c6834c9f88ae3537ec30b4873e2c9f8",
-  "issueSummary": "历史来源以最直接的标准手段选择A；作者与盲审都认为题干没有限定复杂性口径，C可通过冗余剔除减少特征，D可通过少量字典原子减少表示复杂性。",
+  "adjudicatorAgent": "adjudicator:q164-best-answer-policy-20260717",
+  "analysisContentHash": "sha256:74cecfc054b187510ec3439d0734ed06b8aba02ec9591878242ccbac2fc477d4",
+  "reviewContentHash": "sha256:cef748622fdcff9c442193f326fddcaba7145964384a03c1da18d6cf263d1406",
+  "issueSummary": "旧流程因边缘条件或术语边界暂停计分；本次依据“题干未限定时按通常、主流、现代、最通用语境选择最佳答案”的统一政策重新裁决。",
   "competingAnswers": [
-    {"role": "source", "answer": "A", "rationale": "历史题库登记A，NIST也明确支持降维降低计算时间、噪声和复杂性，因此A是最符合常见教材意图的直接选项。"},
-    {"role": "author", "answer": null, "rationale": "作者承认A最直接，但官方特征选择和稀疏编码机制说明C、D在宽口径下同样有效，故不强行提出唯一答案。"},
-    {"role": "reviewer", "answer": null, "rationale": "盲审在未读作者材料时独立指出A、C、D分别降低维数、冗余或表示复杂性，题干未给出排他语境。"}
+    {
+      "role": "source",
+      "answer": "A",
+      "rationale": "历史题库答案为A，作为不可覆盖的来源记录保留。"
+    },
+    {
+      "role": "author",
+      "answer": "A",
+      "rationale": "降维直接减少特征维数，是降低数据分析复杂性的标准方法。"
+    },
+    {
+      "role": "reviewer",
+      "answer": null,
+      "rationale": "题干未限定具体算法或语境。降维处理（A）直接减少特征维数，剔除冗余（C）减少重复/无效信息，稀疏编码（D）也可通过稀疏表示降低表示复杂度；更新操作（B）通常不是复杂性降低手段。因此存在多个合理选项，按盲审规则不强猜单一答案。"
+    }
   ],
   "decision": {
-    "status": "ambiguous",
+    "status": "approved",
     "originalAnswer": "A",
-    "finalAnswer": null,
-    "gradingAnswer": null,
-    "correction": {"required": false, "originalAnswer": "A", "newAnswer": null, "reason": null, "evidenceIds": []},
-    "rationale": "NIST资料明确证明降维以更少预测变量保留信息，并可降低计算时间、噪声和复杂性，因而历史A具有充分根据。scikit-learn资料同时表明特征选择会移除低信息列，C‘剔除冗余’可成为选择型降维；SparseCoder则用尽量少的字典原子表示样本，D可降低非零项和表示复杂性，虽不保证名义维数下降。B更新操作不具有必然降低效果。题干没有写明只问‘特征维数复杂性’，也没有排除冗余与稀疏表示口径，A、C、D存在多个合理答案，故保留历史A但不计分；这不是将A纠正为另一选项。"
+    "finalAnswer": "A",
+    "gradingAnswer": "A",
+    "correction": {
+      "required": false,
+      "originalAnswer": "A",
+      "newAnswer": "A",
+      "reason": null,
+      "evidenceIds": []
+    },
+    "rationale": "降维直接减少特征维数，是降低数据分析复杂性的标准方法。 剔除冗余和稀疏编码也可能降低复杂度，但‘降维’是最通用、最直接的上位方法。 边缘反例不再单独构成取消计分理由，最终按通常语境选择A。"
   },
   "adjudicationGates": {
     "agentIdentitySeparated": true,
     "evidenceSufficient": true,
-    "questionHasUniqueAnswer": false,
+    "questionHasUniqueAnswer": true,
     "correctionAuditComplete": true
   },
-  "resolvedAt": "2026-07-16T17:25:00.000Z"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

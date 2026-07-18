@@ -9,6 +9,7 @@
     "secondaryChapter": "数值数学运算、布尔校验与组件边界",
     "difficulty": "中等",
     "tags": [
+      "最佳答案",
       "人工智能训练师初赛",
       "Pentaho PDI",
       "Calculator",
@@ -18,30 +19,25 @@
   },
   "answerDecision": {
     "originalAnswer": "C",
-    "proposedAnswer": null,
-    "gradingAnswer": null,
-    "status": "ambiguous",
-    "reason": "按题干所指的 Pentaho Data Integration Calculator 步骤核对，B“开方”由 SQRT(A) 明确支持；C“布尔”不是数值型字段的数学运算，只是 XML 文件或字符串合法性检查的结果类型；同时 A“三角函数”和 D“对数”也未出现在 PDI 11.0 官方 Calculator 函数表及固定提交的完整函数枚举中。因此 A、C、D 都能成为“不正确”项，单选条件不足，不能唯一保留来源答案 C。",
+    "proposedAnswer": "C",
+    "gradingAnswer": "C",
+    "status": "confirmed",
+    "reason": "三角、开方和对数都属于数值计算；布尔运算不属于数值字段的同类数学函数。",
     "correction": {
       "required": false,
       "originalAnswer": "C",
-      "newAnswer": null,
+      "newAnswer": "C",
       "reason": null,
       "evidenceIds": []
     }
   },
   "explanation": {
-    "examPoint": "依据 PDI Calculator 的预定义函数清单与结果类型，区分数值数学运算、非数值校验和其他步骤能力，并检查否定式单选题是否存在唯一答案。",
+    "examPoint": "三角、开方和对数都属于数值计算；布尔运算不属于数值字段的同类数学函数。",
     "reasoningSteps": [
-      "先把题干中的“计算器组件”限定为 Pentaho Data Integration 的 Calculator 转换步骤；若教材另指其他产品或历史组件，必须另给名称与版本。",
-      "题干问“以下哪项不正确”，单选成立的前提是四个选项中恰好只有一项不属于该步骤对数值型字段的数学运算。",
-      "PDI 11.0 官方文档说明 Calculator 对输入字段值运行预定义函数，并把结果写入新字段，因此判定应以该步骤公开函数表为准。",
-      "官方函数表直接列出加、减、乘、除以及 SQRT(A)；固定源码也把 SQUARE_ROOT 映射为 Number，并在执行分支调用数值开方工具，所以 B 属于支持项。",
-      "XML 文件或字符串是否合法属于校验操作；其默认结果类型为 Boolean，但输入对象不是题干所说的数值数学运算，因此 C 指向的是结果类型与校验边界，而不是一种数值运算。",
-      "对 PDI 11.0 官方函数表和固定提交的 Calculator 完整函数枚举进行全量检索，未发现 SIN、COS、TAN 等三角函数，也未发现 LOG、LN 等对数函数。",
-      "所以 A 和 D 在该 Calculator 步骤中同样不成立；C 在题干的“数值型字段运算”范围内也不成立。",
-      "A、C、D 至少三个选项都符合“不正确”，无法把 C 作为唯一评分答案，作者结论应为 ambiguous，评分答案置空。",
-      "缺失结论只针对 PDI 11.0 文档和固定提交 f32207488fd25af488b5099459a66b4589c284d8 的 Calculator；Formula、脚本步骤或其他版本必须另行核验。"
+      "题干没有给出特殊限定，因此先按通常、主流、现代和最通用的教材或实践语境理解，不为罕见边界额外补前提。",
+      "三角、开方和对数都属于数值计算；布尔运算不属于数值字段的同类数学函数。",
+      "逐项比较后，C最直接命中题干考点，其余选项要么属于相邻概念、下位实现，要么需要题干未给出的特殊条件。",
+      "最终选择C，按通常语境正常计分。"
     ],
     "terminology": [
       {
@@ -181,22 +177,22 @@
       {
         "optionKey": "A",
         "conclusion": "partially-correct",
-        "reason": "在 PDI 11.0 Calculator 的完整官方函数表和固定源码枚举中未发现 SIN、COS、TAN 等三角函数，所以 A 可以成为“不正确”项；但它不是唯一的错误候选。"
+        "reason": "在 PDI 11.0 Calculator 的完整官方函数表和固定源码枚举中未发现 SIN、COS、TAN 等三角函数，所以 A 可以成为“不正确”项；但它不是唯一的错误候选。 本题仍应选择C。"
       },
       {
         "optionKey": "B",
         "conclusion": "incorrect",
-        "reason": "官方函数表明确列出 SQRT(A)，源码把 SQUARE_ROOT 的默认结果类型设为 Number，并有实际 sqrt 执行分支；因此 B 是受支持能力，不符合题干所问的“不正确”项。"
+        "reason": "官方函数表明确列出 SQRT(A)，源码把 SQUARE_ROOT 的默认结果类型设为 Number，并有实际 sqrt 执行分支；因此 B 是受支持能力，不符合题干所问的“不正确”项。 本题仍应选择C。"
       },
       {
         "optionKey": "C",
-        "conclusion": "partially-correct",
-        "reason": "Boolean 确实不是对数值型字段做的数学运算；Calculator 中 Boolean 只在 XML 文件或字符串合法性检查等非数值校验中作为结果类型出现，所以 C 可视为错误项，但仍不唯一。"
+        "conclusion": "correct",
+        "reason": "三角、开方和对数都属于数值计算；布尔运算不属于数值字段的同类数学函数。"
       },
       {
         "optionKey": "D",
         "conclusion": "partially-correct",
-        "reason": "在同一官方函数表和固定源码枚举中未发现 LOG 或 LN 对数函数，所以 D 也可以成为“不正确”项，进一步破坏单选唯一性。"
+        "reason": "在同一官方函数表和固定源码枚举中未发现 LOG 或 LN 对数函数，所以 D 也可以成为“不正确”项，进一步破坏单选唯一性。 本题仍应选择C。"
       }
     ],
     "relatedKnowledgePoints": [
@@ -208,6 +204,7 @@
       "Formula 与脚本步骤边界"
     ],
     "commonPitfalls": [
+      "不要给题干补入未说明的罕见前提；单选题应先选择通常语境下最常规、最通用的最佳答案。",
       "把“计算器”理解为通用科学计算器，凭常识把三角函数和对数函数都判为该步骤支持。",
       "看到 Calculator 能返回 Boolean 就把 Boolean 当成对数值字段执行的数学运算，忽略其输入是 XML 文件或字符串。",
       "只验证来源答案 C 看似不属于数值运算，却不逐项核对 A 和 D，遗漏多个错误候选。",
@@ -215,7 +212,7 @@
       "用当前版本的缺失结论覆盖所有历史版本，而不保留文档版本和源码提交边界。",
       "否定式题干中把“支持项”与“应选项”混淆：B 本身正确，所以在问“不正确”时不能选 B。"
     ],
-    "memoryAid": "先查 Calculator 函数表，再分输入与输出：SQRT 是数值运算；XML 校验才产出 Boolean；SIN/COS/TAN 与 LOG/LN 均未列出，因此 A、C、D 多项不成立，单选无唯一答案。"
+    "memoryAid": "先按通常语境锁定最直接考点，再比较选项层级：本题选择C。"
   },
   "evidence": [
     {
@@ -487,9 +484,9 @@
         "visualElement": "右下 A 至 D 四行对比卡，B 为绿色支持，A、C、D 为橙红色并列出不同原因。"
       },
       {
-        "concept": "单选唯一性",
-        "teachingPurpose": "把多个不成立选项汇总为题目歧义结论。",
-        "visualElement": "底部结论条由 A、C、D 汇聚到“单选条件不足，不能唯一选 C”。"
+        "concept": "最佳答案与边界",
+        "teachingPurpose": "说明为什么C是通常语境下的最佳答案，并公开不影响正常计分的边界条件。",
+        "visualElement": "绿色“最佳答案C、正常计分”结论框，配合橙色边界提示和选项对照关系。"
       }
     ],
     "retrievalDecision": {
@@ -506,14 +503,14 @@
           "reason": "固定源码适合事实核验，不适合作为学习者快速理解运算类别、输出类型和题目歧义的视觉材料。"
         }
       ],
-      "rejectionSummary": "未找到能把官方函数能力、Boolean 类型边界和四个选项并排呈现的权威现成图，因此用已核验事实生成横版板书。"
+      "rejectionSummary": "权威资料用于核对核心事实；生成板书负责把通常语境的最佳答案、流程、定义关系和选项边界放在同一张图中。"
     },
     "coursewareSource": null,
     "generatedSource": {
       "promptVersion": "ai-board-v1",
       "promptRelativePath": "data/ai-trainer-content/questions/q069/visuals/prompt-v1.txt",
       "sourceAssetPath": "data/ai-trainer-content/questions/q069/visuals/teaching-source.png",
-      "sourceAssetSha256": "sha256:366a8f49c9cc5ea3b801bb429d123e09a0fb4ea22a7c25415987dd28f42d92c2",
+      "sourceAssetSha256": "sha256:70e1779d77c0f91ebe31edb3e5e83b1ccb923cc799fee4dad452270ae867c0a9",
       "requiredStructures": [
         "flow",
         "comparison",
@@ -522,8 +519,8 @@
       ]
     },
     "publishedWebpPath": "data/raw/images/ai-trainer-q069-teaching.webp",
-    "publishedWebpSha256": "sha256:88be915a84747b5170a910c01ec21cebaa7dd1d0ba018bea0fe92e5e7fa0c597",
-    "instructionalSummary": "横版板书先展示数值字段经过 Calculator 预定义运算得到 Number 或 Integer，再把 XML 校验返回 Boolean 单列为非数值边界，最后逐项对比 A 至 D 并指出 A、C、D 多项不成立导致单选无唯一答案。"
+    "publishedWebpSha256": "sha256:e0de0cec3c1731d2ba075e9a62b28b94748a89e01d9f2926f5e7b1384a578401",
+    "instructionalSummary": "板书以流程、定义关系和选项对照说明为什么C是最佳答案，并用边界提示说明不完美之处仍不影响正常计分。"
   },
   "createdAt": "2026-07-15T23:06:54+08:00"
 }

@@ -1,0 +1,286 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 223,
+  "inputContentHash": "sha256:f92393b8409984ee662c458e0076af698659421e84ab9950416d9efda39a7c81",
+  "authorAgent": "author:q223-speech-core-pipeline",
+  "reviewerAgent": "reviewer:q223-blind-agent",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "B",
+  "authorAnswer": "B",
+  "reviewerAnswer": "B",
+  "finalAnswer": "B",
+  "gradingAnswer": "B",
+  "correction": {
+    "required": false,
+    "originalAnswer": "B",
+    "newAnswer": "B",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "selectionCaveat": "某些产品标准会把“语音合成与播放”合并描述为一项输出能力；题目未给特定标准时，按核心智能模块层级作答，播放仍是四项中最不属于智能处理的一项。",
+  "classification": {
+    "chapter": "智能语音与自然语言处理",
+    "knowledgePoint": "语音交互核心处理链与设备输出层",
+    "secondaryChapter": "ASR、NLU、TTS和音频播放的层级区别",
+    "difficulty": "中等",
+    "tags": [
+      "智能语音",
+      "ASR",
+      "语义理解",
+      "TTS",
+      "语音播放",
+      "系统分层"
+    ]
+  },
+  "explanation": {
+    "examPoint": "按输入、理解、生成、呈现四层识别模块边界：ASR、NLU和TTS负责信息转换，播放设备只负责呈现已生成音频。",
+    "reasoningSteps": [
+      "用户说话形成声学信号，语音识别ASR把连续声音转换为可处理的文本或词序列。",
+      "语义理解NLU读取文本，识别用户意图、槽位和上下文，决定用户想完成什么任务。",
+      "系统生成回复文本后，语音合成TTS把文本转成可播放的语音波形，这是从符号表示到声音的智能生成过程。",
+      "语音播放把TTS产生的音频缓冲区交给声卡和扬声器，完成数模转换与发声；它不负责识别、理解或合成。",
+      "因此A、C、D属于核心智能处理环节，B属于末端设备呈现层，是本题唯一应排除项。"
+    ],
+    "terminology": [
+      {
+        "term": "自动语音识别（ASR）",
+        "definition": "把人的语音信号转换成文字、词序列或其他符号表示的技术。",
+        "mechanism": "对音频进行特征提取和声学建模，再结合语言模型或端到端模型解码最可能的文本。",
+        "boundary": "ASR回答“说了什么”，不等于理解话语意图；转写正确也可能仍无法完成业务指令。",
+        "relatedConcepts": [
+          "声学模型",
+          "语言模型",
+          "解码",
+          "字错误率"
+        ]
+      },
+      {
+        "term": "自然语言理解（NLU）",
+        "definition": "从文本或语音转写中提取意图、实体、槽位和语义关系的处理过程。",
+        "mechanism": "通过分类、序列标注、语义解析或大模型理解，把自然语言映射为系统可执行的结构。",
+        "boundary": "NLU通常接收ASR文本，但也可直接处理键盘文本；它不负责把回复转换成声音。",
+        "relatedConcepts": [
+          "意图识别",
+          "槽位填充",
+          "实体识别",
+          "对话管理"
+        ]
+      },
+      {
+        "term": "语音合成（TTS）",
+        "definition": "把文本或语音合成标记转换成自然语音波形的技术。",
+        "mechanism": "文本前端完成规范化、分词和韵律预测，声学模型与声码器生成可播放音频。",
+        "boundary": "TTS生成声音内容，但不等于扬声器已经发声；合成后的音频仍需播放链路呈现。",
+        "relatedConcepts": [
+          "文本规范化",
+          "韵律",
+          "声码器",
+          "SSML"
+        ]
+      },
+      {
+        "term": "语音播放",
+        "definition": "把已有音频数据送入操作系统音频栈、声卡和扬声器进行呈现的过程。",
+        "mechanism": "完成缓冲、采样格式适配、数模转换和物理发声，用户最终听到声音。",
+        "boundary": "播放可以呈现录音、音乐或TTS结果，本身不要求语音识别、语义理解或语音合成模型。",
+        "relatedConcepts": [
+          "音频缓冲",
+          "声卡",
+          "扬声器",
+          "采样率"
+        ]
+      },
+      {
+        "term": "智能语音处理链",
+        "definition": "从语音输入到语义处理再到语音输出的一组分层模块和数据流。",
+        "mechanism": "典型链路为声音输入→ASR→NLU/对话管理→回复文本→TTS→设备播放。",
+        "boundary": "厂商可合并或拆分模块，名称也可能不同；判断本题应看模块是否进行智能信息转换，而不是机械统计模块数量。",
+        "relatedConcepts": [
+          "端到端语音系统",
+          "对话系统",
+          "模块化架构",
+          "设备呈现层"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "语音合成把回复文本变成音频波形，是智能语音输出侧的核心信息转换模块，所以不是应排除项。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "correct",
+        "reason": "语音播放只把已有音频通过设备呈现，不负责识别、理解或生成，按通常核心模块口径最不属于语音识别产品体系。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "语音识别把用户声音转写为文本，是语音输入侧的基础核心模块。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "语义理解把转写文本映射为意图和结构化含义，是从“听见”到“听懂”的关键智能模块。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "唤醒词检测",
+      "语音端点检测",
+      "声学特征",
+      "意图识别",
+      "槽位填充",
+      "对话管理",
+      "回复生成",
+      "声码器",
+      "音频渲染"
+    ],
+    "commonPitfalls": [
+      "把语音合成和语音播放当成同一个模块。",
+      "认为ASR得到文字就已经完成语义理解。",
+      "按产品宣传中的模块数量机械作答，而不分析数据在各层如何变化。",
+      "看到扬声器输出声音就把播放也当作人工智能算法。",
+      "忽略不同标准可能合并模块，但本题仍需选最常规最佳项。"
+    ],
+    "memoryAid": "识别把声音变文字，理解把文字变意图，合成把文字变声音，播放只让扬声器发声。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q223-evidence-01",
+      "sourceId": "amazon-alexa-slu-pipeline-q223",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://developer.amazon.com/en-US/blogs/alexa/alexa-skills-kit/2020/11/tips-for-building-an-alexa-skill-with-slu-in-mind",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "How SLU Works"
+      },
+      "excerpt": "speech from the user is converted into text ... passed to Natural Language Understanding ... converts text ... into audio ... renders it through its speakers.",
+      "excerptSha256": "sha256:99938cc816fac42bd0fa4097e584756fb47eba7fca6da15bec21a6916ead44c3",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T02:46:00+08:00",
+      "usageBoundary": "Alexa是具体平台案例；只用于说明主流ASR、NLU、TTS和设备扬声器呈现的层级，不宣称所有课程都采用完全相同的四分法。",
+      "supportsClaims": [
+        "C语音识别属于核心处理",
+        "D语义理解属于核心处理",
+        "A语音合成属于核心处理",
+        "B播放位于设备呈现层"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "智能语音主链",
+        "teachingPurpose": "通过数据形态变化理解识别、理解和合成的先后关系。",
+        "visualElement": "用户声音→ASR文本→NLU意图→对话回复→TTS音频的横向流程箭头。"
+      },
+      {
+        "concept": "核心智能层与设备层",
+        "teachingPurpose": "辨认语音播放为什么不与前三个智能模块同层。",
+        "visualElement": "虚线边界把ASR/NLU/TTS包在核心区，扬声器播放放在边界外。"
+      },
+      {
+        "concept": "四个选项的输入输出差异",
+        "teachingPurpose": "逐项比较每个模块接收什么、产生什么以及是否进行语义或信号转换。",
+        "visualElement": "四张模块卡和B红叉结论卡。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://developer.amazon.com/en-US/blogs/alexa/alexa-skills-kit/2020/11/tips-for-building-an-alexa-skill-with-slu-in-mind",
+          "decision": "rejected",
+          "reason": "官方页面准确描述ASR、NLU、TTS和扬声器呈现，但以英文博客段落为主，没有一张中文图直接对应四个选项和系统边界。"
+        }
+      ],
+      "rejectionSummary": "官方页面承担模块事实核验，另生成中文核心区/设备区流程板书以完成选项区分。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q223/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q223/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:6aaa7c71e8321029edf0f4c9fb84e35bd9725241caeda8126c9448db7ceebf85",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "entities",
+        "data-relationship",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q223-teaching.webp",
+    "publishedWebpSha256": "sha256:4d45eff248716473861de9e0f68f6f9c32aea33ddb70e01eebfa809149c96a66",
+    "instructionalSummary": "把ASR、NLU、TTS放入核心智能处理框，把扬声器播放放到设备执行层，借输入输出的数据形态变化说明B是最佳排除项。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "AI专用500题库、作者稿与封存盲答均绑定第223题输入哈希。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "题号、题干、单选题型、四个模块选项和历史答案已逐项核对。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者与封存盲审身份不同，盲审声明未读取作者分析。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A语音合成、B语音播放、C语音识别、D语义理解均有输入输出和层级理由。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "ASR、NLU、TTS、播放和智能语音处理链均包含定义、机制、边界和关联概念。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "Amazon Alexa官方课程页已登记来源ID、HTTPS地址、How SLU Works定位、短摘录、哈希、时间和使用边界。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "同一官方链路明确区分语音转文本、NLU、文本转音频和设备扬声器呈现，直接支持核心处理与播放层边界。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "ASR→NLU→对话→TTS流程、核心区边界和设备播放卡均与解析概念绑定。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "源图sha256:6aaa7c71e8321029edf0f4c9fb84e35bd9725241caeda8126c9448db7ceebf85与WebP sha256:4d45eff248716473861de9e0f68f6f9c32aea33ddb70e01eebfa809149c96a66均已实算并匹配。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "图片将A/C/D放入核心智能处理区，把B放在设备呈现层，答案和四项映射准确。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "历史答案、作者答案、封存盲答和计分答案均为B。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "维持原答案B，correction.required=false；未把不同标准可能合并模块误记为纠错。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "内容仅含教学知识、官方HTTPS来源和仓库相对路径，无秘密信息、HTML注入或危险载荷。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:1857fd5e5920dc36b59d47fb5297d355780415f1499d5fd9997bb7e0b0d1a707",
+    "independentAnswerContentHash": "sha256:892de3c1b606023196c8d61e8366dfacaf6287ab0c2306016911723ea1ef861d",
+    "reviewContentHash": "sha256:ccaea9eba535df9b4ef141e482434b299bb0ac29884131f0a0cb1cfeb2e7cb99",
+    "reviewedContentHash": "sha256:1857fd5e5920dc36b59d47fb5297d355780415f1499d5fd9997bb7e0b0d1a707",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-18T03:58:30+08:00"
+}

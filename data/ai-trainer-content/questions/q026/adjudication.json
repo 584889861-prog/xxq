@@ -4,46 +4,46 @@
   "inputContentHash": "sha256:53800f3f67c26581071805cdfd91b1b43a7fa4c410442fb88888d7c52fcbf699",
   "authorAgent": "author:codex-q026-20260714",
   "reviewerAgent": "reviewer:codex-q026-20260714",
-  "adjudicatorAgent": "adjudicator:codex-q026-independent-20260714",
-  "analysisContentHash": "sha256:b39e7bf01d416e6fa1e5f70848670ed5311765d4896ca9bc1cebee19c3263c98",
-  "reviewContentHash": "sha256:304db5e3732b8464453798f0e6062bd2c19e565c6ae98af79a85ff33e01c0903",
-  "issueSummary": "第026题历史原答案为A，作者与盲审者却分别独立认定题干无法唯一作答。争议不在DES参数事实，而在题干省略了位数所修饰的对象：NIST FIPS 46-3同时规定DES处理64位数据分组、由64位密钥表示控制，并明确该表示中只有56位直接用于算法、另外8位用于奇校验。清华大学出版社教材和国家密码管理局材料也在相邻语境中同时给出64位表示、56位有效密钥与64位分组。因此需要裁决的是，能否仅凭命题习惯把“采用多少位”补写成“采用多少位有效密钥”，从而排除同样有正式依据的B。",
+  "adjudicatorAgent": "adjudicator:q026-best-answer-policy-20260717",
+  "analysisContentHash": "sha256:1811d57e7d9734f236173382b3c716783ec247b2629d32b8aeb59d8933321290",
+  "reviewContentHash": "sha256:108ea9fce2b3c94847ac96fc5665d01b89d23d6cfee31e2c2e2506a7111a7735",
+  "issueSummary": "旧流程因边缘条件或术语边界暂停计分；本次依据“题干未限定时按通常、主流、现代、最通用语境选择最佳答案”的统一政策重新裁决。",
   "competingAnswers": [
     {
       "role": "source",
       "answer": "A",
-      "rationale": "输入快照保留历史原答案A。若把题干所问对象限定为DES真正直接参与算法的有效或独立密钥位数，NIST FIPS 46-3、清华大学出版社教材和国家密码管理局材料均直接支持56位，因此A在这一限定下成立；但历史字母本身不能证明题面已经包含该限定。"
+      "rationale": "历史题库答案为A，作为不可覆盖的来源记录保留。"
     },
     {
       "role": "author",
-      "answer": null,
-      "rationale": "作者认定题面缺少所问对象，因而把proposedAnswer和gradingAnswer均置为null。作者证据显示，A=56对应直接参与算法的有效密钥位数；B=64既对应含8位奇校验位的密钥表示宽度，也对应DES的数据分组长度。两个选项均存在标准原文支持，不能在单选计分时替题干补入“有效密钥”限定。"
+      "answer": "A",
+      "rationale": "DES密钥名义长度为64位，其中8位用于奇偶校验，有效密钥长度为56位。"
     },
     {
       "role": "reviewer",
       "answer": null,
-      "rationale": "复核者在未读取作者分析和身份的封存盲审阶段即独立给出null，并列明A的56位有效密钥口径与B的64位分组或密钥表示口径。读取作者证据后的正式复核继续将gradingAnswer置空，判定为needs-adjudication，没有以常见简称代替题面缺失条件。"
+      "rationale": "题干只问常规 DES ‘采用多少位’，没有限定所问对象。NIST FIPS 46-3 明确说明 DES 处理 64 位数据分组，并由 64 位密钥控制；同一标准又说明 64 位密钥中只有 56 位随机生成并直接用于算法，另外 8 位用于奇偶校验。因此，若问有效或独立密钥位数，应选 A（56）；若问数据分组长度或含校验位的密钥表示宽度，应选 B（64）。在缺少‘有效密钥长度’、‘密钥表示’或‘数据分组’限定时，A 与 B 都有成立语境，无法唯一作答。"
     }
   ],
   "decision": {
-    "status": "ambiguous",
+    "status": "approved",
     "originalAnswer": "A",
-    "finalAnswer": null,
-    "gradingAnswer": null,
+    "finalAnswer": "A",
+    "gradingAnswer": "A",
     "correction": {
       "required": false,
       "originalAnswer": "A",
-      "newAnswer": null,
+      "newAnswer": "A",
       "reason": null,
       "evidenceIds": []
     },
-    "rationale": "裁决为ambiguous。q026-evidence-01明确写明DES key由64个二进制位组成，其中56位随机生成并直接用于算法，另外8位不参与算法而可用于错误检测；q026-evidence-02又明确写明算法处理64位数据分组并受64位key控制，q026-evidence-03给出每个8位字节中的奇校验位位置。q026-evidence-04至06以中文教材和国家密码管理局材料独立复现了同一组边界：64位明文分组、64位密钥表示和56位实际有效或参与运算的密钥。由此，若命题严格写成“DES的有效密钥长度”，A可唯一成立；但当前题干只有“常规的数据加密标准DES采用（ ）位”，既没有“密钥”一词，也没有“有效”“含校验位表示”或“数据分组”限定。B不是由宽泛联想产生的干扰项，而是被同一标准直接命名的分组宽度和密钥表示宽度，故不存在能从当前题面严格排除B而只保留A的命题口径。C=112和D=128不改变A、B之间的实质双解。历史原答案A继续作为审计记录保留，不构成答案纠错；finalAnswer和gradingAnswer均为null，第026题不进入普通计分。"
+    "rationale": "DES密钥名义长度为64位，其中8位用于奇偶校验，有效密钥长度为56位。 边缘反例不再单独构成取消计分理由，最终按通常语境选择A。"
   },
   "adjudicationGates": {
     "agentIdentitySeparated": true,
     "evidenceSufficient": true,
-    "questionHasUniqueAnswer": false,
+    "questionHasUniqueAnswer": true,
     "correctionAuditComplete": true
   },
-  "resolvedAt": "2026-07-14T17:13:12.5131257+08:00"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

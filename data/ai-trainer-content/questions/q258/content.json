@@ -1,0 +1,336 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 258,
+  "inputContentHash": "sha256:bd53b17aec5ea07d6b8e45507f2ce63d0f6d87f2227100de066bf6cd5ec9fb99",
+  "authorAgent": "author:q258-specialized-ai-definition-levels",
+  "reviewerAgent": "reviewer:q258-blind-agent",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "A",
+  "authorAnswer": "A",
+  "reviewerAnswer": "A",
+  "finalAnswer": "A",
+  "gradingAnswer": "A",
+  "correction": {
+    "required": false,
+    "originalAnswer": "A",
+    "newAnswer": "A",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "人工智能基础概念",
+    "knowledgePoint": "专用人工智能的定义层级",
+    "secondaryChapter": "专用AI、通用AI、功能总称与学科归属",
+    "difficulty": "容易",
+    "tags": [
+      "专用人工智能",
+      "窄人工智能",
+      "ANI",
+      "通用人工智能",
+      "AGI",
+      "知识迁移",
+      "定义层级"
+    ]
+  },
+  "explanation": {
+    "examPoint": "先判断题干问的定义层级：A是专用AI子类，B是通用AI目标，C是AI总体功能，D是学科归属；专用AI的‘窄’指适用范围受限，不代表单项能力弱。",
+    "reasoningSteps": [
+      "题干明确问‘专用人工智能的定义’，应优先寻找描述适用领域和任务边界的选项。",
+      "A把系统限定在某一个特定领域，与教材‘面向特定领域’及NIST的application specific、task limited表述一致。",
+      "B强调知识技能迁移、快速学习并解决新问题，核心是跨任务和跨领域适应，属于通用人工智能目标。",
+      "C说利用计算机模拟人类智能行为，描述的是人工智能整体的功能方向，没有限定专用子类。",
+      "D说计算机科学的一个分支，回答的是人工智能属于哪个学科，也没有给出专用AI的能力边界。",
+      "因此按通常、最直接的单选口径选择A；即使专用AI在围棋或影像识别上超过人类，仍可能因缺少跨域迁移而属于窄AI。"
+    ],
+    "terminology": [
+      {
+        "term": "专用人工智能",
+        "definition": "围绕特定领域、明确任务或受限问题空间构建的人工智能，也称窄人工智能。",
+        "mechanism": "系统利用面向目标任务的数据、规则、模型和评价指标形成该范围内的专长。",
+        "boundary": "专用描述适用范围，不代表单项能力低，也不要求系统只能完成一个极小动作。",
+        "relatedConcepts": [
+          "窄人工智能",
+          "ANI",
+          "领域模型",
+          "任务边界"
+        ]
+      },
+      {
+        "term": "通用人工智能",
+        "definition": "能够在广泛任务和领域中学习、适应、迁移知识并解决新问题的人工智能目标。",
+        "mechanism": "理想系统会抽象、组合并迁移已有知识，用较少新样本适应陌生任务。",
+        "boundary": "目前没有全球唯一公认的AGI定义和测试，某些跨任务能力不自动等于完整AGI。",
+        "relatedConcepts": [
+          "AGI",
+          "强人工智能",
+          "知识迁移",
+          "组合泛化"
+        ]
+      },
+      {
+        "term": "任务受限",
+        "definition": "系统能力主要围绕预先定义的问题、输入输出和评价指标成立。",
+        "mechanism": "训练目标、数据分布与软件接口共同限定系统学习和执行的行为范围。",
+        "boundary": "能处理多个相近任务仍可能是专用AI；关键是能否稳定适应开放的新领域和新目标。",
+        "relatedConcepts": [
+          "目标函数",
+          "封闭世界",
+          "任务分布",
+          "适用范围"
+        ]
+      },
+      {
+        "term": "知识迁移",
+        "definition": "把一个任务或领域学到的表示、规律和技能用于新的任务或环境。",
+        "mechanism": "共享表示、迁移学习、少样本适配和技能组合可以降低新任务学习成本。",
+        "boundary": "有限迁移已经广泛存在，但迁移一次成功并不证明系统具备任意领域通用智能。",
+        "relatedConcepts": [
+          "迁移学习",
+          "少样本学习",
+          "元学习",
+          "泛化"
+        ]
+      },
+      {
+        "term": "AI功能总称",
+        "definition": "从整体上描述机器模拟或实现学习、推理、决策等智能行为的功能集合。",
+        "mechanism": "规则、统计学习和神经网络等方法把输入转化为预测、内容、决策或行动。",
+        "boundary": "总体功能定义不能自动说明某个系统属于专用AI还是通用AI。",
+        "relatedConcepts": [
+          "智能行为",
+          "学习",
+          "推理",
+          "决策"
+        ]
+      },
+      {
+        "term": "学科归属",
+        "definition": "说明人工智能作为研究理论、方法、技术与应用系统的领域，与计算机科学等学科相关。",
+        "mechanism": "学科体系研究知识表示、学习、推理、感知、规划与智能系统工程。",
+        "boundary": "学科归属回答‘AI是什么领域’，不回答‘专用AI的适用范围是什么’。",
+        "relatedConcepts": [
+          "计算机科学",
+          "技术科学",
+          "智能系统",
+          "学科体系"
+        ]
+      },
+      {
+        "term": "窄不等于弱",
+        "definition": "窄AI的‘窄’表示适用任务范围有限，而不是该任务中的性能上限低。",
+        "mechanism": "专用数据、目标函数和大规模计算可使系统在限定任务上形成超过普通人的高性能。",
+        "boundary": "单项超人类仍不能证明系统能迁移到新领域或具备完整通用能力。",
+        "relatedConcepts": [
+          "单项超人类",
+          "能力范围",
+          "专业化",
+          "AGI"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "correct",
+        "reason": "特定领域直接给出专用或窄AI的定义性范围边界。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "知识技能迁移、快速学习和解决新问题描述通用AI目标，不是专用AI定义。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "模拟人类智能行为概括AI总体功能，没有限定特定领域或任务。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "计算机科学分支说明人工智能的学科归属，而非专用AI子类的能力边界。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "ANI与AGI",
+      "任务专用模型",
+      "领域模型",
+      "迁移学习",
+      "组合泛化",
+      "人工智能学科定义",
+      "智能行为"
+    ],
+    "commonPitfalls": [
+      "看到B包含‘学习’和‘超过人类’就误选，忽略其关键是跨任务知识迁移。",
+      "把C的AI总体功能定义当成专用AI子类定义。",
+      "把D的学科归属与A的能力适用范围混在同一层比较。",
+      "把‘窄’误解为性能弱，忽略专用系统可能在单项任务超过人类。",
+      "认为模型能完成几个相关任务就必然具备跨领域通用智能。"
+    ],
+    "memoryAid": "问专用，看范围；问通用，看迁移；问AI整体，看功能；问学科，看归属。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q258-evidence-01",
+      "sourceId": "nist-narrow-general-ai-q253",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.nist.gov/system/files/documents/2018/05/22/nist_michael_garris.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 14,
+        "sectionTitle": "Narrow AI vs General AI"
+      },
+      "excerpt": "Artificial Intelligence that addresses application specific or task limited needs.",
+      "excerptSha256": "sha256:74d3c89c232b8f8131810e81f9605afac361a0138a7503cb8f178f84ea4eac0f",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T08:40:00+08:00",
+      "usageBoundary": "用于支持专用AI的应用特定和任务受限边界；该演示文稿不是对所有AI系统的强制分类标准。",
+      "supportsClaims": [
+        "A符合专用AI定义",
+        "专用AI按应用和任务范围划分"
+      ]
+    },
+    {
+      "evidenceId": "q258-evidence-02",
+      "sourceId": "tup-digital-management-ai-q253-q255",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/091759-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 64,
+        "sectionTitle": "专用人工智能"
+      },
+      "excerpt": "专用人工智能也称弱人工智能，是面向特定领域的人工智能。",
+      "excerptSha256": "sha256:5eed0e79db716117b4a002f7601896f98b721f8df09df2513bb2e64b07450d2e",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T08:40:00+08:00",
+      "usageBoundary": "用于还原题库课程语境中的直接定义；面向特定领域不表示系统单项性能必然低。",
+      "supportsClaims": [
+        "A直接复述课程定义",
+        "专用AI也称弱人工智能"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "四层定义归位",
+        "teachingPurpose": "防止选项都与AI有关而误选。",
+        "visualElement": "A专用AI、B通用AI、C总体功能、D学科归属构成的定义层级金字塔。"
+      },
+      {
+        "concept": "先看题干问谁",
+        "teachingPurpose": "建立通用的定义题解法。",
+        "visualElement": "题干对象到对应定义层的粗箭头和四选项贴层卡。"
+      },
+      {
+        "concept": "窄不等于弱",
+        "teachingPurpose": "纠正按性能高低分类的误区。",
+        "visualElement": "适用范围与单项能力二维坐标，围棋和影像识别位于窄域高能力区域。"
+      },
+      {
+        "concept": "知识迁移边界",
+        "teachingPurpose": "区分A和B。",
+        "visualElement": "专用AI跨陌生任务时阻断与AGI跨域连接新任务的迁移示意。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.nist.gov/system/files/documents/2018/05/22/nist_michael_garris.pdf",
+          "decision": "rejected",
+          "reason": "官方对照页能证明窄AI与通用AI边界，但不能同时把C总体功能和D学科归属放入同一中文层级图。"
+        },
+        {
+          "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/091759-01.pdf",
+          "decision": "rejected",
+          "reason": "教材提供直接定义文字，却缺少四选项层级、能力坐标和迁移阻断示意。"
+        }
+      ],
+      "rejectionSummary": "权威资料承担专用AI定义，生成板书用定义金字塔、能力坐标和迁移图同时解释四个选项。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q258/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q258/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:cedfb8237b0c5017de172d7d49c7ed162c78018a9a798c4a45ccfe3afb5e3448",
+      "requiredStructures": [
+        "hierarchy",
+        "comparison",
+        "entities",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q258-teaching.webp",
+    "publishedWebpSha256": "sha256:b78061f42364a75152661d8e37c5100500aa4fc2d95c4529b830634b114a52ec",
+    "instructionalSummary": "用定义层级金字塔定位A至D，再以能力—范围坐标和迁移阻断说明专用AI为何是A且窄不等于弱。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "作者解析与封存盲答绑定第258题同一输入哈希。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "题干和A特定领域、B知识迁移、C总体功能、D学科归属均与原题一致。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "盲答未读取作者解析，作者与复核身份不同且独立选择A。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A至D分别归入专用AI、通用AI、AI总体功能和学科归属。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "专用AI、通用AI、任务受限、知识迁移、总体功能、学科归属和窄不等于弱均有定义、机制、边界与关联。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "NIST第14页和清华教材第64页均有来源目录、定位、摘录哈希和用途边界。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "NIST和教材均直接支持特定应用、任务受限或面向特定领域的A定义。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "定义金字塔、四选项贴层、能力范围坐标和迁移阻断均绑定正文考点。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "源图sha256:cedfb8237b0c5017de172d7d49c7ed162c78018a9a798c4a45ccfe3afb5e3448与WebP sha256:b78061f42364a75152661d8e37c5100500aa4fc2d95c4529b830634b114a52ec匹配。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "板书准确把A、B、C、D定位到四个定义层，并明确窄域高能力不等于通用。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "原答案、作者答案、盲答、板书和计分答案均为A。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "答案未修正，correction.required=false，无需答案纠错记录。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "合成定义板书不含真实个人、敏感数据或危险操作。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:b6b4da0e615a2954e6e3eee23952eff2d1cec8646ba698756ebd78d46ea03589",
+    "independentAnswerContentHash": "sha256:cd8d95dcc963447be121300d46b8caefc4a6afbff6e69a5551003d069791eb6f",
+    "reviewContentHash": "sha256:64fe53046fec1d0d8ec69800590dbe581edffd2dd57a36ce75fd6a3debe65305",
+    "reviewedContentHash": "sha256:b6b4da0e615a2954e6e3eee23952eff2d1cec8646ba698756ebd78d46ea03589",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-18T12:40:00+08:00"
+}

@@ -1,4 +1,4 @@
-import { CheckCircleOutlined, LinkOutlined, ZoomInOutlined } from '@ant-design/icons';
+import { LinkOutlined, ZoomInOutlined } from '@ant-design/icons';
 import { ProCard } from '@ant-design/pro-components';
 import { Alert, Button, Image, Skeleton, Tabs, Tag, Typography } from 'antd';
 import { useId, useMemo, useState, type ReactNode } from 'react';
@@ -17,7 +17,7 @@ const STRUCTURED_EXPLANATION_TAB_KEYS = {
   overview: 'overview',
   terms: 'terms',
   reasoning: 'reasoning',
-  review: 'review',
+  evidence: 'evidence',
 } as const;
 
 const TAG_COLORS_BY_TONE: Record<StructuredExplanationTone, string> = {
@@ -61,6 +61,7 @@ export function StructuredExplanationCard({
                 label: '考点总览',
                 children: (
                   <div className="structuredExplanationTabPanel structuredExplanationOverviewPanel">
+                    <AdjudicationSection displayModel={displayModel} />
                     <CoreConclusionSection displayModel={displayModel} />
                     <div className="structuredExplanationTabGrid structuredExplanationOverviewGrid">
                       <TeachingVisualSection displayModel={displayModel} />
@@ -103,11 +104,10 @@ export function StructuredExplanationCard({
                 ),
               },
               {
-                key: STRUCTURED_EXPLANATION_TAB_KEYS.review,
-                label: '证据与复核',
+                key: STRUCTURED_EXPLANATION_TAB_KEYS.evidence,
+                label: '依据与异议',
                 children: (
-                  <div className="structuredExplanationTabPanel structuredExplanationTabGrid structuredExplanationReviewGrid">
-                    <ReviewSection displayModel={displayModel} />
+                  <div className="structuredExplanationTabPanel">
                     <EvidenceSection displayModel={displayModel} />
                   </div>
                 ),
@@ -122,12 +122,112 @@ export function StructuredExplanationCard({
 
 function CoreConclusionSection({ displayModel }: { displayModel: StructuredExplanationDisplayModel }) {
   return (
-    <ExplanationSection eyebrow="审定结论" title="核心结论" className="structuredExplanationConclusion">
-      <div className="structuredExplanationKnowledgePath" aria-label="知识定位与考点">
-        <span>{displayModel.classification.chapter} · {displayModel.classification.knowledgePoint}</span>
-        <span>考点：{displayModel.examPoint}</span>
+    <ExplanationSection eyebrow="本题考点" title="一句话记住" className="structuredExplanationConclusion">
+      <p>{displayModel.examPoint || EMPTY_SECTION_TEXT}</p>
+    </ExplanationSection>
+  );
+}
+
+function AdjudicationSection({ displayModel }: { displayModel: StructuredExplanationDisplayModel }) {
+  const { answerDecision } = displayModel;
+  const hasSelectionCaveat = Boolean(answerDecision.selectionCaveat);
+  const isBestAnswerCaveat = answerDecision.status === 'confirmed' && hasSelectionCaveat;
+  if (answerDecision.status === 'confirmed' && !hasSelectionCaveat) {
+    return null;
+  }
+
+  const answerKeysInDispute = new Set([
+    answerDecision.sourceAnswer,
+    answerDecision.gradingAnswer,
+  ].filter((answerKey): answerKey is string => Boolean(answerKey)));
+  const relevantOptions = displayModel.optionAnalysis.filter((optionEntry) => (
+    isBestAnswerCaveat
+      ? optionEntry.optionKey === answerDecision.gradingAnswer || optionEntry.conclusionTone === 'warning'
+      : answerDecision.status === 'ambiguous'
+      ? optionEntry.conclusionTone === 'success' || optionEntry.conclusionTone === 'warning'
+      : answerKeysInDispute.has(optionEntry.optionKey)
+  ));
+  const adjudicationTitle = isBestAnswerCaveat
+    ? '选择边界'
+    : answerDecision.status === 'ambiguous'
+      ? '题目异议'
+      : answerDecision.status === 'corrected'
+        ? '答案修正'
+        : '答案问题';
+  const adjudicationEyebrow = isBestAnswerCaveat
+    ? '答题提示'
+    : answerDecision.status === 'ambiguous'
+      ? '异议说明'
+      : '修正记录';
+  const answerStatusLabel = isBestAnswerCaveat
+    ? '存在选择边界'
+    : answerDecision.status === 'ambiguous'
+      ? '题目存在歧义'
+      : answerDecision.status === 'corrected'
+        ? '题库答案已修正'
+        : '题库答案有误';
+  const scoringLabel = answerDecision.gradingAnswer
+    ? answerDecision.status === 'corrected' || answerDecision.status === 'answer-error'
+      ? '修正后正常计分'
+      : '按通常语境计分'
+    : '本题暂不计分';
+  const reasonTitle = isBestAnswerCaveat
+    ? '选择时看什么'
+    : answerDecision.status === 'ambiguous'
+      ? '歧义在哪里'
+      : answerDecision.status === 'corrected'
+        ? '修正原因'
+        : '问题原因';
+  const relevantOptionsTitle = isBestAnswerCaveat
+    ? '容易混淆的选项'
+    : answerDecision.status === 'ambiguous'
+      ? '存在问题的选项'
+      : '修正涉及的选项';
+  const shouldShowAnswerCorrection = answerDecision.status === 'corrected'
+    || answerDecision.status === 'answer-error';
+  const adjudicationTone: StructuredExplanationTone = answerDecision.status === 'answer-error'
+    ? 'error'
+    : 'warning';
+
+  return (
+    <ExplanationSection
+      eyebrow={adjudicationEyebrow}
+      title={adjudicationTitle}
+      className="structuredExplanationAdjudication"
+    >
+      <div className="structuredExplanationAdjudicationStatus">
+        <Tag color={TAG_COLORS_BY_TONE[adjudicationTone]}>{answerStatusLabel}</Tag>
+        <strong>{scoringLabel}</strong>
       </div>
-      <p>{displayModel.coreConclusion || EMPTY_SECTION_TEXT}</p>
+      {shouldShowAnswerCorrection && (
+        <dl className="structuredExplanationDecision structuredExplanationAdjudicationDecision">
+          <div><dt>题库原答案</dt><dd>{answerDecision.sourceAnswer || '未记录'}</dd></div>
+          <div><dt>当前答案</dt><dd>{answerDecision.gradingAnswer ?? '暂不计分'}</dd></div>
+        </dl>
+      )}
+      <div className="structuredExplanationAdjudicationReason">
+        <strong>{reasonTitle}</strong>
+        <p>{isBestAnswerCaveat ? answerDecision.selectionCaveat : answerDecision.reason || EMPTY_SECTION_TEXT}</p>
+        {!isBestAnswerCaveat && hasSelectionCaveat && (
+          <p>通常语境：{answerDecision.selectionCaveat}</p>
+        )}
+      </div>
+      {relevantOptions.length > 0 && (
+        <div className="structuredExplanationDisputedOptions">
+          <strong>{relevantOptionsTitle}</strong>
+          <ul>
+            {relevantOptions.map((optionEntry) => (
+              <li key={`${optionEntry.optionKey}-${optionEntry.reason}`}>
+                <Tag color={TAG_COLORS_BY_TONE[optionEntry.conclusionTone]}>{optionEntry.optionKey}</Tag>
+                <div>
+                  <strong>{optionEntry.conclusionLabel}</strong>
+                  <p>{optionEntry.reason}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </ExplanationSection>
   );
 }
@@ -168,7 +268,7 @@ function TeachingVisualSection({ displayModel }: { displayModel: StructuredExpla
             </Button>
           </div>
           <figcaption>
-            <span>{displayModel.visual.generated ? 'AI 绘制并经复核' : '课件图示并经复核'}</span>
+            <span>图中重点</span>
             <div aria-label="板书覆盖概念">
               {displayModel.visual.conceptBindings.map((concept) => <Tag key={concept}>{concept}</Tag>)}
             </div>
@@ -268,28 +368,9 @@ function KnowledgeListSection({
   );
 }
 
-function ReviewSection({ displayModel }: { displayModel: StructuredExplanationDisplayModel }) {
-  return (
-    <ExplanationSection eyebrow="复核记录" title="独立复核" className="structuredExplanationReview">
-      <div className="structuredExplanationReviewStatus">
-        <Tag color={TAG_COLORS_BY_TONE[displayModel.review.tone]} icon={<CheckCircleOutlined />}>
-          {displayModel.review.label}
-        </Tag>
-        <strong>{displayModel.review.answerStatusLabel}</strong>
-      </div>
-      <p>{displayModel.review.detail}</p>
-      <dl className="structuredExplanationDecision">
-        <div><dt>原答案</dt><dd>{displayModel.answerDecision.sourceAnswer || '未记录'}</dd></div>
-        <div><dt>审定答案</dt><dd>{displayModel.answerDecision.gradingAnswer ?? '不作为评分题'}</dd></div>
-      </dl>
-      <p className="structuredExplanationDecisionReason">判定依据：{displayModel.answerDecision.reason}</p>
-    </ExplanationSection>
-  );
-}
-
 function EvidenceSection({ displayModel }: { displayModel: StructuredExplanationDisplayModel }) {
   return (
-    <ExplanationSection eyebrow="证据链" title="证据来源" className="structuredExplanationEvidence">
+    <ExplanationSection eyebrow="资料来源" title="参考依据" className="structuredExplanationEvidence">
       {displayModel.evidence.length > 0 ? (
         <ol>
           {displayModel.evidence.map((evidenceEntry, evidenceIndex) => (

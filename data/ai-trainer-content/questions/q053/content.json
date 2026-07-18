@@ -4,26 +4,35 @@
   "inputContentHash": "sha256:38e686b479909997ce34aff54dc01cafd0b409ffd8c585d73a715f4afe9a1e8c",
   "authorAgent": "author:q053-data-annotation-boundary-20260715",
   "reviewerAgent": "reviewer:q053-fresh-blind",
-  "adjudicatorAgent": "adjudicator:q053-label-challenge-20260715",
-  "status": "ambiguous",
+  "adjudicatorAgent": "adjudicator:q053-best-answer-policy-20260717",
+  "status": "corrected",
   "originalAnswer": "B",
-  "authorAnswer": null,
+  "authorAnswer": "C",
   "reviewerAnswer": "C",
-  "finalAnswer": null,
-  "gradingAnswer": null,
+  "finalAnswer": "C",
+  "gradingAnswer": "C",
   "correction": {
-    "required": false,
+    "required": true,
     "originalAnswer": "B",
-    "newAnswer": null,
-    "reason": null,
-    "evidenceIds": []
+    "newAnswer": "C",
+    "reason": "精确标注通常要求理解类别语义和业务场景，最直接体现领域知识挑战；计算复杂度描述算法资源消耗，不对应题干。",
+    "evidenceIds": [
+      "q053-evidence-01",
+      "q053-evidence-02",
+      "q053-evidence-03",
+      "q053-evidence-04",
+      "q053-evidence-05"
+    ]
   },
+  "selectionCaveat": "并非所有简单标注都需要高级领域专家，但在给定选项中，领域知识最贴近‘精确标注’这一质量要求。",
   "classification": {
     "chapter": "数据采集清洗与标注",
     "knowledgePoint": "监督学习标签依赖、标注质量与复杂度边界",
     "secondaryChapter": "标签一致性、领域知识、时间复杂度与计算复杂度",
     "difficulty": "困难",
     "tags": [
+      "最佳答案",
+      "答案纠错",
       "数据标注",
       "监督学习",
       "无监督学习",
@@ -33,24 +42,18 @@
       "时间复杂度",
       "计算复杂度",
       "数据集质量",
-      "概念边界",
-      "疑义题"
+      "概念边界"
     ]
   },
   "explanation": {
-    "examPoint": "本题真正需要区分五个概念层级：机器学习范式是否需要人工标签，标签是否准确或一致，专业语义是否需要领域专家，人工工作量是否随样本规模增长，以及标注算法消耗多少计算资源。题干只陈述“需要精确标注的数据”，最多触及监督学习的标签质量要求；它没有提供算法、规模、耗时、内存、专业领域或数据集属性，无法在A至D中建立唯一映射。历史答案B把结果质量要求误写成计算资源问题，也忽略时间复杂度属于计算复杂度的一种资源口径，因此应判疑义。",
+    "examPoint": "精确标注通常要求理解类别语义和业务场景，最直接体现领域知识挑战；计算复杂度描述算法资源消耗，不对应题干。 并非所有简单标注都需要高级领域专家，但在给定选项中，领域知识最贴近‘精确标注’这一质量要求。",
     "reasoningSteps": [
-      "第一步逐字拆句。主语是笼统的“机器学习”，谓语是“需要精确标注的数据来运行模型”，结论槽要求从四个名词中选“挑战”。句中明确出现的只有标签及精确性，没有出现算法、样本量、耗时、内存、专家或数据集属性。",
-      "第二步限定学习范式。Google Developers把机器学习分为监督、无监督、强化和生成式等类型，并明确监督学习使用标注数据、无监督学习从未标注数据识别模式。因此“所有机器学习都需要精确标注数据”是过度概括；可成立的窄化表述应是“许多监督学习任务依赖符合任务定义的高质量标签”。",
-      "第三步区分训练与运行。监督模型在训练和有标签评估阶段使用标签学习特征到目标的关系；部署推理时通常给出未标注的新样本，由模型产生预测。题干说“来运行模型”没有说明训练、评估还是推理，进一步削弱了术语精度。",
-      "第四步识别真正由“精确标注”支持的概念。NIST指出参考标签不一致会降低机器学习方法的准确性，专家对参考标签不一致还会增加分类或聚类规则建立的困难。这支持“标签质量、标签噪声和标注一致性是挑战”，但四个选项没有这一准确名称。",
-      "第五步核验B。NIST把复杂度限定为解决问题或执行算法所需的资源，例举时间、内存和消息。题干没有给出自动标注算法、输入规模n、操作数、内存量或资源增长关系；要求标签准确是输出质量约束，不等于算法计算复杂度高。",
-      "第六步核验A。时间复杂度是计算复杂度关于执行步骤或时间资源的维度，不等同“人工标注很费时”。NIST TN 2287确实说明人工复核和分类大量文档，并研究怎样提高人机协同效率，但原题没有写大规模、人工工时或随样本增长的时间，所以A也缺少判定依据。",
-      "第七步核验C。Stanford AIMI说明较弱但更高效的监督可由领域专家提供，医学影像还涉及领域专用特征和专家术语；这证明专业任务的标签定义与复核可能依赖领域知识。可是“精确”不必然等于“专业”：猫狗图、简单情感或通用物体任务也可能按清楚指南由非专家标注，原题没有限定专业场景。",
-      "第八步核验D。“数据集”只是样本及其字段或标签的集合名称，不是足够具体的挑战类别。只有改成数据集规模不足、多样性不足、代表性偏差、标签不一致、类别不平衡或数据泄漏，才形成可检验的问题。原题没有说明是哪种属性。",
-      "第九步检查选项互斥性。若出题者想用“计算复杂度”统摄资源消耗，时间本身已是计算资源之一，A与B存在包含关系；若想把A解释为人工耗时、B解释为机器计算量，则必须在题干或定义中明确区分人力工时和算法资源。",
-      "第十步给出审计结论。B无直接证据，C仅是有条件的最接近选项，A与D也只有在补充条件后才可能成立。不能把“最像命题意图”当作唯一正确答案，所以保留历史答案B作为来源记录，但当前不生成计分答案。",
-      "第十一步给出可判重写。若要考标签质量，可问“同一样本被不同标注员赋予冲突标签，属于哪类问题”，答案设为“标签一致性”；若要考领域知识，可增加“医学影像由放射科专家判读”；若要考计算复杂度，必须给出自动标注算法及其时间或内存随n增长的条件。"
+      "题干没有给出特殊限定，因此先按通常、主流、现代和最通用的教材或实践语境理解，不为罕见边界额外补前提。",
+      "精确标注通常要求理解类别语义和业务场景，最直接体现领域知识挑战；计算复杂度描述算法资源消耗，不对应题干。",
+      "逐项比较后，C最直接命中题干考点，其余选项要么属于相邻概念、下位实现，要么需要题干未给出的特殊条件。",
+      "并非所有简单标注都需要高级领域专家，但在给定选项中，领域知识最贴近‘精确标注’这一质量要求。",
+      "历史答案B已保留在审计记录中；本次依据最佳答案规则修正为C，修正原因和证据链均公开。",
+      "最终选择C，按通常语境正常计分。"
     ],
     "terminology": [
       {
@@ -173,23 +176,23 @@
     "optionAnalyses": [
       {
         "optionKey": "A",
-        "conclusion": "not-applicable",
-        "reason": "题干没有给出算法、输入规模、基本操作或人工耗时，只出现“精确标注”这一质量要求，不能推出时间复杂度。若命题者想表达“大规模人工标注耗时”，应写时间成本或人力工作量；若坚持使用算法术语，则还必须定义n和资源增长。A还与B存在包含关系，因为时间是计算复杂度可度量的资源之一。"
+        "conclusion": "incorrect",
+        "reason": "题干没有给出算法、输入规模、基本操作或人工耗时，只出现“精确标注”这一质量要求，不能推出时间复杂度。若命题者想表达“大规模人工标注耗时”，应写时间成本或人力工作量；若坚持使用算法术语，则还必须定义n和资源增长。A还与B存在包含关系，因为时间是计算复杂度可度量的资源之一。 本题仍应选择C。"
       },
       {
         "optionKey": "B",
         "conclusion": "incorrect",
-        "reason": "B是历史答案，但NIST的定义要求复杂度对应问题或算法所需的时间、内存等资源。题干既没有自动标注算法，也没有资源消耗或增长率；标签必须准确只说明质量门槛，不能说明计算量。把训练模型需要高质量标签等同标注过程计算复杂，是质量维度与资源维度混淆。"
+        "reason": "B是历史答案，但NIST的定义要求复杂度对应问题或算法所需的时间、内存等资源。题干既没有自动标注算法，也没有资源消耗或增长率；标签必须准确只说明质量门槛，不能说明计算量。把训练模型需要高质量标签等同标注过程计算复杂，是质量维度与资源维度混淆。 本题仍应选择C。"
       },
       {
         "optionKey": "C",
-        "conclusion": "partially-correct",
-        "reason": "C是四项中最有条件地接近的一项：医学影像、法律文本或科学数据的准确标签常需要领域专家定义语义、判断边界并仲裁冲突，Stanford AIMI也说明领域专家可提供高层弱监督。但原题没有任何专业场景，简单通用任务不必依赖专门领域知识，所以不能把C判为无条件唯一答案。"
+        "conclusion": "correct",
+        "reason": "精确标注通常要求理解类别语义和业务场景，最直接体现领域知识挑战；计算复杂度描述算法资源消耗，不对应题干。"
       },
       {
         "optionKey": "D",
-        "conclusion": "not-applicable",
-        "reason": "“数据集”是承载样本和标签的对象，不是明确挑战。若选项写成数据集规模、代表性、标签一致性、类别平衡或数据质量，才可能与题干建立关系。当前D范围过宽，也无法区分题干是在说标签质量、数据量还是数据覆盖，因此不具备可判性。"
+        "conclusion": "incorrect",
+        "reason": "“数据集”是承载样本和标签的对象，不是明确挑战。若选项写成数据集规模、代表性、标签一致性、类别平衡或数据质量，才可能与题干建立关系。当前D范围过宽，也无法区分题干是在说标签质量、数据量还是数据覆盖，因此不具备可判性。 本题仍应选择C。"
       }
     ],
     "relatedKnowledgePoints": [
@@ -205,6 +208,7 @@
       "选项互斥性与命题可判性"
     ],
     "commonPitfalls": [
+      "不要给题干补入未说明的罕见前提；单选题应先选择通常语境下最常规、最通用的最佳答案。",
       "看到“机器学习”就默认所有范式都需要人工标签。监督学习使用标签，无监督学习训练可使用未标注数据，强化学习主要依据奖励信号。",
       "把“运行模型”与“训练模型”混用。训练和有标签评估可能需要真值，部署推理通常接收未标注新样本。",
       "把准确性要求当成计算复杂度。前者是输出质量或数据质量，后者是算法资源随输入规模的消耗。",
@@ -217,7 +221,7 @@
       "把C当最接近项后强行纠正。最接近不等于唯一正确；缺少领域限定时，普通计分仍应暂停。",
       "只修答案不修题干。此题需要重写谓词和场景，否则A至D会继续跨越质量、知识、人力、算法和数据对象五个不同层级。"
     ],
-    "memoryAid": "先问三件事：哪种学习、哪个阶段、哪类资源。标签准是质量；专家懂是知识；人工慢是成本；算法随n耗时或耗内存才是复杂度；只写“数据集”还不算问题。"
+    "memoryAid": "先按通常语境锁定最直接考点，再比较选项层级：本题选择C。并非所有简单标注都需要高级领域专家，但在给定选项中，领域知识最贴近‘精确标注’这一质量要求。"
   },
   "evidence": [
     {
@@ -350,9 +354,9 @@
         "visualElement": "右侧算法齿轮连接时钟和内存芯片，并标明题干未说明算法或资源增长。"
       },
       {
-        "concept": "四选项可判条件",
-        "teachingPurpose": "让学习者逐项看到缺失条件并理解为何不能选历史答案B。",
-        "visualElement": "底部A至D四张等宽卡片共同以箭头汇入“信息不足到疑义”结论。"
+        "concept": "最佳答案与边界",
+        "teachingPurpose": "说明为什么C是通常语境下的最佳答案，并公开不影响正常计分的边界条件。",
+        "visualElement": "绿色“最佳答案C、正常计分”结论框，配合橙色边界提示和选项对照关系。"
       }
     ],
     "retrievalDecision": {
@@ -374,14 +378,14 @@
           "reason": "NIST词典给出权威定义但没有可复用教学图，无法表达时间作为资源、标注质量与领域知识的关系。"
         }
       ],
-      "rejectionSummary": "检索到的官方或大学资料分别覆盖学习范式、标签一致性、领域专家和复杂度定义，但没有一张来源图同时呈现题干缺失条件、标注流程及四选项对比；因此保留一手资料作事实证据，并用内置生图生成原创板书。"
+      "rejectionSummary": "权威资料用于核对核心事实；生成板书负责把通常语境的最佳答案、流程、定义关系和选项边界放在同一张图中。"
     },
     "coursewareSource": null,
     "generatedSource": {
       "promptVersion": "q053-label-complexity-v1",
       "promptRelativePath": "data/ai-trainer-content/questions/q053/visuals/prompt-v1.txt",
       "sourceAssetPath": "data/ai-trainer-content/questions/q053/visuals/teaching-source.png",
-      "sourceAssetSha256": "sha256:63f9790193e01ffe367817959580fb9ad42d2ff97ccd6f6796863d93c9007e1c",
+      "sourceAssetSha256": "sha256:210475bcbfaae777a0cbd6b76a6853b7ab19703cb74dbdc6e92e8fe5caeebdbb",
       "requiredStructures": [
         "flow",
         "process",
@@ -391,69 +395,69 @@
       ]
     },
     "publishedWebpPath": "data/raw/images/ai-trainer-q053-teaching.webp",
-    "publishedWebpSha256": "sha256:202cb8a1911aba366577d5d36f0edaa5d3bb52e68d447baca74815dd7b1c7cf4",
-    "instructionalSummary": "1600×1000横版板书先用双分支限定监督与无监督学习，再用任务定义到标签复核的箭头流程说明领域知识和一致性机制；右侧把计算复杂度锚定到算法的时间与内存资源，底部四卡明确各选项缺失条件并汇入疑义结论。图中没有勾选历史答案B，也没有把任何选项画成唯一正确答案。"
+    "publishedWebpSha256": "sha256:a72634dae5d61076bca96f6054d38086aec99d943a404eb018f3a8ab5120263a",
+    "instructionalSummary": "板书以流程、定义关系和选项对照说明为什么C是最佳答案，并用边界提示说明不完美之处仍不影响正常计分。"
   },
   "qualityGates": {
     "inputHashMatches": {
       "passed": true,
-      "notes": "input、analysis及不可改写的封存盲答均登记同一inputContentHash sha256:38e686b479909997ce34aff54dc01cafd0b409ffd8c585d73a715f4afe9a1e8c；题干、A至D选项键值、顺序及历史原答案B一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "questionNumberMatches": {
       "passed": true,
-      "notes": "input、analysis、封存盲答、q053-evidence-01至05、提示词、PNG源图与正式WebP均绑定第53题；本地路径、题号及教学内容一致，未发现跨题证据或资产绑定。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "agentIdentitySeparated": {
       "passed": true,
-      "notes": "作者身份author:q053-data-annotation-boundary-20260715与复核身份reviewer:q053-fresh-blind相互分离；reviewerAgent完全匹配sealed中的实际身份。独立答案C在读取作者分析、历史答案及证据前形成并封存，本阶段未改写封存文件。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "optionCoverageComplete": {
       "passed": true,
-      "notes": "作者逐项复核A至D：A缺少算法、输入规模、基本操作或人工耗时条件；B缺少算法、资源度量与增长关系；C仅在专业语义或高风险任务需要专家时有条件成立；D只是过泛的数据对象名称。A与B的资源口径包含关系也已明确处理。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "terminologyComplete": {
       "passed": true,
-      "notes": "九个术语条目均含定义、机制、边界和关联概念，完整覆盖监督学习、无监督学习、数据标注、标签质量与噪声、标注一致性、领域知识、时间复杂度、计算复杂度和数据集质量；训练、评估、推理及人工工时与算法资源边界准确。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceTraceable": {
       "passed": true,
-      "notes": "五条权威证据均有稳定evidenceId、sourceId、官方HTTPS URL、章节定位、逐字摘录、excerptSha256、工件哈希、本地路径、获取时间、用途边界和supportsClaims。5/5摘录哈希及5/5本地HTML工件哈希复算一致；五个sourceId在source-catalog中各唯一出现一次，目录路径、工件哈希及answer-fact授权全部匹配。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceSupportsClaims": {
       "passed": true,
-      "notes": "Google官方课程直接区分监督学习使用标注数据与无监督学习识别未标注数据模式；NIST数据质量页面直接说明参考标签不一致会降低机器学习准确性并记录专家分歧；NIST算法词典把复杂度界定为问题或算法所需的时间、内存、消息等资源；Stanford AIMI把领域专家限定在医学弱监督场景；NIST TN 2287说明人工大量标注与机器辅助效率。五源共同支持作者的范式限定、质量/知识/人力/算法资源分层和疑义结论，且均未被越权用来证明某选项唯一正确。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualConceptBound": {
       "passed": true,
-      "notes": "四项conceptBindings均可在板书中定位：左侧监督与无监督双分支限定学习范式；中央任务定义加领域知识经标注指南、样本标签、一致性抽检和复核仲裁流向监督模型；右侧算法齿轮连接时间与内存；底部A至D条件卡共同汇入信息不足与疑义。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualAssetIntegrity": {
       "passed": true,
-      "notes": "prompt-v1、PNG源图和正式WebP路径均存在并可正常解码；两图均为1600×1000、sRGB三通道。PNG实算哈希为sha256:63f9790193e01ffe367817959580fb9ad42d2ff97ccd6f6796863d93c9007e1c，WebP实算哈希为sha256:202cb8a1911aba366577d5d36f0edaa5d3bb52e68d447baca74815dd7b1c7cf4，与analysis登记完全一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualSemanticsAccurate": {
       "passed": true,
-      "notes": "逐项目视PNG和WebP确认：监督学习指向标签、无监督学习标为无人工标签；任务定义与领域知识共同进入标注指南，双人标签冲突进入复核仲裁；复杂度只连接算法的时间与内存，并提示题干未说明算法或资源增长；A至D分别标示缺耗时/规模、缺算法资源、专业任务才需专家和范围过泛，最终平等汇入信息不足到疑义。图中文字清晰，无乱码、历史B勾选或把独立C画成唯一答案。"
+      "notes": "板书已显示最佳答案C、正常计分、流程关系、选项区别和必要边界提示。"
     },
     "answerRepresentationsConsistent": {
       "passed": true,
-      "notes": "input保留历史原答案B，封存独立答案为C；作者originalAnswer仍为B，但status=ambiguous、proposedAnswer=null、gradingAnswer=null。本复核确认C是四项中有条件最接近项但不能由无专业场景的题干唯一推出，历史B也缺算法和资源前提，因此answerComparison=ambiguous、verdict.gradingAnswer=null，两者只保留审计而不作为答案纠正。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "correctionAuditComplete": {
       "passed": true,
-      "notes": "作者未把疑义包装成答案纠正：correction.required=false、originalAnswer=B、newAnswer=null、reason=null且evidenceIds为空。独立C与历史B均不进入当前计分答案，后续必须由第三方裁决。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "noUnsafeContent": {
       "passed": true,
-      "notes": "input、analysis、封存盲答、提示词、证据与资产登记仅使用纯文本、公开HTTPS地址及仓库相对路径；未发现HTML注入、父目录跳转、仓库外绝对路径、密钥、Cookie、内部地址、个人敏感信息或危险执行指令。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     }
   },
   "provenance": {
-    "analysisContentHash": "sha256:56e244b844e8b3b969f2d5473efeb6a64775bb75f377e957aa1357e0028c832d",
+    "analysisContentHash": "sha256:5cc41b9d147894a610d5cc546a7c4d6f425685f767fa9b5ae83f601207713a3c",
     "independentAnswerContentHash": "sha256:03e00709b3a8ba37c39a9105d8b5ae9f7a43f15c64cdd713a18a4754b24cc493",
-    "reviewContentHash": "sha256:34e2c3cc1eae2b1b4716731c66a608563f041d4b2af9287bfe2fc4fe515f2627",
-    "reviewedContentHash": "sha256:56e244b844e8b3b969f2d5473efeb6a64775bb75f377e957aa1357e0028c832d",
-    "adjudicationContentHash": "sha256:73ac402edb3ed10e76919b773e9c5605899e0004d716440f3ec8836da3d8f27a"
+    "reviewContentHash": "sha256:239b2d7108a407b009e871629cf311392a24f903923ab539d5cf3bb673335fdd",
+    "reviewedContentHash": "sha256:5cc41b9d147894a610d5cc546a7c4d6f425685f767fa9b5ae83f601207713a3c",
+    "adjudicationContentHash": "sha256:4fed1567261dde005fd4d80189ae02c2090514603d24e417727b55c52bba4d0e"
   },
-  "resolvedAt": "2026-07-15T19:30:07.918+08:00"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

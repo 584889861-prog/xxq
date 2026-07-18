@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 158,
+  "inputContentHash": "sha256:b8f3f0fe1896862311f72fa55ba550ffad7afbe974a751d57af9d8abc441f04f",
+  "authorAgent": "author:q158-annotation-role-boundary",
+  "reviewerAgent": "reviewer:q158-blind",
+  "adjudicatorAgent": "adjudicator:q158-third-party",
+  "analysisContentHash": "sha256:a383e33fb289369ff8c399f89c4ea93dbdd2596b384a8dae9b814c4ea61003b2",
+  "reviewContentHash": "sha256:599bc09155b25f6c151e79789a35f10959aad8f49637844ec19de0687a28d7ad",
+  "issueSummary": "历史答案把客户理解为提供需求和验收标准的数据需求方而选C；盲审按‘谁按照规范执行’理解为数据标注员而选A。国家标准另设标注管理方负责需求分析和规则优化，题面缺少这一角色且未定义日常词语映射。",
+  "competingAnswers": [
+    {"role": "source", "answer": "C", "rationale": "历史题库登记C，可推测其预期客户是业务需求和规范来源，但不可变输入未提供该术语映射或原始教材定义。"},
+    {"role": "author", "answer": null, "rationale": "作者核验标准角色链后将proposedAnswer与gradingAnswer置空：客户并未被标准直接定义为数据需求方，项目负责人也未被定义为标注管理方。"},
+    {"role": "reviewer", "answer": "A", "rationale": "盲审按题干‘执行规范’的直接执行角色选择数据标注员；标准也直接规定标注方严格按任务要求执行。"}
+  ],
+  "decision": {
+    "status": "ambiguous",
+    "originalAnswer": "C",
+    "finalAnswer": null,
+    "gradingAnswer": null,
+    "correction": {"required": false, "originalAnswer": "C", "newAnswer": null, "reason": null, "evidenceIds": []},
+    "rationale": "国家数据局案例证明需求方输出需求文档后才进入计划、标注和质检；国家标准征求意见稿把数据需求方、标注管理方和数据标注方分列，规定需求方明确需求和验收标准、管理方沟通并优化规则、标注方严格执行。由此可知真实流程至少有三层。题面却只给客户、项目负责人、数据标注员和采集人员，既未说明客户是否等同数据需求方，也未说明项目负责人是否等同标注管理方；‘按照谁的执行规范’还可分别指向规范来源或执行者。C和A都存在合理口径，无法形成唯一答案，故保留历史C但不计分。"
+  },
+  "adjudicationGates": {
+    "agentIdentitySeparated": true,
+    "evidenceSufficient": true,
+    "questionHasUniqueAnswer": false,
+    "correctionAuditComplete": true
+  },
+  "resolvedAt": "2026-07-16T15:50:00.000Z"
+}

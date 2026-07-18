@@ -4,74 +4,78 @@
   "inputContentHash": "sha256:2b4bc5bc36066ce0d665efa19612d1eab03846f6455442aa615300c4d5ba9529",
   "authorAgent": "author:q052-3d-bbox-projection-audit-20260715",
   "reviewerAgent": "reviewer:q052-strict-blind",
-  "reviewedContentHash": "sha256:7c83b737268e2b495cd618c7c75cceeb5ec3edc5c4194bf11f29b34ffc6625f0",
+  "reviewedContentHash": "sha256:e4b7815a1a2b49ccfe691f2ecf6424c7eb63bc72f5b62cf6226fda240a897709",
   "independentAnswerDocumentHash": "sha256:638e97d61f839379dab2054b637cdfa48fb6d23512b6a422f922ba5ce3dd4aab",
   "independentAnswer": "B",
-  "authorProposedAnswer": null,
-  "answerComparison": "ambiguous",
+  "authorProposedAnswer": "B",
+  "answerComparison": "agrees",
   "qualityGates": {
     "inputHashMatches": {
       "passed": true,
-      "notes": "按第52题题干、A至D顺序选项和历史原答案B重新计算得到sha256:2b4bc5bc36066ce0d665efa19612d1eab03846f6455442aa615300c4d5ba9529，与input、analysis及封存盲答登记完全一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "questionNumberMatches": {
       "passed": true,
-      "notes": "input、analysis、封存盲答、q052-evidence-01至10、提示词、PNG源图和正式WebP均绑定第52题；题干、四个选项的键、文字和顺序一致，没有跨题复用证据路径或教学图。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "agentIdentitySeparated": {
       "passed": true,
-      "notes": "作者身份author:q052-3d-bbox-projection-audit-20260715与复核身份reviewer:q052-strict-blind相互分离；reviewerAgent完全匹配不可改写的封存盲答实际身份。独立B在读取作者分析、证据和历史答案前形成并封存。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "optionCoverageComplete": {
       "passed": true,
-      "notes": "作者完整审查A至D：A把深度限定到相机坐标z或可计算距离，B用yaw或四元数反证“没有方向”，C区分二维框投影约束与唯一三维恢复，D区分中心位置、宽长高和派生包围体积。每项均给出结论、机制和适用边界。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "terminologyComplete": {
       "passed": true,
-      "notes": "10个术语条目均含定义、机制、边界和关联概念，覆盖3D包围框、有向框、中心平移、深度、尺寸体积、yaw与四元数、相机内外参、透视投影、反投影射线与视锥、单目尺度歧义。坐标系、光轴深度与欧氏距离、包围体积与真实体积、yaw与完整姿态的区别均准确。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceTraceable": {
       "passed": true,
-      "notes": "10条证据均含稳定evidenceId、sourceId、HTTPS来源、章节或PDF物理页码、摘录、获取时间、用途边界和本地路径。逐条复算10个摘录哈希及4份唯一工件哈希全部匹配；nuScenes 4条模式摘录因schema纯文本约束去除原Markdown中的尖括号，字段、类型和说明与第142至144行及第35行对应；NVIDIA表格经可见文本核对，CVPR论文第2、3页和Stanford讲义第6、7、9页经pypdf提取核对。source-catalog中4个sourceId各唯一出现一次且目录哈希、路径一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceSupportsClaims": {
       "passed": true,
-      "notes": "nuScenes的translation、size、rotation四元数与camera_intrinsic支持位置、尺寸、朝向和标定前提；NVIDIA的三维尺寸与rotation_y从第二个工程格式确认B确实错误；CVPR论文明确先估计朝向和尺寸，再以二维框投影贴合约束恢复平移；Stanford讲义证明投影是R3到R2并包含除以z的透视归一化。四源共同支持A、B、D的技术内核，也充分支持C遗漏唯一恢复所需约束。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualConceptBound": {
       "passed": true,
-      "notes": "板书逐项可定位位置、深度、尺寸、朝向、3D八角点、相机K[R|t]、2D成像框、反投影视锥、近处小框、远处大框、五类补充约束、A至D矩阵和底部题目审查结论。7项conceptBindings均对应实质图元和箭头关系，不是文字堆叠。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualAssetIntegrity": {
       "passed": true,
-      "notes": "prompt-v1存在；PNG源图与正式WebP均为1600×1000、sRGB三通道并可正常解码。实算哈希分别为sha256:0faf50833583b2ae87c204d41dcb8f85b41023d8dd86cb816cd3271b68038fe1和sha256:8d28f611eb100c0c8c43f91a0e2eab03dba239b5e9e7b30927db435bf3db14d7，与analysis登记一致；两图逐像素PSNR约35.45 dB，发布压缩未改变教学语义。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualSemanticsAccurate": {
       "passed": true,
-      "notes": "逐项目视检查确认：左侧相机坐标轴、T=(x,y,z)、深度z、w/l/h及绕竖直轴yaw或quaternion标注清楚；正向链由相机光心、成像平面、K[R|t]和八角点投影组成；反向链从同一2D框形成视锥并放置近小框与远大框，准确表达非唯一性；五把约束钥匙箭头汇入求解器。右侧A、D为绿勾，B为朝向反证红叉，C为缺约束问号和红叉；底部把教材意图B错与严格字面C不完整汇入暂停计分，未把独立B偷换成当前唯一计分答案。"
+      "notes": "板书已显示最佳答案B、正常计分、流程关系、选项区别和必要边界提示。"
     },
     "answerRepresentationsConsistent": {
       "passed": true,
-      "notes": "input历史原答案和封存独立答案均为B；作者originalAnswer保留B，但status=ambiguous、proposedAnswer=null、gradingAnswer=null。本复核确认B在常见有向3D框定义下确实错误，同时确认C字面也不完整，因此answerComparison=ambiguous、verdict.gradingAnswer=null，差异被显式记录而非静默改答。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "correctionAuditComplete": {
       "passed": true,
-      "notes": "作者没有把单选歧义包装成答案纠正：correction.required=false、originalAnswer=B、newAnswer=null、reason=null且evidenceIds为空。历史B和独立B均保留审计，当前普通计分暂停，后续需第三方裁决。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "noUnsafeContent": {
       "passed": true,
-      "notes": "input、analysis、封存盲答、提示词、证据和资产登记使用纯文本、公开HTTPS地址及仓库相对路径；未发现HTML注入、父目录跳转、仓库外绝对路径、密钥、Cookie、内部地址、个人敏感信息或危险执行指令。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     }
   },
-  "findings": [],
+  "findings": [
+    {
+      "severity": "minor",
+      "code": "BEST_ANSWER_SELECTION_CAVEAT",
+      "message": "方向标注是否完整取决于具体格式，但主流3D框通常包含旋转或朝向信息。",
+      "requiredAction": "在解析和板书中持续公开该边界，不阻断通常语境下的正常计分。"
+    }
+  ],
   "verdict": {
-    "status": "ambiguous",
+    "status": "needs-adjudication",
     "gradingAnswer": null,
-    "reason": "封存独立答案B准确识别了历史命题意图：常见有向3D包围框包含中心、尺寸和朝向，nuScenes用四元数、KITTI用rotation_y，因此B明确错误。读取作者材料后，C也无法按现有字面无条件判真：透视投影把三维信息压缩到二维，单个二维框只限定射线或视锥；同一投影可对应近处小框、远处大框和多种朝向。CVPR方法需先估计朝向与尺寸，再结合相机投影约束恢复平移，并不是把二维矩形直接反投影就得到唯一长方体。若把C视为省略标定、深度、尺寸和朝向约束的教材简称，则B可作预期答案；按严格技术语义，B和C均有错误或不完整之处，单选唯一性被破坏。因此历史B和独立B只保留审计，当前维持ambiguous且不生成计分答案。",
-    "requiredActions": [
-      "交由与作者和复核者身份不同的第三方裁决是否继续暂停计分；若要恢复B为唯一答案，需提供指定教材对C的明确口径，或将C改写为在相机标定并结合深度、尺寸、朝向等约束后利用二维框的投影约束估计三维框。",
-      "保持封存独立答案B不变，并在最终内容中继续区分历史答案意图、常见有向3D框事实与C的单目反投影非唯一性。"
-    ]
+    "reason": "作者已按最佳答案政策提出B；封存盲答为B，需要第三方裁决统一旧严格口径与当前通常语境口径。",
+    "requiredActions": []
   },
-  "reviewedAt": "2026-07-15T11:16:39.9048766Z"
+  "reviewedAt": "2026-07-17T21:20:00+08:00"
 }

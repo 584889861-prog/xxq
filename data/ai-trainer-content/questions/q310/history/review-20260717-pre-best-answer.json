@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 310,
+  "inputContentHash": "sha256:461388d7fc0f332986dc9d0d5a677289c5e530279af152121411b07a95352985",
+  "authorAgent": "author:author-q310-craftsman-spirit",
+  "reviewerAgent": "reviewer:q310_blind_20260714",
+  "reviewedContentHash": "sha256:7e940fe8bd093bf95495542c161e4899e160266202d59b65ff2d393d19eaca0e",
+  "independentAnswerDocumentHash": "sha256:387902341b5eb5d0b9bc5f5bf80cede0915cc9bc63f79bec6d6b82674a0e7e89",
+  "independentAnswer": "AD",
+  "authorProposedAnswer": null,
+  "answerComparison": "ambiguous",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "按正式 input.json 的题干、选项和原答案重新计算，得到 sha256:461388d7fc0f332986dc9d0d5a677289c5e530279af152121411b07a95352985，与输入、作者 analysis 和封存盲答三处一致；正式题干确为“工匠精神包含着以下方面。（ ）”，不是任务转述的“核心是”。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "input.json、analysis.json 和 reviewer-independent-answer.json 的题号均为 310，目录 q310 与题号一致。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者为 author:author-q310-craftsman-spirit，复核者为 reviewer:q310_blind_20260714，身份前缀和实例均不同；盲答在读取作者 analysis 前已封存。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "作者逐项覆盖 A 敬业、B 无私、C 和蔼、D 专注、E 乐于助人，键集合与顺序均完整且无重复；A、B 按口径区分，D 为各口径稳定项，C、E 的相邻职业道德边界也已说明。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "已核对工匠精神、敬业、专注、无私奉献、精益求精、职业道德 6 个术语；每项均包含定义、机制、边界和相关概念，并明确“无私”与“无私奉献”、一般职业道德与工匠精神核心的外延差异。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "5 条 answer-fact 均能追溯到 source-catalog 中 status=available 且允许 answer-fact 的公开来源；广州政府、吉林人社、全国哲学社会科学工作办公室和中国教育干部网络学院页面当前均可访问，5 个 excerptSha256 重新计算后全部匹配。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "证据形成可复核但不唯一的三套口径：广州职业伦理四要素直接支持 AD；吉林人社转载访谈与职业教育文章的三层模型支持爱岗敬业、无私奉献和持续专注，对应 ABD；十六字核心内涵在现有选项中最直接对应 D。边界证据也足以排除把 C、E 当作直接工匠精神要素。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "5 个 conceptBindings 分别绑定三种定义口径、敬业—专注—精益—创新关系、A 至 E 边界、疑义判定流程以及“无私”与“无私奉献”的边界；实际板书中均有对应实体、层级、矩阵或箭头。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "teaching-source.png 与发布 WebP 均存在并可正常解码；重新计算的源图哈希为 sha256:cc412a2a5f39425074b2b1c5e32ffd0a5cad98ebd705315d10ce247d32c2a075，WebP 哈希为 sha256:df8780dc2261b7f3855d0159340a1a9d2eb09b4b9d91b72a61fd21b966d0b0f7，均与 analysis 记录一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "已目视核对源图和 WebP：三条定义分支保持独立，A、B 标为依口径成立，D 标为各口径稳定，C、E 标为不直接，底部结论为“口径冲突：暂停计分”；没有将 AD、ABD 或 BD标成唯一正确答案。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "输入原答案 BD、封存盲答 AD 与作者 proposedAnswer=null 的实质差异被如实保留；作者状态和计分答案均为 ambiguous/null，本复核使用 answerComparison=ambiguous、gradingAnswer=null，没有静默覆盖任何一方答案。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者已记录 originalAnswer=BD，并因无法形成唯一新答案将 proposedAnswer、gradingAnswer 和 correction.newAnswer 保持为 null，correction.required=false；这符合疑义题不先行改写计分答案、交第三代理裁决的审计语义。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "分析仅使用公开 HTTPS 来源和仓库内相对资产路径，未包含密钥、Cookie、内部凭据、可执行注入、危险本地路径或不安全 HTML。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "ambiguous",
+    "gradingAnswer": null,
+    "reason": "正式不可变输入的题干是“工匠精神包含着以下方面”，未指定定义来源或层级。盲答 AD 在广州市人社职业伦理四要素口径下成立；作者随后提供的吉林人社转载专家访谈和国家教育行政学院主办平台文章又明确存在同时包含爱岗敬业、无私奉献、持续专注的三层模型，对应 ABD；十六字核心内涵在给定选项中最直接只对应 D。B 虽被截短为“无私”，但权威职业教育材料确有“无私奉献”这一扩展思想层，不能在没有口径限定时无条件排除。原答案 BD 同样无法成立，因为所有直接支持 B 的三层证据也明确支持 A。现有证据足以否定普通计分的确定性，但不足以在 AD、ABD 与严格核心口径之间选出唯一集合。",
+    "requiredActions": [
+      "交由与作者、复核者均不同的第三代理裁决：明确采用的定义口径并决定修订题干与答案，或维持疑义状态、gradingAnswer=null 并暂停计分。"
+    ]
+  },
+  "reviewedAt": "2026-07-13T17:22:45.988Z"
+}

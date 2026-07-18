@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 225,
+  "inputContentHash": "sha256:242913356f77517f17241e88960ddde967111c113fd533ac1b565fe527b829b2",
+  "authorAgent": "author:q225-human-data-pipeline",
+  "classification": {
+    "chapter": "数据采集清洗与标注",
+    "knowledgePoint": "AI数据生产中的人工参与和人机协同",
+    "secondaryChapter": "采集、清洗、标注与质量闭环",
+    "difficulty": "容易",
+    "tags": ["数据采集", "数据清洗", "数据标注", "人工在环", "质量控制", "自动化辅助"]
+  },
+  "answerDecision": {
+    "originalAnswer": "D",
+    "proposedAnswer": "D",
+    "gradingAnswer": "D",
+    "status": "confirmed",
+    "reason": "AI数据进入训练前通常要经历采集、清洗和标注。工具可以连接数据源、批量去重或预标注，但人员仍需定义来源与合规边界、制定清洗规则、判断异常、确认或修正标签并承担质检责任。因此A、B、C都有人工参与或监督，D“以上都对”是最佳答案。",
+    "selectionCaveat": "“需要人工”不等于每个样本都必须纯手工处理；自动化可承担批量执行，但目标、规则、边界判断、复核和责任闭环仍需要人。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "D",
+      "newAnswer": "D",
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "识别AI数据生产的三类人工职责：采集阶段定来源与授权，清洗阶段定规则与判异常，标注阶段定语义并复核标签。",
+    "reasoningSteps": [
+      "数据采集不是简单下载文件。人工要确定业务目标、数据来源、采样范围、授权与隐私边界，并检查采集结果是否覆盖需求。",
+      "数据清洗可以用脚本完成去重、格式转换、缺失检测和异常筛查，但规则阈值、真实异常与业务例外需要人员判断和抽检。",
+      "数据标注可由模型先给建议标签，人工仍需按规范确认、修正低置信度样本、处理边界案例并参加质检或仲裁。",
+      "三阶段都能自动化一部分，却都存在不可省略的人工决策或监督角色，所以A、B、C均成立。",
+      "单选题中D把三个正确分项合并，是唯一完整答案。"
+    ],
+    "terminology": [
+      {
+        "term": "数据采集",
+        "definition": "从传感器、业务系统、文件或公开来源取得满足任务需要的原始数据。",
+        "mechanism": "先定义目标和采样方案，再通过接口、设备或工具收集，并记录来源、时间、授权和质量元数据。",
+        "boundary": "能自动抓取不代表可以任意收集；隐私、著作权、授权、代表性和数据最小化仍需人工治理。",
+        "relatedConcepts": ["采样偏差", "数据授权", "数据血缘", "合规"]
+      },
+      {
+        "term": "数据清洗",
+        "definition": "发现并处理重复、缺失、错误、异常、格式不一致或与任务无关的数据。",
+        "mechanism": "脚本执行规则，人员设计规则并复核异常，必要时回溯数据源或保留例外。",
+        "boundary": "异常值不一定是错误；盲目删除稀有样本可能破坏真实分布或少数群体覆盖。",
+        "relatedConcepts": ["去重", "缺失值", "异常检测", "数据质量"]
+      },
+      {
+        "term": "数据标注",
+        "definition": "依据统一规范为数据赋予类别、位置、关系、转写或其他监督信号。",
+        "mechanism": "人工标注或模型预标注后人工确认，质检与仲裁保证标签一致、准确和可追溯。",
+        "boundary": "标签不是数据的天然真值；任务定义、人员理解和规则偏差都可能影响结果。",
+        "relatedConcepts": ["标签体系", "预标注", "双标", "仲裁"]
+      },
+      {
+        "term": "人工在环（Human-in-the-loop）",
+        "definition": "把人的判断、复核或决策嵌入自动化系统流程的协同方式。",
+        "mechanism": "系统处理高置信度常规样本，把低置信度、异常或高风险样本交给人，再将结论回流更新规则或模型。",
+        "boundary": "人工在环不是所有步骤都人工，也不是仅在最后签字；人应在真正需要判断和担责的位置介入。",
+        "relatedConcepts": ["主动学习", "置信度阈值", "人工复核", "反馈闭环"]
+      },
+      {
+        "term": "质量闭环",
+        "definition": "从规则、执行、检查、问题定位到修正和再次验证的持续改进链。",
+        "mechanism": "抽检或全检发现缺陷，记录原因，修正规则与数据，再复验并追踪同类历史样本。",
+        "boundary": "一次通过不能保证后续数据持续合格；来源变化和模型迭代都可能带来新问题。",
+        "relatedConcepts": ["质检", "错误分析", "规则版本", "可追溯"]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "本题是单选并有“以上都对”；采集阶段需要人工定义来源、范围、授权、合规和验收，A本身正确但不完整。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "清洗脚本只执行已给规则，异常判断、规则设计和抽检仍需人工，B本身正确但不完整。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "标注可被模型辅助，但标签规范、边界案例、复核和仲裁仍需人工，C本身正确但不完整。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "correct",
+        "reason": "A、B、C三类工作都存在人工参与或监督，D完整汇总三项，是唯一最佳答案。"
+      }
+    ],
+    "relatedKnowledgePoints": ["数据生命周期", "数据治理", "隐私保护", "采样偏差", "异常值", "预标注", "主动学习", "标签噪声", "质检与仲裁", "模型反馈"],
+    "commonPitfalls": [
+      "把“工具可自动执行”误解为“不再需要人工”。",
+      "认为采集只需抓取，不必审查授权、代表性和隐私。",
+      "按统一阈值删除所有异常，误伤稀有但真实的数据。",
+      "把模型预标注直接当成最终真值。",
+      "只做末端抽检，不把问题反馈到规则和历史数据。"
+    ],
+    "memoryAid": "采集定边界，清洗定规则，标注定语义；工具跑批量，人来判断与担责。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q225-evidence-01",
+      "sourceId": "mohrss-ai-trainer-standard-2021",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.mohrss.gov.cn/xxgk2020/fdzdgknr/rcrs_4225/jnrc/202112/W020211227626977039770.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 5,
+        "sectionTitle": "3.1 五级/初级工 — 1.1 业务数据采集"
+      },
+      "excerpt": "能够利用设备、工具等完成原始业务数据采集。",
+      "excerptSha256": "sha256:a84bbbbf4d70a59bdae326b08a9275bed14967437d15c17e1983ed01db34fcd7",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T04:08:00+08:00",
+      "usageBoundary": "职业标准证明采集属于人工智能训练师技能职责；不表示所有数据必须逐条手工采集。",
+      "supportsClaims": ["A数据采集需要人工参与或监督", "采集可使用设备和工具"]
+    },
+    {
+      "evidenceId": "q225-evidence-02",
+      "sourceId": "mohrss-ai-trainer-standard-2021",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.mohrss.gov.cn/xxgk2020/fdzdgknr/rcrs_4225/jnrc/202112/W020211227626977039770.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 5,
+        "sectionTitle": "3.1 五级/初级工 — 2.1 原始数据清洗与标注"
+      },
+      "excerpt": "能够根据标注规范和要求，完成对文本、视觉、语音数据清洗；能够根据标注规范和要求，完成文本、视觉、语音数据标注。",
+      "excerptSha256": "sha256:389fe45cd38c744eaaf0d518c858c39f763461d3adf975deddbb20bbaafafd03",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T04:08:00+08:00",
+      "usageBoundary": "职业标准直接列出清洗和标注技能职责；自动化可以辅助执行，但不据此宣称每个样本必须全手工。",
+      "supportsClaims": ["B数据清洗需要人工职责", "C做标签需要人工职责", "D以上都对"]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "采集—清洗—标注数据生产线",
+        "teachingPurpose": "建立三类工作在训练前的顺序和输入输出。",
+        "visualElement": "业务目标到采集、清洗、标注、质检、训练的横向数据流。"
+      },
+      {
+        "concept": "人机分工",
+        "teachingPurpose": "看清工具批处理和人工判断并不是二选一。",
+        "visualElement": "每个阶段的人物栏与自动化工具栏，以及底部错误/正确做法对比。"
+      },
+      {
+        "concept": "人工在环反馈",
+        "teachingPurpose": "理解低置信度样本怎样触发复核、规则更新和回流。",
+        "visualElement": "低置信度→人工复核→规则更新→回流生产线的绿色闭环。"
+      },
+      {
+        "concept": "以上都对",
+        "teachingPurpose": "先确认A/B/C各自成立，再汇总到单选D。",
+        "visualElement": "三张绿色分项卡共同指向D大绿框。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.mohrss.gov.cn/xxgk2020/fdzdgknr/rcrs_4225/jnrc/202112/W020211227626977039770.pdf",
+          "decision": "rejected",
+          "reason": "职业标准可直接证明三类技能职责，但没有同屏展示人机双轨分工、低置信度回流和四选项汇总。"
+        }
+      ],
+      "rejectionSummary": "官方职业标准承担事实证据，另生成数据生产线、人机协同和反馈闭环的原创板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q225/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q225/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:08c01aab21eceb81769c2f12805dc516bfe0f54f0c47fcc76deacd6c1bd1dea3",
+      "requiredStructures": ["flow", "process", "comparison", "entities", "data-relationship", "relationships", "arrows"]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q225-teaching.webp",
+    "publishedWebpSha256": "sha256:e52c8bd993c3777dc281f568eb22126584c5ecd3a284076c897b5694870ddd6b",
+    "instructionalSummary": "用采集、清洗、标注的人机双轨生产线和人工在环反馈，说明三类工作都有人参与或监督，D完整汇总。"
+  },
+  "createdAt": "2026-07-18T04:20:00+08:00"
+}

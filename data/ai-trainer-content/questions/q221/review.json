@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 221,
+  "inputContentHash": "sha256:d0a6f9b046157f76d9c82c97d3b6995d4505c70c10272ac8a0f3004b4bcb4175",
+  "authorAgent": "author:q221-intermediate-standard-conflict",
+  "reviewerAgent": "reviewer:q221-blind",
+  "reviewedContentHash": "sha256:c50797b273c233bae4ce6d88c120a68e5aa9214209b59e7666473193e0173451",
+  "independentAnswerDocumentHash": "sha256:8508e3ad16fc1b0344faa28db99b9044d887b5b2821073aed976a9449a1ecca2",
+  "independentAnswer": "D",
+  "authorProposedAnswer": "D",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "AI 500题库、作者稿与封存盲答均绑定第221题输入哈希。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "题号、题干、题型、全部选项和历史答案已逐项核对。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者与封存盲审复核身份不同，盲审声明未读取作者分析。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "全部选项均有结论和具体理由，最佳计分答案为D。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "专业名词均包含定义、机制、边界与关联概念。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "证据均登记来源ID、HTTPS URL、定位、短摘录、哈希、获取时间与使用边界。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "证据支持核心事实；教材化概括和非标准原句均已明确限制使用边界。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书概念绑定到可见实体、流程、关系、对比和箭头，不是文字海报。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "源图sha256:927515984f246c69273b6faa208756ba6188a75e8ac084e914c43c2b90985c46与WebPsha256:11d655e895d5d4d723437296fd2949d0054c5d5405a5c14b43286f6ffd9b59be均已实算并匹配声明。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "板书显示最佳答案D、正常计分，并在需要时同屏展示不完美提示。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "历史答案、作者答案、封存盲答与计分答案均为D。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "当前结论维持历史答案，correction.required=false且未伪造纠错原因或证据。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "内容仅含教学知识、受限HTTPS来源和仓库相对路径，无HTML、秘密信息或不安全载荷。"
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "code": "TEAM_MANAGEMENT_CURRICULUM_CAVEAT",
+      "message": "⑤团队管理可作为题库岗位扩展理解，但不是国家四级/中级工标准的逐字要求。",
+      "requiredAction": "保留selectionCaveat和板书橙色边界，不把⑤冒充国家标准原句。"
+    }
+  ],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "D",
+    "reason": "题库通常岗位口径下，D是唯一排除业务开发的最佳组合；⑤不是国家标准原句已作为不完美提示公开。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-17T20:37:00+08:00"
+}

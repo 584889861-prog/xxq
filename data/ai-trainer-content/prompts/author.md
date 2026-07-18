@@ -31,7 +31,7 @@
 
 ## 纠错规则
 
-若认为参考答案错误，状态设为 `corrected`，`correction.required=true`，并明确写出原答案、新答案、修正原因和依据的证据 ID；`proposedAnswer` 与 `gradingAnswer` 必须相同且不同于原答案。确认原答案时状态为 `confirmed`，两份答案都必须等于原答案且 `correction.required=false`。证据不足、题干缺条件、存在两个合理答案或选项不完整时，状态设为 `ambiguous`，`proposedAnswer`、`gradingAnswer` 和 `correction.newAnswer` 均为 `null`，`correction.required=false`；不得用纠错记录伪装成已批准答案，也不得为了完成任务强行给唯一答案。
+若认为参考答案错误，状态设为 `corrected`，`correction.required=true`，并明确写出原答案、新答案、修正原因和依据的证据 ID；`proposedAnswer` 与 `gradingAnswer` 必须相同且不同于原答案。确认原答案时状态为 `confirmed`，两份答案都必须等于原答案且 `correction.required=false`。题干未声明特殊条件时一律按通常、主流、现代实践选择最常规、最通用的最佳答案；罕见反例、技术边角和不影响命题意图的绝对词只写入可选的 `selectionCaveat`，说明“答案可计分但表述并不完美”。只有在通常语境下仍有多个选项同等成立、选项缺失或没有任何可选答案时，才设为 `ambiguous`，并令 `proposedAnswer`、`gradingAnswer` 和 `correction.newAnswer` 均为 `null`、`correction.required=false`；不得用纠错记录伪装成已批准答案，也不得为了完成任务强行给唯一答案。
 
 ## 输出自检
 

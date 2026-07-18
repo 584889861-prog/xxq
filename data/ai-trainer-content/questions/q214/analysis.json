@@ -12,11 +12,12 @@
   },
   "answerDecision": {
     "originalAnswer": "D",
-    "proposedAnswer": null,
-    "gradingAnswer": null,
-    "status": "ambiguous",
-    "reason": "Python官方I/O文档明确说明文件等后端原生由bytes组成，文本I/O通过编码/解码在bytes与str之间转换，而二进制I/O直接产生bytes、不自动做字符解码。D‘计算机只能识别文本文件’显然错误；但B声称二进制文件按‘二进制的编码方式’保存，既没有定义这种统一编码，也会与C‘数据以二进制编码存储’混淆。严格技术口径下B同样可判错，原题没有唯一计分答案；保留历史D但不改答、不计分。",
-    "correction": {"required": false, "originalAnswer": "D", "newAnswer": null, "reason": null, "evidenceIds": []}
+    "proposedAnswer": "D",
+    "gradingAnswer": "D",
+    "status": "confirmed",
+    "reason": "按计算机基础教材的通常二分口径，A说明文本文件通过字符编码解释，B用‘二进制编码’概括非文本字节格式，C说明文件底层以二进制数据承载；D‘计算机只能识别文本文件’直接否定计算机处理图像、音视频、压缩包和程序的能力，是唯一明显错误项，因此确认历史答案D并正常计分。",
+    "selectionCaveat": "B把不同二进制文件各自的格式规范笼统称为‘二进制编码’，严格技术术语并不精确；但在入门教材的文本文件/二进制文件二分语境中，它仍是可接受的概括，不应与D的明显事实错误并列判错。",
+    "correction": {"required": false, "originalAnswer": "D", "newAnswer": "D", "reason": null, "evidenceIds": []}
   },
   "explanation": {
     "examPoint": "文件系统保存的是字节；文本与二进制的区别主要在解释层，文本按字符编码解码，非文本按格式解析。",
@@ -25,8 +26,8 @@
       "文本文件约定用UTF-8、GBK等字符编码把Unicode字符映射为字节，文本流读取时自动解码为str。",
       "二进制I/O保持原始bytes，不自动做字符解码或换行转换，再交给PNG解析器、音视频codec、解压器或程序加载器解释。",
       "同一字节序列使用不同编码或格式解析器会得到不同语义；用错误字符编码会乱码，把PNG当文本会解码失败或产生无意义字符。",
-      "A和C抓住字符编码与底层二进制存储；B把‘按特定文件格式组织bytes’误写成没有定义的统一‘二进制编码’，严格口径下也不成立。",
-      "D否定了计算机对所有非文本数据的处理能力，与实际I/O和格式解析机制直接矛盾；B与D都可判错，因此保留历史D但原题不唯一计分。"
+      "A和C抓住字符编码与底层二进制存储；B的‘二进制编码’不是严谨统一术语，准确说法应是各文件按自己的格式规范组织bytes，但入门题通常把它作为二进制文件的概括。",
+      "D否定了计算机对所有非文本数据的处理能力，与实际I/O和格式解析机制直接矛盾；按最常规、最通用的教材语境，D是最佳错误项并正常计分。"
     ],
     "terminology": [
       {"term": "文本文件", "definition": "字节按某种字符编码解释后形成字符序列的文件。", "mechanism": "写入时encode(str→bytes)，读取时decode(bytes→str)，还可能进行换行转换。", "boundary": "文本文件不等于只含ASCII，也不保证自动识别正确编码。", "relatedConcepts": ["Unicode", "UTF-8", "GBK", "newline", "str"]},
@@ -35,14 +36,14 @@
       {"term": "格式解析器", "definition": "根据特定文件规范把原始字节转换为图像、音频、对象或机器指令等结构。", "mechanism": "先检查文件签名和头部，再按长度、块、索引和校验规则读取。", "boundary": "计算机‘识别’文件不是理解任意字节，而是需要匹配格式和安全验证。", "relatedConcepts": ["file signature", "decoder", "loader", "validation", "bounds checking"]}
     ],
     "optionAnalyses": [
-      {"optionKey": "A", "conclusion": "correct", "reason": "文本文件通过字符编码在字符和字节之间映射，官方Text I/O也明确执行encoding/decoding。"},
-      {"optionKey": "B", "conclusion": "incorrect", "reason": "不存在所有二进制文件共享的统一‘二进制编码’；准确说法应是各文件按自己的格式规范组织bytes，因此严格口径下B也可判错。"},
-      {"optionKey": "C", "conclusion": "correct", "reason": "文件底层后端由bytes组成，而每个byte最终是bit序列。"},
-      {"optionKey": "D", "conclusion": "incorrect", "reason": "计算机可用解析器、codec和加载器处理图像、音视频、压缩包、程序等大量非文本文件。"}
+      {"optionKey": "A", "conclusion": "incorrect", "reason": "本题问错误项；文本文件确实通过字符编码在字符和字节之间映射，官方Text I/O也明确执行encoding/decoding，所以A不能选。"},
+      {"optionKey": "B", "conclusion": "partially-correct", "reason": "基础教材通常用‘二进制编码’概括二进制文件的字节组织，因此不是最佳错误项；严格说不同格式各有规范，不存在一种覆盖所有二进制文件的统一编码。"},
+      {"optionKey": "C", "conclusion": "incorrect", "reason": "本题问错误项；文件底层后端由bytes组成，而每个byte最终是bit序列，C的基础方向成立、不能选。"},
+      {"optionKey": "D", "conclusion": "correct", "reason": "计算机可用解析器、codec和加载器处理图像、音视频、压缩包、程序等大量非文本文件；D是唯一明显违背事实的最佳错误项。"}
     ],
     "relatedKnowledgePoints": ["Bit与Byte", "Unicode", "UTF-8", "文本模式", "二进制模式", "文件签名", "Magic Number", "解析器", "Codec", "乱码"],
-    "commonPitfalls": ["认为文本文件在磁盘上不是二进制位。", "把所有二进制文件看成同一种编码。", "用错误字符编码读取文本导致乱码。", "把改扩展名当成格式转换。", "对不可信二进制文件解析时忽略长度和边界检查。"],
-    "memoryAid": "磁盘都存bytes；文本靠字符解码，图片音视频靠格式解析。D明确错，B也缺少可定义的统一‘二进制编码’，所以原题不唯一。"
+    "commonPitfalls": ["认为文本文件在磁盘上不是二进制位。", "因B术语不够严谨就忽略D的明显事实错误。", "把所有二进制文件看成同一种编码。", "用错误字符编码读取文本导致乱码。", "把改扩展名当成格式转换。", "对不可信二进制文件解析时忽略长度和边界检查。"],
+    "memoryAid": "磁盘都存bytes；文本靠字符解码，图片音视频靠格式解析。B术语不完美，D事实明显错，所以选D。"
   },
   "evidence": [
     {"evidenceId": "q214-evidence-01", "sourceId": "python-io-text-binary-q214", "evidenceUse": "answer-fact", "sourceUrl": "https://docs.python.org/3/library/io.html", "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "Text I/O"}, "excerpt": "Text I/O expects and produces str objects.", "excerptSha256": "sha256:4d0ea97cd4ac82cd46e668b274ba8b6297e192f1280416a3f3be6e7a88a4355c", "sourceArtifactSha256": "sha256:8c231768b7f1b0afedb8e7b387b12d1ba279826d1d86f01162c95bb1974ea172", "localRelativePath": "data/ai-trainer-content/questions/q214/evidence/text-binary-file-boundary.txt", "retrievedAt": "2026-07-17T00:00:00Z", "usageBoundary": "Python I/O用于清晰展示通用文本/字节边界，不把Python对象类型当作操作系统唯一实现。", "supportsClaims": ["文本I/O面向字符字符串", "A描述字符编码方向合理"]},
@@ -56,14 +57,14 @@
       {"concept": "两种I/O", "teachingPurpose": "区分str编码解码与bytes原样处理。", "visualElement": "Text Mode和Binary Mode流程对照。"},
       {"concept": "错误解释", "teachingPurpose": "理解乱码和格式解析失败。", "visualElement": "错误字符集与PNG文本解码两条红色路径。"},
       {"concept": "多文件处理", "teachingPurpose": "直接反驳D。", "visualElement": "文本、图像、音频、视频、压缩包、程序与各自解释器树。"},
-      {"concept": "题目歧义", "teachingPurpose": "看出D明确错误之外，B的统一‘二进制编码’表述也不成立。", "visualElement": "底部B橙色警告、D红色错误和‘B、D均可判错’裁决框。"}
+      {"concept": "最佳答案边界", "teachingPurpose": "区分B的术语不严谨与D的事实错误。", "visualElement": "底部B橙色‘表述不完美’提示、D红色事实错误和‘最佳答案D，正常计分’结论框。"}
     ],
     "retrievalDecision": {"searched": true, "candidates": [{"sourceUrl": "https://docs.python.org/3/library/io.html", "decision": "rejected", "reason": "官方文档准确区分文本与二进制I/O，但没有多文件解释器、乱码和四项同屏关系。"}], "rejectionSummary": "官方语言文档用于机制证据，另生成字节分层、两类I/O、错误解析和多文件类型板书。"},
     "coursewareSource": null,
-    "generatedSource": {"promptVersion": "ai-board-v1", "promptRelativePath": "data/ai-trainer-content/questions/q214/visuals/prompt-v1.txt", "sourceAssetPath": "data/ai-trainer-content/questions/q214/visuals/teaching-source.png", "sourceAssetSha256": "sha256:32d090e0b26537395149f0bbcb6f744d5801a01e911094e7d98e77479b38f3e9", "requiredStructures": ["flow", "process", "comparison", "data-relationship", "relationships", "arrows"]},
+    "generatedSource": {"promptVersion": "ai-board-v1", "promptRelativePath": "data/ai-trainer-content/questions/q214/visuals/prompt-v1.txt", "sourceAssetPath": "data/ai-trainer-content/questions/q214/visuals/teaching-source.png", "sourceAssetSha256": "sha256:6f422e10ae8b8943f987a4f028bf6423d12a16b7ff300060a4ffca654174939b", "requiredStructures": ["flow", "process", "comparison", "data-relationship", "relationships", "arrows"]},
     "publishedWebpPath": "data/raw/images/ai-trainer-q214-teaching.webp",
-    "publishedWebpSha256": "sha256:d163258a76480422ee78906e1ddc826313f62752358e1a15453b33102aba69eb",
-    "instructionalSummary": "用文件系统字节、文本/二进制I/O分层和多类解析器证明D明确错误，同时以统一‘二进制编码’不存在说明B也可判错，原题不唯一计分。"
+    "publishedWebpSha256": "sha256:5eddf7f4bba6506bd6efb0cab078d26834dfa62665b623d732b67e4a1dd7bfcb",
+    "instructionalSummary": "用文件系统字节、文本/二进制I/O分层和多类解析器证明D明显错误，同时提示B的术语不够严谨但在入门二分语境中可接受，因此最佳答案为D。"
   },
   "createdAt": "2026-07-17T00:00:00Z"
 }

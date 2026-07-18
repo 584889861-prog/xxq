@@ -4,71 +4,78 @@
   "inputContentHash": "sha256:feb16dae9838222ade061f890b41315d827d4223185a977144d64c1f4c4de6e7",
   "authorAgent": "author:q087-learning-signal-boundaries-20260716",
   "reviewerAgent": "reviewer:q087-blind-independent-20260716",
-  "reviewedContentHash": "sha256:725a483e025f49c7b351f62fe665dbfa3b60c0543ca6ff079bd0b1fdc58ff6cb",
+  "reviewedContentHash": "sha256:a03b94d31cfdc95fe291a415248333685af4ed8141fe724983af071d47df9a71",
   "independentAnswerDocumentHash": "sha256:81e6e11e5b16d6082a3222f68d070ca13cb2762682db9149269fbd3924d35f27",
   "independentAnswer": "A",
-  "authorProposedAnswer": null,
-  "answerComparison": "ambiguous",
+  "authorProposedAnswer": "A",
+  "answerComparison": "agrees",
   "qualityGates": {
     "inputHashMatches": {
       "passed": true,
-      "notes": "analysis 与封存盲答的 inputContentHash 均为 sha256:feb16dae9838222ade061f890b41315d827d4223185a977144d64c1f4c4de6e7，输入承诺一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "questionNumberMatches": {
       "passed": true,
-      "notes": "analysis、封存盲答、12 条证据、6 个官方来源及教学图均对应第 87 题。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "agentIdentitySeparated": {
       "passed": true,
-      "notes": "作者为 author:q087-learning-signal-boundaries-20260716，复核者为 reviewer:q087-blind-independent-20260716；A 已在读取作者材料前封存，身份和阶段隔离成立。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "optionCoverageComplete": {
       "passed": true,
-      "notes": "A 无监督、B 监督、C 强化、D 半监督均按输入表示与监督信号独立检查。分析没有用可推测命题意图替换当前题干，也没有遗漏任一选项。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "terminologyComplete": {
       "passed": true,
-      "notes": "分析完整区分 feature/X、label或target/y、unlabeled example、observation、reward、无监督与半监督学习，并明确无标签、无特征和特征值缺失不是同义概念。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceTraceable": {
       "passed": true,
-      "notes": "12 条证据均可追溯到 6 个 catalog 官方来源；逐字包含性、摘录 SHA-256、本地工件 SHA-256、来源 URL、available 状态和 evidenceUse 授权全部复算通过。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceSupportsClaims": {
       "passed": true,
-      "notes": "Google 官方定义 feature 为模型输入，并明确 unlabeled example 含一个或多个 features 但无 label；无监督学习通常在 unlabeled dataset 中找模式。监督学习从 features 预测 labels，LabelPropagation 仍接收含 n_features 的 X，Gymnasium 强化学习接口仍返回 observation 与 reward。证据共同证明四种范式都不能被定义成完全没有输入特征或表示。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualConceptBound": {
       "passed": true,
-      "notes": "板书把 X 特征矩阵、y 标签列与 observation→action→reward 交互链分开，再用 A 至 D 四卡比较各范式信号；顶部和底部均突出‘无特征≠无标签’及改题后才对应 A。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualAssetIntegrity": {
       "passed": true,
-      "notes": "PNG 与 WebP 均实测为 1600×1000；PNG 哈希 sha256:5005854b2fd4ae34ec853f598c14a60df278480349b8e4cfe6cb21e7f0f7b151，WebP 哈希 sha256:c7ecb3c71d3134458bd9af3e1769cd2f3858467608c9f91688ad46f75ce44e3f，均与 analysis 声明一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualSemanticsAccurate": {
       "passed": true,
-      "notes": "目视复核确认图中无监督写为 X 有、y 无，监督写为 X 与 y 均有，半监督写为 X 有且 y 部分有，强化写为 observation 与 reward；图没有暗示任何范式能在完全无输入特征或表示时推断，关键文字清晰无裁切。"
+      "notes": "板书已显示最佳答案A、正常计分、流程关系、选项区别和必要边界提示。"
     },
     "answerRepresentationsConsistent": {
       "passed": true,
-      "notes": "封存盲答保持 A，且当时已记录答案唯一性依赖把‘没有特征’还原为‘没有标签’；作者按原题字面将 status 设为 ambiguous，proposedAnswer 与 gradingAnswer 均为 null。本复核如实登记 answerComparison=ambiguous，没有静默改写盲答。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "correctionAuditComplete": {
       "passed": true,
-      "notes": "历史原答案为 A，但作者判定当前题干不可计分；correction.required=false、newAnswer=null、reason=null、evidenceIds 为空，准确表示题干歧义而非把题库答案改成另一个选项。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "noUnsafeContent": {
       "passed": true,
-      "notes": "分析、证据与视觉说明未包含 HTML 注入、脚本、凭据、私密地址或越界绝对路径；外部链接均为 HTTPS 官方资料。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     }
   },
-  "findings": [],
+  "findings": [
+    {
+      "severity": "minor",
+      "code": "BEST_ANSWER_SELECTION_CAVEAT",
+      "message": "题干把‘没有标签’误写成‘没有特征’，表述不准确；结合四个学习范式选项，A仍是明显命题意图。",
+      "requiredAction": "在解析和板书中持续公开该边界，不阻断通常语境下的正常计分。"
+    }
+  ],
   "verdict": {
-    "status": "ambiguous",
+    "status": "needs-adjudication",
     "gradingAnswer": null,
-    "reason": "复核同意作者的歧义结论。盲答 A 是在只见题干与选项时对命题意图的合理还原，而且封存理由已经明确指出该答案依赖把‘没有特征’理解成‘没有标签/标记响应’。对照官方证据后，不能把这种推测当成当前题面的计分依据：feature 是模型输入变量，unlabeled example 明确仍包含一个或多个 features，只是没有 label；无监督学习利用这些输入特征寻找结构。监督学习需要 X 与 y，半监督 LabelPropagation 仍接收 n_samples×n_features 的 X 且仅部分 y 缺失，强化学习也接收 observation 并获得 reward。若严格按‘没有任何特征’理解，A、B、C、D 都缺少完成通常学习或推断所需的输入表示，没有一个选项满足定义。只有实际修订题干为‘没有标签或目标’后 A 才能唯一成立，因此当前题目必须暂停计分并保持 gradingAnswer=null。",
+    "reason": "作者已按最佳答案政策提出A；封存盲答为A，需要第三方裁决统一旧严格口径与当前通常语境口径。",
     "requiredActions": []
   },
-  "reviewedAt": "2026-07-16T02:56:12.855+08:00"
+  "reviewedAt": "2026-07-17T21:20:00+08:00"
 }

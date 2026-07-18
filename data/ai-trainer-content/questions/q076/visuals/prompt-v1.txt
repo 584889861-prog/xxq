@@ -1,47 +1,10 @@
-为职业技能考试课程生成一张 16:10 横版中文科学教育信息图，最终用于 1600×1000 课件。采用深蓝黑板底、米白粉笔字、青色与橙色分区线的现代板书风格，字迹端正清晰、中文无错字、英文产品术语大小写准确。不要使用任何企业 logo、商标图形、人物、照片、装饰性插画或密集背景纹理；只用矩形卡片、圆角标签、线条、实体节点和清晰箭头。四列宽度均衡，留足空白，所有正文在缩略图中仍可读。
-
-标题（顶部居中，最大字号）：
-“转换工程：对象名称先对齐，再判断工具”
-
-标题下方画一条横向主流程，三个大节点用粗箭头连接：
-“转换需求” → “产品内的设计对象” → “执行 / 编排”
-
-中部画四张等宽纵向对比卡，从左到右严格写以下内容；每张卡都用箭头展示对象关系：
-
-第一卡：
-“A  DataPipeline”
-“数据节点 → 数据映射 → 数据任务”
-“批流一体 · 数据融合”
-
-第二卡，用青色边框突出“术语贴合”，但不要画成唯一正确：
-“B  Kettle / PDI”
-“Transformation → Steps → KTR”
-“教材词面最贴近‘转换工程’”
-
-第三卡：
-“C  Oracle GoldenGate”
-“Extract → Trail → Replicat”
-“CDC · 复制 · 映射 / 列转换”
-
-第四卡：
-“D  Informatica PowerCenter”
-“Mapping（含 Transformations）”
-“↓”
-“Session → Workflow”
-“转换 · 执行 · 编排”
-
-四张卡下方放一个横向结论条，左侧写：
-“能力有交集 ≠ 对象名称相同”
-右侧写：
-“构建转换 / 集成逻辑：A、B、C、D 均有对应能力”
-
-底部左侧放橙色边框的“题干缺少限定”框，严格分三行：
-“① 未限定产品 / 客户端”
-“② 未定义‘转换工程’”
-“③ 未说明‘最先操作’的界面与步骤”
-
-底部右侧放青色边框的“判定”框，严格写：
-“B 是教材语境预期”
-“当前题面不构成严格唯一答案”
-
-在四张产品卡与底部判定之间，用细箭头表现：产品能力重叠，但正式对象名不同；不要使用红叉或绿色对号，避免把任何一项视觉上判成绝对错误或绝对正确。整体构图必须清楚体现流程、层级、四项比较、实体对象、对象关系和箭头。
+Use case: scientific-educational
+Asset type: 人工智能训练师第076题横向板书教学图
+Primary request: 用课程工作流和四种产品对象链说明最佳答案B“Kettle”。
+Scene/backdrop: 深色黑板，中文粉笔板书，流程、对象层级和比较清晰。
+Course workflow: 转换需求→Kettle/Spoon的Transformation设计画布→Steps经Hops连接→保存KTR→执行/Job编排。
+Product chains: A DataPipeline“数据节点→映射→任务”；B Kettle/PDI“Transformation→Steps→KTR”；C GoldenGate“Extract→Trail→Replicat”；D Informatica“Mapping→Session→Workflow”。
+Option distinction: 四种产品都有集成能力，但“建立转换工程/Transformation”是Kettle/Spoon课程中的标准对象和典型操作，B最贴合。
+Caveat text: “其他ETL产品也能设计映射或转换；题目措辞与课程术语使B成为最直接答案。”
+Conclusion text: “最佳答案 B｜按Kettle / Spoon课程术语正常计分”。
+Constraints: 必须有课程工作流、四产品对象链、层级和差异说明；中文与产品术语清晰；无水印、无人物、无看板娘；不得出现“题面不构成严格唯一答案”或不计分结论。

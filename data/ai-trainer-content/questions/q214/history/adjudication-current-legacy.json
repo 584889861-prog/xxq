@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 214,
+  "inputContentHash": "sha256:683746662157eb50ca551af569d8c078b87304ecb48a34c41b5d79faa917c0e1",
+  "authorAgent": "author:q214-text-binary-file-boundary",
+  "reviewerAgent": "reviewer:q214-blind",
+  "adjudicatorAgent": "adjudicator:q214-binary-encoding-wording",
+  "analysisContentHash": "sha256:32a4e2f26ee8f99689e18efe4d00cb41ebc2642d96913080da34ff3ebc244428",
+  "reviewContentHash": "sha256:b551878020ce6a9710e8b24ae97a51c1be8068154fe966beb5f0626e34288874",
+  "issueSummary": "历史题库与封存盲答均选择D‘计算机只能识别文本文件’，该项确实错误；但B把所有二进制文件描述为按统一‘二进制编码方式’保存，严格技术口径下同样缺少定义并可判错。",
+  "competingAnswers": [
+    {
+      "role": "source",
+      "answer": "D",
+      "rationale": "历史题库按入门课程口径，把D视为唯一明显错误项。"
+    },
+    {
+      "role": "author",
+      "answer": null,
+      "rationale": "D明确错误，但B混淆底层二进制存储、字符编码和各文件格式规范，严格技术口径下也错误，无法唯一作答。"
+    },
+    {
+      "role": "reviewer",
+      "answer": "D",
+      "rationale": "封存盲答按常见入门题意选择D；写后复核接受D明显错误，同时确认B不是可由官方I/O定义支持的严谨陈述。"
+    }
+  ],
+  "decision": {
+    "status": "ambiguous",
+    "originalAnswer": "D",
+    "finalAnswer": null,
+    "gradingAnswer": null,
+    "correction": {
+      "required": false,
+      "originalAnswer": "D",
+      "newAnswer": null,
+      "reason": null,
+      "evidenceIds": []
+    },
+    "rationale": "Python官方文档证明文件后端由bytes构成，文本I/O执行编码/解码，binary I/O只保持bytes而不做字符编码转换。这支持D明显错误，也说明不能把PNG、ZIP、MP3、EXE等各自的格式规范归纳为一种统一‘二进制编码方式’。B与D均可判错，故保留历史D用于追溯，但停止唯一计分。"
+  },
+  "adjudicationGates": {
+    "agentIdentitySeparated": true,
+    "evidenceSufficient": true,
+    "questionHasUniqueAnswer": false,
+    "correctionAuditComplete": true
+  },
+  "resolvedAt": "2026-07-17T18:46:00+08:00"
+}

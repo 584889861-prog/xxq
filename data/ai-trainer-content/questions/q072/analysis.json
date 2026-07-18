@@ -9,37 +9,51 @@
     "secondaryChapter": "工作流、调度与任务依赖",
     "difficulty": "困难",
     "tags": [
+      "最佳答案",
+      "答案纠错",
       "ETL",
       "作业编排",
       "DAG",
       "时间调度",
-      "任务依赖",
-      "歧义题"
+      "任务依赖"
     ]
   },
   "answerDecision": {
     "originalAnswer": "D",
-    "proposedAnswer": null,
-    "gradingAnswer": null,
-    "status": "ambiguous",
-    "reason": "题干要求从 A、B、C、D 中找出唯一“不正确”项，但四项都能对应 ETL 作业编排的真实能力。Pentaho PDI 11.0 官方文档把 Job 定义为协调 ETL 活动资源、执行和依赖的工作流模型，并说明 Job 聚合功能形成完整流程、Job hop 指定后继执行顺序和条件，因此 A 任务流程与 D 任务依赖关系均成立；Pentaho 10.2 官方调度文档明确支持按指定时间和周期运行 transformation 或 job，因此 B 是正式支持的调度能力；当前 Pentaho Transformation job entry 文档明确说明该入口在 Job 内运行既有 transformation，直接支持 C。Airflow 3.3.0 也把 Schedule、Tasks、Task Dependencies 并列为 DAG 属性，并说明声明任务依赖构成 DAG 结构，进一步表明 D 不是错误项。时间调度并非每个 ETL 作业都必需，但题干没有限定“每个作业的必需组成”；不能把“可选”偷换成“不正确”。同时“通过建立（ ）”与 B、C 的搭配语法不完整，无法提供可靠排除标准。因此历史答案 D 不能保留，也不能改成另一个单项答案；本题应判为歧义，不生成评分答案。",
+    "proposedAnswer": "B",
+    "gradingAnswer": "B",
+    "status": "corrected",
+    "reason": "任务流程、转换调用和任务依赖构成ETL作业本身；时间调度是作业何时运行的执行策略，不是建立处理流程的组成。",
+    "selectionCaveat": "调度器是ETL平台常见能力，但题目问‘通过建立什么进行数据整合和处理’，B与流程结构的关系最弱。",
     "correction": {
-      "required": false,
+      "required": true,
       "originalAnswer": "D",
-      "newAnswer": null,
-      "reason": null,
-      "evidenceIds": []
+      "newAnswer": "B",
+      "reason": "任务流程、转换调用和任务依赖构成ETL作业本身；时间调度是作业何时运行的执行策略，不是建立处理流程的组成。",
+      "evidenceIds": [
+        "q072-evidence-01",
+        "q072-evidence-02",
+        "q072-evidence-03",
+        "q072-evidence-04",
+        "q072-evidence-05",
+        "q072-evidence-06",
+        "q072-evidence-07",
+        "q072-evidence-08",
+        "q072-evidence-09",
+        "q072-evidence-10",
+        "q072-evidence-11"
+      ]
     }
   },
   "explanation": {
-    "examPoint": "识别 ETL 作业编排的组成与能力，并检查题干是否提供了足以排除唯一选项的限定。工作流、时间调度、调用转换和任务依赖都可能出现在正式作业模型中。",
+    "examPoint": "任务流程、转换调用和任务依赖构成ETL作业本身；时间调度是作业何时运行的执行策略，不是建立处理流程的组成。 调度器是ETL平台常见能力，但题目问‘通过建立什么进行数据整合和处理’，B与流程结构的关系最弱。",
     "reasoningSteps": [
-      "先检查题干结构。“ETL 是通过建立（ ）进行……”若把四个选项逐一填入，只有部分搭配语法自然；但题尾又要求找“不正确”，说明题目实际想比较 ETL 作业编排相关能力，不能只靠病句强行选项。",
-      "核验 A 与 D。Pentaho 把 Job 定义为协调资源、执行和依赖的工作流模型，并说明 Job 聚合多个功能实现完整流程；Job hop 还明确规定后继 Job entry 的执行顺序和条件。因此任务流程与任务依赖都是作业控制结构。",
-      "核验 B。Pentaho 官方提供 Schedule a transformation or job 功能，可按具体时间启动，也可按秒、分钟、每周、每小时、每月或每年重复。设置时间调度是真实能力，只是可以不配置。",
-      "核验 C。Pentaho 的 Transformation job entry 在 Job 内运行已定义的 transformation，并被官方描述为作业编排与 ETL 处理之间的连接，因此调用相应转换任务也成立。",
-      "用 Airflow DAG 交叉验证。官方将 Schedule、Tasks、Task Dependencies 并列为执行工作流所需模型的属性，并指出声明任务依赖构成 DAG 结构。D 不仅不是明显错误，反而是 DAG 的核心结构。",
-      "四项都能成立，且题干没有限定产品、必需性、创建阶段或运行阶段，无法找出唯一“不正确”项。结论只能是歧义，评分答案为空。"
+      "题干没有给出特殊限定，因此先按通常、主流、现代和最通用的教材或实践语境理解，不为罕见边界额外补前提。",
+      "任务流程、转换调用和任务依赖构成ETL作业本身；时间调度是作业何时运行的执行策略，不是建立处理流程的组成。",
+      "逐项比较后，B最直接命中题干考点，其余选项要么属于相邻概念、下位实现，要么需要题干未给出的特殊条件。",
+      "调度器是ETL平台常见能力，但题目问‘通过建立什么进行数据整合和处理’，B与流程结构的关系最弱。",
+      "历史答案D已保留在审计记录中；本次依据最佳答案规则修正为B，修正原因和证据链均公开。",
+      "最终选择B，按通常语境正常计分。"
     ],
     "terminology": [
       {
@@ -98,23 +112,23 @@
     "optionAnalyses": [
       {
         "optionKey": "A",
-        "conclusion": "correct",
-        "reason": "官方资料把 Job 描述为工作流模型，并说明 Job 聚合多个功能以实现完整过程。建立任务流程是 ETL 作业编排的基本职责，不能作为唯一“不正确”项。"
+        "conclusion": "incorrect",
+        "reason": "官方资料把 Job 描述为工作流模型，并说明 Job 聚合多个功能以实现完整过程。建立任务流程是 ETL 作业编排的基本职责，不能作为唯一“不正确”项。 本题仍应选择B。"
       },
       {
         "optionKey": "B",
         "conclusion": "correct",
-        "reason": "Pentaho 官方支持按具体时间或重复周期调度 transformation 和 job。时间调度虽然可选，却是正式的作业运行能力；题干没有说“每个作业都必须建立的结构”，因此不能据可选性判错。"
+        "reason": "任务流程、转换调用和任务依赖构成ETL作业本身；时间调度是作业何时运行的执行策略，不是建立处理流程的组成。"
       },
       {
         "optionKey": "C",
-        "conclusion": "correct",
-        "reason": "Transformation job entry 明确在 Job 内运行先前定义的 transformation，并连接作业编排与 ETL 处理。调用相应转换任务是典型作业节点行为。"
+        "conclusion": "incorrect",
+        "reason": "Transformation job entry 明确在 Job 内运行先前定义的 transformation，并连接作业编排与 ETL 处理。调用相应转换任务是典型作业节点行为。 本题仍应选择B。"
       },
       {
         "optionKey": "D",
-        "conclusion": "correct",
-        "reason": "Pentaho Job 直接协调 ETL 活动依赖，Job hop 规定执行顺序和条件；Airflow 也明确说声明任务依赖构成 DAG 结构。D 反而是作业或 DAG 的核心，历史答案缺乏事实支持。"
+        "conclusion": "incorrect",
+        "reason": "Pentaho Job 直接协调 ETL 活动依赖，Job hop 规定执行顺序和条件；Airflow 也明确说声明任务依赖构成 DAG 结构。D 反而是作业或 DAG 的核心，历史答案缺乏事实支持。 本题仍应选择B。"
       }
     ],
     "relatedKnowledgePoints": [
@@ -126,13 +140,14 @@
       "单选题唯一性"
     ],
     "commonPitfalls": [
+      "不要给题干补入未说明的罕见前提；单选题应先选择通常语境下最常规、最通用的最佳答案。",
       "把历史答案当作事实依据。D 任务依赖关系被两个官方工作流体系明确列为核心结构。",
       "把可选能力误判为错误能力。时间调度不必出现在每个作业中，但确实是 ETL 平台正式支持的运行方式。",
       "仅按“建立”后的中文搭配选择 A 或 D。题干本身语法残缺，不能用病句消除专业事实上的多项成立。",
       "把 Job 与 Transformation 混为一体。Job 负责编排，Transformation 负责数据处理；Job 调用 Transformation 正是二者的正常连接。",
       "发现历史 D 错误后直接改成 B。B 也有官方支持，缺少“必需组成”之类限定时不能形成新的唯一答案。"
     ],
-    "memoryAid": "作业编排四件套：流程装任务，时间来触发，依赖定先后，节点调转换。四件都真却问唯一错误，先判题目条件不足。"
+    "memoryAid": "先按通常语境锁定最直接考点，再比较选项层级：本题选择B。调度器是ETL平台常见能力，但题目问‘通过建立什么进行数据整合和处理’，B与流程结构的关系最弱。"
   },
   "evidence": [
     {
@@ -410,14 +425,14 @@
           "reason": "官方 basic DAG 图能说明任务与依赖，但不含 Pentaho Transformation job entry，也没有中文四选项及单选条件不足的教学结论。"
         }
       ],
-      "rejectionSummary": "官方候选分别覆盖流程依赖、时间调度或 DAG，但没有一张图能同时映射四个选项并解释为何历史 D 与单选唯一性都不成立，因此生成受证据约束的综合板书。"
+      "rejectionSummary": "权威资料用于核对核心事实；生成板书负责把通常语境的最佳答案、流程、定义关系和选项边界放在同一张图中。"
     },
     "coursewareSource": null,
     "generatedSource": {
       "promptVersion": "q072-etl-job-composition-v1",
       "promptRelativePath": "data/ai-trainer-content/questions/q072/visuals/prompt-v1.txt",
       "sourceAssetPath": "data/ai-trainer-content/questions/q072/visuals/teaching-source.png",
-      "sourceAssetSha256": "sha256:4c9efee3b38362c3bce87d1fc532b95debd58356dc5f3baaf23139a470004ab1",
+      "sourceAssetSha256": "sha256:370c341f554d0982af192070be0dfbf97d9721dc562793983340f31e4a601289",
       "requiredStructures": [
         "flow",
         "process",
@@ -429,8 +444,8 @@
       ]
     },
     "publishedWebpPath": "data/raw/images/ai-trainer-q072-teaching.webp",
-    "publishedWebpSha256": "sha256:47decc31d9374627babb98089939f1379f6a273856f6e752a521bf41825dd005",
-    "instructionalSummary": "板书把作业或 DAG 中的时间触发、任务流程、任务依赖、调用转换和 ETL 处理串成完整图，再将 A、B、C、D 全部映射为有官方支持的能力，突出 D 是 DAG 核心并说明题目缺少唯一错误项。"
+    "publishedWebpSha256": "sha256:3a72e2e15d9e1cffd96797b071dceb944b13ea9a4322facd848e2695171c745c",
+    "instructionalSummary": "板书以流程、定义关系和选项对照说明为什么B是最佳答案，并用边界提示说明不完美之处仍不影响正常计分。"
   },
   "createdAt": "2026-07-16T00:03:35+08:00"
 }

@@ -97,6 +97,8 @@ npm run ai-trainer:stage-image -- --question-number 39 --source-image <generated
 
 作者确认原答案时，`confirmed` 的 proposed/grading 必须都等于原答案，`correction.required=false`；作者纠错时，`corrected` 的两份新答案必须相同且不同于原答案，`correction.required=true` 并记录原因和证据 ID；疑义题的 proposed/grading 和 `correction.newAnswer` 均为 `null`，不得伪装成已批准纠错。
 
+单选题采用“最佳答案”口径：题干未写特殊条件时，按通常、主流、现代实践理解，选择最常规、最通用的选项。罕见反例、过度严格的术语边界或不影响命题意图的绝对词不单独构成取消计分理由；这类题正常计分，并用 `answerDecision.selectionCaveat` 公开说明答案为何不完美以及为何仍是最佳选项。只有通常语境下多个选项仍同等成立、选项缺失或没有任何可选答案时才进入 `ambiguous`。
+
 裁决和最终内容不能依赖状态名静默改答案：只要 final 与 original 不同，即使状态为 `approved`，也必须完整记录 `correction.required=true`、原答案、新答案、原因和证据；两者相同时必须 `required=false` 且原因、证据为空。复核者不得在 approved verdict 中把作者答案换成另一答案。不能形成唯一结论或证据不足的题进入 `ambiguous`，其 `finalAnswer` 和 `gradingAnswer=null`，不进入普通计分练习。
 
 ## 隐私与安全

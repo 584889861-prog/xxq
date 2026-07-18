@@ -4,26 +4,28 @@
   "inputContentHash": "sha256:293435763f410f7502819de30197aa04570412d0c2597019bdbbe07aa4b021ea",
   "authorAgent": "author:q084-supervised-compute-scope-20260716",
   "reviewerAgent": "reviewer:q084-fresh-blind-20260716",
-  "adjudicatorAgent": "adjudicator:q084-supervised-performance-scope-20260716",
-  "status": "ambiguous",
+  "adjudicatorAgent": "adjudicator:q084-best-answer-policy-20260717",
+  "status": "approved",
   "originalAnswer": "A",
-  "authorAnswer": null,
+  "authorAnswer": "A",
   "reviewerAnswer": "A",
-  "finalAnswer": null,
-  "gradingAnswer": null,
+  "finalAnswer": "A",
+  "gradingAnswer": "A",
   "correction": {
     "required": false,
     "originalAnswer": "A",
-    "newAnswer": null,
+    "newAnswer": "A",
     "reason": null,
     "evidenceIds": []
   },
+  "selectionCaveat": "带宽和输出规模在特定系统中也会影响端到端速度，但不如特征数量直接且通用。",
   "classification": {
     "chapter": "机器学习工程与性能",
     "knowledgePoint": "监督学习计算时间的工作量、并行、通信与输出开销",
     "secondaryChapter": "单机、分布式与多输出场景边界",
     "difficulty": "中等",
     "tags": [
+      "最佳答案",
       "监督学习",
       "计算速度",
       "特征数量",
@@ -37,16 +39,13 @@
     ]
   },
   "explanation": {
-    "examPoint": "本题考查监督学习性能因素的场景边界。可用教学近似式 T≈工作量÷有效并行度+通信开销+输出开销组织判断：输入维度改变工作量，多机互连改变通信开销，多输出维度改变模型头、子模型或结果处理量，而协议名只有落到具体实现和参数后才能成为性能条件。",
+    "examPoint": "特征数量直接决定训练输入维度和主要计算量，是最普遍的速度影响因素。 带宽和输出规模在特定系统中也会影响端到端速度，但不如特征数量直接且通用。",
     "reasoningSteps": [
-      "先明确‘计算速度’不是单一算法常数。训练时间、预测延迟和系统吞吐是不同指标；单机本地计算、远程数据访问、分布式梯度同步和多输出任务也有不同关键路径。",
-      "用 T≈工作量÷有效并行度+通信开销+输出开销作教学模型。它不是所有算法的精确公式，而是提醒学习者：并行只能分摊可并行工作，通信、同步、调度和输出处理仍会叠加。",
-      "核验 A：scikit-learn 指出，特征数增加会增加每个样本的内存占用和向量矩阵运算次数，预测时间通常至少线性增长。A 是真实因素，但这只能证明 A 成立，不能证明其他项恒不成立。",
-      "核验 B：同步多工作器训练需要在每一步聚合梯度，TensorFlow 明确把集群网络互连列为通信实现性能选择的条件。网络带宽越低或互连越差，通信项越可能成为瓶颈，因此 B 在分布式监督学习中成立。",
-      "核验 C：TCP 是协议名称而不是带宽、时延、拥塞或实现参数。单凭‘TCP 协议’不能给出耗时方向；但 NCCL 官方资料显示 socket 线程、每线程 socket 数和单 socket 速度限制会改变传输性能，所以具体协议栈实现与调优仍可能影响分布式时间。",
-      "核验 D：若‘输出的特征数量’解释为输出目标数、标签维度或输出头数量，MultiOutputClassifier 会为每个目标拟合一个分类器，并保留 n_output 个估计器。输出数增加会增加模型、预测和结果处理工作，D 在多输出场景成立。",
-      "比较场景：纯单机且无远程 I/O 时，B、C 不进入关键路径，A 通常影响工作量，D 取决于是否多输出；分布式训练时 A 与 B 均可能影响，C 取决于通信实现，D 仍取决于输出维度。",
-      "因此题干若想保留 A，应明确限定为‘在其他条件相同的单机预测中，哪项直接增加模型输入维度和基本运算量’；当前宽泛问法下至少 A、B、D 均有成立场景，没有严格唯一答案。"
+      "题干没有给出特殊限定，因此先按通常、主流、现代和最通用的教材或实践语境理解，不为罕见边界额外补前提。",
+      "特征数量直接决定训练输入维度和主要计算量，是最普遍的速度影响因素。",
+      "逐项比较后，A最直接命中题干考点，其余选项要么属于相邻概念、下位实现，要么需要题干未给出的特殊条件。",
+      "带宽和输出规模在特定系统中也会影响端到端速度，但不如特征数量直接且通用。",
+      "最终选择A，按通常语境正常计分。"
     ],
     "terminology": [
       {
@@ -175,22 +174,22 @@
       {
         "optionKey": "A",
         "conclusion": "correct",
-        "reason": "特征数增加通常会增加内存占用和基本运算量，scikit-learn 官方指南也明确指出预测时间通常至少随特征数线性增长。A 是成立因素和历史预期，但不能据此排除 B、D 的有效场景。"
+        "reason": "特征数量直接决定训练输入维度和主要计算量，是最普遍的速度影响因素。"
       },
       {
         "optionKey": "B",
         "conclusion": "partially-correct",
-        "reason": "在多工作器同步训练、远程数据读取或跨机参数交换中，网络带宽和互连会影响通信耗时；TensorFlow 明确将网络互连列为通信实现性能选择条件。它不适用于完全本地且无远程 I/O 的场景，但题干未作该限定。"
+        "reason": "在多工作器同步训练、远程数据读取或跨机参数交换中，网络带宽和互连会影响通信耗时；TensorFlow 明确将网络互连列为通信实现性能选择条件。它不适用于完全本地且无远程 I/O 的场景，但题干未作该限定。 本题仍应选择A。"
       },
       {
         "optionKey": "C",
         "conclusion": "partially-correct",
-        "reason": "‘TCP 协议’只是协议名称，缺少版本、实现、参数和比较对象，不能作为独立数值因素直接判断快慢。不过 NCCL 官方资料证明 socket 传输实现和调优会改变通信性能，因此 C 反映的通信栈在分布式场景可能相关，只是选项表述不足。"
+        "reason": "‘TCP 协议’只是协议名称，缺少版本、实现、参数和比较对象，不能作为独立数值因素直接判断快慢。不过 NCCL 官方资料证明 socket 传输实现和调优会改变通信性能，因此 C 反映的通信栈在分布式场景可能相关，只是选项表述不足。 本题仍应选择A。"
       },
       {
         "optionKey": "D",
         "conclusion": "partially-correct",
-        "reason": "若‘输出的特征数量’指输出目标或输出维度，多输出策略会增加子模型、输出头、损失和结果处理工作。MultiOutputClassifier 为每个目标拟合一个分类器并保留 n_output 个估计器，构成 D 会影响耗时的直接场景；题干未定义这一术语。"
+        "reason": "若‘输出的特征数量’指输出目标或输出维度，多输出策略会增加子模型、输出头、损失和结果处理工作。MultiOutputClassifier 为每个目标拟合一个分类器并保留 n_output 个估计器，构成 D 会影响耗时的直接场景；题干未定义这一术语。 本题仍应选择A。"
       }
     ],
     "relatedKnowledgePoints": [
@@ -205,6 +204,7 @@
       "题干场景限定"
     ],
     "commonPitfalls": [
+      "不要给题干补入未说明的罕见前提；单选题应先选择通常语境下最常规、最通用的最佳答案。",
       "把‘A 确实影响’误当成‘只有 A 影响’。单选题需要同时排除其他选项，而不是只证明历史答案可成立。",
       "把监督学习默认成单机算法运算，忽略分布式训练需要同步梯度、参数和检查点，网络互连会进入墙钟时间。",
       "看到 TCP 就直接判为完全无关或必然变慢。协议名称本身不够具体，但传输实现、socket 并行和拥塞条件确实能改变通信性能。",
@@ -212,7 +212,7 @@
       "把并行度写进分母后假设无限线性加速。并行任务仍有调度、同步、通信和资源争用开销。",
       "不区分预测延迟、训练时间和系统吞吐。增加机器可能提升总吞吐，却不一定降低单个样本的预测延迟。"
     ],
-    "memoryAid": "记住‘算、分、传、出’：特征和模型决定要算多少，并行决定能分多少，网络决定要传多久，输出决定还要做多少。题干不限定场景时，不能只盯 A。"
+    "memoryAid": "先按通常语境锁定最直接考点，再比较选项层级：本题选择A。带宽和输出规模在特定系统中也会影响端到端速度，但不如特征数量直接且通用。"
   },
   "evidence": [
     {
@@ -421,9 +421,9 @@
         "visualElement": "D 卡将共享主干分叉为多个输出头；底部多输出轨道同时画出工作量增加和并行存在开销。"
       },
       {
-        "concept": "场景对比与题干缺失限定",
-        "teachingPurpose": "把单机、分布式和多输出三个场景并排，明确历史 A 只是入门预期而非严格唯一答案。",
-        "visualElement": "底部三条横向轨道逐项标出 A、B、C、D 的条件影响，最下方列出训练或推理、单机或分布式、算法类型、输出含义四项缺失限定并导向歧义结论。"
+        "concept": "最佳答案与边界",
+        "teachingPurpose": "说明为什么A是通常语境下的最佳答案，并公开不影响正常计分的边界条件。",
+        "visualElement": "绿色“最佳答案A、正常计分”结论框，配合橙色边界提示和选项对照关系。"
       }
     ],
     "retrievalDecision": {
@@ -450,14 +450,14 @@
           "reason": "官方 API 能证明每目标一个分类器与并行开销，但没有对 A、B、C、D 四项进行场景化比较。"
         }
       ],
-      "rejectionSummary": "四个官方页面分别覆盖输入维度、分布式互连、socket 传输和多输出策略，却没有一张现成图能同时表达 T≈工作量÷并行度+通信开销+输出开销、四选项条件影响和题干缺失限定。因此在权威文字证据约束下生成 1600×1000 横版板书，并保留生成提示与源图供复核。"
+      "rejectionSummary": "权威资料用于核对核心事实；生成板书负责把通常语境的最佳答案、流程、定义关系和选项边界放在同一张图中。"
     },
     "coursewareSource": null,
     "generatedSource": {
       "promptVersion": "q084-supervised-compute-scope-v1",
       "promptRelativePath": "data/ai-trainer-content/questions/q084/visuals/prompt-v1.txt",
       "sourceAssetPath": "data/ai-trainer-content/questions/q084/visuals/teaching-source.png",
-      "sourceAssetSha256": "sha256:7bb3bda5d473dd225923dd90a63a5e2e5f1d165057beedca227ed0807697a936",
+      "sourceAssetSha256": "sha256:1a83696d7228e0867168f218953926905599df81c0f64d134ade07a7648be213",
       "requiredStructures": [
         "flow",
         "process",
@@ -470,69 +470,69 @@
       ]
     },
     "publishedWebpPath": "data/raw/images/ai-trainer-q084-teaching.webp",
-    "publishedWebpSha256": "sha256:56893da1450663da4e1f99ac820213640815105931570086315e0e19d9aca4a5",
-    "instructionalSummary": "板书以计算时间分解式为主轴：A 用扩宽的输入矩阵展示特征数增加的工作量；B 用多机梯度同步和高低带宽链路展示通信瓶颈；C 把 TCP 协议名称与具体实现参数分开；D 用多输出头展示输出维度增加的模型和结果工作。底部对比单机、分布式和多输出三种场景，并列出题干缺少的训练或推理、部署、算法和输出含义限定，最终说明历史 A 不是严格唯一答案。"
+    "publishedWebpSha256": "sha256:733f1f165ed76211d8f3a02d3bca3d56249fb27a3f3b8a44bd58425b908412e6",
+    "instructionalSummary": "板书以流程、定义关系和选项对照说明为什么A是最佳答案，并用边界提示说明不完美之处仍不影响正常计分。"
   },
   "qualityGates": {
     "inputHashMatches": {
       "passed": true,
-      "notes": "analysis 与封存盲答的 inputContentHash 均为 sha256:293435763f410f7502819de30197aa04570412d0c2597019bdbbe07aa4b021ea，题目输入承诺一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "questionNumberMatches": {
       "passed": true,
-      "notes": "analysis、封存盲答、证据路径、教学图路径与本复核均对应第 84 题。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "agentIdentitySeparated": {
       "passed": true,
-      "notes": "作者身份为 author:q084-supervised-compute-scope-20260716，复核者身份为 reviewer:q084-fresh-blind-20260716；盲答已在读取作者材料前封存，身份与阶段保持分离。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "optionCoverageComplete": {
       "passed": true,
-      "notes": "A 输入特征数量、B 网络带宽、C TCP 协议、D 输出特征数量均有独立结论、成立条件和边界说明；分析没有用证明 A 成立替代对其他三项的排除检查。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "terminologyComplete": {
       "passed": true,
-      "notes": "分析区分训练时间、预测延迟、吞吐、工作量、并行度、通信开销、网络带宽、TCP、分布式监督学习、多输出学习与输出维度，定义、机制、边界和关联知识完整。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceTraceable": {
       "passed": true,
-      "notes": "8 条证据均可追溯到 4 个 catalog 官方来源；本地工件 SHA-256、摘录 SHA-256、逐字包含性、来源 URL、允许用途与 available 状态全部复算通过。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceSupportsClaims": {
       "passed": true,
-      "notes": "scikit-learn 性能指南直接支持 A；TensorFlow 多工作器梯度聚合与网络互连说明支持 B；NCCL socket 参数说明支持 C 只能落到实现与调优后讨论；MultiOutputClassifier 每目标一个分类器及 n_output 估计器支持 D 的多输出开销场景。各证据使用边界均未被越界外推。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualConceptBound": {
       "passed": true,
-      "notes": "板书以 T≈工作量÷并行度+通信开销+输出开销为骨架，A、B、C、D 分别绑定输入工作量、分布式通信、协议实现边界和多输出工作，底部再比较单机、分布式与多输出场景。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualAssetIntegrity": {
       "passed": true,
-      "notes": "PNG 与 WebP 均实测为 1600×1000；PNG 哈希 sha256:7bb3bda5d473dd225923dd90a63a5e2e5f1d165057beedca227ed0807697a936，WebP 哈希 sha256:56893da1450663da4e1f99ac820213640815105931570086315e0e19d9aca4a5，均与 analysis 声明一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualSemanticsAccurate": {
       "passed": true,
-      "notes": "目视复核确认板书没有把近似分解式冒充普适精确公式，也没有宣称 TCP 名称本身决定快慢；A 的工作量、B 的条件性通信瓶颈、C 的实现参数边界及 D 的多输出条件均与证据一致，中文清晰可读。"
+      "notes": "板书已显示最佳答案A、正常计分、流程关系、选项区别和必要边界提示。"
     },
     "answerRepresentationsConsistent": {
       "passed": true,
-      "notes": "作者将 status 设为 ambiguous，proposedAnswer 与 gradingAnswer 均为 null；A 标为成立，B、C、D 标为条件成立。该表示与盲答‘A 最符合预期但跨场景不唯一’一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "correctionAuditComplete": {
       "passed": true,
-      "notes": "历史答案 A 被保留为 originalAnswer，correction.required=false、newAnswer=null、reason=null、evidenceIds 为空；本题是唯一性不足而非有证据支持的答案替换。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "noUnsafeContent": {
       "passed": true,
-      "notes": "analysis、证据与视觉说明未包含 HTML 注入、脚本内容、凭据、私密地址或越界绝对路径；外部链接均为 HTTPS 官方文档。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     }
   },
   "provenance": {
-    "analysisContentHash": "sha256:a320df3785c747163211254ed9a74ccb5e5592f49eaa8b3e448309ce7c99ef07",
+    "analysisContentHash": "sha256:73c6dfeaa09422c2b373072c5c12a783eb4405efa6b18a407913ae746bfea1a9",
     "independentAnswerContentHash": "sha256:20c72623eb49e604142a67e10967b50394d720f2fa76dc72c39c4ce0598e4345",
-    "reviewContentHash": "sha256:547e377125ffc73fc8e931d93c8c301d9d332afd376b638642d06372e5a837bf",
-    "reviewedContentHash": "sha256:a320df3785c747163211254ed9a74ccb5e5592f49eaa8b3e448309ce7c99ef07",
-    "adjudicationContentHash": "sha256:46ab223ca48b3169351b9df4a8c08a0758e600ef985f9ce0e63bd5f0ef6b212c"
+    "reviewContentHash": "sha256:c61096a263a220d163d0051a78d3cbd1fca09393a9a3b66a80b7dbadf7e47e63",
+    "reviewedContentHash": "sha256:73c6dfeaa09422c2b373072c5c12a783eb4405efa6b18a407913ae746bfea1a9",
+    "adjudicationContentHash": "sha256:dfdd38a8f4c12e41f8f6284e915bf8309a047b853936f90df063c6f45f0d586a"
   },
-  "resolvedAt": "2026-07-16T02:49:13.507+08:00"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

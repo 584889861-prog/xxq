@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 237,
+  "inputContentHash": "sha256:dca686c216917e3b8f648408587c2572021416491a02901afaac99e84b88ec99",
+  "authorAgent": "author:q237_perspective_research",
+  "reviewerAgent": "reviewer:q237_blind_20260714",
+  "reviewedContentHash": "sha256:66316cbd893d73580a4b988d621b40e71c3e1ce52ff630e1602187ed65b51045",
+  "independentAnswerDocumentHash": "sha256:ba178ce9de58195d931e0cb6cc93c91555e06ebac8c1925c538893ab640eeb22",
+  "independentAnswer": null,
+  "authorProposedAnswer": null,
+  "answerComparison": "ambiguous",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "作者分析与已封存盲审文件均登记题目输入哈希 sha256:dca686c216917e3b8f648408587c2572021416491a02901afaac99e84b88ec99，与本题不可变输入哈希一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "作者分析、盲审文件与本复核对象的题号均为 237。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份 author:q237_perspective_research 与复核者身份 reviewer:q237_blind_20260714 前缀及实例均不同，满足身份分离。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A 第一人称、B 第二人称、C 第三人称、D 对象均有独立结论和理由；分析同时说明 A、B 的适用场景、C 的课程化命题边界及 D 与人称轴不同。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "人称、三种人称视角、对象、自然语言处理、自然语言理解、交际意图、共同基础、符号接地、具身性及上帝视角与虫子视角均包含定义、机制、边界和关联概念，分类轴区分完整。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "七条证据均可由 evidenceId、sourceId、HTTPS URL、定位信息、短摘录和摘录哈希回溯；sourceId 均存在于来源目录，PDF 二进制哈希缺省情况也按未落单题本地副本的边界如实说明。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "evidenceUse 与来源目录授权一致：郑州题库仅作 question-provenance，iCourse 仅作 curriculum-scope；复旦论文仅支持上帝视角及具身性批评且不把它等同第三人称，Springer 仅证明框架映射不唯一，ACL 支持说话者、听话者、交际意图与共同世界关系，特拉华课件限定语法人称轴，Oxford 仅支持符号接地轴。所有外推边界均已明确。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "正式板书实际呈现说话者—语言形式—听话者流程、观察者外部位置、反馈回路、共同世界与共同基础、三条分类轴、信息可见性矩阵和 A–D 边界，均与 conceptBindings 和教学结论直接对应。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "生成板书保留 prompt-v1.txt 和 PNG 源图；PNG 实测哈希为 sha256:17944128e14802ea95d70cbd5d1e615f2397d227600b59f9dbf3fd903ecf3e2a，正式 WebP 实测哈希为 sha256:7ffb8f4fd4d9d70692d68d6a88f718b9d23ff02cc6065def803753794fff4cab，均与分析登记一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "图中包含实体框、结构框、对照表、信息关系、实线与虚线箭头等多种实质结构；锁、眼睛和问号分别表达私有、可见和推断，C 仅标为特定课程意图答案且未出现正确勾号，D 明确不是第四种人称，疑义与暂不计分结论准确。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "盲审独立答案与作者 proposedAnswer、gradingAnswer 均为 null；原答案 C 被单独保留为可追溯的命题答案，作者状态为 ambiguous，未把课程意图静默转换成计分答案。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "分析完整保留 originalAnswer 为 C；因当前结论是题干疑义而非已裁定纠错，correction.required 为 false、newAnswer 与证据列表保持空值，同时 proposedAnswer 和 gradingAnswer 置空，审计语义完整。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "作者产物使用纯文本和仓库相对路径，不含 HTML、隐私信息、密钥或仓库外绝对路径；来源 URL 均为 HTTPS，提示词与教学图未包含水印、二维码或敏感内容。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "ambiguous",
+    "gradingAnswer": null,
+    "reason": "作者与盲审均独立认为题干未限定课程、哲学框架或“视角”的分类轴，因此无法从通用 NLP 专业术语唯一选择 A、B、C 或 D。原答案 C 具有郑州竞赛题库的命题来源，并可由复旦课程相关的上帝视角隐喻解释，但这些材料不能把 C 提升为无条件的通用技术答案；现有专业来源还显示人称、交际关系和符号接地属于不同分类轴。内容与证据质量门禁通过，但计分结论必须交由第三名独立代理裁决。",
+    "requiredActions": [
+      "由未参与作者写作和本次复核的第三名独立裁决代理处理疑义；裁决完成前保持 gradingAnswer 为 null。"
+    ]
+  },
+  "reviewedAt": "2026-07-14T00:47:33+08:00"
+}

@@ -121,6 +121,7 @@ export const COMPILED_STRUCTURED_QUESTION_EXPLANATION_SCHEMA = z.object({
     gradingAnswer: nullableAnswerSchema,
     status: z.enum(['confirmed', 'corrected', 'ambiguous', 'answer-error']),
     reason: safeTextSchema,
+    selectionCaveat: safeTextSchema.nullable().optional(),
   }).strict(),
   explanation: explanationSchema,
   evidence: z.array(evidenceSchema).min(1).max(12),

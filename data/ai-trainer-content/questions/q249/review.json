@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 249,
+  "inputContentHash": "sha256:c681993047618e3e4558689f2d3a0a893dd4fb43c4616e2b4486dc70977177cb",
+  "authorAgent": "author:q249-retail-ai-boundary",
+  "reviewerAgent": "reviewer:q249-blind-agent",
+  "reviewedContentHash": "sha256:4fa57dc472247375674b5ad5e433a1895448ef7c12cc96c65915bff13e372180",
+  "independentAnswerDocumentHash": "sha256:77ff502aa65f76322ed540fbd8c2d74d3cf388e8ac03f1732d6c43c019aad08d",
+  "independentAnswer": "D",
+  "authorProposedAnswer": "D",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "输入快照、作者解析与封存盲答均绑定第249题同一哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "A智能店铺、B智能客服、C无人超市、D天猫精灵与原题一致。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "独立盲答为D；作者完成后分别由内容代理和最终图片代理复核。"},
+    "optionCoverageComplete": {"passed": true, "notes": "A/B/C按零售业务落点确认，D按AIoT主要定位排除，四项均覆盖。"},
+    "terminologyComplete": {"passed": true, "notes": "智慧零售、店铺管理、智能客服、无人超市、AIoT、语音助手、行业应用和主要定位均有四要素说明。"},
+    "evidenceTraceable": {"passed": true, "notes": "A/B/C/D各有官方产品或政府来源、定位、短摘录、哈希和用途边界。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "RetailBot直接证明B属于新零售；天猫精灵官网直接证明D主要定位为AIoT设备，纠错证据充分。"},
+    "visualConceptBound": {"passed": true, "notes": "零售闭环、客服对话、无人超市、AIoT语音链和纠错证据链均绑定图示。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "最终源图sha256:812bc7f3eba553e6b16863dd291d4a77b2ca99d6a8fb73088d7a4d21578d7168与WebP sha256:19d3c2526267c50d10dcda5b295006563cb73a70dfad1894a07108ed3659767e经独立复核匹配。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "原B→D、A/B/C零售链和D AIoT边界正确；错误来源年份小字已删除，最终图片未再承担精确来源文字。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "作者答案、独立答案、板书、纠错记录和计分答案均为D；历史原答案B单独保留。"},
+    "correctionAuditComplete": {"passed": true, "notes": "完整披露原答案B、新答案D、修正原因和q249-evidence-02/04证据链。"},
+    "noUnsafeContent": {"passed": true, "notes": "店铺、顾客和设备均为合成教学示意，不含真实订单、账户或个人数据。"}
+  },
+  "findings": [],
+  "verdict": {"status": "approved", "gradingAnswer": "D", "reason": "B是官方明确的新零售智能客服；D主要属于AIoT语音助手与智能硬件，原答案应修正为D。", "requiredActions": []},
+  "reviewedAt": "2026-07-18T07:40:00+08:00"
+}

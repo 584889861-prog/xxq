@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 240,
+  "inputContentHash": "sha256:bf71402f5b3e35f84865041e4e4a31cb2338f22933a69ff77683a384ab22b1a6",
+  "authorAgent": "author:q240-customer-flow-face-analysis",
+  "classification": {
+    "chapter": "计算机视觉与智慧零售",
+    "knowledgePoint": "客流分析的人脸属性、比对、搜索与OCR边界",
+    "secondaryChapter": "新老客识别、属性估计与隐私合规",
+    "difficulty": "容易",
+    "tags": ["客流分析", "人脸分析", "属性估计", "特征比对", "一对多搜索", "OCR", "隐私"]
+  },
+  "answerDecision": {
+    "originalAnswer": "C",
+    "proposedAnswer": "C",
+    "gradingAnswer": "C",
+    "status": "confirmed",
+    "reason": "常规视频客流分析先检测与跟踪顾客，再对人脸做年龄区间等属性估计或提取身份特征；身份特征通过相似度比对和1:N历史库搜索来辅助区分新老客户。文字识别OCR的目标是从图像中提取字符内容，不负责从人脸估计属性或进行身份匹配，因此C是唯一不包括项。",
+    "selectionCaveat": "题干说‘准确分析’过于绝对，真实系统只能概率估计，存在误匹配、漏匹配和群体性能差异。门店外围环节可能用OCR读取价签、票据或会员卡，但题干问年龄性别与新老客分析的主要技术，通常仍选C。",
+    "correction": {"required": false, "originalAnswer": "C", "newAnswer": "C", "reason": null, "evidenceIds": []}
+  },
+  "explanation": {
+    "examPoint": "看主链输出：人脸分析输出属性或身份特征，比对与搜索输出同一性或候选记录；OCR输出文字。",
+    "reasoningSteps": [
+      "商店视频首先进行行人或人脸检测，并通过跨帧跟踪和去重避免同一顾客在短时间内被重复计数。",
+      "属性分析从单张或多张人脸估计年龄区间、可能的性别相关类别等统计属性；这些是模型预测，不是确定事实。",
+      "身份分支把对齐人脸编码为特征向量，再由B比对技术计算两个向量的相似度，支持1:1同一性判断。",
+      "D搜索技术把查询特征与历史特征库进行1:N检索，返回相似候选；高于阈值可辅助判断回访客户，未找到可靠匹配则视为新客户。",
+      "C文字识别通常执行文字区域检测、字符识别和版面恢复，输出招牌、价签、票据或文档中的机器可读文字。",
+      "因此A、B、D构成人脸客流分析的常见主链，C属于门店可能使用的外围能力，但不是题干所述主技术。"
+    ],
+    "terminology": [
+      {
+        "term": "客流分析",
+        "definition": "对进入或经过指定区域的人流数量、轨迹、时段、回访和统计属性进行汇总分析的技术与业务过程。",
+        "mechanism": "利用视频检测、跟踪、去重、属性估计和可选身份特征匹配形成统计指标。",
+        "boundary": "客流计数不必然需要身份识别；越接近个体识别，隐私和合规要求越高。",
+        "relatedConcepts": ["行人检测", "多目标跟踪", "去重", "回访率"]
+      },
+      {
+        "term": "人脸分析与属性估计",
+        "definition": "从人脸图像估计年龄、表情或某些类别属性，并输出概率或数值结果的技术。",
+        "mechanism": "模型从单张脸的视觉特征预测连续量或类别分布，例如年龄估计值或可能类别。",
+        "boundary": "属性估计不同于身份识别，且结果会受光照、姿态、遮挡、画质和训练数据偏差影响。",
+        "relatedConcepts": ["人脸检测", "年龄估计", "分类", "置信度"]
+      },
+      {
+        "term": "人脸特征向量",
+        "definition": "由模型从人脸图像中提取、用于表示身份相关信息的一组数值。",
+        "mechanism": "经过检测和对齐的人脸输入特征提取网络，输出固定维度嵌入；同一人的向量通常应更相似。",
+        "boundary": "向量不是可读姓名，也不是绝对唯一标识；图像质量和模型差异会影响可分性。",
+        "relatedConcepts": ["嵌入", "模板", "人脸对齐", "特征提取"]
+      },
+      {
+        "term": "比对、验证与搜索",
+        "definition": "比对计算两份特征的相似度；1:1验证判断是否同一人；1:N搜索在图库中查找最相似候选。",
+        "mechanism": "系统计算相似度并与阈值比较，或按分数排序返回Top-K候选记录。",
+        "boundary": "超过阈值仍可能误匹配，低于阈值也可能漏匹配；搜索结果应按风险场景复核。",
+        "relatedConcepts": ["余弦相似度", "阈值", "误匹配", "Top-K"]
+      },
+      {
+        "term": "OCR（文字识别）",
+        "definition": "把图像中的印刷或手写字符转换为机器可读文字的技术。",
+        "mechanism": "检测文字区域、识别字符或文本行，并可恢复版面和结构。",
+        "boundary": "OCR输出文字内容，不输出人脸年龄、性别相关属性或身份相似度。",
+        "relatedConcepts": ["文本检测", "字符识别", "版面分析", "文本提取"]
+      },
+      {
+        "term": "生物特征隐私与最小化",
+        "definition": "对可识别个人的生物特征数据按合法目的、最少范围和必要期限处理的原则。",
+        "mechanism": "部署需明确授权与用途，限制采集字段、访问人员、保存期限和传输范围，并记录审计。",
+        "boundary": "能够实现并不等于可以无条件部署；不同地区法律和业务风险要求不同。",
+        "relatedConcepts": ["知情告知", "数据最小化", "访问控制", "保存期限"]
+      }
+    ],
+    "optionAnalyses": [
+      {"optionKey": "A", "conclusion": "incorrect", "reason": "人脸检测、属性估计和身份特征提取可为客流统计、年龄区间估计和新老客识别提供输入。"},
+      {"optionKey": "B", "conclusion": "incorrect", "reason": "比对计算两个身份特征向量的相似度，是1:1验证及后续新老客判断的核心步骤。"},
+      {"optionKey": "C", "conclusion": "correct", "reason": "文字识别输出招牌、价签、票据等字符内容，不是年龄性别估计或新老客身份匹配的主要技术。"},
+      {"optionKey": "D", "conclusion": "incorrect", "reason": "1:N搜索在历史特征库中检索相似记录，可辅助判断顾客是否曾出现。"}
+    ],
+    "relatedKnowledgePoints": ["视频流", "行人检测", "人脸检测", "多目标跟踪", "去重", "年龄估计", "特征嵌入", "相似度", "1:1验证", "1:N识别", "OCR", "隐私保护"],
+    "commonPitfalls": [
+      "照抄题干‘准确分析’，忽略属性估计和身份匹配都有误差。",
+      "把人脸属性估计和人脸身份识别当成同一个任务。",
+      "把比对与搜索混为一谈：前者比较一对特征，后者在库中执行多次比较并排序。",
+      "因为门店也会读取价签或会员卡，就把OCR算作新老客主链。",
+      "只讨论技术能力，忽略生物特征数据的合法授权、最小化和安全控制。"
+    ],
+    "memoryAid": "看人脸→提特征→比一比→库里搜；看文字才是OCR。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q240-evidence-01",
+      "sourceId": "nist-face-analysis-comparison-q240",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/ir/2019/NIST.IR.8280.pdf",
+      "locator": {"kind": "page", "pageNumber": 16, "sectionTitle": "Face classification versus face recognition"},
+      "excerpt": "Face classification algorithms, of the kind MIT reported on, accept one face image sample and produce an estimate of age, or sex, or some other property of the subject.",
+      "excerptSha256": "sha256:aacec8164d1dafdb65d50af07dc6bdd5e1b728232d88775573214f100d6d21df",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T07:00:00+08:00",
+      "usageBoundary": "NIST用estimate而非保证准确；该报告用于技术边界，不证明具体门店产品的性能。",
+      "supportsClaims": ["年龄和性别相关结果属于估计", "人脸属性分析从单张脸产生属性结果"]
+    },
+    {
+      "evidenceId": "q240-evidence-02",
+      "sourceId": "nist-face-analysis-comparison-q240",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/ir/2019/NIST.IR.8280.pdf",
+      "locator": {"kind": "page", "pageNumber": 16, "sectionTitle": "Face recognition comparison"},
+      "excerpt": "Face algorithms, both one-to-one identity verification and one-to-many search algorithms, are built on this differential comparison.",
+      "excerptSha256": "sha256:a6a3d3d8ceb4ce9cf2aa9f4918a1a8eda12acb1ddea2476a27ed2d0eaefacf69",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T07:00:00+08:00",
+      "usageBoundary": "用于支持B比对和D一对多搜索；实际阈值、图库和风险控制随系统而异。",
+      "supportsClaims": ["1:1验证建立在特征比对上", "1:N搜索建立在差异比较上"]
+    },
+    {
+      "evidenceId": "q240-evidence-03",
+      "sourceId": "microsoft-ocr-text-extraction-q240",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/overview-ocr",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "OCR (Read) editions"},
+      "excerpt": "OCR or Optical Character Recognition is also referred to as text recognition or text extraction.",
+      "excerptSha256": "sha256:e47f50703796827b31cfad5b6324ac5955656a6ce61142e007cc374c4471783d",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T07:00:00+08:00",
+      "usageBoundary": "用于界定OCR输出文字；门店外围OCR场景不等于客流人脸分析主链。",
+      "supportsClaims": ["文字识别处理字符内容", "C不负责年龄性别或身份匹配"]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {"concept": "客流分析主链", "teachingPurpose": "理解检测、跟踪、去重、属性与身份分支如何连接。", "visualElement": "商店摄像头→行人/人脸检测→轨迹去重→人脸裁剪→属性估计/身份特征的蓝色流程。"},
+      {"concept": "比对与搜索", "teachingPurpose": "区分B的一对特征比较和D的一对多历史库检索。", "visualElement": "特征向量→相似度→1:1验证或1:N Top-K搜索→新老客判断。"},
+      {"concept": "OCR支线", "teachingPurpose": "看清C处理招牌、价签、票据和会员卡中的文字，而不处理人脸身份。", "visualElement": "门店文字图像→文字区域检测→字符识别→机器可读文本的橙色流程。"},
+      {"concept": "准确性与隐私边界", "teachingPurpose": "纠正题干绝对准确措辞并建立部署安全意识。", "visualElement": "底部概率估计、误匹配/漏匹配、合法授权、数据最小化和访问控制提示。"}
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {"sourceUrl": "https://nvlpubs.nist.gov/nistpubs/ir/2019/NIST.IR.8280.pdf", "decision": "rejected", "reason": "NIST报告能定义估计、比对和搜索，但没有零售视频主链与OCR选项对照。"},
+        {"sourceUrl": "https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/overview-ocr", "decision": "rejected", "reason": "OCR文档只解释文字提取，不能展示新老客判断和合规边界。"}
+      ],
+      "rejectionSummary": "NIST与Microsoft文档承担人脸分析、比对/搜索和OCR边界证据，另生成零售客流全链与隐私提示的原创板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q240/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q240/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:97942e9aa6c1215ba44b641ffa7e879afa702833a49b1f646d393fcdecaa7f59",
+      "requiredStructures": ["flow", "process", "comparison", "hierarchy", "entities", "data-relationship", "relationships", "arrows"]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q240-teaching.webp",
+    "publishedWebpSha256": "sha256:fc327966771d1c294f602c926a07f7f9ca24f304a46b670c5781c624e767b36b",
+    "instructionalSummary": "用零售视频主链、属性估计、1:1比对、1:N搜索和OCR支线说明C，并标明准确性与隐私边界。"
+  },
+  "createdAt": "2026-07-18T07:15:00+08:00"
+}

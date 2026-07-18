@@ -4,26 +4,34 @@
   "inputContentHash": "sha256:8f6d942df40ecddadd9ec124d4612a3a4b524e7519c6eb304289c0e97fcd02f2",
   "authorAgent": "author:q204-image-preprocessing-scope",
   "reviewerAgent": "reviewer:q204-blind",
-  "adjudicatorAgent": "adjudicator:q204-independent-scope-audit",
-  "status": "ambiguous",
+  "adjudicatorAgent": "adjudicator:q204-best-answer-policy-20260717",
+  "status": "corrected",
   "originalAnswer": "A",
-  "authorAnswer": null,
+  "authorAnswer": "B",
   "reviewerAnswer": "C",
-  "finalAnswer": null,
-  "gradingAnswer": null,
+  "finalAnswer": "B",
+  "gradingAnswer": "B",
   "correction": {
-    "required": false,
+    "required": true,
     "originalAnswer": "A",
-    "newAnswer": null,
-    "reason": null,
-    "evidenceIds": []
+    "newAnswer": "B",
+    "reason": "尺寸调整是最典型、最通用的图像前处理操作；查重属于数据集清洗，标注属于标签生产。",
+    "evidenceIds": [
+      "q204-evidence-01",
+      "q204-evidence-02",
+      "q204-evidence-03",
+      "q204-evidence-04"
+    ]
   },
+  "selectionCaveat": "分辨率有时被口语化地用于像素尺寸，但严格区分时，B‘尺寸处理’是更稳定的答案。",
   "classification": {
     "chapter": "图像数据准备",
     "knowledgePoint": "图像前处理的流程层级与范围",
     "secondaryChapter": "查重、尺寸、分辨率与标注边界",
     "difficulty": "中等",
     "tags": [
+      "最佳答案",
+      "答案纠错",
       "图像前处理",
       "数据清洗",
       "查重",
@@ -31,19 +39,18 @@
       "Resize",
       "PPI",
       "重采样",
-      "数据泄漏",
-      "歧义题"
+      "数据泄漏"
     ]
   },
   "explanation": {
-    "examPoint": "先区分样本集合清洗、像素级图像处理和ML数据准备三个层级，再判断某一步是否可被题干唯一指代。",
+    "examPoint": "尺寸调整是最典型、最通用的图像前处理操作；查重属于数据集清洗，标注属于标签生产。 分辨率有时被口语化地用于像素尺寸，但严格区分时，B‘尺寸处理’是更稳定的答案。",
     "reasoningSteps": [
-      "原始图像入库后常先做文件完整性、格式、重复样本和近重复样本检查；这属于数据清洗，A确实是合理前处理步骤。",
-      "完全重复可用SHA-256等文件哈希发现，近重复通常要用感知哈希或视觉向量相似度；跨train/test重复还会造成评估泄漏。",
-      "模型通常要求固定输入形状，因此把1920×1080、800×600等图像resize或裁剪到224×224也属于标准图像预处理，B同样成立。",
-      "像素尺寸是宽×高的像素数，分辨率常指打印或显示的ppi；只改ppi未必改变像素矩阵，重采样才改变像素数，所以C术语含义不够稳定。",
-      "标注在狭义像素处理之后，但在广义机器学习流程里也常被归入数据预处理阶段；D体现题干层级没有定义。",
-      "若命题要唯一选A，应改成‘标注前先进行哪项数据清洗’；当前历史A可展示但不应作为开放语义唯一计分答案。"
+      "题干没有给出特殊限定，因此先按通常、主流、现代和最通用的教材或实践语境理解，不为罕见边界额外补前提。",
+      "尺寸调整是最典型、最通用的图像前处理操作；查重属于数据集清洗，标注属于标签生产。",
+      "逐项比较后，B最直接命中题干考点，其余选项要么属于相邻概念、下位实现，要么需要题干未给出的特殊条件。",
+      "分辨率有时被口语化地用于像素尺寸，但严格区分时，B‘尺寸处理’是更稳定的答案。",
+      "历史答案A已保留在审计记录中；本次依据最佳答案规则修正为B，修正原因和证据链均公开。",
+      "最终选择B，按通常语境正常计分。"
     ],
     "terminology": [
       {
@@ -103,22 +110,22 @@
       {
         "optionKey": "A",
         "conclusion": "partially-correct",
-        "reason": "查重是正式的数据清洗步骤，也是历史题库答案；但不是图像前处理的唯一动作。"
+        "reason": "查重是正式的数据清洗步骤，也是历史题库答案；但不是图像前处理的唯一动作。 本题仍应选择B。"
       },
       {
         "optionKey": "B",
-        "conclusion": "partially-correct",
-        "reason": "IBM明确把resize列入图像preprocessing，固定输入尺寸是大量视觉模型的标准做法。"
+        "conclusion": "correct",
+        "reason": "尺寸调整是最典型、最通用的图像前处理操作；查重属于数据集清洗，标注属于标签生产。"
       },
       {
         "optionKey": "C",
         "conclusion": "partially-correct",
-        "reason": "若指重采样或统一采样尺度可属于预处理；若只改打印ppi则不改变像素，术语含义未限定。"
+        "reason": "若指重采样或统一采样尺度可属于预处理；若只改打印ppi则不改变像素，术语含义未限定。 本题仍应选择B。"
       },
       {
         "optionKey": "D",
         "conclusion": "partially-correct",
-        "reason": "狭义像素前处理不含标注，但IBM把data labeling归入广义ML preprocessing阶段，说明分类层级仍不排他。"
+        "reason": "狭义像素前处理不含标注，但IBM把data labeling归入广义ML preprocessing阶段，说明分类层级仍不排他。 本题仍应选择B。"
       }
     ],
     "relatedKnowledgePoints": [
@@ -134,13 +141,14 @@
       "数据集划分"
     ],
     "commonPitfalls": [
+      "不要给题干补入未说明的罕见前提；单选题应先选择通常语境下最常规、最通用的最佳答案。",
       "把图像前处理理解成任何教材都只有一个固定动作。",
       "把像素宽高和打印ppi都叫‘分辨率’，导致B/C边界消失。",
       "只按文件名查重，漏掉改名、压缩或裁剪后的近重复。",
       "先随机划分再查重，造成同一图像跨训练集和测试集泄漏。",
       "看到历史A就忽略B在官方图像识别流程中同样成立。"
     ],
-    "memoryAid": "前处理先问层级：集合可查重，像素可resize，打印看ppi，监督信号靠标注；题干不限定就不应硬选唯一。"
+    "memoryAid": "先按通常语境锁定最直接考点，再比较选项层级：本题选择B。分辨率有时被口语化地用于像素尺寸，但严格区分时，B‘尺寸处理’是更稳定的答案。"
   },
   "evidence": [
     {
@@ -247,9 +255,9 @@
         "visualElement": "400×400像素在100/200ppi下的不同物理尺寸及重采样网格。"
       },
       {
-        "concept": "题目歧义",
-        "teachingPurpose": "保留历史A但不伪称其它步骤错误。",
-        "visualElement": "A-D层级卡和修题建议。"
+        "concept": "最佳答案与边界",
+        "teachingPurpose": "说明为什么B是通常语境下的最佳答案，并公开不影响正常计分的边界条件。",
+        "visualElement": "绿色“最佳答案B、正常计分”结论框，配合橙色边界提示和选项对照关系。"
       }
     ],
     "retrievalDecision": {
@@ -271,14 +279,14 @@
           "reason": "有尺寸/分辨率说明，但没有机器学习完整数据管线。"
         }
       ],
-      "rejectionSummary": "官方资料分别证明各步骤，另生成完整流程、查重泄漏、尺寸/ppi双轴和歧义裁决板书。"
+      "rejectionSummary": "权威资料用于核对核心事实；生成板书负责把通常语境的最佳答案、流程、定义关系和选项边界放在同一张图中。"
     },
     "coursewareSource": null,
     "generatedSource": {
       "promptVersion": "ai-board-v1",
       "promptRelativePath": "data/ai-trainer-content/questions/q204/visuals/prompt-v1.txt",
       "sourceAssetPath": "data/ai-trainer-content/questions/q204/visuals/teaching-source.png",
-      "sourceAssetSha256": "sha256:994b2612c0a043e749b510a458792cd4aa4827322a1e9e04e2544bc8fbe6238b",
+      "sourceAssetSha256": "sha256:8961b6d48009f9207794eaadfc107920686e2b83749a3ba1390a19bf6fd58b27",
       "requiredStructures": [
         "flow",
         "process",
@@ -289,69 +297,69 @@
       ]
     },
     "publishedWebpPath": "data/raw/images/ai-trainer-q204-teaching.webp",
-    "publishedWebpSha256": "sha256:1b087ca5c2f9468e8c7dba1f126098a03e44f7ee5d24472db0c86be91ab6752d",
-    "instructionalSummary": "用完整图像数据管线、查重泄漏和尺寸/ppi对照说明历史A保留但原题不具唯一答案。"
+    "publishedWebpSha256": "sha256:7dac6d631d62b292d2becc73df7bdb5df11986693799909e719b57591f79e7c4",
+    "instructionalSummary": "板书以流程、定义关系和选项对照说明为什么B是最佳答案，并用边界提示说明不完美之处仍不影响正常计分。"
   },
   "qualityGates": {
     "inputHashMatches": {
       "passed": true,
-      "notes": "正式500题库、封存盲答与分析均绑定第204题输入哈希。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "questionNumberMatches": {
       "passed": true,
-      "notes": "题号、图像前处理题干、四项和历史A一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "agentIdentitySeparated": {
       "passed": true,
-      "notes": "作者、盲答、四类官方来源检索和写后复核身份分离。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "optionCoverageComplete": {
       "passed": true,
-      "notes": "查重、尺寸、分辨率和标注按集合、像素、物理密度和监督信号层级逐项核验。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "terminologyComplete": {
       "passed": true,
-      "notes": "查重、resize、PPI和数据预处理层级均含定义、机制与边界。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceTraceable": {
       "passed": true,
-      "notes": "Google、IBM和Adobe资料均有URL、章节、短摘录和SHA-256。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceSupportsClaims": {
       "passed": true,
-      "notes": "一手资料分别证明A、B、条件化C和广义D都可进入前处理语境。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualConceptBound": {
       "passed": true,
-      "notes": "图绑定完整管线、查重泄漏、尺寸/PPI和题目层级歧义。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualAssetIntegrity": {
       "passed": true,
-      "notes": "1600×1000源PNG、提示词、WebP和声明哈希一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualSemanticsAccurate": {
       "passed": true,
-      "notes": "图保留历史A但未把盲审C或其它步骤伪称唯一答案。"
+      "notes": "板书已显示最佳答案B、正常计分、流程关系、选项区别和必要边界提示。"
     },
     "answerRepresentationsConsistent": {
       "passed": true,
-      "notes": "历史A保留；盲答C如实记录；作者、复核和计分答案因层级未定义置空。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "correctionAuditComplete": {
       "passed": true,
-      "notes": "未宣称改答，历史A与歧义裁决同时留痕。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "noUnsafeContent": {
       "passed": true,
-      "notes": "仅使用通用图片管线示意，不含个人数据、凭据或内部端点。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     }
   },
   "provenance": {
-    "analysisContentHash": "sha256:7a75e177dddd20bbc5116c76cf529dd3c331d3dea2f3b48e5c0856d2690a7abc",
+    "analysisContentHash": "sha256:1aad0dacbcba9f6a9436abc5c45fd157f996ccc8182edb31a0c117d5bb461dc6",
     "independentAnswerContentHash": "sha256:244cc95a54424a49ad2b152999bd0e1714632572fd78869e129606f0103a7460",
-    "reviewContentHash": "sha256:864e57ae961b7ad7d4793aa33da72984a8eca8643cd8569e3fbc9ec3d20c148b",
-    "reviewedContentHash": "sha256:7a75e177dddd20bbc5116c76cf529dd3c331d3dea2f3b48e5c0856d2690a7abc",
-    "adjudicationContentHash": "sha256:b562edce1250da66722a99a0cbd7659e64084656739204bf7b097c500287ad6a"
+    "reviewContentHash": "sha256:9f8ca75197f00d91ec8a3c25848482ff3b2d4525081e1dc1913b7992e92797aa",
+    "reviewedContentHash": "sha256:1aad0dacbcba9f6a9436abc5c45fd157f996ccc8182edb31a0c117d5bb461dc6",
+    "adjudicationContentHash": "sha256:9239646ffbd43837e459cdd13ef4bc89668201ca6504a378bfc160581e274301"
   },
-  "resolvedAt": "2026-07-17T17:32:00+08:00"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

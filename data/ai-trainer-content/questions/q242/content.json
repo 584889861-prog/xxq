@@ -1,0 +1,332 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 242,
+  "inputContentHash": "sha256:5c57a173f2d29076af0a434fd4d2d1ad7bf3fedd8ecdf6a561845931c150961e",
+  "authorAgent": "author:q242-nlu-ai-technology",
+  "reviewerAgent": "reviewer:q242-blind-agent",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "D",
+  "authorAnswer": "D",
+  "reviewerAnswer": "D",
+  "finalAnswer": "D",
+  "gradingAnswer": "D",
+  "correction": {
+    "required": false,
+    "originalAnswer": "D",
+    "newAnswer": "D",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "selectionCaveat": "NLU也常被称为语言技术或计算语言学相关技术，但B范围较宽且分类层级不如D明确；单选按给定选项中的通常最佳上位类别选择D。",
+  "classification": {
+    "chapter": "自然语言处理",
+    "knowledgePoint": "自然语言理解的人工智能技术归属",
+    "secondaryChapter": "AI、NLP、NLU与NLG层级",
+    "difficulty": "容易",
+    "tags": [
+      "人工智能",
+      "自然语言处理",
+      "NLU",
+      "语义分析",
+      "句法分析",
+      "意图识别",
+      "实体识别"
+    ]
+  },
+  "explanation": {
+    "examPoint": "判断题干问的是技术类别：NLU属于AI，并处在AI→NLP→NLU的层级中。",
+    "reasoningSteps": [
+      "自然语言输入首先被切分为词元，并转换为模型可处理的表示。",
+      "句法分析识别词语之间的结构关系，语义分析解释词句表达的意义。",
+      "NLU进一步结合上下文，抽取用户意图、实体、槽位和对话状态。",
+      "这些结果通常被转换为结构化意义表示，供检索、问答、对话决策或业务系统执行。",
+      "网络技术只负责连接和传输；‘理解能力’描述系统表现，不是技术类别。",
+      "‘语言技术’虽与NLU相关，但D人工智能技术是四项中最准确的规范上位分类。"
+    ],
+    "terminology": [
+      {
+        "term": "自然语言理解（NLU）",
+        "definition": "使计算机从人类语言输入中提取意图、意义和上下文的人工智能技术。",
+        "mechanism": "综合词元表示、句法结构、语义关系和上下文状态，生成可供机器使用的意义表示。",
+        "boundary": "NLU负责理解输入，不等同于把语音转成文字，也不等同于生成自然语言回答。",
+        "relatedConcepts": [
+          "NLP",
+          "意图识别",
+          "实体识别",
+          "语义表示"
+        ]
+      },
+      {
+        "term": "自然语言处理（NLP）",
+        "definition": "研究计算机分析、理解、生成和处理人类语言的广义人工智能领域。",
+        "mechanism": "包含分词、表示学习、分类、抽取、理解、翻译、摘要和生成等任务。",
+        "boundary": "NLU和NLG是NLP中的不同方向，不能把一个具体子任务当成整个NLP。",
+        "relatedConcepts": [
+          "计算语言学",
+          "文本分类",
+          "机器翻译",
+          "信息抽取"
+        ]
+      },
+      {
+        "term": "句法分析",
+        "definition": "分析词语在句子中的结构、成分和依存关系。",
+        "mechanism": "构建成分树或依存图，识别主谓宾、修饰和支配等关系。",
+        "boundary": "句法结构正确不等于语义和真实意图已经完全理解。",
+        "relatedConcepts": [
+          "依存句法",
+          "成分句法",
+          "词性",
+          "结构关系"
+        ]
+      },
+      {
+        "term": "语义分析与意义表示",
+        "definition": "解释词句表达的概念、角色和关系，并把结果转换成结构化形式。",
+        "mechanism": "结合词义、句法和上下文，形成意图、实体、槽位、逻辑形式或向量表示。",
+        "boundary": "语言存在歧义，意义表示依赖上下文和任务定义，不保证脱离语境仍唯一。",
+        "relatedConcepts": [
+          "语义角色",
+          "槽位",
+          "逻辑形式",
+          "上下文"
+        ]
+      },
+      {
+        "term": "意图识别与实体识别",
+        "definition": "意图识别判断用户想做什么，实体识别定位人名、地点、时间和对象等关键信息。",
+        "mechanism": "分类器输出意图标签，序列标注或生成模型提取实体类型和值。",
+        "boundary": "识别到订票意图和目的地后，仍可能缺少出发地等必要槽位，需要对话追问。",
+        "relatedConcepts": [
+          "NER",
+          "槽位填充",
+          "对话状态",
+          "置信度"
+        ]
+      },
+      {
+        "term": "自然语言生成（NLG）",
+        "definition": "把结构化信息、意义或系统决策组织成自然语言内容的技术。",
+        "mechanism": "根据目标内容规划表达，再生成词句并控制语气、风格与一致性。",
+        "boundary": "NLU是语言到意义，NLG是意义到语言，方向相反但常在对话系统中配合。",
+        "relatedConcepts": [
+          "文本生成",
+          "对话回复",
+          "内容规划",
+          "语言实现"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "网络技术解决通信、协议、路由和连接问题，本身不负责分析语言的句法、语义或意图。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "语言技术是相关且更宽泛的领域性说法，但本题要求在四项中选择NLU的规范技术类别，D更准确。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "理解能力是对系统表现的描述，不是包含模型、算法、训练与推理过程的技术类别。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "correct",
+        "reason": "NLU被明确归入人工智能，并作为NLP中分析意图、意义和上下文的技术子领域。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "人工智能技术栈",
+      "NLP",
+      "NLU",
+      "NLG",
+      "ASR",
+      "TTS",
+      "词元化",
+      "句法分析",
+      "语义分析",
+      "命名实体识别",
+      "意图识别",
+      "对话状态"
+    ],
+    "commonPitfalls": [
+      "因为NLU处理语言就选B，忽略题目是在给定选项中找最规范的技术归属。",
+      "把NLU与NLP完全等同，忘记NLP还包括生成、翻译、摘要等更广任务。",
+      "把语音识别ASR输出的文字误认为已经完成语义理解。",
+      "把识别出关键词当作完整理解，忽略意图、实体关系和上下文缺失。"
+    ],
+    "memoryAid": "AI包含NLP，NLP包含NLU；NLU把语言变意义，NLG把意义变语言。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q242-evidence-01",
+      "sourceId": "ibm-nlu-ai-subset-q242",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.ibm.com/think/topics/natural-language-understanding",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "What is natural language understanding (NLU)?"
+      },
+      "excerpt": "Natural language understanding (NLU) is a subset of artificial intelligence (AI) that uses semantic and syntactic analysis to enable computers to understand human-language inputs.",
+      "excerptSha256": "sha256:d0b5005b9c0069c9c4ad7744c75c56baef45a9a008c2d0aba552984d71682df6",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T08:00:00+08:00",
+      "usageBoundary": "IBM定义同时强调AI、句法和语义；用于概念归属，不表示所有NLU系统采用同一模型。",
+      "supportsClaims": [
+        "NLU是人工智能的子集",
+        "NLU使用句法和语义分析理解语言输入"
+      ]
+    },
+    {
+      "evidenceId": "q242-evidence-02",
+      "sourceId": "helsinki-nlu-semantic-meaning-q242",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.helsinki.fi/en/researchgroups/natural-language-understanding/about",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "About"
+      },
+      "excerpt": "Natural language understanding is the “holy grail” of computational linguistics and a long-term goal in research on artificial intelligence.",
+      "excerptSha256": "sha256:7f4fdcf498c29611ef8b7f2161370e330ae8c40f12a36a406c2df8c69b4b4483",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T08:00:00+08:00",
+      "usageBoundary": "大学研究项目用于交叉核验学科归属和意义表示，不把‘holy grail’当作技术成熟度承诺。",
+      "supportsClaims": [
+        "NLU是人工智能研究目标",
+        "NLU与计算语言学密切相关"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "AI—NLP—NLU层级",
+        "teachingPurpose": "从学科树定位D而不被宽泛的语言技术表述干扰。",
+        "visualElement": "人工智能→NLP→NLU/NLG层级树，NLU内部句法、语义、语境汇聚。"
+      },
+      {
+        "concept": "NLU处理链",
+        "teachingPurpose": "理解语言如何变成可供系统执行的结构化意义。",
+        "visualElement": "订票语句→词元→依存树→意图/实体/上下文→JSON→追问。"
+      },
+      {
+        "concept": "四选项边界",
+        "teachingPurpose": "区分网络基础设施、相关领域、能力描述和技术类别。",
+        "visualElement": "A/B/C/D四卡片配连接、语言、能力和模型图标。"
+      },
+      {
+        "concept": "相邻语言模块",
+        "teachingPurpose": "区分ASR、NLU、NLG与TTS的输入输出方向。",
+        "visualElement": "语音→文字→意义→语言→语音的底部全链路。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.ibm.com/think/topics/natural-language-understanding",
+          "decision": "rejected",
+          "reason": "网页定义和分节资料不能在单屏同时呈现层级、订票案例和四个选项边界。"
+        },
+        {
+          "sourceUrl": "https://www.helsinki.fi/en/researchgroups/natural-language-understanding/about",
+          "decision": "rejected",
+          "reason": "研究介绍强调意义表示，没有面向初学者的模块流程图。"
+        }
+      ],
+      "rejectionSummary": "检索资料提供定义与学科证据，另生成包含层级树、处理链和相邻模块的原创板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q242/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q242/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:a4a13e1aee211c7d06e140f3347fa2488fa540cb408c9cefef6ef314e8b28999",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "hierarchy",
+        "entities",
+        "data-relationship",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q242-teaching.webp",
+    "publishedWebpSha256": "sha256:184c86023ad8aac49117e97405c1ab3f29622135775f732008e048cfa73bdc75",
+    "instructionalSummary": "用AI—NLP—NLU层级、订票语义处理链、四项分类和ASR/NLG/TTS边界说明D。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "题库、作者稿和封存盲答均绑定第242题同一输入哈希。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "题号及A网络技术、B语言技术、C理解能力、D人工智能技术逐项核对。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "盲答先封存，作者完成后另由独立代理核验层级、案例、证据和图片。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A/B/C/D分别按基础设施、相关领域、能力描述和技术类别完成区分。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "NLU、NLP、句法、语义、意图/实体和NLG均有定义、机制、边界和关联概念。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "IBM与赫尔辛基大学来源均有URL、章节定位、摘录、哈希和使用边界。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "IBM直接定义NLU为AI子集并提到句法语义；大学研究页交叉支持AI目标与意义表示。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "AI—NLP—NLU层级、订票流程、四项边界和相邻模块均绑定具体图示。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "源图sha256:a4a13e1aee211c7d06e140f3347fa2488fa540cb408c9cefef6ef314e8b28999与WebP sha256:184c86023ad8aac49117e97405c1ab3f29622135775f732008e048cfa73bdc75匹配。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "层级树、意图BookTicket、时间/地点/交通工具实体、缺失出发地追问及ASR/NLG/TTS方向准确。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "原答案、作者答案、盲答、板书和计分答案均为D。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "维持原答案D；B在广义语言技术语境中的相关性已作为选项边界说明。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "板书使用普通订票例子，不含敏感个人信息或不安全操作。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:a8bf46f0a536c2ee9838d73342d49b801a67e569b59e20bef73fa553a6c1e65b",
+    "independentAnswerContentHash": "sha256:c412ef865cfdd650a4e41849f3f7f5d4d085b8b522119a17944c6acee40cff1f",
+    "reviewContentHash": "sha256:3902326a2b2b74417d415cf1f63b8e5b903cf8d05e8c70587957d8cd15b7feca",
+    "reviewedContentHash": "sha256:a8bf46f0a536c2ee9838d73342d49b801a67e569b59e20bef73fa553a6c1e65b",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-18T08:20:00+08:00"
+}

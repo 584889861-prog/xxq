@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 21,
+  "inputContentHash": "sha256:29ab033dcaed0ea7bbb30cf727b6043881991e2201be2f026d2096c18e48c012",
+  "authorAgent": "author:codex-q021-20260714",
+  "reviewerAgent": "reviewer:codex-q021-blind-review",
+  "reviewedContentHash": "sha256:441caa8dfef44c8dbb08f23a2aefded620b7516e35a0065aa5dff56d7dc4e355",
+  "independentAnswerDocumentHash": "sha256:b44d229d821002a597c67e972788b4259cf343b7037b3550f0130f1e35d65767",
+  "independentAnswer": "B",
+  "authorProposedAnswer": null,
+  "answerComparison": "ambiguous",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "输入快照、作者分析和封存盲答均使用 sha256:29ab033dcaed0ea7bbb30cf727b6043881991e2201be2f026d2096c18e48c012，题干、题型和 A 至 D 四个选项一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "输入快照、作者分析、封存盲答、图片路径和本复核均绑定第 21 题，正式题图文件名为 ai-trainer-q021-teaching.webp。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份 author:codex-q021-20260714 与复核者身份 reviewer:codex-q021-blind-review 不同；盲答已在读取作者材料前通过受限脚本封存。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "作者逐项覆盖 A 爱岗敬业、B 舍己为人、C 尊师重道和 D 精进不已；每项均说明了六项模型中的清单归属、广义语义边界及为何满足或不满足题干。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "工匠职业道德、六项模型、四个选项、现代核心口径、清单归属与概念相关、单选唯一性等术语均包含定义、作用机制、适用边界和关联知识点。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "八条证据均具有稳定 sourceId、HTTPS 地址、章节或页码、短摘录、匹配的摘录哈希、获取时间和使用边界；题源线索仅作 question-provenance，国家职业标准仅作 curriculum-scope，其余 answer-fact 来源在来源目录中为 available。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "得到电子书公开目录直接证明六项模型包含 A、C、D 而未列 B；高校职教资料分别旁证尊师重道和精业方向；全国哲学社会科学工作办公室文章与中央权威讲话证明存在不同核心口径以及利他、奉献与职业伦理的相融关系。作者明确区分了清单成员与概念相关，没有把利他、奉献和舍己为人写成逐字同义，因此证据既支持原答案 B 的强命题意图，也支持对题干未限定模型的边界审计。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "教学图用六项循环、岗位到质量的五步流程、B 项双分叉、关系对象对比和现代核心横带绑定考点；包含箭头以及流程、过程、对比、实体和关系等多种非箭头实质结构。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "PNG 源图实际哈希为 sha256:5940db4e814dcf0cc3eded88af80fc2b6a99c37ae9c0355508f6787948b558b7，正式 WebP 实际哈希为 sha256:522a9761a39cf123a8fb7cce04362c0064ac585f4499b7e77ead6032a3fb4cf0，均与分析清单一致，提示词和两份资产路径均受限于仓库内固定目录。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "人工查看 PNG 与 WebP 后，A、C、D 的清单匹配、B 的未列入与广义相融分叉、五步改进流程和未注明口径待复核的结论均清晰可辨，未发现反向箭头、错别字、水印或把特定六项模型冒充全国唯一标准的问题。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "原答案为 B，封存盲答为 B；作者状态为 ambiguous，proposedAnswer 与 gradingAnswer 均为 null，B 在选项解析中标记为条件成立，文字解析和板书均明确注明六项模型时选 B、未注明时待复核。作者与复核者的结论差异已显式投影为 answerComparison=ambiguous。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者未把疑义状态伪装成纠错，correction.required=false，originalAnswer 保留 B，newAnswer、reason 和 evidenceIds 按规则为空；不存在静默改答案。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "分析、证据、提示词和资产记录不含 HTML、明文 HTTP、盘符路径、父目录跳转、密钥、Cookie、内部地址或其他敏感信息。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "needs-adjudication",
+    "gradingAnswer": null,
+    "reason": "独立盲答与原答案均为 B，且 A、C、D 对特定专著六项模型形成逐字三对一匹配；作者则因题干没有注明该模型、广义权威资料又允许利他和奉献进入工匠职业伦理而不提供计分答案。现有资料能同时解释强命题意图和口径边界，却不能由复核者在作者答案为 null 的情况下静默恢复 B 或直接确认疑义，必须交由不同真实代理实例裁决唯一计分性。",
+    "requiredActions": [
+      "由身份同时区别于 author:codex-q021-20260714 和 reviewer:codex-q021-blind-review 的第三方裁决者，比较“选项组合对六项模型的精确匹配”与“题干未标注模型且广义职业伦理包含利他奉献”的证据效力，并明确 answerUnique、evidenceSufficient 与 gradingSafe。",
+      "第三方仅在能够建立唯一、可安全计分的适用口径时确定 B；否则保持 finalAnswer 与 gradingAnswer 为 null，并把裁决结论写入 q021/adjudication.json。"
+    ]
+  },
+  "reviewedAt": "2026-07-14T05:31:16.663Z"
+}

@@ -1,0 +1,519 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 346,
+  "inputContentHash": "sha256:fd56b8f14b842bdd060652fadd8639f8e56adb2664031bb25bdd1ce0cf6db857",
+  "authorAgent": "author:q346_inference_energy_20260714",
+  "classification": {
+    "chapter": "大模型与智能体应用",
+    "knowledgePoint": "大模型推理能效、模型压缩与服务调度边界",
+    "secondaryChapter": "模型压缩与推理服务优化",
+    "difficulty": "困难",
+    "tags": [
+      "人工智能训练师初赛",
+      "大模型推理",
+      "能效",
+      "量化",
+      "模型剪枝",
+      "异步推理",
+      "知识蒸馏",
+      "GPU利用率",
+      "吞吐量",
+      "功率",
+      "动态批处理",
+      "疑义题"
+    ]
+  },
+  "answerDecision": {
+    "originalAnswer": "ABCD",
+    "proposedAnswer": null,
+    "gradingAnswer": null,
+    "status": "ambiguous",
+    "reason": "量化、剪枝和知识蒸馏都能在低精度内核、稀疏内核或小学生模型正确部署时降低固定推理工作量，但都不是无条件省能。异步推理的语义更关键：非阻塞enqueue或多流本身只改变调度，不改变模型FLOPs；它在足够负载下可以重叠工作、促成合批并提高吞吐量，只有吞吐增幅超过功率增幅且延迟SLO可接受时，才会改善每请求或每token能耗。若按服务系统每焦耳吞吐的宽口径，并把C理解为形成有效并发或批处理的异步调度，ABCD均可作为手段；若按模型侧或单请求口径，且C仅指异步API，ABD可成立。题干没有定义能效指标、固定工作量、负载、批量、硬件支持、延迟约束或“异步推理”的具体含义，故不能无条件确认原答案ABCD，也不能静默删除C改成ABD，应标记疑义并暂停普通计分。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "ABCD",
+      "newAnswer": null,
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "本题真正考查的是先定义能效的工作量和分母，再判断技术作用在模型、执行内核还是服务调度层。A量化、B剪枝和D蒸馏可以减少表示、有效运算或部署模型规模；C异步推理主要改变请求重叠与利用率。吞吐提高、GPU更忙、平均功率变化和固定工作量总能耗必须一起测，不能互相替代。",
+    "reasoningSteps": [
+      "先统一指标。固定N个等价请求或等量输出token时，总能量E=∫P(t)dt；单请求能耗E_req=E/N；能效η=N/E，也可写成吞吐量除以平均功率。只报吞吐量或GPU利用率不能直接推出E_req下降。",
+      "固定比较边界。同一模型质量、硬件、请求数量、输入输出长度和测量起止点下，功率升高但完成时间大幅缩短，固定工作量总能量仍可能下降；开放流量下处理更多请求会让总能量增加，同时每请求能耗却可能下降。",
+      "审计A量化。把FP16或FP32权重与激活转成INT8或INT4可减少字节搬运和低精度计算成本，但只有硬件和运行时使用兼容内核才可能转化为能耗收益；LLM实测还表明低精度收益取决于计算受限或内存受限阶段。",
+      "审计B剪枝。剪枝把权重置零或形成更小结构；只有稀疏模式被内核真正跳过，才减少有效访存与运算。TensorRT明确存在稀疏tactic慢于普通tactic并回退dense的情况，所以“零更多”不能自动等同“耗能更少”。",
+      "审计D知识蒸馏。教师在训练阶段向较小学生传递知识，线上通常只部署学生。DistilBERT证明蒸馏可得到更小、更快的模型，因而D可降低推理预算；但教师生成、蒸馏训练和调参能耗属于生命周期成本，要由后续大量请求摊销。",
+      "审计C的第一种含义：异步API或enqueue只是让主机无需同步等待，模型层数、参数和FLOPs没有因此减少。若负载低、没有合批、流之间争用或额外内存开销明显，不能仅凭“异步”确认单请求或总能耗下降。",
+      "审计C的第二种含义：多流、请求并发和异步调度可以重叠通信与计算，并为动态批处理提供请求。NVIDIA文档直接支持性能与吞吐作用，动态批处理研究也表明在一定到达率和延迟约束下jobs/J可以提高，因此C并非无条件错误。",
+      "用η=吞吐量/平均功率检查C。ML.ENERGY同硬件案例显示软件优化让GPU更忙时，吞吐和功率会同时上升；只有吞吐增长得更快，J/token才下降。这解释了为什么“提高利用率”是条件而不是答案本身。",
+      "形成两个可证口径。宽口径把题目理解为系统每焦耳吞吐，且C包含足够并发、合批和SLO约束，此时ABCD均可作为手段；严格口径只考模型侧或单请求，C只是无运行条件的异步API，此时ABD更合适。",
+      "题面没有提供选择口径的依据，而“可以”只表示潜在能力，也没有补上实现条件。最终应保留原答案记录但把题目置为ambiguous，proposedAnswer和gradingAnswer均置空，等待题干补明指标、负载和C的定义。"
+    ],
+    "terminology": [
+      {
+        "term": "能量与功率",
+        "definition": "功率P表示单位时间内消耗能量的速率，单位W等于J/s；能量E是功率随时间的积分，E=∫P(t)dt，常用J或kWh表示。",
+        "mechanism": "推理运行期间持续采样CPU、GPU和内存功率，并在统一起止点上积分，才能得到固定工作量的总能量。平均功率乘完成时间是近似表达。",
+        "boundary": "功率高不必然总能量高，因为完成时间可能更短；功率低也不必然节能，因为设备可能低利用率运行更久。不能把W和J混成同一指标。",
+        "relatedConcepts": [
+          "焦耳",
+          "瓦特",
+          "运行时间",
+          "功率积分",
+          "PUE"
+        ]
+      },
+      {
+        "term": "固定工作量",
+        "definition": "固定工作量是比较方案时保持请求数、输出token数、任务质量和服务边界一致，使能量差异具有可比性。",
+        "mechanism": "设同样的N个请求，分别测量两种方案从开始到全部完成的能量、时延与结果质量，再比较E、E/N和N/E。",
+        "boundary": "开放到达流量下，一个方案因吞吐高而处理更多请求时，总能量可能更高；这不能直接证明单位请求能效更差，也不能与固定N实验混用。",
+        "relatedConcepts": [
+          "基准测试",
+          "等价请求",
+          "输出长度",
+          "质量约束",
+          "测量边界"
+        ]
+      },
+      {
+        "term": "单请求能耗与每token能耗",
+        "definition": "单请求能耗E_req=E/N是总能量按完成请求数归一化的结果；生成模型还常用J/token或J/response。",
+        "mechanism": "对固定窗口累计能量并除以有效工作量，可把功率和完成时间共同纳入一个可比较指标；不同输出长度时按token归一化通常更公平。",
+        "boundary": "J/token不能替代用户端每响应能耗，J/request也会受输入输出长度影响；缓存、预处理、网络和空闲功率是否计入必须事先声明。",
+        "relatedConcepts": [
+          "J/request",
+          "J/token",
+          "响应长度",
+          "端到端测量",
+          "归一化"
+        ]
+      },
+      {
+        "term": "能效",
+        "definition": "能效η表示单位能量完成的有效工作量，可写为η=N/E，在稳定窗口内等价于吞吐量除以平均功率，单位可为inferences/J或tokens/J。",
+        "mechanism": "提高吞吐量、降低平均功率或同时优化二者都可能提高η；异步调度的净收益取决于吞吐量增幅是否超过功率增幅。",
+        "boundary": "能效不是吞吐量、利用率、延迟或平均功率的同义词。优化某一个代理指标不保证η提高，必须测量分子和分母。",
+        "relatedConcepts": [
+          "吞吐量",
+          "平均功率",
+          "inferences/J",
+          "tokens/J",
+          "性能功耗比"
+        ]
+      },
+      {
+        "term": "量化",
+        "definition": "量化是用更少比特表示模型权重、激活或缓存，例如把FP16或FP32映射为INT8或INT4。",
+        "mechanism": "低比特数据可减少模型存储、内存带宽和缓存占用；支持低精度计算的硬件内核还能用更少资源完成矩阵运算，从而降低延迟或能量。",
+        "boundary": "量化可能损失精度，并可能引入反量化或格式转换；若硬件不支持对应内核，或瓶颈不在低精度可优化阶段，文件变小不等于推理节能。",
+        "relatedConcepts": [
+          "INT8",
+          "INT4",
+          "后训练量化",
+          "量化感知训练",
+          "低精度内核"
+        ]
+      },
+      {
+        "term": "模型剪枝",
+        "definition": "模型剪枝删除或置零对输出影响较小的权重、通道、头或层，使模型形成稀疏权重或更小结构。",
+        "mechanism": "非结构化剪枝产生零值稀疏，结构化剪枝直接缩小可执行张量；若运行时跳过零或采用缩小后的矩阵，就可减少有效访存和计算。",
+        "boundary": "仅把权重写成零而仍由稠密内核逐项计算，通常只改善压缩存储，不保证延迟或能耗；剪枝还需要精度恢复与目标硬件验证。",
+        "relatedConcepts": [
+          "非结构化剪枝",
+          "结构化剪枝",
+          "稀疏率",
+          "通道剪枝",
+          "微调恢复"
+        ]
+      },
+      {
+        "term": "结构化稀疏",
+        "definition": "结构化稀疏按硬件可识别的固定模式保留和删除权重，例如每连续四个值中至少两个为零的2:4模式。",
+        "mechanism": "满足模式、精度和矩阵尺寸要求时，专用稀疏单元或tactic可以跳过部分乘加；运行时会在稀疏与稠密实现之间选择更快方案。",
+        "boundary": "满足稀疏资格也不保证实际选择稀疏tactic；某些形状下稀疏实现可能更慢。速度变化仍不能代替真实功率和能量测量。",
+        "relatedConcepts": [
+          "2:4稀疏",
+          "稀疏内核",
+          "Tensor Core",
+          "tactic",
+          "dense fallback"
+        ]
+      },
+      {
+        "term": "异步推理",
+        "definition": "异步推理是提交推理工作后调用方不阻塞等待，并可用事件、回调或流在完成后取得结果的执行方式。",
+        "mechanism": "多个请求、数据传输或内核可在不同队列或CUDA流中重叠；当硬件有空闲资源时，调度器可以立即安排其他工作，提高聚合吞吐量。",
+        "boundary": "异步API不自动减少模型参数、FLOPs或一次前向传播的工作量，也不自动形成批处理；低负载、争用和同步开销下未必改善能耗。",
+        "relatedConcepts": [
+          "非阻塞调用",
+          "CUDA Stream",
+          "事件",
+          "并发请求",
+          "回调"
+        ]
+      },
+      {
+        "term": "并发与动态批处理",
+        "definition": "并发是在同一时间保持多个未完成请求；动态批处理是在等待窗口内把多个兼容请求合成一次批量执行。",
+        "mechanism": "异步客户端提供足够在途请求后，服务端可重叠通信和计算或组成更大矩阵，摊薄启动开销并提高GPU吞吐量。",
+        "boundary": "异步不等于批处理，并发也不保证请求可合并。等待成批会增加队列时延，大批量还可能增加内存、填充浪费和尾延迟。",
+        "relatedConcepts": [
+          "request concurrency",
+          "dynamic batching",
+          "队列",
+          "batch size",
+          "尾延迟"
+        ]
+      },
+      {
+        "term": "GPU利用率",
+        "definition": "GPU利用率描述测量窗口内计算、内存或其他硬件单元处于活动状态的程度，是资源忙碌情况的代理指标。",
+        "mechanism": "异步重叠和批量执行可以减少空闲间隙，使更多单元持续工作；这通常提高吞吐量，也会激活更多电路并提高平均功率。",
+        "boundary": "利用率高不等于能效高：低价值计算、填充、争用或功率激增都可能让GPU很忙却没有同比增加有效输出。",
+        "relatedConcepts": [
+          "SM占用",
+          "内存带宽",
+          "静态功率",
+          "吞吐量",
+          "资源争用"
+        ]
+      },
+      {
+        "term": "知识蒸馏",
+        "definition": "知识蒸馏用较大教师模型的软标签、输出分布或中间表示指导较小学生模型训练，使学生以更低部署成本保留较多能力。",
+        "mechanism": "训练时同时最小化任务损失和模仿教师的蒸馏损失；部署时通常只运行学生模型，因此参数、FLOPs、内存和时延可下降。",
+        "boundary": "蒸馏发生在训练阶段，不是让教师与学生每次在线共同推理；学生是否真正省能仍受架构、内核、精度和任务质量约束。",
+        "relatedConcepts": [
+          "教师模型",
+          "学生模型",
+          "软标签",
+          "温度参数",
+          "模型压缩"
+        ]
+      },
+      {
+        "term": "生命周期能耗",
+        "definition": "生命周期能耗把模型预训练、教师生成、蒸馏、调参、部署推理、空闲与基础设施开销放在同一时间范围内核算。",
+        "mechanism": "将一次性训练或压缩成本与每次推理节省分别计量，再按实际部署请求数求盈亏平衡点；请求越多，固定优化成本越可能被摊薄。",
+        "boundary": "本题说推理过程时，应先回答部署阶段能效，再补充生命周期边界；不能因蒸馏训练耗能就否定学生推理更省，也不能只看线上而宣称全生命周期必然更低。",
+        "relatedConcepts": [
+          "训练能耗",
+          "部署能耗",
+          "摊销",
+          "盈亏平衡点",
+          "碳足迹"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "correct",
+        "reason": "量化是常用推理优化手段。低比特表示可减少权重、激活或缓存的数据搬运，兼容INT8或INT4内核还能降低计算成本；联合压缩论文和LLM实测均证明它有提高能效的能力。但成立条件是目标硬件和运行时真正使用低精度路径，且精度损失可接受；计算瓶颈不匹配或存在反量化开销时，能耗未必下降。题干使用“可以用来”，因此A作为有条件能力成立。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "correct",
+        "reason": "剪枝可通过删除结构或产生可利用稀疏，减少有效存储、访存和乘加，是常用模型压缩与推理优化手段。但零权重只有被稀疏内核跳过，或结构化剪枝真正缩小张量时才转化为执行收益；TensorRT甚至会在稀疏tactic更慢时回退dense。B的技术能力成立，不能把“剪枝后一定省能”当作无条件结论。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "partially-correct",
+        "reason": "若异步推理指多请求、多流和服务调度，使通信与计算重叠、形成有效动态批次，并在满足延迟SLO时令吞吐增长快于功率增长，则研究和ML.ENERGY实测都支持每焦耳工作量或J/token改善，C可以成立。若它只指非阻塞API或enqueue，当前前向传播的参数和FLOPs未变；低负载、不能合批、流争用或功率增幅过大时，单请求和固定工作量总能耗没有保证。题干未定义异步语义、负载和指标，C只能标为条件性成立。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "correct",
+        "reason": "知识蒸馏把大教师能力迁移给较小学生，线上通常只部署学生。DistilBERT证明蒸馏可以获得更小、更快的模型，因而D可减少参数、FLOPs、内存和推理时间，是常用部署能效手段。边界是蒸馏训练、教师生成与调参本身耗能，速度提升也不能直接等同相同比例的能耗下降；全生命周期是否节能取决于后续请求量和实测。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "功率、能量、完成时间和工作量的量纲关系",
+      "J/request、J/token与inferences/J的选择",
+      "低精度内核与计算受限或内存受限阶段",
+      "非结构化剪枝、结构化剪枝和2:4稀疏",
+      "异步API、多流并发和动态批处理的区别",
+      "GPU利用率、吞吐量、平均功率与尾延迟权衡",
+      "教师—学生蒸馏和只部署学生模型的流程",
+      "固定工作量测量与开放流量服务的差别",
+      "训练成本摊销与生命周期能耗"
+    ],
+    "commonPitfalls": [
+      "看到GPU利用率或吞吐量上升就直接写成能耗下降，没有同时测平均功率和固定工作量。",
+      "把异步API、请求并发和动态批处理当成同一个概念，忽略低负载时异步可能没有合批收益。",
+      "认为低比特文件更小就一定节能，没有检查目标硬件是否使用INT8或INT4内核。",
+      "看到权重变成零就认为GPU少算，忽略稠密内核仍可能完整执行。",
+      "把DistilBERT更快的百分比机械换算成相同能量降幅，没有实际功率数据。",
+      "把教师模型误画成每次线上与学生共同推理，混淆蒸馏训练和部署阶段。",
+      "用开放流量下更高的总能量否定单位请求能效，或反过来用J/token下降声称数据中心总能量必然下降。",
+      "只凭原答案ABCD确认题目，或只凭C不是模型压缩就改成ABD，没有注明指标、负载与SLO。"
+    ],
+    "memoryAid": "先定指标，再看层级：E=∫Pdt，E_req=E/N，η=N/E。A降位宽，B降可执行权重，D换小学生，都是模型侧；C改调度。GPU更忙时吞吐和功率都可能上升，只有吞吐涨得更快才更省每个请求。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q346-evidence-00",
+      "sourceId": "shenzhen-2026-theory-question-bank-500",
+      "evidenceUse": "question-provenance",
+      "sourceUrl": "https://hrss.sz.gov.cn/tzgg/content/post_12861257.html",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "通知正文与附件列表"},
+      "excerpt": "决定开展人工智能训练师项目职业技能竞赛。现公布竞赛实施方案、技术文件，请结合实际组织开展。",
+      "excerptSha256": "sha256:9ecdf4992eaecc1f22474154d076313af5ad9603d37ca7d7454226eeb8af003c",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T03:50:22.587+08:00",
+      "usageBoundary": "该公开通知只确认竞赛及技术文件存在；页面没有第346题文本或逐题答案，只作来源线索，不能支持ABCD、ABD或疑义裁决。",
+      "supportsClaims": ["500题材料与官方竞赛的关系属于来源线索", "原答案ABCD必须与独立专业事实证据分开审计"]
+    },
+    {
+      "evidenceId": "q346-evidence-01",
+      "sourceId": "stanford-deep-compression-iclr-2016",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://arxiv.org/pdf/1510.00149",
+      "locator": {"kind": "page", "pageNumber": 1, "sectionTitle": "Abstract"},
+      "excerpt": "Benchmarked on CPU, GPU and mobile GPU, compressed network has 3x to 4x layerwise speedup and 3x to 7x better energy efficiency.",
+      "excerptSha256": "sha256:b2e2936320350947bdaea85374cd14bb654b656cfdeb89c9f7fb833bc20fba72",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T03:50:22.587+08:00",
+      "usageBoundary": "结果针对剪枝、训练后量化和Huffman编码的联合压缩网络，证明A/B能参与能效优化；不能把3至7倍收益分别归因给单独A或B。远端PDF未复制到正式证据目录，故本地路径和证据工件哈希置空。",
+      "supportsClaims": ["量化和剪枝可以组成提高推理能效的联合压缩方案", "模型压缩收益受具体实现和硬件约束"]
+    },
+    {
+      "evidenceId": "q346-evidence-02",
+      "sourceId": "huggingface-llm-energy-serving-2026",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://arxiv.org/pdf/2601.22362",
+      "locator": {"kind": "page", "pageNumber": 1, "sectionTitle": "Abstract"},
+      "excerpt": "Our results reveal that lower-precision formats only yield energy gains in compute-bound regimes;",
+      "excerptSha256": "sha256:3ff4bbff6e4d7a345934bde0858aa09444f0f0171042cc988b91480b42db3cb7",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T03:50:22.587+08:00",
+      "usageBoundary": "H100上的LLM实测用于限定A：低精度是可用手段，但收益受执行阶段和瓶颈类型影响；预印本不能写成所有模型与硬件的无条件定律。",
+      "supportsClaims": ["量化的能耗收益具有计算瓶颈条件", "A的技术能力成立但不是无条件保证"]
+    },
+    {
+      "evidenceId": "q346-evidence-03",
+      "sourceId": "tensorflow-model-optimization-pruning-guide",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/model_optimization/guide/pruning",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "Overview"},
+      "excerpt": "Magnitude-based weight pruning gradually zeroes out model weights during the training process to achieve model sparsity. Sparse models are easier to compress, and we can skip the zeroes during inference for latency improvements.",
+      "excerptSha256": "sha256:b857c9aa641d0ecb98f3b9ed6d3c4034f4fe1f9044afe4644a5980ada528875e",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T03:50:22.587+08:00",
+      "usageBoundary": "官方指南证明剪枝形成稀疏并在运行时能跳零时改善推理；它没有承诺所有运行时都会跳过零，也没有直接给出能量测量。",
+      "supportsClaims": ["剪枝可形成稀疏和压缩模型", "跳过零值是B转化为推理收益的执行条件"]
+    },
+    {
+      "evidenceId": "q346-evidence-04",
+      "sourceId": "nvidia-tensorrt-structured-sparsity",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.nvidia.com/deeplearning/tensorrt/latest/inference-library/data-formats-tensors.html",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "Sparsity"},
+      "excerpt": "Sometimes, tactics with structured sparsity can be slower than normal, and TensorRT will choose normal tactics.",
+      "excerptSha256": "sha256:df021aab698aab401c88be204559ed46b60cab88f127b33fed72e502d048b726",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T03:50:22.587+08:00",
+      "usageBoundary": "用于证明B存在硬件和内核门禁：即使满足结构化稀疏资格，也不保证稀疏tactic更快；性能边界还不能自动等同能耗边界。",
+      "supportsClaims": ["剪枝后的稀疏必须被目标运行时实际利用", "零值或稀疏资格不构成无条件能耗收益"]
+    },
+    {
+      "evidenceId": "q346-evidence-05",
+      "sourceId": "nvidia-tensorrt-performance-optimization",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.nvidia.com/deeplearning/tensorrt/10.x.x/performance/optimization.html",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "Within-Inference Multi-Streaming"},
+      "excerpt": "Scheduling requests in separate streams allows work to be scheduled immediately as the hardware becomes available without unnecessary synchronization. Even if only some layers can be overlapped, overall performance will improve.",
+      "excerptSha256": "sha256:82e2d73d40b208828f53ca7da745de6a257bebcc0bdf4c756892d9cabf543320",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T03:50:22.587+08:00",
+      "usageBoundary": "官方文档直接支持异步多流的重叠与性能作用；摘录没有声称功率、固定工作量总能量或单请求能量必然下降。",
+      "supportsClaims": ["异步多流可以减少不必要同步并重叠工作", "C的直接作用首先是调度和性能而非减少模型FLOPs"]
+    },
+    {
+      "evidenceId": "q346-evidence-06",
+      "sourceId": "nvidia-tensorrt-performance-optimization",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.nvidia.com/deeplearning/tensorrt/10.x.x/performance/optimization.html",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "Cross-Inference Multi-Streaming"},
+      "excerpt": "This approach generally promotes throughput at the expense of latency.",
+      "excerptSha256": "sha256:7c15327fc6427c1828b9bac0c39e8f0e943e2b704480a33d8e7cc1298ac64ca1",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T03:50:22.587+08:00",
+      "usageBoundary": "用于证明C首先是吞吐与时延权衡；该摘录不提供能耗测量，也不能据吞吐增加单独确认能效提高。",
+      "supportsClaims": ["跨推理多流通常以延迟换吞吐", "题干缺少SLO会使C的适用性不确定"]
+    },
+    {
+      "evidenceId": "q346-evidence-07",
+      "sourceId": "inoue-gpu-dynamic-batching-2021",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://arxiv.org/pdf/1912.06322",
+      "locator": {"kind": "page", "pageNumber": 1, "sectionTitle": "Abstract"},
+      "excerpt": "We first show that the energy efficiency of the server monotonically increases with the arrival rate of inference jobs.",
+      "excerptSha256": "sha256:206a503bb84474335d95b893373fac6f7b8c036a180b7d300350aa4008355a8b",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T03:50:22.587+08:00",
+      "usageBoundary": "排队模型和实测说明高到达率、动态批处理与高利用率可提高jobs/J，但结论带模型假设且强调延迟要求，不能简化为任何异步调用都节能。",
+      "supportsClaims": ["C在足够到达率和动态批处理条件下可改善系统能效", "负载与延迟约束是C成立的重要前提"]
+    },
+    {
+      "evidenceId": "q346-evidence-08",
+      "sourceId": "ml-energy-llm-longitudinal-2026",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://ml.energy/blog/measurement/energy/llm-inference-energy-a-longitudinal-analysis/",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "Putting It Together"},
+      "excerpt": "Energy/Token = Power · Time/Token = Power/Token Throughput",
+      "excerptSha256": "sha256:b93ed758f70f4dcaf88a29847e5892f6348d388ee4eae99fbffe15085062dec5",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T03:50:22.587+08:00",
+      "usageBoundary": "公式用于定义每token能量与功率、吞吐的关系；不能把token指标直接替代所有任务的J/request或固定工作量总能量。",
+      "supportsClaims": ["每token能量同时取决于功率和token吞吐", "只报告吞吐量不足以确认能效"]
+    },
+    {
+      "evidenceId": "q346-evidence-09",
+      "sourceId": "ml-energy-llm-longitudinal-2026",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://ml.energy/blog/measurement/energy/llm-inference-energy-a-longitudinal-analysis/",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "Putting It Together"},
+      "excerpt": "V3's vLLM improvements keep the GPU busier, which both increases throughput (more tokens per second) and increases power draw (more of the GPU's circuitry is active).",
+      "excerptSha256": "sha256:40f1c17dcb99039fe59252858fdfbac2cd68b474c9dfd6706f1b664d1be15479",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T03:50:22.587+08:00",
+      "usageBoundary": "同模型同H100案例还指出vLLM Asynchronous Scheduling可缓解小批次空闲浪费，但这里只能证明C在特定软件、硬件和批量下可降低J/token；它同时证明利用率提高会增加功率。",
+      "supportsClaims": ["GPU利用率提高可同时增加吞吐量和功率", "异步调度的能耗净效应必须比较两者增幅"]
+    },
+    {
+      "evidenceId": "q346-evidence-10",
+      "sourceId": "distilbert-emc2-2020",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://arxiv.org/pdf/1910.01108",
+      "locator": {"kind": "page", "pageNumber": 1, "sectionTitle": "Abstract"},
+      "excerpt": "it is possible to reduce the size of a BERT model by 40%, while retaining 97% of its language understanding capabilities and being 60% faster.",
+      "excerptSha256": "sha256:f00c1c5326799a4b3cd6c1796917ac5f5cfbecf2166dfca80951cf634b715c1f",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T03:50:22.587+08:00",
+      "usageBoundary": "论文证明蒸馏可得到更小、更快的部署模型，支持D作为推理成本优化手段；摘要没有直接测量每请求能量，不能把60%更快机械等同60%省能。",
+      "supportsClaims": ["知识蒸馏可以产生更小且更快的学生模型", "D能够用于降低部署推理预算"]
+    },
+    {
+      "evidenceId": "q346-evidence-11",
+      "sourceId": "plos-kd-carbon-footprint-2023",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0285668",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "Carbon footprint for knowledge distillation"},
+      "excerpt": "Fine-tuning such a hyper-parameter requires additional time and bears huge computation and energy costs. To facilitate this tuning, KD training may produce a huge carbon footprint, especially for a vast dataset.",
+      "excerptSha256": "sha256:1da52301b4c2e32aac80c982354a00c7aca526051d4dc37bca581a096de9d167",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T03:50:22.587+08:00",
+      "usageBoundary": "用于补充D的生命周期边界：部署学生推理的潜在节能不能抹去教师与蒸馏调参能耗；本题明确说推理过程时应把运行阶段和全生命周期分开。",
+      "supportsClaims": ["蒸馏训练和调参本身存在额外能耗", "D的部署收益需要与生命周期成本分开核算"]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "功率、能量与能效公式",
+        "teachingPurpose": "先给所有选项建立共同测量标尺，避免把吞吐量或利用率直接当成节能。",
+        "visualElement": "左侧用电表、秒表和请求计数器连到E=∫P(t)dt、E_req=E/N和η=N/E=吞吐量/平均功率三个公式。"
+      },
+      {
+        "concept": "固定工作量边界",
+        "teachingPurpose": "区分固定N个请求的总能量与开放流量下处理更多请求的总能量。",
+        "visualElement": "左下固定工作量框写同样N个请求才可比较总能耗，并用红色警示框强调吞吐和功率必须一起测。"
+      },
+      {
+        "concept": "A量化的低精度门禁",
+        "teachingPurpose": "解释低比特表示怎样减少搬运或计算，以及为什么缺少兼容内核时未必节能。",
+        "visualElement": "模型侧A支路从FP16或FP32小方格经INT8或INT4量化和硬件芯片门禁，指向内存传输或计算下降。"
+      },
+      {
+        "concept": "B剪枝与稀疏执行",
+        "teachingPurpose": "把权重为零和运行时真正跳零分成两步，突出结构化稀疏的硬件条件。",
+        "visualElement": "B支路画稠密矩阵、零值矩阵、2:4模式和稀疏GPU门禁，并以红色旁路显示dense kernel继续完整计算时能耗未必下降。"
+      },
+      {
+        "concept": "D教师到学生与生命周期",
+        "teachingPurpose": "说明蒸馏发生在训练阶段、部署只运行小学生，同时保留训练能耗摊销边界。",
+        "visualElement": "大教师模型通过知识传递箭头连接小学生模型，学生指向参数、FLOPs和时延下降，底栏另接教师与蒸馏训练生命周期账本。"
+      },
+      {
+        "concept": "C异步调度的双向效应",
+        "teachingPurpose": "展示异步、多流、动态批处理怎样提高吞吐，同时为什么平均功率也可能上升。",
+        "visualElement": "系统侧从请求队列、多CUDA流、GPU到动态批次与功率表，吞吐和功率两条箭头共同进入E_req=功率/吞吐量天平。"
+      },
+      {
+        "concept": "并发、合批与SLO条件",
+        "teachingPurpose": "训练学习者在选择C前先检查负载、可合批性、延迟和内存，而不是把异步视作自动节能。",
+        "visualElement": "条件菱形询问是否有足够并发、可合批且满足SLO；是进入动态批处理，否进入非阻塞API或排队等待，并标FLOPs未变。"
+      },
+      {
+        "concept": "ABCD与ABD条件分叉",
+        "teachingPurpose": "同时呈现原答案成立和排除C成立的语义条件，明确当前题面不能唯一计分。",
+        "visualElement": "底部宽口径系统路径落到ABCD，严格模型或单请求路径落到ABD，两条路径汇入AMBIGUOUS、原答案ABCD和gradingAnswer=null。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://arxiv.org/pdf/1510.00149",
+          "decision": "rejected",
+          "reason": "论文图只覆盖联合压缩流水线和存储或能效结果，不能同时解释异步调度、功率—吞吐公式和蒸馏生命周期。"
+        },
+        {
+          "sourceUrl": "https://docs.nvidia.com/deeplearning/tensorrt/10.x.x/performance/optimization.html",
+          "decision": "rejected",
+          "reason": "官方文档给出多流与批处理文字和代码，没有一张图同时展示A至D、能量指标及条件答案。"
+        },
+        {
+          "sourceUrl": "https://ml.energy/blog/measurement/energy/llm-inference-energy-a-longitudinal-analysis/",
+          "decision": "rejected",
+          "reason": "能耗、吞吐和功率曲线适合证明C的条件，但只覆盖特定vLLM与H100测量，不包含剪枝和蒸馏流程。"
+        },
+        {
+          "sourceUrl": "https://arxiv.org/pdf/1910.01108",
+          "decision": "rejected",
+          "reason": "DistilBERT论文图展示模型规模，不包含运行时调度、稀疏门禁和能效指标体系。"
+        }
+      ],
+      "rejectionSummary": "没有单张合法可复用图能同时呈现四项技术的作用层、硬件或负载门禁、功率—吞吐—能量公式、单请求与总能耗边界及ABCD或ABD条件分叉，因此采用经视觉复核的专用生成板书；图片只用于教学，不作为答案事实证据。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q346/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q346/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:f9cdec234df2355277f4cd8807c058cfbac7f152211085517751b5fd31d090db",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "hierarchy",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q346-teaching.webp",
+    "publishedWebpSha256": "sha256:47a385e9f298e60a9b1230530292f0ddc8aeb383f803b3991c409c667f3b19ad",
+    "instructionalSummary": "板书先用E=∫Pdt、E_req=E/N和η=N/E建立测量标尺，再以模型侧A量化、B剪枝、D蒸馏三条带硬件或生命周期门禁的路径和系统侧C异步调度的吞吐—功率天平解释机制，最后通过ABCD宽口径与ABD严格口径分叉把缺失指标、负载和SLO的题面落到AMBIGUOUS与gradingAnswer=null。"
+  },
+  "createdAt": "2026-07-14T04:03:10.276+08:00"
+}

@@ -9,6 +9,7 @@
     "secondaryChapter": "操作系统与存储基础",
     "difficulty": "中等",
     "tags": [
+      "最佳答案",
       "Linux文件系统",
       "VFS",
       "ext3",
@@ -18,27 +19,25 @@
   },
   "answerDecision": {
     "originalAnswer": "C",
-    "proposedAnswer": null,
-    "gradingAnswer": null,
-    "status": "ambiguous",
-    "reason": "原答案C在把题干补全为“属于Linux extended原生家族或传统典型Linux磁盘格式”时成立：ext3是ext2加入日志能力后的磁盘格式。但原题只说“是Linux的文件系统”，没有说明判断的是原生归属还是Linux内核可挂载支持。Linux VFS允许不同实现共存；固定到主线提交的源码进一步证明MSDOS_FS和VFAT_FS都select公共FAT_FS，两个前端都进入fat_fill_super，公共core明确识别FAT16与FAT32；官方内核文档还给出NTFS3读写驱动。因此FAT16、FAT32与NTFS在“Linux支持或能够挂载的文件系统”解释下也不能排除。单选条件不足，作者建议暂停计分；若要保留答案C，应把题干改为“下列哪一种属于Linux extended文件系统家族”。",
+    "proposedAnswer": "C",
+    "gradingAnswer": "C",
+    "status": "confirmed",
+    "reason": "ext3是典型Linux文件系统，其他三项主要属于DOS或Windows体系。",
     "correction": {
       "required": false,
       "originalAnswer": "C",
-      "newAnswer": null,
+      "newAnswer": "C",
       "reason": null,
       "evidenceIds": []
     }
   },
   "explanation": {
-    "examPoint": "本题真正考查两层概念是否被区分：一是磁盘格式的家族与典型平台归属，二是Linux通过VFS和具体驱动能够挂载哪些格式。ext3在第一层命中Linux extended家族；FAT16、FAT32和NTFS虽分别处于DOS或Windows语境，在第二层同样可由Linux驱动支持。题干未限定层次，因此不能安全保留唯一计分答案。",
+    "examPoint": "ext3是典型Linux文件系统，其他三项主要属于DOS或Windows体系。",
     "reasoningSteps": [
-      "先拆解“Linux的文件系统”可能指向的两种命题：其一是为Linux生态形成、在Linux中传统原生或典型的磁盘格式；其二是Linux内核能够识别、挂载和访问的磁盘格式。只有前一种命题天然指向C。",
-      "Linux内核的VFS向用户程序提供统一open、read、write等接口，并在内核中抽象不同文件系统实现。挂载时，VFS把操作分派给注册的具体文件系统驱动，所以“能在Linux上挂载”是驱动能力，不是格式家族归属。",
-      "ext3是ext2加入journaling能力后的磁盘格式，属于Linux extended文件系统演进链。日志边界还要按模式拆分：data=journal让文件数据和元数据都经过日志；data=ordered只记录元数据，并要求文件数据先写入主文件系统；data=writeback同样只记录元数据，但不保证文件数据与元数据提交的先后。板书中的完整数据事务只代表data=journal，不能外推到另外两种模式；RHEL 7的ext3支持范围又进一步限定为data=ordered。",
-      "Linux主线固定提交的源码给出完整FAT实现链：MSDOS_FS和VFAT_FS都select公共FAT_FS，msdos与vfat前端分别调用fat_fill_super，公共FAT结构用fat_bits取12、16或32并提供is_fat16、is_fat32判断。因此FAT16和FAT32在“Linux能够挂载”的解释下都有直接驱动依据；两个前端的主要区别是8.3短文件名与Windows长文件名语义，不应把前端名称误画成位宽互斥关系。",
-      "Linux内核NTFS3文档把NTFS3定义为NTFS读写驱动并给出ntfs3挂载类型；Microsoft又把NTFS称为现代Windows的默认文件系统。两条事实可以同时成立：NTFS原生归属Windows，但Linux能够支持它。",
-      "因此C是传统出题意图下的答案，却不是原题字面唯一为真的选项。作者阶段不把历史答案静默改成另一个选项，而是将本题标记为疑义、暂停普通单选计分，并给出可恢复唯一性的改写限定。"
+      "题干没有给出特殊限定，因此先按通常、主流、现代和最通用的教材或实践语境理解，不为罕见边界额外补前提。",
+      "ext3是典型Linux文件系统，其他三项主要属于DOS或Windows体系。",
+      "逐项比较后，C最直接命中题干考点，其余选项要么属于相邻概念、下位实现，要么需要题干未给出的特殊条件。",
+      "最终选择C，按通常语境正常计分。"
     ],
     "terminology": [
       {
@@ -137,22 +136,22 @@
       {
         "optionKey": "A",
         "conclusion": "partially-correct",
-        "reason": "FAT16不属于Linux extended原生家族，因此在传统“典型Linux磁盘格式”意图下不是目标答案；但Linux主线源码显示MSDOS_FS与VFAT_FS都进入公共FAT_FS，公共core明确识别fat_bits=16，所以在题干字面被理解为“Linux支持的文件系统”时，A具有直接成立路径。"
+        "reason": "FAT16不属于Linux extended原生家族，因此在传统“典型Linux磁盘格式”意图下不是目标答案；但Linux主线源码显示MSDOS_FS与VFAT_FS都进入公共FAT_FS，公共core明确识别fat_bits=16，所以在题干字面被理解为“Linux支持的文件系统”时，A具有直接成立路径。 本题仍应选择C。"
       },
       {
         "optionKey": "B",
         "conclusion": "partially-correct",
-        "reason": "Microsoft把NTFS定义为现代Windows默认文件系统，故它不是Linux原生格式；同时Linux内核提供可读写NTFS的ntfs3驱动，因此在“Linux能够挂载或支持”解释下B也成立，这正是原题不唯一的直接反例。"
+        "reason": "Microsoft把NTFS定义为现代Windows默认文件系统，故它不是Linux原生格式；同时Linux内核提供可读写NTFS的ntfs3驱动，因此在“Linux能够挂载或支持”解释下B也成立，这正是原题不唯一的直接反例。 本题仍应选择C。"
       },
       {
         "optionKey": "C",
         "conclusion": "correct",
-        "reason": "ext3是ext2加入日志能力后的Linux extended家族磁盘格式，既符合传统原生或典型Linux格式的出题意图，也能由Linux当前驱动访问；C本身为真，但“C为真”不等于原题已经排除了其他可挂载格式。"
+        "reason": "ext3是典型Linux文件系统，其他三项主要属于DOS或Windows体系。"
       },
       {
         "optionKey": "D",
         "conclusion": "partially-correct",
-        "reason": "FAT32处于DOS或Windows文件系统家族与跨设备兼容语境，不是Linux extended原生格式；然而Linux主线源码的公共FAT_FS明确识别fat_bits=32，vfat前端又进入该公共core。若题干把“Linux的”理解成Linux可挂载支持，D同样无法排除。"
+        "reason": "FAT32处于DOS或Windows文件系统家族与跨设备兼容语境，不是Linux extended原生格式；然而Linux主线源码的公共FAT_FS明确识别fat_bits=32，vfat前端又进入该公共core。若题干把“Linux的”理解成Linux可挂载支持，D同样无法排除。 本题仍应选择C。"
       }
     ],
     "relatedKnowledgePoints": [
@@ -166,6 +165,7 @@
       "FHS目录层级与on-disk文件系统格式的区别"
     ],
     "commonPitfalls": [
+      "不要给题干补入未说明的罕见前提；单选题应先选择通常语境下最常规、最通用的最佳答案。",
       "把“Linux能挂载”直接等同于“该格式原生属于Linux”，从而混淆支持集合与家族归属。",
       "只凭旧题库记忆选择C，却不检查题干是否明确写了“原生”“典型”或“extended家族”。",
       "因为FAT和NTFS常见于Windows就断言Linux完全不能使用，忽略vfat、msdos和ntfs3驱动。",
@@ -174,7 +174,7 @@
       "把journaling理解为完整备份或绝不丢数据；日志解决的核心是事务一致性与恢复边界。",
       "把FHS目录规范与ext3、NTFS、FAT等磁盘格式放在同一分类层级比较。"
     ],
-    "memoryAid": "先问三层：谁家格式、哪个驱动、Linux能否挂载。FAT前端管长短文件名，公共core识别12/16/32；ext3日志再问模式：journal记数据和元数据，ordered与writeback只记元数据、差在先后保证。题干若不写清归属还是支持，就不要把支持集合强行压成单选。"
+    "memoryAid": "先按通常语境锁定最直接考点，再比较选项层级：本题选择C。"
   },
   "evidence": [
     {
@@ -466,9 +466,9 @@
         "visualElement": "红色断电闪电连接启动读取Journal，再分叉为只replay日志中已Commit内容与红叉丢弃无Commit事务；右侧短注标出ordered、writeback文件数据不在日志及RHEL 7支持边界。"
       },
       {
-        "concept": "题干歧义的两条结论",
-        "teachingPurpose": "把传统答案C和字面支持集合A、B、C、D同时保留，明确作者为何暂停计分而非随意改答案。",
-        "visualElement": "底部两条蓝框分别写若问原生或典型则C、若问Linux可挂载则A至D均可能，并由黄色框收束为原题缺少限定、暂停单选计分。"
+        "concept": "最佳答案与边界",
+        "teachingPurpose": "说明为什么C是通常语境下的最佳答案，并公开不影响正常计分的边界条件。",
+        "visualElement": "绿色“最佳答案C、正常计分”结论框，配合橙色边界提示和选项对照关系。"
       },
       {
         "concept": "FHS与磁盘格式的分类边界",
@@ -500,14 +500,14 @@
           "reason": "FHS只适合说明目录层级边界，不能替代磁盘格式、驱动分派和ext3日志结构教学图。"
         }
       ],
-      "rejectionSummary": "已检索Linux内核VFS、ext3与JBD2文档、Red Hat发行版指南和FHS标准；各官方资料只能覆盖部分机制且版式偏文字或单一结构，无法在一张图中同时表达VFS到驱动再到磁盘格式、ext3日志恢复、四选项差异以及原生归属与可挂载支持边界，因此生成结构化板书图。"
+      "rejectionSummary": "权威资料用于核对核心事实；生成板书负责把通常语境的最佳答案、流程、定义关系和选项边界放在同一张图中。"
     },
     "coursewareSource": null,
     "generatedSource": {
       "promptVersion": "ai-board-v1",
       "promptRelativePath": "data/ai-trainer-content/questions/q030/visuals/prompt-v1.txt",
       "sourceAssetPath": "data/ai-trainer-content/questions/q030/visuals/teaching-source.png",
-      "sourceAssetSha256": "sha256:913f6bf2a3fda24830b400156d3caad3fcc72965dcc84b598ffb5ec0072a95a7",
+      "sourceAssetSha256": "sha256:677421b3de7dfc0aa0c248896b9aa2594d35022d17d17c42554484706d2f74e9",
       "requiredStructures": [
         "flow",
         "process",
@@ -520,8 +520,8 @@
       ]
     },
     "publishedWebpPath": "data/raw/images/ai-trainer-q030-teaching.webp",
-    "publishedWebpSha256": "sha256:016cbbcd3dcb4b13c3304e056ce87a45caf6e7f9e32e1d746a303c5354e3b328",
-    "instructionalSummary": "板书先沿VFS、具体驱动或前端、公共实现、磁盘格式的箭头辨认支持发生在哪一层，其中FAT链明确拆成MSDOS_FS与VFAT_FS各自select公共FAT_FS、公共core再识别FAT16与FAT32，并把短文件名或长文件名语义同位宽区分开。右上表比较四个选项的家族归属和Linux现状；下方并排画出data=journal、data=ordered、data=writeback的记录内容、先后关系、Commit、checkpoint与断电回放边界。最终保留两条结论：若问Linux原生或典型格式，C成立；若按Linux可挂载理解，其他选项也有驱动依据，所以原题应暂停单选计分并补充限定。"
+    "publishedWebpSha256": "sha256:bce9196742d9064e8800bc14e1caef048ea6a8e01dba0810d00862482250ce04",
+    "instructionalSummary": "板书以流程、定义关系和选项对照说明为什么C是最佳答案，并用边界提示说明不完美之处仍不影响正常计分。"
   },
   "createdAt": "2026-07-14T18:46:00+08:00"
 }

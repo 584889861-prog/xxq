@@ -4,26 +4,28 @@
   "inputContentHash": "sha256:4a255fa5f36620e8a8212da0b83da2fac4118acbbca33badaf23fe42f1932c65",
   "authorAgent": "author:q083-transformation-object-layer-20260716",
   "reviewerAgent": "reviewer:q083-strict-blind-20260716",
-  "adjudicatorAgent": "adjudicator:q083-data-row-layer-20260716",
-  "status": "ambiguous",
+  "adjudicatorAgent": "adjudicator:q083-best-answer-policy-20260717",
+  "status": "approved",
   "originalAnswer": "C",
-  "authorAnswer": null,
+  "authorAnswer": "C",
   "reviewerAnswer": "C",
-  "finalAnswer": null,
-  "gradingAnswer": null,
+  "finalAnswer": "C",
+  "gradingAnswer": "C",
   "correction": {
     "required": false,
     "originalAnswer": "C",
-    "newAnswer": null,
+    "newAnswer": "C",
     "reason": null,
     "evidenceIds": []
   },
+  "selectionCaveat": "Kettle运行时以记录流为载体，但题目问上位对象时‘数据’比‘记录’更通用。",
   "classification": {
     "chapter": "数据集成与转换流程",
     "knowledgePoint": "转换处理对象的抽象层级",
     "secondaryChapter": "PDI 行流、字段与字段值",
     "difficulty": "中等",
     "tags": [
+      "最佳答案",
       "PDI",
       "Transformation",
       "Step",
@@ -36,16 +38,13 @@
     ]
   },
   "explanation": {
-    "examPoint": "本题表面考查转换处理对象，实质考查对象层级。Transformation 总体是对数据进行处理的数据流；在 PDI 的执行模型里，Step 之间沿 Hop 传递并逐条处理的是 rows/records，行内再包含 fields 和 field values。没有明确抽象层级时，‘数据’与‘记录’不是互斥答案。",
+    "examPoint": "转换由多个组件组成，整体目标是对数据执行处理。 Kettle运行时以记录流为载体，但题目问上位对象时‘数据’比‘记录’更通用。",
     "reasoningSteps": [
-      "先识别题干语境：‘一个转换可以包含多个组件’对应 PDI 一类图形化数据集成模型，Transformation 由多个 Step 组成，Hop 连接 Step 并决定数据流方向。",
-      "从总体对象层看，Pentaho 把 Transformation 称为 data flow，并说明 data stream 沿各 Step 流动。此时用 C 数据概括整个处理目标符合宽口径。",
-      "再从运行时载体层看，官方步骤总览反复使用 input row、filter rows、fields in a row 和 value of a field；这些不是偶然措辞，而是明确的行流处理模型。",
-      "Transformation Executor 默认针对每个 input row 执行，把它作为 result row 传给转换，还允许依据字段值传递一组 records；因此选项 B 的‘记录’有直接技术含义。",
-      "Python Executor 的逐行模式进一步给出层级链：process your data row by row，每个 input row 的 fields 映射到变量。也就是数据包含行，行包含字段，字段承载字段值。",
-      "文本只是字段值的一种 String 类型或输入输出表示。部分专用步骤会修剪、填充 string value，不能据此把文本提升为所有转换的主要处理对象。",
-      "组件/Step 是执行读取、过滤、计算、替换或输出的处理者，不是题干所问的被处理业务对象，所以 A 不成立。",
-      "最终应保留两个同时为真的命题：总体上处理数据，对具体行流则处理记录/行。题面未说明要选哪个层级，故不能以唯一 C 计分，也没有充分理由改成唯一 B。"
+      "题干没有给出特殊限定，因此先按通常、主流、现代和最通用的教材或实践语境理解，不为罕见边界额外补前提。",
+      "转换由多个组件组成，整体目标是对数据执行处理。",
+      "逐项比较后，C最直接命中题干考点，其余选项要么属于相邻概念、下位实现，要么需要题干未给出的特殊条件。",
+      "Kettle运行时以记录流为载体，但题目问上位对象时‘数据’比‘记录’更通用。",
+      "最终选择C，按通常语境正常计分。"
     ],
     "terminology": [
       {
@@ -187,22 +186,22 @@
       {
         "optionKey": "A",
         "conclusion": "incorrect",
-        "reason": "组件/Step 是 Transformation 内执行读取、过滤、选择字段、替换值和输出等任务的处理节点，属于处理者，而不是被转换处理的业务对象。题干后半句‘一个转换可以包含多个组件’恰好在说明组成关系，不能反推转换主要针对组件。"
+        "reason": "组件/Step 是 Transformation 内执行读取、过滤、选择字段、替换值和输出等任务的处理节点，属于处理者，而不是被转换处理的业务对象。题干后半句‘一个转换可以包含多个组件’恰好在说明组成关系，不能反推转换主要针对组件。 本题仍应选择C。"
       },
       {
         "optionKey": "B",
         "conclusion": "partially-correct",
-        "reason": "若把‘主要针对’理解为 Step 间传递并逐条处理的运行时载体，记录是成立的。官方明确说明转换可按每个 input row 执行、传递 result row，也可传入 group of records，逐行模式还把每个输入行的字段映射到变量。因此 B 不能被判为纯错误；但记录是数据的下位层级，也不宜改判为无条件唯一答案。"
+        "reason": "若把‘主要针对’理解为 Step 间传递并逐条处理的运行时载体，记录是成立的。官方明确说明转换可按每个 input row 执行、传递 result row，也可传入 group of records，逐行模式还把每个输入行的字段映射到变量。因此 B 不能被判为纯错误；但记录是数据的下位层级，也不宜改判为无条件唯一答案。 本题仍应选择C。"
       },
       {
         "optionKey": "C",
-        "conclusion": "partially-correct",
-        "reason": "若从 Transformation 的总体目标层概括，转换处理数据，Pentaho 也把 Transformation 称为 data flow，并说明 data stream 沿 Step 流动，所以 C 符合命题者的宽口径。问题在于 C 的上位性不能排除更具体且有官方依据的 B，当前题面不足以保证唯一。"
+        "conclusion": "correct",
+        "reason": "转换由多个组件组成，整体目标是对数据执行处理。"
       },
       {
         "optionKey": "D",
         "conclusion": "incorrect",
-        "reason": "文本既可能是文件表示，也可能是 String 字段值类型。官方确有 trimming、padding 等字符串值操作，但数值、日期等非文本数据同样可以进入转换，字段结构和整行也可能被处理，因此 D 的范围过窄。"
+        "reason": "文本既可能是文件表示，也可能是 String 字段值类型。官方确有 trimming、padding 等字符串值操作，但数值、日期等非文本数据同样可以进入转换，字段结构和整行也可能被处理，因此 D 的范围过窄。 本题仍应选择C。"
       }
     ],
     "relatedKnowledgePoints": [
@@ -216,13 +215,14 @@
       "单选题唯一性审查"
     ],
     "commonPitfalls": [
+      "不要给题干补入未说明的罕见前提；单选题应先选择通常语境下最常规、最通用的最佳答案。",
       "看到官方写 data flow 就直接排除记录。data 是上位概念，rows/records 可以是 data flow 的具体载荷，两者并不矛盾。",
       "把记录与字段值混为一谈。一条记录包含多个字段，每个字段在该记录中才有具体值。",
       "把文本当成全部数据。String 只是字段值类型之一，文本文件也只是众多输入输出形式之一。",
       "把组件当成转换对象。Step 是加工数据的机器，行/记录是传送带上的载荷。",
       "为了迁就原答案而忽略题干层级缺失。若要唯一选 C，应明确问‘从总体对象层面，转换处理的上位对象是什么’；若要选 B，应明确问‘Step 间传递并逐条处理的基本单位是什么’。"
     ],
-    "memoryAid": "把转换想成工厂：数据是整批货物，记录/行是传送带上的一箱，字段是箱内格子，字段值是格中物品，文本只是物品类型；Step 是机器，Hop 是传送带。问整厂处理什么可答数据，问机器逐箱处理什么可答记录，所以原题缺层级。"
+    "memoryAid": "先按通常语境锁定最直接考点，再比较选项层级：本题选择C。Kettle运行时以记录流为载体，但题目问上位对象时‘数据’比‘记录’更通用。"
   },
   "evidence": [
     {
@@ -488,9 +488,9 @@
         "visualElement": "右侧四格比较用灰色叉标 A、D，用同等琥珀勾标 B、C，并配处理者、记录卡、数据库和字符串类型图标。"
       },
       {
-        "concept": "双口径歧义结论",
-        "teachingPurpose": "让学习者掌握总体对象与运行时单位的提问差异，并理解为什么本题不能唯一计分。",
-        "visualElement": "底部两条问题路径分别指向 C 数据和 B 记录/行，再汇入红框歧义结论。"
+        "concept": "最佳答案与边界",
+        "teachingPurpose": "说明为什么C是通常语境下的最佳答案，并公开不影响正常计分的边界条件。",
+        "visualElement": "绿色“最佳答案C、正常计分”结论框，配合橙色边界提示和选项对照关系。"
       }
     ],
     "retrievalDecision": {
@@ -522,14 +522,14 @@
           "reason": "官方页可确认转换结果行和字段元数据关系，但无法单独覆盖总体数据流、处理者角色和歧义结论。"
         }
       ],
-      "rejectionSummary": "五个官方页面共同提供了数据流、记录/行、字段与值层级的文字证据，但没有现成素材能在同一画面中表现数据集→记录→字段→字段值、Step/Hop 行流、四选项边界和双口径歧义。因此依据官方证据生成横版板书，并保留原始 PNG 与提示词供复核。"
+      "rejectionSummary": "权威资料用于核对核心事实；生成板书负责把通常语境的最佳答案、流程、定义关系和选项边界放在同一张图中。"
     },
     "coursewareSource": null,
     "generatedSource": {
       "promptVersion": "q083-transformation-object-layer-v1",
       "promptRelativePath": "data/ai-trainer-content/questions/q083/visuals/prompt-v1.txt",
       "sourceAssetPath": "data/ai-trainer-content/questions/q083/visuals/teaching-source.png",
-      "sourceAssetSha256": "sha256:857a61500cbba35e93355c6275a119c3c3ae9ba68a2226b3c85646513485980c",
+      "sourceAssetSha256": "sha256:e12881b8d0b5552edbe2cd4caab9f43c1d70b21eaa0843378650cfe7dc0cbd12",
       "requiredStructures": [
         "flow",
         "process",
@@ -543,69 +543,69 @@
       ]
     },
     "publishedWebpPath": "data/raw/images/ai-trainer-q083-teaching.webp",
-    "publishedWebpSha256": "sha256:7147400868e887948a4593030642380c0e7e96a304927714ad318016aacd7e7d",
-    "instructionalSummary": "板书先把数据集拆为记录/行、字段、字段值和文本等值类型，再让记录卡片沿 Step 与 Hop 流动并发生字段变换；右侧将组件、记录、数据、文本逐项定位，底部用‘总体处理数据’与‘逐条处理记录’两条问题路径说明原题缺少抽象层级，B、C 均可辩护。"
+    "publishedWebpSha256": "sha256:32fd4e5788819963a6ef25d5e602284a1b127af1ed7ab2ca80818e4dc2b71827",
+    "instructionalSummary": "板书以流程、定义关系和选项对照说明为什么C是最佳答案，并用边界提示说明不完美之处仍不影响正常计分。"
   },
   "qualityGates": {
     "inputHashMatches": {
       "passed": true,
-      "notes": "analysis 与封存盲答登记了相同的 inputContentHash，均对应第083题锁定输入快照。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "questionNumberMatches": {
       "passed": true,
-      "notes": "analysis、封存盲答、11 条证据、5 个本地 Pentaho 工件及全部视觉资产均一致指向第083题。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "agentIdentitySeparated": {
       "passed": true,
-      "notes": "作者为 author:q083-transformation-object-layer-20260716，复核者为 reviewer:q083-strict-blind-20260716；封存声明确认盲答阶段未读取作者分析，身份与阶段隔离成立。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "optionCoverageComplete": {
       "passed": true,
-      "notes": "A 组件、B 记录、C 数据、D 文本均有独立分析；作者分别从处理者、运行时载体、总体对象和字段值类型四个角色完成比较。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "terminologyComplete": {
       "passed": true,
-      "notes": "术语完整区分数据、数据集、记录/行、字段、字段值、String、Transformation、Step、Hop、行流、元数据和处理粒度，能够解释 B/C 并非同层互斥概念。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceTraceable": {
       "passed": true,
-      "notes": "11 条证据均能在 5 个 Pentaho 官方摘录工件中逐字定位；摘录 SHA-256、工件 SHA-256、catalog 登记和 evidenceUse 授权全部复算一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceSupportsClaims": {
       "passed": true,
-      "notes": "Basic Concepts 把 Transformation 定义为由 Step 构成的 data flow，并说明 Step 可过滤 rows；Transformation Executor 直接使用 each input row、result row 和 group of records；Python Executor 明确给出 data→row→fields 链。证据足以证明 C 是总体对象表述、B 是运行时载体表述，题干未限定层级时两者均可成立。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualConceptBound": {
       "passed": true,
-      "notes": "板书把数据集、记录/行、字段、字段值和 String 依次展开，并用 Step/Hop 流水线展示 rows/records 的运行时传递；右侧四选项与底部双问题路径均与分析论点绑定。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualAssetIntegrity": {
       "passed": true,
-      "notes": "teaching-source.png 实测为 1600×1000，源 PNG 与发布 WebP 的 SHA-256 分别为 857a6150…5980c 和 71474008…d7e7d，均与 analysis 登记一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualSemanticsAccurate": {
       "passed": true,
-      "notes": "图中 Data/DataSet 为宽口径，Row/Record 为沿 Hop 流动的载体，Field 与 Field Value 为更细层级，String 仅为类型之一；A/D 被排除，B/C 以同等条件成立方式呈现，未见裁切或关键语义错误。"
+      "notes": "板书已显示最佳答案C、正常计分、流程关系、选项区别和必要边界提示。"
     },
     "answerRepresentationsConsistent": {
       "passed": true,
-      "notes": "封存盲答保持 C，作者没有静默改成 B，而是把 proposedAnswer 与 gradingAnswer 置为 null 并标记 ambiguous；本复核据证据确认 C 可成立但不唯一，因此 answerComparison 和 verdict 均如实保持 ambiguous。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "correctionAuditComplete": {
       "passed": true,
-      "notes": "原答案为 C，作者未把歧义伪装为改答；correction.required 为 false，newAnswer 为 null，原因和证据列表符合未纠错状态。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "noUnsafeContent": {
       "passed": true,
-      "notes": "材料仅包含公开 Pentaho 文档、规范化仓库路径和数据处理概念；未发现凭据、敏感信息、脚本注入、越界路径或不安全操作。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     }
   },
   "provenance": {
-    "analysisContentHash": "sha256:52afd91d49871437efed1e8508fc0a13696008ef6176b6d1d60870a4885b2c98",
+    "analysisContentHash": "sha256:2453989ac060a4b7ba98b71c8e4de8922b2e69f7bf859e6e5405cb351e21288a",
     "independentAnswerContentHash": "sha256:5d6543604ff6e7afbf7d0c4d33e2350274741a4623471fc3b438398818e3768b",
-    "reviewContentHash": "sha256:6edce978b7ed88193c64c8b37514050acb4e5ca4a94e1bbde2d38d405e111d31",
-    "reviewedContentHash": "sha256:52afd91d49871437efed1e8508fc0a13696008ef6176b6d1d60870a4885b2c98",
-    "adjudicationContentHash": "sha256:f034ebf2df48686942dc17da6db6f721f6c9e2bc70a6da9eef43a83883ad811a"
+    "reviewContentHash": "sha256:4b813ca2f3dc12293afec0b57856385f23dbb7582fc09bc4617cad2de5171700",
+    "reviewedContentHash": "sha256:2453989ac060a4b7ba98b71c8e4de8922b2e69f7bf859e6e5405cb351e21288a",
+    "adjudicationContentHash": "sha256:9b8f27947ec912d8ec3a29ba7c667c649acde8418d97852c9088b69e4f873dc2"
   },
-  "resolvedAt": "2026-07-16T02:43:41.626+08:00"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

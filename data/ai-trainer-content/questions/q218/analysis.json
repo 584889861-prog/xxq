@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 218,
+  "inputContentHash": "sha256:ffd12e24bc60a1d7b5ceae844b1245d035be5b05d681829cad37697104d0a194",
+  "authorAgent": "author:q218-role-quality-loop",
+  "classification": {
+    "chapter": "数据采集清洗与标注",
+    "knowledgePoint": "数据标注项目角色分工与质量闭环",
+    "secondaryChapter": "标注、质检、项目组织和验收",
+    "difficulty": "中等",
+    "tags": ["数据标注员", "质检员", "项目负责人", "泳道", "RACI", "质量闭环", "返修", "验收"]
+  },
+  "answerDecision": {
+    "originalAnswer": "D",
+    "proposedAnswer": "D",
+    "gradingAnswer": "D",
+    "status": "confirmed",
+    "reason": "数据标注员承担按规范产出标签，质检员承担准确性、完整性和一致性检查，项目负责人或组长承担需求拆解、资源排期、异常决策和交付组织。国家数据局官方案例直接呈现标注、质检、组长抽审和客户验收链，三类职责均存在；岗位名称可以调整，但A、B、C都属于常见角色，所以概括前三项的D唯一正确。",
+    "correction": {"required": false, "originalAnswer": "D", "newAnswer": "D", "reason": null, "evidenceIds": []}
+  },
+  "explanation": {
+    "examPoint": "从产出、质量闸门和最终负责三个责任层区分标注员、质检员与项目负责人，并理解‘以上都是’的集合关系。",
+    "reasoningSteps": [
+      "先识别题型：A、B、C列出三个角色，D为集合项；只要前三类职责都能在标注项目中成立，就应选D。",
+      "项目负责人把客户需求转换为任务书、标签体系、标注规范、人员排期和验收口径，并对异常升级和最终交付负责。",
+      "数据标注员领取样本，依据现行规范执行清洗、分类、框选、转录或关系标注，形成带作业记录的标签数据。",
+      "质检员使用同一规范检查准确性、完整性和一致性，形成质检报告；不合格数据生成返修单回到标注员。",
+      "返修后需要再检，持续缺陷上报负责人更新规则或资源安排；合格数据进入验收包，形成闭环而非三个孤立岗位。",
+      "官方案例使用标注员、质检员和组长等名称。公司可以合并岗位或更换称谓，但执行、质量检查和组织交付三类责任仍需被承担。"
+    ],
+    "terminology": [
+      {"term": "数据标注员", "definition": "依据任务规范对样本赋予机器可读标签并记录作业信息的执行角色。", "mechanism": "领取任务、理解规则、完成标注、自检并处理返修。", "boundary": "不能自行改变规则，也不能替代独立质量验收。", "relatedConcepts": ["标签", "任务规范", "自检", "返修"]},
+      {"term": "质检员", "definition": "对标注结果进行符合性和质量检查的角色。", "mechanism": "抽检或全检准确性、完整性和一致性，记录缺陷并决定放行或退回。", "boundary": "质检不是重新随意标一遍，必须使用统一标准和可追溯证据。", "relatedConcepts": ["质量闸门", "抽检", "缺陷率", "审核报告"]},
+      {"term": "项目负责人", "definition": "对项目范围、规范、资源、进度、风险和交付结果承担组织责任的角色。", "mechanism": "拆解需求、配置人员、处理升级、推动规则修订并组织验收。", "boundary": "负责人不必亲自完成每个标签或每次质检，但要确保责任链闭合。", "relatedConcepts": ["需求管理", "排期", "风险", "验收"]},
+      {"term": "RACI", "definition": "用负责执行R、最终负责A、提供咨询C和知会I描述活动责任的矩阵。", "mechanism": "为每个阶段明确谁执行、谁拍板以及谁提供信息，减少职责重叠和遗漏。", "boundary": "RACI是管理工具而非固定岗位表；一个小团队可由同一人兼任多个角色，但需防止自检代替独立复核。", "relatedConcepts": ["职责分离", "Accountable", "Responsible", "流程治理"]},
+      {"term": "质量闭环", "definition": "从规范、执行、检查、返修、再检到验收并反馈改进的循环。", "mechanism": "质检缺陷触发返修或规则更新，修订结果再次验证后才能放行。", "boundary": "一次抽检通过不等于永久无误，规则版本、样本批次和验收记录都需可追溯。", "relatedConcepts": ["PDCA", "返修单", "版本控制", "持续改进"]}
+    ],
+    "optionAnalyses": [
+      {"optionKey": "A", "conclusion": "incorrect", "reason": "数据标注员确属常见角色，但题目还有B、C两类角色，单选A覆盖不完整。"},
+      {"optionKey": "B", "conclusion": "incorrect", "reason": "质检员是质量闸门角色，官方案例也明确出现；但只选B遗漏执行和组织交付角色。"},
+      {"optionKey": "C", "conclusion": "incorrect", "reason": "项目负责人或组长负责组织、升级和验收，名称可变但职责真实存在；只选C仍不完整。"},
+      {"optionKey": "D", "conclusion": "correct", "reason": "A标注执行、B质量检查、C组织交付三类职责都属于标注项目角色体系，D完整概括前三项。"}
+    ],
+    "relatedKnowledgePoints": ["数据标注生命周期", "职责分离", "RACI", "准确性", "完整性", "一致性", "抽检与全检", "返修闭环", "规则升级", "客户验收"],
+    "commonPitfalls": ["看到自己熟悉的标注员就立即选A。", "把质检当作标注员自检而忽略独立质量闸门。", "认为项目负责人不亲自标注就不属于标注项目。", "把公司岗位名称差异误解为职责不存在。", "质检失败后只改数据、不回溯规则。"],
+    "memoryAid": "负责人拆任务，标注员产标签，质检员把质量；三角闭环都在场，所以选D。"
+  },
+  "evidence": [
+    {"evidenceId": "q218-evidence-01", "sourceId": "mohrss-ai-trainer-standard-2021", "evidenceUse": "answer-fact", "sourceUrl": "https://www.mohrss.gov.cn/xxgk2020/fdzdgknr/rcrs_4225/jnrc/202112/W020211227626977039770.pdf", "locator": {"kind": "page", "pageNumber": 4, "sectionTitle": "1.3 职业定义"}, "excerpt": "本职业包含数据标注员、人工智能算法测试员两个工种。", "excerptSha256": "sha256:27db97dc6add5bcecc81ce5733bc845d0077ce6ca449de624395ac3fa0bcd1c0", "sourceArtifactSha256": null, "localRelativePath": null, "retrievedAt": "2026-07-17T19:20:00+08:00", "usageBoundary": "直接证明数据标注员属于本职业工种；不单独证明某一公司的完整组织架构。", "supportsClaims": ["A数据标注员是正式职业角色", "岗位角色需要结合项目质量链理解"]},
+    {"evidenceId": "q218-evidence-02", "sourceId": "nda-data-labeling-quality-case-q218", "evidenceUse": "answer-fact", "sourceUrl": "https://www.nda.gov.cn/sjj/ywpd/szkjyjcss/0530/20250530102119860821602_pc.html", "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "三级质控体系"}, "excerpt": "标注→质检员全检→质检员二审→组长抽审→客户验收", "excerptSha256": "sha256:2bcb7a913238b630477cb999da6481f91f8afb419a703e6943114e0a8327ba4e", "sourceArtifactSha256": null, "localRelativePath": null, "retrievedAt": "2026-07-17T19:20:00+08:00", "usageBoundary": "用于证明标注、质检、组长组织和客户验收职责链；案例岗位名称不强制所有公司照搬。", "supportsClaims": ["B质检员是独立质量角色", "C项目负责人或组长承担组织和抽审", "D三类职责共同构成项目链"]}
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {"concept": "三角色泳道", "teachingPurpose": "按阶段看清负责人、标注员和质检员分别做什么。", "visualElement": "三条泳道与任务拆解、标注、质检、返修/验收四阶段。"},
+      {"concept": "交付实体链", "teachingPurpose": "理解角色围绕哪些真实产物协作。", "visualElement": "任务书、样本、标签数据、质检报告、返修单和验收包。"},
+      {"concept": "质量闭环", "teachingPurpose": "展示不合格退回、连续问题上报和合格放行。", "visualElement": "红色返修、橙色升级和绿色验收三类箭头。"},
+      {"concept": "RACI与答案集合", "teachingPurpose": "区分执行R和最终负责A，并理解D概括A/B/C。", "visualElement": "简化RACI矩阵与四选项对照卡。"}
+    ],
+    "retrievalDecision": {"searched": true, "candidates": [{"sourceUrl": "https://www.nda.gov.cn/sjj/ywpd/szkjyjcss/0530/20250530102119860821602_pc.html", "decision": "rejected", "reason": "官方案例说明三级质控和人员构成，但没有可直接复用的三角色泳道、RACI和返修实体图。"}, {"sourceUrl": "https://www.mohrss.gov.cn/xxgk2020/fdzdgknr/rcrs_4225/jnrc/202112/W020211227626977039770.pdf", "decision": "rejected", "reason": "职业标准用于角色和技能证据，不是面向单题的项目交付流程图。"}], "rejectionSummary": "官方资料承担角色事实核验，另生成三泳道、六类交付实体、返修闭环和RACI板书。"},
+    "coursewareSource": null,
+    "generatedSource": {"promptVersion": "ai-board-v1", "promptRelativePath": "data/ai-trainer-content/questions/q218/visuals/prompt-v1.txt", "sourceAssetPath": "data/ai-trainer-content/questions/q218/visuals/teaching-source.png", "sourceAssetSha256": "sha256:4867afc19c88247045eb168332a7aad4d05910a37e149d33dcd80fb891db062d", "requiredStructures": ["flow", "process", "structure", "comparison", "entities", "data-relationship", "relationships", "arrows"]},
+    "publishedWebpPath": "data/raw/images/ai-trainer-q218-teaching.webp",
+    "publishedWebpSha256": "sha256:a0da3979f963c76f7cca12ecbaa2faafd349fb269715dcd4c78da0310ae8b0f5",
+    "instructionalSummary": "用项目负责人、标注员、质检员三泳道和任务书—标签—报告—返修—验收实体链说明A/B/C均存在，D完整概括。"
+  },
+  "createdAt": "2026-07-17T19:34:00+08:00"
+}

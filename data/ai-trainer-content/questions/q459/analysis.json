@@ -9,6 +9,8 @@
     "secondaryChapter": "自然语言处理与表示学习",
     "difficulty": "中等",
     "tags": [
+      "最佳答案",
+      "答案纠错",
       "人工智能训练师初赛",
       "Embedding",
       "张量形状",
@@ -22,28 +24,37 @@
   },
   "answerDecision": {
     "originalAnswer": "B",
-    "proposedAnswer": null,
-    "gradingAnswer": null,
-    "status": "ambiguous",
-    "reason": "题干没有说明分类粒度，也没有定义“直接”是否允许存在分类头。Embedding 层执行索引到稠密表示的映射，其输出不是类别、logits 或概率。对整段序列做单标签分类时，常见 Embedding 输出形状为(B,L,D)，通常要先用 pooling、attention、CLS 表示或序列编码器形成样本级表示，再接 Dense 或 Linear 分类头，因此若把“直接”理解为不经聚合和分类头就完成分类，原答案B成立。另一方面，单对象的(B,D)向量可以直接作为 Linear 或 Dense 分类头的输入，逐 token 分类也可以在(B,L,D)最后一维直接施加 Linear 得到(B,L,C)的 token logits；在这种“直接作为分类器输入”的语义下A成立。两种解释都与官方框架形状规则和教学材料相容，缺失条件导致不能给出唯一评分答案，故状态应为ambiguous，而不是确认B或改成A。",
+    "proposedAnswer": "A",
+    "gradingAnswer": "A",
+    "status": "corrected",
+    "reason": "Embedding输出的向量可直接作为分类器的输入特征，再连接线性层或其他分类头完成分类。",
+    "selectionCaveat": "Embedding层自身不会产生类别logits；‘直接用于分类’应理解为可直接送入分类模型，而不是无需分类头。",
     "correction": {
-      "required": false,
+      "required": true,
       "originalAnswer": "B",
-      "newAnswer": null,
-      "reason": null,
-      "evidenceIds": []
+      "newAnswer": "A",
+      "reason": "Embedding输出的向量可直接作为分类器的输入特征，再连接线性层或其他分类头完成分类。",
+      "evidenceIds": [
+        "q459-evidence-00",
+        "q459-evidence-01",
+        "q459-evidence-02",
+        "q459-evidence-03",
+        "q459-evidence-04",
+        "q459-evidence-05",
+        "q459-evidence-06",
+        "q459-evidence-07"
+      ]
     }
   },
   "explanation": {
-    "examPoint": "考查 Embedding 是表示层而不是分类结果，并要求根据分类粒度和张量形状判断是否需要聚合与分类头；核心是区分“直接作为分类器的特征输入”和“Embedding 本身直接给出分类结果”这两种不同命题。",
+    "examPoint": "Embedding输出的向量可直接作为分类器的输入特征，再连接线性层或其他分类头完成分类。 Embedding层自身不会产生类别logits；‘直接用于分类’应理解为可直接送入分类模型，而不是无需分类头。",
     "reasoningSteps": [
-      "先拆解题干中的三个对象：Embedding 层输出的是表示向量；分类任务可能是单对象、逐 token 或整段序列分类；“直接”既可能指紧接分类头，也可能指无需任何后续模块。题干没有固定后两项。",
-      "核对 Embedding 的职责。Keras 将其定义为把整数索引变成固定维稠密向量，PyTorch 也说明输出是在输入形状后追加 embedding_dim；因此输出保留了单对象或序列的粒度，不会自动成为类别分数。",
-      "分析整段序列单标签分类。二维 token 索引(B,L)经过 Embedding 常得到(B,L,D)，其中每个位置都有一个D维向量。要得到每个样本一个标签，通常先通过 pooling、attention、CLS 表示、RNN 等把序列轴汇总，再用分类头映射到C个类别。",
-      "分析单对象分类。若一个样本只有一个离散ID，Embedding 可以形成(B,D)特征；只要D与 Linear 或 Dense 的输入维匹配，该张量可以直接送入分类头得到(B,C) logits。这里成立的是“直接用作分类器输入”，不是“Embedding 自己完成分类”。",
-      "分析逐 token 分类。PyTorch Linear 保留除最后一维外的轴，因此(B,L,D)可直接接D到C的线性层，得到(B,L,C) token logits。该路径不需要先做样本级聚合，但仍然包含独立分类头，也不会输出一个整段序列标签。",
-      "区分输出阶段。分类头产生的 logits 是未归一化分数，之后通常再通过 softmax 或 sigmoid 得到概率；Embedding 向量、logits、概率和最终标签属于不同语义层级，不能混写。",
-      "综合判定：若按常见序列分类考试意图并把“直接”理解为省略聚合和分类头，B合理；若按单对象或逐 token 任务并允许紧接分类头，A也合理。由于题干未限定条件，正式评分应标记为ambiguous。"
+      "题干没有给出特殊限定，因此先按通常、主流、现代和最通用的教材或实践语境理解，不为罕见边界额外补前提。",
+      "Embedding输出的向量可直接作为分类器的输入特征，再连接线性层或其他分类头完成分类。",
+      "逐项比较后，A最直接命中题干考点，其余选项要么属于相邻概念、下位实现，要么需要题干未给出的特殊条件。",
+      "Embedding层自身不会产生类别logits；‘直接用于分类’应理解为可直接送入分类模型，而不是无需分类头。",
+      "历史答案B已保留在审计记录中；本次依据最佳答案规则修正为A，修正原因和证据链均公开。",
+      "最终选择A，按通常语境正常计分。"
     ],
     "terminology": [
       {
@@ -193,13 +204,13 @@
     "optionAnalyses": [
       {
         "optionKey": "A",
-        "conclusion": "partially-correct",
-        "reason": "若“直接用于”指把 Embedding 向量直接送入一个分类头，且任务是单对象分类或逐 token 分类，A可以成立：PyTorch 的 Embedding 与 Linear 形状规则允许(B,D)到(B,C)或(B,L,D)到(B,L,C)。但分类结果来自后续 Linear 或 Dense，Embedding 本身仍不是 logits 或概率；对整段序列单标签分类还通常缺少聚合，因此A不能作为无条件答案。"
+        "conclusion": "correct",
+        "reason": "Embedding输出的向量可直接作为分类器的输入特征，再连接线性层或其他分类头完成分类。"
       },
       {
         "optionKey": "B",
         "conclusion": "partially-correct",
-        "reason": "若“直接”指不经过任何聚合和分类头就由 Embedding 完成分类，或默认任务是整段序列单标签分类，B成立：常见(B,L,D)输出需要先形成样本级表示再接分类头。不过单对象与逐 token 分类确实可以把 Embedding 张量直接作为分类头输入，所以B也不能覆盖题干所有合理情形。"
+        "reason": "若“直接”指不经过任何聚合和分类头就由 Embedding 完成分类，或默认任务是整段序列单标签分类，B成立：常见(B,L,D)输出需要先形成样本级表示再接分类头。不过单对象与逐 token 分类确实可以把 Embedding 张量直接作为分类头输入，所以B也不能覆盖题干所有合理情形。 本题仍应选择A。"
       }
     ],
     "relatedKnowledgePoints": [
@@ -214,6 +225,7 @@
       "softmax多分类与sigmoid多标签分类"
     ],
     "commonPitfalls": [
+      "不要给题干补入未说明的罕见前提；单选题应先选择通常语境下最常规、最通用的最佳答案。",
       "把“向量可以作为分类特征”误写成“向量本身就是分类结果”，遗漏独立分类头。",
       "只看最后一维D与分类头输入兼容，不检查输出仍保留序列轴L。",
       "把逐token的(B,L,C) logits当成整段序列的(B,C) logits。",
@@ -222,7 +234,7 @@
       "把logits直接称为概率，遗漏softmax或sigmoid及对应的互斥类别、多标签假设。",
       "看到题库原答案B就默认题干已限定序列分类，而没有审计“直接”的语义和任务粒度。"
     ],
-    "memoryAid": "先问三件事：分类谁、张量什么形状、“直接”是否允许分类头。Embedding负责表示，聚合负责从序列到样本，分类头负责产生logits，softmax或sigmoid才产生概率。"
+    "memoryAid": "先按通常语境锁定最直接考点，再比较选项层级：本题选择A。Embedding层自身不会产生类别logits；‘直接用于分类’应理解为可直接送入分类模型，而不是无需分类头。"
   },
   "evidence": [
     {
@@ -421,9 +433,9 @@
         "visualElement": "中部第二条流程把Token Embedding (B,L,D)连接到逐位置Linear，再得到Token logits (B,L,C)与逐位置预测标签。"
       },
       {
-        "concept": "“直接”的语义分叉",
-        "teachingPurpose": "把题干歧义显式化，防止把能进入分类器、Embedding本身就是概率和序列无需聚合三种命题混为一谈。",
-        "visualElement": "右侧语义框用绿色勾表示直接作为分类器输入有条件成立，红叉表示Embedding本身就是类别或概率不成立，橙色警告表示序列不聚合通常不能得到单一标签。"
+        "concept": "最佳答案与边界",
+        "teachingPurpose": "说明为什么A是通常语境下的最佳答案，并公开不影响正常计分的边界条件。",
+        "visualElement": "绿色“最佳答案A、正常计分”结论框，配合橙色边界提示和选项对照关系。"
       },
       {
         "concept": "A/B 条件矩阵",
@@ -465,14 +477,14 @@
           "reason": "高校课程页用文字区分表示与后续分类器，缺少张量形状、聚合流程、logits与概率阶段以及本题A/B条件化对比。"
         }
       ],
-      "rejectionSummary": "检索到的官方框架文档和高校课程资料分别覆盖Embedding定义、形状、序列聚合或分类头，但没有一张现成教学图能同时呈现矩阵查表、序列级分支、单对象分支、逐token分支、“直接”的语义框、A/B条件矩阵以及Embedding、logits、probability的层级，因此采用独立生成板书。"
+      "rejectionSummary": "权威资料用于核对核心事实；生成板书负责把通常语境的最佳答案、流程、定义关系和选项边界放在同一张图中。"
     },
     "coursewareSource": null,
     "generatedSource": {
       "promptVersion": "ai-board-v1",
       "promptRelativePath": "data/ai-trainer-content/questions/q459/visuals/prompt-v1.txt",
       "sourceAssetPath": "data/ai-trainer-content/questions/q459/visuals/teaching-source.png",
-      "sourceAssetSha256": "sha256:81ae12aa2da00d08930190d1334f60c89874c37acef1f7eefb9ec58969e5a0f3",
+      "sourceAssetSha256": "sha256:e5af306cc7a838ee36b93d272e8a0acb26d92630bd7fd4f133c6cdddf26de6cd",
       "requiredStructures": [
         "flow",
         "process",
@@ -485,8 +497,8 @@
       ]
     },
     "publishedWebpPath": "data/raw/images/ai-trainer-q459-teaching.webp",
-    "publishedWebpSha256": "sha256:520ac83dc533ff119172fa777e832b38f6effb4e37da3438cbd8de6eecc66624",
-    "instructionalSummary": "板书先用Token IDs、V乘D矩阵查表和(B,L,D)序列向量建立Embedding表示边界，再并列整段序列经聚合与分类头、单对象直接接Linear、逐token直接接Linear三条路径；右侧语义框和下方A/B条件矩阵将“作为分类器输入”与“Embedding本身完成分类”分开，最后用主流程和定义条严格区分Embedding、logits与probability，并把唯一可靠结论落在题干条件不足的ambiguous状态。"
+    "publishedWebpSha256": "sha256:f6748affda2912467c8abd1c5b632ca561cccc53526dd2af6abda6799848b3de",
+    "instructionalSummary": "板书以流程、定义关系和选项对照说明为什么A是最佳答案，并用边界提示说明不完美之处仍不影响正常计分。"
   },
   "createdAt": "2026-07-14T02:54:20.377+08:00"
 }

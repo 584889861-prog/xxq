@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 261,
+  "inputContentHash": "sha256:680ec412b2a04147eadbf854433f916f963f816d1c46bcb791bc79c639328023",
+  "authorAgent": "author:q261-luban-ecommerce-design",
+  "classification": {
+    "chapter": "人工智能行业应用",
+    "knowledgePoint": "AI设计系统在消费品与电商中的应用",
+    "secondaryChapter": "商品广告素材的生成、评价与投放",
+    "difficulty": "容易",
+    "tags": ["鲁班AI设计", "消费品", "电子商务", "生成式设计", "版式模板", "评价网络", "人机协作"]
+  },
+  "answerDecision": {
+    "originalAnswer": "B",
+    "proposedAnswer": "B",
+    "gradingAnswer": "B",
+    "status": "confirmed",
+    "reason": "鲁班AI设计系统因电商平台海量商品广告设计需求而开发，把商品主图、版式模板和设计元素组合成多版banner，再进行质量评价和投放，业务对象、输入输出与落地位置均直接属于消费品和电子商务场景。A汽车、C金融和D个人娱乐学习的核心对象均不匹配。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "B",
+      "newAnswer": "B",
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "行业归属看业务对象和产出落点：输入是商品图与投放要求，输出是店铺或活动广告素材，目标是商品展示和营销转化，因此鲁班属于消费品与电商应用。",
+    "reasoningSteps": [
+      "先不要只凭‘淘宝’品牌猜答案，而要识别系统处理的对象、输出和业务流程。",
+      "鲁班接收商品信息、主图、投放场景与尺寸等要求，调用学习到的风格、版式模板和设计元素。",
+      "生成模块把合适模板与背景、颜色、字体和装饰元素组合，批量产生多版商品banner或海报。",
+      "评价网络依据设计图和评分数据学习质量判断，人工再处理品牌规范、版权、文字准确与不当内容。",
+      "最终素材进入电商店铺、商品活动页或广告位，服务商品展示和营销投放，这条链直接对应B。",
+      "A关注车辆，C关注支付风控与投融资，D关注个人游戏、影音或学习；它们与商品广告设计的业务对象和落地位置不符。"
+    ],
+    "terminology": [
+      {
+        "term": "AI设计系统",
+        "definition": "利用数据、规则和模型辅助或自动完成版式、素材组合、内容生成与质量评价的设计工具。",
+        "mechanism": "系统把设计经验表示为模板、元素、特征和评分模型，根据输入要求生成并筛选候选方案。",
+        "boundary": "生成结果仍需满足业务目标、品牌规范、版权和内容安全，不能把模型输出直接当作最终成品。",
+        "relatedConcepts": ["生成式设计", "计算设计", "智能排版", "人机协作"]
+      },
+      {
+        "term": "风格学习",
+        "definition": "从历史设计中学习构图、颜色、背景、遮罩和视觉风格等统计规律。",
+        "mechanism": "模型提取设计元素的组合模式，形成可用于模板选择和布局生成的表示。",
+        "boundary": "风格相似不代表可以复制受版权保护的作品或品牌资产，也不保证审美质量。",
+        "relatedConcepts": ["视觉特征", "构图", "样式表示", "版权"]
+      },
+      {
+        "term": "版式模板",
+        "definition": "规定标题、商品、价格、背景和装饰元素空间关系的可复用布局骨架。",
+        "mechanism": "生成系统根据画布尺寸和商品特征选择模板，再填充或调整具体元素。",
+        "boundary": "模板提高效率但可能造成同质化，需要场景适配、品牌差异和可读性检查。",
+        "relatedConcepts": ["布局", "栅格", "画布尺寸", "模板库"]
+      },
+      {
+        "term": "设计元素库",
+        "definition": "按主题、颜色、类型和用途组织的背景、字体、图形、装饰及商品素材集合。",
+        "mechanism": "系统检索与模板和商品语义匹配的元素，并按照约束组合到画布。",
+        "boundary": "元素必须具备合法授权、清晰来源和适用范围，不能因可检索就默认可商用。",
+        "relatedConcepts": ["素材库", "元数据", "检索", "数字资产管理"]
+      },
+      {
+        "term": "生成引擎",
+        "definition": "根据设计请求把模板与元素组合，产生多个候选banner或海报的计算模块。",
+        "mechanism": "引擎理解尺寸和场景约束，规划候选组合路径并渲染不同版式。",
+        "boundary": "鲁班的历史机制侧重电商版式和元素组合，不能等同于所有现代通用文生图模型。",
+        "relatedConcepts": ["候选生成", "约束布局", "渲染", "多样性"]
+      },
+      {
+        "term": "评价网络",
+        "definition": "根据设计图和质量评分数据学习对候选方案进行打分和排序的模型。",
+        "mechanism": "训练数据把视觉特征与评分关联，系统据此筛选更符合既定标准的设计。",
+        "boundary": "审美和商业效果具有主观性与场景依赖，模型评分不能替代人工判断和真实投放评估。",
+        "relatedConcepts": ["质量评估", "排序模型", "监督学习", "偏好数据"]
+      },
+      {
+        "term": "人工审核",
+        "definition": "由设计、运营或合规人员检查并修订模型生成素材的环节。",
+        "mechanism": "审核人员核对品牌、文字、价格、版权、敏感内容、版式和投放规则，必要时微调或退回。",
+        "boundary": "人工审核必须有明确责任、记录和反馈通道，不能只作为形式上的最后点击。",
+        "relatedConcepts": ["品牌规范", "版权审核", "内容安全", "Human-in-the-loop"]
+      },
+      {
+        "term": "电商营销素材",
+        "definition": "用于商品详情、店铺、活动会场和广告位的商品主图、banner、海报等视觉内容。",
+        "mechanism": "素材把商品信息、卖点、价格与视觉层级组织成适合特定渠道和尺寸的内容。",
+        "boundary": "营销素材的历史生成规模或速度不能直接当作当前性能，效果还受商品、渠道和人群影响。",
+        "relatedConcepts": ["商品展示", "广告投放", "转化", "活动会场"]
+      }
+    ],
+    "optionAnalyses": [
+      {"optionKey": "A", "conclusion": "incorrect", "reason": "汽车行业AI主要服务车辆感知、驾驶、制造和售后，业务对象不是商品广告版式。"},
+      {"optionKey": "B", "conclusion": "correct", "reason": "鲁班以商品图、模板和设计元素生成电商banner，并服务店铺和活动广告投放，直接属于消费品和电商。"},
+      {"optionKey": "C", "conclusion": "incorrect", "reason": "金融AI主要处理支付、风控、信贷、交易和投顾，与商品展示素材生成不匹配。"},
+      {"optionKey": "D", "conclusion": "incorrect", "reason": "个人生活娱乐学习强调面向个人的游戏、影音或教育助手，而鲁班是电商平台的商品营销生产系统。"}
+    ],
+    "relatedKnowledgePoints": ["生成式设计", "计算机视觉", "智能排版", "多模态生成", "质量评价", "内容安全", "数字资产管理", "电商营销"],
+    "commonPitfalls": [
+      "只凭品牌名猜答案，不检查系统的输入、输出和业务落点。",
+      "把鲁班等同于任意通用文生图工具，忽略其版式模板和电商元素组合机制。",
+      "把历史双11宣传数量或速度当成当前产品性能。",
+      "认为评价网络打分后不再需要人工审核、版权和文字检查。",
+      "把面向消费者的电商广告系统误归入个人生活娱乐学习。"
+    ],
+    "memoryAid": "商品进、海报出、店铺投放——输入输出都在电商链。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q261-evidence-01",
+      "sourceId": "alibaba-luban-ai-designer-q261",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://102.alibaba.com/detail?id=31",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "400M Works: AI Designer's Shopping Extravaganza"},
+      "excerpt": "Lu Ban was created as a direct response to the growing needs of China’s biggest e-commerce platform.",
+      "excerptSha256": "sha256:4ba05e7c4cc9390e176a448a3ba22bad8c566d4834b5a1b990307fd21e3045e4",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T13:05:00+08:00",
+      "usageBoundary": "用于直接确认鲁班由电商平台商品广告需求驱动；文章中的历史活动规模和速度不作为当前性能事实。",
+      "supportsClaims": ["B是鲁班的直接行业场景", "系统服务电商商品广告需求"]
+    },
+    {
+      "evidenceId": "q261-evidence-02",
+      "sourceId": "alibaba-luban-ai-designer-q261",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://102.alibaba.com/detail?id=31",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "How does AI designer work?"},
+      "excerpt": "Lu Ban’s output is from the pairing of suitable design templates with appropriate design elements to produce a full banner image.",
+      "excerptSha256": "sha256:bf6fa06db00cbc9ae6666b9c157a02665d648ab923bddf20209b65b1feb5292c",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T13:05:00+08:00",
+      "usageBoundary": "用于说明模板与元素组合生成banner的历史机制；不把该机制外推为所有生成式设计系统的唯一架构。",
+      "supportsClaims": ["鲁班输出是商品banner", "模板和设计元素组合是其关键机制"]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {"concept": "电商生成设计工作流", "teachingPurpose": "通过输入输出和落点识别行业。", "visualElement": "商品图、场景尺寸、模板元素、生成、评价、审核和电商投放组成的箭头闭环。"},
+      {"concept": "模板与元素组合", "teachingPurpose": "理解鲁班不是一个空泛的AI美工标签。", "visualElement": "一张商品主图生成三种版式海报及模板库、元素库匹配过程。"},
+      {"concept": "四行业边界", "teachingPurpose": "按业务对象排除A、C、D。", "visualElement": "汽车、电商、金融、个人娱乐学习的业务对象、输入输出和落地位置地图。"},
+      {"concept": "人机协作与风险", "teachingPurpose": "补全版权、文字和合规边界。", "visualElement": "人工审核卡与版权、错字、违规素材风险回路。"}
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {"sourceUrl": "https://102.alibaba.com/detail?id=31", "decision": "rejected", "reason": "官方工程文章含历史配图和文字，但不能一屏呈现完整中文工作流、四行业边界和人工审核责任。"}
+      ],
+      "rejectionSummary": "阿里官方工程文章承担业务和机制事实，生成板书把商品素材、模板元素、生成评价、审核投放与行业地图组织为一张教学图。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q261/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q261/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:f88454771ec3c9988ce4211b5e41eabd0c72e25db902355afa1570378d9217e3",
+      "requiredStructures": ["flow", "process", "comparison", "entities", "relationships", "arrows"]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q261-teaching.webp",
+    "publishedWebpSha256": "sha256:34bbeb3f7227606b7b915d6cfe8da6acb23e2eefe93a50d255df74ef8c0cf9bb",
+    "instructionalSummary": "用商品图到电商广告投放的生成设计闭环解释B，并用行业地图和人工审核边界防止按品牌或‘美工’泛化。"
+  },
+  "createdAt": "2026-07-18T13:30:00+08:00"
+}

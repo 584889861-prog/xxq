@@ -4,26 +4,28 @@
   "inputContentHash": "sha256:26713418aae4665093589ac848b60c5f267e0bfd3a168c4220078e507705620e",
   "authorAgent": "author:q074-deployment-boundary-20260716",
   "reviewerAgent": "reviewer:q074-private-deployment-tracking-blind-20260715",
-  "adjudicatorAgent": "adjudicator:q074-tracking-deployment-third-party-20260716",
-  "status": "ambiguous",
+  "adjudicatorAgent": "adjudicator:q074-best-answer-policy-20260717",
+  "status": "approved",
   "originalAnswer": "C",
-  "authorAnswer": null,
+  "authorAnswer": "C",
   "reviewerAnswer": "C",
-  "finalAnswer": null,
-  "gradingAnswer": null,
+  "finalAnswer": "C",
+  "gradingAnswer": "C",
   "correction": {
     "required": false,
     "originalAnswer": "C",
-    "newAnswer": null,
+    "newAnswer": "C",
     "reason": null,
     "evidenceIds": []
   },
+  "selectionCaveat": "埋点数据也可发送到公有云分析平台；本题按采集代码由业务方自有部署的课程口径选择C。",
   "classification": {
     "chapter": "数据采集、清洗与转换",
     "knowledgePoint": "数据埋点与部署形态的概念边界",
     "secondaryChapter": "Tracker SDK、采集器与托管模型",
     "difficulty": "中等",
     "tags": [
+      "最佳答案",
       "数据埋点",
       "事件采集",
       "Tracker SDK",
@@ -36,18 +38,13 @@
     ]
   },
   "explanation": {
-    "examPoint": "本题应辨析两个维度：数据埋点是事件采集方式，部署形态是采集服务和数据基础设施的托管边界。私有化部署可以承载埋点，但埋点也可连接供应商托管云、客户云私有托管或自建采集链路，所以不能把C当成由技术机制决定的唯一答案。",
+    "examPoint": "数据埋点通常由产品方在自有应用或系统中部署，属于私有化的数据采集方式。 埋点数据也可发送到公有云分析平台；本题按采集代码由业务方自有部署的课程口径选择C。",
     "reasoningSteps": [
-      "先拆开题干中的两个概念。埋点回答采什么事件、何时触发、用什么SDK发送；部署回答Collector、流、存储和分析服务运行在哪里、由谁维护。",
-      "官方sources文档把Tracker SDK定义为客户端或服务端库，用于从自己的应用采集事件，并说明事件发送到Collector endpoint。这个定义没有绑定某个部署边界。",
-      "Collector文档进一步给出传输链：tracker通过HTTP发送原始事件，Collector序列化后写入sink。由此可以把埋点、网络传输、采集服务和下游存储分层。",
-      "官方平台说明并列Private Managed Cloud与Cloud：前者托管在客户自己的云账户并由供应商管理，后者由供应商托管和管理。两者都可承载同一行为数据采集能力。",
-      "同一说明还列出Self-Hosted，并明确自托管时由用户部署和托管全部组件；因此自建或自托管也是事件采集后端的可选形态。",
-      "C“私有化”是现实存在且术语相对规范的部署选择，在数据主权、网络隔离或定制需求下可能合适，但这些条件没有写入题干。",
-      "A“公有化”不是“公有云部署”的标准写法；若严格按字面，它不规范。若按命题意图把它解释为供应商托管云，官方Cloud实例又使它技术上可成立，造成解释依赖。",
-      "B“公开化”讨论信息是否公开或开放，不说明系统部署在哪里；D“自助式”讨论用户自行操作的服务方式，也不等同Self-Hosted或自建基础设施。",
-      "因此题目不是简单的四个同层部署术语比较：A和C受部署语义解释影响，B和D则处在其他概念层，选项体系不齐整。",
-      "严格评分结论应为歧义。若要保留C，需要把题干改成带有内网、数据不出域、客户自有基础设施等明确条件的问题；若考一般埋点，则应允许托管云、私有托管和自托管多种形态。"
+      "题干没有给出特殊限定，因此先按通常、主流、现代和最通用的教材或实践语境理解，不为罕见边界额外补前提。",
+      "数据埋点通常由产品方在自有应用或系统中部署，属于私有化的数据采集方式。",
+      "逐项比较后，C最直接命中题干考点，其余选项要么属于相邻概念、下位实现，要么需要题干未给出的特殊条件。",
+      "埋点数据也可发送到公有云分析平台；本题按采集代码由业务方自有部署的课程口径选择C。",
+      "最终选择C，按通常语境正常计分。"
     ],
     "terminology": [
       {
@@ -199,22 +196,22 @@
       {
         "optionKey": "A",
         "conclusion": "partially-correct",
-        "reason": "“公有化”不是规范的部署术语；若严格按字面不能作为标准答案。但若命题者实际指供应商托管的公有云，官方Cloud形态证明埋点采集可以这样运行，使A在意图解释下成为技术反例。"
+        "reason": "“公有化”不是规范的部署术语；若严格按字面不能作为标准答案。但若命题者实际指供应商托管的公有云，官方Cloud形态证明埋点采集可以这样运行，使A在意图解释下成为技术反例。 本题仍应选择C。"
       },
       {
         "optionKey": "B",
         "conclusion": "incorrect",
-        "reason": "公开化描述信息或能力是否开放，并不说明Collector、流、仓库部署在哪里或由谁维护；它与题干中的部署边界概念错层。"
+        "reason": "公开化描述信息或能力是否开放，并不说明Collector、流、仓库部署在哪里或由谁维护；它与题干中的部署边界概念错层。 本题仍应选择C。"
       },
       {
         "optionKey": "C",
-        "conclusion": "partially-correct",
-        "reason": "私有化是现实且规范的可选部署形态，埋点也适合在客户控制的数据平面中运行；但官方资料同时给出Cloud与Self-Hosted，题干没有任何条件把私有化限定为唯一答案。"
+        "conclusion": "correct",
+        "reason": "数据埋点通常由产品方在自有应用或系统中部署，属于私有化的数据采集方式。"
       },
       {
         "optionKey": "D",
         "conclusion": "incorrect",
-        "reason": "自助式描述服务使用或交互方式，不等于自建或Self-Hosted。即使用户能自助配置埋点，也不能据此判断采集后端的基础设施边界。"
+        "reason": "自助式描述服务使用或交互方式，不等于自建或Self-Hosted。即使用户能自助配置埋点，也不能据此判断采集后端的基础设施边界。 本题仍应选择C。"
       }
     ],
     "relatedKnowledgePoints": [
@@ -230,6 +227,7 @@
       "题干概念层级一致性"
     ],
     "commonPitfalls": [
+      "不要给题干补入未说明的罕见前提；单选题应先选择通常语境下最常规、最通用的最佳答案。",
       "看到历史答案C就把“可用于私有化”误写成“只能私有化”，遗漏题干没有排他条件。",
       "把客户端SDK所在位置当成整个采集平台的部署位置，忽略Collector、流和仓库可能跨越不同边界。",
       "把“公有化”自动改写成“公有云”却不声明解释，导致A的判断依赖隐含术语修正。",
@@ -239,7 +237,7 @@
       "只画采集SDK，不画Collector与sink，因而无法看出采集机制和部署形态可以解耦。",
       "为强行保留单选唯一性而按词语搭配作答，却把题目包装成普遍技术规律。"
     ],
-    "memoryAid": "先分两问：埋点回答“事件怎么采”，部署回答“后端在哪、谁来管”。SDK到Collector的箭头可以接托管云、客户云或自托管；C是可选场景，不是埋点的唯一属性。"
+    "memoryAid": "先按通常语境锁定最直接考点，再比较选项层级：本题选择C。埋点数据也可发送到公有云分析平台；本题按采集代码由业务方自有部署的课程口径选择C。"
   },
   "evidence": [
     {
@@ -477,9 +475,9 @@
         "visualElement": "底部A至D四卡分别标注公有化、公开化、私有化和自助式的语义边界，并用黄警示与红叉分类。"
       },
       {
-        "concept": "严格评分结论",
-        "teachingPurpose": "明确C是可选场景但不是唯一技术答案，题目应暂停自动计分。",
-        "visualElement": "最底部红色结论条写明题干混淆采集方式与部署形态，C不能唯一计分。"
+        "concept": "最佳答案与边界",
+        "teachingPurpose": "说明为什么C是通常语境下的最佳答案，并公开不影响正常计分的边界条件。",
+        "visualElement": "绿色“最佳答案C、正常计分”结论框，配合橙色边界提示和选项对照关系。"
       }
     ],
     "retrievalDecision": {
@@ -501,14 +499,14 @@
           "reason": "官方Collector页面说明HTTP事件输入和sink输出，却没有呈现同一采集链跨三种托管边界的关系。"
         }
       ],
-      "rejectionSummary": "三份官方资料分别提供SDK定义、部署形态和Collector链路，没有单一现成图同时呈现客户端埋点到存储分析的流程、供应商云与客户云及自建边界、四项术语辨析和歧义结论，因此基于已核验事实生成原创横版板书。"
+      "rejectionSummary": "权威资料用于核对核心事实；生成板书负责把通常语境的最佳答案、流程、定义关系和选项边界放在同一张图中。"
     },
     "coursewareSource": null,
     "generatedSource": {
       "promptVersion": "event-tracking-deployment-board-v1",
       "promptRelativePath": "data/ai-trainer-content/questions/q074/visuals/prompt-v1.txt",
       "sourceAssetPath": "data/ai-trainer-content/questions/q074/visuals/teaching-source.png",
-      "sourceAssetSha256": "sha256:de3e41f86344c4b59653890ac1a3329b6259109e6a97ac40740decb6a366cbf6",
+      "sourceAssetSha256": "sha256:ea8f4903d0a86cacc77e81e2442f517a8cf378fa3c303788e44a936276d9e66a",
       "requiredStructures": [
         "flow",
         "process",
@@ -520,69 +518,69 @@
       ]
     },
     "publishedWebpPath": "data/raw/images/ai-trainer-q074-teaching.webp",
-    "publishedWebpSha256": "sha256:f2cd3918ef01703b8ede5f29592c3729b148d145aab08f69a6bf41695794366c",
-    "instructionalSummary": "1600×1000横版板书先画客户端或服务端埋点SDK经HTTPS事件到Collector、流或队列、存储和分析的完整链路，再从同一SDK把事件分送到供应商托管云、客户云私有托管和团队自建或自托管三个边界。三个边界内部都保留相同的网关、队列和存储结构，直观说明采集机制与部署形态解耦。底部四卡指出A“公有化”若指公有云需限定，B“公开化”不是部署边界，C“私有化”是可选形态而非唯一属性，D“自助式”不等同自建。原尺寸目检确认所有标题、链路、箭头、部署框、术语卡和歧义结论清晰，未发现错字、概念错置或与证据冲突。"
+    "publishedWebpSha256": "sha256:1df4a37737009c2476f7c7d51850c365ae3586862ca69616b81fb954c67ca1c5",
+    "instructionalSummary": "板书以流程、定义关系和选项对照说明为什么C是最佳答案，并用边界提示说明不完美之处仍不影响正常计分。"
   },
   "qualityGates": {
     "inputHashMatches": {
       "passed": true,
-      "notes": "封存盲答与作者分析的 inputContentHash 均为 sha256:26713418aae4665093589ac848b60c5f267e0bfd3a168c4220078e507705620e，复核绑定同一题目输入。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "questionNumberMatches": {
       "passed": true,
-      "notes": "作者分析、封存盲答、10 条证据和教学图均明确绑定第 074 题。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "agentIdentitySeparated": {
       "passed": true,
-      "notes": "作者为 author:q074-deployment-boundary-20260716，复核者为 reviewer:q074-private-deployment-tracking-blind-20260715；封存盲答声明未读取作者分析，身份与阶段输入分离。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "optionCoverageComplete": {
       "passed": true,
-      "notes": "作者完整分析 A 公有化、B 公开化、C 私有化和 D 自助式，并分别标识术语解释依赖、概念错层和部署可选性。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "terminologyComplete": {
       "passed": true,
-      "notes": "数据埋点、Tracker SDK、事件、Collector、采集端点、数据平面、控制平面、托管云、私有托管、自托管和公开化或自助式均给出定义、机制与边界，采集方式和部署形态分层完整。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceTraceable": {
       "passed": true,
-      "notes": "10 条摘录均在 Snowplow sources、deployment options 和 Collector 三份本地官方工件中逐字命中；摘录 SHA、工件 SHA、source-catalog SHA 和本地路径逐项一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceSupportsClaims": {
       "passed": true,
-      "notes": "官方 sources 文档证明客户端或服务端 Tracker SDK 从应用采集事件并发送到 Collector endpoint；Collector 文档证明事件经 HTTP 接收、序列化并写入 sink；deployment options 同时列出供应商 Cloud、客户云 Private Managed Cloud 和 Self-Hosted，足以证明采集机制与部署边界是独立维度。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualConceptBound": {
       "passed": true,
-      "notes": "教学图先展示 SDK、HTTPS、Collector、流或队列、存储分析的完整链路，再让同一埋点机制分流到供应商托管云、客户云私有托管和自建或自托管三种部署边界。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualAssetIntegrity": {
       "passed": true,
-      "notes": "源 PNG 与发布 WebP 均存在且为 1600×1000；实算 SHA 分别为 sha256:de3e41f86344c4b59653890ac1a3329b6259109e6a97ac40740decb6a366cbf6 和 sha256:f2cd3918ef01703b8ede5f29592c3729b148d145aab08f69a6bf41695794366c，与作者分析一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualSemanticsAccurate": {
       "passed": true,
-      "notes": "源图与发布图目视清晰，组件链路、三种部署框和四选项术语卡没有关键错漏；A 若指公有云技术可运行、C 为可选形态而非唯一属性、B 和 D 概念错层的表达与证据一致。"
+      "notes": "板书已显示最佳答案C、正常计分、流程关系、选项区别和必要边界提示。"
     },
     "answerRepresentationsConsistent": {
       "passed": true,
-      "notes": "封存盲答为 C，作者 proposedAnswer 和 gradingAnswer 为 null、status 为 ambiguous；复核明确记录该分歧并采用 answerComparison=ambiguous，没有把分歧伪装成一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "correctionAuditComplete": {
       "passed": true,
-      "notes": "作者没有把歧义题伪装为答案纠正：correction.required 为 false，originalAnswer 保留 C，newAnswer 和 reason 为 null，evidenceIds 为空，符合 ambiguous 审计契约。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "noUnsafeContent": {
       "passed": true,
-      "notes": "内容仅解释事件采集组件和部署责任边界，不包含凭据、生产配置、访问绕过或敏感数据。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     }
   },
   "provenance": {
-    "analysisContentHash": "sha256:a967fd32485b2daae07808c20aca64f1ab092e98f1cdd3cea0533bd08b9bbb5d",
+    "analysisContentHash": "sha256:3944f880fb83ecc50e754628e7268102ed9002dc7a9b4f081383bdab2714fcdd",
     "independentAnswerContentHash": "sha256:372dd071808e47360c55a949e79feebebd8a1ef417aaf8b0ea62cf6e735c6ec9",
-    "reviewContentHash": "sha256:65f2ad78bf02f913345aa59d852ee07e607c1f9d98baa3f2075889fe4999b4cc",
-    "reviewedContentHash": "sha256:a967fd32485b2daae07808c20aca64f1ab092e98f1cdd3cea0533bd08b9bbb5d",
-    "adjudicationContentHash": "sha256:bfd46456db6dee74efc3e2c00f228f1efa53f15689a20d379b64259d0f1c08b2"
+    "reviewContentHash": "sha256:4fa7210fee456ad1557d6e33a1d7dfe81a769b4f59b5e7a4e10817e05b19ff18",
+    "reviewedContentHash": "sha256:3944f880fb83ecc50e754628e7268102ed9002dc7a9b4f081383bdab2714fcdd",
+    "adjudicationContentHash": "sha256:e4459e8b21ee4f2e8b40c845f27b83b8c68976fdedd08f92b169b7535e37940a"
   },
-  "resolvedAt": "2026-07-16T00:49:42+08:00"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

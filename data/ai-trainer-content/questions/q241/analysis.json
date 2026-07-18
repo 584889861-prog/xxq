@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 241,
+  "inputContentHash": "sha256:5d4aa2931fd47759ea8f90309ec056cbe3de1a583b331809a7642d0bc0422bb5",
+  "authorAgent": "author:q241-chart-selection-pie",
+  "classification": {
+    "chapter": "数据分析与可视化",
+    "knowledgePoint": "部分—整体关系与饼图选择",
+    "secondaryChapter": "散点图、柱形图、直方图和饼图边界",
+    "difficulty": "容易",
+    "tags": ["数据可视化", "饼图", "柱形图", "直方图", "散点图", "部分整体", "图表选择"]
+  },
+  "answerDecision": {
+    "originalAnswer": "D",
+    "proposedAnswer": "D",
+    "gradingAnswer": "D",
+    "status": "confirmed",
+    "reason": "题干明确关注每个数据占所有数据总和的比例，即各部分相对于同一整体的份额。饼图用扇区面积和圆心角编码这种份额，整圆代表总和100%，因此D是通常且最通用的单选答案。",
+    "selectionCaveat": "饼图适合类别较少、互斥且共同构成完整总量的场景；若类别很多、比例接近或需要精确比较，排序柱形图通常更清楚，但这不改变本题按基础用途选择D。",
+    "correction": {"required": false, "originalAnswer": "D", "newAnswer": "D", "reason": null, "evidenceIds": []}
+  },
+  "explanation": {
+    "examPoint": "先识别问题关系：占总和的比例是部分—整体，不是类别大小、连续分布或双变量关系。",
+    "reasoningSteps": [
+      "把所有类别数值相加得到整体总量，例如40+30+20+10=100。",
+      "每个类别的份额等于该类别数值除以总量，例如40÷100=40%。",
+      "饼图把完整圆视为100%或360°，每个扇区角度等于份额乘以360°。",
+      "散点图需要成对的x、y变量以观察关系；题干没有第二个变量。",
+      "柱形图更擅长精确比较类别大小，直方图更擅长显示连续数值经过分箱后的分布。",
+      "所以题干要求与饼图的典型输入和输出完全对应，选择D。"
+    ],
+    "terminology": [
+      {
+        "term": "部分—整体关系",
+        "definition": "多个互斥类别共同构成一个完整总量，各类别用占总量的份额表示。",
+        "mechanism": "先计算总和，再用类别值除以总和得到比例，所有比例合计为100%。",
+        "boundary": "若类别重叠、总量不完整或比例可累计超过100%，就不是标准饼图结构。",
+        "relatedConcepts": ["构成比", "占比", "总量", "互斥类别"]
+      },
+      {
+        "term": "饼图",
+        "definition": "用完整圆表示总量、用扇区表示各部分份额的统计图。",
+        "mechanism": "扇区圆心角θ=类别值÷总量×360°，扇区面积随占比变化。",
+        "boundary": "人眼不擅长精确比较相近角度；类别多或份额接近时应优先柱形图。",
+        "relatedConcepts": ["圆心角", "扇区", "百分比", "环形图"]
+      },
+      {
+        "term": "柱形图",
+        "definition": "用长度或高度编码离散类别数值，便于横向比较大小。",
+        "mechanism": "每个类别对应一根彼此分开的柱，统一基线使长度差异易于判断。",
+        "boundary": "它能表达占比，但主要优势是精确比较，不是题干最直接的部分—整体表达。",
+        "relatedConcepts": ["类别比较", "排序", "统一基线", "条形图"]
+      },
+      {
+        "term": "直方图",
+        "definition": "把连续或数值型样本划分为区间，用相邻柱显示各区间频数或频率。",
+        "mechanism": "对数值分箱后统计每个区间的样本量，以观察集中、偏态和离散程度。",
+        "boundary": "横轴是连续区间且柱子通常相连，不应与按类别分开的柱形图混淆。",
+        "relatedConcepts": ["分箱", "频数", "分布", "连续变量"]
+      },
+      {
+        "term": "散点图",
+        "definition": "把每个观测的两个数值变量画成二维坐标点，用于观察二者关系。",
+        "mechanism": "横轴表示一个变量、纵轴表示另一个变量，点云形态可显示趋势、聚类和异常点。",
+        "boundary": "单列类别份额没有成对变量，不能构成散点图的典型输入。",
+        "relatedConcepts": ["相关关系", "趋势线", "双变量", "异常点"]
+      }
+    ],
+    "optionAnalyses": [
+      {"optionKey": "A", "conclusion": "incorrect", "reason": "散点图用于观察两个数值变量之间的关系，需要(x,y)数据对，不直接表达各项占同一总和的比例。"},
+      {"optionKey": "B", "conclusion": "incorrect", "reason": "柱形图适合精确比较不同类别的数值高低；虽然也能画占比，但题干强调部分占整体，饼图更符合基础用途。"},
+      {"optionKey": "C", "conclusion": "incorrect", "reason": "直方图把连续样本分箱后显示频数分布，关注分布形状而不是若干类别在整体中的构成。"},
+      {"optionKey": "D", "conclusion": "correct", "reason": "饼图以完整圆表示总量100%，各扇区直接编码每项在总和中的份额。"}
+    ],
+    "relatedKnowledgePoints": ["构成比", "相对频率", "圆心角", "类别数据", "连续数据", "分箱", "相关关系", "图表可读性"],
+    "commonPitfalls": [
+      "看到多个数值就机械选择柱形图，没有先判断题目是在问比较还是构成。",
+      "把柱形图和直方图混为一谈，忽略类别柱有间隔而连续区间柱通常相连。",
+      "忘记饼图要求各部分共同构成一个完整整体，导致比例合计不为100%。",
+      "类别很多或比例非常接近时仍坚持使用饼图，牺牲可读性和精确比较。"
+    ],
+    "memoryAid": "占整体看饼图，类别比大小看柱形，连续分布看直方，双变量关系看散点。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q241-evidence-01",
+      "sourceId": "ons-pie-parts-whole-q241",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://service-manual.ons.gov.uk/data-visualisation/chart-types/pie-and-doughnut-charts",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "Parts of a whole Pie and doughnut charts"},
+      "excerpt": "Pie charts are a simple way to communicate that you are showing parts that make up a single total.",
+      "excerptSha256": "sha256:b03b2f76d06aa41cff09d549f8f312e9328c393525da44395a67228b43447748",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T08:00:00+08:00",
+      "usageBoundary": "ONS同时限制类别数量和相近份额；用于支持基础部分—整体选择，不把饼图说成所有占比场景的最优图。",
+      "supportsClaims": ["饼图表达构成单一总量的各部分", "题干属于饼图典型用途"]
+    },
+    {
+      "evidenceId": "q241-evidence-02",
+      "sourceId": "ucdavis-chart-types-q241",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://cameron.econ.ucdavis.edu/excel/ex12charts.html",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "CHART BASICS"},
+      "excerpt": "Column chart: for comparing data across categories; Pie Chart: for showing the relative shares of categories in a total.",
+      "excerptSha256": "sha256:3b39c2811668b102b6c17d4c8309e21cd9b7eecc5c1a02468f6336f40fdbe11d",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T08:00:00+08:00",
+      "usageBoundary": "大学课程页用于基础图表用途对照；复杂项目还要结合任务目标和可读性。",
+      "supportsClaims": ["柱形图用于类别比较", "饼图用于总量中的相对份额"]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {"concept": "部分—整体计算", "teachingPurpose": "把数值、总和、比例和扇区角度串成可计算流程。", "visualElement": "A/B/C/D数值表→Σ=100→百分比→角度→四色饼图。"},
+      {"concept": "四类图表选择", "teachingPurpose": "按问题类型而不是图形外观选择图表。", "visualElement": "占整体、类别比较、连续分布、双变量关系四分支决策树及真实小图。"},
+      {"concept": "柱形图与直方图区别", "teachingPurpose": "识别类别柱有间隔与连续区间柱相连的结构差异。", "visualElement": "右侧输入—处理—输出对照和两类坐标图。"},
+      {"concept": "饼图限制", "teachingPurpose": "避免把基础答案机械套到不适合的真实数据。", "visualElement": "类别多、份额相近与排序柱形图替代方案。"}
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {"sourceUrl": "https://service-manual.ons.gov.uk/data-visualisation/chart-types/pie-and-doughnut-charts", "decision": "rejected", "reason": "网页示例能证明部分—整体用途，但不能同时教学四个选项、角度计算和限制决策树。"},
+        {"sourceUrl": "https://cameron.econ.ucdavis.edu/excel/ex12charts.html", "decision": "rejected", "reason": "课程页分散展示图表，不适合作为本题单屏对照板书。"}
+      ],
+      "rejectionSummary": "检索资料承担事实证据，另生成把计算、图表实图和选择决策合并的原创板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q241/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q241/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:d7385a2b692690840085fbd52b77cab682f235ce77f98b899de9d0dcf7f7788b",
+      "requiredStructures": ["flow", "process", "comparison", "hierarchy", "entities", "data-relationship", "relationships", "arrows"]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q241-teaching.webp",
+    "publishedWebpSha256": "sha256:615d700450275872fa4c15af93ad6e0a2bb396fb7d07a11eca3f584fdd48dbcc",
+    "instructionalSummary": "用占比计算、扇区角度、四类图表实图和选择决策树说明D，并补充饼图的真实适用边界。"
+  },
+  "createdAt": "2026-07-18T08:10:00+08:00"
+}

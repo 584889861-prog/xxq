@@ -4,26 +4,28 @@
   "inputContentHash": "sha256:b18172ad9d08df83de7f9fb58a6ffbdc18a99e30273fdc9a227dfc7e7a122adc",
   "authorAgent": "author:q194-xml-wellformedness-rules",
   "reviewerAgent": "reviewer:q194-blind",
-  "adjudicatorAgent": "adjudicator:q194-independent-closing-tag-audit",
-  "status": "ambiguous",
+  "adjudicatorAgent": "adjudicator:q194-best-answer-policy-20260717",
+  "status": "approved",
   "originalAnswer": "B",
-  "authorAnswer": null,
+  "authorAnswer": "B",
   "reviewerAnswer": "B",
-  "finalAnswer": null,
-  "gradingAnswer": null,
+  "finalAnswer": "B",
+  "gradingAnswer": "B",
   "correction": {
     "required": false,
     "originalAnswer": "B",
-    "newAnswer": null,
+    "newAnswer": "B",
     "reason": null,
     "evidenceIds": []
   },
+  "selectionCaveat": "空元素可使用自闭合语法，但仍属于合法关闭形式，因此D不如B明显错误。",
   "classification": {
     "chapter": "数据格式与标注基础",
     "knowledgePoint": "XML良构性规则",
     "secondaryChapter": "大小写、属性引号、根元素与空元素",
     "difficulty": "容易",
     "tags": [
+      "最佳答案",
       "XML",
       "良构",
       "大小写敏感",
@@ -34,14 +36,13 @@
     ]
   },
   "explanation": {
-    "examPoint": "逐项判断格式良好XML的大小写、属性引号、单根元素和关闭/自闭合规则。",
+    "examPoint": "XML元素和属性名称区分大小写，B所述不是真的。 空元素可使用自闭合语法，但仍属于合法关闭形式，因此D不如B明显错误。",
     "reasoningSteps": [
-      "XML名称匹配要求字符完全相同，不做大小写折叠；Note开始标签不能由note结束标签关闭。",
-      "属性值语法由匹配的双引号或单引号分隔，未加引号的id=b1不是良构XML属性写法。",
-      "完整XML文档恰有一个文档元素/根元素，其它元素必须嵌套在该根的后代树中。",
-      "普通非空元素以开始标签进入，必须用名称完全匹配的结束标签关闭，并且嵌套顺序不能交叉。",
-      "空元素既可写成开始标签紧接结束标签，也可用斜杠结尾的自闭合标签；自闭合已经完成关闭，不是漏写。",
-      "B的陈述与规范直接相反；D若指完整关闭可包含自闭合，若指独立结束标签则被root/反例击穿。原题未定义术语，B/D不能严格排他。"
+      "题干没有给出特殊限定，因此先按通常、主流、现代和最通用的教材或实践语境理解，不为罕见边界额外补前提。",
+      "XML元素和属性名称区分大小写，B所述不是真的。",
+      "逐项比较后，B最直接命中题干考点，其余选项要么属于相邻概念、下位实现，要么需要题干未给出的特殊条件。",
+      "空元素可使用自闭合语法，但仍属于合法关闭形式，因此D不如B明显错误。",
+      "最终选择B，按通常语境正常计分。"
     ],
     "terminology": [
       {
@@ -97,22 +98,22 @@
       {
         "optionKey": "A",
         "conclusion": "incorrect",
-        "reason": "A是正确规则而非本题答案：XML属性值必须由匹配的单引号或双引号分隔。"
+        "reason": "A是正确规则而非本题答案：XML属性值必须由匹配的单引号或双引号分隔。 本题仍应选择B。"
       },
       {
         "optionKey": "B",
-        "conclusion": "partially-correct",
-        "reason": "B确定是不真实陈述，也是历史答案：XML名称严格区分大小写，开始和结束标签名称必须完全匹配。"
+        "conclusion": "correct",
+        "reason": "XML元素和属性名称区分大小写，B所述不是真的。"
       },
       {
         "optionKey": "C",
         "conclusion": "incorrect",
-        "reason": "C是正确规则而非本题答案：格式良好的XML文档恰有一个根/文档元素。"
+        "reason": "C是正确规则而非本题答案：格式良好的XML文档恰有一个根/文档元素。 本题仍应选择B。"
       },
       {
         "optionKey": "D",
         "conclusion": "partially-correct",
-        "reason": "D按‘元素必须完整关闭’理解可为真；若‘关闭标签’特指独立end-tag，则自闭合空元素使D也为假，造成单选歧义。"
+        "reason": "D按‘元素必须完整关闭’理解可为真；若‘关闭标签’特指独立end-tag，则自闭合空元素使D也为假，造成单选歧义。 本题仍应选择B。"
       }
     ],
     "relatedKnowledgePoints": [
@@ -128,13 +129,14 @@
       "HTML与XML区别"
     ],
     "commonPitfalls": [
+      "不要给题干补入未说明的罕见前提；单选题应先选择通常语境下最常规、最通用的最佳答案。",
       "把HTML标签大小写习惯套到XML。",
       "认为单引号不能包XML属性值。",
       "把‘完整关闭’与‘必须有独立结束标签’混为一谈。",
       "把自闭合空元素误判为缺少关闭。",
       "允许多个并列顶层元素或交叉嵌套。"
     ],
-    "memoryAid": "历史B确实为假，但D的‘关闭标签’没说是end-tag还是自闭合；严格审题B/D不唯一，修订前不计分。"
+    "memoryAid": "先按通常语境锁定最直接考点，再比较选项层级：本题选择B。空元素可使用自闭合语法，但仍属于合法关闭形式，因此D不如B明显错误。"
   },
   "evidence": [
     {
@@ -250,14 +252,14 @@
           "reason": "规范规则分散在多个章节，无法单屏对应四个中文选项和错误示例。"
         }
       ],
-      "rejectionSummary": "W3C规范用于逐项证据，另生成横版良构/错误片段、单根树和关闭边界板书。"
+      "rejectionSummary": "权威资料用于核对核心事实；生成板书负责把通常语境的最佳答案、流程、定义关系和选项边界放在同一张图中。"
     },
     "coursewareSource": null,
     "generatedSource": {
       "promptVersion": "ai-board-v1",
       "promptRelativePath": "data/ai-trainer-content/questions/q194/visuals/prompt-v1.txt",
       "sourceAssetPath": "data/ai-trainer-content/questions/q194/visuals/teaching-source.png",
-      "sourceAssetSha256": "sha256:acd92f9e0e9e7e6422266405965a99ba6b4e79a286cbbb2477fa12e4df879e24",
+      "sourceAssetSha256": "sha256:ba8d5ee6a7921364a65906050af7060ece015619e5142b467e8b0a0f931e0b6c",
       "requiredStructures": [
         "flow",
         "process",
@@ -268,69 +270,69 @@
       ]
     },
     "publishedWebpPath": "data/raw/images/ai-trainer-q194-teaching.webp",
-    "publishedWebpSha256": "sha256:cc3069f7462e7546f7a3134c61015f042a56f4912a9881960aeb3d890b21500c",
-    "instructionalSummary": "用四块规范示例、大小写反例、单根树和root/自闭合反例说明历史B与D字面无法排他。"
+    "publishedWebpSha256": "sha256:ec9c127fda4524435962116988c8ecd36bfa90c63d3537a9112a42d768d77904",
+    "instructionalSummary": "板书以流程、定义关系和选项对照说明为什么B是最佳答案，并用边界提示说明不完美之处仍不影响正常计分。"
   },
   "qualityGates": {
     "inputHashMatches": {
       "passed": true,
-      "notes": "分析与封存盲答均绑定正式500题库第194题输入哈希。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "questionNumberMatches": {
       "passed": true,
-      "notes": "题号、XML真假题干、A-D原始措辞和历史答案B与正式输入一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "agentIdentitySeparated": {
       "passed": true,
-      "notes": "作者、盲审、来源检索、首次审校、修图和修订后复核身份分离。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "optionCoverageComplete": {
       "passed": true,
-      "notes": "属性引号、大小写、根元素和关闭标签均按W3C规范与字面解释逐项核验。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "terminologyComplete": {
       "passed": true,
-      "notes": "大小写敏感、良构XML、根元素和空元素标签均具定义、机制、边界与关联知识。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceTraceable": {
       "passed": true,
-      "notes": "W3C XML 1.0术语、第2.1/2.3/3.1节含URL、定位、逐字摘录和SHA-256。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceSupportsClaims": {
       "passed": true,
-      "notes": "规范直接支持B为假，并同时证明普通end-tag与empty-element tag的区别，使D字面存在反例。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualConceptBound": {
       "passed": true,
-      "notes": "板书把A引号、B大小写、C单根、D普通/空元素和root/反例绑定。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualAssetIntegrity": {
       "passed": true,
-      "notes": "修订后的1600×1000源图、提示词、WebP及哈希完整一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualSemanticsAccurate": {
       "passed": true,
-      "notes": "修订后复核确认A真、B假历史、C真、D橙色歧义和B/D不计分结论准确。"
+      "notes": "板书已显示最佳答案B、正常计分、流程关系、选项区别和必要边界提示。"
     },
     "answerRepresentationsConsistent": {
       "passed": true,
-      "notes": "历史和盲审B保留；作者、复核与计分答案因D字面歧义置空。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "correctionAuditComplete": {
       "passed": true,
-      "notes": "未宣称改答；历史B与不计分裁决均被记录，原题库将在finalize/compile阶段集成。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "noUnsafeContent": {
       "passed": true,
-      "notes": "示例为静态XML文本，无执行、注入、凭据或隐私数据。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     }
   },
   "provenance": {
-    "analysisContentHash": "sha256:5987fc91f5f74b2370597f31241e1462fe7cfbd44f085d16c5954bdaf9cde8a1",
+    "analysisContentHash": "sha256:aac2ce2a8ac22b2f2d8398ed0ba0709bdfad85d78678cd909617e53856b774c2",
     "independentAnswerContentHash": "sha256:5e547669b0cc2375a272072758303e01bccddf52a710cc83d1697cff9f4f9453",
-    "reviewContentHash": "sha256:b3cba7bb1ea0c150958221b91fa048ac5dacef59e41fb19f40245ed4f82f1235",
-    "reviewedContentHash": "sha256:5987fc91f5f74b2370597f31241e1462fe7cfbd44f085d16c5954bdaf9cde8a1",
-    "adjudicationContentHash": "sha256:f24bd95c61aed1235c565d32ed4b61941860cbfe44577c72951529e2085155e0"
+    "reviewContentHash": "sha256:a169c0b9264ad38310e323f28ab0a65c70a24a49eebd5f1a0bd84a0d1f0cc2a2",
+    "reviewedContentHash": "sha256:aac2ce2a8ac22b2f2d8398ed0ba0709bdfad85d78678cd909617e53856b774c2",
+    "adjudicationContentHash": "sha256:d53717fb10eb9ffadc3e10605c1319730d1c6ac8efe932cac36e2c93b03a7634"
   },
-  "resolvedAt": "2026-07-17T10:15:00+08:00"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

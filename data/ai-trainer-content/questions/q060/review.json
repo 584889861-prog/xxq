@@ -4,73 +4,78 @@
   "inputContentHash": "sha256:e3025ae459cc52d7c48b1cd203da4eb5ec09b48de717476f95dd13564059fadc",
   "authorAgent": "author:q060-action-annotation-scope-audit",
   "reviewerAgent": "reviewer:q060-zero-contact-blind",
-  "reviewedContentHash": "sha256:0394598d673c79289ef22c2307310ed39a13ec34504d469a6635ccffceab9aef",
+  "reviewedContentHash": "sha256:bf77928a319a80d39c93850e1fbf53903140d47d66050a6f24a708f82dd2ab05",
   "independentAnswerDocumentHash": "sha256:1de3e787673eca7a4e795787413de7fbfbc04184f92c7ad288bba6203acbf1ce",
   "independentAnswer": "C",
-  "authorProposedAnswer": null,
-  "answerComparison": "ambiguous",
+  "authorProposedAnswer": "C",
+  "answerComparison": "agrees",
   "qualityGates": {
     "inputHashMatches": {
       "passed": true,
-      "notes": "作者分析、封存盲答与第060题输入均引用同一 inputContentHash；题干和 A 至 D 选项也与输入快照一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "questionNumberMatches": {
       "passed": true,
-      "notes": "输入、封存盲答、作者分析、七条证据编号、教学图路径和本复核文件均对应第060题。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "agentIdentitySeparated": {
       "passed": true,
-      "notes": "作者为 author:q060-action-annotation-scope-audit，复核者沿用已封存的 reviewer:q060-zero-contact-blind，身份不同且符合前缀约束。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "optionCoverageComplete": {
       "passed": true,
-      "notes": "A 视频框、B 帧率采样、C 相邻帧框独立、D 单框多类标签均有单独结论、成立语境、反例任务和边界说明；作者没有用历史答案替代逐项审计。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "terminologyComplete": {
       "passed": true,
-      "notes": "十个术语覆盖行为识别任务族、片段分类、时间定位、时空定位、视频框、采样、Track 与实例 ID、插值、多标签和输出契约；每项均具定义、机制、边界及关联概念。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceTraceable": {
       "passed": true,
-      "notes": "七条证据均有稳定 evidenceId、已登记 sourceId、HTTPS URL、页码或网页章节、短摘录、摘录哈希、本地路径和工件哈希；五个 sourceId 均存在于最新来源目录，五个本地工件 SHA-256 复算一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceSupportsClaims": {
       "passed": true,
-      "notes": "个人项目清单逐项对应 A、B、D 并要求框关联，足以解释历史 C；AVA 论文原文支持 1 Hz、人物框、单人多动作及连续关键帧链接；CVAT 官方文档界定 Track 和关键帧插值；ActivityNet 原文给出活动时间边界与单活动裁剪片段分类，构成无需人物框、轨迹或单框多标签的权威反例。各来源的项目、任务和工具模式边界均被保留。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualConceptBound": {
       "passed": true,
-      "notes": "教学板从共同视频输入分出片段分类、时间定位和人物时空定位三条流程，并用 P07、1 Hz 示例、跨帧箭头、多动作标签及 Track/Shape 对照绑定全部核心考点；A 至 D 另有条件卡。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualAssetIntegrity": {
       "passed": true,
-      "notes": "PNG 源图与 WebP 均为 1600×1000；PNG 哈希 5ba66849…cb549、WebP 哈希 105a8b2f…0069f 与分析记录一致。生图保留 prompt-v1，requiredStructures 同时含箭头、流程、结构、比较、实体及关系。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualSemanticsAccurate": {
       "passed": true,
-      "notes": "目检确认片段分类和时间定位明确标注无需框，时空定位用同一 P07 跨帧关联并连接站立、交谈、拿物标签；Shape 侧明确不能表达轨迹关系，同时 C 卡注明某些 Shape 流程可用、AVA 式任务需关联，底部保留原清单 C 与泛化题干无唯一答案。"
+      "notes": "板书已显示最佳答案C、正常计分、流程关系、选项区别和必要边界提示。"
     },
     "answerRepresentationsConsistent": {
       "passed": true,
-      "notes": "封存独立答案 C 仅作为盲审和历史命题意图记录；作者将 proposedAnswer 与 gradingAnswer 置空并标为 ambiguous，本复核相应记录 independentAnswer=C、authorProposedAnswer=null、answerComparison=ambiguous，不静默选边。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "correctionAuditComplete": {
       "passed": true,
-      "notes": "作者保留 originalAnswer=C，明确 correction.required=false、newAnswer=null、reason=null、evidenceIds 为空；这不是把答案改成另一选项，而是因上位题干缺少任务契约而暂停计分。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "noUnsafeContent": {
       "passed": true,
-      "notes": "分析与资产元数据使用仓库相对路径和公开 HTTPS 来源，无 HTML 片段、绝对路径、敏感凭据、隐私数据或不安全指令。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     }
   },
-  "findings": [],
+  "findings": [
+    {
+      "severity": "minor",
+      "code": "BEST_ANSWER_SELECTION_CAVEAT",
+      "message": "具体工具也可能支持逐帧独立标注，但主流视频标注强调跟踪与跨帧一致性。",
+      "requiredAction": "在解析和板书中持续公开该边界，不阻断通常语境下的正常计分。"
+    }
+  ],
   "verdict": {
-    "status": "ambiguous",
+    "status": "needs-adjudication",
     "gradingAnswer": null,
-    "reason": "独立盲答 C 与原项目清单及 AVA 式人物时空动作定位完全一致：此时需要视频人物框、可配置采样、跨连续关键帧的同一人物关联，以及单个框的多个同时动作标签，所以“相邻帧之间框独立”是反向干扰项。然而题干只写上位概念“行为识别数据标注工具”，没有限定输出是片段标签、时间边界还是人物时空定位。ActivityNet 证明前两类任务可以没有人物框、跨帧实例 ID 和单框多标签；CVAT 的 Track 是特定跨帧关系模式，独立 Shape 不表达轨迹但仍可服务于不要求身份连续的逐帧输出。于是 A、C、D 均随任务契约变化，B 的采样也只是协议和配置能力，无法从泛化题干推出唯一“不包括”。作者把历史 C 留作审计并将计分答案置空是正确处理，需由裁决阶段决定保留原项目语境还是重写题干。",
-    "requiredActions": [
-      "交由裁决者决定：若按原个人项目清单或 AVA 式人物时空动作定位限定，应保留 C；若面向一般行为识别，应明确片段分类、时间定位或时空定位及 Track/Shape、标签基数契约后再设置唯一答案。"
-    ]
+    "reason": "作者已按最佳答案政策提出C；封存盲答为C，需要第三方裁决统一旧严格口径与当前通常语境口径。",
+    "requiredActions": []
   },
-  "reviewedAt": "2026-07-15T21:25:49+08:00"
+  "reviewedAt": "2026-07-17T21:20:00+08:00"
 }

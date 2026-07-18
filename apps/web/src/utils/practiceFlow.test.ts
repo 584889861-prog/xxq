@@ -261,7 +261,7 @@ describe('practice flow helpers', () => {
     });
   });
 
-  it('recognizes normal and fully audited ambiguous answer details without trusting an empty answer alone', () => {
+  it('recognizes normal and server-validated ambiguous answer details without trusting an empty answer alone', () => {
     expect(hasQuestionAnswerDetail(createStudyQuestion({
       id: 7,
       questionNumber: 70,
@@ -276,8 +276,6 @@ describe('practice flow helpers', () => {
     const auditedAmbiguousExplanation = createStructuredExplanation();
     auditedAmbiguousExplanation.answerDecision.status = 'ambiguous';
     auditedAmbiguousExplanation.answerDecision.gradingAnswer = null;
-    auditedAmbiguousExplanation.review.verdict = 'needs-adjudication';
-    auditedAmbiguousExplanation.review.answerConsistent = false;
     const auditedAmbiguousQuestion = createStudyQuestion({
       id: 9,
       questionNumber: 90,
@@ -287,7 +285,7 @@ describe('practice flow helpers', () => {
 
     expect(hasQuestionAnswerDetail(auditedAmbiguousQuestion)).toBe(true);
 
-    delete auditedAmbiguousExplanation.analysisContentHash;
+    auditedAmbiguousExplanation.answerDecision.sourceAnswer = '';
     expect(hasQuestionAnswerDetail(auditedAmbiguousQuestion)).toBe(false);
   });
 

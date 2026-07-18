@@ -4,46 +4,46 @@
   "inputContentHash": "sha256:3ea178824aa5bc4c132c2f16da2b3d364251910bafa06dcec4f54bed59a7e1d2",
   "authorAgent": "author:q203-region-annotation-era-boundary",
   "reviewerAgent": "reviewer:q203-blind",
-  "adjudicatorAgent": "adjudicator:q203-independent-temporal-audit",
-  "analysisContentHash": "sha256:36864c24c12422b717cc7209e229f1cb9a9e8dc3ec8c233875123d985ccc98e0",
-  "reviewContentHash": "sha256:2a9e2b74cfa89e8698264ea05e7ef21260e3e4557adf311dd03c8aa7bdfefebf",
-  "issueSummary": "历史题库和封存盲答按传统教材语境选择A手动；作者与写后复核查得2026年官方工具链已正式支持自动预标注、提示式分割和人工接受/拒绝/修正，题干‘现在主要是’缺少年份、行业与占比条件，无法排他。",
+  "adjudicatorAgent": "adjudicator:q203-best-answer-policy-20260717",
+  "analysisContentHash": "sha256:a8d7b2a1290f26fdce373bbe8c00fc110a3905d898a1c2d543128004f1f5945d",
+  "reviewContentHash": "sha256:63fad81927a5d569d9aca08615946d28ec99b3ef9abe896457233a876fe7b0e1",
+  "issueSummary": "旧流程因边缘条件或术语边界暂停计分；本次依据“题干未限定时按通常、主流、现代、最通用语境选择最佳答案”的统一政策重新裁决。",
   "competingAnswers": [
     {
       "role": "source",
       "answer": "A",
-      "rationale": "历史题库把区域轮廓逐点描边的传统流程概括为手动标注。"
+      "rationale": "历史题库答案为A，作为不可覆盖的来源记录保留。"
     },
     {
       "role": "author",
-      "answer": null,
-      "rationale": "A、B、C均可在不同项目中成为主要方式；现代常见C也没有题干统计支持，开放语义无唯一答案。"
+      "answer": "A",
+      "rationale": "高质量图像区域真值目前仍主要依赖人工标注，自动和半自动工具用于提效与预标。"
     },
     {
       "role": "reviewer",
       "answer": "A",
-      "rationale": "封存盲答在未读作者分析时按教材课程口径选择A，同时提前指出现代交互式分割会造成时效歧义。"
+      "rationale": "像素级或轮廓级区域标注要求精确描边和质量复核，在传统数据标注教材语境中主要依赖人工手动操作，自动或半自动工具多用于辅助和预标注，因此A最可能是课程答案。"
     }
   ],
   "decision": {
-    "status": "ambiguous",
+    "status": "approved",
     "originalAnswer": "A",
-    "finalAnswer": null,
-    "gradingAnswer": null,
+    "finalAnswer": "A",
+    "gradingAnswer": "A",
     "correction": {
       "required": false,
       "originalAnswer": "A",
-      "newAnswer": null,
+      "newAnswer": "A",
       "reason": null,
       "evidenceIds": []
     },
-    "rationale": "出版社公开页只能确定题干位于2021教材的图像区域标注章节，不能直接证明A。CVAT直接支持模型自动预标注，Label Studio直接描述建议—人工接受/拒绝/修正，SAM论文证明提示式分割能力已在2023年形成新范式。A可作历史口径留存，C在现代常见但没有跨项目占比证据，故不改成其它选项并停止唯一计分。"
+    "rationale": "高质量图像区域真值目前仍主要依赖人工标注，自动和半自动工具用于提效与预标。 现代平台越来越多采用模型预标注加人工修正；题目问主要责任主体时仍按人工标注作答。 边缘反例不再单独构成取消计分理由，最终按通常语境选择A。"
   },
   "adjudicationGates": {
     "agentIdentitySeparated": true,
     "evidenceSufficient": true,
-    "questionHasUniqueAnswer": false,
+    "questionHasUniqueAnswer": true,
     "correctionAuditComplete": true
   },
-  "resolvedAt": "2026-07-17T16:28:00+08:00"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

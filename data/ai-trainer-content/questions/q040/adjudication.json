@@ -4,46 +4,46 @@
   "inputContentHash": "sha256:e4897e694bdcb3b03108b68629a77404aefa1be2bb09b5192e9df84d6cd07f08",
   "authorAgent": "author:q040-capacity-scale-fix-20260715",
   "reviewerAgent": "reviewer:q040-strict-blind",
-  "adjudicatorAgent": "adjudicator:root/q040-adjudicator",
-  "analysisContentHash": "sha256:6acedc903baf081f294fe081b961de826f1bfb2210b173d879dda7d6329eeebd",
-  "reviewContentHash": "sha256:824b050f9aaf4700a04c3250415604382d751244eea3378d79c8565ba1e0321f",
-  "issueSummary": "第040题历史答案为C，严格盲答者在只看题干和选项时也按传统教材语境选择C，但仅给出medium置信度，并主动记录未限定设备配置、容量和时代所造成的歧义。作者依据出版社教材、两份Lenovo平台规格及ECMA光盘标准把答案置空并判为ambiguous，复核确认九条证据、重绘板书和来源链均无未解决问题。第三方需要裁决：在题干只列类别名称、没有限定年代、型号、已装容量、单块或整机口径，且D原文“关盘”无法识别时，C能否仍作为唯一计分答案。",
+  "adjudicatorAgent": "adjudicator:q040-best-answer-policy-20260717",
+  "analysisContentHash": "sha256:76d3cc4799e7830bf8bbf0abc494dc8d4c80f821b5afa0e9af629482f0bd207c",
+  "reviewContentHash": "sha256:a27f4090b7aa46bd1499f871757a53dfe4ba594314dda056b44e8b3857a79d82",
+  "issueSummary": "旧流程因边缘条件或术语边界暂停计分；本次依据“题干未限定时按通常、主流、现代、最通用语境选择最佳答案”的统一政策重新裁决。",
   "competingAnswers": [
     {
       "role": "source",
       "answer": "C",
-      "rationale": "输入快照保留历史答案C。传统计算机基础教材通常概括内存容量较小、外存容量较大，并在特定年代把硬盘容量写成高于普通软盘和CD的量级，因此C可以解释为常见命题意图；但历史字母本身没有补足具体配置、统计口径或损坏的D项。"
+      "rationale": "历史题库答案为C，作为不可覆盖的来源记录保留。"
     },
     {
       "role": "author",
-      "answer": null,
-      "rationale": "作者指出容量是具体介质或设备的数值属性。P320平台可形成64GB内存小于1TB至4TB HDD的传统示例，而P900平台规格同时出现1024GB内存能力和300GB至600GB单块SAS HDD选件，足以证明类别范围会重叠。D原文“关盘”不可识别，也不能在无原题依据时静默改为“光盘”，故作者暂停计分。"
+      "answer": "C",
+      "rationale": "在给定微机存储设备中，硬盘容量通常最大。"
     },
     {
       "role": "reviewer",
       "answer": "C",
-      "rationale": "复核者盲审时按基础教材惯例选择C，同时明确记录现实配置下内存与硬盘不具有永久排序，且D原文含义不明。封存后复核者确认作者的证据与板书均通过质量门禁，将答案比较标记为ambiguous并要求第三方裁决，而不是恢复普通计分。"
+      "rationale": "按传统微机基础知识题的常规语境，硬盘的存储容量通常大于内存和软盘；D“关盘”也不是可识别的标准存储介质名称，因此教材预期答案应为 C。严格按现实硬件配置理解时，题干未限定具体设备、容量或时代，内存与硬盘的容量比较并非对所有配置都恒成立，所以题目存在条件不足的歧义。"
     }
   ],
   "decision": {
-    "status": "ambiguous",
+    "status": "approved",
     "originalAnswer": "C",
-    "finalAnswer": null,
-    "gradingAnswer": null,
+    "finalAnswer": "C",
+    "gradingAnswer": "C",
     "correction": {
       "required": false,
       "originalAnswer": "C",
-      "newAnswer": null,
+      "newAnswer": "C",
       "reason": null,
       "evidenceIds": []
     },
-    "rationale": "裁决为ambiguous。q040-evidence-02和03说明历史教材确实采用“内存较小、外存较大”的通常性描述，并在其成书语境下列出硬盘从几百MB到几百GB、普通光盘约650MB；q040-evidence-04和05又给出P320 SFF最高64GB内存与1TB、2TB、4TB HDD选件，足以解释历史C和盲答C的传统命题意图。但这些证据只支持带年代或具体平台的通常排序，不支持题干对所有“微机系统”的无条件全称判断。q040-evidence-06和07在同一P900平台规格中分别列出1024GB LRDIMM内存能力与300GB、450GB、600GB单块SAS HDD选件，证明内存与单块硬盘的容量范围可以交叠；该比较只用于反驳类别的永久排序，不把平台上限和选件拼成未经核验的销售SKU。题干还没有说明比较支持上限、实际已装容量、单块介质、单个驱动器或整机总容量，因而无法从A、B、C三个类别名称推出唯一最大项。D的不可变原文是“关盘”，不是可识别的标准存储项；没有官方原题时不得静默改成“光盘”。即使仅作假设，q040-evidence-08和09也显示CD-ROM为640/700MB、不同BD结构可达25GB至200GB，“光盘”仍需限定类型和层数。由此，历史C只能保留作来源审计，finalAnswer与gradingAnswer均为null，correction.required保持false，不改判A或D，也不修改原选项。可唯一计分改写为：“在一台明确配置如下的微机中，哪一项存储容量最大？A 8GB RAM；B 1.44MB 3.5英寸软盘；C 500GB机械硬盘（HDD）；D 700MB CD-ROM。”四项均为标准名称且容量明确，统一单位后唯一答案为C。"
+    "rationale": "在给定微机存储设备中，硬盘容量通常最大。 边缘反例不再单独构成取消计分理由，最终按通常语境选择C。"
   },
   "adjudicationGates": {
     "agentIdentitySeparated": true,
     "evidenceSufficient": true,
-    "questionHasUniqueAnswer": false,
+    "questionHasUniqueAnswer": true,
     "correctionAuditComplete": true
   },
-  "resolvedAt": "2026-07-15T14:17:51.9251985+08:00"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

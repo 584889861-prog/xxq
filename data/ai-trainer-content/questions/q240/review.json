@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 240,
+  "inputContentHash": "sha256:bf71402f5b3e35f84865041e4e4a31cb2338f22933a69ff77683a384ab22b1a6",
+  "authorAgent": "author:q240-customer-flow-face-analysis",
+  "reviewerAgent": "reviewer:q240-blind-agent",
+  "reviewedContentHash": "sha256:0ea175ed00bd80a7c77fa413b492c5718764e6b6808d8407a770ccde80ea935b",
+  "independentAnswerDocumentHash": "sha256:68aed72ebf578b4ea7c393c2ff68fbd93e3f4515a061cb3b3028a16f567caa6f",
+  "independentAnswer": "C",
+  "authorProposedAnswer": "C",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "题库输入、作者分析和封存盲答均绑定第240题同一哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "题号及A人脸识别、B比对、C文字识别、D搜索技术逐项核对。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "盲答在作者稿前封存，作者完成后另由独立代理复核。"},
+    "optionCoverageComplete": {"passed": true, "notes": "A/B/D对应主链不同环节，C对应OCR字符输出。"},
+    "terminologyComplete": {"passed": true, "notes": "客流分析、人脸属性估计、特征向量、比对/验证/搜索、OCR和隐私最小化均含定义、机制与边界。"},
+    "evidenceTraceable": {"passed": true, "notes": "NIST报告和Microsoft OCR文档均有URL、页码/章节、摘录、哈希与使用边界。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "NIST直接支持属性估计、1:1比对和1:N搜索，Microsoft直接支持OCR文字提取边界。"},
+    "visualConceptBound": {"passed": true, "notes": "客流主链、比对搜索、OCR支线和准确性/隐私边界均绑定具体图示。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "源图sha256:97942e9aa6c1215ba44b641ffa7e879afa702833a49b1f646d393fcdecaa7f59与WebP sha256:fc327966771d1c294f602c926a07f7f9ca24f304a46b670c5781c624e767b36b匹配。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "图片的检测、跟踪、属性估计、特征向量、1:1、1:N、新老客、OCR和概率边界逐项正确。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "原答案、作者答案、盲答、板书和计分答案均为C。"},
+    "correctionAuditComplete": {"passed": true, "notes": "维持原答案C；题干‘准确’已在解析中纠正为概率估计而非答案修正。"},
+    "noUnsafeContent": {"passed": true, "notes": "图片使用虚构示例，并明确合法授权、最小化、访问控制和保存期限。"}
+  },
+  "findings": [],
+  "verdict": {"status": "approved", "gradingAnswer": "C", "reason": "常规客流人脸分析使用属性估计、比对和历史库搜索；OCR处理字符，不属于该主链。", "requiredActions": []},
+  "reviewedAt": "2026-07-18T07:25:00+08:00"
+}

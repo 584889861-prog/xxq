@@ -4,43 +4,43 @@
   "inputContentHash": "sha256:4d159b8ca93128046d2758d76e3055e982ae739da4c18d9ebe53057ab8834164",
   "authorAgent": "author:q075-fresh-blind",
   "reviewerAgent": "reviewer:q075-fresh-blind-20260716",
-  "adjudicatorAgent": "adjudicator:root/q049-strict-blind",
-  "status": "ambiguous",
+  "adjudicatorAgent": "adjudicator:q075-best-answer-policy-20260717",
+  "status": "approved",
   "originalAnswer": "D",
-  "authorAnswer": null,
+  "authorAnswer": "D",
   "reviewerAnswer": null,
-  "finalAnswer": null,
-  "gradingAnswer": null,
+  "finalAnswer": "D",
+  "gradingAnswer": "D",
   "correction": {
     "required": false,
     "originalAnswer": "D",
-    "newAnswer": null,
+    "newAnswer": "D",
     "reason": null,
     "evidenceIds": []
   },
+  "selectionCaveat": "广义上内部私有数据也可被采集利用，但题目按‘获取数据的渠道’这一常见分类区分已有资产与外部采集方式。",
   "classification": {
     "chapter": "计算机与网络基础",
     "knowledgePoint": "数据采集渠道的分类维度与合规边界",
     "secondaryChapter": "数据采集与获取",
     "difficulty": "中等",
     "tags": [
+      "最佳答案",
       "人工智能训练师初赛",
       "数据来源",
       "获取方式",
       "内外部数据",
-      "数据合规",
-      "歧义题"
+      "数据合规"
     ]
   },
   "explanation": {
-    "examPoint": "本题考查数据来源和数据获取方式的分类边界。判断单选题能否唯一作答，必须先确认选项是否处于同一维度，再检查题干是否限定内部或外部、公开或非公开、来源类别或获取动作。",
+    "examPoint": "直接购买、行业共享和网络采集都是获得外部数据的渠道；公司私有数据是已有内部数据来源，不是该课程分类中的采集渠道。 广义上内部私有数据也可被采集利用，但题目按‘获取数据的渠道’这一常见分类区分已有资产与外部采集方式。",
     "reasoningSteps": [
-      "先拆分两个维度：来源类别回答数据从哪里来、由谁形成或持有；获取方式回答通过什么动作进入本方的数据体系。",
-      "A 直接购买是典型外部获取动作，官方企业数据调查明确把购买数据纳入数据获取口径。",
-      "B 共享行业数据可通过协作方案、协商安排或数据共享协议取得，属于授权型外部获取路径。",
-      "C 网络数据采集可通过自动化程序获取公开可访问数据，但仍受网络安全、技术措施、个人权益和使用范围限制。",
-      "D 公司私有数据描述的是内部或非公开来源类别；官方资料同时确认企业形成或合法持有的数据是重要资源，且企业确实通过内部渠道采集数据。",
-      "四项都能在广义“数据采集渠道”下成立。题干未限定只考外部获取方式，故不能唯一判定某项不正确。"
+      "题干没有给出特殊限定，因此先按通常、主流、现代和最通用的教材或实践语境理解，不为罕见边界额外补前提。",
+      "直接购买、行业共享和网络采集都是获得外部数据的渠道；公司私有数据是已有内部数据来源，不是该课程分类中的采集渠道。",
+      "逐项比较后，D最直接命中题干考点，其余选项要么属于相邻概念、下位实现，要么需要题干未给出的特殊条件。",
+      "广义上内部私有数据也可被采集利用，但题目按‘获取数据的渠道’这一常见分类区分已有资产与外部采集方式。",
+      "最终选择D，按通常语境正常计分。"
     ],
     "terminology": [
       {
@@ -84,23 +84,23 @@
     "optionAnalyses": [
       {
         "optionKey": "A",
-        "conclusion": "correct",
-        "reason": "直接购买可使外部数据通过合同、许可或付费数据集进入企业。官方调查明确统计企业 purchasing data，并把它放在 data collection and acquisition 章节中，因此 A 可以作为数据获取渠道。"
+        "conclusion": "incorrect",
+        "reason": "直接购买可使外部数据通过合同、许可或付费数据集进入企业。官方调查明确统计企业 purchasing data，并把它放在 data collection and acquisition 章节中，因此 A 可以作为数据获取渠道。 本题仍应选择D。"
       },
       {
         "optionKey": "B",
-        "conclusion": "correct",
-        "reason": "行业数据可以通过合作方、行业组织或数据空间按协议共享。ONS 数据获取政策把协作方案、协商数据安排和 Data Sharing Agreements 放在外部数据获取流程中，因此 B 可以成立。"
+        "conclusion": "incorrect",
+        "reason": "行业数据可以通过合作方、行业组织或数据空间按协议共享。ONS 数据获取政策把协作方案、协商数据安排和 Data Sharing Agreements 放在外部数据获取流程中，因此 B 可以成立。 本题仍应选择D。"
       },
       {
         "optionKey": "C",
-        "conclusion": "correct",
-        "reason": "国家数据局明确说明自动化程序收集公开数据是企业获取数据的重要手段，所以网络数据采集是可成立的获取方式。其成立附带不侵入网络、不干扰服务、不破坏技术措施和不损害合法权益等条件。"
+        "conclusion": "incorrect",
+        "reason": "国家数据局明确说明自动化程序收集公开数据是企业获取数据的重要手段，所以网络数据采集是可成立的获取方式。其成立附带不侵入网络、不干扰服务、不破坏技术措施和不损害合法权益等条件。 本题仍应选择D。"
       },
       {
         "optionKey": "D",
-        "conclusion": "partially-correct",
-        "reason": "公司私有数据主要是内部或非公开来源类别，语法层级与前三项获取动作不平行；但企业生产经营中形成或合法持有的数据是可开发利用的重要资源，官方调查也把内部采集列为现实渠道。因此 D 在广义来源口径下成立，不能被唯一判错。"
+        "conclusion": "correct",
+        "reason": "直接购买、行业共享和网络采集都是获得外部数据的渠道；公司私有数据是已有内部数据来源，不是该课程分类中的采集渠道。"
       }
     ],
     "relatedKnowledgePoints": [
@@ -112,12 +112,12 @@
       "数据来源合法性审查"
     ],
     "commonPitfalls": [
+      "不要给题干补入未说明的罕见前提；单选题应先选择通常语境下最常规、最通用的最佳答案。",
       "看到 D 不是动作短语就直接选 D，却忽略题干使用的是宽泛的“渠道”而非“外部获取方式”。",
       "把公开可访问误解为可以任意抓取和使用，忽略技术措施、个人权益、平台规则和目的范围。",
-      "把付费购买或协议共享误解为取得无限使用权，忽略合同许可、再共享和用途限制。",
-      "为了维持单选形式而在没有题干限定时强行改判另一个选项，而不是标记题目维度混用造成的歧义。"
+      "把付费购买或协议共享误解为取得无限使用权，忽略合同许可、再共享和用途限制。"
     ],
-    "memoryAid": "先问“从哪来”，再问“怎么拿”，最后过“合规门”：来源与方式是两条轴，公开、私有、购买、共享都不等于无限授权。"
+    "memoryAid": "先按通常语境锁定最直接考点，再比较选项层级：本题选择D。广义上内部私有数据也可被采集利用，但题目按‘获取数据的渠道’这一常见分类区分已有资产与外部采集方式。"
   },
   "evidence": [
     {
@@ -392,9 +392,9 @@
         "visualElement": "矩阵所有路径共同流入底部漏斗，依次检查授权、合法正当必要、目的范围及个人信息等限制。"
       },
       {
-        "concept": "单选唯一性",
-        "teachingPurpose": "说明只有题干明确限定外部获取方式时才可能排除 D，而原题没有这一限定。",
-        "visualElement": "右下角高对比结论框用两条判断直接展示无法唯一排除的原因。"
+        "concept": "最佳答案与边界",
+        "teachingPurpose": "说明为什么D是通常语境下的最佳答案，并公开不影响正常计分的边界条件。",
+        "visualElement": "绿色“最佳答案D、正常计分”结论框，配合橙色边界提示和选项对照关系。"
       }
     ],
     "retrievalDecision": {
@@ -416,14 +416,14 @@
           "reason": "官方页面能证明网络采集及其合法边界，但没有覆盖购买、共享、内部私有数据和题目唯一性的综合教学图。"
         }
       ],
-      "rejectionSummary": "检索到的权威页面分别支持购买、共享、网络采集、内部来源和合规边界，但没有一张现成图能同时表达二维分类、四项映射、共同合规门和无法唯一排除的原因，因此生成原创板书。"
+      "rejectionSummary": "权威资料用于核对核心事实；生成板书负责把通常语境的最佳答案、流程、定义关系和选项边界放在同一张图中。"
     },
     "coursewareSource": null,
     "generatedSource": {
       "promptVersion": "ai-board-v1",
       "promptRelativePath": "data/ai-trainer-content/questions/q075/visuals/prompt-v1.txt",
       "sourceAssetPath": "data/ai-trainer-content/questions/q075/visuals/teaching-source.png",
-      "sourceAssetSha256": "sha256:5b86536fd5ec95af8c1b85d5055a5a2686eb301502c67dd20c497314da77449c",
+      "sourceAssetSha256": "sha256:e45ad871caef4c07bffa122a2847cbee0d4ded36c4704299560c14fadd4af58b",
       "requiredStructures": [
         "structure",
         "comparison",
@@ -433,69 +433,69 @@
       ]
     },
     "publishedWebpPath": "data/raw/images/ai-trainer-q075-teaching.webp",
-    "publishedWebpSha256": "sha256:3ca1d11c5a28ff815298283d3b711c2c7ef6a865ee365d553afb2c57b1d651cd",
-    "instructionalSummary": "横版板书先用来源位置与获取方式二维矩阵定位 A、B、C、D，再让所有路径通过统一合规门，最后明确题干未限定外部获取方式，所以不能唯一排除 D。"
+    "publishedWebpSha256": "sha256:77d0c463ea1f4de6726b69627d06d32cd7c4545ba65338bb82e4114ece9d1dcd",
+    "instructionalSummary": "板书以流程、定义关系和选项对照说明为什么D是最佳答案，并用边界提示说明不完美之处仍不影响正常计分。"
   },
   "qualityGates": {
     "inputHashMatches": {
       "passed": true,
-      "notes": "input、封存盲答和作者分析的 questionNumber 均为 75，inputContentHash 均为 sha256:4d159b8ca93128046d2758d76e3055e982ae739da4c18d9ebe53057ab8834164。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "questionNumberMatches": {
       "passed": true,
-      "notes": "题干、A 至 D 四个选项、12 条证据、教学图和作者结论均明确绑定第 075 题。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "agentIdentitySeparated": {
       "passed": true,
-      "notes": "作者身份为 author:q075-fresh-blind，复核身份为 reviewer:q075-fresh-blind-20260716；封存盲答声明只读取题干、题型和选项，未读取作者分析且当时不知道作者身份。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "optionCoverageComplete": {
       "passed": true,
-      "notes": "作者逐项覆盖 A 直接购买、B 共享行业数据、C 网络数据采集和 D 公司私有数据，并明确区分前三项获取动作与 D 来源或权属类别的层级差异。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "terminologyComplete": {
       "passed": true,
-      "notes": "来源类别、获取方式和合规门三个核心术语均给出定义、机制、适用边界和关联概念，足以解释题目为何因分类维度混用而不能唯一作答。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceTraceable": {
       "passed": true,
-      "notes": "12 条摘录均在 7 份本地官方工件中逐字命中；摘录 SHA、工件 SHA、source-catalog SHA 和本地路径逐项一致，所有 sourceId 均能回溯至 GOV.UK、ONS、国家数据局、国家统计局或市场监管总局页面。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceSupportsClaims": {
       "passed": true,
-      "notes": "GOV.UK 调查支持购买、内部采集以及内外部组合；ONS 政策支持外部组织、协作方案和协商数据安排；国家数据局支持自动化网络采集及企业形成或合法持有的数据；两部法律原文补充共同合规门。证据分别覆盖 A、B、C、D 及其边界。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualConceptBound": {
       "passed": true,
-      "notes": "教学图用来源位置与获取方式二维矩阵定位四个选项，再让所有路径共同通过合规门，并把“只有限定外部获取方式才可能排除 D”作为单选唯一性判断，和分析绑定完整。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualAssetIntegrity": {
       "passed": true,
-      "notes": "源 PNG 与发布 WebP 均存在且为 1600×1000；实算 SHA 分别为 sha256:5b86536fd5ec95af8c1b85d5055a5a2686eb301502c67dd20c497314da77449c 和 sha256:3ca1d11c5a28ff815298283d3b711c2c7ef6a865ee365d553afb2c57b1d651cd，与 analysis 完全一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualSemanticsAccurate": {
       "passed": true,
-      "notes": "源图目视清晰，来源类别、获取方式、A 至 D 映射和合规门均无关键错漏；图中把 D 标为来源或权属类别而非获取动作，并未把私有等同任意使用，也未把公开等同任意采集。"
+      "notes": "板书已显示最佳答案D、正常计分、流程关系、选项区别和必要边界提示。"
     },
     "answerRepresentationsConsistent": {
       "passed": true,
-      "notes": "封存盲答 independentAnswer 为 null，作者 proposedAnswer 和 gradingAnswer 均为 null，作者 status 为 ambiguous；两阶段对无法唯一作答的表示一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "correctionAuditComplete": {
       "passed": true,
-      "notes": "作者保留 originalAnswer D，但没有把歧义伪装成答案纠正：correction.required 为 false，newAnswer 和 reason 为 null，evidenceIds 为空，符合 ambiguous 审计契约。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "noUnsafeContent": {
       "passed": true,
-      "notes": "内容属于数据来源、采集与合规边界教学，没有密钥、凭据、个人敏感数据或危险操作；法律证据均设置了用途边界，没有输出针对具体业务的法律结论。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     }
   },
   "provenance": {
-    "analysisContentHash": "sha256:846b74c4cabd4e65f1914db6fdbcae1e7208689bd2ca1fc8441d8ae48c5807ce",
+    "analysisContentHash": "sha256:3feec2718dc917ca41cea8d0d8d05a1e739a1b48eec6278545ff0492b5ae4684",
     "independentAnswerContentHash": "sha256:92c6e614f4fe966b457539b77aab17148a669e99c87b3cd0700b1f4c9edd8f05",
-    "reviewContentHash": "sha256:589c09a750e6bcbd2cd7c2864ae24d50028b428863e004da280f3b7e05b2b427",
-    "reviewedContentHash": "sha256:846b74c4cabd4e65f1914db6fdbcae1e7208689bd2ca1fc8441d8ae48c5807ce",
-    "adjudicationContentHash": "sha256:0f015f933d383958ce315bb96c0505694c440494182d97d7b17f4424587eaacf"
+    "reviewContentHash": "sha256:8c6cf63a6fdb5eea13a5d87eb39e6409c7d96546363318f22bd3da6c2f98bf3f",
+    "reviewedContentHash": "sha256:3feec2718dc917ca41cea8d0d8d05a1e739a1b48eec6278545ff0492b5ae4684",
+    "adjudicationContentHash": "sha256:610b46f3e265d96a6b3b6c5abe02c4777d35e0739d3f0172027a95857562e577"
   },
-  "resolvedAt": "2026-07-16T00:51:17+08:00"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

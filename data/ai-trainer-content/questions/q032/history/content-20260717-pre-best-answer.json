@@ -1,0 +1,558 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 32,
+  "inputContentHash": "sha256:8cc38291be9b5d2d7a0123acef4ccbe9dfe6d1d0d5372105de6e543dc7800551",
+  "authorAgent": "author:codex-q032-20260714",
+  "reviewerAgent": "reviewer:q032-strict-blind",
+  "adjudicatorAgent": "adjudicator:codex-q032-third-party-20260714",
+  "status": "ambiguous",
+  "originalAnswer": "D",
+  "authorAnswer": null,
+  "reviewerAnswer": "D",
+  "finalAnswer": null,
+  "gradingAnswer": null,
+  "correction": {
+    "required": false,
+    "originalAnswer": "D",
+    "newAnswer": null,
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "计算机与网络基础",
+    "knowledgePoint": "整机性能的工作负载依赖与系统瓶颈",
+    "secondaryChapter": "CPU、内存、存储、GPU与主机层级辨析",
+    "difficulty": "困难",
+    "tags": [
+      "计算机基础",
+      "性能评测",
+      "CPU",
+      "内存层次",
+      "存储I/O",
+      "GPU",
+      "互连",
+      "Amdahl定律",
+      "内存墙",
+      "工作负载",
+      "主机",
+      "疑义题"
+    ]
+  },
+  "explanation": {
+    "examPoint": "先把模糊的“档次”还原为工作负载和可测性能指标，再沿CPU、内存、存储、GPU与互连的数据路径识别瓶颈，并检查B主机与A/D的上下位层级，完成单选唯一性审计。",
+    "reasoningSteps": [
+      "先审计被测量对象。题干说“整个计算机的档次”，却没有给出任何量纲；执行时间、吞吐量、交互延迟、图形帧率、能效、容量、可靠性和价格会产生不同排序，所以不能把“档次”自动等同CPU型号或主频。",
+      "再锁定工作负载。系统性能是程序、输入数据和软硬件配置共同作用的结果；单线程编译、大表扫描、数据库冷启动和AI推理访问的硬件路径不同，当前瓶颈也会在CPU、内存、存储、GPU或互连之间移动。",
+      "核对历史D的教材来源。清华大学出版社教材把CPU称为计算机硬件系统的核心，因此传统入门题可能用“核心部件”俗语推导D；但“核心”是功能定位，不是“无条件单独决定所有性能指标”的测量结论。",
+      "检查CPU基准的适用边界。SPEC CPU 2026只针对计算密集性能，却仍明确依赖处理器、缓存与主存组成的内存层次以及编译器，而非只依赖处理器；它还主动排除图形、网络和I/O压力，说明跨场景使用一个CPU指标没有效度。",
+      "用Amdahl定律审计单点加速。若工作中比例p可被CPU加速s倍，总加速为1/((1−p)+p/s)；即使CPU趋近无限快，未被CPU加速的1−p仍给整体收益设置1/(1−p)上限。",
+      "检查A内存。内存墙资料说明处理器与DRAM速度差会放大平均访存代价；对大工作集、低局部性或带宽密集任务，CPU可能等待数据，升级CPU不能等比例提高整机表现，因此A在特定负载下具有条件成立性。",
+      "检查C硬盘。Linux内核把等待CPU与等待同步块I/O完成分开计量；数据库冷启动、大文件加载、换页或随机I/O任务可以把时间消耗在存储路径，C也存在条件成立的负载。",
+      "检查GPU与互连这一题外但必要的反例。CUDA性能指南显示GPU计算会受共享、全局内存带宽和bank conflict约束；AI推理或3D渲染还经过CPU调度、PCIe互连、GPU与显存，通用CPU不能单独概括这条路径。",
+      "审计B的选项层级。教材明确给出CPU和内存储器合称主机，所以B是包含D与A的集合项，而C硬盘通常在该教材层级中属于外部设备；把集合与其成员并列询问谁“决定档次”会制造分类竞争。",
+      "执行单选唯一性检查。D只在补充CPU密集、其他配置相同且指标明确等前提后可唯一；当前原题没有这些前提，并允许A、B、C在合理口径下竞争，所以作者结论为ambiguous，proposedAnswer与gradingAnswer均置空。"
+    ],
+    "terminology": [
+      {
+        "term": "档次／性能等级",
+        "definition": "对系统在某个明确目标下进行分级或排序的结果，必须先指定指标、测量方法、工作负载和比较条件。",
+        "mechanism": "选择执行时间、吞吐量、延迟、能效、容量或成本等指标，在相同测试协议和输入下测量，再按预先约定的规则汇总或排序。",
+        "boundary": "“高端”“低端”和“档次”不是天然可测量的物理量；没有指标与权重时，不存在可验证的统一整机档次，也不能用单一部件型号代替整机评测。",
+        "relatedConcepts": [
+          "基准测试",
+          "性能指标",
+          "可比性",
+          "测量效度"
+        ]
+      },
+      {
+        "term": "工作负载",
+        "definition": "在给定软件、输入数据和运行方式下，系统需要执行的一组计算、访存、I/O与通信活动。",
+        "mechanism": "程序指令和数据访问模式决定CPU利用率、缓存命中率、内存带宽、存储请求、GPU核函数与互连传输量，进而决定哪个资源最先饱和。",
+        "boundary": "应用名称不能完全定义工作负载；同一数据库的冷启动、热缓存查询和批量扫描也可能分别受存储、CPU或内存限制。",
+        "relatedConcepts": [
+          "输入数据",
+          "访问模式",
+          "并发度",
+          "软件环境"
+        ]
+      },
+      {
+        "term": "系统瓶颈",
+        "definition": "在当前工作负载与配置下，限制端到端性能继续提升的最紧约束资源或阶段。",
+        "mechanism": "数据沿计算、缓存、内存、存储、加速器和互连路径流动；当某一阶段的服务率、带宽或时延不能满足需求时，上下游会等待，该阶段成为主导限制。",
+        "boundary": "瓶颈不是永久贴在某个部件上的标签；更换负载、数据规模、并发度或配置后，瓶颈可以移动，多个瓶颈也可能同时存在。",
+        "relatedConcepts": [
+          "关键路径",
+          "资源饱和",
+          "等待时间",
+          "木桶效应"
+        ]
+      },
+      {
+        "term": "中央处理器（CPU）",
+        "definition": "执行程序指令、完成算术逻辑运算并协调系统操作的处理器；传统教材把运算器和控制器合称CPU。",
+        "mechanism": "CPU通过取指、译码、执行和提交处理指令，并借助寄存器、缓存和主存获得数据；核心数、频率、微架构和指令级并行会影响计算能力。",
+        "boundary": "CPU是硬件系统的核心控制与计算部件，但核心地位不等于对任意工作负载的端到端性能拥有唯一决定权；它还依赖内存层次、编译器和I/O供给。",
+        "relatedConcepts": [
+          "运算器",
+          "控制器",
+          "指令流水线",
+          "缓存"
+        ]
+      },
+      {
+        "term": "内存层次与内存墙",
+        "definition": "寄存器、缓存和DRAM按容量、时延与带宽组织成层次；处理器进步快于主存访问能力所形成的性能差距称为内存墙。",
+        "mechanism": "缓存命中可快速提供数据，未命中则访问更慢的下一级；工作集过大、访问局部性差或带宽需求高时，CPU会等待DRAM，平均访存时间上升。",
+        "boundary": "“内存”不能只按容量判断性能；容量、通道数、带宽、时延、缓存行为和NUMA位置作用不同，也不能据内存墙断言所有程序都内存受限。",
+        "relatedConcepts": [
+          "缓存命中率",
+          "DRAM",
+          "带宽",
+          "访存时延"
+        ]
+      },
+      {
+        "term": "存储I/O",
+        "definition": "程序通过文件系统和块设备从SSD、HDD等持久化介质读写数据的路径及其等待活动。",
+        "mechanism": "请求经过系统调用、缓存、文件系统、块层、驱动和设备；随机访问、队列深度、吞吐量与尾延迟会决定任务等待同步块I/O的时间。",
+        "boundary": "存储瓶颈不能只由标称顺序带宽判断；热缓存可能绕过设备，而小随机I/O、同步刷盘和换页与大文件顺序读取的限制不同。",
+        "relatedConcepts": [
+          "块设备",
+          "I/O等待",
+          "SSD",
+          "页缓存"
+        ]
+      },
+      {
+        "term": "GPU／加速器",
+        "definition": "为大规模并行计算、图形或特定算子提供高吞吐能力的处理器，与通用CPU承担不同类型的工作。",
+        "mechanism": "CPU发起或调度任务，数据经互连进入设备，GPU线程并行执行并访问缓存、共享内存和显存；计算吞吐、占用率和内存访问共同决定性能。",
+        "boundary": "GPU强不等于所有程序都快；任务必须有适合的并行性，且数据搬运、显存容量、带宽和bank conflict都可能抵消计算优势。",
+        "relatedConcepts": [
+          "并行计算",
+          "显存",
+          "CUDA",
+          "图形渲染"
+        ]
+      },
+      {
+        "term": "互连",
+        "definition": "在CPU、内存、GPU、存储与外设之间传输命令和数据的通信链路，例如内存总线和PCIe。",
+        "mechanism": "端点通过协议和链路交换数据，带宽限制大批量传输速度，时延影响细粒度交互，拓扑与共享竞争会改变有效性能。",
+        "boundary": "设备本身算力或带宽高，不保证端到端系统同样快；若数据必须频繁跨PCIe或NUMA节点，互连可能成为独立瓶颈。",
+        "relatedConcepts": [
+          "PCIe",
+          "总线",
+          "数据搬运",
+          "NUMA"
+        ]
+      },
+      {
+        "term": "Amdahl定律",
+        "definition": "描述只加速系统中一部分时，整体加速会被未加速部分限制的上限关系。",
+        "mechanism": "若可加速比例为p、该部分加速s倍，则总加速S=1/((1−p)+p/s)；当s趋于无穷，未加速比例1−p仍使S不超过1/(1−p)。",
+        "boundary": "p不是固定硬件常数，而由工作负载和测量范围决定；该式说明单点优化的上限，不直接给出CPU、内存、GPU或I/O在所有系统中的统一占比。",
+        "relatedConcepts": [
+          "串行部分",
+          "并行加速",
+          "边际收益",
+          "性能上限"
+        ]
+      },
+      {
+        "term": "主机",
+        "definition": "在本题所处的传统教材硬件层级中，由CPU和内存储器合称的系统部分。",
+        "mechanism": "CPU执行与控制，内存保存当前程序和数据，两者通过主板与内存接口协同；外存、输入和输出设备在该分类中归为外部设备。",
+        "boundary": "“主机”在日常购买语境中也可能指机箱内整套设备，含义比教材定义更宽；无论采用哪种口径，B都不是与A、D严格同层级的单一部件。",
+        "relatedConcepts": [
+          "CPU",
+          "内存储器",
+          "外部设备",
+          "硬件层级"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "partially-correct",
+        "reason": "内存容量、带宽、时延和缓存命中会显著影响数据密集、大工作集或访存受限任务，内存墙可使CPU等待数据，所以A在特定负载下能够主导整机表现；但题干未限定这类负载，“内存档次”也没有具体指标，A不能成为通用唯一答案。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "partially-correct",
+        "reason": "教材定义中CPU和内存储器合称主机，因此B包含D与A，是上位集合而非同层单一部件。若题意是主机综合配置对整机等级的影响，B比D覆盖更多关键资源，形成合理竞争；但主机仍不包含教材分类中的外存和外设，也不能无条件决定所有性能。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "partially-correct",
+        "reason": "系统可以明确测得等待同步块I/O完成的延迟；数据库冷启动、大文件加载、随机I/O、同步刷盘或换页时，存储路径可能成为端到端瓶颈，所以C在相应负载下成立。但热缓存或计算密集任务不一定访问硬盘，C同样不是通用唯一答案。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "partially-correct",
+        "reason": "CPU是传统教材所称硬件系统核心，在其他配置和软件环境相同的CPU密集型负载中通常是主要影响部件，因而可以解释历史答案D的命题意图；但CPU基准本身也依赖内存层次和编译器，其他负载可受存储、GPU或互连限制，且B包含D，所以D不能由当前题面唯一推出。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "性能结论必须绑定工作负载、输入数据和软件环境",
+      "执行时间、吞吐量、延迟、能效和成本是不同评价维度",
+      "标准化基准不能无条件替代实际应用测试",
+      "SPEC CPU计算密集基准同时依赖处理器、内存层次和编译器",
+      "Amdahl定律给单点加速设置未加速部分上限",
+      "缓存命中、DRAM带宽与访存时延共同形成内存层次性能",
+      "内存墙说明更快CPU可能被数据供给限制",
+      "同步块I/O等待可以与CPU等待分开计量",
+      "AI推理与3D渲染经过CPU调度、互连、GPU和显存路径",
+      "GPU bank conflict会串行化访问并降低有效内存带宽",
+      "传统教材中CPU与内存储器合称主机",
+      "单选题的选项应保持同层级且存在唯一可验证答案"
+    ],
+    "commonPitfalls": [
+      "把教材中的“CPU是核心”直接改写成“CPU单独决定任意整机性能”，混淆功能地位和可测因果结论。",
+      "看到历史答案D就补写题干没有给出的CPU密集、同配置和同软件环境前提。",
+      "用CPU主频、代际或商品定位替代整机执行时间、吞吐量、延迟或能效等实际指标。",
+      "只举一个CPU密集程序就声称覆盖所有计算机用途，忽略工作负载决定资源需求。",
+      "认为CPU利用率不满就说明CPU够快；线程可能正在等待内存、I/O、锁或加速器。",
+      "只比较内存容量而忽略带宽、时延、通道、缓存命中和NUMA位置。",
+      "只比较SSD或HDD标称顺序带宽，忽略随机I/O、队列、同步写和页缓存。",
+      "把GPU算力当成AI或图形的唯一指标，忽略显存带宽、容量、访问冲突和PCIe传输。",
+      "把B主机当作与A内存、D CPU同层的第四个部件，忽略B包含A和D的集合关系。",
+      "发现题面歧义后直接把答案从D改成B或A/C；这些选项也只在特定口径下成立，正确处理是暂停计分并重写题干。"
+    ],
+    "memoryAid": "先问“跑什么、量什么”，再沿数据路径找最慢：编译常看CPU，扫描常看内存，加载常看存储，AI/3D还看GPU与互连；Amdahl提醒只加速一段仍受其余部分限制；层级上B主机包含A内存与D CPU。口诀：“任务定瓶颈，B包A和D；档次不量化，不能唯一D。”"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q032-evidence-01",
+      "sourceId": "tup-computer-application-basics-3e",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/085476-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 6,
+        "sectionTitle": "1.1.5 计算机的硬件系统"
+      },
+      "excerpt": "运算器和控制器合称为CPU（中央处理器）；存储器又分为内存储器和外存储器；CPU和内存储器合称为主机；外存储器、输入设备和输出设备合称为外部设备。",
+      "excerptSha256": "sha256:adf9f3ad0efbe4aee37e20ed7c3cd9a60170329de5521c4f3afd3bd437b47f3f",
+      "sourceArtifactSha256": "sha256:41081faa8b8e4c26ace8c92f9ef484998b6ba7a8c2dbb88baca0685a383ad95e",
+      "localRelativePath": "data/ai-trainer-content/questions/q032/evidence/tup-computer-application-basics-ch1.pdf",
+      "retrievedAt": "2026-07-14T19:11:54+08:00",
+      "usageBoundary": "用于确认本题传统教材层级中的术语关系：B主机包含D CPU和A内存，C硬盘属于外存或外部设备路径；不把该分类外推为所有行业语境中“主机”的唯一含义，也不由包含关系直接断定B正确。",
+      "supportsClaims": [
+        "CPU由运算器和控制器合称。",
+        "CPU和内存储器合称主机。",
+        "B与A、D存在上位集合和成员的层级混选。"
+      ]
+    },
+    {
+      "evidenceId": "q032-evidence-02",
+      "sourceId": "tup-computer-application-basics-3e",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/085476-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 6,
+        "sectionTitle": "1.1.5 中央处理器"
+      },
+      "excerpt": "中央处理器（Central Processing Unit，CPU），包括控制器和运算器两个部件，是计算机硬件系统的核心。",
+      "excerptSha256": "sha256:d8f7062b3096a63c6703b6813e4eaf48681897d9ebfd5ad2d05a9b83819800a2",
+      "sourceArtifactSha256": "sha256:41081faa8b8e4c26ace8c92f9ef484998b6ba7a8c2dbb88baca0685a383ad95e",
+      "localRelativePath": "data/ai-trainer-content/questions/q032/evidence/tup-computer-application-basics-ch1.pdf",
+      "retrievedAt": "2026-07-14T19:11:54+08:00",
+      "usageBoundary": "用于解释历史D很可能来自“CPU是硬件系统核心”的入门教材表述；“核心”只表示CPU的执行和控制地位，不被扩展为CPU对所有工作负载、全部指标和整机部件具有单因素决定权。",
+      "supportsClaims": [
+        "教材把CPU称为计算机硬件系统的核心。",
+        "历史答案D具有可识别的课程意图。",
+        "核心部件的功能定位与整机通用性能判定需要区分。"
+      ]
+    },
+    {
+      "evidenceId": "q032-evidence-03",
+      "sourceId": "spec-cpu2026-overview",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.spec.org/cpu2026/docs/overview.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Q6. What does SPEC CPU 2026 measure?"
+      },
+      "excerpt": "SPEC CPU 2026 intentionally depends on all three of the above - not just the processor. SPEC CPU 2026 benchmark suites are not intended to stress other computer components such as networking, graphics, Java libraries, or the I/O system.",
+      "excerptSha256": "sha256:bfba05dbf0dfc315b74469d150cb173958f94f6cbe375eae89a53550ca4d59c6",
+      "sourceArtifactSha256": "sha256:d4c5a0981a964e43aef0772393dcae22bf85d0dc80dd9f99b38ca885c564c8da",
+      "localRelativePath": "data/ai-trainer-content/questions/q032/evidence/spec-cpu2026-overview.html",
+      "retrievedAt": "2026-07-14T19:11:54+08:00",
+      "usageBoundary": "用于证明即便专门的CPU计算密集基准也有意依赖处理器、内存层次和编译器，并且明确不覆盖图形、网络与I/O；不把CPU 2026结果外推为上述未测领域的整机档次。",
+      "supportsClaims": [
+        "CPU计算密集基准不只依赖处理器。",
+        "内存层次和编译器会影响CPU基准结果。",
+        "图形、网络和I/O需要不同的性能评测口径。"
+      ]
+    },
+    {
+      "evidenceId": "q032-evidence-04",
+      "sourceId": "spec-cpu2026-overview",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.spec.org/cpu2026/docs/overview.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Q5. Should I use a standard benchmark?"
+      },
+      "excerpt": "Before you consider the results of a standardized benchmark, you should consider whether it measures things that are important to your own application characteristics and computing needs.",
+      "excerptSha256": "sha256:4f0991bccff92beff2f8e294b066a05a0acdc31780d79fd869f2337fcf82c334",
+      "sourceArtifactSha256": "sha256:d4c5a0981a964e43aef0772393dcae22bf85d0dc80dd9f99b38ca885c564c8da",
+      "localRelativePath": "data/ai-trainer-content/questions/q032/evidence/spec-cpu2026-overview.html",
+      "retrievedAt": "2026-07-14T19:11:54+08:00",
+      "usageBoundary": "用于建立性能结论必须与实际应用特征和计算需求匹配的评测原则；不据此否定标准化基准的参考价值，而是限制它不能替代题干缺失的工作负载与指标定义。",
+      "supportsClaims": [
+        "基准是否有用取决于它是否测量应用真正关心的特征。",
+        "整机比较前必须指定工作负载和计算需求。",
+        "未定义‘档次’指标的原题无法从CPU单项推出唯一结论。"
+      ]
+    },
+    {
+      "evidenceId": "q032-evidence-05",
+      "sourceId": "amdahl-validity-single-processor-1967",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.cs.cmu.edu/~18742/papers/Amdahl1967.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 1,
+        "sectionTitle": "Introduction"
+      },
+      "excerpt": "Overhead alone would then place an upper limit on throughput of five to seven times the sequential processing rate, even if the housekeeping were done in a separate processor.",
+      "excerptSha256": "sha256:96d11675b4ad7be08f273c1f053cf5e4035586316ca9ad0229edb16eee55c1bd",
+      "sourceArtifactSha256": "sha256:e8b483867db2e90f6edbcb7cc65e26141dbd243f8411e9898a152753ee59d156",
+      "localRelativePath": "data/ai-trainer-content/questions/q032/evidence/amdahl-1967-single-processor.pdf",
+      "retrievedAt": "2026-07-14T19:11:54+08:00",
+      "usageBoundary": "用于支持单点加速会被顺序或未加速开销限制的Amdahl上限；原论文讨论并行处理，不把其中五至七倍的具体例子套用于现代个人计算机，也不假定任一固定CPU占比。",
+      "supportsClaims": [
+        "未被加速的开销会给总体吞吐提升设置上限。",
+        "单独提高CPU不能消除系统其余路径的时间。",
+        "Amdahl式板书应把p标为随工作负载变化的比例。"
+      ]
+    },
+    {
+      "evidenceId": "q032-evidence-06",
+      "sourceId": "wulf-mckee-memory-wall-1994",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.cs.ucf.edu/~lboloni/Teaching/EEL5708_2006/slides/wulf94.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 1,
+        "sectionTitle": "Opening discussion of processor and DRAM speed"
+      },
+      "excerpt": "We all know that the rate of improvement in microprocessor speed exceeds the rate of improvement in DRAM memory speed — each is improving exponentially, but the exponent for microprocessors is substantially larger than that for DRAMs.",
+      "excerptSha256": "sha256:75ec49d51ec35498f0088b3799b4cff70e03b76e63ebcb45d71a28ae343cbe60",
+      "sourceArtifactSha256": "sha256:85ea792afe6c1ce1699d8fc175276bf62e0aa37db55e3d5d983ca4eff3c3372e",
+      "localRelativePath": "data/ai-trainer-content/questions/q032/evidence/wulf-mckee-memory-wall.pdf",
+      "retrievedAt": "2026-07-14T19:11:54+08:00",
+      "usageBoundary": "用于说明处理器和DRAM性能演进差异会形成内存供给约束，并为A在访存受限负载中的条件成立性提供原始资料；不把1994年的增长趋势或预测数值当作当前具体系统的实测结果。",
+      "supportsClaims": [
+        "处理器速度与DRAM速度之间存在可能扩大的差距。",
+        "访存路径可以限制更快处理器的系统收益。",
+        "A内存在数据密集负载中可能成为主导瓶颈。"
+      ]
+    },
+    {
+      "evidenceId": "q032-evidence-07",
+      "sourceId": "nvidia-cuda-best-practices-13-3",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.nvidia.com/cuda/pdf/CUDA_C_Best_Practices_Guide.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 49,
+        "sectionTitle": "10.2.3 Shared Memory; 10.2.3.1 Shared Memory and Memory Banks"
+      },
+      "excerpt": "Because it is on-chip, shared memory has much higher bandwidth and lower latency than local and global memory - provided there are no bank conflicts between the threads, as detailed in the following section.",
+      "excerptSha256": "sha256:02f98bb0af07e2c5f0a94470ca784e7ce13b93225b28788867f13905f4ad884e",
+      "sourceArtifactSha256": "sha256:38ed26226ea3f71f92a69516128cfea31a309a110ec75bc2a43777c440479def",
+      "localRelativePath": "data/ai-trainer-content/questions/q032/evidence/nvidia-cuda-best-practices.pdf",
+      "retrievedAt": "2026-07-14T19:11:54+08:00",
+      "usageBoundary": "用于展示GPU负载内部也受内存层次、带宽、时延和bank conflict影响，并支撑GPU/显存瓶颈路径；该指南适用于相应CUDA设备，不把其优化规则外推为所有加速器的统一性能模型。",
+      "supportsClaims": [
+        "GPU不同内存空间具有不同带宽和时延。",
+        "线程间bank conflict会影响有效内存性能。",
+        "AI或图形负载不能只由通用CPU档次概括。"
+      ]
+    },
+    {
+      "evidenceId": "q032-evidence-08",
+      "sourceId": "linux-kernel-delay-accounting-latest",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.kernel.org/doc/html/latest/accounting/delay-accounting.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Delay accounting"
+      },
+      "excerpt": "The per-task delay accounting functionality measures the delays experienced by a task while: 1. waiting for a CPU (while being runnable); 2. completion of synchronous block I/O initiated by the task.",
+      "excerptSha256": "sha256:c035af5983e5a3fb212715eab5e150613d93c2bc327250795c29ddf736ccba27",
+      "sourceArtifactSha256": "sha256:d35a66f16eb127ef90ff3750686e3cbba0e0cd0e46f250414245c63c04393e03",
+      "localRelativePath": "data/ai-trainer-content/questions/q032/evidence/linux-kernel-delay-accounting.html",
+      "retrievedAt": "2026-07-14T19:11:54+08:00",
+      "usageBoundary": "用于确认操作系统可以分别观察任务等待CPU和等待同步块I/O完成的延迟，从而建立C的条件性反例；摘录按HTML列表顺序规范化标点，不据此评价任何特定SSD、HDD或文件系统的具体速度。",
+      "supportsClaims": [
+        "任务延迟可以来自等待CPU。",
+        "任务也可以因同步块I/O完成而等待。",
+        "存储I/O密集负载可能由CPU之外的路径主导。"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "工作负载决定瓶颈路径",
+        "teachingPurpose": "把抽象的整机性能拆成程序数据实际经过的部件，让学习者先问任务再判断资源，而不是先背CPU口诀。",
+        "visualElement": "左上从工作负载分出四条带硬件图标和粗箭头的路径：单线程编译经过CPU与缓存、大表扫描在CPU—缓存—DRAM间往返、文件冷启动经过存储—内存—CPU、AI/3D经过CPU调度—PCIe—GPU—显存；每条路径末端用彩色圆环标出当前瓶颈。"
+      },
+      {
+        "concept": "不同负载的主导资源对比",
+        "teachingPurpose": "用同一颜色编码直观看到CPU、内存、存储、GPU和互连占用结构随任务变化，避免把任一示意比例误认为通用实测。",
+        "visualElement": "左下四条横向时间轴分别突出单线程编译的CPU段、大表扫描的内存段、文件冷启动的存储段和AI推理/3D的GPU与互连段，并明确标注占比随任务变化、不是通用实测。"
+      },
+      {
+        "concept": "Amdahl单点加速上限",
+        "teachingPurpose": "说明即使CPU部分无限加速，系统其余部分也不会消失，建立D不能跨负载单独决定整机表现的定量直觉。",
+        "visualElement": "中下用原始总时间和CPU加速后的两条分段时间条配合S总=1/((1−p)+p/s)，红色上限线写s趋于无穷时不超过1/(1−p)；旁边木桶最短板标当前瓶颈，并写瓶颈会随负载变化。"
+      },
+      {
+        "concept": "四选项硬件层级",
+        "teachingPurpose": "把B与A、D的上下位冲突直接画出来，防止把主机当作与CPU和内存同层的单部件。",
+        "visualElement": "右上外框是一台计算机/整机系统，内嵌B主机上位集合，B内部同时放置D CPU与A内存；C硬盘、GPU和互连位于B外但仍在整机框内，红线标明B包含A与D、四选项层级不一致。"
+      },
+      {
+        "concept": "A至D的条件性与无唯一答案",
+        "teachingPurpose": "逐项保留在特定负载下成立的边界，并把指标未定义和层级混选汇总为单选失败原因。",
+        "visualElement": "右中四条带部件图标的审计行分别写A数据密集可主导、B为包含CPU与内存的上位竞争项、C I/O负载可主导、D CPU密集常主导但不能跨负载单独决定，箭头共同指向无唯一答案警示三角。"
+      },
+      {
+        "concept": "可唯一计分的题干重写",
+        "teachingPurpose": "示范如何补齐同平台、相同配置、CPU密集单线程和执行时间指标，使D成为可验证答案；同时给出纯层级术语题使B唯一。",
+        "visualElement": "右下绿色框列出CPU密集单线程的受控条件问题并高亮D CPU，第二行用CPU和内存合称什么的问题高亮B主机。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/085476-01.pdf",
+          "decision": "rejected",
+          "reason": "教材物理第6页自带CPU、内存、主机和外部设备层级图，适合证明B包含A/D与CPU核心定位；但页面没有工作负载、性能指标、Amdahl上限、存储I/O或GPU瓶颈，不能单图完成唯一性审计。"
+        },
+        {
+          "sourceUrl": "https://www.spec.org/cpu2026/docs/overview.html",
+          "decision": "rejected",
+          "reason": "SPEC官方HTML最直接说明CPU基准依赖处理器、内存层次和编译器，并要求匹配实际应用；页面是长篇问答，没有可直接复用的系统路径图、四负载对比和选项层级。"
+        },
+        {
+          "sourceUrl": "https://www.cs.cmu.edu/~18742/papers/Amdahl1967.pdf",
+          "decision": "rejected",
+          "reason": "Amdahl原论文物理第1页提供总体吞吐上限的理论证据，但页面为双栏英文论文，讨论并行与顺序开销，不含现代CPU、内存、存储、GPU和互连的教学路径。"
+        },
+        {
+          "sourceUrl": "https://www.cs.ucf.edu/~lboloni/Teaching/EEL5708_2006/slides/wulf94.pdf",
+          "decision": "rejected",
+          "reason": "内存墙原始论文能说明处理器与DRAM差距和平均访存代价，但只覆盖内存路径，无法同时表达存储等待、GPU/互连、B包含A/D及D的受控改写。"
+        },
+        {
+          "sourceUrl": "https://docs.nvidia.com/cuda/pdf/CUDA_C_Best_Practices_Guide.pdf",
+          "decision": "rejected",
+          "reason": "NVIDIA官方指南物理第49页有共享内存、全局内存与bank conflict细节，能支撑GPU/显存瓶颈；该页聚焦CUDA设备内部，不覆盖通用CPU、主机层级或存储负载。"
+        },
+        {
+          "sourceUrl": "https://www.kernel.org/doc/html/latest/accounting/delay-accounting.html",
+          "decision": "rejected",
+          "reason": "Linux内核上游HTML明确区分等待CPU与等待同步块I/O，是C的权威反例；页面以文字列表为主，没有跨部件箭头、负载时间轴、Amdahl图或选项包含关系。"
+        }
+      ],
+      "rejectionSummary": "已保存并逐页或逐段核验出版社教材、SPEC基准说明、Amdahl原论文、内存墙原始报告、NVIDIA性能指南和Linux内核文档；现有资料分别覆盖术语层级、工作负载效度、单点加速上限、内存、GPU和块I/O，却没有一张可直接复用的图能同时呈现四条瓶颈路径、至少两个负载对比、Amdahl上限、木桶效应、B包含A/D和可唯一计分的改写。因此基于这些事实生成专题板书，并保留所有事实证据在独立来源条目中。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q032/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q032/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:cab5a8bbbe71981a462fa9e8fa056db4a4876d39dd7f31e2f3a5c396bbb111df",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "hierarchy",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q032-teaching.webp",
+    "publishedWebpSha256": "sha256:8a4147c3e844275beaeac6a5084c53c374d79495fe2a65e22c29c82cdbc98580",
+    "instructionalSummary": "16:9深色粉笔板书从四种工作负载出发，分别以粗箭头画出单线程编译的CPU—缓存路径、大表扫描的CPU—缓存—DRAM往返、数据库冷启动和大文件加载的存储—内存—CPU路径、AI推理和3D渲染的CPU调度—PCIe—GPU—显存路径，并用彩色圆环标出CPU、内存墙、I/O等待和GPU/显存/互连瓶颈；四条分段时间轴直观对比主导资源且声明比例仅为随任务变化的示意。中下以两条总时间条、Amdahl公式、极限上限和最短板木桶说明单点加速边界。右上用整机外框嵌套B主机，B内包含D CPU与A内存，C存储、GPU和互连位于其外，明确四选项层级不一致；右中四条审计行汇入“档次未定义、层级混选、无唯一答案”，右下同时给出以CPU密集单线程执行时间锁定D和以CPU加内存术语锁定B的两种改写。源PNG与正式WebP均为1672×941，已按原始分辨率目视核对中文、部件颜色、路径箭头、包含关系、两种以上负载对比、Amdahl公式、题目状态和边缘裁切。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "使用仓库computeInputContentHash重新计算题干、A至D选项和历史原答案，得到sha256:8cc38291be9b5d2d7a0123acef4ccbe9dfe6d1d0d5372105de6e543dc7800551，与准备输入、作者分析和封存盲答携带的输入承诺完全一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "受限盲输入、封存独立答案、作者分析、8条证据、6份本地证据工件、视觉提示词、PNG源图、正式WebP和本复核均绑定第32题；A内存、B主机、C硬盘、D CPU的顺序一致。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份为author:codex-q032-20260714，复核身份为reviewer:q032-strict-blind，二者不同。复核者第一阶段只运行受限盲输入命令，独立选择D并记录三项不确定性，经固定脚本封存后才读取作者分析、来源目录、证据和板书。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "作者逐项覆盖A至D：A在访存受限负载、C在块I/O受限负载、D在CPU密集负载中分别具有条件成立性；B被识别为包含A与D的上位集合项。每项都说明了成立条件及不能成为当前通用唯一答案的边界。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "档次或性能等级、工作负载、系统瓶颈、CPU、内存层次与内存墙、存储I/O、GPU或加速器、互连、Amdahl定律和主机均包含定义、机制、边界及关联概念，并明确区分功能核心、可测指标和端到端瓶颈。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "8条证据关联到6个状态为available且允许answer-fact的目录来源，均含HTTPS地址、页码或章节定位、短摘录、用途边界、获取时间和仓库相对路径。8个摘录哈希、本地工件字节哈希及目录登记哈希逐项复算一致。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "清华教材物理第6页直接支持CPU核心定位以及CPU与内存储器合称主机；SPEC官方说明计算密集基准仍依赖处理器、内存层次和编译器且不覆盖图形、网络和I/O；Amdahl原论文支持未加速部分形成总体上限，板书公式S总=1/((1-p)+p/s)及s趋于无穷时的1/(1-p)上限经代数核对正确；内存墙原始报告、CUDA官方指南和Linux内核文档分别支持访存、GPU内存路径及同步块I/O可能成为瓶颈。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书以四条工作负载数据路径、四条时间轴、Amdahl分段时间条与木桶、整机和B主机嵌套层级、A至D审计行及两种题干改写承载核心概念，流程、比较、层级、实体、关系和方向箭头均有实质教学作用。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "PNG源图与正式WebP均实际存在、可正常解码，均为1672×941 RGB。实算PNG哈希为sha256:cab5a8bbbe71981a462fa9e8fa056db4a4876d39dd7f31e2f3a5c396bbb111df，WebP哈希为sha256:8a4147c3e844275beaeac6a5084c53c374d79495fe2a65e22c29c82cdbc98580，与作者分析登记完全一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "以原始分辨率目视核对PNG和WebP：单线程编译、内存访问、冷启动块I/O及AI或3D路径的箭头和颜色一致；时间轴明确声明仅为随任务变化的示意；B主机框内确实包含D CPU与A内存；Amdahl公式、缩短的p段和极限上限正确；右下分别用受控CPU密集单线程题锁定D、用CPU与内存合称术语题锁定B。无裁切、水印、反向箭头或把D标成跨负载通用答案的情况。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "输入与封存盲答均保留历史D；作者将status置为ambiguous，proposedAnswer与gradingAnswer均置空，并在解析、选项审计和板书中一致表达D只代表传统命题意图、原题暂停计分。盲答D与作者空计分答案的关系如实记录为ambiguous，没有静默改写任一答案表示。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者保留originalAnswer=D，correction.required=false，newAnswer、reason与evidenceIds均为空，同时拒绝把疑义题伪装成从D纠正为A、B或C；答案历史、作者结论与封存盲答均可追溯。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "作者分析、证据元数据、提示词和资产记录均使用纯文本、公开HTTPS地址及仓库相对路径，未发现HTML注入、父目录跳转、绝对路径、密钥、Cookie、内部地址、个人敏感信息或危险执行指令；板书无二维码、水印和外部品牌标记。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:819863041aa426e83a0168559fb018be17e734eaa2263fc1c0d6330a5442c89d",
+    "independentAnswerContentHash": "sha256:fb9e2d8ec44bdef97f488f56c70bce52f29283dcd2fe5d5fce5814e80439b827",
+    "reviewContentHash": "sha256:fe659a9d60aaba19496774dbe76485bd0bd5f5b711a9998eccf75029bf400aa1",
+    "reviewedContentHash": "sha256:819863041aa426e83a0168559fb018be17e734eaa2263fc1c0d6330a5442c89d",
+    "adjudicationContentHash": "sha256:cde25afae119f23cb2fdba6690840a9669fe35c37e51a940be5eb67d2321e9d2"
+  },
+  "resolvedAt": "2026-07-14T19:46:05.9076295+08:00"
+}

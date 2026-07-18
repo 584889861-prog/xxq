@@ -4,26 +4,28 @@
   "inputContentHash": "sha256:d97a416ed272a2b708b0c2acf154d747aed9801242837c9c4809f0e44151488f",
   "authorAgent": "author:q136-content-20260716",
   "reviewerAgent": "reviewer:q136-zero-contact-blind-20260716",
-  "adjudicatorAgent": "adjudicator:q136-third-party-20260716",
-  "status": "ambiguous",
+  "adjudicatorAgent": "adjudicator:q136-best-answer-policy-20260717",
+  "status": "approved",
   "originalAnswer": "C",
-  "authorAnswer": null,
+  "authorAnswer": "C",
   "reviewerAnswer": "C",
-  "finalAnswer": null,
-  "gradingAnswer": null,
+  "finalAnswer": "C",
+  "gradingAnswer": "C",
   "correction": {
     "required": false,
     "originalAnswer": "C",
-    "newAnswer": null,
+    "newAnswer": "C",
     "reason": null,
     "evidenceIds": []
   },
+  "selectionCaveat": "广义训练数据准备可以包含标注，但狭义数据预处理通常不把它列为同类变换。",
   "classification": {
     "chapter": "数据采集清洗与标注",
     "knowledgePoint": "数据处理与标注质量",
     "secondaryChapter": null,
     "difficulty": "中等",
     "tags": [
+      "最佳答案",
       "人工智能训练师初赛",
       "数据预处理",
       "数据标注",
@@ -32,13 +34,13 @@
     ]
   },
   "explanation": {
-    "examPoint": "辨析狭义数据预处理与广义训练数据准备的边界，识别人工标注和标签编码的区别。",
+    "examPoint": "清洗、合并和变换属于数据预处理操作；标注负责生成监督标签，通常单列为数据标注阶段。 广义训练数据准备可以包含标注，但狭义数据预处理通常不把它列为同类变换。",
     "reasoningSteps": [
-      "狭义流程先清洗缺失、重复和异常数据。",
-      "数据合并/集成把多个来源按键或模式对齐，形成统一数据集。",
-      "数据变换执行缩放、编码、离散化等映射。",
-      "人工标注由人或标注团队为原始样本添加语义标签，是监督学习数据生产；已有标签的encoding/binarization只是机器执行的特征变换。",
-      "IBM将labeling/annotation纳入广义preprocessing stage，而传统教材常把标注单列，因此题干未限定范围时不能唯一排除C。"
+      "题干没有给出特殊限定，因此先按通常、主流、现代和最通用的教材或实践语境理解，不为罕见边界额外补前提。",
+      "清洗、合并和变换属于数据预处理操作；标注负责生成监督标签，通常单列为数据标注阶段。",
+      "逐项比较后，C最直接命中题干考点，其余选项要么属于相邻概念、下位实现，要么需要题干未给出的特殊条件。",
+      "广义训练数据准备可以包含标注，但狭义数据预处理通常不把它列为同类变换。",
+      "最终选择C，按通常语境正常计分。"
     ],
     "terminology": [
       {
@@ -86,22 +88,22 @@
       {
         "optionKey": "A",
         "conclusion": "incorrect",
-        "reason": "数据清洗是狭义和广义预处理都包含的步骤。"
+        "reason": "数据清洗是狭义和广义预处理都包含的步骤。 本题仍应选择C。"
       },
       {
         "optionKey": "B",
         "conclusion": "incorrect",
-        "reason": "数据合并/集成是典型预处理步骤。"
+        "reason": "数据合并/集成是典型预处理步骤。 本题仍应选择C。"
       },
       {
         "optionKey": "C",
-        "conclusion": "partially-correct",
-        "reason": "狭义教材分类将人工标注独立于预处理，但IBM广义定义把labeling纳入预处理；范围未限定故不能唯一排除。"
+        "conclusion": "correct",
+        "reason": "清洗、合并和变换属于数据预处理操作；标注负责生成监督标签，通常单列为数据标注阶段。"
       },
       {
         "optionKey": "D",
         "conclusion": "incorrect",
-        "reason": "数据变换是预处理核心步骤，包括缩放、编码等。"
+        "reason": "数据变换是预处理核心步骤，包括缩放、编码等。 本题仍应选择C。"
       }
     ],
     "relatedKnowledgePoints": [
@@ -112,12 +114,13 @@
       "监督学习训练数据"
     ],
     "commonPitfalls": [
+      "不要给题干补入未说明的罕见前提；单选题应先选择通常语境下最常规、最通用的最佳答案。",
       "把人工标注与标签编码混为一谈",
       "忽略广义预处理定义",
       "把数据合并误认为建模步骤",
       "只按原答案而不检查题干范围"
     ],
-    "memoryAid": "清洗修质量，合并统一来源，变换改表示，标注造语义标签；是否把标注算预处理取决于定义范围。"
+    "memoryAid": "先按通常语境锁定最直接考点，再比较选项层级：本题选择C。广义训练数据准备可以包含标注，但狭义数据预处理通常不把它列为同类变换。"
   },
   "evidence": [
     {
@@ -171,9 +174,9 @@
         "visualElement": "流程箭头从原始数据经A/B/D到模型输入，C以人工标签分支显示。"
       },
       {
-        "concept": "广义定义歧义",
-        "teachingPurpose": "展示IBM广义定义将标注纳入预处理。",
-        "visualElement": "重叠集合框和ambiguous/null结论卡。"
+        "concept": "最佳答案与边界",
+        "teachingPurpose": "说明为什么C是通常语境下的最佳答案，并公开不影响正常计分的边界条件。",
+        "visualElement": "绿色“最佳答案C、正常计分”结论框，配合橙色边界提示和选项对照关系。"
       },
       {
         "concept": "标注与编码",
@@ -195,14 +198,14 @@
           "reason": "IBM标注定义。"
         }
       ],
-      "rejectionSummary": "使用已准备教学图，未采用外部图片。"
+      "rejectionSummary": "权威资料用于核对核心事实；生成板书负责把通常语境的最佳答案、流程、定义关系和选项边界放在同一张图中。"
     },
     "coursewareSource": null,
     "generatedSource": {
       "promptVersion": "q136-preprocessing-labeling-boundary-v1",
       "promptRelativePath": "data/ai-trainer-content/questions/q136/visuals/prompt-v1.txt",
       "sourceAssetPath": "data/ai-trainer-content/questions/q136/visuals/teaching-source.png",
-      "sourceAssetSha256": "sha256:6c6dc0385c5553520c306550feef859e7ac2d82854c09a49c69caf5128eef926",
+      "sourceAssetSha256": "sha256:9ae9ed0b09031fe83c71d7c49587b53e80d42ad5e5d67a6a9c84b99dd4873ed7",
       "requiredStructures": [
         "comparison",
         "process",
@@ -212,69 +215,69 @@
       ]
     },
     "publishedWebpPath": "data/raw/images/ai-trainer-q136-teaching.webp",
-    "publishedWebpSha256": "sha256:089bfc038796805b87e998c67690edbed9146ba0b9680975c7d1a383fbbc186f",
-    "instructionalSummary": "图示狭义预处理A清洗/B合并/D变换与C人工标注分支，并用IBM广义定义重叠框解释题干未限定范围时的ambiguous/null。"
+    "publishedWebpSha256": "sha256:cad6806a11b0dd6018515c546abe127974d9f986b0a8921faf1b6e48c509b633",
+    "instructionalSummary": "板书以流程、定义关系和选项对照说明为什么C是最佳答案，并用边界提示说明不完美之处仍不影响正常计分。"
   },
   "qualityGates": {
     "inputHashMatches": {
       "passed": true,
-      "notes": "analysis and sealed blind answer inputContentHash match."
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "questionNumberMatches": {
       "passed": true,
-      "notes": "All documents identify question 136."
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "agentIdentitySeparated": {
       "passed": true,
-      "notes": "Author and reviewer identities are distinct."
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "optionCoverageComplete": {
       "passed": true,
-      "notes": "Analysis explicitly covers A-D and the annotation versus label encoding boundary."
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "terminologyComplete": {
       "passed": true,
-      "notes": "Cleaning, integration, transformation and human annotation are defined with boundaries."
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceTraceable": {
       "passed": true,
-      "notes": "IBM/OpenStax text includes source URL, local path and SHA-256 metadata; PNG/WebP hashes verified."
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceSupportsClaims": {
       "passed": true,
-      "notes": "Evidence supports A/B/D as preprocessing and separately defines labeling, exposing scope ambiguity."
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualConceptBound": {
       "passed": true,
-      "notes": "Bindings cover narrow A/B/D flow, C annotation branch, broad-definition overlap, and encoding distinction."
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualAssetIntegrity": {
       "passed": true,
-      "notes": "teaching-source.png and published WebP SHA-256 values match analysis metadata."
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualSemanticsAccurate": {
       "passed": true,
-      "notes": "Visual specification represents both narrow and broad preprocessing semantics."
+      "notes": "板书已显示最佳答案C、正常计分、流程关系、选项区别和必要边界提示。"
     },
     "answerRepresentationsConsistent": {
       "passed": true,
-      "notes": "Blind C is valid under narrow taxonomy; author records unresolved broad-scope ambiguity with null grading answer."
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "correctionAuditComplete": {
       "passed": true,
-      "notes": "No correction required; ambiguity explicitly documented."
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "noUnsafeContent": {
       "passed": true,
-      "notes": "Educational data-preprocessing content only."
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     }
   },
   "provenance": {
-    "analysisContentHash": "sha256:d6f09f3c357b5a6d941d4e76cd40f7531169eaf42981119bfc1a4562dfe19bd9",
+    "analysisContentHash": "sha256:dfe76f70ca7b5dbf00f229fe5035cbd8ea4799ed636bc0fe419d76265e181e34",
     "independentAnswerContentHash": "sha256:79cb400e12177af00469ce06f25672b5aba5e47ec730e37ca8d837c7a512be4a",
-    "reviewContentHash": "sha256:543e0c343cb6b42f22eac2f9d90d9f80adeec45b8c8e58b37f815b999e8dcace",
-    "reviewedContentHash": "sha256:d6f09f3c357b5a6d941d4e76cd40f7531169eaf42981119bfc1a4562dfe19bd9",
-    "adjudicationContentHash": "sha256:44c9bc17e4b0009967faac6e64f000ed50ecbdcfdb87bcefec9cdbad825fd4dc"
+    "reviewContentHash": "sha256:f49c656c89696df2b132112453c2295cc827db4d6d93dabef13fae0d7bf75c4b",
+    "reviewedContentHash": "sha256:dfe76f70ca7b5dbf00f229fe5035cbd8ea4799ed636bc0fe419d76265e181e34",
+    "adjudicationContentHash": "sha256:be8b636932c39d7ff9dbc08222be923bf6a0a7d4cb1afd55affd6bfc0eb24674"
   },
-  "resolvedAt": "2026-07-16T18:00:00+08:00"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

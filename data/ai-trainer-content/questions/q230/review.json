@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 230,
+  "inputContentHash": "sha256:4a49009e770b255cc95e91d8f6b9e05e8724c521ec7c13a37595087b30a9d4d7",
+  "authorAgent": "author:q230-annotation-quality-gate",
+  "reviewerAgent": "reviewer:q230-blind-agent",
+  "reviewedContentHash": "sha256:5545a82404f7d5dbd6d54ae0f96543f06421a1b75dd6279cc67743c4b6a02e53",
+  "independentAnswerDocumentHash": "sha256:200e2c713400ed308291df09ec03e93e890904342cdee1bfd5c7c72d579075bd",
+  "independentAnswer": "D",
+  "authorProposedAnswer": "D",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "AI专用题库、作者稿和封存盲答均绑定第230题输入哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "题干“高于”、A0.6、B0.8、C0.9、D0.95及单选题型均已核对。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "作者、封存盲答者与第二轮阈值复核任务分离，盲答未读取作者分析。"},
+    "optionCoverageComplete": {"passed": true, "notes": "60%、80%、90%和95%均解释在本题与真实项目中的位置，D为题库最优。"},
+    "terminologyComplete": {"passed": true, "notes": "准确率、金标准、抽样质检、双人复标与仲裁、验收阈值和质量闭环均含完整四维说明。"},
+    "evidenceTraceable": {"passed": true, "notes": "职业技能标准和NIFDC公开稿均有source-catalog记录、页码章节、短摘录、哈希和使用边界。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "职业标准多处采用95%以上要求，NIFDC资料要求按具体任务定义验收并支持仲裁比较；未宣称统一强制线。"},
+    "visualConceptBound": {"passed": true, "notes": "准确率公式、>95%质量门、960/940案例、返工闭环和选项刻度均绑定到教学概念。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "源图sha256:d66f76d63169de7ff14c35fa8f3f23569777e6ff28817f320e338aafab454154与WebP sha256:9dc0ddf128d373346a50ce482ac1e78e20b076d4faee9509313b9b2a3797a1a4匹配。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "公式、960/1000=96%、940/1000=94%、是否>95%分支、返工箭头和D高亮经独立视觉复核正确。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "原答案、作者答案、封存盲答、板书结论和计分答案均为D。"},
+    "correctionAuditComplete": {"passed": true, "notes": "维持原答案D，correction.required=false；不同任务阈值作为边界解释，不夸大为歧义或纠错。"},
+    "noUnsafeContent": {"passed": true, "notes": "内容仅含公开标准、教学数字和仓库相对路径，不含敏感业务数据或凭据。"}
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "D",
+    "reason": "按本题通常训练口径，标注准确率需高于0.95；真实项目阈值另行定义的边界已明确，不影响D为单选最佳答案。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-18T05:15:00+08:00"
+}

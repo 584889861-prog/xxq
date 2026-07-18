@@ -1,17 +1,10 @@
 Use case: scientific-educational
-Asset type: 1600×1000 横版中文教学板书
-Primary request: 制作一张解释“ETL 作业编排的四个真实组成项，因此本单选题条件不足”的课堂板书信息图，突出历史答案 D 反而是 DAG 核心。
-Scene/backdrop: 干净米白色横向课堂白板，轻微纸张纹理，深蓝、青绿、橙色为主，红色仅用于警示“单选条件不足”；高对比、留白充足。
-Style/medium: 精致清晰的扁平矢量教育信息图，专业、现代，带少量板书手绘箭头气质。
-Composition/framing: 1600×1000 横版。顶部标题；左侧约 65% 是作业/DAG 编排主图；右侧约 35% 是四选项映射；底部是“为何条件不足”结论横条。
-Required structure on left: 画一个大框“作业 / DAG”，内部从左到右表现：时钟“时间触发”进入作业；多个任务节点和箭头形成“任务流程”；节点之间的箭头明确标注“任务依赖”；其中一个节点为“Transformation job entry”，箭头指向“调用转换任务”，再进入 Extract → Transform → Load。清楚表达 Schedule + Tasks + Dependencies + Call Transformation 都属于作业编排。
-Required structure on right: 四张并列或纵向卡片，全都带绿色勾和“有官方支持”。卡片文字逐字为：“A 任务流程”“B 设置时间调度”“C 调用相应的转换任务”“D 任务依赖关系”。在 D 卡片旁额外用醒目箭头标注“D 恰是 DAG 核心”，但不要把 D 画成错误项。
-Required conclusion: 底部红色警示框写“题干问‘不正确’，但四项均可成立 → 单选条件不足”。旁边小字“不能把历史 D 改成另一个单项答案”。
-Text (verbatim): “ETL 作业编排：四项都可成立”; “作业 / DAG”; “时间触发”; “任务流程”; “任务依赖”; “Transformation job entry”; “调用转换任务”; “Extract”; “Transform”; “Load”; “A 任务流程”; “B 设置时间调度”; “C 调用相应的转换任务”; “D 任务依赖关系”; “有官方支持”; “D 恰是 DAG 核心”; “为何条件不足？”; “题干问‘不正确’，但四项均可成立 → 单选条件不足”; “不能把历史 D 改成另一个单项答案”。
-Constraints: 所有中文逐字准确且足够大；作业/DAG、时间触发、依赖箭头、调用转换、ETL 流程、四选项映射、条件不足结论必须完整；四张选项卡均显示为事实成立；不得暗示 A、B、C、D 中任何一个是唯一错误；无品牌、Logo、水印和无关装饰。
-Avoid: 3D、照片、人物、模糊文字、英文乱码、额外选项、把 D 标红为错误、把单选题强行改成另一答案。
-
-Revision instruction:
-1. In the four right-side option cards, keep each green circular badge A, B, C, D, but remove the duplicated second letter from the following text. The final rows must visually read exactly: badge A + “任务流程”; badge B + “设置时间调度”; badge C + “调用相应的转换任务”; badge D + “任务依赖关系”. Keep each green check and “有官方支持”.
-2. Inside the left DAG, add a small clear blue label “任务依赖” above the dotted dependency arrows between task nodes.
-Preserve every other element, wording, icon, arrow, color, spacing, conclusion, title, and composition unchanged. Keep “D 恰是 DAG 核心” and the entire bottom warning exactly unchanged. Do not add or remove any other text. No watermark.
+Asset type: 人工智能训练师第072题横向板书教学图
+Primary request: 用ETL作业内部结构与外部调度边界说明原答案D应修正为B“设置时间调度”。
+Scene/backdrop: 浅色教学白板，中文DAG、时钟、ETL节点和比较清晰。
+Core structure: 作业/DAG内部包含任务流程、任务依赖关系和调用转换任务；转换任务执行Extract→Transform→Load。
+Scheduler boundary: 调度器时钟位于核心图外，箭头指向整个作业，标“何时启动/运行策略”，区别于“如何处理”的内部结构。
+Option comparison: A任务流程组织处理步骤；B时间调度决定何时运行，与建立处理流程关系最弱，是最佳错误项；C转换调用是数据处理核心行为；D任务依赖决定顺序和条件，是DAG核心，原答案错误。
+Caveat text: “调度是ETL编排中常见且重要的能力，也常与作业一起配置；但在‘建立数据处理流程’语境下，B不直接构成流程本身。”
+Conclusion text: “原答案 D → 修正答案 B｜原因：调度回答‘何时运行’，流程、转换调用与依赖关系回答‘如何处理’｜按通常语境正常计分”。
+Constraints: 必须有DAG、依赖箭头、转换调用、ETL流程、外部调度和四选项；中文清晰；无水印、无人物、无看板娘；不得出现“四项都可成立”“单选条件不足”或不计分结论。

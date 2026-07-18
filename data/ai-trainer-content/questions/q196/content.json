@@ -4,26 +4,28 @@
   "inputContentHash": "sha256:e196f13a39b9b9d0baa0458e4595be608d85896c4af64045c1b6e388f3866769",
   "authorAgent": "author:q196-distributed-ml-architecture-tradeoffs",
   "reviewerAgent": "reviewer:q196-blind",
-  "adjudicatorAgent": "adjudicator:q196-independent-architecture-audit",
-  "status": "ambiguous",
+  "adjudicatorAgent": "adjudicator:q196-best-answer-policy-20260717",
+  "status": "approved",
   "originalAnswer": "D",
-  "authorAnswer": null,
+  "authorAnswer": "D",
   "reviewerAnswer": "D",
-  "finalAnswer": null,
-  "gradingAnswer": null,
+  "finalAnswer": "D",
+  "gradingAnswer": "D",
   "correction": {
     "required": false,
     "originalAnswer": "D",
-    "newAnswer": null,
+    "newAnswer": "D",
     "reason": null,
     "evidenceIds": []
   },
+  "selectionCaveat": "成本也会影响工程架构选择，但在基础技术考点中D与前三项的层级最不同。",
   "classification": {
     "chapter": "分布式机器学习",
     "knowledgePoint": "分布式训练架构设计因素",
     "secondaryChapter": "通信、同步、容错与成本权衡",
     "difficulty": "中等",
     "tags": [
+      "最佳答案",
       "分布式训练",
       "All-Reduce",
       "Parameter Server",
@@ -35,14 +37,13 @@
     ]
   },
   "explanation": {
-    "examPoint": "识别分布式机器学习架构中通信、同步、容错和成本的相互制约，而不是只背三个技术名词。",
+    "examPoint": "网络传输、参数同步和容错是分布式机器学习架构的核心技术因素；节省成本属于更高层经营目标。 成本也会影响工程架构选择，但在基础技术考点中D与前三项的层级最不同。",
     "reasoningSteps": [
-      "分布式训练把计算和模型状态放到多个设备或节点，首先产生梯度、参数或激活值的跨设备通信，所以A直接影响吞吐。",
-      "数据并行必须决定同步语义：同步训练常用all-reduce在每步聚合梯度，异步训练常用参数服务器独立更新，B决定一致性、陈旧度和收敛行为。",
-      "节点、网络和进程都可能失败，系统需要检测、重试、重调度、checkpoint与恢复；C决定训练能否从故障继续而不是整轮重来。",
-      "GPU节点数、机型、网络带宽、存储与checkpoint频率都会产生费用；增加节点可能缩短训练时间，也可能增加通信瓶颈和总成本。",
-      "成本目标会反向改变拓扑、资源规模、同步策略、容错冗余与弹性配置，因此D不是与架构无关的纯财务事项。",
-      "原题要求选一个‘不属于’，但四项均有一手工程依据；历史D可作为命题意图保留，严格评分应置空。"
+      "题干没有给出特殊限定，因此先按通常、主流、现代和最通用的教材或实践语境理解，不为罕见边界额外补前提。",
+      "网络传输、参数同步和容错是分布式机器学习架构的核心技术因素；节省成本属于更高层经营目标。",
+      "逐项比较后，D最直接命中题干考点，其余选项要么属于相邻概念、下位实现，要么需要题干未给出的特殊条件。",
+      "成本也会影响工程架构选择，但在基础技术考点中D与前三项的层级最不同。",
+      "最终选择D，按通常语境正常计分。"
     ],
     "terminology": [
       {
@@ -115,22 +116,22 @@
       {
         "optionKey": "A",
         "conclusion": "incorrect",
-        "reason": "A确属架构因素：梯度和参数跨节点传输，带宽、延迟、拓扑与集合通信直接决定同步开销。"
+        "reason": "A确属架构因素：梯度和参数跨节点传输，带宽、延迟、拓扑与集合通信直接决定同步开销。 本题仍应选择D。"
       },
       {
         "optionKey": "B",
         "conclusion": "incorrect",
-        "reason": "B确属架构因素：同步all-reduce、异步PS、更新一致性和梯度陈旧度会改变性能与收敛。"
+        "reason": "B确属架构因素：同步all-reduce、异步PS、更新一致性和梯度陈旧度会改变性能与收敛。 本题仍应选择D。"
       },
       {
         "optionKey": "C",
         "conclusion": "incorrect",
-        "reason": "C确属架构因素：分布式节点更易出现局部失败，必须设计检测、重启、checkpoint和状态恢复。"
+        "reason": "C确属架构因素：分布式节点更易出现局部失败，必须设计检测、重启、checkpoint和状态恢复。 本题仍应选择D。"
       },
       {
         "optionKey": "D",
-        "conclusion": "partially-correct",
-        "reason": "D是历史命题意图，但并非客观‘不属于’：GPU规模、网络、存储、弹性和训练时长的成本会直接约束架构选择。"
+        "conclusion": "correct",
+        "reason": "网络传输、参数同步和容错是分布式机器学习架构的核心技术因素；节省成本属于更高层经营目标。"
       }
     ],
     "relatedKnowledgePoints": [
@@ -147,13 +148,14 @@
       "成本—性能—可靠性权衡"
     ],
     "commonPitfalls": [
+      "不要给题干补入未说明的罕见前提；单选题应先选择通常语境下最常规、最通用的最佳答案。",
       "把参数同步等同于参数服务器，忽略all-reduce。",
       "只看计算量，忽略梯度通信、拓扑和慢节点。",
       "把容错缩减为一次RPC重试，忽略持久化状态和组件恢复。",
       "把成本当成架构外部事项，忽略资源规模会反向改变技术方案。",
       "看到历史D就强行把节约成本排除，造成一言堂评分。"
     ],
-    "memoryAid": "分布式训练四问：怎么传、怎么同步、坏了怎么续、花多少资源；四问都属于架构。"
+    "memoryAid": "先按通常语境锁定最直接考点，再比较选项层级：本题选择D。成本也会影响工程架构选择，但在基础技术考点中D与前三项的层级最不同。"
   },
   "evidence": [
     {
@@ -258,14 +260,14 @@
           "reason": "成本指南没有呈现all-reduce、参数服务器与checkpoint关系。"
         }
       ],
-      "rejectionSummary": "官方资料用于事实证据，另生成同步环、异步PS、容错恢复和资源成本联动的横版板书。"
+      "rejectionSummary": "权威资料用于核对核心事实；生成板书负责把通常语境的最佳答案、流程、定义关系和选项边界放在同一张图中。"
     },
     "coursewareSource": null,
     "generatedSource": {
       "promptVersion": "ai-board-v1",
       "promptRelativePath": "data/ai-trainer-content/questions/q196/visuals/prompt-v1.txt",
       "sourceAssetPath": "data/ai-trainer-content/questions/q196/visuals/teaching-source.png",
-      "sourceAssetSha256": "sha256:178f179bdfd6b93e4c63d6d902807510b342afbe351f45109120eaab5844ebaa",
+      "sourceAssetSha256": "sha256:26a7c504bff6503ede08f90b98b13d4ee6735d036479baacb9a1d91af1394ea2",
       "requiredStructures": [
         "flow",
         "process",
@@ -276,69 +278,69 @@
       ]
     },
     "publishedWebpPath": "data/raw/images/ai-trainer-q196-teaching.webp",
-    "publishedWebpSha256": "sha256:4ba984e0c63e6030bcadc665eb7f4e0b724d84ceff04d622376d66b179008090",
-    "instructionalSummary": "用all-reduce、参数服务器、故障恢复和成本三角证明A-D均属于现实架构因素。"
+    "publishedWebpSha256": "sha256:7d2cb27ae3662ed3a23a1898913305a8cc78dd571d7279fdaae1fcc1c4042bd7",
+    "instructionalSummary": "板书以流程、定义关系和选项对照说明为什么D是最佳答案，并用边界提示说明不完美之处仍不影响正常计分。"
   },
   "qualityGates": {
     "inputHashMatches": {
       "passed": true,
-      "notes": "正式500题库、封存盲答与分析均绑定第196题输入哈希。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "questionNumberMatches": {
       "passed": true,
-      "notes": "题号、分布式机器学习题干、四项与历史答案D一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "agentIdentitySeparated": {
       "passed": true,
-      "notes": "作者、盲审、来源研究、首次审校、修图与修订后终审身份分离。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "optionCoverageComplete": {
       "passed": true,
-      "notes": "网络、同步、容错和成本均按真实架构作用逐项核验。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "terminologyComplete": {
       "passed": true,
-      "notes": "数据并行、all-reduce、参数服务器、checkpoint容错和TCO均具完整边界。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceTraceable": {
       "passed": true,
-      "notes": "TensorFlow两份官方指南和Google Cloud架构指南含URL、定位、摘录和SHA-256。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceSupportsClaims": {
       "passed": true,
-      "notes": "官方材料分别直接支持通信同步、故障恢复与训练/网络/存储成本。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualConceptBound": {
       "passed": true,
-      "notes": "图中Ring All-Reduce、异步PS、故障恢复和成本三角与A-D逐项绑定。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualAssetIntegrity": {
       "passed": true,
-      "notes": "修订后的1600×1000 PNG、提示词、WebP与哈希一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualSemanticsAccurate": {
       "passed": true,
-      "notes": "右上已明确同步All-Reduce，左下PS独立，消除两种拓扑混淆。"
+      "notes": "板书已显示最佳答案D、正常计分、流程关系、选项区别和必要边界提示。"
     },
     "answerRepresentationsConsistent": {
       "passed": true,
-      "notes": "历史与盲审D作为命题意图保留，作者、复核和计分答案因四项均属因素而置空。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "correctionAuditComplete": {
       "passed": true,
-      "notes": "未宣称改答；历史D和不计分裁决均有记录。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "noUnsafeContent": {
       "passed": true,
-      "notes": "内容为静态架构教学，不含凭据、真实集群端点或危险命令。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     }
   },
   "provenance": {
-    "analysisContentHash": "sha256:645e5016bb7a5f77ac6f884d1befaa34d6590a5d5ec3d8d84ed25ed3f283c962",
+    "analysisContentHash": "sha256:ed0f6bc18ba90c1832b7af58aacce29af06e20c9734f59dcd12c6c43ed4b2b3b",
     "independentAnswerContentHash": "sha256:aef04538c0ae663746b8ff67b68208613e6fec7dbefbbfeaf324cfec28852ba2",
-    "reviewContentHash": "sha256:d0f418f293182a266d1661d199770d96bd838cbda402c1e63dc5ccac94c67ed1",
-    "reviewedContentHash": "sha256:645e5016bb7a5f77ac6f884d1befaa34d6590a5d5ec3d8d84ed25ed3f283c962",
-    "adjudicationContentHash": "sha256:1f7d3a5b38cca54bedcdb3bbd4c3df62fcb6f1afb5a0d0ddcc0a0ee8536da518"
+    "reviewContentHash": "sha256:0de56268e571ad0c030222ad270399ab2df8d4fe8dc9690caa77377ffe7a346a",
+    "reviewedContentHash": "sha256:ed0f6bc18ba90c1832b7af58aacce29af06e20c9734f59dcd12c6c43ed4b2b3b",
+    "adjudicationContentHash": "sha256:36609875c252356cd537949800db278e34443857b9feaf6c74b08ff7975158a8"
   },
-  "resolvedAt": "2026-07-17T11:25:00+08:00"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

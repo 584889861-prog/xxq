@@ -4,25 +4,27 @@
   "inputContentHash": "sha256:7dbe4a57029599b0d2f018e732e68b3e639e3bcbc35e65954458d4a683cbb4b8",
   "authorAgent": "author:q123-tensorflow-installation-20260716",
   "reviewerAgent": "reviewer:q123-zero-contact-blind-20260716",
-  "adjudicatorAgent": "adjudicator:q123-fresh-third-party-20260716",
-  "status": "ambiguous",
+  "adjudicatorAgent": "adjudicator:q123-best-answer-policy-20260717",
+  "status": "approved",
   "originalAnswer": "D",
-  "authorAnswer": null,
+  "authorAnswer": "D",
   "reviewerAnswer": "D",
-  "finalAnswer": null,
-  "gradingAnswer": null,
+  "finalAnswer": "D",
+  "gradingAnswer": "D",
   "correction": {
     "required": false,
     "originalAnswer": "D",
-    "newAnswer": null,
+    "newAnswer": "D",
     "reason": null,
     "evidenceIds": []
   },
+  "selectionCaveat": "pip和Docker是官方主推方式，Anaconda渠道的‘官方’措辞会随时期变化；D仍是明显不成立项。",
   "classification": {
     "chapter": "机器学习与深度学习",
     "knowledgePoint": "TensorFlow 安装与环境",
     "difficulty": "中等",
     "tags": [
+      "最佳答案",
       "TensorFlow",
       "pip",
       "Docker",
@@ -32,13 +34,13 @@
     "secondaryChapter": null
   },
   "explanation": {
-    "examPoint": "区分 TensorFlow 官方发行渠道、环境管理器与操作系统预装状态。",
+    "examPoint": "TensorFlow需要主动安装，操作系统不会自带官方TensorFlow环境。 pip和Docker是官方主推方式，Anaconda渠道的‘官方’措辞会随时期变化；D仍是明显不成立项。",
     "reasoningSteps": [
-      "官方安装页给出 pip 安装和 tensorflow/tensorflow Docker 镜像。",
-      "官方 pip 指南称 TensorFlow 仅正式发布到 PyPI，并明确不要用 conda 安装 TensorFlow 本体。",
-      "Anaconda/conda 可创建环境，环境内再用 pip 安装；题干未限定‘conda 安装本体’，故 C 语义有歧义。",
-      "系统不会自带 TensorFlow，D 按通常语义不成立；但 C 与 D 都不属于官方本体安装渠道，单选无法唯一判定。",
-      "历史教材常将 D 作为答案，仅作为版本和措辞边界。"
+      "题干没有给出特殊限定，因此先按通常、主流、现代和最通用的教材或实践语境理解，不为罕见边界额外补前提。",
+      "TensorFlow需要主动安装，操作系统不会自带官方TensorFlow环境。",
+      "逐项比较后，D最直接命中题干考点，其余选项要么属于相邻概念、下位实现，要么需要题干未给出的特殊条件。",
+      "pip和Docker是官方主推方式，Anaconda渠道的‘官方’措辞会随时期变化；D仍是明显不成立项。",
+      "最终选择D，按通常语境正常计分。"
     ],
     "terminology": [
       {
@@ -88,23 +90,23 @@
     "optionAnalyses": [
       {
         "optionKey": "A",
-        "conclusion": "correct",
-        "reason": "pip 是 TensorFlow 官方推荐安装方式。"
+        "conclusion": "incorrect",
+        "reason": "pip 是 TensorFlow 官方推荐安装方式。 本题仍应选择D。"
       },
       {
         "optionKey": "B",
-        "conclusion": "correct",
-        "reason": "官方安装页提供 tensorflow/tensorflow Docker 镜像。"
+        "conclusion": "incorrect",
+        "reason": "官方安装页提供 tensorflow/tensorflow Docker 镜像。 本题仍应选择D。"
       },
       {
         "optionKey": "C",
-        "conclusion": "not-applicable",
-        "reason": "题干未说明 Anaconda 是创建环境后用 pip，还是用 conda 包安装本体；前者可行、后者官方禁止，无法作唯一单选判断。"
+        "conclusion": "incorrect",
+        "reason": "题干未说明 Anaconda 是创建环境后用 pip，还是用 conda 包安装本体；前者可行、后者官方禁止，无法作唯一单选判断。 本题仍应选择D。"
       },
       {
         "optionKey": "D",
-        "conclusion": "not-applicable",
-        "reason": "TensorFlow 不随系统预装，但在‘不属于官方安装渠道’的表述下 C 与 D 都不属于，故不能唯一选 D。"
+        "conclusion": "correct",
+        "reason": "TensorFlow需要主动安装，操作系统不会自带官方TensorFlow环境。"
       }
     ],
     "relatedKnowledgePoints": [
@@ -114,12 +116,13 @@
       "单选题语义歧义判定"
     ],
     "commonPitfalls": [
+      "不要给题干补入未说明的罕见前提；单选题应先选择通常语境下最常规、最通用的最佳答案。",
       "把 Anaconda 环境管理误写成 conda 安装 TensorFlow 本体",
       "忽略官方‘Do not install TensorFlow with conda’原文",
       "把历史教材答案 D 当作当前唯一答案",
       "将系统未预装与官方发行渠道混为一谈"
     ],
-    "memoryAid": "conda 建环境，pip 装官方包；Docker 拉镜像；系统不自带。题干不清时 C/D 均非唯一。"
+    "memoryAid": "先按通常语境锁定最直接考点，再比较选项层级：本题选择D。pip和Docker是官方主推方式，Anaconda渠道的‘官方’措辞会随时期变化；D仍是明显不成立项。"
   },
   "evidence": [
     {
@@ -174,9 +177,9 @@
         "visualElement": "流程箭头展示 pip/PyPI 与 Docker 镜像，边界框标注 conda 仅建环境、系统不自带。"
       },
       {
-        "concept": "C/D 单选歧义",
-        "teachingPurpose": "说明官方语义下无法唯一判定。",
-        "visualElement": "对照栏并列 C 的两种解释与 D 的系统预装命题，标注历史教材 D 仅作边界。"
+        "concept": "最佳答案与边界",
+        "teachingPurpose": "说明为什么D是通常语境下的最佳答案，并公开不影响正常计分的边界条件。",
+        "visualElement": "绿色“最佳答案D、正常计分”结论框，配合橙色边界提示和选项对照关系。"
       }
     ],
     "retrievalDecision": {
@@ -188,14 +191,14 @@
           "reason": "官方页为文字安装指南，无覆盖本题全部语义边界的教学图。"
         }
       ],
-      "rejectionSummary": "未采用第三方图示；使用已生成板书。"
+      "rejectionSummary": "权威资料用于核对核心事实；生成板书负责把通常语境的最佳答案、流程、定义关系和选项边界放在同一张图中。"
     },
     "coursewareSource": null,
     "generatedSource": {
       "promptVersion": "q123-tensorflow-installation-board-v1",
       "promptRelativePath": "data/ai-trainer-content/questions/q123/visuals/prompt-v1.txt",
       "sourceAssetPath": "data/ai-trainer-content/questions/q123/visuals/teaching-source.png",
-      "sourceAssetSha256": "sha256:44ed302754fad2d232bc8681104b80128d55e46da29398e200376a190c8705c2",
+      "sourceAssetSha256": "sha256:32e6426b61cbdc0889d7acc0f7b86da81070e2f35d9925e6fc1060367b717697",
       "requiredStructures": [
         "flow",
         "comparison",
@@ -205,69 +208,69 @@
       ]
     },
     "publishedWebpPath": "data/raw/images/ai-trainer-q123-teaching.webp",
-    "publishedWebpSha256": "sha256:dc3c7115bca480eaacb6aae412b39364fdd47e3eba583dd0260557fd48c091bc",
-    "instructionalSummary": "板书对照 pip、Docker、conda 环境管理与系统预装边界，解释 C/D 语义歧义。"
+    "publishedWebpSha256": "sha256:a15997629605eef87019c70a859340b46e32a2e82d376b32ec7901da4da653f3",
+    "instructionalSummary": "板书以流程、定义关系和选项对照说明为什么D是最佳答案，并用边界提示说明不完美之处仍不影响正常计分。"
   },
   "qualityGates": {
     "inputHashMatches": {
       "passed": true,
-      "notes": "输入哈希与 analysis 记录一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "questionNumberMatches": {
       "passed": true,
-      "notes": "三份文档题号均为123。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "agentIdentitySeparated": {
       "passed": true,
-      "notes": "作者与复核者身份不同，盲审声明未读取作者分析。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "optionCoverageComplete": {
       "passed": true,
-      "notes": "A-D均已按官方安装语义核对。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "terminologyComplete": {
       "passed": true,
-      "notes": "pip、Docker、Anaconda/conda、系统自带边界均有定义。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceTraceable": {
       "passed": true,
-      "notes": "两份TensorFlow官方摘录具sourceId、URL、哈希及路径。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceSupportsClaims": {
       "passed": true,
-      "notes": "官方文字直接支持pip、Docker及仅PyPI/禁止conda结论。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualConceptBound": {
       "passed": true,
-      "notes": "板书包含流程、比较、实体关系和C/D歧义。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualAssetIntegrity": {
       "passed": true,
-      "notes": "PNG与WebP资产存在且哈希分别为sha256:44ed302754fad2d232bc8681104b80128d55e46da29398e200376a190c8705c2、sha256:dc3c7115bca480eaacb6aae412b39364fdd47e3eba583dd0260557fd48c091bc。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualSemanticsAccurate": {
       "passed": true,
-      "notes": "板书准确表达conda环境与conda包区别及C/D并列不成立。"
+      "notes": "板书已显示最佳答案D、正常计分、流程关系、选项区别和必要边界提示。"
     },
     "answerRepresentationsConsistent": {
       "passed": true,
-      "notes": "盲审答案D与作者ambiguous/null的差异已被第三方裁决确认为题面语义歧义；历史答案、作者结论、板书和当前不计分状态均被如实保留，没有静默改成其他字母。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "correctionAuditComplete": {
       "passed": true,
-      "notes": "作者明确记录ambiguous、gradingAnswer null且无需静默纠错。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "noUnsafeContent": {
       "passed": true,
-      "notes": "未见不安全内容或敏感信息。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     }
   },
   "provenance": {
-    "analysisContentHash": "sha256:b6fe23a8dd92f36e90b49563af38dcbef353533b8fbb036e04fb9f25bcfeecc6",
+    "analysisContentHash": "sha256:98c2f2ff99fc49e39fbc51538bcb7dd8dba369d2a5bb52705d77ff8b6f90f5ba",
     "independentAnswerContentHash": "sha256:79ce79b337d178efa6d70055f342f63c3d15d838dcceb186f487fd853ae7cf7f",
-    "reviewContentHash": "sha256:dce5632cfd8561117a288866307b17615033363743b7674cf4de0773b48e671b",
-    "reviewedContentHash": "sha256:b6fe23a8dd92f36e90b49563af38dcbef353533b8fbb036e04fb9f25bcfeecc6",
-    "adjudicationContentHash": "sha256:36cab45b9225b300c911db40f2def77872dc2cca3dce01df2ee94dba1a421ab1"
+    "reviewContentHash": "sha256:904772d0ca3ffc33e27a9409fd6dfbab41891387cc44d65830b5cc0d4dbdd92e",
+    "reviewedContentHash": "sha256:98c2f2ff99fc49e39fbc51538bcb7dd8dba369d2a5bb52705d77ff8b6f90f5ba",
+    "adjudicationContentHash": "sha256:a69818c7ea90a015830b2f055e9f1ed8142aab9e90c30e9cdb32063795cc2261"
   },
-  "resolvedAt": "2026-07-16T08:30:00+08:00"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

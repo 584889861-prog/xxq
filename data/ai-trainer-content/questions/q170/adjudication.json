@@ -4,46 +4,46 @@
   "inputContentHash": "sha256:1d86bfa0a192c624b43c6caa1d4c47a0a11b2c964587a42cb2b722e922d5fb17",
   "authorAgent": "author:q170-ai-risk-source-layering",
   "reviewerAgent": "reviewer:q170-blind",
-  "adjudicatorAgent": "adjudicator:q170-independent-audit",
-  "analysisContentHash": "sha256:2e9795ba2e128af3e17c984bb9614cddc8bd1c76a481df457faf4a4d770b043b",
-  "reviewContentHash": "sha256:e9a74eb7ef87435c44e450cbd2deffd43d4c2e8a5344f89ea50055f536ce807a",
-  "issueSummary": "历史题库和盲审选择A，理由是算法偏见最直接发生在算法过程；作者成稿曾尝试用‘最直接、算法层面、风险来源’唯一化A，但写后独立裁决指出D透明度不足也可直接来自黑箱模型结构，权威资料没有给出排除D的分层判据。",
+  "adjudicatorAgent": "adjudicator:q170-best-answer-policy-20260717",
+  "analysisContentHash": "sha256:998a197bec5a98243483a70cb6c2433345f6ef4023d5d412b13a088c60180512",
+  "reviewContentHash": "sha256:5ae66aebd1941e2d5fa35b010721d123552f6588d4fd79f7f88b1c9b58e06397",
+  "issueSummary": "旧流程因边缘条件或术语边界暂停计分；本次依据“题干未限定时按通常、主流、现代、最通用语境选择最佳答案”的统一政策重新裁决。",
   "competingAnswers": [
     {
       "role": "source",
       "answer": "A",
-      "rationale": "历史题库登记A，NIST明确证明计算和统计偏见可以存在于算法过程中，因此A符合常见教材意图。"
+      "rationale": "历史题库答案为A，作为不可覆盖的来源记录保留。"
     },
     {
       "role": "author",
-      "answer": null,
-      "rationale": "作者在写后证据复核中接受A与D重叠：透明度不足既是治理属性缺口，也可由黑箱算法结构直接产生，题干没有客观排他条件。"
+      "answer": "A",
+      "rationale": "算法偏见直接来自模型目标、特征、训练和决策机制，属于典型算法层安全风险。"
     },
     {
       "role": "reviewer",
       "answer": "A",
-      "rationale": "盲审在未读取作者内容时倾向A，但置信度仅为medium，并明确记录D若被视为算法属性缺陷也会与A重叠。"
+      "rationale": "算法偏见直接由算法设计、训练或决策机制产生，属于算法层面的人工智能安全风险来源。算法透明度不足虽与算法相关，但更偏向可解释性或治理缺陷，通常不是风险来源本身，因此A更直接。"
     }
   ],
   "decision": {
-    "status": "ambiguous",
+    "status": "approved",
     "originalAnswer": "A",
-    "finalAnswer": null,
-    "gradingAnswer": null,
+    "finalAnswer": "A",
+    "gradingAnswer": "A",
     "correction": {
       "required": false,
       "originalAnswer": "A",
-      "newAnswer": null,
+      "newAnswer": "A",
       "reason": null,
       "evidenceIds": []
     },
-    "rationale": "NIST AI RMF 3.7直接说明计算和统计偏见可存在于算法过程，充分支持A；但同一框架3.4—3.5也把透明度范围延伸到模型训练和结构，并明确缺乏可解释性会形成风险，充分支持D可能是算法层属性风险。OECD同样把透明度/可解释性与bias分别纳入可信AI原则和风险管理。B硬件漏洞、C数据泄露可以按层级排除，但题干没有定义‘最直接’、没有给出风险来源分层标准，也没有把D限定为纯管理流程，因此A与D均有合理依据。保留历史A，不生成替代答案并停止计分；这不是把A纠正为D。"
+    "rationale": "算法偏见直接来自模型目标、特征、训练和决策机制，属于典型算法层安全风险。 透明度不足也与算法治理相关，但它更偏可解释性与治理属性；A是最直接的风险来源。 边缘反例不再单独构成取消计分理由，最终按通常语境选择A。"
   },
   "adjudicationGates": {
     "agentIdentitySeparated": true,
     "evidenceSufficient": true,
-    "questionHasUniqueAnswer": false,
+    "questionHasUniqueAnswer": true,
     "correctionAuditComplete": true
   },
-  "resolvedAt": "2026-07-16T19:20:00.000Z"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

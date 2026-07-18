@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 222,
+  "inputContentHash": "sha256:6bd3e1afe7c77797f07c2cbda5087f58461a66e926497693049fde5c92af184f",
+  "authorAgent": "author:q222-rule-lifecycle",
+  "reviewerAgent": "reviewer:q222-blind-agent-v2",
+  "reviewedContentHash": "sha256:1092c7e3800d6d2434af2ba271095f212512066abcf28014aa5afb0ca70a2f1e",
+  "independentAnswerDocumentHash": "sha256:ab79ac7447741c252df7827cbff2229b6dffc8bbc525d05cf3435c6fcbdf604d",
+  "independentAnswer": "A",
+  "authorProposedAnswer": "A",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "AI专用500题库、作者稿与封存盲答均绑定第222题输入哈希。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "题号、题干、单选题型、五条陈述、四组选项和历史答案已逐项核对。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者与封存盲审身份不同，盲审声明未读取作者分析。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A、B、C、D均有具体结论；B/C/D分别漏①/②/③且都含错误⑤。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "标注规则、一致性、版本控制、需求方优先和质量门禁均包含定义、机制、边界和关联概念。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "四条证据均登记来源ID、官方HTTPS地址、页码、章节、短摘录、哈希、时间和使用边界。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "国家数据局草案分别支持规范统一、受控修订及规则与需求一致；职业技能标准支持准确性、完整性审核。两处草案属性和“优先”非绝对权力的边界已明确。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书把版本闭环、角色、双层门禁、五项判断和选项缺项关系绑定到实体与箭头。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "源图sha256:f033cef411cbe89d23ee4bd6a1dd594ebb3989aedce868da21107d7bf3cf09bb与WebP sha256:8accaf04843e23c1801cc1c072997eb4f142bfaf1fddf7ed89867b71a1150ff1均已实算并匹配。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "图片明确A=①②③④、⑤错误，B/C/D缺项与含⑤映射准确，版本闭环和需求/质检职责无冲突。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "历史答案、作者答案、封存盲答和计分答案均为A。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "维持原答案A，correction.required=false，未伪造纠错记录。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "内容仅含教学知识、受限官方HTTPS来源和仓库相对路径，无秘密信息、HTML注入或危险载荷。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "A",
+    "reason": "独立盲答与作者及原答案一致；①同版一致、②受控完善、③需求定义口径、④质检守住交付均成立，⑤绝对禁止变更错误，因此A是唯一完整组合。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-18T03:58:00+08:00"
+}

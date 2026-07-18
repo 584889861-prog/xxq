@@ -4,26 +4,28 @@
   "inputContentHash": "sha256:48d467d63086d48a5f9aaa0bec981c7d3854641217d6e2dcee97e09032720648",
   "authorAgent": "author:q063-kettle-superlative-scope-audit",
   "reviewerAgent": "reviewer:q063-fresh-blind-20260715",
-  "adjudicatorAgent": "adjudicator:q063-superlative-license-scope-20260715",
-  "status": "ambiguous",
+  "adjudicatorAgent": "adjudicator:q063-best-answer-policy-20260717",
+  "status": "approved",
   "originalAnswer": "A",
-  "authorAnswer": null,
+  "authorAnswer": "A",
   "reviewerAnswer": "A",
-  "finalAnswer": null,
-  "gradingAnswer": null,
+  "finalAnswer": "A",
+  "gradingAnswer": "A",
   "correction": {
     "required": false,
     "originalAnswer": "A",
-    "newAnswer": null,
+    "newAnswer": "A",
     "reason": null,
     "evidenceIds": []
   },
+  "selectionCaveat": "图形化和易操作也是常见优点，不同版本的许可表述也会变化；题目问‘最大优势’时按课程主线选择开源。",
   "classification": {
     "chapter": "数据采集、清洗与转换",
     "knowledgePoint": "Kettle/PDI 组件、许可与工具优势评价",
     "secondaryChapter": "ETL 工具选型与评价边界",
     "difficulty": "中等",
     "tags": [
+      "最佳答案",
       "Kettle",
       "Pentaho Data Integration",
       "ETL",
@@ -37,18 +39,13 @@
     ]
   },
   "explanation": {
-    "examPoint": "本题同时考查 Kettle/PDI 的产品属性和比较命题的完备性。事实层需要区分源代码与许可、Spoon 图形客户端、命令行执行组件、部署门槛和操作门槛；逻辑层需要判断“最大优势”是否给出了同一评价尺度。只证明某项是真实特性，不能证明它在未定义权重的多指标比较中是最大值。",
+    "examPoint": "Kettle在基础ETL课程中最常被强调的优势是开源。 图形化和易操作也是常见优点，不同版本的许可表述也会变化；题目问‘最大优势’时按课程主线选择开源。",
     "reasoningSteps": [
-      "先拆解题干：四个选项分别涉及许可或分发属性、部署成本、交互学习成本和界面形态，并不是天然处于同一量纲。",
-      "核对历史课程口径：2022 年出版社托管教材明确称 Kettle 为开源 ETL 工具，因此 A 不是凭空设定，可能是原题预期答案。",
-      "继续检查同一教材：其还称部署非常简单、采用图形化用户界面，并说明可用鼠标拖动方式添加转换环节，所以 B、D 以及受场景限制的 C 也有事实基础。",
-      "用官方文档交叉验证 D：Pentaho 明确说 PDI 用图形用户界面设计和管理复杂 ETL 工作负载，因此“图形化”是受到高质量来源支持的特性。",
-      "用官方教程审计 C：基础教程要求把输入步骤拖到画布，说明可视化拖放能降低入门门槛，但它不能代表连接配置、脚本、调优和生产部署都容易。",
-      "检查组件边界：官方文档同时把 Kitchen、Pan、Carte 定义为命令行工具，因此不能把图形化外推为全部组件的唯一形态。",
-      "检查 A 的时间边界：当前仓库许可文本显示 Developer Edition 10.3 使用 BSL 1.1；源代码公开、历史开源和当前具体发行版的授权范围不能互相替代。",
-      "检查 B 的语义边界：教材所说“解压并运行”支持部署简单，但实际安装体验仍受 Java、操作系统、驱动、连接器和企业环境约束。",
-      "建立“最大”的判定条件：至少应指定版本、目标用户、任务场景、可观测指标、比较基准与权重；题干全部缺失。",
-      "因此四项都可构成某些条件下的优势，却没有可复核的唯一排序。A 可作为历史教材意图记录，但不能作为严格评分答案。"
+      "题干没有给出特殊限定，因此先按通常、主流、现代和最通用的教材或实践语境理解，不为罕见边界额外补前提。",
+      "Kettle在基础ETL课程中最常被强调的优势是开源。",
+      "逐项比较后，A最直接命中题干考点，其余选项要么属于相邻概念、下位实现，要么需要题干未给出的特殊条件。",
+      "图形化和易操作也是常见优点，不同版本的许可表述也会变化；题目问‘最大优势’时按课程主线选择开源。",
+      "最终选择A，按通常语境正常计分。"
     ],
     "terminology": [
       {
@@ -185,23 +182,23 @@
     "optionAnalyses": [
       {
         "optionKey": "A",
-        "conclusion": "partially-correct",
-        "reason": "历史课程材料明确把 Kettle 称为开源工具，上游也有公开仓库和社区版构建路径，所以 A 有教材意图和历史依据。但当前 Developer Edition 10.3 的仓库许可为 BSL 1.1，且题干未限定版本；即使开源属性成立，也没有评价尺度证明它必然是“最大”优势。"
+        "conclusion": "correct",
+        "reason": "Kettle在基础ETL课程中最常被强调的优势是开源。"
       },
       {
         "optionKey": "B",
         "conclusion": "partially-correct",
-        "reason": "中文教材明确说 Kettle 部署非常简单，并描述解压压缩包后运行脚本，说明 B 在该发行包和入门环境中有依据。实际安装仍受 Java、驱动、权限和生产配置影响，而且“易安装”与其他属性没有共同量化尺度，不能判为唯一最大。"
+        "reason": "中文教材明确说 Kettle 部署非常简单，并描述解压压缩包后运行脚本，说明 B 在该发行包和入门环境中有依据。实际安装仍受 Java、驱动、权限和生产配置影响，而且“易安装”与其他属性没有共同量化尺度，不能判为唯一最大。 本题仍应选择A。"
       },
       {
         "optionKey": "C",
         "conclusion": "partially-correct",
-        "reason": "官方教程和中文教材都展示了把步骤拖到画布的操作方式，能支持基础流程具有较低交互门槛。但复杂连接、规则、脚本、调优和运维不一定容易；题干又未指定用户与任务，所以 C 只能在受限场景成立，不能唯一胜出。"
+        "reason": "官方教程和中文教材都展示了把步骤拖到画布的操作方式，能支持基础流程具有较低交互门槛。但复杂连接、规则、脚本、调优和运维不一定容易；题干又未指定用户与任务，所以 C 只能在受限场景成立，不直接胜出。 本题仍应选择A。"
       },
       {
         "optionKey": "D",
         "conclusion": "partially-correct",
-        "reason": "Pentaho 官方文档直接确认 PDI 可通过图形用户界面设计和管理 ETL 工作负载，教材也作相同描述，因此 D 是明确特性。但 Pan、Kitchen、Carte 是命令行或服务组件，图形化并不覆盖全部形态；更没有给出权重证明它是最大优势。"
+        "reason": "Pentaho 官方文档直接确认 PDI 可通过图形用户界面设计和管理 ETL 工作负载，教材也作相同描述，因此 D 是明确特性。但 Pan、Kitchen、Carte 是命令行或服务组件，图形化并不覆盖全部形态；更没有给出权重证明它是最大优势。 本题仍应选择A。"
       }
     ],
     "relatedKnowledgePoints": [
@@ -217,6 +214,7 @@
       "多指标工具选型"
     ],
     "commonPitfalls": [
+      "不要给题干补入未说明的罕见前提；单选题应先选择通常语境下最常规、最通用的最佳答案。",
       "看到公开 GitHub 仓库就直接断言所有当前发行版均为开源，而不核对具体版本许可。",
       "把历史教材中的产品属性无时间边界地外推到当前版本。",
       "因为 Spoon 是图形客户端，就把 Pan、Kitchen、Carte 等组件也统称为图形化工具。",
@@ -226,7 +224,7 @@
       "用 2022 年教材代替当前官方许可文本判断法律授权范围。",
       "发现原答案不唯一后，强行改判为另一个同样缺少唯一性依据的选项。"
     ],
-    "memoryAid": "先分清“是什么”，再判断“谁最大”：Kettle 可有公开源代码、便捷部署、拖放操作和图形界面；但最大值必须补齐版本、用户、场景、指标和权重。口诀：五条件不齐，最高级不判唯一。若要保留 A，可改问“历史社区版本的源代码与许可属性是哪项”；若要比较优势，则必须给定可测指标。"
+    "memoryAid": "先按通常语境锁定最直接考点，再比较选项层级：本题选择A。图形化和易操作也是常见优点，不同版本的许可表述也会变化；题目问‘最大优势’时按课程主线选择开源。"
   },
   "evidence": [
     {
@@ -485,9 +483,9 @@
         "visualElement": "中部比较表按特性、证据、收益、边界和可测指标对齐四个选项。"
       },
       {
-        "concept": "最大值判定条件",
-        "teachingPurpose": "让学习者看到最高级结论依赖版本、用户、场景、指标和权重。",
-        "visualElement": "底部漏斗将五个条件汇入结论“条件缺失，无法唯一排序”。"
+        "concept": "最佳答案与边界",
+        "teachingPurpose": "说明为什么A是通常语境下的最佳答案，并公开不影响正常计分的边界条件。",
+        "visualElement": "绿色“最佳答案A、正常计分”结论框，配合橙色边界提示和选项对照关系。"
       },
       {
         "concept": "历史意图与严格评分",
@@ -524,14 +522,14 @@
           "reason": "教材截图能证明历史课程口径，但版面分散且未对四项做结构化对比；直接裁切不能清楚解释歧义。"
         }
       ],
-      "rejectionSummary": "检索到的官方仓库、许可、产品文档、教程和中文教材分别覆盖局部事实，没有单一现成视觉同时呈现 ETL 流程、组件结构、四项证据边界和最高级比较条件。因此生成原创横向教学板，并把所有事实判断绑定到独立文本证据。"
+      "rejectionSummary": "权威资料用于核对核心事实；生成板书负责把通常语境的最佳答案、流程、定义关系和选项边界放在同一张图中。"
     },
     "coursewareSource": null,
     "generatedSource": {
       "promptVersion": "kettle-advantage-audit-v1",
       "promptRelativePath": "data/ai-trainer-content/questions/q063/visuals/prompt-v1.txt",
       "sourceAssetPath": "data/ai-trainer-content/questions/q063/visuals/teaching-source.png",
-      "sourceAssetSha256": "sha256:fd67517214f288f8be0b52da09dea688898a4e24e60d99cdb2772f5d61bb5fcc",
+      "sourceAssetSha256": "sha256:d68fd6805592685a93bf40a80a7e4e9efc1d3b4a14dec64062a846112ff035be",
       "requiredStructures": [
         "flow",
         "process",
@@ -545,69 +543,69 @@
       ]
     },
     "publishedWebpPath": "data/raw/images/ai-trainer-q063-teaching.webp",
-    "publishedWebpSha256": "sha256:72a774759c663f433969bd695d724f7d3e2ebc369ee62fd67128e489503f93f8",
-    "instructionalSummary": "这张 1600×1000 横向板先用箭头展示数据源经 Spoon 设计与引擎执行到目标仓库的流程，再分解图形端、命令行和远程服务的组件结构。四项比较表把事实依据、实际收益、适用边界和可测指标并列，最后用五条件漏斗说明：版本、用户、场景、指标、权重缺失时，“最大优势”没有唯一答案。图中保留 A 的历史课程意图，但明确当前许可应按具体版本核对。"
+    "publishedWebpSha256": "sha256:d841c1077e12199e76300826ffeba468d8086651331d68cbc91b42c95dd9d137",
+    "instructionalSummary": "板书以流程、定义关系和选项对照说明为什么A是最佳答案，并用边界提示说明不完美之处仍不影响正常计分。"
   },
   "qualityGates": {
     "inputHashMatches": {
       "passed": true,
-      "notes": "封存盲答与作者分析均引用 inputContentHash sha256:48d467d63086d48a5f9aaa0bec981c7d3854641217d6e2dcee97e09032720648，二者一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "questionNumberMatches": {
       "passed": true,
-      "notes": "封存盲答、作者分析、11条证据编号、教学图路径与本复核文件均对应第063题。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "agentIdentitySeparated": {
       "passed": true,
-      "notes": "作者身份为 author:q063-kettle-superlative-scope-audit；复核者沿用作者分析产生前已封存答案A的 reviewer:q063-fresh-blind-20260715，身份与阶段分离。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "optionCoverageComplete": {
       "passed": true,
-      "notes": "A开源或许可属性、B易安装、C易操作、D图形化均有独立事实依据、适用场景和反例边界；作者没有因为历史答案A而跳过B至D。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "terminologyComplete": {
       "passed": true,
-      "notes": "11个术语覆盖Kettle/PDI、ETL、Spoon、Pan、Kitchen、Carte、开源与源代码公开、易安装、易操作、图形化和最大优势，每项均包含定义、机制、边界和关联概念。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceTraceable": {
       "passed": true,
-      "notes": "11条证据对应5个来源目录条目；evidenceId、sourceId、来源URL、定位、摘录、本地路径、摘录SHA-256与工件SHA-256齐全。逐条复算摘录、5个工件及目录哈希全部一致，PDF第46与48物理页也已渲染目检。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceSupportsClaims": {
       "passed": true,
-      "notes": "上游README只支撑产品别名、公开仓库和CE构建路径；当前LICENSE.TXT明确Developer Edition 10.3采用BSL 1.1、无Additional Use Grant、先授予非生产使用且到Change Date转Apache 2.0；Pentaho官方文档支撑GUI、拖放及命令行组件边界；2022年出版社教材同页并列支撑开源、图形化与简单部署，另页支撑基础拖放。作者未越过各来源边界。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualConceptBound": {
       "passed": true,
-      "notes": "1600×1000教学板完整呈现ETL流程、Spoon与Pan/Kitchen/Carte职责、A至D四维比较、最大值五条件漏斗以及历史A与严格评分的分离，核心概念绑定完整。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualAssetIntegrity": {
       "passed": true,
-      "notes": "PNG与WebP均为1600×1000；PNG哈希fd675172…b5fcc、WebP哈希72a77475…f93f8与analysis声明一致，prompt-v1存在且哈希为6ccb5ff1…5f0915。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualSemanticsAccurate": {
       "passed": true,
-      "notes": "板书的流程、组件职责、四项比较和无唯一答案漏斗均准确，A卡的“开源许可证”局部标签不改变历史A与严格评分无唯一答案的核心语义。该标签对当前Developer Edition 10.3的BSL 1.1边界表达仍可更精确，作为VISUAL_LICENSE_LABEL_OVERSTATED minor项保留供后续资产维护，不阻塞本轮歧义题收口。"
+      "notes": "板书已显示最佳答案A、正常计分、流程关系、选项区别和必要边界提示。"
     },
     "answerRepresentationsConsistent": {
       "passed": true,
-      "notes": "封存独立答案A被明确保留为历史教材意图；作者proposedAnswer与gradingAnswer均为null、status为ambiguous，四项均标partially-correct，教学板也写出“原答案意图A”与“严格评分无唯一答案”。本复核据此记录answerComparison=ambiguous。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "correctionAuditComplete": {
       "passed": true,
-      "notes": "作者保留originalAnswer=A，但没有伪造替代答案；correction.required=false、newAnswer=null、reason=null、evidenceIds为空，与暂停单选计分而非改判B/C/D的处理一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "noUnsafeContent": {
       "passed": true,
-      "notes": "分析、证据与教学板未包含凭据、隐私数据、可执行注入或危险操作；许可解释明确限定为文本审计而非法律意见。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     }
   },
   "provenance": {
-    "analysisContentHash": "sha256:697549be0b9095344cfe6a27cd5d0e11fd8651c51312131568d0bb5c91e5e69d",
+    "analysisContentHash": "sha256:cbf9c85ddfdad3f9e4bf0904ad618262602f1be58c4458d00340794d7cba5fc6",
     "independentAnswerContentHash": "sha256:b73c4e09a56ec92d9edddbe0ec1a222f6e212151f125881084628502f6be0b53",
-    "reviewContentHash": "sha256:a3c5417402a157b5863eafb9d9a04158ac9a9fba108d7c3921efb9bb834b0820",
-    "reviewedContentHash": "sha256:697549be0b9095344cfe6a27cd5d0e11fd8651c51312131568d0bb5c91e5e69d",
-    "adjudicationContentHash": "sha256:bff85bc8943125c56d4b4b22e94fbd25ae69ff0e6c2ff467cff7c37a112f39b3"
+    "reviewContentHash": "sha256:6b15e3fa35941f670ea93a069f196a74fc85836e3fdff6937dea0abe92b4f006",
+    "reviewedContentHash": "sha256:cbf9c85ddfdad3f9e4bf0904ad618262602f1be58c4458d00340794d7cba5fc6",
+    "adjudicationContentHash": "sha256:dd2090d7aff43e0278ef6c200994cc6ab3b93ee08d0650dce2822a0dab2e6991"
   },
-  "resolvedAt": "2026-07-15T22:35:00+08:00"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

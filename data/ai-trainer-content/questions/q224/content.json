@@ -1,0 +1,286 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 224,
+  "inputContentHash": "sha256:578da79a58c478624011b99def406b1ebb3be82c8caa65fd28bf66432bc5bba9",
+  "authorAgent": "author:q224-data-unit-order",
+  "reviewerAgent": "reviewer:q224-blind-agent",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "B",
+  "authorAnswer": "B",
+  "reviewerAnswer": "B",
+  "finalAnswer": "B",
+  "gradingAnswer": "B",
+  "correction": {
+    "required": false,
+    "originalAnswer": "B",
+    "newAnswer": "B",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "selectionCaveat": "严格IEC二进制前缀应写KiB、MiB；旧教材和软件常把KB、MB按1024倍使用。无论采用1000倍还是1024倍口径，B、K级、M级的大小顺序都不变。",
+  "classification": {
+    "chapter": "计算机与数据基础",
+    "knowledgePoint": "存储容量单位及数量级排序",
+    "secondaryChapter": "Byte、十进制前缀和二进制前缀",
+    "difficulty": "容易",
+    "tags": [
+      "bit",
+      "Byte",
+      "KB",
+      "MB",
+      "数据单位",
+      "数量级",
+      "二进制前缀"
+    ]
+  },
+  "explanation": {
+    "examPoint": "先识别基础单位B，再按K、M、G、T、P、E、Z的前缀阶梯比较；题目只问顺序，不需要把十进制与二进制换算争议扩大成歧义。",
+    "reasoningSteps": [
+      "B表示byte（字节），现代通用口径下1 B由8 bit组成，是四个选项比较的基础单位。",
+      "十进制SI口径中，K级约为10³个基础单位，M级为10⁶，G级为10⁹；数量级从B到K再到M逐级增大。",
+      "二进制口径用KiB=2¹⁰ B、MiB=2²⁰ B、GiB=2³⁰ B，虽然倍率是1024而非1000，前缀阶梯的方向相同。",
+      "B项B→KB→MB每一步都变大，因此满足“从小到大”。",
+      "A项GB→B先骤降，C项KB→ZB→PB最后从Z级降到P级，D项B→MB→KB最后从M级降到K级，三项都出现下降。"
+    ],
+    "terminology": [
+      {
+        "term": "bit（位）",
+        "definition": "只能取0或1的二进制数字，是数字信息表示的基本单位。",
+        "mechanism": "多个bit按顺序组合可表示更多状态，8个bit在现代通用口径下组成1 byte。",
+        "boundary": "小写b通常表示bit；不要与大写B表示的byte混淆。",
+        "relatedConcepts": [
+          "二进制",
+          "位宽",
+          "数据率",
+          "编码"
+        ]
+      },
+      {
+        "term": "Byte（字节）",
+        "definition": "现代计算机基础语境中由8个bit组成的数据单位，符号为大写B。",
+        "mechanism": "容量前缀作用于B形成KB、MB、GB等更大单位，用于描述文件和存储空间。",
+        "boundary": "历史系统的byte宽度曾有差异，但本题没有历史限定，应采用现代8-bit byte口径。",
+        "relatedConcepts": [
+          "8 bit",
+          "octet",
+          "存储容量",
+          "按字节寻址"
+        ]
+      },
+      {
+        "term": "十进制前缀",
+        "definition": "用10的幂表示数量级的SI前缀体系，例如kilo为10³、mega为10⁶、giga为10⁹。",
+        "mechanism": "每跨越相邻常用前缀，容量通常扩大1000倍，形成B<K级<M级<G级的阶梯。",
+        "boundary": "标准符号中的kilo为小写k；题库和行业界面常写KB，但大小写写法不改变本题的数量级方向。",
+        "relatedConcepts": [
+          "SI",
+          "kilo",
+          "mega",
+          "giga"
+        ]
+      },
+      {
+        "term": "二进制前缀",
+        "definition": "IEC为2的幂规定的前缀体系，Ki、Mi、Gi分别对应2¹⁰、2²⁰、2³⁰。",
+        "mechanism": "以1024为相邻阶梯倍率，KiB、MiB、GiB用于明确区分二进制容量。",
+        "boundary": "把KB写成1024 B是常见历史用法，但严格标准应写KiB；两种口径不影响B<K级<M级的排序。",
+        "relatedConcepts": [
+          "IEC",
+          "KiB",
+          "MiB",
+          "GiB"
+        ]
+      },
+      {
+        "term": "单调递增",
+        "definition": "序列从左到右每一步都比前一个值大，不允许中途下降。",
+        "mechanism": "先把每个单位映射到同一基础单位B，再逐对比较相邻项即可判断。",
+        "boundary": "只看首尾大小不够；例如GB→B→KB虽然首项大于末项，但更明显不是从小到大。",
+        "relatedConcepts": [
+          "排序",
+          "数量级",
+          "相邻比较",
+          "换算"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "GB是G级大单位，后接B会大幅下降，之后B到KB才上升，序列呈高→低→中，不是从小到大。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "correct",
+        "reason": "B是基础字节，KB是K级字节，MB是M级字节；无论按1000还是1024倍率，都满足B<KB<MB。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "ZB的Z级远大于PB的P级，序列KB→ZB→PB最后发生下降，不是递增。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "B到MB上升，但MB到KB下降；只要有一步下降，就不满足从小到大。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "1 B=8 bit",
+      "SI数量级",
+      "IEC 80000二进制前缀",
+      "文件容量",
+      "存储设备标称容量",
+      "数据率单位",
+      "单位符号大小写",
+      "同基准换算"
+    ],
+    "commonPitfalls": [
+      "混淆小写b的bit和大写B的byte。",
+      "因KB究竟是1000 B还是1024 B而忽略题目只考排序。",
+      "只比较序列首尾，不检查每一对相邻单位。",
+      "把前缀字母按字母表排序，而不是按K、M、G、T、P、E、Z数量级排序。",
+      "认为ZB小于PB；实际Z级高于E级，P级更低。"
+    ],
+    "memoryAid": "先认大写B，再背阶梯K-M-G-T-P-E-Z；题目从小到大只找一路向上的B-K-M。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q224-evidence-01",
+      "sourceId": "nist-binary-prefixes-q224",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://physics.nist.gov/cuu/Units/binary.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Prefixes for binary multiples; Examples and comparisons with SI prefixes"
+      },
+      "excerpt": "one byte 1 B = 2^{3} bit = 8 bit ... one kilobit 1 kbit = 10^{3} bit ... one megabyte 1 MB = 10^{6} B",
+      "excerptSha256": "sha256:d1629414f9f946008c1ff348cb6f73488f1759bfdfd224dd461e36bd7cd6a072",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T03:34:00+08:00",
+      "usageBoundary": "NIST页面用于单位和前缀数量级；题目沿用KB、MB教材写法，严格二进制前缀应写KiB、MiB，但两种口径的排序方向一致。",
+      "supportsClaims": [
+        "B是byte的单位符号",
+        "K级小于M级",
+        "B到K级再到M级递增",
+        "十进制与二进制前缀不改变排序结论"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "十进制与二进制容量阶梯",
+        "teachingPurpose": "同时看到1000倍和1024倍两种写法为何具有相同排序方向。",
+        "visualElement": "蓝色B-KB-MB-GB阶梯与绿色B-KiB-MiB-GiB阶梯。"
+      },
+      {
+        "concept": "B与bit的区别",
+        "teachingPurpose": "避免把位和字节符号混用。",
+        "visualElement": "左侧8个bit方格汇合为1 Byte(B)的结构图。"
+      },
+      {
+        "concept": "四个序列的单调性",
+        "teachingPurpose": "逐项查看哪里上升、哪里下降，而不是只背答案。",
+        "visualElement": "A/B/C/D四张高低轨迹卡，B绿色一路上升，其余红叉标出下降点。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://physics.nist.gov/cuu/Units/binary.html",
+          "decision": "rejected",
+          "reason": "官方页面有准确的十进制/二进制前缀表，但没有中文四选项轨迹、bit到Byte结构和文件容量直观实体。"
+        }
+      ],
+      "rejectionSummary": "官方NIST页面承担换算证据，另生成同时展示双体系阶梯、四项高低轨迹和容量直观比喻的中文板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q224/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q224/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:dfe1871a83be97a9cdcf907203a1793530230b541b957a3ccf3bcaa0940cc243",
+      "requiredStructures": [
+        "structure",
+        "hierarchy",
+        "comparison",
+        "entities",
+        "data-relationship",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q224-teaching.webp",
+    "publishedWebpSha256": "sha256:114d956047ff077ca7bfd805e61ea46fbeaeda7748765fe26de1173854a9f71b",
+    "instructionalSummary": "用bit到Byte结构、十进制和二进制双阶梯以及四项高低轨迹，说明B→KB→MB是唯一全程上升的序列。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "AI专用500题库、作者稿与封存盲答均绑定第224题输入哈希。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "题号、题干、单选题型、四个单位序列和历史答案已逐项核对。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者与封存盲审身份不同，盲审声明未读取作者分析。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A、B、C、D均按相邻单位的上升或下降点完成分析，B是唯一单调递增序列。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "bit、Byte、十进制前缀、二进制前缀和单调递增均包含定义、机制、边界和关联概念。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "NIST官方单位页已登记来源ID、HTTPS地址、章节定位、短摘录、哈希、时间和使用边界。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "NIST页面给出B、十进制前缀和二进制前缀的数量级；KB教材写法与KiB严格写法的边界已说明，均支持B<K级<M级。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "bit到Byte结构、双前缀阶梯、容量容器和四项高低轨迹均与解析概念绑定。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "修正后源图sha256:dfe1871a83be97a9cdcf907203a1793530230b541b957a3ccf3bcaa0940cc243与WebP sha256:114d956047ff077ca7bfd805e61ea46fbeaeda7748765fe26de1173854a9f71b均已实算并匹配。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "独立终检确认kibibyte等IEC全称、A高低中轨迹、B递增、C/D下降点、答案B和1000/1024边界全部准确。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "历史答案、作者答案、封存盲答和计分答案均为B。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "维持原答案B，correction.required=false；前缀记法边界不改变计分答案。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "内容仅含教学知识、NIST官方HTTPS来源和仓库相对路径，无秘密信息、HTML注入或危险载荷。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:e71870dfcbfe35c092f4b074ff9f257a7a377c71a2688a5e0c30ff08b2e00585",
+    "independentAnswerContentHash": "sha256:eef785a4b92d7c314205b8409c0ccd4783f73aea4a96686667e34c8eff4181d5",
+    "reviewContentHash": "sha256:d43bc3c68b1d635c5496b87da6dd4347cf515d70ab5a65077240e3386e7c476e",
+    "reviewedContentHash": "sha256:e71870dfcbfe35c092f4b074ff9f257a7a377c71a2688a5e0c30ff08b2e00585",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-18T04:02:00+08:00"
+}

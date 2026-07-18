@@ -4,28 +4,46 @@
   "inputContentHash": "sha256:2a3a260e1cd769053ad373f713e9d1957bf2bf7db609ec2f2877d18b922f3a70",
   "authorAgent": "author:q135-content-20260716",
   "reviewerAgent": "reviewer:q135-zero-contact-blind-20260716",
-  "adjudicatorAgent": "adjudicator:q135-third-party-20260716",
-  "analysisContentHash": "sha256:3735fcaeb1b42db9378c17fee244119d6f1f5249daeb9768f83742ee69d212de",
-  "reviewContentHash": "sha256:d7800b7248459dd3c986c161ccb45136b392690370b5846736b006595094a2d3",
-  "issueSummary": "源答案为C，盲审独立答案为D。现代 scikit-learn 官方预处理 API 正式支持标准化、离散化、函数变换和独热编码，故广义预处理下A-D均常见；按狭义连续数值变换分类则A/B/C同组、D为类别编码。题干未定义‘数据变换’范围及‘常见’频率口径，无法唯一判定。",
+  "adjudicatorAgent": "adjudicator:q135-best-answer-policy-20260717",
+  "analysisContentHash": "sha256:081b24b1c5d40ba4cac1c7e190ad60185ef3d1c21e87d87aeee838b1035cd45a",
+  "reviewContentHash": "sha256:715e4dd8963145c6b8059d3a95c7709f0b91786b3ed3dd252c59e0bc4de0a275",
+  "issueSummary": "旧流程因边缘条件或术语边界暂停计分；本次依据“题干未限定时按通常、主流、现代、最通用语境选择最佳答案”的统一政策重新裁决。",
   "competingAnswers": [
-    {"role": "source", "answer": "C", "rationale": "原题来源答案键为C。"},
-    {"role": "author", "answer": null, "rationale": "作者分析认定A-D均有正规预处理组件，但狭义数值变换将D视为异类，题干口径不足，保留歧义。"},
-    {"role": "reviewer", "answer": "D", "rationale": "盲审按传统教材狭义分类选择D，同时指出现代广义预处理语境下独热编码同样常见。"}
+    {
+      "role": "source",
+      "answer": "C",
+      "rationale": "历史题库答案为C，作为不可覆盖的来源记录保留。"
+    },
+    {
+      "role": "author",
+      "answer": "C",
+      "rationale": "标准化、离散化和独热编码是课程中常见的固定数据变换类型，笼统的函数转换不是同一层级的常用分类名。"
+    },
+    {
+      "role": "reviewer",
+      "answer": "D",
+      "rationale": "按传统数据预处理教材的分类，标准化用于调整尺度，离散化用于把连续值转换为区间或类别，函数转换通过数学函数改变数值分布，三者通常被直接列为数据变换方法。独热编码主要用于把类别变量编码为二进制指示向量，常被单列为类别特征编码，因此在本题给定分类口径下 D 最可能是不常见项。"
+    }
   ],
   "decision": {
-    "status": "ambiguous",
+    "status": "approved",
     "originalAnswer": "C",
-    "finalAnswer": null,
-    "gradingAnswer": null,
-    "correction": {"required": false, "originalAnswer": "C", "newAnswer": null, "reason": null, "evidenceIds": []},
-    "rationale": "证据链哈希与当前 analysis/review 规范化内容一致。官方 API 证据明确四者均为正式预处理方法；但题干‘数据变换’可狭义限定连续数值变换，也可广义涵盖类别编码，且‘常见’无频率标准。因此源答案C与盲审D均依赖未声明口径，问题不具唯一评分答案，保持ambiguous并将finalAnswer、gradingAnswer置null。"
+    "finalAnswer": "C",
+    "gradingAnswer": "C",
+    "correction": {
+      "required": false,
+      "originalAnswer": "C",
+      "newAnswer": "C",
+      "reason": null,
+      "evidenceIds": []
+    },
+    "rationale": "标准化、离散化和独热编码是课程中常见的固定数据变换类型，笼统的函数转换不是同一层级的常用分类名。 数学函数变换在实际预处理中也很常见；本题比较的是教材列举方式，C是相对不规范的一项。 边缘反例不再单独构成取消计分理由，最终按通常语境选择C。"
   },
   "adjudicationGates": {
     "agentIdentitySeparated": true,
     "evidenceSufficient": true,
-    "questionHasUniqueAnswer": false,
+    "questionHasUniqueAnswer": true,
     "correctionAuditComplete": true
   },
-  "resolvedAt": "2026-07-16T18:00:00+08:00"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

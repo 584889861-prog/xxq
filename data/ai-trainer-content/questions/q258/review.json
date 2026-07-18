@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 258,
+  "inputContentHash": "sha256:bd53b17aec5ea07d6b8e45507f2ce63d0f6d87f2227100de066bf6cd5ec9fb99",
+  "authorAgent": "author:q258-specialized-ai-definition-levels",
+  "reviewerAgent": "reviewer:q258-blind-agent",
+  "reviewedContentHash": "sha256:b6b4da0e615a2954e6e3eee23952eff2d1cec8646ba698756ebd78d46ea03589",
+  "independentAnswerDocumentHash": "sha256:cd8d95dcc963447be121300d46b8caefc4a6afbff6e69a5551003d069791eb6f",
+  "independentAnswer": "A",
+  "authorProposedAnswer": "A",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "作者解析与封存盲答绑定第258题同一输入哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "题干和A特定领域、B知识迁移、C总体功能、D学科归属均与原题一致。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "盲答未读取作者解析，作者与复核身份不同且独立选择A。"},
+    "optionCoverageComplete": {"passed": true, "notes": "A至D分别归入专用AI、通用AI、AI总体功能和学科归属。"},
+    "terminologyComplete": {"passed": true, "notes": "专用AI、通用AI、任务受限、知识迁移、总体功能、学科归属和窄不等于弱均有定义、机制、边界与关联。"},
+    "evidenceTraceable": {"passed": true, "notes": "NIST第14页和清华教材第64页均有来源目录、定位、摘录哈希和用途边界。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "NIST和教材均直接支持特定应用、任务受限或面向特定领域的A定义。"},
+    "visualConceptBound": {"passed": true, "notes": "定义金字塔、四选项贴层、能力范围坐标和迁移阻断均绑定正文考点。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "源图sha256:cedfb8237b0c5017de172d7d49c7ed162c78018a9a798c4a45ccfe3afb5e3448与WebP sha256:b78061f42364a75152661d8e37c5100500aa4fc2d95c4529b830634b114a52ec匹配。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "板书准确把A、B、C、D定位到四个定义层，并明确窄域高能力不等于通用。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "原答案、作者答案、盲答、板书和计分答案均为A。"},
+    "correctionAuditComplete": {"passed": true, "notes": "答案未修正，correction.required=false，无需答案纠错记录。"},
+    "noUnsafeContent": {"passed": true, "notes": "合成定义板书不含真实个人、敏感数据或危险操作。"}
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "A",
+    "reason": "A直接定义特定领域的专用AI；B是AGI迁移能力，C是AI总体功能，D是学科归属。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-18T12:40:00+08:00"
+}

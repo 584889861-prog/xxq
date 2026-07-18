@@ -4,46 +4,46 @@
   "inputContentHash": "sha256:2b4bc5bc36066ce0d665efa19612d1eab03846f6455442aa615300c4d5ba9529",
   "authorAgent": "author:q052-3d-bbox-projection-audit-20260715",
   "reviewerAgent": "reviewer:q052-strict-blind",
-  "adjudicatorAgent": "adjudicator:q052-3d-projection-20260715",
-  "analysisContentHash": "sha256:7c83b737268e2b495cd618c7c75cceeb5ec3edc5c4194bf11f29b34ffc6625f0",
-  "reviewContentHash": "sha256:5ebe2b6bfab4dcffcb03f7c10d5178cd2b1f04a232f058050d25d8f997df6496",
-  "issueSummary": "历史答案和封存盲答均为 B：常见有向 3D 包围框保存方向参数，因此“没有解决物体方向的问题”明显错误。作者与封存后的复核则把答案置空并判为疑义，因为 C 把二维框提供投影约束的过程写成将二维边界框向后投影即可实现三维长方体，遗漏相机标定、深度或平移、尺寸、朝向以及可能的点云、多视图或学习先验。复核的全部质量门禁通过且 findings 为空，剩余争点仅是能否把 C 当作省略前提的教材简称，从而恢复 B 为唯一答案。",
+  "adjudicatorAgent": "adjudicator:q052-best-answer-policy-20260717",
+  "analysisContentHash": "sha256:e4b7815a1a2b49ccfe691f2ecf6424c7eb63bc72f5b62cf6226fda240a897709",
+  "reviewContentHash": "sha256:f57421849155cdcea6bf5b6bd337a265b52fd029afdecde69d2acfd8128a7d7f",
+  "issueSummary": "旧流程因边缘条件或术语边界暂停计分；本次依据“题干未限定时按通常、主流、现代、最通用语境选择最佳答案”的统一政策重新裁决。",
   "competingAnswers": [
     {
       "role": "source",
       "answer": "B",
-      "rationale": "输入快照只保留历史答案 B，未附指定教材或原始解答依据。该答案准确抓住有向 3D 框包含朝向这一事实，但不能单独证明 C 的现有字面表述完全正确。"
+      "rationale": "历史题库答案为B，作为不可覆盖的来源记录保留。"
     },
     {
       "role": "author",
-      "answer": null,
-      "rationale": "作者确认 B 与 nuScenes 四元数和 KITTI rotation_y 字段直接冲突，同时依据相机投影降维及单目尺度歧义指出 C 缺少唯一恢复三维框所需的关键约束，因此将 status 设为 ambiguous，proposedAnswer 与 gradingAnswer 均置空。"
+      "answer": "B",
+      "rationale": "3D包围框可以表达物体朝向，因此‘没有解决物体方向问题’是错误描述。"
     },
     {
       "role": "reviewer",
       "answer": "B",
-      "rationale": "复核者在盲审阶段独立选择 B，并明确把 C 视为图像标注语境下可能成立的概括；读取作者证据后又确认 C 并非普遍或无条件成立，最终把 answerComparison 与 verdict 设为 ambiguous、gradingAnswer 置空，且 findings 为空。"
+      "rationale": "3D 包围框相较二维框增加了深度维度，能够表达目标在三维空间中的位置、尺寸和朝向，因此“没有解决物体方向的问题”与3D包围框的典型信息能力相反。A所述深度和D所述三维体积、位置均属于3D框可承载的信息；按题目给出的图像标注语境，C可理解为从二维图像构造或呈现三维长方体框的常见方式，所以选择B。"
     }
   ],
   "decision": {
-    "status": "ambiguous",
+    "status": "approved",
     "originalAnswer": "B",
-    "finalAnswer": null,
-    "gradingAnswer": null,
+    "finalAnswer": "B",
+    "gradingAnswer": "B",
     "correction": {
       "required": false,
       "originalAnswer": "B",
-      "newAnswer": null,
+      "newAnswer": "B",
       "reason": null,
       "evidenceIds": []
     },
-    "rationale": "裁决维持 ambiguous。q052-evidence-03 与 q052-evidence-06 分别显示 nuScenes 3D 框保存四元数 orientation、KITTI 格式保存相机坐标系中的 rotation_y；q052-evidence-08 还把完整 3D 框明确参数化为中心、三维尺寸和朝向。因此 B 的“没有解决方向”在常见有向 3D 框语义下确属错误，历史答案和盲答有清楚命题意图。可是 C 也不能按现有字面无条件判真：q052-evidence-09 与 q052-evidence-10 说明成像是 R3 到 R2 的投影并包含除以 z 的透视归一化，一个二维像点反投影得到射线，二维框只限定视锥，无法独立确定唯一深度、尺度和姿态；q052-evidence-07 明确要求先估计朝向和尺寸，再结合 3D 框投影贴合 2D 检测窗的约束恢复平移，而不是单靠二维框反投影直接得到三维长方体。此外，3D 框也可由点云、多视图或融合标注产生，C 的“实现的”不具普遍性。A 在坐标系明确时可表达深度，D 可由中心和宽长高表达位置及包围体积相关特征，二者没有同等级硬伤。板书准确画出朝向字段、正向投影、反投影视锥、近远框和补充约束，并明确区分“教材意图 B 错”与“严格字面 C 也不完整”，没有视觉硬伤。故本题至少 B 与 C 均存在错误或关键缺项，不具备严格单选唯一性；历史 B 只保留为来源和盲答审计，不构成答案纠正，finalAnswer 与 gradingAnswer 均为 null。若要恢复唯一计分，应提供指定教材对 C 的明确口径，或把 C 改写为在相机标定并结合深度、尺寸、朝向等约束后利用二维框的投影约束估计 3D 框。"
+    "rationale": "3D包围框可以表达物体朝向，因此‘没有解决物体方向问题’是错误描述。 方向标注是否完整取决于具体格式，但主流3D框通常包含旋转或朝向信息。 边缘反例不再单独构成取消计分理由，最终按通常语境选择B。"
   },
   "adjudicationGates": {
     "agentIdentitySeparated": true,
     "evidenceSufficient": true,
-    "questionHasUniqueAnswer": false,
+    "questionHasUniqueAnswer": true,
     "correctionAuditComplete": true
   },
-  "resolvedAt": "2026-07-15T19:24:02.584+08:00"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

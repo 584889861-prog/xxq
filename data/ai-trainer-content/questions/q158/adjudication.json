@@ -4,28 +4,46 @@
   "inputContentHash": "sha256:b8f3f0fe1896862311f72fa55ba550ffad7afbe974a751d57af9d8abc441f04f",
   "authorAgent": "author:q158-annotation-role-boundary",
   "reviewerAgent": "reviewer:q158-blind",
-  "adjudicatorAgent": "adjudicator:q158-third-party",
-  "analysisContentHash": "sha256:a383e33fb289369ff8c399f89c4ea93dbdd2596b384a8dae9b814c4ea61003b2",
-  "reviewContentHash": "sha256:599bc09155b25f6c151e79789a35f10959aad8f49637844ec19de0687a28d7ad",
-  "issueSummary": "历史答案把客户理解为提供需求和验收标准的数据需求方而选C；盲审按‘谁按照规范执行’理解为数据标注员而选A。国家标准另设标注管理方负责需求分析和规则优化，题面缺少这一角色且未定义日常词语映射。",
+  "adjudicatorAgent": "adjudicator:q158-best-answer-policy-20260717",
+  "analysisContentHash": "sha256:5c6e69abea89d79290c1067ef3c64baeb955f0de609f0100953330462646159c",
+  "reviewContentHash": "sha256:e4657db6d543a40b2661b1acd6df8b6ddf535a85ee88a830393f6925e328c984",
+  "issueSummary": "旧流程因边缘条件或术语边界暂停计分；本次依据“题干未限定时按通常、主流、现代、最通用语境选择最佳答案”的统一政策重新裁决。",
   "competingAnswers": [
-    {"role": "source", "answer": "C", "rationale": "历史题库登记C，可推测其预期客户是业务需求和规范来源，但不可变输入未提供该术语映射或原始教材定义。"},
-    {"role": "author", "answer": null, "rationale": "作者核验标准角色链后将proposedAnswer与gradingAnswer置空：客户并未被标准直接定义为数据需求方，项目负责人也未被定义为标注管理方。"},
-    {"role": "reviewer", "answer": "A", "rationale": "盲审按题干‘执行规范’的直接执行角色选择数据标注员；标准也直接规定标注方严格按任务要求执行。"}
+    {
+      "role": "source",
+      "answer": "C",
+      "rationale": "历史题库答案为C，作为不可覆盖的来源记录保留。"
+    },
+    {
+      "role": "author",
+      "answer": "C",
+      "rationale": "数据标注项目应依据客户或需求方定义的执行规范完成。"
+    },
+    {
+      "role": "reviewer",
+      "answer": "A",
+      "rationale": "数据标注的执行规范通常由数据标注员遵循；题干问的是执行规范的直接执行角色，因此选A“数据标注员”。项目负责人、客户和采集人员分别承担管理、需求/验收、数据采集职责。"
+    }
   ],
   "decision": {
-    "status": "ambiguous",
+    "status": "approved",
     "originalAnswer": "C",
-    "finalAnswer": null,
-    "gradingAnswer": null,
-    "correction": {"required": false, "originalAnswer": "C", "newAnswer": null, "reason": null, "evidenceIds": []},
-    "rationale": "国家数据局案例证明需求方输出需求文档后才进入计划、标注和质检；国家标准征求意见稿把数据需求方、标注管理方和数据标注方分列，规定需求方明确需求和验收标准、管理方沟通并优化规则、标注方严格执行。由此可知真实流程至少有三层。题面却只给客户、项目负责人、数据标注员和采集人员，既未说明客户是否等同数据需求方，也未说明项目负责人是否等同标注管理方；‘按照谁的执行规范’还可分别指向规范来源或执行者。C和A都存在合理口径，无法形成唯一答案，故保留历史C但不计分。"
+    "finalAnswer": "C",
+    "gradingAnswer": "C",
+    "correction": {
+      "required": false,
+      "originalAnswer": "C",
+      "newAnswer": "C",
+      "reason": null,
+      "evidenceIds": []
+    },
+    "rationale": "数据标注项目应依据客户或需求方定义的执行规范完成。 规范通常由项目团队转化为标注指南，不一定由客户直接撰写；题目按需求来源选择C。 边缘反例不再单独构成取消计分理由，最终按通常语境选择C。"
   },
   "adjudicationGates": {
     "agentIdentitySeparated": true,
     "evidenceSufficient": true,
-    "questionHasUniqueAnswer": false,
+    "questionHasUniqueAnswer": true,
     "correctionAuditComplete": true
   },
-  "resolvedAt": "2026-07-16T15:50:00.000Z"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

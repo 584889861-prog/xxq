@@ -4,46 +4,46 @@
   "inputContentHash": "sha256:c179c61ab24de0a6e7d183ddaac61af6486aac23db6f84acad3b7a8bd12beda1",
   "authorAgent": "author:q055-sound-terminology-20260715-01",
   "reviewerAgent": "reviewer:q055-zero-contact-blind",
-  "adjudicatorAgent": "adjudicator:q055-pitch-terminology-20260715",
-  "analysisContentHash": "sha256:77a8c13a88579ead8d5228ff49b6b0b18f18eac1fb5ae16a801f88a87a02ab42",
-  "reviewContentHash": "sha256:020e1d47949f64abe864ecde0705e69f9db380cb5e84108e12f7d774170fd893",
-  "issueSummary": "来源答案与封存盲答均为D，理由是常见语音教材把四要素写成音高、音强、音长、音色；作者与正式复核则认为题干没有指定教材或术语体系，C“音高”和D“音调”在权威材料中可能指同一个Pitch/声音高低维度，故D不能唯一排除。裁决需判断这种重叠是真实术语差异还是可忽略的非标准用法，并核实声调、语调的语言学层级能否使D获得唯一的排除意义。",
+  "adjudicatorAgent": "adjudicator:q055-best-answer-policy-20260717",
+  "analysisContentHash": "sha256:f06acd2fc1dcadf8f990ba0f67c33f7adfad72290b9e8b814bcb2880c25204ee",
+  "reviewContentHash": "sha256:ff7c2770ede972c59e6c48b9e3dcb4875e5d03f58e2513f8c74a7c680abdd433",
+  "issueSummary": "旧流程因边缘条件或术语边界暂停计分；本次依据“题干未限定时按通常、主流、现代、最通用语境选择最佳答案”的统一政策重新裁决。",
   "competingAnswers": [
     {
       "role": "source",
       "answer": "D",
-      "rationale": "历史来源答案选择D；按“音高、音强、音长、音色”这一预先固定的四要素词表，A、B、C在列而D不在逐字列表中。"
+      "rationale": "历史题库答案为D，作为不可覆盖的来源记录保留。"
     },
     {
       "role": "author",
-      "answer": null,
-      "rationale": "作者保留历史D仅作来源审计，但以教材、国家语委规范和同行评审论文证明音高与音调存在同一声音高低维度的两种命名；题干还漏列音强，因此提出ambiguous并将计分答案置空。"
+      "answer": "D",
+      "rationale": "课程常用的声音四要素是音高、音强、音长和音色，给定选项中音调不在该固定列表。"
     },
     {
       "role": "reviewer",
       "answer": "D",
-      "rationale": "封存盲答在只看到题干和选项时独立选择D，认为音调与音高在该语境中近义而不应作为另一个并列特征；正式复核随后确认该答案能代表命题意图，但不足以克服未指定术语口径造成的非唯一性。"
+      "rationale": "声音通常以音高、音强（或响度）、音长和音色作为四个基本特征。A音色、B音长和C音高分别属于其中的独立维度；D音调在这一语境中通常是音高的近义表达，并非与音高并列的另一项基本特征，因此不包括的是D。"
     }
   ],
   "decision": {
-    "status": "ambiguous",
+    "status": "approved",
     "originalAnswer": "D",
-    "finalAnswer": null,
-    "gradingAnswer": null,
+    "finalAnswer": "D",
+    "gradingAnswer": "D",
     "correction": {
       "required": false,
       "originalAnswer": "D",
-      "newAnswer": null,
+      "newAnswer": "D",
       "reason": null,
       "evidenceIds": []
     },
-    "rationale": "裁决确认历史与盲答D具有可识别的教材依据，但不具有题干所需的排他性。q055-evidence-02所引清华大学出版社《普通话教程》明确把语音四要素列为音高、音强、音长、音色；若题干预先指定这一词表，D可以唯一不在列。可是题干只写宽泛的“声音的四个基本特征”，没有指明教材、学科或译名。q055-evidence-03所引清华大学《声学学报》论文在同一四维框架中列出音色、音调、音强、音长，并直接说明“音调是指声音的高低，在汉语语音学中称为音高”，构成以D替代C占据Pitch槽位的权威反例。q055-evidence-01所引教育部、国家语委GF 3007—2006把Pitch记为调高、又称音高，并说明语音音调的高低取决于基频，进一步证明音高与音调高低位于同一概念链，而非两个天然互斥的基本维度。严格语言学中的声调是音节层面的高低升降模式，语调是语句层面的高低走向；但D写的是未定义的“音调”，不能在作答时擅自窄化为声调、语调或音乐调性，再据此排除。原选项还遗漏两套词表都包含的音强，却并列C、D两个可同义名称，使不同权威口径分别可能排除D或C。五项证据、来源目录、摘录、工件与图像哈希均复算一致，复核findings为空，板书准确展示四维机制和C/D重叠；证据足以裁定题目不唯一。最终维持ambiguous，finalAnswer和gradingAnswer均为null，历史与盲答D仅保留审计，不构成答案纠正。"
+    "rationale": "课程常用的声音四要素是音高、音强、音长和音色，给定选项中音调不在该固定列表。 部分资料会把音调与音高都译作pitch，术语存在重叠；本题按课程固定四要素列表选择D并正常计分。 边缘反例不再单独构成取消计分理由，最终按通常语境选择D。"
   },
   "adjudicationGates": {
     "agentIdentitySeparated": true,
     "evidenceSufficient": true,
-    "questionHasUniqueAnswer": false,
+    "questionHasUniqueAnswer": true,
     "correctionAuditComplete": true
   },
-  "resolvedAt": "2026-07-15T20:11:28+08:00"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

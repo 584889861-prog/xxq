@@ -1,11 +1,11 @@
-Use case: scientific-educational
-Asset type: 人工智能训练师第459题解析板书图，16:9横向课堂黑板
-Primary request: 生成中文教育板书信息图，标题“Embedding 是表示，不是分类结果”。深色黑板背景、清晰粉笔线条与高对比文字，不使用品牌 Logo、水印或装饰性人物；必须是结构化教学图，不是纯文字海报。
-Embedding lookup: 左侧画 Token IDs `[12, 7, 45, 9]`，形状 `(B,L)` → 从可见嵌入矩阵 `E∈R^(V×D)` 按行查表 → 序列向量，形状 `(B,L,D)`。
-Sequence classification: 从序列向量画“整段序列分类”分支：`(B,L,D)` → 聚合模块 `Pooling / Attention / [CLS] / RNN`，旁注“Flatten 仅适合固定长度” → 样本表示 `(B,D′)` → Dense/Linear 分类头 `D′→C` → logits `(B,C)` → Softmax 或 Sigmoid → 类别概率与预测标签。
-Object and token classification: 第二分支“单个对象或逐 Token 分类”：单个 ID → Embedding `(B,D)` → Linear `D→C` → logits `(B,C)`；Token Embedding `(B,L,D)` → 对最后一维应用 Linear `D→C` → Token logits `(B,L,C)` → 逐位置概率与标签。分类头必须清晰可见，禁止把 Embedding 输出直接画成概率。
-Direct semantics: 右侧画“‘直接’到底指什么？”语义判断框。绿色：“直接作为分类器的输入：有条件地可以”；红色：“Embedding 本身就是类别或概率：不可以”；橙色：“序列不聚合就直接得到一个序列标签：通常不可以”。
-Condition matrix: 下方画 A/B 条件矩阵，列为任务粒度、Embedding 形状、是否需要聚合、是否需要分类头、判断。至少四行：单对象分类 `(B,D)`，不需要序列聚合、需要分类头、条件下 A；Token 分类 `(B,L,D)`，不需要样本级聚合、需要逐 Token 分类头、条件下 A；序列级单标签分类 `(B,L,D)`，通常需要聚合和分类头、按常规考试意图 B；声称 Embedding 本身输出概率，错误、B。
-Final conclusion: 醒目标注“题干未说明任务粒度，也未定义‘直接’是否允许分类头，因此答案不唯一：ambiguous。”次级备注“若强制按常规序列分类、且‘直接’表示不经过聚合和分类头理解，则选 B。”
-Definitions: 底部术语栏：Embedding＝把离散 ID 映射为稠密向量；Aggregation＝把一组 Token 向量汇总为样本表示；Classifier Head＝把特征映射为类别 logits；Logits＝未归一化分类分数；Probability＝经过 Softmax/Sigmoid 后的概率。
-Style: 蓝色表示表示学习，黄色表示聚合，紫色表示分类头，红色表示错误语义，绿色表示有条件成立。所有箭头、形状和中文清晰；序列级、单对象、逐 token 三种粒度分开；logits 与 probability 严格区分；16:9移动端缩放仍可读。
+编辑现有图，生成一张1600×1000横向深色粉笔教学板书，主题“Embedding 是特征表示，可以直接送入分类器”。保留Token IDs、嵌入矩阵查表、三种任务粒度、分类头、logits/probability与矩阵，不使用Logo、水印或人物。
+
+顶部主结论必须改为：“原答案 B（错误）→ 修正为 A（正确）｜Embedding向量可直接作为分类器输入特征。”删除“答案不唯一、ambiguous、常规意图B”等旧结论。
+
+左侧：Token IDs [12,7,45,9]，形状(B,L)→从E∈R^(V×D)查表→向量(B,L,D)。明确Embedding＝离散ID到稠密特征表示。
+
+中央分三路：单对象(B,D)→Linear D→C→logits(B,C)；逐Token(B,L,D)→对最后一维Linear→(B,L,C)；序列级(B,L,D)→Pooling/Attention/[CLS]/RNN→样本表示→Linear→(B,C)。三路都显示“Embedding输出可以直接进入后续分类模型”，同时清楚画出分类头。
+
+右侧语义闸门：绿色“直接用于分类＝直接作为分类器输入，A正确”；红色“Embedding自身就是类别/概率＝错误”；橙色“序列单标签通常还要聚合”。强调“直接用于”不等于“无需任何分类头”。
+
+底部A/B判定：A正确绿色高亮；B错误红叉。纠错卡：“原答案B；修正A；Embedding≠logits，但Embedding→分类头是标准分类路径。”术语栏保留Embedding、Aggregation、Classifier Head、Logits、Probability。

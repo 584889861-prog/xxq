@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 217,
+  "inputContentHash": "sha256:80ffdfc20c80b4dab8e2d9a692c2f6eb64503d058a6ca89806a1eb7f03e3882e",
+  "authorAgent": "author:q217-annotator-qualities",
+  "reviewerAgent": "reviewer:q217-blind",
+  "reviewedContentHash": "sha256:ae77bb887e00dab795ebdf81c331e1cb38f64aaf26497636ac545146770dfbdc",
+  "independentAnswerDocumentHash": "sha256:325f3a878f5ab443c2945d9f063cb4bf0bc459414cbf10168066d770d7b7ebd3",
+  "independentAnswer": "C",
+  "authorProposedAnswer": "C",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "AI 500题库、作者稿与封存盲答均绑定第217题输入哈希。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "题号、题干、题型、全部选项和历史答案已逐项核对。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者与封存盲审复核身份不同，盲审声明未读取作者分析。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "全部选项均有结论和具体理由，最佳计分答案为C。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "专业名词均包含定义、机制、边界与关联概念。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "证据均登记来源ID、HTTPS URL、定位、短摘录、哈希、获取时间与使用边界。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "证据支持核心事实；教材化概括和非标准原句均已明确限制使用边界。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书概念绑定到可见实体、流程、关系、对比和箭头，不是文字海报。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "源图sha256:6046414da2df1453a454591d7655d4f5fcc3359445e6c0c3bfc2ffb930d29a4a与WebPsha256:13f642c6b994d0f7a6c83713056de701582c195bf4ecdbe795487218d3c6aaf0均已实算并匹配声明。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "板书显示最佳答案C、正常计分，并在需要时同屏展示不完美提示。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "历史答案、作者答案、封存盲答与计分答案均为C。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "当前结论维持历史答案，correction.required=false且未伪造纠错原因或证据。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "内容仅含教学知识、受限HTTPS来源和仓库相对路径，无HTML、秘密信息或不安全载荷。"
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "code": "PATIENCE_ABSOLUTE_WORDING_CAVEAT",
+      "message": "B的“才能”不是严格可证明的必要条件，但通常职业素质题将其理解为强调耐心的重要性。",
+      "requiredAction": "在selectionCaveat和板书中保留措辞边界，继续按C正常计分。"
+    }
+  ],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "C",
+    "reason": "普通数据标注员基础素质口径下，C是最佳错误项；B的“才能”措辞略强已作为不完美提示，不取消计分。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-17T20:33:00+08:00"
+}

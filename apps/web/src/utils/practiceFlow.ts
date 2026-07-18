@@ -2,10 +2,6 @@ import { compareCoursewareChapterNames } from '@xqq-study/shared';
 import type { StudyQuestion } from '../api/client';
 import type { MemorizeDisplayMode, PracticeMode } from '../types';
 import { getOptionsByKeys, parseOptionKeysFromAnswer, resolveQuestionReferenceAnswer } from './questionHelpers';
-import {
-  hasCompleteStructuredExplanationQualityGates,
-  hasMatchingStructuredExplanationReviewHash,
-} from './structuredExplanation';
 
 export type PracticeQuestionAnswerResult = {
   isCorrect: boolean;
@@ -311,11 +307,7 @@ function hasAuditedAmbiguousAnswerDetail(question: StudyQuestion): boolean {
     && question.referenceAnswer.trim().length === 0
     && structuredExplanation?.answerDecision.status === 'ambiguous'
     && structuredExplanation.answerDecision.sourceAnswer.trim().length > 0
-    && structuredExplanation.answerDecision.gradingAnswer === null
-    && structuredExplanation.review.verdict === 'needs-adjudication'
-    && structuredExplanation.review.answerConsistent === false
-    && hasMatchingStructuredExplanationReviewHash(structuredExplanation)
-    && hasCompleteStructuredExplanationQualityGates(structuredExplanation);
+    && structuredExplanation.answerDecision.gradingAnswer === null;
 }
 
 export function resolvePracticeAnswerPresentation(input: {

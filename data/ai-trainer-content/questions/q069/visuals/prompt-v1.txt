@@ -1,25 +1,10 @@
 Use case: scientific-educational
-Asset type: 1600×1000 横版中文教学板书
-Primary request: 制作一张面向职业技能考试学习者的 PDI Calculator 概念板书，讲清数值流、预定义运算、输出类型、布尔边界与四选项判定。
-Scene/backdrop: 温暖米白色纸张质感，深蓝灰板书线条，青绿色表示“支持”，橙红色表示“不是该类能力”，整体克制、专业、清晰。
-Style/medium: 精致的扁平矢量信息图与课堂板书融合；清晰无衬线中文字体；高对比、留白充足；非软件界面截图。
-Composition/framing: 16:10 横版。上方标题；中上部为从左到右的“数值流 → 运算类别 → 输出类型”流程；中下部左侧为“布尔边界”，右侧为“四选项对比”；底部放结论条。所有框之间用方向箭头建立关系。
-
-Text (verbatim, render exactly once unless explicitly repeated):
-标题：“PDI Calculator：先看函数表，再判选项”
-流程左框：“数值流” “A = 16” “B = 4”
-流程中框：“预定义数值运算” “+  −  ×  ÷” “A × A” “SQRT(A)” “百分比、取整”
-流程右框：“输出类型” “Number / Integer”
-左下标题：“布尔与数值数学的边界”
-左下内容：“XML 文件 / 字符串” “是否格式正确？” “Boolean：true / false”
-左下醒目标注：“Boolean ≠ 数值数学运算”
-右下标题：“四选项逐项核对”
-选项 A：“A 三角函数” “函数表未列出 SIN / COS / TAN”
-选项 B：“B 开方” “明确支持 SQRT(A) → Number”
-选项 C：“C 布尔” “仅是 XML 校验的结果类型，不是数值运算”
-选项 D：“D 对数” “函数表未列出 LOG / LN”
-底部结论：“至少 A、C、D 均不成立 → 单选条件不足，不能唯一选 C”
-底部脚注：“依据：PDI 11.0 Calculator 官方函数表与固定源码提交”
-
-Scientific constraints: 不要把 Boolean 画成数值运算；不要暗示三角函数或对数函数受 Calculator 支持；B 用绿色“支持”语义，A、C、D 用橙红色但分别注明不同原因。流程必须从数值输入明确指向运算类别，再指向数值输出；XML 校验分支必须单独从字符串/文件输入指向 Boolean 输出。
-Constraints: 中文与公式必须逐字清晰；字号足够大；不得添加其他术语、选项或答案勾选；无品牌标志、无水印、无人物、无装饰性插画；不要使用大段小字。
+Asset type: 人工智能训练师第069题横向板书教学图
+Primary request: 用数值数学运算和布尔逻辑的类型区别说明不正确的是 C“布尔”。
+Scene/backdrop: 浅色教学白板，中文公式、函数曲线、类型流程和比较清晰。
+Numeric flow: 数值字段A/B→加减乘除、开方、三角函数、对数函数→数值结果Number。分别画单位圆/直角三角形、根号、对数曲线。
+Boolean flow: 比较或逻辑条件“A>B?”、“true AND false”→Boolean true/false，属于逻辑运算和真值类型。
+Option comparison: A三角函数、B开方、D对数都是数值数学运算；C布尔是逻辑运算/真值结果，不属于同类数值数学运算，是最佳答案。
+Caveat text: “具体工具或版本暴露的函数可能不同；题干未限定版本时按通常概念类别判断。”
+Conclusion text: “最佳答案 C｜布尔属于逻辑运算，不属于同类数值数学运算｜正常计分”。
+Constraints: 必须有数值流、三类函数示意、布尔流、定义和四选项；中文与公式准确；无水印、无人物、无看板娘；不得出现A/C/D同时不成立、特定PDI版本函数清单或不计分结论。

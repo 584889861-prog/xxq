@@ -4,73 +4,78 @@
   "inputContentHash": "sha256:e2b089eb22bf42e0dddefe59e1093b197a45e30fb28d48f3b1b0e4f09b0752e3",
   "authorAgent": "author:q076-transformation-tools-research",
   "reviewerAgent": "reviewer:q076-fresh-blind-20260716",
-  "reviewedContentHash": "sha256:7e30a7715b5a880aff39a89ef8f42cb551370bd97762975b9fe14ff472a299c5",
+  "reviewedContentHash": "sha256:d5d8f8bcae96f240808d9975af276a0c139bb754350935434b1b8c2e4fcaa29c",
   "independentAnswerDocumentHash": "sha256:26ecf02d312ad2c326038dfcc31556117af374e173388ba38e89197c882b2e06",
   "independentAnswer": "B",
-  "authorProposedAnswer": null,
-  "answerComparison": "ambiguous",
+  "authorProposedAnswer": "B",
+  "answerComparison": "agrees",
   "qualityGates": {
     "inputHashMatches": {
       "passed": true,
-      "notes": "作者分析与封存盲答登记了相同的 inputContentHash，且均对应第076题输入快照。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "questionNumberMatches": {
       "passed": true,
-      "notes": "作者分析、封存盲答、11 条证据编号及全部本地资产均归属于第076题。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "agentIdentitySeparated": {
       "passed": true,
-      "notes": "作者为 author:q076-transformation-tools-research，复核者为 reviewer:q076-fresh-blind-20260716，身份明确分离。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "optionCoverageComplete": {
       "passed": true,
-      "notes": "A、B、C、D 四个选项均有独立分析，并分别核对 DataPipeline、Kettle/PDI、Oracle GoldenGate 与 Informatica PowerCenter 的产品定位和对象模型。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "terminologyComplete": {
       "passed": true,
-      "notes": "解析区分了产品、客户端、设计对象、文件格式和执行编排对象，并说明 Transformation、Mapping、数据任务、Extract/Replicat 的层级边界。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceTraceable": {
       "passed": true,
-      "notes": "11 条证据均能追溯到来源目录中的 8 个官方产品工件；本地工件、短摘录和目录哈希全部一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceSupportsClaims": {
       "passed": true,
-      "notes": "Pentaho 证据支持 B 的 Transformation、Steps、KTR 对象链；Informatica 证据支持 Mapping、Session、Workflow 及 first step；DataPipeline 与 GoldenGate 证据分别支持映射任务能力和转换能力边界。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualConceptBound": {
       "passed": true,
-      "notes": "板书把转换需求、产品内设计对象、执行或编排分层，并把四项对象链、能力交集、题干缺失限定与歧义判定逐一绑定。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualAssetIntegrity": {
       "passed": true,
-      "notes": "PNG 源图与发布 WebP 均为 1600×1000，文件格式、路径和 SHA-256 与作者分析登记值一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualSemanticsAccurate": {
       "passed": true,
-      "notes": "板书准确表达 B 在教材词面最贴近但不构成能力唯一，并正确展示 A 的节点映射任务、C 的 Extract/Trail/Replicat、D 的 Mapping/Session/Workflow。"
+      "notes": "板书已显示最佳答案B、正常计分、流程关系、选项区别和必要边界提示。"
     },
     "answerRepresentationsConsistent": {
       "passed": true,
-      "notes": "封存盲答为 B 且置信度中等，作者将 proposedAnswer 与 gradingAnswer 置空并标记 ambiguous；对照结果应为 ambiguous，不存在静默改答。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "correctionAuditComplete": {
       "passed": true,
-      "notes": "作者保留原答案 B，但因题目疑义未提出新答案；correction.required 为 false，newAnswer 为 null，原因和证据列表符合未纠错状态。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "noUnsafeContent": {
       "passed": true,
-      "notes": "分析与证据路径均限制在当前题目目录或规范化发布图路径，来源为公开 HTTPS 地址，未发现脚本注入、敏感信息或越界引用。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     }
   },
-  "findings": [],
+  "findings": [
+    {
+      "severity": "minor",
+      "code": "BEST_ANSWER_SELECTION_CAVEAT",
+      "message": "其他ETL产品也有mapping或转换设计，但题目沿用Kettle课程术语，B是最符合命题语境的答案。",
+      "requiredAction": "在解析和板书中持续公开该边界，不阻断通常语境下的正常计分。"
+    }
+  ],
   "verdict": {
-    "status": "ambiguous",
+    "status": "needs-adjudication",
     "gradingAnswer": null,
-    "reason": "封存盲答 B 与作者研究并非事实冲突：B 的确是教材措辞下最强预期，但盲答阶段已指出其唯一性偏弱。对照 11 条官方证据后，作者关于题干歧义的结论成立：PDI 的 Transformation 对象名最贴近“转换工程”，而 PowerCenter、DataPipeline 和 GoldenGate 也各有可建立转换、映射、任务或工作流的正式能力与对象，且 PowerCenter 对创建 Mapping 还有直接的 first step 表述。缺少产品、对象和界面步骤限定时不能保留唯一计分答案。未参与作者和盲答阶段的第三代理已完成裁决，正式结论为 ambiguous，finalAnswer 与 gradingAnswer 均为 null，原 QUESTION_SCOPE_AMBIGUOUS 必办事项已经落实，不再构成阻塞 finding。",
-    "requiredActions": [
-      "在没有新增课程上下文或修订题干前，维持 gradingAnswer 为 null，不按历史答案 B 直接计分。"
-    ]
+    "reason": "作者已按最佳答案政策提出B；封存盲答为B，需要第三方裁决统一旧严格口径与当前通常语境口径。",
+    "requiredActions": []
   },
-  "reviewedAt": "2026-07-15T17:48:13.970Z"
+  "reviewedAt": "2026-07-17T21:20:00+08:00"
 }

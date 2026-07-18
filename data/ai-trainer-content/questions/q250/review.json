@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 250,
+  "inputContentHash": "sha256:ec5784c7b963832e507378e8e603d42c2e086b9368a8f919d56f2cecf62ec0de",
+  "authorAgent": "author:q250-ai-commercial-value",
+  "reviewerAgent": "reviewer:q250-blind-agent",
+  "reviewedContentHash": "sha256:bc474697c7a8ac33ca1db8cdb89ec257545e57995a72d4758c53ee7e2e360b80",
+  "independentAnswerDocumentHash": "sha256:5cdecfb1970376ec62262eeadf35a4f19f3c174fc898e2886e125f2944e46f2d",
+  "independentAnswer": "A",
+  "authorProposedAnswer": "A",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "作者解析与封存盲答均绑定第250题修订后的同一输入哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "金融6000、零售4200、医疗4000、汽车5000亿元四项与原题一致。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "独立盲答在未读取作者解析的前提下选择A，作者与复核身份分离。"},
+    "optionCoverageComplete": {"passed": true, "notes": "A按场景词替换判断，B/C/D按行业、场景、金额和价值类型逐项核对。"},
+    "terminologyComplete": {"passed": true, "notes": "商业价值估算、降本、增益、风险控制、资产配置、智能投顾、智能交易、推荐、预测和辅助诊断均有四要素说明。"},
+    "evidenceTraceable": {"passed": true, "notes": "四项均定位至同一白皮书物理第14页，摘录、哈希、用途边界和来源目录完整。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "白皮书原词直接证明A将风险控制/智能投顾替换为风险评估/智能交易，B/C/D与来源一致。"},
+    "visualConceptBound": {"passed": true, "notes": "四行业卡、A项放大镜对照、B/C/D核对表和2017至2030估算时间线均与解析绑定。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "最终源图sha256:a390a0573632f7e20c9c2f46aa2926819c158fdb5aaa1331b6e61b00abfce8c1与WebP sha256:bc954dc18f5822eced68b8fd086d3b3106993d7b65f028dc3ac80b4f12e1d015匹配。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "独立复核发现的‘市场规模’误称已全部改为商业价值口径；四组金额、A项术语差异和预测边界保持正确。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "原答案、作者答案、独立答案、板书和计分答案均为A。"},
+    "correctionAuditComplete": {"passed": true, "notes": "答案未修正，correction.required=false；无需要披露的原答案变更。"},
+    "noUnsafeContent": {"passed": true, "notes": "行业流程和金额均为公开报告的合成教学示意，不含个人、账户或真实交易数据。"}
+  },
+  "findings": [],
+  "verdict": {"status": "approved", "gradingAnswer": "A", "reason": "A保留金额却替换了报告中的两个金融场景词，是唯一与白皮书对应关系不一致的选项。", "requiredActions": []},
+  "reviewedAt": "2026-07-18T08:30:00+08:00"
+}

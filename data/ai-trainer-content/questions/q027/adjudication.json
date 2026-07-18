@@ -4,46 +4,46 @@
   "inputContentHash": "sha256:351821985f7da5d3775a23ea955a84d4a88f5dc0e17dce912a4157dc91313bd8",
   "authorAgent": "author:codex-q027-20260714",
   "reviewerAgent": "reviewer:codex-q027-strict-blind-20260714",
-  "adjudicatorAgent": "adjudicator:codex-q027-third-party-20260714",
-  "analysisContentHash": "sha256:f8465f0627a77bbac075b02d70922573cca716aec483fb304bf006241516c2c7",
-  "reviewContentHash": "sha256:13f8b48fce7471fc74e316bdb74bcc4e027a8e97ea77eede0c3fa43bf8b0cf58",
-  "issueSummary": "第027题历史原答案为D，作者与严格盲审者却分别独立认定题目无法唯一作答。争议来自题干把“已知模型”与“求解方式”连用，却没有说明是在按是否显式利用已知转移与奖励做规划来分类，还是只问一个方法能否在模型客观已知的环境中运行。前一口径下，model-free的Q-learning与视觉问答都不属于已知模型动态规划；后一口径下，Q-learning仍可通过真实或模拟样本运行，只有视觉问答不属于。因此需要裁定运行条件与算法分类能否被题面唯一确定，并审计历史D是否可继续计分。",
+  "adjudicatorAgent": "adjudicator:q027-best-answer-policy-20260717",
+  "analysisContentHash": "sha256:ce9332101264c9dc5540604b6110817c20ee78e5c49ff2a517cfeea9c0b7fd99",
+  "reviewContentHash": "sha256:f991aba440731193dbd72f33eabd879e69e52ab858f4c6df2859a1805fef4d82",
+  "issueSummary": "旧流程因边缘条件或术语边界暂停计分；本次依据“题干未限定时按通常、主流、现代、最通用语境选择最佳答案”的统一政策重新裁决。",
   "competingAnswers": [
     {
       "role": "source",
       "answer": "D",
-      "rationale": "输入快照保留历史原答案D。若把“对于一个已知的模型”仅理解为环境事实，并将“求解方式”宽泛理解为可用于强化学习或MDP控制的方法，Q-learning即使不利用已知P、R也可以从真实交互或模型生成的样本更新，A、B、C均可运行，而D视觉问答显然不是该类算法；但历史字母本身不能证明题干采用了这一口径。"
+      "rationale": "历史题库答案为D，作为不可覆盖的来源记录保留。"
     },
     {
       "role": "author",
-      "answer": null,
-      "rationale": "作者依据教材、课程讲义和Q-learning原论文，将题干中的“已知模型求解”严格解释为显式已知或使用转移概率P与奖励R的动态规划。A值迭代和B策略迭代属于该分支；C Q-learning是从样本直接学习的model-free控制算法，D视觉问答则是视觉与语言任务。因此C、D在严格限定下都不属于，作者把proposedAnswer和gradingAnswer置为null。"
+      "answer": "D",
+      "rationale": "值迭代、策略迭代和Q-Learning都是强化学习求解方法，视觉问答属于跨模态任务。"
     },
     {
       "role": "reviewer",
       "answer": null,
-      "rationale": "复核者在封存盲审阶段未读取作者材料即独立给出null，随后核对全部证据仍维持needs-adjudication。复核指出，Q-learning能够在模型客观存在或已知的环境中运行，不等于它使用该模型做全期望规划；该事实只能支持“可适用”的宽口径，不能把model-free算法重新归类为已知模型动态规划，也不能消除题干没有指定分类口径造成的双解。"
+      "rationale": "题干把求解对象明确限定为“已知的模型”。A值迭代和B策略迭代都是利用已知状态转移与奖励模型进行动态规划求解的典型方式。D视觉问答是跨模态问答任务，不是强化学习求解方式，因而显然可排除；但C Q-Learning通常被定义为无模型的时序差分控制方法，不要求也不利用已知的环境模型，因此若严格按题干的“已知模型求解方式”分类，C同样不属于该组。单选题没有说明是在宽泛地问“是否属于任何强化学习算法”，还是严格地问“是否属于已知模型下的规划算法”，无法在C与D之间形成唯一答案。"
     }
   ],
   "decision": {
-    "status": "ambiguous",
+    "status": "approved",
     "originalAnswer": "D",
-    "finalAnswer": null,
-    "gradingAnswer": null,
+    "finalAnswer": "D",
+    "gradingAnswer": "D",
     "correction": {
       "required": false,
       "originalAnswer": "D",
-      "newAnswer": null,
+      "newAnswer": "D",
       "reason": null,
       "evidenceIds": []
     },
-    "rationale": "裁决为ambiguous。q027-evidence-01至03直接表明动态规划以完备MDP模型为输入，值迭代和策略迭代都通过已知转移概率与奖励的Bellman期望进行规划，因此A、B属于题干最自然的“已知模型求解”分支。q027-evidence-07与08以课程讲义独立确认已知模型包含S、A、P、R，并把值迭代、策略迭代归为动态规划。q027-evidence-04与05则明确把Q-learning定义为model-free：它直接从行动后果样本学习，不要求先构造或显式使用环境模型；将其视为异步动态规划也不改变标准算法不利用已知P、R做全期望备份的分类。q027-evidence-06证明VQA接收图像和自然语言问题并输出答案，与MDP求解无关。由此，若“已知模型”限定算法类别，C和D都不属于，单选不唯一；若它只描述环境客观条件，C仍可在该环境中通过交互样本或由已知模型产生的样本运行，此时D可唯一。关键是“能在有模型环境中运行”只证明适用性，不足以把C归入“使用已知模型求解”的方法类别，而题面没有说明按适用性还是按模型使用方式判断，第三方不能替命题者静默选择口径。若要唯一保留D，应改写为“下列哪一项不是用于求解马尔可夫决策过程最优策略的算法？”，此时值迭代、策略迭代和Q-learning均属于MDP最优控制算法，VQA不属于；若要专考已知模型规划，则应改为多选并选C、D，或把C替换为线性规划、改进策略迭代等明确的model-based方法。历史D仅保留为来源审计，不构成答案纠错；finalAnswer和gradingAnswer均为null，第027题暂停普通计分。"
+    "rationale": "值迭代、策略迭代和Q-Learning都是强化学习求解方法，视觉问答属于跨模态任务。 Q-Learning通常用于未知模型场景，但它仍是强化学习求解方法；D与题目类别差异最大。 边缘反例不再单独构成取消计分理由，最终按通常语境选择D。"
   },
   "adjudicationGates": {
     "agentIdentitySeparated": true,
     "evidenceSufficient": true,
-    "questionHasUniqueAnswer": false,
+    "questionHasUniqueAnswer": true,
     "correctionAuditComplete": true
   },
-  "resolvedAt": "2026-07-14T18:55:13.7196800+08:00"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

@@ -1,0 +1,326 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 232,
+  "inputContentHash": "sha256:b3c6736db57219d4f83e48baf7f5a49aeeadb502758d904ed249484493faa675",
+  "authorAgent": "author:q232-image-processing-foundation",
+  "reviewerAgent": "reviewer:q232-blind-agent",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "A",
+  "authorAnswer": "A",
+  "reviewerAnswer": "A",
+  "finalAnswer": "A",
+  "gradingAnswer": "A",
+  "correction": {
+    "required": false,
+    "originalAnswer": "A",
+    "newAnswer": "A",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "selectionCaveat": "B、C、D都可能与计算机视觉有关；单选题问的是直接提供图像处理方法与工具的学科，按通常课程体系应选A。",
+  "classification": {
+    "chapter": "机器学习与计算机视觉",
+    "knowledgePoint": "数字图像处理与计算机视觉的基础关系",
+    "secondaryChapter": "成像、像素处理、视觉理解与图形生成",
+    "difficulty": "容易",
+    "tags": [
+      "数字图像处理",
+      "计算机视觉",
+      "计算机图形学",
+      "成像",
+      "滤波",
+      "分割",
+      "视觉理解"
+    ]
+  },
+  "explanation": {
+    "examPoint": "区分三个方向：图像处理把像素变得更可用，计算机视觉从像素理解世界，计算机绘图从模型生成图像。",
+    "reasoningSteps": [
+      "现实场景的光经过镜头与传感器形成采样、量化后的数字图像，计算机拿到的是像素矩阵。",
+      "数字图像处理提供去噪、增强、缩放、重采样、卷积滤波、边缘提取和区域分割等方法，直接操作像素或低层特征。",
+      "处理后的图像或特征进入视觉模型，进一步输出类别、目标位置、像素区域和对象关系，实现语义理解。",
+      "B美术学关注构图、色彩、审美和视觉表达，可影响数据和界面设计，但不是题干所指算法工具箱。",
+      "C计算机绘图或图形学常从几何模型、材质、灯光和相机参数渲染生成图像，主方向与从图像理解场景相反。",
+      "D物理学中的光学和传感器理论解释图像怎样形成，是成像基础，但题干直接问图像处理方法与工具，A最准确。"
+    ],
+    "terminology": [
+      {
+        "term": "数字图像处理",
+        "definition": "使用计算方法对数字图像进行获取、增强、恢复、变换、分析或压缩的技术领域。",
+        "mechanism": "把图像表示为像素矩阵，通过滤波、几何变换、频域变换、形态学和分割等运算改变图像或提取特征。",
+        "boundary": "图像处理常输出另一幅图像或低层特征；输出对象类别、场景关系和行动决策通常进入计算机视觉层。",
+        "relatedConcepts": [
+          "像素",
+          "滤波",
+          "傅里叶变换",
+          "形态学"
+        ]
+      },
+      {
+        "term": "计算机视觉",
+        "definition": "使计算机从图像或视频中获取结构化信息并理解场景的人工智能领域。",
+        "mechanism": "结合图像处理、机器学习和几何方法，完成分类、检测、分割、跟踪、重建和关系理解。",
+        "boundary": "计算机视觉不只是把图变清楚，而是要产生对对象、位置、区域或世界状态有意义的输出。",
+        "relatedConcepts": [
+          "图像分类",
+          "目标检测",
+          "语义分割",
+          "三维重建"
+        ]
+      },
+      {
+        "term": "采样与量化",
+        "definition": "把连续空间和连续强度的成像信号变成离散像素位置与有限数值的过程。",
+        "mechanism": "采样决定空间网格，量化把亮度或颜色映射到有限级别，例如8位通道的0到255。",
+        "boundary": "采样不足会混叠，量化级数不足会出现色带；放大不能凭空恢复丢失的真实细节。",
+        "relatedConcepts": [
+          "分辨率",
+          "位深",
+          "混叠",
+          "动态范围"
+        ]
+      },
+      {
+        "term": "卷积滤波",
+        "definition": "用局部核在图像上滑动，对邻域像素加权组合的基础图像处理运算。",
+        "mechanism": "不同核可实现平滑、锐化、边缘响应和特征提取，深度网络中的卷积核还可通过训练学习。",
+        "boundary": "滤波结果取决于核、边界处理和噪声模型；过度平滑会丢失边缘，过度锐化会放大噪声。",
+        "relatedConcepts": [
+          "卷积核",
+          "高斯滤波",
+          "图像梯度",
+          "CNN"
+        ]
+      },
+      {
+        "term": "计算机图形学/计算机绘图",
+        "definition": "依据几何模型、材质、光照和相机参数合成或渲染图像的技术领域。",
+        "mechanism": "把三维场景投影到二维平面，计算可见性、光照、纹理和像素颜色。",
+        "boundary": "图形学主链是模型到图像，视觉主链是图像到模型或语义；二者在可微渲染等现代方法中也可结合。",
+        "relatedConcepts": [
+          "三维模型",
+          "渲染",
+          "材质",
+          "光照"
+        ]
+      },
+      {
+        "term": "图像形成",
+        "definition": "真实场景的光经过物体反射、传播、镜头投影和传感器响应形成数字图像的过程。",
+        "mechanism": "物理光学、相机几何、曝光和传感器共同决定像素观测。",
+        "boundary": "成像模型解释像素从哪里来，但不等于所有后续增强、滤波和视觉理解算法。",
+        "relatedConcepts": [
+          "光学",
+          "镜头",
+          "传感器",
+          "相机模型"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "correct",
+        "reason": "数字图像处理直接提供采样、增强、去噪、缩放、滤波和分割等处理图像的方法与工具。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "美术学与构图、色彩和视觉表达有关，但不是计算机视觉算法中直接的数字图像处理工具来源。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "计算机绘图主要从模型、材质和光照生成图像，方向通常是模型→图像，不是题干所问的图像处理方法体系。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "物理学提供光学和成像原理，是重要基础支撑；题干明确问图像处理方法与工具，A更直接准确。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "图像采集",
+      "采样量化",
+      "去噪",
+      "图像增强",
+      "重采样",
+      "卷积",
+      "傅里叶分析",
+      "边缘检测",
+      "图像分割",
+      "三维重建"
+    ],
+    "commonPitfalls": [
+      "把图像处理和计算机视觉完全等同，忽略前者偏像素操作、后者偏语义理解。",
+      "把计算机绘图理解为用电脑编辑图片，忽略图形学的模型到图像方向。",
+      "因为相机依赖光学就选物理学，忽略题干的限定“图像处理的方法与工具”。",
+      "认为去噪、增强一定提高识别效果，忽略过度处理会损失真实特征。",
+      "混淆采样分辨率、像素尺寸和显示分辨率。"
+    ],
+    "memoryAid": "物理解释光怎样成像，图像处理把像素处理好，视觉再从像素看懂世界。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q232-evidence-01",
+      "sourceId": "mit-visionbook-image-processing-q232",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://visionbook.mit.edu/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "About this Book"
+      },
+      "excerpt": "This book covers foundational topics within computer vision, with an image processing and machine learning perspective.",
+      "excerptSha256": "sha256:55b57197ea38f454bdb6875e67a975f4150418b94ed472f7ad64f57e2a22769e",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T05:20:00+08:00",
+      "usageBoundary": "MIT教材证明图像处理是视觉基础视角之一，不表示其他相关学科没有贡献。",
+      "supportsClaims": [
+        "数字图像处理是计算机视觉基础",
+        "A与题干直接对应"
+      ]
+    },
+    {
+      "evidenceId": "q232-evidence-02",
+      "sourceId": "mit-visionbook-image-processing-q232",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://visionbook.mit.edu/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Structure of the Book"
+      },
+      "excerpt": "Part IV provides an introduction to signal and image processing, which is foundational to computer vision.",
+      "excerptSha256": "sha256:5f6e39018685b6100ee75c7555e432d9d0f1d2ba26f906e22e456171dc951536",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T05:20:00+08:00",
+      "usageBoundary": "该结构说明用于学科关系，不把所有视觉算法都缩减为传统滤波。",
+      "supportsClaims": [
+        "信号与图像处理为视觉提供基础",
+        "A是唯一直接方法工具来源"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "从场景到语义",
+        "teachingPurpose": "建立成像、像素处理、视觉模型和语义输出的层级。",
+        "visualElement": "真实场景→镜头传感器→像素矩阵→处理工具箱→视觉模型→分类/检测/分割的主链。"
+      },
+      {
+        "concept": "图像处理工具箱",
+        "teachingPurpose": "把抽象方法落到前后可见的像素变化。",
+        "visualElement": "采样量化、去噪、增强、重采样、卷积滤波和边缘/区域分割六张对比卡。"
+      },
+      {
+        "concept": "四学科边界",
+        "teachingPurpose": "理解A直接、B/C/D相关但不最匹配。",
+        "visualElement": "右侧A/B/C/D输入输出关系与方向对照。"
+      },
+      {
+        "concept": "处理、视觉与绘图方向",
+        "teachingPurpose": "避免把像素操作、语义理解和图像生成混为一谈。",
+        "visualElement": "底部像素→像素/特征、像素→语义、模型→图像三条流程。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://visionbook.mit.edu/part_foundation_image_processing.html",
+          "decision": "rejected",
+          "reason": "MIT教材能证明基础关系，但没有同时覆盖本题四选项和三种输入输出方向。"
+        }
+      ],
+      "rejectionSummary": "MIT开放教材承担学科关系证据，另生成从成像到视觉理解、六类处理工具和四选项边界的原创板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q232/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q232/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:e34169ca1bab6e5ff8f163f6cc40375196880f4e9bc977014f210843c2373575",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "hierarchy",
+        "entities",
+        "data-relationship",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q232-teaching.webp",
+    "publishedWebpSha256": "sha256:22f4b2a657fedf741f020cdd1955687ee72f52be1b0fd1fcea9b562d7e15e2d5",
+    "instructionalSummary": "用场景到语义的层级、图像处理工具箱和三种方向对比，说明A直接提供方法与工具。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "题库输入、作者稿和封存盲答均绑定第232题哈希。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "题号、题干及A数字图像处理、B美术学、C计算机绘图、D物理学均核对。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者与封存盲答身份分离，第二轮代理独立检查任务方向。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A直接方法工具与B/C/D相关但不最匹配的边界全部说明。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "图像处理、视觉、采样量化、卷积、图形学和图像形成均有完整四维解释。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "MIT开放教材来源有目录记录、章节、短摘录、哈希和使用边界。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "MIT教材直接称信号与图像处理是计算机视觉基础，足以支持A。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "从成像到语义、六类工具、四学科边界和三种任务方向均绑定图形。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "源图sha256:e34169ca1bab6e5ff8f163f6cc40375196880f4e9bc977014f210843c2373575与WebP sha256:22f4b2a657fedf741f020cdd1955687ee72f52be1b0fd1fcea9b562d7e15e2d5匹配。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "像素→像素/特征、像素→语义、模型→图像三条箭头及A高亮经独立复核正确。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "原答案、作者答案、盲答、板书和计分答案均为A。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "维持原答案A，correction.required=false；B/C/D贡献以边界说明处理。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "内容只含公开教学知识与示例图，不包含隐私或内部信息。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:612528bb96c05693af4fc2ad774d9f3706b02a0afb5f51be57357a54dc9f1218",
+    "independentAnswerContentHash": "sha256:cc11ddac0f4c098b5a3050f170698312cb72c14bee1066cabd03f137234377dc",
+    "reviewContentHash": "sha256:39186f2c2253cfee6837c410212788357030e2d464881ae19c3524524d335557",
+    "reviewedContentHash": "sha256:612528bb96c05693af4fc2ad774d9f3706b02a0afb5f51be57357a54dc9f1218",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-18T05:45:00+08:00"
+}

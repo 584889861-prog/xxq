@@ -4,46 +4,55 @@
   "inputContentHash": "sha256:2d152740cbe2e0bc6a63cb9119ec81b1c525499bc94b2f45bc9c65087523c231",
   "authorAgent": "author:q459_embedding_20260714",
   "reviewerAgent": "reviewer:q459_blind_20260714",
-  "adjudicatorAgent": "adjudicator:q459_20260714",
-  "analysisContentHash": "sha256:88f7ba9ad45ac506a59c7b5100c9a475c41c69e3568408b76ab82a5b6e4d46f9",
-  "reviewContentHash": "sha256:c2fcc5a284669bdf805705efcf81978202d02128050050d06a8c72455994143f",
-  "issueSummary": "封存原答案为 B，作者与盲审者均未给出唯一计分答案。争议在于：Embedding 输出是表示向量而非 logits 或 probability；对单对象分类或逐 token 分类，该表示可以直接进入 Linear 分类头，对序列单标签分类则通常需要先聚合再接分类头。题干既未限定任务粒度，也未定义‘直接’是否允许分类头，不能为了沿用原答案 B 而强制补入常规序列单标签分类这一前提。",
+  "adjudicatorAgent": "adjudicator:q459-best-answer-policy-20260717",
+  "analysisContentHash": "sha256:a7bdb24786e10a1abdb05efae0a72cc26a5d051af61967a669753eb074120f60",
+  "reviewContentHash": "sha256:0098c239a0d5f539a66425a8435f3b74fe6ffb12c4e8dd2f3adda78ac4d33519",
+  "issueSummary": "旧流程因边缘条件或术语边界暂停计分；本次依据“题干未限定时按通常、主流、现代、最通用语境选择最佳答案”的统一政策重新裁决。",
   "competingAnswers": [
     {
       "role": "source",
       "answer": "B",
-      "rationale": "不可变输入只登记 B‘错误’为原答案，没有提供逐题官方解析。B 可以对应两种未明说的理解：把‘直接’解释为 Embedding 无需分类头便完成分类，或默认题目讨论整段序列的单标签分类；但题干本身没有写入这两个限制，来源线索也不能补足它们。"
+      "rationale": "历史题库答案为B，作为不可覆盖的来源记录保留。"
     },
     {
       "role": "author",
-      "answer": null,
-      "rationale": "作者认为，Embedding 本身不产生类别、logits 或概率；但若‘直接用于’表示直接作为分类头的特征输入，则单对象的 (B,D) 表示和逐 token 的 (B,L,D) 表示都可以直接进入 Linear。只有在序列单标签分类，或把‘直接’理解为不允许任何分类头时，B 才成立，因此作者将 proposedAnswer 与 gradingAnswer 置空。"
+      "answer": "A",
+      "rationale": "Embedding输出的向量可直接作为分类器的输入特征，再连接线性层或其他分类头完成分类。"
     },
     {
       "role": "reviewer",
       "answer": null,
-      "rationale": "盲审者独立确认三类任务的形状和语义不同：单对象可以由 (B,D) 经分类头得到 (B,C)，逐 token 可以由 (B,L,D) 经最后一维线性变换得到 (B,L,C)，整段序列单标签分类则通常先形成样本级表示。由于题干没有选择任务粒度，也没有定义‘直接’，盲审者无法唯一选择 A 或 B。"
+      "rationale": "Embedding层的标准作用是把离散索引映射为固定维度的稠密向量；这些数值通常是学习得到的特征表示，并不天然具有类别logit或类别概率的语义。对于单个对象，该向量可以不经过额外特征提取而直接送入Linear或Dense分类头，因此若“直接用于分类任务”是指作为分类器的输入特征，A可以成立；但分类头仍负责把embedding维度映射到类别维度。对于逐token分类，Embedding输出保留序列轴，可对每个token的向量应用共享分类头，得到逐token类别logit；这仍不是原始Embedding向量自身完成分类，并且很多任务还需要上下文编码器。对于整段序列分类，Embedding通常输出形如批次、序列长度、embedding维度的张量，需要池化、序列编码或选取汇聚位置形成样本级表示，再接分类头；TensorFlow官方文本分类教程正是Embedding后接GlobalAveragePooling1D和Dense sigmoid。分类损失通常要求每个样本或token具有类别数维度的logit或概率，而Embedding的output_dim由表示空间决定，未必等于类别数。只有在特别设计为类别数维、按分类目标训练并明确把其坐标解释为logit时，原始向量才可能直接充当分类输出，但这不是普通Embedding层的固有语义。题干未说明分类粒度，也未说明“直接”是否允许分类头，因而无法唯一判定A或B。"
     }
   ],
   "decision": {
-    "status": "ambiguous",
+    "status": "corrected",
     "originalAnswer": "B",
-    "finalAnswer": null,
-    "gradingAnswer": null,
+    "finalAnswer": "A",
+    "gradingAnswer": "A",
     "correction": {
-      "required": false,
+      "required": true,
       "originalAnswer": "B",
-      "newAnswer": null,
-      "reason": null,
-      "evidenceIds": []
+      "newAnswer": "A",
+      "reason": "Embedding输出的向量可直接作为分类器的输入特征，再连接线性层或其他分类头完成分类。",
+      "evidenceIds": [
+        "q459-evidence-00",
+        "q459-evidence-01",
+        "q459-evidence-02",
+        "q459-evidence-03",
+        "q459-evidence-04",
+        "q459-evidence-05",
+        "q459-evidence-06",
+        "q459-evidence-07"
+      ]
     },
-    "rationale": "裁决为 ambiguous。q459-evidence-01 与 q459-evidence-04 证明 Embedding 的职责是把离散索引映射为稠密表示，并保留输入粒度；因此 Embedding 输出本身不是类别、logits 或 probability。分类结果仍需分类头产生，q459-evidence-07 也明确区分表示与后续分类器。可是，‘Embedding 本身不能完成分类’并不等于‘Embedding 向量不能直接用于分类任务’：q459-evidence-04 与 q459-evidence-05 的形状规则表明，单对象表示 (B,D) 可以直接进入 Linear 得到 (B,C)，逐 token 表示 (B,L,D) 也可以直接在最后一维施加 Linear 得到 (B,L,C)。在‘直接作为分类器输入’的合理语义下，A 成立；这里仍有独立分类头，不能把 Embedding 误称为 logits 或概率。另一方面，q459-evidence-02、q459-evidence-03 与 q459-evidence-06 表明，对整段序列做单标签分类时，常见的 (B,L,D) 表示通常先经 pooling、attention、CLS 表示或序列编码器形成样本级表示，再接分类头；若题干专指该任务，或把‘直接’严格理解为连分类头也不允许，B 成立。题干没有限定为序列单标签分类，也没有说明‘直接’是否允许分类头，不能为了保留原答案而擅自选择其中一组前提。教学板书准确展示条件分支，但不作为答案事实证据。现有证据足以确认题目缺少唯一答案，却不足以产生唯一替代答案，因此 finalAnswer 与 gradingAnswer 均为 null；这属于疑义裁决而非答案纠错，correction.required 保持 false。"
+    "rationale": "Embedding输出的向量可直接作为分类器的输入特征，再连接线性层或其他分类头完成分类。 Embedding层自身不会产生类别logits；‘直接用于分类’应理解为可直接送入分类模型，而不是无需分类头。 边缘反例不再单独构成取消计分理由，最终按通常语境选择A。"
   },
   "adjudicationGates": {
     "agentIdentitySeparated": true,
     "evidenceSufficient": true,
-    "questionHasUniqueAnswer": false,
+    "questionHasUniqueAnswer": true,
     "correctionAuditComplete": true
   },
-  "resolvedAt": "2026-07-14T03:23:06+08:00"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

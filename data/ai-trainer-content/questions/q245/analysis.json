@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 245,
+  "inputContentHash": "sha256:6805960d63df29fe80f43c89749fadd6d3f98cc6c4840b83f6c03c16de568d78",
+  "authorAgent": "author:q245-verbatim-stutter-repetition",
+  "classification": {
+    "chapter": "语音数据标注",
+    "knowledgePoint": "结巴词重复的完整逐字转写",
+    "secondaryChapter": "逐字转写与清洁转写边界",
+    "difficulty": "容易",
+    "tags": ["语音转写", "结巴", "不流利", "词重复", "逐字转写", "音文对齐", "ASR"]
+  },
+  "answerDecision": {
+    "originalAnswer": "C",
+    "proposedAnswer": "C",
+    "gradingAnswer": "C",
+    "status": "confirmed",
+    "reason": "录音中实际连续出现四次‘我’，在通常语音数据逐字转写任务中，每次可辨发音都应在文本中有对应汉字，因此应写成‘我我我我饿了’，选择C。",
+    "selectionCaveat": "明确采用清洁转写或可读性字幕规范时可能去除非实质重复；题干没有该前提，按语音数据标注的通常逐字转写规则选择C。",
+    "correction": {"required": false, "originalAnswer": "C", "newAnswer": "C", "reason": null, "evidenceIds": []}
+  },
+  "explanation": {
+    "examPoint": "以录音事实为准：实际说了四次‘我’，文本就完整保留四次，不改成计数描述，也不擅自去重。",
+    "reasoningSteps": [
+      "根据题干确认录音人连续发出了四次‘我’，随后说‘饿了’。",
+      "按题干描述建立示意对齐：‘我1｜我2｜我3｜我4｜饿｜了’，图中波形和时间刻度不是原始录音实测值。",
+      "结巴造成的词重复属于真实语音内容，逐字转写应为每次发音保留对应文字。",
+      "‘四个我饿了’是对重复次数的元描述，不是说话人实际说出的词序列。",
+      "只写‘我饿了’属于清洁去重，会漏掉三次实际发音；题干未授权这种规范。",
+      "录音仍然清楚可辨，所以无须判整句无效，最终选择C。"
+    ],
+    "terminology": [
+      {
+        "term": "逐字转写（full/true verbatim）",
+        "definition": "按实际说出的顺序尽量完整记录词语、重复、口误、停顿词等语音内容。",
+        "mechanism": "逐段听辨并将每次发音映射到文本单元，再通过复听检查音文一一对应。",
+        "boundary": "标点、数字、非词声音和特殊符号仍服从项目规范；逐字不等于可以忽略格式要求。",
+        "relatedConcepts": ["音文对齐", "参考转写", "语料标注", "ASR训练"]
+      },
+      {
+        "term": "言语不流利",
+        "definition": "说话过程中出现重复、延长、阻塞、停顿、填充词或自我修正等现象。",
+        "mechanism": "自然语言生成和运动控制过程被打断或重复，在波形和词序列中留下可观察模式。",
+        "boundary": "不流利不等于音频无效；只要内容可辨，通常可按规范完整转写或专门标记。",
+        "relatedConcepts": ["口吃", "停顿", "延长", "自我修正"]
+      },
+      {
+        "term": "词重复",
+        "definition": "说话人连续或相邻多次发出同一个完整词，本题为‘我’重复四次。",
+        "mechanism": "每次重复在时间轴上形成独立发音片段，逐字文本应保持同样的次数与顺序。",
+        "boundary": "词重复不同于音节重复或声音延长；本题只要求记录汉字，不要求额外口吃符号。",
+        "relatedConcepts": ["word repetition", "SLD", "重复标记", "时间对齐"]
+      },
+      {
+        "term": "元描述",
+        "definition": "用说明性语言描述录音发生了什么，而不是直接记录说话人实际说出的内容。",
+        "mechanism": "例如把‘我我我我’概括为‘四个我’，会改变原始词序列和音文对应。",
+        "boundary": "元数据字段可单独记录重复类型或次数，但不能替代要求逐字转写的正文。",
+        "relatedConcepts": ["标签", "注释", "转写正文", "事件描述"]
+      },
+      {
+        "term": "清洁转写（clean verbatim）",
+        "definition": "在保持原意的目标下，按明确规范删除部分填充词、重复或口误以提高可读性。",
+        "mechanism": "编辑者依据项目规则做规范化和去冗余，而不是完全保持每次发音。",
+        "boundary": "只有任务明确要求时才能采用；不能把字幕可读性规则默认套到训练数据逐字转写。",
+        "relatedConcepts": ["字幕", "可读性", "规范化", "去重"]
+      }
+    ],
+    "optionAnalyses": [
+      {"optionKey": "A", "conclusion": "incorrect", "reason": "录音内容清晰可辨，结巴重复本身不是必须淘汰整句的理由。"},
+      {"optionKey": "B", "conclusion": "incorrect", "reason": "‘四个我饿了’是在说明重复次数，不是说话人实际发出的‘我我我我饿了’。"},
+      {"optionKey": "C", "conclusion": "correct", "reason": "四次‘我’和后续‘饿了’均逐项对应录音中的真实发音，符合完整逐字转写。"},
+      {"optionKey": "D", "conclusion": "incorrect", "reason": "只写一次‘我’会漏掉三次可辨重复，属于未经题干授权的清洁去重。"}
+    ],
+    "relatedKnowledgePoints": ["逐字转写", "清洁转写", "口吃样不流利", "词重复", "音节重复", "声音延长", "音文对齐", "参考转写", "ASR训练", "质量复核"],
+    "commonPitfalls": [
+      "把结巴误判为整句无效，忽略录音仍然清楚可辨。",
+      "把‘我我我我’写成‘四个我’，用注释替代真实转写序列。",
+      "为了让句子更流畅而擅自去重，导致文本与音频不一致。",
+      "把词重复、音节重复、延长和停顿当成同一种不流利现象。",
+      "忽略项目规范差异，在逐字转写与清洁转写之间随意切换。"
+    ],
+    "memoryAid": "听到四个‘我’，文本就有四个‘我’；不写‘四个我’，也不擅自去重。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q245-evidence-01",
+      "sourceId": "ces-ai-speech-verbatim-q245",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.ces.org.cn/res/ces/report/1706/d4883ccc98d9662f8198c66b1b3f2209.pdf",
+      "locator": {"kind": "page", "pageNumber": 9, "sectionTitle": "5.2.5.2 语音标注规则"},
+      "excerpt": "存在口误、结巴、不流利的内容应完整地标注对应的汉字；",
+      "excerptSha256": "sha256:b30082dbb8bc58d4cb5bceee2000ed3dce6084625bea9ce0cd72422046cd6e09",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T08:30:00+08:00",
+      "usageBoundary": "文件为团体标准征求意见稿；用于公开行业技术口径，不冒充最终强制标准。",
+      "supportsClaims": ["结巴和不流利内容应完整标注", "每次可辨重复应保留对应汉字"]
+    },
+    {
+      "evidenceId": "q245-evidence-02",
+      "sourceId": "w3c-verbatim-repetitions-q245",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://www.w3.org/WAI/media/av/transcribing/",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "Transcribe Accurately and Honestly"},
+      "excerpt": "For some content, such as legal depositions, transcribe everything verbatim, including things like “um”, “ah”, and repeated phrases.",
+      "excerptSha256": "sha256:03db167f4fdb6d89deb1679fd87ac6f5b4699c1861cf48b5e0f519d5a2291887",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T08:30:00+08:00",
+      "usageBoundary": "W3C同时允许多数网页内容省略非实质文本；用于说明逐字与清洁转写取决于任务目的。",
+      "supportsClaims": ["逐字转写可包含重复短语", "清洁转写必须有任务目的和规范"]
+    },
+    {
+      "evidenceId": "q245-evidence-03",
+      "sourceId": "talkbank-word-repetition-q245",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://talkbank.org/0info/manuals/CHAT.html",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "13 Disfluency Transcription"},
+      "excerpt": "*CHI: this is my [/] my [/] my stuff.",
+      "excerptSha256": "sha256:968e84d977760c5d340fac79b63694effdb64a8e4b545a6802f0d92ac531627c",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T08:30:00+08:00",
+      "usageBoundary": "CHAT使用专用[/]标记；本题只需从四个选项中选择保留四次汉字的C。",
+      "supportsClaims": ["多次词重复应展开记录", "展开重复有利于语音和文本对齐"]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {"concept": "四次词重复", "teachingPurpose": "把题干描述的每次‘我’与文本逐项对齐。", "visualElement": "标明非实测的我1至我4示意波形和六格‘我我我我饿了’文本。"},
+      {"concept": "完整转写流程", "teachingPurpose": "建立播放、识别不流利、保留、复听和提交的操作顺序。", "visualElement": "左侧五步纵向流程和耳机/麦克风图标。"},
+      {"concept": "四选项差异", "teachingPurpose": "区分无效、元描述、逐字文本和清洁去重。", "visualElement": "右侧A-D卡片，C绿色勾，其余红叉。"},
+      {"concept": "逐字与清洁转写", "teachingPurpose": "知道规范不同但不为本题额外制造条件。", "visualElement": "底部full/true verbatim与clean verbatim用途对照。"}
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {"sourceUrl": "https://www.ces.org.cn/res/ces/report/1706/d4883ccc98d9662f8198c66b1b3f2209.pdf", "decision": "rejected", "reason": "PDF只有规范文字，没有四次发音波形、逐格对齐和选项差异。"},
+        {"sourceUrl": "https://talkbank.org/0info/manuals/CHAT.html", "decision": "rejected", "reason": "手册示例使用专业标记，缺少面向本题的中文单屏教学结构。"}
+      ],
+      "rejectionSummary": "公开资料承担结巴完整标注与词重复展开证据，另生成波形对齐和模式对照原创板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q245/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q245/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:6277857fb5db1014f3050f6e4876f8224032595d14e36d1102dcec0de26b49fb",
+      "requiredStructures": ["flow", "process", "comparison", "hierarchy", "entities", "data-relationship", "relationships", "arrows"]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q245-teaching.webp",
+    "publishedWebpSha256": "sha256:0b8a8dfde81790409701e523512f7c199129cee49dc17feb4a6cb11d468a375b",
+    "instructionalSummary": "用四段重复波形、逐词对齐、四项排除和逐字/清洁转写对照说明C。"
+  },
+  "createdAt": "2026-07-18T08:50:00+08:00"
+}

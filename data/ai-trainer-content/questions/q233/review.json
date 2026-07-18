@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 233,
+  "inputContentHash": "sha256:bea7f1213a1967f68e9773f7d6dabef84f1ad1dd0a042de8e9e8cb32c1d456ea",
+  "authorAgent": "author:q233-nlp-umbrella",
+  "reviewerAgent": "reviewer:q233-blind-agent",
+  "reviewedContentHash": "sha256:34c695c61ecfd7dc5dba59864038aebf65af7de70d54e0d3a3a361266726055f",
+  "independentAnswerDocumentHash": "sha256:625ee9e54b45f44a7470c4d31a71c21060ff6a7cadfc30c30ab45d0a8ef4af55",
+  "independentAnswer": "D",
+  "authorProposedAnswer": "D",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "题库输入、作者稿和封存盲答均绑定第233题哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "题号、题干和A校对、B生成、C中文分词、D NLP均逐项核对。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "作者、封存盲答与第二轮层级复核相互分离。"},
+    "optionCoverageComplete": {"passed": true, "notes": "A/B/C均定位为具体任务，D定位为覆盖输入、理解、生成和交互的上位领域。"},
+    "terminologyComplete": {"passed": true, "notes": "NLP、NLU、NLG、中文分词、文字校对和语言表示均含定义、机制、边界与关联知识。"},
+    "evidenceTraceable": {"passed": true, "notes": "IBM概念资料有source-catalog记录、章节定位、短摘录、哈希与使用边界。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "IBM直接说明NLP是理解与通信的上位领域，NLG和tokenization分别是生成方向与基础步骤。"},
+    "visualConceptBound": {"passed": true, "notes": "完整处理链、天气示例、NLP上位集合和NLU/NLG边界均绑定具体图示。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "修正后源图sha256:28120d3b5249e6b598e034c959429c7e38ffd2d9586701433e8bc3a762ef42ee与WebP sha256:4039321c8988ac266f9d92663f1815779593558b93cbab20906cc16de506e775匹配。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "图片已将错误等式修为“NLU与NLG都属于NLP”，主流程、D大括号和四选项无残留错误。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "原答案、作者答案、盲答、板书和计分答案均为D。"},
+    "correctionAuditComplete": {"passed": true, "notes": "维持原答案D；图片语义修正不属于题目答案纠错。"},
+    "noUnsafeContent": {"passed": true, "notes": "仅使用公开概念、虚构天气示例和仓库相对路径。"}
+  },
+  "findings": [],
+  "verdict": {"status": "approved", "gradingAnswer": "D", "reason": "自然语言处理是覆盖分词、理解、生成和交互的上位技术，A/B/C都只是具体任务或步骤。", "requiredActions": []},
+  "reviewedAt": "2026-07-18T05:45:00+08:00"
+}

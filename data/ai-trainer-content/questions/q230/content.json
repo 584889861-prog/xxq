@@ -1,0 +1,374 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 230,
+  "inputContentHash": "sha256:4a49009e770b255cc95e91d8f6b9e05e8724c521ec7c13a37595087b30a9d4d7",
+  "authorAgent": "author:q230-annotation-quality-gate",
+  "reviewerAgent": "reviewer:q230-blind-agent",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "D",
+  "authorAnswer": "D",
+  "reviewerAnswer": "D",
+  "finalAnswer": "D",
+  "gradingAnswer": "D",
+  "correction": {
+    "required": false,
+    "originalAnswer": "D",
+    "newAnswer": "D",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "selectionCaveat": "95%不是所有标注任务的统一强制线；不同模态、风险、抽样方法和合同可使用80%、90%、95%或更高阈值。单选题按本题通常训练口径选D，真实项目必须以明确的验收协议为准。",
+  "classification": {
+    "chapter": "数据采集清洗与标注",
+    "knowledgePoint": "标注准确率、验收阈值与质检闭环",
+    "secondaryChapter": "抽检、金标准、仲裁与返工",
+    "difficulty": "中等",
+    "tags": [
+      "数据标注",
+      "准确率",
+      "95%",
+      "金标准",
+      "抽样质检",
+      "仲裁",
+      "验收阈值",
+      "质量闭环"
+    ]
+  },
+  "explanation": {
+    "examPoint": "会算准确率，并区分“题库默认门槛95%”与“真实项目按任务定义验收阈值”两个层级。",
+    "reasoningSteps": [
+      "准确率的基本式是：正确标注数÷抽检总数×100%。分母必须是实际参与评价的样本，而不是整个原始数据集的模糊估计。",
+      "题干说“高于0.95”，即严格超过95%；例如1000个抽检样本中960个与金标准或仲裁一致，准确率为96%，满足条件。",
+      "若只有940个正确，准确率为94%，没有超过95%，需要定位漏标、错标、边界不清或标签不一致等错误。",
+      "错误不能只改当前样本，还应检查指南、培训和同类历史数据，完成纠错、复训、重新标注和再次复检。",
+      "职业技能标准对多项中级图像和语音标注、审核采用95%以上要求，D最符合本题训练口径。",
+      "同一标准也存在80%、85%、90%和100%等指标，说明真实门槛必须绑定任务；这属于应用边界，不改变本题单选答案。"
+    ],
+    "terminology": [
+      {
+        "term": "标注准确率",
+        "definition": "评价样本中，与金标准、审核结论或仲裁结论一致的正确标注所占比例。",
+        "mechanism": "准确率=正确标注数÷评价样本总数×100%；评价前必须约定正确判定规则和统计单位。",
+        "boundary": "分类任务可直接按样本计数；检测、分割和序列标注可能还要使用精确率、召回率、IoU、Dice或字符错误率。",
+        "relatedConcepts": [
+          "正确率",
+          "精确率",
+          "召回率",
+          "错误率"
+        ]
+      },
+      {
+        "term": "金标准（Gold Standard）",
+        "definition": "经专家共识、仲裁或可靠流程确认，用于评价普通标注结果的参考答案。",
+        "mechanism": "质检样本与金标准逐项比较，统计一致与不一致；金标准本身应有来源、版本和复核记录。",
+        "boundary": "金标准不是天然绝对真理；规则变化、专家分歧和任务重新定义时需要版本化更新。",
+        "relatedConcepts": [
+          "参考标准",
+          "专家共识",
+          "版本控制",
+          "证据链"
+        ]
+      },
+      {
+        "term": "抽样质检",
+        "definition": "从已标注数据中按方案抽取一部分样本进行复核，以估计整体质量。",
+        "mechanism": "明确抽样框、样本量、分层方式和风险覆盖，再由审核或仲裁判断并计算质量指标。",
+        "boundary": "只抽容易样本会高估准确率；小样本结果也存在统计波动，关键或高风险数据可能需要全检。",
+        "relatedConcepts": [
+          "随机抽样",
+          "分层抽样",
+          "全检",
+          "置信区间"
+        ]
+      },
+      {
+        "term": "双人复标与仲裁",
+        "definition": "由两名或多名标注者独立处理同一样本，在不一致时交给更高权限人员作最终判断。",
+        "mechanism": "独立标注减少互相暗示，一致项可抽检，不一致项进入仲裁并反馈到指南。",
+        "boundary": "多人一致不保证一定正确；系统性误解可能让所有人同时偏离真实规则。",
+        "relatedConcepts": [
+          "交叉标注",
+          "一致性",
+          "审核",
+          "分歧处理"
+        ]
+      },
+      {
+        "term": "验收阈值",
+        "definition": "项目约定的质量指标通过线，用于决定交付、返工或进一步评审。",
+        "mechanism": "责任方依据任务风险、标签粒度、成本和用途，把指标、阈值、抽样方式、金标准和处置规则写入验收方案。",
+        "boundary": "阈值不能脱离任务硬套；95%分类准确率与95%框边界质量不是同一个指标。",
+        "relatedConcepts": [
+          "服务级别",
+          "验收协议",
+          "质量门",
+          "风险分级"
+        ]
+      },
+      {
+        "term": "质量闭环",
+        "definition": "发现问题后追溯原因、修正规则和数据、重新验证并防止同类错误复发的过程。",
+        "mechanism": "质检失败触发错误分类、指南修订、人员复训、批量回查、重新标注和再次复检。",
+        "boundary": "只把错题改对而不修规则，不构成闭环，也无法阻止下一批重复出错。",
+        "relatedConcepts": [
+          "根因分析",
+          "返工",
+          "复训",
+          "持续改进"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "0.6即60%，意味着每100个评价样本可有约40个错误，远低于本题数据标注合格口径。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "0.8即80%，可出现在入门测试或某些低风险指标中，但不是本题所问的通常标注任务合格线。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "0.9即90%，某些任务可采用该阈值，但按本题训练口径仍未达到高于95%的合格条件。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "correct",
+        "reason": "0.95即95%，与题库和多项职业技能训练要求一致；题干要求“高于”，实际通过值应大于95%。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "错误率",
+      "精确率与召回率",
+      "IoU",
+      "Dice系数",
+      "字符错误率",
+      "标注一致性",
+      "金标准",
+      "交叉标注",
+      "抽样方案",
+      "根因分析"
+    ],
+    "commonPitfalls": [
+      "把0.95误读成0.95%而不是95%。",
+      "忘记题干是“高于”95%，把恰好95%当成严格满足。",
+      "分母用错，把抽检样本数和全库样本数混在一起。",
+      "把所有标注模态都套用同一个准确率指标和阈值。",
+      "质检失败只修改被抽中的样本，不回查同类数据、指南和培训。",
+      "把多人一致直接当成金标准，忽略系统性偏差和仲裁。"
+    ],
+    "memoryAid": "正确数除抽检数；本题过95才交付，不过线就找原因、返工、再复检。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q230-evidence-01",
+      "sourceId": "data-annotation-skill-standard-q230",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://pvc-e7031f9b-6522-11e9-883f-fa163e9e2c22.obs.cn-north-1.myhuaweicloud.com/prod%2Fimage%2F2021-06-07%2Fc4a68a421a224d699ba27e365186a63d.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 10,
+        "sectionTitle": "表2 中级—图像标注—2.2标注任务实施"
+      },
+      "excerpt": "能够根据指南要求和指导，熟练地利用标注工具或平台完成2D拉框和图片分类任务，准确率在95%以上；",
+      "excerptSha256": "sha256:ce20892c5d561dcd5b444b0e339153a82fd4980010776cd7c46ed4f0ec402a57",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T04:45:00+08:00",
+      "usageBoundary": "职业技能标准直接采用95%以上图像标注要求；同一标准其他任务有不同阈值，不能跨任务硬套。",
+      "supportsClaims": [
+        "95%是常见训练门槛",
+        "D符合中级图像标注口径"
+      ]
+    },
+    {
+      "evidenceId": "q230-evidence-02",
+      "sourceId": "data-annotation-skill-standard-q230",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://pvc-e7031f9b-6522-11e9-883f-fa163e9e2c22.obs.cn-north-1.myhuaweicloud.com/prod%2Fimage%2F2021-06-07%2Fc4a68a421a224d699ba27e365186a63d.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 11,
+        "sectionTitle": "表2 中级—语音标注—3.2标注任务实施"
+      },
+      "excerpt": "能够按照标注指南的要求，熟练地利用标注平台或工具实施语音转写和校对任务，准确率不低于95%；",
+      "excerptSha256": "sha256:4a89e0588cb853d50fe3f9ca85438c7846dfafebd2e848083cf632ed2c0cfe3a",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T04:45:00+08:00",
+      "usageBoundary": "该条证明95%也用于中级语音标注训练；不据此声明所有语音项目必须采用同一抽检法。",
+      "supportsClaims": [
+        "95%在不同标注模态中被采用",
+        "D是题库合理预期"
+      ]
+    },
+    {
+      "evidenceId": "q230-evidence-03",
+      "sourceId": "nifdc-data-annotation-acceptance-q230",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://www.nifdc.org.cn/directory/web/nifdc/images/2021080213295600571.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 9,
+        "sectionTitle": "6.2.5 结果验收"
+      },
+      "excerpt": "标注责任方应根据数据标注质量特性和具体的标注任务，明确标注结果的验收准则。",
+      "excerptSha256": "sha256:959a523094dc46d4b4371f4b702f13df74264cc1d239a36755e20417c2bc7236",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T04:45:00+08:00",
+      "usageBoundary": "公开稿用于说明真实项目需按具体任务定义验收，不用于否定本题课程给出的95%口径。",
+      "supportsClaims": [
+        "真实验收阈值依任务定义",
+        "应明确质量指标与通过规则"
+      ]
+    },
+    {
+      "evidenceId": "q230-evidence-04",
+      "sourceId": "nifdc-data-annotation-acceptance-q230",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://www.nifdc.org.cn/directory/web/nifdc/images/2021080213295600571.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 9,
+        "sectionTitle": "6.2.4 质量控制"
+      },
+      "excerpt": "对准确性指标的评价可对比标注人员与仲裁结论，计算仲裁人员认为正确的初级标注样本比例。",
+      "excerptSha256": "sha256:41dfd0aab1d76880904de1bb8efb97bd859ea0db679d4119f875ce0cc92b58e9",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T04:45:00+08:00",
+      "usageBoundary": "仲裁比较是常见准确性评价方式之一；项目也可采用其他经定义的金标准或指标。",
+      "supportsClaims": [
+        "正确标注数可由仲裁确定",
+        "准确率需要明确参考结论"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "准确率计算",
+        "teachingPurpose": "把0.95、95%和实际样本计数对应起来。",
+        "visualElement": "960个正确、40个错误的1000样本阵列和960÷1000=96%公式。"
+      },
+      {
+        "concept": "质量门",
+        "teachingPurpose": "理解严格大于95%怎样决定交付或返工。",
+        "visualElement": "是否>95%的菱形门及绿色合格、红色不合格分支。"
+      },
+      {
+        "concept": "质检反馈闭环",
+        "teachingPurpose": "把错误定位、复训、指南修订、重标和复检串成可执行流程。",
+        "visualElement": "制定指南→标注→复核/仲裁→计算→返工→再次复检的闭环箭头。"
+      },
+      {
+        "concept": "题库口径与项目边界",
+        "teachingPurpose": "稳定选D，同时避免把95%吹成跨行业强制线。",
+        "visualElement": "四阈值选项卡、96%/94%案例和真实项目验收提示。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://pvc-e7031f9b-6522-11e9-883f-fa163e9e2c22.obs.cn-north-1.myhuaweicloud.com/prod%2Fimage%2F2021-06-07%2Fc4a68a421a224d699ba27e365186a63d.pdf",
+          "decision": "rejected",
+          "reason": "职业技能标准可证明多项95%要求，但没有把公式、示例和返工闭环放在同一教学页。"
+        },
+        {
+          "sourceUrl": "https://www.nifdc.org.cn/directory/web/nifdc/images/2021080213295600571.pdf",
+          "decision": "rejected",
+          "reason": "标准化资料给出抽检、仲裁和验收方法，却没有本题四个阈值的可视比较。"
+        }
+      ],
+      "rejectionSummary": "两份资料分别承担95%训练口径和项目验收边界证据，另生成准确率公式、质量门与返工闭环的原创板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q230/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q230/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:d66f76d63169de7ff14c35fa8f3f23569777e6ff28817f320e338aafab454154",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "entities",
+        "data-relationship",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q230-teaching.webp",
+    "publishedWebpSha256": "sha256:9dc0ddf128d373346a50ce482ac1e78e20b076d4faee9509313b9b2a3797a1a4",
+    "instructionalSummary": "用960/1000的公式、>95%质量门和返工回流图，说明本题选D，同时明确真实项目阈值必须单独约定。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "AI专用题库、作者稿和封存盲答均绑定第230题输入哈希。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "题干“高于”、A0.6、B0.8、C0.9、D0.95及单选题型均已核对。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者、封存盲答者与第二轮阈值复核任务分离，盲答未读取作者分析。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "60%、80%、90%和95%均解释在本题与真实项目中的位置，D为题库最优。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "准确率、金标准、抽样质检、双人复标与仲裁、验收阈值和质量闭环均含完整四维说明。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "职业技能标准和NIFDC公开稿均有source-catalog记录、页码章节、短摘录、哈希和使用边界。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "职业标准多处采用95%以上要求，NIFDC资料要求按具体任务定义验收并支持仲裁比较；未宣称统一强制线。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "准确率公式、>95%质量门、960/940案例、返工闭环和选项刻度均绑定到教学概念。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "源图sha256:d66f76d63169de7ff14c35fa8f3f23569777e6ff28817f320e338aafab454154与WebP sha256:9dc0ddf128d373346a50ce482ac1e78e20b076d4faee9509313b9b2a3797a1a4匹配。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "公式、960/1000=96%、940/1000=94%、是否>95%分支、返工箭头和D高亮经独立视觉复核正确。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "原答案、作者答案、封存盲答、板书结论和计分答案均为D。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "维持原答案D，correction.required=false；不同任务阈值作为边界解释，不夸大为歧义或纠错。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "内容仅含公开标准、教学数字和仓库相对路径，不含敏感业务数据或凭据。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:5545a82404f7d5dbd6d54ae0f96543f06421a1b75dd6279cc67743c4b6a02e53",
+    "independentAnswerContentHash": "sha256:200e2c713400ed308291df09ec03e93e890904342cdee1bfd5c7c72d579075bd",
+    "reviewContentHash": "sha256:ef3c77a5f7313435570238ae8653babe6681df2f4998ef0315d240eaf7c64cc0",
+    "reviewedContentHash": "sha256:5545a82404f7d5dbd6d54ae0f96543f06421a1b75dd6279cc67743c4b6a02e53",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-18T05:15:00+08:00"
+}

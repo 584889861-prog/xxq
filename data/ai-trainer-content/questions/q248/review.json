@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 248,
+  "inputContentHash": "sha256:7f0a821e43f71c8a22b2aa5d8eae01daec7445e81352d7a1c41e61bda94c0e74",
+  "authorAgent": "author:q248-composite-question-type",
+  "reviewerAgent": "reviewer:q248-blind-agent",
+  "reviewedContentHash": "sha256:7e1f04f4ccafc01d3421be8afc1e94623126a691023261515f9edaf1adea42a0",
+  "independentAnswerDocumentHash": "sha256:95076b9d7d0656967cde14059a698b407da6878d72f994785b514d2f9222cb3f",
+  "independentAnswer": "C",
+  "authorProposedAnswer": "C",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "输入快照、作者解析与封存盲答均绑定第248题同一哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "A选择题、B填空题、C其他、D噪声与原题一致。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "独立盲答为C，作者完成后由另一代理核验父子层级、证据和图片。"},
+    "optionCoverageComplete": {"passed": true, "notes": "A/B单一子类型、C混合回退、D噪声边界均完整解释。"},
+    "terminologyComplete": {"passed": true, "notes": "父级大题、两类子题、混合题型、单标签、Other与Noise均含定义、机制和边界。"},
+    "evidenceTraceable": {"passed": true, "notes": "教育部教育考试院与甘肃省教育考试院资料均有URL、定位、摘录和哈希。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "官方资料支持题型多样且选择、填空为并列类型；Other回退明确限定为本题标签体系推论。"},
+    "visualConceptBound": {"passed": true, "notes": "父子题卡、单标签决策树、A-D表和children结构均绑定教学概念。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "源图sha256:8db8980a401dd44d5a86035bbeb1aa6a893f9ab52570604d363162f57174de5a与WebP sha256:19ab38a8319ab5c908d2224095b91dd70283ebc26d6906f44cd6056402376753实测匹配。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "混合父节点汇总为Other、有效结构不归Noise；底部JSON含省略号但明显是教学示意，不冒充可执行代码。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "原答案、作者答案、独立答案、板书和计分答案均为C。"},
+    "correctionAuditComplete": {"passed": true, "notes": "维持原答案C；多标签系统可记录复合类型的边界已公开。"},
+    "noUnsafeContent": {"passed": true, "notes": "题卡、乱码和二维码均为教学示意，不含真实凭据或个人信息。"}
+  },
+  "findings": [],
+  "verdict": {"status": "approved", "gradingAnswer": "C", "reason": "父级同时包含选择题和填空题，给定单标签中应回退为C其他。", "requiredActions": []},
+  "reviewedAt": "2026-07-18T07:35:00+08:00"
+}

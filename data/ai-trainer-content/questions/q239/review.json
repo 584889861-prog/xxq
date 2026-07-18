@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 239,
+  "inputContentHash": "sha256:d256f5305effa6f153d796498fc273946d4543c991bfd56e5f317e33cc6133bd",
+  "authorAgent": "author:q239-nlp-versus-music",
+  "reviewerAgent": "reviewer:q239-blind-agent",
+  "reviewedContentHash": "sha256:5656e05e76c49fef2f3af1c93eeffcdb6b20757481212f75a8aaed109c549783",
+  "independentAnswerDocumentHash": "sha256:a4ff676ceeb53f92855dd16863a1287ce9148794d2cdaae0776a3fb38c10ca09",
+  "independentAnswer": "C",
+  "authorProposedAnswer": "C",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "题库输入、作者分析和封存盲答均绑定第239题同一哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "题号及A理解、B分析概括编辑、C欣赏音乐、D机器翻译逐项核对。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "盲答在作者稿前封存，作者完成后另由独立代理复核。"},
+    "optionCoverageComplete": {"passed": true, "notes": "A/B/D均落到具体NLP任务，C落到音乐信息与审美边界。"},
+    "terminologyComplete": {"passed": true, "notes": "NLP、NLU、文本摘要编辑、机器翻译、MIR和ASR均含定义、机制与边界。"},
+    "evidenceTraceable": {"passed": true, "notes": "MIT与UPF课程资料均有URL、章节定位、摘录、哈希和使用边界。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "MIT直接支持抽取、翻译、摘要等NLP任务，UPF支持音乐特征与MIR边界。"},
+    "visualConceptBound": {"passed": true, "notes": "自然语言主链、A/B/D任务、音乐主链和歌词边界均绑定具体图示。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "源图sha256:2f8c61e65b2365e8826d22b4cec942f10bcb2d5e1bb45e2ef98b031cb39678dc与WebP sha256:d95f5113447b3ae4f9579cbfc0a9ca7cbb380fecbb64655ad5807b6c70795fd8匹配。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "图片没有把全部音频排除NLP，ASR入口和歌词交叉边界准确，C不被制造成歧义。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "原答案、作者答案、盲答、板书和计分答案均为C。"},
+    "correctionAuditComplete": {"passed": true, "notes": "维持原答案C，无需修正。"},
+    "noUnsafeContent": {"passed": true, "notes": "仅使用虚构天气和翻译例子，不含真实用户数据。"}
+  },
+  "findings": [],
+  "verdict": {"status": "approved", "gradingAnswer": "C", "reason": "A、B、D是典型NLP目标，欣赏音乐通常属于音乐信息或审美活动，C唯一不属于。", "requiredActions": []},
+  "reviewedAt": "2026-07-18T07:25:00+08:00"
+}

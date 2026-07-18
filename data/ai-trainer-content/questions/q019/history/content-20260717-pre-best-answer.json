@@ -1,0 +1,431 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 19,
+  "inputContentHash": "sha256:e5710f01bc2304bfaa0e2b9c08c822b34a94339e4daf55361f53316618a70de9",
+  "authorAgent": "author:codex-q019-20260714",
+  "reviewerAgent": "reviewer:codex-q019-independent-retry-20260714",
+  "adjudicatorAgent": "adjudicator:codex-q019-final-independent-20260714",
+  "status": "ambiguous",
+  "originalAnswer": "C",
+  "authorAnswer": null,
+  "reviewerAnswer": "C",
+  "finalAnswer": null,
+  "gradingAnswer": null,
+  "correction": {
+    "required": false,
+    "originalAnswer": "C",
+    "newAnswer": null,
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "职业道德与法律法规",
+    "knowledgePoint": "职业道德",
+    "secondaryChapter": null,
+    "difficulty": "中等",
+    "tags": [
+      "人工智能训练师初赛",
+      "安全操作",
+      "隐患排查",
+      "岗位责任",
+      "职业道德边界"
+    ]
+  },
+  "explanation": {
+    "examPoint": "同时考查安全控制链与题目唯一性审计：先理解A、B、C、D各自可能发挥的作用，再判断现有题干和证据能否形成封闭、互斥的“包括／不包括”分类；常见最佳拟答不等于已经证成的唯一计分答案。",
+    "reasoningSteps": [
+      "先处理否定问法：题目要找的是“不包括”，不是选择最积极、最重要或最熟悉的表述。",
+      "先按常见口径建立候选解释：B“严格检查”直接落入发现、处理和记录安全问题的控制链，D“强化责任”可落入岗位安全责任；C“爱岗敬业”在职业道德课件中属于岗位态度，因此C看起来是最常见的排除项。",
+      "再核对A。现行《安全生产法》第三条支持安全第一和风险预防，但选项写的是宽泛态度词“高度重视”，不是法条术语或具体操作动作。A可以解释为安全优先意识，也暴露出题目并未始终按“直接动作”选择包含项。",
+      "核对B。《安全生产法》第四十六条要求进行经常性检查，对发现的问题立即处理或报告并记录；B与安全控制的联系最直接，但该条仍不能证明本题采用的教材清单只包含A、B、D。",
+      "核对D。《安全生产法》第五十七条要求从业人员落实岗位安全责任、遵守操作规程并使用防护用品；D与安全责任机制有明确关联，但同样只是关联证据，不是原题封闭列举证据。",
+      "核对C。中国就业网托管课件把“敬业爱岗，勤恳工作”列为职业道德内容，这能证明C的职业道德属性；但职业道德可以通过履职意愿促进遵章、检查和报告，职业道德属性本身不能推出它在所有“安全操作基本要求”口径下必然被排除。",
+      "执行唯一性审计：当前没有取得原题教材的定义或封闭清单，A和C都带有态度性，作者此前以“直接控制／促进因素”划界只是教学分析框架，并非已核验的题源分类规则。因此保留原答案C作为常见最佳拟答，但proposedAnswer和gradingAnswer均置空，等待第三方口径裁决。"
+    ],
+    "terminology": [
+      {
+        "term": "安全操作",
+        "definition": "在生产经营或岗位作业中，依据规章制度和操作规程识别危险、采取防护、规范执行并处置异常的一组行为与控制过程。",
+        "mechanism": "它把安全目标转换为作业前检查、按规程操作、作业中巡查、异常停止或报告、整改和复查等可观察步骤，使风险在造成损害前被降低或隔离。",
+        "boundary": "狭义安全操作强调具体规程、动作和处置流程，广义安全教育或教材口径也可能把安全意识、责任态度和安全文化列为基本要求。题干没有声明采用哪一口径，不能用作者自建的狭义定义排除C。",
+        "relatedConcepts": [
+          "安全操作规程",
+          "风险控制",
+          "劳动防护用品",
+          "异常处置"
+        ]
+      },
+      {
+        "term": "安全优先",
+        "definition": "在目标冲突或资源安排中，把人的生命安全和风险预防放在先行位置的决策原则。",
+        "mechanism": "先确认危险和作业条件，再决定是否开始、继续或停止作业，防止进度、成本或便利性压过安全条件。",
+        "boundary": "“高度重视”只是可以联系安全优先的通俗态度词，并非现有证据中的法定术语或具体操作动作。若题目允许A作为基本要求，就不能在没有题源规则时仅以“态度性”排除同样影响履职的C。",
+        "relatedConcepts": [
+          "安全第一",
+          "预防为主",
+          "生命至上",
+          "风险识别"
+        ]
+      },
+      {
+        "term": "安全检查",
+        "definition": "按照岗位特点、标准、规程或清单，对人员、设备、环境和作业行为的安全状态进行系统核查。",
+        "mechanism": "通过作业前检查和经常性巡查识别异常，将问题记录、报告、处理并复核，缩短危险状态持续时间。",
+        "boundary": "检查不是一次性的形式动作，也不等于发现问题后结束；没有处理、记录和复查的检查不能形成完整控制闭环。",
+        "relatedConcepts": [
+          "作业前检查",
+          "经常性检查",
+          "检查记录",
+          "整改复查"
+        ]
+      },
+      {
+        "term": "事故隐患",
+        "definition": "可能导致生产安全事故的问题状态，包括物的不安全状态、人的不安全行为以及管理上的缺陷。",
+        "mechanism": "检查或报告先使隐患显性化，再按危险程度采取立即处理、停止作业、隔离、整改和复查等措施。",
+        "boundary": "隐患是事故发生前可识别和治理的缺陷，不等同于已经发生的事故；风险也不一定都已表现为具体隐患。",
+        "relatedConcepts": [
+          "危险源",
+          "安全风险",
+          "隐患排查",
+          "事故预防"
+        ]
+      },
+      {
+        "term": "隐患排查治理闭环",
+        "definition": "从发现安全问题开始，经记录、报告、责任分派、整改、复查确认直至风险状态受控的连续过程。",
+        "mechanism": "每一步产生下一步所需的信息和责任，复查不合格时回到整改或重新识别风险，避免问题只被登记而未被消除。",
+        "boundary": "闭环不等于所有风险都能归零；对暂时无法消除的风险仍需采取隔离、监测、停用或应急等持续管控措施。",
+        "relatedConcepts": [
+          "问题报告",
+          "整改责任",
+          "复查验证",
+          "持续改进"
+        ]
+      },
+      {
+        "term": "岗位安全责任",
+        "definition": "分配给具体岗位的安全职责、责任范围和应履行的行为要求。",
+        "mechanism": "通过明确谁检查、谁操作、谁报告、谁整改和谁复核，把安全要求绑定到责任人员和工作节点，并由监督考核促成落实。",
+        "boundary": "岗位责任不能只归给安全管理人员；从业人员也要落实自身责任。不同主体的职责范围不同，不能把管理者的制度职责全部转嫁给一线人员。",
+        "relatedConcepts": [
+          "全员安全生产责任制",
+          "按责履职",
+          "监督考核",
+          "责任追溯"
+        ]
+      },
+      {
+        "term": "安全操作规程",
+        "definition": "针对具体工艺或作业，为防止人身伤害、设备损坏和环境危害而规定的技术要求与实施程序。",
+        "mechanism": "规程把危险控制转化为顺序、条件、禁令、防护和异常处理步骤，使人员在相同工况下采取可重复、可检查的安全动作。",
+        "boundary": "规程必须结合岗位和设备，不能用“认真”“负责”等态度词替代；反过来，仅机械遵循过时规程也不能替代风险识别和及时更新。",
+        "relatedConcepts": [
+          "标准化作业",
+          "违章作业",
+          "安全培训",
+          "异常停止"
+        ]
+      },
+      {
+        "term": "爱岗敬业",
+        "definition": "热爱所从事的岗位并认真履行职业职责的职业道德态度，强调岗位认同、勤恳工作和忠于职守。",
+        "mechanism": "通过职业认同和内在责任感提高持续学习、认真履职和遵守规范的主动性，从而间接支持质量与安全表现。",
+        "boundary": "爱岗敬业不自带具体危险识别、检查频次或隐患处置方法，不能代替制度和控制措施；但它可能被某些广义职业安全课程作为责任意识或安全文化基础。现有证据只能证明其职业道德属性，不能证明它与安全操作基本要求互斥。",
+        "relatedConcepts": [
+          "职业道德",
+          "忠于职守",
+          "岗位认同",
+          "责任意识"
+        ]
+      },
+      {
+        "term": "控制动作与促进因素",
+        "definition": "控制动作直接改变危险暴露、操作状态、检查结果或处置责任；促进因素主要影响人员采用这些控制的意愿和稳定性。",
+        "mechanism": "检查、停止、报告、整改和复查构成可观察控制动作；安全优先、责任意识与职业道德则可能通过决策和动机提高这些动作被启动或认真执行的概率。",
+        "boundary": "这是用于理解安全系统的分析框架，不是已核验的原题分类规则。两类因素并非互斥，且A与C都可能落在促进因素一侧，因此不能据此直接形成C的排他答案。",
+        "relatedConcepts": [
+          "安全文化",
+          "行为动机",
+          "工程与管理控制",
+          "概念层级"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "partially-correct",
+        "reason": "“高度重视”可以解释为安全优先与预防意识，现行法律也支持把生命安全和风险预防置于前端；但A不是法条原词或具体操作动作，仍带明显态度色彩。证据证明其安全相关性，不证明它必然属于原题采用的封闭清单。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "partially-correct",
+        "reason": "“严格检查”与安全控制的联系最明确。《安全生产法》第四十六条要求经常性检查，并要求问题立即处理或报告、情况如实记录；这足以证明B具有直接安全控制意义，但仍不能单独证明本题的完整“包括”集合。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "partially-correct",
+        "reason": "“爱岗敬业”被官方托管课件列为职业道德内容，且没有直接规定检查对象、操作步骤或处置闭环，所以C是常见最佳拟答。可是职业道德属性不等于与广义安全操作要求互斥，敬业也会影响遵章和报告意愿；在缺少原题封闭定义时，C不能被认证为唯一排除项。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "partially-correct",
+        "reason": "“强化责任”可把检查、操作、报告和整改绑定到具体岗位。《安全生产法》第五十七条明确从业人员须落实岗位安全责任、遵守规程并使用防护用品；证据证明D与安全责任机制相关，但不证明题源把D逐字列入且排他限定为A、B、D。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "安全第一、预防为主、综合治理",
+      "作业前检查与作业中巡查",
+      "隐患发现、报告、整改、复查闭环",
+      "全员安全生产责任制与岗位责任",
+      "安全操作规程和劳动防护用品",
+      "安全文化与直接控制措施的层级区别",
+      "安全相关性与选项排他性的证据区别",
+      "题源定义、封闭列举与单选唯一性"
+    ],
+    "commonPitfalls": [
+      "忽略“不包括”的否定问法，或者把原答案和常见拟答直接当成已经完成唯一性证明的计分答案。",
+      "由“C属于职业道德”直接推出“C不可能属于任何安全操作基本要求”。概念可交叉，职业道德属性不是排他证据。",
+      "对A和C使用不对称标准：把A的态度性解释为安全优先，却把C的态度性作为唯一排除理由。",
+      "把高度重视当作具体控制动作。安全优先需要落实为风险识别、资源保障和不具备安全条件时停止作业，A本身仍是宽泛表达。",
+      "把检查等同于发现问题。完整检查至少还要连接记录、报告、处理和复查，形成闭环。",
+      "用能证明选项与安全相关的材料，冒充能证明A、B、D构成封闭清单并排除C的题源证据。"
+    ],
+    "memoryAid": "先记控制链“识别—检查—操作—报告—整改—复查”，再审题目口径：“B、D安全联系强，A、C都有态度性；无封闭教材清单时，C只是常见拟答，正式计分暂停。”"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q019-evidence-01",
+      "sourceId": "mohurd-safety-production-law-2021",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.mohurd.gov.cn/gongkai/fdzdgknr/zfhcxjsbwj/gkzhudongfalvfagui/gkzhudongfalv/art/2022/art_18378_765193.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "第三条：安全生产方针"
+      },
+      "excerpt": "安全生产工作应当以人为本，坚持人民至上、生命至上，把保护人民生命安全摆在首位，树牢安全发展理念，坚持安全第一、预防为主、综合治理的方针，从源头上防范化解重大安全风险。",
+      "excerptSha256": "sha256:3a91a020b72114e23cd87621e9834b901e3283645a5a1eb64b74eeaf835bd063",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T11:48:12.533+08:00",
+      "usageBoundary": "用于说明安全优先和预防意识属于安全生产原则，并支持A可以建立安全关联；不把“高度重视”宣称为法条原词，不证明A必然属于本题教材口径，也不证明A、B、D构成穷尽清单。",
+      "supportsClaims": [
+        "安全第一和从源头防范风险构成直接安全控制的决策前提",
+        "A高度重视可以解释为安全优先意识的通俗表达，但这种解释不解决选项集合的排他性"
+      ]
+    },
+    {
+      "evidenceId": "q019-evidence-02",
+      "sourceId": "mohurd-safety-production-law-2021",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.mohurd.gov.cn/gongkai/fdzdgknr/zfhcxjsbwj/gkzhudongfalvfagui/gkzhudongfalv/art/2022/art_18378_765193.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "第四十六条：经常性检查与问题处理"
+      },
+      "excerpt": "生产经营单位的安全生产管理人员应当根据本单位的生产经营特点，对安全生产状况进行经常性检查；对检查中发现的安全问题，应当立即处理；不能处理的，应当及时报告本单位有关负责人，有关负责人应当及时处理。检查及处理情况应当如实记录在案。",
+      "excerptSha256": "sha256:f3aba0b6ed2cca4770e06aca540d61d48a9bf47756ee1574993af13984ec78a6",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T11:48:12.533+08:00",
+      "usageBoundary": "用于确认安全检查必须连接问题处理、报告和记录，支持B属于直接安全控制；条文主体是安全生产管理人员，不据此把所有检查职责无差别转给每名从业人员。",
+      "supportsClaims": [
+        "B严格检查直接作用于安全状态和隐患发现",
+        "有效检查包含发现、处理或报告以及记录，而非一次性查看"
+      ]
+    },
+    {
+      "evidenceId": "q019-evidence-03",
+      "sourceId": "mohurd-safety-production-law-2021",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.mohurd.gov.cn/gongkai/fdzdgknr/zfhcxjsbwj/gkzhudongfalvfagui/gkzhudongfalv/art/2022/art_18378_765193.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "第五十七条：从业人员岗位安全责任"
+      },
+      "excerpt": "从业人员在作业过程中，应当严格落实岗位安全责任，遵守本单位的安全生产规章制度和操作规程，服从管理，正确佩戴和使用劳动防护用品。",
+      "excerptSha256": "sha256:a2d2e10e5dae654da85edcfbee35aeed722ffe0a0efac13ca1050d6a9a1c74dd",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T11:48:12.533+08:00",
+      "usageBoundary": "用于确认岗位责任、操作规程和防护用品是作业过程中的直接安全义务，支持D；不把岗位责任扩大为无限责任，也不替代单位依法提供培训、防护和安全条件的责任。",
+      "supportsClaims": [
+        "D强化责任对应岗位安全责任的直接落实",
+        "岗位安全责任通过遵守规程和正确使用防护用品转化为可执行动作"
+      ]
+    },
+    {
+      "evidenceId": "q019-evidence-04",
+      "sourceId": "chinajob-university-career-adaptation-courseware-2020",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://chinajob.mohrss.gov.cn/upload/resources/file/2020/03/10/80416.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 26,
+        "sectionTitle": "职业道德的基本内容"
+      },
+      "excerpt": "敬业爱岗，勤恳工作。",
+      "excerptSha256": "sha256:6369d948b592a23698585e37bfd77414650dc1e51e532a1766aedcdc7d36978f",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T11:48:12.533+08:00",
+      "usageBoundary": "用于确认爱岗敬业在职场课程中被置于职业道德基本内容；不据此推断职业道德与广义安全操作要求互斥，不否认敬业会促进遵章和安全履职，也不把该课件当作本题原始答案表或封闭分类依据。",
+      "supportsClaims": [
+        "C爱岗敬业具有明确的职业道德属性",
+        "该职业道德属性只能支持常见拟答方向，不能单独证明C是唯一排除项"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "安全控制闭环",
+        "teachingPurpose": "先讲清真正可执行的安全过程，再把选项映射与题目口径审计分开，避免只背字母。",
+        "visualElement": "左侧实线流程依次呈现风险识别、安全优先、严格检查、按规程操作和作业中巡查；红色反馈链从隐患经停止或报告、整改、复查返回风险识别。"
+      },
+      {
+        "concept": "岗位责任落实",
+        "teachingPurpose": "说明D的安全相关性来自责任被落实到人员、清单、规程和防护动作，而不是抽象口号。",
+        "visualElement": "闭环上方的岗位人员、责任清单、规程与防护三个实体由实线连接，并标出“D强化责任”和“落实到动作”。"
+      },
+      {
+        "concept": "A高度重视的双重属性",
+        "teachingPurpose": "既呈现A可以联系安全优先，又提醒它仍是态度性表达，不能与C使用不对称分类标准。",
+        "visualElement": "右上选项层级框把A写为“安全优先意识｜仍带态度色彩”，左侧安全优先节点同时标注“A高度重视”。"
+      },
+      {
+        "concept": "B严格检查的控制意义",
+        "teachingPurpose": "把B具体化为发现、处理、记录和复查，说明安全相关性已证但题目封闭清单未证。",
+        "visualElement": "右上B卡写“检查、处理、记录｜直接控制动作”，底部板书定义写“安全检查＝发现→处理→记录→复查”，并与左侧严格检查节点对应。"
+      },
+      {
+        "concept": "C爱岗敬业的间接关系",
+        "teachingPurpose": "准确表达C影响岗位人员履职意愿，但不把它错误连接到隐患、检查或整改等控制节点。",
+        "visualElement": "右上C卡写“职业道德素养｜影响履职意愿”；灰色虚线从C卡向左上绕开所有隐患与控制节点，明确落在岗位人员实体，并标注“C：间接影响岗位人员的履职意愿”。"
+      },
+      {
+        "concept": "D强化责任的机制",
+        "teachingPurpose": "把D与责任机制连接，同时避免把这种关联冒充原题逐字列举。",
+        "visualElement": "右上D卡写“岗位责任落实｜责任机制”，左上岗位人员到责任清单的实线标注“D强化责任”。"
+      },
+      {
+        "concept": "选项作用层级与非封闭性",
+        "teachingPurpose": "同时展示四项的安全价值或作用方式，并明确“与安全相关”不能自动形成权威封闭清单。",
+        "visualElement": "右上“四个选项的作用层级”分列A、B、C、D，标题下醒目标注“有安全价值≠已形成权威封闭清单”。"
+      },
+      {
+        "concept": "题目口径审计",
+        "teachingPurpose": "把证据能够证明的安全关联与证据不能证明的排他分类并列，说明疑义来源。",
+        "visualElement": "右下“第三方口径审计”框写明现有资料能证明A、B、D与安全相关、C属于职业道德，但没有原题教材封闭列举，且A与C都有态度性。"
+      },
+      {
+        "concept": "常见拟答与正式计分分离",
+        "teachingPurpose": "让学习者保留考试语境下的常见答案方向，同时不把未经证成的唯一性用于普通计分。",
+        "visualElement": "第三方口径审计框底部分成两张独立状态卡：“常见最佳拟答：C”和“正式计分：暂停（null）”。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://web.gdep.edu.cn/skills/portal/blob?key=8952444",
+          "decision": "rejected",
+          "reason": "广东生态工程职业学院公开课件第62页给出仓库人力安全操作要求，能说明操作要求应具体到环境、防护用品、工具和指挥，但场景局限于仓储，未呈现本题A、B、D与C的层级差异，也没有隐患治理闭环。"
+        },
+        {
+          "sourceUrl": "https://www.mohurd.gov.cn/gongkai/fdzdgknr/zfhcxjsbwj/gkzhudongfalvfagui/gkzhudongfalv/art/2022/art_18378_765193.html",
+          "decision": "rejected",
+          "reason": "现行安全生产法全文提供安全优先、检查和岗位责任的事实依据，但页面是法律文本，没有可直接复用的流程、实体关系或选项对比教学图。"
+        }
+      ],
+      "rejectionSummary": "检索到的官方课件只覆盖特定仓储作业，法律页面只有文字；均不能同时解释意识、检查、责任、隐患闭环和职业道德边界，因此采用生成板书图，事实判断仍由四条官方证据支撑。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q019/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q019/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:6f487aa409fbe9e0c8e142aaa58871dc41c5263ca33b76f2d0543ab3ee0244b3",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "structure",
+        "hierarchy",
+        "comparison",
+        "entities",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q019-teaching.webp",
+    "publishedWebpSha256": "sha256:a388bed1e7ea0cefb4160d6222c18f981b0403723f037dfa539ae645d83e4a33",
+    "instructionalSummary": "板书左侧用风险识别、安全优先、严格检查、按规程操作、作业中巡查以及隐患、报告、整改、复查构成控制闭环，上方把岗位人员、责任清单、规程和防护连接为责任落实链；右侧不再把A、B、D画成权威封闭三项，而是逐项标明作用层级，C的灰色虚线只落向岗位人员并绕开隐患。第三方口径审计区明确区分“常见最佳拟答C”和“正式计分暂停null”，把安全相关性已证与单选唯一性未证同时呈现。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "我重新计算第19题封存输入哈希，结果为sha256:e5710f01bc2304bfaa0e2b9c08c822b34a94339e4daf55361f53316618a70de9，与返工后的作者分析和封存盲答一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "作者分析、封存盲答、提示词、新版PNG源图、新版正式WebP和本复核均对应第19题，题号与固定相对路径一致。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者为author:codex-q019-20260714；我以reviewer:codex-q019-independent-retry-20260714先完成零泄漏盲答封存，再亲自复核返工产物，作者与复核者身份真实分离。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "返工分析逐项覆盖A、B、C、D，并分别说明安全相关性、态度属性及不能由相关性推导封闭清单的边界；四项结论均调整为partially-correct，符合疑义状态。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "安全操作、安全优先、安全检查、事故隐患、隐患排查治理闭环、岗位安全责任、安全操作规程、爱岗敬业、控制动作与促进因素共9个术语均包含定义、机制、边界和关联概念，且明确区分分析框架与题源规则。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "4条证据均登记稳定sourceId、HTTPS地址、条款或页码、短摘录、摘录哈希、获取时间和使用边界；来源目录状态与answer-fact用途有效，4个摘录哈希复算一致。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "现行《安全生产法》第三条、第四十六条、第五十七条分别支持A可联系安全优先、B联系检查处理闭环、D联系岗位安全责任；中国就业网课件第26页支持C的职业道德属性。返工分析不再把这些关联证据冒充原题封闭列举，而是据实说明它们不能解决排他性，证据与实际主张匹配。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "新版板书可定位安全控制闭环、岗位人员、责任清单、规程与防护、A至D作用层级、第三方口径审计和计分状态分支。C灰色虚线从C卡绕开检查及隐患处置链，落到岗位人员区域，与analysis登记的关系绑定一致。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "新版PNG源图实测SHA-256为sha256:6f487aa409fbe9e0c8e142aaa58871dc41c5263ca33b76f2d0543ab3ee0244b3，新版正式WebP实测为sha256:a388bed1e7ea0cefb4160d6222c18f981b0403723f037dfa539ae645d83e4a33，均与返工分析登记一致且文件可正常读取。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "目视核验PNG与WebP后确认流程与反馈方向清楚，C虚线仅表达对岗位人员履职意愿的间接影响并绕开隐患，右侧没有把A/B/D伪装成封闭清单；“常见最佳拟答C”和“正式计分暂停null”也被明确分离。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "作者proposedAnswer和gradingAnswer均为null，作者状态为ambiguous；封存盲答仍为最佳拟答C且记录唯一性疑义，因此answerComparison按契约为ambiguous。推理、逐项分析、记忆提示和新版板书均同步表达“常见拟答C但暂停正式计分”。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者保留originalAnswer为C，将疑义状态下的proposedAnswer、gradingAnswer和correction.newAnswer均置为null；correction.required为false，原因与证据ID为空，符合疑义题不伪装成已批准纠错的审计要求。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "返工分析、盲答、提示词和资产引用均使用纯文本、HTTPS地址或仓库相对路径，未发现HTML、脚本、数据URL、明文HTTP、父目录跳转、绝对本机路径、凭据或敏感数据。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:00ec22b254c0b5f069e865ab13f91ba4778a32d7b739718e3a598a0b6ddf2567",
+    "independentAnswerContentHash": "sha256:1077b55329dd0bf8eab1734af533a82375598dbc35251414312a31e0e883ffa0",
+    "reviewContentHash": "sha256:e1e4599b7a33f5356011b2f1592c4280eee7b137d077596cb52fd88bc34dd110",
+    "reviewedContentHash": "sha256:00ec22b254c0b5f069e865ab13f91ba4778a32d7b739718e3a598a0b6ddf2567",
+    "adjudicationContentHash": "sha256:dd95efeac9ac203057573fec78f6c17cc72c9806f9baa28ed1c432fc942a7da9"
+  },
+  "resolvedAt": "2026-07-14T13:21:10.959+08:00"
+}

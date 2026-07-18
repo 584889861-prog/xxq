@@ -1,0 +1,544 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 87,
+  "inputContentHash": "sha256:feb16dae9838222ade061f890b41315d827d4223185a977144d64c1f4c4de6e7",
+  "authorAgent": "author:q087-learning-signal-boundaries-20260716",
+  "reviewerAgent": "reviewer:q087-blind-independent-20260716",
+  "adjudicatorAgent": "adjudicator:q087-literal-signal-audit-20260716",
+  "status": "ambiguous",
+  "originalAnswer": "A",
+  "authorAnswer": null,
+  "reviewerAnswer": "A",
+  "finalAnswer": null,
+  "gradingAnswer": null,
+  "correction": {
+    "required": false,
+    "originalAnswer": "A",
+    "newAnswer": null,
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "数据采集清洗与标注",
+    "knowledgePoint": "机器学习范式的输入与监督信号",
+    "secondaryChapter": null,
+    "difficulty": "中等",
+    "tags": [
+      "机器学习范式",
+      "特征",
+      "标签",
+      "监督信号",
+      "题干歧义"
+    ]
+  },
+  "explanation": {
+    "examPoint": "本题真正要考的是四种学习范式接收什么输入与监督信号：特征或观测是模型据以学习的输入表示，标签或目标是监督学习的答案信号，奖励是强化学习的交互反馈，少量标签则是半监督学习的关键边界。",
+    "reasoningSteps": [
+      "先拆开 feature 与 label。feature 是输入变量，通常写作样本特征矩阵 X；label 或 target 是监督学习要预测的答案，通常写作 y。两者不是同义词。",
+      "无标签样本不是空样本。Google 的术语定义明确说，无标签样本仍包含一个或多个特征，只是没有 label；无监督学习在这种通常无标签的数据中寻找模式。",
+      "监督学习接收 X 与 y，并学习从特征到标签或目标的关系；因此它既不是无特征，也不是无标签。",
+      "半监督学习仍接收 X，只是 y 对部分样本存在、对其余样本缺失；scikit-learn 的 LabelPropagation 仍要求形状为 n_samples×n_features 的 X。",
+      "强化学习不以静态 y 标签监督，但环境会向智能体返回 observation 和 reward。observation 是可供决策的输入表示，reward 是动作后的反馈，二者不能混作标签。",
+      "因此题干中的“没有任何特征”不能定义 A。若改为“由没有标签的输入数据组成的数据集”，结合“从数据集推断”的表述才会明确指向 A；当前应判题干缺陷并暂停计分。"
+    ],
+    "terminology": [
+      {
+        "term": "特征（feature）与 X",
+        "definition": "特征是输入到机器学习模型的变量；多个样本的特征通常组成 X 矩阵，每行表示样本，每列表示输入变量或表示维度。",
+        "mechanism": "算法根据 X 中的数值、类别或编码表示计算相似性、预测函数、策略输入或其他结构。即使没有人工标签，输入数据仍需形成某种可处理的表示。",
+        "boundary": "原始数据可以经过表示学习形成特征，不代表算法凭空从完全没有输入表示的样本中推断。‘没有任何特征’也不能简单等同于‘某些特征值缺失’。",
+        "relatedConcepts": [
+          "样本",
+          "特征向量",
+          "输入表示",
+          "X 矩阵"
+        ]
+      },
+      {
+        "term": "标签或目标（label/target）与 y",
+        "definition": "标签或目标是监督学习样本中的答案或结果部分，通常写作 y，是模型需要从 X 预测的量。",
+        "mechanism": "训练时将模型预测与真实 y 比较形成损失，再更新模型参数以学习 X 到 y 的关系。",
+        "boundary": "标签不是输入特征；无标签表示 y 缺失，不表示 X 缺失。reward 也不是静态数据集中的 y 标签。",
+        "relatedConcepts": [
+          "监督学习",
+          "损失函数",
+          "预测目标",
+          "有标签样本"
+        ]
+      },
+      {
+        "term": "无标签样本（unlabeled example）",
+        "definition": "无标签样本包含一个或多个特征，但没有标签。",
+        "mechanism": "无监督或半监督算法可在训练中使用这类样本的 X；监督模型在推理时也会接收只有 X、没有未知真实 y 的新样本。",
+        "boundary": "无标签只描述标签列缺失，绝不等价于没有特征、没有输入或没有任何信息。",
+        "relatedConcepts": [
+          "特征",
+          "标签",
+          "无监督学习",
+          "半监督学习"
+        ]
+      },
+      {
+        "term": "无监督学习",
+        "definition": "无监督学习通常在无标签数据中寻找模式，例如聚类、降维或学习数据表示。",
+        "mechanism": "算法利用 X 中的相似性、密度、方差或重构关系发现结构，并不需要人工提供的目标 y。",
+        "boundary": "无监督是无 y，不是无 X。完全没有可处理特征或表示时，常见无监督算法也没有结构依据。",
+        "relatedConcepts": [
+          "聚类",
+          "降维",
+          "无标签数据",
+          "表示学习"
+        ]
+      },
+      {
+        "term": "半监督学习",
+        "definition": "半监督学习结合少量有标签数据与大量无标签数据；两类样本都有 X，只有部分样本有 y。",
+        "mechanism": "例如标签传播可基于 X 中样本关系，把少量已知标签的信息传播到未标签点。",
+        "boundary": "半监督既不是完全有标签，也不是完全无标签，更不是无特征；具体实现对未标签 y 的编码可能不同。",
+        "relatedConcepts": [
+          "少量标签",
+          "标签传播",
+          "自训练",
+          "X 与部分 y"
+        ]
+      },
+      {
+        "term": "观察（observation）与奖励（reward）",
+        "definition": "强化学习中，observation 是智能体从环境获得的当前输入，reward 是执行 action 后环境返回的反馈信号。",
+        "mechanism": "智能体依据 observation 选择 action，并利用 reward 学习能提高长期回报的策略。",
+        "boundary": "observation 可承担类似输入特征表示的角色，但不必是固定表格列；reward 是交互反馈，不是每个样本预先给定的目标标签。",
+        "relatedConcepts": [
+          "强化学习",
+          "动作",
+          "策略",
+          "回报"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "partially-correct",
+        "reason": "A 是显然的命题意图：无监督学习通常对无标签数据寻找模式。但无标签数据仍有 X 特征，故 A 不满足题干字面上的“没有任何特征”。只有先把题干修正为“没有标签或目标”，A 才能成为唯一答案。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "监督学习需要带标签样本，并学习 X 特征与 y 标签之间的关系；既需要输入特征，也需要目标标签，不符合题干。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "强化学习通常没有静态 y 标签，却仍从环境接收 observation，并通过 action 后的 reward 学习；它不是题干所述从无特征数据集直接推断的范式。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "半监督学习结合少量有标签样本与大量无标签样本，所有样本仍需 X 特征，且部分样本具有 y；它不符合“没有任何特征”。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "样本特征矩阵 X",
+      "标签与目标 y",
+      "有标签和无标签样本",
+      "无监督学习",
+      "半监督学习",
+      "强化学习的观察与奖励"
+    ],
+    "commonPitfalls": [
+      "把‘无监督’误记为‘没有输入特征’；无监督只是不依赖人工目标标签，仍需从输入表示中发现结构。",
+      "把 label 当作 feature 的一种。label 是要预测的答案信号，feature 是用于预测或发现结构的输入。",
+      "把 reward 直接等同于监督学习标签。reward 随交互返回，用于评价动作及长期回报，不是静态样本的目标列。",
+      "把半监督理解成完全无标签。其典型边界恰是少量有标签数据加大量无标签数据。",
+      "看到命题意图是 A 就忽略题干字面错误；计分答案必须同时满足术语定义和题干条件。"
+    ],
+    "memoryAid": "先画信号表：监督是 X+y，无监督是 X 无 y，半监督是 X+部分 y，强化是 observation→action→reward。四种都不是‘没有任何特征’；无标签不等于无输入。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q087-evidence-01",
+      "sourceId": "google-ml-feature-label-q087",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://developers.google.com/machine-learning/glossary/fundamentals",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "feature"
+      },
+      "excerpt": "An input variable to a machine learning model. An example consists of one or more features.",
+      "excerptSha256": "sha256:f94a307dd2b703bc3801f1fb6e4ba44cff8a9526614791c5ad89c2b83cf5eb7e",
+      "sourceArtifactSha256": "sha256:18b1fe47afeb358ced7a8386ee4d9ef8ceddb3f5d2f78c5db1fb6363da3b0394",
+      "localRelativePath": "data/ai-trainer-content/questions/q087/evidence/google-ml-feature-label.txt",
+      "retrievedAt": "2026-07-16T02:30:42.792+08:00",
+      "usageBoundary": "用于定义 feature 是模型输入变量；不据此限定特征一定是人工设计的表格列。",
+      "supportsClaims": [
+        "feature 是机器学习模型的输入变量。",
+        "样本通常由一个或多个特征构成。"
+      ]
+    },
+    {
+      "evidenceId": "q087-evidence-02",
+      "sourceId": "google-ml-feature-label-q087",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://developers.google.com/machine-learning/glossary/fundamentals",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "example"
+      },
+      "excerpt": "A labeled example consists of one or more features and a label. Labeled examples are used during training.",
+      "excerptSha256": "sha256:8c9e31d3d21e6c52b18b6ff69368c06a7caf33059ba125e068886c3b921c30d5",
+      "sourceArtifactSha256": "sha256:18b1fe47afeb358ced7a8386ee4d9ef8ceddb3f5d2f78c5db1fb6363da3b0394",
+      "localRelativePath": "data/ai-trainer-content/questions/q087/evidence/google-ml-feature-label.txt",
+      "retrievedAt": "2026-07-16T02:30:42.792+08:00",
+      "usageBoundary": "用于说明有标签样本同时包含 X 与 y；不把训练用途描述外推为所有弱监督或自监督实现。",
+      "supportsClaims": [
+        "监督学习的有标签样本包含特征和标签。",
+        "标签与特征是不同组成部分。"
+      ]
+    },
+    {
+      "evidenceId": "q087-evidence-03",
+      "sourceId": "google-ml-feature-label-q087",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://developers.google.com/machine-learning/glossary/fundamentals",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "example"
+      },
+      "excerpt": "An unlabeled example consists of one or more features but no label. Unlabeled examples are used during inference.",
+      "excerptSha256": "sha256:a55fd1eb538de6f7dd86e81986a7ecc6cfcf8805c50be5e336d73e2f5588ff2a",
+      "sourceArtifactSha256": "sha256:18b1fe47afeb358ced7a8386ee4d9ef8ceddb3f5d2f78c5db1fb6363da3b0394",
+      "localRelativePath": "data/ai-trainer-content/questions/q087/evidence/google-ml-feature-label.txt",
+      "retrievedAt": "2026-07-16T02:30:42.792+08:00",
+      "usageBoundary": "用于证明无标签样本仍有特征；该句的推理用途不排除无监督和半监督训练也使用无标签样本。",
+      "supportsClaims": [
+        "无标签样本包含特征但没有标签。",
+        "无标签与无特征不是同义关系。"
+      ]
+    },
+    {
+      "evidenceId": "q087-evidence-04",
+      "sourceId": "google-ml-unsupervised-q087",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://developers.google.com/machine-learning/glossary",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "unlabeled example"
+      },
+      "excerpt": "An example that contains features but no label.",
+      "excerptSha256": "sha256:f1689475a6b38d3aa77a90008a91d3b6cce41e2279dc7643dcc2873c03dc7c48",
+      "sourceArtifactSha256": "sha256:723c3344ae5313e05a2ab544a8cd05cd6c7cbeb8d1a5afb29a46cf14ea76e4a7",
+      "localRelativePath": "data/ai-trainer-content/questions/q087/evidence/google-ml-unsupervised.txt",
+      "retrievedAt": "2026-07-16T02:30:42.792+08:00",
+      "usageBoundary": "用于无标签样本的精确定义；不把 feature 限制为数值型字段。",
+      "supportsClaims": [
+        "unlabeled example 的缺失对象是 label。",
+        "unlabeled example 仍包含 features。"
+      ]
+    },
+    {
+      "evidenceId": "q087-evidence-05",
+      "sourceId": "google-ml-unsupervised-q087",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://developers.google.com/machine-learning/glossary",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "unsupervised machine learning"
+      },
+      "excerpt": "Training a model to find patterns in a dataset, typically an unlabeled dataset.",
+      "excerptSha256": "sha256:b967937b218c22f37b332f52e3c51a1d06ce1f7e357a3c9504e17704ab8d7fd4",
+      "sourceArtifactSha256": "sha256:723c3344ae5313e05a2ab544a8cd05cd6c7cbeb8d1a5afb29a46cf14ea76e4a7",
+      "localRelativePath": "data/ai-trainer-content/questions/q087/evidence/google-ml-unsupervised.txt",
+      "retrievedAt": "2026-07-16T02:30:42.792+08:00",
+      "usageBoundary": "用于无监督学习的一般定义；typically 表示常见情况，不把定义缩窄为单一聚类算法。",
+      "supportsClaims": [
+        "无监督学习通常在无标签数据中寻找模式。",
+        "A 的正确术语应是无标签，而不是无特征。"
+      ]
+    },
+    {
+      "evidenceId": "q087-evidence-06",
+      "sourceId": "google-supervised-learning-q087",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://developers.google.com/machine-learning/intro-to-ml/supervised",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Training"
+      },
+      "excerpt": "To train a model, we give the model a dataset with labeled examples. The model's goal is to work out the best solution for predicting the labels from the features.",
+      "excerptSha256": "sha256:34966f340c6b86e98e85339a7cd265175162248fc179bc4b7121a0fef99908aa",
+      "sourceArtifactSha256": "sha256:9c143ed2eae9fcbb0d997d8584278a19e7c6acdecc1af593b26bf9b73ef0fb1e",
+      "localRelativePath": "data/ai-trainer-content/questions/q087/evidence/google-ml-supervised.txt",
+      "retrievedAt": "2026-07-16T02:30:42.792+08:00",
+      "usageBoundary": "用于监督学习基础训练关系；不据此规定标签只能是类别值。",
+      "supportsClaims": [
+        "监督学习从 features 预测 labels。",
+        "B 需要 X 与 y 两类信号。"
+      ]
+    },
+    {
+      "evidenceId": "q087-evidence-07",
+      "sourceId": "scikit-semi-supervised-overview-q087",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/api/sklearn.semi_supervised.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "sklearn.semi_supervised"
+      },
+      "excerpt": "These algorithms utilize small amounts of labeled data and large amounts of unlabeled data for classification tasks.",
+      "excerptSha256": "sha256:af5b07e772176f30b56c2950ecc99323102c06928345999e0036a1143b94801e",
+      "sourceArtifactSha256": "sha256:18d7e576a0da7e229e7e5bce97c71c9f26d814662ca6e362b76e1f9fea30821e",
+      "localRelativePath": "data/ai-trainer-content/questions/q087/evidence/scikit-semi-supervised-overview.txt",
+      "retrievedAt": "2026-07-16T02:30:42.792+08:00",
+      "usageBoundary": "用于说明 scikit-learn 半监督分类模块的少量标签边界；不外推为所有半监督任务只能分类。",
+      "supportsClaims": [
+        "半监督学习结合少量有标签与大量无标签数据。",
+        "D 不是完全无标签范式。"
+      ]
+    },
+    {
+      "evidenceId": "q087-evidence-08",
+      "sourceId": "scikit-label-propagation-q087",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/modules/generated/sklearn.semi_supervised.LabelPropagation.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "fit(X, y)"
+      },
+      "excerpt": "Training data, where `n_samples` is the number of samples and `n_features` is the number of features.",
+      "excerptSha256": "sha256:9ccf6f0e86244edccf160f2d95e58efd5b62c9fce8abcec3c5b09b1ee44cf59c",
+      "sourceArtifactSha256": "sha256:d08f001afe57ff16987cefecf750dc3f0269865094a1680b79a2891b84674476",
+      "localRelativePath": "data/ai-trainer-content/questions/q087/evidence/scikit-label-propagation.txt",
+      "retrievedAt": "2026-07-16T02:30:42.792+08:00",
+      "usageBoundary": "用于证明 LabelPropagation 的 X 含 n_features；不把该 API 形状当作所有半监督算法的唯一数据结构。",
+      "supportsClaims": [
+        "半监督标签传播仍接收特征矩阵 X。",
+        "D 不满足没有任何特征。"
+      ]
+    },
+    {
+      "evidenceId": "q087-evidence-09",
+      "sourceId": "scikit-label-propagation-q087",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/modules/generated/sklearn.semi_supervised.LabelPropagation.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "fit(X, y)"
+      },
+      "excerpt": "Target class values with unlabeled points marked as -1. All unlabeled samples will be transductively assigned labels internally, which are stored in `transduction_`.",
+      "excerptSha256": "sha256:7f87f9a9c38ae5d8f8d4dd4df407076c932f69828444e356591875b45a5121f5",
+      "sourceArtifactSha256": "sha256:d08f001afe57ff16987cefecf750dc3f0269865094a1680b79a2891b84674476",
+      "localRelativePath": "data/ai-trainer-content/questions/q087/evidence/scikit-label-propagation.txt",
+      "retrievedAt": "2026-07-16T02:30:42.792+08:00",
+      "usageBoundary": "用于展示部分 y 缺失的实现语义；-1 只是 scikit-learn 该 API 的标记约定。",
+      "supportsClaims": [
+        "半监督的未标签点体现在 y 的部分值缺失。",
+        "少量已知标签可传播到未标签样本。"
+      ]
+    },
+    {
+      "evidenceId": "q087-evidence-10",
+      "sourceId": "gymnasium-env-signals-q087",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://gymnasium.farama.org/api/env/",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Env"
+      },
+      "excerpt": "Updates an environment with actions returning the next agent observation, the reward for taking that actions, if the environment has terminated or truncated due to the latest action and information from the environment about the step, i.e. metrics, debug info.",
+      "excerptSha256": "sha256:110fc87433213372e249984cd161f16ef476c8d298441e02442a185d35b88f69",
+      "sourceArtifactSha256": "sha256:7cf0348ced5ec7e50932c906f4d3dd050463caa0eeec998de7785607a8d9acac",
+      "localRelativePath": "data/ai-trainer-content/questions/q087/evidence/gymnasium-env-signals.txt",
+      "retrievedAt": "2026-07-16T02:30:42.792+08:00",
+      "usageBoundary": "用于强化学习环境接口的信号流；不把 Gymnasium API 当作所有强化学习系统的唯一实现。",
+      "supportsClaims": [
+        "强化学习在动作后接收下一 observation 和 reward。",
+        "C 的监督信号不是静态 y 标签。"
+      ]
+    },
+    {
+      "evidenceId": "q087-evidence-11",
+      "sourceId": "gymnasium-env-signals-q087",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://gymnasium.farama.org/api/env/",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Env.step(action) returns"
+      },
+      "excerpt": "An element of the environment’s observation_space as the next observation due to the agent actions.",
+      "excerptSha256": "sha256:a53dba5bcd9f3998716158dc12bb063b91205de0d718dedacb798d148c561fba",
+      "sourceArtifactSha256": "sha256:7cf0348ced5ec7e50932c906f4d3dd050463caa0eeec998de7785607a8d9acac",
+      "localRelativePath": "data/ai-trainer-content/questions/q087/evidence/gymnasium-env-signals.txt",
+      "retrievedAt": "2026-07-16T02:30:42.792+08:00",
+      "usageBoundary": "用于定义 observation 是环境返回的输入；仅作输入表示类比，不把 observation 强制等同于表格列 feature。",
+      "supportsClaims": [
+        "强化学习智能体仍接收 observation 输入。",
+        "C 不是没有任何输入特征或表示。"
+      ]
+    },
+    {
+      "evidenceId": "q087-evidence-12",
+      "sourceId": "gymnasium-env-signals-q087",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://gymnasium.farama.org/api/env/",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Env.step(action) returns"
+      },
+      "excerpt": "The reward as a result of taking the action.",
+      "excerptSha256": "sha256:0b014227ccd7b3191c09e41b2182d4b42f99919429007c1810afad4a28b98e51",
+      "sourceArtifactSha256": "sha256:7cf0348ced5ec7e50932c906f4d3dd050463caa0eeec998de7785607a8d9acac",
+      "localRelativePath": "data/ai-trainer-content/questions/q087/evidence/gymnasium-env-signals.txt",
+      "retrievedAt": "2026-07-16T02:30:42.792+08:00",
+      "usageBoundary": "用于区分 reward 与 label；不据此穷举所有奖励塑形或回报计算方式。",
+      "supportsClaims": [
+        "reward 是动作结果的反馈。",
+        "reward 不是预先附在每个静态样本上的目标标签。"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "X 特征矩阵与 y 标签列",
+        "teachingPurpose": "把输入变量和监督目标在版面上物理分离，直观看出无标签仍可保留完整 X。",
+        "visualElement": "板书中部左侧画四行三列的样本 X 特征矩阵，旁边独立放置橙色 y 标签或目标列，并用箭头标出 X 到 y 的监督关系。"
+      },
+      {
+        "concept": "强化学习 observation、action 与 reward",
+        "teachingPurpose": "说明强化学习虽没有静态 y，却接收 observation 并获得动作后的 reward，不能称为无特征。",
+        "visualElement": "板书中部右侧用紫色框和循环箭头串联 observation、action、reward，橙色叉号将其与 y 标签列隔开。"
+      },
+      {
+        "concept": "四种学习范式信号矩阵",
+        "teachingPurpose": "用统一维度比较 X、y 和 reward，防止只记名称而混淆缺失的是哪类信号。",
+        "visualElement": "下方 A 至 D 四张等宽卡片分别列出 X 或 observation、y、reward 的勾号、横线及部分标签状态。"
+      },
+      {
+        "concept": "错误术语纠正与计分结论",
+        "teachingPurpose": "明确题干缺陷，并给出使预期答案 A 成立的最小文字修正。",
+        "visualElement": "顶部红绿纠错条写明‘没有任何特征’与‘没有标签或目标’，底部绿色结论条注明修正后才明确对应 A。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://developers.google.com/machine-learning/glossary/fundamentals",
+          "decision": "rejected",
+          "reason": "官方术语表能精确定义 feature、label 与 unlabeled example，但页面没有把 X、y、reward 和四种学习范式放在同一张对照图中。"
+        },
+        {
+          "sourceUrl": "https://developers.google.com/machine-learning/intro-to-ml/supervised",
+          "decision": "rejected",
+          "reason": "官方课程图示集中于监督学习的 feature-label 训练流程，不能同时解释无监督、半监督与强化学习的信号边界。"
+        },
+        {
+          "sourceUrl": "https://scikit-learn.org/stable/modules/generated/sklearn.semi_supervised.LabelPropagation.html",
+          "decision": "rejected",
+          "reason": "官方 API 可证明 X 有 n_features 且 y 只有部分点未标注，但没有适合作为四范式总览的教学图。"
+        },
+        {
+          "sourceUrl": "https://gymnasium.farama.org/api/env/",
+          "decision": "rejected",
+          "reason": "官方 Env 页面能证明 observation 与 reward 的交互接口，却无法单独展示它们和标签、特征矩阵的差别。"
+        }
+      ],
+      "rejectionSummary": "没有单张官方图同时覆盖样本 X、目标 y、强化学习 reward、半监督部分标签和四选项比较。为避免拼接局部截图造成信号等价误解，基于六份官方文字证据生成统一横版板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q087/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q087/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:5005854b2fd4ae34ec853f598c14a60df278480349b8e4cfe6cb21e7f0f7b151",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "structure",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q087-teaching.webp",
+    "publishedWebpSha256": "sha256:c7ecb3c71d3134458bd9af3e1769cd2f3858467608c9f91688ad46f75ce44e3f",
+    "instructionalSummary": "1600×1000 横版板书先分开样本 X 特征矩阵、y 标签或目标列以及 observation→action→reward 交互链，再用 A 至 D 四张统一信号卡比较监督、无监督、强化和半监督学习；顶部纠正‘无特征’与‘无标签’，底部明确当前题干有缺陷，只有改成无标签后才对应 A。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "analysis 与封存盲答的 inputContentHash 均为 sha256:feb16dae9838222ade061f890b41315d827d4223185a977144d64c1f4c4de6e7，输入承诺一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "analysis、封存盲答、12 条证据、6 个官方来源及教学图均对应第 87 题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者为 author:q087-learning-signal-boundaries-20260716，复核者为 reviewer:q087-blind-independent-20260716；A 已在读取作者材料前封存，身份和阶段隔离成立。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A 无监督、B 监督、C 强化、D 半监督均按输入表示与监督信号独立检查。分析没有用可推测命题意图替换当前题干，也没有遗漏任一选项。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "分析完整区分 feature/X、label或target/y、unlabeled example、observation、reward、无监督与半监督学习，并明确无标签、无特征和特征值缺失不是同义概念。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "12 条证据均可追溯到 6 个 catalog 官方来源；逐字包含性、摘录 SHA-256、本地工件 SHA-256、来源 URL、available 状态和 evidenceUse 授权全部复算通过。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "Google 官方定义 feature 为模型输入，并明确 unlabeled example 含一个或多个 features 但无 label；无监督学习通常在 unlabeled dataset 中找模式。监督学习从 features 预测 labels，LabelPropagation 仍接收含 n_features 的 X，Gymnasium 强化学习接口仍返回 observation 与 reward。证据共同证明四种范式都不能被定义成完全没有输入特征或表示。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书把 X 特征矩阵、y 标签列与 observation→action→reward 交互链分开，再用 A 至 D 四卡比较各范式信号；顶部和底部均突出‘无特征≠无标签’及改题后才对应 A。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "PNG 与 WebP 均实测为 1600×1000；PNG 哈希 sha256:5005854b2fd4ae34ec853f598c14a60df278480349b8e4cfe6cb21e7f0f7b151，WebP 哈希 sha256:c7ecb3c71d3134458bd9af3e1769cd2f3858467608c9f91688ad46f75ce44e3f，均与 analysis 声明一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "目视复核确认图中无监督写为 X 有、y 无，监督写为 X 与 y 均有，半监督写为 X 有且 y 部分有，强化写为 observation 与 reward；图没有暗示任何范式能在完全无输入特征或表示时推断，关键文字清晰无裁切。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "封存盲答保持 A，且当时已记录答案唯一性依赖把‘没有特征’还原为‘没有标签’；作者按原题字面将 status 设为 ambiguous，proposedAnswer 与 gradingAnswer 均为 null。本复核如实登记 answerComparison=ambiguous，没有静默改写盲答。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "历史原答案为 A，但作者判定当前题干不可计分；correction.required=false、newAnswer=null、reason=null、evidenceIds 为空，准确表示题干歧义而非把题库答案改成另一个选项。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "分析、证据与视觉说明未包含 HTML 注入、脚本、凭据、私密地址或越界绝对路径；外部链接均为 HTTPS 官方资料。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:725a483e025f49c7b351f62fe665dbfa3b60c0543ca6ff079bd0b1fdc58ff6cb",
+    "independentAnswerContentHash": "sha256:81e6e11e5b16d6082a3222f68d070ca13cb2762682db9149269fbd3924d35f27",
+    "reviewContentHash": "sha256:49e3983df281a5d9226a1cc8d30b48bb81ecea56cb9aa7c7059a48150b11e091",
+    "reviewedContentHash": "sha256:725a483e025f49c7b351f62fe665dbfa3b60c0543ca6ff079bd0b1fdc58ff6cb",
+    "adjudicationContentHash": "sha256:0e69bb264ebc778399341821b194e5f4c70b53807c7634c2a8cd7f2b7b197bd0"
+  },
+  "resolvedAt": "2026-07-16T03:07:42.387+08:00"
+}

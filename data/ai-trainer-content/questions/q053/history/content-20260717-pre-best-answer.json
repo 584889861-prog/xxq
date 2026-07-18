@@ -1,0 +1,459 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 53,
+  "inputContentHash": "sha256:38e686b479909997ce34aff54dc01cafd0b409ffd8c585d73a715f4afe9a1e8c",
+  "authorAgent": "author:q053-data-annotation-boundary-20260715",
+  "reviewerAgent": "reviewer:q053-fresh-blind",
+  "adjudicatorAgent": "adjudicator:q053-label-challenge-20260715",
+  "status": "ambiguous",
+  "originalAnswer": "B",
+  "authorAnswer": null,
+  "reviewerAnswer": "C",
+  "finalAnswer": null,
+  "gradingAnswer": null,
+  "correction": {
+    "required": false,
+    "originalAnswer": "B",
+    "newAnswer": null,
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "数据采集清洗与标注",
+    "knowledgePoint": "监督学习标签依赖、标注质量与复杂度边界",
+    "secondaryChapter": "标签一致性、领域知识、时间复杂度与计算复杂度",
+    "difficulty": "困难",
+    "tags": [
+      "数据标注",
+      "监督学习",
+      "无监督学习",
+      "标签质量",
+      "标注一致性",
+      "领域知识",
+      "时间复杂度",
+      "计算复杂度",
+      "数据集质量",
+      "概念边界",
+      "疑义题"
+    ]
+  },
+  "explanation": {
+    "examPoint": "本题真正需要区分五个概念层级：机器学习范式是否需要人工标签，标签是否准确或一致，专业语义是否需要领域专家，人工工作量是否随样本规模增长，以及标注算法消耗多少计算资源。题干只陈述“需要精确标注的数据”，最多触及监督学习的标签质量要求；它没有提供算法、规模、耗时、内存、专业领域或数据集属性，无法在A至D中建立唯一映射。历史答案B把结果质量要求误写成计算资源问题，也忽略时间复杂度属于计算复杂度的一种资源口径，因此应判疑义。",
+    "reasoningSteps": [
+      "第一步逐字拆句。主语是笼统的“机器学习”，谓语是“需要精确标注的数据来运行模型”，结论槽要求从四个名词中选“挑战”。句中明确出现的只有标签及精确性，没有出现算法、样本量、耗时、内存、专家或数据集属性。",
+      "第二步限定学习范式。Google Developers把机器学习分为监督、无监督、强化和生成式等类型，并明确监督学习使用标注数据、无监督学习从未标注数据识别模式。因此“所有机器学习都需要精确标注数据”是过度概括；可成立的窄化表述应是“许多监督学习任务依赖符合任务定义的高质量标签”。",
+      "第三步区分训练与运行。监督模型在训练和有标签评估阶段使用标签学习特征到目标的关系；部署推理时通常给出未标注的新样本，由模型产生预测。题干说“来运行模型”没有说明训练、评估还是推理，进一步削弱了术语精度。",
+      "第四步识别真正由“精确标注”支持的概念。NIST指出参考标签不一致会降低机器学习方法的准确性，专家对参考标签不一致还会增加分类或聚类规则建立的困难。这支持“标签质量、标签噪声和标注一致性是挑战”，但四个选项没有这一准确名称。",
+      "第五步核验B。NIST把复杂度限定为解决问题或执行算法所需的资源，例举时间、内存和消息。题干没有给出自动标注算法、输入规模n、操作数、内存量或资源增长关系；要求标签准确是输出质量约束，不等于算法计算复杂度高。",
+      "第六步核验A。时间复杂度是计算复杂度关于执行步骤或时间资源的维度，不等同“人工标注很费时”。NIST TN 2287确实说明人工复核和分类大量文档，并研究怎样提高人机协同效率，但原题没有写大规模、人工工时或随样本增长的时间，所以A也缺少判定依据。",
+      "第七步核验C。Stanford AIMI说明较弱但更高效的监督可由领域专家提供，医学影像还涉及领域专用特征和专家术语；这证明专业任务的标签定义与复核可能依赖领域知识。可是“精确”不必然等于“专业”：猫狗图、简单情感或通用物体任务也可能按清楚指南由非专家标注，原题没有限定专业场景。",
+      "第八步核验D。“数据集”只是样本及其字段或标签的集合名称，不是足够具体的挑战类别。只有改成数据集规模不足、多样性不足、代表性偏差、标签不一致、类别不平衡或数据泄漏，才形成可检验的问题。原题没有说明是哪种属性。",
+      "第九步检查选项互斥性。若出题者想用“计算复杂度”统摄资源消耗，时间本身已是计算资源之一，A与B存在包含关系；若想把A解释为人工耗时、B解释为机器计算量，则必须在题干或定义中明确区分人力工时和算法资源。",
+      "第十步给出审计结论。B无直接证据，C仅是有条件的最接近选项，A与D也只有在补充条件后才可能成立。不能把“最像命题意图”当作唯一正确答案，所以保留历史答案B作为来源记录，但当前不生成计分答案。",
+      "第十一步给出可判重写。若要考标签质量，可问“同一样本被不同标注员赋予冲突标签，属于哪类问题”，答案设为“标签一致性”；若要考领域知识，可增加“医学影像由放射科专家判读”；若要考计算复杂度，必须给出自动标注算法及其时间或内存随n增长的条件。"
+    ],
+    "terminology": [
+      {
+        "term": "监督学习",
+        "definition": "监督学习使用带有目标值或类别标签的样本训练模型，使模型学习输入特征到目标标签的映射，并对新样本作预测。",
+        "mechanism": "训练时模型根据预测值与真实标签计算损失，再通过优化更新参数；评估时用保留的标签比较预测表现，部署推理时通常只输入特征。",
+        "boundary": "监督学习依赖任务定义下的标签，但不代表每个标签都由人工逐条产生，也不代表部署推理必须先给新样本贴标签；弱监督、半监督和合成标签会改变标签来源。",
+        "relatedConcepts": [
+          "特征",
+          "标签",
+          "损失函数",
+          "训练集",
+          "评估集"
+        ]
+      },
+      {
+        "term": "无监督学习",
+        "definition": "无监督学习在没有预先给定目标标签的数据中发现结构或模式，常见任务包括聚类、表示学习和异常结构探索。",
+        "mechanism": "算法依据样本间距离、密度、重构误差或统计结构形成分组或表示，而不是把预测直接与人工真值标签比较。",
+        "boundary": "无监督学习仍需要原始数据、任务解释和评估设计，研究人员也可能在事后给簇命名；这些步骤不能反推其训练阶段必须有人工标签。",
+        "relatedConcepts": [
+          "聚类",
+          "未标注样本",
+          "表示学习",
+          "异常检测"
+        ]
+      },
+      {
+        "term": "数据标注",
+        "definition": "数据标注是按任务定义和标注指南，为原始样本赋予类别、数值、边界框、分割掩码、关系或其他目标信息的过程。",
+        "mechanism": "团队先定义标签体系和边界案例，再培训标注员、执行标注、抽取重叠样本检查一致性，对冲突复核或仲裁，并记录版本和数据血缘。",
+        "boundary": "标注不是简单把任意文字贴到数据上；标签必须可操作、与模型目标一致并可复核。自动或弱监督生成的标签也需要质量验证，不能因自动化就假定准确。",
+        "relatedConcepts": [
+          "标注指南",
+          "标签体系",
+          "质量抽检",
+          "数据血缘",
+          "标注仲裁"
+        ]
+      },
+      {
+        "term": "标签质量与标签噪声",
+        "definition": "标签质量描述标签对任务定义、参考标准和样本事实的符合程度；标签噪声是错误、遗漏、冲突或不稳定标签造成的偏差。",
+        "mechanism": "错误标签会改变训练损失提供的学习信号，使模型拟合错误关联；在评估集上，错误真值还会同时扭曲模型优劣判断和阈值选择。",
+        "boundary": "标签一致不必然等于客观正确，多名标注员也可能共同遵循错误指南；反之，合理主观任务出现分歧不一定是低质量，可能需要概率标签或保留不确定性。",
+        "relatedConcepts": [
+          "标签噪声",
+          "参考真值",
+          "错误率",
+          "抽样验收",
+          "不确定性"
+        ]
+      },
+      {
+        "term": "标注一致性",
+        "definition": "标注一致性衡量不同标注员或同一标注员在重复条件下，对同类样本应用标签规则的稳定程度。",
+        "mechanism": "通过重叠标注、混淆矩阵、一致率或机会校正系数识别冲突，再分析是指南含糊、样本困难、培训不足还是标签体系本身不适用。",
+        "boundary": "一致性指标不能单独证明标签正确，也不能用总一致率掩盖稀有类别和高风险边界；必须结合专家复核、类别分层和错误成本。",
+        "relatedConcepts": [
+          "标注员间一致性",
+          "重叠标注",
+          "冲突复核",
+          "标签指南",
+          "类别不平衡"
+        ]
+      },
+      {
+        "term": "领域知识",
+        "definition": "领域知识是理解特定业务、科学或专业场景中的对象、术语、规则、证据标准和风险后果所需的专门知识。",
+        "mechanism": "专家把专业概念转化为标签体系和边界规则，识别一般标注员难以判断的细粒度案例，并对高风险冲突进行复核或仲裁。",
+        "boundary": "并非所有标注都需要领域专家；任务简单且指南清楚时可由经过培训的普通标注员完成。是否需要专家取决于标签语义、风险和样本难度，而不是“精确”一词本身。",
+        "relatedConcepts": [
+          "主题专家",
+          "专业术语",
+          "边界案例",
+          "弱监督",
+          "专家仲裁"
+        ]
+      },
+      {
+        "term": "时间复杂度",
+        "definition": "时间复杂度描述算法执行所需基本操作数或时间资源如何随输入规模增长，通常用渐近记号表达。",
+        "mechanism": "先定义输入规模n和计算模型，再统计主导操作或步骤数量，分析最好、平均或最坏情形，例如O(n)、O(n log n)或O(n²)。",
+        "boundary": "人工项目耗时、日历工期和标注员工时不自动等于算法时间复杂度；若题目只说工作费时而没有算法和n，应使用“时间成本”或“人力工作量”而不是时间复杂度。",
+        "relatedConcepts": [
+          "输入规模",
+          "基本操作",
+          "渐近分析",
+          "运行时间",
+          "人力成本"
+        ]
+      },
+      {
+        "term": "计算复杂度",
+        "definition": "计算复杂度研究解决问题或执行算法所需的计算资源，资源可包括时间、内存、通信消息、磁盘访问或其他计算模型中的限制因素。",
+        "mechanism": "选择计算模型和资源度量，给定输入规模，建立算法资源消耗的上界、下界或复杂度类别，并比较不同算法的可扩展性。",
+        "boundary": "模型需要准确数据是质量条件，不直接说明生成标签的算法消耗更多资源；若没有算法、资源种类和输入规模，不能从“准确”推导计算复杂度。时间复杂度通常是计算复杂度的一个维度。",
+        "relatedConcepts": [
+          "时间复杂度",
+          "空间复杂度",
+          "计算模型",
+          "资源增长",
+          "可扩展性"
+        ]
+      },
+      {
+        "term": "数据集质量",
+        "definition": "数据集质量是数据在指定任务和人群中的完整性、准确性、一致性、代表性、时效性、多样性、合法性和可追溯性的综合适用程度。",
+        "mechanism": "团队按目标人群和使用情境检查覆盖、缺失、重复、分布、标签冲突、数据泄漏和时间漂移，并用版本、血缘和分层指标持续监测。",
+        "boundary": "“数据集”只是对象名称，不是问题本身；规模大不保证多样，标签准确也不保证代表性。必须指出具体属性和验收标准才能称为挑战。",
+        "relatedConcepts": [
+          "代表性",
+          "多样性",
+          "数据泄漏",
+          "分布漂移",
+          "标签一致性"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "not-applicable",
+        "reason": "题干没有给出算法、输入规模、基本操作或人工耗时，只出现“精确标注”这一质量要求，不能推出时间复杂度。若命题者想表达“大规模人工标注耗时”，应写时间成本或人力工作量；若坚持使用算法术语，则还必须定义n和资源增长。A还与B存在包含关系，因为时间是计算复杂度可度量的资源之一。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "B是历史答案，但NIST的定义要求复杂度对应问题或算法所需的时间、内存等资源。题干既没有自动标注算法，也没有资源消耗或增长率；标签必须准确只说明质量门槛，不能说明计算量。把训练模型需要高质量标签等同标注过程计算复杂，是质量维度与资源维度混淆。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "partially-correct",
+        "reason": "C是四项中最有条件地接近的一项：医学影像、法律文本或科学数据的准确标签常需要领域专家定义语义、判断边界并仲裁冲突，Stanford AIMI也说明领域专家可提供高层弱监督。但原题没有任何专业场景，简单通用任务不必依赖专门领域知识，所以不能把C判为无条件唯一答案。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "not-applicable",
+        "reason": "“数据集”是承载样本和标签的对象，不是明确挑战。若选项写成数据集规模、代表性、标签一致性、类别平衡或数据质量，才可能与题干建立关系。当前D范围过宽，也无法区分题干是在说标签质量、数据量还是数据覆盖，因此不具备可判性。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "监督学习与无监督学习",
+      "训练、评估与推理边界",
+      "标签体系与标注指南",
+      "标签噪声与参考真值",
+      "标注员间一致性",
+      "领域专家与弱监督",
+      "时间成本与时间复杂度",
+      "计算复杂度与资源模型",
+      "数据集质量维度",
+      "选项互斥性与命题可判性"
+    ],
+    "commonPitfalls": [
+      "看到“机器学习”就默认所有范式都需要人工标签。监督学习使用标签，无监督学习训练可使用未标注数据，强化学习主要依据奖励信号。",
+      "把“运行模型”与“训练模型”混用。训练和有标签评估可能需要真值，部署推理通常接收未标注新样本。",
+      "把准确性要求当成计算复杂度。前者是输出质量或数据质量，后者是算法资源随输入规模的消耗。",
+      "把人工费时直接称为时间复杂度。没有算法、输入规模和增长率时，更准确的词是时间成本、工时或标注工作量。",
+      "忽略A和B的包含关系。时间是计算资源之一，若题目没有另行定义，时间复杂度通常属于计算复杂度讨论范围。",
+      "因为医学标注需要专家，就推广为所有精确标注都需要领域专家。任务语义、风险和边界难度才决定专家门槛。",
+      "把专家一致当成标签必然正确。专家也可能共同遵循错误指南，主观任务还可能存在合理分歧。",
+      "把“数据集”当作一个完整挑战名称。必须说清规模、多样性、代表性、一致性、时效性或泄漏等具体属性。",
+      "看到历史答案B就倒推题干一定描述了机器计算量。审计必须先找题干中的成立条件，再判断选项，不能用答案补写条件。",
+      "把C当最接近项后强行纠正。最接近不等于唯一正确；缺少领域限定时，普通计分仍应暂停。",
+      "只修答案不修题干。此题需要重写谓词和场景，否则A至D会继续跨越质量、知识、人力、算法和数据对象五个不同层级。"
+    ],
+    "memoryAid": "先问三件事：哪种学习、哪个阶段、哪类资源。标签准是质量；专家懂是知识；人工慢是成本；算法随n耗时或耗内存才是复杂度；只写“数据集”还不算问题。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q053-evidence-01",
+      "sourceId": "google-developers-what-is-machine-learning",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://developers.google.com/machine-learning/intro-to-ml/what-is-ml",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Page Summary and Types of ML Systems"
+      },
+      "excerpt": "Supervised learning uses labeled data to make predictions, often for regression (predicting numerical values) or classification (categorizing data). Unsupervised learning identifies patterns in unlabeled data, commonly using clustering to group similar data points.",
+      "excerptSha256": "sha256:009fe027eadcdcd0cc1f47bdd08e71eb8d9e5434a35226cd5c3ef3db598b10ca",
+      "sourceArtifactSha256": "sha256:4eac8aa88a8e9454481fec144cb9babf1a7c02f66a1273a8aab0026b8e306d00",
+      "localRelativePath": "data/ai-trainer-content/questions/q053/evidence/google-ml-types.html",
+      "retrievedAt": "2026-07-15T18:52:21+08:00",
+      "usageBoundary": "用于限定标签依赖直接适用于监督学习，并以无监督学习作为反例；Google课程是概念性入门材料，不证明特定监督任务必须由人类逐条产生所谓完美标签。",
+      "supportsClaims": [
+        "监督学习使用标注数据",
+        "无监督学习可从未标注数据识别模式",
+        "原题把监督学习条件扩大到所有机器学习"
+      ]
+    },
+    {
+      "evidenceId": "q053-evidence-02",
+      "sourceId": "nist-image-quality-classification-accuracy",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.nist.gov/itl/ai/applied-ai-research-group/image-quality-and-classification-accuracy",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Project Overview and Research Focus"
+      },
+      "excerpt": "Inconsistent reference data degrades the accuracy of the machine learning methods. Inconsistent labels imply that the experts did not agree when determining the reference label.",
+      "excerptSha256": "sha256:601c41acb63c53d67300745f9eda76db4124850b67113f4027de7b549f4c9160",
+      "sourceArtifactSha256": "sha256:22bdcb9640264d3f19875adb8260adf7e8e12b9783fe108cf03787f617d0226e",
+      "localRelativePath": "data/ai-trainer-content/questions/q053/evidence/nist-image-quality-label-consistency.html",
+      "retrievedAt": "2026-07-15T18:52:21+08:00",
+      "usageBoundary": "用于证明参考标签不一致会损害机器学习结果，并把专家分歧定位为标签质量与不确定性问题；页面研究场景是计算生物学，不能把其具体专家要求泛化到所有标注任务。",
+      "supportsClaims": [
+        "标签一致性是可独立识别的数据质量挑战",
+        "专家分歧会增加参考标签不确定性",
+        "精确标签要求不等同计算复杂度"
+      ]
+    },
+    {
+      "evidenceId": "q053-evidence-03",
+      "sourceId": "nist-dads-complexity-definition",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.nist.gov/dads/HTML/complexity.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Definition"
+      },
+      "excerpt": "The intrinsic minimum amount of resources, for instance, memory, time, messages, etc., needed to solve a problem or execute an algorithm.",
+      "excerptSha256": "sha256:66f0acb65c1b5ec62718ef3ff1545c2a77fee814a3547095bf6face0060ab496",
+      "sourceArtifactSha256": "sha256:d0f319e5e6252a9dac70abe4d1cd532649d4404836dec676fa0282571edee9c2",
+      "localRelativePath": "data/ai-trainer-content/questions/q053/evidence/nist-dads-complexity.html",
+      "retrievedAt": "2026-07-15T18:52:21+08:00",
+      "usageBoundary": "用于界定计算复杂度必须关联问题或算法的资源需求，并说明时间是复杂度可度量的资源之一；该词典定义不评价具体标注流程的资源量，也不能在题干缺失算法时替B补条件。",
+      "supportsClaims": [
+        "计算复杂度对应解决问题或执行算法所需资源",
+        "时间和内存均可作为复杂度资源",
+        "A与B在未另行定义时存在包含关系"
+      ]
+    },
+    {
+      "evidenceId": "q053-evidence-04",
+      "sourceId": "stanford-aimi-image-labeling-nlp",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://aimi.stanford.edu/research/focal-areas/image-labeling-nlp",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Cross-Modal Weak Supervision"
+      },
+      "excerpt": "Arguably the largest development bottleneck in machine learning today is getting labeled training data. One promising direction is the use of weaker supervision that is noisier and lower-quality, but can be provided more efficiently and at a higher level by domain experts.",
+      "excerptSha256": "sha256:30702cdfb310b434758b7130be94c27e6fcf57b81572e1f2afa050a4581525ca",
+      "sourceArtifactSha256": "sha256:9c7375948fa1c5be0fc3fdc5814b5d37303414d5de3f5e3623a2deab007b06b7",
+      "localRelativePath": "data/ai-trainer-content/questions/q053/evidence/stanford-aimi-image-labeling-nlp.html",
+      "retrievedAt": "2026-07-15T18:52:21+08:00",
+      "usageBoundary": "用于证明专业场景中领域专家可提供高层监督，并揭示标签质量、效率和数据量之间的权衡；该研究方向页不证明所有标注任务都需要领域专家，也不把专家参与定义为计算复杂度。",
+      "supportsClaims": [
+        "专业任务的标注可能依赖领域专家",
+        "标签质量与标注效率存在权衡",
+        "C只有在给出专业场景时才可能成立"
+      ]
+    },
+    {
+      "evidenceId": "q053-evidence-05",
+      "sourceId": "nist-tn-2287-human-loop-annotation",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.nist.gov/publications/human-loop-technical-document-annotation-developing-and-validating-system-provide",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Abstract"
+      },
+      "excerpt": "We do not expect nor necessarily desire the machine to automate the tasks the human would otherwise perform, but rather want to find ways to help the human to perform the tasks more efficiently.",
+      "excerptSha256": "sha256:019091bae5aa4e1acfa7168c4566a5e93eee55d0fb6c38648d893dc268d60e6f",
+      "sourceArtifactSha256": "sha256:4c59860dda7c055f1435ff383b56e4e1e7e91dca670ae2f8c798e39903f9cfd0",
+      "localRelativePath": "data/ai-trainer-content/questions/q053/evidence/nist-tn-2287-publication.html",
+      "retrievedAt": "2026-07-15T18:52:21+08:00",
+      "usageBoundary": "用于说明人工技术文档标注可由机器辅助提高效率，从而把人力工作量与算法自动化资源分开；摘要不提供该系统的渐近时间复杂度，也不能证明本题A成立。",
+      "supportsClaims": [
+        "标注工作可能面临人工效率挑战",
+        "人力效率与算法计算复杂度不是同一概念",
+        "题干若要考A必须明确工作量或时间条件"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "学习范式边界",
+        "teachingPurpose": "先阻断“所有机器学习都需要人工标签”的过度概括。",
+        "visualElement": "左侧监督学习到标签与无监督学习到无人工标签的双分支。"
+      },
+      {
+        "concept": "高质量标注流程",
+        "teachingPurpose": "展示领域知识、指南、样本标签、一致性抽检和复核之间的机制关系。",
+        "visualElement": "中央由任务定义和领域知识经标注指南流向样本标签、双人冲突、复核及监督模型的箭头流程。"
+      },
+      {
+        "concept": "计算复杂度边界",
+        "teachingPurpose": "把算法资源与标签准确性或人工耗时分开。",
+        "visualElement": "右侧算法齿轮连接时钟和内存芯片，并标明题干未说明算法或资源增长。"
+      },
+      {
+        "concept": "四选项可判条件",
+        "teachingPurpose": "让学习者逐项看到缺失条件并理解为何不能选历史答案B。",
+        "visualElement": "底部A至D四张等宽卡片共同以箭头汇入“信息不足到疑义”结论。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://developers.google.com/machine-learning/intro-to-ml/what-is-ml",
+          "decision": "rejected",
+          "reason": "官方课程含监督与无监督概念图，但没有数据标注流程、复杂度定义和四选项条件对比，不能单图完成本题纠偏。"
+        },
+        {
+          "sourceUrl": "https://www.nist.gov/itl/ai/applied-ai-research-group/image-quality-and-classification-accuracy",
+          "decision": "rejected",
+          "reason": "NIST页面提供标签一致性文字证据和研究示意，但图示聚焦显微图像质量，不呈现A至D的概念边界。"
+        },
+        {
+          "sourceUrl": "https://www.nist.gov/dads/HTML/complexity.html",
+          "decision": "rejected",
+          "reason": "NIST词典给出权威定义但没有可复用教学图，无法表达时间作为资源、标注质量与领域知识的关系。"
+        }
+      ],
+      "rejectionSummary": "检索到的官方或大学资料分别覆盖学习范式、标签一致性、领域专家和复杂度定义，但没有一张来源图同时呈现题干缺失条件、标注流程及四选项对比；因此保留一手资料作事实证据，并用内置生图生成原创板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "q053-label-complexity-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q053/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q053/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:63f9790193e01ffe367817959580fb9ad42d2ff97ccd6f6796863d93c9007e1c",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q053-teaching.webp",
+    "publishedWebpSha256": "sha256:202cb8a1911aba366577d5d36f0edaa5d3bb52e68d447baca74815dd7b1c7cf4",
+    "instructionalSummary": "1600×1000横版板书先用双分支限定监督与无监督学习，再用任务定义到标签复核的箭头流程说明领域知识和一致性机制；右侧把计算复杂度锚定到算法的时间与内存资源，底部四卡明确各选项缺失条件并汇入疑义结论。图中没有勾选历史答案B，也没有把任何选项画成唯一正确答案。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "input、analysis及不可改写的封存盲答均登记同一inputContentHash sha256:38e686b479909997ce34aff54dc01cafd0b409ffd8c585d73a715f4afe9a1e8c；题干、A至D选项键值、顺序及历史原答案B一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "input、analysis、封存盲答、q053-evidence-01至05、提示词、PNG源图与正式WebP均绑定第53题；本地路径、题号及教学内容一致，未发现跨题证据或资产绑定。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份author:q053-data-annotation-boundary-20260715与复核身份reviewer:q053-fresh-blind相互分离；reviewerAgent完全匹配sealed中的实际身份。独立答案C在读取作者分析、历史答案及证据前形成并封存，本阶段未改写封存文件。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "作者逐项复核A至D：A缺少算法、输入规模、基本操作或人工耗时条件；B缺少算法、资源度量与增长关系；C仅在专业语义或高风险任务需要专家时有条件成立；D只是过泛的数据对象名称。A与B的资源口径包含关系也已明确处理。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "九个术语条目均含定义、机制、边界和关联概念，完整覆盖监督学习、无监督学习、数据标注、标签质量与噪声、标注一致性、领域知识、时间复杂度、计算复杂度和数据集质量；训练、评估、推理及人工工时与算法资源边界准确。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "五条权威证据均有稳定evidenceId、sourceId、官方HTTPS URL、章节定位、逐字摘录、excerptSha256、工件哈希、本地路径、获取时间、用途边界和supportsClaims。5/5摘录哈希及5/5本地HTML工件哈希复算一致；五个sourceId在source-catalog中各唯一出现一次，目录路径、工件哈希及answer-fact授权全部匹配。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "Google官方课程直接区分监督学习使用标注数据与无监督学习识别未标注数据模式；NIST数据质量页面直接说明参考标签不一致会降低机器学习准确性并记录专家分歧；NIST算法词典把复杂度界定为问题或算法所需的时间、内存、消息等资源；Stanford AIMI把领域专家限定在医学弱监督场景；NIST TN 2287说明人工大量标注与机器辅助效率。五源共同支持作者的范式限定、质量/知识/人力/算法资源分层和疑义结论，且均未被越权用来证明某选项唯一正确。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "四项conceptBindings均可在板书中定位：左侧监督与无监督双分支限定学习范式；中央任务定义加领域知识经标注指南、样本标签、一致性抽检和复核仲裁流向监督模型；右侧算法齿轮连接时间与内存；底部A至D条件卡共同汇入信息不足与疑义。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "prompt-v1、PNG源图和正式WebP路径均存在并可正常解码；两图均为1600×1000、sRGB三通道。PNG实算哈希为sha256:63f9790193e01ffe367817959580fb9ad42d2ff97ccd6f6796863d93c9007e1c，WebP实算哈希为sha256:202cb8a1911aba366577d5d36f0edaa5d3bb52e68d447baca74815dd7b1c7cf4，与analysis登记完全一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "逐项目视PNG和WebP确认：监督学习指向标签、无监督学习标为无人工标签；任务定义与领域知识共同进入标注指南，双人标签冲突进入复核仲裁；复杂度只连接算法的时间与内存，并提示题干未说明算法或资源增长；A至D分别标示缺耗时/规模、缺算法资源、专业任务才需专家和范围过泛，最终平等汇入信息不足到疑义。图中文字清晰，无乱码、历史B勾选或把独立C画成唯一答案。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "input保留历史原答案B，封存独立答案为C；作者originalAnswer仍为B，但status=ambiguous、proposedAnswer=null、gradingAnswer=null。本复核确认C是四项中有条件最接近项但不能由无专业场景的题干唯一推出，历史B也缺算法和资源前提，因此answerComparison=ambiguous、verdict.gradingAnswer=null，两者只保留审计而不作为答案纠正。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者未把疑义包装成答案纠正：correction.required=false、originalAnswer=B、newAnswer=null、reason=null且evidenceIds为空。独立C与历史B均不进入当前计分答案，后续必须由第三方裁决。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "input、analysis、封存盲答、提示词、证据与资产登记仅使用纯文本、公开HTTPS地址及仓库相对路径；未发现HTML注入、父目录跳转、仓库外绝对路径、密钥、Cookie、内部地址、个人敏感信息或危险执行指令。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:56e244b844e8b3b969f2d5473efeb6a64775bb75f377e957aa1357e0028c832d",
+    "independentAnswerContentHash": "sha256:03e00709b3a8ba37c39a9105d8b5ae9f7a43f15c64cdd713a18a4754b24cc493",
+    "reviewContentHash": "sha256:34e2c3cc1eae2b1b4716731c66a608563f041d4b2af9287bfe2fc4fe515f2627",
+    "reviewedContentHash": "sha256:56e244b844e8b3b969f2d5473efeb6a64775bb75f377e957aa1357e0028c832d",
+    "adjudicationContentHash": "sha256:73ac402edb3ed10e76919b773e9c5605899e0004d716440f3ec8836da3d8f27a"
+  },
+  "resolvedAt": "2026-07-15T19:30:07.918+08:00"
+}

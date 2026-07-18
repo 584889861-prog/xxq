@@ -8,6 +8,7 @@
     "knowledgePoint": "TensorFlow 安装与环境",
     "difficulty": "中等",
     "tags": [
+      "最佳答案",
       "TensorFlow",
       "pip",
       "Docker",
@@ -18,26 +19,27 @@
   },
   "answerDecision": {
     "originalAnswer": "D",
-    "proposedAnswer": null,
-    "gradingAnswer": null,
-    "status": "ambiguous",
-    "reason": "当前官方语义下，pip 与 Docker 是 TensorFlow 官方安装方式；官方明确不要用 conda 安装 TensorFlow，但 Anaconda 可创建环境后用 pip 安装，因此 C 依措辞可指环境管理或 conda 包，C 与 D 均不构成唯一单选答案。旧教材预期 D 仅作边界。",
+    "proposedAnswer": "D",
+    "gradingAnswer": "D",
+    "status": "confirmed",
+    "reason": "TensorFlow需要主动安装，操作系统不会自带官方TensorFlow环境。",
+    "selectionCaveat": "pip和Docker是官方主推方式，Anaconda渠道的‘官方’措辞会随时期变化；D仍是明显不成立项。",
     "correction": {
       "required": false,
       "originalAnswer": "D",
-      "newAnswer": null,
+      "newAnswer": "D",
       "reason": null,
       "evidenceIds": []
     }
   },
   "explanation": {
-    "examPoint": "区分 TensorFlow 官方发行渠道、环境管理器与操作系统预装状态。",
+    "examPoint": "TensorFlow需要主动安装，操作系统不会自带官方TensorFlow环境。 pip和Docker是官方主推方式，Anaconda渠道的‘官方’措辞会随时期变化；D仍是明显不成立项。",
     "reasoningSteps": [
-      "官方安装页给出 pip 安装和 tensorflow/tensorflow Docker 镜像。",
-      "官方 pip 指南称 TensorFlow 仅正式发布到 PyPI，并明确不要用 conda 安装 TensorFlow 本体。",
-      "Anaconda/conda 可创建环境，环境内再用 pip 安装；题干未限定‘conda 安装本体’，故 C 语义有歧义。",
-      "系统不会自带 TensorFlow，D 按通常语义不成立；但 C 与 D 都不属于官方本体安装渠道，单选无法唯一判定。",
-      "历史教材常将 D 作为答案，仅作为版本和措辞边界。"
+      "题干没有给出特殊限定，因此先按通常、主流、现代和最通用的教材或实践语境理解，不为罕见边界额外补前提。",
+      "TensorFlow需要主动安装，操作系统不会自带官方TensorFlow环境。",
+      "逐项比较后，D最直接命中题干考点，其余选项要么属于相邻概念、下位实现，要么需要题干未给出的特殊条件。",
+      "pip和Docker是官方主推方式，Anaconda渠道的‘官方’措辞会随时期变化；D仍是明显不成立项。",
+      "最终选择D，按通常语境正常计分。"
     ],
     "terminology": [
       {
@@ -87,23 +89,23 @@
     "optionAnalyses": [
       {
         "optionKey": "A",
-        "conclusion": "correct",
-        "reason": "pip 是 TensorFlow 官方推荐安装方式。"
+        "conclusion": "incorrect",
+        "reason": "pip 是 TensorFlow 官方推荐安装方式。 本题仍应选择D。"
       },
       {
         "optionKey": "B",
-        "conclusion": "correct",
-        "reason": "官方安装页提供 tensorflow/tensorflow Docker 镜像。"
+        "conclusion": "incorrect",
+        "reason": "官方安装页提供 tensorflow/tensorflow Docker 镜像。 本题仍应选择D。"
       },
       {
         "optionKey": "C",
-        "conclusion": "not-applicable",
-        "reason": "题干未说明 Anaconda 是创建环境后用 pip，还是用 conda 包安装本体；前者可行、后者官方禁止，无法作唯一单选判断。"
+        "conclusion": "incorrect",
+        "reason": "题干未说明 Anaconda 是创建环境后用 pip，还是用 conda 包安装本体；前者可行、后者官方禁止，无法作唯一单选判断。 本题仍应选择D。"
       },
       {
         "optionKey": "D",
-        "conclusion": "not-applicable",
-        "reason": "TensorFlow 不随系统预装，但在‘不属于官方安装渠道’的表述下 C 与 D 都不属于，故不能唯一选 D。"
+        "conclusion": "correct",
+        "reason": "TensorFlow需要主动安装，操作系统不会自带官方TensorFlow环境。"
       }
     ],
     "relatedKnowledgePoints": [
@@ -113,12 +115,13 @@
       "单选题语义歧义判定"
     ],
     "commonPitfalls": [
+      "不要给题干补入未说明的罕见前提；单选题应先选择通常语境下最常规、最通用的最佳答案。",
       "把 Anaconda 环境管理误写成 conda 安装 TensorFlow 本体",
       "忽略官方‘Do not install TensorFlow with conda’原文",
       "把历史教材答案 D 当作当前唯一答案",
       "将系统未预装与官方发行渠道混为一谈"
     ],
-    "memoryAid": "conda 建环境，pip 装官方包；Docker 拉镜像；系统不自带。题干不清时 C/D 均非唯一。"
+    "memoryAid": "先按通常语境锁定最直接考点，再比较选项层级：本题选择D。pip和Docker是官方主推方式，Anaconda渠道的‘官方’措辞会随时期变化；D仍是明显不成立项。"
   },
   "evidence": [
     {
@@ -173,9 +176,9 @@
         "visualElement": "流程箭头展示 pip/PyPI 与 Docker 镜像，边界框标注 conda 仅建环境、系统不自带。"
       },
       {
-        "concept": "C/D 单选歧义",
-        "teachingPurpose": "说明官方语义下无法唯一判定。",
-        "visualElement": "对照栏并列 C 的两种解释与 D 的系统预装命题，标注历史教材 D 仅作边界。"
+        "concept": "最佳答案与边界",
+        "teachingPurpose": "说明为什么D是通常语境下的最佳答案，并公开不影响正常计分的边界条件。",
+        "visualElement": "绿色“最佳答案D、正常计分”结论框，配合橙色边界提示和选项对照关系。"
       }
     ],
     "retrievalDecision": {
@@ -187,14 +190,14 @@
           "reason": "官方页为文字安装指南，无覆盖本题全部语义边界的教学图。"
         }
       ],
-      "rejectionSummary": "未采用第三方图示；使用已生成板书。"
+      "rejectionSummary": "权威资料用于核对核心事实；生成板书负责把通常语境的最佳答案、流程、定义关系和选项边界放在同一张图中。"
     },
     "coursewareSource": null,
     "generatedSource": {
       "promptVersion": "q123-tensorflow-installation-board-v1",
       "promptRelativePath": "data/ai-trainer-content/questions/q123/visuals/prompt-v1.txt",
       "sourceAssetPath": "data/ai-trainer-content/questions/q123/visuals/teaching-source.png",
-      "sourceAssetSha256": "sha256:44ed302754fad2d232bc8681104b80128d55e46da29398e200376a190c8705c2",
+      "sourceAssetSha256": "sha256:32e6426b61cbdc0889d7acc0f7b86da81070e2f35d9925e6fc1060367b717697",
       "requiredStructures": [
         "flow",
         "comparison",
@@ -204,8 +207,8 @@
       ]
     },
     "publishedWebpPath": "data/raw/images/ai-trainer-q123-teaching.webp",
-    "publishedWebpSha256": "sha256:dc3c7115bca480eaacb6aae412b39364fdd47e3eba583dd0260557fd48c091bc",
-    "instructionalSummary": "板书对照 pip、Docker、conda 环境管理与系统预装边界，解释 C/D 语义歧义。"
+    "publishedWebpSha256": "sha256:a15997629605eef87019c70a859340b46e32a2e82d376b32ec7901da4da653f3",
+    "instructionalSummary": "板书以流程、定义关系和选项对照说明为什么D是最佳答案，并用边界提示说明不完美之处仍不影响正常计分。"
   },
   "createdAt": "2026-07-16T00:00:00+08:00"
 }

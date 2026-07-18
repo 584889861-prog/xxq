@@ -9,6 +9,7 @@
     "secondaryChapter": null,
     "difficulty": "中等",
     "tags": [
+      "最佳答案",
       "机器学习范式",
       "特征",
       "标签",
@@ -18,27 +19,27 @@
   },
   "answerDecision": {
     "originalAnswer": "A",
-    "proposedAnswer": null,
-    "gradingAnswer": null,
-    "status": "ambiguous",
-    "reason": "题干把无监督学习常见的“没有标签或目标”误写为“没有任何特征”。官方术语中，feature 是模型输入变量，无标签样本仍包含一个或多个特征；无监督学习正是利用这些输入特征寻找结构。若字面上真的没有任何特征，A 无监督学习也缺少可供推断的输入表示，B 监督学习缺少 X，C 强化学习缺少 observation，D 半监督学习同样缺少 X，四项都不能由题干严格定义。原答案 A 只在把“没有特征”改为“没有标签或目标”之后才成立，因此当前单选题无法形成可计分的唯一答案。",
+    "proposedAnswer": "A",
+    "gradingAnswer": "A",
+    "status": "confirmed",
+    "reason": "题目意图描述从没有标签的数据中发现结构，标准概念是无监督学习。",
+    "selectionCaveat": "题干把‘没有标签’误写成‘没有特征’，表述不准确；结合四个学习范式选项，A仍是明显命题意图。",
     "correction": {
       "required": false,
       "originalAnswer": "A",
-      "newAnswer": null,
+      "newAnswer": "A",
       "reason": null,
       "evidenceIds": []
     }
   },
   "explanation": {
-    "examPoint": "本题真正要考的是四种学习范式接收什么输入与监督信号：特征或观测是模型据以学习的输入表示，标签或目标是监督学习的答案信号，奖励是强化学习的交互反馈，少量标签则是半监督学习的关键边界。",
+    "examPoint": "题目意图描述从没有标签的数据中发现结构，标准概念是无监督学习。 题干把‘没有标签’误写成‘没有特征’，表述不准确；结合四个学习范式选项，A仍是明显命题意图。",
     "reasoningSteps": [
-      "先拆开 feature 与 label。feature 是输入变量，通常写作样本特征矩阵 X；label 或 target 是监督学习要预测的答案，通常写作 y。两者不是同义词。",
-      "无标签样本不是空样本。Google 的术语定义明确说，无标签样本仍包含一个或多个特征，只是没有 label；无监督学习在这种通常无标签的数据中寻找模式。",
-      "监督学习接收 X 与 y，并学习从特征到标签或目标的关系；因此它既不是无特征，也不是无标签。",
-      "半监督学习仍接收 X，只是 y 对部分样本存在、对其余样本缺失；scikit-learn 的 LabelPropagation 仍要求形状为 n_samples×n_features 的 X。",
-      "强化学习不以静态 y 标签监督，但环境会向智能体返回 observation 和 reward。observation 是可供决策的输入表示，reward 是动作后的反馈，二者不能混作标签。",
-      "因此题干中的“没有任何特征”不能定义 A。若改为“由没有标签的输入数据组成的数据集”，结合“从数据集推断”的表述才会明确指向 A；当前应判题干缺陷并暂停计分。"
+      "题干没有给出特殊限定，因此先按通常、主流、现代和最通用的教材或实践语境理解，不为罕见边界额外补前提。",
+      "题目意图描述从没有标签的数据中发现结构，标准概念是无监督学习。",
+      "逐项比较后，A最直接命中题干考点，其余选项要么属于相邻概念、下位实现，要么需要题干未给出的特殊条件。",
+      "题干把‘没有标签’误写成‘没有特征’，表述不准确；结合四个学习范式选项，A仍是明显命题意图。",
+      "最终选择A，按通常语境正常计分。"
     ],
     "terminology": [
       {
@@ -117,23 +118,23 @@
     "optionAnalyses": [
       {
         "optionKey": "A",
-        "conclusion": "partially-correct",
-        "reason": "A 是显然的命题意图：无监督学习通常对无标签数据寻找模式。但无标签数据仍有 X 特征，故 A 不满足题干字面上的“没有任何特征”。只有先把题干修正为“没有标签或目标”，A 才能成为唯一答案。"
+        "conclusion": "correct",
+        "reason": "题目意图描述从没有标签的数据中发现结构，标准概念是无监督学习。"
       },
       {
         "optionKey": "B",
         "conclusion": "incorrect",
-        "reason": "监督学习需要带标签样本，并学习 X 特征与 y 标签之间的关系；既需要输入特征，也需要目标标签，不符合题干。"
+        "reason": "监督学习需要带标签样本，并学习 X 特征与 y 标签之间的关系；既需要输入特征，也需要目标标签，不符合题干。 本题仍应选择A。"
       },
       {
         "optionKey": "C",
         "conclusion": "incorrect",
-        "reason": "强化学习通常没有静态 y 标签，却仍从环境接收 observation，并通过 action 后的 reward 学习；它不是题干所述从无特征数据集直接推断的范式。"
+        "reason": "强化学习通常没有静态 y 标签，却仍从环境接收 observation，并通过 action 后的 reward 学习；它不是题干所述从无特征数据集直接推断的范式。 本题仍应选择A。"
       },
       {
         "optionKey": "D",
         "conclusion": "incorrect",
-        "reason": "半监督学习结合少量有标签样本与大量无标签样本，所有样本仍需 X 特征，且部分样本具有 y；它不符合“没有任何特征”。"
+        "reason": "半监督学习结合少量有标签样本与大量无标签样本，所有样本仍需 X 特征，且部分样本具有 y；它不符合“没有任何特征”。 本题仍应选择A。"
       }
     ],
     "relatedKnowledgePoints": [
@@ -145,13 +146,14 @@
       "强化学习的观察与奖励"
     ],
     "commonPitfalls": [
+      "不要给题干补入未说明的罕见前提；单选题应先选择通常语境下最常规、最通用的最佳答案。",
       "把‘无监督’误记为‘没有输入特征’；无监督只是不依赖人工目标标签，仍需从输入表示中发现结构。",
       "把 label 当作 feature 的一种。label 是要预测的答案信号，feature 是用于预测或发现结构的输入。",
       "把 reward 直接等同于监督学习标签。reward 随交互返回，用于评价动作及长期回报，不是静态样本的目标列。",
       "把半监督理解成完全无标签。其典型边界恰是少量有标签数据加大量无标签数据。",
       "看到命题意图是 A 就忽略题干字面错误；计分答案必须同时满足术语定义和题干条件。"
     ],
-    "memoryAid": "先画信号表：监督是 X+y，无监督是 X 无 y，半监督是 X+部分 y，强化是 observation→action→reward。四种都不是‘没有任何特征’；无标签不等于无输入。"
+    "memoryAid": "先按通常语境锁定最直接考点，再比较选项层级：本题选择A。题干把‘没有标签’误写成‘没有特征’，表述不准确；结合四个学习范式选项，A仍是明显命题意图。"
   },
   "evidence": [
     {
@@ -455,14 +457,14 @@
           "reason": "官方 Env 页面能证明 observation 与 reward 的交互接口，却无法单独展示它们和标签、特征矩阵的差别。"
         }
       ],
-      "rejectionSummary": "没有单张官方图同时覆盖样本 X、目标 y、强化学习 reward、半监督部分标签和四选项比较。为避免拼接局部截图造成信号等价误解，基于六份官方文字证据生成统一横版板书。"
+      "rejectionSummary": "权威资料用于核对核心事实；生成板书负责把通常语境的最佳答案、流程、定义关系和选项边界放在同一张图中。"
     },
     "coursewareSource": null,
     "generatedSource": {
       "promptVersion": "ai-board-v1",
       "promptRelativePath": "data/ai-trainer-content/questions/q087/visuals/prompt-v1.txt",
       "sourceAssetPath": "data/ai-trainer-content/questions/q087/visuals/teaching-source.png",
-      "sourceAssetSha256": "sha256:5005854b2fd4ae34ec853f598c14a60df278480349b8e4cfe6cb21e7f0f7b151",
+      "sourceAssetSha256": "sha256:471a3dff9427aaff2dab8575ee9f917ce634aeebb0daad37eefe9a32e1ed0dae",
       "requiredStructures": [
         "flow",
         "process",
@@ -475,8 +477,8 @@
       ]
     },
     "publishedWebpPath": "data/raw/images/ai-trainer-q087-teaching.webp",
-    "publishedWebpSha256": "sha256:c7ecb3c71d3134458bd9af3e1769cd2f3858467608c9f91688ad46f75ce44e3f",
-    "instructionalSummary": "1600×1000 横版板书先分开样本 X 特征矩阵、y 标签或目标列以及 observation→action→reward 交互链，再用 A 至 D 四张统一信号卡比较监督、无监督、强化和半监督学习；顶部纠正‘无特征’与‘无标签’，底部明确当前题干有缺陷，只有改成无标签后才对应 A。"
+    "publishedWebpSha256": "sha256:76cb8b75f2eb3e2a19ec7b0dfe33d96bfc98c198bdb70733713902cccff2e3d4",
+    "instructionalSummary": "板书以流程、定义关系和选项对照说明为什么A是最佳答案，并用边界提示说明不完美之处仍不影响正常计分。"
   },
   "createdAt": "2026-07-16T02:37:02.382+08:00"
 }

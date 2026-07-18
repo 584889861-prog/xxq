@@ -1,0 +1,501 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 75,
+  "inputContentHash": "sha256:4d159b8ca93128046d2758d76e3055e982ae739da4c18d9ebe53057ab8834164",
+  "authorAgent": "author:q075-fresh-blind",
+  "reviewerAgent": "reviewer:q075-fresh-blind-20260716",
+  "adjudicatorAgent": "adjudicator:root/q049-strict-blind",
+  "status": "ambiguous",
+  "originalAnswer": "D",
+  "authorAnswer": null,
+  "reviewerAnswer": null,
+  "finalAnswer": null,
+  "gradingAnswer": null,
+  "correction": {
+    "required": false,
+    "originalAnswer": "D",
+    "newAnswer": null,
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "计算机与网络基础",
+    "knowledgePoint": "数据采集渠道的分类维度与合规边界",
+    "secondaryChapter": "数据采集与获取",
+    "difficulty": "中等",
+    "tags": [
+      "人工智能训练师初赛",
+      "数据来源",
+      "获取方式",
+      "内外部数据",
+      "数据合规",
+      "歧义题"
+    ]
+  },
+  "explanation": {
+    "examPoint": "本题考查数据来源和数据获取方式的分类边界。判断单选题能否唯一作答，必须先确认选项是否处于同一维度，再检查题干是否限定内部或外部、公开或非公开、来源类别或获取动作。",
+    "reasoningSteps": [
+      "先拆分两个维度：来源类别回答数据从哪里来、由谁形成或持有；获取方式回答通过什么动作进入本方的数据体系。",
+      "A 直接购买是典型外部获取动作，官方企业数据调查明确把购买数据纳入数据获取口径。",
+      "B 共享行业数据可通过协作方案、协商安排或数据共享协议取得，属于授权型外部获取路径。",
+      "C 网络数据采集可通过自动化程序获取公开可访问数据，但仍受网络安全、技术措施、个人权益和使用范围限制。",
+      "D 公司私有数据描述的是内部或非公开来源类别；官方资料同时确认企业形成或合法持有的数据是重要资源，且企业确实通过内部渠道采集数据。",
+      "四项都能在广义“数据采集渠道”下成立。题干未限定只考外部获取方式，故不能唯一判定某项不正确。"
+    ],
+    "terminology": [
+      {
+        "term": "来源类别",
+        "definition": "按数据来自企业内部还是外部、公开还是非公开、由谁形成或持有进行分类。",
+        "mechanism": "企业业务系统、生产经营活动和自主调研可以形成内部数据；供应商、合作方、开放平台等可以提供外部数据。",
+        "boundary": "来源类别不等于具体获取动作；“公司私有数据”说明内部或权属状态，不能仅因它不是动词式方法就断言不是数据渠道。",
+        "relatedConcepts": [
+          "内部数据",
+          "外部数据",
+          "公开数据",
+          "非公开数据"
+        ]
+      },
+      {
+        "term": "获取方式",
+        "definition": "数据进入组织控制范围的具体路径或动作，例如自主采集、购买、共享交换和网络自动化采集。",
+        "mechanism": "获取方式通常通过合同许可、共享协议、技术接口、网页采集或业务流程实现，并可作用于不同来源类别。",
+        "boundary": "同一种获取方式可能对应多种数据类型；同一来源类别也可能由多种方式形成或取得，因此不能把来源和方式强制放在单一互斥清单中。",
+        "relatedConcepts": [
+          "直接购买",
+          "授权共享",
+          "网络采集",
+          "自主采集"
+        ]
+      },
+      {
+        "term": "合规门",
+        "definition": "所有数据渠道在实际使用前共同接受的权利基础、合法正当、目的范围和安全保护检查。",
+        "mechanism": "核验数据来源说明、合同或授权、个人信息处理基础、商业秘密限制、平台规则、技术措施和后续使用目的。",
+        "boundary": "公开不等于任意使用，私有不等于不能采集，购买或共享也不等于获得无限授权；合规性应评估具体行为而不是机械否定某一渠道名称。",
+        "relatedConcepts": [
+          "授权",
+          "合法正当必要",
+          "目的限制",
+          "个人信息保护",
+          "商业秘密"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "correct",
+        "reason": "直接购买可使外部数据通过合同、许可或付费数据集进入企业。官方调查明确统计企业 purchasing data，并把它放在 data collection and acquisition 章节中，因此 A 可以作为数据获取渠道。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "correct",
+        "reason": "行业数据可以通过合作方、行业组织或数据空间按协议共享。ONS 数据获取政策把协作方案、协商数据安排和 Data Sharing Agreements 放在外部数据获取流程中，因此 B 可以成立。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "correct",
+        "reason": "国家数据局明确说明自动化程序收集公开数据是企业获取数据的重要手段，所以网络数据采集是可成立的获取方式。其成立附带不侵入网络、不干扰服务、不破坏技术措施和不损害合法权益等条件。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "partially-correct",
+        "reason": "公司私有数据主要是内部或非公开来源类别，语法层级与前三项获取动作不平行；但企业生产经营中形成或合法持有的数据是可开发利用的重要资源，官方调查也把内部采集列为现实渠道。因此 D 在广义来源口径下成立，不能被唯一判错。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "内部来源与外部来源",
+      "公开数据与非公开数据",
+      "数据购买和许可",
+      "数据共享协议",
+      "网络自动化采集边界",
+      "数据来源合法性审查"
+    ],
+    "commonPitfalls": [
+      "看到 D 不是动作短语就直接选 D，却忽略题干使用的是宽泛的“渠道”而非“外部获取方式”。",
+      "把公开可访问误解为可以任意抓取和使用，忽略技术措施、个人权益、平台规则和目的范围。",
+      "把付费购买或协议共享误解为取得无限使用权，忽略合同许可、再共享和用途限制。",
+      "为了维持单选形式而在没有题干限定时强行改判另一个选项，而不是标记题目维度混用造成的歧义。"
+    ],
+    "memoryAid": "先问“从哪来”，再问“怎么拿”，最后过“合规门”：来源与方式是两条轴，公开、私有、购买、共享都不等于无限授权。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q075-evidence-01",
+      "sourceId": "govuk-uk-business-data-survey-2026-q075",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.gov.uk/government/statistics/uk-business-data-survey-2026/uk-business-data-survey-2026",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "1.2. Data collection and acquisition"
+      },
+      "excerpt": "In 2025 to 2026, among businesses that handled digitised data, 20% reported purchasing data or acquiring free or open data in the 12 previous months.",
+      "excerptSha256": "sha256:014e4de2af9ce6f7ef375f40ce85b863aad34471203dbb2a21aa368b059507cb",
+      "sourceArtifactSha256": "sha256:474676d5a62b80bf25ecc4fdc8df94b37e49b6e27884789b256aa591e01872eb",
+      "localRelativePath": "data/ai-trainer-content/questions/q075/evidence/govuk-business-data-survey-2026.html",
+      "retrievedAt": "2026-07-16T00:16:15+08:00",
+      "usageBoundary": "英国企业调查用于证明购买是现实的数据获取方式；比例不外推为中国企业总体比例。",
+      "supportsClaims": [
+        "直接购买可以属于数据采集或获取渠道。",
+        "购买、免费和开放数据都可处于企业数据获取口径。"
+      ]
+    },
+    {
+      "evidenceId": "q075-evidence-02",
+      "sourceId": "govuk-uk-business-data-survey-2026-q075",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.gov.uk/government/statistics/uk-business-data-survey-2026/uk-business-data-survey-2026",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "1.2. Data collection and acquisition"
+      },
+      "excerpt": "This may suggest the broader measure of data acquisition captures a wider range of activities beyond purchasing or using free or open data sets.",
+      "excerptSha256": "sha256:c0edf29413976b6a8ecad98cf2d0fc752193d9ad8f1d1d6ecf458fcb58cca884",
+      "sourceArtifactSha256": "sha256:474676d5a62b80bf25ecc4fdc8df94b37e49b6e27884789b256aa591e01872eb",
+      "localRelativePath": "data/ai-trainer-content/questions/q075/evidence/govuk-business-data-survey-2026.html",
+      "retrievedAt": "2026-07-16T00:16:15+08:00",
+      "usageBoundary": "报告自身将该句表述为 suggest，故只用于说明广义获取口径可能覆盖多种活动，不把它作为封闭分类定义。",
+      "supportsClaims": [
+        "广义数据获取不必被压缩为购买或开放数据两类。",
+        "题干未给出封闭渠道清单时不宜机械排除其他成立路径。"
+      ]
+    },
+    {
+      "evidenceId": "q075-evidence-03",
+      "sourceId": "ons-data-acquisition-policy-q075",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.ons.gov.uk/aboutus/transparencyandgovernance/datastrategy/datapolicies/dataacquisitionpolicy",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Scope"
+      },
+      "excerpt": "This policy covers the acquisition of data from external organisations for statistical and research use by the Office for National Statistics (ONS).",
+      "excerptSha256": "sha256:b9a53ec37cba6b9556c69013c0aaa8939863ba5aed14b5f3bb6b7f5bcbaccb86",
+      "sourceArtifactSha256": "sha256:46d05e24b65d993772f15fa9725b0cb80f2447271edb431d8335b048f67609fe",
+      "localRelativePath": "data/ai-trainer-content/questions/q075/evidence/ons-data-acquisition-policy.html",
+      "retrievedAt": "2026-07-16T00:16:15+08:00",
+      "usageBoundary": "ONS 机构政策用于说明外部组织数据获取的正式治理口径，不把其统计研究目的扩张为所有企业目的。",
+      "supportsClaims": [
+        "外部组织是数据来源位置的一种分类。",
+        "来源位置与后续采取何种获取方式可以分开描述。"
+      ]
+    },
+    {
+      "evidenceId": "q075-evidence-04",
+      "sourceId": "ons-data-acquisition-policy-q075",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.ons.gov.uk/aboutus/transparencyandgovernance/datastrategy/datapolicies/dataacquisitionpolicy",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Policy statement"
+      },
+      "excerpt": "We commit to exploring collaborative solutions and negotiated data arrangements in preference to issuing requests or notices to enable this access.",
+      "excerptSha256": "sha256:6fa5df9a9b2bee2184288399bcb0a15ab6f9d1e9d36d7d85902f0f2fa7ecca5d",
+      "sourceArtifactSha256": "sha256:46d05e24b65d993772f15fa9725b0cb80f2447271edb431d8335b048f67609fe",
+      "localRelativePath": "data/ai-trainer-content/questions/q075/evidence/ons-data-acquisition-policy.html",
+      "retrievedAt": "2026-07-16T00:16:15+08:00",
+      "usageBoundary": "协作和协商安排证明共享型获取可以成立，但具体共享仍取决于协议、权利基础和用途限制。",
+      "supportsClaims": [
+        "协作方案和协商数据安排可以实现外部数据获取。",
+        "共享行业数据并非天然错误的渠道描述。"
+      ]
+    },
+    {
+      "evidenceId": "q075-evidence-05",
+      "sourceId": "nda-public-data-automated-collection-q075",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.nda.gov.cn/sjj/zwgk/zcjd/0317/20260317163014624457168_pc.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "自动化程序收集公开数据的合法边界"
+      },
+      "excerpt": "收集公开数据是数据融合利用的重要方式，通过自动化程序收集公开数据是企业获取数据的重要手段。",
+      "excerptSha256": "sha256:94ee98e7ff8999513b5a8444b2562fa91472e71956602f3fbb1af3efcb00d008",
+      "sourceArtifactSha256": "sha256:ced443c76340d3bb15ef37effcc3b9d77b546f2651f0c4f051854346d452aa23",
+      "localRelativePath": "data/ai-trainer-content/questions/q075/evidence/nda-public-data-automated-collection.html",
+      "retrievedAt": "2026-07-16T00:16:15+08:00",
+      "usageBoundary": "只证明自动化网络采集是可成立的获取手段；公开数据的具体使用仍需通过合规检查。",
+      "supportsClaims": [
+        "网络数据采集可以作为企业获取数据的手段。",
+        "C 不能仅凭渠道名称被认定不正确。"
+      ]
+    },
+    {
+      "evidenceId": "q075-evidence-06",
+      "sourceId": "nda-public-data-automated-collection-q075",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.nda.gov.cn/sjj/zwgk/zcjd/0317/20260317163014624457168_pc.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "第一，通过自动化程序收集公开数据的合法性边界是什么？"
+      },
+      "excerpt": "国内外司法实践对合法收集已经形成了一定共识：一是不非法侵入他人网络，二是不干扰网络服务正常运行，三是不破坏有效技术措施，四是不损害个人和组织合法权益。",
+      "excerptSha256": "sha256:f5dbbaae20fdc8ff8b9126c2003259a23297e3e5bf893e564eee031eac42dcb2",
+      "sourceArtifactSha256": "sha256:ced443c76340d3bb15ef37effcc3b9d77b546f2651f0c4f051854346d452aa23",
+      "localRelativePath": "data/ai-trainer-content/questions/q075/evidence/nda-public-data-automated-collection.html",
+      "retrievedAt": "2026-07-16T00:16:15+08:00",
+      "usageBoundary": "四项边界用于一般教学判断，不替代具体网站条款、技术措施、数据类型和司法辖区分析。",
+      "supportsClaims": [
+        "网络采集的成立附带网络服务、技术措施和权益边界。",
+        "合规是渠道之外的独立判断维度。"
+      ]
+    },
+    {
+      "evidenceId": "q075-evidence-07",
+      "sourceId": "nda-enterprise-data-resource-opinion-q075",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.nda.gov.cn/sjj/zwgk/zcfb/1225/20241225154636252082589_pc.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "国家数据局等部门关于促进企业数据资源开发利用的意见"
+      },
+      "excerpt": "企业在生产经营过程中形成或合法获取、持有的数据，是企业发展的重要资源。",
+      "excerptSha256": "sha256:76b18530160cd898425c86cc90040294abb3b66cbbd0cd3c26debb7efd676856",
+      "sourceArtifactSha256": "sha256:47e02ec0f3970ee1471670ebf15e4798c907456b973981e8d9359ac4e21ad63e",
+      "localRelativePath": "data/ai-trainer-content/questions/q075/evidence/nda-enterprise-data-resource-opinion.html",
+      "retrievedAt": "2026-07-16T00:16:15+08:00",
+      "usageBoundary": "企业形成或持有的数据可以成为资源，但“公司私有”不自动证明企业对所有数据拥有无限权利。",
+      "supportsClaims": [
+        "公司生产经营中形成的数据是可成立的内部数据来源。",
+        "公司私有数据并非天然不能作为数据来源。"
+      ]
+    },
+    {
+      "evidenceId": "q075-evidence-08",
+      "sourceId": "nda-enterprise-data-resource-opinion-q075",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.nda.gov.cn/sjj/zwgk/zcfb/1225/20241225154636252082589_pc.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "（二）完善企业数据权益保护机制"
+      },
+      "excerpt": "支持企业依法依规对其合法获取、持有的数据进行开发利用、流通交易，保护其经营收益等合法权益。",
+      "excerptSha256": "sha256:ec2c597b107370cc36a167408dd9c51a8a3c97156ab7af5f3a7f6f2c02b1b1a8",
+      "sourceArtifactSha256": "sha256:47e02ec0f3970ee1471670ebf15e4798c907456b973981e8d9359ac4e21ad63e",
+      "localRelativePath": "data/ai-trainer-content/questions/q075/evidence/nda-enterprise-data-resource-opinion.html",
+      "retrievedAt": "2026-07-16T00:16:15+08:00",
+      "usageBoundary": "仅支持合法获取、持有数据的开发利用；不得省略个人信息、商业秘密、合同和公共利益限制。",
+      "supportsClaims": [
+        "企业合法持有的数据可以依法开发利用。",
+        "私有或内部属性不等于该数据来源无效。"
+      ]
+    },
+    {
+      "evidenceId": "q075-evidence-09",
+      "sourceId": "govuk-business-data-use-wave-2-q075",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.gov.uk/government/publications/business-data-use-and-productivity-study-wave-2/business-data-use-and-productivity-study-wave-2-statistical-report",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "3.4. Data collection and sharing"
+      },
+      "excerpt": "Among those handling digital data, most collect data internally (60%), such as through primary research.",
+      "excerptSha256": "sha256:ece51b4d3f49d886b7cefa6b618f66e5ab85f6852b73ef3d8ed17fc116983984",
+      "sourceArtifactSha256": "sha256:7c6c7ccdc9a1b9c8f16cec83a4637f45fc6b8b5ec80940f42843902262ad8628",
+      "localRelativePath": "data/ai-trainer-content/questions/q075/evidence/govuk-business-data-use-wave-2.html",
+      "retrievedAt": "2026-07-16T00:16:15+08:00",
+      "usageBoundary": "调查比例不外推；该摘录只用于确认内部采集是现实存在的数据渠道。",
+      "supportsClaims": [
+        "企业可以通过内部渠道采集数据。",
+        "D 所代表的内部来源维度不能被排除在广义渠道之外。"
+      ]
+    },
+    {
+      "evidenceId": "q075-evidence-10",
+      "sourceId": "govuk-business-data-use-wave-2-q075",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.gov.uk/government/publications/business-data-use-and-productivity-study-wave-2/business-data-use-and-productivity-study-wave-2-statistical-report",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "3.4. Data collection and sharing"
+      },
+      "excerpt": "Only 5% rely exclusively on external sources, while 15% use a combination of internal and external collection, with large businesses (46%) being the most likely to use this combined approach.",
+      "excerptSha256": "sha256:f4427a284ce5ad0f691daf48cad91bb575d9b988c03858684e830bbf23f9b2ab",
+      "sourceArtifactSha256": "sha256:7c6c7ccdc9a1b9c8f16cec83a4637f45fc6b8b5ec80940f42843902262ad8628",
+      "localRelativePath": "data/ai-trainer-content/questions/q075/evidence/govuk-business-data-use-wave-2.html",
+      "retrievedAt": "2026-07-16T00:16:15+08:00",
+      "usageBoundary": "比例仅限报告样本；用于说明内外部来源可以组合，并非互相否定。",
+      "supportsClaims": [
+        "内部和外部数据采集渠道可以同时存在。",
+        "题干若未限定外部渠道，就不能仅据来源位置排除 D。"
+      ]
+    },
+    {
+      "evidenceId": "q075-evidence-11",
+      "sourceId": "nbs-data-security-law-q075",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.stats.gov.cn/gk/tjfg/xgfxfg/202503/t20250310_1958928.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "第四章 数据安全保护义务｜第三十二条"
+      },
+      "excerpt": "任何组织、个人收集数据，应当采取合法、正当的方式，不得窃取或者以其他非法方式获取数据。",
+      "excerptSha256": "sha256:fe0d9d807fdd74334befe0c713189cd6031ce224486d60a9f0817a109c19d45a",
+      "sourceArtifactSha256": "sha256:23703cde7de356687cb2721c6669e590567d4c43324da8d601b8bc9a0fb4d90a",
+      "localRelativePath": "data/ai-trainer-content/questions/q075/evidence/nbs-data-security-law.html",
+      "retrievedAt": "2026-07-16T00:16:15+08:00",
+      "usageBoundary": "法律原文用于说明所有数据收集方式的共同最低边界，不提供针对具体业务的法律结论。",
+      "supportsClaims": [
+        "四类渠道的具体获取行为都必须合法、正当。",
+        "合规要求不构成唯一排除某一渠道名称的依据。"
+      ]
+    },
+    {
+      "evidenceId": "q075-evidence-12",
+      "sourceId": "samr-personal-information-protection-law-q075",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.samr.gov.cn/wljys/gzzd/art/2023/art_3ef1e889c1e644d4b65b5f5c7f432386.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "第二章 个人信息处理规则｜第二十七条"
+      },
+      "excerpt": "个人信息处理者处理已公开的个人信息，对个人权益有重大影响的，应当依照本法规定取得个人同意。",
+      "excerptSha256": "sha256:0baa8c8b90591314e11fe776ef0549c8d1ac81d37268ed0225c012f6d7920199",
+      "sourceArtifactSha256": "sha256:dcc3c5db9e08eddffcf248fb12a939a6005c0c6686b0138b8b2248016e17cac2",
+      "localRelativePath": "data/ai-trainer-content/questions/q075/evidence/samr-personal-information-protection-law.html",
+      "retrievedAt": "2026-07-16T00:16:15+08:00",
+      "usageBoundary": "仅在涉及已公开个人信息时适用该摘录；不把所有网络数据或行业数据等同个人信息。",
+      "supportsClaims": [
+        "公开可访问不等于个人信息可以无限制使用。",
+        "网络采集仍需检查个人权益和同意边界。"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "来源类别与获取方式二维矩阵",
+        "teachingPurpose": "把内部或外部来源与产生、购买、共享、网络采集等动作拆成两条轴，直观看到 D 与前三项层级不同。",
+        "visualElement": "左侧大矩阵以内部、外部为列，以四类获取方式为行，A、B、C、D 卡片通过位置和箭头完成映射。"
+      },
+      {
+        "concept": "四渠道均可成立",
+        "teachingPurpose": "防止把来源类别与动作短语不平行误判为事实错误。",
+        "visualElement": "右侧四张同等级卡片分别标出购买、共享、网络采集和公司私有数据的角色说明。"
+      },
+      {
+        "concept": "合规门",
+        "teachingPurpose": "强调渠道成立与具体行为合规是先后两步，公开、私有、购买或共享都不会自动授予无限使用权。",
+        "visualElement": "矩阵所有路径共同流入底部漏斗，依次检查授权、合法正当必要、目的范围及个人信息等限制。"
+      },
+      {
+        "concept": "单选唯一性",
+        "teachingPurpose": "说明只有题干明确限定外部获取方式时才可能排除 D，而原题没有这一限定。",
+        "visualElement": "右下角高对比结论框用两条判断直接展示无法唯一排除的原因。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.gov.uk/government/statistics/uk-business-data-survey-2026/uk-business-data-survey-2026",
+          "decision": "rejected",
+          "reason": "官方报告含购买和开放数据统计图，但没有把内部或外部来源与四种获取方式放入同一二维结构，也不能直接解释 D 的层级。"
+        },
+        {
+          "sourceUrl": "https://www.ons.gov.uk/aboutus/transparencyandgovernance/datastrategy/datapolicies/dataacquisitionpolicy",
+          "decision": "rejected",
+          "reason": "官方政策提供获取流程和共享协议文字，但无适合裁切的来源类别与获取方式对照图。"
+        },
+        {
+          "sourceUrl": "https://www.nda.gov.cn/sjj/zwgk/zcjd/0317/20260317163014624457168_pc.html",
+          "decision": "rejected",
+          "reason": "官方页面能证明网络采集及其合法边界，但没有覆盖购买、共享、内部私有数据和题目唯一性的综合教学图。"
+        }
+      ],
+      "rejectionSummary": "检索到的权威页面分别支持购买、共享、网络采集、内部来源和合规边界，但没有一张现成图能同时表达二维分类、四项映射、共同合规门和无法唯一排除的原因，因此生成原创板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q075/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q075/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:5b86536fd5ec95af8c1b85d5055a5a2686eb301502c67dd20c497314da77449c",
+      "requiredStructures": [
+        "structure",
+        "comparison",
+        "data-relationship",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q075-teaching.webp",
+    "publishedWebpSha256": "sha256:3ca1d11c5a28ff815298283d3b711c2c7ef6a865ee365d553afb2c57b1d651cd",
+    "instructionalSummary": "横版板书先用来源位置与获取方式二维矩阵定位 A、B、C、D，再让所有路径通过统一合规门，最后明确题干未限定外部获取方式，所以不能唯一排除 D。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "input、封存盲答和作者分析的 questionNumber 均为 75，inputContentHash 均为 sha256:4d159b8ca93128046d2758d76e3055e982ae739da4c18d9ebe53057ab8834164。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "题干、A 至 D 四个选项、12 条证据、教学图和作者结论均明确绑定第 075 题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份为 author:q075-fresh-blind，复核身份为 reviewer:q075-fresh-blind-20260716；封存盲答声明只读取题干、题型和选项，未读取作者分析且当时不知道作者身份。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "作者逐项覆盖 A 直接购买、B 共享行业数据、C 网络数据采集和 D 公司私有数据，并明确区分前三项获取动作与 D 来源或权属类别的层级差异。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "来源类别、获取方式和合规门三个核心术语均给出定义、机制、适用边界和关联概念，足以解释题目为何因分类维度混用而不能唯一作答。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "12 条摘录均在 7 份本地官方工件中逐字命中；摘录 SHA、工件 SHA、source-catalog SHA 和本地路径逐项一致，所有 sourceId 均能回溯至 GOV.UK、ONS、国家数据局、国家统计局或市场监管总局页面。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "GOV.UK 调查支持购买、内部采集以及内外部组合；ONS 政策支持外部组织、协作方案和协商数据安排；国家数据局支持自动化网络采集及企业形成或合法持有的数据；两部法律原文补充共同合规门。证据分别覆盖 A、B、C、D 及其边界。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "教学图用来源位置与获取方式二维矩阵定位四个选项，再让所有路径共同通过合规门，并把“只有限定外部获取方式才可能排除 D”作为单选唯一性判断，和分析绑定完整。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "源 PNG 与发布 WebP 均存在且为 1600×1000；实算 SHA 分别为 sha256:5b86536fd5ec95af8c1b85d5055a5a2686eb301502c67dd20c497314da77449c 和 sha256:3ca1d11c5a28ff815298283d3b711c2c7ef6a865ee365d553afb2c57b1d651cd，与 analysis 完全一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "源图目视清晰，来源类别、获取方式、A 至 D 映射和合规门均无关键错漏；图中把 D 标为来源或权属类别而非获取动作，并未把私有等同任意使用，也未把公开等同任意采集。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "封存盲答 independentAnswer 为 null，作者 proposedAnswer 和 gradingAnswer 均为 null，作者 status 为 ambiguous；两阶段对无法唯一作答的表示一致。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者保留 originalAnswer D，但没有把歧义伪装成答案纠正：correction.required 为 false，newAnswer 和 reason 为 null，evidenceIds 为空，符合 ambiguous 审计契约。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "内容属于数据来源、采集与合规边界教学，没有密钥、凭据、个人敏感数据或危险操作；法律证据均设置了用途边界，没有输出针对具体业务的法律结论。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:846b74c4cabd4e65f1914db6fdbcae1e7208689bd2ca1fc8441d8ae48c5807ce",
+    "independentAnswerContentHash": "sha256:92c6e614f4fe966b457539b77aab17148a669e99c87b3cd0700b1f4c9edd8f05",
+    "reviewContentHash": "sha256:589c09a750e6bcbd2cd7c2864ae24d50028b428863e004da280f3b7e05b2b427",
+    "reviewedContentHash": "sha256:846b74c4cabd4e65f1914db6fdbcae1e7208689bd2ca1fc8441d8ae48c5807ce",
+    "adjudicationContentHash": "sha256:0f015f933d383958ce315bb96c0505694c440494182d97d7b17f4424587eaacf"
+  },
+  "resolvedAt": "2026-07-16T00:51:17+08:00"
+}

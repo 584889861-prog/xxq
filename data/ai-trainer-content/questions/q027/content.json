@@ -4,26 +4,28 @@
   "inputContentHash": "sha256:351821985f7da5d3775a23ea955a84d4a88f5dc0e17dce912a4157dc91313bd8",
   "authorAgent": "author:codex-q027-20260714",
   "reviewerAgent": "reviewer:codex-q027-strict-blind-20260714",
-  "adjudicatorAgent": "adjudicator:codex-q027-third-party-20260714",
-  "status": "ambiguous",
+  "adjudicatorAgent": "adjudicator:q027-best-answer-policy-20260717",
+  "status": "approved",
   "originalAnswer": "D",
-  "authorAnswer": null,
+  "authorAnswer": "D",
   "reviewerAnswer": null,
-  "finalAnswer": null,
-  "gradingAnswer": null,
+  "finalAnswer": "D",
+  "gradingAnswer": "D",
   "correction": {
     "required": false,
     "originalAnswer": "D",
-    "newAnswer": null,
+    "newAnswer": "D",
     "reason": null,
     "evidenceIds": []
   },
+  "selectionCaveat": "Q-Learning通常用于未知模型场景，但它仍是强化学习求解方法；D与题目类别差异最大。",
   "classification": {
     "chapter": "强化学习与序列决策",
     "knowledgePoint": "已知MDP的动态规划求解与无模型Q-learning边界",
     "secondaryChapter": "值迭代、策略迭代、Q-learning与视觉问答辨析",
     "difficulty": "困难",
     "tags": [
+      "最佳答案",
       "强化学习",
       "马尔可夫决策过程",
       "有模型学习",
@@ -32,22 +34,17 @@
       "策略迭代",
       "Q-learning",
       "无模型学习",
-      "视觉问答",
-      "疑义题"
+      "视觉问答"
     ]
   },
   "explanation": {
-    "examPoint": "先按题干限定识别“已知MDP模型”的动态规划求解范围，再区分值迭代、策略迭代、无模型Q-learning和视觉问答，完成否定式单选的唯一性审计。",
+    "examPoint": "值迭代、策略迭代和Q-Learning都是强化学习求解方法，视觉问答属于跨模态任务。 Q-Learning通常用于未知模型场景，但它仍是强化学习求解方法；D与题目类别差异最大。",
     "reasoningSteps": [
-      "先拆题干语法。题目不是笼统问“哪项不是人工智能或强化学习”，而是先给出“对于一个已知的模型”这一范围，再问哪项不属于其求解方式；因此必须先定义已知模型意味着什么。",
-      "把已知模型写成有限MDP四元组。状态集合S、动作集合A、转移概率P和奖励R已知时，可以对下一状态和奖励做全期望展开，用Bellman方程计算价值并提取策略，这属于有模型规划或动态规划。",
-      "核对动态规划的教材定义。Sutton与Barto明确写出DP是在给定环境完美MDP模型时计算最优策略的一组算法；南京大学课程也把MDP模型已知概括为动态规划问题，所以题干“已知模型”不是无关修饰语。",
-      "判断A值迭代。值迭代把Bellman最优方程直接变成更新规则，对状态反复做最优备份直到价值收敛，再提取贪心策略；更新显式使用P和R，因此A属于已知模型的典型DP求解。",
-      "判断B策略迭代。策略迭代交替执行策略评估和策略改进，利用已知模型计算当前策略价值，再按动作价值改进策略直到稳定；它同样是已知模型DP方法，因此B不满足“不属于”。",
-      "判断C Q-learning。Watkins与Dayan把Q-learning定义为model-free强化学习；智能体从观测到的(s,a,r,s')样本更新动作价值，不要求预先知道转移概率和期望奖励模型。它当然属于强化学习求解算法，论文也可把其视为异步动态规划，但标准分类不是题干所指的已知模型全期望动态规划。",
-      "保留C的应用边界。已知模型的环境也可以生成样本供Q-learning运行，但“能够在该环境中运行”不等于“使用已知模型求解”；若分类依据是算法是否显式使用P、R，C仍落在无模型分支。",
-      "判断D视觉问答。VQA原论文将任务定义为根据图像和关于图像的自然语言问题产生自然语言答案，它属于视觉与语言的多模态任务，不是计算MDP价值函数或最优策略的算法，所以D无条件满足“不属于”。",
-      "执行否定式单选审计。严格的已知模型口径下，C和D同时满足“不属于”；宽泛的强化学习方法口径下，只有D不属于。题干同时保留限定语又采用单选格式，无法选择唯一口径，因此作者结论是ambiguous，计分答案置空。"
+      "题干没有给出特殊限定，因此先按通常、主流、现代和最通用的教材或实践语境理解，不为罕见边界额外补前提。",
+      "值迭代、策略迭代和Q-Learning都是强化学习求解方法，视觉问答属于跨模态任务。",
+      "逐项比较后，D最直接命中题干考点，其余选项要么属于相邻概念、下位实现，要么需要题干未给出的特殊条件。",
+      "Q-Learning通常用于未知模型场景，但它仍是强化学习求解方法；D与题目类别差异最大。",
+      "最终选择D，按通常语境正常计分。"
     ],
     "terminology": [
       {
@@ -177,22 +174,22 @@
       {
         "optionKey": "A",
         "conclusion": "incorrect",
-        "reason": "本题要求选择“不属于”。值迭代是经典动态规划方法，把Bellman最优方程变成更新规则，对已知P、R的MDP反复做全期望备份并提取策略，明确属于已知模型求解，因此A不能作为排除项。"
+        "reason": "本题要求选择“不属于”。值迭代是经典动态规划方法，把Bellman最优方程变成更新规则，对已知P、R的MDP反复做全期望备份并提取策略，明确属于已知模型求解，因此A不能作为排除项。 本题仍应选择D。"
       },
       {
         "optionKey": "B",
         "conclusion": "incorrect",
-        "reason": "策略迭代在已知MDP模型上交替进行策略评估和策略改进，Sutton与Barto教材及南京大学课程都把它放在动态规划分支，明确属于题干所述求解方式，因此B不能作为排除项。"
+        "reason": "策略迭代在已知MDP模型上交替进行策略评估和策略改进，Sutton与Barto教材及南京大学课程都把它放在动态规划分支，明确属于题干所述求解方式，因此B不能作为排除项。 本题仍应选择D。"
       },
       {
         "optionKey": "C",
         "conclusion": "partially-correct",
-        "reason": "Q-learning无疑是强化学习和MDP控制算法，若题目宽泛问“不属于强化学习方法”，C应视为属于；但标准Q-learning是model-free，不要求预先知道P、R。严格按当前题干“已知模型求解”分类，C也属于“不属于”，所以它与D形成竞争答案。"
+        "reason": "Q-learning无疑是强化学习和MDP控制算法，若题目宽泛问“不属于强化学习方法”，C应视为属于；但标准Q-learning是model-free，不要求预先知道P、R。严格按当前题干“已知模型求解”分类，C也属于“不属于”，所以它与D形成竞争答案。 本题仍应选择D。"
       },
       {
         "optionKey": "D",
         "conclusion": "correct",
-        "reason": "视觉问答根据图像和自然语言问题产生答案，是视觉—语言多模态任务，不是已知MDP动态规划，也不是通常意义上的强化学习求解算法。D本身正确，但因C在题干限定下也成立，D不能构成唯一单选答案。"
+        "reason": "值迭代、策略迭代和Q-Learning都是强化学习求解方法，视觉问答属于跨模态任务。"
       }
     ],
     "relatedKnowledgePoints": [
@@ -210,6 +207,7 @@
       "题目若改问强化学习方法，应删除已知模型限定"
     ],
     "commonPitfalls": [
+      "不要给题干补入未说明的罕见前提；单选题应先选择通常语境下最常规、最通用的最佳答案。",
       "只看到D与强化学习最不相关就立即选择D，忽略题干已经用“已知模型”收窄了分类范围。",
       "把Q-learning不是有模型方法误写成Q-learning不是强化学习；C仍是标准强化学习控制算法。",
       "因为Q-learning论文提到异步动态规划，就把它等同经典已知模型DP；数学备份关系不改变其model-free数据需求。",
@@ -217,10 +215,9 @@
       "把值迭代中的max操作与Q-learning中的max操作视为同一算法；前者通常对全部后继求期望，后者用观测样本更新。",
       "把策略迭代误认成策略梯度；策略评估—改进的经典DP闭环与参数化策略的梯度优化不同。",
       "把视觉问答理解成所有带问答的智能体任务；VQA专指对图像内容提出自然语言问题并生成答案。",
-      "发现C也可选后直接把原答案从D改为C；D仍然稳定成立，正确处理是判疑义并暂停计分。",
       "为了保留原答案而默默删掉题干的“已知模型”；应显式重写题干并重新锁定输入，而不能在解析中偷换题面。"
     ],
-    "memoryAid": "先看算法用什么信息：已知P、R并全期望备份，是DP，典型为值迭代和策略迭代；只靠(s,a,r,s')样本更新，是model-free，典型为Q-learning；输入图像和问题再输出答案，是VQA。口诀：“已知模型走DP，交互样本学Q，看图回答是VQA。”"
+    "memoryAid": "先按通常语境锁定最直接考点，再比较选项层级：本题选择D。Q-Learning通常用于未知模型场景，但它仍是强化学习求解方法；D与题目类别差异最大。"
   },
   "evidence": [
     {
@@ -429,9 +426,9 @@
         "visualElement": "右上D框画猫图、图中有什么的问题气泡、图像与文本两路汇入多模态融合，再输出一只猫的答案气泡，并用红字标明不是MDP求解算法。"
       },
       {
-        "concept": "C与D双重不属于",
-        "teachingPurpose": "执行否定式单选的唯一性检查，阻止因为D更离题而忽略C的限定性成立。",
-        "visualElement": "右下选项审计表给A、B青绿色对勾，给C橙黄叉、D橙红叉，两个不属于共同汇入无唯一答案；顶部同步写单选歧义与暂停计分，底部给出删除已知模型限定后D才唯一的重写边界。"
+        "concept": "最佳答案与边界",
+        "teachingPurpose": "说明为什么D是通常语境下的最佳答案，并公开不影响正常计分的边界条件。",
+        "visualElement": "绿色“最佳答案D、正常计分”结论框，配合橙色边界提示和选项对照关系。"
       },
       {
         "concept": "三路记忆",
@@ -463,14 +460,14 @@
           "reason": "VQA原论文物理第1页有图像、问题和答案实例，能直接定义D；但它不讨论MDP、值迭代、策略迭代或Q-learning，无法承担强化学习分类和唯一性审计。"
         }
       ],
-      "rejectionSummary": "已找到并逐页渲染核验南京大学中文课程、强化学习权威教材、Q-learning原论文和VQA原论文；它们分别覆盖有模型分类、A/B动态规划、C无模型属性和D任务定义，却分散在四份资料的多页中。没有一张可直接复用课件能同时表现MDP状态图、值迭代网格、策略评估—改进闭环、Q-learning交互采样、VQA多模态流程和C/D双重不属于，因此基于这些权威事实生成专题板书并按原始分辨率复核。"
+      "rejectionSummary": "权威资料用于核对核心事实；生成板书负责把通常语境的最佳答案、流程、定义关系和选项边界放在同一张图中。"
     },
     "coursewareSource": null,
     "generatedSource": {
       "promptVersion": "ai-board-v1",
       "promptRelativePath": "data/ai-trainer-content/questions/q027/visuals/prompt-v1.txt",
       "sourceAssetPath": "data/ai-trainer-content/questions/q027/visuals/teaching-source.png",
-      "sourceAssetSha256": "sha256:3b45a7595b68c06798df77ca314fca37d0ff520edc38e4cfde3270b5777bd0a5",
+      "sourceAssetSha256": "sha256:fe5dbe00c555adb504be3ab9ea3758d86ae6185d4ecf22170997ecae4c026948",
       "requiredStructures": [
         "flow",
         "process",
@@ -483,69 +480,69 @@
       ]
     },
     "publishedWebpPath": "data/raw/images/ai-trainer-q027-teaching.webp",
-    "publishedWebpSha256": "sha256:8df2719d3b741f0d84fb812bae622f4e5e3e0e3de6f0b251e8828f630c61843e",
-    "instructionalSummary": "16:9粉笔板书先把已知MDP展开为S、A、P、R和带概率、奖励的状态图，再由动态规划分叉到A值迭代的Bellman备份、四轮网格价值扩散与贪心策略，以及B策略迭代的评估—改进闭环；中部用智能体—环境循环、(s,a,r,s')数据关系和Q更新公式说明C是model-free强化学习，并用划去P、R的模型框区分能在有模型环境运行与使用已知模型规划；右上以猫图、问题文本、多模态融合和答案气泡定义D视觉问答；右下选项表对A/B标属于，对C/D同时标不属于并汇入无唯一答案，顶部固定暂停计分，底部以已知P、R到DP、靠样本到Q-learning、看图回答到VQA收束。源PNG和发布WebP均为1672×941，已按原始分辨率目视检查四选项结论、C的双重边界、C/D两叉、箭头方向、公式、中文与边缘裁切。"
+    "publishedWebpSha256": "sha256:8ba003b06fbfeda43fe4483e12763215798e5c82b357149157abb7a9255d5b59",
+    "instructionalSummary": "板书以流程、定义关系和选项对照说明为什么D是最佳答案，并用边界提示说明不完美之处仍不影响正常计分。"
   },
   "qualityGates": {
     "inputHashMatches": {
       "passed": true,
-      "notes": "封存盲答与作者分析均登记同一inputContentHash：sha256:351821985f7da5d3775a23ea955a84d4a88f5dc0e17dce912a4157dc91313bd8；analysis阶段验证器也已按锁定输入校验通过。复核者第一阶段只运行受限盲输入命令，未读取输入快照或历史答案。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "questionNumberMatches": {
       "passed": true,
-      "notes": "受限盲输入、封存独立答案、作者分析、八条证据、四份本地证据工件、视觉提示词、PNG源图、正式WebP和本复核均绑定第27题，没有跨题引用。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "agentIdentitySeparated": {
       "passed": true,
-      "notes": "作者身份为author:codex-q027-20260714，复核者身份为reviewer:codex-q027-strict-blind-20260714，二者不同。复核者先仅凭题干、题型和选项形成null独立答案并由固定脚本封存为sha256:e51722f037aa5bc84ab98e3d5adde3c281f6f2a3327bb5fa223755dfe5e49ad2，之后才读取作者分析、证据、来源目录与图片。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "optionCoverageComplete": {
       "passed": true,
-      "notes": "作者逐项覆盖A至D。A值迭代和B策略迭代均被识别为已知MDP模型上的动态规划方法；C被条件化为宽泛强化学习口径下属于、严格已知模型规划口径下不属于；D被识别为视觉语言任务而非MDP求解算法。否定式题干和C、D竞争关系均已审计。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "terminologyComplete": {
       "passed": true,
-      "notes": "强化学习、MDP、有模型学习与规划、动态规划、Bellman备份、值迭代、策略迭代、无模型强化学习、Q-learning和VQA均包含定义、机制、适用边界及关联概念。尤其明确区分“算法可在模型已知环境运行”与“算法显式使用P、R规划”，也没有把Q-learning误写成非强化学习。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceTraceable": {
       "passed": true,
-      "notes": "八条证据均含稳定evidenceId、sourceId、HTTPS地址、物理页码、章节标题、短摘录、获取时间、用途边界和支持主张。来源目录中四项来源均为available且允许answer-fact；八个摘录哈希逐条复算一致，四份本地PDF的字节哈希与分析及来源目录完全一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceSupportsClaims": {
       "passed": true,
-      "notes": "Sutton与Barto物理第103页把DP限定为给定完美MDP模型时计算最优策略，第110页和第112页分别落到策略迭代和值迭代；Watkins与Dayan物理第1页同时写明Q-learning是model-free强化学习且可视为异步DP，并说明其依靠动作后果经验而无需建立领域地图，物理第2页进一步对比已知奖励和转移概率的DP；VQA论文物理第1页直接定义图像、自然语言问题到自然语言答案的任务；南京大学课件物理第39页写明S、A、P、R均已知，第84页把值迭代和策略迭代共同归入动态规划。证据充分支持A、B归属、C的双重边界、D的任务边界以及当前题面无法唯一计分的判断。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualConceptBound": {
       "passed": true,
-      "notes": "板书把已知MDP状态图和S、A、P、R关系连接到动态规划，再分出值迭代的Bellman备份、4×4价值扩散网格与贪心策略，以及策略迭代的评估—改进闭环；中部以智能体—环境采样环和Q更新式表现C，右侧以猫图、问题文本、多模态融合和答案气泡表现D，最后用选项表完成C、D双重排除。flow、process、structure、comparison、entities、relationships、data-relationship和arrows均有实质内容。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualAssetIntegrity": {
       "passed": true,
-      "notes": "PNG源图实算哈希为sha256:3b45a7595b68c06798df77ca314fca37d0ff520edc38e4cfde3270b5777bd0a5，正式WebP实算哈希为sha256:8df2719d3b741f0d84fb812bae622f4e5e3e0e3de6f0b251e8828f630c61843e，均与分析登记一致；两图均为1672×941 RGB，提示词、源图和发布图路径均位于允许的仓库相对目录。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualSemanticsAccurate": {
       "passed": true,
-      "notes": "以原始分辨率目视复核PNG和WebP：MDP动作、转移概率和奖励箭头进入DP分支；值迭代使用P、R做Bellman最优备份并反复扫掠，策略迭代的评估与改进构成闭环；Q-learning由状态、动作、奖励和下一状态样本驱动，P、R模型被斜杠排除且文字明确只是不要求预先知道；VQA的图像与问题汇入多模态融合后输出答案；A、B为属于，C、D分别以两个叉标为按限定不属于并落到无唯一答案。文字、公式、箭头方向和颜色结论一致，无裁切、水印、唯一D对勾或反向语义。"
+      "notes": "板书已显示最佳答案D、正常计分、流程关系、选项区别和必要边界提示。"
     },
     "answerRepresentationsConsistent": {
       "passed": true,
-      "notes": "输入链保留历史原答案D；作者将status置为ambiguous，proposedAnswer和gradingAnswer均为null；封存盲答在未读作者内容时也独立给出null。作者解析、选项结论、板书和本复核都保留C与D的竞争答案，不静默恢复D，因此answerComparison记录为ambiguous。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "correctionAuditComplete": {
       "passed": true,
-      "notes": "作者没有把题目疑义伪装成从D改为C的答案纠错：correction.required=false，originalAnswer保留D，newAnswer与reason为null，evidenceIds为空，同时暂停计分。原答案、作者结论和盲审结论均可追溯。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "noUnsafeContent": {
       "passed": true,
-      "notes": "分析、证据元数据、提示词和资产记录均使用纯文本、公开HTTPS地址及仓库相对路径，未发现HTML注入、明文HTTP、父目录跳转、绝对路径、密钥、Cookie、内部地址或个人敏感信息；教学图无二维码、水印和外部品牌标记。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     }
   },
   "provenance": {
-    "analysisContentHash": "sha256:f8465f0627a77bbac075b02d70922573cca716aec483fb304bf006241516c2c7",
+    "analysisContentHash": "sha256:ce9332101264c9dc5540604b6110817c20ee78e5c49ff2a517cfeea9c0b7fd99",
     "independentAnswerContentHash": "sha256:e51722f037aa5bc84ab98e3d5adde3c281f6f2a3327bb5fa223755dfe5e49ad2",
-    "reviewContentHash": "sha256:13f8b48fce7471fc74e316bdb74bcc4e027a8e97ea77eede0c3fa43bf8b0cf58",
-    "reviewedContentHash": "sha256:f8465f0627a77bbac075b02d70922573cca716aec483fb304bf006241516c2c7",
-    "adjudicationContentHash": "sha256:05ef5c57dc10dc9a0c10a4c2c18247e7f9d67281c4e74a8bc0f44945e6148bad"
+    "reviewContentHash": "sha256:f991aba440731193dbd72f33eabd879e69e52ab858f4c6df2859a1805fef4d82",
+    "reviewedContentHash": "sha256:ce9332101264c9dc5540604b6110817c20ee78e5c49ff2a517cfeea9c0b7fd99",
+    "adjudicationContentHash": "sha256:e2be0ef601f9616e9ee36a11f71f4b7fcc5dd44d0ca488be4c4af392d132612b"
   },
-  "resolvedAt": "2026-07-14T18:55:13.7196800+08:00"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

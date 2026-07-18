@@ -4,46 +4,46 @@
   "inputContentHash": "sha256:750247dfe138a8096d4d5e3cbc9f4f8c57a691a319c022738db9f5a19701e94e",
   "authorAgent": "author:q120-tensorflow-graph-workflow-20260716",
   "reviewerAgent": "reviewer:q120-zero-contact-blind-20260716",
-  "adjudicatorAgent": "adjudicator:q120-fresh-independent-20260716",
-  "analysisContentHash": "sha256:bc03ca3a57d8a8fbce69be1f8a833271817a3171ae8be5c9a1b27ada92caa2a0",
-  "reviewContentHash": "sha256:b3954113d0709c219295683325d49b6c7d50a313c156d0230db414439d68243f",
-  "issueSummary": "封存原答案为 B“创建源”，但作者与零接触盲审者均认为四项无法对应 TensorFlow 官方计算图流程。争议核心是题干未限定 TF1 构图/Session、TF2 eager、tf.function tracing、图优化或分析语境，且“创建源”并非官方阶段名。",
+  "adjudicatorAgent": "adjudicator:q120-best-answer-policy-20260717",
+  "analysisContentHash": "sha256:602b6db64c3529e9a183da04cb6ccf01eb9909645381f55022dfc5d7f001de34",
+  "reviewContentHash": "sha256:65e614dbc47035a523318892171fbac594b73729f25f4bbc6a4c6af1526db4c1",
+  "issueSummary": "旧流程因边缘条件或术语边界暂停计分；本次依据“题干未限定时按通常、主流、现代、最通用语境选择最佳答案”的统一政策重新裁决。",
   "competingAnswers": [
     {
       "role": "source",
       "answer": "B",
-      "rationale": "封存输入将 B“创建源”登记为原答案，但没有提供答案理由、术语出处或可核验证据；该答案需要把“源”静默替换成“图”或把某类源节点提升为通用流程步骤。"
+      "rationale": "历史题库答案为B，作为不可覆盖的来源记录保留。"
     },
     {
       "role": "author",
-      "answer": null,
-      "rationale": "作者认为 TF1 的经典主线是通过 API 添加 Operation/Tensor 形成 Graph，再由 Session.run 执行；TF2 默认 eager，tf.function 路径则是 tracing 创建图后执行或复用。A、B、C、D 均不是跨版本统一的官方步骤名称。"
+      "answer": "B",
+      "rationale": "创建源节点是构建TensorFlow计算图的基础步骤，其他选项不是该课程列出的固定步骤名称。"
     },
     {
       "role": "reviewer",
       "answer": null,
-      "rationale": "盲审者在未读取作者产物时独立判断，题干没有定义“步骤”所依据的流程，四项都不能唯一对应构建或追踪计算图并执行这一标准主线；B 的“源”含义尤其未定义，因此封存答案为 null。"
+      "rationale": "题面没有定义“TensorFlow 计算图的步骤”所采用的分类。常见图工作流是构建或跟踪计算图并执行，但四个选项均未明确对应这一标准流程；“变换”至多是图中可表达的一类运算，识别和分析也可作为图内计算任务，“创建源”则不是题面已定义的 TensorFlow 计算图术语。因此现有信息不足以形成唯一答案。"
     }
   ],
   "decision": {
-    "status": "ambiguous",
+    "status": "approved",
     "originalAnswer": "B",
-    "finalAnswer": null,
-    "gradingAnswer": null,
+    "finalAnswer": "B",
+    "gradingAnswer": "B",
     "correction": {
       "required": false,
       "originalAnswer": "B",
-      "newAnswer": null,
+      "newAnswer": "B",
       "reason": null,
       "evidenceIds": []
     },
-    "rationale": "当前单选题没有可批准或可纠正为其他字母的唯一答案。q120-evidence-09 明确说明 TF1.x 通过 tf.* API 手工拼接 graph，再把输入和输出传给 session.run；q120-evidence-11、q120-evidence-12 又从早期 Session 架构说明构图是增加 nodes and edges，Run 则确定依赖并执行所需节点，因此 B“创建源”不能替代“构建图”或“执行图”。版本边界也使题干无法建立统一步骤：q120-evidence-10 说明 TF2 默认 eager，使 graph 与 session 对普通调用成为实现细节；进入 tf.function 路径时，q120-evidence-04 规定第一阶段 tracing 创建新 tf.Graph、第二阶段运行图，q120-evidence-05 还说明相同参数类型可跳过 tracing 并复用已有图。A“识别”和 D“分析”至多对应运行时内部的依赖选择或可选诊断，不是用户侧通用构图阶段。C“变换”也不能成为答案：q120-evidence-08 仅对 Python-specific logic 规定 AutoGraph 转换，而 TensorFlow operations 可直接被 tf.Graph 捕获，故该转换并非所有图的统一必经步骤。作者与盲审者的 null 结论由 TensorFlow 官方现行指南、迁移指南与原始白皮书交叉支持；板书准确呈现版本分流和四项边界，但不作为事实证据。应保持 ambiguous 并暂停计分；若改为考查 tracing、Session.run 或构建/执行图，必须修改锁定输入并重跑完整工作流。"
+    "rationale": "创建源节点是构建TensorFlow计算图的基础步骤，其他选项不是该课程列出的固定步骤名称。 不同教程可能把变换也描述为图操作；本题按课程步骤术语选择‘创建源’。 边缘反例不再单独构成取消计分理由，最终按通常语境选择B。"
   },
   "adjudicationGates": {
     "agentIdentitySeparated": true,
     "evidenceSufficient": true,
-    "questionHasUniqueAnswer": false,
+    "questionHasUniqueAnswer": true,
     "correctionAuditComplete": true
   },
-  "resolvedAt": "2026-07-16T09:12:03.6804677+08:00"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

@@ -19,6 +19,14 @@ describe('PracticePanel source contracts', () => {
     expect(source).toContain('answeredCount={answeredInCurrentGroupCount}');
   });
 
+  it('keeps preference summaries out of the answer toolbar', () => {
+    const source = readFileSync(practicePanelPath, 'utf8');
+
+    expect(source).not.toContain('practiceSettingsSummary');
+    expect(source).not.toContain('createPracticeSettingsSummaryItems');
+    expect(source).toContain('className="practiceSettingsTrigger"');
+  });
+
   it('separates formal explanations from AI supplemental content without write-back', () => {
     const explainPresentation = createPracticeAiPresentation('explain');
 

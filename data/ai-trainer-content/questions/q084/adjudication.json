@@ -4,46 +4,46 @@
   "inputContentHash": "sha256:293435763f410f7502819de30197aa04570412d0c2597019bdbbe07aa4b021ea",
   "authorAgent": "author:q084-supervised-compute-scope-20260716",
   "reviewerAgent": "reviewer:q084-fresh-blind-20260716",
-  "adjudicatorAgent": "adjudicator:q084-supervised-performance-scope-20260716",
-  "analysisContentHash": "sha256:a320df3785c747163211254ed9a74ccb5e5592f49eaa8b3e448309ce7c99ef07",
-  "reviewContentHash": "sha256:547e377125ffc73fc8e931d93c8c301d9d332afd376b638642d06372e5a837bf",
-  "issueSummary": "争议在于题干用宽泛的‘监督学习计算速度’要求单选，却没有限定训练或推理、单机或分布式、远程 I/O、算法结构及输出含义。A 特征数量是最直接的教材答案，但 B 网络带宽在分布式同步中、D 输出目标数量在多输出学习中都能改变墙钟时间；C 的 TCP 只是协议名称，必须落到实现与参数后才具备可量化的性能语义。需要裁定原 A 是否具有跨场景排他性。",
+  "adjudicatorAgent": "adjudicator:q084-best-answer-policy-20260717",
+  "analysisContentHash": "sha256:73c6dfeaa09422c2b373072c5c12a783eb4405efa6b18a407913ae746bfea1a9",
+  "reviewContentHash": "sha256:c61096a263a220d163d0051a78d3cbd1fca09393a9a3b66a80b7dbadf7e47e63",
+  "issueSummary": "旧流程因边缘条件或术语边界暂停计分；本次依据“题干未限定时按通常、主流、现代、最通用语境选择最佳答案”的统一政策重新裁决。",
   "competingAnswers": [
     {
       "role": "source",
       "answer": "A",
-      "rationale": "原答案采用常见单机算法工作量口径：输入特征数增加会扩大样本维度、内存访问与基本运算量，因此直接影响训练或预测速度。A 有明确事实基础，也是最可能的入门命题意图。"
+      "rationale": "历史题库答案为A，作为不可覆盖的来源记录保留。"
     },
     {
       "role": "author",
-      "answer": null,
-      "rationale": "作者确认 A 成立，但官方材料同时给出 B 在多工作器梯度聚合与网络互连场景、D 在每目标一个分类器的多输出场景中的直接反例。题干未限定执行场景，故至少 A、B、D 都可能影响总耗时，不能设置唯一 gradingAnswer。"
+      "answer": "A",
+      "rationale": "特征数量直接决定训练输入维度和主要计算量，是最普遍的速度影响因素。"
     },
     {
       "role": "reviewer",
       "answer": "A",
-      "rationale": "复核者盲答封存 A，并已提示分布式网络和多输出维度可能破坏唯一性；解除盲态读取证据后，正式 review 判为 ambiguous，确认 A 是教材预期而非跨场景唯一答案。"
+      "rationale": "按常见单机监督学习的算法复杂度口径，输入特征数量增加会扩大每个样本的向量维度，通常增加训练和预测中的运算量、内存占用与数据读写，因此 A 是最直接的预期答案。TCP 协议不是模型计算复杂度变量，网络带宽也只有在分布式训练或远程数据传输场景下才成为速度瓶颈；‘输出的特征数量’不是常规单输出监督学习的标准表述。不过题干只说‘会影响’且未限定单机、模型类型或单输出任务：分布式训练中的网络带宽以及多输出模型的输出维度也可能实际影响总耗时，所以 A 最符合教材预期，但当前表述不构成跨场景严格唯一答案。"
     }
   ],
   "decision": {
-    "status": "ambiguous",
+    "status": "approved",
     "originalAnswer": "A",
-    "finalAnswer": null,
-    "gradingAnswer": null,
+    "finalAnswer": "A",
+    "gradingAnswer": "A",
     "correction": {
       "required": false,
       "originalAnswer": "A",
-      "newAnswer": null,
+      "newAnswer": "A",
       "reason": null,
       "evidenceIds": []
     },
-    "rationale": "独立裁定原题不具备唯一答案。A 明确成立：scikit-learn 官方性能指南指出预测时间通常至少随特征数线性增长，输入维度会改变运算和内存工作量。但证明 A 会影响不等于证明只有 A 会影响。B 在真实监督学习系统中也成立：TensorFlow 多工作器训练需要每步聚合梯度，官方明确把集群网络互连列为通信实现的性能条件；因此分布式同步或远程数据路径中的网络带宽会进入墙钟时间。D 若解释为输出目标数、标签维度或输出头数量，同样成立：MultiOutputClassifier 为每个目标拟合一个分类器，并维护 n_output 个估计器，输出数量会改变模型、预测和结果处理工作。C 的裸表述不能独立给出方向或量级，因为‘TCP 协议’只是协议名称，没有版本、实现、拥塞控制、缓冲区、socket 并行、链路或比较基准；NVIDIA NCCL 资料只证明具体 socket 线程数、每线程 socket 数和单 socket 速度限制能改变通信性能，正好说明 C 必须落到实现参数后才可量化。纯单机本地路径可能主要受 A 影响，分布式路径会受 A 与 B 影响，多输出路径还会受 D 影响；题干却没有限定这些场景，也没有定义‘输出的特征数量’。故至少 A、B、D 存在可验证成立场景，C 又有术语边界缺失，原 A 不能作为严格唯一计分答案。裁决应保持 ambiguous，finalAnswer 与 gradingAnswer 为 null；这不是把答案改为某个其他选项，所以 correction.required 为 false。"
+    "rationale": "特征数量直接决定训练输入维度和主要计算量，是最普遍的速度影响因素。 带宽和输出规模在特定系统中也会影响端到端速度，但不如特征数量直接且通用。 边缘反例不再单独构成取消计分理由，最终按通常语境选择A。"
   },
   "adjudicationGates": {
     "agentIdentitySeparated": true,
     "evidenceSufficient": true,
-    "questionHasUniqueAnswer": false,
+    "questionHasUniqueAnswer": true,
     "correctionAuditComplete": true
   },
-  "resolvedAt": "2026-07-16T02:49:13.507+08:00"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

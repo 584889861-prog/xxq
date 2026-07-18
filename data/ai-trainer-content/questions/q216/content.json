@@ -1,0 +1,361 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 216,
+  "inputContentHash": "sha256:56a930f6451ce79179d3e623f86d4f1bf9182febf6bda059c83dbfb099766ba1",
+  "authorAgent": "author:q216-human-in-loop-ambiguity",
+  "reviewerAgent": "reviewer:q216-blind",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "D",
+  "authorAnswer": "D",
+  "reviewerAnswer": "D",
+  "finalAnswer": "D",
+  "gradingAnswer": "D",
+  "correction": {
+    "required": false,
+    "originalAnswer": "D",
+    "newAnswer": "D",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "selectionCaveat": "B在现代实践中确实可以成立：算法和预训练模型能够自动生成部分标签或候选标签。因此D是按本题基础岗位特征口径选出的最佳答案，而不是说B所述技术能力不存在。",
+  "classification": {
+    "chapter": "数据采集清洗与标注",
+    "knowledgePoint": "自动标注、人工在环与标注工作特征",
+    "secondaryChapter": "预标注、置信度阈值和OCR质量边界",
+    "difficulty": "中等",
+    "tags": [
+      "数据标注",
+      "自动标注",
+      "预标注",
+      "主动学习",
+      "人工在环",
+      "OCR",
+      "质量复核",
+      "最佳答案"
+    ]
+  },
+  "explanation": {
+    "examPoint": "识别‘可以自动化’与‘全部自动化’的量词差异，并用人工在环流程判断自动标注、手写OCR和重复性工作的真实边界。",
+    "reasoningSteps": [
+      "先拆量词：A说所有任务都能靠脚本，C说手写OCR完全自动，这两个全称命题只要存在复杂样本、低置信度或规则判断场景就不能成立。",
+      "自动标注不是虚构概念。AWS用主动学习在特定任务类型上自动标注，CVAT可调用预训练模型进行自动预标注，所以B是可由官方产品文档直接验证的事实。",
+      "可靠流程通常先由人工给出种子标签或验证集，再由模型预标注；置信度低、边界模糊或质检失败的样本返回人工复核和规则更新。",
+      "OCR能把文字图像转换成机器可读文本，但潦草字迹、噪声、复杂版式和领域差异会产生候选错误；‘有识别工具’不能推出‘完全自动且无需校对’。",
+      "D描述的是工作特征而非技术能力：大量同类样本需要按同一规范重复判断、标记和复核，因此通常具有较高重复性，但复杂项目还包含规则设计、疑难仲裁和质量分析。",
+      "B回答现代技术‘能否自动预标’，D回答岗位工作的普遍特征；按题库基础岗位认知口径，应选更常规、更通用的D，同时把B作为不完美命题提示公开说明。"
+    ],
+    "terminology": [
+      {
+        "term": "自动标注",
+        "definition": "由规则、模型或算法自动产生标签的过程。",
+        "mechanism": "模型根据已标样本学习映射，对新样本输出类别、框、掩码或文本等标签。",
+        "boundary": "只在支持的任务、数据分布和质量阈值内成立，不代表所有样本都无需人工。",
+        "relatedConcepts": [
+          "预标注",
+          "弱监督",
+          "模型推理",
+          "标签质量"
+        ]
+      },
+      {
+        "term": "预标注",
+        "definition": "在人工最终确认前由模型先生成候选标签。",
+        "mechanism": "模型输出标签和置信度，标注员接受、修订或拒绝候选结果。",
+        "boundary": "预标注提升效率但不是最终真值，仍需按任务风险进行抽检或全检。",
+        "relatedConcepts": [
+          "人机协同",
+          "候选标签",
+          "置信度",
+          "质检"
+        ]
+      },
+      {
+        "term": "主动学习",
+        "definition": "优先选择最有信息量或最不确定的样本交给人工标注，再迭代训练模型。",
+        "mechanism": "模型评分未标样本，选择边界样本获取人工标签，更新模型后继续循环。",
+        "boundary": "依赖代表性数据、可靠人工标签和停止条件，不保证任何数据域都有效。",
+        "relatedConcepts": [
+          "采样策略",
+          "不确定性",
+          "人工预算",
+          "迭代训练"
+        ]
+      },
+      {
+        "term": "人工在环（HITL）",
+        "definition": "让人工在自动流程中的关键节点提供标签、验证、纠错或决策。",
+        "mechanism": "高置信度结果抽检，低置信度或异常样本转人工，质检结果再反馈规则和模型。",
+        "boundary": "不是所有样本都必须人工处理，也不是把最终责任无条件交给模型。",
+        "relatedConcepts": [
+          "审核",
+          "分歧仲裁",
+          "质量闸门",
+          "反馈闭环"
+        ]
+      },
+      {
+        "term": "OCR手写识别",
+        "definition": "把含手写字符的图像检测、识别并转换为可编辑文本。",
+        "mechanism": "图像预处理后进行文字检测、序列识别和语言约束，输出候选字符及置信度。",
+        "boundary": "识别率受字迹、噪声、版式和领域影响；关键数据需要人工校对。",
+        "relatedConcepts": [
+          "文字检测",
+          "序列识别",
+          "置信度",
+          "人工转录"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "‘所有’是无条件全称。开放文本、复杂视觉边界、低置信度样本和价值判断不能都由脚本可靠完成，官方自动标注文档也只限定特定任务类型。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "partially-correct",
+        "reason": "AWS主动学习和CVAT预训练模型都能生成自动标签或预标注，技术事实成立；但它描述的是特定任务中的现代工具能力，不是本题要概括的普遍岗位特征，因此不是最佳单选答案。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "OCR可辅助转录，但‘完全’抹掉识别误差、低置信度和人工校对环节；潦草、噪声和复杂版式都可能导致错误。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "correct",
+        "reason": "批量样本按同一规范反复判断和标记，通常具有较高重复性；这与同时使用自动预标注并不矛盾。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "监督学习标签",
+      "弱监督",
+      "主动学习采样",
+      "置信度校准",
+      "人机协同",
+      "标注规范",
+      "抽检与全检",
+      "标签噪声",
+      "OCR",
+      "数据漂移"
+    ],
+    "commonPitfalls": [
+      "把‘可以’误读成‘所有都可以’。",
+      "认为有OCR工具就等于识别率100%。",
+      "把重复性工作误解为完全没有专业判断。",
+      "因B在特定现代工具中成立就忽略题目考查的普遍岗位特征。",
+      "把预标注直接当作可训练真值，不做质量验证。"
+    ],
+    "memoryAid": "算法能预标，人工把质量；OCR能识别，不等于全自动。B讲特定技术能力，D讲普遍岗位特征，单选取D。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q216-evidence-01",
+      "sourceId": "aws-automated-labeling-q216",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms-automated-labeling.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Automate data labeling"
+      },
+      "excerpt": "can use active learning to automate the labeling of your input data for certain built-in task types.",
+      "excerptSha256": "sha256:17893c983b7bc680a02274aa4cab921706c473a3088ebe14bcdeaae59c2bbb5f",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-17T19:20:00+08:00",
+      "usageBoundary": "用于证明特定任务可由主动学习自动标注，并用certain限制A的全称；不代表AWS流程适用于所有领域。",
+      "supportsClaims": [
+        "B算法可实现自动标注",
+        "A所有标注都可自动不成立"
+      ]
+    },
+    {
+      "evidenceId": "q216-evidence-02",
+      "sourceId": "cvat-auto-annotation-q216",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.cvat.ai/docs/annotation/auto-annotation/automatic-annotation/",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Automatic annotation"
+      },
+      "excerpt": "to automatically pre-annotate your data with pre-trained models.",
+      "excerptSha256": "sha256:e630901830a8adeaafa870b02bf4bb470cef73ef068077cf2d3e7acfdb0a81b3",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-17T19:20:00+08:00",
+      "usageBoundary": "用于证明预训练模型可执行自动预标注；不把预标注等同最终标签或准确率承诺。",
+      "supportsClaims": [
+        "B存在可执行的算法预标注",
+        "自动化与人工复核可协同"
+      ]
+    },
+    {
+      "evidenceId": "q216-evidence-03",
+      "sourceId": "aws-automated-labeling-q216",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms-automated-labeling.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "How it works — Active Learning"
+      },
+      "excerpt": "confidence threshold is found using the human-annotated validation set",
+      "excerptSha256": "sha256:17b7e64b30c67186bfb7ff07a46ab6dabd18e334436cfdd513eabbd3e13b54a7",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-17T19:20:00+08:00",
+      "usageBoundary": "用于说明自动标签仍依赖人工标注验证集和置信度闸门；不把该阈值算法外推为所有OCR实现。",
+      "supportsClaims": [
+        "人工在环是自动标注质量边界",
+        "完全自动化表述缺少质量条件"
+      ]
+    },
+    {
+      "evidenceId": "q216-evidence-04",
+      "sourceId": "huaibei-data-annotator-repetitive-q216",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://gxq.huaibei.gov.cn/qyfw/qyzp/58043156.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "二、数据标注员 — 岗位要求"
+      },
+      "excerpt": "工作细致耐心，能接受重复性任务，具备基本英文界面识别能力；",
+      "excerptSha256": "sha256:37270453ff33b9c1834b2cf0fe06c909d6730fd13c9ef4b80576997b03a55d71",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-17T19:42:00+08:00",
+      "usageBoundary": "政府招聘简章反映具体岗位常见要求，用于支持D的限定性工作特征；不把所有高级标注任务概括为纯机械重复。",
+      "supportsClaims": [
+        "D数据标注常含重复性任务",
+        "重复性与专业判断可以同时存在"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "人机协同主链",
+        "teachingPurpose": "看见人工种子、预标注、阈值分流和质检反馈如何闭环。",
+        "visualElement": "样本、规范、模型、阈值仪表、人工复核和训练集九节点流程。"
+      },
+      {
+        "concept": "手写OCR边界",
+        "teachingPurpose": "解释为什么识别工具不等于完全自动。",
+        "visualElement": "手写图像、候选文字、三类误差源和人工校对支路。"
+      },
+      {
+        "concept": "实体与数据关系",
+        "teachingPurpose": "区分样本、标签、模型和规范在流程中的作用。",
+        "visualElement": "样本ID—标签—模型—任务规范四实体关系框。"
+      },
+      {
+        "concept": "最佳答案边界",
+        "teachingPurpose": "区分B的特定自动化能力与D的普遍岗位特征。",
+        "visualElement": "A/C红叉、B橙色‘技术上可成立但非最佳’、D绿色最佳答案和正常计分结论框。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms-automated-labeling.html",
+          "decision": "rejected",
+          "reason": "官方页面有主动学习流程，但没有把OCR误差、重复性和四个选项放在同一中文教学板书中。"
+        },
+        {
+          "sourceUrl": "https://docs.cvat.ai/docs/annotation/auto-annotation/automatic-annotation/",
+          "decision": "rejected",
+          "reason": "工具文档证明预标注能力，却不能单图解释人工在环质量闭环和B/D多解。"
+        }
+      ],
+      "rejectionSummary": "官方资料承担事实证据，另生成包含样本、标签、模型、阈值、OCR、质检和四选项冲突的专用板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q216/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q216/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:7cf27619c93380c4f1822d8854d174d915c99549485681bb08366b571d2cffdf",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "entities",
+        "data-relationship",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q216-teaching.webp",
+    "publishedWebpSha256": "sha256:bfb7ce730ea4c73254b410ef4d39678bd1c03a8915654a945e8e26db354905e3",
+    "instructionalSummary": "用人工种子—算法预标注—置信度分流—人工复核—质检反馈闭环解释自动化边界，并区分B的特定技术能力与D的普遍岗位特征，按通常语境选择D。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "AI 500题库、作者稿与封存盲答均绑定第216题输入哈希。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "题号、题干、题型、全部选项和历史答案已逐项核对。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者与封存盲审复核身份不同，盲审声明未读取作者分析。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "全部选项均有结论和具体理由，最佳计分答案为D。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "专业名词均包含定义、机制、边界与关联概念。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "证据均登记来源ID、HTTPS URL、定位、短摘录、哈希、获取时间与使用边界。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "证据支持核心事实；教材化概括和非标准原句均已明确限制使用边界。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书概念绑定到可见实体、流程、关系、对比和箭头，不是文字海报。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "源图sha256:7cf27619c93380c4f1822d8854d174d915c99549485681bb08366b571d2cffdf与WebPsha256:bfb7ce730ea4c73254b410ef4d39678bd1c03a8915654a945e8e26db354905e3均已实算并匹配声明。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "板书显示最佳答案D、正常计分，并在需要时同屏展示不完美提示。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "历史答案、作者答案、封存盲答与计分答案均为D。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "当前结论维持历史答案，correction.required=false且未伪造纠错原因或证据。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "内容仅含教学知识、受限HTTPS来源和仓库相对路径，无HTML、秘密信息或不安全载荷。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:2ad0c1f0e7919ca3fde2f502e356d2c43a211a29e736dd4b4cc994f79a7443c0",
+    "independentAnswerContentHash": "sha256:77af37772ed11f23312430858dda4a46d90352aed7aa13364ee25af824cf6d42",
+    "reviewContentHash": "sha256:a346114166c576d7f5a35c5987b34392fbb091c5e88ffe535b457fd670ab24d0",
+    "reviewedContentHash": "sha256:2ad0c1f0e7919ca3fde2f502e356d2c43a211a29e736dd4b4cc994f79a7443c0",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-17T20:32:00+08:00"
+}

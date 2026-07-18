@@ -4,34 +4,78 @@
   "inputContentHash": "sha256:683746662157eb50ca551af569d8c078b87304ecb48a34c41b5d79faa917c0e1",
   "authorAgent": "author:q214-text-binary-file-boundary",
   "reviewerAgent": "reviewer:q214-blind",
-  "reviewedContentHash": "sha256:32a4e2f26ee8f99689e18efe4d00cb41ebc2642d96913080da34ff3ebc244428",
+  "reviewedContentHash": "sha256:30e68436fb0327e76b8d0319f76df255418213cb390e064786af0d2bd8bd0cc6",
   "independentAnswerDocumentHash": "sha256:adf183b24cb2e92d26f11a729cc8e56128d121d681acd65823bf0a01c8f79d81",
   "independentAnswer": "D",
-  "authorProposedAnswer": null,
-  "answerComparison": "ambiguous",
+  "authorProposedAnswer": "D",
+  "answerComparison": "agrees",
   "qualityGates": {
-    "inputHashMatches": {"passed": true, "notes": "正式500题库、封存盲答与分析均绑定第214题输入哈希。"},
-    "questionNumberMatches": {"passed": true, "notes": "题号、文本与二进制文件差异题干、四项和历史D一致。"},
-    "agentIdentitySeparated": {"passed": true, "notes": "作者、盲答、Python官方文档与写后复核身份分离。"},
-    "optionCoverageComplete": {"passed": true, "notes": "字符编码、二进制表示、可读性和编码要求逐项核验。"},
-    "terminologyComplete": {"passed": true, "notes": "文本流、字节流、编码、解码和newline translation均含定义。"},
-    "evidenceTraceable": {"passed": true, "notes": "Python io官方文档有URL、章节、短摘录及SHA-256。"},
-    "evidenceSupportsClaims": {"passed": true, "notes": "官方文档明确区分str文本I/O与bytes二进制I/O，也证明文件后端本就由bytes构成，无法支持统一‘二进制编码’这一说法。"},
-    "visualConceptBound": {"passed": true, "notes": "板书绑定磁盘字节—解码—字符与原始字节两条路径，并在选项区显示B、D双重问题。"},
-    "visualAssetIntegrity": {"passed": true, "notes": "1600×1000修订源PNG、提示词、WebP和声明哈希一致。"},
-    "visualSemanticsAccurate": {"passed": true, "notes": "图准确说明D明确错误，同时把B标为无统一定义的严格错误，结论为原题不唯一计分。"},
-    "answerRepresentationsConsistent": {"passed": true, "notes": "历史与盲答保留D；作者、复核和计分答案因B也可判错而置空。"},
-    "correctionAuditComplete": {"passed": true, "notes": "未宣称改答，历史D与歧义裁决同时留痕。"},
-    "noUnsafeContent": {"passed": true, "notes": "仅展示通用文件I/O知识，不含不安全载荷。"}
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "AI 500题库、作者稿与封存盲答均绑定第214题输入哈希。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "题号、题干、题型、全部选项和历史答案已逐项核对。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者与封存盲审复核身份不同，盲审声明未读取作者分析。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "全部选项均有结论和具体理由，最佳计分答案为D。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "专业名词均包含定义、机制、边界与关联概念。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "证据均登记来源ID、HTTPS URL、定位、短摘录、哈希、获取时间与使用边界。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "证据支持核心事实；教材化概括和非标准原句均已明确限制使用边界。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书概念绑定到可见实体、流程、关系、对比和箭头，不是文字海报。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "源图sha256:6f422e10ae8b8943f987a4f028bf6423d12a16b7ff300060a4ffca654174939b与WebPsha256:5eddf7f4bba6506bd6efb0cab078d26834dfa62665b623d732b67e4a1dd7bfcb均已实算并匹配声明。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "板书显示最佳答案D、正常计分，并在需要时同屏展示不完美提示。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "历史答案、作者答案、封存盲答与计分答案均为D。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "当前结论维持历史答案，correction.required=false且未伪造纠错原因或证据。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "内容仅含教学知识、受限HTTPS来源和仓库相对路径，无HTML、秘密信息或不安全载荷。"
+    }
   },
   "findings": [
-    {"code": "BINARY_ENCODING_TERM_UNDEFINED", "message": "B声称二进制文件按统一‘二进制编码方式’保存，但官方I/O边界只定义bytes直通，不存在覆盖PNG、ZIP、MP3、EXE等格式的单一编码；B与D均可判错。", "severity": "minor", "requiredAction": "保持gradingAnswer为null；修题时把B改为‘二进制文件按各自格式规范组织字节’或改为多选。"}
+    {
+      "severity": "minor",
+      "code": "BINARY_ENCODING_WORDING_CAVEAT",
+      "message": "B使用“二进制编码”概括不同文件格式，技术术语不够精确，但在入门文本/二进制二分语境中可接受。",
+      "requiredAction": "持续通过selectionCaveat和板书橙色提示公开术语边界，不阻断D计分。"
+    }
   ],
   "verdict": {
-    "status": "ambiguous",
-    "gradingAnswer": null,
-    "reason": "D‘计算机只能识别文本文件’明确错误；但B把不同文件格式统一称为‘二进制编码方式’，严格技术口径下也不成立。原题有两个可判错选项，历史D保留但不唯一计分。",
+    "status": "approved",
+    "gradingAnswer": "D",
+    "reason": "按通常计算机基础教材口径，D是唯一明显错误项；B的术语不严谨已作为最佳答案提示公开，不影响D正常计分。",
     "requiredActions": []
   },
-  "reviewedAt": "2026-07-17T18:45:00+08:00"
+  "reviewedAt": "2026-07-17T20:31:00+08:00"
 }

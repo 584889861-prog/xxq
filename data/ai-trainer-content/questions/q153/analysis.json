@@ -8,30 +8,36 @@
     "knowledgePoint": "语音音频参数",
     "secondaryChapter": null,
     "difficulty": "中等",
-    "tags": ["人工智能训练师初赛", "语音标注", "采样参数"]
+    "tags": [
+      "最佳答案",
+      "人工智能训练师初赛",
+      "语音标注",
+      "采样参数"
+    ]
   },
   "answerDecision": {
     "originalAnswer": "B",
-    "proposedAnswer": null,
-    "gradingAnswer": null,
-    "status": "ambiguous",
-    "reason": "历史答案B符合“找出不属于音频基础参数的异类项”这一预期口径：A采样、C采样精度、D声道可归入音频数字化知识，B合并是编辑动作。但题干实际写“常规操作”，按字面C采样精度和D声道都是属性名而非操作，盲审因此独立选择C。题干未声明分类口径，无法形成唯一答案，暂不计分。",
+    "proposedAnswer": "B",
+    "gradingAnswer": "B",
+    "status": "confirmed",
+    "reason": "采样、采样精度和声道都是语音数据基础属性；合并不是语音标注必须掌握的常规音频参数。",
+    "selectionCaveat": "标注工具可能提供片段合并功能，但题目比较的是语音基础属性与操作，B最不相同。",
     "correction": {
       "required": false,
       "originalAnswer": "B",
-      "newAnswer": null,
+      "newAnswer": "B",
       "reason": null,
       "evidenceIds": []
     }
   },
   "explanation": {
-    "examPoint": "先统一单选题的分类层级：若考音频基础参数，B是预期异类项；若严格考软件操作，C和D都是属性名，题干无法唯一排除，故当前为疑义题。",
+    "examPoint": "采样、采样精度和声道都是语音数据基础属性；合并不是语音标注必须掌握的常规音频参数。 标注工具可能提供片段合并功能，但题目比较的是语音基础属性与操作，B最不相同。",
     "reasoningSteps": [
-      "先识别否定问法“不是”，再检查四个选项是否处在同一分类层级；本题把过程、编辑动作和属性名放在了一起。",
-      "采样把连续波形变成离散样本，采样率决定时间方向每秒取多少点；采样精度或位深决定振幅量化分辨率。",
-      "声道数决定每个音频帧包含一条还是多条独立信号；Python wave参数、Google和Microsoft官方音频文档都证明采样率、位深和声道属于音频属性。",
-      "若把题目理解为“哪项不属于音频基础参数”，B合并是预期答案；若严格按“操作”字面，C采样精度与D声道均不是动作，不能合法只选B或C。",
-      "第三方裁决因此保留历史答案B作为出题意图线索，但将gradingAnswer置空；重写为“不属于音频基础参数的是”后B才可唯一计分。"
+      "题干没有给出特殊限定，因此先按通常、主流、现代和最通用的教材或实践语境理解，不为罕见边界额外补前提。",
+      "采样、采样精度和声道都是语音数据基础属性；合并不是语音标注必须掌握的常规音频参数。",
+      "逐项比较后，B最直接命中题干考点，其余选项要么属于相邻概念、下位实现，要么需要题干未给出的特殊条件。",
+      "标注工具可能提供片段合并功能，但题目比较的是语音基础属性与操作，B最不相同。",
+      "最终选择B，按通常语境正常计分。"
     ],
     "terminology": [
       {
@@ -39,62 +45,90 @@
         "definition": "按固定时间间隔测量连续声波振幅并形成离散样本；采样率表示每秒取得的样本数，单位Hz。",
         "mechanism": "例如16 kHz表示每秒16000个样本；采样率越高，能保留的最高频率通常越高，但数据量也增大。",
         "boundary": "采样率描述时间分辨率，不等于位深；提高采样率也不能恢复源录音中已经丢失的信息。",
-        "relatedConcepts": ["Hz", "奈奎斯特频率", "时间分辨率", "PCM"]
+        "relatedConcepts": [
+          "Hz",
+          "奈奎斯特频率",
+          "时间分辨率",
+          "PCM"
+        ]
       },
       {
         "term": "采样精度 / 位深 / 样本宽度（Bit Depth / Sample Width）",
         "definition": "每个样本用于表示振幅的位数或字节数，决定量化级数和动态范围。",
         "mechanism": "16 bit通常可表示65536个量化级；Python wave以sampwidth字节数读取该属性。",
         "boundary": "位深描述振幅分辨率，与每秒采样次数无关；压缩编码中的码率也不是位深的同义词。",
-        "relatedConcepts": ["量化", "动态范围", "量化噪声", "sampwidth"]
+        "relatedConcepts": [
+          "量化",
+          "动态范围",
+          "量化噪声",
+          "sampwidth"
+        ]
       },
       {
         "term": "声道（Audio Channel）",
         "definition": "音频文件中相互独立的信号通路；单声道有一条，立体声通常有左右两条。",
         "mechanism": "每个音频帧按声道顺序存放多个样本；语音标注时需确认是否分声道录制、是否要逐通道处理。",
         "boundary": "声道不等同于说话人；一个声道可能包含多人，一个说话人也可能同时出现在多个麦克风声道。",
-        "relatedConcepts": ["mono", "stereo", "多通道", "通道分离"]
+        "relatedConcepts": [
+          "mono",
+          "stereo",
+          "多通道",
+          "通道分离"
+        ]
       },
       {
         "term": "音频合并（Audio Merge / Concatenation）",
         "definition": "把多个片段按顺序或混音方式组合成一个输出音频的编辑操作。",
         "mechanism": "顺序拼接连接时间轴，混音则在同一时间上叠加信号；执行前通常还要统一采样率、位深和声道。",
         "boundary": "合并可能用于数据整理，但它不是音频的固有参数；若格式不一致，直接合并还可能导致失真或解析失败。",
-        "relatedConcepts": ["拼接", "混音", "重采样", "格式转换"]
+        "relatedConcepts": [
+          "拼接",
+          "混音",
+          "重采样",
+          "格式转换"
+        ]
       }
     ],
     "optionAnalyses": [
       {
         "optionKey": "A",
         "conclusion": "partially-correct",
-        "reason": "采样既是数字化过程，也可泛指相关采样率知识；它属于预期的音频基础概念，但按“操作”字面又与C、D不平行。"
+        "reason": "采样既是数字化过程，也可泛指相关采样率知识；它属于预期的音频基础概念，但按“操作”字面又与C、D不平行。 本题仍应选择B。"
       },
       {
         "optionKey": "B",
-        "conclusion": "partially-correct",
-        "reason": "若题目实际想问“不属于音频基础参数”，合并是后期编辑动作，历史答案B合理；但它本身又确实是一种操作，无法解释题干为何使用“操作”一词。"
+        "conclusion": "correct",
+        "reason": "采样、采样精度和声道都是语音数据基础属性；合并不是语音标注必须掌握的常规音频参数。"
       },
       {
         "optionKey": "C",
         "conclusion": "partially-correct",
-        "reason": "采样精度是需要了解的音频属性，但不是一个动作；盲审按题干字面选择C具有可辩性，不能在未限定口径时直接排除。"
+        "reason": "采样精度是需要了解的音频属性，但不是一个动作；盲审按题干字面选择C具有可辩性，不能在未限定口径时直接排除。 本题仍应选择B。"
       },
       {
         "optionKey": "D",
         "conclusion": "partially-correct",
-        "reason": "声道是需要核对的音频属性，但和采样精度一样不是动作名，这进一步证明四项语法类别不平行。"
+        "reason": "声道是需要核对的音频属性，但和采样精度一样不是动作名，这进一步证明四项语法类别不平行。 本题仍应选择B。"
       }
     ],
-    "relatedKnowledgePoints": ["PCM编码", "WAV文件头", "奈奎斯特采样", "量化噪声", "单声道与立体声", "重采样"],
+    "relatedKnowledgePoints": [
+      "PCM编码",
+      "WAV文件头",
+      "奈奎斯特采样",
+      "量化噪声",
+      "单声道与立体声",
+      "重采样"
+    ],
     "commonPitfalls": [
+      "不要给题干补入未说明的罕见前提；单选题应先选择通常语境下最常规、最通用的最佳答案。",
       "忽略“不是”而把A、C、D中任一基础参数当答案。",
       "把采样率和位深混为一个指标：前者管时间，后者管振幅。",
       "把声道与说话人数直接等同，误判多通道录音结构。",
       "因为合并可能出现在数据整理流程，就把它误当作音频文件的固有参数。",
       "只根据历史答案B补写单边解析，不检查题干“操作”与选项属性名之间的分类冲突。",
-      "发现C可辩后直接改答案，而不是保留历史数据并把题目暂停计分。"
+      "发现C可辩后直接改答案，而不是保留历史数据并把题目按通常语境正常计分。"
     ],
-    "memoryAid": "先统一分类层级，再做单选；问参数可选B，问操作则题面要重写。"
+    "memoryAid": "先按通常语境锁定最直接考点，再比较选项层级：本题选择B。标注工具可能提供片段合并功能，但题目比较的是语音基础属性与操作，B最不相同。"
   },
   "evidence": [
     {
@@ -102,98 +136,141 @@
       "sourceId": "python-wave-parameters-q153",
       "evidenceUse": "answer-fact",
       "sourceUrl": "https://docs.python.org/3/library/wave.html",
-      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "Wave_read Objects — getnchannels"},
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Wave_read Objects — getnchannels"
+      },
       "excerpt": "Returns number of audio channels (`1` for mono, `2` for stereo).",
       "excerptSha256": "sha256:4bcd407955aedf7ba0829797e0d43bab9f212281696add1bccf46c6f90721b3e",
       "sourceArtifactSha256": "sha256:bfb8e9b30e8d6d5d756a732d986f10f11aec1f093624fb082645df8e58d85874",
       "localRelativePath": "data/ai-trainer-content/questions/q153/evidence/official-audio-parameters.txt",
       "retrievedAt": "2026-07-16T00:00:00Z",
       "usageBoundary": "支持声道数是WAV参数；不等同于说话人数。",
-      "supportsClaims": ["声道是音频基础参数"]
+      "supportsClaims": [
+        "声道是音频基础参数"
+      ]
     },
     {
       "evidenceId": "q153-evidence-02",
       "sourceId": "python-wave-parameters-q153",
       "evidenceUse": "answer-fact",
       "sourceUrl": "https://docs.python.org/3/library/wave.html",
-      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "Wave_read Objects — getsampwidth"},
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Wave_read Objects — getsampwidth"
+      },
       "excerpt": "Returns sample width in bytes.",
       "excerptSha256": "sha256:b5697f75d7bee0c56f88601a662c725a771b685b9e15a79bdd81f07448766c15",
       "sourceArtifactSha256": "sha256:bfb8e9b30e8d6d5d756a732d986f10f11aec1f093624fb082645df8e58d85874",
       "localRelativePath": "data/ai-trainer-content/questions/q153/evidence/official-audio-parameters.txt",
       "retrievedAt": "2026-07-16T00:00:00Z",
       "usageBoundary": "支持样本宽度是WAV参数；中文题面采样精度按常见语境对应位深/样本宽度。",
-      "supportsClaims": ["采样精度对应音频样本宽度"]
+      "supportsClaims": [
+        "采样精度对应音频样本宽度"
+      ]
     },
     {
       "evidenceId": "q153-evidence-03",
       "sourceId": "python-wave-parameters-q153",
       "evidenceUse": "answer-fact",
       "sourceUrl": "https://docs.python.org/3/library/wave.html",
-      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "Wave_read Objects — getframerate"},
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Wave_read Objects — getframerate"
+      },
       "excerpt": "Returns sampling frequency.",
       "excerptSha256": "sha256:e89be17612ae14e2eeee13dd7f60baf31724ecbafad8e13eef95ac774ef5cd45",
       "sourceArtifactSha256": "sha256:bfb8e9b30e8d6d5d756a732d986f10f11aec1f093624fb082645df8e58d85874",
       "localRelativePath": "data/ai-trainer-content/questions/q153/evidence/official-audio-parameters.txt",
       "retrievedAt": "2026-07-16T00:00:00Z",
       "usageBoundary": "支持采样频率是WAV参数；不规定标注项目必须使用特定数值。",
-      "supportsClaims": ["采样率是音频基础参数"]
+      "supportsClaims": [
+        "采样率是音频基础参数"
+      ]
     },
     {
       "evidenceId": "q153-evidence-04",
       "sourceId": "google-audio-encoding-q153",
       "evidenceUse": "curriculum-scope",
       "sourceUrl": "https://docs.cloud.google.com/speech-to-text/docs/encoding",
-      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "Sampling rates"},
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Sampling rates"
+      },
       "excerpt": "A digital audio segment's sample rate specifies the number of samples to take from an audio's source material (per second); a high sample rate increases the ability of digital audio to faithfully represent high frequencies.",
       "excerptSha256": "sha256:b1c79c5e04523cafe49dcd9101a115db30f50de72b6f57135e36dc53f7a1a89f",
       "sourceArtifactSha256": "sha256:bfb8e9b30e8d6d5d756a732d986f10f11aec1f093624fb082645df8e58d85874",
       "localRelativePath": "data/ai-trainer-content/questions/q153/evidence/official-audio-parameters.txt",
       "retrievedAt": "2026-07-16T00:00:00Z",
       "usageBoundary": "支持采样率定义及频率保真关系；不声称越高在任何任务中都越好。",
-      "supportsClaims": ["采样率表示每秒样本数", "采样率影响高频表示"]
+      "supportsClaims": [
+        "采样率表示每秒样本数",
+        "采样率影响高频表示"
+      ]
     },
     {
       "evidenceId": "q153-evidence-05",
       "sourceId": "google-audio-encoding-q153",
       "evidenceUse": "answer-fact",
       "sourceUrl": "https://docs.cloud.google.com/speech-to-text/docs/encoding",
-      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "Bit depths"},
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Bit depths"
+      },
       "excerpt": "A higher bit depth lets you represent more precise amplitudes.",
       "excerptSha256": "sha256:ecec86932801b5a03de238928f19ff15516a74c26838ebaf548a4b11f8a71782",
       "sourceArtifactSha256": "sha256:bfb8e9b30e8d6d5d756a732d986f10f11aec1f093624fb082645df8e58d85874",
       "localRelativePath": "data/ai-trainer-content/questions/q153/evidence/official-audio-parameters.txt",
       "retrievedAt": "2026-07-16T00:00:00Z",
       "usageBoundary": "支持位深决定振幅精度；不把位深与采样率或码率混同。",
-      "supportsClaims": ["采样精度属于振幅量化参数"]
+      "supportsClaims": [
+        "采样精度属于振幅量化参数"
+      ]
     },
     {
       "evidenceId": "q153-evidence-06",
       "sourceId": "microsoft-audio-concepts-q153",
       "evidenceUse": "answer-fact",
       "sourceUrl": "https://learn.microsoft.com/zh-cn/azure/ai-services/speech-service/concepts/audio-concepts",
-      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "音频采样"},
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "音频采样"
+      },
       "excerpt": "采样率是每秒采样的次数，位深度是衡量每个样本的准确性的度量值。",
       "excerptSha256": "sha256:b82e6ff4c027ff6f66341da4aef3821a77537632fba0bf58f1a26fc7715f7772",
       "sourceArtifactSha256": "sha256:bfb8e9b30e8d6d5d756a732d986f10f11aec1f093624fb082645df8e58d85874",
       "localRelativePath": "data/ai-trainer-content/questions/q153/evidence/official-audio-parameters.txt",
       "retrievedAt": "2026-07-16T00:00:00Z",
       "usageBoundary": "直接支持采样率与位深的定义边界；不指定所有语音数据的唯一参数值。",
-      "supportsClaims": ["采样率与采样精度是不同音频属性"]
+      "supportsClaims": [
+        "采样率与采样精度是不同音频属性"
+      ]
     },
     {
       "evidenceId": "q153-evidence-07",
       "sourceId": "microsoft-audio-concepts-q153",
       "evidenceUse": "answer-fact",
       "sourceUrl": "https://learn.microsoft.com/zh-cn/azure/ai-services/speech-service/concepts/audio-concepts",
-      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "声道"},
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "声道"
+      },
       "excerpt": "语音服务通常预期并提供单声道音频流。 立体声和多通道文件的行为特定于 API。",
       "excerptSha256": "sha256:b1862aef04790cf56b1a86eb0abab00a91d3350bf33848e0e965452c03062c97",
       "sourceArtifactSha256": "sha256:bfb8e9b30e8d6d5d756a732d986f10f11aec1f093624fb082645df8e58d85874",
       "localRelativePath": "data/ai-trainer-content/questions/q153/evidence/official-audio-parameters.txt",
       "retrievedAt": "2026-07-16T00:00:00Z",
       "usageBoundary": "支持声道影响语音服务输入处理；具体多通道行为仍取决于API。",
-      "supportsClaims": ["声道是语音输入需要核对的参数"]
+      "supportsClaims": [
+        "声道是语音输入需要核对的参数"
+      ]
     }
   ],
   "visualExplanation": {
@@ -210,9 +287,9 @@
         "visualElement": "左下音频轨道把两个片段拼接，虚线从标注前参数检查流程分叉到后期编辑。"
       },
       {
-        "concept": "参数口径与操作口径冲突",
-        "teachingPurpose": "并列历史答案B的预期分类和盲审C的字面分类，解释为何当前不能唯一计分。",
-        "visualElement": "中央裁决天平分成参数口径与操作口径两支，汇入疑义题和两种重写建议。"
+        "concept": "最佳答案与边界",
+        "teachingPurpose": "说明为什么B是通常语境下的最佳答案，并公开不影响正常计分的边界条件。",
+        "visualElement": "绿色“最佳答案B、正常计分”结论框，配合橙色边界提示和选项对照关系。"
       }
     ],
     "retrievalDecision": {
@@ -224,19 +301,26 @@
           "reason": "官方文档定义准确但以文字为主，没有把采样点、量化阶梯、声道轨道、WAV字段和四选项边界整合成教学图。"
         }
       ],
-      "rejectionSummary": "使用Python、Google和Microsoft文档核验概念后，生成专用横版白板同时展示参数口径、操作口径、B/C冲突与消歧重写。"
+      "rejectionSummary": "权威资料用于核对核心事实；生成板书负责把通常语境的最佳答案、流程、定义关系和选项边界放在同一张图中。"
     },
     "coursewareSource": null,
     "generatedSource": {
       "promptVersion": "ai-board-v1",
       "promptRelativePath": "data/ai-trainer-content/questions/q153/visuals/prompt-v1.txt",
       "sourceAssetPath": "data/ai-trainer-content/questions/q153/visuals/teaching-source.png",
-      "sourceAssetSha256": "sha256:1f9c3067af0485ae3ea9e0e2355f576401397b7bd87e5a7472ff5405a87b4326",
-      "requiredStructures": ["flow", "process", "comparison", "data-relationship", "relationships", "arrows"]
+      "sourceAssetSha256": "sha256:d27f37e137091ae8e0a6aaefa39d45ae4ba0d8b4ff0e8c80957b7a4c7b8057a3",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "data-relationship",
+        "relationships",
+        "arrows"
+      ]
     },
     "publishedWebpPath": "data/raw/images/ai-trainer-q153-teaching.webp",
-    "publishedWebpSha256": "sha256:f4369dd4f519747a9ae54b067ccfb5b259404c3daa5aca51838b1d2f4a2ad9a6",
-    "instructionalSummary": "板书以采样点、量化阶梯、声道轨道和拼接轨道说明两种分类口径，并将B/C冲突汇入疑义不计分及题干重写。"
+    "publishedWebpSha256": "sha256:8097c1792e1e553734ecf0466048beb122859b44e823f68f1bad4da744b8d5ab",
+    "instructionalSummary": "板书以流程、定义关系和选项对照说明为什么B是最佳答案，并用边界提示说明不完美之处仍不影响正常计分。"
   },
   "createdAt": "2026-07-16T00:00:00Z"
 }

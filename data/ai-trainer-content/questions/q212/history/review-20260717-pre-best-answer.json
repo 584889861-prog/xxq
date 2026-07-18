@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 212,
+  "inputContentHash": "sha256:e62f6ef957dc79900a3d7f38b08d00fea88f86d6ff2026242b7d88e9a62e1e69",
+  "authorAgent": "author:q212-windows-docx-file-association",
+  "reviewerAgent": "reviewer:q212-blind",
+  "reviewedContentHash": "sha256:d80ad9bbd63719d9f46e5a5e9df98d4217dc41b2568fdc35e1cc86af0022079d",
+  "independentAnswerDocumentHash": "sha256:72719ca9daeb3a61ae71f8ca162510c83fa29022878660b65dbe58ef8adf5bf0",
+  "independentAnswer": "C",
+  "authorProposedAnswer": null,
+  "answerComparison": "ambiguous",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "正式500题库、封存盲答与分析均绑定第212题输入哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "题号、DOCX双击行为题干、四项和历史C一致。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "作者、盲答、Microsoft资料检索与写后复核身份分离。"},
+    "optionCoverageComplete": {"passed": true, "notes": "新建、另存、打开和程序选择按文件操作与关联状态逐项核验。"},
+    "terminologyComplete": {"passed": true, "notes": "扩展名、文件关联、默认应用和Open with均含定义与条件边界。"},
+    "evidenceTraceable": {"passed": true, "notes": "Microsoft文件扩展名和默认应用资料均有URL、定位、短摘录与SHA-256。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "Microsoft说明.docx通常由Word打开，也说明扩展名可关联多个应用并由用户选择默认应用。"},
+    "visualConceptBound": {"passed": true, "notes": "板书绑定双击—读取扩展名—查询关联—打开或选择程序的分支流程。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "1600×1000源PNG、提示词、WebP和声明哈希一致。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "图没有把C伪装成无条件结果，明确关联存在与缺失两条分支。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "历史与盲答保留C；作者、复核和计分答案因缺少环境前提置空。"},
+    "correctionAuditComplete": {"passed": true, "notes": "未宣称改答，历史C与歧义裁决同时留痕。"},
+    "noUnsafeContent": {"passed": true, "notes": "仅展示通用Windows文件关联流程，不含敏感信息。"}
+  },
+  "findings": [
+    {"code": "FILE_ASSOCIATION_PRECONDITION", "message": "双击.docx的结果依赖当前系统是否已设置有效文件关联；默认Word环境下为C，未关联时可进入D。", "severity": "minor", "requiredAction": "保持gradingAnswer为null；修题时补充‘已安装Word并保持默认文件关联’。"},
+    {"code": "OPTION_WORDING_OVERLAP", "message": "A‘新建一个同名文件’与B‘另存文件’都不是双击现有文件的正常语义，但题干未说明文件关联状态。", "severity": "minor", "requiredAction": "解析保留动作语义与系统分支的双层区分。"}
+  ],
+  "verdict": {
+    "status": "ambiguous",
+    "gradingAnswer": null,
+    "reason": "默认Word文件关联下双击.docx通常执行C‘打开文件’，但Windows允许改变或缺失默认关联，届时可能进入D‘选择程序’；题干没有给出环境前提，不能唯一计分。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-17T18:32:00+08:00"
+}

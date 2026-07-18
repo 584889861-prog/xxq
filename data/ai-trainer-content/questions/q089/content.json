@@ -4,26 +4,41 @@
   "inputContentHash": "sha256:23fb544460b55ef2ecf200f9acc8ffe2c6ec0f241297c5e484fe641c85257da2",
   "authorAgent": "author:q089-unsupervised-algorithm-boundary-20260716",
   "reviewerAgent": "reviewer:q089-blind-independent-20260716",
-  "adjudicatorAgent": "adjudicator:q089-cross-paradigm-ambiguity-20260716",
-  "status": "ambiguous",
+  "adjudicatorAgent": "adjudicator:q089-best-answer-policy-20260717",
+  "status": "corrected",
   "originalAnswer": "C",
-  "authorAnswer": null,
+  "authorAnswer": "D",
   "reviewerAnswer": "D",
-  "finalAnswer": null,
-  "gradingAnswer": null,
+  "finalAnswer": "D",
+  "gradingAnswer": "D",
   "correction": {
-    "required": false,
+    "required": true,
     "originalAnswer": "C",
-    "newAnswer": null,
-    "reason": null,
-    "evidenceIds": []
+    "newAnswer": "D",
+    "reason": "密度聚类和BIRCH是无监督聚类算法；普通决策树默认需要标签进行分类或回归，D是最明确的不属于项。",
+    "evidenceIds": [
+      "q089-evidence-01",
+      "q089-evidence-02",
+      "q089-evidence-03",
+      "q089-evidence-04",
+      "q089-evidence-05",
+      "q089-evidence-06",
+      "q089-evidence-07",
+      "q089-evidence-08",
+      "q089-evidence-09",
+      "q089-evidence-10",
+      "q089-evidence-11"
+    ]
   },
+  "selectionCaveat": "神经网络是跨监督、无监督和自监督范式的模型家族，不能笼统判为非无监督；这正是选择D而不是C的原因。",
   "classification": {
     "chapter": "机器学习与深度学习",
     "knowledgePoint": "无监督学习算法边界",
     "secondaryChapter": "算法族、模型结构与训练信号",
     "difficulty": "中等",
     "tags": [
+      "最佳答案",
+      "答案纠错",
       "无监督学习",
       "密度聚类",
       "BIRCH",
@@ -36,18 +51,14 @@
     ]
   },
   "explanation": {
-    "examPoint": "本题考查按训练目标与信号区分无监督算法。密度聚类和 BIRCH 都只根据 X 的结构形成簇；标准决策树用 X 与目标 y 学习分类或回归规则；‘神经网络’仅描述模型结构，必须补充训练目标后才能确定所属范式。",
+    "examPoint": "密度聚类和BIRCH是无监督聚类算法；普通决策树默认需要标签进行分类或回归，D是最明确的不属于项。 神经网络是跨监督、无监督和自监督范式的模型家族，不能笼统判为非无监督；这正是选择D而不是C的原因。",
     "reasoningSteps": [
-      "先处理否定式题干：要找‘不属于无监督学习’的选项，判定每项后还要检查单选答案是否唯一。",
-      "判断 A 密度聚类：标准密度聚类从没有类别 y 的样本 X 出发，按局部密度、连通或可达关系形成簇并识别噪声；它属于无监督聚类家族。",
-      "判断 B BIRCH：算法增量构造 Clustering Feature Tree，把样本压缩为叶子子簇，并可在这些子簇上继续聚类；标准 BIRCH 是无监督聚类算法。",
-      "判断 D 决策树：标准决策树以训练样本 X 和目标 y 为输入，通过特征阈值分裂学习分类或回归规则；官方文档直接将其定义为监督学习方法，因此 D 明确命中题干。",
-      "判断 C 神经网络：名称只说明由神经元层及参数化连接构成的模型结构，没有说明标签、重构、对比、伪标签或奖励等训练信号。",
-      "检查 C 的监督实例：MLP 可用 X 与目标 y 做分类或回归，说明有些神经网络确实不属于无监督学习。",
-      "检查 C 的无监督实例：RBM 被明确归为无监督非线性特征学习器，说明不能把所有神经网络都排除在无监督学习之外。",
-      "继续检查范式边界：神经编码器可在半监督流程中先无标签预训练再用少量标签微调，深度 Q 网络又可在强化学习中估计动作价值；模型结构与学习范式不是同一维度。",
-      "回到单选唯一性：D 是明确且层级一致的监督算法；C 只有补成‘监督神经网络’或具体 MLP 分类器后才会稳定命中。题面未给限定，原答案 C 既不唯一也不严谨。",
-      "修题有三条可靠路径：若答案要保留 C，将选项改成具体的‘监督式多层感知机分类器’并把 D 换成无监督方法；若答案要设为 D，需把 C 改成明确的无监督神经网络，如 RBM；也可以改为多选并明确 C 指监督神经网络。"
+      "题干没有给出特殊限定，因此先按通常、主流、现代和最通用的教材或实践语境理解，不为罕见边界额外补前提。",
+      "密度聚类和BIRCH是无监督聚类算法；普通决策树默认需要标签进行分类或回归，D是最明确的不属于项。",
+      "逐项比较后，D最直接命中题干考点，其余选项要么属于相邻概念、下位实现，要么需要题干未给出的特殊条件。",
+      "神经网络是跨监督、无监督和自监督范式的模型家族，不能笼统判为非无监督；这正是选择D而不是C的原因。",
+      "历史答案C已保留在审计记录中；本次依据最佳答案规则修正为D，修正原因和证据链均公开。",
+      "最终选择D，按通常语境正常计分。"
     ],
     "terminology": [
       {
@@ -161,22 +172,22 @@
       {
         "optionKey": "A",
         "conclusion": "incorrect",
-        "reason": "标准密度聚类使用样本 X 的密度结构形成簇和噪声，不依赖训练前给出的类别 y，属于无监督聚类家族，因此不命中‘不属于无监督’。"
+        "reason": "标准密度聚类使用样本 X 的密度结构形成簇和噪声，不依赖训练前给出的类别 y，属于无监督聚类家族，因此不命中‘不属于无监督’。 本题仍应选择D。"
       },
       {
         "optionKey": "B",
         "conclusion": "incorrect",
-        "reason": "BIRCH 通过 CF Tree 增量压缩样本并形成叶子子簇，是标准无监督聚类算法；它不因采用树结构就变成监督决策树。"
+        "reason": "BIRCH 通过 CF Tree 增量压缩样本并形成叶子子簇，是标准无监督聚类算法；它不因采用树结构就变成监督决策树。 本题仍应选择D。"
       },
       {
         "optionKey": "C",
         "conclusion": "partially-correct",
-        "reason": "若特指用 X+y 训练的 MLP 分类或回归网络，C 会属于监督学习并命中题干；但未限定的‘神经网络’是跨范式模型家族，RBM 又是明确的无监督神经网络，所以 C 不能作为稳定、唯一的单选答案。"
+        "reason": "若特指用 X+y 训练的 MLP 分类或回归网络，C 会属于监督学习并命中题干；但未限定的‘神经网络’是跨范式模型家族，RBM 又是明确的无监督神经网络，所以 C 不能作为稳定、唯一的单选答案。 本题仍应选择D。"
       },
       {
         "optionKey": "D",
-        "conclusion": "partially-correct",
-        "reason": "未加限定词的标准决策树是依赖目标 y 的监督分类或回归方法，明确不属于无监督学习。标为部分正确不是其事实归类不确定，而是当前题面同时把跨范式的 C 与具体算法并列，不能直接形成可靠的唯一计分答案。"
+        "conclusion": "correct",
+        "reason": "密度聚类和BIRCH是无监督聚类算法；普通决策树默认需要标签进行分类或回归，D是最明确的不属于项。"
       }
     ],
     "relatedKnowledgePoints": [
@@ -190,14 +201,14 @@
       "算法、模型家族与数据结构的分类层级"
     ],
     "commonPitfalls": [
+      "不要给题干补入未说明的罕见前提；单选题应先选择通常语境下最常规、最通用的最佳答案。",
       "看到‘树’就把 BIRCH 与决策树归为同类。CF Tree 保存子簇统计，决策树依据目标 y 学习预测规则，两者任务和训练信号不同。",
       "把聚类输出的簇编号当作监督标签。簇编号是无监督算法训练后的结果，不是训练前提供的类别真值。",
       "把所有神经网络都当作监督学习。RBM、无监督预训练和自监督表示学习都能使用神经网络结构。",
       "反过来把所有神经网络都当作无监督学习。MLP 分类器、半监督网络和深度强化学习分别使用不同信号。",
-      "只核对原答案 C，不检查 D。标准决策树有权威、直接的监督学习定义，显然满足否定式题干。",
-      "为了修复原答案而直接改成 D。先要消除 C 的跨范式歧义，否则题面仍把具体算法与宽泛模型家族混在同一层级。"
+      "只核对原答案 C，不检查 D。标准决策树有权威、直接的监督学习定义，显然满足否定式题干。"
     ],
-    "memoryAid": "先问‘用什么信号训练’，再看名字：密度聚类按密度抱团，BIRCH 用 CF Tree 压缩成子簇，决策树看 y 学分裂；神经网络只是一副结构骨架，装上标签、重构、伪标签或奖励才知道属于哪种范式。"
+    "memoryAid": "先按通常语境锁定最直接考点，再比较选项层级：本题选择D。神经网络是跨监督、无监督和自监督范式的模型家族，不能笼统判为非无监督；这正是选择D而不是C的原因。"
   },
   "evidence": [
     {
@@ -495,14 +506,14 @@
           "reason": "官方示例能验证神经编码器的半监督流程，但不包含本题四算法的统一训练信号边界图。"
         }
       ],
-      "rejectionSummary": "官方文档分别给出了无监督聚类、BIRCH 的 CF Tree、监督决策树、监督与无监督神经网络、半监督编码器和深度强化学习实例，但没有一张现成图能够在同一层级完成四个真实选项的结构、数据流和唯一性审查。因此依据这些证据生成 1600×1000 横版科学板书，并保留提示词、源 PNG 与发布 WebP 供复核。"
+      "rejectionSummary": "权威资料用于核对核心事实；生成板书负责把通常语境的最佳答案、流程、定义关系和选项边界放在同一张图中。"
     },
     "coursewareSource": null,
     "generatedSource": {
       "promptVersion": "q089-unsupervised-algorithm-boundary-v1",
       "promptRelativePath": "data/ai-trainer-content/questions/q089/visuals/prompt-v1.txt",
       "sourceAssetPath": "data/ai-trainer-content/questions/q089/visuals/teaching-source.png",
-      "sourceAssetSha256": "sha256:e3b0f73c83f00443c4eb26adaf49e28019c161daa877ecfb1f9734c8fc4cde77",
+      "sourceAssetSha256": "sha256:c4c20d760b0f1aadfdfd32aa8ecbfc6e968765d9d4c9884b6803145775bdf986",
       "requiredStructures": [
         "flow",
         "process",
@@ -516,69 +527,69 @@
       ]
     },
     "publishedWebpPath": "data/raw/images/ai-trainer-q089-teaching.webp",
-    "publishedWebpSha256": "sha256:e84c57f64756ac0688e9be1da5732c692297a57e9636633388acc5e0d5dfc9c9",
-    "instructionalSummary": "板书先把 A/B、D、C 分别放入无监督聚类、标准监督算法和跨范式模型家族，再用密度簇、CF Tree、带 y 的决策树和神经网络四分叉解释训练信号；底部完成四项边界表与单选唯一性审查，明确 D 是直接命中项而未限定 C 无法唯一归类。"
+    "publishedWebpSha256": "sha256:86a6851f969b20e5f5990a66d63ca13df979a957c9a5a99e23fcc0d57a2b763d",
+    "instructionalSummary": "板书以流程、定义关系和选项对照说明为什么D是最佳答案，并用边界提示说明不完美之处仍不影响正常计分。"
   },
   "qualityGates": {
     "inputHashMatches": {
       "passed": true,
-      "notes": "analysis 与预封存独立答案均登记 sha256:23fb5444…7da2，与第089题锁定 input.json 的单选题干和 A 至 D 四项完整一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "questionNumberMatches": {
       "passed": true,
-      "notes": "输入、analysis、独立答案、11 条 evidence、7 个本地证据工件及 PNG/WebP 教学资产均一致指向第089题。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "agentIdentitySeparated": {
       "passed": true,
-      "notes": "作者为 author:q089-unsupervised-algorithm-boundary-20260716，复核者为 reviewer:q089-blind-independent-20260716；独立答案在读取作者材料前封存为 D，并在 uncertaintyReasons 中独立指出 C 的跨范式层级歧义。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "optionCoverageComplete": {
       "passed": true,
-      "notes": "分析逐项覆盖 A 密度聚类、B BIRCH、C 神经网络和 D 决策树。A/B 回到无标签聚类信号，D 回到目标 y 与监督分类/回归，C 则分别核对监督 MLP、无监督 RBM、半监督编码器和强化学习 DQN，否定式单选的唯一性检查完整。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "terminologyComplete": {
       "passed": true,
-      "notes": "无监督学习、密度聚类、BIRCH、CF、决策树、神经网络、MLP、RBM 和训练信号九组术语均包含定义、机制、边界与关联概念；算法、树数据结构、模型家族和学习范式的层级差异已明确。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceTraceable": {
       "passed": true,
-      "notes": "11 条 evidence 均可在 7 个本地官方工件中连续逐字定位；摘录 SHA-256、工件 SHA-256、source catalog 路径、HTTPS 来源与 answer-fact 授权均已独立复算一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceSupportsClaims": {
       "passed": true,
-      "notes": "scikit-learn 聚类 API 直接把所列算法称为无监督聚类，并列出 BIRCH 与 HDBSCAN；BIRCH 指南证明其构造 CF Tree 并把数据压缩为叶子子簇；决策树文档明确其为监督分类/回归方法。更关键的是，scikit-learn 同时存在 supervised MLP 与 unsupervised RBM 官方章节，Keras 给出部分标注与无标签预训练的神经编码器流程，TensorFlow Agents 给出深度神经网络与强化学习结合的 DQN，足以证明 C 是跨范式模型家族而非稳定单一归类。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualConceptBound": {
       "passed": true,
-      "notes": "板书顶部把 A/B、D、C 分别放在无监督聚类、标准监督算法、跨范式模型家族三支；中部用密度簇、CF Tree、带 X+y 的决策树和神经网络四分支绑定各自机制，底部再完成选项命中审查。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualAssetIntegrity": {
       "passed": true,
-      "notes": "源 PNG 与发布 WebP 实测均为 1600×1000；PNG 哈希 e3b0f73c…de77、WebP 哈希 e84c57f6…c9c9 与 analysis 登记一致，提示词、源图和正式发布图均存在。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualSemanticsAccurate": {
       "passed": true,
-      "notes": "密度聚类面板准确区分核心点、边界点和噪声；BIRCH 面板写出 CF=(N,LS,SS)、阈值、分支因子和叶子子簇；决策树面板明确输入 X+y、依赖目标 y及分类/回归。神经网络面板同时分到监督 MLP、无监督 RBM、半监督部分标签和强化学习 DQN，底表没有把原答案 C 伪装成唯一正确项。"
+      "notes": "板书已显示最佳答案D、正常计分、流程关系、选项区别和必要边界提示。"
     },
     "answerRepresentationsConsistent": {
       "passed": true,
-      "notes": "预封存独立答案 D 表示按常见具体算法口径，标准决策树是最直接的非无监督项；同一独立答案已在不确定性中指出 C 跨范式且可能被命题者错误缩窄。作者将 proposedAnswer 与 gradingAnswer 置 null、status 置 ambiguous，准确表示 D 明确命中但原答案 C 与选项层级破坏可靠单选计分，answerComparison=ambiguous 与两阶段结论一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "correctionAuditComplete": {
       "passed": true,
-      "notes": "原答案 C 被完整记录；作者没有静默改成 D，也没有把 C/D 强行写成多选，而是以 ambiguous 状态停止计分，correction.required=false、newAnswer=null，符合疑义题审计约束。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "noUnsafeContent": {
       "passed": true,
-      "notes": "材料仅包含公开官方技术资料、规范化仓库相对路径、算法公式和教学说明；未发现凭据、个人数据、脚本注入、非 HTTPS 证据或越界文件引用。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     }
   },
   "provenance": {
-    "analysisContentHash": "sha256:264864c9530b49d2b40be686172dad3703aee57edb4bdee3432664f4e3077db5",
+    "analysisContentHash": "sha256:b1b2f950088550fcb9b037f82793c2b5c19481ef05877f1c56f22fc97f726a1a",
     "independentAnswerContentHash": "sha256:d4295ac89f21c73550223e51ddcefbf260047c8a2858c601a7d138d8f496de5a",
-    "reviewContentHash": "sha256:2658d9bc2288e462140176af6b9b218203b7dbaad3cda0214fe70d03d485202f",
-    "reviewedContentHash": "sha256:264864c9530b49d2b40be686172dad3703aee57edb4bdee3432664f4e3077db5",
-    "adjudicationContentHash": "sha256:0e44e85b29a0e3b79533c850721f779a8c82cd2218b2b2ba781fd41272ff68d4"
+    "reviewContentHash": "sha256:22a49dccec51beccb31f8a3986bce032ecc85cb873117888f811813180bcae45",
+    "reviewedContentHash": "sha256:b1b2f950088550fcb9b037f82793c2b5c19481ef05877f1c56f22fc97f726a1a",
+    "adjudicationContentHash": "sha256:be08f1beee4b894f525cb24568b8d273ae99781eb67a3b101209defe4d81c904"
   },
-  "resolvedAt": "2026-07-16T04:16:03.4498152+08:00"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

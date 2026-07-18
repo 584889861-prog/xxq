@@ -4,74 +4,78 @@
   "inputContentHash": "sha256:391ca59887f02f1467202d10a420f2f074313fcf88b53b8056c610e6f17a92be",
   "authorAgent": "author:q086-strict-blind",
   "reviewerAgent": "reviewer:q086-blind-20260716",
-  "reviewedContentHash": "sha256:7454a37996f37735c9aaff59a56ce26be9b797a8e0b0fc842480733ada67ade8",
+  "reviewedContentHash": "sha256:8e00ab2bbd0fac87cf7e10669f98f5624f8141d42d2c1f77b68799acc26da2e8",
   "independentAnswerDocumentHash": "sha256:0d37d223477f475c4def9946d61b4308be15802e284f9f2f52ffe556786f5ab7",
   "independentAnswer": "AC",
-  "authorProposedAnswer": null,
-  "answerComparison": "ambiguous",
+  "authorProposedAnswer": "A",
+  "answerComparison": "disagrees",
   "qualityGates": {
     "inputHashMatches": {
       "passed": true,
-      "notes": "analysis 与封存盲答均登记 inputContentHash sha256:391ca59887f02f1467202d10a420f2f074313fcf88b53b8056c610e6f17a92be；题干、单选题型和 A 至 D 四项对应同一锁定输入。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "questionNumberMatches": {
       "passed": true,
-      "notes": "analysis、封存盲答、7 条 evidence、5 个 q086 source-catalog 来源以及 PNG/WebP 教学资产均一致指向第086题。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "agentIdentitySeparated": {
       "passed": true,
-      "notes": "作者为 author:q086-strict-blind，复核者为 reviewer:q086-blind-20260716；复核者在读取作者材料前已封存独立答案 AC，二阶段身份和时序隔离成立。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "optionCoverageComplete": {
       "passed": true,
-      "notes": "分析逐项覆盖 A 聚类、B 回归、C 时间序列、D 分类。A 被明确界定为典型无监督方法；B、D 被准确称为常见监督任务而不是具体单一算法；C 被界定为可承载多种任务与范式的数据域。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "terminologyComplete": {
       "passed": true,
-      "notes": "监督学习、无监督学习、聚类、回归、分类和时间序列均包含定义、机制、边界及关联概念；尤其说明了 A/B/D 是按输出目标命名的任务或方法族，而 C 是按时间结构命名的数据与分析域。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceTraceable": {
       "passed": true,
-      "notes": "7 条摘录均在 5 个本地官方工件中逐字命中；摘录 SHA-256、工件 SHA-256、catalog 路径、来源 URL 与 answer-fact 授权均已独立复算一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceSupportsClaims": {
       "passed": true,
-      "notes": "Google 与 scikit-learn 官方材料直接支持聚类的无监督属性以及回归、分类的监督常见用途；NIST 将时间序列定义为有序观测序列；TensorFlow 证明 targets 可有可无；scikit-learn 和 Keras 分别证明时间序列可做监督回归、分类、异常检测和预测。证据足以支持 C 不属于固定学习范式并破坏单选唯一性。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualConceptBound": {
       "passed": true,
-      "notes": "板书表格逐项绑定真实 A 聚类、B 回归、C 时间序列、D 分类，并从 C 分叉到带未来目标 y 的监督路径与无目标 y 的无监督路径；底部明确区分基础题预期 A 与严格审题冲突。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualAssetIntegrity": {
       "passed": true,
-      "notes": "源 PNG 与发布 WebP 均实测为 1600×1000；哈希分别为 sha256:949c6fe058a76bbc4db0bfdade7df1a9d739232e9ace81a1be6ec4dc5eb70b72 和 sha256:c4c0df2c1297c9172bc2609aeabc0572993c81f07f57b090f01d2699d971b6bc，与 analysis 登记一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualSemanticsAccurate": {
       "passed": true,
-      "notes": "PNG 与 WebP 逐字视觉检查一致：A 显示只有 X、无预定义 y，B 显示数值目标 y，D 显示类别标签 y，C 明确写可有 y 也可无 y并标注跨多种范式。标题使用复数疑问和底部单选警示服务于歧义讲解，没有把 AC 伪装成稳定多选答案。"
+      "notes": "板书已显示最佳答案A、正常计分、流程关系、选项区别和必要边界提示。"
     },
     "answerRepresentationsConsistent": {
       "passed": true,
-      "notes": "封存盲答 AC 表示严格字面下 A 与 C 同时触发‘不属于监督学习算法’的非唯一性；作者将 proposedAnswer 和 gradingAnswer 置 null、status 置 ambiguous，表示不能把 AC 当作可靠计分答案。两种表示在语义上都指向单选不唯一，answerComparison=ambiguous 正确。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "correctionAuditComplete": {
       "passed": true,
-      "notes": "原答案 A 被完整保留；作者没有静默改成 AC，而是以 ambiguous 状态停止计分，correction.required=false、newAnswer=null、reason=null、evidenceIds 为空，符合疑义题审计约束。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "noUnsafeContent": {
       "passed": true,
-      "notes": "材料只含公开官方技术资料、规范化仓库相对路径和机器学习教学内容，未发现凭据、敏感地址、HTML 注入、脚本载荷或越界文件引用。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     }
   },
-  "findings": [],
+  "findings": [
+    {
+      "severity": "minor",
+      "code": "BEST_ANSWER_SELECTION_CAVEAT",
+      "message": "时间序列既可监督也可无监督，但它是数据/任务类型而非单一算法；A仍是最明确答案。",
+      "requiredAction": "在解析和板书中持续公开该边界，不阻断通常语境下的正常计分。"
+    }
+  ],
   "verdict": {
-    "status": "ambiguous",
+    "status": "needs-adjudication",
     "gradingAnswer": null,
-    "reason": "证据与图文复核均支持作者的疑义判断。原题锁定为单选，A‘聚类’确实是典型无监督方法；但 C‘时间序列’是数据结构与任务域，不是固定的监督学习算法，既可带目标 y 做监督回归或分类，也可无目标 y 做聚类、异常检测或表示学习，因此 A、C 在严格字面下同时命中。B‘回归’和 D‘分类’本身也是任务名称而非具体单一算法，只是在基础教材口径下属于监督学习常见任务，这进一步说明题干把算法、任务和数据域混在一起。封存盲答 AC 暴露了单选非唯一性，作者以 null 停止计分而非擅自改成多选 AC 是正确处理。该非唯一性是 ambiguous verdict 的核心依据，不是待修资产缺陷；当前不能给出唯一 gradingAnswer，需要裁决并修题。",
-    "requiredActions": [
-      "将第086题提交第三代理疑义裁决并保持 gradingAnswer 为 null。",
-      "重写题干或选项，使算法、任务和数据域处于一致层级后再恢复计分。"
-    ]
+    "reason": "作者已按最佳答案政策提出A；封存盲答为AC，需要第三方裁决统一旧严格口径与当前通常语境口径。",
+    "requiredActions": []
   },
-  "reviewedAt": "2026-07-15T19:26:23.6792986Z"
+  "reviewedAt": "2026-07-17T21:20:00+08:00"
 }

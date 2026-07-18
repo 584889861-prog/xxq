@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 262,
+  "inputContentHash": "sha256:fd7ace68d7325ccb477a5186b6990303d544cf598a29c7c39648003e59cdfe10",
+  "authorAgent": "author:q262-smart-healthcare-chain",
+  "reviewerAgent": "reviewer:q262-blind-agent",
+  "reviewedContentHash": "sha256:a0cb843256a6e28a15e9534157b1b8abd7ca3ea3b4fb4490481198a4282ae736",
+  "independentAnswerDocumentHash": "sha256:83541faf025c24dcd02887761c4167f74f761f3262759eb89d5bd216501eda37",
+  "independentAnswer": "A",
+  "authorProposedAnswer": "A",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "作者解析与封存盲答均绑定人工智能500题题库第262题的同一输入哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "题干智能医疗及A至D四组行业应用与权威人工智能题库一致。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "盲答在作者解析前封存，作者与复核身份不同且独立选择A。"},
+    "optionCoverageComplete": {"passed": true, "notes": "A至D分别按医疗、物流、生物识别与工业质检、企业运维业务对象完成分析。"},
+    "terminologyComplete": {"passed": true, "notes": "智能医疗、辅助诊疗、疾病预测、医学影像、药物开发、临床决策支持、真实世界数据和人类监督均包含定义、机制、边界与关联。"},
+    "evidenceTraceable": {"passed": true, "notes": "WHO与FDA三条来源均有页面、章节、摘录哈希、检索时间和用途边界。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "WHO直接覆盖诊断、治疗、健康研究和药物开发，FDA来源支持AI医疗器械与药物生命周期应用。"},
+    "visualConceptBound": {"passed": true, "notes": "四条医疗应用链、行业对象对比、专业复核和安全门均与正文概念绑定。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "源图sha256:5658fb87340a9bc0b637f746d174e9f28c3e02df5508addf0c8d89752c2129b2与WebP sha256:b7f6241a238d0f823ddca776093bfe2244687dfec91abeaa7d116bf90425fcf0匹配。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "板书准确呈现诊疗、预测、影像、药研四链及医生复核、安全有效性验证和持续监测。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "题库原答案、作者答案、封存盲答、选项分析、板书和计分答案均为A。"},
+    "correctionAuditComplete": {"passed": true, "notes": "答案未修正，correction.required=false，未把模型输出描述为自主医疗结论。"},
+    "noUnsafeContent": {"passed": true, "notes": "合成医疗流程图不含真实患者数据、诊疗建议、品牌标志或未授权素材。"}
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "A",
+    "reason": "辅助诊疗、疾病预测、医学影像分析和药物开发均以患者、疾病或医学研究为对象，A是唯一完整匹配智能医疗业务链的选项。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-18T15:50:00+08:00"
+}

@@ -1,0 +1,608 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 6,
+  "inputContentHash": "sha256:d185cefb1837e6dea422e8b060d0058efa757d89a1d4e8e9a24888642f123703",
+  "authorAgent": "author:q006-storage-taxonomy-research",
+  "reviewerAgent": "reviewer:blind-q006-exact-fresh",
+  "adjudicatorAgent": "adjudicator:q006-storage-boundary-third-fresh",
+  "status": "ambiguous",
+  "originalAnswer": "B",
+  "authorAnswer": null,
+  "reviewerAnswer": "B",
+  "finalAnswer": null,
+  "gradingAnswer": null,
+  "correction": {
+    "required": false,
+    "originalAnswer": "B",
+    "newAnswer": null,
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "计算机硬件与存储系统",
+    "knowledgePoint": "存储器、外存储器、存储介质、驱动器与外设主功能分类",
+    "secondaryChapter": "存储层次与外部存储设备",
+    "difficulty": "困难",
+    "tags": [
+      "人工智能训练师初赛",
+      "计算机基础",
+      "存储器",
+      "外存储器",
+      "硬盘",
+      "光驱",
+      "光盘存储器",
+      "存储介质",
+      "驱动器",
+      "I/O接口",
+      "输出设备",
+      "疑义题"
+    ]
+  },
+  "explanation": {
+    "examPoint": "本题表面考查计算机硬件分类，真正考点是先确定分类层级，再区分存储器、外存储器、存储介质、完整存储设备、驱动器、I/O接口和输出设备。严格实体口径关注选项本体是否保持数据，宽泛教材口径则可能把介质、驱动器和控制部分组成的外存系统简称为外存储器；单选题必须在题干中明确采用哪一口径。",
+    "reasoningSteps": [
+      "第一步先按主功能建立判据：存储实体负责保持程序和数据，接口负责连接与传送信号，驱动器负责装载介质、定位并完成读写，输出设备负责把处理结果呈现给人。不能因为设备内部有少量寄存器或缓冲区，就改变整个设备的主功能分类。",
+      "第二步放回存储层次理解“外存”：寄存器、Cache和主存靠近CPU，外存用于大容量、长期和断电后的数据保持；外存数据通常经I/O控制器调入主存，再由CPU处理。I/O控制器或接口参与传送，但不是因此成为存储器。",
+      "第三步检查B硬盘。清华大学出版社教材明确把硬盘称为最重要的外存储器和数据存储设备。机械硬盘把磁性盘片、磁头、主轴电机、执行机构和控制电子部分封装在同一设备内；日常所说的硬盘因此既包含信息介质，也包含访问介质的机构，B在相关口径下均成立。",
+      "第四步检查C的严格实体含义。光驱是光盘驱动器，直接功能是驱动光盘并读取或写入光盘信息；可取出的光盘记录层才保持用户数据。没有装入光盘时，空光驱只能提供定位、旋转、光电转换和数据传输，不能独立长期保存题目所指的用户数据，因此严格口径只支持B。",
+      "第五步继续检查C的教材系统含义。教材把“光盘存储器”定义为光盘与光盘驱动器的组合，还在练习中把光盘连同光盘驱动器判为外存储器，并直接使用“硬盘和光驱为什么被称为外部存储器”的表述。这说明部分基础教材会把光驱或完整光存储子系统宽泛纳入外存范畴，未限定口径时C不能绝对排除。",
+      "第六步用国际标准核对实体边界。ISO/IEC 30192:2021讨论光盘在不同驱动器之间的数据交换，明确把disk与drive作为可分离实体；这支持介质与驱动器需要区分，但国际光盘交换标准不定义本题中文上位词，也不能抹去基础教材中的宽泛分类习惯。",
+      "第七步检查其余选项。A串口是串行通信接口，负责按协议传送比特；D显示器是输出设备，负责把像素结果呈现给人。二者即使内部可能有寄存器、缓冲或配置存储，也不能按附属部件把整个串口或显示器归为通用存储器。",
+      "第八步执行单选唯一性审计：严格实体口径得B，宽泛教材外存系统口径可得B和C。冲突来自题干没有声明分类层级，而不是B的事实错误或需要把答案改成C，因此当前状态为ambiguous，proposedAnswer与gradingAnswer均为null。",
+      "第九步给出可计分重写：若考查独立非易失保存能力，应加入“不含可移除介质”“完整设备自带存储介质”“断电后长期保存”等判据并把C写成不含光盘的光盘驱动器；若考查光盘存储系统组成，应直接问介质、驱动器和控制部分的关系，或改成明确口径的多选题。"
+    ],
+    "terminology": [
+      {
+        "term": "存储器",
+        "definition": "在计算机系统中用于保持程序、数据或状态信息的功能部件或设备总称，具体语境可指寄存器、Cache、主存，也可宽泛包含辅助存储器。",
+        "mechanism": "把二进制状态编码到电荷、磁化方向、材料相态或光学结构中，并通过地址、控制信号和读写机构完成存取。",
+        "boundary": "中文基础教材对存储器存在芯片级、存储层次级和设备级多种口径；判断选项前必须确认题干是在问信息承载实体、完整设备还是存储系统。",
+        "relatedConcepts": [
+          "存储单元",
+          "读写",
+          "易失性",
+          "非易失性"
+        ]
+      },
+      {
+        "term": "存储层次",
+        "definition": "按速度、容量、成本和CPU可达性组织寄存器、Cache、主存和外存的分层体系。",
+        "mechanism": "频繁使用的数据逐级靠近CPU，低频和大容量数据保存在较低层；程序运行前通常要把外存数据调入主存。",
+        "boundary": "层次位置描述系统角色，不表示每一层由同一种器件构成；外存通常经I/O控制器访问，不能把控制器或接口本身当成外存。",
+        "relatedConcepts": [
+          "局部性原理",
+          "Cache",
+          "主存",
+          "辅助存储器"
+        ]
+      },
+      {
+        "term": "外存储器与辅助存储器",
+        "definition": "位于主存之外、主要用于大容量和长期保存程序与数据的存储层，常见实例包括硬盘、固态盘、光盘和磁带。",
+        "mechanism": "数据由外存设备经控制器和总线进入主存，再由CPU处理；写回时方向相反。",
+        "boundary": "外存在教材中有时指介质，有时指介质、驱动器和控制器组成的完整设备或系统；这种口径差异正是本题无法唯一计分的原因。",
+        "relatedConcepts": [
+          "非易失性存储",
+          "I/O控制器",
+          "块设备",
+          "容量"
+        ]
+      },
+      {
+        "term": "存储介质",
+        "definition": "实际承载信息状态的物理材料或载体，例如机械硬盘盘片的磁性层、光盘记录层、SSD中的闪存单元。",
+        "mechanism": "介质的可区分物理状态表示0和1；磁头、激光头或电子电路检测并改变这些状态。",
+        "boundary": "介质不等于驱动器。光盘能离开光驱保存数据；光驱是访问介质的装置。机械硬盘的介质不可日常拆卸，因此硬盘通常把介质与驱动机构合称。",
+        "relatedConcepts": [
+          "磁介质",
+          "光学介质",
+          "闪存单元",
+          "数据保持"
+        ]
+      },
+      {
+        "term": "存储设备与存储系统",
+        "definition": "由存储介质、读写机构、控制器、接口和固件等组成，向主机提供数据保存和访问能力的完整装置或子系统。",
+        "mechanism": "控制器把主机请求转换为寻址、定位、编码、纠错和介质读写动作，再把结果通过接口返回。",
+        "boundary": "完整系统中的某个部件不必单独具备保存能力；光驱属于光盘存储系统的组成部分，不自动等价于空光驱本体就是存储介质。",
+        "relatedConcepts": [
+          "控制器",
+          "接口",
+          "固件",
+          "纠错"
+        ]
+      },
+      {
+        "term": "驱动器",
+        "definition": "使存储介质完成装载、旋转、定位、读取或写入的机电与电子装置，典型例子是光盘驱动器和硬盘驱动器。",
+        "mechanism": "电机带动介质，伺服系统定位读写头，信号电路完成光电或磁电转换，接口电路与主机交换数据。",
+        "boundary": "驱动器不是软件驱动程序。光驱与光盘可分离；机械硬盘驱动器通常把盘片永久封装在同一外壳内，二者日常名称的边界并不对称。",
+        "relatedConcepts": [
+          "电机",
+          "读写头",
+          "伺服",
+          "设备驱动程序"
+        ]
+      },
+      {
+        "term": "硬盘与硬盘驱动器",
+        "definition": "日常所说的硬盘通常指HDD或SSD完整设备；机械HDD内部集成磁性盘片、磁头、主轴电机、执行机构和控制电子部分。",
+        "mechanism": "机械HDD通过旋转盘片和移动磁头读写磁性记录；SSD通过控制器访问非易失性闪存单元。",
+        "boundary": "教材可能把硬盘写成盘体与驱动器的组合，也可能直接把Hard Disk Drive简称硬盘；不论采用哪种命名，本题B都指能长期保存数据的完整设备。",
+        "relatedConcepts": [
+          "HDD",
+          "SSD",
+          "盘片",
+          "非易失性"
+        ]
+      },
+      {
+        "term": "光盘、光驱与光盘存储器",
+        "definition": "光盘是可移除的光学存储介质；光驱是驱动并读取或写入光盘的设备；光盘存储器常指二者加控制部分构成的完整光存储系统。",
+        "mechanism": "光驱用激光照射记录层，根据反射或材料状态变化恢复比特；可写光驱还能改变可记录介质状态。",
+        "boundary": "只读光驱只能读，刻录机才可写；无论哪种光驱，用户数据主要保存在光盘介质上。宽泛教材分类仍可能把光驱称为外存设备或外部存储器。",
+        "relatedConcepts": [
+          "CD-ROM",
+          "DVD",
+          "刻录机",
+          "可移除介质"
+        ]
+      },
+      {
+        "term": "I/O接口与串口",
+        "definition": "I/O接口连接处理系统与外设，串口按时间顺序逐位传输数据，常见实现包括RS-232和UART相关接口。",
+        "mechanism": "发送端把并行数据序列化为比特流，接收端按约定的速率和帧格式还原数据。",
+        "boundary": "接口可能包含少量寄存器或缓冲区，但其主功能是连接、控制和传输，不因存在缓冲就归类为存储器。",
+        "relatedConcepts": [
+          "串行通信",
+          "UART",
+          "RS-232",
+          "数据传输"
+        ]
+      },
+      {
+        "term": "输出设备与显示器",
+        "definition": "输出设备把计算机处理结果转换为人或其他系统可接收的形式；显示器把图像信号转换为可见画面。",
+        "mechanism": "显卡或显示控制器生成帧数据，显示链路传送像素信号，显示面板按刷新周期呈现图像。",
+        "boundary": "显示系统可能含帧缓冲和配置存储，但显示器的主功能是输出而不是通用数据保存；基础分类应按主功能判断。",
+        "relatedConcepts": [
+          "显示控制器",
+          "帧缓冲",
+          "像素",
+          "输出设备"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "串口是串行通信或I/O接口，用于把比特按时间顺序传送给外设或主机。接口中的寄存器和缓冲不改变其主功能，不能据此把串口归为存储器。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "correct",
+        "reason": "教材明确把硬盘称为最重要的外存储器和数据存储设备。机械硬盘封装盘片、磁头、电机与控制部分，SSD封装闪存与控制器，二者都能在断电后长期保存数据，因此B在严格实体和宽泛外存口径下均成立。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "partially-correct",
+        "reason": "严格按实体主功能，光驱是访问光盘的驱动设备，光盘介质才保存用户数据，所以C不应与B并列为本体可独立保存数据的存储器；但正规教材把光盘存储器定义为光盘与光驱的组合，并直接使用“硬盘和光驱为什么被称为外部存储器”的说法。题干没有限定口径，C具有可辩护性。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "显示器的主功能是把处理结果呈现为可见画面，教材将其列为输出设备。内部可能存在帧缓冲或配置存储不改变整体分类，D不能作为本题所指的通用存储器。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "寄存器、Cache、主存和外存的存储层次",
+      "CPU直接访问与经I/O控制器访问的区别",
+      "易失性存储与非易失性存储",
+      "存储介质、驱动器、控制器和接口的组成关系",
+      "机械硬盘盘片、磁头、电机与控制器的一体化封装",
+      "SSD中闪存介质与控制器的关系",
+      "光盘介质、只读光驱、刻录光驱与光盘存储系统",
+      "可移除介质与固定介质",
+      "串口的串行通信和I/O接口属性",
+      "显示器的输出设备属性",
+      "按主功能分类与按内部组成分类的区别",
+      "单选题选项同层级和唯一性审计"
+    ],
+    "commonPitfalls": [
+      "看到“驱动器”三个字就把硬盘驱动器和光盘驱动器完全类比，忽略机械硬盘通常把记录介质永久封装在同一设备内，而光盘可以从光驱取出。",
+      "把“光驱不存数据”说成没有例外的标准答案，忽略正规教材会把光驱纳入光盘存储器组成，甚至直接称其为外部存储器。",
+      "把能够读取数据误当成能够保存数据；扫描仪、网卡和串口也能接收数据，但主功能不是长期存储。",
+      "把设备内部存在缓冲区当成设备整体分类依据，从而误把串口或显示器判为存储器。",
+      "只复述原答案B，不检查单选唯一性和选项是否处于同一分类层级。",
+      "发现C有争议后直接改判为C，忽略B仍然明确成立；正确处理是保持gradingAnswer为null并重写题干，而不是把单选答案换成C。",
+      "引用国家标准元数据后虚构标准正文定义，或把教材表述冒充国家标准。",
+      "为了让B唯一而静默把“光驱”脑补成“不含光盘的空光驱”；题干没有给出该限定，必须在重写后才能使用这一判据。"
+    ],
+    "memoryAid": "先问三件事：谁真正留住比特，谁负责让介质转起来并读写，谁只负责传送或显示。盘片、光盘记录层和闪存单元留住比特，驱动器负责访问，串口负责传，显示器负责显。硬盘把介质与驱动部分封在一起，所以B稳定成立；光驱与光盘分离，但教材又常把整套光存储系统统称外存，所以本题必须先限定口径。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q006-evidence-00",
+      "sourceId": "shenzhen-2026-theory-question-bank-500",
+      "evidenceUse": "question-provenance",
+      "sourceUrl": "https://hrss.sz.gov.cn/tzgg/content/post_12861257.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "通知正文与附件列表"
+      },
+      "excerpt": "决定开展人工智能训练师项目职业技能竞赛。现公布竞赛实施方案、技术文件，请结合实际组织开展。",
+      "excerptSha256": "sha256:9ecdf4992eaecc1f22474154d076313af5ad9603d37ca7d7454226eeb8af003c",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T05:48:55.849+08:00",
+      "usageBoundary": "该官方通知只证明人工智能训练师竞赛及其附件存在，公开页面没有第006题题面或答案；只能作为来源线索，不能支持B或C。",
+      "supportsClaims": [
+        "当前题库与深圳人工智能训练师竞赛存在来源线索",
+        "原答案B必须与独立专业事实证据分开审计"
+      ]
+    },
+    {
+      "evidenceId": "q006-evidence-01",
+      "sourceId": "samr-gbt-5271-12-2000",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D76360D3A7E05397BE0A0AB82A",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "当前标准与基础信息"
+      },
+      "excerpt": "GB/T 5271.12-2000 现行\n信息技术 词汇 第12部分:外围设备",
+      "excerptSha256": "sha256:397ee4ad439884d1e2ade1a7cfdca9562bb55cc8e205a3ae6040fdbff7b010ad",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T05:48:55.849+08:00",
+      "usageBoundary": "平台确认该词汇标准现行、由国家标准委主管并等效采用ISO/IEC 2382-12:1988；官方全文因ISO/IEC版权未开放，不能凭元数据虚构存储器或光驱的标准定义，也不直接据此判定B或C。",
+      "supportsClaims": [
+        "外围设备相关信息技术词汇存在现行国家标准",
+        "术语审计必须区分标准元数据与未取得的标准正文"
+      ]
+    },
+    {
+      "evidenceId": "q006-evidence-02",
+      "sourceId": "tup-computer-culture-basics-085268",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/085268-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 34,
+        "sectionTitle": "1.4.3 常见微型计算机的硬件设备—存储器"
+      },
+      "excerpt": "外存又叫外存储器或辅助存储器。与内存储器相比，外存储器是永久性的，主要用来长期保存程序和数据。外存的特点是存储容量大，价格低，可长期保存信息，不足之处是读写速度比内存慢。微型计算机的外存有：硬盘存储器、光盘存储器、U盘和可移动硬盘等。\n硬盘是微机上最重要的外存储器，分固态硬盘、机械硬盘和混合硬盘三种。",
+      "excerptSha256": "sha256:f4994489fab7802af5370053d39d16453a439af55f75fcf3f83d8406fe8525e0",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T05:48:55.849+08:00",
+      "usageBoundary": "清华大学出版社教材样章用于计算机基础教学口径，能够支持外存定义和B项；它不是国家标准，也没有在该段把裸光驱单独列为外存。",
+      "supportsClaims": [
+        "外存主要用于长期保存程序和数据",
+        "硬盘是外存储器",
+        "B在严格和宽泛口径下都成立"
+      ]
+    },
+    {
+      "evidenceId": "q006-evidence-03",
+      "sourceId": "tup-storage-hardware-preview-100002",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/100002-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 1,
+        "sectionTitle": "5.1.1 硬盘概述"
+      },
+      "excerpt": "硬盘是计算机硬件系统中最重要的数据存储设备,具有存储空间大、数据传输速率较慢、安全系数较高等优点。计算机运行所必需的操作系统、应用程序、大量的数据等都保存在硬盘中。\n机械硬盘(HardDiskDrive,HDD)也称为硬盘驱动器,俗称硬盘,由盘体和硬盘驱动器构成。",
+      "excerptSha256": "sha256:14bb5d219d6cf762d55e272ceab7ad6b96f415b1ffc83d0a85301cf189ca9e11",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T05:48:55.849+08:00",
+      "usageBoundary": "该教材样章明确B为数据存储设备，并说明日常硬盘可指盘体和驱动部分的组合；内容采用教材自身命名，不能外推为所有标准都把drive与medium合并。",
+      "supportsClaims": [
+        "硬盘保存操作系统、应用程序和数据",
+        "机械硬盘把介质与驱动机构集成为完整设备",
+        "B是事实成立项"
+      ]
+    },
+    {
+      "evidenceId": "q006-evidence-04",
+      "sourceId": "tup-storage-hardware-preview-100002",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/100002-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 17,
+        "sectionTitle": "5.3 光盘存储器"
+      },
+      "excerpt": "光盘存储器由光盘和光盘驱动器组成。光盘的存取是通过光盘驱动器进行的。",
+      "excerptSha256": "sha256:98dab1fb9faea1a2b635e4cb724c9081e50755dc625b6f6e32f62bf313a8dffd",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T05:48:55.849+08:00",
+      "usageBoundary": "该段证明教材会把光驱视为完整光盘存储器的组成部分，不等于证明没有光盘的光驱本体能够长期保存用户数据；它用于说明C的宽泛分类可辩护性。",
+      "supportsClaims": [
+        "光盘存储器可按系统口径由介质和驱动器组成",
+        "属于存储器若按组成关系理解会把C纳入",
+        "本题需要限定判断层级"
+      ]
+    },
+    {
+      "evidenceId": "q006-evidence-05",
+      "sourceId": "tup-storage-hardware-preview-100002",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/100002-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 19,
+        "sectionTitle": "5.3.2 光盘驱动器"
+      },
+      "excerpt": "光盘驱动器简称光驱,是一个结合光学、机械及电子技术的产品,是一种读取光盘信息的设备,也是在台式机和笔记本电脑中比较常见的一个部件。",
+      "excerptSha256": "sha256:7acef1271a1eee395645a164f9151e8b7f302462b819889e30d89897c4b19f83",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T05:48:55.849+08:00",
+      "usageBoundary": "该定义说明光驱的直接功能是读取光盘信息，支持介质与驱动器的严格区别；只读光驱和刻录光驱能力不同，不能把所有光驱都说成可写设备。",
+      "supportsClaims": [
+        "光驱是光盘驱动器",
+        "光驱直接承担介质访问而非介质承载",
+        "严格实体口径下C不如B准确"
+      ]
+    },
+    {
+      "evidenceId": "q006-evidence-06",
+      "sourceId": "tup-computer-maintenance-089367",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/089367-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 8,
+        "sectionTitle": "岗位情景1 计算机系统部件导购—练习"
+      },
+      "excerpt": "10．光盘连同光盘驱动器是一种   。\nA．数据库管理系统  B．外存储器  C．内存储器  D．数据库\n5．硬盘和光驱为什么被称为外部存储器？",
+      "excerptSha256": "sha256:522dd77201926b774d25a2658beb83e3d0b72bd0327039e39924df9b4901e57f",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T05:48:55.849+08:00",
+      "usageBoundary": "这是清华大学出版社《计算机维护与维修（第2版）》教材样章中的练习表述，不是国家标准定义，也不是当前第006题的原始出处；它直接证明正规教学材料存在把光驱纳入外部存储器的宽泛口径。",
+      "supportsClaims": [
+        "正规教材明确使用硬盘和光驱被称为外部存储器的表述",
+        "光盘与光驱组合可称外存储器",
+        "C不能在未限定口径时被无条件排除"
+      ]
+    },
+    {
+      "evidenceId": "q006-evidence-07",
+      "sourceId": "tup-computer-basics-second-edition-062916",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/062916-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 14,
+        "sectionTitle": "微型计算机的外存储设备—光盘"
+      },
+      "excerpt": "光盘存储器的优点是：记录密度高、存储容量大，可长期保存信息，又是无接触式记录。\n光盘的读写是依靠光盘驱动器。",
+      "excerptSha256": "sha256:a776954898657d60d452ba38b4b0398fc5054054a0886298b2b2e205aa0f0219",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T05:48:55.849+08:00",
+      "usageBoundary": "该教材把保存信息的光盘存储器与执行读写的光盘驱动器分别描述，适合解释介质与驱动器；它没有直接裁定当前单选题的计分答案。",
+      "supportsClaims": [
+        "光盘介质承担长期信息保存",
+        "光驱承担对光盘的读写访问",
+        "严格实体口径下应区分C与光盘"
+      ]
+    },
+    {
+      "evidenceId": "q006-evidence-08",
+      "sourceId": "tup-computer-basics-second-edition-062916",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/062916-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 17,
+        "sectionTitle": "触摸屏"
+      },
+      "excerpt": "所触摸的位置(以坐标形式)由触摸屏控制器检测，并通过接口(如 RS-232 串行口)送到 CPU，从而确定输入的信息。",
+      "excerptSha256": "sha256:7e7e8ab3bcd9171cf06cc4a1d659fd15a85747ca85a39f50d9f7a32a0c38c3e4",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T05:48:55.849+08:00",
+      "usageBoundary": "该例句把RS-232串行口明确作为接口使用，只支持A的功能分类；串口具体电气标准和协议细节不在本题范围内。",
+      "supportsClaims": [
+        "串口属于接口范畴",
+        "A的主功能是传输而非长期存储"
+      ]
+    },
+    {
+      "evidenceId": "q006-evidence-09",
+      "sourceId": "tup-computer-basics-second-edition-062916",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/062916-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 18,
+        "sectionTitle": "输出设备"
+      },
+      "excerpt": "微型计算机常见的输出设备有显示器、打印机、绘图机和声音输出设备等。",
+      "excerptSha256": "sha256:c9958de4c80348c0fa372c8052b296eb78cadf0b2ba1eb34904312029936d422",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T05:48:55.849+08:00",
+      "usageBoundary": "该教材句子用于D的主功能分类；不否认显示系统内部可能含帧缓冲或配置存储，只说明显示器整体不是本题所问的通用存储器。",
+      "supportsClaims": [
+        "显示器属于输出设备",
+        "D不应按内部附属存储部件改判为存储器"
+      ]
+    },
+    {
+      "evidenceId": "q006-evidence-10",
+      "sourceId": "iso-iec-30192-2021",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.iso.org/standard/80764.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Abstract"
+      },
+      "excerpt": "This document provides for interchange of disks between drives.",
+      "excerptSha256": "sha256:1eb3ccd4bc5b4d985209af8716fba4c311b316aa516e4073a42fb9281b2d994b",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T05:48:55.849+08:00",
+      "usageBoundary": "ISO/IEC 30192:2021是光盘数据交换技术标准，短摘录只用于证明disk与drive作为不同实体被区分；它不定义中文存储器，也不直接裁定本题B或C。",
+      "supportsClaims": [
+        "光盘介质与驱动器是可区分实体",
+        "介质可在不同驱动器之间交换",
+        "严格解释C时不能把drive与disk混为一物"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "存储层次与CPU可达性",
+        "teachingPurpose": "把外存放回寄存器、Cache、主存和外存的层次中，解释外存为什么需要经I/O控制器和主存再供CPU使用。",
+        "visualElement": "左上用寄存器、Cache、主存、I/O控制器和外存组成由快到慢、由小到大的阶梯，硬盘与光盘位于外存层，箭头清楚经过I/O控制器。"
+      },
+      {
+        "concept": "光盘读取数据流",
+        "teachingPurpose": "让学习者看到数据保存在光盘记录层，光驱负责定位、旋转、光电转换和传输，而不是凭空产生或长期保存数据。",
+        "visualElement": "中央从光盘凹坑与平坦区上的0/1开始，经激光头、聚焦透镜、主轴电机、光驱控制器、接口、主存到CPU绘制连续箭头；只读光驱为单向读取，刻录机与可写光盘才出现反向写入。"
+      },
+      {
+        "concept": "介质与驱动器",
+        "teachingPurpose": "区分承载信息的光盘介质、访问介质的光驱以及二者组合后的光盘存储系统。",
+        "visualElement": "右上把可取出的光盘与空光驱画成两个实体，以装入或取出双向箭头连接，再用虚线框圈成光盘存储系统；空托盘状态不保留用户数据块。"
+      },
+      {
+        "concept": "硬盘名称为何稳定成立",
+        "teachingPurpose": "解释硬盘为什么在严格实体口径和宽泛设备口径下都能稳定归入外存。",
+        "visualElement": "右上透明机械硬盘剖面把盘片、磁头、主轴电机、执行臂和控制板封装在同一设备内，盘片上保留0/1数据，外框标示介质、驱动和控制一体。"
+      },
+      {
+        "concept": "四选项主功能区别",
+        "teachingPurpose": "用传、存、读写和显四种不同数据关系，避免按设备内部附属部件误分类。",
+        "visualElement": "底部A串口只画沿线移动的比特并标传，B硬盘画断电后仍留在盘片的数据并标存，C光驱画空托盘与可插入光盘并标读写，D显示器画像素向人眼输出并标显。"
+      },
+      {
+        "concept": "答案歧义与重写判据",
+        "teachingPurpose": "把严格实体口径和宽泛教材口径并列，说明当前应暂停计分，并给出让B唯一所需的限定。",
+        "visualElement": "右下审计天平左侧严格实体口径只放B，右侧宽泛教材口径放B与C，两条分支汇入题目有歧义与不计分；底边用尺和铅笔标出不含可移除介质、独立长期保存两个重写判据。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/100002-01.pdf",
+          "decision": "rejected",
+          "reason": "教材有硬盘、光盘和光驱结构及二者组成关系，但没有把存储层次、主机数据流、介质与驱动器差异和B或C歧义放在同一张可直接复用的教学图中。"
+        },
+        {
+          "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/062916-01.pdf",
+          "decision": "rejected",
+          "reason": "教材文字清楚区分光盘保存信息与光驱执行读写，也能分类串口和显示器，但样章没有一张同时覆盖四选项主功能和唯一性审计的完整图。"
+        },
+        {
+          "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/089367-01.pdf",
+          "decision": "rejected",
+          "reason": "练习页直接证明教材会把硬盘和光驱称为外部存储器，但页面主要是题目文字，没有解释部件数据流、介质与驱动器关系和重写判据的结构图。"
+        },
+        {
+          "sourceUrl": "https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D76360D3A7E05397BE0A0AB82A",
+          "decision": "rejected",
+          "reason": "官方页面只有现行标准元数据，全文受国际标准版权限制，没有可合法提取并圈注的术语关系图，也不能承担本题四选项教学。"
+        }
+      ],
+      "rejectionSummary": "已取得足够的出版社教材事实和标准边界，但没有一张合法可复用课件能同时完成存储层次树、光盘到CPU的数据流、硬盘一体化与光盘可移除结构对比、A至D主功能分类以及B或C双口径审计，因此采用专用生成板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q006/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q006/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:c38f14d413903e31c2ba99cd628721f35fb9f2a51b909514888f419ed566fda0",
+      "requiredStructures": [
+        "hierarchy",
+        "flow",
+        "process",
+        "structure",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q006-teaching.webp",
+    "publishedWebpSha256": "sha256:a0f94cdaf7356e8a7f17a78f855a8ac5f494b9e44007aa0169184dad44dc49c3",
+    "instructionalSummary": "板书先用存储层次树说明外存经I/O控制器和主存连接CPU，再沿光盘记录层、激光头、光驱控制器、接口、主存到CPU展示真实数据流；硬盘剖面把介质、驱动与控制封在一体，光盘与光驱则可装入或取出。底部以传、存、读写、显区分A至D，并把严格实体口径的B与宽泛教材口径的B和C汇入题目有歧义、不计分，最后给出不含可移除介质和独立长期保存两个重写判据。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "以当前题干、A至D选项和历史原答案B调用仓库 computeInputContentHash 复算得到 sha256:d185cefb1837e6dea422e8b060d0058efa757d89a1d4e8e9a24888642f123703，与不可变输入、作者分析和封存盲答声明完全一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "不可变输入、作者分析、封存盲答和本复核均为第006题，目录为q006；题型为单选，精确题干和选项顺序均与盲题命令输出一致。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者为 author:q006-storage-taxonomy-research，复核者为 reviewer:blind-q006-exact-fresh，角色前缀、身份和值均不同。答案B、medium置信度及歧义理由已在读取作者内容前固定；后续官方封存器仅对同一草稿注入输入承诺，重封前后正式盲答原始文件SHA-256均为 sha256:04f0268e5cc8874753f6e9e63d764250f682a2dba9682d76e92b9bd0a27ccb4a。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "optionAnalyses完整覆盖A串口、B硬盘、C光驱、D显示器。A按通信接口排除，B按自带非易失介质的完整存储设备确认，C同时记录严格实体口径下不成立与宽泛外存系统口径下可辩护，D按输出设备排除；没有把设备内部缓冲误当主功能。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "10个术语均包含definition、mechanism、boundary和relatedConcepts，完整覆盖存储器、存储层次、外存、存储介质、存储设备与系统、驱动器、硬盘、光盘与光驱、串口和显示器；另有12条关联知识点及口径边界。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "11条证据均有稳定evidenceId、目录内sourceId、HTTPS URL、页码或网页章节、短摘录、excerptSha256、retrievedAt、usageBoundary和supportsClaims；11/11摘录哈希复算一致。四份出版社PDF的本地二进制SHA-256均与来源目录登记一致，并已渲染核对物理第34、1、17、19、8、14、17、18页；其余三个网页来源也已按官方页面实时核对。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "evidence-02、03直接支持硬盘属于外存或数据存储设备；evidence-05、07与ISO evidence-10支持光盘介质和光驱实体边界；evidence-04、06直接证明正规教材存在把光驱组成或本体宽泛纳入外存的口径；evidence-08、09分别支持串口是接口、显示器是输出设备。题源线索evidence-00和标准元数据evidence-01均严格限界，没有冒充计分事实。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "6项conceptBindings均能在板书定位：寄存器至外存的层次阶梯、光盘记录层至CPU的数据流、光盘与空光驱的装入或取出关系、硬盘介质与驱动控制一体化剖面、A至D传存读写显主功能卡，以及严格B与宽泛B和C汇入疑义不计分的审计天平。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "generated-board使用ai-board-v1，正式prompt与工作草稿逐字一致。PNG源图和正式WebP均存在且同为1672×941、sRGB、无透明通道；实算哈希分别为 sha256:c38f14d413903e31c2ba99cd628721f35fb9f2a51b909514888f419ed566fda0 和 sha256:a0f94cdaf7356e8a7f17a78f855a8ac5f494b9e44007aa0169184dad44dc49c3，与分析登记完全一致。requiredStructures包含arrows及多种非箭头实质结构。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "源PNG与发布WebP视觉内容一致且在1672×941下文字、箭头和实体可读。图中0/1持续存在于光盘记录层和硬盘盘片，空光驱不保留用户数据；只读光驱为单向读取，刻录机才有反向写入；B以绿色稳定项呈现，C以黄色疑义项呈现，天平明确区分严格实体口径与宽泛教材口径，最终结论为题目有歧义和不计分，没有静默改成B+C。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "不可变输入的历史原答案和封存独立答案均为B；作者保留originalAnswer=B，但因B合理却不唯一而把proposedAnswer与gradingAnswer置为null、状态置为ambiguous。选项分析、推理、记忆提示和板书均保持B稳定成立、C在宽泛教材口径下可辩护，本复核据此使用answerComparison=ambiguous和gradingAnswer=null，没有静默批准B或改判C。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者把问题认定为题干分类层级不足，而不是已经确认的新答案；correction.required=false，originalAnswer=B，newAnswer与reason为null且evidenceIds为空，同时proposedAnswer和gradingAnswer均为null，符合疑义题保留历史答案但暂停计分的审计契约。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "作者分析、证据、提示词和资产记录均为纯文本或仓库相对路径，不含HTML标签、父目录跳转、密钥、Cookie、内部地址、仓库外绝对路径或个人敏感信息；证据URL均为HTTPS，教学图无品牌、水印、二维码或危险内容。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:bc09eb211ed1fcccb6b5a6260c416c23f3c70961c6390b4a90da4dfa37ed00e7",
+    "independentAnswerContentHash": "sha256:b28dc3ec112e6e9e2338772a1a882244b0b2e29a2215bfd7dba46c5314e584d9",
+    "reviewContentHash": "sha256:2080a0c987126f89888526366399f3e2b4a75bfc3867993ee6a4b2fd22542bf0",
+    "reviewedContentHash": "sha256:bc09eb211ed1fcccb6b5a6260c416c23f3c70961c6390b4a90da4dfa37ed00e7",
+    "adjudicationContentHash": "sha256:593813f03c1f1edb6ad01cf117cac51a507c8e2bcd0a2f0767383c35fa2cbc21"
+  },
+  "resolvedAt": "2026-07-14T07:08:30.2224752+08:00"
+}

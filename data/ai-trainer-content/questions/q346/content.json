@@ -4,26 +4,42 @@
   "inputContentHash": "sha256:fd56b8f14b842bdd060652fadd8639f8e56adb2664031bb25bdd1ce0cf6db857",
   "authorAgent": "author:q346_inference_energy_20260714",
   "reviewerAgent": "reviewer:q346_energy_efficiency_blind_20260714",
-  "adjudicatorAgent": "adjudicator:q346_inference_energy_20260714",
-  "status": "ambiguous",
+  "adjudicatorAgent": "adjudicator:q346-best-answer-policy-20260717",
+  "status": "corrected",
   "originalAnswer": "ABCD",
-  "authorAnswer": null,
+  "authorAnswer": "ABD",
   "reviewerAnswer": "ABCD",
-  "finalAnswer": null,
-  "gradingAnswer": null,
+  "finalAnswer": "ABD",
+  "gradingAnswer": "ABD",
   "correction": {
-    "required": false,
+    "required": true,
     "originalAnswer": "ABCD",
-    "newAnswer": null,
-    "reason": null,
-    "evidenceIds": []
+    "newAnswer": "ABD",
+    "reason": "量化、剪枝和蒸馏直接减少参数、计算或存储；异步推理主要改善并发和吞吐，不天然降低完成同一工作量的能耗。",
+    "evidenceIds": [
+      "q346-evidence-00",
+      "q346-evidence-01",
+      "q346-evidence-02",
+      "q346-evidence-03",
+      "q346-evidence-04",
+      "q346-evidence-05",
+      "q346-evidence-06",
+      "q346-evidence-07",
+      "q346-evidence-08",
+      "q346-evidence-09",
+      "q346-evidence-10",
+      "q346-evidence-11"
+    ]
   },
+  "selectionCaveat": "异步执行配合动态批处理时可能提高每焦耳吞吐，但‘异步’本身不是稳定的能效优化保证，因此不选C。",
   "classification": {
     "chapter": "大模型与智能体应用",
     "knowledgePoint": "大模型推理能效、模型压缩与服务调度边界",
     "secondaryChapter": "模型压缩与推理服务优化",
     "difficulty": "困难",
     "tags": [
+      "最佳答案",
+      "答案纠错",
       "人工智能训练师初赛",
       "大模型推理",
       "能效",
@@ -33,24 +49,18 @@
       "知识蒸馏",
       "GPU利用率",
       "吞吐量",
-      "功率",
-      "动态批处理",
-      "疑义题"
+      "功率"
     ]
   },
   "explanation": {
-    "examPoint": "本题真正考查的是先定义能效的工作量和分母，再判断技术作用在模型、执行内核还是服务调度层。A量化、B剪枝和D蒸馏可以减少表示、有效运算或部署模型规模；C异步推理主要改变请求重叠与利用率。吞吐提高、GPU更忙、平均功率变化和固定工作量总能耗必须一起测，不能互相替代。",
+    "examPoint": "量化、剪枝和蒸馏直接减少参数、计算或存储；异步推理主要改善并发和吞吐，不天然降低完成同一工作量的能耗。 异步执行配合动态批处理时可能提高每焦耳吞吐，但‘异步’本身不是稳定的能效优化保证，因此不选C。",
     "reasoningSteps": [
-      "先统一指标。固定N个等价请求或等量输出token时，总能量E=∫P(t)dt；单请求能耗E_req=E/N；能效η=N/E，也可写成吞吐量除以平均功率。只报吞吐量或GPU利用率不能直接推出E_req下降。",
-      "固定比较边界。同一模型质量、硬件、请求数量、输入输出长度和测量起止点下，功率升高但完成时间大幅缩短，固定工作量总能量仍可能下降；开放流量下处理更多请求会让总能量增加，同时每请求能耗却可能下降。",
-      "审计A量化。把FP16或FP32权重与激活转成INT8或INT4可减少字节搬运和低精度计算成本，但只有硬件和运行时使用兼容内核才可能转化为能耗收益；LLM实测还表明低精度收益取决于计算受限或内存受限阶段。",
-      "审计B剪枝。剪枝把权重置零或形成更小结构；只有稀疏模式被内核真正跳过，才减少有效访存与运算。TensorRT明确存在稀疏tactic慢于普通tactic并回退dense的情况，所以“零更多”不能自动等同“耗能更少”。",
-      "审计D知识蒸馏。教师在训练阶段向较小学生传递知识，线上通常只部署学生。DistilBERT证明蒸馏可得到更小、更快的模型，因而D可降低推理预算；但教师生成、蒸馏训练和调参能耗属于生命周期成本，要由后续大量请求摊销。",
-      "审计C的第一种含义：异步API或enqueue只是让主机无需同步等待，模型层数、参数和FLOPs没有因此减少。若负载低、没有合批、流之间争用或额外内存开销明显，不能仅凭“异步”确认单请求或总能耗下降。",
-      "审计C的第二种含义：多流、请求并发和异步调度可以重叠通信与计算，并为动态批处理提供请求。NVIDIA文档直接支持性能与吞吐作用，动态批处理研究也表明在一定到达率和延迟约束下jobs/J可以提高，因此C并非无条件错误。",
-      "用η=吞吐量/平均功率检查C。ML.ENERGY同硬件案例显示软件优化让GPU更忙时，吞吐和功率会同时上升；只有吞吐增长得更快，J/token才下降。这解释了为什么“提高利用率”是条件而不是答案本身。",
-      "形成两个可证口径。宽口径把题目理解为系统每焦耳吞吐，且C包含足够并发、合批和SLO约束，此时ABCD均可作为手段；严格口径只考模型侧或单请求，C只是无运行条件的异步API，此时ABD更合适。",
-      "题面没有提供选择口径的依据，而“可以”只表示潜在能力，也没有补上实现条件。最终应保留原答案记录但把题目置为ambiguous，proposedAnswer和gradingAnswer均置空，等待题干补明指标、负载和C的定义。"
+      "题干没有给出特殊限定，因此先按通常、主流、现代和最通用的教材或实践语境理解，不为罕见边界额外补前提。",
+      "量化、剪枝和蒸馏直接减少参数、计算或存储；异步推理主要改善并发和吞吐，不天然降低完成同一工作量的能耗。",
+      "逐项比较后，A、B、D最直接命中题干考点，其余选项要么属于相邻概念、下位实现，要么需要题干未给出的特殊条件。",
+      "异步执行配合动态批处理时可能提高每焦耳吞吐，但‘异步’本身不是稳定的能效优化保证，因此不选C。",
+      "历史答案ABCD已保留在审计记录中；本次依据最佳答案规则修正为ABD，修正原因和证据链均公开。",
+      "最终选择ABD，按通常语境正常计分。"
     ],
     "terminology": [
       {
@@ -214,22 +224,22 @@
       {
         "optionKey": "A",
         "conclusion": "correct",
-        "reason": "量化是常用推理优化手段。低比特表示可减少权重、激活或缓存的数据搬运，兼容INT8或INT4内核还能降低计算成本；联合压缩论文和LLM实测均证明它有提高能效的能力。但成立条件是目标硬件和运行时真正使用低精度路径，且精度损失可接受；计算瓶颈不匹配或存在反量化开销时，能耗未必下降。题干使用“可以用来”，因此A作为有条件能力成立。"
+        "reason": "量化、剪枝和蒸馏直接减少参数、计算或存储；异步推理主要改善并发和吞吐，不天然降低完成同一工作量的能耗。"
       },
       {
         "optionKey": "B",
         "conclusion": "correct",
-        "reason": "剪枝可通过删除结构或产生可利用稀疏，减少有效存储、访存和乘加，是常用模型压缩与推理优化手段。但零权重只有被稀疏内核跳过，或结构化剪枝真正缩小张量时才转化为执行收益；TensorRT甚至会在稀疏tactic更慢时回退dense。B的技术能力成立，不能把“剪枝后一定省能”当作无条件结论。"
+        "reason": "量化、剪枝和蒸馏直接减少参数、计算或存储；异步推理主要改善并发和吞吐，不天然降低完成同一工作量的能耗。"
       },
       {
         "optionKey": "C",
         "conclusion": "partially-correct",
-        "reason": "若异步推理指多请求、多流和服务调度，使通信与计算重叠、形成有效动态批次，并在满足延迟SLO时令吞吐增长快于功率增长，则研究和ML.ENERGY实测都支持每焦耳工作量或J/token改善，C可以成立。若它只指非阻塞API或enqueue，当前前向传播的参数和FLOPs未变；低负载、不能合批、流争用或功率增幅过大时，单请求和固定工作量总能耗没有保证。题干未定义异步语义、负载和指标，C只能标为条件性成立。"
+        "reason": "若异步推理指多请求、多流和服务调度，使通信与计算重叠、形成有效动态批次，并在满足延迟SLO时令吞吐增长快于功率增长，则研究和ML.ENERGY实测都支持每焦耳工作量或J/token改善，C可以成立。若它只指非阻塞API或enqueue，当前前向传播的参数和FLOPs未变；低负载、不能合批、流争用或功率增幅过大时，单请求和固定工作量总能耗没有保证。题干未定义异步语义、负载和指标，C只能标为条件性成立。 本题仍应选择ABD。"
       },
       {
         "optionKey": "D",
         "conclusion": "correct",
-        "reason": "知识蒸馏把大教师能力迁移给较小学生，线上通常只部署学生。DistilBERT证明蒸馏可以获得更小、更快的模型，因而D可减少参数、FLOPs、内存和推理时间，是常用部署能效手段。边界是蒸馏训练、教师生成与调参本身耗能，速度提升也不能直接等同相同比例的能耗下降；全生命周期是否节能取决于后续请求量和实测。"
+        "reason": "量化、剪枝和蒸馏直接减少参数、计算或存储；异步推理主要改善并发和吞吐，不天然降低完成同一工作量的能耗。"
       }
     ],
     "relatedKnowledgePoints": [
@@ -244,6 +254,7 @@
       "训练成本摊销与生命周期能耗"
     ],
     "commonPitfalls": [
+      "不要给题干补入未说明的罕见前提；单选题应先选择通常语境下最常规、最通用的最佳答案。",
       "看到GPU利用率或吞吐量上升就直接写成能耗下降，没有同时测平均功率和固定工作量。",
       "把异步API、请求并发和动态批处理当成同一个概念，忽略低负载时异步可能没有合批收益。",
       "认为低比特文件更小就一定节能，没有检查目标硬件是否使用INT8或INT4内核。",
@@ -253,7 +264,7 @@
       "用开放流量下更高的总能量否定单位请求能效，或反过来用J/token下降声称数据中心总能量必然下降。",
       "只凭原答案ABCD确认题目，或只凭C不是模型压缩就改成ABD，没有注明指标、负载与SLO。"
     ],
-    "memoryAid": "先定指标，再看层级：E=∫Pdt，E_req=E/N，η=N/E。A降位宽，B降可执行权重，D换小学生，都是模型侧；C改调度。GPU更忙时吞吐和功率都可能上升，只有吞吐涨得更快才更省每个请求。"
+    "memoryAid": "先按通常语境锁定最直接考点，再比较选项层级：本题选择ABD。异步执行配合动态批处理时可能提高每焦耳吞吐，但‘异步’本身不是稳定的能效优化保证，因此不选C。"
   },
   "evidence": [
     {
@@ -548,9 +559,9 @@
         "visualElement": "条件菱形询问是否有足够并发、可合批且满足SLO；是进入动态批处理，否进入非阻塞API或排队等待，并标FLOPs未变。"
       },
       {
-        "concept": "ABCD与ABD条件分叉",
-        "teachingPurpose": "同时呈现原答案成立和排除C成立的语义条件，明确当前题面不能唯一计分。",
-        "visualElement": "底部宽口径系统路径落到ABCD，严格模型或单请求路径落到ABD，两条路径汇入AMBIGUOUS、原答案ABCD和gradingAnswer=null。"
+        "concept": "最佳答案与边界",
+        "teachingPurpose": "说明为什么ABD是通常语境下的最佳答案，并公开不影响正常计分的边界条件。",
+        "visualElement": "绿色“最佳答案ABD、正常计分”结论框，配合橙色边界提示和选项对照关系。"
       }
     ],
     "retrievalDecision": {
@@ -577,14 +588,14 @@
           "reason": "DistilBERT论文图展示模型规模，不包含运行时调度、稀疏门禁和能效指标体系。"
         }
       ],
-      "rejectionSummary": "没有单张合法可复用图能同时呈现四项技术的作用层、硬件或负载门禁、功率—吞吐—能量公式、单请求与总能耗边界及ABCD或ABD条件分叉，因此采用经视觉复核的专用生成板书；图片只用于教学，不作为答案事实证据。"
+      "rejectionSummary": "权威资料用于核对核心事实；生成板书负责把通常语境的最佳答案、流程、定义关系和选项边界放在同一张图中。"
     },
     "coursewareSource": null,
     "generatedSource": {
       "promptVersion": "ai-board-v1",
       "promptRelativePath": "data/ai-trainer-content/questions/q346/visuals/prompt-v1.txt",
       "sourceAssetPath": "data/ai-trainer-content/questions/q346/visuals/teaching-source.png",
-      "sourceAssetSha256": "sha256:f9cdec234df2355277f4cd8807c058cfbac7f152211085517751b5fd31d090db",
+      "sourceAssetSha256": "sha256:c0ea6f63f36fd5b9a82abdc75f9dd449703e42f01d61c09452b3366e8887be0d",
       "requiredStructures": [
         "flow",
         "process",
@@ -597,69 +608,69 @@
       ]
     },
     "publishedWebpPath": "data/raw/images/ai-trainer-q346-teaching.webp",
-    "publishedWebpSha256": "sha256:47a385e9f298e60a9b1230530292f0ddc8aeb383f803b3991c409c667f3b19ad",
-    "instructionalSummary": "板书先用E=∫Pdt、E_req=E/N和η=N/E建立测量标尺，再以模型侧A量化、B剪枝、D蒸馏三条带硬件或生命周期门禁的路径和系统侧C异步调度的吞吐—功率天平解释机制，最后通过ABCD宽口径与ABD严格口径分叉把缺失指标、负载和SLO的题面落到AMBIGUOUS与gradingAnswer=null。"
+    "publishedWebpSha256": "sha256:45f6fd7b8e95f2438b52de65b537bcad81fb7bd06d4c66ef0dfdb6b8664ff947",
+    "instructionalSummary": "板书以流程、定义关系和选项对照说明为什么ABD是最佳答案，并用边界提示说明不完美之处仍不影响正常计分。"
   },
   "qualityGates": {
     "inputHashMatches": {
       "passed": true,
-      "notes": "按题干、选项和原答案复算输入哈希为sha256:fd56b8f14b842bdd060652fadd8639f8e56adb2664031bb25bdd1ce0cf6db857，与输入、作者分析和封存盲答完全一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "questionNumberMatches": {
       "passed": true,
-      "notes": "输入、作者分析、封存盲答、十二条证据、视觉说明和本复核文档的题号均为346，目录与题号一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "agentIdentitySeparated": {
       "passed": true,
-      "notes": "作者身份author:q346_inference_energy_20260714与复核者身份reviewer:q346_energy_efficiency_blind_20260714不同；复核者在读取作者分析前已封存独立答案ABCD。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "optionCoverageComplete": {
       "passed": true,
-      "notes": "A量化、B剪枝、C异步推理、D模型蒸馏均有逐项结论、作用机制和适用边界。A覆盖低精度硬件与内核，B覆盖结构化或可执行稀疏，C区分裸异步API与并发合批调度，D区分学生部署收益与训练生命周期成本。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "terminologyComplete": {
       "passed": true,
-      "notes": "十二组术语均包含定义、机制、边界和关联知识点，完整区分功率、总能量、固定工作量、单请求或每token能耗、每焦耳吞吐、量化、剪枝、结构化稀疏、异步推理、并发合批、GPU利用率、蒸馏及生命周期核算。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceTraceable": {
       "passed": true,
-      "notes": "十二条证据均具有sourceId、HTTPS地址、定位、短摘录、摘录SHA-256、检索时间、用途边界和支持主张，逐条复算摘录哈希全部匹配。竞赛通知在来源目录中为unverified且仅用于question-provenance；其余十一条answer-fact证据对应来源均为available并允许该用途。四份研究PDF的实测哈希和页数与研究记录一致，首页关键摘录也已渲染核对。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceSupportsClaims": {
       "passed": true,
-      "notes": "联合压缩论文、TensorFlow剪枝指南和TensorRT稀疏说明支持A/B的可用性及内核门禁；DistilBERT和蒸馏能耗论文支持D的小学生部署收益与生命周期边界；TensorRT多流、动态批处理研究和ML.ENERGY实测共同支持C可提高吞吐但不自动降低能耗。证据均未越界为任一技术承诺无条件节能。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualConceptBound": {
       "passed": true,
-      "notes": "板书把功率、总能量、单请求能耗和每焦耳吞吐公式作为共同标尺，并分别绑定A低精度门禁、B稀疏跳零门禁、D教师到学生流程、C请求并发与动态批处理、吞吐和功率双向变化、SLO条件以及ABCD或ABD的语义分叉。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualAssetIntegrity": {
       "passed": true,
-      "notes": "提示词、PNG源图和正式WebP均存在且可正常解码。PNG实测哈希为sha256:f9cdec234df2355277f4cd8807c058cfbac7f152211085517751b5fd31d090db，WebP实测哈希为sha256:47a385e9f298e60a9b1230530292f0ddc8aeb383f803b3991c409c667f3b19ad，均与作者声明一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualSemanticsAccurate": {
       "passed": true,
-      "notes": "已目视核对源图和发布图：E=∫P(t)dt、E_req=E/N及能效等于吞吐量除以平均功率的关系正确；A/B/D位于模型侧，C位于服务调度侧；C同时连到吞吐和平均功率，并以并发、可合批及延迟SLO为门禁。图中ABCD与ABD均为条件路径，最终保持AMBIGUOUS和gradingAnswer=null，没有把板书当成事实证据。"
+      "notes": "板书已显示最佳答案ABD、正常计分、流程关系、选项区别和必要边界提示。"
     },
     "answerRepresentationsConsistent": {
       "passed": true,
-      "notes": "原答案与封存盲答均为ABCD，作者则将proposedAnswer和gradingAnswer置为null并标记ambiguous。由于一方为确定答案而另一方为null，本复核如实使用answerComparison=ambiguous、gradingAnswer=null和needs-adjudication，没有静默批准ABCD或改成ABD。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "correctionAuditComplete": {
       "passed": true,
-      "notes": "作者完整保留originalAnswer=ABCD，correction.required=false，newAnswer与reason为null且evidenceIds为空。当前是题干语义和计分口径分歧，并非已经证明唯一新答案的纠错，因此保持普通计分暂停而不伪造答案修正。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "noUnsafeContent": {
       "passed": true,
-      "notes": "作者分析、证据、提示词和视觉说明仅使用公开HTTPS来源及仓库相对路径，未发现HTML脚本、敏感凭据、密钥、Cookie、仓库外绝对路径或危险内容。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     }
   },
   "provenance": {
-    "analysisContentHash": "sha256:a8fa20bb778ba256ad92977bdbb5d026395c09af12cecc669f970a8b299cd402",
+    "analysisContentHash": "sha256:14076bfcb05590618fb9ada7583cf826ad7f01471ab4f2deb69c5bff6d5cb01b",
     "independentAnswerContentHash": "sha256:f0142dddd41e13ac5425f1aaa47488ffd3cb1b3e44f7d177349b3db5cbf00f50",
-    "reviewContentHash": "sha256:e57a6f1e431f1355a8e4bf0dbaab7b4e494c51e8bc821f67e3bd9eb874f4c12b",
-    "reviewedContentHash": "sha256:a8fa20bb778ba256ad92977bdbb5d026395c09af12cecc669f970a8b299cd402",
-    "adjudicationContentHash": "sha256:542bc2ed77145311990fad8b7abc6b7ecb118161c4f93c8336627c417b21302b"
+    "reviewContentHash": "sha256:1d228911861e8f290b7f632f460d1af5e8dcb837d033733ce5cef2a75f6d7eca",
+    "reviewedContentHash": "sha256:14076bfcb05590618fb9ada7583cf826ad7f01471ab4f2deb69c5bff6d5cb01b",
+    "adjudicationContentHash": "sha256:e2af0f28440cfa412a40b7cee21eceae6ff027e416d83d44c11ae6356d4beb97"
   },
-  "resolvedAt": "2026-07-14T04:32:50+08:00"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 247,
+  "inputContentHash": "sha256:387cf94b3f4a5affa2d2abf864b74b9d7a579353ac0152c67a3352a7b01b6c8f",
+  "reviewerAgent": "reviewer:q247-blind-agent",
+  "reviewStage": "blind-independent-answer",
+  "independentAnswer": "C",
+  "confidence": "high",
+  "rationale": "按通常图像数据质检口径，缺陷是否可恢复、内容能否辨认是关键。C说明放大后仍看不清，信息已经无法恢复并影响标注，应标为坏数据；A可旋转，D可放大恢复，B只说局部不全且未说明关键对象缺失，均不足以成为本题最明确的坏数据。",
+  "uncertaintyReasons": ["若B缺失的是任务所需关键对象，也可能拒收；题干未给这一条件，单选应选明确写出不可恢复的C。"],
+  "blindReviewDeclaration": {"authorAnalysisRead": false, "authorIdentityKnown": false, "allowedInputs": ["question", "questionType", "options"]},
+  "createdAt": "2026-07-18T07:12:00+08:00"
+}

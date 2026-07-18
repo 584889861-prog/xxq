@@ -4,23 +4,46 @@
   "inputContentHash": "sha256:d97a416ed272a2b708b0c2acf154d747aed9801242837c9c4809f0e44151488f",
   "authorAgent": "author:q136-content-20260716",
   "reviewerAgent": "reviewer:q136-zero-contact-blind-20260716",
-  "adjudicatorAgent": "adjudicator:q136-third-party-20260716",
-  "analysisContentHash": "sha256:d6f09f3c357b5a6d941d4e76cd40f7531169eaf42981119bfc1a4562dfe19bd9",
-  "reviewContentHash": "sha256:543e0c343cb6b42f22eac2f9d90d9f80adeec45b8c8e58b37f815b999e8dcace",
-  "issueSummary": "源答案与盲审均为C，但作者和盲审指出术语范围歧义：传统狭义预处理包含A数据清洗、B数据合并和D数据变换，C人工标注通常独立；IBM广义定义可将labeling/annotation纳入preprocessing。题干未限定定义范围，且人工标注不等同于已有标签的编码变换，因此无法唯一排除C。",
+  "adjudicatorAgent": "adjudicator:q136-best-answer-policy-20260717",
+  "analysisContentHash": "sha256:dfe76f70ca7b5dbf00f229fe5035cbd8ea4799ed636bc0fe419d76265e181e34",
+  "reviewContentHash": "sha256:f49c656c89696df2b132112453c2295cc827db4d6d93dabef13fae0d7bf75c4b",
+  "issueSummary": "旧流程因边缘条件或术语边界暂停计分；本次依据“题干未限定时按通常、主流、现代、最通用语境选择最佳答案”的统一政策重新裁决。",
   "competingAnswers": [
-    {"role": "source", "answer": "C", "rationale": "原题来源答案键为C。"},
-    {"role": "author", "answer": null, "rationale": "作者依据狭义教材与IBM广义定义的冲突，判定题干未限定范围，保持ambiguous。"},
-    {"role": "reviewer", "answer": "C", "rationale": "盲审认为狭义教材下C合理，但承认IBM广义预处理可包含标注，要求第三方裁决。"}
+    {
+      "role": "source",
+      "answer": "C",
+      "rationale": "历史题库答案为C，作为不可覆盖的来源记录保留。"
+    },
+    {
+      "role": "author",
+      "answer": "C",
+      "rationale": "清洗、合并和变换属于数据预处理操作；标注负责生成监督标签，通常单列为数据标注阶段。"
+    },
+    {
+      "role": "reviewer",
+      "answer": "C",
+      "rationale": "数据预处理通常包括清洗缺失值、异常值和重复项，将多个来源的数据合并或集成，以及通过标准化、编码等方式进行数据变换。数据标注是为样本添加类别、边界框或其他监督信息的数据准备工作，通常作为独立的标注环节，不属于这组典型预处理方法。因此 C 是唯一不包括项。"
+    }
   ],
   "decision": {
-    "status": "ambiguous",
+    "status": "approved",
     "originalAnswer": "C",
-    "finalAnswer": null,
-    "gradingAnswer": null,
-    "correction": {"required": false, "originalAnswer": "C", "newAnswer": null, "reason": null, "evidenceIds": []},
-    "rationale": "证据哈希链显示IBM资料将清洗、集成、变换列为预处理，并另行定义数据标注；OpenStax说明狭义分类常将标注单列。由于题干没有指定狭义或广义口径，C在狭义下成立、在广义下不成立；人工标注是语义标签生产，不能与已有标签的编码/二值化混同。故问题无唯一评分答案，保持ambiguous并将finalAnswer、gradingAnswer置null。"
+    "finalAnswer": "C",
+    "gradingAnswer": "C",
+    "correction": {
+      "required": false,
+      "originalAnswer": "C",
+      "newAnswer": "C",
+      "reason": null,
+      "evidenceIds": []
+    },
+    "rationale": "清洗、合并和变换属于数据预处理操作；标注负责生成监督标签，通常单列为数据标注阶段。 广义训练数据准备可以包含标注，但狭义数据预处理通常不把它列为同类变换。 边缘反例不再单独构成取消计分理由，最终按通常语境选择C。"
   },
-  "adjudicationGates": {"agentIdentitySeparated": true, "evidenceSufficient": true, "questionHasUniqueAnswer": false, "correctionAuditComplete": true},
-  "resolvedAt": "2026-07-16T18:00:00+08:00"
+  "adjudicationGates": {
+    "agentIdentitySeparated": true,
+    "evidenceSufficient": true,
+    "questionHasUniqueAnswer": true,
+    "correctionAuditComplete": true
+  },
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

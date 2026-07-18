@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 236,
+  "inputContentHash": "sha256:b180ae19df9f986afca1d2e155d054499dd2c517ec35e5dd16c99849d084be47",
+  "authorAgent": "author:q236-cortana-microsoft",
+  "classification": {
+    "chapter": "智能语音与人机交互",
+    "knowledgePoint": "Cortana产品归属与语音助手架构",
+    "secondaryChapter": "Siri、Alexa、Cortana与天猫精灵品牌配对",
+    "difficulty": "容易",
+    "tags": ["Cortana", "微软", "语音助手", "ASR", "NLU", "对话管理", "品牌配对"]
+  },
+  "answerDecision": {
+    "originalAnswer": "C",
+    "proposedAnswer": "C",
+    "gradingAnswer": "C",
+    "status": "confirmed",
+    "reason": "微软在2014年Build相关发布中随Windows Phone 8.1介绍Cortana个人数字助理，微软研究院也公开说明了其语音识别、自然语言处理、对话建模和语音生成技术。因此C微软是唯一正确答案。",
+    "selectionCaveat": "Cortana后来逐步停止面向消费者的原独立产品形态，但产品生命周期变化不会改变推出方。题目问‘谁推出’，应按历史归属作答，而不是按当前可用性改答案。",
+    "correction": {"required": false, "originalAnswer": "C", "newAnswer": "C", "reason": null, "evidenceIds": []}
+  },
+  "explanation": {
+    "examPoint": "先做品牌一一配对：Siri—苹果、Alexa—亚马逊、Cortana—微软；再理解语音助手由多个AI模块与业务服务组成。",
+    "reasoningSteps": [
+      "微软官方2014年发布资料把Cortana称为Windows Phone的个人数字助理，并与Windows Phone 8.1一同介绍。",
+      "因此题干中的推出方直接对应C微软，不需要根据名称发音、手机品牌或助手当前状态进行猜测。",
+      "A苹果的代表性语音助手是Siri，B亚马逊的是Alexa，D阿里巴巴有天猫精灵等语音助手产品，三者都不是Cortana。",
+      "Cortana接收用户语音后通常经历唤醒、ASR、NLU、对话管理、服务调用、NLG和TTS，形成从‘听到’到‘理解、执行、回复’的闭环。",
+      "微软研究院公开列出的基础技术包括语音识别、语义/自然语言处理、人机对话建模和口语生成，与上述模块边界一致。",
+      "即使后续服务被调整或停止，‘由微软推出’是稳定历史事实，故答案仍为C。"
+    ],
+    "terminology": [
+      {
+        "term": "个人数字助理",
+        "definition": "通过自然语言接受请求、管理上下文并调用信息或设备服务来帮助用户完成任务的软件系统。",
+        "mechanism": "把语音或文本输入转换为结构化意图，经对话策略选择动作，调用搜索、日历、提醒等服务后生成回复。",
+        "boundary": "数字助理不是单一模型，也不保证所有请求都能离线或完全自动完成。",
+        "relatedConcepts": ["语音助手", "对话系统", "工具调用", "上下文管理"]
+      },
+      {
+        "term": "对话管理（DM）",
+        "definition": "根据当前意图、槽位、上下文和系统状态决定下一步提问、执行或回复动作的模块。",
+        "mechanism": "维护对话状态，应用规则、策略模型或大模型编排，选择补充信息、调用服务或结束任务。",
+        "boundary": "对话管理决定动作，不等同于ASR听写或TTS发声；错误可能来自任一上游和下游模块。",
+        "relatedConcepts": ["对话状态", "策略", "槽位", "多轮对话"]
+      },
+      {
+        "term": "服务调用",
+        "definition": "把理解后的用户意图映射为搜索、日历、提醒、通信或其他外部系统操作。",
+        "mechanism": "系统将意图和参数转换为API请求，接收结构化结果并交给回复模块。",
+        "boundary": "语言理解正确不保证服务调用成功，还需处理权限、网络、参数校验和失败恢复。",
+        "relatedConcepts": ["API", "权限", "工具使用", "错误处理"]
+      },
+      {
+        "term": "NLG（自然语言生成）",
+        "definition": "把结构化结果、对话动作或知识组织成自然语言回复的技术。",
+        "mechanism": "可用模板、统计模型或生成模型选择内容并形成句子，再交由TTS转换为语音。",
+        "boundary": "NLG生成文字内容，TTS生成声音；两者在产品中常串联但职责不同。",
+        "relatedConcepts": ["回复模板", "生成模型", "内容规划", "TTS"]
+      },
+      {
+        "term": "语音助手技术栈",
+        "definition": "由唤醒、ASR、NLU、对话管理、服务编排、NLG和TTS等组件构成的系统链。",
+        "mechanism": "各组件把连续音频逐步转换为文字、含义、动作和回复，系统用上下文与反馈连接多轮交互。",
+        "boundary": "现代端到端或大模型方案可能合并部分模块，但听、懂、做、说的功能边界仍有助于定位问题。",
+        "relatedConcepts": ["ASR", "NLU", "DM", "NLG", "TTS"]
+      }
+    ],
+    "optionAnalyses": [
+      {"optionKey": "A", "conclusion": "incorrect", "reason": "苹果推出的代表性个人语音助手是Siri，不是Cortana。"},
+      {"optionKey": "B", "conclusion": "incorrect", "reason": "亚马逊的代表性语音助手是Alexa，不是Cortana。"},
+      {"optionKey": "C", "conclusion": "correct", "reason": "微软官方在Windows Phone 8.1发布背景中介绍了Cortana个人数字助理。"},
+      {"optionKey": "D", "conclusion": "incorrect", "reason": "阿里巴巴拥有天猫精灵等语音助手产品，但Cortana不属于阿里巴巴。"}
+    ],
+    "relatedKnowledgePoints": ["Windows Phone 8.1", "Bing", "语音唤醒", "自动语音识别", "自然语言理解", "意图与槽位", "对话管理", "服务调用", "自然语言生成", "语音合成"],
+    "commonPitfalls": [
+      "把Cortana后来的停用状态误当成其从未由微软推出。",
+      "只记‘都是语音助手’，混淆Siri、Alexa和Cortana的厂商归属。",
+      "把语音助手等同于ASR，忽略理解、对话、服务调用与回复生成。",
+      "混淆NLG和TTS：一个组织语言内容，一个生成声音波形。",
+      "认为品牌归属会因底层使用第三方服务或合作伙伴而改变。"
+    ],
+    "memoryAid": "Siri看苹果，Alexa看亚马逊，Cortana看微软。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q236-evidence-01",
+      "sourceId": "microsoft-cortana-launch-q236",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://blogs.microsoft.com/blog/2014/04/02/microsoft-unveils-updates-to-windows-and-windows-phone-at-build-2014/",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "Meet Cortana and check out the Windows Phone 8.1 update"},
+      "excerpt": "Windows Phone Vice President Joe Belfiore kicked off the morning with an introduction of Windows Phone 8.1, and Cortana, the personal digital assistant for Windows Phone.",
+      "excerptSha256": "sha256:4b9ca4b777556bd75e48ad001f39e8d6269d59d61dd12663f92c839971c3d5c6",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T06:10:00+08:00",
+      "usageBoundary": "微软一手发布资料用于确认产品归属和首发背景，不用于证明当前服务可用性。",
+      "supportsClaims": ["Cortana由微软推出", "Cortana最初与Windows Phone 8.1关联"]
+    },
+    {
+      "evidenceId": "q236-evidence-02",
+      "sourceId": "microsoft-cortana-research-q236",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://blogs.microsoft.com/blog/2014/04/18/go-behind-the-scenes-of-cortana-with-microsoft-research/",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "Base technologies for a virtual personal assistant"},
+      "excerpt": "The base technologies for a virtual personal assistant include speech recognition, semantic/natural language processing, dialogue modeling between human and machines, and spoken-language generation.",
+      "excerptSha256": "sha256:d2e019b31e2bbb18b3bfdef616a95c950eed69d6c93f1744a00ef2ccd604a3c9",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T06:10:00+08:00",
+      "usageBoundary": "2014年官方技术文章用于解释功能模块；现代实现可能合并模块或使用不同模型。",
+      "supportsClaims": ["语音助手包含语音识别", "语音助手包含NLP、对话建模与口语生成"]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {"concept": "Cortana产品归属", "teachingPurpose": "把稳定历史事实与后续停用状态分开。", "visualElement": "左侧2014 Build、Windows Phone 8.1、后续转型与停止独立形态的时间线。"},
+      {"concept": "语音助手工作流", "teachingPurpose": "理解Cortana不是一个简单语音识别模型。", "visualElement": "唤醒→麦克风→ASR→NLU→对话管理→搜索/日历/提醒→NLG+TTS→用户的主流程。"},
+      {"concept": "意图与槽位", "teachingPurpose": "用提醒例子把自然语言映射为可执行参数。", "visualElement": "‘提醒我明早九点开会’拆成意图、时间、事项并写入提醒的示例框。"},
+      {"concept": "四品牌配对", "teachingPurpose": "一眼区分A/B/C/D，避免语音助手厂商混淆。", "visualElement": "右侧Siri—苹果、Alexa—亚马逊、Cortana—微软、天猫精灵—阿里巴巴配对卡。"}
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {"sourceUrl": "https://blogs.microsoft.com/blog/2014/04/02/microsoft-unveils-updates-to-windows-and-windows-phone-at-build-2014/", "decision": "rejected", "reason": "发布文章能确认归属，却没有完整语音助手流程、提醒示例和四品牌教学对比。"},
+        {"sourceUrl": "https://blogs.microsoft.com/blog/2014/04/18/go-behind-the-scenes-of-cortana-with-microsoft-research/", "decision": "rejected", "reason": "技术文章列出模块但没有可直接用于刷题的流程图和选项映射。"}
+      ],
+      "rejectionSummary": "微软两篇一手资料承担品牌归属与技术模块证据，另生成产品时间线、完整交互链和四品牌配对的原创板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q236/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q236/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:0651ecddfa961290717f3878843d66fd992d1c2b3c95f9750cc664a580938ad8",
+      "requiredStructures": ["flow", "process", "comparison", "hierarchy", "entities", "data-relationship", "relationships", "arrows"]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q236-teaching.webp",
+    "publishedWebpSha256": "sha256:9f9cfb56ecd5b356e9337b2ca8485f1105a8f921a1ac7d880521e6dcac34ee3f",
+    "instructionalSummary": "用微软产品时间线、语音助手技术链、提醒意图示例和四品牌配对说明C为唯一答案。"
+  },
+  "createdAt": "2026-07-18T06:25:00+08:00"
+}

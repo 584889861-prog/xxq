@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 250,
+  "inputContentHash": "sha256:ec5784c7b963832e507378e8e603d42c2e086b9368a8f919d56f2cecf62ec0de",
+  "authorAgent": "author:q250-ai-commercial-value",
+  "classification": {
+    "chapter": "人工智能行业应用",
+    "knowledgePoint": "人工智能商业价值的行业场景与估算口径",
+    "secondaryChapter": "金融、零售、医疗和汽车行业价值分析",
+    "difficulty": "中等",
+    "tags": ["商业价值", "降本增益", "金融科技", "智慧零售", "智慧医疗", "自动驾驶", "智能投顾", "预测口径"]
+  },
+  "answerDecision": {
+    "originalAnswer": "A",
+    "proposedAnswer": "A",
+    "gradingAnswer": "A",
+    "status": "confirmed",
+    "reason": "本题四组金额来自同一份白皮书。B零售4200亿元、C医疗4000亿元、D汽车5000亿元均与报告相符；A虽然保留了金融6000亿元金额，却把报告中的“风险控制、资产配置、智能投顾”替换为“风险评估、资产配置、智能交易”，因此A是不正确项。",
+    "selectionCaveat": "风险评估和智能交易都是现实金融AI场景，不能说技术本身错误；本题考查给定白皮书的具体场景—金额对应关系，A是不精确改写后的最佳错误项。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "A",
+      "newAnswer": "A",
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "商业价值题不能只对金额，还要同时核对行业、应用场景、价值类型和预测时间；任一维度被替换，都可能使整项不符合原报告。",
+    "reasoningSteps": [
+      "先识别四个选项共享同一报告口径：它们不是当前营收统计，而是2017年白皮书对2030年前后商业价值的估算。",
+      "建立四维核对表：行业对象、AI应用场景、金额、价值类型。",
+      "B的推荐系统和市场预测对应零售销量提升与库存成本下降，金额为约4200亿元降本与增益。",
+      "C的药物研发、疾病诊断辅助和疾病监护辅助对应医疗效率提升，金额为约4000亿元降本。",
+      "D的自动驾驶技术突破对应汽车行业约5000亿元价值增益。",
+      "A的6000亿元金额和资产配置保留正确，但把“风险控制、智能投顾”改写成“风险评估、智能交易”，破坏了报告的原始场景组合。",
+      "因此在给定选项中选择A；结论不是否认风险评估或智能交易，而是指出A与命题来源不一致。"
+    ],
+    "terminology": [
+      {
+        "term": "商业价值估算",
+        "definition": "依据市场规模、渗透率、效率改善或新增收入等假设，对技术未来可能产生的经济影响进行量化。",
+        "mechanism": "先定义基准情景，再估计AI采用率及单位成本或收入变化，汇总为行业级降本和增益。",
+        "boundary": "估算值依赖年份、假设和统计范围，不等于已经实现的收入、利润或当前市场规模。",
+        "relatedConcepts": ["情景分析", "渗透率", "基准情景", "预测误差"]
+      },
+      {
+        "term": "降本",
+        "definition": "通过自动化、预测或辅助决策减少人力、时间、库存、研发失败和运营损耗等成本。",
+        "mechanism": "AI提高流程效率或预测准确率，使相同产出需要更少资源，或降低错误与失败概率。",
+        "boundary": "成本下降不等同于收入增加；部署、数据治理和模型维护本身也会产生新成本。",
+        "relatedConcepts": ["效率提升", "自动化", "库存优化", "总拥有成本"]
+      },
+      {
+        "term": "价值增益",
+        "definition": "AI通过新增产品、提高销量、提升转化率或创造新服务带来的额外经济价值。",
+        "mechanism": "更好的推荐、产品能力或用户体验扩大需求，形成新增收入、利润或消费者剩余。",
+        "boundary": "价值增益与企业可确认收入不是同一指标，报告可能同时计算社会与产业价值。",
+        "relatedConcepts": ["收入增长", "转化率", "新商业模式", "经济增加值"]
+      },
+      {
+        "term": "风险控制",
+        "definition": "识别、衡量并采取规则或模型措施，把信用、欺诈、市场和操作风险控制在可接受范围。",
+        "mechanism": "模型根据历史与实时特征进行评分、预警、额度调整或交易拦截，并由治理流程持续监测。",
+        "boundary": "风险评估是风险控制中的识别和量化环节之一，二者相关但不完全同义。",
+        "relatedConcepts": ["信用评分", "反欺诈", "风险评估", "模型风险"]
+      },
+      {
+        "term": "资产配置",
+        "definition": "根据收益目标、风险承受能力和期限，在股票、债券、现金等资产类别间分配资金。",
+        "mechanism": "系统结合预期收益、相关性、约束和客户画像进行组合优化，并按市场变化再平衡。",
+        "boundary": "资产配置决定组合结构，不等于自动执行高频或方向性交易。",
+        "relatedConcepts": ["投资组合", "风险收益", "再平衡", "组合优化"]
+      },
+      {
+        "term": "智能投顾",
+        "definition": "利用算法完成客户风险测评、组合建议、资产配置和持续再平衡的投资顾问服务。",
+        "mechanism": "客户画像进入组合模型，生成与风险等级匹配的配置方案，并根据规则或市场变化调整。",
+        "boundary": "智能投顾强调面向客户的组合建议与管理；智能交易更强调订单决策和执行。",
+        "relatedConcepts": ["机器人投顾", "客户画像", "适当性", "组合再平衡"]
+      },
+      {
+        "term": "智能交易",
+        "definition": "利用算法或模型生成交易信号、选择执行时机并自动或半自动完成订单的交易方式。",
+        "mechanism": "模型处理行情、基本面或另类数据形成信号，执行系统再依据流动性和风险约束下单。",
+        "boundary": "它是现实金融AI应用，但不是本题白皮书金融价值段落所列的“智能投顾”原词。",
+        "relatedConcepts": ["算法交易", "交易信号", "订单执行", "量化投资"]
+      },
+      {
+        "term": "推荐系统",
+        "definition": "根据用户、商品和上下文数据预测偏好并排序候选内容或商品的系统。",
+        "mechanism": "召回候选后由协同过滤、内容模型或深度模型打分排序，提高相关性和购买转化。",
+        "boundary": "推荐提升销量是概率性效果，仍受价格、供给、展示位置和用户体验影响。",
+        "relatedConcepts": ["召回", "排序", "转化率", "个性化"]
+      },
+      {
+        "term": "市场预测",
+        "definition": "利用历史销量、价格、促销、季节和外部因素预测未来需求或市场变化。",
+        "mechanism": "时间序列或机器学习模型输出需求分布，支持补货、库存和供应链计划。",
+        "boundary": "预测不能消除需求不确定性；突发事件和数据漂移会降低准确率。",
+        "relatedConcepts": ["需求预测", "库存优化", "时间序列", "安全库存"]
+      },
+      {
+        "term": "辅助诊断",
+        "definition": "AI分析影像、检验或病历信息，为医务人员提供候选判断、风险提示或优先级建议。",
+        "mechanism": "模型提取特征并输出分类、检测或风险分数，临床人员结合完整信息作最终判断。",
+        "boundary": "“辅助”不等于替代医生，也不表示模型可脱离临床验证和监管独立诊疗。",
+        "relatedConcepts": ["医学影像", "临床决策支持", "疾病监护", "药物研发"]
+      }
+    ],
+    "optionAnalyses": [
+      {"optionKey": "A", "conclusion": "correct", "reason": "6000亿元金额看似正确，但来源列的是风险控制、资产配置、智能投顾；A替换了两个场景词，因此是题目要求选择的不正确项。"},
+      {"optionKey": "B", "conclusion": "incorrect", "reason": "推荐系统提高销量、市场预测降低库存成本及约4200亿元降本与增益，均与白皮书零售段落一致。"},
+      {"optionKey": "C", "conclusion": "incorrect", "reason": "药物研发成功率、疾病诊断与监护辅助以及约4000亿元降本，与白皮书医疗段落一致。"},
+      {"optionKey": "D", "conclusion": "incorrect", "reason": "自动驾驶技术突破和约5000亿元价值增益，与白皮书汽车行业估算一致。"}
+    ],
+    "relatedKnowledgePoints": ["AI商业价值量化", "成本节约与收入增益", "金融风险控制", "智能投顾与智能交易", "推荐系统", "需求预测与库存优化", "药物研发", "辅助诊断", "自动驾驶", "预测值与事实值"],
+    "commonPitfalls": [
+      "只核对6000、4200、4000、5000等金额，不核对金额对应的具体应用场景。",
+      "看到风险评估和智能交易确实存在，就忽略题目考查的是报告原文对应关系。",
+      "把风险评估与风险控制、智能投顾与智能交易当成完全同义词。",
+      "把2017年对2030年的估算误当成当前已实现的统计结果。",
+      "把降本、价值增益和降本与增益三种价值口径混为一谈。"
+    ],
+    "memoryAid": "四维对表：行业、场景、金额、价值类型；A金额没错，场景被换。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q250-evidence-01",
+      "sourceId": "rolandberger-china-ai-whitepaper-q250-q252",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.rolandberger.com/publications/publication_pdf/1124b.pdf",
+      "locator": {"kind": "page", "pageNumber": 14, "sectionTitle": "金融行业商业价值"},
+      "excerpt": "风险控制、资产配置、智能投顾等方向的应用，预计人工智能将带来约6000亿元人民币的降本与增益效益。",
+      "excerptSha256": "sha256:3f9da9f988c0ffdbc2020317d2120cc96be1580cc18d698aee76f696f21506c9",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T07:50:00+08:00",
+      "usageBoundary": "用于核对报告的金融场景原词和估算金额；风险评估、智能交易在现实中存在，但不是此段列举词。",
+      "supportsClaims": ["白皮书金融场景是风险控制、资产配置和智能投顾", "A替换场景词后不符合来源"]
+    },
+    {
+      "evidenceId": "q250-evidence-02",
+      "sourceId": "rolandberger-china-ai-whitepaper-q250-q252",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.rolandberger.com/publications/publication_pdf/1124b.pdf",
+      "locator": {"kind": "page", "pageNumber": 14, "sectionTitle": "零售行业商业价值"},
+      "excerpt": "推荐系统上的运用将提高在线销售的销量表现，同时更加精准的市场预测将降低库存成本。",
+      "excerptSha256": "sha256:bd1a187640c79772393b8fc1a81300f110902721158b688f9e242b2010e44040",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T07:50:00+08:00",
+      "usageBoundary": "用于核对B的场景逻辑；4200亿元是报告预测，不是所有零售企业的保证收益。",
+      "supportsClaims": ["零售价值来自推荐增收和预测降库存", "B的场景表述与来源一致"]
+    },
+    {
+      "evidenceId": "q250-evidence-03",
+      "sourceId": "rolandberger-china-ai-whitepaper-q250-q252",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.rolandberger.com/publications/publication_pdf/1124b.pdf",
+      "locator": {"kind": "page", "pageNumber": 14, "sectionTitle": "医疗行业商业价值"},
+      "excerpt": "在药物研发领域提高成功率、在医疗服务机构内提供疾病诊断辅助、疾病监护辅助等提高服务效率。",
+      "excerptSha256": "sha256:9d8da5892c66f60d709086bdb17d6081fa2b72c7fa3c236043e8a5a030c98615",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T07:50:00+08:00",
+      "usageBoundary": "用于核对C的课程来源，不表示AI可以在无临床人员、验证或监管条件下独立诊疗。",
+      "supportsClaims": ["医疗价值场景包括药物研发和诊断监护辅助", "C与来源一致"]
+    },
+    {
+      "evidenceId": "q250-evidence-04",
+      "sourceId": "rolandberger-china-ai-whitepaper-q250-q252",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.rolandberger.com/publications/publication_pdf/1124b.pdf",
+      "locator": {"kind": "page", "pageNumber": 14, "sectionTitle": "汽车行业商业价值"},
+      "excerpt": "人工智能在自动驾驶上的技术突破将带来约5000亿元人民币的价值增益。",
+      "excerptSha256": "sha256:aba7eeece86e803a513bbb12292bf3c841a0811d6d0039db52c661cfb2c915f5",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T07:50:00+08:00",
+      "usageBoundary": "用于核对D的报告口径；预测金额不代表自动驾驶已经实现全部价值或消除安全责任。",
+      "supportsClaims": ["汽车行业场景是自动驾驶", "D的5000亿元价值增益与来源一致"]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {"concept": "四维核对法", "teachingPurpose": "防止只看金额作答。", "visualElement": "行业、场景、金额、价值类型四列表格与逐项勾叉。"},
+      {"concept": "A项词语替换", "teachingPurpose": "看清A错误不在金额而在场景。", "visualElement": "报告的风险控制/智能投顾与题目的风险评估/智能交易红绿对照。"},
+      {"concept": "四行业价值链", "teachingPurpose": "关联金额与业务机制。", "visualElement": "金融、零售、医疗、汽车四张行业卡及6000/4200/4000/5000亿元箭头。"},
+      {"concept": "预测边界", "teachingPurpose": "区分估算和已实现事实。", "visualElement": "2017白皮书经模型假设指向2030估算、旁列非当前统计的时间轴。"}
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {"sourceUrl": "https://www.rolandberger.com/publications/publication_pdf/1124b.pdf", "decision": "rejected", "reason": "报告页能证明四组数字和原词，但表格较密，无法直接突出A仅替换场景词的命题陷阱。"}
+      ],
+      "rejectionSummary": "保留白皮书作为事实证据，生成横向板书把四维核对、词语替换和预测边界集中展示。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q250/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q250/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:a390a0573632f7e20c9c2f46aa2926819c158fdb5aaa1331b6e61b00abfce8c1",
+      "requiredStructures": ["comparison", "flow", "process", "entities", "relationships", "arrows"]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q250-teaching.webp",
+    "publishedWebpSha256": "sha256:bc954dc18f5822eced68b8fd086d3b3106993d7b65f028dc3ac80b4f12e1d015",
+    "instructionalSummary": "用行业—场景—金额—价值类型四维核对法说明A的金额虽对，但场景词被替换。"
+  },
+  "createdAt": "2026-07-18T08:10:00+08:00"
+}

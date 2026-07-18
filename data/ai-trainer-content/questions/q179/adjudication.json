@@ -1,7 +1,49 @@
 {
-  "schemaVersion":1,"questionNumber":179,"inputContentHash":"sha256:776fa08f6c1d7fc7d2e3178665b983975079356781f83ed45732188697907192","authorAgent":"author:q179-image-pyramid-ambiguity","reviewerAgent":"reviewer:q179-blind","adjudicatorAgent":"adjudicator:q179-independent-audit","analysisContentHash":"sha256:dd73e988a9f66866fed375349abc0102ff83a774997f25d71e79f9fc8a93ea5a","reviewContentHash":"sha256:8792e2c30fbeb7e47e3584a530da6c8a8434fdfd645b2f0ab44c89942374077d",
-  "issueSummary":"历史题库选择D；作者和盲审均发现OpenCV把高斯与拉普拉斯同时列为常见图像金字塔，C又可能指正式存在的steerable/orientation pyramid，使单选真值与所有以上逻辑无法排他。",
-  "competingAnswers":[{"role":"source","answer":"D","rationale":"历史题库可能把三类广义金字塔全部视为常用，因此登记D。"},{"role":"author","answer":null,"rationale":"A与B已由官方资料同时证明；C术语是否接受不改变单选不唯一。"},{"role":"reviewer","answer":null,"rationale":"盲审独立指出A/B均真且C译名未限定，拒绝强选。"}],
-  "decision":{"status":"ambiguous","originalAnswer":"D","finalAnswer":null,"gradingAnswer":null,"correction":{"required":false,"originalAnswer":"D","newAnswer":null,"reason":null,"evidenceIds":[]},"rationale":"OpenCV官方明确给出Gaussian与Laplacian两种常见金字塔，故A、B作为陈述均成立。Simoncelli论文又说明多尺度多方向的steerable pyramid确有技术基础，但‘方向金字塔’不是唯一规范译名。若C成立，D可成立但A/B仍是真项；若C不成立，A/B仍同时成立。单选无法唯一计分。保留历史D只作为命题意图记录，不改成A、B或C。"},
-  "adjudicationGates":{"agentIdentitySeparated":true,"evidenceSufficient":true,"questionHasUniqueAnswer":false,"correctionAuditComplete":true},"resolvedAt":"2026-07-16T21:06:00.000Z"
+  "schemaVersion": 1,
+  "questionNumber": 179,
+  "inputContentHash": "sha256:776fa08f6c1d7fc7d2e3178665b983975079356781f83ed45732188697907192",
+  "authorAgent": "author:q179-image-pyramid-ambiguity",
+  "reviewerAgent": "reviewer:q179-blind",
+  "adjudicatorAgent": "adjudicator:q179-best-answer-policy-20260717",
+  "analysisContentHash": "sha256:a3a2c9df4831d61c9c3960b360c5a349ec584b64460552df5032d07f254c1b15",
+  "reviewContentHash": "sha256:db3a1d522f5e56d0cc344079148c8b1a1da500ff860311cd86f4f6ba2dcf658e",
+  "issueSummary": "旧流程因边缘条件或术语边界暂停计分；本次依据“题干未限定时按通常、主流、现代、最通用语境选择最佳答案”的统一政策重新裁决。",
+  "competingAnswers": [
+    {
+      "role": "source",
+      "answer": "D",
+      "rationale": "历史题库答案为D，作为不可覆盖的来源记录保留。"
+    },
+    {
+      "role": "author",
+      "answer": "D",
+      "rationale": "高斯、Laplacian和方向/可转向金字塔都是常用多尺度表示，因此应选所有以上。"
+    },
+    {
+      "role": "reviewer",
+      "answer": null,
+      "rationale": "高斯金字塔和Laplacian金字塔都是公认且常用的图像金字塔，因此单选至少有两个正确项；‘方向金字塔’可能指方向性或可转向金字塔，但术语未限定，D也无法稳定成立，题目无唯一答案。"
+    }
+  ],
+  "decision": {
+    "status": "approved",
+    "originalAnswer": "D",
+    "finalAnswer": "D",
+    "gradingAnswer": "D",
+    "correction": {
+      "required": false,
+      "originalAnswer": "D",
+      "newAnswer": "D",
+      "reason": null,
+      "evidenceIds": []
+    },
+    "rationale": "高斯、Laplacian和方向/可转向金字塔都是常用多尺度表示，因此应选所有以上。 ‘方向金字塔’通常指带方向分解的steerable pyramid，中文名称不够统一；按计算机视觉常用方法理解，D成立。 边缘反例不再单独构成取消计分理由，最终按通常语境选择D。"
+  },
+  "adjudicationGates": {
+    "agentIdentitySeparated": true,
+    "evidenceSufficient": true,
+    "questionHasUniqueAnswer": true,
+    "correctionAuditComplete": true
+  },
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

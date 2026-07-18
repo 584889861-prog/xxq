@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 212,
+  "inputContentHash": "sha256:e62f6ef957dc79900a3d7f38b08d00fea88f86d6ff2026242b7d88e9a62e1e69",
+  "authorAgent": "author:q212-windows-docx-file-association",
+  "reviewerAgent": "reviewer:q212-blind",
+  "adjudicatorAgent": "adjudicator:q212-file-association-precondition",
+  "analysisContentHash": "sha256:d80ad9bbd63719d9f46e5a5e9df98d4217dc41b2568fdc35e1cc86af0022079d",
+  "reviewContentHash": "sha256:897b8588ab81c8678e43fc627b60e7b6f9e2bbd9cac2b25a9a073fc689fdecaf",
+  "issueSummary": "历史题库与封存盲答均选择C‘打开文件’，但Microsoft官方资料说明扩展名关联与默认应用可由系统状态和用户设置改变；题干未声明已安装Word且.docx关联有效。",
+  "competingAnswers": [
+    {
+      "role": "source",
+      "answer": "C",
+      "rationale": "历史题库按常见Windows与Word默认配置，认为双击现有.docx会打开该文件。"
+    },
+    {
+      "role": "author",
+      "answer": null,
+      "rationale": "有效.docx关联存在时为C，未设置或关联失效时可能进入D选择应用，缺少环境前提无法唯一作答。"
+    },
+    {
+      "role": "reviewer",
+      "answer": "C",
+      "rationale": "盲答按常见默认配置选择C，但明确指出答案依赖Word安装与文件关联状态。"
+    }
+  ],
+  "decision": {
+    "status": "ambiguous",
+    "originalAnswer": "C",
+    "finalAnswer": null,
+    "gradingAnswer": null,
+    "correction": {
+      "required": false,
+      "originalAnswer": "C",
+      "newAnswer": null,
+      "reason": null,
+      "evidenceIds": []
+    },
+    "rationale": "Microsoft说明.docx通常由Word打开，同时说明同一扩展名可由多个应用打开，默认应用可被更改或重新选择。因而C只在有效文件关联存在时成立，D在无关联或需要重新选择应用时也可能出现。保留历史C用于追溯，但原题停止唯一计分。"
+  },
+  "adjudicationGates": {
+    "agentIdentitySeparated": true,
+    "evidenceSufficient": true,
+    "questionHasUniqueAnswer": false,
+    "correctionAuditComplete": true
+  },
+  "resolvedAt": "2026-07-17T18:36:00+08:00"
+}

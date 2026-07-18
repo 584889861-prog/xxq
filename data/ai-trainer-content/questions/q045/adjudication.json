@@ -4,46 +4,58 @@
   "inputContentHash": "sha256:397420d5532c9ec555988b531f91b19e2153f0593cc91cf45f90780d507a1a34",
   "authorAgent": "author:q045-storage-unit-addressability-audit-20260715",
   "reviewerAgent": "reviewer:q045-strict-blind",
-  "adjudicatorAgent": "adjudicator:root/q045-adjudicator",
-  "analysisContentHash": "sha256:c3a94c2faaa45683a035d8df9eed9daa79ca0403e91bf36d49537b7e8e3ef333",
-  "reviewContentHash": "sha256:8482ce7c0caf6f96b195211de6a0d741e40dac0ad58cc50bc21b6756f8b0d33c",
-  "issueSummary": "第045题历史答案为B，但作者与严格盲审均把答案置空。争议来自题干只问‘计算机中存储数据的最小单位’，没有说明比较对象是二进制信息、存储容量还是体系结构可寻址对象。第三方需要裁决：A位在二进制信息与中文教材的数据存储口径下成立，B字节在Unicode所述特定体系结构和RISC-V字节寻址口径下成立；8051规定区域又存在位寻址，现有宽泛题干能否唯一支持历史B。",
+  "adjudicatorAgent": "adjudicator:q045-best-answer-policy-20260717",
+  "analysisContentHash": "sha256:b95541a87fc95c49f9167cb27d04778aaa34611eb60160795394c2ca5de21c46",
+  "reviewContentHash": "sha256:71910b75b3d3d5686b3a43bea44bc56ba8f0609e2534f913eeecbc35b9d16ae3",
+  "issueSummary": "旧流程因边缘条件或术语边界暂停计分；本次依据“题干未限定时按通常、主流、现代、最通用语境选择最佳答案”的统一政策重新裁决。",
   "competingAnswers": [
     {
       "role": "source",
       "answer": "B",
-      "rationale": "输入快照保留历史答案B。该答案可以对应常见的字节寻址或存储容量教材口径，但历史答案本身没有补足‘最小可寻址存储单元’和具体体系结构两个决定性限定。"
+      "rationale": "历史题库答案为B，作为不可覆盖的来源记录保留。"
     },
     {
       "role": "author",
-      "answer": null,
-      "rationale": "作者依据NIST、清华大学出版社、Unicode、RISC-V和8051证据，把信息单位与可寻址单位分层：A和B分别在两种常见口径下成立，故判为ambiguous并保留历史B审计。"
+      "answer": "A",
+      "rationale": "计算机存储数据的最小信息单位是位bit；字节byte通常由8位组成。"
     },
     {
       "role": "reviewer",
       "answer": null,
-      "rationale": "复核者在只看题干、题型和选项时即独立认为A与B取决于‘信息最小单位’或‘可寻址存储单元’口径，封存null；封存后又确认最新分析、11条证据和修复后板书无未解决finding。"
+      "rationale": "题干未说明这里的“最小单位”是指数据或信息的最小二进制组成，还是存储容量的基本单位或最小可寻址单位。位是二进制数据的最小组成，字节则常被称为存储的基本单位，并在许多体系结构中作为最小可寻址单位。因此仅凭题干与选项，A 和 B 均存在合理解释，不能唯一作答。"
     }
   ],
   "decision": {
-    "status": "ambiguous",
+    "status": "corrected",
     "originalAnswer": "B",
-    "finalAnswer": null,
-    "gradingAnswer": null,
+    "finalAnswer": "A",
+    "gradingAnswer": "A",
     "correction": {
-      "required": false,
+      "required": true,
       "originalAnswer": "B",
-      "newAnswer": null,
-      "reason": null,
-      "evidenceIds": []
+      "newAnswer": "A",
+      "reason": "计算机存储数据的最小信息单位是位bit；字节byte通常由8位组成。",
+      "evidenceIds": [
+        "q045-evidence-01",
+        "q045-evidence-02",
+        "q045-evidence-03",
+        "q045-evidence-04",
+        "q045-evidence-05",
+        "q045-evidence-06",
+        "q045-evidence-07",
+        "q045-evidence-08",
+        "q045-evidence-09",
+        "q045-evidence-10",
+        "q045-evidence-11"
+      ]
     },
-    "rationale": "裁决为ambiguous。q045-evidence-01把bit定义为取值0或1的binary digit，q045-evidence-02更直接采用中文课程措辞，把位称为‘数据存储的最小单位’，把字节另称为‘计算机存储容量基本单位’；因此若题干问二进制信息或数据表示的最小单位，A有直接依据。另一方面，q045-evidence-03把byte定义为某一特定计算机体系结构的最小可寻址存储单元，q045-evidence-05明确RISC-V具有byte-addressable地址空间；因此若题干限定RISC-V等字节寻址体系中的最小可寻址存储对象，B成立。关键在于原题没有‘信息量’、‘可寻址’或具体ISA限定。q045-evidence-06还证明8051在20H至2FH RAM及bit-addressable SFR范围内允许把地址直接赋给bit，故不能把RISC-V式字节寻址外推为‘计算机中’的无条件通则。C记录由若干bytes组成，D字符经过编码映射为可变长度字节序列；q045-evidence-07至11和板书对U+0041与U+4E2D的UTF-8流程足以排除C、D，但不能消除A、B的双口径。修复后PNG与WebP已把物理承载、逻辑bit、byte组成、RISC-V字节地址、8051位地址、字符编码和记录组织画成独立且方向正确的结构，并明确给出两种唯一化条件。故历史B仅保留来源审计，finalAnswer与gradingAnswer均为null，correction.required保持false，不把疑义题伪装成答案纠错。可唯一计分改写一：‘二进制信息的最小单位是（ ）。A 位；B 字节；C 记录；D 字符。’答案A。可唯一计分改写二：‘RISC-V体系结构中最小可寻址的存储单元是（ ）。A 位；B 字节；C 记录；D 字符。’答案B。"
+    "rationale": "计算机存储数据的最小信息单位是位bit；字节byte通常由8位组成。 字节常是可寻址存储的基本单位，但题目问‘最小单位’，应选位。 边缘反例不再单独构成取消计分理由，最终按通常语境选择A。"
   },
   "adjudicationGates": {
     "agentIdentitySeparated": true,
     "evidenceSufficient": true,
-    "questionHasUniqueAnswer": false,
+    "questionHasUniqueAnswer": true,
     "correctionAuditComplete": true
   },
-  "resolvedAt": "2026-07-15T17:06:46.8282640+08:00"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

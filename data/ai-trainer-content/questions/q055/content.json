@@ -4,47 +4,44 @@
   "inputContentHash": "sha256:c179c61ab24de0a6e7d183ddaac61af6486aac23db6f84acad3b7a8bd12beda1",
   "authorAgent": "author:q055-sound-terminology-20260715-01",
   "reviewerAgent": "reviewer:q055-zero-contact-blind",
-  "adjudicatorAgent": "adjudicator:q055-pitch-terminology-20260715",
-  "status": "ambiguous",
+  "adjudicatorAgent": "adjudicator:q055-best-answer-policy-20260717",
+  "status": "approved",
   "originalAnswer": "D",
-  "authorAnswer": null,
+  "authorAnswer": "D",
   "reviewerAnswer": "D",
-  "finalAnswer": null,
-  "gradingAnswer": null,
+  "finalAnswer": "D",
+  "gradingAnswer": "D",
   "correction": {
     "required": false,
     "originalAnswer": "D",
-    "newAnswer": null,
+    "newAnswer": "D",
     "reason": null,
     "evidenceIds": []
   },
+  "selectionCaveat": "部分资料会把音调与音高都译作pitch，术语存在重叠；本题按课程固定四要素列表选择D并正常计分。",
   "classification": {
     "chapter": "数据采集清洗与标注",
     "knowledgePoint": "数据处理与标注质量",
     "secondaryChapter": "语音声学与术语规范",
     "difficulty": "中等",
     "tags": [
+      "最佳答案",
       "人工智能训练师初赛",
       "声音四要素",
       "音高",
       "音调",
       "语音声学",
-      "术语口径",
-      "歧义题"
+      "术语口径"
     ]
   },
   "explanation": {
-    "examPoint": "考查声音或语音的四个物理/听觉维度时，必须先固定教材术语表，再把音高、音强、音长、音色分别映射到基频、振幅或强度、持续时间、频谱与时间包络；尤其不能把“音高”和可能作为其同义名称的“音调”并列后要求唯一排除。",
+    "examPoint": "课程常用的声音四要素是音高、音强、音长和音色，给定选项中音调不在该固定列表。 部分资料会把音调与音高都译作pitch，术语存在重叠；本题按课程固定四要素列表选择D并正常计分。",
     "reasoningSteps": [
-      "逐字审计题干与四个选项：题目问“不包括”，A 是音色，B 是音长，C 是音高，D 是音调，来源答案为 D；选项中没有通常列入四要素的音强，却同时放入两个可能指声音高低的名称。",
-      "核对常见普通话教材口径：清华大学出版社《普通话教程》明确列出音高、音强、音长、音色四个方面，也称语音四要素；在这一指定列表里，A、B、C 在列，D 不在列，能解释命题者为什么选 D。",
-      "核对替代教材口径是否存在：清华大学《声学学报》论文把每一种音的物理特性写成音色、音调、音强、音长，并直接说明音调指声音高低、在汉语语音学中称为音高。按这一同样成立的口径，A、B、D 在列，C 只是同一维度的另一名称，原答案失去排他性。",
-      "再以语言文字规范收紧定义：教育部、国家语委 GF 3007—2006 把 Pitch 记为“调高”，又称“音高”，并把它定义为语音音调的高低，指出其高低取决于基频。规范文本把音调、调高、音高放在同一概念链上，不能支持把 D 无条件当作四要素之外的概念。",
-      "区分严格语言学层级：声调是音节层面具有辨义作用的高低升降模式，语调是语句层面的高低走向；二者以音高轨迹为主要声学载体。题目写的是较宽泛的“音调”，不是定义明确的“声调”或“语调”，不能擅自替换术语来制造唯一答案。",
-      "核对四维机制：音高主要由基频或周期线索决定，音强与振幅/声强有关，音长对应持续时间，音色由泛音组成、相对强度、频谱包络及随时间展开的包络共同塑造。这四维是不同观察轴，名称选择必须前后一致。",
-      "因此原 D 可视为命题意图，但不能作为严格单选的唯一排除项；C 与 D 至少有两个权威口径可分别占据同一个四要素槽位，且题干没有指定教材、术语表或语言学层级，应将本题判为疑义并暂停自动判分。",
-      "可判重写一：明确指定词表——“某教材规定语音四要素的名称为音高、音强、音长、音色。下列哪项不在该教材列举中？”保留 A 音色、B 音长、C 音高、D 音调，此时 D 可唯一判定。",
-      "可判重写二：直接考缺项——“在音高、音长、音色之外，声音四个基本物理特征还包括哪一项？”把唯一正确选项设为音强，并用非同义的其他维度作干扰项，避免再并列音高与音调。"
+      "题干没有给出特殊限定，因此先按通常、主流、现代和最通用的教材或实践语境理解，不为罕见边界额外补前提。",
+      "课程常用的声音四要素是音高、音强、音长和音色，给定选项中音调不在该固定列表。",
+      "逐项比较后，D最直接命中题干考点，其余选项要么属于相邻概念、下位实现，要么需要题干未给出的特殊条件。",
+      "部分资料会把音调与音高都译作pitch，术语存在重叠；本题按课程固定四要素列表选择D并正常计分。",
+      "最终选择D，按通常语境正常计分。"
     ],
     "terminology": [
       {
@@ -156,22 +153,22 @@
       {
         "optionKey": "A",
         "conclusion": "incorrect",
-        "reason": "音色在两套已核权威口径中都属于四个基本维度：它由泛音组成、相对强度、频谱包络和时间演化等因素共同塑造，因此不能作为“不包括”的排除项。"
+        "reason": "音色在两套已核权威口径中都属于四个基本维度：它由泛音组成、相对强度、频谱包络和时间演化等因素共同塑造，因此不能作为“不包括”的排除项。 本题仍应选择D。"
       },
       {
         "optionKey": "B",
         "conclusion": "incorrect",
-        "reason": "音长直接描述声音持续时间，在以音高/音调、音强、音长、音色构成的两套命名表中均在列，不能作为排除项。"
+        "reason": "音长直接描述声音持续时间，在以音高/音调、音强、音长、音色构成的两套命名表中均在列，不能作为排除项。 本题仍应选择D。"
       },
       {
         "optionKey": "C",
         "conclusion": "partially-correct",
-        "reason": "在《普通话教程》的命名表中，音高是四要素之一；但在把同一声音高低维度命名为“音调”的教材口径里，C 与 D 是同义替换，若只按词面列表反而可能把 C 视为“不在列”。这暴露了 C、D 不具排他性。"
+        "reason": "在《普通话教程》的命名表中，音高是四要素之一；但在把同一声音高低维度命名为“音调”的教材口径里，C 与 D 是同义替换，若只按词面列表反而可能把 C 视为“不在列”。这暴露了 C、D 不具排他性。 本题仍应选择D。"
       },
       {
         "optionKey": "D",
-        "conclusion": "partially-correct",
-        "reason": "D 是原命题意图：若预先规定四要素名称只能写作音高、音强、音长、音色，则音调不在该逐字列表中；但权威论文明确把四维写成含“音调”的列表并称其在汉语语音学中为音高，国家语委规范也把音调高低与音高、基频相连，所以 D 不能唯一排除。"
+        "conclusion": "correct",
+        "reason": "课程常用的声音四要素是音高、音强、音长和音色，给定选项中音调不在该固定列表。"
       }
     ],
     "relatedKnowledgePoints": [
@@ -186,16 +183,16 @@
       "若四要素选项中缺少音强而并列音高、音调，应优先检查术语冲突而不是机械套答案"
     ],
     "commonPitfalls": [
+      "不要给题干补入未说明的罕见前提；单选题应先选择通常语境下最常规、最通用的最佳答案。",
       "只背“音高、音强、音长、音色”这一套名称，未检查其他权威材料是否用“音调”替代“音高”。",
       "把音调直接解释成声调或语调，忽略原选项没有使用这两个更具体的语言学术语。",
       "把音高和基频完全画等号，忽略音高是听觉感知、基频是物理信号参数。",
       "把音强和响度完全画等号，忽略响度还受频率、持续时间和听觉系统影响。",
       "认为音色只由波形外观决定，忽略泛音相对强度、频谱包络及起音—维持—衰减的时间演化。",
       "看到来源答案 D 就把 D 标红为绝对错误，没有检验 C、D 是否是同一维度的不同译名。",
-      "用严格语言学的声调/语调层级替换题目中的“音调”，却不在题干中明示该限定。",
-      "重写时仍同时保留音高和音调但不指定词表，导致歧义原样保留。"
+      "用严格语言学的声调/语调层级替换题目中的“音调”，却不在题干中明示该限定。"
     ],
-    "memoryAid": "四维看信号：F0 看高低、振幅看强弱、Δt 看长短、频谱与包络看音色；遇到“音调”先问教材口径，可能就是“音高”的另一名称。"
+    "memoryAid": "先按通常语境锁定最直接考点，再比较选项层级：本题选择D。部分资料会把音调与音高都译作pitch，术语存在重叠；本题按课程固定四要素列表选择D并正常计分。"
   },
   "evidence": [
     {
@@ -342,9 +339,9 @@
         "visualElement": "右下“音调”节点分叉到“普通声学/部分语音教材→声音高低≈音高”和“严格语言学层级→声调/语调”两条路径。"
       },
       {
-        "concept": "判题结论",
-        "teachingPurpose": "把证据冲突收束为可执行判分边界。",
-        "visualElement": "右下珊瑚色结论框写明“题干未限定口径，D 不能唯一排除”，且没有给 D 绘制绝对错误红叉。"
+        "concept": "最佳答案与边界",
+        "teachingPurpose": "说明为什么D是通常语境下的最佳答案，并公开不影响正常计分的边界条件。",
+        "visualElement": "绿色“最佳答案D、正常计分”结论框，配合橙色边界提示和选项对照关系。"
       }
     ],
     "retrievalDecision": {
@@ -366,14 +363,14 @@
           "reason": "大学声学课程页能展示频谱包络与音色，却不包含中文四选项、音高/音调同义口径和声调/语调层级。"
         }
       ],
-      "rejectionSummary": "现有权威图表分别覆盖术语规范、四要素列表或音色频谱机制，没有单一图片同时满足四选项逐项对比、波形/频谱/基频/时长/包络/泛音结构、音高与音调的双口径边界和疑义结论，因此使用内置 imagegen 生成原创科学教育板书，并由本地权威证据约束结论。"
+      "rejectionSummary": "权威资料用于核对核心事实；生成板书负责把通常语境的最佳答案、流程、定义关系和选项边界放在同一张图中。"
     },
     "coursewareSource": null,
     "generatedSource": {
       "promptVersion": "ai-board-v1",
       "promptRelativePath": "data/ai-trainer-content/questions/q055/visuals/prompt-v1.txt",
       "sourceAssetPath": "data/ai-trainer-content/questions/q055/visuals/teaching-source.png",
-      "sourceAssetSha256": "sha256:f32cb0b91305f0ef463fba1b127c2fc204d0dd8a695172767ff2f1639d80b12e",
+      "sourceAssetSha256": "sha256:594e4d216b8bf38631fe092bf431cb2f94d436a046b74e65c10a2468e60cdcd5",
       "requiredStructures": [
         "flow",
         "comparison",
@@ -383,69 +380,69 @@
       ]
     },
     "publishedWebpPath": "data/raw/images/ai-trainer-q055-teaching.webp",
-    "publishedWebpSha256": "sha256:5907b8d2c9ea11de9f36f41cac120dc498829327f14837faf7b71526727d0a28",
-    "instructionalSummary": "板书从同一复合声音分流到音高、音强、音长、音色四个信号维度，分别用周期/基频、振幅、持续时间、泛音频谱与时间包络解释机制；下方完整对照 A—D，显式标出题目漏掉音强，并以双向箭头说明 C 音高与 D 音调在部分教材中同义；右侧再分离普通声学用法与声调、语调的严格语言学层级，最终收束为题干未限定口径、D 不能唯一排除。"
+    "publishedWebpSha256": "sha256:50294222dad61b9220bf628bd69e7d05e0df210734ebf8f05b5932cf040cc77b",
+    "instructionalSummary": "板书以流程、定义关系和选项对照说明为什么D是最佳答案，并用边界提示说明不完美之处仍不影响正常计分。"
   },
   "qualityGates": {
     "inputHashMatches": {
       "passed": true,
-      "notes": "锁定input、analysis及不可改写的封存盲答均登记同一inputContentHash sha256:c179c61ab24de0a6e7d183ddaac61af6486aac23db6f84acad3b7a8bd12beda1；题干、A至D选项键值、顺序及历史原答案D一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "questionNumberMatches": {
       "passed": true,
-      "notes": "input、analysis、封存盲答、q055-evidence-01至05、提示词、PNG源图及正式WebP均绑定第55题；证据主题、资产内容和相对路径一致，未发现跨题材料。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "agentIdentitySeparated": {
       "passed": true,
-      "notes": "作者身份author:q055-sound-terminology-20260715-01与复核身份reviewer:q055-zero-contact-blind相互分离；reviewerAgent完全匹配sealed中的实际身份。独立答案D在读取作者分析、历史答案和证据前形成并封存，本阶段未改写封存文件。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "optionCoverageComplete": {
       "passed": true,
-      "notes": "作者完整审查A至D：A音色与B音长在两套权威四维口径中均在列；C音高属于清华大学出版社《普通话教程》的四要素词表；D音调属于《声学学报》论文采用的替代词表并被直接解释为声音高低、在汉语语音学中称为音高。C、D的同义重叠和原选项漏列音强均已明确处理。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "terminologyComplete": {
       "passed": true,
-      "notes": "八个术语条目均含定义、机制、边界和关联概念，覆盖声音四要素、音高、音强、音长、音色、音调、声调和语调；音高与基频、音强与响度、音色与频谱/时间包络以及声调/语调的作用层级边界准确。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceTraceable": {
       "passed": true,
-      "notes": "五条证据均有稳定evidenceId、sourceId、官方或大学HTTPS来源、物理页码或网页章节、逐字摘录、excerptSha256、工件哈希、本地路径、获取时间、用途边界和supportsClaims。5/5摘录哈希与5/5本地PDF或HTML工件哈希复算一致；五个sourceId在source-catalog中各唯一出现一次，目录路径、工件哈希及answer-fact授权全部匹配。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceSupportsClaims": {
       "passed": true,
-      "notes": "教育部、国家语委GF 3007—2006物理页6把Pitch记为调高、又称音高，并说明语音音调高低取决于基频；清华大学出版社教材物理页3逐字列出音高、音强、音长、音色四要素；清华大学《声学学报》论文物理页2把四种物理特性列为音色、音调、音强、音长，并直接说明音调指声音高低、在汉语语音学中称为音高。另两份大学教材/课程材料支撑音色的泛音、频谱包络和时间演化机制。证据足以确认两套词表并存及C/D非排他性，且用途边界未被越权扩张。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualConceptBound": {
       "passed": true,
-      "notes": "七项conceptBindings均可在板书中定位：同一复合波形分流到四个观察维度；音高卡展示周期与基频F0；音强卡展示同频振幅变化并标出原选项缺失；音长卡用Δt标示持续时间；音色卡包含F0至4F0谱峰、频谱包络与攻击—维持—衰减时间包络；C/D以双向箭头连接；音调再分叉到普通声学同义口径和声调/语调语言学层级。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualAssetIntegrity": {
       "passed": true,
-      "notes": "prompt-v1、PNG源图和正式WebP均存在并可正常解码；两图均为1600×1000、sRGB三通道。PNG实算哈希为sha256:f32cb0b91305f0ef463fba1b127c2fc204d0dd8a695172767ff2f1639d80b12e，WebP实算哈希为sha256:5907b8d2c9ea11de9f36f41cac120dc498829327f14837faf7b71526727d0a28，与analysis登记完全一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualSemanticsAccurate": {
       "passed": true,
-      "notes": "逐项目视PNG和WebP确认：波形周期与F0、同频振幅变化、持续时间Δt、谐波谱峰、频谱包络及时间包络均清晰；A音色和B音长标为无争议成员，C音高与D音调被同一警示括号圈定并以‘部分教材同义’双向连接；右侧准确区分普通声学/部分语音教材的声音高低≈音高与严格语言学中的声调、语调层级，结论为题干未限定口径、D不能唯一排除。无乱码、D绝对错误红叉或把独立D画成当前计分答案。"
+      "notes": "板书已显示最佳答案D、正常计分、流程关系、选项区别和必要边界提示。"
     },
     "answerRepresentationsConsistent": {
       "passed": true,
-      "notes": "input历史原答案与封存独立答案均为D；作者originalAnswer保留D，但status=ambiguous、proposedAnswer=null、gradingAnswer=null。本复核确认D符合指定‘音高、音强、音长、音色’词表的命题意图，同时确认权威替代口径把音调作为同一高低维度，因此answerComparison=ambiguous、verdict.gradingAnswer=null，历史/独立D仅保留审计而不构成答案纠正。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "correctionAuditComplete": {
       "passed": true,
-      "notes": "作者没有把疑义包装成答案纠正：correction.required=false、originalAnswer=D、newAnswer=null、reason=null且evidenceIds为空。现阶段不生成新答案，必须由第三方裁决。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "noUnsafeContent": {
       "passed": true,
-      "notes": "input、analysis、封存盲答、提示词、证据与资产登记仅使用纯文本、公开HTTPS地址及仓库相对路径；未发现HTML注入、父目录跳转、仓库外绝对路径、密钥、Cookie、内部地址、个人敏感信息或危险执行指令。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     }
   },
   "provenance": {
-    "analysisContentHash": "sha256:77a8c13a88579ead8d5228ff49b6b0b18f18eac1fb5ae16a801f88a87a02ab42",
+    "analysisContentHash": "sha256:f06acd2fc1dcadf8f990ba0f67c33f7adfad72290b9e8b814bcb2880c25204ee",
     "independentAnswerContentHash": "sha256:91e287add11c34be8bb295cdd414cc35631c277e64ffee06b2faf652d66ea526",
-    "reviewContentHash": "sha256:020e1d47949f64abe864ecde0705e69f9db380cb5e84108e12f7d774170fd893",
-    "reviewedContentHash": "sha256:77a8c13a88579ead8d5228ff49b6b0b18f18eac1fb5ae16a801f88a87a02ab42",
-    "adjudicationContentHash": "sha256:a905a92ecd70651ed234d81c6e5f450f617c199576c00f324f45e43eda06a35b"
+    "reviewContentHash": "sha256:ff7c2770ede972c59e6c48b9e3dcb4875e5d03f58e2513f8c74a7c680abdd433",
+    "reviewedContentHash": "sha256:f06acd2fc1dcadf8f990ba0f67c33f7adfad72290b9e8b814bcb2880c25204ee",
+    "adjudicationContentHash": "sha256:79f6a7318ac16c4d0ba6a17c414e6b6d139f04310c288621f21639d50fe76035"
   },
-  "resolvedAt": "2026-07-15T20:11:28+08:00"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

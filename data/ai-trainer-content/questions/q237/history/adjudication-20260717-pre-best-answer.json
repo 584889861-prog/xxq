@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 237,
+  "inputContentHash": "sha256:dca686c216917e3b8f648408587c2572021416491a02901afaac99e84b88ec99",
+  "authorAgent": "author:q237_perspective_research",
+  "reviewerAgent": "reviewer:q237_blind_20260714",
+  "adjudicatorAgent": "adjudicator:q237_20260714",
+  "analysisContentHash": "sha256:66316cbd893d73580a4b988d621b40e71c3e1ce52ff630e1602187ed65b51045",
+  "reviewContentHash": "sha256:010a6e3ebc99321df996e3f64584b8658d8fe41e55b749c93843c17efbc5b1f7",
+  "issueSummary": "封存原答案为 C，作者与盲审者均认为题面无法形成通用自然语言处理意义下的唯一答案。争议核心是郑州题库虽能追溯命题者选择第三人称，但题干未指定相应课程或理论框架；人称、交际意图、符号接地和人工智能哲学中的视角隐喻并非统一分类轴。",
+  "competingAnswers": [
+    {
+      "role": "source",
+      "answer": "C",
+      "rationale": "封存输入把 C“第三人称”登记为原答案；郑州官方竞赛题库的同题也把第三人称列为正确答案，因此 C 的命题来源可追溯，但该题库只证明命题意图，不能独立证明第三人称是通用 NLP 的唯一标准分类。"
+    },
+    {
+      "role": "author",
+      "answer": null,
+      "rationale": "作者认为 C 可由特定课程的“上帝视角”隐喻解释，但题干没有给出课程、理论流派或“视角”定义；论文与课件显示语法人称、外部观察、交际关系和符号接地属于不同轴，故 proposedAnswer 与 gradingAnswer 均置空。"
+    },
+    {
+      "role": "reviewer",
+      "answer": null,
+      "rationale": "盲审者在未读取作者分析的情况下独立指出，通用 NLP 通常按任务、表示、学习范式或模型架构分类，题干也没有条件把 A、B、C、D 唯一映射到某种技术视角，因此无法确定唯一选项。"
+    }
+  ],
+  "decision": {
+    "status": "ambiguous",
+    "originalAnswer": "C",
+    "finalAnswer": null,
+    "gradingAnswer": null,
+    "correction": {
+      "required": false,
+      "originalAnswer": "C",
+      "newAnswer": null,
+      "reason": null,
+      "evidenceIds": []
+    },
+    "rationale": "裁决为 ambiguous。q237-evidence-01 只证明郑州官方题库同题的命题答案是第三人称，不能把该答案提升为通用 NLP 定义；q237-evidence-07 只证明复旦课程覆盖人工智能、语言与伦理的哲学讨论，公开课程页没有本题或答案。q237-evidence-02 的原文只把相关技术称为体现“上帝的视角”，并未正式定义为第三人称；q237-evidence-03 又把 usual AI perspective 同时关联非人格第三人称与第一人称，直接表明框架映射不唯一。q237-evidence-04 以说话者、听话者、交际意图和共同世界讨论 NLU，q237-evidence-05 把第一、第二、第三人称限定为语言表达中的角色，q237-evidence-06 讨论形式符号如何获得内在接地；这些证据共同说明人称、交际关系和接地是不同分类轴。A、B 在特定具身或对话场景可被使用，C 仅能恢复特定课程命题意图，D“对象”又不是与 A 至 C 同级的人称。作者与盲审者的 null 结论因此有充分证据支持，但题干缺少的理论限定不能由裁决者补写。教学图准确呈现分类轴与疑义边界，仅作教学表达，不作为事实证据。最终答案与计分答案均置空；这不是对 C 的已完成纠错，也不能强行批准 C。"
+  },
+  "adjudicationGates": {
+    "agentIdentitySeparated": true,
+    "evidenceSufficient": true,
+    "questionHasUniqueAnswer": false,
+    "correctionAuditComplete": true
+  },
+  "resolvedAt": "2026-07-14T00:54:26+08:00"
+}

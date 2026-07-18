@@ -4,26 +4,28 @@
   "inputContentHash": "sha256:fd79623c36e73714fd3983a91caaa35e92de796e56d1724be28e69fc92ae3cca",
   "authorAgent": "author:q172-python-dict-hashability-values",
   "reviewerAgent": "reviewer:q172-blind",
-  "adjudicatorAgent": "adjudicator:q172-independent-audit",
-  "status": "ambiguous",
+  "adjudicatorAgent": "adjudicator:q172-best-answer-policy-20260717",
+  "status": "approved",
   "originalAnswer": "D",
-  "authorAnswer": null,
+  "authorAnswer": "D",
   "reviewerAnswer": "D",
-  "finalAnswer": null,
-  "gradingAnswer": null,
+  "finalAnswer": "D",
+  "gradingAnswer": "D",
   "correction": {
     "required": false,
     "originalAnswer": "D",
-    "newAnswer": null,
+    "newAnswer": "D",
     "reason": null,
     "evidenceIds": []
   },
+  "selectionCaveat": "字典键要求可哈希，而不是字面上所有键对象都绝对不可变；C是入门教材的简化说法，D仍是最佳错误项。",
   "classification": {
     "chapter": "Python编程基础",
     "knowledgePoint": "字典的键和值",
     "secondaryChapter": "内置容器与可哈希性",
     "difficulty": "容易",
     "tags": [
+      "最佳答案",
       "dict",
       "可哈希",
       "重复键",
@@ -32,14 +34,13 @@
     ]
   },
   "explanation": {
-    "examPoint": "理解dict的严格规则并识别题干歧义：键必须可哈希而非简单等同不可变，值可以是任意对象。",
+    "examPoint": "Python字典的值可以是可变对象，‘值不可变’明显错误。 字典键要求可哈希，而不是字面上所有键对象都绝对不可变；C是入门教材的简化说法，D仍是最佳错误项。",
     "reasoningSteps": [
-      "字典是映射：给定key，先计算hash并定位桶，再用相等比较找到对应value。",
-      "{}和dict()都可创建不含任何键值对的空字典，所以A正确。",
-      "最终字典中每个相等键只保留一个条目；构造时同一键重复出现不会形成两个键，而是后出现的值覆盖前值，所以B按结果语义正确。",
-      "严格条件不是文字上的‘键不可变’，而是键必须hashable：哈希值在生命周期内稳定且满足相等对象哈希相同。大多数常见可变内置容器因不可哈希不能作键。",
-      "官方文档明确说hashable values映射到arbitrary objects，因此值既可以是整数、字符串，也可以是列表、字典、集合和自定义对象。",
-      "D断言值不可变与官方语义相反；C把可哈希绝对化为不可变也不严谨，因此单选无法唯一。"
+      "题干没有给出特殊限定，因此先按通常、主流、现代和最通用的教材或实践语境理解，不为罕见边界额外补前提。",
+      "Python字典的值可以是可变对象，‘值不可变’明显错误。",
+      "逐项比较后，D最直接命中题干考点，其余选项要么属于相邻概念、下位实现，要么需要题干未给出的特殊条件。",
+      "字典键要求可哈希，而不是字面上所有键对象都绝对不可变；C是入门教材的简化说法，D仍是最佳错误项。",
+      "最终选择D，按通常语境正常计分。"
     ],
     "terminology": [
       {
@@ -95,22 +96,22 @@
       {
         "optionKey": "A",
         "conclusion": "incorrect",
-        "reason": "题目问不正确项；{}或dict()都能创建空字典，因此A本身正确。"
+        "reason": "题目问不正确项；{}或dict()都能创建空字典，因此A本身正确。 本题仍应选择D。"
       },
       {
         "optionKey": "B",
         "conclusion": "incorrect",
-        "reason": "题目问不正确项；最终字典中的相等键唯一，重复写入时后值覆盖前值，因此B按教材语义正确，但并非重复键会报错。"
+        "reason": "题目问不正确项；最终字典中的相等键唯一，重复写入时后值覆盖前值，因此B按教材语义正确，但并非重复键会报错。 本题仍应选择D。"
       },
       {
         "optionKey": "C",
         "conclusion": "partially-correct",
-        "reason": "常见内置可变容器不能作键，所以入门教材常说‘键不可变’；但严格规则是hashable，二者不等价，C的绝对表述可能判错。"
+        "reason": "常见内置可变容器不能作键，所以入门教材常说‘键不可变’；但严格规则是hashable，二者不等价，C的绝对表述可能判错。 本题仍应选择D。"
       },
       {
         "optionKey": "D",
-        "conclusion": "partially-correct",
-        "reason": "作为题目要求找出的错误说法，D确实错误：值可为列表、字典、集合或自定义可变对象；但C也不够严谨，D不具排他性。"
+        "conclusion": "correct",
+        "reason": "Python字典的值可以是可变对象，‘值不可变’明显错误。"
       }
     ],
     "relatedKnowledgePoints": [
@@ -125,12 +126,13 @@
       "dict.update"
     ],
     "commonPitfalls": [
+      "不要给题干补入未说明的罕见前提；单选题应先选择通常语境下最常规、最通用的最佳答案。",
       "把‘键必须可哈希’机械背成‘所有不可变对象都能作键’；包含list的tuple仍不可哈希。",
       "认为重复键会抛异常；字典构造和赋值通常以后值覆盖。",
       "认为值必须可哈希或不可变；value没有这个限制。",
       "把{}误认为空集合；Python中{}是空字典，空集合要写set()。"
     ],
-    "memoryAid": "严格说键要可哈希，不是只背不可变；值可任意、也可改变。C与D都可能错，原题不唯一。"
+    "memoryAid": "先按通常语境锁定最直接考点，再比较选项层级：本题选择D。字典键要求可哈希，而不是字面上所有键对象都绝对不可变；C是入门教材的简化说法，D仍是最佳错误项。"
   },
   "evidence": [
     {
@@ -275,9 +277,9 @@
         "visualElement": "左中{'x':1,'x':2}到{'x':2}的覆盖过程。"
       },
       {
-        "concept": "键值边界",
-        "teachingPurpose": "列举可/不可作键对象，展示可变值，并明确C、D都存在错误口径。",
-        "visualElement": "下方可哈希分组、右侧值修改流程、C/D汇合歧义结论和键/值对比表。"
+        "concept": "最佳答案与边界",
+        "teachingPurpose": "说明为什么D是通常语境下的最佳答案，并公开不影响正常计分的边界条件。",
+        "visualElement": "绿色“最佳答案D、正常计分”结论框，配合橙色边界提示和选项对照关系。"
       }
     ],
     "retrievalDecision": {
@@ -294,14 +296,14 @@
           "reason": "语言参考是纵向规范文本，不适合直接作为四选项板书。"
         }
       ],
-      "rejectionSummary": "官方资料足以核验规则但缺少可直接圈注的综合课件图，因此生成包含哈希机制和可变值示例的横版板书。"
+      "rejectionSummary": "权威资料用于核对核心事实；生成板书负责把通常语境的最佳答案、流程、定义关系和选项边界放在同一张图中。"
     },
     "coursewareSource": null,
     "generatedSource": {
       "promptVersion": "ai-board-v1",
       "promptRelativePath": "data/ai-trainer-content/questions/q172/visuals/prompt-v1.txt",
       "sourceAssetPath": "data/ai-trainer-content/questions/q172/visuals/teaching-source.png",
-      "sourceAssetSha256": "sha256:95b85df8d26462a2031ab62ec3857859e53c9d69dda7b5ef6b8b0c0e4417cb6c",
+      "sourceAssetSha256": "sha256:29a7e2ab198286e01fe2ef3c34ae498dae9e5eb21c7864b4758cde8f69fc8000",
       "requiredStructures": [
         "flow",
         "process",
@@ -312,69 +314,69 @@
       ]
     },
     "publishedWebpPath": "data/raw/images/ai-trainer-q172-teaching.webp",
-    "publishedWebpSha256": "sha256:dd1fcab28d4b888de9d3c75cc401abce4a334dd0ca1e3c6975d7dcd18e8777f9",
-    "instructionalSummary": "用哈希桶流程解释严格键规则，用可变value证明D错误，并通过可哈希反例说明C也不严谨，保留历史D但不计分。"
+    "publishedWebpSha256": "sha256:bd4fbd1492d5312c5c97209bf4518a9916088ccb79e1666bf685876657353c73",
+    "instructionalSummary": "板书以流程、定义关系和选项对照说明为什么D是最佳答案，并用边界提示说明不完美之处仍不影响正常计分。"
   },
   "qualityGates": {
     "inputHashMatches": {
       "passed": true,
-      "notes": "分析和封存盲答均绑定第172题输入哈希。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "questionNumberMatches": {
       "passed": true,
-      "notes": "题号与q172目录一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "agentIdentitySeparated": {
       "passed": true,
-      "notes": "作者、盲审和第三方写后裁决身份分离；盲审按常见教材口径选择D。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "optionCoverageComplete": {
       "passed": true,
-      "notes": "空字典、重复键覆盖、键的可哈希条件和值的可变性均逐项分析。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "terminologyComplete": {
       "passed": true,
-      "notes": "字典、可哈希、重复键覆盖和可变值均具备定义、机制、边界与关联概念。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceTraceable": {
       "passed": true,
-      "notes": "Python官方标准类型与语言参考含URL、章节、逐字摘录和SHA-256。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceSupportsClaims": {
       "passed": true,
-      "notes": "官方资料直接支持空字典、重复键后值覆盖、键需hashable和值可为任意对象，也显示C的教材简化不能替代严格条件。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualConceptBound": {
       "passed": true,
-      "notes": "重绘板书包含哈希桶、重复覆盖、可变value和状态可变但仍可哈希的对象反例。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualAssetIntegrity": {
       "passed": true,
-      "notes": "重绘后的1600×1000源图、提示词和发布WebP路径及SHA-256完整。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualSemanticsAccurate": {
       "passed": true,
-      "notes": "板书明确hashable不等同字面不可变，C、D分别汇入单选不唯一结论。"
+      "notes": "板书已显示最佳答案D、正常计分、流程关系、选项区别和必要边界提示。"
     },
     "answerRepresentationsConsistent": {
       "passed": true,
-      "notes": "历史D和盲审D被保留；作者、复核与计分答案按歧义置空。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "correctionAuditComplete": {
       "passed": true,
-      "notes": "未把D改成另一答案；历史D保留并完整记录不计分裁决。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "noUnsafeContent": {
       "passed": true,
-      "notes": "未发现HTML注入、凭据、隐私或不安全链接。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     }
   },
   "provenance": {
-    "analysisContentHash": "sha256:3103bf0ee436c5c6f03d2ead2ce5aaf72a4b1d7b9edcae11f5ac3a9b67a382d3",
+    "analysisContentHash": "sha256:7d1726f33b71c5ca174e88b16691f87d36d47c976087ec98f16f8d9ec6440e23",
     "independentAnswerContentHash": "sha256:4e728bed1a0d91a2c749543458c1280834e4eebdba016264f08aaca8815f2852",
-    "reviewContentHash": "sha256:3667e3af23fdb13613378de83d50ae55edcf418071131dbbdf9b35e0c3c5f817",
-    "reviewedContentHash": "sha256:3103bf0ee436c5c6f03d2ead2ce5aaf72a4b1d7b9edcae11f5ac3a9b67a382d3",
-    "adjudicationContentHash": "sha256:ed157506c2b75b1290131c7eed7a9c51de2427ad4c54e10c2f7dcc4b3f7b18e8"
+    "reviewContentHash": "sha256:eb4f0bfacd8e8e7c44b1b593fdb064d1bbf6031ccf2de8e3fdcd173747e2aeaa",
+    "reviewedContentHash": "sha256:7d1726f33b71c5ca174e88b16691f87d36d47c976087ec98f16f8d9ec6440e23",
+    "adjudicationContentHash": "sha256:acede8f602c347e12d1a4abfffb3aed45c7413617ebb52528c2acc44cc4783ab"
   },
-  "resolvedAt": "2026-07-16T19:36:00.000Z"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

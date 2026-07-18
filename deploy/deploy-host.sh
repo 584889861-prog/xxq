@@ -5,6 +5,7 @@ APP_DIR="${APP_DIR:-/opt/xqq-study}"
 SERVICE_NAME="${SERVICE_NAME:-xqq-study}"
 STAGING_DIR="${STAGING_DIR:-/tmp/xqq-study-release}"
 BACKUP_ROOT="${BACKUP_ROOT:-${APP_DIR}/backups}"
+BACKUP_RETENTION_COUNT="${BACKUP_RETENTION_COUNT:-2}"
 WEB_ASSET_RETENTION_DAYS="${WEB_ASSET_RETENTION_DAYS:-14}"
 
 NODE_MODULES_NEW="${APP_DIR}/node_modules.new"
@@ -51,6 +52,34 @@ require_command() {
 
 require_path() {
   test -e "${STAGING_DIR}/$1" || fail "artifact missing: $1"
+}
+
+validate_deployment_paths() {
+  local app_dir_real
+  local staging_dir_real
+  local backup_root_real
+
+  app_dir_real="$(realpath -m -- "${APP_DIR}")"
+  staging_dir_real="$(realpath -m -- "${STAGING_DIR}")"
+  backup_root_real="$(realpath -m -- "${BACKUP_ROOT}")"
+
+  case "${app_dir_real}" in
+    /|/opt|/tmp|/var|/usr|/home)
+      fail "refusing unsafe application directory: ${app_dir_real}"
+      ;;
+  esac
+  case "${staging_dir_real}" in
+    /|/opt|/tmp|/var|/usr|/home|"${app_dir_real}"|"${app_dir_real}"/*)
+      fail "refusing unsafe staging directory: ${staging_dir_real}"
+      ;;
+  esac
+  case "${backup_root_real}" in
+    "${app_dir_real}"/*)
+      ;;
+    *)
+      fail "backup root must be inside application directory: ${backup_root_real}"
+      ;;
+  esac
 }
 
 backup_path() {
@@ -183,6 +212,46 @@ cleanup_old_web_assets() {
   find "${WEB_DIST_CURRENT}" -maxdepth 1 -type f \( -name '*.js' -o -name '*.css' \) -mtime +"${WEB_ASSET_RETENTION_DAYS}" -delete || true
 }
 
+cleanup_old_backups() {
+  case "${BACKUP_RETENTION_COUNT}" in
+    ''|*[!0-9]*)
+      fail "BACKUP_RETENTION_COUNT must be a positive integer"
+      ;;
+  esac
+  if [ "${BACKUP_RETENTION_COUNT}" -lt 1 ]; then
+    fail "BACKUP_RETENTION_COUNT must be at least 1"
+  fi
+
+  local backup_root_real
+  local current_backup_real
+  backup_root_real="$(realpath "${BACKUP_ROOT}")"
+  current_backup_real="$(realpath "${BACKUP_DIR}")"
+
+  local backup_directories=()
+  local backup_entry
+  while IFS= read -r -d '' backup_entry; do
+    backup_directories+=("${backup_entry#*$'\t'}")
+  done < <(find "${backup_root_real}" -mindepth 1 -maxdepth 1 -type d -printf '%T@\t%p\0' | sort -z -nr)
+
+  local backup_index
+  for ((backup_index = BACKUP_RETENTION_COUNT; backup_index < ${#backup_directories[@]}; backup_index += 1)); do
+    local old_backup_real
+    old_backup_real="$(realpath "${backup_directories[backup_index]}")"
+    case "${old_backup_real}" in
+      "${backup_root_real}"/*)
+        ;;
+      *)
+        fail "refusing to remove backup outside backup root: ${old_backup_real}"
+        ;;
+    esac
+    if [ "${old_backup_real}" = "${current_backup_real}" ]; then
+      fail "refusing to remove the current deployment backup"
+    fi
+    rm -rf -- "${old_backup_real}"
+    log "removed old backup: ${old_backup_real}"
+  done
+}
+
 apply_connection_question_fix() {
   test -f "${CONNECTION_QUESTION_FIX_SCRIPT}" || fail "missing connection question fix script: ${CONNECTION_QUESTION_FIX_SCRIPT}"
 
@@ -233,6 +302,12 @@ require_command curl
 require_command nginx
 require_command cmp
 require_command find
+require_command realpath
+require_command sort
+require_command mktemp
+require_command date
+
+validate_deployment_paths
 
 test -d "${STAGING_DIR}" || fail "staging directory does not exist: ${STAGING_DIR}"
 test -f "${APP_DIR}/.env" || fail "missing runtime env file: ${APP_DIR}/.env"
@@ -272,8 +347,7 @@ mkdir -p \
   "${APP_DIR}/packages/shared" \
   "${BACKUP_ROOT}"
 
-BACKUP_DIR="${BACKUP_ROOT}/$(date +%Y%m%d-%H%M%S)-flow"
-mkdir -p "${BACKUP_DIR}"
+BACKUP_DIR="$(mktemp -d "${BACKUP_ROOT}/$(date +%Y%m%d-%H%M%S)-flow-XXXXXX")"
 
 backup_path "${APP_DIR}/package.json" "package.json"
 backup_path "${APP_DIR}/package-lock.json" "package-lock.json"
@@ -353,7 +427,9 @@ nginx -t
 systemctl reload nginx
 cleanup_old_web_assets
 
-if [ "${REUSE_CURRENT_NODE_MODULES}" != "true" ]; then
-  rm -rf "${NODE_MODULES_OLD}"
+cleanup_old_backups
+SWAP_STARTED="false"
+if [ "${REUSE_CURRENT_NODE_MODULES}" != "true" ] && ! rm -rf "${NODE_MODULES_OLD}"; then
+  log "warning: failed to remove previous node_modules directory"
 fi
 log "completed"

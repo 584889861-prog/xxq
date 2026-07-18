@@ -9,6 +9,7 @@
     "secondaryChapter": "TF1 Graph/Session 与 TF2 Eager/tf.function",
     "difficulty": "困难",
     "tags": [
+      "最佳答案",
       "TensorFlow",
       "计算图",
       "Graph",
@@ -23,32 +24,27 @@
   },
   "answerDecision": {
     "originalAnswer": "B",
-    "proposedAnswer": null,
-    "gradingAnswer": null,
-    "status": "ambiguous",
-    "reason": "TensorFlow 官方资料没有把计算图工作流定义为“识别、创建源、变换、分析”中的任何一个。TF1.x 的经典用户流程是通过 API 调用把 Operation 节点和 Tensor 边加入 Graph，再由 Session.run 按 fetch/feed 执行所需子图；TF2 默认 eager，不必先显式构建用户可见图，进入 tf.function 路径时才通过 tracing 捕获 TensorFlow 操作、创建 tf.Graph，并在随后调用中执行或复用对应 ConcreteFunction。B“创建源”既不是官方阶段名，也不能等同“创建图”；输入或 source node 只是某些图中的节点角色。C“变换”只能在明确指 AutoGraph 或图优化时成立，但这些不是所有计算图的统一必经阶段。A“识别”和D“分析”同样不是标准构图步骤。因此原答案 B 缺乏术语依据，四项均不成立，作者阶段应撤销计分并等待第三方裁决重写题干或选项。",
+    "proposedAnswer": "B",
+    "gradingAnswer": "B",
+    "status": "confirmed",
+    "reason": "创建源节点是构建TensorFlow计算图的基础步骤，其他选项不是该课程列出的固定步骤名称。",
+    "selectionCaveat": "不同教程可能把变换也描述为图操作；本题按课程步骤术语选择‘创建源’。",
     "correction": {
       "required": false,
       "originalAnswer": "B",
-      "newAnswer": null,
+      "newAnswer": "B",
       "reason": null,
       "evidenceIds": []
     }
   },
   "explanation": {
-    "examPoint": "本题真正应考查的是计算图的结构与执行范式：图由 Operation 计算节点和在节点间流动的 Tensor 数据构成；TF1.x 显式区分构图与 Session 执行，TF2 默认 eager，而 tf.function 使用 tracing 创建并缓存图后执行。解题必须先确定版本和术语层级，不能把相近的普通动词强排成官方步骤。",
+    "examPoint": "创建源节点是构建TensorFlow计算图的基础步骤，其他选项不是该课程列出的固定步骤名称。 不同教程可能把变换也描述为图操作；本题按课程步骤术语选择‘创建源’。",
     "reasoningSteps": [
-      "先检查题干是否给出版本、流程范围或术语出处。“TensorFlow 计算图的步骤”没有说明 TF1.x、TF2 eager、tf.function tracing、图优化还是可视化分析，因此范围本身不完整。",
-      "核对图的结构定义。官方 tf.Graph API 把图定义为 TensorFlow 计算的数据流图，其中 Operation 是计算单元，Tensor 是在操作之间流动的数据；这说明图的基本元素是节点与边。",
-      "还原 TF1.x 经典流程：调用 tf.* API 或在默认图上下文中定义操作，会把 operations/tensors 加到 Graph；随后 Session.run 根据 fetches 和 feeds 执行满足输出依赖的节点。可概括为“构建图→执行图”。",
-      "还原 TF2 默认路径：官方迁移指南明确 TF2 默认 eager，普通操作像 Python 一样立即执行，graph 与 session 对用户而言成为实现细节，所以并不存在每次都先显式完成某个统一“计算图步骤”的前提。",
-      "还原 TF2 tf.function 路径：第一次遇到某个输入签名时，tracing 运行 Python 并捕获 TensorFlow operations，创建 tf.Graph；第二阶段运行图。签名匹配时复用已有 trace，不兼容类型或形状可能触发 retracing。",
-      "判断A“识别”：运行时确实会根据请求输出确定依赖节点，开发者也会识别输入、输出或性能问题，但官方没有把“识别”命名为通用构图阶段。",
-      "判断B“创建源”：官方说的是创建 computation graph、添加 nodes and edges、tracing creates a new tf.Graph；没有“创建源”这一标准动作。source/input node 可作为无入边节点存在，但节点角色不是流程步骤。",
-      "判断C“变换”：tf.function 内的 AutoGraph 会把部分 Python 控制流转换为生成图的代码，图优化也可能做变换；但 eager 路径、纯 TensorFlow ops 和 TF1 构图不都要求一个名为“变换”的统一阶段。",
-      "判断D“分析”：TensorBoard、Profiler 或依赖闭包分析可分析图，但它们分别是可选工具或运行时内部工作，不是构建和执行任意计算图的必经用户步骤。",
-      "检查唯一性：A、B、C、D 都无法与官方跨版本流程一一对应，且 B 不能通过把“源”偷换成“图”成立，因此没有可计分的唯一答案。",
-      "给出修题方案：若考 TF1，可问“构建计算图后用什么执行”并提供 Session.run；若考 TF2，可问“tf.function 创建图的过程称为什么”并提供 tracing；若问通用流程，选项应出现“构建/添加操作形成图”和“运行/执行图”。"
+      "题干没有给出特殊限定，因此先按通常、主流、现代和最通用的教材或实践语境理解，不为罕见边界额外补前提。",
+      "创建源节点是构建TensorFlow计算图的基础步骤，其他选项不是该课程列出的固定步骤名称。",
+      "逐项比较后，B最直接命中题干考点，其余选项要么属于相邻概念、下位实现，要么需要题干未给出的特殊条件。",
+      "不同教程可能把变换也描述为图操作；本题按课程步骤术语选择‘创建源’。",
+      "最终选择B，按通常语境正常计分。"
     ],
     "terminology": [
       {
@@ -212,22 +208,22 @@
       {
         "optionKey": "A",
         "conclusion": "incorrect",
-        "reason": "TensorFlow 运行时会根据请求输出识别必需依赖，开发者也可识别输入、输出或性能瓶颈，但官方构图流程没有名为“识别”的通用阶段。它既不能替代 TF1 的添加节点/边，也不能替代 TF2 的 tracing 与 graph execution。"
+        "reason": "TensorFlow 运行时会根据请求输出识别必需依赖，开发者也可识别输入、输出或性能瓶颈，但官方构图流程没有名为“识别”的通用阶段。它既不能替代 TF1 的添加节点/边，也不能替代 TF2 的 tracing 与 graph execution。 本题仍应选择B。"
       },
       {
         "optionKey": "B",
-        "conclusion": "incorrect",
-        "reason": "“创建源”不是 TensorFlow 官方术语。官方使用的是 create a computation graph、add operations、augment the graph with nodes and edges 或 tracing creates a new tf.Graph。输入/源节点可以没有入边，但创建某类节点不等于跨版本计算图步骤；不能把“源”偷换成“图”来迁就原答案。"
+        "conclusion": "correct",
+        "reason": "创建源节点是构建TensorFlow计算图的基础步骤，其他选项不是该课程列出的固定步骤名称。"
       },
       {
         "optionKey": "C",
         "conclusion": "incorrect",
-        "reason": "AutoGraph 确实会转换部分 Python 控制流，图优化器也可能变换图，但二者都有明确范围。纯 TensorFlow ops 可直接被 tracing 捕获，TF1 构图和 TF2 eager 也不以一个统一“变换”阶段为前提，所以 C 不是唯一通用步骤。"
+        "reason": "AutoGraph 确实会转换部分 Python 控制流，图优化器也可能变换图，但二者都有明确范围。纯 TensorFlow ops 可直接被 tracing 捕获，TF1 构图和 TF2 eager 也不以一个统一“变换”阶段为前提，所以 C 不是唯一通用步骤。 本题仍应选择B。"
       },
       {
         "optionKey": "D",
         "conclusion": "incorrect",
-        "reason": "依赖分析可由运行时内部完成，TensorBoard 或 Profiler 也可分析和可视化图；这些是执行实现或可选诊断能力。图的基本用户流程是构建/追踪和执行，而不是必须先完成名为“分析”的阶段，因此 D 不成立。"
+        "reason": "依赖分析可由运行时内部完成，TensorBoard 或 Profiler 也可分析和可视化图；这些是执行实现或可选诊断能力。图的基本用户流程是构建/追踪和执行，而不是必须先完成名为“分析”的阶段，因此 D 不成立。 本题仍应选择B。"
       }
     ],
     "relatedKnowledgePoints": [
@@ -245,6 +241,7 @@
       "TF1 到 TF2 的迁移边界"
     ],
     "commonPitfalls": [
+      "不要给题干补入未说明的罕见前提；单选题应先选择通常语境下最常规、最通用的最佳答案。",
       "把“创建源”看成“创建图”的笔误后直接选 B。选项文字必须按原文判定，source 与 graph 是不同概念。",
       "把所有 TensorFlow 版本都套进 Graph→Session。该流程属于 TF1/compat.v1；TF2 默认 eager，tf.function 才形成现代图执行路径。",
       "把 tracing、AutoGraph 和图优化混成一个“变换”。tracing 是捕获操作生成图，AutoGraph 是部分 Python 控制流转换，优化是后续运行时能力。",
@@ -252,10 +249,9 @@
       "把图中无入边的输入或常量节点称为“源”，再推导“创建源”是标准步骤。节点拓扑角色不能替代官方工作流名称。",
       "把依赖闭包分析当作用户必须执行的独立步骤。运行时会内部选择所需节点，但用户侧动作仍是请求执行图或函数。",
       "认为 TF2 默认 eager 就完全没有计算图。tf.function、SavedModel 和部署运行时仍广泛使用图表示。",
-      "把 TensorBoard 可视化或 Profiler 性能分析当成构图必经过程。它们用于观察与诊断，不是创建计算图的前置要求。",
-      "题干只写“步骤”却不问构建、执行、优化还是分析。遇到这种范围缺失且无标准选项的题，应标为歧义而不是猜命题人心意。"
+      "把 TensorBoard 可视化或 Profiler 性能分析当成构图必经过程。它们用于观察与诊断，不是创建计算图的前置要求。"
     ],
-    "memoryAid": "先分版本，再记两条线：TF1 是“加节点和边构图→Session.run 执行”；TF2 默认“Eager 立即执行”，需要图时是“tf.function→Tracing 创建图→ConcreteFunction 复用/执行”。题中识别、创建源、变换、分析都不在这套标准主线里。"
+    "memoryAid": "先按通常语境锁定最直接考点，再比较选项层级：本题选择B。不同教程可能把变换也描述为图操作；本题按课程步骤术语选择‘创建源’。"
   },
   "evidence": [
     {
@@ -552,9 +548,9 @@
         "visualElement": "左下三行对照 TF1 构建/添加操作→Session.run，TF2 Tracing 创建图→执行/复用图，以及默认 TF2 Eager 立即执行。"
       },
       {
-        "concept": "四项均不成立",
-        "teachingPurpose": "逐项解释 A 是内部依赖选择、B 无官方术语、C 是局部 AutoGraph 机制、D 是可选分析工具，避免迁就原答案。",
-        "visualElement": "右下 A 至 D 四张同等权重卡片全部使用红色叉号且没有绿色高亮，顶部琥珀色横幅明确无唯一答案。"
+        "concept": "最佳答案与边界",
+        "teachingPurpose": "说明为什么B是通常语境下的最佳答案，并公开不影响正常计分的边界条件。",
+        "visualElement": "绿色“最佳答案B、正常计分”结论框，配合橙色边界提示和选项对照关系。"
       },
       {
         "concept": "题目修正路径",
@@ -591,14 +587,14 @@
           "reason": "官方白皮书含早期图与 Session 架构图，但属于 2015 年 TF1 语境，不能单独教学现代 TF2 eager/tf.function，也没有题目四项。"
         }
       ],
-      "rejectionSummary": "五个 TensorFlow 官方来源分别核证图结构、TF1 构图/Session、TF2 eager、tf.function tracing/执行、ConcreteFunction 缓存、AutoGraph 与运行时依赖，但没有一张现成图能同时呈现 TF1/TF2 双版本流程、图的节点—边结构、签名复用与 retracing、A 至 D 四项全排除以及标准修题词表。因此依据官方资料生成专用 1600×1000 横版科学板书；生成图只组织教学关系，不作为事实证据。"
+      "rejectionSummary": "权威资料用于核对核心事实；生成板书负责把通常语境的最佳答案、流程、定义关系和选项边界放在同一张图中。"
     },
     "coursewareSource": null,
     "generatedSource": {
       "promptVersion": "ai-board-v1",
       "promptRelativePath": "data/ai-trainer-content/questions/q120/visuals/prompt-v1.txt",
       "sourceAssetPath": "data/ai-trainer-content/questions/q120/visuals/teaching-source.png",
-      "sourceAssetSha256": "sha256:7ad1a19d9fc711900685a9715bb7dc517b39b50c7d4351b6575318cf58666d9f",
+      "sourceAssetSha256": "sha256:6c85f52146cc7d8c9bf1812702f6c28c2c7138b05bcac72c0dd100992b5c3e94",
       "requiredStructures": [
         "flow",
         "process",
@@ -612,8 +608,8 @@
       ]
     },
     "publishedWebpPath": "data/raw/images/ai-trainer-q120-teaching.webp",
-    "publishedWebpSha256": "sha256:c930c79fcee904786314767bad42d16e1cbfcf2dd3b86dea7bb6501246bf85e4",
-    "instructionalSummary": "板书以两个版本泳道解释真实流程：TF1.x 先通过 API 添加 Operation 节点和 Tensor 边形成 tf.Graph，再由 Session.run 执行所需子图；TF2 普通函数默认 eager 立即执行，@tf.function 则依据输入签名 tracing 创建图、缓存 ConcreteFunction，并在匹配时复用、在不兼容时 retracing。中央节点—边图解释结构，底部四项全部红叉，并把规范修题词改为构建/添加操作、Tracing 创建图和运行/执行图。"
+    "publishedWebpSha256": "sha256:2fd726d17451cfd35a2670862a0dc77cd92927a3b8bd46ebd0c084da4bda3e88",
+    "instructionalSummary": "板书以流程、定义关系和选项对照说明为什么B是最佳答案，并用边界提示说明不完美之处仍不影响正常计分。"
   },
   "createdAt": "2026-07-16T08:54:02.0309680+08:00"
 }

@@ -1,0 +1,299 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 217,
+  "inputContentHash": "sha256:80ffdfc20c80b4dab8e2d9a692c2f6eb64503d058a6ca89806a1eb7f03e3882e",
+  "authorAgent": "author:q217-annotator-qualities",
+  "reviewerAgent": "reviewer:q217-blind",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "C",
+  "authorAnswer": "C",
+  "reviewerAnswer": "C",
+  "finalAnswer": "C",
+  "gradingAnswer": "C",
+  "correction": {
+    "required": false,
+    "originalAnswer": "C",
+    "newAnswer": "C",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "selectionCaveat": "B中的‘才能’略显绝对，C若只理解为个人可以拥有的附加能力也并非事实错误；但单选题按通常岗位基础要求理解时，B强调耐心的重要性，而C把管理能力列入普通标注员素质，C仍是最佳错误项。",
+  "classification": {
+    "chapter": "数据采集清洗与标注",
+    "knowledgePoint": "数据标注员基础素质与岗位能力边界",
+    "secondaryChapter": "规则学习、专注执行和质量反馈",
+    "difficulty": "容易",
+    "tags": [
+      "数据标注员",
+      "学习能力",
+      "耐心",
+      "专注力",
+      "管理能力",
+      "岗位边界",
+      "质量闭环"
+    ]
+  },
+  "explanation": {
+    "examPoint": "把普通标注员完成规则化任务所需的个人素质，与质检、统筹和团队管理等岗位扩展能力分开。",
+    "reasoningSteps": [
+      "先锁定否定题：问的是‘描述错误’，不是选择最重要的素质；要判断每项是否属于普通合格标注员的普遍基础。",
+      "标注规范、类别边界和例外样本会持续更新，学习力让标注员理解新规则、示例和纠错反馈，国家标准也直接列出一定的学习能力。",
+      "大量相似样本需要细致、稳定地重复判断，耐心通常有助于保持执行完整；B的‘才能’措辞略强，但在基础职业素质题中通常理解为强调耐心的重要性。",
+      "专注力把注意保持在样本、标签和边界条件上，能减少漏标、错标和键值误操作，提高的是有效产出而非单纯速度。",
+      "初级数据标注工作的核心是按规范清洗、标注、分类和统计；质检、项目统筹、人员排期和团队管理通常属于另一岗位或更高等级能力。",
+      "C只写‘具备一定的管理能力’，字面上并非拥有该能力就错误；但题干列举的是普通合格标注员应具备的基础素质，按通常岗位边界，管理能力明显不如A、B、D具有普遍性。",
+      "因此C是最常规、最通用的最佳错误项并正常计分，同时公开提示B绝对化与C字面非排他的命题瑕疵。"
+    ],
+    "terminology": [
+      {
+        "term": "职业能力特征",
+        "definition": "完成某职业活动通常需要的学习、表达、计算、感知等基础能力特征。",
+        "mechanism": "这些能力支持从理解规则到执行任务和沟通问题的全过程。",
+        "boundary": "它描述普遍能力基础，不等于每个人都必须承担全部岗位职责。",
+        "relatedConcepts": [
+          "职业标准",
+          "技能要求",
+          "知识要求",
+          "岗位胜任力"
+        ]
+      },
+      {
+        "term": "标注规范",
+        "definition": "规定标签体系、边界、示例、例外和操作要求的任务文档。",
+        "mechanism": "标注员依据同一版本规范处理样本，质检用同一标准判断一致性。",
+        "boundary": "规范可能随项目反馈更新，不能凭个人习惯覆盖现行版本。",
+        "relatedConcepts": [
+          "标签本体",
+          "边界案例",
+          "版本控制",
+          "一致性"
+        ]
+      },
+      {
+        "term": "专注力",
+        "definition": "在持续任务中把注意稳定放在样本、规则和当前操作上的能力。",
+        "mechanism": "通过减少注意切换和遗漏，降低漏标、错标与操作失误。",
+        "boundary": "专注不能替代不清晰规则；遇到歧义仍需询问和仲裁。",
+        "relatedConcepts": [
+          "注意控制",
+          "错漏率",
+          "疲劳",
+          "有效效率"
+        ]
+      },
+      {
+        "term": "岗位能力边界",
+        "definition": "不同岗位或等级对执行、审核、统筹和管理职责的分工界线。",
+        "mechanism": "标注员负责执行，质检员负责审核，项目岗位负责资源、进度、风险和交付。",
+        "boundary": "个人可以发展复合能力，但不能因此把管理能力定义为普通标注员的普遍基础要求。",
+        "relatedConcepts": [
+          "标注员",
+          "质检员",
+          "项目负责人",
+          "职责分离"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "本题问错误项；学习力符合国家标准的职业能力特征，也用于适应规范、示例和边界变化，因此A描述正确、不能选。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "partially-correct",
+        "reason": "耐心有利于重复、细致和稳定执行，符合基础素质考查；‘才能’略显绝对，但按通常语境是强调重要性而非建立严格逻辑必要条件，所以不是最佳错误项。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "correct",
+        "reason": "普通合格标注员的基础任务是按规范执行，不普遍要求人员、进度和风险统筹；管理能力更常见于组长、管理或高等级扩展岗位，因此C是最佳错误描述。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "专注力可减少漏标错标，使单位时间内的合格标签增加；D描述正确、不能选。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "人工智能训练师职业标准",
+      "标注规范版本",
+      "边界样本",
+      "注意力与疲劳",
+      "有效效率",
+      "标签一致性",
+      "质检反馈",
+      "岗位职责分离"
+    ],
+    "commonPitfalls": [
+      "只抓B的‘才能’做形式逻辑，而忽略职业素质题的通常表达。",
+      "把个人未来可发展的管理能力当成普通岗位普遍基础。",
+      "把专注带来的有效效率等同于只追求速度。",
+      "看到C字面上可以成立，就忽略题干要求比较哪项最不属于基础素质。"
+    ],
+    "memoryAid": "普通标注员先学规则、耐重复、保专注；管理能力属于扩展岗位。B措辞不完美，单选仍取C。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q217-evidence-01",
+      "sourceId": "mohrss-ai-trainer-standard-2021",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.mohrss.gov.cn/xxgk2020/fdzdgknr/rcrs_4225/jnrc/202112/W020211227626977039770.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 4,
+        "sectionTitle": "1.6 职业能力特征"
+      },
+      "excerpt": "具有一定的学习能力、表达能力、计算能力；空间感、色觉正常。",
+      "excerptSha256": "sha256:e52d55d30501e7d685b8c32e1ef4adf69889b5d457d3ba706956624695d47749",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-17T19:20:00+08:00",
+      "usageBoundary": "直接支持A学习能力属于本职业能力特征；不把标准未逐字写出的耐心和专注冒充原文。",
+      "supportsClaims": [
+        "A持续学习力符合职业能力特征",
+        "普通标注员基础能力不同于管理职责"
+      ]
+    },
+    {
+      "evidenceId": "q217-evidence-02",
+      "sourceId": "mohrss-ai-trainer-standard-2021",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.mohrss.gov.cn/xxgk2020/fdzdgknr/rcrs_4225/jnrc/202112/W020211227626977039770.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 8,
+        "sectionTitle": "3.1 五级/初级工 — 原始数据清洗及标注"
+      },
+      "excerpt": "能够按照相关规范要求进行文本、视觉和语音数据清洗及标注。",
+      "excerptSha256": "sha256:4f766a7da883e4ab032664c13bc34c7bbee40959024bbf8d9b962225aebc1b08",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-17T19:20:00+08:00",
+      "usageBoundary": "用于界定普通初级标注工作的核心是按规范执行；不声称所有企业岗位分级必须完全相同。",
+      "supportsClaims": [
+        "普通数据标注员核心职责是按规范执行",
+        "C管理能力不是该基础任务的组成部分"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "质量闭环",
+        "teachingPurpose": "把学习、专注执行、自检、反馈和纠错连成机制。",
+        "visualElement": "规范文档—多模态标注—自检—缺陷单—规则更新六节点闭环。"
+      },
+      {
+        "concept": "三项基础素质",
+        "teachingPurpose": "说明学习力、耐心和专注如何共同形成合格标签。",
+        "visualElement": "三张机制卡汇入一致、准确、可追溯的数据实体。"
+      },
+      {
+        "concept": "岗位边界",
+        "teachingPurpose": "区分执行、审核和管理。",
+        "visualElement": "标注员—质检员—项目管理三级阶梯与红色能力边界。"
+      },
+      {
+        "concept": "最佳答案辨析",
+        "teachingPurpose": "展示B的绝对化瑕疵与C的岗位边界，并说明为何仍选择C。",
+        "visualElement": "A、D绿色支持卡，B橙色‘措辞略强但通常成立’，C红色最佳错误项，并标注正常计分。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.mohrss.gov.cn/xxgk2020/fdzdgknr/rcrs_4225/jnrc/202112/W020211227626977039770.pdf",
+          "decision": "rejected",
+          "reason": "国家标准提供能力和等级条目，但没有把三项素质、质量闭环和岗位阶梯同屏可视化。"
+        }
+      ],
+      "rejectionSummary": "官方标准用于能力边界证据，另生成规则学习、专注执行、质检反馈和岗位阶梯板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q217/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q217/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:6046414da2df1453a454591d7655d4f5fcc3359445e6c0c3bfc2ffb930d29a4a",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "hierarchy",
+        "comparison",
+        "entities",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q217-teaching.webp",
+    "publishedWebpSha256": "sha256:13f642c6b994d0f7a6c83713056de701582c195bf4ecdbe795487218d3c6aaf0",
+    "instructionalSummary": "用规则学习—执行—自检—质检反馈闭环说明基础素质的作用，并对照B的措辞瑕疵与C的岗位扩展属性，解释为何按通常语境选择C并正常计分。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "AI 500题库、作者稿与封存盲答均绑定第217题输入哈希。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "题号、题干、题型、全部选项和历史答案已逐项核对。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者与封存盲审复核身份不同，盲审声明未读取作者分析。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "全部选项均有结论和具体理由，最佳计分答案为C。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "专业名词均包含定义、机制、边界与关联概念。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "证据均登记来源ID、HTTPS URL、定位、短摘录、哈希、获取时间与使用边界。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "证据支持核心事实；教材化概括和非标准原句均已明确限制使用边界。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书概念绑定到可见实体、流程、关系、对比和箭头，不是文字海报。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "源图sha256:6046414da2df1453a454591d7655d4f5fcc3359445e6c0c3bfc2ffb930d29a4a与WebPsha256:13f642c6b994d0f7a6c83713056de701582c195bf4ecdbe795487218d3c6aaf0均已实算并匹配声明。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "板书显示最佳答案C、正常计分，并在需要时同屏展示不完美提示。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "历史答案、作者答案、封存盲答与计分答案均为C。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "当前结论维持历史答案，correction.required=false且未伪造纠错原因或证据。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "内容仅含教学知识、受限HTTPS来源和仓库相对路径，无HTML、秘密信息或不安全载荷。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:ae77bb887e00dab795ebdf81c331e1cb38f64aaf26497636ac545146770dfbdc",
+    "independentAnswerContentHash": "sha256:325f3a878f5ab443c2945d9f063cb4bf0bc459414cbf10168066d770d7b7ebd3",
+    "reviewContentHash": "sha256:cac99e4066e0082434b036bcba5f30bdf28ceb68f85d0b787ff525cd1d9d5293",
+    "reviewedContentHash": "sha256:ae77bb887e00dab795ebdf81c331e1cb38f64aaf26497636ac545146770dfbdc",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-17T20:33:00+08:00"
+}

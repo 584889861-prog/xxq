@@ -1,0 +1,338 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 231,
+  "inputContentHash": "sha256:ca152161c3835b6902f0e7b8b19f3b11bf25b1003e0f2c8e15bb79b2c861dc1c",
+  "authorAgent": "author:q231-biometric-vs-ocr",
+  "reviewerAgent": "reviewer:q231-blind-agent",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "C",
+  "authorAnswer": "C",
+  "reviewerAnswer": "C",
+  "finalAnswer": "C",
+  "gradingAnswer": "C",
+  "correction": {
+    "required": false,
+    "originalAnswer": "C",
+    "newAnswer": "C",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "selectionCaveat": "动态手写轨迹、笔压和书写节奏在特定系统中可用于笔迹身份识别，但本题写的是“文本识别”，按通常语境指OCR，不应额外改造成笔迹生物特征题。",
+  "classification": {
+    "chapter": "模式识别与计算机视觉",
+    "knowledgePoint": "生物特征身份识别与文本内容识别的边界",
+    "secondaryChapter": "步态、声纹、虹膜与OCR",
+    "difficulty": "容易",
+    "tags": [
+      "生物特征识别",
+      "步态识别",
+      "声纹识别",
+      "虹膜识别",
+      "OCR",
+      "身份认证"
+    ]
+  },
+  "explanation": {
+    "examPoint": "看识别目标：生物特征输出身份或同一性判断，OCR输出字符内容。",
+    "reasoningSteps": [
+      "生物特征识别先采集人体相关信号，再提取相对稳定且具有区分度的特征，生成模板并与登记模板比较。",
+      "A步态识别从视频中的步幅、节奏、关节运动和时序模式提取行为特征，用于区分个体。",
+      "B声纹识别从语音中提取与发声器官和说话习惯有关的频谱或嵌入特征，用于说话人确认或辨认。",
+      "D虹膜识别从眼部图像中提取虹膜纹理并编码，与模板库比较，属于典型生理生物特征。",
+      "C文本识别通常经历文字区域检测、字符识别和结果校正，输出编码文字，处理对象是内容而不是身份。",
+      "因此A、B、D属于生物特征识别，C是唯一不属于项。"
+    ],
+    "terminology": [
+      {
+        "term": "生物特征识别",
+        "definition": "依据人的生理或行为特征自动确认、辨认个体身份的技术。",
+        "mechanism": "采集样本后提取特征模板，与登记模板计算相似度，再依据阈值输出确认、拒绝或候选身份。",
+        "boundary": "生物特征不是秘密且可能被复制或受环境影响；高保证认证通常还要配合设备绑定、口令或其他因子。",
+        "relatedConcepts": [
+          "身份确认",
+          "身份辨认",
+          "模板",
+          "相似度阈值"
+        ]
+      },
+      {
+        "term": "行为生物特征",
+        "definition": "由个体长期动作或交互习惯形成、可用于区分身份的动态模式。",
+        "mechanism": "系统从时序数据中提取步态、击键、签名或说话习惯等特征，并与历史模板比较。",
+        "boundary": "行为会随疲劳、疾病、鞋履和环境变化，稳定性通常低于某些生理特征。",
+        "relatedConcepts": [
+          "步态",
+          "击键节奏",
+          "动态签名",
+          "时序特征"
+        ]
+      },
+      {
+        "term": "声纹识别",
+        "definition": "利用说话人语音中与个体相关的声学特征进行身份确认或辨认的技术。",
+        "mechanism": "对语音做预处理和特征提取，生成说话人嵌入，再与登记声纹计算相似度。",
+        "boundary": "声纹识别问“谁在说”，语音识别问“说了什么”；录音重放和合成语音需要专门防攻击。",
+        "relatedConcepts": [
+          "说话人确认",
+          "说话人辨认",
+          "语音识别",
+          "活体检测"
+        ]
+      },
+      {
+        "term": "虹膜识别",
+        "definition": "利用眼睛虹膜区域细密纹理进行个体身份识别的技术。",
+        "mechanism": "定位虹膜、归一化纹理、生成编码，并与登记模板计算匹配距离。",
+        "boundary": "虹膜不同于视网膜；采集质量会受遮挡、反光、焦距和姿态影响。",
+        "relatedConcepts": [
+          "虹膜纹理",
+          "近红外成像",
+          "模板匹配",
+          "眼部定位"
+        ]
+      },
+      {
+        "term": "OCR（光学字符识别）",
+        "definition": "把图像或扫描件中的字符像素转换为机器可读文字编码的技术。",
+        "mechanism": "通常先检测文字区域，再识别字符或文本行，并结合语言模型做纠错和版面恢复。",
+        "boundary": "OCR识别的是文字内容；只有额外分析动态笔迹或书写风格并以认人为目标时，才进入笔迹生物特征范围。",
+        "relatedConcepts": [
+          "文本检测",
+          "字符识别",
+          "版面分析",
+          "机器可读文本"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "步幅、节奏和关节运动等步态时序特征可用于识别个体，属于行为生物特征。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "声纹的频谱和说话人嵌入可与登记模板比较，识别目标是说话人身份。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "correct",
+        "reason": "通常文本识别即OCR，输出字符内容而非身份，不属于生物特征识别。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "虹膜纹理是典型生理生物特征，可编码并用于身份模板匹配。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "身份确认与辨认",
+      "生理特征",
+      "行为特征",
+      "特征模板",
+      "相似度",
+      "阈值",
+      "误识率",
+      "拒识率",
+      "活体检测",
+      "OCR"
+    ],
+    "commonPitfalls": [
+      "把声纹识别与语音识别混为一谈：前者认人，后者认内容。",
+      "把虹膜和视网膜当作同一采集对象。",
+      "只看输入都是图像，就把OCR也归为生物特征。",
+      "看到“文字”就联想到笔迹鉴定，忽略题目写的是普通文本识别。",
+      "认为生物特征匹配必然百分之百正确，忽略阈值、误识和拒识。"
+    ],
+    "memoryAid": "步态、声纹、虹膜都在回答“你是谁”；OCR只回答“写了什么”。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q231-evidence-01",
+      "sourceId": "nist-biometrics-q171",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://pages.nist.gov/800-63-4/sp800-63b.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Use of Biometrics"
+      },
+      "excerpt": "Biometrics is the automated recognition of individuals based on their biological and behavioral characteristics, such as fingerprints, voice patterns, facial features, keystroke patterns, angle of holding a smart phone, screen pressure, typing speed, mouse movements, or gait.",
+      "excerptSha256": "sha256:68b0fd7141dc243522c9f3a61d04a59e30a0661e3c3e060dc2c8783a7cb9858c",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "NIST认证标准用于定义生物特征及列举声纹、步态；不表示单一生物特征足以满足所有认证等级。",
+      "supportsClaims": [
+        "生物特征识别以个体为目标",
+        "A步态和B声纹属于生物特征"
+      ]
+    },
+    {
+      "evidenceId": "q231-evidence-02",
+      "sourceId": "nist-biometrics-q171",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://pages.nist.gov/800-63-4/sp800-63b.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Glossary — biometric recognition"
+      },
+      "excerpt": "Biological characteristics include but are not limited to fingerprints, palm prints, facial features, iris and retina patterns, voice prints, and vein patterns.",
+      "excerptSha256": "sha256:07806aaf5fb6aa8431b23990c09e51a195b6499337bff7a09ad16de31dbc5d7e",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "该定义用于确认虹膜与声纹模态；具体体系对声纹的生理或行为属性可有不同侧重。",
+      "supportsClaims": [
+        "B声纹属于生物特征",
+        "D虹膜属于生物特征"
+      ]
+    },
+    {
+      "evidenceId": "q231-evidence-03",
+      "sourceId": "fadgi-ocr-q171",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.digitizationguidelines.gov/term.php?term=OCR",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Definition"
+      },
+      "excerpt": "Optical Character Recognition (OCR) is a technology that allows dots or pixels representing machine generated characters in a raster image to be converted into digitally coded text.",
+      "excerptSha256": "sha256:52f04ac839fa40b6448c2775e3f54148ad157b77d39cee9d14d8ae2130978181",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-16T00:00:00Z",
+      "usageBoundary": "FADGI定义用于普通文本/OCR语境，不涵盖以动态书写行为识别人身份的系统。",
+      "supportsClaims": [
+        "C文本识别输出编码文字",
+        "普通OCR不以身份识别为目标"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "生物特征识别流程",
+        "teachingPurpose": "理解采集、特征模板、比对和身份结论。",
+        "visualElement": "人→传感器→稳定特征→模板→模板库比对→确认/拒绝的蓝色流程。"
+      },
+      {
+        "concept": "三种生物特征",
+        "teachingPurpose": "把步态、声纹、虹膜映射到各自信号与模板。",
+        "visualElement": "A/B/D三条绿色特征提取与身份比对卡。"
+      },
+      {
+        "concept": "OCR内容识别",
+        "teachingPurpose": "看清C输出机器可读文字而不是身份。",
+        "visualElement": "文档图→文字检测→字符识别→文本输出的橙色流程和红叉。"
+      },
+      {
+        "concept": "动态笔迹边界",
+        "teachingPurpose": "避免把普通文本识别和笔迹身份识别混为一谈。",
+        "visualElement": "底部笔迹小框与“你是谁/写了什么”记忆对比。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://pages.nist.gov/800-63-4/sp800-63b.html",
+          "decision": "rejected",
+          "reason": "标准文本能定义生物特征，但没有四选项和OCR输出对照图。"
+        },
+        {
+          "sourceUrl": "https://www.digitizationguidelines.gov/term.php?term=OCR",
+          "decision": "rejected",
+          "reason": "术语页可定义OCR，却不能呈现模板比对和三种人体特征。"
+        }
+      ],
+      "rejectionSummary": "NIST与FADGI资料承担事实证据，另生成身份模板比对、三类生物特征与OCR内容输出的原创板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q231/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q231/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:93aa1508521cd37ba2ac9b814f53e8b22aa62b43570dd68d02d1c7a79321b0f7",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "entities",
+        "data-relationship",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q231-teaching.webp",
+    "publishedWebpSha256": "sha256:d07b539a3862cd81daaad06cb9c7b33c149a396f54ff8c80c0632888231cd1ab",
+    "instructionalSummary": "用身份模板比对链与OCR内容输出链并排说明：A/B/D认人，C只认字。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "题库输入、作者稿和封存盲答均绑定第231题哈希。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "题号、题干及A步态、B声纹、C文本、D虹膜均逐项核对。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者、封存盲答与第二轮视觉复核相互分离。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A/B/D身份模板比对和C OCR内容输出均完整解释。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "生物特征、行为特征、声纹、虹膜和OCR均含定义、机制、边界与关联知识。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "NIST与FADGI来源有目录记录、定位、短摘录和哈希。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "NIST直接列出步态、声纹和虹膜，FADGI明确OCR输出编码文本。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "身份识别链、三种生物特征、OCR链和动态笔迹边界均绑定图形。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "源图sha256:93aa1508521cd37ba2ac9b814f53e8b22aa62b43570dd68d02d1c7a79321b0f7与WebP sha256:d07b539a3862cd81daaad06cb9c7b33c149a396f54ff8c80c0632888231cd1ab匹配。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "图片字母、模板比对箭头、OCR文本输出和A/B/D绿勾、C红叉经独立复核正确。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "原答案、作者答案、盲答、板书和计分答案均为C。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "维持原答案C；动态笔迹仅作为边界，不制造歧义或纠错。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "仅含公开技术定义，不包含真实生物模板、账号或敏感数据。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:7b482186c96770ac5c8ec1ce24344a13f909265c62f0e8da9a0723625880dbad",
+    "independentAnswerContentHash": "sha256:23cab5468f7b6c13a6972d431eee6ee247e1fb70c5ee42b2eefe3a90bf84f82a",
+    "reviewContentHash": "sha256:10bbb4dc5bf7e7aa9f6a1e5042633686006f422741bf3795258b20485704c4aa",
+    "reviewedContentHash": "sha256:7b482186c96770ac5c8ec1ce24344a13f909265c62f0e8da9a0723625880dbad",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-18T05:45:00+08:00"
+}

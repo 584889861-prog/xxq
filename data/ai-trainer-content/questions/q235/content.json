@@ -1,0 +1,338 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 235,
+  "inputContentHash": "sha256:f5fc78c0df8a9089eaca4ae6cb2f9df6b02192df2863b4dadaa229d9f3b3c43d",
+  "authorAgent": "author:q235-iflytek-speech-semantics",
+  "reviewerAgent": "reviewer:q235-blind-agent",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "C",
+  "authorAnswer": "C",
+  "reviewerAnswer": "C",
+  "finalAnswer": "C",
+  "gradingAnswer": "C",
+  "correction": {
+    "required": false,
+    "originalAnswer": "C",
+    "newAnswer": "C",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "selectionCaveat": "“领军”不是法律定义，也不表示垄断。华为、阿里巴巴等企业同样拥有语音和语义技术；但单选题没有给出市场份额、年份或特定产品等额外条件时，应按同源题库与行业常规称谓选择科大讯飞，不为制造歧义另加前置条件。",
+  "classification": {
+    "chapter": "智能语音与自然语言处理",
+    "knowledgePoint": "我国智能语音产业代表企业与技术链",
+    "secondaryChapter": "ASR、NLU、TTS与语音唤醒",
+    "difficulty": "容易",
+    "tags": [
+      "科大讯飞",
+      "智能语音",
+      "语音识别",
+      "语义理解",
+      "语音合成",
+      "产业认知"
+    ]
+  },
+  "explanation": {
+    "examPoint": "这是一道企业与技术主线配对题：科大讯飞最直接对应智能语音、语音识别、语义理解和语音合成。",
+    "reasoningSteps": [
+      "先识别题干对象是我国‘语音语义识别领域’的代表性企业，而不是问综合市值、云计算规模或手机销量。",
+      "同源服务机器人竞赛题库使用相同题干，并把科大讯飞列为正确项；本项目仅调整了选项顺序，科大讯飞对应C。",
+      "科大讯飞官方开放平台同时提供ASR、语音唤醒、语义理解和TTS，能力组合与题干的语音语义链直接一致。",
+      "A华为与D阿里巴巴都是综合科技企业，也具备语音AI能力；但其企业定位更宽，在这道固定课程配对题中不如科大讯飞直接。",
+      "B图谱科技不是该题库和通常行业认知中与语音语义识别领军表述直接配对的选项。",
+      "因此按通常、主流、无额外限定的单选原则，选择C，并在解析中保留‘其他企业也有相关能力’的现实边界。"
+    ],
+    "terminology": [
+      {
+        "term": "ASR（自动语音识别）",
+        "definition": "把人说话的音频信号转换为文字或符号序列的技术。",
+        "mechanism": "对音频做特征表示，由声学与语言模型或端到端模型估计最可能的文字序列，并可加入标点和热词。",
+        "boundary": "ASR回答‘说了什么’，不等同于理解说话人的意图，也不等同于识别说话人身份。",
+        "relatedConcepts": [
+          "声学模型",
+          "语言模型",
+          "端到端识别",
+          "语音转写"
+        ]
+      },
+      {
+        "term": "NLU（自然语言理解）",
+        "definition": "从文本或语音表示中提取意图、实体、槽位、关系和上下文含义的技术。",
+        "mechanism": "对ASR文字做语义表示、意图分类、实体识别和上下文建模，形成可供业务系统执行的结构化结果。",
+        "boundary": "NLU通常接收文字或语言表示；音频先转成文字只是常见链路，现代系统也可端到端联合建模。",
+        "relatedConcepts": [
+          "意图识别",
+          "命名实体识别",
+          "槽位填充",
+          "上下文"
+        ]
+      },
+      {
+        "term": "TTS（语音合成）",
+        "definition": "把文字内容转换成可听、尽量自然的语音波形的技术。",
+        "mechanism": "系统把文字规范化并预测发音、韵律和声学表示，再由声码器生成音频。",
+        "boundary": "TTS负责‘说出来’，不负责决定回复内容是否正确；内容通常由业务逻辑或NLG产生。",
+        "relatedConcepts": [
+          "文本规范化",
+          "韵律",
+          "声学模型",
+          "声码器"
+        ]
+      },
+      {
+        "term": "语音唤醒",
+        "definition": "在连续音频流中检测预设唤醒词并启动后续语音交互的技术。",
+        "mechanism": "低功耗模型持续分析短时音频特征，在置信度超过阈值时触发主识别和对话链。",
+        "boundary": "唤醒只判断是否出现目标词，不等同于完整语音转写或语义理解。",
+        "relatedConcepts": [
+          "关键词检测",
+          "触发阈值",
+          "误唤醒",
+          "端侧推理"
+        ]
+      },
+      {
+        "term": "智能语音交互",
+        "definition": "把语音采集、识别、语言理解、业务执行、回复生成和语音合成组合成人机交互闭环。",
+        "mechanism": "用户语音经ASR与NLU形成结构化请求，系统调用服务后由NLG和TTS输出回复。",
+        "boundary": "完整语音助手不是一个模型；网络、知识库、业务API、隐私与错误恢复同样影响体验。",
+        "relatedConcepts": [
+          "对话管理",
+          "NLG",
+          "业务API",
+          "多轮对话"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "华为是综合ICT、终端、云和AI企业，也拥有语音能力；但本题固定课程表述与同源题库不指向华为。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "图谱科技不是该题库语境下与我国语音语义识别领军企业直接配对的代表选项。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "correct",
+        "reason": "科大讯飞长期以智能语音为核心方向，官方平台覆盖ASR、语义理解、语音唤醒和TTS，且与同源题库答案一致。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "阿里巴巴是综合电商、云和AI企业，也提供智能语音服务，但不是本题课程固定表述的最直接答案。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "声学特征",
+      "语音转写",
+      "意图识别",
+      "槽位填充",
+      "对话管理",
+      "自然语言生成",
+      "语音合成",
+      "语音唤醒",
+      "知识库",
+      "人机交互"
+    ],
+    "commonPitfalls": [
+      "看到华为或阿里也有语音产品，就忽略单选题要求选最直接、最典型的企业。",
+      "把‘领军’理解为排他性垄断，从而对固定课程题过度吹毛求疵。",
+      "混淆ASR与NLU：前者把声音转成字，后者从语言中提取意图和实体。",
+      "把TTS当作内容生成；TTS主要把已有文字转成声音。",
+      "只记企业名称，不理解其背后的ASR—NLU—服务—TTS完整链。"
+    ],
+    "memoryAid": "声转字是ASR，字懂意是NLU，字转声是TTS；三段主线联想到科大讯飞。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q235-evidence-01",
+      "sourceId": "zhengzhou-robot-quiz-xunfei-q235",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://www.zzgx.gov.cn/attachment/%E9%99%84%E4%BB%B64.%E6%9C%8D%E5%8A%A1%E6%9C%BA%E5%99%A8%E4%BA%BA%E7%AB%9E%E8%B5%9B%E7%90%86%E8%AE%BA%E9%A2%98%E5%BA%93.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 31,
+        "sectionTitle": "服务机器人竞赛理论题库"
+      },
+      "excerpt": "我国在语音语义识别领域的领军企业是（ ） A.科大讯飞 B.图谱科技 C.华为 D.阿里巴巴",
+      "excerptSha256": "sha256:fdd31a42b163cbfb2898f20691d0e3c43415f91ff23b72e9263533181e6f3d27",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T06:10:00+08:00",
+      "usageBoundary": "同源题库用于确认课程命题预期；本项目选项顺序不同，必须按企业名称映射为C，不能照抄原字母。",
+      "supportsClaims": [
+        "同源题库把科大讯飞作为预期答案",
+        "本题属于固定课程企业配对"
+      ]
+    },
+    {
+      "evidenceId": "q235-evidence-02",
+      "sourceId": "iflytek-platform-speech-semantics-q235",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.xfyun.cn/doc/platform/xfyunreadme.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "平台简介"
+      },
+      "excerpt": "目前，开放平台以“云+端”的形式向开发者提供语音合成、语音识别、语音唤醒、语义理解、人脸识别等多项服务。",
+      "excerptSha256": "sha256:71bde44b1de73c27d3e7f95ced4dd92e0997f8ff7a1efa47a2320fea260d2c04",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T06:10:00+08:00",
+      "usageBoundary": "企业官方文档证明能力范围，不单独证明排他市场地位；与同源题库交叉使用。",
+      "supportsClaims": [
+        "科大讯飞覆盖语音识别与语义理解",
+        "科大讯飞覆盖语音唤醒与语音合成"
+      ]
+    },
+    {
+      "evidenceId": "q235-evidence-03",
+      "sourceId": "iflytek-annual-report-q235",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://static.cninfo.com.cn/finalpage/2025-04-22/1223191180.PDF",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 10,
+        "sectionTitle": "第三节 管理层讨论与分析——业务概述"
+      },
+      "excerpt": "公司持续聚焦智能语音、自然语言理解、多模态技术、通用人工智能等 AI 核心技术研究，并始终保持国际前沿水平，积极推动人工智能产品研发和行业应用落地。",
+      "excerptSha256": "sha256:364b0956ca3173c7edb19057e71caf84e31dbfe8a09c9c8eaeca12cdfd5900cf",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T06:30:00+08:00",
+      "usageBoundary": "年报用于证明公司持续聚焦相关技术；‘国际前沿’是企业自我披露，不单独用来证明排他领先或市场排名。",
+      "supportsClaims": [
+        "科大讯飞持续聚焦智能语音与自然语言理解",
+        "板书中的年报证据有直接题目级挂接"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "语音语义全链",
+        "teachingPurpose": "理解企业名称背后的实际技术，不只背答案。",
+        "visualElement": "用户语音→波形→ASR文字→NLU意图槽位→业务服务→NLG→TTS→扬声器的顶部主流程。"
+      },
+      {
+        "concept": "科大讯飞能力中心",
+        "teachingPurpose": "把ASR、NLU、TTS与唤醒映射为相互协作的模块。",
+        "visualElement": "中央绿色技术枢纽连接语音识别、语义理解、语音合成、唤醒与评测能力。"
+      },
+      {
+        "concept": "四家企业边界",
+        "teachingPurpose": "承认其他企业具备相关技术，同时锁定题库最直接答案。",
+        "visualElement": "右侧A/B/C/D企业定位卡，C绿色勾选并附‘题库预期’。"
+      },
+      {
+        "concept": "领军表述边界",
+        "teachingPurpose": "避免把课程称谓夸大成垄断或永久排名。",
+        "visualElement": "底部同源题库、官方平台和年报证据链及红色边界说明。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.xfyun.cn/doc/platform/xfyunreadme.html",
+          "decision": "rejected",
+          "reason": "平台文档能列能力，却没有ASR—NLU—业务—NLG—TTS完整教学流程和四企业选项边界。"
+        },
+        {
+          "sourceUrl": "https://www.zzgx.gov.cn/attachment/%E9%99%84%E4%BB%B64.%E6%9C%8D%E5%8A%A1%E6%9C%BA%E5%99%A8%E4%BA%BA%E7%AB%9E%E8%B5%9B%E7%90%86%E8%AE%BA%E9%A2%98%E5%BA%93.pdf",
+          "decision": "rejected",
+          "reason": "题库能锁定答案但只有文字，不能解释专业名词、流程和企业定位差异。"
+        }
+      ],
+      "rejectionSummary": "公开题库和讯飞文档承担答案与能力证据，另生成可理解技术链、四企业边界和‘领军非垄断’说明的原创板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q235/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q235/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:e1b3cfc322ee0e6d4a5b5a01aab560efef5919893e76cfab7a495173dd06a1ed",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "entities",
+        "data-relationship",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q235-teaching.webp",
+    "publishedWebpSha256": "sha256:5350ab7261e1eb212a62b7894cdfe3a9881a5da95c82300be98e3f25a4f612dc",
+    "instructionalSummary": "用语音语义全链、科大讯飞能力枢纽、四企业定位与证据边界说明C是通常最直接答案。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "题库输入、作者分析和封存盲答均绑定第235题同一内容哈希。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "题号、题干及A华为、B图谱科技、C科大讯飞、D阿里巴巴均逐项核对。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者、预先封存盲答、第二轮企业与技术复核以及修复复核相互分离。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "四家企业均给出定位差异，并承认华为和阿里具备相关语音能力。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "ASR、NLU、TTS、语音唤醒和智能语音交互均含定义、机制、边界与关联知识。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "同源题库、讯飞平台和2024年报均有目录记录、URL、定位、短摘录、摘录哈希与使用边界；独立复核已确认新增年报证据关闭追溯缺口。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "同源题库锁定命题预期，平台文档支持语音与语义能力，年报仅用于持续技术聚焦且未夸大为排他领先。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "ASR—NLU—服务—NLG—TTS全链、能力中心、四企业对照和证据边界均绑定具体图示。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "源图sha256:e1b3cfc322ee0e6d4a5b5a01aab560efef5919893e76cfab7a495173dd06a1ed与WebP sha256:5350ab7261e1eb212a62b7894cdfe3a9881a5da95c82300be98e3f25a4f612dc匹配。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "板书正确展示语音语义流水线、C题库预期和‘领军不是垄断’边界，无残留硬事实错误。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "原答案、作者答案、盲答、板书和计分答案均为C。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "维持原答案C；原同源题库选项顺序不同，已按企业名称正确映射而非照抄字母。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "仅使用公开企业资料、课程题库与虚构订票示例，不含敏感凭据。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:ee85f85edcc13f383ef295fddd82d71a5ced2e13171440b63d1dfd9d5e8d78e5",
+    "independentAnswerContentHash": "sha256:206e9c0d847697f370a0c90c11e82a14842fc09b89a6184362e6369c8a923f55",
+    "reviewContentHash": "sha256:de8614df8b49192f6f840a463725ff5777cf3e8413dc72f1350688b1f828788b",
+    "reviewedContentHash": "sha256:ee85f85edcc13f383ef295fddd82d71a5ced2e13171440b63d1dfd9d5e8d78e5",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-18T06:40:00+08:00"
+}

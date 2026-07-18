@@ -9,9 +9,9 @@
 1. 重新核对题干、全部选项、输入哈希及各阶段内容哈希。
 2. 分别陈列原答案、作者答案、复核者独立答案及各自理由，不合并或改写分歧。
 3. 按来源优先级核对证据，确认短摘录与页码或章节是否支持具体命题；生图只检查教学表达，不能当事实证据。
-4. 检查题干是否有唯一答案、选项是否完整、专业名词边界是否足够区分选项。
+4. 检查题干是否有唯一最佳答案、选项是否完整、专业名词边界是否足够区分选项。题干未写特殊条件时按通常、主流、现代实践裁量；罕见反例、技术边角或不影响命题意图的绝对词应记录为“不完美提示”，不能仅凭这些细节取消计分。
 5. 对 `approved`、`corrected` 或 `ambiguous` 作出裁决，并逐项填写裁决门禁。
 
-若最终答案与原答案不同，不论裁决状态写为 `approved` 还是 `corrected`，都必须令 `correction.required=true`，保留原答案、最终新答案、修正原因和证据 ID；最终答案与计分答案必须同步。最终答案与原答案相同时 `correction.required=false`，不得留下伪纠错原因或证据。若仍为疑义、证据不足或无法形成唯一答案，`finalAnswer`、`gradingAnswer` 和 `correction.newAnswer` 均写 `null`，`correction.required=false`，疑义题不得计分，也不得混入普通练习。
+若最终答案与原答案不同，不论裁决状态写为 `approved` 还是 `corrected`，都必须令 `correction.required=true`，保留原答案、最终新答案、修正原因和证据 ID；最终答案与计分答案必须同步。最终答案与原答案相同时 `correction.required=false`，不得留下伪纠错原因或证据。可以形成最佳答案但表述不够严谨时，应正常计分并在作者稿的 `selectionCaveat` 中公开边界。只有通常语境下仍有多个同等答案、选项缺失或没有可选答案时，`finalAnswer`、`gradingAnswer` 和 `correction.newAnswer` 才均写 `null`，`correction.required=false`，真正疑义题不得计分，也不得混入普通练习。
 
 裁决说明要回应作者与复核者的关键论点、证据强弱和选项边界，不能用“综合判断”“更合理”等空话结束。

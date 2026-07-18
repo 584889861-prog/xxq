@@ -1,0 +1,334 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 219,
+  "inputContentHash": "sha256:722dac92fccd0f8ade2f119dfcec4c4de30e250741a92cb941db544a8a4b1792",
+  "authorAgent": "author:q219-guideline-escalation",
+  "reviewerAgent": "reviewer:q219-blind",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "C",
+  "authorAnswer": "C",
+  "reviewerAnswer": "C",
+  "finalAnswer": "C",
+  "gradingAnswer": "C",
+  "correction": {
+    "required": false,
+    "originalAnswer": "C",
+    "newAnswer": "C",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "数据采集清洗与标注",
+    "knowledgePoint": "标注规范、疑难升级与质量可追溯",
+    "secondaryChapter": "一致性、分歧仲裁和标签噪声",
+    "difficulty": "容易",
+    "tags": [
+      "标注规范",
+      "规则版本",
+      "边界样本",
+      "疑难升级",
+      "分歧仲裁",
+      "一致性",
+      "标签噪声",
+      "可追溯"
+    ]
+  },
+  "explanation": {
+    "examPoint": "判断标注行为是否保持统一口径：规则清楚就执行，规则模糊就记录、询问和仲裁，不能用个人猜测替代规范。",
+    "reasoningSteps": [
+      "数据标注的目标不是让每个人快速给出一个答案，而是让相同规则下的相似样本得到一致、可复核的标签。",
+      "A建立统一基线：标注员必须使用当前有效版本的标签体系、定义、边界、正反例和特殊处理规则。",
+      "规则无法覆盖边界样本时，B要求把样本ID、疑问和上下文记录到问题单，再由负责人或专家澄清，必要时进入分歧仲裁。",
+      "澄清结论必须写回规则版本，并对已处理同类样本回溯；否则不同人记住不同口径，下一批仍会重复争议。",
+      "D把缺陷、困难和经验汇报给项目或质检，能形成规则更新、纠错和质量改进闭环，也满足过程可追溯要求。",
+      "C跳过记录、澄清和仲裁。同一边界样本会因个人习惯得到不同标签，形成标签漂移和噪声，模型随后学习错误决策边界。"
+    ],
+    "terminology": [
+      {
+        "term": "标注规范",
+        "definition": "统一规定标签定义、操作流程、边界条件、示例和例外的受控文档。",
+        "mechanism": "所有人员按同一有效版本执行，质检和仲裁也以该版本为依据。",
+        "boundary": "规范需要随正式结论更新，但标注员不能私自改动或使用口头旧规则。",
+        "relatedConcepts": [
+          "标签体系",
+          "版本控制",
+          "正反例",
+          "变更记录"
+        ]
+      },
+      {
+        "term": "边界样本",
+        "definition": "位于类别定义交界、信息不足或规则覆盖不清的样本。",
+        "mechanism": "通过记录问题、补充上下文、专家澄清或多人仲裁确定处理口径。",
+        "boundary": "不确定不等于可以随机猜；无法判定时也可按规范进入跳过、待定或升级状态。",
+        "relatedConcepts": [
+          "模糊性",
+          "低置信度",
+          "异常样本",
+          "仲裁"
+        ]
+      },
+      {
+        "term": "标注一致性",
+        "definition": "相同规范下，不同人员或同一人员在不同时间对同类样本给出兼容结果的程度。",
+        "mechanism": "统一规则、培训、双标、一致性度量、质检和仲裁共同降低分歧。",
+        "boundary": "一致并不自动等于真实；如果规范错误，所有人一致执行仍可能系统性偏差。",
+        "relatedConcepts": [
+          "互标一致性",
+          "Cohen's kappa",
+          "系统偏差",
+          "质量控制"
+        ]
+      },
+      {
+        "term": "标签噪声",
+        "definition": "训练标签与任务真实语义或统一规则不一致的错误和随机扰动。",
+        "mechanism": "猜测、疲劳、规则漂移和工具误差会制造错标，进而干扰模型学习。",
+        "boundary": "噪声不能仅靠增加数据量自动消失，系统性错标甚至会被放大。",
+        "relatedConcepts": [
+          "错标",
+          "数据漂移",
+          "鲁棒学习",
+          "模型偏差"
+        ]
+      },
+      {
+        "term": "可追溯",
+        "definition": "能够从标签结果追查到样本、人员、规则版本、问题单、仲裁和质检记录。",
+        "mechanism": "为关键实体分配ID并保存时间、版本和变更关系，支持复现与回滚。",
+        "boundary": "可追溯记录要最小化敏感信息并按权限访问，不能成为无边界采集个人信息的理由。",
+        "relatedConcepts": [
+          "审计日志",
+          "版本号",
+          "问题单",
+          "变更管理"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "本题问错误项；参照统一标注规则是保证一致性和可追溯的基础，A做法正确、不能选。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "模糊样本应记录并及时询问，必要时仲裁和修订规则；B做法正确、不能选。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "correct",
+        "reason": "按个人想法猜测绕过统一规范与澄清流程，会让相似样本产生不同标签并形成噪声，因此C是唯一错误做法。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "总结困难、经验和缺陷并及时汇报，可推动纠错、规则更新和项目复盘；D做法正确、不能选。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "标签本体",
+      "规则版本控制",
+      "互标一致性",
+      "问题单",
+      "专家仲裁",
+      "质量评测",
+      "需求方反馈",
+      "标签漂移",
+      "模型决策边界",
+      "审计日志"
+    ],
+    "commonPitfalls": [
+      "为了赶进度把猜测当作经验判断。",
+      "口头询问后不更新规则和历史样本。",
+      "多个标注员使用不同版本的规范。",
+      "只统计数量，不统计一致性和缺陷类型。",
+      "把一次质检通过当作无需持续反馈。"
+    ],
+    "memoryAid": "清楚按规则，模糊先上报；结论写回规范，千万不能靠猜。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q219-evidence-01",
+      "sourceId": "nda-high-quality-data-labeling-draft-q219",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.nda.gov.cn/sjj/zwgk/tzgg/0407/ff808081-9b5e8626-019d-68550241-0dda.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 14,
+        "sectionTitle": "7 总则"
+      },
+      "excerpt": "规范统一，确保不同标注员对同一数据的标注结果一致，避免主观差异。",
+      "excerptSha256": "sha256:21a90c55e1a6c68565458f25fd80765e56d54fcdeabb4a586d2c5ae3e632ac89",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-17T19:20:00+08:00",
+      "usageBoundary": "文件为官方征求意见稿，用于统一规范和避免主观差异的技术口径；不冒充已发布强制标准。",
+      "supportsClaims": [
+        "A按规则标注正确",
+        "C个人猜测破坏一致性"
+      ]
+    },
+    {
+      "evidenceId": "q219-evidence-02",
+      "sourceId": "nda-high-quality-data-labeling-draft-q219",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.nda.gov.cn/sjj/zwgk/tzgg/0407/ff808081-9b5e8626-019d-68550241-0dda.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 13,
+        "sectionTitle": "6.4 数据交付"
+      },
+      "excerpt": "记录数据标注过程中遇到的问题及按新修订规范标注的数据。",
+      "excerptSha256": "sha256:12d09b5654ceec795bad9536b622cf3bdab41e847fcae29d981490d0f2864cfc",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-17T19:20:00+08:00",
+      "usageBoundary": "用于问题记录和规则修订闭环；不把具体项目的审批权限从草案中自行推导。",
+      "supportsClaims": [
+        "B模糊问题需记录和澄清",
+        "D总结汇报有助于规则更新"
+      ]
+    },
+    {
+      "evidenceId": "q219-evidence-03",
+      "sourceId": "mohrss-ai-trainer-standard-2021",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.mohrss.gov.cn/xxgk2020/fdzdgknr/rcrs_4225/jnrc/202112/W020211227626977039770.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 9,
+        "sectionTitle": "3.2 四级/中级工 — 标注数据审核"
+      },
+      "excerpt": "能够审核标注数据的准确性和完整性，并输出审核报告。",
+      "excerptSha256": "sha256:4dccdfb99974deaa72dd1e314c6761c435e2e9ceeef4403c4ed06b8f31b943ac",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-17T19:20:00+08:00",
+      "usageBoundary": "用于说明标注结果需审核并形成报告；不把四级职责要求强加给每位初级标注员。",
+      "supportsClaims": [
+        "质量问题应被审核和记录",
+        "D汇报问题属于质量闭环"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "规范标注闭环",
+        "teachingPurpose": "看清规则、标注、澄清、质检、反馈和更新的全过程。",
+        "visualElement": "十二节点主流程与绿色、橙色分支箭头。"
+      },
+      {
+        "concept": "个人猜测风险",
+        "teachingPurpose": "理解猜测怎样转化为标签噪声和模型错误边界。",
+        "visualElement": "猜测—不同标签—主观差异—噪声—错误边界红色支路。"
+      },
+      {
+        "concept": "可追溯实体",
+        "teachingPurpose": "建立规则版本、样本、问题、仲裁、质检和变更的关系。",
+        "visualElement": "六类实体纵向链和虚线关联。"
+      },
+      {
+        "concept": "唯一错误项",
+        "teachingPurpose": "区分A/B/D规范行为和C错误行为。",
+        "visualElement": "三张绿卡与C红叉。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.nda.gov.cn/sjj/zwgk/tzgg/0407/ff808081-9b5e8626-019d-68550241-0dda.pdf",
+          "decision": "rejected",
+          "reason": "官方草案有流程与质量条文，但没有边界样本双分支、猜测风险链和可追溯实体关系图。"
+        }
+      ],
+      "rejectionSummary": "官方规范承担事实证据，另生成规范路径、疑难升级、仲裁、质检、反馈和猜测噪声的专用板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q219/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q219/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:ff1a1b2ec14e5332cd64822230947472a2d18dc8d1b22beeee239734e1068dd5",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "entities",
+        "data-relationship",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q219-teaching.webp",
+    "publishedWebpSha256": "sha256:80fc1da1e15b96059083b59fd39d8943ccd01ee702a767f1e550bc2607bc6ca3",
+    "instructionalSummary": "用规范清楚与模糊样本双路径、问题单和仲裁、质检反馈及猜测噪声链说明C是唯一错误做法。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "AI 500题库、作者稿与封存盲答均绑定第219题输入哈希。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "题号、题干、题型、全部选项和历史答案已逐项核对。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者与封存盲审复核身份不同，盲审声明未读取作者分析。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "全部选项均有结论和具体理由，最佳计分答案为C。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "专业名词均包含定义、机制、边界与关联概念。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "证据均登记来源ID、HTTPS URL、定位、短摘录、哈希、获取时间与使用边界。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "证据支持核心事实；教材化概括和非标准原句均已明确限制使用边界。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书概念绑定到可见实体、流程、关系、对比和箭头，不是文字海报。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "源图sha256:ff1a1b2ec14e5332cd64822230947472a2d18dc8d1b22beeee239734e1068dd5与WebPsha256:80fc1da1e15b96059083b59fd39d8943ccd01ee702a767f1e550bc2607bc6ca3均已实算并匹配声明。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "板书显示最佳答案C、正常计分，并在需要时同屏展示不完美提示。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "历史答案、作者答案、封存盲答与计分答案均为C。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "当前结论维持历史答案，correction.required=false且未伪造纠错原因或证据。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "内容仅含教学知识、受限HTTPS来源和仓库相对路径，无HTML、秘密信息或不安全载荷。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:4ea1f3399e0a890ebd0a90cca8c7d78a624326b2bcec813d71bde3d9739f75c2",
+    "independentAnswerContentHash": "sha256:0f9761b8402114be35a3cd10eebd1ca9eed4ead6ce1c9c9664d4692da81b0682",
+    "reviewContentHash": "sha256:c787698104b4e5984eda89832bd80d708d5e8d1b843066824bf13e69c719e6d3",
+    "reviewedContentHash": "sha256:4ea1f3399e0a890ebd0a90cca8c7d78a624326b2bcec813d71bde3d9739f75c2",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-17T20:35:00+08:00"
+}

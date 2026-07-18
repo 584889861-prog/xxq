@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 204,
+  "inputContentHash": "sha256:8f6d942df40ecddadd9ec124d4612a3a4b524e7519c6eb304289c0e97fcd02f2",
+  "authorAgent": "author:q204-image-preprocessing-scope",
+  "classification": {
+    "chapter": "图像数据准备",
+    "knowledgePoint": "图像前处理的流程层级与范围",
+    "secondaryChapter": "查重、尺寸、分辨率与标注边界",
+    "difficulty": "中等",
+    "tags": ["图像前处理", "数据清洗", "查重", "感知哈希", "Resize", "PPI", "重采样", "数据泄漏", "歧义题"]
+  },
+  "answerDecision": {
+    "originalAnswer": "A",
+    "proposedAnswer": null,
+    "gradingAnswer": null,
+    "status": "ambiguous",
+    "reason": "历史题库把本题流程口径限定为标注前查重，答案A；但Google资料证明重复样本清理是数据准备，IBM同时明确把图像resize列入preprocessing，Adobe又表明尺寸与分辨率是可分别控制的概念，IBM还把数据标注置于广义ML preprocessing阶段。题干只说‘图像前处理’，没有限定数据清洗、像素处理或教材流程节点，A、B以及条件化的C均有直接依据，D在广义层级也可能被称作预处理的一环，因此单选不排他。保留历史A，不改成盲审C，严格计分置空。",
+    "correction": {"required": false, "originalAnswer": "A", "newAnswer": null, "reason": null, "evidenceIds": []}
+  },
+  "explanation": {
+    "examPoint": "先区分样本集合清洗、像素级图像处理和ML数据准备三个层级，再判断某一步是否可被题干唯一指代。",
+    "reasoningSteps": [
+      "原始图像入库后常先做文件完整性、格式、重复样本和近重复样本检查；这属于数据清洗，A确实是合理前处理步骤。",
+      "完全重复可用SHA-256等文件哈希发现，近重复通常要用感知哈希或视觉向量相似度；跨train/test重复还会造成评估泄漏。",
+      "模型通常要求固定输入形状，因此把1920×1080、800×600等图像resize或裁剪到224×224也属于标准图像预处理，B同样成立。",
+      "像素尺寸是宽×高的像素数，分辨率常指打印或显示的ppi；只改ppi未必改变像素矩阵，重采样才改变像素数，所以C术语含义不够稳定。",
+      "标注在狭义像素处理之后，但在广义机器学习流程里也常被归入数据预处理阶段；D体现题干层级没有定义。",
+      "若命题要唯一选A，应改成‘标注前先进行哪项数据清洗’；当前历史A可展示但不应作为开放语义唯一计分答案。"
+    ],
+    "terminology": [
+      {
+        "term": "图像查重与近重复",
+        "definition": "识别完全相同或视觉高度相似的图像样本，并按业务规则删除、分组或保留代表样本。",
+        "mechanism": "文件哈希找完全重复，pHash/dHash或深度向量距离找缩放、裁剪、压缩后的近重复。",
+        "boundary": "相似不等于重复；连拍中的不同姿态可能是有效样本，自动删除前需要阈值和人工抽检。",
+        "relatedConcepts": ["SHA-256", "perceptual hash", "embedding", "cosine similarity", "data leakage"]
+      },
+      {
+        "term": "像素尺寸与Resize",
+        "definition": "像素尺寸由图像矩阵的宽和高决定，resize或裁剪把它变成模型要求的输入形状。",
+        "mechanism": "插值重采样生成新的像素网格，常配合保持宽高比、letterbox或中心裁剪。",
+        "boundary": "拉伸到固定宽高可能导致形变；缩放还需同步更新框、点和多边形坐标。",
+        "relatedConcepts": ["width", "height", "resampling", "interpolation", "letterbox"]
+      },
+      {
+        "term": "分辨率与PPI",
+        "definition": "分辨率可泛指细节能力，也常具体指单位物理长度上的像素密度ppi。",
+        "mechanism": "同一400×400像素图在100ppi打印为4英寸，在200ppi打印为2英寸；像素数可保持不变。",
+        "boundary": "把‘分辨率’直接等同于像素宽高会混淆采样矩阵、打印尺寸和设备能力。",
+        "relatedConcepts": ["PPI", "DPI", "pixel dimensions", "physical size", "sampling"]
+      },
+      {
+        "term": "数据预处理层级",
+        "definition": "从原始数据到可训练样本之间的清洗、转换、标注、划分等多层工作总称。",
+        "mechanism": "集合清洗处理样本关系，像素预处理转换图像，标注赋予监督信号，划分形成train/dev/test。",
+        "boundary": "不同教材对preprocessing范围不同，单独使用该词不能自动推出某个唯一步骤。",
+        "relatedConcepts": ["data cleaning", "image preprocessing", "annotation", "dataset split", "pipeline"]
+      }
+    ],
+    "optionAnalyses": [
+      {"optionKey": "A", "conclusion": "partially-correct", "reason": "查重是正式的数据清洗步骤，也是历史题库答案；但不是图像前处理的唯一动作。"},
+      {"optionKey": "B", "conclusion": "partially-correct", "reason": "IBM明确把resize列入图像preprocessing，固定输入尺寸是大量视觉模型的标准做法。"},
+      {"optionKey": "C", "conclusion": "partially-correct", "reason": "若指重采样或统一采样尺度可属于预处理；若只改打印ppi则不改变像素，术语含义未限定。"},
+      {"optionKey": "D", "conclusion": "partially-correct", "reason": "狭义像素前处理不含标注，但IBM把data labeling归入广义ML preprocessing阶段，说明分类层级仍不排他。"}
+    ],
+    "relatedKnowledgePoints": ["完全重复与近重复", "感知哈希", "训练测试泄漏", "固定输入尺寸", "插值重采样", "Letterbox", "PPI与DPI", "颜色归一化", "数据标注", "数据集划分"],
+    "commonPitfalls": [
+      "把图像前处理理解成任何教材都只有一个固定动作。",
+      "把像素宽高和打印ppi都叫‘分辨率’，导致B/C边界消失。",
+      "只按文件名查重，漏掉改名、压缩或裁剪后的近重复。",
+      "先随机划分再查重，造成同一图像跨训练集和测试集泄漏。",
+      "看到历史A就忽略B在官方图像识别流程中同样成立。"
+    ],
+    "memoryAid": "前处理先问层级：集合可查重，像素可resize，打印看ppi，监督信号靠标注；题干不限定就不应硬选唯一。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q204-evidence-01",
+      "sourceId": "google-ml-data-scrubbing-q204",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://developers.google.com/machine-learning/crash-course/numerical-data/scrubbing",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "Common data problems"},
+      "excerpt": "You can write a program or script to detect any of the following problems: Omitted values; Duplicate examples; Out-of-range feature values.",
+      "excerptSha256": "sha256:59825b518e214e062c753f4293e7c267d78b6d914f0c542f30d6c2bdee77fa9c",
+      "sourceArtifactSha256": "sha256:2e8dac19221e0fd4bca3f642ce0fd45c4d152de7919b8bf03ce18edeaca2e3e2",
+      "localRelativePath": "data/ai-trainer-content/questions/q204/evidence/image-preprocessing-scope-boundary.txt",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "证明重复样本清理属于数据准备，不把Google数值数据示例扩张为图像流程唯一分类。",
+      "supportsClaims": ["A是合理数据清洗步骤", "重复样本会损害评估"]
+    },
+    {
+      "evidenceId": "q204-evidence-02",
+      "sourceId": "ibm-image-recognition-preprocessing-q204",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.ibm.com/think/topics/image-recognition",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "Normalization"},
+      "excerpt": "Preprocessing also includes resizing images, converting them to grayscale to reduce computational complexity or removing noise by using Gaussian filtering techniques.",
+      "excerptSha256": "sha256:f805bb77e4d5a09ccfbccab59b7854d000d0dc9ae3f27dc7c32604187e80fda9",
+      "sourceArtifactSha256": "sha256:2e8dac19221e0fd4bca3f642ce0fd45c4d152de7919b8bf03ce18edeaca2e3e2",
+      "localRelativePath": "data/ai-trainer-content/questions/q204/evidence/image-preprocessing-scope-boundary.txt",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "用于图像识别数据流程；不规定所有模型必须采用同一尺寸或滤波器。",
+      "supportsClaims": ["B尺寸处理属于图像前处理", "图像前处理包含多个动作"]
+    },
+    {
+      "evidenceId": "q204-evidence-03",
+      "sourceId": "adobe-pixel-dimensions-resolution-q204",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://helpx.adobe.com/cn/photoshop/kb/advanced-cropping-resizing-resampling.html",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "Image size, dimensions and resolution"},
+      "excerpt": "Pixel dimensions measure the total number of pixels along an image’s width and height.",
+      "excerptSha256": "sha256:401130c73f21d29273df797f5910dedec9f5ec76545a76889d1ae983c6ae7fdb",
+      "sourceArtifactSha256": "sha256:2e8dac19221e0fd4bca3f642ce0fd45c4d152de7919b8bf03ce18edeaca2e3e2",
+      "localRelativePath": "data/ai-trainer-content/questions/q204/evidence/image-preprocessing-scope-boundary.txt",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "用于区分像素尺寸、物理尺寸和ppi；Photoshop交互不是模型输入规范。",
+      "supportsClaims": ["B与C术语层级不同", "改ppi不一定改变像素矩阵"]
+    },
+    {
+      "evidenceId": "q204-evidence-04",
+      "sourceId": "ibm-data-labeling-preprocessing-q204",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://www.ibm.com/think/topics/data-labeling",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "What is data labeling?"},
+      "excerpt": "Data labeling, or data annotation, is part of the preprocessing stage when developing a machine learning (ML) model.",
+      "excerptSha256": "sha256:90e302485aa90290622ad69f328952424eeea31307bd5e976c35fa579c0de5f4",
+      "sourceArtifactSha256": "sha256:2e8dac19221e0fd4bca3f642ce0fd45c4d152de7919b8bf03ce18edeaca2e3e2",
+      "localRelativePath": "data/ai-trainer-content/questions/q204/evidence/image-preprocessing-scope-boundary.txt",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "只说明广义ML数据准备层级；不把标注等同于狭义像素图像处理。",
+      "supportsClaims": ["D在广义流程中也可被称为preprocessing", "题干层级未定义"]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {"concept": "端到端数据管线", "teachingPurpose": "把查重、像素处理、标注和划分放回真实顺序。", "visualElement": "原始集合到查重、resize、归一化、标注和train/dev/test的七步流程。"},
+      {"concept": "查重与泄漏", "teachingPurpose": "理解A的机制和评估风险。", "visualElement": "文件哈希、感知相似度与重复图跨train/test的泄漏图。"},
+      {"concept": "尺寸和分辨率", "teachingPurpose": "严格分开像素矩阵与ppi。", "visualElement": "400×400像素在100/200ppi下的不同物理尺寸及重采样网格。"},
+      {"concept": "题目歧义", "teachingPurpose": "保留历史A但不伪称其它步骤错误。", "visualElement": "A-D层级卡和修题建议。"}
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {"sourceUrl": "https://developers.google.com/machine-learning/crash-course/numerical-data/scrubbing", "decision": "rejected", "reason": "只覆盖数据清洗与重复样本，没有尺寸、ppi和标注层级对照。"},
+        {"sourceUrl": "https://www.ibm.com/think/topics/image-recognition", "decision": "rejected", "reason": "说明resize等图像预处理，但没有查重泄漏和题目四项关系。"},
+        {"sourceUrl": "https://helpx.adobe.com/cn/photoshop/kb/advanced-cropping-resizing-resampling.html", "decision": "rejected", "reason": "有尺寸/分辨率说明，但没有机器学习完整数据管线。"}
+      ],
+      "rejectionSummary": "官方资料分别证明各步骤，另生成完整流程、查重泄漏、尺寸/ppi双轴和歧义裁决板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q204/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q204/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:994b2612c0a043e749b510a458792cd4aa4827322a1e9e04e2544bc8fbe6238b",
+      "requiredStructures": ["flow", "process", "comparison", "data-relationship", "relationships", "arrows"]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q204-teaching.webp",
+    "publishedWebpSha256": "sha256:1b087ca5c2f9468e8c7dba1f126098a03e44f7ee5d24472db0c86be91ab6752d",
+    "instructionalSummary": "用完整图像数据管线、查重泄漏和尺寸/ppi对照说明历史A保留但原题不具唯一答案。"
+  },
+  "createdAt": "2026-07-17T00:00:00Z"
+}

@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 255,
+  "inputContentHash": "sha256:063c91737ffdef0c052a4eea25bca7cbfe15f07dab6541eb6f18850e095bf537",
+  "authorAgent": "author:q255-ai-discipline-core",
+  "reviewerAgent": "reviewer:q255-blind-agent",
+  "reviewedContentHash": "sha256:b5a022dfeb7c81d76699e0e3c2b2fcf29c19243876add75e752f3c3a269d16a3",
+  "independentAnswerDocumentHash": "sha256:7cc7a18ac2db5e0d6bae9932ed61ec0054fb0d7ed55a54394eb0e55720539996",
+  "independentAnswer": "A",
+  "authorProposedAnswer": "B",
+  "answerComparison": "disagrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "作者解析和封存盲答均绑定第255题修正同音误字与A缺字后的同一输入哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "A学科定义、B任务定义、C能力描述和D以上都不正确与原题一致。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "盲答未读取作者解析并独立选择A，作者与复核身份分离。"},
+    "optionCoverageComplete": {"passed": true, "notes": "解析明确承认A成立，解释B的教材承接优势，并逐项排除C和D。"},
+    "terminologyComplete": {"passed": true, "notes": "AI学科、任务/学科定义、智能工作/机器、智能实质、学习推理问题求解与最佳答案均有四要素说明。"},
+    "evidenceTraceable": {"passed": true, "notes": "清华教材第22页三条相邻证据和Google Cloud要点总结均有来源目录、定位、摘录哈希及用途边界。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "教材同时证明B与总结句直接承接、A也是成立定义；Google Cloud现代定义交叉支持两种视角。"},
+    "visualConceptBound": {"passed": true, "notes": "教材承接链、A/B双视角、最佳答案漏斗及C/D排除均与正文绑定。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "源图sha256:afa4872a1dfd7170b01b7eccf54ade6acd14a789ca36d3176dcf04ce676a5548与WebP sha256:815700374b6a465c657e7a6d6d41d73994b49ca5f74c1cd6fafbfc782837020d匹配。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "板书把B标为课程最佳而非绝对唯一，并明确A是成立但不够直接的定义；未添加未经证实的年份。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "作者、原答案和板书选择B，封存盲答选择A；各自答案及冲突在review中完整保留并明确送交第三方裁决，没有静默覆盖。"},
+    "correctionAuditComplete": {"passed": true, "notes": "作者暂不修正原答案B；题干‘反应’及A缺‘与’的转录修正已在raw中保留原文和原因。"},
+    "noUnsafeContent": {"passed": true, "notes": "学科关系和定义流程均为合成教学图示，不含真实个人、敏感数据或危险操作。"}
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "code": "BEST_ANSWER_SELECTION_CAVEAT",
+      "message": "封存盲答按定义完整性选择A，作者按题源教材的直接承接关系保留B；两项均有语义依据。",
+      "requiredAction": "由未参与作者和盲答的第三方依据教材第22页句序、总结句范围及现代定义裁决单选最佳项，并保留另一项成立的选择边界。"
+    }
+  ],
+  "verdict": {
+    "status": "needs-adjudication",
+    "gradingAnswer": null,
+    "reason": "A是完整且成立的学科定义，B是任务导向定义并与教材‘核心思想和基本内容’总结句直接承接。作者选B、盲答选A，不能由本复核阶段覆盖任一结论，需第三方按通常课程语境确定最佳项。",
+    "requiredActions": [
+      "第三方裁决B的直接上下文优势是否足以形成通常单选最佳答案。",
+      "无论裁决A或B，都必须在解析和板书中说明另一项为何成立但不够贴题。"
+    ]
+  },
+  "reviewedAt": "2026-07-18T10:30:00+08:00"
+}

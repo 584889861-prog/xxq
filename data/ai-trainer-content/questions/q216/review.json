@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 216,
+  "inputContentHash": "sha256:56a930f6451ce79179d3e623f86d4f1bf9182febf6bda059c83dbfb099766ba1",
+  "authorAgent": "author:q216-human-in-loop-ambiguity",
+  "reviewerAgent": "reviewer:q216-blind",
+  "reviewedContentHash": "sha256:2ad0c1f0e7919ca3fde2f502e356d2c43a211a29e736dd4b4cc994f79a7443c0",
+  "independentAnswerDocumentHash": "sha256:77af37772ed11f23312430858dda4a46d90352aed7aa13364ee25af824cf6d42",
+  "independentAnswer": "D",
+  "authorProposedAnswer": "D",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "AI 500题库、作者稿与封存盲答均绑定第216题输入哈希。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "题号、题干、题型、全部选项和历史答案已逐项核对。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者与封存盲审复核身份不同，盲审声明未读取作者分析。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "全部选项均有结论和具体理由，最佳计分答案为D。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "专业名词均包含定义、机制、边界与关联概念。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "证据均登记来源ID、HTTPS URL、定位、短摘录、哈希、获取时间与使用边界。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "证据支持核心事实；教材化概括和非标准原句均已明确限制使用边界。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书概念绑定到可见实体、流程、关系、对比和箭头，不是文字海报。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "源图sha256:7cf27619c93380c4f1822d8854d174d915c99549485681bb08366b571d2cffdf与WebPsha256:bfb7ce730ea4c73254b410ef4d39678bd1c03a8915654a945e8e26db354905e3均已实算并匹配声明。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "板书显示最佳答案D、正常计分，并在需要时同屏展示不完美提示。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "历史答案、作者答案、封存盲答与计分答案均为D。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "当前结论维持历史答案，correction.required=false且未伪造纠错原因或证据。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "内容仅含教学知识、受限HTTPS来源和仓库相对路径，无HTML、秘密信息或不安全载荷。"
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "code": "AUTOLABEL_CAPABILITY_CAVEAT",
+      "message": "B在特定现代工具和任务中技术上成立，但不是本题所考查的普遍岗位特征。",
+      "requiredAction": "保留selectionCaveat与板书B橙色提示，避免把算法预标注误说成不存在。"
+    }
+  ],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "D",
+    "reason": "D是基础岗位认知题中最常规、最通用的数据标注工作特征；B的现代自动预标注能力已明确作为不完美命题提示。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-17T20:32:00+08:00"
+}

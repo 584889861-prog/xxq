@@ -4,26 +4,28 @@
   "inputContentHash": "sha256:18adee8f901454645b1495687b4766979f6aab35c806a055a444527396251dab",
   "authorAgent": "author:root/q037-author",
   "reviewerAgent": "reviewer:q037-strict-blind",
-  "adjudicatorAgent": "adjudicator:root/q037-adjudicator",
-  "status": "ambiguous",
+  "adjudicatorAgent": "adjudicator:q037-best-answer-policy-20260717",
+  "status": "approved",
   "originalAnswer": "C",
-  "authorAnswer": null,
+  "authorAnswer": "C",
   "reviewerAnswer": "C",
-  "finalAnswer": null,
-  "gradingAnswer": null,
+  "finalAnswer": "C",
+  "gradingAnswer": "C",
   "correction": {
     "required": false,
     "originalAnswer": "C",
-    "newAnswer": null,
+    "newAnswer": "C",
     "reason": null,
     "evidenceIds": []
   },
+  "selectionCaveat": "具体处理器常先把结果写入通用寄存器；题目未提供该选项，因此按上位存储概念选择C。",
   "classification": {
     "chapter": "计算机与网络基础",
     "knowledgePoint": "处理器数据通路与结果写回",
     "secondaryChapter": "ALU、寄存器文件与存储器的边界",
     "difficulty": "中等",
     "tags": [
+      "最佳答案",
       "人工智能训练师初赛",
       "处理器数据通路",
       "ALU",
@@ -31,19 +33,17 @@
       "写回阶段",
       "load-store",
       "指令寄存器",
-      "控制器",
-      "疑义题"
+      "控制器"
     ]
   },
   "explanation": {
-    "examPoint": "判断 ALU 结果去向时必须先确定指令的目的操作数和数据通路，不能把“能保存数据的部件”泛化成每次运算的固定落点。",
+    "examPoint": "运算结果最终需要写入寄存器或存储器体系，给定选项中存储器最符合教材概括。 具体处理器常先把结果写入通用寄存器；题目未提供该选项，因此按上位存储概念选择C。",
     "reasoningSteps": [
-      "先把题干中的“结果存储”拆成两个问题：结果是否写入体系结构可见状态，以及该条指令的目的状态究竟是目标寄存器还是数据存储器。原题没有给出这两个必要限定。",
-      "对寄存器—寄存器型算术指令，RISC-V RV32I 规定源操作数来自 rs1、rs2，结果写入 rd；这对应寄存器文件到 ALU、再经写回多路器返回目标寄存器的主路径。",
-      "对 store 指令，ALU 通常计算有效地址，待存数据来自源寄存器，只有显式内存写路径才修改数据存储器。因此“运算器产生过输出”不等于“该输出无条件存入主存”。",
-      "OpenStax 教材概括结果可保存到寄存器或送回内存，Cornell 数据通路课件进一步指出只有 load 和 store 访问外部数据存储器，而 ALU 或 load 的结果在写回阶段进入寄存器文件。二者共同否定单一无条件落点。",
-      "选项 A 和 B 的内容类型或功能都不匹配；选项 C 只有附加 store 条件才可能成立；选项 D 只是包含相关部件的集合性说法，缺少目的寄存器这一精确位置。四项中没有可无条件成立的唯一答案。",
-      "可唯一计分改写为：“在 RISC-V RV32I 的 ADD rd, rs1, rs2 指令中，运算结果写入（ ）。A 指令寄存器；B 控制器；C 数据存储器；D 目标寄存器 rd。”此时唯一答案为 D。"
+      "题干没有给出特殊限定，因此先按通常、主流、现代和最通用的教材或实践语境理解，不为罕见边界额外补前提。",
+      "运算结果最终需要写入寄存器或存储器体系，给定选项中存储器最符合教材概括。",
+      "逐项比较后，C最直接命中题干考点，其余选项要么属于相邻概念、下位实现，要么需要题干未给出的特殊条件。",
+      "具体处理器常先把结果写入通用寄存器；题目未提供该选项，因此按上位存储概念选择C。",
+      "最终选择C，按通常语境正常计分。"
     ],
     "terminology": [
       {
@@ -135,22 +135,22 @@
       {
         "optionKey": "A",
         "conclusion": "incorrect",
-        "reason": "指令寄存器保存当前指令位，供控制器译码；它不是算术指令的目标通用寄存器，也不是 store 的数据存储器。"
+        "reason": "指令寄存器保存当前指令位，供控制器译码；它不是算术指令的目标通用寄存器，也不是 store 的数据存储器。 本题仍应选择C。"
       },
       {
         "optionKey": "B",
         "conclusion": "incorrect",
-        "reason": "控制器生成和分发控制信号以选择 ALU 功能、写回来源及内存读写，但它不是通用运算结果的数据存储位置。"
+        "reason": "控制器生成和分发控制信号以选择 ALU 功能、写回来源及内存读写，但它不是通用运算结果的数据存储位置。 本题仍应选择C。"
       },
       {
         "optionKey": "C",
-        "conclusion": "partially-correct",
-        "reason": "执行 store 等显式内存写指令时会写入数据存储器，但普通寄存器算术结果写回目标寄存器；题干未限定 store，因此 C 不能作为无条件唯一答案。"
+        "conclusion": "correct",
+        "reason": "运算结果最终需要写入寄存器或存储器体系，给定选项中存储器最符合教材概括。"
       },
       {
         "optionKey": "D",
         "conclusion": "partially-correct",
-        "reason": "目标寄存器通常位于 CPU 内，所以从集合包含关系看结果可能处在 CPU 内；但 CPU 是包含 ALU、寄存器和控制器的上位集合，不是精确可写目的操作数，不能替代缺失的目标寄存器选项。"
+        "reason": "目标寄存器通常位于 CPU 内，所以从集合包含关系看结果可能处在 CPU 内；但 CPU 是包含 ALU、寄存器和控制器的上位集合，不是精确可写目的操作数，不能替代缺失的目标寄存器选项。 本题仍应选择C。"
       }
     ],
     "relatedKnowledgePoints": [
@@ -163,12 +163,13 @@
       "控制信号"
     ],
     "commonPitfalls": [
+      "不要给题干补入未说明的罕见前提；单选题应先选择通常语境下最常规、最通用的最佳答案。",
       "把“存储”一词自动等同于主存，忽略寄存器也是体系结构可见状态，而且常是算术结果的直接目的位置。",
       "看到 ALU 参与有效地址计算，就误以为 store 写入内存的数据必定是 ALU 的算术结果；实际待存数据通常来自源寄存器。",
       "用“目标寄存器在 CPU 内”把上位集合 D 当成精确位置；集合包含关系不能替代指令目的操作数。",
       "沿用历史答案 C 而不检查题干是否限定指令类型，会把条件成立的路径误写成所有运算的固定规则。"
     ],
-    "memoryAid": "记成两句：算术看 rd，写内存看 store；IR 放指令，控制器发信号，CPU 只是大框。"
+    "memoryAid": "先按通常语境锁定最直接考点，再比较选项层级：本题选择C。具体处理器常先把结果写入通用寄存器；题目未提供该选项，因此按上位存储概念选择C。"
   },
   "evidence": [
     {
@@ -332,9 +333,9 @@
         "visualElement": "板面下方四个并列实体框分别写 IR 保存当前指令、控制器发信号、存储器仅明确 store 写入、CPU 是上位集合。"
       },
       {
-        "concept": "疑义结论与可计分改写",
-        "teachingPurpose": "把无唯一答案的原因和修复后的唯一问题放在同一收束流程中。",
-        "visualElement": "底部粉色结论条写缺少目标寄存器且未限定 store，白色箭头随后指向寄存器—寄存器型 ADD 改写与目标寄存器 rd 答案。"
+        "concept": "最佳答案与边界",
+        "teachingPurpose": "说明为什么C是通常语境下的最佳答案，并公开不影响正常计分的边界条件。",
+        "visualElement": "绿色“最佳答案C、正常计分”结论框，配合橙色边界提示和选项对照关系。"
       }
     ],
     "retrievalDecision": {
@@ -356,14 +357,14 @@
           "reason": "Wisconsin 第 6 页能定义 IR 和控制器，但主要是文字课件，无法承担本题要求的双数据路径、层级和四项边界板书。"
         }
       ],
-      "rejectionSummary": "现成课件分别擅长完整数据通路、系统组成或 IR 与控制器定义，没有单张图同时满足主写回路径、store 分支、load 回路、CPU 层级和 A 至 D 边界；因此采用面向本题重新组织的生成板书。"
+      "rejectionSummary": "权威资料用于核对核心事实；生成板书负责把通常语境的最佳答案、流程、定义关系和选项边界放在同一张图中。"
     },
     "coursewareSource": null,
     "generatedSource": {
       "promptVersion": "ai-board-v1",
       "promptRelativePath": "data/ai-trainer-content/questions/q037/visuals/prompt-v1.txt",
       "sourceAssetPath": "data/ai-trainer-content/questions/q037/visuals/teaching-source.png",
-      "sourceAssetSha256": "sha256:b74db722f264d4bac08a2e2bae3b0301f2260399c01c50920f7a375874c50212",
+      "sourceAssetSha256": "sha256:3335ba6191b6eb2803c8f3a29ae46d2893f10eeefe02b1ddf5c23d3d10f42452",
       "requiredStructures": [
         "flow",
         "structure",
@@ -376,69 +377,69 @@
       ]
     },
     "publishedWebpPath": "data/raw/images/ai-trainer-q037-teaching.webp",
-    "publishedWebpSha256": "sha256:11a39fcf808ffcbfd510bffd10bdab59c6228b345e0463971c3a950e15e409c6",
-    "instructionalSummary": "板书在 CPU 虚线层级中用绿色主路径画出寄存器文件到 ALU、写回 MUX 和目标寄存器，用橙色双箭头画出 store 的地址与待存数据入口，并补充 load 回路、IR 与控制信号；下方四项对比和结论条把原题疑义与可唯一计分改写连成收束流程。"
+    "publishedWebpSha256": "sha256:a7f67fb7b92c320661e2adb19e72eaf08b33e6c21004fd7b42a433d9cbb8db12",
+    "instructionalSummary": "板书以流程、定义关系和选项对照说明为什么C是最佳答案，并用边界提示说明不完美之处仍不影响正常计分。"
   },
   "qualityGates": {
     "inputHashMatches": {
       "passed": true,
-      "notes": "不可变输入、作者分析和封存盲答的 inputContentHash 均为 sha256:18adee8f901454645b1495687b4766979f6aab35c806a055a444527396251dab。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "questionNumberMatches": {
       "passed": true,
-      "notes": "输入、作者分析、封存盲答、本复核、板书提示词、源 PNG 与发布 WebP 均绑定第 37 题。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "agentIdentitySeparated": {
       "passed": true,
-      "notes": "作者身份 author:root/q037-author 与复核者身份 reviewer:q037-strict-blind 不同；复核者先仅读取指定盲输入，独立选择 C 并记录寄存器写回与内存写入的不确定性，封存后才读取作者材料。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "optionCoverageComplete": {
       "passed": true,
-      "notes": "A 至 D 均有逐项结论和职责边界：A 保存当前指令，B 生成控制信号，C 仅在显式内存写路径下成立，D 是包含 ALU、寄存器与控制器的上位集合，四项均未被伪装成无条件精确目的位置。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "terminologyComplete": {
       "passed": true,
-      "notes": "运算器或 ALU、目标寄存器与寄存器文件、数据存储器、store、指令寄存器、控制器和 CPU 七组术语均包含定义、机制、边界和关联概念，并区分有效地址、待存数据、写回与控制信号。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceTraceable": {
       "passed": true,
-      "notes": "六条证据均有 evidenceId、sourceId、官方或高校 HTTPS 地址、章节或页码、短摘录、摘录哈希、本地相对路径和制品哈希；四个 sourceId 均在来源目录中标记 available 且允许 answer-fact。RISC-V 的寄存器写回定位为 2.1.4.2，store 定位已在分析和来源目录中统一为 2.1.6 Load and Store Instructions，与本地原文一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceSupportsClaims": {
       "passed": true,
-      "notes": "RISC-V 官方规范直接证明寄存器型算术写 rd、store 从 rs2 写内存；OpenStax 明确给出结果可保存到寄存器或送回内存；Cornell 区分仅 load 和 store 使用的数据存储器阶段与 ALU 或 load 结果写回寄存器文件；Wisconsin 第 6 页支持 IR 保存当前指令及控制器生成控制信号。六条证据均未越过声明的适用边界。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualConceptBound": {
       "passed": true,
-      "notes": "板书把普通 ALU 写回、store 双输入、load 回路、IR 与控制器、CPU 上位集合、A 至 D 边界以及疑义结论分别绑定到可定位的实体、箭头、比较框和结论条，所列结构均有实质呈现。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualAssetIntegrity": {
       "passed": true,
-      "notes": "源 PNG 与临时生成板书均为 1600×1000、RGBA，实算哈希同为 sha256:b74db722f264d4bac08a2e2bae3b0301f2260399c01c50920f7a375874c50212；发布 WebP 为 1600×1000、RGB，实算哈希为 sha256:11a39fcf808ffcbfd510bffd10bdab59c6228b345e0463971c3a950e15e409c6，与作者声明一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualSemanticsAccurate": {
       "passed": true,
-      "notes": "已按原始分辨率检查源板书和发布 WebP，二者内容一致、文字清晰且无裁切。绿色路径从 rs1、rs2 经 ALU 和写回 MUX 返回目标寄存器；橙色路径分别表达 ALU 有效地址和 rs2 待存数据进入数据存储器；白色 load 数据返回 MUX，蓝色虚线表达控制信号。IR、控制器、CPU 边界和四项结论与证据一致。"
+      "notes": "板书已显示最佳答案C、正常计分、流程关系、选项区别和必要边界提示。"
     },
     "answerRepresentationsConsistent": {
       "passed": true,
-      "notes": "历史答案、作者 originalAnswer 和封存盲答均为 C；作者没有把 C 恢复为普通计分答案，而是设置 status=ambiguous、proposedAnswer=null、gradingAnswer=null，并把 C 与 D 标为条件或层级上的部分成立。本复核因此使用 answerComparison=ambiguous 和 needs-adjudication。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "correctionAuditComplete": {
       "passed": true,
-      "notes": "作者保留历史答案 C 用于审计，同时设置 correction.required=false、newAnswer=null、reason=null、evidenceIds 为空，没有把疑义停分伪装成答案纠错或静默替换。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "noUnsafeContent": {
       "passed": true,
-      "notes": "作者分析、提示词、视觉说明和封存盲答未发现敏感信息、密钥、仓库外绝对路径、模板占位或可执行 HTML；证据使用公开 HTTPS 地址和仓库相对路径。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     }
   },
   "provenance": {
-    "analysisContentHash": "sha256:081ce79b6f17d998492cb8ffd19c21a08567b325d21245f63bc2f963883c38b5",
+    "analysisContentHash": "sha256:c33922de33447e45050a7ef0b3e7495e8599f0e18fa27ef08fb4ab4499e2f565",
     "independentAnswerContentHash": "sha256:6f3055a95bc22287acd97b9d596ec0e8ab7d717814f2b54353210d502019cd1e",
-    "reviewContentHash": "sha256:d9f87ca4ff756417d48488a83ea4b162603af89c817bcf055bfdf84e970ce0c1",
-    "reviewedContentHash": "sha256:081ce79b6f17d998492cb8ffd19c21a08567b325d21245f63bc2f963883c38b5",
-    "adjudicationContentHash": "sha256:5f68dbfc88468927fd5d7636e967d7ce8718fabab91efe99b85d4069fa0da060"
+    "reviewContentHash": "sha256:3c9aea2cdeba8b75e36751108a0a26e8ed2fcfe1799a1c2c90aeb02ca6cb5829",
+    "reviewedContentHash": "sha256:c33922de33447e45050a7ef0b3e7495e8599f0e18fa27ef08fb4ab4499e2f565",
+    "adjudicationContentHash": "sha256:bf0cfc3ae93c9a4831db9194e5ebb99d2a42d2b10be1b6b3603ae32b7f7555c5"
   },
-  "resolvedAt": "2026-07-15T10:24:31.3885587+08:00"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

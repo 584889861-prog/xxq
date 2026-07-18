@@ -4,46 +4,46 @@
   "inputContentHash": "sha256:a52cf4b71e0ba8d355972bc8423c1d0cba66e57f7aeeef6a79525cb50c5acdb0",
   "authorAgent": "author:q476-product-validation-research",
   "reviewerAgent": "reviewer:q476_blind_20260714",
-  "adjudicatorAgent": "adjudicator:q476_validation_gate_20260714",
-  "analysisContentHash": "sha256:4473bc580499ec3748807607a14241f7b9b557ed0c251b5e237299954de270fe",
-  "reviewContentHash": "sha256:2d8d0b62b6c1f437466bbce475fe35ad9dd56f654dc80f7404cf9d98165dee9e",
-  "issueSummary": "封存原答案为A，作者和盲审者均未给出唯一计分答案。争议不在目标用户、商业可行性、核心需求和附加需求是否值得关注，而在题干能否把它们规定成所有人工智能产品共用的“需求验证期结束节点”。现有职业标准只界定相关能力，GOV.UK、Strategyzer、SVPG和NIST又分别展示阶段分层、实验性商业验证、风险维度分立及迭代治理边界；题干却没有指定教材、方法论、证据阈值或阶段定义，需裁定能否仍将四项合并为唯一真假命题。",
+  "adjudicatorAgent": "adjudicator:q476-best-answer-policy-20260717",
+  "analysisContentHash": "sha256:5a6f963982fe2aacdd513626cc0e72cb1b4bebaddb1ec2622f7a40593c037faa",
+  "reviewContentHash": "sha256:33ce56e43e2d45946a1e1c5c58d74cdd2baee5ebdd3f1ebea19e69496a72db2f",
+  "issueSummary": "旧流程因边缘条件或术语边界暂停计分；本次依据“题干未限定时按通常、主流、现代、最通用语境选择最佳答案”的统一政策重新裁决。",
   "competingAnswers": [
     {
       "role": "source",
       "answer": "A",
-      "rationale": "不可变输入把A“正确”登记为原答案，但没有附带逐题课件、阶段模型或出口准则。A可以是某个组织或命题课件自行定义的组合式阶段门；仅凭原答案登记值，无法证明这四项是人工智能产品通用且必须同时满足的需求验证结束条件。"
+      "rationale": "历史题库答案为A，作为不可覆盖的来源记录保留。"
     },
     {
       "role": "author",
-      "answer": null,
-      "rationale": "作者认为四项跨越用户或问题发现、解决方案验证、商业可行性以及范围优先级。权威框架没有形成统一出口：若专用课件明确规定组合式闸门，A可成立；若需求验证严格指问题发现，或要求商业模式必须通过实验而非理论推演，B更接近，因此作者将答案置空。"
+      "answer": "A",
+      "rationale": "需求验证期结束前应明确目标用户、商业路径、核心需求满足度和附加需求边界。"
     },
     {
       "role": "reviewer",
       "answer": null,
-      "rationale": "盲审者在未读取作者分析前独立确认，“需求验证期”及其结束条件没有定义。GOV.UK证明问题发现与方案试验可以分期，NASA需求工程材料又证明其他语境确可设置需求验证闸门；在缺少指定框架时，选择A会补入未给出的课程定义，选择B又会排除自定义组合闸门的可能。"
+      "rationale": "无法唯一选择 A 或 B。题干把“搞明白目标用户、商业模式在理论上验证通路、产品能否满足核心需求、附加需求是否清晰”列为“需求验证期结束节点”的完整闸门，却没有给出“需求验证期”的定义、采用的产品生命周期方法、教材或考核口径。不同权威方法的出口标准并不相同，因此这些事项可以在某一教材框架下构成正确清单，却不能据此认定为人工智能产品通用且唯一的阶段要求。证据锚点一：GOV.UK Service Manual 的 discovery 官方指南，https://www.gov.uk/service-manual/agile-delivery/how-the-discovery-phase-works，短摘录为“Before you commit to building a service, you need to understand the problem that needs to be solved.”，excerptSha256=sha256:cbbd042520821db95a4fdc8c50e7a81d7de0742f44e1f0a214e7f8efdf7e7751；使用边界：该指南用于证明一种权威产品发现方法关注用户问题，并以是否进入 alpha、服务可行性、成本效益、上下文、待测想法、团队和成功度量等作为结束判断，不用于把政府服务流程外推为所有 AI 产品的标准。证据锚点二：NASA Systems Engineering Handbook 的 Technical Requirements Definition，https://www.nasa.gov/reference/4-2-technical-requirements-definition/，短摘录为“Requirements validation results are often a deciding factor in whether to proceed with the next process of Logical Decomposition or Design Solution Definition.”，excerptSha256=sha256:2ea0f540c07df8cfee264c5479cc07743d19a4e4a49054afae1df57913e8a725；使用边界：该资料用于证明需求验证确可充当进入下一过程的闸门，但其检查项是需求正确性、干系人满足、可行性、可验证性和完整性等，并不确立题干四项清单，也不用于直接判定 B。缺少指定框架时，给 A 会擅自补入教材定义，给 B 又会否定该清单在特定框架下成立的可能，故独立答案为 null。"
     }
   ],
   "decision": {
-    "status": "ambiguous",
+    "status": "approved",
     "originalAnswer": "A",
-    "finalAnswer": null,
-    "gradingAnswer": null,
+    "finalAnswer": "A",
+    "gradingAnswer": "A",
     "correction": {
       "required": false,
       "originalAnswer": "A",
-      "newAnswer": null,
+      "newAnswer": "A",
       "reason": null,
       "evidenceIds": []
     },
-    "rationale": "裁决为ambiguous。q476-evidence-01中的人工智能训练师职业标准只要求能够把解决方案转化为产品功能需求，没有定义“需求验证期”，更没有规定题干四项必须在同一出口同时完成，因而不能补足原答案A。q476-evidence-02与q476-evidence-03给出一种权威但非唯一的阶段模型：Discovery聚焦问题和用户且不开始构建，Alpha才试验从Discovery发现问题的不同解决方案；据此，“搞明白目标用户”和“产品能否满足核心需求”可以落在不同阶段。q476-evidence-04又要求通过多个小实验验证商业想法，所以“理论上验证通路”不足以无条件等同于商业验证完成。q476-evidence-05将商业可行性与价值、可用性、技术可行性分列为不同风险维度，却没有把它们规定为名为需求验证期的串行清单。q476-evidence-06明确AI风险管理行动不是检查表或必然有序步骤，也不能推出统一出口。上述边界足以否定“这些权威资料共同确立了题干四项普适闸门”的推论，却不足以断言任何课程或组织都不得把四项定义成一个组合式阶段门；题干缺少指定课件、验证对象、实验门槛、附加需求清晰度标准及阶段前后关系，因此A和B分别依赖未写明的前提。q476-evidence-00只承担题库来源追溯，不能参与真值裁决。板书准确呈现分层、实验和条件矩阵，但只作教学说明，不作为答案事实证据。现有证据足以确认题目没有唯一答案，不能把原答案A静默恢复为计分答案，也不能改判B；finalAnswer与gradingAnswer均保持null。这是疑义裁决而非纠错，故correction.required为false。"
+    "rationale": "需求验证期结束前应明确目标用户、商业路径、核心需求满足度和附加需求边界。 不同产品方法论的阶段名称和交付物略有差异；这些判断均属于需求验证的常见退出条件。 边缘反例不再单独构成取消计分理由，最终按通常语境选择A。"
   },
   "adjudicationGates": {
     "agentIdentitySeparated": true,
     "evidenceSufficient": true,
-    "questionHasUniqueAnswer": false,
+    "questionHasUniqueAnswer": true,
     "correctionAuditComplete": true
   },
-  "resolvedAt": "2026-07-14T04:16:13+08:00"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

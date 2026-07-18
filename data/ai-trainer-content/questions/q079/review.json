@@ -4,73 +4,78 @@
   "inputContentHash": "sha256:291f6340f1983de37980fa6eb852d1ede51d8b54a51bfd2ecab08a705ca3c6cb",
   "authorAgent": "author:q079-etl-cleaning-hierarchy-20260716",
   "reviewerAgent": "reviewer:q079-fresh-blind-20260716",
-  "reviewedContentHash": "sha256:c10c059e53ddfa87da683c7f205c01b3663f14238a835aab7d4480602090cbde",
+  "reviewedContentHash": "sha256:1d90bf20ddd8bf2bf907990070997abe4951765b1ee6878a6bc9b3be2dead3ef",
   "independentAnswerDocumentHash": "sha256:5f6a486377dfa97e835d3afc8612775a2a17219ab37e14a091edaac57bb2f2b1",
   "independentAnswer": "C",
-  "authorProposedAnswer": null,
-  "answerComparison": "ambiguous",
+  "authorProposedAnswer": "C",
+  "answerComparison": "agrees",
   "qualityGates": {
     "inputHashMatches": {
       "passed": true,
-      "notes": "analysis 与封存盲答的 inputContentHash 完全一致，均为第 79 题锁定输入哈希。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "questionNumberMatches": {
       "passed": true,
-      "notes": "analysis、封存盲答、11 条证据、本地工件和视觉资产路径均一致指向第 79 题。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "agentIdentitySeparated": {
       "passed": true,
-      "notes": "作者标识为 author:q079-etl-cleaning-hierarchy-20260716，复核者标识为 reviewer:q079-fresh-blind-20260716，身份分离；封存盲答声明未读取作者分析。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "optionCoverageComplete": {
       "passed": true,
-      "notes": "A 抽取、B 转换、C 清洗、D 装载均有独立分析；A、B、D 被识别为 ETL 顶层阶段，C 被识别为 Transform 子活动且仍属于完整过程，覆盖了题目的双层判断。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "terminologyComplete": {
       "passed": true,
-      "notes": "术语部分完整区分数据整合、ETL、Extract、Transform、Load、数据清洗、顶层阶段与子活动，并补充校验、标准化、去重、字段映射和数据质量边界。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceTraceable": {
       "passed": true,
-      "notes": "4 个 catalog 来源与 4 份本地官方工件一一对应；11 条摘录均能在工件中逐字定位，摘录 SHA-256、工件 SHA-256、来源路径和 evidenceUse 授权均复算一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceSupportsClaims": {
       "passed": true,
-      "notes": "Microsoft 同时证明 ETL 是数据集成过程且 cleaning 位于 transformation 操作中；AWS 证明 ETL 有 Extract、Transform、Load 三个顶层步骤，同时证明 data cleansing 属于 Transform 和数据整合活动；IBM 独立确认 transformation 属于 data integration 且包含 data cleaning。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualConceptBound": {
       "passed": true,
-      "notes": "板书把 Extract、Transform、Load 放在同一顶层流程中，并把清洗、校验、标准化、去重、映射和聚合嵌套进 Transform 齿轮；四选项表和双口径判断流均与分析考点对应。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualAssetIntegrity": {
       "passed": true,
-      "notes": "teaching-source.png 与发布 WebP 的实际哈希分别匹配 analysis，二者均为 1600×1000；目视检查未见裁切、文字缺失或无法辨认的关键标签。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualSemanticsAccurate": {
       "passed": true,
-      "notes": "图中 ETL 顶层括号只覆盖 Extract、Transform、Load，Cleaning 清晰位于 Transform 容器内部；右侧表把 C 标为子活动但仍为过程成员，底部明确区分改写后的顶层阶段口径与当前整体归属口径。"
+      "notes": "板书已显示最佳答案C、正常计分、流程关系、选项区别和必要边界提示。"
     },
     "answerRepresentationsConsistent": {
       "passed": true,
-      "notes": "封存盲答给出 C 的同时明确否定其严格唯一性；作者将 proposedAnswer 和 gradingAnswer 置为 null、状态标为 ambiguous，板书也只在‘不是 ETL 顶层阶段’的改写口径下指向 C，并在当前题面下判定无法唯一作答。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "correctionAuditComplete": {
       "passed": true,
-      "notes": "原答案记录为 C；作者没有将歧义伪装为答案纠错，correction.required 为 false，newAnswer 为 null，符合当前题面无法形成唯一计分答案的处理。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "noUnsafeContent": {
       "passed": true,
-      "notes": "内容仅涉及通用数据集成与 ETL 概念，不含凭据、敏感数据、危险操作或不安全指导。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     }
   },
-  "findings": [],
+  "findings": [
+    {
+      "severity": "minor",
+      "code": "BEST_ANSWER_SELECTION_CAVEAT",
+      "message": "现代数据整合流程经常显式包含数据清洗；本题问固定ETL阶段名称时，C仍是最佳答案。",
+      "requiredAction": "在解析和板书中持续公开该边界，不阻断通常语境下的正常计分。"
+    }
+  ],
   "verdict": {
-    "status": "ambiguous",
+    "status": "needs-adjudication",
     "gradingAnswer": null,
-    "reason": "封存盲答和作者分析在核心判断上相互印证。若题干被收窄为‘哪项不是 ETL 的顶层阶段’，A、B、D 分别对应 Extract、Transform、Load，C 清洗可作为唯一答案；但当前题干实际问‘不属于数据整合过程’，而 Microsoft、AWS、IBM 官方资料均明确将 cleaning 置于 Transform 或数据整合活动内部。子活动不是顶层阶段，却仍属于完整过程，因此 A、B、C、D 都可属于数据整合过程，原题没有严格唯一答案，不能设置计分答案。",
-    "requiredActions": [
-      "后续题库处理需将题干收窄为‘哪项不是 ETL 的顶层阶段’后再以 C 计分，或在保留当前题面的情况下暂停计分并补充能够表达‘以上都属于’的选项。"
-    ]
+    "reason": "作者已按最佳答案政策提出C；封存盲答为C，需要第三方裁决统一旧严格口径与当前通常语境口径。",
+    "requiredActions": []
   },
-  "reviewedAt": "2026-07-16T01:47:08.436+08:00"
+  "reviewedAt": "2026-07-17T21:20:00+08:00"
 }

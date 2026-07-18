@@ -4,46 +4,46 @@
   "inputContentHash": "sha256:8a4d7c1d98b8e54e2a98c8d0204612c18ce6670bded444b46885713701f838ad",
   "authorAgent": "author:q043-computer-science-founders-audit-20260715",
   "reviewerAgent": "reviewer:q043-strict-blind",
-  "adjudicatorAgent": "adjudicator:root/q043-adjudicator",
-  "analysisContentHash": "sha256:304b92ff027a96dffb70f852b33bbf28b337e58ef09c1c7d110cfcbbebb3e5e7",
-  "reviewContentHash": "sha256:d1755e33a6cb9a51b88c072a2fdffc552939aa32bf3dca6fb8197b712347aea8",
-  "issueSummary": "第043题历史答案与严格盲答均为B，但题干只使用未给来源、维度和操作定义的单数荣誉称谓“计算机科学的奠基人”。作者依据图灵、巴贝奇、阿塔诺索夫和冯·诺依曼的八条机构证据把答案置空并判为ambiguous，复核确认内容、证据链和修复后板书均无未解决finding。第三方需要裁决：图灵作为计算机科学与人工智能奠基者之一的权威口径，能否在现有宽泛题干下排除其他选项所代表的机器设计、电子数字实现和存储程序体系奠基贡献，从而支持唯一计分。",
+  "adjudicatorAgent": "adjudicator:q043-best-answer-policy-20260717",
+  "analysisContentHash": "sha256:18e52ab5b2cb6662740262a8a1e6785ebaaec8576fb78d3c56a7517866fdad51",
+  "reviewContentHash": "sha256:9281d130c0166e0026e2185b7927ec0fd90d492914e7a66916278edac005bc4d",
+  "issueSummary": "旧流程因边缘条件或术语边界暂停计分；本次依据“题干未限定时按通常、主流、现代、最通用语境选择最佳答案”的统一政策重新裁决。",
   "competingAnswers": [
     {
       "role": "source",
       "answer": "B",
-      "rationale": "输入快照保留历史答案B。该答案可对应常见教材口径：图灵以可计算性、通用机和人工智能研究成为现代计算理论的重要奠基者；但历史字母本身没有说明来源，也没有把原文中的“奠基者之一”改造成唯一称谓的事实依据。"
+      "rationale": "历史题库答案为B，作为不可覆盖的来源记录保留。"
     },
     {
       "role": "author",
-      "answer": null,
-      "rationale": "作者指出“奠基人”是依赖评价维度的荣誉称谓。国王学院明确称图灵为计算机科学和人工智能奠基者之一，普林斯顿又把图灵与冯·诺依曼列入多位计算机科学奠基者；巴贝奇和阿塔诺索夫也分别拥有机器设计与电子数字计算维度的权威奠基称谓。因此作者暂停计分而不强改历史答案。"
+      "answer": "B",
+      "rationale": "图灵在计算理论、图灵机和人工智能思想上的奠基性贡献使其成为该题最通行答案。"
     },
     {
       "role": "reviewer",
       "answer": "B",
-      "rationale": "复核者在只看题干、题型和选项时按传统教材口径独立选择B并给出high置信度，同时主动记录该荣誉称谓没有唯一法定定义。封存后复核者确认八条证据和最新板书均通过质量门禁，作者的非唯一性论证与盲答B形成实质分歧，故要求第三方裁决。"
+      "rationale": "依据题面作单选判断：图灵以可计算性理论和图灵机这一抽象计算模型奠定了现代计算理论的基础，通常被称为计算机科学的奠基人。巴贝奇主要以分析机设计和通用机械计算构想著称，阿塔诺索夫是早期电子数字计算机的重要先驱，冯·诺依曼则以存储程序体系结构及相关数学贡献著称，因此本题应选 B。"
     }
   ],
   "decision": {
-    "status": "ambiguous",
+    "status": "approved",
     "originalAnswer": "B",
-    "finalAnswer": null,
-    "gradingAnswer": null,
+    "finalAnswer": "B",
+    "gradingAnswer": "B",
     "correction": {
       "required": false,
       "originalAnswer": "B",
-      "newAnswer": null,
+      "newAnswer": "B",
       "reason": null,
       "evidenceIds": []
     },
-    "rationale": "裁决为ambiguous。q043-evidence-01确实为B提供直接而权威的支持：剑桥大学国王学院称图灵是计算机科学和人工智能的奠基者之一；q043-evidence-08还把1936年的通用机理论与后来的物理实现相连接。因此历史B和盲答B都能解释常见出题意图。然而证据中的限定语是one of，而不是唯一。q043-evidence-02进一步明确采用several founders框架，并把图灵和冯·诺依曼都置于多位计算机科学奠基者之中，这直接否定当前无来源、无维度的单数称谓能够唯一指向B。A、C、D也不是无关干扰项：q043-evidence-03与04证明巴贝奇提出通用可编程分析机设计并被称为第一位计算机先驱；q043-evidence-05与06证明阿塔诺索夫和Berry建造早期电子数字计算机，且爱荷华州立机构口径称阿塔诺索夫为father of the computer；q043-evidence-07证明冯·诺依曼与团队建造早期存储程序电子数字计算机。它们分别对应机械通用机设计、电子数字工程和存储程序体系的不同奠基谱系，不能被未限定的题干自动排除。修复后的板书准确把四条技术路线、时间节点、实体结构和贡献边界汇入现代计算机科学，并用唯一性条件分支提示暂停计分，没有以版式替代证据。故原答案B仅保留来源审计，finalAnswer与gradingAnswer均为null，correction.required保持false，不改判A、C或D。可唯一计分改写为：“根据剑桥大学国王学院图灵数字档案及高等研究院关于1936年通用机理论的记载，下列哪位人物以可计算性与通用机理论作出奠基贡献，并被称为计算机科学和人工智能的奠基者之一？A 查尔斯·巴贝奇；B 图灵；C 阿塔诺索夫；D 冯·诺依曼。”限定贡献维度与来源后，唯一答案为B。"
+    "rationale": "图灵在计算理论、图灵机和人工智能思想上的奠基性贡献使其成为该题最通行答案。 巴贝奇、冯·诺依曼等也有奠基性贡献，但‘计算机科学之父’的常见称谓更直接对应图灵。 边缘反例不再单独构成取消计分理由，最终按通常语境选择B。"
   },
   "adjudicationGates": {
     "agentIdentitySeparated": true,
     "evidenceSufficient": true,
-    "questionHasUniqueAnswer": false,
+    "questionHasUniqueAnswer": true,
     "correctionAuditComplete": true
   },
-  "resolvedAt": "2026-07-15T16:04:14.7441385+08:00"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

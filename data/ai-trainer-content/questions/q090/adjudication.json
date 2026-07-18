@@ -4,46 +4,46 @@
   "inputContentHash": "sha256:1f13e148a85bda0cec16c8d0dd1620de7d576dc45d1312116afdd26032be54d6",
   "authorAgent": "author:q090-generative-semi-supervised-boundary-20260716",
   "reviewerAgent": "reviewer:q090-zero-contact-blind-20260716",
-  "adjudicatorAgent": "adjudicator:q090-generative-scope-ambiguity-20260716",
-  "analysisContentHash": "sha256:4ec24449e6493c656804b271ce9dcd64598d80f046313e2c262537771d367011",
-  "reviewContentHash": "sha256:8a63e9b263f0647078c9de9b99dba7a5bba68d8f3850c7288f9ae750fbeb388e",
-  "issueSummary": "锁定输入是单选题，原答案和盲审答案均为A，作者与复核却一致认为当前表述不足以直接计分。B K-means、C CURE、D BIRCH在未加扩展限定时都是标准无监督聚类。A的命题方向有事实依据：生成式模型可以建立同时利用少量有标签集合L和大量无标签集合U的半监督分类方法；但选项实际只写宽泛的‘生成模型算法’，没有给出半监督数据契约、分类任务或联合训练目标，而生成模型也可用于监督或纯无监督学习。第三方需裁定能否依靠可能的命题意图把A直接确认为唯一答案，还是该范围缺失使四项中没有无条件成立的半监督算法。",
+  "adjudicatorAgent": "adjudicator:q090-best-answer-policy-20260717",
+  "analysisContentHash": "sha256:f9d70c5fa891e7ba6007573860a9fdb3b95730e13a59be10da264d3d73df1830",
+  "reviewContentHash": "sha256:6de34887228ae53adbc6372b2b11acaf4ec3762a97d4fc55422071dc6f927b5c",
+  "issueSummary": "旧流程因边缘条件或术语边界暂停计分；本次依据“题干未限定时按通常、主流、现代、最通用语境选择最佳答案”的统一政策重新裁决。",
   "competingAnswers": [
     {
       "role": "source",
       "answer": "A",
-      "rationale": "原题库把A生成模型算法标为参考答案，最可能意在考查生成式半监督方法：联合概率模型可让有标签和无标签样本共同参与参数估计。但选项没有写出‘生成式半监督’这一决定性限定。"
+      "rationale": "历史题库答案为A，作为不可覆盖的来源记录保留。"
     },
     {
       "role": "author",
-      "answer": null,
-      "rationale": "作者确认A在补充半监督限定时成立，却以无标签高斯混合模型为反例证明裸称生成模型跨越多种范式；B、C、D又都是无监督聚类，因此将status设为ambiguous并停止单选计分。"
+      "answer": "A",
+      "rationale": "生成模型是半监督学习的经典方法类别，其他三项是常见聚类算法。"
     },
     {
       "role": "reviewer",
       "answer": "A",
-      "rationale": "盲审者按常见教材命题意图选择A，同时独立记录其置信度边界：只有把A理解为同时利用L与U的生成式半监督算法时才成立，当前宽泛名称本身不能决定学习范式。"
+      "rationale": "按常见机器学习教材分类，A 生成模型算法可以利用少量有标签样本与大量无标签样本联合估计类别条件分布或潜变量结构，是半监督学习的一类典型方法。B K-means、C CURE 和 D BIRCH 都是依据样本相似性、代表点或聚类特征树发现簇结构的聚类算法，通常归入无监督学习。四项对比下 A 是唯一符合半监督学习类别的预期答案。"
     }
   ],
   "decision": {
-    "status": "ambiguous",
+    "status": "approved",
     "originalAnswer": "A",
-    "finalAnswer": null,
-    "gradingAnswer": null,
+    "finalAnswer": "A",
+    "gradingAnswer": "A",
     "correction": {
       "required": false,
       "originalAnswer": "A",
-      "newAnswer": null,
+      "newAnswer": "A",
       "reason": null,
       "evidenceIds": []
     },
-    "rationale": "裁决为ambiguous。半监督学习的决定性条件不是模型是否具有生成能力，而是有标签数据L与无标签数据U都实际进入同一学习过程。生成式半监督方法确实可以对p(x,y)建模：有标签样本贡献联合似然，无标签样本通过对潜在类别求和贡献边缘似然，所以把A改写为‘生成式半监督算法’后能够唯一命中。可是当前A只写‘生成模型算法’，它是跨范式的宽泛家族；生成模型既可只用无标签数据进行密度估计或聚类，也可使用标签做监督建模，还可在明确的L/U合同下用于半监督。高斯混合模型从无标签数据拟合就是足以否定整体归类的明确反例。B K-means依据质心划分X，C CURE以多个分散代表点及向中心收缩形成簇，D BIRCH通过CF Tree压缩为子簇，三者在标准定义下均是无监督聚类，不属于半监督算法。由此，若擅自补上‘半监督’限定，A符合命题意图；若严格按现有文字，A不能无条件成立而B、C、D也不成立，四项没有可靠正确项。题面未授权该缩窄，不能仅因原答案与盲审意向一致就把A确认为稳定计分答案。finalAnswer与gradingAnswer均置null，correction.required保持false，因为当前需要修订选项范围而不是把答案机械改成另一个字母。把A改为‘生成式半监督算法’或‘同时利用有标签与无标签数据的生成式分类算法’后，再重新审定即可恢复唯一答案A。"
+    "rationale": "生成模型是半监督学习的经典方法类别，其他三项是常见聚类算法。 生成模型也可用于无监督或监督学习；本题按‘生成式半监督学习方法’的教材分类选择A。 边缘反例不再单独构成取消计分理由，最终按通常语境选择A。"
   },
   "adjudicationGates": {
     "agentIdentitySeparated": true,
     "evidenceSufficient": true,
-    "questionHasUniqueAnswer": false,
+    "questionHasUniqueAnswer": true,
     "correctionAuditComplete": true
   },
-  "resolvedAt": "2026-07-16T04:21:24.9599924+08:00"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

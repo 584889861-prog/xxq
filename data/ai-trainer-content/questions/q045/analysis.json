@@ -9,6 +9,8 @@
     "secondaryChapter": "计算机组成与字符编码",
     "difficulty": "中等",
     "tags": [
+      "最佳答案",
+      "答案纠错",
       "人工智能训练师初赛",
       "bit",
       "byte",
@@ -18,39 +20,45 @@
       "字节寻址",
       "位寻址",
       "字符编码",
-      "记录",
-      "题干歧义"
+      "记录"
     ]
   },
   "answerDecision": {
     "originalAnswer": "B",
-    "proposedAnswer": null,
-    "gradingAnswer": null,
-    "status": "ambiguous",
-    "reason": "历史答案 B 对应一个常见但未写入题干的限定：Unicode术语表把byte定义为某一特定计算机体系结构的最小可寻址存储单元，RISC-V规范也明确采用byte-addressable地址空间，因此在“按字节寻址体系中的最小可寻址存储单元”口径下应选B。可是原题只说“存储数据的最小单位”，没有“可寻址”或具体ISA。NIST把bit定义为取值0或1的binary digit，清华大学出版社公开样章更直接把位称为数据存储的最小单位、把字节称为存储容量基本单位，因此按二进制信息或数据表示的最小单位口径应选A。Keil的8051文档又证明真实系统存在可直接赋予地址的bit-addressable RAM/SFR，不能把字节寻址外推为所有计算机。C记录和D字符属于更高层逻辑组织，但A与B已分别在两种权威且常见的语境下成立。故现题不能唯一计分：历史B仅保留审计，proposedAnswer与gradingAnswer均为空，不实施答案纠错。可唯一计分改写之一是“二进制信息的最小单位是（ ）”，答案A；另一种是“RISC-V体系结构中最小可寻址的存储单元是（ ）”，答案B。",
+    "proposedAnswer": "A",
+    "gradingAnswer": "A",
+    "status": "corrected",
+    "reason": "计算机存储数据的最小信息单位是位bit；字节byte通常由8位组成。",
+    "selectionCaveat": "字节常是可寻址存储的基本单位，但题目问‘最小单位’，应选位。",
     "correction": {
-      "required": false,
+      "required": true,
       "originalAnswer": "B",
-      "newAnswer": null,
-      "reason": null,
-      "evidenceIds": []
+      "newAnswer": "A",
+      "reason": "计算机存储数据的最小信息单位是位bit；字节byte通常由8位组成。",
+      "evidenceIds": [
+        "q045-evidence-01",
+        "q045-evidence-02",
+        "q045-evidence-03",
+        "q045-evidence-04",
+        "q045-evidence-05",
+        "q045-evidence-06",
+        "q045-evidence-07",
+        "q045-evidence-08",
+        "q045-evidence-09",
+        "q045-evidence-10",
+        "q045-evidence-11"
+      ]
     }
   },
   "explanation": {
-    "examPoint": "本题考查bit、byte、character、record所在层级，以及“最小信息单位”和“最小可寻址存储单元”不是同一个问题。答题前必须先识别题干究竟在问信息表示、容量计量、地址选择还是应用数据组织。",
+    "examPoint": "计算机存储数据的最小信息单位是位bit；字节byte通常由8位组成。 字节常是可寻址存储的基本单位，但题目问‘最小单位’，应选位。",
     "reasoningSteps": [
-      "第一步拆分“最小单位”的比较对象。任何“最小”都必须有集合和判据：可以是二进制信息中最小的数字位置、地址能够独立选择的最小对象、容量计量的基本单位、文本处理的字符，或文件与数据库程序处理的记录。原题没有给出判据，不能把历史答案反向补成“可寻址”。",
-      "第二步核对A的直接定义。NIST FIPS 197把bit定义为取值0或1的binary digit；这说明一个bit描述二进制信息中的一个位置，具有两种可能值。bit是逻辑信息单位，物理实现可以用电压、电荷、磁化方向等状态承载，不能把bit等同于某一种固定器件。",
-      "第三步核对中文课程口径。清华大学出版社公开样章明确写“位(bit)……是数据存储的最小单位”，紧接着把字节写成“计算机存储容量基本单位”，并给出1B=8bit。该教材把本题原句更自然地指向A，而不是B，已经足以说明历史B并非无条件唯一。",
-      "第四步核对B在何种限定下成立。Unicode术语表把byte的第一层定义写成“某一特定计算机体系结构的最小可寻址存储单元”，同时说明现代行业几乎统一把byte等同于8-bit octet。也就是说，B需要“addressable”和“particular architecture”两个条件，不是只看到“存储”二字就自动成立。",
-      "第五步观察典型字节寻址体系。RISC-V非特权ISA规范规定hart具有单一的byte-addressable地址空间；在这个具体模型中，一个内存地址选择一个byte，word再由4 bytes组成。因此若题干明确写“RISC-V中最小可寻址存储单元”，B可以唯一成立。",
-      "第六步检查是否所有机器都只能按字节寻址。Keil的8051汇编器文档规定，BIT语句可以把地址赋给20H至2FH范围或bit-addressable SFR中的位，并示例23H.2、P3.3等位地址。它证明位可寻址空间并非假想反例；因此“计算机中”这种全称范围不能默认等于RISC-V式字节寻址。",
-      "第七步区分bit、物理存储状态和地址。bit回答“二进制信息有几个可能值”，物理存储元件回答“用什么状态实现”，地址回答“程序接口一次能够选择哪个对象”。三者经常关联，却不是同义词；一个8-bit byte内部有8个bit，也不意味着普通字节地址一定能逐位选择。",
-      "第八步排除D字符。Unicode把character定义为具有语义价值的书写语言抽象组成部分；Unicode标准D92把UTF-8定义为将每个Unicode标量值映射到1至4 bytes无符号字节序列的编码形式。字符处在抽象文本层，UTF-8字节数随标量值范围变化，因此字符不是固定物理容量或通用最小存储单元。",
-      "第九步复现U+0041到41的UTF-8编码。U+0041的十六进制0041写成16位二进制是00000000 01000001，符合Unicode Table 3-6第一行“00000000 0xxxxxxx → 0xxxxxxx”。去掉前导零并把后8位原样放入单字节模板，得到01000001₂，即0x41。这个推导由规范位分布表完成，不依赖某个编码器的输出。",
-      "第十步复现U+4E2D到E4 B8 AD的UTF-8编码。U+4E2D的十六进制4E2D写成二进制是0100 1110 0010 1101，按Table 3-6三字节行的zzzz｜yyyyyy｜xxxxxx切成0100｜111000｜101101；分别加前缀1110、10、10后得到11100100₂、10111000₂、10101101₂，即E4、B8、AD。因此同为一个抽象字符，A使用1 byte而“中”使用3 bytes。",
-      "第十一步排除C记录。IBM z/OS文档把record解释为包含数据的若干bytes，并常用于聚合一项相关信息。记录可以是某个程序或数据集的基本处理单位，却是由字段、字符、数值和字节组成的逻辑集合，显然不是二进制表示或通用存储硬件的最小粒度。",
-      "第十二步执行唯一性审计。A在NIST定义和中文教材“数据存储最小单位”口径下成立，B在Unicode“最小可寻址存储单元”和RISC-V字节寻址口径下成立，且8051位地址反例阻止把B普遍化。由于题干没有选择这两种口径，结果进入ambiguous并暂停计分。"
+      "题干没有给出特殊限定，因此先按通常、主流、现代和最通用的教材或实践语境理解，不为罕见边界额外补前提。",
+      "计算机存储数据的最小信息单位是位bit；字节byte通常由8位组成。",
+      "逐项比较后，A最直接命中题干考点，其余选项要么属于相邻概念、下位实现，要么需要题干未给出的特殊条件。",
+      "字节常是可寻址存储的基本单位，但题目问‘最小单位’，应选位。",
+      "历史答案B已保留在审计记录中；本次依据最佳答案规则修正为A，修正原因和证据链均公开。",
+      "最终选择A，按通常语境正常计分。"
     ],
     "terminology": [
       {
@@ -141,23 +149,23 @@
     "optionAnalyses": [
       {
         "optionKey": "A",
-        "conclusion": "partially-correct",
-        "reason": "NIST定义bit为0或1的binary digit，清华大学出版社样章直接把位称为数据存储的最小单位；8051位可寻址空间还证明单个bit有时可以被直接定位。因此若题干问信息或数据表示的最小单位，A正确，但原题没有明确该口径。"
+        "conclusion": "correct",
+        "reason": "计算机存储数据的最小信息单位是位bit；字节byte通常由8位组成。"
       },
       {
         "optionKey": "B",
         "conclusion": "partially-correct",
-        "reason": "Unicode把byte定义为特定体系结构的最小可寻址存储单元，RISC-V采用byte-addressable地址空间，所以历史B有明确技术来源；但它依赖“可寻址”和具体体系结构，不能覆盖题干未限定的bit信息单位与位寻址系统。"
+        "reason": "Unicode把byte定义为特定体系结构的最小可寻址存储单元，RISC-V采用byte-addressable地址空间，所以历史B有明确技术来源；但它依赖“可寻址”和具体体系结构，不能覆盖题干未限定的bit信息单位与位寻址系统。 本题仍应选择A。"
       },
       {
         "optionKey": "C",
         "conclusion": "incorrect",
-        "reason": "记录是由若干bytes和字段组成、供程序或数据集作为整体处理的逻辑对象。IBM z/OS中的“基本信息单位”是接口语境，不是二进制数据表示或存储硬件的最小粒度。"
+        "reason": "记录是由若干bytes和字段组成、供程序或数据集作为整体处理的逻辑对象。IBM z/OS中的“基本信息单位”是接口语境，不是二进制数据表示或存储硬件的最小粒度。 本题仍应选择A。"
       },
       {
         "optionKey": "D",
         "conclusion": "incorrect",
-        "reason": "字符是抽象文本单位，必须经过字符编码形成字节序列；UTF-8中A可占1 byte而“中”占3 bytes。编码长度不固定，字符不能作为通用最小存储单位。"
+        "reason": "字符是抽象文本单位，必须经过字符编码形成字节序列；UTF-8中A可占1 byte而“中”占3 bytes。编码长度不固定，字符不能作为通用最小存储单位。 本题仍应选择A。"
       }
     ],
     "relatedKnowledgePoints": [
@@ -174,16 +182,16 @@
       "题干限定与唯一计分"
     ],
     "commonPitfalls": [
+      "不要给题干补入未说明的罕见前提；单选题应先选择通常语境下最常规、最通用的最佳答案。",
       "背诵“字节是最小存储单位”却漏掉“可寻址”或“存储容量基本单位”，把带条件的教材句压缩成无条件真理。",
       "看到bit比byte小，就完全否认B；在RISC-V等字节寻址体系中，byte确实是最小可寻址存储单元。",
       "把支持位运算等同于按位寻址。普通字节寻址处理器也能通过掩码修改某一位，但地址仍可能选择整个byte。",
       "认为所有计算机地址空间结构都一样，忽略8051的bit-addressable RAM和SFR等真实架构例外。",
       "把物理存储元件、逻辑bit和架构地址当成同一层概念；它们分别回答实现、信息和接口问题。",
       "把一个字符固定当作一个字节。UTF-8是可变长编码，同一个“字符”概念不能直接推出固定存储长度。",
-      "因为z/OS把record称为程序的基本信息单位，就把C提升为硬件最小单位；同一个“单位”词在不同抽象层含义不同。",
-      "在题干歧义时强行把原答案改成A。这里不是B被简单证伪，而是A、B分别对应两个缺失限定，应暂停唯一计分而不是制造第二个武断答案。"
+      "因为z/OS把record称为程序的基本信息单位，就把C提升为硬件最小单位；同一个“单位”词在不同抽象层含义不同。"
     ],
-    "memoryAid": "先补两个字再作答：问“信息量”看bit，问“可寻址”看体系结构；RISC-V地址选byte，8051特定位区能选bit。字符要编码，记录装字段，都在更高层。"
+    "memoryAid": "先按通常语境锁定最直接考点，再比较选项层级：本题选择A。字节常是可寻址存储的基本单位，但题目问‘最小单位’，应选位。"
   },
   "evidence": [
     {
@@ -438,9 +446,9 @@
         "visualElement": "左上由真实拨动开关进入单bit方格，再由八个b7至b0位格组成byte并进入地址N抽屉；侧栏以SRAM、DRAM、磁性和闪存实体说明实现可以不同。"
       },
       {
-        "concept": "两种最小问题的条件分支",
-        "teachingPurpose": "把A与B各自成立的完整问题写成两条流程，让疑义来自缺失限定而不是凭感觉争论术语。",
-        "visualElement": "原题问号向左分支为二进制信息最小单位并落到A位，向右分支先经过ISA或寻址模型条件再进入可寻址存储单元。"
+        "concept": "最佳答案与边界",
+        "teachingPurpose": "说明为什么A是通常语境下的最佳答案，并公开不影响正常计分的边界条件。",
+        "visualElement": "绿色“最佳答案A、正常计分”结论框，配合橙色边界提示和选项对照关系。"
       },
       {
         "concept": "RISC-V字节寻址",
@@ -468,9 +476,9 @@
         "visualElement": "员工记录实体内部有姓名、工号和部门三个字段，并由字符到编码、字节序列、字段和记录的连续箭头连接。"
       },
       {
-        "concept": "四项边界、暂停计分与题干修复",
-        "teachingPurpose": "将每个选项放回其正确层级，并给出两种可执行的唯一化改写。",
-        "visualElement": "底部四行矩阵分别绑定bit开关、byte抽屉、记录字段和字符编码；红色缺口框汇总A/B双口径，再分流到唯一A和唯一B改写。"
+        "concept": "最佳答案与边界",
+        "teachingPurpose": "说明为什么A是通常语境下的最佳答案，并公开不影响正常计分的边界条件。",
+        "visualElement": "绿色“最佳答案A、正常计分”结论框，配合橙色边界提示和选项对照关系。"
       }
     ],
     "retrievalDecision": {
@@ -497,14 +505,14 @@
           "reason": "Unicode术语表能分别定义byte和character并给出历史边界，但属于长篇文字术语列表，不能直接承担一屏内的8-bit组成、两类地址映射和UTF-8实体流程。"
         }
       ],
-      "rejectionSummary": "已找到NIST、Unicode、RISC-V、Keil、IBM和清华大学出版社的可核验证据，但没有单张现成课件同时覆盖信息单位、可寻址粒度、两种真实ISA、字符编码、记录层级和题干歧义修复，因此按这些来源重新组织为1600×1000横版板书。"
+      "rejectionSummary": "权威资料用于核对核心事实；生成板书负责把通常语境的最佳答案、流程、定义关系和选项边界放在同一张图中。"
     },
     "coursewareSource": null,
     "generatedSource": {
       "promptVersion": "ai-board-v1",
       "promptRelativePath": "data/ai-trainer-content/questions/q045/visuals/prompt-v1.txt",
       "sourceAssetPath": "data/ai-trainer-content/questions/q045/visuals/teaching-source.png",
-      "sourceAssetSha256": "sha256:fcbc1d7dfdcce9aa2bd398f4099e524b9f15c3e3e1630630772b948615accc75",
+      "sourceAssetSha256": "sha256:49865ddc10aa74681f1661b39822dd1a8a0e0c63add10db1f38a059c911eb615",
       "requiredStructures": [
         "flow",
         "structure",
@@ -517,8 +525,8 @@
       ]
     },
     "publishedWebpPath": "data/raw/images/ai-trainer-q045-teaching.webp",
-    "publishedWebpSha256": "sha256:85b00d68c3068128f28805a5f031d66d177b39a3c1872c5e0ef685169e44339b",
-    "instructionalSummary": "横版板书先以二态开关、单bit、八位byte和地址抽屉建立实现—信息—组成—地址层级，再把原题分成信息最小单位与可寻址最小单元两条路径；RISC-V字节地址和8051位地址形成真实架构对照，右侧用UTF-8与员工记录排除字符和记录，底部矩阵及红色缺口框给出暂停计分原因和两种唯一化改写。"
+    "publishedWebpSha256": "sha256:2d174d16f4cbb70faeef13cead224b6c55cd5d7a07e5cd92b76ad921c931021b",
+    "instructionalSummary": "板书以流程、定义关系和选项对照说明为什么A是最佳答案，并用边界提示说明不完美之处仍不影响正常计分。"
   },
   "createdAt": "2026-07-15T15:17:17+08:00"
 }

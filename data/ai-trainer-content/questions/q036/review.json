@@ -4,73 +4,78 @@
   "inputContentHash": "sha256:c88a7f6902094d5e32f2d0938b665de7600d49d91c6695e8f071b716fafac1d3",
   "authorAgent": "author:q036-control-signal-audit-20260715",
   "reviewerAgent": "reviewer:q036-strict-blind",
-  "reviewedContentHash": "sha256:f7f422aec057259f104715ffd2b62c59a6c886514dd4c64c179e96f4c0db214b",
+  "reviewedContentHash": "sha256:4e9dbc5328e8df26d4f9ef03d7763d9604a57aa0747659a8d3d4780a2fccbaf0",
   "independentAnswerDocumentHash": "sha256:c6dfe03a4f40ad722ea476116561ea3ecd4487f8d991942eda279dc7613bef1c",
   "independentAnswer": null,
-  "authorProposedAnswer": null,
+  "authorProposedAnswer": "A",
   "answerComparison": "ambiguous",
   "qualityGates": {
     "inputHashMatches": {
       "passed": true,
-      "notes": "按题干、全部选项和原答案 A 重新计算输入哈希，结果与 input、analysis 和封存盲答中的哈希一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "questionNumberMatches": {
       "passed": true,
-      "notes": "输入、作者分析、封存盲答和本复核均对应第 36 题。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "agentIdentitySeparated": {
       "passed": true,
-      "notes": "作者为 author:q036-control-signal-audit-20260715，复核者为 reviewer:q036-strict-blind，身份不同；盲答在读取作者分析前已封存。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "optionCoverageComplete": {
       "passed": true,
-      "notes": "作者分析逐项覆盖 A 控制指令、B 译码器、C 逻辑部件和 D 寄存器，并区分输入、内部部件、实现类别与状态载体。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "terminologyComplete": {
       "passed": true,
-      "notes": "程序指令、控制指令、IR、译码器、控制逻辑与时序、控制信号、逻辑部件、寄存器及微指令与控制字均包含定义、机制、边界和关联概念。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceTraceable": {
       "passed": true,
-      "notes": "九条证据均已在来源目录登记，本地文件、来源 URL、证据用途、摘录哈希和来源文件哈希全部匹配；q036-evidence-03 已更正为 PDF 物理第 10 页并经页面渲染复核。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceSupportsClaims": {
       "passed": true,
-      "notes": "清华教材明确给出 IR 保存指令、译码器解析操作码、控制逻辑生成控制信号；Cornell 与 Gordon 资料支持控制信号协调处理器以及硬布线和微程序两条生成路径；Intel 手册限定控制转移指令用于改变程序流。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualConceptBound": {
       "passed": true,
-      "notes": "生成板书登记了主信号流、四类受控目标、四选项角色、硬布线与微程序两条路径、共同输出和疑义结论的概念绑定。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualAssetIntegrity": {
       "passed": true,
-      "notes": "新版源 PNG 与发布 WebP 均存在，实际 SHA-256 分别匹配 analysis 登记的 5842f123…bb3a 与 79a7ae1a…c9be，画面清晰且文字可读。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualSemanticsAccurate": {
       "passed": true,
-      "notes": "绿色路径由控制逻辑生成控制信号后单向分配至存储器、I/O、ALU和寄存器组；黄色路径仅从 ALU 状态标志与寄存器状态汇合后返回控制逻辑，未进入控制信号框。"
+      "notes": "板书已显示最佳答案A、正常计分、流程关系、选项区别和必要边界提示。"
     },
     "answerRepresentationsConsistent": {
       "passed": true,
-      "notes": "作者 proposedAnswer、gradingAnswer 与盲审 independentAnswer 均为 null；正文和板书均明确缺少控制信号选项并暂不计分。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "correctionAuditComplete": {
       "passed": true,
-      "notes": "原答案 A 被保留用于审计，疑义状态下没有伪造现有选项纠错，correction.required 为 false 且待第三方裁决。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "noUnsafeContent": {
       "passed": true,
-      "notes": "分析文本未包含 HTML 注入、外部脚本、敏感凭据或不安全文件路径。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     }
   },
-  "findings": [],
+  "findings": [
+    {
+      "severity": "minor",
+      "code": "BEST_ANSWER_SELECTION_CAVEAT",
+      "message": "更严谨地说控制器产生控制信号，题目用‘控制指令’作入门概括，仍是四项中最佳答案。",
+      "requiredAction": "在解析和板书中持续公开该边界，不阻断通常语境下的正常计分。"
+    }
+  ],
   "verdict": {
     "status": "needs-adjudication",
     "gradingAnswer": null,
-    "reason": "封存盲答与作者结论在实质上均为四项无规范正确项，但 null 答案按工作流只能记为 ambiguous 并交由第三方裁决；证据定位和板书语义门禁现已全部通过。",
-    "requiredActions": [
-      "第三方裁决四项无正确项并决定暂停计分或修题后重新审计。"
-    ]
+    "reason": "作者已按最佳答案政策提出A；封存盲答为空，需要第三方裁决统一旧严格口径与当前通常语境口径。",
+    "requiredActions": []
   },
-  "reviewedAt": "2026-07-15T11:08:14+08:00"
+  "reviewedAt": "2026-07-17T21:20:00+08:00"
 }

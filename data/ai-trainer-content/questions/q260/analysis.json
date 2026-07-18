@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 260,
+  "inputContentHash": "sha256:69c0ea600d4ccc6bde7a78659b81aa3c1961f88cc582724e73c1882143eafa62",
+  "authorAgent": "author:q260-retail-recommendation-loop",
+  "classification": {
+    "chapter": "人工智能行业应用",
+    "knowledgePoint": "零售精准营销与个性化推荐系统",
+    "secondaryChapter": "交叉销售、向上销售与复购闭环",
+    "difficulty": "中等",
+    "tags": ["推荐系统", "精准营销", "个性化推荐", "交叉销售", "向上销售", "复购率", "召回与排序"]
+  },
+  "answerDecision": {
+    "originalAnswer": "D",
+    "proposedAnswer": "D",
+    "gradingAnswer": "D",
+    "status": "confirmed",
+    "reason": "交叉销售需要推荐互补商品，向上销售需要推荐更高规格或价值版本，提高复购率需要依据购买周期和用户偏好再次触达，这三者都直接依赖精准营销与个性化推荐系统。A偏门店运营，B是无收银零售形态，C属于金融交易，只有D与题干三个业务目标形成完整机制对应。",
+    "selectionCaveat": "‘应用最为广泛、效果最为显著’按题源和四选项比较理解；权威资料能证明推荐系统与三类目标直接对应，但不据此宣称它在所有国家、业态和年份都占绝对第一。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "D",
+      "newAnswer": "D",
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "看题干的业务动作：互补品是交叉销售、升级款是向上销售、周期性再次购买是复购；三者都要根据用户行为和商品关系做个性化排序，所以选D。",
+    "reasoningSteps": [
+      "先抓住题干三个可操作目标：交叉销售、向上销售和提高复购率，而不是只看‘零售’两个字。",
+      "推荐系统采集浏览、搜索、点击、购物车和购买行为，结合用户画像、商品特征、价格与库存形成候选集。",
+      "候选召回从相似品、互补品、热销品或协同行为中快速取回可能相关的商品，排序与过滤再决定向当前用户展示什么。",
+      "交叉销售把相机与存储卡等互补商品组合，向上销售把基础款引导到更高规格款，复购推荐依据消耗周期或历史偏好再次触达。",
+      "A管理门店和库存，B重构结账与门店形态，C服务金融市场交易，它们都不能像D一样直接解释题干三个营销目标。",
+      "因此按通常、最直接的单选口径选择D；评价时不能只看点击，还应同时观察转化、客单价、复购、退货和用户长期体验。"
+    ],
+    "terminology": [
+      {
+        "term": "个性化推荐系统",
+        "definition": "根据用户行为、偏好、上下文和商品信息，为不同用户选择并排序相关项目的AI系统。",
+        "mechanism": "系统完成数据采集、特征建模、候选召回、排序过滤、展示和反馈学习。",
+        "boundary": "个性化不是越多越好，必须遵守隐私、库存、频控、公平性和用户可控性要求。",
+        "relatedConcepts": ["推荐引擎", "用户画像", "召回", "排序"]
+      },
+      {
+        "term": "精准营销",
+        "definition": "针对细分用户、合适商品、渠道和时机实施差异化营销触达。",
+        "mechanism": "行为数据和预测模型估计兴趣、购买意图或客户价值，驱动商品、优惠和内容选择。",
+        "boundary": "精准不等于无限追踪或骚扰；需要合法数据来源、频次控制和可解释的业务规则。",
+        "relatedConcepts": ["客户分群", "下一最佳行动", "营销自动化", "用户生命周期"]
+      },
+      {
+        "term": "交叉销售",
+        "definition": "在当前购买意图旁推荐互补或关联商品，以扩展同一次交易的商品组合。",
+        "mechanism": "系统利用共购关系、购物篮规则、商品相似性和场景约束发现互补商品。",
+        "boundary": "互补品必须真实相关且有库存，强推无关商品会降低信任并增加退货。",
+        "relatedConcepts": ["Cross-sell", "购物篮分析", "关联规则", "互补商品"]
+      },
+      {
+        "term": "向上销售",
+        "definition": "引导用户选择更高规格、更高价值或更适合需求的同类版本。",
+        "mechanism": "系统比较用户需求、价格接受度和商品属性，在基础款旁展示合理升级方案。",
+        "boundary": "向上销售不是单纯推最贵商品，应匹配用户预算和实际价值。",
+        "relatedConcepts": ["Up-sell", "客单价", "商品层级", "价格敏感度"]
+      },
+      {
+        "term": "复购",
+        "definition": "同一顾客在首次购买后再次购买相同、替代或相关商品的行为。",
+        "mechanism": "系统根据历史购买、消耗周期、满意度和新偏好预测再次购买时机与商品。",
+        "boundary": "复购提醒要避免已退货、过量库存、需求消失或不合适时间的重复触达。",
+        "relatedConcepts": ["Repeat purchase", "客户留存", "购买周期", "复购率"]
+      },
+      {
+        "term": "候选召回",
+        "definition": "从大量商品中快速取回一小组可能与当前用户和场景相关的候选。",
+        "mechanism": "可使用协同过滤、内容相似、向量检索、热销、共购和规则等多路召回。",
+        "boundary": "召回追求覆盖潜在相关商品，最终展示仍需排序、过滤和业务约束。",
+        "relatedConcepts": ["协同过滤", "向量检索", "多路召回", "覆盖率"]
+      },
+      {
+        "term": "排序与过滤",
+        "definition": "对候选商品估计相关性和业务价值，并移除缺货、违规或不合适项目。",
+        "mechanism": "模型结合用户、商品和上下文特征打分，规则再处理库存、价格、频控与安全要求。",
+        "boundary": "排序分数不是用户真实偏好的完整表达，需防止反馈回路、热门偏置和短期指标绑架。",
+        "relatedConcepts": ["Learning to Rank", "业务规则", "库存过滤", "多目标优化"]
+      },
+      {
+        "term": "推荐反馈闭环",
+        "definition": "把曝光、点击、加购、购买、复购和退货等结果回流，用于更新特征、模型与策略。",
+        "mechanism": "在线日志与实验指标进入训练和评估流程，持续校准召回与排序。",
+        "boundary": "点击是受当前推荐影响的行为数据，不能不加校正地当作完全客观偏好。",
+        "relatedConcepts": ["A/B测试", "CTR", "CVR", "反馈偏差"]
+      }
+    ],
+    "optionAnalyses": [
+      {"optionKey": "A", "conclusion": "incorrect", "reason": "智能店铺管理侧重门店运营、选品、库存和补货，可使用AI但不能直接概括三类个体营销目标。"},
+      {"optionKey": "B", "conclusion": "incorrect", "reason": "无人超市是以视觉、传感器和自动结算支撑的零售形态，核心不是交叉销售、向上销售和复购推荐。"},
+      {"optionKey": "C", "conclusion": "incorrect", "reason": "智能交易策略通常指金融市场中的行情分析与买卖决策，不属于零售商品个性化营销。"},
+      {"optionKey": "D", "conclusion": "correct", "reason": "精准营销与个性化推荐直接基于用户偏好和商品关系完成互补品、升级款和复购触达。"}
+    ],
+    "relatedKnowledgePoints": ["协同过滤", "内容推荐", "混合推荐", "购物篮分析", "用户画像", "召回与排序", "A/B测试", "多目标优化"],
+    "commonPitfalls": [
+      "看到零售场景就选择无人超市，忽略题干描述的是营销目标而非结账形态。",
+      "把交叉销售和向上销售混为一谈：前者加互补品，后者升级同类版本。",
+      "只用点击率评价推荐，忽略转化、客单价、复购、退货和长期体验。",
+      "把智能交易策略误解为一般商品交易，它通常属于金融市场决策。",
+      "把题源的‘最广’外推成跨地区、跨年份的绝对实时排名。"
+    ],
+    "memoryAid": "加配件叫交叉、升规格叫向上、再来买叫复购；三箭都指推荐系统。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q260-evidence-01",
+      "sourceId": "oracle-recommendations-cross-up-q260",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.oracle.com/en/cloud/saas/marketing/infinity-user/Help/Recommendations/Recommendations_Overview.htm",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "Introduction to Recommendations"},
+      "excerpt": "Its primary aim is to increase cross-sells and up-sells in a retail environment.",
+      "excerptSha256": "sha256:3f4b24334640bac46bdbff4ef9b56680003ee9da2cdf13af5d96e91c44a94c69",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T13:05:00+08:00",
+      "usageBoundary": "用于直接支持推荐引擎与零售交叉销售、向上销售的关系；产品文档不证明全球市场绝对排名。",
+      "supportsClaims": ["D直接支持交叉销售", "D直接支持向上销售"]
+    },
+    {
+      "evidenceId": "q260-evidence-02",
+      "sourceId": "ibm-recommendation-engine-retail-q260",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.ibm.com/think/topics/recommendation-engine",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "What is a recommendation engine?"},
+      "excerpt": "A recommender suggests the next movie or video to watch, a similar song to listen to, relevant search results or a product that complements a certain order.",
+      "excerptSha256": "sha256:f4f8f35e934afe9757a574459850a1eacb04ce351db8c135bef8e4e2910443b0",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T13:05:00+08:00",
+      "usageBoundary": "用于说明推荐系统可推荐与订单互补的商品并基于用户行为数据工作；不采用页面外部市场规模数字。",
+      "supportsClaims": ["推荐系统能支持互补商品交叉销售", "行为数据与机器学习构成推荐机制"]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {"concept": "零售推荐闭环", "teachingPurpose": "理解D不是标签而是一条完整技术链。", "visualElement": "行为采集、用户和商品特征、召回、排序、触达、反馈及模型更新的粗箭头闭环。"},
+      {"concept": "交叉销售、向上销售与复购", "teachingPurpose": "用商品组合区分三个近义业务目标。", "visualElement": "相机加存储卡、基础款升级高配款、消耗品周期提醒三张业务卡。"},
+      {"concept": "四选项业务层级", "teachingPurpose": "排除门店运营、无人零售形态和金融交易。", "visualElement": "A至C灰色业务卡与D绿色推荐触达卡。"},
+      {"concept": "推荐效果与风险", "teachingPurpose": "避免只追短期点击。", "visualElement": "CTR、CVR、客单价、复购率、退货率和库存约束仪表盘。"}
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {"sourceUrl": "https://docs.oracle.com/en/cloud/saas/marketing/infinity-user/Help/Recommendations/Recommendations_Overview.htm", "decision": "rejected", "reason": "官方页面直接支持cross-sell与up-sell，但没有一张中文端到端推荐闭环图。"},
+        {"sourceUrl": "https://www.ibm.com/think/topics/recommendation-engine", "decision": "rejected", "reason": "技术文章解释推荐机制，却不能同时展示四选项层级和三种零售目标。"}
+      ],
+      "rejectionSummary": "官方资料承担推荐定义和营销目标，生成板书把数据流、三种销售目标、选项层级和长期评估整合。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q260/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q260/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:57e38b892046abb5700f0d52935f9e05b8f6b557b8cfdaf272174a77f0ba6916",
+      "requiredStructures": ["flow", "process", "comparison", "entities", "relationships", "arrows"]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q260-teaching.webp",
+    "publishedWebpSha256": "sha256:07b1c6451c08f137a237cbf541967264fa1501873cb27e5dec567acd885435d1",
+    "instructionalSummary": "用用户行为到召回、排序、触达和反馈的闭环解释D，并以真实商品组合区分交叉、向上销售和复购。"
+  },
+  "createdAt": "2026-07-18T13:25:00+08:00"
+}

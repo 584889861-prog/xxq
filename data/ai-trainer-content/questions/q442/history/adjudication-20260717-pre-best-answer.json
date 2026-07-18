@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 442,
+  "inputContentHash": "sha256:be1d3ef4f4ba67c9bfb062bb80a05a5ab3becdc5dd4a0889a225e6d01c993d3d",
+  "authorAgent": "author:q442_tensorboard_20260714",
+  "reviewerAgent": "reviewer:q442_blind_20260714",
+  "adjudicatorAgent": "adjudicator:q442_20260714",
+  "analysisContentHash": "sha256:726d2f98ff1fb5f33a5007e6398f529169b0809540f29584fc9991b81d8e963a",
+  "reviewContentHash": "sha256:fd1f9326572c81f3803720adead3429ea3212eeddfdf99c9f4acfa1975343bc1",
+  "issueSummary": "封存原答案为 A，作者与盲审者均因“此文件”没有先行词而不提供计分答案。争议在于：TensorBoard 确实能够读取受支持的日志并展示已记录的数据，但 Graph、Scalars 与 Profile 分别依赖图数据、标量摘要和另行采集的剖析数据；题干没有说明文件类型及内容。需裁定能否默认把“此文件”补成包含全部所需数据的 TensorBoard 日志，而不能为了恢复计分直接采用原答案。",
+  "competingAnswers": [
+    {
+      "role": "source",
+      "answer": "A",
+      "rationale": "不可变输入把 A“正确”登记为原答案，但孤立题干没有给出“此文件”的先行词、格式、生成方式或内容。题库来源线索只能确认竞赛及技术文件存在，不能证明第442题中的文件就是 TensorBoard 兼容日志，更不能证明它同时含有模型图、标量和性能剖析数据。"
+    },
+    {
+      "role": "author",
+      "answer": null,
+      "rationale": "作者认为，若“此文件”指受支持的 TensorBoard 日志且已记录相应图、指标或剖析数据，A 可以成立；若它是普通文件、模型或权重文件，或者日志缺少相应数据，题干则不成立。由于当前题面无法选择其中一种前提，作者将 proposedAnswer 与 gradingAnswer 置空。"
+    },
+    {
+      "role": "reviewer",
+      "answer": null,
+      "rationale": "盲审者独立指出，TensorBoard 只能展示按相应机制记录或采集的数据：Graphs 需要图数据，Scalars 需要标量摘要，较完整的性能分析还可能需要 Profiler 数据。文件指代和实际内容均未知，因此 A、B 分别在不同补充条件下成立，无法形成唯一答案。"
+    }
+  ],
+  "decision": {
+    "status": "ambiguous",
+    "originalAnswer": "A",
+    "finalAnswer": null,
+    "gradingAnswer": null,
+    "correction": {
+      "required": false,
+      "originalAnswer": "A",
+      "newAnswer": null,
+      "reason": null,
+      "evidenceIds": []
+    },
+    "rationale": "裁决为 ambiguous。q442-evidence-01 只证明 Summary 系统会把摘要写入专门格式的日志，再由 TensorBoard 读取并生成可视化；它不能证明题干中没有先行词的“此文件”就是该日志。即使补成兼容日志，也还要检查其实际内容：q442-evidence-03 表明 Graphs 面板依赖先记录图数据，q442-evidence-02 表明已记录的标量可展示损失、指标与训练速度，q442-evidence-04 又表明 Profile 标签只有采集模型数据后才出现。“性能”既可能指训练指标或速度趋势，也可能指 CPU、GPU、时间、内存与瓶颈等运行时剖析，两者的数据边界不同；logdir 还是可容纳事件文件与插件数据的目录范围，不能无条件等同于一个包含全部信息的单文件。若补充前提为受支持日志且含对应图、标量或剖析数据，A 可成立；若它是普通或不受支持的文件，或日志缺少相关数据，题干整体不成立而 B 可成立。现有题面没有依据在这两组前提间取舍，默认补成完整事件日志会篡改题意，默认补成普通文件同样没有依据。教学板书准确呈现这些条件分支，但只承担教学说明，不作为答案事实证据。因此现有证据足以确认题目没有唯一答案，却不足以形成唯一替代答案；finalAnswer 与 gradingAnswer 均须置空。这是疑义裁决而非答案纠错，correction.required 保持 false。"
+  },
+  "adjudicationGates": {
+    "agentIdentitySeparated": true,
+    "evidenceSufficient": true,
+    "questionHasUniqueAnswer": false,
+    "correctionAuditComplete": true
+  },
+  "resolvedAt": "2026-07-14T02:58:27+08:00"
+}

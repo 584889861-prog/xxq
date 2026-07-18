@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 57,
+  "inputContentHash": "sha256:58e1b5df7f96cae5ef8c7529ab0e1ca8d2c4da069b061eb2917ae9aaa4b6e788",
+  "authorAgent": "author:q057-realtime-quality-control-boundary-20260715",
+  "reviewerAgent": "reviewer:q057-zero-contact-blind",
+  "adjudicatorAgent": "adjudicator:q057-realtime-qc-20260715",
+  "analysisContentHash": "sha256:981fdd359bfdb531d84621e5d2bf57032129d9628af1e9a93f73ff528931bd2e",
+  "reviewContentHash": "sha256:1fbe474507e75cdefd7f686c2ff1a495b0b615741c0e760ba66737b30a3bb187",
+  "issueSummary": "历史答案与封存盲答均为 C，且指定教材物理页 15 逐字把 A、B、D 列为实时检验方法的优点，把“对于人员的配备及管理要求较高”列为缺点，足以确认 C 是教材命题意图。作者和封存后的复核均判为疑义并暂停计分，因为题干未限定教材口径，而 D 使用“保证整体标注任务的流畅性”这一绝对结果承诺；权威流程仍包含独立调整、纠正标注、培训、指南修改、人员暂停及停止条件，实时检验只能改善反馈和流程衔接，不能排除返工、等待或中断。第三方需裁决能否以未明示的教材宽松措辞恢复 C 为唯一答案。",
+  "competingAnswers": [
+    {
+      "role": "source",
+      "answer": "C",
+      "rationale": "输入快照保留历史答案 C。教材原页明确列出 A、B、D 三项优点和人员配备及管理要求较高这一缺点，所以 C 把“较高”反写为“较低”，准确对应原命题的教材记忆口径；但输入题干自身没有标出教材、版本或“按教材所述”的限制。"
+    },
+    {
+      "role": "author",
+      "answer": null,
+      "rationale": "作者确认 C 在教材与通用实践中都不是优点，同时指出 D 的“保证”无法覆盖质检队列、返工、培训、暂停、预算和其他失败路径，因此在开放专业语义下至少 C、D 均可回答“不包括”，将 status 设为 ambiguous，proposedAnswer 与 gradingAnswer 均置空。"
+    },
+    {
+      "role": "reviewer",
+      "answer": "C",
+      "rationale": "复核者在盲审阶段独立选择 C 并保持高置信度，准确识别人员配置与管理成本；封存后又核验作者的八条证据、六份工件、来源映射和教学板，确认 D 的绝对化边界成立，最终 verdict 为 ambiguous、gradingAnswer 为 null，findings 为空。"
+    }
+  ],
+  "decision": {
+    "status": "ambiguous",
+    "originalAnswer": "C",
+    "finalAnswer": null,
+    "gradingAnswer": null,
+    "correction": {
+      "required": false,
+      "originalAnswer": "C",
+      "newAnswer": null,
+      "reason": null,
+      "evidenceIds": []
+    },
+    "rationale": "裁决维持 ambiguous。q057-evidence-01 与 q057-evidence-02 所在教材物理页 15 经重新渲染目视核验：原页确实逐字把“及时发现并解决问题”“减少重复错误”“保证整体任务流畅性”列为优点，并把人员配备及管理要求较高列为缺点。因此 C 将“较高”反写为“较低”，历史答案 C 与封存盲答 C 有明确、可追溯的命题意图。可是题干只写“文本标注实时检验方法”，没有声明按该教材或把教材列举定义为判题公理，单选唯一性仍须接受通常专业语义审查。A、B 可合理理解为实时反馈闭环的条件性能力：检查靠近生产过程能缩短发现和反馈延迟，并减少同类错误继续扩散；C 则在一般实践中也明显不成立，q057-evidence-04 说明人员数量要随任务复杂度和质量目标调整。D 的“保证”强度不同，它声称采用实时检验足以排除整体流程不流畅。q057-evidence-03 把标签验证与标签调整作为不同动作；q057-evidence-05 的同行评审流程在质量不足时明确增加纠正标注、培训或修改方案与指南；q057-evidence-07 允许依据表现暂停标注员；q057-evidence-08 还辅助说明标注工作流可因预算停止。这些都是合理质量控制或资源边界，却会增加处理环节、返工负荷或中断可能，证明实时检验至多有助于改善流程连续性，不能无条件保证。q057-evidence-08 属相关自动标注流程，仅作停止条件辅助，不单独裁定 D。八条摘录哈希、六份本地工件哈希、六个唯一 sourceId 及其授权映射均复算一致；analysis、封存盲答和 review 的身份与内容哈希链一致，review findings 为空。教学板也准确呈现检查、反馈、放行、返工再检、人员管理成本、吞吐改善与队列或暂停风险，并明确区分“教材意图 C”和“严格语义 C+D 有疑义”，没有用视觉替代证据。故现题至少 C、D 均可作为“不包括”，不存在严格唯一答案；历史与盲答 C 仅保留审计，finalAnswer 与 gradingAnswer 均为 null，不构成答案纠正。若要恢复 C 为唯一计分答案，应在题干加入“按教材所述”，并把 D 改为“有助于保持整体标注任务的衔接性”等非绝对表述。"
+  },
+  "adjudicationGates": {
+    "agentIdentitySeparated": true,
+    "evidenceSufficient": true,
+    "questionHasUniqueAnswer": false,
+    "correctionAuditComplete": true
+  },
+  "resolvedAt": "2026-07-15T20:43:24.700+08:00"
+}

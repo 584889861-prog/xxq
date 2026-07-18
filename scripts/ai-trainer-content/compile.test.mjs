@@ -316,6 +316,7 @@ test('compiles confirmed, corrected, and ambiguous outcomes into synchronized de
   const fixture = await createCompileFixture(testContext);
   fixture.contentDocuments[1].reviewerAnswer = 'B';
   fixture.contentDocuments[1].adjudicatorAgent = 'adjudicator:fixture-002';
+  fixture.contentDocuments[1].selectionCaveat = '按通常教材口径选择 A，特殊实现不改变本题最佳答案。';
   const compilationInput = {
     ...fixture,
     expectedQuestionNumbers: [1, 2, 3],
@@ -337,9 +338,21 @@ test('compiles confirmed, corrected, and ambiguous outcomes into synchronized de
     firstArtifacts.structuredExplanationIndex.questions[1].answerDecision.independentAnswer,
     'B',
   );
-  assert.match(
+  assert.equal(
     firstArtifacts.structuredExplanationIndex.questions[1].answerDecision.reason,
-    /第三方裁决维持原答案/u,
+    '第 2 题正式考点',
+  );
+  assert.equal(
+    firstArtifacts.structuredExplanationIndex.questions[1].explanation.coreConclusion,
+    '第 2 题正式考点',
+  );
+  assert.doesNotMatch(
+    JSON.stringify(firstArtifacts.structuredExplanationIndex.questions),
+    /最终答案为|确认原答案|第三方裁决维持原答案/u,
+  );
+  assert.equal(
+    firstArtifacts.structuredExplanationIndex.questions[1].answerDecision.selectionCaveat,
+    '按通常教材口径选择 A，特殊实现不改变本题最佳答案。',
   );
   const ambiguousQuestion = firstArtifacts.rawQuestionBank.questions[2];
   assert.equal(ambiguousQuestion.referenceAnswer, null);

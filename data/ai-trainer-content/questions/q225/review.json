@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 225,
+  "inputContentHash": "sha256:242913356f77517f17241e88960ddde967111c113fd533ac1b565fe527b829b2",
+  "authorAgent": "author:q225-human-data-pipeline",
+  "reviewerAgent": "reviewer:q225-blind-agent",
+  "reviewedContentHash": "sha256:37738719a5cb67a8f6dbf0a0aaac4cb3b2ef735d66a110f265b2df6b51283f1c",
+  "independentAnswerDocumentHash": "sha256:1146a55eedcd9355520daeabe151ec8ab7dc3665679de9502681a1abbc7d21b4",
+  "independentAnswer": "D",
+  "authorProposedAnswer": "D",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "AI专用题库、作者稿和封存盲答均绑定第225题输入哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "题号、题干、单选题型、A/B/C分项与D汇总均已核对。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "作者与封存盲审身份不同，盲审未读取作者分析。"},
+    "optionCoverageComplete": {"passed": true, "notes": "A采集、B清洗、C标注均解释其人工职责，并说明单独选项不如D完整。"},
+    "terminologyComplete": {"passed": true, "notes": "采集、清洗、标注、人工在环和质量闭环均含定义、机制、边界与关联概念。"},
+    "evidenceTraceable": {"passed": true, "notes": "人社部职业标准证据含官方URL、页码、章节、短摘录、哈希、时间和使用边界。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "职业标准直接列出业务数据采集、数据清洗和数据标注技能职责；解析未过度宣称逐样本全手工。"},
+    "visualConceptBound": {"passed": true, "notes": "采集—清洗—标注生产线、人机双轨和低置信度回流均绑定到具体教学概念。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "源图sha256:08c01aab21eceb81769c2f12805dc516bfe0f54f0c47fcc76deacd6c1bd1dea3与WebP sha256:e52c8bd993c3777dc281f568eb22126584c5ecd3a284076c897b5694870ddd6b匹配。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "图片A/B/C均为绿色正确分项并汇入D，工具辅助与人工监督边界、数据流和反馈环准确。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "原答案、作者答案、封存盲答和计分答案均为D。"},
+    "correctionAuditComplete": {"passed": true, "notes": "维持原答案D，correction.required=false，无虚构纠错。"},
+    "noUnsafeContent": {"passed": true, "notes": "内容仅含教学知识、官方来源和仓库相对路径，并明确隐私、授权与最小化边界。"}
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "D",
+    "reason": "采集、清洗和标注均存在人工定义、判断、复核或监督职责；自动化只改变分工，不消除人的责任，D完整汇总三项。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-18T04:30:00+08:00"
+}

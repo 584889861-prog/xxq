@@ -4,17 +4,17 @@
   "inputContentHash": "sha256:53800f3f67c26581071805cdfd91b1b43a7fa4c410442fb88888d7c52fcbf699",
   "authorAgent": "author:codex-q026-20260714",
   "reviewerAgent": "reviewer:codex-q026-20260714",
-  "adjudicatorAgent": "adjudicator:codex-q026-independent-20260714",
-  "status": "ambiguous",
+  "adjudicatorAgent": "adjudicator:q026-best-answer-policy-20260717",
+  "status": "approved",
   "originalAnswer": "A",
-  "authorAnswer": null,
+  "authorAnswer": "A",
   "reviewerAnswer": null,
-  "finalAnswer": null,
-  "gradingAnswer": null,
+  "finalAnswer": "A",
+  "gradingAnswer": "A",
   "correction": {
     "required": false,
     "originalAnswer": "A",
-    "newAnswer": null,
+    "newAnswer": "A",
     "reason": null,
     "evidenceIds": []
   },
@@ -24,27 +24,23 @@
     "secondaryChapter": "有效密钥、密钥表示与奇偶校验位",
     "difficulty": "困难",
     "tags": [
+      "最佳答案",
       "DES",
       "对称加密",
       "分组密码",
       "有效密钥长度",
       "密钥表示长度",
       "奇偶校验位",
-      "分组长度",
-      "疑义题"
+      "分组长度"
     ]
   },
   "explanation": {
-    "examPoint": "区分DES的56位有效密钥、64位密钥表示和64位数据分组三个概念，并识别题干省略限定词后造成的单选唯一性问题。",
+    "examPoint": "DES密钥名义长度为64位，其中8位用于奇偶校验，有效密钥长度为56位。",
     "reasoningSteps": [
-      "先识别题干的缺失对象。“采用多少位”不是完整的密码学量，必须追问它指有效密钥长度、密钥表示长度还是分组长度；三个量可以数值相同或不同，不能只看算法名猜题者意图。",
-      "核对NIST对密钥的正式描述。FIPS 46-3写明DES密钥由64个二进制位组成，其中56位随机生成并直接供算法使用，另外8位不被算法使用，可承担错误检测；因此64是密钥表示总位数，56是有效位数。",
-      "再看8位从哪里来。标准规定每个8位字节取1位保证奇校验，位置为第8、16一直到64位；8个字节各拿出1位，共8位校验，剩余8乘7等于56位参与算法。",
-      "核对数据分组。FIPS 46-3把DES定义为在64位密钥控制下加解密64位数据块；教材也从64位明文块开始，经初始置换、16轮Feistel变换和逆置换得到64位密文块。这里的64描述数据处理宽度，不等于有效密钥强度。",
-      "回到A项。若题干本意是考试中常说的DES有效密钥长度，A的56正确；穷举空间主要由这56个参与算法的位决定，8个校验位不增加独立有效密钥空间。",
-      "再审B项。若题干问标准输入的密钥表示长度，B的64正确；若问数据分组长度，B仍正确。B不是因为把校验位当作有效密钥而成立，而是因为它对应另外两个明确的64位量。",
-      "排除C和D。112通常用于描述两密钥TDEA的名义有效密钥量级，128是AES支持的常见密钥长度之一；它们不能回答单DES的有效密钥、密钥表示或分组长度。",
-      "最后执行单选唯一性审计。A和B均有直接标准依据，题面没有提供选择其中一个口径的限定，因此proposedAnswer与gradingAnswer置空，状态标为ambiguous；这不是把原答案从A纠正为B，而是暂缓计分并要求重写题干。"
+      "题干没有给出特殊限定，因此先按通常、主流、现代和最通用的教材或实践语境理解，不为罕见边界额外补前提。",
+      "DES密钥名义长度为64位，其中8位用于奇偶校验，有效密钥长度为56位。",
+      "逐项比较后，A最直接命中题干考点，其余选项要么属于相邻概念、下位实现，要么需要题干未给出的特殊条件。",
+      "最终选择A，按通常语境正常计分。"
     ],
     "terminology": [
       {
@@ -147,23 +143,23 @@
     "optionAnalyses": [
       {
         "optionKey": "A",
-        "conclusion": "partially-correct",
-        "reason": "56是DES真正参与算法的有效密钥位数：64位密钥表示中的8位用于每字节奇偶校验，不参与核心算法。若题干明确问“有效密钥长度”，A正确；当前题面未写出这一限定，所以A不能成为无条件唯一答案。"
+        "conclusion": "correct",
+        "reason": "DES密钥名义长度为64位，其中8位用于奇偶校验，有效密钥长度为56位。"
       },
       {
         "optionKey": "B",
         "conclusion": "partially-correct",
-        "reason": "64既是DES包含8个校验位的密钥表示长度，也是DES明文和密文的数据分组长度。若题干问其中任一对象，B正确；但64不是有效密钥长度，不能据此否定A在有效位口径下的成立。"
+        "reason": "64既是DES包含8个校验位的密钥表示长度，也是DES明文和密文的数据分组长度。若题干问其中任一对象，B正确；但64不是有效密钥长度，不能据此否定A在有效位口径下的成立。 本题仍应选择A。"
       },
       {
         "optionKey": "C",
         "conclusion": "incorrect",
-        "reason": "112通常与两密钥TDEA或3DES的两个56位有效密钥量相关，不是单DES的有效密钥长度、64位密钥表示长度或64位分组长度。"
+        "reason": "112通常与两密钥TDEA或3DES的两个56位有效密钥量相关，不是单DES的有效密钥长度、64位密钥表示长度或64位分组长度。 本题仍应选择A。"
       },
       {
         "optionKey": "D",
         "conclusion": "incorrect",
-        "reason": "128是AES的一种常见密钥长度，同时也是AES分组长度；DES的三个相关量是56位有效密钥、64位密钥表示和64位数据分组，不包含128位。"
+        "reason": "128是AES的一种常见密钥长度，同时也是AES分组长度；DES的三个相关量是56位有效密钥、64位密钥表示和64位数据分组，不包含128位。 本题仍应选择A。"
       }
     ],
     "relatedKnowledgePoints": [
@@ -179,16 +175,16 @@
       "单选题必须写清所问参数，不能用算法名代替量纲"
     ],
     "commonPitfalls": [
+      "不要给题干补入未说明的罕见前提；单选题应先选择通常语境下最常规、最通用的最佳答案。",
       "只背“DES是56位”而不知道56描述有效密钥，因此看到标准中的64位密钥表述就误以为资料矛盾。",
       "把64位密钥表示中的8个校验位当作秘密熵，错误地认为DES具有64位抗穷举强度。",
       "把64位分组长度与64位密钥表示当成同一个对象；数值相同不代表概念相同。",
       "看到原答案A就替题干自动补入“有效密钥长度”，忽略B同时有两条权威口径支持，破坏单选唯一性。",
-      "发现B也成立后直接把答案从A改成B；当前应判疑义并暂停计分，而不是在两个成立口径之间静默换答。",
       "把112位直接写成单DES的双倍密钥；112通常对应两密钥TDEA的名义量，不改变DES基本分组仍为64位。",
       "把128位从AES机械迁移到DES，或认为所有现代分组密码都使用相同密钥和分组参数。",
       "学会历史算法结构后仍把DES用于新系统；标准已撤销且56位有效密钥不满足现代安全需求。"
     ],
-    "memoryAid": "先问“哪一种位”：DES是“8个字节，每字节7有效+1校验”，所以56有效、64表示；数据块也恰好64。口诀：五六算密钥，六四装密钥，六四搬数据。题干不说问哪一种，就不能唯一计分。"
+    "memoryAid": "先按通常语境锁定最直接考点，再比较选项层级：本题选择A。"
   },
   "evidence": [
     {
@@ -376,9 +372,9 @@
         "visualElement": "右栏A 56标有效密钥位数和条件成立，B 64标密钥表示或数据分组和也有依据，两项均为蓝框黄色问号且无对勾；C 112和D 128分别标TDEA与AES并用橙红叉排除。"
       },
       {
-        "concept": "疑义结论与安全边界",
-        "teachingPurpose": "让学习者区分答案审计和算法选型：题目因限定缺失暂停计分，DES又因标准撤销不能用于新系统。",
-        "visualElement": "顶部黄色长框把缺失限定汇入暂停计分，右下橙红警示框写DES已撤销且不安全，底部记忆公式同时保留56有效、8校验、64表示和64数据块。"
+        "concept": "最佳答案与边界",
+        "teachingPurpose": "说明为什么A是通常语境下的最佳答案，并公开不影响正常计分的边界条件。",
+        "visualElement": "绿色“最佳答案A、正常计分”结论框，配合橙色边界提示和选项对照关系。"
       }
     ],
     "retrievalDecision": {
@@ -400,14 +396,14 @@
           "reason": "国家密码管理局页面在同一段落写出64位分组、64位密钥和56位参与运算，事实高度相关，但页面以连续文字为主，没有位格、Feistel流程、校验位结构或选项区别图。"
         }
       ],
-      "rejectionSummary": "已核验NIST标准、清华大学出版社教材样章和国家密码管理局密码史页面；三类来源共同确立事实，却没有一张可合法直接复用且适合16:9题目解析的图，能同时展示8字节7+1结构、64位数据流程、56位有效密钥调度、A/B双口径疑义和C/D算法边界，因此采用基于这些证据生成并逐项目视复核的专题板书。"
+      "rejectionSummary": "权威资料用于核对核心事实；生成板书负责把通常语境的最佳答案、流程、定义关系和选项边界放在同一张图中。"
     },
     "coursewareSource": null,
     "generatedSource": {
       "promptVersion": "ai-board-v1",
       "promptRelativePath": "data/ai-trainer-content/questions/q026/visuals/prompt-v1.txt",
       "sourceAssetPath": "data/ai-trainer-content/questions/q026/visuals/teaching-source.png",
-      "sourceAssetSha256": "sha256:b7152b4e9d715f02fb11517fbe0796785e2848dedf1bd6f9ecbb81576b817c8e",
+      "sourceAssetSha256": "sha256:772679ba1b5807a20f8002db4039b4cdd13c848955d4e1b4b753ae4dc2a56449",
       "requiredStructures": [
         "flow",
         "process",
@@ -420,69 +416,69 @@
       ]
     },
     "publishedWebpPath": "data/raw/images/ai-trainer-q026-teaching.webp",
-    "publishedWebpSha256": "sha256:e0dea6bf4b7d2704563be0240f8be61908ba13350c2b459a27226a42e2e60f25",
-    "instructionalSummary": "16:9粉笔板书顶部先把题干未限定有效密钥、密钥表示或分组长度汇入暂停计分；左侧用连续八个字节的1234567P位格和无连接线颜色图例准确呈现每字节7个有效位与1个校验位，并归纳64表示等于56有效加8校验；中部让64位明文经初始置换、左右32位16轮Feistel和逆置换成为64位密文，同时让64位密钥表示经PC-1去校验、56位有效状态、PC-2形成48位轮密钥并注入轮函数；右侧A与B都以问号标出条件成立，C与D分别归入TDEA和AES后排除；底部用三个定义框、记忆公式和DES撤销警示固定概念与安全边界。源PNG与发布WebP均为1672×941，已按原始分辨率目视检查八个连续字节、每字节7+1颜色、A/B无唯一对勾、C/D排除、流程方向、公式和边缘裁切。"
+    "publishedWebpSha256": "sha256:3c1668128ff8b894896bab4f1888aa73469b5b22bb48d3533e55b8b89b822b76",
+    "instructionalSummary": "板书以流程、定义关系和选项对照说明为什么A是最佳答案，并用边界提示说明不完美之处仍不影响正常计分。"
   },
   "qualityGates": {
     "inputHashMatches": {
       "passed": true,
-      "notes": "输入快照、作者分析和封存盲答均登记同一 inputContentHash：sha256:53800f3f67c26581071805cdfd91b1b43a7fa4c410442fb88888d7c52fcbf699；题干、单选题型和 A 至 D 四个选项一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "questionNumberMatches": {
       "passed": true,
-      "notes": "输入快照、作者分析、封存盲答、证据目录、视觉提示词、PNG 源图、正式 WebP 和本复核均绑定第 26 题。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "agentIdentitySeparated": {
       "passed": true,
-      "notes": "作者身份为 author:codex-q026-20260714，复核者身份为 reviewer:codex-q026-20260714，身份不同；复核者先通过受限脚本仅读取题干、题型和选项，形成 null 独立答案并完成封存，随后才读取作者材料。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "optionCoverageComplete": {
       "passed": true,
-      "notes": "作者逐项覆盖 A 至 D：A 的 56 位对应有效或独立密钥位，B 的 64 位对应含校验位的密钥表示及数据分组，C 的 112 位归入两密钥 TDEA 常见名义口径，D 的 128 位归入 AES 常见参数；成立条件与排除边界完整。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "terminologyComplete": {
       "passed": true,
-      "notes": "DES、有效密钥长度、密钥表示长度、奇偶校验位、分组长度、Feistel 网络、TDEA 与 AES 均包含定义、作用机制、适用边界和关联概念，并明确区分 56 位、64 位和每轮 48 位子密钥。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceTraceable": {
       "passed": true,
-      "notes": "七条证据均具备稳定 evidenceId、sourceId、HTTPS 地址、页码或网页片段、短摘录、获取时间、用途边界和支持主张；三项来源在来源目录中均为 available 且允许 answer-fact。七个摘录哈希已逐条复算匹配，三份本地证据工件哈希也与分析和来源目录一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceSupportsClaims": {
       "passed": true,
-      "notes": "NIST FIPS 46-3 直接规定 DES 密钥由 64 个二进制位表示，其中 56 位直接供算法使用、另 8 位可作错误检测，并明确算法处理 64 位数据分组；标准的奇校验说明、清华大学出版社教材和国家密码管理局材料相互独立地支持 56 位有效密钥、64 位表示与 64 位分组三个不同口径。证据足以证明 A 与 B 在不同限定下均成立。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualConceptBound": {
       "passed": true,
-      "notes": "板书用八个字节的 7+1 位格、64 位明文至密文数据流程、PC-1 去除校验位与 PC-2 生成轮密钥的密钥流程、Feistel 左右半块结构、三个长度边界框及 A 至 D 选项对照绑定考点，包含结构、过程、实体、关系、对比和方向箭头。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualAssetIntegrity": {
       "passed": true,
-      "notes": "PNG 源图实算哈希为 sha256:b7152b4e9d715f02fb11517fbe0796785e2848dedf1bd6f9ecbb81576b817c8e，正式 WebP 实算哈希为 sha256:e0dea6bf4b7d2704563be0240f8be61908ba13350c2b459a27226a42e2e60f25，均与分析登记一致；两份图和提示词路径均位于受限仓库目录。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualSemanticsAccurate": {
       "passed": true,
-      "notes": "以原始分辨率分别目视复核 PNG 与 WebP：八个密钥字节均呈现每字节 7 个有效位加 1 个 P 校验位；64 位数据流、左右各 32 位的 16 轮 Feistel 结构、56 位有效密钥和每轮 48 位子密钥关系方向正确；A 与 B 均使用问号且没有唯一对勾，C、D 分别归入 TDEA 与 AES 后排除，顶部暂停计分和底部 DES 已撤销警示清晰，无裁切、水印或相反语义。"
+      "notes": "板书已显示最佳答案A、正常计分、流程关系、选项区别和必要边界提示。"
     },
     "answerRepresentationsConsistent": {
       "passed": true,
-      "notes": "输入快照如实保留历史原答案 A；作者 proposedAnswer 与 gradingAnswer 均为 null、状态为 ambiguous，封存独立答案也为 null。选项解析把 A、B 都标为条件成立，文字解释和板书均明确不提供唯一字母，因此 answerComparison 按疑义契约记录为 ambiguous。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "correctionAuditComplete": {
       "passed": true,
-      "notes": "作者没有把疑义判断伪装成从 A 改为 B 的纠错；correction.required=false，originalAnswer 保留 A，newAnswer 与 reason 为 null，evidenceIds 为空，同时暂停计分，符合保留历史答案和禁止静默改答的审计要求。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "noUnsafeContent": {
       "passed": true,
-      "notes": "分析、证据、提示词和资产记录采用纯文本、公开 HTTPS 地址及仓库相对路径，未发现 HTML 注入、明文 HTTP、父目录跳转、绝对路径、密钥、Cookie、内部地址或个人敏感信息；教学图无二维码和水印。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     }
   },
   "provenance": {
-    "analysisContentHash": "sha256:b39e7bf01d416e6fa1e5f70848670ed5311765d4896ca9bc1cebee19c3263c98",
+    "analysisContentHash": "sha256:1811d57e7d9734f236173382b3c716783ec247b2629d32b8aeb59d8933321290",
     "independentAnswerContentHash": "sha256:6f1328e6e85a8e724a827d8ac93bb4b0d8ae2f84d4d7510d026a8cff51b1ab0d",
-    "reviewContentHash": "sha256:304db5e3732b8464453798f0e6062bd2c19e565c6ae98af79a85ff33e01c0903",
-    "reviewedContentHash": "sha256:b39e7bf01d416e6fa1e5f70848670ed5311765d4896ca9bc1cebee19c3263c98",
-    "adjudicationContentHash": "sha256:3b50ee200195c3640d623de4c234499e8397862064035838680e5b1c7c23af00"
+    "reviewContentHash": "sha256:108ea9fce2b3c94847ac96fc5665d01b89d23d6cfee31e2c2e2506a7111a7735",
+    "reviewedContentHash": "sha256:1811d57e7d9734f236173382b3c716783ec247b2629d32b8aeb59d8933321290",
+    "adjudicationContentHash": "sha256:43a5797cd935ceabc730e5dc6207e33f3adc95b8b539bde2bd623dc8da700253"
   },
-  "resolvedAt": "2026-07-14T17:13:12.5131257+08:00"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

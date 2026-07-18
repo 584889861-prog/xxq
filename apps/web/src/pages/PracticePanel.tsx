@@ -103,7 +103,6 @@ import {
   type PracticeQuestionNavigationItem,
 } from '../utils/practiceFlow';
 import {
-  createPracticeSettingsSummaryItems,
   loadPracticeSettings,
   normalizePracticeBatchSize,
   savePracticeSettings,
@@ -3087,7 +3086,6 @@ function PracticeSettingsPanel({
   const shouldShowModeSwitch = shouldShowPracticeModeSwitch(practiceMode, practiceRunMode);
   const practiceBatchSizeHint = createPracticeBatchSizeHint(practiceMode, currentRangeCount, practiceSettings.batchSize);
   const speechSupportHint = isSpeechSupported ? '自动读题、答错读解析和语音方式' : UNSUPPORTED_SPEECH_MESSAGE;
-  const practiceSettingsSummaryItems = createPracticeSettingsSummaryItems(practiceSettings, isSpeechSupported);
   return (
     <div className="practiceSettingsPanel">
       {shouldShowModeSwitch ? (
@@ -3120,9 +3118,6 @@ function PracticeSettingsPanel({
           <strong>{modeIdentity.title}<InlineHelp title={modeIdentity.description} /></strong>
         </div>
       )}
-      <div className="practiceSettingsSummary" aria-label="练习设置摘要">
-        {practiceSettingsSummaryItems.map((summaryItem) => <span key={summaryItem}>{summaryItem}</span>)}
-      </div>
       <AntdButton
         className="practiceSettingsTrigger"
         icon={<SettingOutlined />}

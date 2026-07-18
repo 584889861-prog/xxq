@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 32,
+  "inputContentHash": "sha256:8cc38291be9b5d2d7a0123acef4ccbe9dfe6d1d0d5372105de6e543dc7800551",
+  "authorAgent": "author:codex-q032-20260714",
+  "reviewerAgent": "reviewer:q032-strict-blind",
+  "adjudicatorAgent": "adjudicator:codex-q032-third-party-20260714",
+  "analysisContentHash": "sha256:819863041aa426e83a0168559fb018be17e734eaa2263fc1c0d6330a5442c89d",
+  "reviewContentHash": "sha256:fe659a9d60aaba19496774dbe76485bd0bd5f5b711a9998eccf75029bf400aa1",
+  "issueSummary": "第032题历史原答案和严格盲审答案均为D，但作者因题面无法建立可检验且同层级的唯一选择而将答案置空。争议有三层：其一，“档次”没有指标、工作负载、比较条件或权重；其二，同一教材把CPU与内存储器合称主机，B是包含D与A的上位集合项；其三，不同任务可分别受CPU、内存、存储、GPU或互连限制，单点加速还受未加速部分的Amdahl上限约束。需要裁定传统教材中的CPU核心定位能否单独支撑D安全计分，以及盲审已明确记录的疑义是否足以否定唯一性。",
+  "competingAnswers": [
+    {
+      "role": "source",
+      "answer": "D",
+      "rationale": "输入快照保留历史原答案D。清华大学出版社教材把CPU称为计算机硬件系统的核心，能够解释传统计算机基础题把CPU档次当作整机层级代表的命题意图；但历史答案和“核心”这一功能定位都不能替当前题面补入CPU密集负载、同配置比较或明确性能指标。"
+    },
+    {
+      "role": "author",
+      "answer": null,
+      "rationale": "作者认定题干没有定义“档次”，也没有给定工作负载和比较条件。证据显示CPU密集基准仍依赖内存层次和编译器，访存、块I/O、GPU内存与互连都可能成为瓶颈；Amdahl原理又表明加速一个部分受其余部分限制。教材同时规定B主机包含A内存与D CPU，选项不在同一层级，因此作者将proposedAnswer和gradingAnswer均置为null。"
+    },
+    {
+      "role": "reviewer",
+      "answer": "D",
+      "rationale": "复核者在封存盲审阶段按传统入门教材语境选择D，但置信度仅为medium，并在读取作者材料之前独立记录“档次”无指标、B包含CPU与内存以及瓶颈随工作负载变化三项不确定性。正式复核没有把该盲答直接升级为可计分答案，而是把gradingAnswer置空并提交第三方裁决。"
+    }
+  ],
+  "decision": {
+    "status": "ambiguous",
+    "originalAnswer": "D",
+    "finalAnswer": null,
+    "gradingAnswer": null,
+    "correction": {
+      "required": false,
+      "originalAnswer": "D",
+      "newAnswer": null,
+      "reason": null,
+      "evidenceIds": []
+    },
+    "rationale": "裁决为ambiguous。q032-evidence-02直接支持CPU是硬件系统核心，足以说明历史D并非无依据；但“核心”描述执行和控制地位，不等价于CPU档次对任意指标、任意负载具有单因素决定权。更关键的是，q032-evidence-01在同一教材层级中明确规定CPU与内存储器合称主机，所以B是包含D和A的上位集合项；题干若把“档次”理解为综合硬件配置，B至少与D形成无法由现有文字排除的合理竞争。q032-evidence-03与04表明即使专门的CPU计算密集基准也有意依赖处理器、内存层次和编译器，且基准必须匹配应用需求；它不能代表图形、网络或I/O。q032-evidence-05支持未加速部分对总收益设置上限，q032-evidence-06至08分别证明内存供给、GPU内存访问和同步块I/O可以形成CPU之外的限制。A或C在特定负载成为瓶颈，并不自动使其成为新的通用“整机档次”答案，却足以反证D不能在未限定口径下跨负载唯一成立。“基本上”也没有阈值，无法弥补缺失的指标、负载和同配置条件。严格盲审选择D只证明常见教材联想，且复核者本人已预先记录同样的唯一性缺陷，不能据此安全计分。若要唯一保留D，可改写为“在同平台、相同内存、存储、GPU配置及相同软件环境下，运行CPU密集型单线程任务时，主要影响执行时间的部件是（ ）。”，答案D；若要考硬件层级，可改为“按教材硬件组成分类，CPU和内存储器合称什么？”，答案B。历史D仅作为来源审计保留，不构成答案纠错；finalAnswer与gradingAnswer均为null，第032题暂停普通计分。"
+  },
+  "adjudicationGates": {
+    "agentIdentitySeparated": true,
+    "evidenceSufficient": true,
+    "questionHasUniqueAnswer": false,
+    "correctionAuditComplete": true
+  },
+  "resolvedAt": "2026-07-14T19:46:05.9076295+08:00"
+}

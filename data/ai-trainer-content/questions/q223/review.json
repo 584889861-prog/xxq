@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 223,
+  "inputContentHash": "sha256:f92393b8409984ee662c458e0076af698659421e84ab9950416d9efda39a7c81",
+  "authorAgent": "author:q223-speech-core-pipeline",
+  "reviewerAgent": "reviewer:q223-blind-agent",
+  "reviewedContentHash": "sha256:1857fd5e5920dc36b59d47fb5297d355780415f1499d5fd9997bb7e0b0d1a707",
+  "independentAnswerDocumentHash": "sha256:892de3c1b606023196c8d61e8366dfacaf6287ab0c2306016911723ea1ef861d",
+  "independentAnswer": "B",
+  "authorProposedAnswer": "B",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "AI专用500题库、作者稿与封存盲答均绑定第223题输入哈希。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "题号、题干、单选题型、四个模块选项和历史答案已逐项核对。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者与封存盲审身份不同，盲审声明未读取作者分析。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A语音合成、B语音播放、C语音识别、D语义理解均有输入输出和层级理由。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "ASR、NLU、TTS、播放和智能语音处理链均包含定义、机制、边界和关联概念。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "Amazon Alexa官方课程页已登记来源ID、HTTPS地址、How SLU Works定位、短摘录、哈希、时间和使用边界。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "同一官方链路明确区分语音转文本、NLU、文本转音频和设备扬声器呈现，直接支持核心处理与播放层边界。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "ASR→NLU→对话→TTS流程、核心区边界和设备播放卡均与解析概念绑定。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "源图sha256:6aaa7c71e8321029edf0f4c9fb84e35bd9725241caeda8126c9448db7ceebf85与WebP sha256:4d45eff248716473861de9e0f68f6f9c32aea33ddb70e01eebfa809149c96a66均已实算并匹配。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "图片将A/C/D放入核心智能处理区，把B放在设备呈现层，答案和四项映射准确。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "历史答案、作者答案、封存盲答和计分答案均为B。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "维持原答案B，correction.required=false；未把不同标准可能合并模块误记为纠错。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "内容仅含教学知识、官方HTTPS来源和仓库相对路径，无秘密信息、HTML注入或危险载荷。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "B",
+    "reason": "独立盲答与作者及原答案一致；ASR、NLU、TTS完成智能信息转换，播放只在设备端呈现已有音频，按通常核心模块口径B是最佳排除项。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-18T03:58:30+08:00"
+}

@@ -366,12 +366,13 @@ function verifyQuestionImage(input: {
 function createPublicExplanation(
   compiledQuestion: CompiledStructuredQuestionExplanation,
 ): PublicStructuredQuestionExplanation {
+  const publicDecisionReason = compiledQuestion.answerDecision.status === 'corrected'
+    || compiledQuestion.answerDecision.status === 'answer-error'
+    ? compiledQuestion.answerDecision.reason
+    : compiledQuestion.explanation.examPoint;
   return {
     questionNumber: compiledQuestion.questionNumber,
     contentHash: compiledQuestion.contentHash,
-    ...(compiledQuestion.analysisContentHash
-      ? { analysisContentHash: compiledQuestion.analysisContentHash }
-      : {}),
     classification: {
       chapter: compiledQuestion.classification.chapter,
       knowledgePoint: compiledQuestion.classification.knowledgePoint,
@@ -380,14 +381,15 @@ function createPublicExplanation(
     },
     answerDecision: {
       sourceAnswer: compiledQuestion.answerDecision.sourceAnswer,
-      independentAnswer: compiledQuestion.answerDecision.independentAnswer,
       gradingAnswer: compiledQuestion.answerDecision.gradingAnswer,
       status: compiledQuestion.answerDecision.status,
-      reason: compiledQuestion.answerDecision.reason,
+      reason: publicDecisionReason,
+      ...(compiledQuestion.answerDecision.selectionCaveat !== undefined
+        ? { selectionCaveat: compiledQuestion.answerDecision.selectionCaveat }
+        : {}),
     },
     explanation: {
       examPoint: compiledQuestion.explanation.examPoint,
-      coreConclusion: compiledQuestion.explanation.coreConclusion,
       reasoningSteps: [...compiledQuestion.explanation.reasoningSteps],
       optionAnalysis: structuredClone(compiledQuestion.explanation.optionAnalysis),
       termGlossary: structuredClone(compiledQuestion.explanation.termGlossary),
@@ -411,17 +413,6 @@ function createPublicExplanation(
       conceptBindings: [...compiledQuestion.visualExplanation.conceptBindings],
       generated: compiledQuestion.visualExplanation.generated,
       promptVersion: compiledQuestion.visualExplanation.promptVersion,
-    },
-    review: {
-      authorAgent: compiledQuestion.review.authorAgent,
-      reviewerAgent: compiledQuestion.review.reviewerAgent,
-      verdict: compiledQuestion.review.verdict,
-      answerConsistent: compiledQuestion.review.answerConsistent,
-      optionCoverageComplete: compiledQuestion.review.optionCoverageComplete,
-      termDefinitionsVerified: compiledQuestion.review.termDefinitionsVerified,
-      evidenceVerified: compiledQuestion.review.evidenceVerified,
-      visualSemanticsVerified: compiledQuestion.review.visualSemanticsVerified,
-      reviewedContentHash: compiledQuestion.review.reviewedContentHash,
     },
   };
 }

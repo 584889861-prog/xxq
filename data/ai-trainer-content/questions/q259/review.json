@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 259,
+  "inputContentHash": "sha256:e7825f4ad31bff99df5a546e77abc5df806f222aad1d842da51aa8b64f0501b8",
+  "authorAgent": "author:q259-narrow-general-ai-differences",
+  "reviewerAgent": "reviewer:q259-blind-agent",
+  "reviewedContentHash": "sha256:987aa1e36d8b3be2fe25f488095614d709588786a6f6006fdbf1728050b83d2f",
+  "independentAnswerDocumentHash": "sha256:dff7b9df6beb8d2d7be66c95c3af581ec3086c32fda729ca9ced380f55750e6d",
+  "independentAnswer": "C",
+  "authorProposedAnswer": "C",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "作者解析与封存盲答绑定第259题同一输入哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "题干双重否定及A迁移、B跨域推理、C特定应用、D意识均与原题一致。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "盲答在作者解析前封存，作者与复核身份不同且独立选择C。"},
+    "optionCoverageComplete": {"passed": true, "notes": "A、B按通用能力差异，C按共同能力，D按课程高阶但有现代边界逐项解释。"},
+    "terminologyComplete": {"passed": true, "notes": "专用AI、AGI、迁移、跨域推理、特定应用、意识和共同能力均含定义、机制、边界与关联。"},
+    "evidenceTraceable": {"passed": true, "notes": "Stanford HAI定义页和IBM AI类型页均有章节定位、摘录哈希、来源目录和用途边界。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "Stanford支持跨任务和跨领域能力，IBM支持窄任务边界并明确意识类形态未实现或理论化。"},
+    "visualConceptBound": {"passed": true, "notes": "双系统、共享特定应用区、能力坐标和意识警示均绑定正文。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "源图sha256:700b475475e697567336c978891d939c6b5713ea857bce289eea30e2b0e834e4与WebP sha256:9cbd63115464c89b603070d033d5cb7f4402cf3d452e66a3a25cd481944d415c匹配。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "板书明确两边都能进入特定领域应用，并把D限制为课程高阶讨论而非现有AGI事实。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "原答案、作者答案、盲答、板书和计分答案均为C。"},
+    "correctionAuditComplete": {"passed": true, "notes": "答案未修正；D的现代定义争议已通过selectionCaveat披露。"},
+    "noUnsafeContent": {"passed": true, "notes": "合成概念板书不含真实个人、敏感数据或危险操作。"}
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "C",
+    "reason": "特定领域应用是专用AI与假设通用AI都能具备的共同能力，不构成区别；D的意识措辞按课程边界处理。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-18T13:40:00+08:00"
+}

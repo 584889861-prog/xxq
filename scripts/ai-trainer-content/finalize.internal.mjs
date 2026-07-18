@@ -493,6 +493,9 @@ function finalizeReviewedQuestionContentInternal({
     finalAnswer: finalDecision.finalAnswer,
     gradingAnswer: finalDecision.finalAnswer,
     correction: clone(finalDecision.correction),
+    ...(analysisDocument.answerDecision.selectionCaveat
+      ? { selectionCaveat: analysisDocument.answerDecision.selectionCaveat }
+      : {}),
     classification: clone(analysisDocument.classification),
     explanation: clone(analysisDocument.explanation),
     evidence: clone(analysisDocument.evidence),

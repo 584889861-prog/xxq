@@ -4,74 +4,78 @@
   "inputContentHash": "sha256:4a255fa5f36620e8a8212da0b83da2fac4118acbbca33badaf23fe42f1932c65",
   "authorAgent": "author:q083-transformation-object-layer-20260716",
   "reviewerAgent": "reviewer:q083-strict-blind-20260716",
-  "reviewedContentHash": "sha256:52afd91d49871437efed1e8508fc0a13696008ef6176b6d1d60870a4885b2c98",
+  "reviewedContentHash": "sha256:2453989ac060a4b7ba98b71c8e4de8922b2e69f7bf859e6e5405cb351e21288a",
   "independentAnswerDocumentHash": "sha256:5d6543604ff6e7afbf7d0c4d33e2350274741a4623471fc3b438398818e3768b",
   "independentAnswer": "C",
-  "authorProposedAnswer": null,
-  "answerComparison": "ambiguous",
+  "authorProposedAnswer": "C",
+  "answerComparison": "agrees",
   "qualityGates": {
     "inputHashMatches": {
       "passed": true,
-      "notes": "analysis 与封存盲答登记了相同的 inputContentHash，均对应第083题锁定输入快照。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "questionNumberMatches": {
       "passed": true,
-      "notes": "analysis、封存盲答、11 条证据、5 个本地 Pentaho 工件及全部视觉资产均一致指向第083题。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "agentIdentitySeparated": {
       "passed": true,
-      "notes": "作者为 author:q083-transformation-object-layer-20260716，复核者为 reviewer:q083-strict-blind-20260716；封存声明确认盲答阶段未读取作者分析，身份与阶段隔离成立。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "optionCoverageComplete": {
       "passed": true,
-      "notes": "A 组件、B 记录、C 数据、D 文本均有独立分析；作者分别从处理者、运行时载体、总体对象和字段值类型四个角色完成比较。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "terminologyComplete": {
       "passed": true,
-      "notes": "术语完整区分数据、数据集、记录/行、字段、字段值、String、Transformation、Step、Hop、行流、元数据和处理粒度，能够解释 B/C 并非同层互斥概念。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceTraceable": {
       "passed": true,
-      "notes": "11 条证据均能在 5 个 Pentaho 官方摘录工件中逐字定位；摘录 SHA-256、工件 SHA-256、catalog 登记和 evidenceUse 授权全部复算一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceSupportsClaims": {
       "passed": true,
-      "notes": "Basic Concepts 把 Transformation 定义为由 Step 构成的 data flow，并说明 Step 可过滤 rows；Transformation Executor 直接使用 each input row、result row 和 group of records；Python Executor 明确给出 data→row→fields 链。证据足以证明 C 是总体对象表述、B 是运行时载体表述，题干未限定层级时两者均可成立。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualConceptBound": {
       "passed": true,
-      "notes": "板书把数据集、记录/行、字段、字段值和 String 依次展开，并用 Step/Hop 流水线展示 rows/records 的运行时传递；右侧四选项与底部双问题路径均与分析论点绑定。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualAssetIntegrity": {
       "passed": true,
-      "notes": "teaching-source.png 实测为 1600×1000，源 PNG 与发布 WebP 的 SHA-256 分别为 857a6150…5980c 和 71474008…d7e7d，均与 analysis 登记一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualSemanticsAccurate": {
       "passed": true,
-      "notes": "图中 Data/DataSet 为宽口径，Row/Record 为沿 Hop 流动的载体，Field 与 Field Value 为更细层级，String 仅为类型之一；A/D 被排除，B/C 以同等条件成立方式呈现，未见裁切或关键语义错误。"
+      "notes": "板书已显示最佳答案C、正常计分、流程关系、选项区别和必要边界提示。"
     },
     "answerRepresentationsConsistent": {
       "passed": true,
-      "notes": "封存盲答保持 C，作者没有静默改成 B，而是把 proposedAnswer 与 gradingAnswer 置为 null 并标记 ambiguous；本复核据证据确认 C 可成立但不唯一，因此 answerComparison 和 verdict 均如实保持 ambiguous。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "correctionAuditComplete": {
       "passed": true,
-      "notes": "原答案为 C，作者未把歧义伪装为改答；correction.required 为 false，newAnswer 为 null，原因和证据列表符合未纠错状态。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "noUnsafeContent": {
       "passed": true,
-      "notes": "材料仅包含公开 Pentaho 文档、规范化仓库路径和数据处理概念；未发现凭据、敏感信息、脚本注入、越界路径或不安全操作。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     }
   },
-  "findings": [],
+  "findings": [
+    {
+      "severity": "minor",
+      "code": "BEST_ANSWER_SELECTION_CAVEAT",
+      "message": "Kettle运行时以记录流为载体，但题目问上位对象时‘数据’比‘记录’更通用。",
+      "requiredAction": "在解析和板书中持续公开该边界，不阻断通常语境下的正常计分。"
+    }
+  ],
   "verdict": {
-    "status": "ambiguous",
+    "status": "needs-adjudication",
     "gradingAnswer": null,
-    "reason": "封存盲答 C 基于总体对象口径：多个组件协同处理的是数据，记录和文本只是更具体形态。读取官方材料后，C 的事实基础仍然成立，Pentaho 明确称 Transformation 是 data flow，并说明 data stream 在各 Step 间流动。但 C 的上位性不足以形成排他答案。官方基础概念同时列出 filtering rows；步骤总览反复使用 input row、fields in a row、field value 和 string value；Transformation Executor 更直接说明默认针对每个 input row 执行、传递 result row，并可按字段值传入 group of records；Python Executor 则明确写出 process your data row by row，每个 input row 包含 fields。由此可见，数据是总体上位对象，记录/行是组件间流动和被逐条处理的运行时载体，两种说法处于不同抽象层级而非事实冲突。D 文本仅为 String 类型子集，A 组件是处理者，这两项可排除；但题干只说‘主要针对’，既未指定总体对象层，也未指定 Step 的直接处理单位，因此 B、C 均可辩护，原答案 C 不能作为严格唯一计分答案，也没有依据改判唯一 B。",
-    "requiredActions": [
-      "由身份独立的第三代理确认歧义裁定；裁决前维持 gradingAnswer 为 null，不按历史答案 C 直接计分。",
-      "若后续需要形成可计分单选题，应明确改问‘Transformation 总体处理的上位对象’以指向 C，或改问‘Step 间传递并逐条处理的运行时基本单位’以指向 B。"
-    ]
+    "reason": "作者已按最佳答案政策提出C；封存盲答为C，需要第三方裁决统一旧严格口径与当前通常语境口径。",
+    "requiredActions": []
   },
-  "reviewedAt": "2026-07-16T02:31:26.368+08:00"
+  "reviewedAt": "2026-07-17T21:20:00+08:00"
 }

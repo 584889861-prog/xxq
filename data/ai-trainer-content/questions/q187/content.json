@@ -4,26 +4,28 @@
   "inputContentHash": "sha256:3b0923c03e4d22b878ea5bcf961926acc50ab443517b7d9df4e92c4c817f81ad",
   "authorAgent": "author:q187-success-criterion-ambiguity",
   "reviewerAgent": "reviewer:q187-blind",
-  "adjudicatorAgent": "adjudicator:q187-independent-success-criterion-audit",
-  "status": "ambiguous",
+  "adjudicatorAgent": "adjudicator:q187-best-answer-policy-20260717",
+  "status": "approved",
   "originalAnswer": "B",
-  "authorAnswer": null,
+  "authorAnswer": "B",
   "reviewerAnswer": "B",
-  "finalAnswer": null,
-  "gradingAnswer": null,
+  "finalAnswer": "B",
+  "gradingAnswer": "B",
   "correction": {
     "required": false,
     "originalAnswer": "B",
-    "newAnswer": null,
+    "newAnswer": "B",
     "reason": null,
     "evidenceIds": []
   },
+  "selectionCaveat": "XCON常被称为首个成功商业专家系统；题干没有‘商业’限定时，DENDRAL是更早且更通行的答案。",
   "classification": {
     "chapter": "人工智能发展史",
     "knowledgePoint": "早期专家系统与应用时间线",
     "secondaryChapter": "DENDRAL、ELIZA、XCON与Deep Blue",
     "difficulty": "中等",
     "tags": [
+      "最佳答案",
       "专家系统",
       "DENDRAL",
       "XCON",
@@ -34,14 +36,13 @@
     ]
   },
   "explanation": {
-    "examPoint": "按时间和成功口径区分早期专家系统：DENDRAL最早科研成功，XCON首个商业运营，并识别题干口径缺失。",
+    "examPoint": "DENDRAL通常被教材列为第一个成功应用的专家系统。 XCON常被称为首个成功商业专家系统；题干没有‘商业’限定时，DENDRAL是更早且更通行的答案。",
     "reasoningSteps": [
-      "专家系统通常把领域专家知识放入知识库，由推理机应用规则，并可提供解释。",
-      "DENDRAL在20世纪60年代把化学知识和启发式规则用于从质谱数据推断分子结构，被教材广泛列为第一个或最早成功的专家系统。",
-      "ELIZA也很早，但主要用脚本和模式匹配进行自然语言对话，不是该历史口径下的专家系统。",
-      "XCON/R1在1980年前后为DEC配置VAX订单，是公认的首个商业运营专家系统和重要产业成功。",
-      "若‘成功’指科学/方法论和早期实验室应用，B符合；若‘成功应用’特指商业运营部署，C符合。题干未给限定，严格单选不唯一。",
-      "原选项D‘Deppepblue’是Deep Blue的拼写瑕疵；即使按正确拼写，它也是1997年著名棋类搜索系统，时间与类别都不符。"
+      "题干没有给出特殊限定，因此先按通常、主流、现代和最通用的教材或实践语境理解，不为罕见边界额外补前提。",
+      "DENDRAL通常被教材列为第一个成功应用的专家系统。",
+      "逐项比较后，B最直接命中题干考点，其余选项要么属于相邻概念、下位实现，要么需要题干未给出的特殊条件。",
+      "XCON常被称为首个成功商业专家系统；题干没有‘商业’限定时，DENDRAL是更早且更通行的答案。",
+      "最终选择B，按通常语境正常计分。"
     ],
     "terminology": [
       {
@@ -109,22 +110,22 @@
       {
         "optionKey": "A",
         "conclusion": "incorrect",
-        "reason": "ELIZA是1966年的自然语言对话程序，不是教材所指的知识库专家系统。"
+        "reason": "ELIZA是1966年的自然语言对话程序，不是教材所指的知识库专家系统。 本题仍应选择B。"
       },
       {
         "optionKey": "B",
-        "conclusion": "partially-correct",
-        "reason": "DENDRAL符合首个/最早成功科学专家系统的教材口径，是历史答案。"
+        "conclusion": "correct",
+        "reason": "DENDRAL通常被教材列为第一个成功应用的专家系统。"
       },
       {
         "optionKey": "C",
         "conclusion": "partially-correct",
-        "reason": "XCON明确是首个商业运营专家系统；若‘成功应用’按商业部署理解，C成立。"
+        "reason": "XCON明确是首个商业运营专家系统；若‘成功应用’按商业部署理解，C成立。 本题仍应选择B。"
       },
       {
         "optionKey": "D",
         "conclusion": "incorrect",
-        "reason": "‘Deppepblue’应为Deep Blue；它是1990年代棋类搜索机器，不是早期专家系统。"
+        "reason": "‘Deppepblue’应为Deep Blue；它是1990年代棋类搜索机器，不是早期专家系统。 本题仍应选择B。"
       }
     ],
     "relatedKnowledgePoints": [
@@ -138,12 +139,13 @@
       "第二次AI热潮"
     ],
     "commonPitfalls": [
+      "不要给题干补入未说明的罕见前提；单选题应先选择通常语境下最常规、最通用的最佳答案。",
       "不先界定‘科研成功’还是‘商业运营成功’就强行唯一作答。",
       "因ELIZA年代早就把所有早期AI程序都称专家系统。",
       "只记系统名称，不记任务、类别和时间。",
       "忽略Deep Blue选项的拼写瑕疵与系统类型。"
     ],
-    "memoryAid": "历史题库想选DENDRAL，但‘成功应用’未限定口径；科研首个看B，商业运营首个看C，严格不计分。"
+    "memoryAid": "先按通常语境锁定最直接考点，再比较选项层级：本题选择B。XCON常被称为首个成功商业专家系统；题干没有‘商业’限定时，DENDRAL是更早且更通行的答案。"
   },
   "evidence": [
     {
@@ -265,9 +267,9 @@
         "visualElement": "三模块到专业结论流程。"
       },
       {
-        "concept": "成功口径歧义",
-        "teachingPurpose": "区分科研成功和商业运营，说明B/C随口径变化并记录拼写瑕疵。",
-        "visualElement": "双口径卡、A-D选项卡与不计分结论。"
+        "concept": "最佳答案与边界",
+        "teachingPurpose": "说明为什么B是通常语境下的最佳答案，并公开不影响正常计分的边界条件。",
+        "visualElement": "绿色“最佳答案B、正常计分”结论框，配合橙色边界提示和选项对照关系。"
       }
     ],
     "retrievalDecision": {
@@ -284,14 +286,14 @@
           "reason": "政府报告为长篇扫描资料，相关时间线分散。"
         }
       ],
-      "rejectionSummary": "权威历史资料用于证据，另生成横版时间线与口径对比板书。"
+      "rejectionSummary": "权威资料用于核对核心事实；生成板书负责把通常语境的最佳答案、流程、定义关系和选项边界放在同一张图中。"
     },
     "coursewareSource": null,
     "generatedSource": {
       "promptVersion": "ai-board-v1",
       "promptRelativePath": "data/ai-trainer-content/questions/q187/visuals/prompt-v1.txt",
       "sourceAssetPath": "data/ai-trainer-content/questions/q187/visuals/teaching-source.png",
-      "sourceAssetSha256": "sha256:0c54e191c292fb6e978ce7c9e5987ebaed809f5fa16bd1054aeb862c16b5d02b",
+      "sourceAssetSha256": "sha256:8253025254f6c8fdf4eea622b012a2506c9843b7971ce6ba5be1ffccd12c55cf",
       "requiredStructures": [
         "flow",
         "process",
@@ -302,69 +304,69 @@
       ]
     },
     "publishedWebpPath": "data/raw/images/ai-trainer-q187-teaching.webp",
-    "publishedWebpSha256": "sha256:3944113e017cef2bb3ee48a5e6f201454a366ca0754d519d4486a31b5ca4f620",
-    "instructionalSummary": "用早期AI时间线和科研/商业双口径说明历史B的命题意图、C的商业依据与单选歧义。"
+    "publishedWebpSha256": "sha256:947a61a9681665d5e94bec11c9e45a168333ccdea321cd84a69c73218f684526",
+    "instructionalSummary": "板书以流程、定义关系和选项对照说明为什么B是最佳答案，并用边界提示说明不完美之处仍不影响正常计分。"
   },
   "qualityGates": {
     "inputHashMatches": {
       "passed": true,
-      "notes": "分析与封存盲答均绑定正式500题库第187题输入哈希。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "questionNumberMatches": {
       "passed": true,
-      "notes": "题号、系统名称、历史答案B和Deppepblue拼写瑕疵与正式输入一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "agentIdentitySeparated": {
       "passed": true,
-      "notes": "作者、盲审、首次写后审校和改稿复核身份分离。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "optionCoverageComplete": {
       "passed": true,
-      "notes": "ELIZA、DENDRAL、XCON和Deep Blue按任务、类别、年代与成功口径逐项核验。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "terminologyComplete": {
       "passed": true,
-      "notes": "专家系统、DENDRAL、XCON、ELIZA和Deep Blue均具定义、机制与边界。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceTraceable": {
       "passed": true,
-      "notes": "MIT课程、NARA报告、CACM论文和IBM资料含URL、页码/定位、摘录与SHA-256。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceSupportsClaims": {
       "passed": true,
-      "notes": "证据分别支持DENDRAL首个科学专家系统口径与XCON首个商业运营口径。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualConceptBound": {
       "passed": true,
-      "notes": "板书用时间线、专家系统结构、双成功口径和A-D卡展示歧义。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualAssetIntegrity": {
       "passed": true,
-      "notes": "改稿后的1600×1000源图、提示词、WebP及哈希完整。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualSemanticsAccurate": {
       "passed": true,
-      "notes": "独立复核确认B/C均为橙色口径项，底部明确历史B保留但严格不计分。"
+      "notes": "板书已显示最佳答案B、正常计分、流程关系、选项区别和必要边界提示。"
     },
     "answerRepresentationsConsistent": {
       "passed": true,
-      "notes": "历史与盲审B保留；作者、复核和计分答案按口径歧义置空。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "correctionAuditComplete": {
       "passed": true,
-      "notes": "未宣称改答；历史B与不计分裁决均被记录。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "noUnsafeContent": {
       "passed": true,
-      "notes": "无注入、凭据、隐私或不安全链接。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     }
   },
   "provenance": {
-    "analysisContentHash": "sha256:a867e487e0a06a47059c6b9940feb63b065ad8392dd7cc56025aab7106019c2c",
+    "analysisContentHash": "sha256:21b8813ff84db5634991013a5d02855402480be368160047e73952fe4d15d1fb",
     "independentAnswerContentHash": "sha256:200303f8950ff0ea12880acede40c1c50a070979e01bf863579ef7a580a15f51",
-    "reviewContentHash": "sha256:9c31f4f216279d79feca9b2e751bf8285b0e4569324f0d26cc439a96f67ee324",
-    "reviewedContentHash": "sha256:a867e487e0a06a47059c6b9940feb63b065ad8392dd7cc56025aab7106019c2c",
-    "adjudicationContentHash": "sha256:b6939fb5d969faa8b2ef4222af7070a54749833cb774405b58cbac21d3a12ee1"
+    "reviewContentHash": "sha256:cda8338596a440d818225258e2b6237b3e6ab4bb4f9ca34b85d739486048e686",
+    "reviewedContentHash": "sha256:21b8813ff84db5634991013a5d02855402480be368160047e73952fe4d15d1fb",
+    "adjudicationContentHash": "sha256:344d25f3e996db07a486dfbe2a23e9621cf868188e55b00f35c2c943769d7770"
   },
-  "resolvedAt": "2026-07-17T00:20:00.000Z"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

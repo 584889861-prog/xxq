@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 170,
+  "inputContentHash": "sha256:1d86bfa0a192c624b43c6caa1d4c47a0a11b2c964587a42cb2b722e922d5fb17",
+  "authorAgent": "author:q170-ai-risk-source-layering",
+  "reviewerAgent": "reviewer:q170-blind",
+  "reviewedContentHash": "sha256:2e9795ba2e128af3e17c984bb9614cddc8bd1c76a481df457faf4a4d770b043b",
+  "independentAnswerDocumentHash": "sha256:8b5dd136e8f2c3ef34ba2fa47059e72c99a699ca68bea1ef1989fb24d7eb60b8",
+  "independentAnswer": "A",
+  "authorProposedAnswer": null,
+  "answerComparison": "ambiguous",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "分析和封存盲答均绑定第170题输入哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "题号与q170目录一致。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "作者、盲审和第三方写后裁决身份分离；盲审独立选择A并主动记录D重叠。"},
+    "optionCoverageComplete": {"passed": true, "notes": "A算法偏见、B硬件漏洞、C数据泄露和D透明度不足均按风险发生层级逐项分析。"},
+    "terminologyComplete": {"passed": true, "notes": "算法偏见、透明度、可解释性和风险分层均具备定义、机制、边界与关联概念。"},
+    "evidenceTraceable": {"passed": true, "notes": "NIST AI RMF与OECD原则含URL、章节、逐字摘录和SHA-256。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "证据既支持偏见存在于算法过程，也支持缺乏透明度/可解释性形成风险，不能证明A排他。"},
+    "visualConceptBound": {"passed": true, "notes": "重绘板书将四项定位到生命周期层级，并用A/D汇合流程明确歧义。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "重绘后的1600×1000源图、提示词和发布WebP路径及SHA-256完整。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "图中A偏见决策边界、D黑箱风险、B/C层级排除及历史A保留/不计分结论准确。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "历史A保留；盲审倾向A但作者、复核与计分答案均按歧义置空。"},
+    "correctionAuditComplete": {"passed": true, "notes": "未宣布答案纠错；历史A和不计分裁决均完整记录。"},
+    "noUnsafeContent": {"passed": true, "notes": "未发现HTML注入、凭据、隐私或不安全链接。"}
+  },
+  "findings": [
+    {"code": "ALGORITHM_RISK_SOURCE_NOT_UNIQUE", "message": "题干未定义‘最直接’或风险分层边界；A可由算法过程偏见直接产生，D也可由黑箱模型结构直接形成透明/可解释性风险。", "severity": "minor", "requiredAction": "保持gradingAnswer为null；若要唯一选A，应把题干改为‘哪项会直接产生群体不公平结果’或替换D。"}
+  ],
+  "verdict": {"status": "ambiguous", "gradingAnswer": null, "reason": "历史A最接近常见教材意图，但权威证据同时支持D也是可来自算法结构的风险；题干无排他判据，保留A但不计分。", "requiredActions": []},
+  "reviewedAt": "2026-07-17T03:15:00+08:00"
+}

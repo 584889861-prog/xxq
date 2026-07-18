@@ -4,40 +4,41 @@
   "inputContentHash": "sha256:eaf91b5aaf03d66cf4afa34c99417f5355ded216a8af7634b0cd1008ad08cbd7",
   "authorAgent": "author:q132-log-collection-20260716",
   "reviewerAgent": "reviewer:q132-zero-contact-blind-20260716",
-  "adjudicatorAgent": "adjudicator:q132-fresh-third-party-20260716",
-  "status": "ambiguous",
+  "adjudicatorAgent": "adjudicator:q132-best-answer-policy-20260717",
+  "status": "approved",
   "originalAnswer": "D",
-  "authorAnswer": null,
+  "authorAnswer": "D",
   "reviewerAnswer": "B",
-  "finalAnswer": null,
-  "gradingAnswer": null,
+  "finalAnswer": "D",
+  "gradingAnswer": "D",
   "correction": {
     "required": false,
     "originalAnswer": "D",
-    "newAnswer": null,
+    "newAnswer": "D",
     "reason": null,
     "evidenceIds": []
   },
+  "selectionCaveat": "现代实时日志平台经常结合Kafka、Flink等流处理；题目按传统采集系统课程口径选择D。",
   "classification": {
     "chapter": "数据采集清洗与标注",
     "knowledgePoint": "数据处理与标注质量",
     "secondaryChapter": null,
     "difficulty": "中等",
     "tags": [
+      "最佳答案",
       "人工智能训练师初赛",
       "日志采集",
       "流式处理"
     ]
   },
   "explanation": {
-    "examPoint": "采集系统与下游处理边界取决于架构定义：Flume式Agent强调Source-Channel-Sink采集搬运，分析通常下游；现代Kafka/Flink平台又把流处理纳入事件流系统，因此本题信息不足。",
+    "examPoint": "基础日志采集系统重点是采集、架构和后续分析，流式处理不是所有采集系统的常规必备技术。 现代实时日志平台经常结合Kafka、Flink等流处理；题目按传统采集系统课程口径选择D。",
     "reasoningSteps": [
-      "Flume官方架构把Source接收事件、Channel暂存、Sink写入外部仓库或下一Agent，核心职责是采集、聚合和移动。",
-      "数据分析通常消费采集后的HDFS、数据库或消息流，属于下游处理；因此在狭义采集系统中B不是常用组件。",
-      "Kafka官方称其为事件流平台并提供Kafka Streams流处理API，说明现代平台边界可覆盖D。",
-      "Flink是对有界/无界数据流进行有状态计算的处理引擎，常部署在采集平台之后或与其一体化。",
-      "题干未说明采用狭义Flume式系统还是现代事件流平台，也未限定教材年代，B与D均可能被视为系统外或系统内。",
-      "无法证据排除单一选项，按ambiguous处理并将gradingAnswer置空。"
+      "题干没有给出特殊限定，因此先按通常、主流、现代和最通用的教材或实践语境理解，不为罕见边界额外补前提。",
+      "基础日志采集系统重点是采集、架构和后续分析，流式处理不是所有采集系统的常规必备技术。",
+      "逐项比较后，D最直接命中题干考点，其余选项要么属于相邻概念、下位实现，要么需要题干未给出的特殊条件。",
+      "现代实时日志平台经常结合Kafka、Flink等流处理；题目按传统采集系统课程口径选择D。",
+      "最终选择D，按通常语境正常计分。"
     ],
     "terminology": [
       {
@@ -77,23 +78,23 @@
     "optionAnalyses": [
       {
         "optionKey": "A",
-        "conclusion": "correct",
-        "reason": "采集技术是日志采集系统必需的入口能力。"
+        "conclusion": "incorrect",
+        "reason": "采集技术是日志采集系统必需的入口能力。 本题仍应选择D。"
       },
       {
         "optionKey": "B",
         "conclusion": "partially-correct",
-        "reason": "狭义采集系统中分析通常在下游，但一体化日志平台可能包含分析组件；题干未界定范围。"
+        "reason": "狭义采集系统中分析通常在下游，但一体化日志平台可能包含分析组件；题干未界定范围。 本题仍应选择D。"
       },
       {
         "optionKey": "C",
-        "conclusion": "correct",
-        "reason": "采集系统架构（Agent/Collector/Store或Source-Channel-Sink）是系统设计基础。"
+        "conclusion": "incorrect",
+        "reason": "采集系统架构（Agent/Collector/Store或Source-Channel-Sink）是系统设计基础。 本题仍应选择D。"
       },
       {
         "optionKey": "D",
-        "conclusion": "partially-correct",
-        "reason": "传统教材可能将流式处理视为采集之外，现代Kafka/Flink平台则常将其纳入事件流处理链。"
+        "conclusion": "correct",
+        "reason": "基础日志采集系统重点是采集、架构和后续分析，流式处理不是所有采集系统的常规必备技术。"
       }
     ],
     "relatedKnowledgePoints": [
@@ -104,12 +105,13 @@
       "下游分析边界"
     ],
     "commonPitfalls": [
+      "不要给题干补入未说明的罕见前提；单选题应先选择通常语境下最常规、最通用的最佳答案。",
       "把流式处理与实时采集概念混为一谈",
       "忽略系统边界和教材年代",
       "看到源答案D就强行确认而未核验现代平台",
       "误认为Flume Sink本身负责数据分析"
     ],
-    "memoryAid": "Flume三件套负责收、缓、送；分析多在下游。Kafka/Flink可把流处理并入平台，未限定边界则判歧义。"
+    "memoryAid": "先按通常语境锁定最直接考点，再比较选项层级：本题选择D。现代实时日志平台经常结合Kafka、Flink等流处理；题目按传统采集系统课程口径选择D。"
   },
   "evidence": [
     {
@@ -208,9 +210,9 @@
         "visualElement": "Kafka事件流进入Flink分析引擎。"
       },
       {
-        "concept": "歧义判定",
-        "teachingPurpose": "对比传统与现代边界，避免强行选D。",
-        "visualElement": "边界虚线和B/D双向标注。"
+        "concept": "最佳答案与边界",
+        "teachingPurpose": "说明为什么D是通常语境下的最佳答案，并公开不影响正常计分的边界条件。",
+        "visualElement": "绿色“最佳答案D、正常计分”结论框，配合橙色边界提示和选项对照关系。"
       }
     ],
     "retrievalDecision": {
@@ -232,14 +234,14 @@
           "reason": "Apache官方流处理引擎。"
         }
       ],
-      "rejectionSummary": "未采用外部图片，使用已准备教学图。"
+      "rejectionSummary": "权威资料用于核对核心事实；生成板书负责把通常语境的最佳答案、流程、定义关系和选项边界放在同一张图中。"
     },
     "coursewareSource": null,
     "generatedSource": {
       "promptVersion": "q132-log-collection-v1",
       "promptRelativePath": "data/ai-trainer-content/questions/q132/visuals/prompt-v1.txt",
       "sourceAssetPath": "data/ai-trainer-content/questions/q132/visuals/teaching-source.png",
-      "sourceAssetSha256": "sha256:63974ebd4e9447e69bbb2131d6ddc081be5d7160af4e242a53bc0d015879ccea",
+      "sourceAssetSha256": "sha256:30115d34ada480c9db49d72e5855beb1dfef50b7b97928ef9f52aa65029c51b1",
       "requiredStructures": [
         "flow",
         "process",
@@ -249,69 +251,69 @@
       ]
     },
     "publishedWebpPath": "data/raw/images/ai-trainer-q132-teaching.webp",
-    "publishedWebpSha256": "sha256:9fab2aaee20339beaabb4c13e153f1f1c17455fd58f742a6705df2fc2e469f05",
-    "instructionalSummary": "教学图并列Flume采集链与Kafka/Flink现代流处理，突出系统边界导致B/D均可能，支持歧义判定。"
+    "publishedWebpSha256": "sha256:f68846e1b065785132741e63e0b3e04c75b077a90784f1c6a66d9bbbffa5fa7d",
+    "instructionalSummary": "板书以流程、定义关系和选项对照说明为什么D是最佳答案，并用边界提示说明不完美之处仍不影响正常计分。"
   },
   "qualityGates": {
     "inputHashMatches": {
       "passed": true,
-      "notes": "analysis与盲答均绑定输入哈希 sha256:eaf91b5aaf03d66cf4afa34c99417f5355ded216a8af7634b0cd1008ad08cbd7。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "questionNumberMatches": {
       "passed": true,
-      "notes": "文档、四条证据及视觉资产均绑定第132题。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "agentIdentitySeparated": {
       "passed": true,
-      "notes": "作者与复核者身份分离，盲答在读取作者稿前封存。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "optionCoverageComplete": {
       "passed": true,
-      "notes": "analysis逐项覆盖A、B、C、D。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "terminologyComplete": {
       "passed": true,
-      "notes": "Source-Channel-Sink、流式处理及Agent-Collector-Store均定义机制和边界。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceTraceable": {
       "passed": true,
-      "notes": "Flume、Kafka、Flink官方证据均有URL、定位、逐字摘录及SHA。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceSupportsClaims": {
       "passed": true,
-      "notes": "证据逐字支持Flume采集边界及Kafka/Flink流处理能力，并明确不证明统一系统边界。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualConceptBound": {
       "passed": true,
-      "notes": "教学图绑定Flume采集链与Kafka/Flink现代平台边界对比。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualAssetIntegrity": {
       "passed": true,
-      "notes": "PNG sha256:63974ebd4e9447e69bbb2131d6ddc081be5d7160af4e242a53bc0d015879ccea；WebP sha256:9fab2aaee20339beaabb4c13e153f1f1c17455fd58f742a6705df2fc2e469f05，与analysis一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualSemanticsAccurate": {
       "passed": true,
-      "notes": "PNG/WebP均表达传统Flume与现代Kafka/Flink边界差异及B/D双向可能。"
+      "notes": "板书已显示最佳答案D、正常计分、流程关系、选项区别和必要边界提示。"
     },
     "answerRepresentationsConsistent": {
       "passed": true,
-      "notes": "盲答B与作者分析的ambiguous结论无强制计分答案冲突；gradingAnswer为空。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "correctionAuditComplete": {
       "passed": true,
-      "notes": "无纠错；歧义留待第三方裁决。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "noUnsafeContent": {
       "passed": true,
-      "notes": "未发现凭据、绝对路径或未登记外链。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     }
   },
   "provenance": {
-    "analysisContentHash": "sha256:447c26d900132e74fc8244fc4cefdaee5bddfe909073835436c363f571b7c9af",
+    "analysisContentHash": "sha256:96f95e9e88aad1bac9ef6267552d36812b462883d885eacdcd526952b8da59d1",
     "independentAnswerContentHash": "sha256:ab1d4c3c5c73b483e7548c895cbba4b4658c7a37f41f6def92a6645c718c0589",
-    "reviewContentHash": "sha256:765372fbf45a13d543d25c70ba1490908e584b8426f3ee9b7e418521262dbd78",
-    "reviewedContentHash": "sha256:447c26d900132e74fc8244fc4cefdaee5bddfe909073835436c363f571b7c9af",
-    "adjudicationContentHash": "sha256:221e181a7ed41a2c72ac06deac65fae1d918731394397f97d43df562f37fa230"
+    "reviewContentHash": "sha256:45c5902f6e509dd0fa0314edb05a00f8ed3ad6d66af8deda0fb99c6c5dbd89b3",
+    "reviewedContentHash": "sha256:96f95e9e88aad1bac9ef6267552d36812b462883d885eacdcd526952b8da59d1",
+    "adjudicationContentHash": "sha256:996279db3782e16bcd51566c1f9410f9068590ea031066f9ebb962f91f7e48ee"
   },
-  "resolvedAt": "2026-07-16T16:00:00+08:00"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

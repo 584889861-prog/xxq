@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 251,
+  "inputContentHash": "sha256:52b3d6e2c3a3b6bbfc7ea5d74e33dd8bdc06d8db9ef79d3c9e881aed3e3cbf50",
+  "authorAgent": "author:q251-unmanned-store-technology",
+  "reviewerAgent": "reviewer:q251-blind-agent",
+  "reviewedContentHash": "sha256:0f62517ff3d2b130af49ef0a7b079a0f271e258c6940692881d31730777ed754",
+  "independentAnswerDocumentHash": "sha256:9106fa57cb59476c09b8cfeb894d88776991c8dca15e4fd33302f01a9043d41e",
+  "independentAnswer": "D",
+  "authorProposedAnswer": "D",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "作者解析与封存盲答均绑定A/B转录修正后的第251题输入哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "A/B显示文本已按来源纠正词序，sourceText和textCorrectionReason保留原转录及修正原因。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "独立盲答未读取作者解析并选择D，且主动指出D不是现实工程中的绝对排除项。"},
+    "optionCoverageComplete": {"passed": true, "notes": "A计算机视觉、B深度学习、C传感器定位和D图像处理均按来源清单与现代技术链解释。"},
+    "terminologyComplete": {"passed": true, "notes": "无人超市、计算机视觉、深度学习、传感定位/融合、图像处理/分析、人货关联和边缘处理均有四要素说明。"},
+    "evidenceTraceable": {"passed": true, "notes": "白皮书物理第29页与AWS官方工程文章均有定位、短摘录、哈希、来源目录和用途边界。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "白皮书直接列出计算机视觉、深度学习算法、传感器定位、图像分析；AWS资料支撑现代系统确有底层处理。"},
+    "visualConceptBound": {"passed": true, "notes": "无人店流程、四项技术卡、处理—分析分层和A/B转录纠错卡均与解析字段绑定。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "最终源图sha256:91e8b4b0995b7640013568fc0bd5ae8c421f29511e7f7888222a15a5fec69216与WebP sha256:4edfc265fea4f8baa1feb31ac2ee8d376074e907721bd948dc0b698d0284b786匹配。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "板书明确标注D为‘最佳但不绝对’，没有错误宣称现代无人超市完全不用图像处理。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "原答案、作者答案、独立答案、板书和计分答案均为D；不完美边界同步一致。"},
+    "correctionAuditComplete": {"passed": true, "notes": "答案未修正；A/B题面转录修正通过sourceText和textCorrectionReason单独完整披露。"},
+    "noUnsafeContent": {"passed": true, "notes": "顾客、商品、货架和轨迹均为合成教学示意，不含真实生物特征、支付或监控数据。"}
+  },
+  "findings": [],
+  "verdict": {"status": "approved", "gradingAnswer": "D", "reason": "按白皮书的直接清单，前三项命中原词，D把图像分析换成图像处理；D是唯一最佳但并非绝对未采用的选项。", "requiredActions": []},
+  "reviewedAt": "2026-07-18T08:30:00+08:00"
+}

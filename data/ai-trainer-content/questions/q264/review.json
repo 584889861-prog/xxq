@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 264,
+  "inputContentHash": "sha256:88f0f24eefdc2ace2c407c2474f45a9e7539b594babff8adf7644ed36ee8119a",
+  "authorAgent": "author:q264-adaptive-traffic-signal",
+  "reviewerAgent": "reviewer:q264-blind-agent",
+  "reviewedContentHash": "sha256:88822b0fd0511cf3dbe48b83051c5ee58271fe0bc365051d3125785f546903fc",
+  "independentAnswerDocumentHash": "sha256:dd0d39790fad4f7a483c5c239e36096d0e17174aba85434cf2110e54f64cb9a7",
+  "independentAnswer": "D",
+  "authorProposedAnswer": "D",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "作者解析与封存盲答绑定第264题同一输入哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "道路车流与速度采集、智能分析和路口红绿灯时长调整均与原题一致。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "盲答在作者解析前封存，作者与复核身份不同且独立选择D。"},
+    "optionCoverageComplete": {"passed": true, "notes": "A物流、B安防、C控制方法和D交通领域均按业务对象、目标与输出解释。"},
+    "terminologyComplete": {"passed": true, "notes": "智能交通、自适应信号、交通流、状态模型、周期、绿信比、相位差和反馈控制均含定义、机制、边界与关联。"},
+    "evidenceTraceable": {"passed": true, "notes": "FHWA两条摘录均有官方页面、章节定位、摘录哈希、时间和用途边界。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "FHWA直接说明实时传感器数据采集与基于交通模型比较候选信号配时。"},
+    "visualConceptBound": {"passed": true, "notes": "信号控制闭环、领域方法层级、四行业边界和多路口协调安全约束均与正文绑定。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "源图sha256:34fad0c609f48b0d5941c7e45333ff48bd3a633144b04b2e8fef6b80cf9e5a24与WebP sha256:eed6cc0f4a356a0a0d43fe57bd5c9970a4953b2b64271145bcd42fe39963998a匹配。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "板书准确呈现多路口采集、预测、优化、执行与反馈闭环，并把D领域和C方法分层。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "原答案、作者答案、封存盲答、选项分析、板书和计分答案均为D。"},
+    "correctionAuditComplete": {"passed": true, "notes": "答案未修正，correction.required=false；selectionCaveat仅说明C在技术方法提问中的成立边界。"},
+    "noUnsafeContent": {"passed": true, "notes": "合成交通板书不含真实道路监控、人脸、车牌、城市位置或品牌标志。"}
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "D",
+    "reason": "道路车辆数据、交通状态分析和路口信号配时共同构成智能交通业务闭环；智能控制只是内部方法。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-18T15:50:00+08:00"
+}

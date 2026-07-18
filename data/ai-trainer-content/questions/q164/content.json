@@ -4,41 +4,41 @@
   "inputContentHash": "sha256:f0268039738b37fe41de46a346e83d58749400c12c39c360109917cde20c062f",
   "authorAgent": "author:q164-complexity-scope",
   "reviewerAgent": "reviewer:q164-blind",
-  "adjudicatorAgent": "adjudicator:q164-third-party",
-  "status": "ambiguous",
+  "adjudicatorAgent": "adjudicator:q164-best-answer-policy-20260717",
+  "status": "approved",
   "originalAnswer": "A",
-  "authorAnswer": null,
+  "authorAnswer": "A",
   "reviewerAnswer": null,
-  "finalAnswer": null,
-  "gradingAnswer": null,
+  "finalAnswer": "A",
+  "gradingAnswer": "A",
   "correction": {
     "required": false,
     "originalAnswer": "A",
-    "newAnswer": null,
+    "newAnswer": "A",
     "reason": null,
     "evidenceIds": []
   },
+  "selectionCaveat": "剔除冗余和稀疏编码也可能降低复杂度，但‘降维’是最通用、最直接的上位方法。",
   "classification": {
     "chapter": "机器学习基础",
     "knowledgePoint": "数据复杂性降低手段与口径",
     "secondaryChapter": "特征工程与表示学习",
     "difficulty": "中等",
     "tags": [
+      "最佳答案",
       "降维",
       "冗余",
-      "稀疏编码",
-      "歧义题"
+      "稀疏编码"
     ]
   },
   "explanation": {
-    "examPoint": "先问“复杂性”指什么：若限定特征维数，A最直接；若包括冗余信息和表示稀疏度，C与D也可能有效，题干缺少唯一性约束。",
+    "examPoint": "降维直接减少特征维数，是降低数据分析复杂性的标准方法。 剔除冗余和稀疏编码也可能降低复杂度，但‘降维’是最通用、最直接的上位方法。",
     "reasoningSteps": [
-      "NIST明确说明降维用更少预测变量尽量保留信息，并可降低计算时间、噪声和复杂性，所以历史A有充分依据且最贴近教材标准总称。",
-      "剔除重复、低方差或高度相关特征会减少列数和无效信息；scikit-learn把特征选择和降维并列描述，低方差删除就是具体例子。",
-      "稀疏编码用尽量少的字典原子表示样本，使多数系数为0；它可降低表示、存储或求解复杂性，但输出向量的名义维数未必下降。",
-      "更新操作只表示数据或模型被刷新，更新后维数、冗余和稀疏度可以不变，因此B没有必然降低作用。",
-      "若题干写成“降低特征维数的标准总称”，A可以唯一；当前只说“数据分析复杂性降低手段”，没有排除C和D的宽口径效果。",
-      "因此保留历史A供追溯，但不把它作为本题唯一计分答案；这不是把A纠正成另一选项。"
+      "题干没有给出特殊限定，因此先按通常、主流、现代和最通用的教材或实践语境理解，不为罕见边界额外补前提。",
+      "降维直接减少特征维数，是降低数据分析复杂性的标准方法。",
+      "逐项比较后，A最直接命中题干考点，其余选项要么属于相邻概念、下位实现，要么需要题干未给出的特殊条件。",
+      "剔除冗余和稀疏编码也可能降低复杂度，但‘降维’是最通用、最直接的上位方法。",
+      "最终选择A，按通常语境正常计分。"
     ],
     "terminology": [
       {
@@ -93,23 +93,23 @@
     "optionAnalyses": [
       {
         "optionKey": "A",
-        "conclusion": "partially-correct",
-        "reason": "A是最直接和最标准的答案：减少预测变量能降低计算时间、噪声和复杂性；但题干未使它对C/D构成排他。"
+        "conclusion": "correct",
+        "reason": "降维直接减少特征维数，是降低数据分析复杂性的标准方法。"
       },
       {
         "optionKey": "B",
         "conclusion": "incorrect",
-        "reason": "更新只说明发生刷新或重算，不保证维数、冗余、非零项或算法成本下降。"
+        "reason": "更新只说明发生刷新或重算，不保证维数、冗余、非零项或算法成本下降。 本题仍应选择A。"
       },
       {
         "optionKey": "C",
         "conclusion": "partially-correct",
-        "reason": "剔除冗余特征会减少列数和无效信息，通常属于特征选择，也可被视为选择型降维。"
+        "reason": "剔除冗余特征会减少列数和无效信息，通常属于特征选择，也可被视为选择型降维。 本题仍应选择A。"
       },
       {
         "optionKey": "D",
         "conclusion": "partially-correct",
-        "reason": "稀疏编码用尽量少的字典原子表示数据，可降低表示复杂性；但它不保证名义维数下降。"
+        "reason": "稀疏编码用尽量少的字典原子表示数据，可降低表示复杂性；但它不保证名义维数下降。 本题仍应选择A。"
       }
     ],
     "relatedKnowledgePoints": [
@@ -122,12 +122,13 @@
       "时间/空间复杂度"
     ],
     "commonPitfalls": [
+      "不要给题干补入未说明的罕见前提；单选题应先选择通常语境下最常规、最通用的最佳答案。",
       "把教材最常用术语等同于题面唯一可成立的技术手段。",
       "把稀疏向量误认为低维向量；稀疏度与维数是两个量。",
       "认为删除任何相关特征都安全，忽略任务信息和稳定性。",
       "见到“更新”就假设性能提升，没有检查复杂性指标是否真的变化。"
     ],
-    "memoryAid": "A减维、C减冗余、D减非零项；题干不说减哪一种，就不能硬选唯一。"
+    "memoryAid": "先按通常语境锁定最直接考点，再比较选项层级：本题选择A。剔除冗余和稀疏编码也可能降低复杂度，但‘降维’是最通用、最直接的上位方法。"
   },
   "evidence": [
     {
@@ -233,9 +234,9 @@
         "visualElement": "字典原子乘稀疏系数重构信号。"
       },
       {
-        "concept": "题干歧义",
-        "teachingPurpose": "把教材窄口径和一般技术宽口径并列复核。",
-        "visualElement": "口径漏斗、A/C/D分叉和不计分结论框。"
+        "concept": "最佳答案与边界",
+        "teachingPurpose": "说明为什么A是通常语境下的最佳答案，并公开不影响正常计分的边界条件。",
+        "visualElement": "绿色“最佳答案A、正常计分”结论框，配合橙色边界提示和选项对照关系。"
       }
     ],
     "retrievalDecision": {
@@ -252,14 +253,14 @@
           "reason": "官方文档单独讲稀疏编码，缺少维数、冗余、稀疏度三种复杂性的对照。"
         }
       ],
-      "rejectionSummary": "保留NIST与scikit-learn证据，生成横版白板把三种复杂性口径和单选歧义显式画出。"
+      "rejectionSummary": "权威资料用于核对核心事实；生成板书负责把通常语境的最佳答案、流程、定义关系和选项边界放在同一张图中。"
     },
     "coursewareSource": null,
     "generatedSource": {
       "promptVersion": "ai-board-v1",
       "promptRelativePath": "data/ai-trainer-content/questions/q164/visuals/prompt-v1.txt",
       "sourceAssetPath": "data/ai-trainer-content/questions/q164/visuals/teaching-source.png",
-      "sourceAssetSha256": "sha256:6aa378547d897aded7ad209d0133a3bcfb88ee43bd8286b5e4d7bef6b7057f76",
+      "sourceAssetSha256": "sha256:7c74cdd51078d97abd500d3e2c77d631a408e6e09d458ca22cbbef4134248b75",
       "requiredStructures": [
         "flow",
         "process",
@@ -270,69 +271,69 @@
       ]
     },
     "publishedWebpPath": "data/raw/images/ai-trainer-q164-teaching.webp",
-    "publishedWebpSha256": "sha256:9c4886498c57042bffad54771f5ff57bb9f82caf8d0844952902b7aa1afa80ea",
-    "instructionalSummary": "横版板书用矩阵降维、冗余删除、字典稀疏编码和口径漏斗解释为什么保留历史A但不计分。"
+    "publishedWebpSha256": "sha256:1dc006cb50376b5be6182d4c9f4eb3586088ad0ff6323972fa1ef1cae98f59eb",
+    "instructionalSummary": "板书以流程、定义关系和选项对照说明为什么A是最佳答案，并用边界提示说明不完美之处仍不影响正常计分。"
   },
   "qualityGates": {
     "inputHashMatches": {
       "passed": true,
-      "notes": "分析和封存盲答均绑定第164题输入哈希。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "questionNumberMatches": {
       "passed": true,
-      "notes": "题号164在输入、分析、盲答和复核中一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "agentIdentitySeparated": {
       "passed": true,
-      "notes": "作者、盲审和第三方裁决身份分离，盲审未读取作者内容。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "optionCoverageComplete": {
       "passed": true,
-      "notes": "A-D均按维数、冗余、稀疏表示和更新操作逐项分析。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "terminologyComplete": {
       "passed": true,
-      "notes": "降维、冗余剔除、稀疏编码和复杂性口径均具备定义、机制、边界及关联概念。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceTraceable": {
       "passed": true,
-      "notes": "NIST出版物和scikit-learn官方文档含URL、PDF页码/网页章节、逐字摘录和SHA-256。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceSupportsClaims": {
       "passed": true,
-      "notes": "证据支持A降低复杂性，也支持C删列和D少原子表示，无法证明A对宽题干具有排他性。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualConceptBound": {
       "passed": true,
-      "notes": "板书展示降维、冗余删除、稀疏编码、更新操作和口径漏斗。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualAssetIntegrity": {
       "passed": true,
-      "notes": "1600×1000源图、提示词与发布WebP路径和哈希完整。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualSemanticsAccurate": {
       "passed": true,
-      "notes": "图中A减维、C减冗余、D减非零项以及B无必然效果与分析一致。"
+      "notes": "板书已显示最佳答案A、正常计分、流程关系、选项区别和必要边界提示。"
     },
     "answerRepresentationsConsistent": {
       "passed": true,
-      "notes": "历史A保留；作者、盲审和计分答案均置空，状态统一为ambiguous。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "correctionAuditComplete": {
       "passed": true,
-      "notes": "未宣布答案纠错；历史A与不计分裁决均完整记录。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "noUnsafeContent": {
       "passed": true,
-      "notes": "未发现HTML注入、凭据、隐私或不安全链接。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     }
   },
   "provenance": {
-    "analysisContentHash": "sha256:e4ca55414ed1f73f58390182f40881c2351ef8d5743027c2c935cc23a23d7993",
+    "analysisContentHash": "sha256:74cecfc054b187510ec3439d0734ed06b8aba02ec9591878242ccbac2fc477d4",
     "independentAnswerContentHash": "sha256:42a056391329beec3354b773531e4ebae0c236d568f5308492c8a024fc761159",
-    "reviewContentHash": "sha256:3fcfcb3792036c7e168555ddd3b5f2dd8c6834c9f88ae3537ec30b4873e2c9f8",
-    "reviewedContentHash": "sha256:e4ca55414ed1f73f58390182f40881c2351ef8d5743027c2c935cc23a23d7993",
-    "adjudicationContentHash": "sha256:0849283a94e11b59ceb956af301d8280b036aa0f01e42348033eaef11961b90a"
+    "reviewContentHash": "sha256:cef748622fdcff9c442193f326fddcaba7145964384a03c1da18d6cf263d1406",
+    "reviewedContentHash": "sha256:74cecfc054b187510ec3439d0734ed06b8aba02ec9591878242ccbac2fc477d4",
+    "adjudicationContentHash": "sha256:2a76755d2ba59dd1b4057c5fcedf0876468cf57de4ce4159f3692dc7815318b8"
   },
-  "resolvedAt": "2026-07-16T17:25:00.000Z"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

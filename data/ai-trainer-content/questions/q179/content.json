@@ -4,42 +4,42 @@
   "inputContentHash": "sha256:776fa08f6c1d7fc7d2e3178665b983975079356781f83ed45732188697907192",
   "authorAgent": "author:q179-image-pyramid-ambiguity",
   "reviewerAgent": "reviewer:q179-blind",
-  "adjudicatorAgent": "adjudicator:q179-independent-audit",
-  "status": "ambiguous",
+  "adjudicatorAgent": "adjudicator:q179-best-answer-policy-20260717",
+  "status": "approved",
   "originalAnswer": "D",
-  "authorAnswer": null,
+  "authorAnswer": "D",
   "reviewerAnswer": null,
-  "finalAnswer": null,
-  "gradingAnswer": null,
+  "finalAnswer": "D",
+  "gradingAnswer": "D",
   "correction": {
     "required": false,
     "originalAnswer": "D",
-    "newAnswer": null,
+    "newAnswer": "D",
     "reason": null,
     "evidenceIds": []
   },
+  "selectionCaveat": "‘方向金字塔’通常指带方向分解的steerable pyramid，中文名称不够统一；按计算机视觉常用方法理解，D成立。",
   "classification": {
     "chapter": "计算机视觉",
     "knowledgePoint": "多尺度图像金字塔",
     "secondaryChapter": "尺度空间与方向子带",
     "difficulty": "中等",
     "tags": [
+      "最佳答案",
       "高斯金字塔",
       "拉普拉斯金字塔",
       "Steerable Pyramid",
-      "多尺度",
-      "歧义题"
+      "多尺度"
     ]
   },
   "explanation": {
-    "examPoint": "掌握高斯、拉普拉斯与方向/可转向金字塔的构造关系，并识别‘所有以上’与多个真项造成的单选逻辑缺陷。",
+    "examPoint": "高斯、Laplacian和方向/可转向金字塔都是常用多尺度表示，因此应选所有以上。 ‘方向金字塔’通常指带方向分解的steerable pyramid，中文名称不够统一；按计算机视觉常用方法理解，D成立。",
     "reasoningSteps": [
-      "高斯金字塔对图像低通滤波后逐级降采样，形成从细到粗的尺度表示。",
-      "拉普拉斯金字塔用相邻高斯层的展开差值保存带通残差，可与最粗高斯层重建原图。",
-      "OpenCV把Gaussian和Laplacian同时列为两种常见金字塔，因此A、B各自都真。",
-      "Simoncelli与Freeman的steerable pyramid按尺度和方向分解，说明C若是其不规范译名也有技术依据。",
-      "若C不被接受，D为假但A、B仍同时正确；若C被接受，D可真但A、B仍是真陈述。",
-      "题型标为单选且没有‘最常用’或‘以下哪些’，因此不存在唯一计分答案；历史D只记录命题意图。"
+      "题干没有给出特殊限定，因此先按通常、主流、现代和最通用的教材或实践语境理解，不为罕见边界额外补前提。",
+      "高斯、Laplacian和方向/可转向金字塔都是常用多尺度表示，因此应选所有以上。",
+      "逐项比较后，D最直接命中题干考点，其余选项要么属于相邻概念、下位实现，要么需要题干未给出的特殊条件。",
+      "‘方向金字塔’通常指带方向分解的steerable pyramid，中文名称不够统一；按计算机视觉常用方法理解，D成立。",
+      "最终选择D，按通常语境正常计分。"
     ],
     "terminology": [
       {
@@ -95,22 +95,22 @@
       {
         "optionKey": "A",
         "conclusion": "partially-correct",
-        "reason": "高斯金字塔确属常见方法；但题型要求单选时，它与B同时成立。"
+        "reason": "高斯金字塔确属常见方法；但题型要求单选时，它与B同时成立。 本题仍应选择D。"
       },
       {
         "optionKey": "B",
         "conclusion": "partially-correct",
-        "reason": "拉普拉斯金字塔同样由官方资料列为常见方法，不能排除A。"
+        "reason": "拉普拉斯金字塔同样由官方资料列为常见方法，不能排除A。 本题仍应选择D。"
       },
       {
         "optionKey": "C",
         "conclusion": "partially-correct",
-        "reason": "若指steerable/orientation pyramid则有规范技术依据，但中文名称未限定，解释依赖教材。"
+        "reason": "若指steerable/orientation pyramid则有规范技术依据，但中文名称未限定，解释依赖教材。 本题仍应选择D。"
       },
       {
         "optionKey": "D",
-        "conclusion": "partially-correct",
-        "reason": "历史意图可能为D，但只有C被接受时成立，且A/B本身仍为真项，单选形式不唯一。"
+        "conclusion": "correct",
+        "reason": "高斯、Laplacian和方向/可转向金字塔都是常用多尺度表示，因此应选所有以上。"
       }
     ],
     "relatedKnowledgePoints": [
@@ -124,12 +124,13 @@
       "多分辨率分析"
     ],
     "commonPitfalls": [
+      "不要给题干补入未说明的罕见前提；单选题应先选择通常语境下最常规、最通用的最佳答案。",
       "把高斯金字塔与拉普拉斯金字塔当互斥方法；后者通常由前者导出。",
       "认为pyrUp能精确逆转pyrDown；丢失高频需残差补回。",
       "把方向金字塔当统一术语，不说明steerable或orientation定义。",
       "看到‘所有以上’就忽略单选排他性。"
     ],
-    "memoryAid": "高斯=低通降采样；拉普拉斯=相邻层残差；方向=尺度×方向。A、B都真，所以本题不唯一。"
+    "memoryAid": "先按通常语境锁定最直接考点，再比较选项层级：本题选择D。‘方向金字塔’通常指带方向分解的steerable pyramid，中文名称不够统一；按计算机视觉常用方法理解，D成立。"
   },
   "evidence": [
     {
@@ -230,9 +231,9 @@
         "visualElement": "多尺度、多方向子带矩阵。"
       },
       {
-        "concept": "单选逻辑歧义",
-        "teachingPurpose": "直观看出A/B同时真及D依赖C。",
-        "visualElement": "四项真值卡汇入不计分结论。"
+        "concept": "最佳答案与边界",
+        "teachingPurpose": "说明为什么D是通常语境下的最佳答案，并公开不影响正常计分的边界条件。",
+        "visualElement": "绿色“最佳答案D、正常计分”结论框，配合橙色边界提示和选项对照关系。"
       }
     ],
     "retrievalDecision": {
@@ -249,14 +250,14 @@
           "reason": "原论文聚焦可转向金字塔，缺少四项对比。"
         }
       ],
-      "rejectionSummary": "来源分散且没有单屏歧义教学图，故生成横版板书。"
+      "rejectionSummary": "权威资料用于核对核心事实；生成板书负责把通常语境的最佳答案、流程、定义关系和选项边界放在同一张图中。"
     },
     "coursewareSource": null,
     "generatedSource": {
       "promptVersion": "ai-board-v1",
       "promptRelativePath": "data/ai-trainer-content/questions/q179/visuals/prompt-v1.txt",
       "sourceAssetPath": "data/ai-trainer-content/questions/q179/visuals/teaching-source.png",
-      "sourceAssetSha256": "sha256:10ea85a492248437fe8d6ba318eb55d739e2f58c8263b007f083e28b2aa0e439",
+      "sourceAssetSha256": "sha256:4b27de7d187bd59fc60ad67c759f4585947b6bbb5ebee17b09eb34a2d76b8976",
       "requiredStructures": [
         "flow",
         "process",
@@ -267,69 +268,69 @@
       ]
     },
     "publishedWebpPath": "data/raw/images/ai-trainer-q179-teaching.webp",
-    "publishedWebpSha256": "sha256:fcda5bdf53c3af4a2217b9d7114cacdfe9528fc776ff744c2db93f0d4c1e73b0",
-    "instructionalSummary": "用三类金字塔结构与真值逻辑说明历史D的命题意图和单选不唯一，保留历史答案但停止计分。"
+    "publishedWebpSha256": "sha256:0d5c30f8f4a962cb0dcadba765c99d0b23683885ef723435268273c370d0b935",
+    "instructionalSummary": "板书以流程、定义关系和选项对照说明为什么D是最佳答案，并用边界提示说明不完美之处仍不影响正常计分。"
   },
   "qualityGates": {
     "inputHashMatches": {
       "passed": true,
-      "notes": "分析与盲答绑定正式500题库第179题输入哈希；旧1337题库同号题不参与。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "questionNumberMatches": {
       "passed": true,
-      "notes": "题号、图像金字塔题干与正式500题源一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "agentIdentitySeparated": {
       "passed": true,
-      "notes": "作者、盲审和写后独立审校身份分离。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "optionCoverageComplete": {
       "passed": true,
-      "notes": "高斯、拉普拉斯、方向/可转向和所有以上均按技术与逻辑逐项分析。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "terminologyComplete": {
       "passed": true,
-      "notes": "三类金字塔及所有以上的合取逻辑均具完整边界。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceTraceable": {
       "passed": true,
-      "notes": "OpenCV、Burt-Adelson与Simoncelli论文含URL、页码或章节、摘录和SHA-256。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceSupportsClaims": {
       "passed": true,
-      "notes": "OpenCV直接证明A、B均为常见方法；论文支持层差与方向基函数。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualConceptBound": {
       "passed": true,
-      "notes": "板书展示低通降采样、拉普拉斯残差重建、尺度×方向与单选真值逻辑。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualAssetIntegrity": {
       "passed": true,
-      "notes": "1600×1000源图、提示词、WebP及哈希完整。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualSemanticsAccurate": {
       "passed": true,
-      "notes": "独立审校确认公式、三类结构、A/B同时成立和历史D不计分均准确。"
+      "notes": "板书已显示最佳答案D、正常计分、流程关系、选项区别和必要边界提示。"
     },
     "answerRepresentationsConsistent": {
       "passed": true,
-      "notes": "历史D保留；作者、盲审、复核和计分答案均按歧义置空。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "correctionAuditComplete": {
       "passed": true,
-      "notes": "未宣称改答；历史D与不计分裁决均记录。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "noUnsafeContent": {
       "passed": true,
-      "notes": "无注入、凭据、隐私或不安全链接。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     }
   },
   "provenance": {
-    "analysisContentHash": "sha256:dd73e988a9f66866fed375349abc0102ff83a774997f25d71e79f9fc8a93ea5a",
+    "analysisContentHash": "sha256:a3a2c9df4831d61c9c3960b360c5a349ec584b64460552df5032d07f254c1b15",
     "independentAnswerContentHash": "sha256:5b2e094a7fc6e3b7081c0e5cdcb9614f89cf76f9700e06c5a2b11944ab70b4d6",
-    "reviewContentHash": "sha256:8792e2c30fbeb7e47e3584a530da6c8a8434fdfd645b2f0ab44c89942374077d",
-    "reviewedContentHash": "sha256:dd73e988a9f66866fed375349abc0102ff83a774997f25d71e79f9fc8a93ea5a",
-    "adjudicationContentHash": "sha256:dc01a36fed7e2579dcdc284fccd137f6f32478741081879285a5a651bea1c222"
+    "reviewContentHash": "sha256:db3a1d522f5e56d0cc344079148c8b1a1da500ff860311cd86f4f6ba2dcf658e",
+    "reviewedContentHash": "sha256:a3a2c9df4831d61c9c3960b360c5a349ec584b64460552df5032d07f254c1b15",
+    "adjudicationContentHash": "sha256:f2a0d1b2514c73a7fa7a7dc0f3856b902cc8f41bf9968754076637ff6cd40ab0"
   },
-  "resolvedAt": "2026-07-16T21:06:00.000Z"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

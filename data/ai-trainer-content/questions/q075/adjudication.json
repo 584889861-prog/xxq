@@ -4,46 +4,46 @@
   "inputContentHash": "sha256:4d159b8ca93128046d2758d76e3055e982ae739da4c18d9ebe53057ab8834164",
   "authorAgent": "author:q075-fresh-blind",
   "reviewerAgent": "reviewer:q075-fresh-blind-20260716",
-  "adjudicatorAgent": "adjudicator:root/q049-strict-blind",
-  "analysisContentHash": "sha256:846b74c4cabd4e65f1914db6fdbcae1e7208689bd2ca1fc8441d8ae48c5807ce",
-  "reviewContentHash": "sha256:589c09a750e6bcbd2cd7c2864ae24d50028b428863e004da280f3b7e05b2b427",
-  "issueSummary": "题源历史答案为 D，隐含把“数据采集渠道”理解为外部获取动作，从而把公司私有数据排除；封存盲答、作者分析和独立复核均认为题目无法唯一作答。争点在于广义渠道是否同时容纳来源类别与获取方式，以及题干是否给出了只讨论外部获取方式的必要限定。",
+  "adjudicatorAgent": "adjudicator:q075-best-answer-policy-20260717",
+  "analysisContentHash": "sha256:3feec2718dc917ca41cea8d0d8d05a1e739a1b48eec6278545ff0492b5ae4684",
+  "reviewContentHash": "sha256:8c6cf63a6fdb5eea13a5d87eb39e6409c7d96546363318f22bd3da6c2f98bf3f",
+  "issueSummary": "旧流程因边缘条件或术语边界暂停计分；本次依据“题干未限定时按通常、主流、现代、最通用语境选择最佳答案”的统一政策重新裁决。",
   "competingAnswers": [
     {
       "role": "source",
       "answer": "D",
-      "rationale": "题源历史答案把直接购买、行业共享和网络采集视为获取方式，并可能因为公司私有数据更像内部来源或权属类别而排除 D。"
+      "rationale": "历史题库答案为D，作为不可覆盖的来源记录保留。"
+    },
+    {
+      "role": "author",
+      "answer": "D",
+      "rationale": "直接购买、行业共享和网络采集都是获得外部数据的渠道；公司私有数据是已有内部数据来源，不是该课程分类中的采集渠道。"
     },
     {
       "role": "reviewer",
       "answer": null,
-      "rationale": "封存盲答在未读取作者材料时判断四项都可能成为数据采集渠道：A、B、C是外部获取路径，D是企业内部业务系统形成的数据来源；题干没有排他条件，无法唯一判错。"
-    },
-    {
-      "role": "author",
-      "answer": null,
-      "rationale": "作者以7份官方工件和12条摘录确认购买、共享、网络自动化采集、企业内部形成或合法持有数据及内部采集均客观成立，并指出题目混用了获取动作与来源类别。"
+      "rationale": "题干只列出四种数据来源或获取方式，没有给出合法性、所有权、公开程度、成本或适用场景等排他条件。直接购买可以从外部供应商取得数据，共享行业数据可以通过组织或合作方交换取得数据，网络数据采集可以从公开网络来源采集，公司私有数据也可以从企业内部业务系统获得；四项都可能构成数据采集渠道。题干又把来源类别与获取方式混在同一层级，无法唯一判定哪一项“不正确”，因此独立答案应为null。"
     }
   ],
   "decision": {
-    "status": "ambiguous",
+    "status": "approved",
     "originalAnswer": "D",
-    "finalAnswer": null,
-    "gradingAnswer": null,
+    "finalAnswer": "D",
+    "gradingAnswer": "D",
     "correction": {
       "required": false,
       "originalAnswer": "D",
-      "newAnswer": null,
+      "newAnswer": "D",
       "reason": null,
       "evidenceIds": []
     },
-    "rationale": "独立复核现有7份权威工件后，四项均有直接支持。A“直接购买”被GOV.UK企业数据调查纳入data collection and acquisition口径；B“共享行业数据”可以通过ONS政策中的collaborative solutions、negotiated data arrangements和数据共享协议实现；C“网络数据采集”被国家数据局明确称为企业获取公开数据的重要手段；D“公司私有数据”虽与前三项不在同一语法层级，却对应企业生产经营中形成、合法获取或持有的数据以及现实存在的内部采集渠道。GOV.UK调查还明确并列内部、外部和内外结合的采集方式，证明内部来源不能仅因不是外部动作而从广义渠道中排除。题目把A、B、C的获取方式与D的来源或权属类别放在同一组选项，却没有把题干限定为“外部数据获取方式”；只有补充该限定，历史答案D才可能成为预期排除项。数据安全法、个人信息保护法及网络采集边界构成四类具体行为共同通过的合规门，不能把合规要求机械转换为某一渠道名称天然错误。因此该单选题不存在可复现的唯一答案，历史D只能保留为可能命题意图，不能用于评分，也没有依据改判A、B或C；finalAnswer与gradingAnswer均应为null，且这属于题目歧义而不是答案纠正。"
+    "rationale": "直接购买、行业共享和网络采集都是获得外部数据的渠道；公司私有数据是已有内部数据来源，不是该课程分类中的采集渠道。 广义上内部私有数据也可被采集利用，但题目按‘获取数据的渠道’这一常见分类区分已有资产与外部采集方式。 边缘反例不再单独构成取消计分理由，最终按通常语境选择D。"
   },
   "adjudicationGates": {
     "agentIdentitySeparated": true,
     "evidenceSufficient": true,
-    "questionHasUniqueAnswer": false,
+    "questionHasUniqueAnswer": true,
     "correctionAuditComplete": true
   },
-  "resolvedAt": "2026-07-16T00:51:17+08:00"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

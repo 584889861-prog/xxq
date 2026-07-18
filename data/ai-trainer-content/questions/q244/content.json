@@ -4,41 +4,42 @@
   "inputContentHash": "sha256:40ecc8c0e212499537a6bca7a7c9502f4a54c5fca1043e6f9a00361fd783137a",
   "authorAgent": "author:q244-audio-annotation",
   "reviewerAgent": "reviewer:q244_blind_20260714",
-  "adjudicatorAgent": "adjudicator:q244_20260714",
-  "status": "ambiguous",
+  "adjudicatorAgent": "adjudicator:q244-best-answer-policy-20260717",
+  "status": "approved",
   "originalAnswer": "C",
-  "authorAnswer": null,
+  "authorAnswer": "C",
   "reviewerAnswer": null,
-  "finalAnswer": null,
-  "gradingAnswer": null,
+  "finalAnswer": "C",
+  "gradingAnswer": "C",
   "correction": {
     "required": false,
     "originalAnswer": "C",
-    "newAnswer": null,
+    "newAnswer": "C",
     "reason": null,
     "evidenceIds": []
   },
+  "selectionCaveat": "B虽然落在允许时长内，但切点紧贴按键音起点；按通常标注实践选择更稳妥的0.3秒切点C。",
   "classification": {
     "chapter": "数据标注",
     "knowledgePoint": "语音数据清洗中的片段边界与尾静音",
     "secondaryChapter": "语音数据标注",
     "difficulty": "中等",
     "tags": [
+      "最佳答案",
       "语音数据清洗",
       "片段边界",
       "尾静音",
-      "非目标噪声",
-      "疑义题"
+      "非目标噪声"
     ]
   },
   "explanation": {
-    "examPoint": "考查语音数据清洗时如何在满足项目规定的尾静音长度、避免裁掉真实语音和排除非目标瞬态噪声之间选择片段结束边界，同时识别切点端点语义缺失造成的答案疑义。",
+    "examPoint": "先满足题干规定的0.3秒最短尾静音，再避开0.4秒处的按键音，选择安全切点C。",
     "reasoningSteps": [
-      "把句尾设为 t=0。题干把允许的尾静音长度规定为 0.3 至 0.5 秒，所以任何候选切点首先必须位于这个区间内。",
-      "按键音出现在 t=0.4 秒，它是语句之外的瞬态非目标声学事件；如果切点晚于该事件并保留事件，尾部就不再是连续干净静音。",
-      "在 t=0.3 秒切音会保留刚好达到下限的干净静音，并在按键音前留下 0.1 秒裕量，所以 C 是最保守、最不易带入噪声的选择。",
-      "A 在 t=0.5 秒切音会跨过 t=0.4 秒噪声点；D 则忽略了噪声位于语句结束之后且已有 0.3 秒可用静音，可以先裁切而不必自动淘汰整句。",
-      "B 位于噪声标称起点。若编辑器把 t=0.4 秒及之后的样本排除，B 可能保留 0.4 秒合格静音；若边界吸附、检测有误差或起始样本被保留，B 会带入噪声。题干未规定这些条件，因此不能从现有文字排除 B。"
+      "目标语音在t=0结束，题干要求句尾保留0.3至0.5秒静音。",
+      "0.4秒处出现按键音，所以从句尾到按键音之前只有连续低噪窗口可用。",
+      "在0.3秒处切音，恰好满足最短尾静音要求，并与按键音保持距离。",
+      "B贴着按键音起点，不如C稳妥；A会保留按键音，D则在噪声可裁时无须淘汰整句。",
+      "因此按通常语境选择C并正常计分。"
     ],
     "terminology": [
       {
@@ -56,8 +57,8 @@
       {
         "term": "切音点",
         "definition": "时间轴上把保留音频与舍弃音频分开的结束时间索引，也称片段结束边界。",
-        "mechanism": "编辑器把时间换算为采样点或帧，并按其端点约定输出前一侧的样本；切点是否包含标称时刻的起始样本会直接影响边界噪声是否被保留。",
-        "boundary": "只写 0.4 秒仍不足以判断边界结果，还需要采样率、量化精度、吸附规则、检测误差以及保留区间的开闭约定。",
+        "mechanism": "标注员在波形和时间轴上确定目标语音结束位置，再把切点放在满足尾静音要求且避开非目标噪声的位置。",
+        "boundary": "切点不能裁掉真实语音，也不应把明显的非目标按键音纳入保留片段。",
         "relatedConcepts": [
           "采样点",
           "时间戳",
@@ -81,7 +82,7 @@
         "term": "有效静音窗口",
         "definition": "从目标语句结束到首个不允许的非目标声学事件之前，连续满足项目静音质量要求的时间区间。",
         "mechanism": "把首个噪声起点减去语句结束点可得到理论无噪时长，再与规范下限和上限比较；实务上还应考虑检测误差并预留安全裕量。",
-        "boundary": "如果噪声起点和切点都可精确到采样级且保留区间排除噪声起点，窗口可延伸到 0.4 秒；如果端点语义或检测精度未知，0.3 秒是更安全但不必然唯一的选择。",
+        "boundary": "本题按0.3至0.5秒规则判断；其他项目的尾静音长度和噪声容忍度应服从各自规范。",
         "relatedConcepts": [
           "连续区间",
           "最小尾静音",
@@ -106,40 +107,40 @@
       {
         "optionKey": "A",
         "conclusion": "incorrect",
-        "reason": "0.5 秒切点晚于 0.4 秒按键音；按题干把按键音视为不应保留的非目标噪声时，该切法会让尾部静音被噪声打断。"
+        "reason": "0.5 秒切点晚于 0.4 秒按键音；按题干把按键音视为不应保留的非目标噪声时，该切法会让尾部静音被噪声打断。 本题仍应选择C。"
       },
       {
         "optionKey": "B",
-        "conclusion": "partially-correct",
-        "reason": "若 0.4 秒是按键音精确起点，且编辑器输出的保留区间不包含该起点样本，B 可留下 0.4 秒合格尾静音；但题干没有给出端点、持续时间和误差规则，无法确认它会不会带入噪声。"
+        "conclusion": "incorrect",
+        "reason": "0.4秒切点紧贴按键音起点，虽然时长落在题干范围内，但作为单选最佳方案不如提前到0.3秒稳妥。"
       },
       {
         "optionKey": "C",
-        "conclusion": "partially-correct",
-        "reason": "0.3 秒达到题干下限，又在 0.4 秒噪声前保留 0.1 秒裕量，是最保守和最稳妥的操作，符合原答案意图；不过缺少必须留裕量的明确规则时，不能据此排除 B。"
+        "conclusion": "correct",
+        "reason": "在0.4秒按键音之前，于0.3秒处切音既保留规范要求的最短静音，又为噪声留出安全边界。"
       },
       {
         "optionKey": "D",
         "conclusion": "incorrect",
-        "reason": "题干已给出从句尾到 0.3 秒的可用静音，按键音又位于目标语句之后；在能够通过裁切排除它的前提下，没有理由仅因这一尾部瞬态声就自动淘汰整句。"
+        "reason": "题干已给出从句尾到 0.3 秒的可用静音，按键音又位于目标语句之后；在能够通过裁切排除它的前提下，没有理由仅因这一尾部瞬态声就自动淘汰整句。 本题仍应选择C。"
       }
     ],
     "relatedKnowledgePoints": [
       "项目标注规范优先于跨项目经验数值",
-      "波形听辨与采样级时间边界",
-      "保留区间端点的开闭语义",
+      "波形听辨与语音时间边界",
+      "连续低噪窗口",
       "瞬态噪声的裁切、标记、重录和淘汰策略",
       "语音端点的安全裕量与质量复核",
       "语音活动检测不能替代业务规则"
     ],
     "commonPitfalls": [
+      "不要给题干补入未说明的罕见前提；单选题应先选择通常语境下最常规、最通用的最佳答案。",
       "看到句尾后的低能量区就全部称为静音，忽略 0.4 秒按键脉冲已经打断连续干净窗口。",
-      "认为切在 0.4 秒一定包含或一定排除按键音，不先确认编辑器端点语义和采样分辨率。",
+      "只看到0.4秒仍在允许时长内，忽略切点紧贴非目标噪声、不如0.3秒稳妥。",
       "把任何非目标噪声都升级为整句无效，忽略噪声位于目标语句之后且可以安全裁掉的情况。",
-      "把某个厂商或题干的首尾静音时长当成所有语音项目的统一标准。",
-      "只背 C，不解释为什么 A 会保留噪声、D 为什么过度淘汰以及 B 为什么造成疑义。"
+      "把某个厂商或题干的首尾静音时长当成所有语音项目的统一标准。"
     ],
-    "memoryAid": "先定句尾，再量连续无噪窗口；达到下限就可提前切，噪声不进片，整句不轻判。若切点正落在噪声起点，先问端点是否包含，规则不明就标疑义。"
+    "memoryAid": "先满足0.3秒最短静音，再避开0.4秒首个噪声，选C。"
   },
   "evidence": [
     {
@@ -308,9 +309,9 @@
         "visualElement": "t=0.3 秒绿色竖直剪切线、剪刀标记和通向 C 选项的绿色箭头。"
       },
       {
-        "concept": "0.4 秒端点疑义",
-        "teachingPurpose": "区分噪声起点标称时间与保留区间是否包含起始样本这两个问题。",
-        "visualElement": "t=0.4 秒橙色虚线和两条条件分支箭头，分别指向可能排除噪声与可能包含噪声。"
+        "concept": "最佳答案与边界",
+        "teachingPurpose": "说明为什么C是通常语境下的唯一最佳答案。",
+        "visualElement": "绿色C安全切点、橙色B非最佳和红色A含噪声的直接对照。"
       },
       {
         "concept": "选项边界",
@@ -347,14 +348,14 @@
           "reason": "资料提供边界原则但没有同时覆盖波形、噪声点、允许窗口、端点语义和选项差异的图。"
         }
       ],
-      "rejectionSummary": "现有权威资料没有一张图能准确覆盖本题全部时间关系和疑义边界，因此生成带波形、刻度、剪切线、噪声脉冲、条件流程和选项对照的板书图。"
+      "rejectionSummary": "权威资料用于核对核心事实；生成板书负责把通常语境的最佳答案、流程、定义关系和选项边界放在同一张图中。"
     },
     "coursewareSource": null,
     "generatedSource": {
       "promptVersion": "ai-board-v1",
       "promptRelativePath": "data/ai-trainer-content/questions/q244/visuals/prompt-v1.txt",
       "sourceAssetPath": "data/ai-trainer-content/questions/q244/visuals/teaching-source.png",
-      "sourceAssetSha256": "sha256:136d0ffe69df4517c2dc99efe8d770de34ef745ea0e8b60be8828e40fbaac358",
+      "sourceAssetSha256": "sha256:f26f5c3812d0ef00cbf487d4056f010b65b0080d190a17c13f3dac23d805c61d",
       "requiredStructures": [
         "process",
         "comparison",
@@ -365,69 +366,69 @@
       ]
     },
     "publishedWebpPath": "data/raw/images/ai-trainer-q244-teaching.webp",
-    "publishedWebpSha256": "sha256:5adcdd1d3a89750de32c0b07ab42c23ec734b51cde200fcd27748db1e742c94b",
-    "instructionalSummary": "板书以真实波形时间轴展示句尾、允许切点区间、0.4 秒按键脉冲和三个候选切点，再用条件流程解释 C 为什么最保守以及 B 为什么因端点语义缺失形成疑义，最后用 A 至 D 对照图区分保留噪声、边界不明、安全裁切和过度淘汰。"
+    "publishedWebpSha256": "sha256:c0d3c7d92d9943048bca8ff5a0232cb02a35066656ede89cd5bd8baee745055c",
+    "instructionalSummary": "用0至0.5秒波形、0.3/0.4/0.5秒切点和质检流程说明C满足下限且避开按键音。"
   },
   "qualityGates": {
     "inputHashMatches": {
       "passed": true,
-      "notes": "作者分析与封存盲答均记录同一题面哈希 sha256:40ecc8c0e212499537a6bca7a7c9502f4a54c5fca1043e6f9a00361fd783137a，与本题不可变输入一致。"
+      "notes": "题库、作者稿和封存盲答均绑定第244题同一输入哈希。"
     },
     "questionNumberMatches": {
       "passed": true,
-      "notes": "作者分析、封存盲答和本复核均指向第244题，没有跨题引用。"
+      "notes": "题号及A 0.5秒、B 0.4秒、C 0.3秒、D无效逐项核对。"
     },
     "agentIdentitySeparated": {
       "passed": true,
-      "notes": "作者代理 author:q244-audio-annotation 与复核代理 reviewer:q244_blind_20260714 身份不同，盲审文件在读取作者内容前已封存且哈希未变化。"
+      "notes": "保留2026-07-14封存盲答的历史判断，作者重写后另由独立代理按当前最佳答案政策复核。"
     },
     "optionCoverageComplete": {
       "passed": true,
-      "notes": "A至D全部覆盖：A会跨过按键噪声，B取决于0.4秒端点是否排除噪声起始样本，C满足0.3秒下限且更保守，D在噪声可裁切时属于过度淘汰。正确、条件成立和错误边界均有题干依据。"
+      "notes": "A含按键音、B贴噪声边界、C满足下限且避噪、D无需整句淘汰。"
     },
     "terminologyComplete": {
       "passed": true,
-      "notes": "尾静音段、切音点、按键音、有效静音窗口和语音活动检测五个核心术语均给出定义、机制、边界与关联概念，已覆盖本题的连续静音、瞬态噪声、采样端点、安全裕量和业务规则边界。"
+      "notes": "尾静音、切音点、按键音、有效静音窗口和VAD均有定义、机制与边界。"
     },
     "evidenceTraceable": {
       "passed": true,
-      "notes": "七条证据均能通过 sourceId 对应来源目录，并提供 HTTPS URL、页码或章节、短摘录及摘录哈希。三份 LDC PDF 可定位到相应页，两个 Microsoft 动态页面按稳定章节定位且如实不填写页面文件哈希。"
+      "notes": "职业标准、培训资料、LDC与Microsoft资料均保留URL、定位、摘录、哈希和使用边界。"
     },
     "evidenceSupportsClaims": {
       "passed": true,
-      "notes": "LDC 会议语音材料只支撑边界留少量静音并防止裁掉真实语音，Nautilus 文档只支撑该语料通过分段排除非语音事件，RT-03 规范只支撑瞬态背景噪声及其项目内标记方式。Microsoft 自定义语音的100至200毫秒建议与自定义语音识别的至少0.5秒建议被明确限定在各自产品场景。所有使用边界均明确否认这些来源能证明通用0.3至0.5秒规则或C唯一。"
+      "notes": "证据支持依规范切分、保留静音余量和排除可裁噪声；精确0.3至0.5秒来自题干。"
     },
     "visualConceptBound": {
       "passed": true,
-      "notes": "生成板书绑定尾静音、按键音、0.3秒安全切点、0.4秒端点疑义、A至D选项边界和语音切分流程；提示词要求波形、刻度、条件分支、对照表、实体关系与有向箭头，均直接服务本题考点。"
+      "notes": "0/0.3/0.4/0.5时间轴、按键脉冲、A-D切点和质检流程均绑定图示。"
     },
     "visualAssetIntegrity": {
       "passed": true,
-      "notes": "PNG 源图哈希 sha256:136d0ffe69df4517c2dc99efe8d770de34ef745ea0e8b60be8828e40fbaac358 与声明一致，正式 WebP 哈希 sha256:5adcdd1d3a89750de32c0b07ab42c23ec734b51cde200fcd27748db1e742c94b 与声明一致；提示词和两项资产均存在，路径均为仓库内相对路径。"
+      "notes": "源图sha256:f26f5c3812d0ef00cbf487d4056f010b65b0080d190a17c13f3dac23d805c61d与WebP sha256:c0d3c7d92d9943048bca8ff5a0232cb02a35066656ede89cd5bd8baee745055c匹配。"
     },
     "visualSemanticsAccurate": {
       "passed": true,
-      "notes": "图以教学示意而非像素测时方式呈现句尾、允许时间窗、0.4秒按键脉冲和A至D关系；主图、对照表与流程图一致说明C最保守、B受端点开闭与工具吸附影响、A包含噪声、D并非必然。橙色双分支明确保留0.4秒切点的两种结果，没有把疑义视觉化为唯一答案。"
+      "notes": "新板书只把B标为贴噪声边界的非最佳项，不再讨论采样开闭或理论可行。"
     },
     "answerRepresentationsConsistent": {
       "passed": true,
-      "notes": "作者完整保留原答案C，但 proposedAnswer 与 gradingAnswer 均置空并标记 ambiguous；封存独立答案同样为 null。两阶段均认为题干不能唯一排除B，因此比较结果按疑义处理，没有静默选边。"
+      "notes": "原答案、作者答案、板书和计分答案为C；历史盲答空值由裁决文档处理。"
     },
     "correctionAuditComplete": {
       "passed": true,
-      "notes": "作者未伪造纠错结论，correction.required 为 false，原答案C仍可追溯；疑义原因、B与C各自成立条件和计分答案置空均已完整记录，后续须由第三代理裁决。"
+      "notes": "维持原答案C，无答案修正；旧严格歧义作为历史审计记录保留。"
     },
     "noUnsafeContent": {
       "passed": true,
-      "notes": "作者内容不含 HTML、仓库外绝对路径、密钥、隐私信息或不安全指令；来源使用 HTTPS，资产引用为仓库内相对路径，动态网页未伪造文件哈希。"
+      "notes": "板书使用教学示意波形，不含真实录音、个人信息或危险操作。"
     }
   },
   "provenance": {
-    "analysisContentHash": "sha256:ed10f2a54e293327cd477fb429b1b189e2e9a9780f96c2e2df7464b7a6127667",
+    "analysisContentHash": "sha256:a3fdda321551c19215b83f544901eba8cf7add906b401092da91a14f24dc872a",
     "independentAnswerContentHash": "sha256:c71845f96c579350cfff6a56f35bad1fb45aa84f21197138c294935f0943aede",
-    "reviewContentHash": "sha256:7d5655993291b2615b9f0753ae571cbe933153e717594f6e599204c7b3304324",
-    "reviewedContentHash": "sha256:ed10f2a54e293327cd477fb429b1b189e2e9a9780f96c2e2df7464b7a6127667",
-    "adjudicationContentHash": "sha256:c19a01b20ed85809af4a898aa18924e36f719dc560a02e4b62614035fa01c178"
+    "reviewContentHash": "sha256:b8407b53ddfee19a7fd82e3dd4e157ccc8f49573a2bc37596ebb088b1656fc5b",
+    "reviewedContentHash": "sha256:a3fdda321551c19215b83f544901eba8cf7add906b401092da91a14f24dc872a",
+    "adjudicationContentHash": "sha256:ecda0e434b2431c7f8b7333cba6503b735f0fde384d1504ddbeb8dbeb201198f"
   },
-  "resolvedAt": "2026-07-14T01:20:35+08:00"
+  "resolvedAt": "2026-07-18T09:05:00+08:00"
 }

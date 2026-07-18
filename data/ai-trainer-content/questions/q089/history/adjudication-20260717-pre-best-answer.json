@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 89,
+  "inputContentHash": "sha256:23fb544460b55ef2ecf200f9acc8ffe2c6ec0f241297c5e484fe641c85257da2",
+  "authorAgent": "author:q089-unsupervised-algorithm-boundary-20260716",
+  "reviewerAgent": "reviewer:q089-blind-independent-20260716",
+  "adjudicatorAgent": "adjudicator:q089-cross-paradigm-ambiguity-20260716",
+  "analysisContentHash": "sha256:264864c9530b49d2b40be686172dad3703aee57edb4bdee3432664f4e3077db5",
+  "reviewContentHash": "sha256:2658d9bc2288e462140176af6b9b218203b7dbaad3cda0214fe70d03d485202f",
+  "issueSummary": "锁定输入是单选题，原答案为C；作者在证据核验后停止计分，独立复核者按常见具体算法口径先选D但同时记录C的跨范式不确定性。A密度聚类与B BIRCH都属于标准无监督聚类，D未加限定词的决策树则明确属于监督分类或回归。争议集中在C‘神经网络’：它是跨监督、无监督、半监督和强化学习的模型结构家族，并非与A、B、D同层级的具体算法。第三方需裁定是否能把C静默缩窄为监督神经网络以保留原答案，或把D机械设为唯一答案，还是当前单选题因范围与层级缺失而无法可靠计分。",
+  "competingAnswers": [
+    {
+      "role": "source",
+      "answer": "C",
+      "rationale": "原题库把C神经网络标为参考答案，显然隐含了‘常见监督式神经网络’这一狭义理解；但题面只写模型家族名称，没有给出网络类型、训练数据、标签或目标函数，且D标准决策树同样明确不属于无监督学习。"
+    },
+    {
+      "role": "author",
+      "answer": null,
+      "rationale": "作者确认A、B属于无监督聚类，D明确属于监督学习，并用监督MLP、无监督RBM、半监督编码器和强化学习DQN证明C跨越多种训练范式。作者因此将status设为ambiguous，proposedAnswer和gradingAnswer均置空。"
+    },
+    {
+      "role": "reviewer",
+      "answer": "D",
+      "rationale": "盲审者在未读取作者材料时按标准教材口径选择D，理由是普通决策树依赖带标签样本，而A、B属于无监督聚类；盲审同时明确指出C是可用于监督和无监督任务的宽泛模型结构，因此对原题唯一性保留疑义。"
+    }
+  ],
+  "decision": {
+    "status": "ambiguous",
+    "originalAnswer": "C",
+    "finalAnswer": null,
+    "gradingAnswer": null,
+    "correction": {
+      "required": false,
+      "originalAnswer": "C",
+      "newAnswer": null,
+      "reason": null,
+      "evidenceIds": []
+    },
+    "rationale": "裁决为ambiguous。A密度聚类依据样本密度和连通关系发现簇，B BIRCH通过CF Tree压缩样本并形成子簇，二者都是标准无监督聚类方法，不命中否定式题干。D未加限定词时指普通分类树或回归树，训练需要目标y并据此选择分裂，权威文档明确将其归为监督学习，所以D直接满足‘不属于无监督学习’。C却只写‘神经网络’，它描述参数化网络结构而不是固定训练信号：监督MLP和无监督RBM已经足以证明该家族不能整体归入或排除出无监督学习，半监督编码器与强化学习DQN进一步说明其跨范式范围。若按严格术语把C视为未充分限定的家族，D是最直接的最佳项；若按原题隐含口径把C缩窄为监督神经网络，则C与D同时命中。题面没有授权任何一种缩窄，也把模型家族与具体算法并列，无法据此可靠保留C或机械改成唯一D。因此当前单选题没有稳定唯一答案，finalAnswer与gradingAnswer均置null。原答案失败的原因是题面范围和选项层级不足，不能在未修题时登记一个确定替代答案，correction.required保持false。若要恢复唯一D，应把C改为明确的无监督神经网络，如受限玻尔兹曼机；若要保留C，应把C限定为具体监督神经网络并把D替换为无监督算法，然后重新审定。"
+  },
+  "adjudicationGates": {
+    "agentIdentitySeparated": true,
+    "evidenceSufficient": true,
+    "questionHasUniqueAnswer": false,
+    "correctionAuditComplete": true
+  },
+  "resolvedAt": "2026-07-16T04:16:03.4498152+08:00"
+}

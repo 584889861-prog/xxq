@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 226,
+  "inputContentHash": "sha256:c9dd24a805aaf1ed9d8e14684f74dbf4617b29ad01426cca7cebd7e6b0b0dde8",
+  "authorAgent": "author:q226-dehazing-applications",
+  "reviewerAgent": "reviewer:q226-blind-agent",
+  "reviewedContentHash": "sha256:2159016bf92ab649b6dace32f0040caffd80dc666c125bd90721a3d62c52c4e5",
+  "independentAnswerDocumentHash": "sha256:3473a495c0521f26951c95340bfc3b89c4759d83415c972208681d12d44fd6cf",
+  "independentAnswer": "D",
+  "authorProposedAnswer": "D",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "AI专用题库、作者稿和封存盲答均绑定第226题输入哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "题号、题干、单选题型和四个应用选项已逐项核对。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "作者与封存盲审身份不同，盲审未读取作者分析。"},
+    "optionCoverageComplete": {"passed": true, "notes": "A监控、B遥感、C自动驾驶和D美颜均有具体任务目标和排除理由。"},
+    "terminologyComplete": {"passed": true, "notes": "去雾、大气散射、透射率、遥感和美颜滤镜均含定义、机制、边界与关联知识。"},
+    "evidenceTraceable": {"passed": true, "notes": "IEEE TIP/PubMed证据含来源ID、URL、摘要定位、短摘录、哈希、时间和边界。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "论文摘要同句直接列出autonomous driving、remote sensing和surveillance；D按任务定义排除，未冒充论文原结论。"},
+    "visualConceptBound": {"passed": true, "notes": "有雾/清晰实体、完整散射模型、参数估计、三类应用和美颜边界均与解析绑定。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "源图sha256:ce7b99ac5278befb7d46fe5bb7e1c46250855141c4b9608d27fc119b15def9cd与WebP sha256:3dc3d81de6fe7640d6ba46313e1effd3c6fd7079fc6f7de7e87da65f4c2ea965匹配。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "图片完整显示I=Jt+A(1−t)，含义与t边界不重复；A/B/C绿勾、D红叉和题意均准确。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "原答案、作者答案、封存盲答和计分答案均为D。"},
+    "correctionAuditComplete": {"passed": true, "notes": "维持原答案D，correction.required=false；远程感应按遥感的边界已记录。"},
+    "noUnsafeContent": {"passed": true, "notes": "内容仅含教学知识、论文来源和仓库相对路径，无秘密信息或危险载荷。"}
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "D",
+    "reason": "视频监控、遥感和自动驾驶均是权威论文列举的去雾应用；美颜相机通常处理人像外观而非大气散射，D是稳定不包括项。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-18T04:30:20+08:00"
+}

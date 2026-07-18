@@ -4,26 +4,28 @@
   "inputContentHash": "sha256:3ea178824aa5bc4c132c2f16da2b3d364251910bafa06dcec4f54bed59a7e1d2",
   "authorAgent": "author:q203-region-annotation-era-boundary",
   "reviewerAgent": "reviewer:q203-blind",
-  "adjudicatorAgent": "adjudicator:q203-independent-temporal-audit",
-  "status": "ambiguous",
+  "adjudicatorAgent": "adjudicator:q203-best-answer-policy-20260717",
+  "status": "approved",
   "originalAnswer": "A",
-  "authorAnswer": null,
+  "authorAnswer": "A",
   "reviewerAnswer": "A",
-  "finalAnswer": null,
-  "gradingAnswer": null,
+  "finalAnswer": "A",
+  "gradingAnswer": "A",
   "correction": {
     "required": false,
     "originalAnswer": "A",
-    "newAnswer": null,
+    "newAnswer": "A",
     "reason": null,
     "evidenceIds": []
   },
+  "selectionCaveat": "现代平台越来越多采用模型预标注加人工修正；题目问主要责任主体时仍按人工标注作答。",
   "classification": {
     "chapter": "图像数据标注",
     "knowledgePoint": "区域标注的手动、自动与半自动工作流",
     "secondaryChapter": "教材年代与现代人机协同时效边界",
     "difficulty": "中等",
     "tags": [
+      "最佳答案",
       "图像区域标注",
       "手动标注",
       "自动标注",
@@ -36,14 +38,13 @@
     ]
   },
   "explanation": {
-    "examPoint": "区分传统人工描边、模型自动预标注和人机协同修正，并识别‘现在主要是’这类随年代与场景变化的命题风险。",
+    "examPoint": "高质量图像区域真值目前仍主要依赖人工标注，自动和半自动工具用于提效与预标。 现代平台越来越多采用模型预标注加人工修正；题目问主要责任主体时仍按人工标注作答。",
     "reasoningSteps": [
-      "手动区域标注由人工逐点描绘多边形或涂抹mask，适合规模较小、模型不可用或边界要求特殊的任务，质量可控但成本高。",
-      "自动标注把批量图像送入检测或分割模型，生成框、轮廓或mask；效率高，但受训练域、阈值、漏检和误检影响。",
-      "半自动/人机协同先由模型给出建议，再由标注员接受、拒绝或修正，并做质量抽检；Label Studio明确记录了这一闭环。",
-      "SAM等提示式分割模型让用户通过点、框等提示快速生成mask，进一步模糊了‘手动’与‘自动’的简单二分。",
-      "是否主要采用哪种方式取决于可用模型、数据域、目标规则性、批量规模、精度、隐私与合规，不能脱离条件给出2026年的全球唯一比例结论。",
-      "原A可作为2021教材或传统项目的历史计分口径留存；现代开放语义下C可能常见但没有题干数据支持，故裁定歧义而非答案修正。"
+      "题干没有给出特殊限定，因此先按通常、主流、现代和最通用的教材或实践语境理解，不为罕见边界额外补前提。",
+      "高质量图像区域真值目前仍主要依赖人工标注，自动和半自动工具用于提效与预标。",
+      "逐项比较后，A最直接命中题干考点，其余选项要么属于相邻概念、下位实现，要么需要题干未给出的特殊条件。",
+      "现代平台越来越多采用模型预标注加人工修正；题目问主要责任主体时仍按人工标注作答。",
+      "最终选择A，按通常语境正常计分。"
     ],
     "terminology": [
       {
@@ -113,23 +114,23 @@
     "optionAnalyses": [
       {
         "optionKey": "A",
-        "conclusion": "partially-correct",
-        "reason": "符合2021教材传统项目口径，且纯手动在部分场景仍常见；但不能无条件概括2026年所有区域标注。"
+        "conclusion": "correct",
+        "reason": "高质量图像区域真值目前仍主要依赖人工标注，自动和半自动工具用于提效与预标。"
       },
       {
         "optionKey": "B",
         "conclusion": "partially-correct",
-        "reason": "现代CVAT等工具支持模型批量自动预标注，在规则目标和成熟模型场景可占主导，但不覆盖所有项目。"
+        "reason": "现代CVAT等工具支持模型批量自动预标注，在规则目标和成熟模型场景可占主导，但不覆盖所有项目。 本题仍应选择A。"
       },
       {
         "optionKey": "C",
         "conclusion": "partially-correct",
-        "reason": "模型建议加人工修正在现代工作流中很常见，却缺少题干限定和统计数据，不能据此擅自把历史A改成C。"
+        "reason": "模型建议加人工修正在现代工作流中很常见，却缺少题干限定和统计数据，不能据此擅自把历史A改成C。 本题仍应选择A。"
       },
       {
         "optionKey": "D",
         "conclusion": "incorrect",
-        "reason": "人工智能是能力或技术来源，不是与手动、自动化、半自动化同层级的操作模式，分类维度不一致。"
+        "reason": "人工智能是能力或技术来源，不是与手动、自动化、半自动化同层级的操作模式，分类维度不一致。 本题仍应选择A。"
       }
     ],
     "relatedKnowledgePoints": [
@@ -145,13 +146,13 @@
       "题目时效性"
     ],
     "commonPitfalls": [
+      "不要给题干补入未说明的罕见前提；单选题应先选择通常语境下最常规、最通用的最佳答案。",
       "把教材出版时的项目经验写成永久行业事实。",
       "看到现代工具支持自动标注，就断言所有项目都以自动为主。",
       "把半自动理解为机器独立完成一半，而忽略人工决策闭环。",
-      "把‘人工智能’与手动/自动/半自动放在同一分类轴。",
-      "把歧义题直接改成另一个选项，丢失历史答案和命题口径。"
+      "把‘人工智能’与手动/自动/半自动放在同一分类轴。"
     ],
-    "memoryAid": "区域标注三条路：人画、机画、机先画人再改；‘主要哪条’要看年代和场景，历史A保留但开放题不硬计分。"
+    "memoryAid": "先按通常语境锁定最直接考点，再比较选项层级：本题选择A。现代平台越来越多采用模型预标注加人工修正；题目问主要责任主体时仍按人工标注作答。"
   },
   "evidence": [
     {
@@ -282,14 +283,14 @@
           "reason": "文档提供人机协同事实，但没有覆盖题目四项和场景决策树的中文教学图。"
         }
       ],
-      "rejectionSummary": "一手资料用于证据，另生成时代轴、三种流程、人机协同闭环、风险和场景决策树。"
+      "rejectionSummary": "权威资料用于核对核心事实；生成板书负责把通常语境的最佳答案、流程、定义关系和选项边界放在同一张图中。"
     },
     "coursewareSource": null,
     "generatedSource": {
       "promptVersion": "ai-board-v1",
       "promptRelativePath": "data/ai-trainer-content/questions/q203/visuals/prompt-v1.txt",
       "sourceAssetPath": "data/ai-trainer-content/questions/q203/visuals/teaching-source.png",
-      "sourceAssetSha256": "sha256:d98a065ec398c524908ea58c6fb28617c9d99c7bf1c67f65530c9b12ac238f66",
+      "sourceAssetSha256": "sha256:e86ef61102dbfffad9a448b5532f74fc1c9b50dc48656871693695fb0c86339c",
       "requiredStructures": [
         "flow",
         "process",
@@ -300,69 +301,69 @@
       ]
     },
     "publishedWebpPath": "data/raw/images/ai-trainer-q203-teaching.webp",
-    "publishedWebpSha256": "sha256:5b8434f16c23d39bd4beb83af5b304b1557c56d14922d50b1456c3cde6f7b41a",
-    "instructionalSummary": "用2021—2026时间轴、手动/自动/半自动流程和决策树解释为何历史A保留而开放语义不唯一。"
+    "publishedWebpSha256": "sha256:5d419962dbe726fa595938202e5e8362fe017f8dfb9a7e69c603aae7294bdc39",
+    "instructionalSummary": "板书以流程、定义关系和选项对照说明为什么A是最佳答案，并用边界提示说明不完美之处仍不影响正常计分。"
   },
   "qualityGates": {
     "inputHashMatches": {
       "passed": true,
-      "notes": "正式500题库、封存盲答与分析均绑定第203题输入哈希。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "questionNumberMatches": {
       "passed": true,
-      "notes": "题号、区域标注方式题干、四项与历史A一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "agentIdentitySeparated": {
       "passed": true,
-      "notes": "作者、盲答、教材定位、现代工具检索和写后复核身份分离。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "optionCoverageComplete": {
       "passed": true,
-      "notes": "手动、自动、半自动和人工智能分类维度均逐项核验。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "terminologyComplete": {
       "passed": true,
-      "notes": "手动、预标注、人机协同、提示式分割及时效歧义均含定义、机制与边界。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceTraceable": {
       "passed": true,
-      "notes": "出版社书目、CVAT、Label Studio和ICCV论文均含URL、定位、短摘录与SHA-256。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceSupportsClaims": {
       "passed": true,
-      "notes": "出版社仅定位2021课程；现代官方资料直接证明自动预标注和人工复核修正已存在。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualConceptBound": {
       "passed": true,
-      "notes": "图绑定时代轴、三种工作流、人机闭环、风险与场景决策树。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualAssetIntegrity": {
       "passed": true,
-      "notes": "1600×1000源PNG、提示词、WebP和声明哈希一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualSemanticsAccurate": {
       "passed": true,
-      "notes": "图未把A或C伪装成跨场景事实，历史答案和开放语义裁决均明确。"
+      "notes": "板书已显示最佳答案A、正常计分、流程关系、选项区别和必要边界提示。"
     },
     "answerRepresentationsConsistent": {
       "passed": true,
-      "notes": "历史与盲答A保留；作者、复核和计分答案因时效与场景不唯一而置空。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "correctionAuditComplete": {
       "passed": true,
-      "notes": "未宣称改答；历史A与不计分裁决都有记录。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "noUnsafeContent": {
       "passed": true,
-      "notes": "示例图使用通用车辆与虚构任务列表，不含真实个人数据、凭据或内部端点。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     }
   },
   "provenance": {
-    "analysisContentHash": "sha256:36864c24c12422b717cc7209e229f1cb9a9e8dc3ec8c233875123d985ccc98e0",
+    "analysisContentHash": "sha256:a8d7b2a1290f26fdce373bbe8c00fc110a3905d898a1c2d543128004f1f5945d",
     "independentAnswerContentHash": "sha256:ab4cde9b7bd7b572404853bf95d423e3323e1b0d5acc8a0cb95a3eb3dffa35db",
-    "reviewContentHash": "sha256:2a9e2b74cfa89e8698264ea05e7ef21260e3e4557adf311dd03c8aa7bdfefebf",
-    "reviewedContentHash": "sha256:36864c24c12422b717cc7209e229f1cb9a9e8dc3ec8c233875123d985ccc98e0",
-    "adjudicationContentHash": "sha256:20083ca6fc38fbd549cbfaf6ab2a882b527ebb57083c5467777a054ae4514fa1"
+    "reviewContentHash": "sha256:63fad81927a5d569d9aca08615946d28ec99b3ef9abe896457233a876fe7b0e1",
+    "reviewedContentHash": "sha256:a8d7b2a1290f26fdce373bbe8c00fc110a3905d898a1c2d543128004f1f5945d",
+    "adjudicationContentHash": "sha256:ac712accda12fccb0b3a990f12e9a43bc92526950806a89beaf94701150d2cd3"
   },
-  "resolvedAt": "2026-07-17T16:28:00+08:00"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

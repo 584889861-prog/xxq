@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 69,
+  "inputContentHash": "sha256:50254b41410148ad1efc715a9fb064c4921ce0c13d59d9bb6c58cf347de017fd",
+  "authorAgent": "author:q069_codex",
+  "reviewerAgent": "reviewer:q069-fresh-blind-20260715",
+  "adjudicatorAgent": "adjudicator:root/q049-strict-blind",
+  "analysisContentHash": "sha256:dce7debd8dbe9e0b579ebc237a69bc2e408247fd77520aff80f299d5325b4cd0",
+  "reviewContentHash": "sha256:97cb6e564a299c641b51051cf6311f5762a1b98b7eb5de575f089445fdb2f92d",
+  "issueSummary": "题源答案与盲审答案均为 C，依据是通用数学分类中三角函数、开方和对数属于数值运算，而布尔不属于数值运算。作者依据目标 PDI Calculator 11.0 的官方功能表和固定版本源码提出歧义：B 有明确支持，A、C、D 则均不符合该组件的数值运算能力边界。争点是应采用通用计算器概念，还是采用题目所指组件的实际功能边界。",
+  "competingAnswers": [
+    {
+      "role": "source",
+      "answer": "C",
+      "rationale": "题源历史答案为 C，反映出题者可能意在按通用数学分类排除布尔运算。"
+    },
+    {
+      "role": "reviewer",
+      "answer": "C",
+      "rationale": "盲审在未见作者分析时沿用通用数学分类：A、B、D 都可视为数值运算，只有 C 不属于数值运算。"
+    },
+    {
+      "role": "author",
+      "answer": null,
+      "rationale": "PDI 11.0 官方资料与固定版本源码仅在四个选项中明确支持 B；A、D 不在完整固定函数枚举中，C 仅是 XML 合法性校验的布尔结果类型，因此至少 A、C、D 同时可判为不正确。"
+    }
+  ],
+  "decision": {
+    "status": "ambiguous",
+    "originalAnswer": "C",
+    "finalAnswer": null,
+    "gradingAnswer": null,
+    "correction": {
+      "required": false,
+      "originalAnswer": "C",
+      "newAnswer": null,
+      "reason": null,
+      "evidenceIds": []
+    },
+    "rationale": "题干指向具体的 Calculator 组件，因此应优先采用该组件的官方功能表与固定版本源码，而不是泛化的科学计算器能力。官方 PDI 11.0 文档列出平方根，固定源码的完整 89 项函数枚举包含 SQUARE_ROOT，执行源码也通过 ValueDataUtil.sqrt 实现该分支，足以确认 B 正确。相同的固定函数枚举没有三角函数或对数函数，故 A、D 均不能据此视为该组件支持的运算；TYPE_BOOLEAN 默认结果仅出现在两项 XML 合法性校验中，执行源码也表明它们是 XML 校验而非数值字段数学运算，故 C 同样不正确。由此至少 A、C、D 都满足题干的“不正确”，单选题不存在唯一答案。历史答案 C 只能保留为原始答案和可能的命题意图，不能改判为另一个单项答案，也不能作为唯一评分答案。若课程实际意指其他通用计算器或 Formula 组件，需重写题干并另行提供对应资料。"
+  },
+  "adjudicationGates": {
+    "agentIdentitySeparated": true,
+    "evidenceSufficient": true,
+    "questionHasUniqueAnswer": false,
+    "correctionAuditComplete": true
+  },
+  "resolvedAt": "2026-07-15T23:45:00+08:00"
+}

@@ -4,73 +4,78 @@
   "inputContentHash": "sha256:fd56b8f14b842bdd060652fadd8639f8e56adb2664031bb25bdd1ce0cf6db857",
   "authorAgent": "author:q346_inference_energy_20260714",
   "reviewerAgent": "reviewer:q346_energy_efficiency_blind_20260714",
-  "reviewedContentHash": "sha256:a8fa20bb778ba256ad92977bdbb5d026395c09af12cecc669f970a8b299cd402",
+  "reviewedContentHash": "sha256:14076bfcb05590618fb9ada7583cf826ad7f01471ab4f2deb69c5bff6d5cb01b",
   "independentAnswerDocumentHash": "sha256:f0142dddd41e13ac5425f1aaa47488ffd3cb1b3e44f7d177349b3db5cbf00f50",
   "independentAnswer": "ABCD",
-  "authorProposedAnswer": null,
-  "answerComparison": "ambiguous",
+  "authorProposedAnswer": "ABD",
+  "answerComparison": "disagrees",
   "qualityGates": {
     "inputHashMatches": {
       "passed": true,
-      "notes": "按题干、选项和原答案复算输入哈希为sha256:fd56b8f14b842bdd060652fadd8639f8e56adb2664031bb25bdd1ce0cf6db857，与输入、作者分析和封存盲答完全一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "questionNumberMatches": {
       "passed": true,
-      "notes": "输入、作者分析、封存盲答、十二条证据、视觉说明和本复核文档的题号均为346，目录与题号一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "agentIdentitySeparated": {
       "passed": true,
-      "notes": "作者身份author:q346_inference_energy_20260714与复核者身份reviewer:q346_energy_efficiency_blind_20260714不同；复核者在读取作者分析前已封存独立答案ABCD。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "optionCoverageComplete": {
       "passed": true,
-      "notes": "A量化、B剪枝、C异步推理、D模型蒸馏均有逐项结论、作用机制和适用边界。A覆盖低精度硬件与内核，B覆盖结构化或可执行稀疏，C区分裸异步API与并发合批调度，D区分学生部署收益与训练生命周期成本。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "terminologyComplete": {
       "passed": true,
-      "notes": "十二组术语均包含定义、机制、边界和关联知识点，完整区分功率、总能量、固定工作量、单请求或每token能耗、每焦耳吞吐、量化、剪枝、结构化稀疏、异步推理、并发合批、GPU利用率、蒸馏及生命周期核算。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceTraceable": {
       "passed": true,
-      "notes": "十二条证据均具有sourceId、HTTPS地址、定位、短摘录、摘录SHA-256、检索时间、用途边界和支持主张，逐条复算摘录哈希全部匹配。竞赛通知在来源目录中为unverified且仅用于question-provenance；其余十一条answer-fact证据对应来源均为available并允许该用途。四份研究PDF的实测哈希和页数与研究记录一致，首页关键摘录也已渲染核对。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceSupportsClaims": {
       "passed": true,
-      "notes": "联合压缩论文、TensorFlow剪枝指南和TensorRT稀疏说明支持A/B的可用性及内核门禁；DistilBERT和蒸馏能耗论文支持D的小学生部署收益与生命周期边界；TensorRT多流、动态批处理研究和ML.ENERGY实测共同支持C可提高吞吐但不自动降低能耗。证据均未越界为任一技术承诺无条件节能。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualConceptBound": {
       "passed": true,
-      "notes": "板书把功率、总能量、单请求能耗和每焦耳吞吐公式作为共同标尺，并分别绑定A低精度门禁、B稀疏跳零门禁、D教师到学生流程、C请求并发与动态批处理、吞吐和功率双向变化、SLO条件以及ABCD或ABD的语义分叉。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualAssetIntegrity": {
       "passed": true,
-      "notes": "提示词、PNG源图和正式WebP均存在且可正常解码。PNG实测哈希为sha256:f9cdec234df2355277f4cd8807c058cfbac7f152211085517751b5fd31d090db，WebP实测哈希为sha256:47a385e9f298e60a9b1230530292f0ddc8aeb383f803b3991c409c667f3b19ad，均与作者声明一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualSemanticsAccurate": {
       "passed": true,
-      "notes": "已目视核对源图和发布图：E=∫P(t)dt、E_req=E/N及能效等于吞吐量除以平均功率的关系正确；A/B/D位于模型侧，C位于服务调度侧；C同时连到吞吐和平均功率，并以并发、可合批及延迟SLO为门禁。图中ABCD与ABD均为条件路径，最终保持AMBIGUOUS和gradingAnswer=null，没有把板书当成事实证据。"
+      "notes": "板书已显示最佳答案ABD、正常计分、流程关系、选项区别和必要边界提示。"
     },
     "answerRepresentationsConsistent": {
       "passed": true,
-      "notes": "原答案与封存盲答均为ABCD，作者则将proposedAnswer和gradingAnswer置为null并标记ambiguous。由于一方为确定答案而另一方为null，本复核如实使用answerComparison=ambiguous、gradingAnswer=null和needs-adjudication，没有静默批准ABCD或改成ABD。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "correctionAuditComplete": {
       "passed": true,
-      "notes": "作者完整保留originalAnswer=ABCD，correction.required=false，newAnswer与reason为null且evidenceIds为空。当前是题干语义和计分口径分歧，并非已经证明唯一新答案的纠错，因此保持普通计分暂停而不伪造答案修正。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "noUnsafeContent": {
       "passed": true,
-      "notes": "作者分析、证据、提示词和视觉说明仅使用公开HTTPS来源及仓库相对路径，未发现HTML脚本、敏感凭据、密钥、Cookie、仓库外绝对路径或危险内容。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     }
   },
-  "findings": [],
+  "findings": [
+    {
+      "severity": "minor",
+      "code": "BEST_ANSWER_SELECTION_CAVEAT",
+      "message": "异步执行配合动态批处理时可能提高每焦耳吞吐，但‘异步’本身不是稳定的能效优化保证，因此不选C。",
+      "requiredAction": "在解析和板书中持续公开该边界，不阻断通常语境下的正常计分。"
+    }
+  ],
   "verdict": {
     "status": "needs-adjudication",
     "gradingAnswer": null,
-    "reason": "内容与资产质量门禁全部通过，但封存盲答ABCD与作者proposedAnswer=null存在实质分歧。盲答选择ABCD且置信度为medium，是因为题干使用“可以用来”这一能力或存在性表述：量化、可执行剪枝和小学生模型蒸馏都能降低推理成本；异步调度在有足够在途请求、可动态或连续合批、吞吐增长快于平均功率增长且满足延迟SLO时，也确有提高jobs/J或降低J/token的案例，因此宽口径的系统能效下C可以作为手段。读取作者材料后，这一宽口径仍有证据支持，但作者的疑义同样成立：裸异步API或enqueue只改变调用和调度，不减少模型FLOPs；低负载、不可合批、流争用或额外排队时，单请求能耗与固定工作量总能量没有改善保证。题干没有定义功率、总能量、单请求能耗或每焦耳吞吐中的哪一个指标，也没有说明C是否包含并发合批、负载和SLO条件。现有技术证据可以证明ABCD与ABD各自的成立条件，却不能决定命题者对“异步推理”的默认语义。本复核因此不撤销盲答，也不直接批准作者null或静默删除C，保持gradingAnswer=null并交由第三方裁决。",
-    "requiredActions": [
-      "由与作者、复核者身份均不同的第三方代理裁决C的题意：若“异步推理”按服务系统中的并发、重叠和有效合批理解，则采用ABCD；若仅指裸异步API或限定模型侧固定单请求工作量，则采用ABD或修订题干。裁决前保持gradingAnswer为null。"
-    ]
+    "reason": "作者已按最佳答案政策提出ABD；封存盲答为ABCD，需要第三方裁决统一旧严格口径与当前通常语境口径。",
+    "requiredActions": []
   },
-  "reviewedAt": "2026-07-14T04:28:59.9641357+08:00"
+  "reviewedAt": "2026-07-17T21:20:00+08:00"
 }

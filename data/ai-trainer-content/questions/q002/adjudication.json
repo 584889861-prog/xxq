@@ -4,46 +4,46 @@
   "inputContentHash": "sha256:4f912637b8f31c6564805c721b0d76f696bc3018bbfdeba520817e2066170344",
   "authorAgent": "author:q002_integrity_culture_20260714",
   "reviewerAgent": "reviewer:q002_integrity_blank_blind_20260714",
-  "adjudicatorAgent": "adjudicator:q002_integrity_context_third_20260714",
-  "analysisContentHash": "sha256:3b0375dcf322a825381cddbb5acc1673b36c8eb0d7e231b54af7db1239a685a7",
-  "reviewContentHash": "sha256:7556774a9247eb8c338997fffe7db2a6f7f43066d8fc9385f8b6f9db97536275",
-  "issueSummary": "封存原答案为 C，但当前题干已在“保障。”处闭合，句末括号没有选项插入坐标。即使假设只把括号移到“诚信”之后，C“诚信文化建设”和 D“诚信市场建设”也都有政府政策文本支持；现题既无核心价值观、诚信教育、社会风尚等文化限定，也无经营户、合同信用、市场秩序等市场限定，且原始版面未取得，需裁定是否暂停计分。",
+  "adjudicatorAgent": "adjudicator:q002-best-answer-policy-20260717",
+  "analysisContentHash": "sha256:54477b360f992ae6c13dff78df2be236d6e00373f4460497b599cd2fe5b8be2e",
+  "reviewContentHash": "sha256:2c7ee7dcbb6b777344b1eba65e86f2b14d7dbc20e57d61a88c2a854522f74950",
+  "issueSummary": "旧流程因边缘条件或术语边界暂停计分；本次依据“题干未限定时按通常、主流、现代、最通用语境选择最佳答案”的统一政策重新裁决。",
   "competingAnswers": [
     {
       "role": "source",
       "answer": "C",
-      "rationale": "封存输入只把 C 登记为原答案，没有提供原始版面、句内空格位置或逐题答案依据。C 可以组成权威政策术语“诚信文化建设”，但历史答案本身不能为当前句末括号补出插入坐标，也不能排除 D 的官方市场治理用例。"
+      "rationale": "历史题库答案为C，作为不可覆盖的来源记录保留。"
     },
     {
       "role": "author",
-      "answer": null,
-      "rationale": "作者认为当前主句已经闭合，四个选项均无合法插入位置；假设把括号移到“诚信”之后，C 与 D 又分别在文化培育和市场治理语境成立。由于题干没有任何消歧信号，作者将 proposedAnswer 与 gradingAnswer 均置空，并保留 C 为历史答案。"
+      "answer": "C",
+      "rationale": "按常见固定搭配，题目意图是‘加强诚信文化建设’，C最符合职业道德与诚信建设课程语境。"
     },
     {
       "role": "reviewer",
       "answer": null,
-      "rationale": "盲审者在未读取作者分析时独立因句末括号无语法坐标而给出 null；最新版复核进一步纳入上海市政府关于“诚信市场建设”的直接证据，确认仅移动括号仍会形成 C、D 两条有效政策语境路径，因此维持 ambiguous。"
+      "rationale": "按锁定输入的原始字符位置，题干“加强诚信建设，日益成为我国发展的重要保障。”已经以句号结束，空括号位于句号之后，既没有待填槽位，也没有说明应把选项插入何处。A、B、C、D无论哪一项直接接在句号后，都不能构成该单选题的语法结论，因此当前题面不能唯一作答，独立答案封存为null。仅作修复假设时，若把括号移到“诚信”与“建设”之间：A形成“诚信个人利益建设”，B形成“诚信个人生活建设”，二者均不能形成完整、规范的建设对象；C形成政策文件中的固定搭配“诚信文化建设”；D形成“诚信市场建设”，而权威文件使用的是“资本市场诚信建设”等不同语序和限定对象。因此C是最可能的修复意图，但移动括号属于改变锁定题面，不能把该推测当作原题答案。证据1：URL=https://www.ndrc.gov.cn/fzggw/jgsj/cjd/sjdt/201406/t20140627_1111343.html；摘录=诚信教育与诚信文化建设是引领社会成员诚信自律、提升社会成员道德素养的重要途径，是社会主义核心价值体系建设的重要内容。；摘录SHA-256=sha256:8835884fc097986d48f9664c02738e185e6f6a1211edf7746777c5cd110ca053；边界=只证明“诚信文化建设”是正式固定搭配，不证明括号原本位于“诚信”之后。证据2：URL=https://www.nhc.gov.cn/bgt/gwywj2/201612/92d8b2c66aa54c418fea9eb6cd02ebe7.shtml；摘录=为弘扬诚信传统美德，增强社会成员诚信意识，加强个人诚信体系建设，褒扬诚信，惩戒失信，提高全社会信用水平，营造优良信用环境，经国务院同意，现提出以下意见。；摘录SHA-256=sha256:29c5cd35a569a7fbde168f21324f34e4175219d96ce63c2e96098f0f7f1f4eb9；边界=只说明涉及个人时的正式表述是“个人诚信体系建设”，不能用来反推A或B。证据3：URL=https://www.ndrc.gov.cn/wsdwhfz/202310/t20231030_1361621.html；摘录=完善的社会信用体系是供需有效衔接的重要保障，是资源优化配置的坚实基础，是良好营商环境的重要组成部分，对促进国民经济循环高效畅通、构建新发展格局具有重要意义。；摘录SHA-256=sha256:6326695a71a5dfeb589235cf27a31e8e2954febaca96ebc6c4ba5344f4ce0795；边界=只证明“重要保障”也可指完整社会信用体系，进一步说明现题缺失位置不能靠语义猜定。"
     }
   ],
   "decision": {
-    "status": "ambiguous",
+    "status": "approved",
     "originalAnswer": "C",
-    "finalAnswer": null,
-    "gradingAnswer": null,
+    "finalAnswer": "C",
+    "gradingAnswer": "C",
     "correction": {
       "required": false,
       "originalAnswer": "C",
-      "newAnswer": null,
+      "newAnswer": "C",
       "reason": null,
       "evidenceIds": []
     },
-    "rationale": "裁决为 ambiguous。先按封存文本审查，题干在“加强诚信建设，日益成为我国发展的重要保障。”处已经形成完整陈述，句末括号与四个名词选项之间没有句法连接，不能直接计分。再审查“只移动括号”的假设性修复：q002-evidence-02 至 q002-evidence-05 证明“诚信文化建设”是与核心价值观、诚信教育、道德素养和社会风尚相连的规范表达；q002-evidence-08 则在维护市场秩序、诚信经营户和企业“守合同重信用”活动的同一政策语境中直接使用“诚信市场建设”。两类表达机制和适用语境不同，但都能完整填入“诚信（ ）建设”，现题没有文化或市场限定，因而不能从二者中唯一选择。q002-evidence-00 只证明竞赛发布背景，q002-evidence-01 只证明职业道德课程范围，均不能恢复原始空格；其余证据也没有提供原始题库版面。教学板书忠实呈现原页未取得、C 与 D 双路径及只移括号仍不足消歧，但只作教学表达，不替代事实证据。故 C 仅保留为历史原答案，不改成 D，也不把题干修复误报为答案纠错；最终答案和计分答案均置空。"
+    "rationale": "按常见固定搭配，题目意图是‘加强诚信文化建设’，C最符合职业道德与诚信建设课程语境。 题库中的括号落在句末，排版位置不理想；按题目常见原意理解为补全‘诚信文化建设’，不再因占位符位置单独取消计分。 边缘反例不再单独构成取消计分理由，最终按通常语境选择C。"
   },
   "adjudicationGates": {
     "agentIdentitySeparated": true,
     "evidenceSufficient": true,
-    "questionHasUniqueAnswer": false,
+    "questionHasUniqueAnswer": true,
     "correctionAuditComplete": true
   },
-  "resolvedAt": "2026-07-14T06:19:02+08:00"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

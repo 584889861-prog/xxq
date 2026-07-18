@@ -1,0 +1,229 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 135,
+  "inputContentHash": "sha256:2a3a260e1cd769053ad373f713e9d1957bf2bf7db609ec2f2877d18b922f3a70",
+  "authorAgent": "author:q135-content-20260716",
+  "classification": {
+    "chapter": "数据预处理与特征工程",
+    "knowledgePoint": "数值变换与类别编码边界",
+    "secondaryChapter": null,
+    "difficulty": "中等",
+    "tags": ["标准化", "离散化", "函数变换", "独热编码", "歧义判定"]
+  },
+  "answerDecision": {
+    "originalAnswer": "C",
+    "proposedAnswer": null,
+    "gradingAnswer": null,
+    "status": "ambiguous",
+    "reason": "标准化、离散化、函数转换和独热编码均是现代机器学习预处理中的常见方法。若‘数据变换’狭义指连续数值变换，则A/B/C同组而D为类别编码异类；若按广义预处理则四者都常见。题干未定义范围及‘常见’频率口径，无法唯一判定C。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "C",
+      "newAnswer": null,
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "四种方法都可出现在现代预处理工具链；分类边界取决于题干是否限定数值变换。",
+    "reasoningSteps": [
+      "StandardScaler移除均值并缩放到单位方差。",
+      "离散化把连续数据分到区间，KBinsDiscretizer可输出序数或独热稀疏矩阵。",
+      "FunctionTransformer接受任意可调用函数，官方示例用途包括log等无状态变换。",
+      "OneHotEncoder把离散类别编码为每类一个二进制列，默认可返回稀疏矩阵。",
+      "因此A-D均‘常见’在广义预处理语境成立；狭义数值变换仅A/B/C，D是类别编码。",
+      "未定义术语范围和频率标准时，原答案C不能排他，判ambiguous/null。"
+    ],
+    "terminology": [
+      {
+        "term": "标准化",
+        "definition": "移除均值并按标准差缩放特征。",
+        "mechanism": "z=(x-均值)/标准差。",
+        "boundary": "标准差为零时需特殊处理，不改变物理含义。",
+        "relatedConcepts": ["StandardScaler", "尺度"]
+      },
+      {
+        "term": "离散化",
+        "definition": "将连续值划分为有限区间。",
+        "mechanism": "按uniform、quantile或kmeans切分bin。",
+        "boundary": "切分会损失连续精度，编码方式可为ordinal或onehot。",
+        "relatedConcepts": ["KBinsDiscretizer", "分箱"]
+      },
+      {
+        "term": "函数变换",
+        "definition": "使用可调用函数逐元素或按规则映射特征。",
+        "mechanism": "FunctionTransformer转发X给用户函数，如log1p。",
+        "boundary": "需处理定义域、可逆性及异常值。",
+        "relatedConcepts": ["FunctionTransformer", "log", "Box-Cox"]
+      },
+      {
+        "term": "独热编码",
+        "definition": "为每个类别建立二进制指示列。",
+        "mechanism": "类别绿映射[0,1,0]；sparse_output默认true。",
+        "boundary": "高基数导致维度膨胀和稀疏；handle_unknown默认error，需配置未知类别策略。",
+        "relatedConcepts": ["OneHotEncoder", "sparse", "high cardinality"]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "partially-correct",
+        "reason": "标准化是常见数值预处理，但不能据此唯一支持C。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "partially-correct",
+        "reason": "离散化是常见连续特征变换，与A/C同属狭义数值变换。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "partially-correct",
+        "reason": "函数转换由FunctionTransformer等正规支持，确属常见；但题干缺少频率和范围定义。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "partially-correct",
+        "reason": "独热编码是常见类别特征编码；狭义数值变换分类中它是异类，广义预处理则同样常见。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "StandardScaler",
+      "KBinsDiscretizer",
+      "FunctionTransformer",
+      "OneHotEncoder",
+      "稀疏矩阵与高基数",
+      "未知类别处理"
+    ],
+    "commonPitfalls": [
+      "把函数转换误判为罕见方法",
+      "把类别编码与数值变换混为同一狭义类别",
+      "忽略独热高基数导致维度膨胀",
+      "OneHotEncoder未知类别默认报错",
+      "把稀疏输出误认为稠密向量"
+    ],
+    "memoryAid": "A/B/C是连续数值变换，D是类别编码；广义现代预处理四者皆常见，未限定口径就判歧义。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q135-evidence-01",
+      "sourceId": "sklearn-preprocessing-api",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/api/sklearn.preprocessing.html",
+      "locator": {
+        "kind": "web-fragment",
+        "sectionTitle": "sklearn.preprocessing",
+        "pageNumber": null
+      },
+      "excerpt": "FunctionTransformer constructs a transformer from an arbitrary callable; KBinsDiscretizer bins continuous data into intervals; OneHotEncoder encodes categorical features as a one-hot numeric array; StandardScaler standardizes by removing the mean and scaling to unit variance.",
+      "excerptSha256": "sha256:be96224f33ab6cf1a035819c7f7d8a666363fa7da9fa3aa32eb0eb23aaedefec",
+      "sourceArtifactSha256": "sha256:b8b414f4fcb556d77dc524f85ec3554b847c2456a132f6be76bf99e405cfa39d",
+      "localRelativePath": "data/ai-trainer-content/questions/q135/evidence/sklearn-preprocessing.txt",
+      "retrievedAt": "2026-07-16T16:30:00+08:00",
+      "usageBoundary": "官方API并列列出四种预处理工具，支持四者均属现代工具链常见方法。",
+      "supportsClaims": ["A-D均有官方预处理组件"]
+    },
+    {
+      "evidenceId": "q135-evidence-02",
+      "sourceId": "sklearn-functiontransformer",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.FunctionTransformer.html",
+      "locator": {
+        "kind": "web-fragment",
+        "sectionTitle": "FunctionTransformer",
+        "pageNumber": null
+      },
+      "excerpt": "A FunctionTransformer forwards its X arguments to a user-defined function and is useful for stateless transformations such as taking the log of frequencies and doing custom scaling.",
+      "excerptSha256": "sha256:3a1ac1081fe546eebf09ef71c7ef7f650cf5f41208f143561dd28dc387e7157e",
+      "sourceArtifactSha256": "sha256:b8b414f4fcb556d77dc524f85ec3554b847c2456a132f6be76bf99e405cfa39d",
+      "localRelativePath": "data/ai-trainer-content/questions/q135/evidence/sklearn-preprocessing.txt",
+      "retrievedAt": "2026-07-16T16:30:00+08:00",
+      "usageBoundary": "支持函数转换及log等用途是正规预处理。",
+      "supportsClaims": ["函数转换并非罕见"]
+    },
+    {
+      "evidenceId": "q135-evidence-03",
+      "sourceId": "sklearn-onehotencoder",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.OneHotEncoder.html",
+      "locator": {
+        "kind": "web-fragment",
+        "sectionTitle": "OneHotEncoder",
+        "pageNumber": null
+      },
+      "excerpt": "One-hot encoding creates a binary column for each category and returns a sparse matrix or dense array depending on sparse_output; handle_unknown defaults to error.",
+      "excerptSha256": "sha256:ddb2b581a65e144348b152298e42b5b5c427a19aaefb38624cbe51198e1bfa80",
+      "sourceArtifactSha256": "sha256:b8b414f4fcb556d77dc524f85ec3554b847c2456a132f6be76bf99e405cfa39d",
+      "localRelativePath": "data/ai-trainer-content/questions/q135/evidence/sklearn-preprocessing.txt",
+      "retrievedAt": "2026-07-16T16:30:00+08:00",
+      "usageBoundary": "支持独热编码稀疏/稠密输出及未知类别边界。",
+      "supportsClaims": ["稀疏输出", "高基数风险", "未知类别需配置"]
+    },
+    {
+      "evidenceId": "q135-evidence-04",
+      "sourceId": "sklearn-kbinsdiscretizer",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.KBinsDiscretizer.html",
+      "locator": {
+        "kind": "web-fragment",
+        "sectionTitle": "KBinsDiscretizer",
+        "pageNumber": null
+      },
+      "excerpt": "Bin continuous data into intervals; onehot returns a sparse matrix, onehot-dense a dense array, and ordinal returns the bin identifier as an integer.",
+      "excerptSha256": "sha256:ca3a2fcdecec1fba47d2da515fa46d566758721ce5b95cc2da123e5e8137fcc8",
+      "sourceArtifactSha256": "sha256:b8b414f4fcb556d77dc524f85ec3554b847c2456a132f6be76bf99e405cfa39d",
+      "localRelativePath": "data/ai-trainer-content/questions/q135/evidence/sklearn-preprocessing.txt",
+      "retrievedAt": "2026-07-16T16:30:00+08:00",
+      "usageBoundary": "支持离散化流程与编码输出差异。",
+      "supportsClaims": ["离散化是连续特征变换"]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "四种预处理流程",
+        "teachingPurpose": "并列展示A-D从原始特征到输出向量。",
+        "visualElement": "左侧数值/类别输入，中央四条带箭头分支。"
+      },
+      {
+        "concept": "狭义与广义边界",
+        "teachingPurpose": "说明D在狭义数值变换中异类但广义预处理中同属常见。",
+        "visualElement": "两层分类框及红色歧义结论卡。"
+      },
+      {
+        "concept": "独热稀疏与高基数",
+        "teachingPurpose": "提示输出维度和未知类别边界。",
+        "visualElement": "[0,1,0]示例与稀疏矩阵标注。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://scikit-learn.org/stable/api/sklearn.preprocessing.html",
+          "decision": "selected",
+          "reason": "官方API总览四类方法。"
+        }
+      ],
+      "rejectionSummary": "使用已准备教学图，未采用外部图片。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "q135-preprocessing-boundaries-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q135/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q135/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:331b97e83b1e990166d7882efb1a3209ec5e84d8413cec0f7b72eede5dd89a0c",
+      "requiredStructures": [
+        "comparison",
+        "process",
+        "entities",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q135-teaching.webp",
+    "publishedWebpSha256": "sha256:d268a932c6b79eff58303d0f2539fc8aae738ee8fc10693f6105386832df74b8",
+    "instructionalSummary": "图示四条真实预处理流程及狭义/广义分类边界，突出函数转换正规性、独热稀疏高基数与题干歧义。"
+  },
+  "createdAt": "2026-07-16T16:30:00+08:00"
+}

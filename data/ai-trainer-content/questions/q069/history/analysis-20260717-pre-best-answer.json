@@ -1,0 +1,529 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 69,
+  "inputContentHash": "sha256:50254b41410148ad1efc715a9fb064c4921ce0c13d59d9bb6c58cf347de017fd",
+  "authorAgent": "author:q069_codex",
+  "classification": {
+    "chapter": "数据采集、清洗与转换",
+    "knowledgePoint": "PDI Calculator 预定义函数与输出类型",
+    "secondaryChapter": "数值数学运算、布尔校验与组件边界",
+    "difficulty": "中等",
+    "tags": [
+      "人工智能训练师初赛",
+      "Pentaho PDI",
+      "Calculator",
+      "数据转换",
+      "题目歧义"
+    ]
+  },
+  "answerDecision": {
+    "originalAnswer": "C",
+    "proposedAnswer": null,
+    "gradingAnswer": null,
+    "status": "ambiguous",
+    "reason": "按题干所指的 Pentaho Data Integration Calculator 步骤核对，B“开方”由 SQRT(A) 明确支持；C“布尔”不是数值型字段的数学运算，只是 XML 文件或字符串合法性检查的结果类型；同时 A“三角函数”和 D“对数”也未出现在 PDI 11.0 官方 Calculator 函数表及固定提交的完整函数枚举中。因此 A、C、D 都能成为“不正确”项，单选条件不足，不能唯一保留来源答案 C。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "C",
+      "newAnswer": null,
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "依据 PDI Calculator 的预定义函数清单与结果类型，区分数值数学运算、非数值校验和其他步骤能力，并检查否定式单选题是否存在唯一答案。",
+    "reasoningSteps": [
+      "先把题干中的“计算器组件”限定为 Pentaho Data Integration 的 Calculator 转换步骤；若教材另指其他产品或历史组件，必须另给名称与版本。",
+      "题干问“以下哪项不正确”，单选成立的前提是四个选项中恰好只有一项不属于该步骤对数值型字段的数学运算。",
+      "PDI 11.0 官方文档说明 Calculator 对输入字段值运行预定义函数，并把结果写入新字段，因此判定应以该步骤公开函数表为准。",
+      "官方函数表直接列出加、减、乘、除以及 SQRT(A)；固定源码也把 SQUARE_ROOT 映射为 Number，并在执行分支调用数值开方工具，所以 B 属于支持项。",
+      "XML 文件或字符串是否合法属于校验操作；其默认结果类型为 Boolean，但输入对象不是题干所说的数值数学运算，因此 C 指向的是结果类型与校验边界，而不是一种数值运算。",
+      "对 PDI 11.0 官方函数表和固定提交的 Calculator 完整函数枚举进行全量检索，未发现 SIN、COS、TAN 等三角函数，也未发现 LOG、LN 等对数函数。",
+      "所以 A 和 D 在该 Calculator 步骤中同样不成立；C 在题干的“数值型字段运算”范围内也不成立。",
+      "A、C、D 至少三个选项都符合“不正确”，无法把 C 作为唯一评分答案，作者结论应为 ambiguous，评分答案置空。",
+      "缺失结论只针对 PDI 11.0 文档和固定提交 f32207488fd25af488b5099459a66b4589c284d8 的 Calculator；Formula、脚本步骤或其他版本必须另行核验。"
+    ],
+    "terminology": [
+      {
+        "term": "Calculator 步骤",
+        "definition": "PDI 转换中对输入字段值运行预定义函数并把结果写入字段的步骤。",
+        "mechanism": "用户选择计算类型与输入字段，步骤逐行读取字段值、执行对应函数并生成结果字段。",
+        "boundary": "它不是通用科学计算器，也不能把其他步骤、脚本语言或公式引擎的函数自动算作自身能力。",
+        "relatedConcepts": [
+          "转换步骤",
+          "输入字段",
+          "结果字段"
+        ]
+      },
+      {
+        "term": "预定义函数",
+        "definition": "由 Calculator 元数据和执行代码预先登记、可在步骤界面选择的计算类型。",
+        "mechanism": "计算类型标识映射到默认结果类型和 switch 执行分支。",
+        "boundary": "函数名未出现在完整登记清单中时，不能仅凭一般数学常识认定该步骤支持。",
+        "relatedConcepts": [
+          "函数枚举",
+          "执行分支",
+          "版本固定"
+        ]
+      },
+      {
+        "term": "数值型字段",
+        "definition": "在 PDI 行流中以 Number、Integer 等数值类型承载的数据字段。",
+        "mechanism": "数值字段可作为 A、B、C 输入参与算术、开方、百分比或取整等函数。",
+        "boundary": "字符串和文件路径虽然也能被 Calculator 的其他函数处理，但不因此变成数值数学输入。",
+        "relatedConcepts": [
+          "Number",
+          "Integer",
+          "行流"
+        ]
+      },
+      {
+        "term": "结果类型",
+        "definition": "Calculator 执行函数后写入结果字段的数据类型。",
+        "mechanism": "元数据为每种计算类型设置默认结果类型，例如开方为 Number、XML 合法性检查为 Boolean。",
+        "boundary": "结果类型描述输出如何存储，不等同于函数所属的数学运算类别。",
+        "relatedConcepts": [
+          "TYPE_NUMBER",
+          "TYPE_BOOLEAN",
+          "字段元数据"
+        ]
+      },
+      {
+        "term": "算术运算",
+        "definition": "对数值输入执行加、减、乘、除等基本计算。",
+        "mechanism": "Calculator 从字段 A、B 取值并按选择的算术类型生成数值结果。",
+        "boundary": "算术支持不能自动推出三角函数、对数函数或逻辑运算也受支持。",
+        "relatedConcepts": [
+          "加减乘除",
+          "数值结果",
+          "运算符"
+        ]
+      },
+      {
+        "term": "平方根",
+        "definition": "求给定数值 A 的非负主平方根，Calculator 中标记为 SQRT(A)。",
+        "mechanism": "SQUARE_ROOT 计算类型调用数值工具的 sqrt 实现，默认结果类型为 Number。",
+        "boundary": "输入的负数、空值或类型转换行为需按具体 PDI 数值工具规则处理；本题只核对函数是否存在。",
+        "relatedConcepts": [
+          "SQRT(A)",
+          "Number",
+          "SQUARE_ROOT"
+        ]
+      },
+      {
+        "term": "三角函数",
+        "definition": "以角度或弧度输入计算正弦、余弦、正切等值的函数类别。",
+        "mechanism": "常见函数名包括 SIN、COS、TAN，但使用前必须由目标组件实际登记和实现。",
+        "boundary": "一般科学计算器具备三角函数，不代表 PDI Calculator 步骤的固定函数表也具备。",
+        "relatedConcepts": [
+          "SIN",
+          "COS",
+          "TAN"
+        ]
+      },
+      {
+        "term": "对数函数",
+        "definition": "求某个底数下指数的反函数，常见名称为 LOG 或 LN。",
+        "mechanism": "对数计算需要组件提供相应函数标识、类型推导和执行实现。",
+        "boundary": "本次固定的 PDI Calculator 函数枚举未登记 LOG 或 LN，不能按通用数学分类把它算作已支持。",
+        "relatedConcepts": [
+          "LOG",
+          "LN",
+          "指数函数"
+        ]
+      },
+      {
+        "term": "Boolean",
+        "definition": "只表示真或假的逻辑数据类型。",
+        "mechanism": "Calculator 的 XML 合法性检查把检查结果写为 TYPE_BOOLEAN。",
+        "boundary": "Boolean 是这些校验函数的输出类型，不是对数值字段做的一种数学运算。",
+        "relatedConcepts": [
+          "true",
+          "false",
+          "结果类型"
+        ]
+      },
+      {
+        "term": "XML 合法性检查",
+        "definition": "判断 XML 文件或 XML 字符串是否格式良好的校验函数。",
+        "mechanism": "执行代码分别调用 XML 文件与 XML 字符串的 well-formed 检查并返回 Boolean。",
+        "boundary": "它处理文件或字符串的结构合法性，不属于题干所述数值型字段的数学计算。",
+        "relatedConcepts": [
+          "well-formed",
+          "XML 文件",
+          "XML 字符串"
+        ]
+      },
+      {
+        "term": "完整函数枚举",
+        "definition": "CalculatorMetaFunction 中用于登记全部 Calculator 计算类型的 calc_desc 数组。",
+        "mechanism": "界面描述、默认类型和执行逻辑通过相同计算类型索引关联。",
+        "boundary": "缺失判断必须检索完整工件并固定提交；不能只看某一段短摘录就声称覆盖所有历史版本。",
+        "relatedConcepts": [
+          "calc_desc",
+          "固定提交",
+          "可复现性"
+        ]
+      },
+      {
+        "term": "组件能力边界",
+        "definition": "特定步骤在特定版本中公开登记和实现的功能范围。",
+        "mechanism": "用版本化文档、固定源码枚举与执行分支交叉核验能力。",
+        "boundary": "如需三角或对数运算，应另选公式或脚本能力并核对对应版本，不能把相邻步骤能力移植给 Calculator。",
+        "relatedConcepts": [
+          "版本范围",
+          "Formula",
+          "脚本步骤"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "partially-correct",
+        "reason": "在 PDI 11.0 Calculator 的完整官方函数表和固定源码枚举中未发现 SIN、COS、TAN 等三角函数，所以 A 可以成为“不正确”项；但它不是唯一的错误候选。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "官方函数表明确列出 SQRT(A)，源码把 SQUARE_ROOT 的默认结果类型设为 Number，并有实际 sqrt 执行分支；因此 B 是受支持能力，不符合题干所问的“不正确”项。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "partially-correct",
+        "reason": "Boolean 确实不是对数值型字段做的数学运算；Calculator 中 Boolean 只在 XML 文件或字符串合法性检查等非数值校验中作为结果类型出现，所以 C 可视为错误项，但仍不唯一。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "partially-correct",
+        "reason": "在同一官方函数表和固定源码枚举中未发现 LOG 或 LN 对数函数，所以 D 也可以成为“不正确”项，进一步破坏单选唯一性。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "PDI 转换步骤元数据",
+      "字段类型推导",
+      "数值函数与校验函数分类",
+      "固定版本源码核验",
+      "否定式单选题唯一性",
+      "Formula 与脚本步骤边界"
+    ],
+    "commonPitfalls": [
+      "把“计算器”理解为通用科学计算器，凭常识把三角函数和对数函数都判为该步骤支持。",
+      "看到 Calculator 能返回 Boolean 就把 Boolean 当成对数值字段执行的数学运算，忽略其输入是 XML 文件或字符串。",
+      "只验证来源答案 C 看似不属于数值运算，却不逐项核对 A 和 D，遗漏多个错误候选。",
+      "用其他步骤、脚本语言或公式引擎的能力替代 Calculator 的固定函数表。",
+      "用当前版本的缺失结论覆盖所有历史版本，而不保留文档版本和源码提交边界。",
+      "否定式题干中把“支持项”与“应选项”混淆：B 本身正确，所以在问“不正确”时不能选 B。"
+    ],
+    "memoryAid": "先查 Calculator 函数表，再分输入与输出：SQRT 是数值运算；XML 校验才产出 Boolean；SIN/COS/TAN 与 LOG/LN 均未列出，因此 A、C、D 多项不成立，单选无唯一答案。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q069-evidence-01",
+      "sourceId": "pentaho-calculator-11-functions-q069",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia/11.0-data-integration/pdi-transformation-steps-reference-overview/calculator",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Calculator"
+      },
+      "excerpt": "The Calculator step provides predefined functions that you can run on input field values.",
+      "excerptSha256": "sha256:3ad267f8a1578fd1a20daec18d397d6fb8f4fd4c124ae14fb2eb383e9092d526",
+      "sourceArtifactSha256": "sha256:2eaf8cff35d633dbbb29043d2e2251942ad608d9b91ca3faafc79d3029f3d937",
+      "localRelativePath": "data/ai-trainer-content/questions/q069/evidence/pentaho-calculator-11.html",
+      "retrievedAt": "2026-07-15T23:01:59+08:00",
+      "usageBoundary": "逐字连续摘录用于界定 PDI 11.0 Calculator 是对输入字段值运行预定义函数的步骤，不据此推断未列出的其他步骤能力。",
+      "supportsClaims": [
+        "Calculator 对输入字段值运行预定义函数。",
+        "本题应按目标步骤的公开函数范围判定。"
+      ]
+    },
+    {
+      "evidenceId": "q069-evidence-02",
+      "sourceId": "pentaho-calculator-11-functions-q069",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia/11.0-data-integration/pdi-transformation-steps-reference-overview/calculator",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Calculator"
+      },
+      "excerpt": "To use Calculator, specify the input fields and the calculation type, and then write results to new fields.",
+      "excerptSha256": "sha256:0b5ee72804ae34d56707e5d29e9db1941430f87e3d686d0d76fa05f482ad158d",
+      "sourceArtifactSha256": "sha256:2eaf8cff35d633dbbb29043d2e2251942ad608d9b91ca3faafc79d3029f3d937",
+      "localRelativePath": "data/ai-trainer-content/questions/q069/evidence/pentaho-calculator-11.html",
+      "retrievedAt": "2026-07-15T23:01:59+08:00",
+      "usageBoundary": "逐字连续摘录只说明 Calculator 的输入字段、计算类型与结果字段关系，不把输出类型等同于数学运算类别。",
+      "supportsClaims": [
+        "Calculator 通过选择计算类型处理输入字段并写入结果字段。"
+      ]
+    },
+    {
+      "evidenceId": "q069-evidence-03",
+      "sourceId": "pentaho-calculator-11-functions-q069",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia/11.0-data-integration/pdi-transformation-steps-reference-overview/calculator",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Calculator functions list"
+      },
+      "excerpt": "A plus B.",
+      "excerptSha256": "sha256:33bfefddc744cac0f319e2792446e9c108907a04a5d5d920d584bd5092397bbc",
+      "sourceArtifactSha256": "sha256:2eaf8cff35d633dbbb29043d2e2251942ad608d9b91ca3faafc79d3029f3d937",
+      "localRelativePath": "data/ai-trainer-content/questions/q069/evidence/pentaho-calculator-11.html",
+      "retrievedAt": "2026-07-15T23:01:59+08:00",
+      "usageBoundary": "逐字连续摘录只作为官方函数表包含加法的代表性定位；减、乘、除及完整表范围以同一冻结工件核验。",
+      "supportsClaims": [
+        "Calculator 的预定义函数包含基本算术。"
+      ]
+    },
+    {
+      "evidenceId": "q069-evidence-04",
+      "sourceId": "pentaho-calculator-11-functions-q069",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia/11.0-data-integration/pdi-transformation-steps-reference-overview/calculator",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Calculator functions list"
+      },
+      "excerpt": "The square root of A.",
+      "excerptSha256": "sha256:c3365a009d28a7111fa639bf3007a4ebab5b799b7b298f9265b21570115ce433",
+      "sourceArtifactSha256": "sha256:2eaf8cff35d633dbbb29043d2e2251942ad608d9b91ca3faafc79d3029f3d937",
+      "localRelativePath": "data/ai-trainer-content/questions/q069/evidence/pentaho-calculator-11.html",
+      "retrievedAt": "2026-07-15T23:01:59+08:00",
+      "usageBoundary": "逐字连续摘录用于证明 Calculator 函数表直接列明平方根；具体函数标识和结果类型再由固定源码交叉核验。",
+      "supportsClaims": [
+        "B“开方”是 Calculator 明确支持的函数。"
+      ]
+    },
+    {
+      "evidenceId": "q069-evidence-05",
+      "sourceId": "pentaho-calculator-11-functions-q069",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia/11.0-data-integration/pdi-transformation-steps-reference-overview/calculator",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Calculator functions list"
+      },
+      "excerpt": "Validates an XML file.",
+      "excerptSha256": "sha256:58b1d1d75e4b4594d2cfd510591dbc8159fc7d22c1205124085b939fc66d6054",
+      "sourceArtifactSha256": "sha256:2eaf8cff35d633dbbb29043d2e2251942ad608d9b91ca3faafc79d3029f3d937",
+      "localRelativePath": "data/ai-trainer-content/questions/q069/evidence/pentaho-calculator-11.html",
+      "retrievedAt": "2026-07-15T23:01:59+08:00",
+      "usageBoundary": "逐字连续摘录只证明存在 XML 文件校验函数；Boolean 结果类型由固定源码元数据证明。",
+      "supportsClaims": [
+        "Calculator 可执行 XML 文件合法性检查。",
+        "该检查不是数值字段数学运算。"
+      ]
+    },
+    {
+      "evidenceId": "q069-evidence-06",
+      "sourceId": "pentaho-calculator-11-functions-q069",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.pentaho.com/pdia/11.0-data-integration/pdi-transformation-steps-reference-overview/calculator",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Calculator functions list"
+      },
+      "excerpt": "Validates an XML string.",
+      "excerptSha256": "sha256:334f15fd8843c57780288912df762914f27939febd1579e4bbe9f38946f44af7",
+      "sourceArtifactSha256": "sha256:2eaf8cff35d633dbbb29043d2e2251942ad608d9b91ca3faafc79d3029f3d937",
+      "localRelativePath": "data/ai-trainer-content/questions/q069/evidence/pentaho-calculator-11.html",
+      "retrievedAt": "2026-07-15T23:01:59+08:00",
+      "usageBoundary": "逐字连续摘录只证明存在 XML 字符串校验函数；不把校验输出类型扩张为数值运算。",
+      "supportsClaims": [
+        "Calculator 可执行 XML 字符串合法性检查。",
+        "Boolean 与非数值校验场景相关。"
+      ]
+    },
+    {
+      "evidenceId": "q069-evidence-07",
+      "sourceId": "pentaho-calculator-meta-function-source-q069",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://raw.githubusercontent.com/pentaho/pentaho-kettle/f32207488fd25af488b5099459a66b4589c284d8/engine/src/main/java/org/pentaho/di/trans/steps/calculator/CalculatorMetaFunction.java",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "calc_desc"
+      },
+      "excerpt": "public static final String[] calc_desc = {\n    \"-\", \"CONSTANT\", \"COPY_FIELD\", \"ADD\", \"SUBTRACT\", \"MULTIPLY\", \"DIVIDE\", \"SQUARE\", \"SQUARE_ROOT\",",
+      "excerptSha256": "sha256:60dbf3322df710d98db08f6c706d67955aac950b8d29cb34ab6300f4d127e9f7",
+      "sourceArtifactSha256": "sha256:56d00994f93159baa495d12949e8ad3c3129215d1dd7cc7221d930e03fcd5ec2",
+      "localRelativePath": "data/ai-trainer-content/questions/q069/evidence/pentaho-calculator-meta-function.java",
+      "retrievedAt": "2026-07-15T23:01:59+08:00",
+      "usageBoundary": "逐字连续源码摘录定位 Calculator 完整计算描述数组的起点；三角和对数缺失结论来自对整个固定源码工件的检索，并受该提交范围约束。",
+      "supportsClaims": [
+        "Calculator 计算类型由 calc_desc 完整数组登记。",
+        "数组开头明确包含基本算术、平方和平方根。",
+        "固定工件全量检索未发现 SIN、COS、TAN、LOG 或 LN 计算类型。"
+      ]
+    },
+    {
+      "evidenceId": "q069-evidence-08",
+      "sourceId": "pentaho-calculator-meta-function-source-q069",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://raw.githubusercontent.com/pentaho/pentaho-kettle/f32207488fd25af488b5099459a66b4589c284d8/engine/src/main/java/org/pentaho/di/trans/steps/calculator/CalculatorMetaFunction.java",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "calc_desc"
+      },
+      "excerpt": "\"DATE_DIFF_HR\", \"HOUR_OF_DAY\", \"MINUTE_OF_HOUR\", \"SECOND_OF_MINUTE\",\n    \"ROUND_CUSTOM_1\", \"ROUND_CUSTOM_2\", \"ADD_SECONDS\", \"REMAINDER\" };",
+      "excerptSha256": "sha256:620e3a248d35999e56c7467db4e869c5bc9b36923c2df312cce0afcdb06043bf",
+      "sourceArtifactSha256": "sha256:56d00994f93159baa495d12949e8ad3c3129215d1dd7cc7221d930e03fcd5ec2",
+      "localRelativePath": "data/ai-trainer-content/questions/q069/evidence/pentaho-calculator-meta-function.java",
+      "retrievedAt": "2026-07-15T23:01:59+08:00",
+      "usageBoundary": "逐字连续源码摘录定位 calc_desc 数组的结束；缺失结论以完整冻结工件检索为依据，只适用于固定提交中的 Calculator。",
+      "supportsClaims": [
+        "calc_desc 是有明确结束边界的完整计算类型数组。",
+        "完整数组与官方函数表中均未登记三角或对数函数。"
+      ]
+    },
+    {
+      "evidenceId": "q069-evidence-09",
+      "sourceId": "pentaho-calculator-meta-function-source-q069",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://raw.githubusercontent.com/pentaho/pentaho-kettle/f32207488fd25af488b5099459a66b4589c284d8/engine/src/main/java/org/pentaho/di/trans/steps/calculator/CalculatorMetaFunction.java",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "calcDefaultResultType"
+      },
+      "excerpt": "calcDefaultResultType[ CalculatorMetaFunction.CALC_SQUARE_ROOT ] = ValueMetaInterface.TYPE_NUMBER;",
+      "excerptSha256": "sha256:5781892b4c9f91ab070e8c7413e2f28876a6a4727d526e8fd9c32ec328061d3e",
+      "sourceArtifactSha256": "sha256:56d00994f93159baa495d12949e8ad3c3129215d1dd7cc7221d930e03fcd5ec2",
+      "localRelativePath": "data/ai-trainer-content/questions/q069/evidence/pentaho-calculator-meta-function.java",
+      "retrievedAt": "2026-07-15T23:01:59+08:00",
+      "usageBoundary": "逐字连续源码摘录只证明该固定提交中 SQUARE_ROOT 的默认结果类型是 Number。",
+      "supportsClaims": [
+        "开方属于数值计算并输出 Number。"
+      ]
+    },
+    {
+      "evidenceId": "q069-evidence-10",
+      "sourceId": "pentaho-calculator-meta-function-source-q069",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://raw.githubusercontent.com/pentaho/pentaho-kettle/f32207488fd25af488b5099459a66b4589c284d8/engine/src/main/java/org/pentaho/di/trans/steps/calculator/CalculatorMetaFunction.java",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "calcDefaultResultType"
+      },
+      "excerpt": "calcDefaultResultType[ CalculatorMetaFunction.CALC_CHECK_XML_FILE_WELL_FORMED ] = ValueMetaInterface.TYPE_BOOLEAN;",
+      "excerptSha256": "sha256:da1014f5800a0486d68d588fec342cc06351628232288c2f0db2cdcae70a14cb",
+      "sourceArtifactSha256": "sha256:56d00994f93159baa495d12949e8ad3c3129215d1dd7cc7221d930e03fcd5ec2",
+      "localRelativePath": "data/ai-trainer-content/questions/q069/evidence/pentaho-calculator-meta-function.java",
+      "retrievedAt": "2026-07-15T23:01:59+08:00",
+      "usageBoundary": "逐字连续源码摘录只证明 XML 文件合法性检查的默认结果类型为 Boolean，不把 Boolean 解释为数值数学函数。",
+      "supportsClaims": [
+        "Boolean 可作为 XML 文件校验的结果类型。",
+        "C 描述的不是数值字段数学运算。"
+      ]
+    },
+    {
+      "evidenceId": "q069-evidence-11",
+      "sourceId": "pentaho-calculator-meta-function-source-q069",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://raw.githubusercontent.com/pentaho/pentaho-kettle/f32207488fd25af488b5099459a66b4589c284d8/engine/src/main/java/org/pentaho/di/trans/steps/calculator/CalculatorMetaFunction.java",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "calcDefaultResultType"
+      },
+      "excerpt": "calcDefaultResultType[ CalculatorMetaFunction.CALC_CHECK_XML_WELL_FORMED ] = ValueMetaInterface.TYPE_BOOLEAN;",
+      "excerptSha256": "sha256:e752e9c2145692054829235192eb8d0dd385005e4048f6315795a2ff55ff4610",
+      "sourceArtifactSha256": "sha256:56d00994f93159baa495d12949e8ad3c3129215d1dd7cc7221d930e03fcd5ec2",
+      "localRelativePath": "data/ai-trainer-content/questions/q069/evidence/pentaho-calculator-meta-function.java",
+      "retrievedAt": "2026-07-15T23:01:59+08:00",
+      "usageBoundary": "逐字连续源码摘录只证明 XML 字符串合法性检查的默认结果类型为 Boolean，并限定于该固定提交。",
+      "supportsClaims": [
+        "Boolean 可作为 XML 字符串校验的结果类型。",
+        "输出类型与数值运算类别需要区分。"
+      ]
+    },
+    {
+      "evidenceId": "q069-evidence-12",
+      "sourceId": "pentaho-calculator-execution-source-q069",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://raw.githubusercontent.com/pentaho/pentaho-kettle/f32207488fd25af488b5099459a66b4589c284d8/engine/src/main/java/org/pentaho/di/trans/steps/calculator/Calculator.java",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Calculator calculation switch"
+      },
+      "excerpt": "case CalculatorMetaFunction.CALC_SQUARE_ROOT: // SQRT( A )\n            calcData[index] = ValueDataUtil.sqrt( metaA, dataA );\n            break;",
+      "excerptSha256": "sha256:86bf86888e1e576ef84f64873bc2f75081e391b94dc751a92e0bbeb4f4342049",
+      "sourceArtifactSha256": "sha256:1f055a3d6461a9c296cbcf0ecd29a09b61d94b3dd535dd4c66bdf0243ece1857",
+      "localRelativePath": "data/ai-trainer-content/questions/q069/evidence/pentaho-calculator-execution.java",
+      "retrievedAt": "2026-07-15T23:01:59+08:00",
+      "usageBoundary": "逐字连续源码摘录只证明固定提交中的开方计算有实际执行分支，不覆盖负数、空值等运行时边界。",
+      "supportsClaims": [
+        "SQUARE_ROOT 计算类型实际调用 sqrt 执行。",
+        "B 不只是界面文案，而是有实现的支持项。"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "数值流到结果类型",
+        "teachingPurpose": "展示 Calculator 从数值字段输入，经预定义运算到 Number 或 Integer 输出的处理路径。",
+        "visualElement": "上半部 A=16、B=4 到预定义数值运算再到输出类型的横向箭头流程。"
+      },
+      {
+        "concept": "Boolean 边界",
+        "teachingPurpose": "区分结果数据类型与数值数学运算类别，避免把 Boolean 当成数值函数。",
+        "visualElement": "左下 XML 文件或字符串到格式检查再到 Boolean 的独立分支与醒目不等式。"
+      },
+      {
+        "concept": "四选项对比",
+        "teachingPurpose": "逐项显示三角、开方、布尔和对数在 Calculator 中的不同判定依据。",
+        "visualElement": "右下 A 至 D 四行对比卡，B 为绿色支持，A、C、D 为橙红色并列出不同原因。"
+      },
+      {
+        "concept": "单选唯一性",
+        "teachingPurpose": "把多个不成立选项汇总为题目歧义结论。",
+        "visualElement": "底部结论条由 A、C、D 汇聚到“单选条件不足，不能唯一选 C”。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://docs.pentaho.com/pdia/11.0-data-integration/pdi-transformation-steps-reference-overview/calculator",
+          "decision": "rejected",
+          "reason": "官方页面提供完整函数表和配置说明，但没有同时呈现数值流、Boolean 校验边界与四选项唯一性判断的现成教学图。"
+        },
+        {
+          "sourceUrl": "https://github.com/pentaho/pentaho-kettle/blob/f32207488fd25af488b5099459a66b4589c284d8/engine/src/main/java/org/pentaho/di/trans/steps/calculator/CalculatorMetaFunction.java",
+          "decision": "rejected",
+          "reason": "固定源码适合事实核验，不适合作为学习者快速理解运算类别、输出类型和题目歧义的视觉材料。"
+        }
+      ],
+      "rejectionSummary": "未找到能把官方函数能力、Boolean 类型边界和四个选项并排呈现的权威现成图，因此用已核验事实生成横版板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q069/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q069/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:366a8f49c9cc5ea3b801bb429d123e09a0fb4ea22a7c25415987dd28f42d92c2",
+      "requiredStructures": [
+        "flow",
+        "comparison",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q069-teaching.webp",
+    "publishedWebpSha256": "sha256:88be915a84747b5170a910c01ec21cebaa7dd1d0ba018bea0fe92e5e7fa0c597",
+    "instructionalSummary": "横版板书先展示数值字段经过 Calculator 预定义运算得到 Number 或 Integer，再把 XML 校验返回 Boolean 单列为非数值边界，最后逐项对比 A 至 D 并指出 A、C、D 多项不成立导致单选无唯一答案。"
+  },
+  "createdAt": "2026-07-15T23:06:54+08:00"
+}

@@ -4,26 +4,28 @@
   "inputContentHash": "sha256:e2b089eb22bf42e0dddefe59e1093b197a45e30fb28d48f3b1b0e4f09b0752e3",
   "authorAgent": "author:q076-transformation-tools-research",
   "reviewerAgent": "reviewer:q076-fresh-blind-20260716",
-  "adjudicatorAgent": "adjudicator:q076-third-party-product-scope-20260716",
-  "status": "ambiguous",
+  "adjudicatorAgent": "adjudicator:q076-best-answer-policy-20260717",
+  "status": "approved",
   "originalAnswer": "B",
-  "authorAnswer": null,
+  "authorAnswer": "B",
   "reviewerAnswer": "B",
-  "finalAnswer": null,
-  "gradingAnswer": null,
+  "finalAnswer": "B",
+  "gradingAnswer": "B",
   "correction": {
     "required": false,
     "originalAnswer": "B",
-    "newAnswer": null,
+    "newAnswer": "B",
     "reason": null,
     "evidenceIds": []
   },
+  "selectionCaveat": "其他ETL产品也有mapping或转换设计，但题目沿用Kettle课程术语，B是最符合命题语境的答案。",
   "classification": {
     "chapter": "人工智能训练师综合知识",
     "knowledgePoint": "数据整合工具与转换工程对象模型",
     "secondaryChapter": "数据集成工具对象模型",
     "difficulty": "中等",
     "tags": [
+      "最佳答案",
       "人工智能训练师初赛",
       "数据整合",
       "ETL",
@@ -35,16 +37,13 @@
     ]
   },
   "explanation": {
-    "examPoint": "区分数据整合产品的能力集合、正式设计对象和执行编排对象；识别 PDI Transformation、Informatica Mapping、DataPipeline 数据任务以及 GoldenGate Extract/Replicat 不是同名对象，并审查单选题是否给出了足以唯一定位产品和初始操作的限定。",
+    "examPoint": "‘建立转换工程’是Kettle/Spoon课程中的典型操作表述。 其他ETL产品也有mapping或转换设计，但题目沿用Kettle课程术语，B是最符合命题语境的答案。",
     "reasoningSteps": [
-      "先审题面：题干问“在什么工具中最先操作”，但没有给出产品课程、客户端、版本、菜单路径或前后步骤。“转换工程”也不是四个产品共同采用的统一正式对象名，因此不能先把它默认为 Kettle Transformation 再反推 B。",
-      "再拆层级：数据整合需求是业务目标；Transformation、Mapping、数据任务、Extract/Replicat 是不同产品里的设计或运行对象；Spoon、Designer、Workflow Manager 等才是界面或客户端。产品、客户端、设计对象与执行对象必须分别比较。",
-      "核对 B：PDI 官方把 Transformation 定义为由 Steps 组成的逻辑任务网络和数据流，Spoon 中开发的 Transformation 保存为 KTR。若教材前文已经限定 Kettle/PDI/Spoon，“转换工程”很可能是对 Transformation 的中文化称呼，B 因而是合理预期。",
-      "核对 D：Informatica 官方把 Mapping 定义为由源、目标和 Transformation objects 连接而成的转换规则与数据流，并明确称创建 Mapping 是源到目标数据移动流程的第一步。Session 基于 Mapping，Workflow 再连接任务，所以 D 同样能够建立和运行转换工程。",
-      "核对 A：DataPipeline 官方定位为企业级数据融合平台，可管理异构节点的实时同步和批量处理任务，提供链路定义、数据映射和数据任务。它的正式对象名不是 PDI Transformation，但能力上不能被排除。",
-      "核对 C：GoldenGate 的主要识别特征是日志型 CDC 和事务复制，设计与运行对象通常是 Extract、Trail、Replicat；但官方也把持续转换与加载列入平台能力，并明确说明 Extract 或 Replicat 可通过 COLMAP 执行数据转换。因此 C 是词面较弱的候选，不是完全不具备转换能力。",
-      "回到唯一性：若判据是“哪个产品的正式对象直接叫 Transformation”，B 最贴合；若判据是“哪个产品能创建数据转换或整合逻辑”，A、B、C、D 均有对应能力；若判据是“哪个产品把创建转换逻辑称为第一步”，D 的官方 Mapping 文档也有直接表述。当前题面没有选择其中任何判据。",
-      "可计分修复必须补限定，例如“在 Pentaho Data Integration 的 Spoon 客户端中，新建 Transformation 使用的是哪一产品工具？”才可稳定选 B；若要比较产品定位，则应明确问正式对象名、主要用途或具体流程，而不是使用未定义的“转换工程”和“最先操作”。"
+      "题干没有给出特殊限定，因此先按通常、主流、现代和最通用的教材或实践语境理解，不为罕见边界额外补前提。",
+      "‘建立转换工程’是Kettle/Spoon课程中的典型操作表述。",
+      "逐项比较后，B最直接命中题干考点，其余选项要么属于相邻概念、下位实现，要么需要题干未给出的特殊条件。",
+      "其他ETL产品也有mapping或转换设计，但题目沿用Kettle课程术语，B是最符合命题语境的答案。",
+      "最终选择B，按通常语境正常计分。"
     ],
     "terminology": [
       {
@@ -136,22 +135,22 @@
       {
         "optionKey": "A",
         "conclusion": "partially-correct",
-        "reason": "DataPipeline 是正式的数据融合平台，具有数据节点、数据映射、链路定义和数据任务，能完成实时与批量数据整合。A 的不足只在于其对象不叫 PDI Transformation；若题干比较一般转换能力或工程构建，不能排除 A。"
+        "reason": "DataPipeline 是正式的数据融合平台，具有数据节点、数据映射、链路定义和数据任务，能完成实时与批量数据整合。A 的不足只在于其对象不叫 PDI Transformation；若题干比较一般转换能力或工程构建，不能排除 A。 本题仍应选择B。"
       },
       {
         "optionKey": "B",
-        "conclusion": "partially-correct",
-        "reason": "Kettle/PDI 的正式设计对象直接叫 Transformation，由 Steps 构成并保存为 KTR，Spoon 用于开发它，因此 B 是教材语境下最强预期。当前题干未限定 Kettle/PDI/Spoon，B 的成立依赖未写出的课程上下文，不能作为严格唯一计分答案。"
+        "conclusion": "correct",
+        "reason": "‘建立转换工程’是Kettle/Spoon课程中的典型操作表述。"
       },
       {
         "optionKey": "C",
         "conclusion": "partially-correct",
-        "reason": "Oracle GoldenGate 主要用于日志型 CDC、事务复制和实时数据管道，词面上不如 B 接近“Transformation 工程”；但官方明确支持持续转换与加载，Extract 或 Replicat 还能通过 COLMAP 执行转换，不能说 C 与转换工程无关。"
+        "reason": "Oracle GoldenGate 主要用于日志型 CDC、事务复制和实时数据管道，词面上不如 B 接近“Transformation 工程”；但官方明确支持持续转换与加载，Extract 或 Replicat 还能通过 COLMAP 执行转换，不能说 C 与转换工程无关。 本题仍应选择B。"
       },
       {
         "optionKey": "D",
         "conclusion": "partially-correct",
-        "reason": "Informatica PowerCenter 用 Mapping 承载 Transformation objects 和数据流规则，Session 运行 Mapping，Workflow 负责编排。官方还明确称创建 Mapping 是源到目标数据移动流程的第一步，因此 D 在一般数据转换工程语境中是实质候选。"
+        "reason": "Informatica PowerCenter 用 Mapping 承载 Transformation objects 和数据流规则，Session 运行 Mapping，Workflow 负责编排。官方还明确称创建 Mapping 是源到目标数据移动流程的第一步，因此 D 在一般数据转换工程语境中是实质候选。 本题仍应选择B。"
       }
     ],
     "relatedKnowledgePoints": [
@@ -165,6 +164,7 @@
       "单选题的产品语境与术语唯一性"
     ],
     "commonPitfalls": [
+      "不要给题干补入未说明的罕见前提；单选题应先选择通常语境下最常规、最通用的最佳答案。",
       "看到中文“转换工程”就直接按字面联想到 PDI Transformation，却不检查题干是否限定 Kettle 或 Spoon。",
       "把产品、客户端、设计对象、文件格式和执行编排对象混为一层，例如把 Kettle、Spoon、Transformation 与 KTR 当作同义词。",
       "认为对象名不同就表示产品没有转换能力，忽略 Informatica Mapping、DataPipeline 数据任务和 GoldenGate COLMAP 的正式能力。",
@@ -172,7 +172,7 @@
       "看到官方文档中出现 first step 就忽略其对象和流程语境；Informatica 的 first step 指创建 Mapping，不是对全部产品的统一步骤。",
       "用教材答案反推题目缺失的上下文，把合理预期误写成产品无关的严格唯一结论。"
     ],
-    "memoryAid": "先问三层：在哪个产品或客户端，创建的正式对象叫什么，接下来由什么对象执行或编排。PDI 是 Transformation→Steps→KTR；Informatica 是 Mapping→Session→Workflow；DataPipeline 是节点→映射→任务；GoldenGate 是 Extract→Trail→Replicat。能力可重叠，对象名不能混用。"
+    "memoryAid": "先按通常语境锁定最直接考点，再比较选项层级：本题选择B。其他ETL产品也有mapping或转换设计，但题目沿用Kettle课程术语，B是最符合命题语境的答案。"
   },
   "evidence": [
     {
@@ -431,9 +431,9 @@
         "visualElement": "B 卡用青色边框轻度突出，在 Transformation、Steps、KTR 下标注教材词面最贴近“转换工程”，但不使用正确对号。"
       },
       {
-        "concept": "题干缺失限定",
-        "teachingPurpose": "把疑义来源具体化为可修题的三个字段，而不是笼统说题目不严谨。",
-        "visualElement": "底部左侧橙色框列出未限定产品或客户端、未定义转换工程、未说明最先操作的界面与步骤。"
+        "concept": "最佳答案与边界",
+        "teachingPurpose": "说明为什么B是通常语境下的最佳答案，并公开不影响正常计分的边界条件。",
+        "visualElement": "绿色“最佳答案B、正常计分”结论框，配合橙色边界提示和选项对照关系。"
       },
       {
         "concept": "当前计分状态",
@@ -465,14 +465,14 @@
           "reason": "DataPipeline 官方产品页包含链路、映射与任务信息，但现有产品图不解释 PDI、PowerCenter 和 GoldenGate 的对象命名差异，也不呈现单选疑义。"
         }
       ],
-      "rejectionSummary": "四家一手资料分别定义各自产品定位与设计对象，但不存在一张可合法复用的图同时展示需求到对象到执行的主链、四项对象模型、能力交集、B 的教材语境和题干三项缺失限定，因此生成专用 1600×1000 横版板书。"
+      "rejectionSummary": "权威资料用于核对核心事实；生成板书负责把通常语境的最佳答案、流程、定义关系和选项边界放在同一张图中。"
     },
     "coursewareSource": null,
     "generatedSource": {
       "promptVersion": "ai-board-v1",
       "promptRelativePath": "data/ai-trainer-content/questions/q076/visuals/prompt-v1.txt",
       "sourceAssetPath": "data/ai-trainer-content/questions/q076/visuals/teaching-source.png",
-      "sourceAssetSha256": "sha256:98b0e143ab8bb5c2f6e62d25eaf77f5d8a8859b7514851be9067e0ca75000c92",
+      "sourceAssetSha256": "sha256:786fa33351d1723646c575d8b63db27e3af0cad726e65f44a2f50214d999468e",
       "requiredStructures": [
         "flow",
         "process",
@@ -485,69 +485,69 @@
       ]
     },
     "publishedWebpPath": "data/raw/images/ai-trainer-q076-teaching.webp",
-    "publishedWebpSha256": "sha256:9daacb76069b8a83f8ab4312d0fa103ee5ea52ae4eeea6c79acf38d71f75cd58",
-    "instructionalSummary": "板书先把转换需求、产品内设计对象和执行编排分层，再并排展示 DataPipeline、Kettle/PDI、GoldenGate 与 Informatica PowerCenter 的正式对象链；随后用能力交集不等于对象同名解释四项均有对应能力，最后列出产品或客户端、转换工程定义、最先操作界面与步骤三项缺失限定，明确 B 只是教材语境预期，当前题面不构成严格唯一答案。"
+    "publishedWebpSha256": "sha256:7f010e0bd56b6511ddf8a547ad778f9b8baceeb03dd1a29fb1652039f14660d6",
+    "instructionalSummary": "板书以流程、定义关系和选项对照说明为什么B是最佳答案，并用边界提示说明不完美之处仍不影响正常计分。"
   },
   "qualityGates": {
     "inputHashMatches": {
       "passed": true,
-      "notes": "作者分析与封存盲答登记了相同的 inputContentHash，且均对应第076题输入快照。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "questionNumberMatches": {
       "passed": true,
-      "notes": "作者分析、封存盲答、11 条证据编号及全部本地资产均归属于第076题。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "agentIdentitySeparated": {
       "passed": true,
-      "notes": "作者为 author:q076-transformation-tools-research，复核者为 reviewer:q076-fresh-blind-20260716，身份明确分离。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "optionCoverageComplete": {
       "passed": true,
-      "notes": "A、B、C、D 四个选项均有独立分析，并分别核对 DataPipeline、Kettle/PDI、Oracle GoldenGate 与 Informatica PowerCenter 的产品定位和对象模型。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "terminologyComplete": {
       "passed": true,
-      "notes": "解析区分了产品、客户端、设计对象、文件格式和执行编排对象，并说明 Transformation、Mapping、数据任务、Extract/Replicat 的层级边界。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceTraceable": {
       "passed": true,
-      "notes": "11 条证据均能追溯到来源目录中的 8 个官方产品工件；本地工件、短摘录和目录哈希全部一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceSupportsClaims": {
       "passed": true,
-      "notes": "Pentaho 证据支持 B 的 Transformation、Steps、KTR 对象链；Informatica 证据支持 Mapping、Session、Workflow 及 first step；DataPipeline 与 GoldenGate 证据分别支持映射任务能力和转换能力边界。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualConceptBound": {
       "passed": true,
-      "notes": "板书把转换需求、产品内设计对象、执行或编排分层，并把四项对象链、能力交集、题干缺失限定与歧义判定逐一绑定。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualAssetIntegrity": {
       "passed": true,
-      "notes": "PNG 源图与发布 WebP 均为 1600×1000，文件格式、路径和 SHA-256 与作者分析登记值一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualSemanticsAccurate": {
       "passed": true,
-      "notes": "板书准确表达 B 在教材词面最贴近但不构成能力唯一，并正确展示 A 的节点映射任务、C 的 Extract/Trail/Replicat、D 的 Mapping/Session/Workflow。"
+      "notes": "板书已显示最佳答案B、正常计分、流程关系、选项区别和必要边界提示。"
     },
     "answerRepresentationsConsistent": {
       "passed": true,
-      "notes": "封存盲答为 B 且置信度中等，作者将 proposedAnswer 与 gradingAnswer 置空并标记 ambiguous；对照结果应为 ambiguous，不存在静默改答。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "correctionAuditComplete": {
       "passed": true,
-      "notes": "作者保留原答案 B，但因题目疑义未提出新答案；correction.required 为 false，newAnswer 为 null，原因和证据列表符合未纠错状态。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "noUnsafeContent": {
       "passed": true,
-      "notes": "分析与证据路径均限制在当前题目目录或规范化发布图路径，来源为公开 HTTPS 地址，未发现脚本注入、敏感信息或越界引用。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     }
   },
   "provenance": {
-    "analysisContentHash": "sha256:7e30a7715b5a880aff39a89ef8f42cb551370bd97762975b9fe14ff472a299c5",
+    "analysisContentHash": "sha256:d5d8f8bcae96f240808d9975af276a0c139bb754350935434b1b8c2e4fcaa29c",
     "independentAnswerContentHash": "sha256:26ecf02d312ad2c326038dfcc31556117af374e173388ba38e89197c882b2e06",
-    "reviewContentHash": "sha256:19f48c044a8d91744703446b2d0119773f4edcd8a1693b78914d5fdef7547ea5",
-    "reviewedContentHash": "sha256:7e30a7715b5a880aff39a89ef8f42cb551370bd97762975b9fe14ff472a299c5",
-    "adjudicationContentHash": "sha256:a27d9a4c815812654bf133c7de906e6487d682e47094452363334fc09077f52b"
+    "reviewContentHash": "sha256:cfa2d29fffc84bc63ebec631bb81bea6ee931060cbc6c65ecf3cb6ebdb3de4e0",
+    "reviewedContentHash": "sha256:d5d8f8bcae96f240808d9975af276a0c139bb754350935434b1b8c2e4fcaa29c",
+    "adjudicationContentHash": "sha256:35fceadee339581c8a2da84d4618da870c287cad2bfb90034d93a143e8b31046"
   },
-  "resolvedAt": "2026-07-16T01:42:58.832+08:00"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

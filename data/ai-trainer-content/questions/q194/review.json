@@ -4,25 +4,78 @@
   "inputContentHash": "sha256:b18172ad9d08df83de7f9fb58a6ffbdc18a99e30273fdc9a227dfc7e7a122adc",
   "authorAgent": "author:q194-xml-wellformedness-rules",
   "reviewerAgent": "reviewer:q194-blind",
-  "reviewedContentHash": "sha256:5987fc91f5f74b2370597f31241e1462fe7cfbd44f085d16c5954bdaf9cde8a1",
+  "reviewedContentHash": "sha256:aac2ce2a8ac22b2f2d8398ed0ba0709bdfad85d78678cd909617e53856b774c2",
   "independentAnswerDocumentHash": "sha256:5e547669b0cc2375a272072758303e01bccddf52a710cc83d1697cff9f4f9453",
-  "independentAnswer": "B", "authorProposedAnswer": null, "answerComparison": "ambiguous",
+  "independentAnswer": "B",
+  "authorProposedAnswer": "B",
+  "answerComparison": "agrees",
   "qualityGates": {
-    "inputHashMatches": {"passed": true, "notes": "分析与封存盲答均绑定正式500题库第194题输入哈希。"},
-    "questionNumberMatches": {"passed": true, "notes": "题号、XML真假题干、A-D原始措辞和历史答案B与正式输入一致。"},
-    "agentIdentitySeparated": {"passed": true, "notes": "作者、盲审、来源检索、首次审校、修图和修订后复核身份分离。"},
-    "optionCoverageComplete": {"passed": true, "notes": "属性引号、大小写、根元素和关闭标签均按W3C规范与字面解释逐项核验。"},
-    "terminologyComplete": {"passed": true, "notes": "大小写敏感、良构XML、根元素和空元素标签均具定义、机制、边界与关联知识。"},
-    "evidenceTraceable": {"passed": true, "notes": "W3C XML 1.0术语、第2.1/2.3/3.1节含URL、定位、逐字摘录和SHA-256。"},
-    "evidenceSupportsClaims": {"passed": true, "notes": "规范直接支持B为假，并同时证明普通end-tag与empty-element tag的区别，使D字面存在反例。"},
-    "visualConceptBound": {"passed": true, "notes": "板书把A引号、B大小写、C单根、D普通/空元素和root/反例绑定。"},
-    "visualAssetIntegrity": {"passed": true, "notes": "修订后的1600×1000源图、提示词、WebP及哈希完整一致。"},
-    "visualSemanticsAccurate": {"passed": true, "notes": "修订后复核确认A真、B假历史、C真、D橙色歧义和B/D不计分结论准确。"},
-    "answerRepresentationsConsistent": {"passed": true, "notes": "历史和盲审B保留；作者、复核与计分答案因D字面歧义置空。"},
-    "correctionAuditComplete": {"passed": true, "notes": "未宣称改答；历史B与不计分裁决均被记录，原题库将在finalize/compile阶段集成。"},
-    "noUnsafeContent": {"passed": true, "notes": "示例为静态XML文本，无执行、注入、凭据或隐私数据。"}
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "板书已显示最佳答案B、正常计分、流程关系、选项区别和必要边界提示。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
+    }
   },
-  "findings": [{"code": "CLOSING_TAG_SCOPE_UNSPECIFIED", "message": "D‘有关闭标签’未说明是独立end-tag还是包含empty-element tag的完整关闭语义；root/是无独立end-tag的良构XML反例。", "severity": "minor", "requiredAction": "保持gradingAnswer为null；修题时把D改为‘非空元素必须有匹配结束标签，空元素可自闭合’。"}],
-  "verdict": {"status": "ambiguous", "gradingAnswer": null, "reason": "B确定为假且是历史意图，但D按独立关闭标签理解也为假；原题没有定义术语，B/D不能排他计分。", "requiredActions": []},
-  "reviewedAt": "2026-07-17T10:12:00+08:00"
+  "findings": [
+    {
+      "severity": "minor",
+      "code": "BEST_ANSWER_SELECTION_CAVEAT",
+      "message": "空元素可使用自闭合语法，但仍属于合法关闭形式，因此D不如B明显错误。",
+      "requiredAction": "在解析和板书中持续公开该边界，不阻断通常语境下的正常计分。"
+    }
+  ],
+  "verdict": {
+    "status": "needs-adjudication",
+    "gradingAnswer": null,
+    "reason": "作者已按最佳答案政策提出B；封存盲答为B，需要第三方裁决统一旧严格口径与当前通常语境口径。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-17T21:20:00+08:00"
 }

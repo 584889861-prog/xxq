@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 242,
+  "inputContentHash": "sha256:5c57a173f2d29076af0a434fd4d2d1ad7bf3fedd8ecdf6a561845931c150961e",
+  "authorAgent": "author:q242-nlu-ai-technology",
+  "reviewerAgent": "reviewer:q242-blind-agent",
+  "reviewedContentHash": "sha256:a8bf46f0a536c2ee9838d73342d49b801a67e569b59e20bef73fa553a6c1e65b",
+  "independentAnswerDocumentHash": "sha256:c412ef865cfdd650a4e41849f3f7f5d4d085b8b522119a17944c6acee40cff1f",
+  "independentAnswer": "D",
+  "authorProposedAnswer": "D",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "题库、作者稿和封存盲答均绑定第242题同一输入哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "题号及A网络技术、B语言技术、C理解能力、D人工智能技术逐项核对。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "盲答先封存，作者完成后另由独立代理核验层级、案例、证据和图片。"},
+    "optionCoverageComplete": {"passed": true, "notes": "A/B/C/D分别按基础设施、相关领域、能力描述和技术类别完成区分。"},
+    "terminologyComplete": {"passed": true, "notes": "NLU、NLP、句法、语义、意图/实体和NLG均有定义、机制、边界和关联概念。"},
+    "evidenceTraceable": {"passed": true, "notes": "IBM与赫尔辛基大学来源均有URL、章节定位、摘录、哈希和使用边界。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "IBM直接定义NLU为AI子集并提到句法语义；大学研究页交叉支持AI目标与意义表示。"},
+    "visualConceptBound": {"passed": true, "notes": "AI—NLP—NLU层级、订票流程、四项边界和相邻模块均绑定具体图示。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "源图sha256:a4a13e1aee211c7d06e140f3347fa2488fa540cb408c9cefef6ef314e8b28999与WebP sha256:184c86023ad8aac49117e97405c1ab3f29622135775f732008e048cfa73bdc75匹配。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "层级树、意图BookTicket、时间/地点/交通工具实体、缺失出发地追问及ASR/NLG/TTS方向准确。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "原答案、作者答案、盲答、板书和计分答案均为D。"},
+    "correctionAuditComplete": {"passed": true, "notes": "维持原答案D；B在广义语言技术语境中的相关性已作为选项边界说明。"},
+    "noUnsafeContent": {"passed": true, "notes": "板书使用普通订票例子，不含敏感个人信息或不安全操作。"}
+  },
+  "findings": [],
+  "verdict": {"status": "approved", "gradingAnswer": "D", "reason": "NLU属于AI并处于NLP理解语言意义的子领域，D是给定选项中的通常最佳分类。", "requiredActions": []},
+  "reviewedAt": "2026-07-18T08:20:00+08:00"
+}

@@ -1,0 +1,343 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 228,
+  "inputContentHash": "sha256:920a2aaf5b47d667e44ed48489de04ad6a1f3545d8e3bac40d2ffc57f3a76744",
+  "authorAgent": "author:q228-real-ai-vs-magic",
+  "reviewerAgent": "reviewer:q228-blind-agent",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "D",
+  "authorAnswer": "D",
+  "reviewerAnswer": "D",
+  "finalAnswer": "D",
+  "gradingAnswer": "D",
+  "correction": {
+    "required": false,
+    "originalAnswer": "D",
+    "newAnswer": "D",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "selectionCaveat": "“机器猫”是泛称，本题应按常见考试语境理解为智能机器人代表，而不是追究某个虚构角色或所有玩具是否真的内置AI；具体产品能力不同不影响D为最优答案。",
+  "classification": {
+    "chapter": "人工智能基础与典型应用",
+    "knowledgePoint": "现实AI系统与虚构魔法设定的判别",
+    "secondaryChapter": "感知、理解、决策与执行闭环",
+    "difficulty": "容易",
+    "tags": [
+      "人工智能应用",
+      "智能机器人",
+      "无人机",
+      "智能客服",
+      "感知决策闭环",
+      "虚构设定"
+    ]
+  },
+  "explanation": {
+    "examPoint": "用“有数据输入、有算法计算、有现实设备、有可验证输出”区分人工智能应用与纯虚构设定。",
+    "reasoningSteps": [
+      "先提取现实AI的最小链路：环境或用户产生信息，传感器或消息接口把信息变成数据，模型处理数据，系统再输出回复、预测或控制动作。",
+      "A按题目通常语境指智能机器人。它可以通过摄像头和麦克风感知，经视觉、语音或语言模型处理后对话或行动。",
+      "B无人机可把相机、GNSS和距离传感器的数据交给目标识别、定位和路径规划模块，再产生飞行控制指令。",
+      "C微信客服可接收用户文字或语音，完成意图识别、知识库匹配和答案生成，是典型智能服务应用。",
+      "D哈利波特的扫帚在作品中依靠魔法设定飞行，没有题目所列现实AI的传感、数据、算法和计算设备链路。",
+      "因此A、B、C都能形成现实AI应用，D是应排除项。"
+    ],
+    "terminology": [
+      {
+        "term": "人工智能系统",
+        "definition": "利用数据和计算方法执行通常需要感知、理解、学习、推理或决策能力的功能系统。",
+        "mechanism": "输入被数字化后进入规则、机器学习或深度学习模型，模型输出类别、意图、路径或内容，再由软件或设备执行。",
+        "boundary": "外观看起来会动、会说话不等于用了AI；遥控、固定脚本、普通自动化和虚构魔法都要与基于数据的智能处理区分。",
+        "relatedConcepts": [
+          "感知",
+          "模型推理",
+          "决策",
+          "执行器"
+        ]
+      },
+      {
+        "term": "感知—决策—行动闭环",
+        "definition": "系统持续取得环境信息、计算当前状态、选择动作并把结果作用于环境的工作链。",
+        "mechanism": "传感器采集数据，感知模型提取目标或状态，决策模块选择动作，执行器完成回复、导航或控制，结果再用于下一轮判断。",
+        "boundary": "并非所有AI都在线持续学习，但现实闭环至少要能把输入处理成可验证输出。",
+        "relatedConcepts": [
+          "传感器",
+          "状态估计",
+          "规划",
+          "反馈控制"
+        ]
+      },
+      {
+        "term": "智能客服",
+        "definition": "使用语言理解、知识检索、对话管理或生成模型辅助回答用户问题的服务系统。",
+        "mechanism": "系统解析消息意图和实体，检索知识库或调用业务接口，组织答案；低置信度或高风险问题转人工。",
+        "boundary": "通过微信渠道交流不自动等于AI；只有人工坐席回复时属于数字客服渠道，而非智能处理。",
+        "relatedConcepts": [
+          "NLU",
+          "知识库",
+          "对话管理",
+          "人工转接"
+        ]
+      },
+      {
+        "term": "智能无人机",
+        "definition": "把环境感知、定位、识别、路径规划或自主控制能力集成到飞行平台的无人机系统。",
+        "mechanism": "融合相机、GNSS、惯导和距离传感数据，经识别与规划算法生成姿态、速度和航向控制指令。",
+        "boundary": "单纯由人遥控的基础无人机不一定使用AI；题目问是否存在AI应用，现实智能无人机显然成立。",
+        "relatedConcepts": [
+          "多传感器融合",
+          "目标识别",
+          "路径规划",
+          "飞控"
+        ]
+      },
+      {
+        "term": "虚构设定",
+        "definition": "作品内部用于解释人物、物体或规则的想象性世界观机制。",
+        "mechanism": "其行为由叙事设定而不是可验证的传感器、算法、算力和执行器实现。",
+        "boundary": "作品中的机器人可以启发AI概念，但不能把魔法能力直接当成现实人工智能技术证据。",
+        "relatedConcepts": [
+          "科幻概念",
+          "魔法物品",
+          "现实技术",
+          "可验证性"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "按本题通常语境，“机器猫”是智能机器人代表，可通过视觉、语音和语言理解实现感知、对话与动作，因此不是应排除项。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "现实无人机可使用AI目标识别、环境感知和路径规划并输出飞控指令，是明确的AI应用载体。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "微信客服可接入自然语言理解、知识库匹配和智能回复，属于AI在客户服务中的典型应用。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "correct",
+        "reason": "哈利波特的扫帚是魔法世界中的虚构交通工具，不依靠现实AI的传感器、数据、算法和计算设备链路。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "语音识别",
+      "OCR",
+      "人脸识别",
+      "自然语言理解",
+      "知识库检索",
+      "智能机器人",
+      "自主飞行",
+      "多传感器融合",
+      "规划控制",
+      "人工转接"
+    ],
+    "commonPitfalls": [
+      "把任何自动运行设备都叫做人工智能，忽略它可能只是遥控或固定脚本。",
+      "看到微信渠道就认定一定是AI，忽略人工客服与智能客服的区别。",
+      "纠结“机器猫”具体指哪个产品或角色，脱离题目通常语境制造双答案。",
+      "只看物体外形是否先进，不检查数据、算法、算力和输出链路。",
+      "把科幻或魔法作品中的能力直接当成现实技术实现。"
+    ],
+    "memoryAid": "现实AI看四件事：有输入、有数据、有计算、有输出；纯靠魔法设定的不算。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q228-evidence-01",
+      "sourceId": "dji-matrice4-ai-drone-q228",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.dji.com/nz/media-center/announcements/matrice-4-series",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "DJI Matrice 4 Series Brings Intelligence to Aerial Operations"
+      },
+      "excerpt": "New Matrice 4T and Matrice 4E enterprise drones feature smart detection with AI for Smarter Operations.",
+      "excerptSha256": "sha256:837c4f2c25a1e7d606e1bd7c2405964d886bc541e3a9ffec7aae856cf15afbeb",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T04:45:00+08:00",
+      "usageBoundary": "具体产品案例证明无人机可集成AI；不表示所有无人机型号都使用同样功能。",
+      "supportsClaims": [
+        "B无人机存在现实AI应用",
+        "无人机可形成感知与控制链"
+      ]
+    },
+    {
+      "evidenceId": "q228-evidence-02",
+      "sourceId": "tencent-cloud-desk-nlu-q228",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://intl.cloud.tencent.com/document/product/1047/63268",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Chatbot — Natural Language Understanding"
+      },
+      "excerpt": "Natural Language Understanding(NLU) Intelligently matches user messages and knowledge base to provide answers to user queries",
+      "excerptSha256": "sha256:6a826dd0335b1be13074c63484f25af6840fd0c130d1114fbfd0d978a4b265c7",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T04:45:00+08:00",
+      "usageBoundary": "文档证明可接入微信小程序的客服系统能使用NLU与知识库；纯人工回复不据此称为AI。",
+      "supportsClaims": [
+        "C微信客服可应用自然语言理解",
+        "智能客服可匹配知识库并回答"
+      ]
+    },
+    {
+      "evidenceId": "q228-evidence-03",
+      "sourceId": "harrypotter-broomstick-q228",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.harrypotter.com/fr/fact-file/objects/broomstick",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Broomstick"
+      },
+      "excerpt": "and are one of the most sought-after magical objects for Hogwarts students.",
+      "excerptSha256": "sha256:c4095a1edcf949307b77b6ca0153ce8e01761f5362624569e1faf3f32e1b5caf",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T04:45:00+08:00",
+      "usageBoundary": "官方作品百科只用于确认题目对象属于魔法世界设定，不讨论现实扫帚或飞行器。",
+      "supportsClaims": [
+        "D是魔法物品设定",
+        "D不是现实AI系统"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "现实AI最小闭环",
+        "teachingPurpose": "从输入、模型到输出建立可验证判据。",
+        "visualElement": "现实环境→传感器→AI处理→决策→输出/控制→环境的蓝色闭环。"
+      },
+      {
+        "concept": "三类现实应用",
+        "teachingPurpose": "把机器猫、无人机和微信客服分别映射到真实数据与动作。",
+        "visualElement": "A机器人、B无人机、C客服三张绿色应用卡及内部信号流程。"
+      },
+      {
+        "concept": "魔法设定排除",
+        "teachingPurpose": "看清D缺少现实AI构成要素。",
+        "visualElement": "紫色魔法扫帚分支与传感器、数据、算法、算力、执行器缺失清单。"
+      },
+      {
+        "concept": "单选最优规则",
+        "teachingPurpose": "按通常语境稳定选择，不因泛称制造双答案。",
+        "visualElement": "底部A/B/C绿勾、D红叉和边界提示。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.dji.com/nz/media-center/announcements/matrice-4-series",
+          "decision": "rejected",
+          "reason": "官方无人机页面只覆盖B，不能同屏解释AI闭环与A/C/D。"
+        },
+        {
+          "sourceUrl": "https://intl.cloud.tencent.com/document/product/1047/63268",
+          "decision": "rejected",
+          "reason": "官方客服文档覆盖C的NLU功能，但没有四选项判别图。"
+        },
+        {
+          "sourceUrl": "https://www.harrypotter.com/fr/fact-file/objects/broomstick",
+          "decision": "rejected",
+          "reason": "官方百科确认魔法设定，却不是人工智能教学流程图。"
+        }
+      ],
+      "rejectionSummary": "权威网页承担事实证据，另生成能把现实AI构成、三个应用和魔法排除分支放在同一张图中的原创板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q228/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q228/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:327f287526408c07d447fa1ea4e8e3ba8d029e996fcd8758e0a0e6cb5bcc1869",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "entities",
+        "data-relationship",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q228-teaching.webp",
+    "publishedWebpSha256": "sha256:600313a8688979f10da91f2afe624665437dde86280f7fabb9b83762f7d0f059",
+    "instructionalSummary": "用现实AI的输入—处理—决策—行动闭环，把A/B/C接入真实系统，并将D置于缺少技术构成的魔法分支。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "AI专用题库、作者稿和封存盲答均绑定第228题输入哈希。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "题号、题干、单选题型及A机器猫、B无人机、C微信客服、D哈利波特的扫帚均已核对。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者、封存盲答者与第二轮视觉复核任务相互分离，盲答未读取作者稿。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A/B/C分别解释现实AI链路，D解释魔法设定，并按通常语境处理机器猫泛称。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "人工智能系统、感知决策闭环、智能客服、智能无人机和虚构设定均含定义、机制、边界与关联概念。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "DJI、腾讯云和HarryPotter官方页面均有source-catalog记录、定位、短摘录、哈希与使用边界。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "官方资料分别证明无人机AI、微信渠道客服NLU和魔法扫帚设定；未外推所有具体产品。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "现实AI闭环、三类应用、魔法排除分支和单选边界均绑定到具体图形与箭头。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "源图sha256:327f287526408c07d447fa1ea4e8e3ba8d029e996fcd8758e0a0e6cb5bcc1869与WebP sha256:600313a8688979f10da91f2afe624665437dde86280f7fabb9b83762f7d0f059匹配。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "图片A/B/C为现实AI支路、D为魔法红叉，字母、中文、数据流和选项映射经独立复核无阻断错误。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "原答案、作者答案、封存盲答、板书结论和计分答案均为D。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "维持原答案D，correction.required=false；机器猫泛称只作通常语境边界，不伪造纠错。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "内容仅含公开教学事实、产品能力边界和作品设定，不含密钥、隐私数据或内部地址。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:b92d478a0cfe812e0282513ec204e50fb270fcaf5d830692fdb52f2b89a2aa26",
+    "independentAnswerContentHash": "sha256:9b5ab0915f72d6774153758e092a8de6cf33d65c4f0e1bd673c618ff4a5d4839",
+    "reviewContentHash": "sha256:65e86710fcc625c82b7afcc44f96111d06e5444711a8dbec6742b41b249d3057",
+    "reviewedContentHash": "sha256:b92d478a0cfe812e0282513ec204e50fb270fcaf5d830692fdb52f2b89a2aa26",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-18T05:15:00+08:00"
+}

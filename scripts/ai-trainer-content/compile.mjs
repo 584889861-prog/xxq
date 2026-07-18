@@ -560,13 +560,9 @@ function formatPublicEvidence(contentDocument, sourceCatalogById) {
 function buildStructuredQuestion(contentDocument, validationResult, sourceCatalogById) {
   const status = contentDocument.status === 'approved' ? 'confirmed' : contentDocument.status;
   const gradingEligible = contentDocument.gradingAnswer !== null;
-  const contentReason = status === 'corrected'
-    ? contentDocument.correction.reason
-    : status === 'ambiguous'
-      ? '现有证据与独立复核未形成唯一答案，暂不计分。'
-      : contentDocument.adjudicatorAgent === null
-        ? '作者与独立复核结论一致，确认原答案。'
-        : '独立复核结论存在分歧，经第三方裁决维持原答案。';
+  const publicDecisionReason = status === 'corrected' || status === 'answer-error'
+    ? contentDocument.correction.reason ?? contentDocument.explanation.examPoint
+    : contentDocument.explanation.examPoint;
   return {
     questionNumber: contentDocument.questionNumber,
     inputContentHash: contentDocument.inputContentHash,
@@ -583,13 +579,14 @@ function buildStructuredQuestion(contentDocument, validationResult, sourceCatalo
       independentAnswer: contentDocument.reviewerAnswer,
       gradingAnswer: contentDocument.gradingAnswer,
       status,
-      reason: contentReason,
+      reason: publicDecisionReason,
+      ...(contentDocument.selectionCaveat
+        ? { selectionCaveat: contentDocument.selectionCaveat }
+        : {}),
     },
     explanation: {
       examPoint: contentDocument.explanation.examPoint,
-      coreConclusion: gradingEligible
-        ? `最终答案为 ${contentDocument.gradingAnswer}。${contentReason}`
-        : contentReason,
+      coreConclusion: contentDocument.explanation.examPoint,
       reasoningSteps: [...contentDocument.explanation.reasoningSteps],
       optionAnalysis: structuredClone(contentDocument.explanation.optionAnalyses),
       termGlossary: structuredClone(contentDocument.explanation.terminology),

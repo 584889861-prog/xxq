@@ -1,0 +1,347 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 264,
+  "inputContentHash": "sha256:88f0f24eefdc2ace2c407c2474f45a9e7539b594babff8adf7644ed36ee8119a",
+  "authorAgent": "author:q264-adaptive-traffic-signal",
+  "reviewerAgent": "reviewer:q264-blind-agent",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "D",
+  "authorAnswer": "D",
+  "reviewerAnswer": "D",
+  "finalAnswer": "D",
+  "gradingAnswer": "D",
+  "correction": {
+    "required": false,
+    "originalAnswer": "D",
+    "newAnswer": "D",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "selectionCaveat": "智能控制是该系统采用的方法层；若题干问‘采用哪类技术方法’，C可以成立。本题明确问应用领域，且业务对象是道路、车流和路口，因此D最直接。",
+  "classification": {
+    "chapter": "人工智能行业应用",
+    "knowledgePoint": "智能交通中的自适应信号控制",
+    "secondaryChapter": "交通感知、状态预测、配时优化与反馈控制",
+    "difficulty": "容易",
+    "tags": [
+      "智能交通",
+      "自适应信号控制",
+      "交通流",
+      "信号配时",
+      "反馈控制",
+      "交通感知",
+      "多路口协调"
+    ]
+  },
+  "explanation": {
+    "examPoint": "判断应用领域要看业务对象和输出落点：道路车流数据进入分析与配时优化，控制结果下发到路口信号灯，完整闭环属于智能交通；智能控制只是其中的方法。",
+    "reasoningSteps": [
+      "先抓业务对象：采集的是道路中的车辆流量、行车速度、占有率或排队长度，不是仓储货物、安防目标或抽象设备状态。",
+      "交通检测器、摄像头或雷达把实时数据汇聚到信号控制系统，系统据此估计当前交通状态。",
+      "系统预测车辆到达和队列变化，并评价不同周期、绿信比、相位与相位差方案对延误、停车和排队的影响。",
+      "选中的配时方案下发到路口控制器，信号灯执行后再次采集车流效果，形成感知—分析—优化—执行—反馈闭环。",
+      "这条闭环的业务领域是智能交通；其中用到的预测、优化和反馈控制属于实现智能交通应用的技术方法。",
+      "A智能物流关注仓储、分拣和配送，B智能安防关注监控与风险告警，C是跨行业通用方法，只有D同时匹配道路、车辆和信号灯三个直接线索。"
+    ],
+    "terminology": [
+      {
+        "term": "智能交通系统",
+        "definition": "利用感知、通信、计算和控制技术改善道路交通运行、安全、效率与服务的综合系统。",
+        "mechanism": "系统汇聚道路、车辆和信号设施数据，形成交通状态判断，再向信号控制、诱导或管理环节输出决策。",
+        "boundary": "智能交通是业务领域，不等于某一种算法；固定配时、预测优化、协同控制都可能成为其中的组成部分。",
+        "relatedConcepts": [
+          "ITS",
+          "交通工程",
+          "车路协同",
+          "交通管理"
+        ]
+      },
+      {
+        "term": "自适应交通信号控制",
+        "definition": "根据实时或近期交通状态动态调整路口信号配时的控制方式。",
+        "mechanism": "检测车流后建立或更新交通模型，比较候选配时方案，实施较优方案并持续根据反馈修正。",
+        "boundary": "自适应不表示任意频繁切灯，仍受最小绿灯、黄灯、全红、行人过街和控制器能力等约束。",
+        "relatedConcepts": [
+          "交通响应控制",
+          "信号配时",
+          "反馈控制",
+          "在线优化"
+        ]
+      },
+      {
+        "term": "交通流量",
+        "definition": "单位时间内通过某一道路断面或车道的车辆数量。",
+        "mechanism": "地磁、线圈、雷达或视频检测可统计车辆通过事件，形成每分钟或每小时的流量序列。",
+        "boundary": "流量只说明通过数量，不能单独代表拥堵程度，还要结合速度、占有率和排队长度。",
+        "relatedConcepts": [
+          "速度",
+          "占有率",
+          "密度",
+          "排队长度"
+        ]
+      },
+      {
+        "term": "交通状态模型",
+        "definition": "用流量、速度、队列和车辆到达等变量表示当前或未来交通运行状况的模型。",
+        "mechanism": "模型融合多源检测数据，估计未直接观测的队列，并预测不同信号方案下的车辆演化。",
+        "boundary": "模型受检测误差、突发事件和驾驶行为影响，需要在线校准和异常数据处理。",
+        "relatedConcepts": [
+          "状态估计",
+          "到达预测",
+          "排队模型",
+          "数据融合"
+        ]
+      },
+      {
+        "term": "信号周期",
+        "definition": "一个路口信号按既定相位顺序完整重复一次所需的时间。",
+        "mechanism": "周期内时间在不同相位及黄灯、全红等间隔之间分配，影响各方向可获得的通行能力。",
+        "boundary": "周期不是越长越好；过长会增加等待，过短则会增加相位切换损失。",
+        "relatedConcepts": [
+          "cycle",
+          "相位",
+          "损失时间",
+          "通行能力"
+        ]
+      },
+      {
+        "term": "绿信比",
+        "definition": "某方向有效绿灯时间占信号周期的比例。",
+        "mechanism": "系统根据各方向需求与安全约束分配绿灯时间，使繁忙方向获得合适的放行能力。",
+        "boundary": "增加一个方向的绿信比会压缩其他方向时间，必须权衡车辆、行人和相邻路口影响。",
+        "relatedConcepts": [
+          "split",
+          "有效绿灯",
+          "相位配时",
+          "饱和度"
+        ]
+      },
+      {
+        "term": "相位差",
+        "definition": "相邻路口同类信号相位起始时刻之间的时间偏移。",
+        "mechanism": "协调相位差可使车队沿主干道连续遇到绿灯，形成俗称的绿波。",
+        "boundary": "主方向绿波可能牺牲支路或反向交通，不能只优化单一路口或单一方向。",
+        "relatedConcepts": [
+          "offset",
+          "绿波",
+          "路口协调",
+          "干线控制"
+        ]
+      },
+      {
+        "term": "反馈控制",
+        "definition": "利用系统执行后的实际输出与目标差异继续调整控制量的方法。",
+        "mechanism": "信号灯执行新配时后再次测量车流、速度和队列，把结果反馈给状态估计与优化模块。",
+        "boundary": "反馈控制是通用技术方法，可用于交通、工业、能源等领域，不能单凭它确定业务领域。",
+        "relatedConcepts": [
+          "闭环控制",
+          "传感器",
+          "执行器",
+          "控制目标"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "智能物流主要处理仓储、分拣、运输调度和配送路线；题干没有货物、仓库或配送业务。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "智能安防主要识别入侵、异常行为和风险并告警；题干的输出是优化信号灯通行，不是安全监控告警。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "partially-correct",
+        "reason": "调整信号灯确实使用感知、优化和反馈控制，但智能控制是跨行业的方法层；题干问应用领域，不能用方法替代业务领域。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "correct",
+        "reason": "道路车辆数据、交通状态分析和路口信号配时共同构成典型智能交通应用。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "交通感知",
+      "交通状态估计",
+      "到达预测",
+      "在线优化",
+      "信号周期",
+      "绿信比",
+      "相位差",
+      "反馈控制",
+      "多路口协调"
+    ],
+    "commonPitfalls": [
+      "看到‘调整红绿灯’就只选智能控制，忽略题干明确问的是应用领域。",
+      "只根据系统使用了某项通用技术分类，而不看数据来自哪里、输出落到哪里。",
+      "认为单纯延长繁忙方向绿灯一定更优，忽略其他方向、行人和下游排队。",
+      "把交通流量等同于拥堵程度，漏掉速度、占有率与排队长度。",
+      "认为自适应系统可以突破黄灯、全红和最小行人绿灯等安全约束。"
+    ],
+    "memoryAid": "道路车流进、路口信号出：领域是智能交通；预测优化控灯只是内部方法。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q264-evidence-01",
+      "sourceId": "fhwa-adaptive-traffic-signal-q264",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://ops.fhwa.dot.gov/publications/fhwahop08024/chapter9.htm",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "9.1.10 Adaptive Control Concepts"
+      },
+      "excerpt": "Collect data in real-time from sensor systems to identify traffic conditions",
+      "excerptSha256": "sha256:f647da5736cb7e1e23b10d3a6b42f5c93228b941a42f7b27690b89c5cbfcebb6",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T14:10:00+08:00",
+      "usageBoundary": "用于支持自适应信号控制从道路传感器实时采集交通状况；不代表题目指定了某种检测器或具体产品。",
+      "supportsClaims": [
+        "题干中的流量和速度是交通状态输入",
+        "道路传感器采集属于智能交通闭环"
+      ]
+    },
+    {
+      "evidenceId": "q264-evidence-02",
+      "sourceId": "fhwa-adaptive-traffic-signal-q264",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://ops.fhwa.dot.gov/publications/fhwahop08024/chapter9.htm",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "9.1.10 Adaptive Control Concepts"
+      },
+      "excerpt": "Evaluate alternative signal timing strategies on a model of traffic behavior",
+      "excerptSha256": "sha256:01b596174d7a1bc155d1cf3dfab955dadd87604001f06f29a66792534c278be1",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T14:10:00+08:00",
+      "usageBoundary": "用于支持系统基于交通行为模型比较候选信号配时；手册不保证所有场景都适合自适应配时。",
+      "supportsClaims": [
+        "系统会比较候选信号配时方案",
+        "分析结果下发至交通信号控制"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "自适应信号控制闭环",
+        "teachingPurpose": "理解感知、预测、优化、执行和反馈的完整关系。",
+        "visualElement": "多路口路网、检测器、交通状态、候选配时、信号灯和反馈箭头组成的中心闭环。"
+      },
+      {
+        "concept": "领域与方法层级",
+        "teachingPurpose": "区分D智能交通与C智能控制。",
+        "visualElement": "智能交通领域到信号控制应用再到感知预测优化控制技术的层级树。"
+      },
+      {
+        "concept": "四个行业选项边界",
+        "teachingPurpose": "按业务对象、目标和输出排除A、B、C。",
+        "visualElement": "物流仓配、安防告警、通用控制器和交通路网四组图标对照。"
+      },
+      {
+        "concept": "多路口协调与安全约束",
+        "teachingPurpose": "避免把局部延长绿灯理解为完整优化。",
+        "visualElement": "局部拥堵外溢、绿波协调、行人最小绿灯和故障降级示意。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://ops.fhwa.dot.gov/publications/fhwahop08024/chapter9.htm",
+          "decision": "rejected",
+          "reason": "FHWA手册能证明自适应信号控制流程，但网页没有一张同时呈现中文闭环、领域方法层级和四选项边界的教学图。"
+        }
+      ],
+      "rejectionSummary": "FHWA官方手册承担事实依据，生成板书把多路口闭环、配时参数、行业边界与安全约束集中到一张图中。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q264/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q264/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:34fad0c609f48b0d5941c7e45333ff48bd3a633144b04b2e8fef6b80cf9e5a24",
+      "requiredStructures": [
+        "flow",
+        "comparison",
+        "process",
+        "entities",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q264-teaching.webp",
+    "publishedWebpSha256": "sha256:eed6cc0f4a356a0a0d43fe57bd5c9970a4953b2b64271145bcd42fe39963998a",
+    "instructionalSummary": "用多路口自适应信号闭环解释智能交通领域，以层级树区分智能控制方法，并补充配时参数、协调与安全边界。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "作者解析与封存盲答绑定第264题同一输入哈希。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "道路车流与速度采集、智能分析和路口红绿灯时长调整均与原题一致。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "盲答在作者解析前封存，作者与复核身份不同且独立选择D。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A物流、B安防、C控制方法和D交通领域均按业务对象、目标与输出解释。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "智能交通、自适应信号、交通流、状态模型、周期、绿信比、相位差和反馈控制均含定义、机制、边界与关联。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "FHWA两条摘录均有官方页面、章节定位、摘录哈希、时间和用途边界。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "FHWA直接说明实时传感器数据采集与基于交通模型比较候选信号配时。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "信号控制闭环、领域方法层级、四行业边界和多路口协调安全约束均与正文绑定。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "源图sha256:34fad0c609f48b0d5941c7e45333ff48bd3a633144b04b2e8fef6b80cf9e5a24与WebP sha256:eed6cc0f4a356a0a0d43fe57bd5c9970a4953b2b64271145bcd42fe39963998a匹配。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "板书准确呈现多路口采集、预测、优化、执行与反馈闭环，并把D领域和C方法分层。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "原答案、作者答案、封存盲答、选项分析、板书和计分答案均为D。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "答案未修正，correction.required=false；selectionCaveat仅说明C在技术方法提问中的成立边界。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "合成交通板书不含真实道路监控、人脸、车牌、城市位置或品牌标志。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:88822b0fd0511cf3dbe48b83051c5ee58271fe0bc365051d3125785f546903fc",
+    "independentAnswerContentHash": "sha256:dd0d39790fad4f7a483c5c239e36096d0e17174aba85434cf2110e54f64cb9a7",
+    "reviewContentHash": "sha256:d3083e4ab81a5b1a67dad98e871f51b80ee2e1084486faddaed5d3670dcb50db",
+    "reviewedContentHash": "sha256:88822b0fd0511cf3dbe48b83051c5ee58271fe0bc365051d3125785f546903fc",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-18T15:50:00+08:00"
+}

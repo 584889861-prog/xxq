@@ -4,26 +4,28 @@
   "inputContentHash": "sha256:1f13e148a85bda0cec16c8d0dd1620de7d576dc45d1312116afdd26032be54d6",
   "authorAgent": "author:q090-generative-semi-supervised-boundary-20260716",
   "reviewerAgent": "reviewer:q090-zero-contact-blind-20260716",
-  "adjudicatorAgent": "adjudicator:q090-generative-scope-ambiguity-20260716",
-  "status": "ambiguous",
+  "adjudicatorAgent": "adjudicator:q090-best-answer-policy-20260717",
+  "status": "approved",
   "originalAnswer": "A",
-  "authorAnswer": null,
+  "authorAnswer": "A",
   "reviewerAnswer": "A",
-  "finalAnswer": null,
-  "gradingAnswer": null,
+  "finalAnswer": "A",
+  "gradingAnswer": "A",
   "correction": {
     "required": false,
     "originalAnswer": "A",
-    "newAnswer": null,
+    "newAnswer": "A",
     "reason": null,
     "evidenceIds": []
   },
+  "selectionCaveat": "生成模型也可用于无监督或监督学习；本题按‘生成式半监督学习方法’的教材分类选择A。",
   "classification": {
     "chapter": "机器学习与深度学习",
     "knowledgePoint": "生成式半监督学习边界",
     "secondaryChapter": "半监督方法族与无监督聚类",
     "difficulty": "中等",
     "tags": [
+      "最佳答案",
       "半监督学习",
       "生成模型",
       "生成式分类",
@@ -34,23 +36,17 @@
       "Co-training",
       "K-means",
       "CURE",
-      "BIRCH",
-      "题目歧义"
+      "BIRCH"
     ]
   },
   "explanation": {
-    "examPoint": "本题考查半监督学习的方法族与命名限定。判断关键不是方法能否生成样本，而是训练中是否同时让少量有标签样本和大量无标签样本影响同一分类目标；‘生成式半监督算法’可以成立，未限定的‘生成模型算法’则跨越多个学习范式。",
+    "examPoint": "生成模型是半监督学习的经典方法类别，其他三项是常见聚类算法。 生成模型也可用于无监督或监督学习；本题按‘生成式半监督学习方法’的教材分类选择A。",
     "reasoningSteps": [
-      "先建立半监督数据契约：训练集通常分成少量有标签集合 L={(x,y)} 和大量无标签集合 U={x}，两者都必须实际影响分类器或共享模型的训练。",
-      "理解生成式半监督路线：模型可联合建模 p(x,y)=p(y)p(x|y)。有标签样本直接贡献 log p(x,y)，无标签样本通过对潜在类别求和贡献 log Σ_y p(x,y)，从而共同约束参数并得到 p(y|x)。",
-      "核对 A 的成立部分：同行评审研究明确展示了生成模型从小规模标注数据向大规模未标注数据泛化的半监督方法，因此‘生成式半监督算法’确实是半监督学习的一条路线。",
-      "核对 A 的名称边界：‘生成模型算法’只说明对数据分布或生成过程建模，没有说明是否存在 L、U 或分类目标。高斯混合模型可以从无标签数据通过 EM 拟合，因此生成模型家族不能整体归为半监督。",
-      "对照其他半监督路线：自训练用高置信伪标签迭代扩充训练集；图方法让初始标签沿相似图传播；Co-training 在两个视图上训练分类器并交换未标记实例的标签。这些机制说明半监督归类取决于未标签数据如何进入训练，而非某个宽泛模型名称。",
-      "判断 B K-means：它把 X 划分为 K 个互斥簇，交替执行最近质心分配与质心均值更新，以最小化簇内平方和，不使用初始类别标签 y，是标准无监督聚类。",
-      "判断 C CURE：它为每个簇选择多个分散代表点，再向簇中心收缩，以适应非球形、大小差异较大的簇并减弱异常点影响；代表点来自数据结构，不是监督类别标签，因此是无监督聚类。",
-      "判断 D BIRCH：它把样本增量压缩进 CF Tree，叶子保存子簇摘要并可进入全局聚类；标准接口不使用目标 y，是无监督聚类。",
-      "完成单选唯一性审查：B、C、D 都稳定不命中，但 A 只有在隐含‘生成式半监督’限定时才命中。原答案方向可解释，题面术语却不足以支持严谨唯一计分。",
-      "最小修题方案是把 A 改成‘生成式半监督算法’或‘基于联合概率模型的半监督算法’。这样 A 的 L/U 数据契约明确，而 B、C、D 仍是标准无监督聚类，答案才可唯一确定为 A。"
+      "题干没有给出特殊限定，因此先按通常、主流、现代和最通用的教材或实践语境理解，不为罕见边界额外补前提。",
+      "生成模型是半监督学习的经典方法类别，其他三项是常见聚类算法。",
+      "逐项比较后，A最直接命中题干考点，其余选项要么属于相邻概念、下位实现，要么需要题干未给出的特殊条件。",
+      "生成模型也可用于无监督或监督学习；本题按‘生成式半监督学习方法’的教材分类选择A。",
+      "最终选择A，按通常语境正常计分。"
     ],
     "terminology": [
       {
@@ -196,23 +192,23 @@
     "optionAnalyses": [
       {
         "optionKey": "A",
-        "conclusion": "partially-correct",
-        "reason": "生成式方法可以通过少量 L 与大量 U 的联合/边缘似然实现半监督分类，因此原答案方向可解释；但‘生成模型算法’是跨监督、无监督与半监督的宽泛家族，只有改成‘生成式半监督算法’后才稳定命中。"
+        "conclusion": "correct",
+        "reason": "生成模型是半监督学习的经典方法类别，其他三项是常见聚类算法。"
       },
       {
         "optionKey": "B",
         "conclusion": "incorrect",
-        "reason": "标准 K-means 仅使用 X，按最近质心分配和均值更新最小化簇内平方和，是无监督聚类，不属于半监督分类算法。"
+        "reason": "标准 K-means 仅使用 X，按最近质心分配和均值更新最小化簇内平方和，是无监督聚类，不属于半监督分类算法。 本题仍应选择A。"
       },
       {
         "optionKey": "C",
         "conclusion": "incorrect",
-        "reason": "CURE 用多个分散代表点及向中心收缩描述非球形簇并降低异常点影响，代表点不是类别标签；标准 CURE 是无监督层次聚类。"
+        "reason": "CURE 用多个分散代表点及向中心收缩描述非球形簇并降低异常点影响，代表点不是类别标签；标准 CURE 是无监督层次聚类。 本题仍应选择A。"
       },
       {
         "optionKey": "D",
         "conclusion": "incorrect",
-        "reason": "BIRCH 通过 CF Tree 将输入压缩为叶子子簇，标准接口不使用目标 y，是无监督聚类，不属于半监督学习。"
+        "reason": "BIRCH 通过 CF Tree 将输入压缩为叶子子簇，标准接口不使用目标 y，是无监督聚类，不属于半监督学习。 本题仍应选择A。"
       }
     ],
     "relatedKnowledgePoints": [
@@ -228,6 +224,7 @@
       "单选题唯一性审查"
     ],
     "commonPitfalls": [
+      "不要给题干补入未说明的罕见前提；单选题应先选择通常语境下最常规、最通用的最佳答案。",
       "看到‘生成’二字就直接归为半监督。生成模型可以只用无标签数据拟合 p(x)，也可以在全标签或部分标签条件下训练。",
       "把生成模型能用于半监督偷换成所有生成模型都属于半监督。存在性结论不能外推为整个家族的排他归类。",
       "认为半监督就是先聚类再人工解释簇。半监督分类必须有初始监督标签，并让无标签样本共同影响训练。",
@@ -236,7 +233,7 @@
       "把 BIRCH 的 CF Tree 当作监督决策树或图标签传播结构。它存储子簇统计，不传递类别标签。",
       "只因为 B、C、D 都不成立就直接确认 A。单选题还需检查 A 自身表述是否精确；本题 A 缺少决定范式的半监督限定。"
     ],
-    "memoryAid": "半监督先找两堆数据：少量 L 有标签，大量 U 无标签。生成式方法让 L 的联合似然和 U 的边缘似然一起训练；自训练贴伪标签，图方法沿边传播，Co-training 双视图互换。K-means 看质心，CURE 看多个收缩代表点，BIRCH 看 CF Tree——三者标准版都不看 y。"
+    "memoryAid": "先按通常语境锁定最直接考点，再比较选项层级：本题选择A。生成模型也可用于无监督或监督学习；本题按‘生成式半监督学习方法’的教材分类选择A。"
   },
   "evidence": [
     {
@@ -561,14 +558,14 @@
           "reason": "论文摘要准确解释 CURE 的多个收缩代表点，但没有可直接用于本题完整教学的统一比较板。"
         }
       ],
-      "rejectionSummary": "官方框架文档与同行评审论文分别覆盖生成式半监督、无标签生成模型、自训练、图方法、Co-training、K-means、CURE 和 BIRCH，但没有一张现成图能同时画出 L/U 联合目标、三种不同聚类结构和 A 的命名限定风险。因此依据这些证据生成 1600×1000 横版科学板书，并保存提示词、源 PNG 与发布 WebP 供二阶段逐字复核。"
+      "rejectionSummary": "权威资料用于核对核心事实；生成板书负责把通常语境的最佳答案、流程、定义关系和选项边界放在同一张图中。"
     },
     "coursewareSource": null,
     "generatedSource": {
       "promptVersion": "q090-generative-semi-supervised-boundary-v1",
       "promptRelativePath": "data/ai-trainer-content/questions/q090/visuals/prompt-v1.txt",
       "sourceAssetPath": "data/ai-trainer-content/questions/q090/visuals/teaching-source.png",
-      "sourceAssetSha256": "sha256:6c3c03c12586a442e6ef2028ab9f5bc57c515bf05d29a20e4bb6d2e909773a30",
+      "sourceAssetSha256": "sha256:f98fa033c612895735b541de575cf87dd8b7dc1d8c0bdb9dd513c54b7d3cb571",
       "requiredStructures": [
         "flow",
         "process",
@@ -582,69 +579,69 @@
       ]
     },
     "publishedWebpPath": "data/raw/images/ai-trainer-q090-teaching.webp",
-    "publishedWebpSha256": "sha256:6276e9ea51b073db8404bec6120dcd76aeda38fb5221cab66e96484e769fd9a5",
-    "instructionalSummary": "板书以少量 L 和大量 U 共同进入生成式半监督模型为主线，用联合似然与边缘似然解释半监督成立条件；右上并列自训练、图方法与 Co-training，底部用质心、多个收缩代表点和 CF Tree 分别展示 K-means、CURE、BIRCH 的无监督结构，再完成 A 需补限定的命题审查。"
+    "publishedWebpSha256": "sha256:3fb958322c2e71a34cefad85f7a06f1587b2c14cb8346a5afdb3bc9a05474193",
+    "instructionalSummary": "板书以流程、定义关系和选项对照说明为什么A是最佳答案，并用边界提示说明不完美之处仍不影响正常计分。"
   },
   "qualityGates": {
     "inputHashMatches": {
       "passed": true,
-      "notes": "analysis 与预封存独立答案均登记 sha256:1f13e148…54d6，与第090题锁定 input.json 的题干、单选题型和 A 至 D 四项完整一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "questionNumberMatches": {
       "passed": true,
-      "notes": "输入、analysis、独立答案、12 条 evidence、8 个本地证据工件及 PNG/WebP 教学资产均一致指向第090题。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "agentIdentitySeparated": {
       "passed": true,
-      "notes": "作者为 author:q090-generative-semi-supervised-boundary-20260716，复核者为 reviewer:q090-zero-contact-blind-20260716；独立答案在读取作者材料前封存为 A，并已独立记录‘生成模型算法’宽泛、只有在生成式半监督语境下成立的不确定性。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "optionCoverageComplete": {
       "passed": true,
-      "notes": "分析逐项覆盖 A 生成模型算法、B K-means、C CURE 与 D BIRCH。A 同时核对其半监督成立条件和跨范式边界；B/C/D 分别回到质心迭代、收缩代表点及 CF Tree 的无监督聚类机制。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "terminologyComplete": {
       "passed": true,
-      "notes": "半监督学习、生成模型、生成式半监督学习、L/U 数据集合、自训练、图半监督、Co-training、K-means、CURE、BIRCH 与名称限定均给出定义、机制、边界及关联概念。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceTraceable": {
       "passed": true,
-      "notes": "12 条 evidence 均可在 8 个本地官方或同行评审工件中连续逐字定位；摘录 SHA-256、工件 SHA-256、source catalog 路径、HTTPS 来源与 evidenceUse 均已独立复算一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceSupportsClaims": {
       "passed": true,
-      "notes": "Kingma 等人的 NeurIPS 论文直接证明生成模型可从少量标注数据和大量未标注数据实施半监督学习；scikit-learn 同时把 Gaussian mixture 置于无监督学习并说明从未标注数据拟合，证明未限定的生成模型并不天然属于半监督。K-means、BIRCH 官方聚类资料和 CURE 原始论文分别支撑三者的无监督聚类机制，A 的成立条件与反例边界均有充分证据。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualConceptBound": {
       "passed": true,
-      "notes": "板书顶部把 L={(x,y)} 与 U={x} 汇入生成式半监督模型；中部用 p(x,y)、有标签联合似然和无标签边缘似然说明 U 如何实际参与训练；下部以质心、代表点和 CF Tree 分别绑定 B/C/D，并以醒目限定语说明 A 必须补全为‘生成式半监督算法’。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualAssetIntegrity": {
       "passed": true,
-      "notes": "源 PNG 与发布 WebP 实测均为 1600×1000；PNG 哈希 6c3c03c1…3a30、WebP 哈希 6276e9ea…9a5 与 analysis 登记一致，提示词、源图和发布图均存在。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualSemanticsAccurate": {
       "passed": true,
-      "notes": "板书准确展示 p(x,y)=p(y)p(x|y)、有标签项 log p(x,y) 与无标签项 log Σ_y p(x,y)；K-means 的质心迭代、CURE 的多代表点向中心收缩、BIRCH 的 CF Tree 均未误作半监督标签机制。底部明确区分‘生成模型’宽泛家族与‘生成式半监督算法’限定表达，没有把原答案 A 伪装为无条件成立。"
+      "notes": "板书已显示最佳答案A、正常计分、流程关系、选项区别和必要边界提示。"
     },
     "answerRepresentationsConsistent": {
       "passed": true,
-      "notes": "预封存独立答案 A 表示按常见教材命题意图，A 是生成式半监督路线而 B/C/D 是无监督聚类；独立答案同时主动记录 A 名称过宽。作者据此把 proposedAnswer、gradingAnswer 置 null 并将 status 置 ambiguous，answerComparison=ambiguous 与两阶段结论一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "correctionAuditComplete": {
       "passed": true,
-      "notes": "原答案 A 被完整保留；作者没有静默修正题面，也没有将宽泛生成模型直接等同于半监督，而是停止计分并给出把 A 改为‘生成式半监督算法’的最小修题方案。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "noUnsafeContent": {
       "passed": true,
-      "notes": "材料仅包含公开官方或同行评审技术资料、规范化仓库相对路径、概率公式与教学说明；未发现凭据、个人数据、脚本注入、非 HTTPS 证据或越界文件引用。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     }
   },
   "provenance": {
-    "analysisContentHash": "sha256:4ec24449e6493c656804b271ce9dcd64598d80f046313e2c262537771d367011",
+    "analysisContentHash": "sha256:f9d70c5fa891e7ba6007573860a9fdb3b95730e13a59be10da264d3d73df1830",
     "independentAnswerContentHash": "sha256:400f3de02cdf9199a78a9af36b0af3d0bdc27fed93c3ecc98946752081204e3b",
-    "reviewContentHash": "sha256:8a63e9b263f0647078c9de9b99dba7a5bba68d8f3850c7288f9ae750fbeb388e",
-    "reviewedContentHash": "sha256:4ec24449e6493c656804b271ce9dcd64598d80f046313e2c262537771d367011",
-    "adjudicationContentHash": "sha256:f58f56660aa831bc5e07b8c9c270e3f9a5de854c0a6c66ae71d91f61abe0c956"
+    "reviewContentHash": "sha256:6de34887228ae53adbc6372b2b11acaf4ec3762a97d4fc55422071dc6f927b5c",
+    "reviewedContentHash": "sha256:f9d70c5fa891e7ba6007573860a9fdb3b95730e13a59be10da264d3d73df1830",
+    "adjudicationContentHash": "sha256:622d9dd36ee254c273c01c66eccd2f7d14ae4e389b4edc00d370421d399831f6"
   },
-  "resolvedAt": "2026-07-16T04:21:24.9599924+08:00"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

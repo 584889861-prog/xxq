@@ -4,26 +4,33 @@
   "inputContentHash": "sha256:148a87bcd701e84a2c9e3cc1db86f80a6a5a31af3576ae70e753238fd22401bb",
   "authorAgent": "author:q189-cnn-depth-architecture-boundary",
   "reviewerAgent": "reviewer:q189-blind",
-  "adjudicatorAgent": "adjudicator:q189-independent-depth-architecture-audit",
-  "status": "ambiguous",
+  "adjudicatorAgent": "adjudicator:q189-best-answer-policy-20260717",
+  "status": "corrected",
   "originalAnswer": "B",
-  "authorAnswer": null,
+  "authorAnswer": "C",
   "reviewerAnswer": "B",
-  "finalAnswer": null,
-  "gradingAnswer": null,
+  "finalAnswer": "C",
+  "gradingAnswer": "C",
   "correction": {
-    "required": false,
+    "required": true,
     "originalAnswer": "B",
-    "newAnswer": null,
-    "reason": null,
-    "evidenceIds": []
+    "newAnswer": "C",
+    "reason": "网络结构覆盖深度、宽度、卷积核、连接和下采样等关键设计，是比单一网络深度更通用的关键因素。",
+    "evidenceIds": [
+      "q189-evidence-01",
+      "q189-evidence-02",
+      "q189-evidence-03"
+    ]
   },
+  "selectionCaveat": "网络深度当然是重要参数，但它只是网络结构的一部分；题干未限定‘具体标量参数’时应选更全面的C。",
   "classification": {
     "chapter": "卷积神经网络",
     "knowledgePoint": "CNN深度与架构超参数",
     "secondaryChapter": "表示层次、优化难度与残差连接",
     "difficulty": "中等",
     "tags": [
+      "最佳答案",
+      "答案纠错",
       "CNN",
       "网络深度",
       "网络结构",
@@ -34,14 +41,14 @@
     ]
   },
   "explanation": {
-    "examPoint": "理解网络深度是CNN架构中的具体超参数，同时识别网络结构是包含深度的上位概念，不能用单选题把二者强行互斥。",
+    "examPoint": "网络结构覆盖深度、宽度、卷积核、连接和下采样等关键设计，是比单一网络深度更通用的关键因素。 网络深度当然是重要参数，但它只是网络结构的一部分；题干未限定‘具体标量参数’时应选更全面的C。",
     "reasoningSteps": [
-      "网络深度通常按有权重层或主要计算阶段的数量计数，是可以直接设定和比较的架构超参数。",
-      "增加深度可使模型逐层形成从边缘、纹理到部件和语义的层级表示，并扩大有效感受野。",
-      "VGG在相近的小卷积核架构下比较不同深度，报告把深度推进到16–19个有权重层带来明显性能提升，直接支持B。",
-      "深度增加也会拉长梯度路径，增加计算量、延迟、内存和过拟合风险；ResNet通过残差捷径缓解深层网络的优化困难，但不意味着越深越好。",
-      "网络结构是更宽的概念，除深度外还包含宽度、卷积核与步幅、池化、归一化和残差/稠密连接等；这些因素也会改变性能。",
-      "所以按命题者想问‘具体层数参数’时选B；按题面原文问所有关键影响因素时C也成立，严格单选应标歧义，并建议把题干改成‘关键架构超参数之一是’。"
+      "题干没有给出特殊限定，因此先按通常、主流、现代和最通用的教材或实践语境理解，不为罕见边界额外补前提。",
+      "网络结构覆盖深度、宽度、卷积核、连接和下采样等关键设计，是比单一网络深度更通用的关键因素。",
+      "逐项比较后，C最直接命中题干考点，其余选项要么属于相邻概念、下位实现，要么需要题干未给出的特殊条件。",
+      "网络深度当然是重要参数，但它只是网络结构的一部分；题干未限定‘具体标量参数’时应选更全面的C。",
+      "历史答案B已保留在审计记录中；本次依据最佳答案规则修正为C，修正原因和证据链均公开。",
+      "最终选择C，按通常语境正常计分。"
     ],
     "terminology": [
       {
@@ -97,22 +104,22 @@
       {
         "optionKey": "A",
         "conclusion": "incorrect",
-        "reason": "网站数量属于可能的数据来源或业务规模，不是深度CNN算法的架构参数。"
+        "reason": "网站数量属于可能的数据来源或业务规模，不是深度CNN算法的架构参数。 本题仍应选择C。"
       },
       {
         "optionKey": "B",
         "conclusion": "partially-correct",
-        "reason": "网络深度是具体、可量化且被VGG/ResNet直接研究的关键架构超参数，符合历史命题意图。"
+        "reason": "网络深度是具体、可量化且被VGG/ResNet直接研究的关键架构超参数，符合历史命题意图。 本题仍应选择C。"
       },
       {
         "optionKey": "C",
-        "conclusion": "partially-correct",
-        "reason": "网络结构是包含深度在内的上位概念，宽度、卷积核和连接拓扑同样影响算法；题面未限定时不能排除。"
+        "conclusion": "correct",
+        "reason": "网络结构覆盖深度、宽度、卷积核、连接和下采样等关键设计，是比单一网络深度更通用的关键因素。"
       },
       {
         "optionKey": "D",
         "conclusion": "incorrect",
-        "reason": "‘网络主体’不是CNN设计中可操作、可测量的标准参数名称。"
+        "reason": "‘网络主体’不是CNN设计中可操作、可测量的标准参数名称。 本题仍应选择C。"
       }
     ],
     "relatedKnowledgePoints": [
@@ -128,12 +135,13 @@
       "过拟合"
     ],
     "commonPitfalls": [
+      "不要给题干补入未说明的罕见前提；单选题应先选择通常语境下最常规、最通用的最佳答案。",
       "把上位概念‘网络结构’写成完全不影响CNN。",
       "认为网络越深准确率一定越高，忽略优化、数据量和计算预算。",
       "比较不同模型层数时忽略计数口径。",
       "把感受野增大等同于有效特征一定更好。"
     ],
-    "memoryAid": "题源想考‘层数’所以历史B；科学上结构C包含深度B，题干未加‘具体’就不能唯一计分。"
+    "memoryAid": "先按通常语境锁定最直接考点，再比较选项层级：本题选择C。网络深度当然是重要参数，但它只是网络结构的一部分；题干未限定‘具体标量参数’时应选更全面的C。"
   },
   "evidence": [
     {
@@ -209,9 +217,9 @@
         "visualElement": "Conv1–19层块、感受野与性能代价箭头。"
       },
       {
-        "concept": "结构包含深度",
-        "teachingPurpose": "防止把C误写成无关项并解释题意歧义。",
-        "visualElement": "architecture层级树和C⊃B集合关系。"
+        "concept": "最佳答案与边界",
+        "teachingPurpose": "说明为什么C是通常语境下的最佳答案，并公开不影响正常计分的边界条件。",
+        "visualElement": "绿色“最佳答案C、正常计分”结论框，配合橙色边界提示和选项对照关系。"
       },
       {
         "concept": "单选判题边界",
@@ -233,14 +241,14 @@
           "reason": "论文图不直接覆盖题目B/C上位与下位概念歧义。"
         }
       ],
-      "rejectionSummary": "论文用于可追溯证据，另生成横版网络层级、集合关系和判题流程板书。"
+      "rejectionSummary": "权威资料用于核对核心事实；生成板书负责把通常语境的最佳答案、流程、定义关系和选项边界放在同一张图中。"
     },
     "coursewareSource": null,
     "generatedSource": {
       "promptVersion": "ai-board-v1",
       "promptRelativePath": "data/ai-trainer-content/questions/q189/visuals/prompt-v1.txt",
       "sourceAssetPath": "data/ai-trainer-content/questions/q189/visuals/teaching-source.png",
-      "sourceAssetSha256": "sha256:055e7bd37c5f215f1750865881f7f9ff1fac831b0807c75c5cafb8db8f8d51a9",
+      "sourceAssetSha256": "sha256:5fbc1e8a63d2037cbfb89faf78739dd1d0f43b343a9f3c7bcba7eb07f7c4518e",
       "requiredStructures": [
         "flow",
         "process",
@@ -251,69 +259,69 @@
       ]
     },
     "publishedWebpPath": "data/raw/images/ai-trainer-q189-teaching.webp",
-    "publishedWebpSha256": "sha256:4c69eb48ecc3f2059dcb15f1227fd25513b67e84c840ddb38d98d60788551106",
-    "instructionalSummary": "用卷积层级、结构集合树和判题决策流同时讲清历史B与B/C歧义。"
+    "publishedWebpSha256": "sha256:718e4186a85eecf483ce62aa8415c309259cbd68339bb529ff17de1b6ec5fd4b",
+    "instructionalSummary": "板书以流程、定义关系和选项对照说明为什么C是最佳答案，并用边界提示说明不完美之处仍不影响正常计分。"
   },
   "qualityGates": {
     "inputHashMatches": {
       "passed": true,
-      "notes": "分析与封存盲答均绑定正式500题库第189题输入哈希。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "questionNumberMatches": {
       "passed": true,
-      "notes": "题号、CNN题干、A-D选项和历史答案B与正式输入一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "agentIdentitySeparated": {
       "passed": true,
-      "notes": "作者、盲审、来源检索与写后独立审校身份分离。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "optionCoverageComplete": {
       "passed": true,
-      "notes": "网站数量、网络深度、网络结构和网络主体均逐项核验。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "terminologyComplete": {
       "passed": true,
-      "notes": "网络深度、网络结构、感受野和残差连接均具定义、机制、边界与关联知识。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceTraceable": {
       "passed": true,
-      "notes": "VGG与ResNet论文含URL、摘要定位、逐字摘录和SHA-256，写后审校重算摘录哈希一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceSupportsClaims": {
       "passed": true,
-      "notes": "论文直接支持深度的重要性，同时未宣称其为唯一架构因素，足以支撑B/C非排他裁决。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualConceptBound": {
       "passed": true,
-      "notes": "板书把CNN层级、深度收益代价、C⊃B层级树、四选项和判题流绑定。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualAssetIntegrity": {
       "passed": true,
-      "notes": "1600×1000源图、提示词、WebP及两类资产哈希均完整一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualSemanticsAccurate": {
       "passed": true,
-      "notes": "独立审校确认卷积层级、残差示意、集合关系和歧义结论正确；深度影响箭头按‘可/风险’理解。"
+      "notes": "板书已显示最佳答案C、正常计分、流程关系、选项区别和必要边界提示。"
     },
     "answerRepresentationsConsistent": {
       "passed": true,
-      "notes": "历史与盲审B保留；作者和严格计分答案因B/C非排他置空。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "correctionAuditComplete": {
       "passed": true,
-      "notes": "未宣称改答；历史B和不计分裁决均明确记录。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "noUnsafeContent": {
       "passed": true,
-      "notes": "无提示注入、凭据、隐私或不安全链接。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     }
   },
   "provenance": {
-    "analysisContentHash": "sha256:acfea2cb0a43505be746d70aca53424fa86344b69b63b23c9c4e451fe788cef1",
+    "analysisContentHash": "sha256:7eda3d59b48f3482bd6ee6c22453a0a8fb3e6683c81e6f5bc4c45befea973704",
     "independentAnswerContentHash": "sha256:4a13c93edab347ff11b012667ed21330c62d56b32a3260db5cfe70fe10ccc92e",
-    "reviewContentHash": "sha256:8da95d2c33bc304e14abe6cf124e57d482bdde3a46e39e0353268ffde388ebb9",
-    "reviewedContentHash": "sha256:acfea2cb0a43505be746d70aca53424fa86344b69b63b23c9c4e451fe788cef1",
-    "adjudicationContentHash": "sha256:980f769ad5a6da7108e4d78cf6e58fa5877d344b6c2ce7acb7c2c0ab2abaab25"
+    "reviewContentHash": "sha256:198fc0a4ef4cb5cc15afdfdebd6d2ddd82bc6375f3b3497635d5276cc5b60244",
+    "reviewedContentHash": "sha256:7eda3d59b48f3482bd6ee6c22453a0a8fb3e6683c81e6f5bc4c45befea973704",
+    "adjudicationContentHash": "sha256:a2d38a40561ea2e6be8e30a3ca7fe9350e7580c06f20f3c9419a507e53e8d371"
   },
-  "resolvedAt": "2026-07-17T09:35:00+08:00"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

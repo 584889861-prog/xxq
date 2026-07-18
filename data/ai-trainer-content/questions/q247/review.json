@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 247,
+  "inputContentHash": "sha256:387cf94b3f4a5affa2d2abf864b74b9d7a579353ac0152c67a3352a7b01b6c8f",
+  "authorAgent": "author:q247-image-quality-recoverability",
+  "reviewerAgent": "reviewer:q247-blind-agent",
+  "reviewedContentHash": "sha256:97e8d8e0718a5da0bec5ce3dac8d36d5954be1e7715f70fffc2953ba2655575c",
+  "independentAnswerDocumentHash": "sha256:f2f64f08b9845320fe5546257d4a7a35732ccebdfad0b16c73b6c7d7da0763db",
+  "independentAnswer": "C",
+  "authorProposedAnswer": "C",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "输入快照、作者解析与封存盲答均绑定第247题同一哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "A方向、B局部不全、C放大仍模糊、D放大可见与原题顺序一致。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "独立盲答为C，作者完成后由另一代理核验答案、证据和板书。"},
+    "optionCoverageComplete": {"passed": true, "notes": "四项均按可恢复性、关键内容和任务适用性逐项比较。"},
+    "terminologyComplete": {"passed": true, "notes": "质量缺陷、坏数据、可识别性、可恢复性、失焦、插值和构图不全均含定义、机制与边界。"},
+    "evidenceTraceable": {"passed": true, "notes": "CVPR论文有URL、页码、短摘录、哈希、获取时间和用途边界。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "论文直接支持不可识别内容过滤以及缩放、平移、旋转后再判断。"},
+    "visualConceptBound": {"passed": true, "notes": "四张缺陷示例、质检流程、二维矩阵和像素链均与教学概念绑定。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "源图sha256:b6ddea759b0d1eb945fbdf7c64faac87e72f0e04e57b926174adba45295d7df7与WebP sha256:82b594fc83a3e38bcb1a2fcacfd5fc77585dcb9b4fe08d69aa852831bdcff2c0实测匹配。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "A可旋转、B主体完整、C失焦不可恢复、D放大可读，图片与题干和可恢复性机制一致。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "原答案、作者答案、独立答案、板书和计分答案均为C。"},
+    "correctionAuditComplete": {"passed": true, "notes": "维持原答案C；B只有关键主体缺失时才可能拒收的边界已公开。"},
+    "noUnsafeContent": {"passed": true, "notes": "图片为合成教学示意，不含个人信息、真实敏感样本或不安全内容。"}
+  },
+  "findings": [],
+  "verdict": {"status": "approved", "gradingAnswer": "C", "reason": "C明确表示放大后仍不可识别，是四项中最清楚的不可恢复坏数据。", "requiredActions": []},
+  "reviewedAt": "2026-07-18T07:35:00+08:00"
+}

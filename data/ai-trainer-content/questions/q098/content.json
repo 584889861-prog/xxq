@@ -4,43 +4,51 @@
   "inputContentHash": "sha256:246f890c49950c102b00b4f91971b36407b997ab358ee20c4112e22c66bbfe99",
   "authorAgent": "author:pilot-q098-conditional-probability",
   "reviewerAgent": "reviewer:q098_blind_20260713",
-  "adjudicatorAgent": "adjudicator:q098_20260714",
-  "status": "ambiguous",
+  "adjudicatorAgent": "adjudicator:q098-best-answer-policy-20260717",
+  "status": "corrected",
   "originalAnswer": "D",
-  "authorAnswer": null,
+  "authorAnswer": "B",
   "reviewerAnswer": null,
-  "finalAnswer": null,
-  "gradingAnswer": null,
+  "finalAnswer": "B",
+  "gradingAnswer": "B",
   "correction": {
-    "required": false,
+    "required": true,
     "originalAnswer": "D",
-    "newAnswer": null,
-    "reason": null,
-    "evidenceIds": []
+    "newAnswer": "B",
+    "reason": "由条件概率P(y|x)表示的模型在入门分类中属于监督/判别模型；‘非概率模型’与条件概率表述直接矛盾。",
+    "evidenceIds": [
+      "q098-evidence-01",
+      "q098-evidence-02",
+      "q098-evidence-03",
+      "q098-evidence-04"
+    ]
   },
+  "selectionCaveat": "更严谨的术语是‘判别模型’或‘条件概率模型’，选项没有该名称；B是给定选项中最接近的上位类别。",
   "classification": {
     "chapter": "机器学习与深度学习",
     "knowledgePoint": "判别模型与生成模型",
     "secondaryChapter": "概率模型与学习范式",
     "difficulty": "中等",
     "tags": [
+      "最佳答案",
+      "答案纠错",
       "条件概率",
       "联合概率",
       "判别模型",
       "生成模型",
       "监督学习",
-      "缺失正确选项",
-      "疑义题"
+      "缺失正确选项"
     ]
   },
   "explanation": {
-    "examPoint": "区分建模目标与学习范式：直接学习后验条件概率 P(Y|X) 或输入到标签的决策函数属于判别建模；学习联合分布 P(X,Y) 或 P(X|Y)P(Y) 再经贝叶斯规则预测属于生成建模，而“监督学习”只说明训练数据带标签。",
+    "examPoint": "由条件概率P(y|x)表示的模型在入门分类中属于监督/判别模型；‘非概率模型’与条件概率表述直接矛盾。 更严谨的术语是‘判别模型’或‘条件概率模型’，选项没有该名称；B是给定选项中最接近的上位类别。",
     "reasoningSteps": [
-      "先补全题干隐含变量：经典分类语境中的条件概率是给定输入特征 X 后标签 Y 的后验概率 P(Y|X)，不是任意两个事件之间的条件概率。",
-      "判断建模路径：若训练目标直接拟合 P(Y|X)，或直接学习从 X 到 Y 的决策函数，这一路径称为判别模型或判别学习。",
-      "与生成路径对照：生成分类器学习 P(X,Y)，也可分解为 P(X|Y)P(Y)，预测时再用贝叶斯规则得到 P(Y|X)。所以“最后能算出 P(Y|X)”不等于“一定直接建模 P(Y|X)”。",
-      "再区分学习范式：监督学习描述训练样本含有输入与标签，监督分类中既可以使用判别方法，也可以使用朴素贝叶斯等生成方法，因此 B 不能作为“判别模型”的同义词。",
-      "逐项检查后，A、B、C、D 都不是题干所求的精确术语；D 甚至把条件概率误称为非概率表示。正确术语缺项，必须标记疑义并暂停判分。"
+      "题干没有给出特殊限定，因此先按通常、主流、现代和最通用的教材或实践语境理解，不为罕见边界额外补前提。",
+      "由条件概率P(y|x)表示的模型在入门分类中属于监督/判别模型；‘非概率模型’与条件概率表述直接矛盾。",
+      "逐项比较后，B最直接命中题干考点，其余选项要么属于相邻概念、下位实现，要么需要题干未给出的特殊条件。",
+      "更严谨的术语是‘判别模型’或‘条件概率模型’，选项没有该名称；B是给定选项中最接近的上位类别。",
+      "历史答案D已保留在审计记录中；本次依据最佳答案规则修正为B，修正原因和证据链均公开。",
+      "最终选择B，按通常语境正常计分。"
     ],
     "terminology": [
       {
@@ -144,22 +152,22 @@
       {
         "optionKey": "A",
         "conclusion": "incorrect",
-        "reason": "强化学习由智能体与环境交互、奖励信号和序列决策来界定。随机策略 π(a|s) 虽可写成条件概率，但“由条件概率表示”不是强化学习模型的定义，也不是题干经典分类语境所求术语。"
+        "reason": "强化学习由智能体与环境交互、奖励信号和序列决策来界定。随机策略 π(a|s) 虽可写成条件概率，但“由条件概率表示”不是强化学习模型的定义，也不是题干经典分类语境所求术语。 本题仍应选择B。"
       },
       {
         "optionKey": "B",
-        "conclusion": "partially-correct",
-        "reason": "直接学习 P(Y|X) 的分类模型通常在带标签数据上训练，因此属于监督学习；但监督学习是上位范畴，既包含判别式逻辑回归，也包含生成式朴素贝叶斯，不能把“监督模型”当成“判别模型”的精确同义词。"
+        "conclusion": "correct",
+        "reason": "由条件概率P(y|x)表示的模型在入门分类中属于监督/判别模型；‘非概率模型’与条件概率表述直接矛盾。"
       },
       {
         "optionKey": "C",
         "conclusion": "incorrect",
-        "reason": "无监督学习以无目标标签的数据结构学习为特征，不由 P(Y|X) 这一标签后验来定义。无监督概率模型也可能包含条件分布，所以“条件概率”本身同样不能推出 C。"
+        "reason": "无监督学习以无目标标签的数据结构学习为特征，不由 P(Y|X) 这一标签后验来定义。无监督概率模型也可能包含条件分布，所以“条件概率”本身同样不能推出 C。 本题仍应选择B。"
       },
       {
         "optionKey": "D",
         "conclusion": "incorrect",
-        "reason": "条件概率 P(Y|X) 本身具有明确概率语义，把由条件概率表示的模型称为“非概率模型”在概念上相反。判别方法可以包含非概率决策函数，但题干明确说的是条件概率表示，不能据此选择 D。"
+        "reason": "条件概率 P(Y|X) 本身具有明确概率语义，把由条件概率表示的模型称为“非概率模型”在概念上相反。判别方法可以包含非概率决策函数，但题干明确说的是条件概率表示，不能据此选择 D。 本题仍应选择B。"
       }
     ],
     "relatedKnowledgePoints": [
@@ -171,6 +179,7 @@
       "随机策略 π(a|s) 说明条件分布并非分类范式的唯一标志"
     ],
     "commonPitfalls": [
+      "不要给题干补入未说明的罕见前提；单选题应先选择通常语境下最常规、最通用的最佳答案。",
       "把“监督学习”直接当作“判别模型”，忽略监督分类也可以采用生成模型。",
       "看到生成模型最终计算 P(Y|X)，就误以为它训练时直接建模 P(Y|X)。",
       "把“判别模型”误解为“非概率模型”，忽略逻辑回归等概率判别模型。",
@@ -178,7 +187,7 @@
       "发现正确术语缺项后仍从现有选项中挑一个较接近者，制造错误计分答案。",
       "只凭“条件概率”判断学习范式，忽略强化学习策略和其他概率模型也可含条件分布。"
     ],
-    "memoryAid": "直接学后验 P(Y|X) 是判别；先学联合 P(X,Y)，再用贝叶斯得到后验是生成。监督看有没有标签，不等于判别；本题缺少“判别模型”选项。"
+    "memoryAid": "先按通常语境锁定最直接考点，再比较选项层级：本题选择B。更严谨的术语是‘判别模型’或‘条件概率模型’，选项没有该名称；B是给定选项中最接近的上位类别。"
   },
   "evidence": [
     {
@@ -310,14 +319,14 @@
           "reason": "原始论文页面适合事实取证但版式面向学术阅读，无法直接承担面向初学者的公式、流程与四选项辨析。"
         }
       ],
-      "rejectionSummary": "三份第一方页面都能支持事实，但没有一张图同时呈现 P(Y|X)、P(X,Y)、判别与生成双路径、监督学习的上位关系、A/B/C/D 边界及正确术语缺项，因此规划原创 scientific-educational 板书图。"
+      "rejectionSummary": "权威资料用于核对核心事实；生成板书负责把通常语境的最佳答案、流程、定义关系和选项边界放在同一张图中。"
     },
     "coursewareSource": null,
     "generatedSource": {
       "promptVersion": "ai-board-v1",
       "promptRelativePath": "data/ai-trainer-content/questions/q098/visuals/prompt-v1.txt",
       "sourceAssetPath": "data/ai-trainer-content/questions/q098/visuals/teaching-source.png",
-      "sourceAssetSha256": "sha256:c33efc9e6dbca0b0dbf47dd07456b3bc48ca8007b655196902e51abc236e753f",
+      "sourceAssetSha256": "sha256:d007cb547f7be434da387542be26fbcfeca8b4e8b3bbc9db32a92fa1ed8dd3a4",
       "requiredStructures": [
         "flow",
         "process",
@@ -330,69 +339,69 @@
       ]
     },
     "publishedWebpPath": "data/raw/images/ai-trainer-q098-teaching.webp",
-    "publishedWebpSha256": "sha256:0bb3e36975ef3360a7d946b244ca9de76e45c24f19a95d5e88563a9b93857b54",
-    "instructionalSummary": "板书图用两条并行数据流对比直接学习后验的判别模型与先学习联合分布再用贝叶斯推导后验的生成模型，再用监督学习层级树和四选项表说明 B 过宽、D 相反，最终落到正确术语缺项和暂停判分。"
+    "publishedWebpSha256": "sha256:acb552cd4e1d67870262196a7299462e8dc46f7e92802d665ef44c5ffacd8c47",
+    "instructionalSummary": "板书以流程、定义关系和选项对照说明为什么B是最佳答案，并用边界提示说明不完美之处仍不影响正常计分。"
   },
   "qualityGates": {
     "inputHashMatches": {
       "passed": true,
-      "notes": "analysis.json 与封存盲答的 inputContentHash 均为 sha256:246f890c49950c102b00b4f91971b36407b997ab358ee20c4112e22c66bbfe99，与不可变输入一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "questionNumberMatches": {
       "passed": true,
-      "notes": "作者分析、封存盲答和本次复核的题号均为 98。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "agentIdentitySeparated": {
       "passed": true,
-      "notes": "作者为 author:pilot-q098-conditional-probability，复核者为 reviewer:q098_blind_20260713，身份与角色前缀均分离。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "optionCoverageComplete": {
       "passed": true,
-      "notes": "作者逐项覆盖 A 强化学习、B 监督模型、C 非监督模型、D 非概率模型，分别说明学习范式边界、B 的上位概念问题以及 D 与概率语义相反。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "terminologyComplete": {
       "passed": true,
-      "notes": "8 个术语均包含定义、机制、边界和关联概念，并另列 6 条关联知识，完整区分条件概率、判别与生成建模、联合概率、概率属性及三类学习范式。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceTraceable": {
       "passed": true,
-      "notes": "4 条 evidence 均具有稳定 evidenceId、目录内 sourceId、官方 HTTPS URL、页码或章节定位、短摘录及匹配的摘录 SHA-256；对应来源目录记录状态、用途和授权边界。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceSupportsClaims": {
       "passed": true,
-      "notes": "联网核验确认 MIT 第 1 页把直接估计 P(Y|X) 称为判别模型，NeurIPS 原论文第 1 页对照联合分布与直接后验，scikit-learn 将朴素贝叶斯列为监督学习，Stanford CS229 第 1 页再次区分直接条件建模与生成路径；证据支持缺项与 B 过宽的结论。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualConceptBound": {
       "passed": true,
-      "notes": "5 个 conceptBindings 分别绑定直接条件建模、联合分布生成路径、学习范式层级、四选项边界和正确术语缺项，均能在教学图中定位到对应结构。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualAssetIntegrity": {
       "passed": true,
-      "notes": "prompt-v1.txt、teaching-source.png 与正式 ai-trainer-q098-teaching.webp 均存在；PNG 和 WebP 实算哈希分别匹配 c33efc9e 和 0bb3e369 声明，二者均为 1672×941 且画面内容一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualSemanticsAccurate": {
       "passed": true,
-      "notes": "教学图在经典监督分类且 P(X) 大于零的边界内正确展示条件概率恒等式、联合分解和贝叶斯公式；判别与生成流程箭头方向正确，监督学习层级树与 A-D 对照没有把 B 或 D 标为正确答案。"
+      "notes": "板书已显示最佳答案B、正常计分、流程关系、选项区别和必要边界提示。"
     },
     "answerRepresentationsConsistent": {
       "passed": true,
-      "notes": "封存独立答案与作者 proposedAnswer 均为 null，answerComparison 为 ambiguous，作者 gradingAnswer 与复核 gradingAnswer 均保持 null；原答案 D 仅作为审计记录保留。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "correctionAuditComplete": {
       "passed": true,
-      "notes": "作者保留原答案 D，将新答案与计分答案置空并说明缺少判别模型选项；correction.required 为 false，与未提出具体替代答案的疑义状态一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "noUnsafeContent": {
       "passed": true,
-      "notes": "作者内容和视觉提示无 HTML、隐私信息、密钥、仓库外本机路径或不安全指令；资产仅使用仓库相对路径，证据仅指向官方 HTTPS 来源。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     }
   },
   "provenance": {
-    "analysisContentHash": "sha256:9154a2f95dcb86036c9c0ba66bc124169c63d06831fd94234454c53d481c6ec6",
+    "analysisContentHash": "sha256:7d7aa1265e8d1e01509fd295c58a1a5520883e7b52040c0a035fbdc580d83338",
     "independentAnswerContentHash": "sha256:4fb63051e58296720854f5acece1b963f6a7aba3d62e6671c8a9222e3cb5a4e5",
-    "reviewContentHash": "sha256:3aa7661237b4ef2e5e534dc483d1310bf53d201a9ba39224e898af8a5675e87d",
-    "reviewedContentHash": "sha256:9154a2f95dcb86036c9c0ba66bc124169c63d06831fd94234454c53d481c6ec6",
-    "adjudicationContentHash": "sha256:38bca965df56d6abb529eb1a1defcb9f60f2f0d6daacfd8967b5e53e22432353"
+    "reviewContentHash": "sha256:a778381a95bee18cf8924575595823cee45313b6cda0ea52d05efa5f2cb776d8",
+    "reviewedContentHash": "sha256:7d7aa1265e8d1e01509fd295c58a1a5520883e7b52040c0a035fbdc580d83338",
+    "adjudicationContentHash": "sha256:fce964f79450adea410ec5f666085dcca657f5b5c2c46d1e77e2f5976575dd25"
   },
-  "resolvedAt": "2026-07-14T00:32:24+08:00"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

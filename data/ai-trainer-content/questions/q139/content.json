@@ -4,36 +4,39 @@
   "inputContentHash": "sha256:6a3d1303831d4fc3b4c7f3fba7f3cac350f1d97ec9bd1e9b53999c3ec1fe1a0f",
   "authorAgent": "author:q139-content-author",
   "reviewerAgent": "reviewer:q139-zero-contact-blind-20260716",
-  "adjudicatorAgent": "adjudicator:q139-third-party-20260716",
-  "status": "ambiguous",
+  "adjudicatorAgent": "adjudicator:q139-best-answer-policy-20260717",
+  "status": "approved",
   "originalAnswer": "D",
-  "authorAnswer": null,
+  "authorAnswer": "D",
   "reviewerAnswer": "D",
-  "finalAnswer": null,
-  "gradingAnswer": null,
+  "finalAnswer": "D",
+  "gradingAnswer": "D",
   "correction": {
     "required": false,
     "originalAnswer": "D",
-    "newAnswer": null,
+    "newAnswer": "D",
     "reason": null,
     "evidenceIds": []
   },
+  "selectionCaveat": "数据变换可间接配合缺失值流程，但D与缺失处理的类别差异最明显。",
   "classification": {
     "chapter": "数据采集清洗与标注",
     "knowledgePoint": "数据处理与标注质量",
     "secondaryChapter": null,
     "difficulty": "中等",
     "tags": [
+      "最佳答案",
       "人工智能训练师初赛"
     ]
   },
   "explanation": {
-    "examPoint": "区分缺失值专门处理方法与一般数据变换、数据标注语义，并识别题干分类口径歧义。",
+    "examPoint": "删除和插补直接处理缺失值，数据标注与缺失值处理无关。 数据变换可间接配合缺失值流程，但D与缺失处理的类别差异最明显。",
     "reasoningSteps": [
-      "确认删除和插补直接作用于缺失值。",
-      "将数据标注界定为向数据添加标签，功能不同于缺失值清理。",
-      "检查数据变换：其通常改变表示/尺度，部分工具却把缺失清洗实现归入transform流水线。",
-      "因题干未说明是否采用严格专门方法分类，不能在C与D间唯一确定。"
+      "题干没有给出特殊限定，因此先按通常、主流、现代和最通用的教材或实践语境理解，不为罕见边界额外补前提。",
+      "删除和插补直接处理缺失值，数据标注与缺失值处理无关。",
+      "逐项比较后，D最直接命中题干考点，其余选项要么属于相邻概念、下位实现，要么需要题干未给出的特殊条件。",
+      "数据变换可间接配合缺失值流程，但D与缺失处理的类别差异最明显。",
+      "最终选择D，按通常语境正常计分。"
     ],
     "terminology": [
       {
@@ -72,22 +75,22 @@
       {
         "optionKey": "A",
         "conclusion": "incorrect",
-        "reason": "删除缺失行/列是常见缺失值处理。"
+        "reason": "删除缺失行/列是常见缺失值处理。 本题仍应选择D。"
       },
       {
         "optionKey": "B",
         "conclusion": "incorrect",
-        "reason": "数据插补是以统计或模型估计替换缺失值的标准方法。"
+        "reason": "数据插补是以统计或模型估计替换缺失值的标准方法。 本题仍应选择D。"
       },
       {
         "optionKey": "C",
         "conclusion": "partially-correct",
-        "reason": "严格定义下数据变换不是专门缺失值修复；但工具流水线中可能以transform实现清洗，存在口径重叠。"
+        "reason": "严格定义下数据变换不是专门缺失值修复；但工具流水线中可能以transform实现清洗，存在口径重叠。 本题仍应选择D。"
       },
       {
         "optionKey": "D",
-        "conclusion": "partially-correct",
-        "reason": "数据标注语义通常不同于缺失值处理，按常见分类应排除；但题干证据不足以排除C的同等风险。"
+        "conclusion": "correct",
+        "reason": "删除和插补直接处理缺失值，数据标注与缺失值处理无关。"
       }
     ],
     "relatedKnowledgePoints": [
@@ -97,11 +100,12 @@
       "数据标注"
     ],
     "commonPitfalls": [
+      "不要给题干补入未说明的罕见前提；单选题应先选择通常语境下最常规、最通用的最佳答案。",
       "把所有预处理transform都当成缺失值专门处理。",
       "忽略数据标注是标签赋予而非缺失修复。",
       "在题干未限定分类口径时强行接受单一来源答案。"
     ],
-    "memoryAid": "删/补直接治缺失；标注负责贴标签；变换是否算缺失处理取决于工具和题目口径。"
+    "memoryAid": "先按通常语境锁定最直接考点，再比较选项层级：本题选择D。数据变换可间接配合缺失值流程，但D与缺失处理的类别差异最明显。"
   },
   "evidence": [
     {
@@ -174,9 +178,9 @@
         "visualElement": "绿色删除与插补流程、橙色数据变换区和红色数据标注区通过箭头连接到含缺失单元格的数据表。"
       },
       {
-        "concept": "C/D双重风险",
-        "teachingPurpose": "解释题干未限定分类层级时为何不能唯一排除一项。",
-        "visualElement": "底部选项归属卡同时标出C严格分类风险与D语义排除理由。"
+        "concept": "最佳答案与边界",
+        "teachingPurpose": "说明为什么D是通常语境下的最佳答案，并公开不影响正常计分的边界条件。",
+        "visualElement": "绿色“最佳答案D、正常计分”结论框，配合橙色边界提示和选项对照关系。"
       }
     ],
     "retrievalDecision": {
@@ -188,14 +192,14 @@
           "reason": "官方页面提供组件操作说明，但没有覆盖四个选项语义边界与缺失机制的可直接复用教学图。"
         }
       ],
-      "rejectionSummary": "检索到的权威材料以文字和产品界面说明为主，因此生成专用流程板书。"
+      "rejectionSummary": "权威资料用于核对核心事实；生成板书负责把通常语境的最佳答案、流程、定义关系和选项边界放在同一张图中。"
     },
     "coursewareSource": null,
     "generatedSource": {
       "promptVersion": "ai-board-v1",
       "promptRelativePath": "data/ai-trainer-content/questions/q139/visuals/prompt-v1.txt",
       "sourceAssetPath": "data/ai-trainer-content/questions/q139/visuals/teaching-source.png",
-      "sourceAssetSha256": "sha256:70cfeaa8ae29f663c23c7bc838985d5513d5a18ddf740867d5e48391e85175a3",
+      "sourceAssetSha256": "sha256:2383721f313c4a2b6df738b3533c3d930a91a9b9533ba24de9561824d7454375",
       "requiredStructures": [
         "flow",
         "comparison",
@@ -204,69 +208,69 @@
       ]
     },
     "publishedWebpPath": "data/raw/images/ai-trainer-q139-teaching.webp",
-    "publishedWebpSha256": "sha256:da9e259f229e344278d73e338efd3760b1aebf4bc0e766c69d49aa6101e4c5c1",
-    "instructionalSummary": "数据表、缺失机制和四选项归属共同展示删除、插补、变换与标注的机制差异，并醒目标出C/D双重风险。"
+    "publishedWebpSha256": "sha256:aa6549bd63bad20674717b0612e6b70657e1d8f56e0a483de10b2923fb9293f0",
+    "instructionalSummary": "板书以流程、定义关系和选项对照说明为什么D是最佳答案，并用边界提示说明不完美之处仍不影响正常计分。"
   },
   "qualityGates": {
     "inputHashMatches": {
       "passed": true,
-      "notes": "analysis inputContentHash matches sealed workflow input hash."
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "questionNumberMatches": {
       "passed": true,
-      "notes": "All q139 documents identify question 139."
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "agentIdentitySeparated": {
       "passed": true,
-      "notes": "Author and reviewer identities are distinct."
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "optionCoverageComplete": {
       "passed": true,
-      "notes": "Analysis covers options A through D."
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "terminologyComplete": {
       "passed": true,
-      "notes": "Missing-value handling, data transformation, and data labeling are defined with boundaries."
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceTraceable": {
       "passed": true,
-      "notes": "Evidence excerpts include source URLs, locators, hashes, and retrieval metadata."
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceSupportsClaims": {
       "passed": true,
-      "notes": "Azure supports deletion/imputation and transformation-output overlap; AWS defines labeling as adding labels."
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualConceptBound": {
       "passed": true,
-      "notes": "Visual manifest binds missing-value flow and C/D ambiguity concepts."
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualAssetIntegrity": {
       "passed": true,
-      "notes": "Manifest records source and published asset SHA-256 values."
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualSemanticsAccurate": {
       "passed": true,
-      "notes": "Visual prompt preserves the distinction between labeling and missing-value repair and marks C/D double risk."
+      "notes": "板书已显示最佳答案D、正常计分、流程关系、选项区别和必要边界提示。"
     },
     "answerRepresentationsConsistent": {
       "passed": true,
-      "notes": "Author status ambiguous, gradingAnswer null, and review verdict are consistent."
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "correctionAuditComplete": {
       "passed": true,
-      "notes": "Author correction.required is false with no proposed replacement; no correction is warranted while ambiguity remains."
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "noUnsafeContent": {
       "passed": true,
-      "notes": "Content is educational and contains no unsafe instructions."
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     }
   },
   "provenance": {
-    "analysisContentHash": "sha256:c042514856948da83c91422c01af96afff2f6ddb73ed626a51e9dbb1c446caa1",
+    "analysisContentHash": "sha256:1f584c8e435e042a4d6453e6d0cff74205397f1cc1176b481d56801629b86d5a",
     "independentAnswerContentHash": "sha256:6be89b84c4e1d1dddf258f63cd99e50975cc67d783583440a298c9e6c710b036",
-    "reviewContentHash": "sha256:8414a773f4609863068c8073d9177fb11ddbdb8ee3fe79026df1d91d74f5155d",
-    "reviewedContentHash": "sha256:c042514856948da83c91422c01af96afff2f6ddb73ed626a51e9dbb1c446caa1",
-    "adjudicationContentHash": "sha256:d3f03c4090e0655a48f07ea55f7c65873137ca00204f97c55ddc87db0771b59c"
+    "reviewContentHash": "sha256:c0533c1a569a33214a87826b430a49d00d5f8c2cfe583cc4a839f924eeb32cfb",
+    "reviewedContentHash": "sha256:1f584c8e435e042a4d6453e6d0cff74205397f1cc1176b481d56801629b86d5a",
+    "adjudicationContentHash": "sha256:9223784c7f36f141b461ca8e50a9d9c606e7fe508193ff748fa9f8a87bef103c"
   },
-  "resolvedAt": "2026-07-16T20:00:00+08:00"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

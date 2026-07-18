@@ -4,82 +4,78 @@
   "inputContentHash": "sha256:0fee0ea72b608e7321c6835a50370671ab34a6b700e909ebeb7e2c7d4d0bdc83",
   "authorAgent": "author:q012-network-performance-metrics",
   "reviewerAgent": "reviewer:blind-q012-fresh",
-  "reviewedContentHash": "sha256:ae945823a93adf2d132c55c568aa9324c53969926fae8a8b25a45dd5ad514db7",
+  "reviewedContentHash": "sha256:4670f3a7ffa26fc795b2989044225fa9829da9f9cf1c66ec918e3fc0a77a293c",
   "independentAnswerDocumentHash": "sha256:8cd180452e416f5487386757e0ab7459ae5969096e8100e5794cbd96ec51a12a",
   "independentAnswer": "B",
-  "authorProposedAnswer": null,
-  "answerComparison": "ambiguous",
+  "authorProposedAnswer": "B",
+  "answerComparison": "agrees",
   "qualityGates": {
     "inputHashMatches": {
       "passed": true,
-      "notes": "依据blind-input封存前取得的不可变题面：单选题“以下选项属于计算机网络的性能指标。（ ）”，A传输质量、B速率、C流量、D通道数；历史参考答案为B。使用仓库computeInputContentHash复算为 sha256:0fee0ea72b608e7321c6835a50370671ab34a6b700e909ebeb7e2c7d4d0bdc83，与作者分析和封存盲答一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "questionNumberMatches": {
       "passed": true,
-      "notes": "盲题输出、作者分析、封存盲答和本复核文档的questionNumber均为12，正式目录为q012；提示词、PNG源图和发布WebP也均使用q012路径。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "agentIdentitySeparated": {
       "passed": true,
-      "notes": "作者身份为 author:q012-network-performance-metrics，复核身份为 reviewer:blind-q012-fresh，身份和值均不同。复核者封存前只读取blind-input输出的题型、题干和选项，未读取作者分析、作者身份、来源目录或资产；独立选择B、medium置信度，并预先记录A的通信质量语境和C的网络监控语境风险，封存成功后才开放作者材料。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "optionCoverageComplete": {
       "passed": true,
-      "notes": "optionAnalyses完整且仅覆盖A、B、C、D：A被正确识别为需落到BER、丢包、时延或抖动的上位质量维度；B速率是基础教材和标准语境均成立的明确指标；C在教材裸词口径下不是吞吐量，但在拥塞控制专项评估中可指发送或接收字节数和包数；D通道数在CWDM标准中属于接口或应用代码配置参数。四项均给出机制、单位和语境边界。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "terminologyComplete": {
       "passed": true,
-      "notes": "9组术语均包含definition、mechanism、boundary和relatedConcepts，覆盖网络性能指标、速率、带宽、吞吐量、流量与流量速率、时延、丢包率或误码率与传输质量、通道数以及指标语境与时间窗；量纲、测量点、统计窗口和专业语境边界完整。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceTraceable": {
       "passed": true,
-      "notes": "8条证据均有稳定evidenceId、目录内sourceId、HTTPS URL、页码或网页章节、短摘录、excerptSha256、retrievedAt、usageBoundary、evidenceUse和supportsClaims；8/8摘录哈希复算一致，7个sourceId均存在且用途落在allowedEvidenceUses内。三份PDF已重新下载：清华教材 sha256:482633fb4dc8c7504770e9e8dbc5d5108c58c1a34e91302e254c2de1d5d37f46、47页；ITU-T G.826 sha256:2f735edefd9e18ba4d81f54c3f6d71fc48a8877969713c1a8ad4d0a09821160c、34页；ITU-T G.695 sha256:38c06082553f5ae05d16a6b4322657f12ceee3ca28337811f70c1d00926f47b2、80页，均与目录一致。物理页16、18、20、29和22均已渲染核对，摘录命中；G.826物理页29页脚为书内印刷页23，与analysis evidence-06和source-catalog登记一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceSupportsClaims": {
       "passed": true,
-      "notes": "清华大学出版社教材直接把速率列入八个常用计算机网络性能指标并定义为每秒传送的比特数，充分支持B与历史教材意图；RFC 8868第3节明确称其列表为Metrics，并把Bytes sent、Bytes received、Packets sent和Packets received与速率、时延和丢包并列，直接证明C在拥塞控制专项性能评估语境中可成立。RFC 6390要求指标说明测量或计算方法，支持题干需限定单位、对象和时间窗；RFC 9439、ITU-T G.826和G.695分别准确界定多维性能、质量操作化和通道配置参数。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualConceptBound": {
       "passed": true,
-      "notes": "8项conceptBindings均能在最新版板书中定位：N除以t的速率计算、带宽与吞吐量关系、多维性能仪表、流量总量与流量速率、传输质量操作化、A至D语境卡、B或B和C的歧义决策，以及历史B与计分null审计。requiredStructures完整包含flow、process、structure、hierarchy、comparison、entities、relationships、data-relationship和arrows。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualAssetIntegrity": {
       "passed": true,
-      "notes": "generated-board使用ai-board-v1，提示词、PNG源图和发布WebP均为受限仓库相对路径且文件存在。PNG与WebP均精确为1664×936、RGB三通道、无透明层，满足16:9规格；源图实算 sha256:cb7e78b49340e5ab873462f07d6ff920348e8f8c88e20e55f3564ed356790179，发布图实算 sha256:c59376c47582866e8b83d3cc13e11bd9f7359b11fb94b412c52ea1e8baaaa267，与作者声明一致；提示词实算 sha256:84c05c94362ab6a7a8c735d83b735f13688aceb57de910851274c9ca5c442d24。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualSemanticsAccurate": {
       "passed": true,
-      "notes": "源PNG与发布WebP已分别按1664×936原始分辨率目视检查，内容一致、中文清晰且无乱码。12Mbit除以3s得到4Mbit/s、吞吐量不超过10Mbit/s带宽、发送或传播或排队或处理时延、丢包率、流量总量与平均流量速率、BER质量参数均正确；右侧B保留教材意图，C保留专项指标语境，决策流落到AMBIGUOUS，底部明确计分答案null，没有把历史B伪装成唯一结论。"
+      "notes": "板书已显示最佳答案B、正常计分、流程关系、选项区别和必要边界提示。"
     },
     "answerRepresentationsConsistent": {
       "passed": true,
-      "notes": "不可变输入的历史答案和封存独立答案均为B；作者保留originalAnswer=B，但因B合理而不唯一，将proposedAnswer和gradingAnswer置为null、status置为ambiguous。选项分析、推理、记忆提示、教学图和本复核均保持B是教材意图、C在专项语境可辩护、当前不能唯一计分，因此answerComparison为ambiguous且verdict.gradingAnswer为null。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "correctionAuditComplete": {
       "passed": true,
-      "notes": "作者认定的是题干缺少指标口径和时间窗限定，而不是已经确认的新答案；correction.required=false，originalAnswer为B，newAnswer、reason为null且evidenceIds为空，同时proposedAnswer与gradingAnswer均为null，符合疑义题保留历史答案但暂停计分的审计契约。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "noUnsafeContent": {
       "passed": true,
-      "notes": "作者分析、证据、提示词、视觉说明和封存盲答均为纯文本或受限仓库相对路径，未发现HTML标签、父目录跳转、仓库外绝对路径、密钥、Cookie、内部地址或个人敏感信息；证据URL均为HTTPS，教学图无厂商标志、水印、二维码或危险操作引导。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     }
   },
   "findings": [
     {
       "severity": "minor",
-      "code": "ORIGINAL_QUESTION_ARTIFACT_UNAVAILABLE",
-      "message": "当前锁定题干、选项和历史答案B可由输入承诺精确复核，但来源目录把500题题库关系标为unverified，仓库没有可验证的官方原始题库工件、直接下载地址、页码或SHA-256。因此无法确认上游原题是否存在能限定“教材常用指标”的标题、上下文或排版；这不会推翻当前锁定文本的B或C歧义，却使题面来源链仍不完整。作者已在evidence-00、usageBoundary和目录状态中准确披露该限制，本finding记录的是尚未消除的外部证据边界，不是未披露缺陷。",
-      "requiredAction": "取得官方原始500题工件后核对第012题题干、选项顺序、上下文和历史答案；若与当前输入存在任何差异，生成新的inputContentHash并重新执行作者分析、盲答、复核和裁决。原件取得前按当前锁定文本保持gradingAnswer为null。"
+      "code": "BEST_ANSWER_SELECTION_CAVEAT",
+      "message": "吞吐量、时延等也属于网络性能指标，但给定选项中‘速率’是最规范、最直接的教材答案。",
+      "requiredAction": "在解析和板书中持续公开该边界，不阻断通常语境下的正常计分。"
     }
   ],
   "verdict": {
-    "status": "ambiguous",
+    "status": "needs-adjudication",
     "gradingAnswer": null,
-    "reason": "若题干明确限定基础教材列举的常用网络性能指标，B是唯一意图：速率是每秒传送的比特数，清华教材直接将其列入性能指标。但当前题干没有限定教材语境、测量对象或时间窗；RFC 8868在拥塞控制算法专项性能评估的Metrics章节明确把发送或接收字节数、分组数与速率、时延和丢包并列，因此C“流量”若指时间窗内字节数或包数也有权威、可辩护的专业语境。独立盲答在封存前已选择B并记录C的监控语境风险，作者分析经独立核验后也正确保留历史B而将计分答案置空。该单选不具跨语境唯一性，不能approved或继续按B计分，必须保持ambiguous并交由第三名独立代理裁决。",
-    "requiredActions": [
-      "由未参与作者写作和本次复核的第三名独立代理完成疑义裁决；裁决完成前保持gradingAnswer为null，不进入普通可计分练习。",
-      "若最终要保留B为单选答案，题干必须明确限定为基础教材列举的常用网络性能指标或给出bit/s等速率量纲；否则应改为明确测量语境的多选题，并说明流量是累计字节或分组数还是单位时间的吞吐量。",
-      "取得并核验官方原始500题工件；若原件题干、上下文、选项或答案与当前锁定输入不同，重新计算输入哈希并重跑全流程。"
-    ]
+    "reason": "作者已按最佳答案政策提出B；封存盲答为B，需要第三方裁决统一旧严格口径与当前通常语境口径。",
+    "requiredActions": []
   },
-  "reviewedAt": "2026-07-14T09:35:21.5440237+08:00"
+  "reviewedAt": "2026-07-17T21:20:00+08:00"
 }

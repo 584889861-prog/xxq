@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 233,
+  "inputContentHash": "sha256:bea7f1213a1967f68e9773f7d6dabef84f1ad1dd0a042de8e9e8cb32c1d456ea",
+  "authorAgent": "author:q233-nlp-umbrella",
+  "classification": {
+    "chapter": "自然语言处理与智能交互",
+    "knowledgePoint": "自然语言处理的目标与子任务层级",
+    "secondaryChapter": "分词、理解、校对、生成与人机交互",
+    "difficulty": "容易",
+    "tags": ["自然语言处理", "自然语言理解", "自然语言生成", "中文分词", "文字校对", "人机交互"]
+  },
+  "answerDecision": {
+    "originalAnswer": "D",
+    "proposedAnswer": "D",
+    "gradingAnswer": "D",
+    "status": "confirmed",
+    "reason": "自然语言处理是使计算机分析、理解、生成并使用人类语言的上位技术领域，目标可包括人机交互。文字校对是质量检查任务，自然语言生成负责输出语言，中文自动分词把连续文本切成词语，它们都只是NLP中的具体任务或步骤，只有D覆盖题干所说的理解句子、词语和实现交互的完整范围。",
+    "selectionCaveat": "题干把“理解”作为核心，但选项没有单独的自然语言理解；D自然语言处理是包含理解、生成和分词的更完整上位概念，因此仍是最佳答案。",
+    "correction": {"required": false, "originalAnswer": "D", "newAnswer": "D", "reason": null, "evidenceIds": []}
+  },
+  "explanation": {
+    "examPoint": "识别上位概念与子任务：NLP覆盖语言输入处理、分析理解、知识提取、生成输出和交互。",
+    "reasoningSteps": [
+      "人类语言可以是文字或语音；语音通常先转写，文本再经过规范化、分词或子词切分。",
+      "模型把词语转换为数值表示，结合句法、语义和上下文，识别实体、关系、意图和知识。",
+      "理解结果可驱动搜索、问答、翻译或业务系统动作，再由自然语言生成组织回复。",
+      "A文字校对只检查错别字、语法或格式，覆盖面远小于题干所述语言理解与交互。",
+      "B自然语言生成只负责把数据或意图组织成语言，重点在输出侧，不等于完整NLP。",
+      "C中文自动分词只是把连续中文切成词语或子词，是后续分析的基础步骤。",
+      "D自然语言处理把输入、理解、生成和交互统一在同一上位领域，完整匹配题干。"
+    ],
+    "terminology": [
+      {
+        "term": "自然语言处理（NLP）",
+        "definition": "使计算机能够分析、理解、生成和使用人类自然语言的计算机科学与人工智能领域。",
+        "mechanism": "把文本或语音转换为表示，使用规则、统计模型或神经网络处理词法、句法、语义和上下文，再输出结构化信息或语言。",
+        "boundary": "NLP是上位领域，不等于单一分词、校对、翻译或文本生成任务。",
+        "relatedConcepts": ["计算语言学", "机器学习", "文本表示", "人机交互"]
+      },
+      {
+        "term": "自然语言理解（NLU）",
+        "definition": "从人类语言输入中识别含义、意图、实体、关系和上下文的NLP方向。",
+        "mechanism": "结合词法、句法和语义分析，把非结构化语言转换为可供程序处理的含义表示。",
+        "boundary": "NLU侧重理解输入，不负责组织最终自然语言回复；后者主要属于NLG。",
+        "relatedConcepts": ["意图识别", "实体识别", "语义解析", "上下文"]
+      },
+      {
+        "term": "自然语言生成（NLG）",
+        "definition": "把数据、知识、意图或内部表示组织为连贯自然语言输出的NLP方向。",
+        "mechanism": "选择要表达的内容，规划句子结构和措辞，再生成文本或交给TTS转换为语音。",
+        "boundary": "NLG解决“怎么说出来”，不单独完成对输入句子的理解；B只是NLP输出侧子领域。",
+        "relatedConcepts": ["内容规划", "文本生成", "摘要", "对话回复"]
+      },
+      {
+        "term": "中文自动分词",
+        "definition": "把没有天然空格分隔的连续中文字符串切分为词语或适合模型处理的子词单元。",
+        "mechanism": "可使用词典与规则、序列标注模型或子词算法，根据上下文确定切分边界。",
+        "boundary": "正确分词不等于理解完整句意；同一句话可能因领域和语境存在不同合理切分。",
+        "relatedConcepts": ["Tokenization", "子词", "词边界", "序列标注"]
+      },
+      {
+        "term": "文字校对",
+        "definition": "检测并修正文本中的错别字、语法、标点、格式或一致性问题的任务。",
+        "mechanism": "规则、词典、语言模型和上下文判断共同发现异常并给出修改建议。",
+        "boundary": "校对可以使用NLP，但目标是文本质量检查，不覆盖语言理解、知识提取和交互全链。",
+        "relatedConcepts": ["拼写检查", "语法检查", "纠错", "语言模型"]
+      },
+      {
+        "term": "语言表示",
+        "definition": "把词语、句子或文档映射为计算机可处理的离散标识或连续向量。",
+        "mechanism": "从词袋、词向量到上下文化嵌入，表示会编码不同程度的词义和上下文关系。",
+        "boundary": "向量相近只反映模型学到的统计关系，不自动保证事实正确或真正理解。",
+        "relatedConcepts": ["词向量", "嵌入", "Transformer", "上下文表示"]
+      }
+    ],
+    "optionAnalyses": [
+      {"optionKey": "A", "conclusion": "incorrect", "reason": "文字校对只检查并修正文稿质量，是NLP可支持的具体任务，不能覆盖句词理解与人机交互。"},
+      {"optionKey": "B", "conclusion": "incorrect", "reason": "自然语言生成把数据或意图组织为语言，主要负责输出侧；题干强调理解并实现交互，范围更大。"},
+      {"optionKey": "C", "conclusion": "incorrect", "reason": "中文自动分词把连续中文切成词语或子词，是基础预处理步骤，不等于理解整句含义。"},
+      {"optionKey": "D", "conclusion": "correct", "reason": "自然语言处理是包含输入处理、分词、理解、知识提取、生成和交互的上位技术，完整符合题干。"}
+    ],
+    "relatedKnowledgePoints": ["文本规范化", "Tokenization", "词向量", "句法分析", "语义分析", "实体识别", "意图识别", "问答系统", "机器翻译", "对话系统"],
+    "commonPitfalls": [
+      "看到“句子或词语”就选中文分词，忽略分词只确定边界。",
+      "把能生成自然语言误认为也完成了输入理解。",
+      "把文字校对当作所有语言处理的总称。",
+      "把NLU与NLP画等号：NLU是NLP中的理解方向。",
+      "把NLU与NLG相加就当成NLP全部，漏掉分词、检索、翻译、标注等大量任务。",
+      "只根据选项字母背题，不检查上位概念和子集关系。"
+    ],
+    "memoryAid": "分词拆语言，理解读含义，生成说出来；它们都在NLP大框里。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q233-evidence-01",
+      "sourceId": "ibm-nlp-nlu-nlg-q233",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.ibm.com/think/topics/natural-language-understanding",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "Natural language understanding versus natural language processing"},
+      "excerpt": "NLU is a type of natural language processing (NLP), the broader field of enabling computers to understand and communicate in human language.",
+      "excerptSha256": "sha256:d9d37a9e5a9e93ce9ee10d83435308b2fe8d664d5cdc3c2121c1c63a6d785f12",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T05:20:00+08:00",
+      "usageBoundary": "IBM概念页用于NLP与NLU层级和人类语言通信目标，不把具体产品实现外推为唯一NLP架构。",
+      "supportsClaims": ["D自然语言处理是上位领域", "NLP目标包含理解和语言通信"]
+    },
+    {
+      "evidenceId": "q233-evidence-02",
+      "sourceId": "ibm-nlp-nlu-nlg-q233",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.ibm.com/think/topics/natural-language-understanding",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "NLU versus natural language generation"},
+      "excerpt": "Natural language generation (NLG) is how computers automatically generate content in human language.",
+      "excerptSha256": "sha256:a3c102e58ea873e087193edb7db6896ad144fb888e8939402886fa4094509326",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T05:20:00+08:00",
+      "usageBoundary": "该定义用于说明B只负责自然语言输出，不否定生成技术也能结合理解模型。",
+      "supportsClaims": ["B自然语言生成是输出侧任务", "B不能覆盖完整NLP范围"]
+    },
+    {
+      "evidenceId": "q233-evidence-03",
+      "sourceId": "ibm-nlp-nlu-nlg-q233",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.ibm.com/think/topics/natural-language-understanding",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "Tokenization and embedding"},
+      "excerpt": "Tokenization in NLU is the use of machine learning algorithms to segment unstructured text into smaller parts that can then be further analyzed.",
+      "excerptSha256": "sha256:ff8ab43b48dfbd72990da598c533583a5ded8632f3ac42ea158e4b090dcaa741",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T05:20:00+08:00",
+      "usageBoundary": "英文tokenization用于解释中文分词的上位机制；中文还存在词典、字符和子词等特有切分选择。",
+      "supportsClaims": ["C分词是后续分析的基础步骤", "C是NLP/NLU子任务而非整个领域"]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {"concept": "NLP完整处理链", "teachingPurpose": "把输入、分词、表示、句法、语义、意图、动作和生成串成闭环。", "visualElement": "文字/语音→分词→向量→句法→语义→意图→服务→NLG→回复人的主流程。"},
+      {"concept": "贯穿示例", "teachingPurpose": "观察一句话怎样逐步变成结构化意图和可读回复。", "visualElement": "北京天气查询句、切词、意图槽位、服务调用和天气回复。"},
+      {"concept": "上位集合与子任务", "teachingPurpose": "识别A/B/C均在D大框中但不能替代整体。", "visualElement": "NLP上位集合中的校对、NLG、中文分词三张子任务卡和D大括号。"},
+      {"concept": "理解与生成边界", "teachingPurpose": "区分NLU输入理解与NLG输出组织，同时保持二者都属于NLP。", "visualElement": "右侧NLU与NLG双向关系及“都属于NLP”的修正版结论。"}
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {"sourceUrl": "https://www.ibm.com/think/topics/natural-language-understanding", "decision": "rejected", "reason": "官方概念页能给出NLP、NLU、NLG与tokenization层级，但没有本题中文示例和四选项同屏关系。"}
+      ],
+      "rejectionSummary": "IBM官方资料承担概念包含关系证据，另生成完整处理链、天气示例、上位集合和四选项边界的原创板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q233/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q233/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:28120d3b5249e6b598e034c959429c7e38ffd2d9586701433e8bc3a762ef42ee",
+      "requiredStructures": ["flow", "process", "hierarchy", "comparison", "entities", "data-relationship", "relationships", "arrows"]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q233-teaching.webp",
+    "publishedWebpSha256": "sha256:4039321c8988ac266f9d92663f1815779593558b93cbab20906cc16de506e775",
+    "instructionalSummary": "用NLP全链路、天气查询示例和上位集合说明：A/B/C只是具体任务，D覆盖理解与交互目标。"
+  },
+  "createdAt": "2026-07-18T05:35:00+08:00"
+}

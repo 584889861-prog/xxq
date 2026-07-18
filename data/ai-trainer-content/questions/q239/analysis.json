@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 239,
+  "inputContentHash": "sha256:d256f5305effa6f153d796498fc273946d4543c991bfd56e5f317e33cc6133bd",
+  "authorAgent": "author:q239-nlp-versus-music",
+  "classification": {
+    "chapter": "自然语言处理",
+    "knowledgePoint": "NLP目标与音乐信息处理的任务边界",
+    "secondaryChapter": "语言理解、文本处理、机器翻译与MIR",
+    "difficulty": "容易",
+    "tags": ["自然语言处理", "语言理解", "文本摘要", "文本编辑", "机器翻译", "音乐信息检索"]
+  },
+  "answerDecision": {
+    "originalAnswer": "C",
+    "proposedAnswer": "C",
+    "gradingAnswer": "C",
+    "status": "confirmed",
+    "reason": "自然语言处理研究计算机对人类语言的分析、理解、转换和生成。理解别人讲话、对自然语言信息进行分析概括或编辑、机器翻译都属于典型NLP目标；欣赏音乐的主要对象是旋律、和声、节奏、音色及审美体验，通常属于音乐信息检索、音频信号处理或人类审美活动，因此C是不属于项。",
+    "selectionCaveat": "包含歌词的音乐系统可以使用NLP分析歌词，多模态系统也能联合处理音乐与文字；但题干没有给出歌词或多模态条件，按通常语境不能用这种外围场景改变C。",
+    "correction": {"required": false, "originalAnswer": "C", "newAnswer": "C", "reason": null, "evidenceIds": []}
+  },
+  "explanation": {
+    "examPoint": "按处理对象判断：文字和作为语言载体的口语进入NLP；音乐波形中的旋律、节奏、音色和审美体验进入音乐/音频处理。",
+    "reasoningSteps": [
+      "自然语言既可以是书面文字，也可以是口语；语音输入常先由ASR转为文字，再进入句法、语义和篇章处理。",
+      "A理解别人讲的话要求从语言形式中恢复词义、句义、意图、实体和上下文，是自然语言理解的核心目标。",
+      "B分析、概括或编辑语言信息分别对应文本分析、信息抽取、自动摘要、校对和改写等NLP任务。",
+      "D机器翻译把一种自然语言转换为另一种自然语言，并尽量保持原意和流畅度，是NLP经典应用。",
+      "C欣赏音乐主要围绕音乐声音和人的审美体验；计算系统若分析旋律、和声、节奏、音色、流派或情绪，通常归入音乐信息检索或音频信号处理。",
+      "因此A、B、D在通常课程范围内都是NLP目标，C是唯一不属于项。"
+    ],
+    "terminology": [
+      {
+        "term": "自然语言处理（NLP）",
+        "definition": "使计算机能够分析、理解、检索、转换或生成人类自然语言的研究与工程领域。",
+        "mechanism": "把文字或语音表示为词元、向量或符号结构，再通过统计、机器学习或规则模型完成语言任务。",
+        "boundary": "NLP处理的是语言信息；并非所有声音或人类认知活动都属于NLP。",
+        "relatedConcepts": ["计算语言学", "语言模型", "文本分析", "语言生成"]
+      },
+      {
+        "term": "自然语言理解（NLU）",
+        "definition": "从语言表达中恢复与任务相关的语义、意图、实体、关系和上下文的方向。",
+        "mechanism": "系统结合词法、句法、语义、语用和会话历史，把句子转换为结构化含义或可执行动作。",
+        "boundary": "识别出文字不等于理解含义；ASR负责转写，NLU负责解释语言。",
+        "relatedConcepts": ["意图识别", "实体抽取", "语义表示", "上下文"]
+      },
+      {
+        "term": "文本分析、摘要与编辑",
+        "definition": "从文本提取结构和要点、压缩主要信息，或对语法、措辞和组织方式进行修改的一组NLP任务。",
+        "mechanism": "可通过分类、抽取、生成和质量检测模型识别关键信息，形成摘要、校对结果或改写文本。",
+        "boundary": "自动结果可能遗漏事实、产生错误或改变语气，需要按场景评估和人工复核。",
+        "relatedConcepts": ["信息抽取", "自动摘要", "语法纠错", "文本改写"]
+      },
+      {
+        "term": "机器翻译",
+        "definition": "自动把一种自然语言表达转换为另一种自然语言表达，并尽量保持含义的技术。",
+        "mechanism": "模型对源语言编码，结合上下文生成目标语言序列，并通过训练和解码优化语义与流畅性。",
+        "boundary": "翻译质量受领域、歧义、文化语境和数据覆盖影响，不等于逐词替换。",
+        "relatedConcepts": ["源语言", "目标语言", "编码解码", "跨语言语义"]
+      },
+      {
+        "term": "音乐信息检索（MIR）",
+        "definition": "从音乐音频、符号表示和相关上下文中提取特征，并进行索引、识别、检索或推荐的领域。",
+        "mechanism": "分析旋律、和声、节奏、音色、流派或情绪等特征，建立音乐相似度与检索表示。",
+        "boundary": "MIR可能处理歌词或网页文字并调用NLP，但音乐声音分析本身不因此变成自然语言处理。",
+        "relatedConcepts": ["音频特征", "旋律", "节奏", "音乐推荐"]
+      },
+      {
+        "term": "ASR与口语输入",
+        "definition": "ASR把人说话的音频转换为文字，使口语内容可进入后续NLP链。",
+        "mechanism": "模型从声学信号预测字词序列，随后NLP模块完成语义理解、摘要、问答或翻译。",
+        "boundary": "音乐和语言都可表现为声波，但只有承载语言内容的语音才直接对应ASR与NLP。",
+        "relatedConcepts": ["语音识别", "音频信号", "转写", "口语理解"]
+      }
+    ],
+    "optionAnalyses": [
+      {"optionKey": "A", "conclusion": "incorrect", "reason": "理解别人讲话需要识别语言内容、语义和交际意图，是自然语言理解的核心目标。"},
+      {"optionKey": "B", "conclusion": "incorrect", "reason": "分析、概括和编辑自然语言信息分别对应文本分析、摘要、校对与改写等典型NLP任务。"},
+      {"optionKey": "C", "conclusion": "correct", "reason": "欣赏音乐通常面向音乐声音和审美体验，属于音乐/音频方向，不是自然语言处理的目标。"},
+      {"optionKey": "D", "conclusion": "incorrect", "reason": "机器翻译是把一种自然语言转换为另一种自然语言的经典NLP应用。"}
+    ],
+    "relatedKnowledgePoints": ["语音识别", "语言表示", "句法分析", "语义理解", "信息抽取", "自动摘要", "语法纠错", "机器翻译", "音频信号处理", "音乐信息检索"],
+    "commonPitfalls": [
+      "因为语音和音乐都是声波，就把音乐处理也归为NLP。",
+      "看到‘欣赏’可能包含情感词，就忽略其处理对象是音乐而不是语言。",
+      "用歌词分析这种题干未给出的特殊场景，强行让C也属于NLP。",
+      "把ASR转写等同于完整语言理解。",
+      "认为文本编辑只是办公软件功能，忽略自动校对和改写属于NLP应用。"
+    ],
+    "memoryAid": "听懂话、概括文、跨语种都走语言链；旋律节奏和欣赏音乐走音乐链。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q239-evidence-01",
+      "sourceId": "mit-nlp-goals-q239",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://courses.csail.mit.edu/6.864/",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "Course introduction"},
+      "excerpt": "Much of the vast amounts of information available today is in a textual form, requiring us to develop automated tools to search, extract, translate, and summarize the data.",
+      "excerptSha256": "sha256:a0dac88352bea4fdf62c67555f80e4f5c9ee8c90b2ef59a24c1e714123c6ad48",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T07:00:00+08:00",
+      "usageBoundary": "MIT课程列举代表性NLP任务，不声称穷尽所有语言应用。",
+      "supportsClaims": ["文本分析、抽取和摘要属于NLP", "机器翻译属于NLP"]
+    },
+    {
+      "evidenceId": "q239-evidence-02",
+      "sourceId": "upf-music-information-retrieval-q239",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.upf.edu/web/smc/music-information-retrieval",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "Music Information Retrieval"},
+      "excerpt": "The field of MIR is foremost concerned with the extraction and inference of meaningful features from music.",
+      "excerptSha256": "sha256:fafc58de4272b2be4a75e5c8a13db16fc1c3623e08529b22376fe5786ae45f40",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T07:00:00+08:00",
+      "usageBoundary": "用于区分音乐特征处理与自然语言处理；歌词文本等交叉场景仍可使用NLP。",
+      "supportsClaims": ["音乐特征提取属于MIR范围", "C通常不属于NLP目标"]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {"concept": "NLP主链", "teachingPurpose": "把口语/文字输入连接到语言表示与语义理解。", "visualElement": "人说话或文档→ASR/文本输入→分词与表示→句法语义理解的左侧蓝色流程。"},
+      {"concept": "A、B、D任务", "teachingPurpose": "用具体输入输出理解三个NLP目标。", "visualElement": "天气意图抽取、长文摘要与病句校对、中文到英文翻译三张绿色任务卡。"},
+      {"concept": "音乐信息处理", "teachingPurpose": "把旋律、和声、节奏、音色与音乐检索推荐归入另一条技术链。", "visualElement": "音乐波形/音符→MIR特征→检索、识别、推荐、播放的橙色流程。"},
+      {"concept": "歌词边界", "teachingPurpose": "承认交叉场景但不让未给条件改变答案。", "visualElement": "中间歌词可由NLP分析的虚线提示与C欣赏音乐红叉。"}
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {"sourceUrl": "https://courses.csail.mit.edu/6.864/", "decision": "rejected", "reason": "课程页可列NLP任务，但没有语言链、音乐链和四选项的视觉比较。"},
+        {"sourceUrl": "https://www.upf.edu/web/smc/music-information-retrieval", "decision": "rejected", "reason": "MIR课程能界定音乐处理，却不能说明A/B/D三个NLP任务及歌词边界。"}
+      ],
+      "rejectionSummary": "MIT和UPF课程承担语言与音乐任务边界证据，另生成两条处理链和四选项对照的原创板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q239/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q239/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:2f8c61e65b2365e8826d22b4cec942f10bcb2d5e1bb45e2ef98b031cb39678dc",
+      "requiredStructures": ["flow", "process", "comparison", "hierarchy", "entities", "data-relationship", "relationships", "arrows"]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q239-teaching.webp",
+    "publishedWebpSha256": "sha256:d95f5113447b3ae4f9579cbfc0a9ca7cbb380fecbb64655ad5807b6c70795fd8",
+    "instructionalSummary": "用自然语言处理与音乐信息处理两条主链说明A/B/D属于NLP，C欣赏音乐通常不属于。"
+  },
+  "createdAt": "2026-07-18T07:15:00+08:00"
+}

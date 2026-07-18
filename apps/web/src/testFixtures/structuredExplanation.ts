@@ -4,7 +4,6 @@ export function createStructuredExplanation(): PublicStructuredQuestionExplanati
   return {
     questionNumber: 1,
     contentHash: `sha256:${'c'.repeat(64)}`,
-    analysisContentHash: `sha256:${'a'.repeat(64)}`,
     classification: {
       chapter: '人工智能职业道德',
       knowledgePoint: '诚实守信',
@@ -13,14 +12,12 @@ export function createStructuredExplanation(): PublicStructuredQuestionExplanati
     },
     answerDecision: {
       sourceAnswer: 'B',
-      independentAnswer: 'B',
       gradingAnswer: 'B',
       status: 'confirmed',
-      reason: '独立分析与原答案一致。',
+      reason: '题干描述的是诚实守信原则。',
     },
     explanation: {
       examPoint: '区分职业伦理原则',
-      coreConclusion: '  应选择 B  ',
       reasoningSteps: ['先识别职业伦理边界', '再比较四个选项'],
       optionAnalysis: [
         { optionKey: 'D', conclusion: 'incorrect', reason: '与题干不符' },
@@ -57,17 +54,6 @@ export function createStructuredExplanation(): PublicStructuredQuestionExplanati
       conceptBindings: ['真实表达', '履行承诺', '信任结果'],
       generated: true,
       promptVersion: 'v1',
-    },
-    review: {
-      authorAgent: 'author-q001',
-      reviewerAgent: 'reviewer-q001',
-      verdict: 'approved',
-      answerConsistent: true,
-      optionCoverageComplete: true,
-      termDefinitionsVerified: true,
-      evidenceVerified: true,
-      visualSemanticsVerified: true,
-      reviewedContentHash: `sha256:${'a'.repeat(64)}`,
     },
   };
 }

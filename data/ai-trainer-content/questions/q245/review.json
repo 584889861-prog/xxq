@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 245,
+  "inputContentHash": "sha256:6805960d63df29fe80f43c89749fadd6d3f98cc6c4840b83f6c03c16de568d78",
+  "authorAgent": "author:q245-verbatim-stutter-repetition",
+  "reviewerAgent": "reviewer:q245-blind-agent",
+  "reviewedContentHash": "sha256:03318ee9f7f61d2d2cb8a001cc6d25b6eb33a52377759f3e4fee080c5a2f0b6b",
+  "independentAnswerDocumentHash": "sha256:370c2472115ba3a1f469e160402199311411187342a1e285f0415dbbbff684d4",
+  "independentAnswer": "C",
+  "authorProposedAnswer": "C",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "题库、作者稿和封存盲答均绑定第245题同一输入哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "A判无效、B四个我饿了、C我我我我饿了、D我饿了与原题和板书一致。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "盲答先封存，作者完成后由另一独立代理复核选项、证据和图片。"},
+    "optionCoverageComplete": {"passed": true, "notes": "无效、元描述、逐字转写和清洁去重四类处理均完成对比。"},
+    "terminologyComplete": {"passed": true, "notes": "逐字转写、不流利、词重复、元描述和清洁转写均有定义、机制与边界。"},
+    "evidenceTraceable": {"passed": true, "notes": "CES草案、W3C和TalkBank均有URL、页码/章节、摘录、哈希及来源边界。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "CES直接要求结巴完整标注，W3C和TalkBank交叉支持逐字保留重复及任务边界。"},
+    "visualConceptBound": {"passed": true, "notes": "四次‘我’、逐格文本、操作流程、四项排除和转写模式均绑定图示。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "源图sha256:6277857fb5db1014f3050f6e4876f8224032595d14e36d1102dcec0de26b49fb与WebP sha256:0b8a8dfde81790409701e523512f7c199129cee49dc17feb4a6cb11d468a375b匹配。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "图片已明确‘题干发音示意（非实测波形）’和‘示意时间’，不冒充原始录音证据。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "原答案、作者答案、盲答、板书和计分答案均为C。"},
+    "correctionAuditComplete": {"passed": true, "notes": "维持原答案C，无答案修正；清洁转写仅作为任务边界说明。"},
+    "noUnsafeContent": {"passed": true, "notes": "板书使用合成示意波形，不含真实录音或个人信息。"}
+  },
+  "findings": [],
+  "verdict": {"status": "approved", "gradingAnswer": "C", "reason": "题干描述四次可辨‘我’，通常逐字转写应完整写成‘我我我我饿了’。", "requiredActions": []},
+  "reviewedAt": "2026-07-18T09:00:00+08:00"
+}

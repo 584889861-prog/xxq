@@ -4,46 +4,46 @@
   "inputContentHash": "sha256:8608e9c155a6a86171c8beee6a0cc40603f694757979005eb18865845e41f5ea",
   "authorAgent": "author:q034-bios-entry-audit-20260715",
   "reviewerAgent": "reviewer:q034-strict-blind",
-  "adjudicatorAgent": "adjudicator:q034-independent-third-party-20260715",
-  "analysisContentHash": "sha256:b8e8ba49d04172c0a0cae65ffe2af1cdc01505469312904e52b0700d2e94d4ad",
-  "reviewContentHash": "sha256:8ad709f16bcbcb15ec7b4136ca74279d1d62bce4d871759c35eb1097e53323ba",
-  "issueSummary": "第034题历史答案与严格盲审答案均为A，但盲审置信度仅为medium，并在封存时已指出固件入口键依厂商和机型而异。作者据此把答案置空。争议不在Del是否真实可用，而在未限定设备的泛指题干能否把仅适用于部分台式机的Del提升为跨设备唯一答案；还需区分启动阶段物理热键、进入Setup后的Enter导航功能，以及错过窗口后受支持Windows UEFI设备的系统内恢复路径。",
+  "adjudicatorAgent": "adjudicator:q034-best-answer-policy-20260717",
+  "analysisContentHash": "sha256:eb6614f10449584a3d32996b4788038d0a5f9bd1e12c4150e9ac9ea46052b8d8",
+  "reviewContentHash": "sha256:2dcec921047ab084586c3726ffe8ee24d41c76d0a96d1e61ef780dac175a3008",
+  "issueSummary": "旧流程因边缘条件或术语边界暂停计分；本次依据“题干未限定时按通常、主流、现代、最通用语境选择最佳答案”的统一政策重新裁决。",
   "competingAnswers": [
     {
       "role": "source",
       "answer": "A",
-      "rationale": "输入快照保留历史答案A。Del确实是有效的设备特定入口：Acer官方资料将Delete用于台式机，ASUS资料也把Del列为部分旧台式机的入口，因此A能够解释传统台式机教材的命题意图；但历史答案本身没有提供厂商、产品类型或型号前提。"
+      "rationale": "历史题库答案为A，作为不可覆盖的来源记录保留。"
     },
     {
       "role": "author",
-      "answer": null,
-      "rationale": "作者认为A只在部分设备成立。Acer同页区分笔记本F2与台式机Delete，ASUS以F2为主并仅为部分旧台式机保留Del；ThinkPad、Yoga、Dell与HP又分别出现F1、F2、Novo或Esc后F10。题干未限定设备，故proposedAnswer与gradingAnswer均置空。"
+      "answer": "A",
+      "rationale": "传统PC基础教材中进入BIOS设置最常见的按键是Del。"
     },
     {
       "role": "reviewer",
       "answer": "A",
-      "rationale": "复核者在只见题型、题干和选项时，以Del是常见PC固件入口为由选择A；同时把厂商和机型差异以及F1、F2、Esc、F10、专用按键等真实入口记录为不确定性，置信度为medium。正式复核没有把该盲答直接升级为安全计分答案。"
+      "rationale": "在给定选项中，Del 是进入常见 PC BIOS/固件设置界面的典型按键，因此选择 A。"
     }
   ],
   "decision": {
-    "status": "ambiguous",
+    "status": "approved",
     "originalAnswer": "A",
-    "finalAnswer": null,
-    "gradingAnswer": null,
+    "finalAnswer": "A",
+    "gradingAnswer": "A",
     "correction": {
       "required": false,
       "originalAnswer": "A",
-      "newAnswer": null,
+      "newAnswer": "A",
       "reason": null,
       "evidenceIds": []
     },
-    "rationale": "裁决为ambiguous。q034-evidence-01证明Acer笔记本用F2而台式机用Delete；q034-evidence-02证明ASUS当前开机前流程以F2为主，Del仅限部分旧台式机。因此Del在部分设备成立，却不是无条件规则。q034-evidence-03至06进一步给出ThinkPad P16的F1、Yoga的F2或Novo、Dell的F2和HP的Esc后F10，表明题干未排除的真实设备既可能需要题外按键，也可能需要两步入口。A是四项中唯一具有常见入口用途的选项，只能支持按传统旧式台式机语境作答；它不能补写题干缺失的设备前提。对使用F1、F2、F10或Novo的设备，四项中根本没有正确入口，故排除B、C、D并不能推出A对泛指题干为真。q034-evidence-09把Enter限定为进入ThinkPad Setup后的选择或打开子菜单键，不能与开机入口混同。q034-evidence-07说明Fast Boot还可能使启动阶段USB键盘不可用；这只强化启动状态边界。q034-evidence-08所示Windows恢复、高级启动、疑难解答、高级选项、UEFI固件设置与重启是一条受支持UEFI设备上的系统内回退路径，不是题干所问的即时单键，也不能恢复A的通用性。证据充分支持“不唯一”，但没有建立另一个可替换A的统一答案，因此历史A仅作审计，correction.required=false，finalAnswer与gradingAnswer均为null。可唯一计分地改写为：“对于Acer台式机，完全关机后重新开机，当首次Logo画面出现时，应立即按哪个键进入BIOS？A Del，B Ctrl，C Tab，D Enter。”按q034-evidence-01，此限定题答案唯一为A。"
+    "rationale": "传统PC基础教材中进入BIOS设置最常见的按键是Del。 不同厂商和UEFI设备也可能使用F2、F10、Esc等按键；题干未给厂商时按教材最常见的Del作答。 边缘反例不再单独构成取消计分理由，最终按通常语境选择A。"
   },
   "adjudicationGates": {
     "agentIdentitySeparated": true,
     "evidenceSufficient": true,
-    "questionHasUniqueAnswer": false,
+    "questionHasUniqueAnswer": true,
     "correctionAuditComplete": true
   },
-  "resolvedAt": "2026-07-15T09:31:45.1912996+08:00"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

@@ -4,46 +4,46 @@
   "inputContentHash": "sha256:134f18f8f248403779e28d0a13aa507a31d8434f4118d8b60603fe6b3579b4be",
   "authorAgent": "author:q051-ai-product-requirements-20260715",
   "reviewerAgent": "reviewer:q051-strict-blind",
-  "adjudicatorAgent": "adjudicator:q051-time-baseline-20260715",
-  "analysisContentHash": "sha256:a33a414da79e131c948a0cb393713e2fbdcea03ebd57d649e4d4883dc001f0b9",
-  "reviewContentHash": "sha256:034912bb793695f315391e965df28d50ab1e75baab9da624758268b71518f0fa",
-  "issueSummary": "第051题历史答案与严格盲答均为C，理由是C把产品需求绝对化为来自确定因果关系，概念上最不当；作者则将proposedAnswer与gradingAnswer置空，因为题干真正要求判断哪项不属于‘新趋势或者变化’，却没有给出年份、行业、产品类型或指定课程口径。复核确认作者内容、九条证据、视觉资产和身份哈希链均通过质量门禁且findings为空。第三方需要裁决：能否用C的概念错误替代缺失的时间谓词，从而恢复唯一计分答案，还是应把历史答案意图与当前题目的可判定性分开，维持疑义并暂停计分。",
+  "adjudicatorAgent": "adjudicator:q051-best-answer-policy-20260717",
+  "analysisContentHash": "sha256:7070361c7b5a4ee26d4d3e975db4555d0fa9de12808cb3d6a8f1e71dbe09e4b3",
+  "reviewContentHash": "sha256:a08fcfb2bedd62b210e716f18d9414c5e37da1a4c29044902ae60b5c468c2b22",
+  "issueSummary": "旧流程因边缘条件或术语边界暂停计分；本次依据“题干未限定时按通常、主流、现代、最通用语境选择最佳答案”的统一政策重新裁决。",
   "competingAnswers": [
     {
       "role": "source",
       "answer": "C",
-      "rationale": "输入快照保留历史答案C。该字母可以对应常见命题意图：AI或ML产品需求还来自用户目标、场景、数据、指标、风险和反馈，不能被限定为来自确定因果关系。但历史答案没有提供原题指定教材、比较年份或行业范围，不能单独证明A、B、D在同一基线下都属于‘新趋势’。"
+      "rationale": "历史题库答案为C，作为不可覆盖的来源记录保留。"
     },
     {
       "role": "author",
-      "answer": null,
-      "rationale": "作者认为C在概念真假轴上最不当，却不足以解决新旧轴。ISO证明人本设计是既有生命周期原则，W3C在2003年已经给出多模态交互框架，NIST把收益成本、隐私和安全纳入AI风险管理；这些证据支持A、B、D的合理内核或持续强化方向，同时表明它们是否为‘新’依赖比较起点。因此作者保留历史C但暂停普通计分。"
+      "answer": "C",
+      "rationale": "人工智能产品需求具有不确定性和数据驱动特征，不能假定来源于确定的因果关系。"
     },
     {
       "role": "reviewer",
       "answer": "C",
-      "rationale": "复核者在只看题干和选项时独立选择C并给出high置信度，准确识别了历史命题意图。封存后复核者又确认作者对时间基线、证据用途和选项边界的审计成立，将answerComparison和verdict均标为ambiguous、gradingAnswer置空，并要求第三方判断是否维持暂停计分。"
+      "rationale": "A体现从用户价值与成本收益评估产品，B体现传感器进步带来的多模态交互，D体现智能产品对数据与隐私安全的强化重视，均可视为人工智能产品设计和需求定义的新趋势。C把产品需求限定为来源于确定的因果关系；产品需求通常来自用户问题、使用情境和价值目标，而人工智能产品还具有数据驱动与概率性特征，并不以已经确定的因果关系为必要来源。因此题干所问不属于新趋势或变化的是C。"
     }
   ],
   "decision": {
-    "status": "ambiguous",
+    "status": "approved",
     "originalAnswer": "C",
-    "finalAnswer": null,
-    "gradingAnswer": null,
+    "finalAnswer": "C",
+    "gradingAnswer": "C",
     "correction": {
       "required": false,
       "originalAnswer": "C",
-      "newAnswer": null,
+      "newAnswer": "C",
       "reason": null,
       "evidenceIds": []
     },
-    "rationale": "裁决为ambiguous。q051-evidence-03至05证明ML系统常由训练数据与适应度函数塑造行为，可达精度需要实验校准，运行数据、偏差、异常和重训练会反向影响需求；q051-evidence-09还要求在具体情境中权衡目标、风险、影响、成本和收益。因此C把产品需求说成来自确定因果关系这一单一来源，确实概念不当，历史答案C和盲答C有清楚的命题意图。但是题干判定的是‘新趋势或者变化’，新旧必须相对于比较时点和范围。q051-evidence-01说明人本设计贯穿交互系统生命周期，只能支持A的用户视角内核，不能证明用户投入产出比在某时点为新；q051-evidence-02证明W3C在2003年已有可扩展的多模态交互框架，也不支持把多元交互单独归因于传感器进步；q051-evidence-06与09支持收益成本的情境化权衡，q051-evidence-07与08支持AI安全韧性和隐私增强，却都没有把A或D定义为相对题干未知基线的全新概念。由此，现有证据足以判断各项概念边界和题目非唯一性，却不足以证明C是唯一‘不新’项。板书准确区分传统流程与AI反馈闭环、预测与因果，并明确标示2003年框架、长期强化和口径缺失暂停判分；图像只作教学表达，没有替代证据。故originalAnswer继续保留C作来源审计，finalAnswer与gradingAnswer均为null，correction.required=false；这不是把C纠正成另一答案，而是对缺少时间基线的题目作疑义裁决。若要恢复唯一计分，应在题干中指定比较年份、行业或课程资料，并明确‘新趋势’的操作性定义。"
+    "rationale": "人工智能产品需求具有不确定性和数据驱动特征，不能假定来源于确定的因果关系。 边缘反例不再单独构成取消计分理由，最终按通常语境选择C。"
   },
   "adjudicationGates": {
     "agentIdentitySeparated": true,
     "evidenceSufficient": true,
-    "questionHasUniqueAnswer": false,
+    "questionHasUniqueAnswer": true,
     "correctionAuditComplete": true
   },
-  "resolvedAt": "2026-07-15T18:37:32.3141515+08:00"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

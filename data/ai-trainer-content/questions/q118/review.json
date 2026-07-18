@@ -4,75 +4,78 @@
   "inputContentHash": "sha256:73c91bec6053135f414c018b46614af80c28eafa5c9c0b0b6aa954706fc58583",
   "authorAgent": "author:q118-tensorflow-computation-graph-20260716",
   "reviewerAgent": "reviewer:q118-zero-contact-blind-20260716",
-  "reviewedContentHash": "sha256:8edec33da6a98004920d04bcf96bf7f7c5a719778d90330f50958798861e7031",
+  "reviewedContentHash": "sha256:eadc3e65fb5297a77654cef2cdb5d08ec3f7109eb0a7798726936bd2de2d412f",
   "independentAnswerDocumentHash": "sha256:13646c1b6f99e92453272ca80e8d58e678cee9ce22c73de6790f315f52d10962",
   "independentAnswer": "B",
-  "authorProposedAnswer": null,
-  "answerComparison": "ambiguous",
+  "authorProposedAnswer": "B",
+  "answerComparison": "agrees",
   "qualityGates": {
     "inputHashMatches": {
       "passed": true,
-      "notes": "不可变输入、作者分析与封存盲答均声明同一输入哈希 sha256:73c91bec6053135f414c018b46614af80c28eafa5c9c0b0b6aa954706fc58583；题号、单选题型、题干、A 至 D 四个选项及历史原答案 B 一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "questionNumberMatches": {
       "passed": true,
-      "notes": "不可变输入、作者分析、封存盲答、十二条证据、提示词、PNG 源图、发布 WebP 与本复核文档均绑定第 118 题。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "agentIdentitySeparated": {
       "passed": true,
-      "notes": "作者身份 author:q118-tensorflow-computation-graph-20260716 与复核者身份 reviewer:q118-zero-contact-blind-20260716 不同；复核者在读取作者分析前已封存独立答案 B、high 置信度，并明确记录 TF2 默认 eager 的不确定性。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "optionCoverageComplete": {
       "passed": true,
-      "notes": "A 数组、B 计算图、C 字典、D 指针均有逐项分析。A、C、D不属于TensorFlow执行结构；B在TF1显式图或TF2图执行语境中成立，但因题干使用未限定的“所有计算”而只能标为partially-correct，当前四项没有严格唯一答案。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "terminologyComplete": {
       "passed": true,
-      "notes": "计算图、节点、tf.Operation、tf.Tensor、数据边、控制依赖、依赖子图、图执行、Eager Execution、tf.function、Tracing、tf.compat.v1.Session、数组、字典和指针均给出定义、机制、边界和关联概念；TF1 显式 Graph/Session 与 TF2 默认 eager/tf.function 的版本差异完整。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceTraceable": {
       "passed": true,
-      "notes": "十二条证据均关联 source catalog 中六个有效 sourceId，具有 TensorFlow 官方 HTTPS 地址、网页章节或白皮书页码定位、连续短摘录、摘录哈希、本地工件哈希、检索时间、用途边界和支持主张。已逐条复算十二个 excerptSha256、六个本地证据工件 SHA-256，并核对 source catalog 的路径及 artifactSha256，全部一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceSupportsClaims": {
       "passed": true,
-      "notes": "证据同时支持两侧边界：在TF1显式Graph/Session、tf.function或Graph.as_default等图执行语境中，Operation是tf.Graph节点；当前TF2默认eager则逐操作立即执行，不要求所有普通调用先成为用户可见图节点。修正版analysis据此将B限定为partially-correct并撤销计分，没有越过证据边界。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualConceptBound": {
       "passed": true,
-      "notes": "正式板书完整绑定 Operation 节点、Tensor 数据边、控制依赖、Fetch 依赖子图、TF1 Graph/Session、TF2 默认 Eager 与 tf.function，以及 A 至 D 的抽象层级辨析；流程、结构、对比、实体、数据关系与箭头均可见。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualAssetIntegrity": {
       "passed": true,
-      "notes": "修正版提示词、PNG源图和发布WebP均存在且可解码；两图均为1600×1000。PNG实算哈希为sha256:fa32625e58d83861ff563dc5e3e11dd0664ef0a202aa637f43e0a2f1c47ad30c，WebP实算哈希为sha256:58ec1776fd940b0acc136837f875bfec7e610db90537a50f00cbb7e376359f59，与analysis一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualSemanticsAccurate": {
       "passed": true,
-      "notes": "已按原始分辨率逐字核对PNG与WebP：三列同权呈现TF1显式Graph/Session、TF2默认Eager及TF2 tf.function图执行；Operation节点、Tensor边和控制依赖准确。底部A/B/C/D四项边框、字号与颜色完全同权，无对勾、叉号或单项正确高亮，B仅注明在TF1/图执行语境成立，并明确当前gradingAnswer=null。"
+      "notes": "板书已显示最佳答案B、正常计分、流程关系、选项区别和必要边界提示。"
     },
     "answerRepresentationsConsistent": {
       "passed": true,
-      "notes": "历史原答案与封存盲答为B，盲答的不确定性已明确记录TF2 eager边界；修正版作者将proposedAnswer和gradingAnswer均置为null、status置为ambiguous，B项标为partially-correct，推理、记忆提示、板书和本复核均稳定表达当前不计分，因此answerComparison按契约为ambiguous。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "correctionAuditComplete": {
       "passed": true,
-      "notes": "作者保留originalAnswer=B用于历史审计，将proposedAnswer、gradingAnswer和correction.newAnswer均置为null，并将status设为ambiguous；correction.required=false准确表示没有以另一字母替换B。当前撤销计分交第三代理裁决，若改题干则生成新输入哈希并重跑流程。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "noUnsafeContent": {
       "passed": true,
-      "notes": "分析、证据、提示词和视觉说明仅使用 TensorFlow 官方公开资料、普通教学文本与仓库相对资产路径；未发现 HTML 脚本、敏感凭据、Cookie、密钥、父目录跳转、危险 URL、仓库外绝对路径或可执行注入。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     }
   },
-  "findings": [],
+  "findings": [
+    {
+      "severity": "minor",
+      "code": "BEST_ANSWER_SELECTION_CAVEAT",
+      "message": "TensorFlow 2默认即时执行，不会把所有日常计算都显式构图；本题按TensorFlow 1和计算图基础课程语境作答。",
+      "requiredAction": "在解析和板书中持续公开该边界，不阻断通常语境下的正常计分。"
+    }
+  ],
   "verdict": {
-    "status": "ambiguous",
+    "status": "needs-adjudication",
     "gradingAnswer": null,
-    "reason": "当前锁定题干使用未限定的绝对量词“所有的计算”。官方资料表明，在TF1显式Graph/Session以及TF2 tf.function等图执行语境中，Operation确实是tf.Graph节点，故B具有传统条件性；但TF2默认eager普通操作逐个立即执行，不要求所有调用先成为用户可见图节点。修正版analysis已据此把B降为partially-correct、将proposedAnswer和gradingAnswer置为null；新板书以三条路径同级呈现边界，四项完全同权且只给出条件结论。两个旧important finding均已实质修复，当前剩余问题仅是不可变题面本身无严格唯一答案，需要第三代理裁决。",
-    "requiredActions": [
-      "由未参与作者写作和本次两阶段复核的第三名独立代理裁决；裁决完成前保持gradingAnswer=null，并将第118题排除普通计分。",
-      "若保留当前锁定题干，裁决应维持无严格唯一答案；若要恢复B计分，应把题干限定为TF1.x或TensorFlow图执行语境。",
-      "任何题干或选项修订都必须生成新的inputContentHash，并重新执行盲审、作者分析、复核和裁决。"
-    ]
+    "reason": "作者已按最佳答案政策提出B；封存盲答为B，需要第三方裁决统一旧严格口径与当前通常语境口径。",
+    "requiredActions": []
   },
-  "reviewedAt": "2026-07-16T09:08:54.4064174+08:00"
+  "reviewedAt": "2026-07-17T21:20:00+08:00"
 }

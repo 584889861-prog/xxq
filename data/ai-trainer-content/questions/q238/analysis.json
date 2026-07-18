@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 238,
+  "inputContentHash": "sha256:353f5a754b41d5bacd334efc4fdbb6d3dddf4a87404205c6b8d27d8c4c5de255",
+  "authorAgent": "author:q238-first-order-predicate-logic",
+  "classification": {
+    "chapter": "知识表示与逻辑推理",
+    "knowledgePoint": "一阶谓词逻辑的量化边界",
+    "secondaryChapter": "个体变元、原子公式、量词与二阶逻辑",
+    "difficulty": "容易",
+    "tags": ["一阶谓词逻辑", "个体变元", "量词", "原子公式", "二阶逻辑", "知识表示"]
+  },
+  "answerDecision": {
+    "originalAnswer": "A",
+    "proposedAnswer": "A",
+    "gradingAnswer": "A",
+    "status": "confirmed",
+    "reason": "一阶谓词逻辑允许量词约束论域中的个体变元，例如∀x或∃x，但不允许量词直接约束谓词、关系或函数变元；允许对谓词或关系本身量化则进入二阶或更高阶逻辑。因此题干所称‘仅个体变元被量化的谓词’按教材常见简称对应A一阶谓词。",
+    "selectionCaveat": "更规范的术语是‘一阶谓词逻辑’或‘一阶逻辑’，而不是把某个谓词本身叫作一阶。题目采用教材简写，不影响A是唯一最佳答案。",
+    "correction": {"required": false, "originalAnswer": "A", "newAnswer": "A", "reason": null, "evidenceIds": []}
+  },
+  "explanation": {
+    "examPoint": "看量词能绑定什么：只绑定对象域中的x、y等个体变元是一阶；还能绑定P、R等谓词或关系变元就是二阶。",
+    "reasoningSteps": [
+      "先建立论域D，例如D中有a、b、c三个对象；个体变元x、y的取值来自这个对象集合。",
+      "一阶公式可以写∀x P(x)或∃x R(x,a)：∀和∃绑定的是x，而P、R在该语言中作为固定谓词符号解释。",
+      "如果写∀P或∃R，让量词在性质或关系的集合上取值，就不是只量化个体，而进入二阶逻辑。",
+      "B原子公式是P(x)、R(x,y)或x=y这类不再由逻辑联结词和量词拆分的公式基底，不是按量化阶次命名。",
+      "D‘全称谓词’不是这里的规范逻辑阶次；全称描述的是量词∀，一阶逻辑中还可以使用存在量词∃。",
+      "因此A直接命中‘仅个体变元被量化’，其余三项分别混淆公式基底、量化阶次和量词种类。"
+    ],
+    "terminology": [
+      {
+        "term": "一阶谓词逻辑",
+        "definition": "允许对论域中的个体进行全称或存在量化，但不直接对谓词、关系或函数本身量化的形式逻辑系统。",
+        "mechanism": "使用项指称对象，用谓词描述对象性质或关系，再以¬、∧、∨、→以及∀x、∃x构成公式。",
+        "boundary": "谓词符号可带个体变元作为参数，但在一阶语言中通常不作为量词直接绑定的变元。",
+        "relatedConcepts": ["论域", "项", "谓词", "量词"]
+      },
+      {
+        "term": "个体变元与论域",
+        "definition": "个体变元x、y等表示尚未指定的对象，论域D规定这些变元可以取哪些对象值。",
+        "mechanism": "赋值把x映射到D中的某个元素；∀x要求公式对D中每个元素成立，∃x要求至少存在一个元素使公式成立。",
+        "boundary": "个体可以是人、数、设备或其他对象，取决于解释；‘个体’不等同于自然语言中的人。",
+        "relatedConcepts": ["变量赋值", "解释", "全称量化", "存在量化"]
+      },
+      {
+        "term": "谓词符号与谓词变元",
+        "definition": "谓词符号P、R通常在解释中对应固定性质或关系；谓词变元则可以在一组性质或关系之间取值。",
+        "mechanism": "P(x)判断对象x是否具有性质P，R(x,y)判断x与y是否满足关系R；量化P或R会把性质/关系本身纳入取值范围。",
+        "boundary": "一阶公式可出现P(x)，但不能因此说它量化了P；只有∀P、∃P等才是对谓词变元量化。",
+        "relatedConcepts": ["性质", "关系", "解释", "二阶量化"]
+      },
+      {
+        "term": "原子公式",
+        "definition": "由谓词作用于若干项或由两个项相等构成、内部不含逻辑联结词和量词的最基本公式。",
+        "mechanism": "P(x)、R(x,y)、x=y先提供真假判断基元，再由联结词和量词组合为复杂公式。",
+        "boundary": "原子公式可以出现在一阶或高阶体系的语法中，但‘原子’描述结构不可再分，不描述量化阶次。",
+        "relatedConcepts": ["项", "谓词应用", "等式", "复杂公式"]
+      },
+      {
+        "term": "量词与作用域",
+        "definition": "∀表示对所有取值成立，∃表示至少有一个取值成立；作用域是量词所约束的公式范围。",
+        "mechanism": "在∀x φ中，作用域内x的出现通常被该量词绑定；作用域外或未被量词覆盖的出现是自由的。",
+        "boundary": "‘全称’和‘存在’是量词类别，不是谓词逻辑的一阶/二阶分类。",
+        "relatedConcepts": ["绑定变元", "自由变元", "∀", "∃"]
+      },
+      {
+        "term": "二阶逻辑",
+        "definition": "除个体外，还允许对性质、谓词或关系等进行量化的逻辑系统。",
+        "mechanism": "例如∀P让P在某类一元性质上取值，∃R让R在某类二元关系上取值。",
+        "boundary": "二阶逻辑表达力更强，但其语义与推理性质也更复杂；本题只考是否允许量化谓词变元。",
+        "relatedConcepts": ["谓词量化", "关系量化", "高阶逻辑", "表达能力"]
+      }
+    ],
+    "optionAnalyses": [
+      {"optionKey": "A", "conclusion": "correct", "reason": "一阶谓词逻辑只允许∀x、∃x等对个体变元量化，直接符合题干。"},
+      {"optionKey": "B", "conclusion": "incorrect", "reason": "原子公式是P(x)、R(x,y)、x=y等公式基底，通常不含量词，不能用来命名‘仅量化个体变元’的逻辑层级。"},
+      {"optionKey": "C", "conclusion": "incorrect", "reason": "二阶逻辑允许∀P、∃P等对谓词或关系变元量化，超出题干‘仅个体变元’的限制。"},
+      {"optionKey": "D", "conclusion": "incorrect", "reason": "全称描述量词∀，不是规范的逻辑阶次名称；而一阶逻辑也允许存在量词∃。"}
+    ],
+    "relatedKnowledgePoints": ["论域", "项", "谓词符号", "个体变元", "自由变元", "绑定变元", "原子公式", "全称量词", "存在量词", "二阶量化"],
+    "commonPitfalls": [
+      "看到P(x)就以为量化了谓词P；实际量词绑定的是x。",
+      "把原子公式和一阶公式当作同义词，忽略一个描述结构、一个描述量化层级。",
+      "把∀叫作‘全称谓词’，忽略∀是量词。",
+      "认为一阶逻辑只能用∀，忘记∃同样可以量化个体。",
+      "把‘个体’只理解成人，忽略论域元素可以是任意对象。"
+    ],
+    "memoryAid": "量对象是一阶，量性质进二阶；原子是基底，全称只是量词。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q238-evidence-01",
+      "sourceId": "anu-first-order-logic-q238",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://users.cecs.anu.edu.au/~jks/LogicNotes/glossary/g_first_order.html",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "Definition"},
+      "excerpt": "First order logic allows quantification over the set of individuals constituting the domain of an interpretation.",
+      "excerptSha256": "sha256:2e135364baaf6c04aebe55296f0bc53557cf6a987751462e83a5efe2957841c5",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T07:00:00+08:00",
+      "usageBoundary": "用于定义一阶逻辑可量化的对象范围；题干中的‘一阶谓词’按一阶谓词逻辑简称理解。",
+      "supportsClaims": ["一阶逻辑量化论域中的个体", "A与题干直接对应"]
+    },
+    {
+      "evidenceId": "q238-evidence-02",
+      "sourceId": "utexas-first-second-order-q238",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.cs.utexas.edu/~dnp/frege/higher-order-logic.html",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "Subsection 7.6.4 Higher Order Logic"},
+      "excerpt": "The logical framework that we have been describing is called first-order because it allows quantification over variables (and thus the objects to which they refer) but not over predicates or functions.",
+      "excerptSha256": "sha256:2da6751b6120973ce1471d1aefc8d938dfc4e0e89d080c729ac4231a52c352f2",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T07:00:00+08:00",
+      "usageBoundary": "用于对比个体变元与谓词/函数量化，不展开不同高阶语义体系的细节。",
+      "supportsClaims": ["一阶逻辑不能量化谓词或函数", "P(x)中的P不是被量词绑定"]
+    },
+    {
+      "evidenceId": "q238-evidence-03",
+      "sourceId": "utexas-first-second-order-q238",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.cs.utexas.edu/~dnp/frege/higher-order-logic.html",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "Subsection 7.6.4 Higher Order Logic"},
+      "excerpt": "A system that allows quantification over predicates is called second-order.",
+      "excerptSha256": "sha256:6dc2b630f410ef09339a6d2e6e36d7b391ab44006cafd3880460c67319d03095",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T07:00:00+08:00",
+      "usageBoundary": "用于入门层级区分；二阶逻辑还可对关系等相应高类型对象量化。",
+      "supportsClaims": ["C二阶逻辑允许谓词量化", "C不符合‘仅个体变元’"]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {"concept": "论域与个体量化", "teachingPurpose": "直观看懂∀x和∃x在对象域D中取值。", "visualElement": "含a、b、c对象的论域椭圆及∀x指向全部、∃x指向至少一个对象的箭头。"},
+      {"concept": "公式搭建", "teachingPurpose": "区分项、原子公式、复杂公式和带量词的一阶公式。", "visualElement": "项→P(x)/R(x,y)/x=y→联结词组合→∀x/∃x公式的阶梯。"},
+      {"concept": "一阶与二阶", "teachingPurpose": "把量化对象和量化性质/关系并排比较。", "visualElement": "蓝色FOL对象域与紫色SOL性质集合、∀x/∃x和∀P/∃P对照。"},
+      {"concept": "四选项边界", "teachingPurpose": "避免混淆原子公式、二阶和全称量词。", "visualElement": "右下A/B/C/D卡片和‘∀是量词，不等于全称谓词’提示。"}
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {"sourceUrl": "https://users.cecs.anu.edu.au/~jks/LogicNotes/glossary/g_first_order.html", "decision": "rejected", "reason": "定义页能给出阶次边界，但没有论域、作用域、公式搭建和四选项综合图。"},
+        {"sourceUrl": "https://www.cs.utexas.edu/~dnp/frege/higher-order-logic.html", "decision": "rejected", "reason": "开放教材示例丰富，但不能直接形成中文刷题所需的一页横向板书。"}
+      ],
+      "rejectionSummary": "ANU和UT教材承担逻辑定义证据，另生成论域、公式结构、一阶/二阶量化和四选项对照的原创板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q238/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q238/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:7d7e8e3566f95790011b0edac549ca7ee962b3e419b35a39be6bd0515f3e70ac",
+      "requiredStructures": ["flow", "process", "comparison", "hierarchy", "entities", "data-relationship", "relationships", "arrows"]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q238-teaching.webp",
+    "publishedWebpSha256": "sha256:47c112e3ba63c4146c5f5cf063ee6241d7608caa2580f578d22c5200c6d01325",
+    "instructionalSummary": "用对象域、公式搭建阶梯和一阶/二阶量化对照说明A，并分清原子公式与全称量词。"
+  },
+  "createdAt": "2026-07-18T07:15:00+08:00"
+}

@@ -1,0 +1,321 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 227,
+  "inputContentHash": "sha256:c3a28a88fca48074a9b30acbbcf722c981acd86d5987ff722f570cb6dca7dcea",
+  "authorAgent": "author:q227-classification-vs-ads",
+  "reviewerAgent": "reviewer:q227-blind-agent",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "D",
+  "authorAnswer": "D",
+  "reviewerAnswer": "D",
+  "finalAnswer": "D",
+  "gradingAnswer": "D",
+  "correction": {
+    "required": false,
+    "originalAnswer": "D",
+    "newAnswer": "D",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "selectionCaveat": "自动驾驶内部确实会调用图像分类模型；题目问的是应用领域层级，按通常现代架构应区分“包含分类子任务”与“整体就是分类任务”，D仍是最佳答案。",
+  "classification": {
+    "chapter": "机器学习与计算机视觉",
+    "knowledgePoint": "图像分类任务与系统级应用的层级区别",
+    "secondaryChapter": "分类、检测、分割和自动驾驶架构",
+    "difficulty": "中等",
+    "tags": [
+      "图像分类",
+      "类别标签",
+      "工业视觉",
+      "车辆识别",
+      "缺陷分类",
+      "自动驾驶",
+      "系统分层"
+    ]
+  },
+  "explanation": {
+    "examPoint": "看任务输出和系统层级：直接输出预定义类别的是图像分类；同时完成感知、定位、规划和控制的是综合系统。",
+    "reasoningSteps": [
+      "图像分类接收整幅图像或指定区域，输出训练时定义的类别及其概率，例如食品、货车或划痕。",
+      "A可把商品图像分到服装、食品、家电等类别，是标准分类任务。",
+      "B可把车辆图像分到货车、客车、轿车等类别；若还要给出位置则会增加检测，但“识别车辆类别”仍可直接分类。",
+      "C可把产品分为合格、划痕、破损等类别，是工业质量分类的典型形式。",
+      "D自动驾驶需要多传感器感知、定位与建图、目标预测、路径规划和车辆控制；分类只占感知层的一小部分。",
+      "所以A、B、C是直接分类应用，D是包含分类的上位综合系统。"
+    ],
+    "terminology": [
+      {
+        "term": "图像分类",
+        "definition": "将图像映射到训练时预先定义的一个或多个类别的视觉任务。",
+        "mechanism": "模型提取视觉特征，计算各类别分数或概率，再输出最高分或满足阈值的类别。",
+        "boundary": "分类通常回答“这是什么类别”，不直接回答对象在图中哪里或每个像素属于什么。",
+        "relatedConcepts": [
+          "监督学习",
+          "类别标签",
+          "Softmax",
+          "Top-k"
+        ]
+      },
+      {
+        "term": "目标检测",
+        "definition": "同时判断图像中有哪些目标并给出每个目标空间位置的任务。",
+        "mechanism": "模型输出类别与边界框，经过置信度筛选和重叠抑制得到检测结果。",
+        "boundary": "一张图可能有多个对象；只有整图类别而没有位置时仍是分类，不是检测。",
+        "relatedConcepts": [
+          "边界框",
+          "置信度",
+          "NMS",
+          "实例"
+        ]
+      },
+      {
+        "term": "语义分割",
+        "definition": "为图像中的每个像素分配语义类别的密集预测任务。",
+        "mechanism": "编码器提取上下文，解码器恢复空间分辨率并输出像素级类别图。",
+        "boundary": "分割关注像素区域；只判断整图是否有缺陷不等于定位缺陷区域。",
+        "relatedConcepts": [
+          "像素标签",
+          "实例分割",
+          "掩码",
+          "场景理解"
+        ]
+      },
+      {
+        "term": "自动驾驶系统（ADS）",
+        "definition": "在规定运行设计域内完成环境感知、决策、规划和车辆执行的综合技术系统。",
+        "mechanism": "融合相机、雷达和激光雷达，经感知、定位、预测和规划生成转向、制动与加速指令。",
+        "boundary": "ADS可以包含分类、检测和分割模型，但系统的闭环目标是安全驾驶，不是只输出图像类别。",
+        "relatedConcepts": [
+          "感知",
+          "定位",
+          "预测",
+          "路径规划",
+          "控制"
+        ]
+      },
+      {
+        "term": "任务层级",
+        "definition": "区分基础算法任务、功能模块和完整产品系统所处的抽象层次。",
+        "mechanism": "先看输入输出，再看该功能是否依赖多个下游模块形成闭环，避免把子任务名称替代整个系统。",
+        "boundary": "“使用某技术”不等于“属于该单一技术类别”；包含关系必须与等同关系分开。",
+        "relatedConcepts": [
+          "子任务",
+          "模块",
+          "系统架构",
+          "包含关系"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "商品图可直接输出服装、食品、家电等预定义类别，属于直接图像分类应用，因此不能选。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "车辆图可直接输出货车、客车、轿车等类别；即使实际系统还用检测，车辆类别识别本身仍可作为分类任务。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "工业图像可直接分为合格、划痕、破损等类别，是典型质量分类任务。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "correct",
+        "reason": "自动驾驶是感知、定位、预测、规划和执行组成的闭环系统，分类只是其中一个子模块，整体不属于单一图像分类应用。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "监督分类",
+      "多标签分类",
+      "目标检测",
+      "语义分割",
+      "工业缺陷检测",
+      "多传感器融合",
+      "SLAM",
+      "轨迹预测",
+      "规划控制",
+      "运行设计域"
+    ],
+    "commonPitfalls": [
+      "看到自动驾驶使用摄像头，就把整个系统等同于图像分类。",
+      "混淆分类的类别输出与检测的位置输出。",
+      "认为车辆识别必然是检测，忽略题目只说类别识别时可直接分类。",
+      "把残次品分类和缺陷像素分割混为同一输出。",
+      "只看技术是否被使用，不看选项所处的任务层级。"
+    ],
+    "memoryAid": "分类只给标签；检测还给位置；分割给像素；自动驾驶把感知、规划、控制连成闭环。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q227-evidence-01",
+      "sourceId": "google-mediapipe-image-classifier-q227",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://developers.google.com/edge/mediapipe/solutions/vision/image_classifier",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Image classification task guide"
+      },
+      "excerpt": "identify what an image represents among a set of categories defined at training time.",
+      "excerptSha256": "sha256:4cbae02504ab44e1d21391b75bac99b063903bb1270db6c35ee46c7ed332fbf5",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T04:10:00+08:00",
+      "usageBoundary": "Google文档用于定义分类的类别输出；不表示A/B/C的每个实际系统只使用分类而没有其他视觉模块。",
+      "supportsClaims": [
+        "图像分类输出预定义类别",
+        "A/B/C可构造成直接分类任务"
+      ]
+    },
+    {
+      "evidenceId": "q227-evidence-02",
+      "sourceId": "nhtsa-ads-subsystems-q227",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.nhtsa.gov/sites/nhtsa.gov/files/2025-07/report-congress-research-rulemaking-automated-driving-systems-july-2025-tag.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 4,
+        "sectionTitle": "Component and Subsystem Testing and Functional Safety"
+      },
+      "excerpt": "A typical ADS is structured into three main subsystems: perception, decision/path planning, and execution.",
+      "excerptSha256": "sha256:cde477ba40a61782707a8430654bbec56394ffb538ffd5e4b33ec4a32266c9ab",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T04:10:00+08:00",
+      "usageBoundary": "NHTSA报告描述典型ADS的系统层级；具体厂商可进一步拆分模块，但不改变D是综合系统的结论。",
+      "supportsClaims": [
+        "自动驾驶是多子系统技术",
+        "图像分类只是感知中的子任务",
+        "D层级高于直接分类应用"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "标准分类输入输出",
+        "teachingPurpose": "看清图像分类如何从整图得到类别概率和主要标签。",
+        "visualElement": "输入→预处理→CNN/ViT→类别概率→标签的蓝色流程。"
+      },
+      {
+        "concept": "三类直接应用",
+        "teachingPurpose": "把商品、车辆和残次品分别映射到可见类别集合。",
+        "visualElement": "A/B/C三条图卡、分类器、概率表和结果标签。"
+      },
+      {
+        "concept": "自动驾驶系统架构",
+        "teachingPurpose": "理解D为什么是上位系统而不是单一分类任务。",
+        "visualElement": "多传感器→感知→定位→预测→规划→执行的橙色闭环架构。"
+      },
+      {
+        "concept": "包含不等于等同",
+        "teachingPurpose": "消除“系统用了分类，所以系统就是分类”的推理错误。",
+        "visualElement": "图像分类⊂自动驾驶感知⊂自动驾驶系统的嵌套框。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://developers.google.com/edge/mediapipe/solutions/vision/image_classifier",
+          "decision": "rejected",
+          "reason": "官方页面能定义分类输入输出，但没有题目三类实例和自动驾驶多模块包含关系。"
+        },
+        {
+          "sourceUrl": "https://www.nhtsa.gov/sites/nhtsa.gov/files/2025-07/report-congress-research-rulemaking-automated-driving-systems-july-2025-tag.pdf",
+          "decision": "rejected",
+          "reason": "政府报告有ADS子系统事实，却不是面向本题四选项的中文图解。"
+        }
+      ],
+      "rejectionSummary": "两份权威来源分别承担分类和ADS架构证据，另生成能直接比较任务层级与四个选项的原创板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q227/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q227/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:083b240efcc463528d53d9492db100cf1c0231142a64903d1bfc9c1879610f64",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "hierarchy",
+        "comparison",
+        "entities",
+        "data-relationship",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q227-teaching.webp",
+    "publishedWebpSha256": "sha256:c5368c9db51adf86ee58dd29cc44a42bbbb50222248fbc918be1df1a6759ad46",
+    "instructionalSummary": "用A/B/C直接类别输出和D多模块驾驶闭环的嵌套关系，说明自动驾驶包含分类但不等于分类。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "AI专用题库、作者稿和封存盲答均绑定第227题输入哈希。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "题号、题干、单选题型和A/B/C/D四项已逐项核对。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者与封存盲审身份不同，盲审未读取作者分析。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A/B/C直接类别输出与D系统级架构均有完整理由。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "分类、检测、分割、ADS和任务层级均含定义、机制、边界与关联概念。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "Google与NHTSA来源均登记官方URL、定位、短摘录、哈希、时间和使用边界。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "Google定义预设类别输出，NHTSA定义ADS感知、规划和执行子系统；两者共同支持包含不等于等同。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "标准分类流程、三类实例、ADS五层架构和嵌套包含关系均绑定解析概念。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "源图sha256:083b240efcc463528d53d9492db100cf1c0231142a64903d1bfc9c1879610f64与WebP sha256:c5368c9db51adf86ee58dd29cc44a42bbbb50222248fbc918be1df1a6759ad46匹配。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "A/B/C选项、概率与标签映射正确；D的感知、定位、预测、规划、控制和红叉层级准确。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "原答案、作者答案、封存盲答和计分答案均为D。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "维持原答案D，correction.required=false；自动驾驶含分类的边界已保留。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "内容仅含教学知识、官方来源和仓库相对路径，无秘密信息或危险载荷。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:62380e5cbb7e2c6e05e453dac3eccf29672b621fae5b52382054f7a10da2d45b",
+    "independentAnswerContentHash": "sha256:b831b478631f3b7037f2d0dad588a61cee40f460d010572129b28ab16f5dedc9",
+    "reviewContentHash": "sha256:0a5bb6f8718230da4d462a863c79bcbc465f13cc588f966e9eb602bdcad9a122",
+    "reviewedContentHash": "sha256:62380e5cbb7e2c6e05e453dac3eccf29672b621fae5b52382054f7a10da2d45b",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-18T04:30:40+08:00"
+}

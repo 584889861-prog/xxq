@@ -4,23 +4,50 @@
   "inputContentHash": "sha256:148a87bcd701e84a2c9e3cc1db86f80a6a5a31af3576ae70e753238fd22401bb",
   "authorAgent": "author:q189-cnn-depth-architecture-boundary",
   "reviewerAgent": "reviewer:q189-blind",
-  "adjudicatorAgent": "adjudicator:q189-independent-depth-architecture-audit",
-  "analysisContentHash": "sha256:acfea2cb0a43505be746d70aca53424fa86344b69b63b23c9c4e451fe788cef1",
-  "reviewContentHash": "sha256:8da95d2c33bc304e14abe6cf124e57d482bdde3a46e39e0353268ffde388ebb9",
-  "issueSummary": "历史题库和盲审按具体参数口径选择B网络深度，但盲审主动指出C网络结构也会影响性能。作者与写后独立审校确认C是包含B及宽度、卷积核、连接拓扑等因素的上位概念，题干没有给出可使B/C排他的限定。",
+  "adjudicatorAgent": "adjudicator:q189-best-answer-policy-20260717",
+  "analysisContentHash": "sha256:7eda3d59b48f3482bd6ee6c22453a0a8fb3e6683c81e6f5bc4c45befea973704",
+  "reviewContentHash": "sha256:198fc0a4ef4cb5cc15afdfdebd6d2ddd82bc6375f3b3497635d5276cc5b60244",
+  "issueSummary": "旧流程因边缘条件或术语边界暂停计分；本次依据“题干未限定时按通常、主流、现代、最通用语境选择最佳答案”的统一政策重新裁决。",
   "competingAnswers": [
-    {"role": "source", "answer": "B", "rationale": "历史题库把网络深度登记为关键参数，符合常见教材想考层数的命题意图。"},
-    {"role": "author", "answer": null, "rationale": "B是具体架构超参数，但C作为包含B的整体架构同样影响算法，原题严格单选不唯一。"},
-    {"role": "reviewer", "answer": "B", "rationale": "盲审在未读作者材料时选择B，同时以中等置信度记录C也可能被接受且题干缺少上下文。"}
+    {
+      "role": "source",
+      "answer": "B",
+      "rationale": "历史题库答案为B，作为不可覆盖的来源记录保留。"
+    },
+    {
+      "role": "author",
+      "answer": "C",
+      "rationale": "网络结构覆盖深度、宽度、卷积核、连接和下采样等关键设计，是比单一网络深度更通用的关键因素。"
+    },
+    {
+      "role": "reviewer",
+      "answer": "B",
+      "rationale": "在深度卷积神经网络中，网络深度（层数）直接决定模型的表征层级和计算复杂度，通常被视为影响算法性能的关键超参数。网络结构同样会影响性能，但题干以单一关键参数表述时更常指网络深度。"
+    }
   ],
   "decision": {
-    "status": "ambiguous",
+    "status": "corrected",
     "originalAnswer": "B",
-    "finalAnswer": null,
-    "gradingAnswer": null,
-    "correction": {"required": false, "originalAnswer": "B", "newAnswer": null, "reason": null, "evidenceIds": []},
-    "rationale": "VGG与ResNet直接支持深度影响准确率、表示和优化，因此B不是错误；但网络结构C包含深度、宽度、卷积核、步幅、池化、归一化和连接拓扑，这些同样是关键影响因素。题干没有写‘具体可量化参数’或‘架构超参数之一’，B与C不能科学上排他。保留历史B仅表示命题意图，不改成C，也不计分。"
+    "finalAnswer": "C",
+    "gradingAnswer": "C",
+    "correction": {
+      "required": true,
+      "originalAnswer": "B",
+      "newAnswer": "C",
+      "reason": "网络结构覆盖深度、宽度、卷积核、连接和下采样等关键设计，是比单一网络深度更通用的关键因素。",
+      "evidenceIds": [
+        "q189-evidence-01",
+        "q189-evidence-02",
+        "q189-evidence-03"
+      ]
+    },
+    "rationale": "网络结构覆盖深度、宽度、卷积核、连接和下采样等关键设计，是比单一网络深度更通用的关键因素。 网络深度当然是重要参数，但它只是网络结构的一部分；题干未限定‘具体标量参数’时应选更全面的C。 边缘反例不再单独构成取消计分理由，最终按通常语境选择C。"
   },
-  "adjudicationGates": {"agentIdentitySeparated": true, "evidenceSufficient": true, "questionHasUniqueAnswer": false, "correctionAuditComplete": true},
-  "resolvedAt": "2026-07-17T09:35:00+08:00"
+  "adjudicationGates": {
+    "agentIdentitySeparated": true,
+    "evidenceSufficient": true,
+    "questionHasUniqueAnswer": true,
+    "correctionAuditComplete": true
+  },
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

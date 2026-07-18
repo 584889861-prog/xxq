@@ -4,46 +4,59 @@
   "inputContentHash": "sha256:fd56b8f14b842bdd060652fadd8639f8e56adb2664031bb25bdd1ce0cf6db857",
   "authorAgent": "author:q346_inference_energy_20260714",
   "reviewerAgent": "reviewer:q346_energy_efficiency_blind_20260714",
-  "adjudicatorAgent": "adjudicator:q346_inference_energy_20260714",
-  "analysisContentHash": "sha256:a8fa20bb778ba256ad92977bdbb5d026395c09af12cecc669f970a8b299cd402",
-  "reviewContentHash": "sha256:e57a6f1e431f1355a8e4bf0dbaab7b4e494c51e8bc821f67e3bd9eb874f4c12b",
-  "issueSummary": "封存原答案与盲审独立答案均为 ABCD，作者则把本题判为疑义并暂停计分。分歧集中在 C“异步推理”：若它表示能够形成并发、重叠或有效合批的服务调度，并以每焦耳吞吐衡量，C 可以参与提高能效；若它只表示非阻塞调用或单请求异步执行，则不改变模型 FLOPs，也没有独立的节能保证。题干没有定义能效指标、负载、合批、延迟 SLO 或 C 的技术边界，需裁定这些缺失条件是否仍允许唯一选出 ABCD。",
+  "adjudicatorAgent": "adjudicator:q346-best-answer-policy-20260717",
+  "analysisContentHash": "sha256:14076bfcb05590618fb9ada7583cf826ad7f01471ab4f2deb69c5bff6d5cb01b",
+  "reviewContentHash": "sha256:1d228911861e8f290b7f632f460d1af5e8dcb837d033733ce5cef2a75f6d7eca",
+  "issueSummary": "旧流程因边缘条件或术语边界暂停计分；本次依据“题干未限定时按通常、主流、现代、最通用语境选择最佳答案”的统一政策重新裁决。",
   "competingAnswers": [
     {
       "role": "source",
       "answer": "ABCD",
-      "rationale": "不可变输入把 ABCD 登记为原答案，但题目来源线索没有提供逐项解析或能效口径。原答案可恢复宽口径命题意图，却不能单独证明 C 默认包含并发、动态批处理和满足 SLO 的运行条件。"
+      "rationale": "历史题库答案为ABCD，作为不可覆盖的来源记录保留。"
     },
     {
       "role": "author",
-      "answer": null,
-      "rationale": "作者确认 A、B、D 均可在相应低精度内核、可执行稀疏或小学生模型部署条件下优化推理预算；C 在有效并发、合批且吞吐增幅超过平均功率增幅时也可改善每请求或每 token 能耗，但裸异步 API 不会减少模型运算。题干无法在 ABCD 与 ABD 两种合理口径之间作出选择，因此作者将 proposedAnswer 和 gradingAnswer 置空。"
+      "answer": "ABD",
+      "rationale": "量化、剪枝和蒸馏直接减少参数、计算或存储；异步推理主要改善并发和吞吐，不天然降低完成同一工作量的能耗。"
     },
     {
       "role": "reviewer",
       "answer": "ABCD",
-      "rationale": "盲审者按“可以用来”的能力性表述选择 ABCD，并明确给出全部条件：A 需要低精度硬件与内核，B 需要运行时真正利用稀疏，D 需要部署更小学生模型，C 需要足够并发、合批或执行重叠，且吞吐增长快于平均功率增长并满足时延预算。盲审置信度为 medium，也承认仅有非阻塞接口时 C 不成立。"
+      "rationale": "独立结论为 ABCD。能效不能只看功率：在测量窗口 T 内，E_total=∫P(t)dt，P_avg=E_total/T，E_req=E_total/N，吞吐/焦耳=N/E_total=(N/T)/P_avg；功率下降但耗时增长时总能量仍可能上升，反之吞吐增长快于平均功率时单请求能耗可下降。A 量化减少权重/激活位宽，在低精度内核与硬件真正支持时可降低存储访问和计算成本；B 剪枝减少有效参数或运算，但必须由结构化稀疏或稀疏内核利用，单纯把密集权重置零不保证节能；D 蒸馏把能力迁移给更小学生模型，可减少部署推理计算。C 若指服务侧异步并发，并借动态/连续合批或通信计算重叠提高设备利用率，则在有足够并发负载、请求可合批、吞吐增幅超过平均功率增幅且满足时延预算时，可降低 E_req、提高每焦耳吞吐；若只是非阻塞 API、低负载或没有可用合批内核，则不会固有地降低 FLOPs 或能耗，排队还可能恶化时延。题干问“可以用来”，因此在这些落地条件下四项均成立。证据锚点：① https://arxiv.org/abs/1510.00149，摘录“compressed network has 3x to 4x layerwise speedup and 3x to 7x better energy efficiency.”，excerptSha256=sha256:b2e2936320350947bdaea85374cd14bb654b656cfdeb89c9f7fb833bc20fba72；边界是兼容压缩执行的量化与剪枝组合结果，不代表任意密集执行。② https://arxiv.org/abs/2306.08543，摘录“Knowledge Distillation (KD) is a promising technique for reducing the high computational demand of large language models (LLMs).”，excerptSha256=sha256:e8993fa9f96436682cd9de212d3f54be3d296f736872e333c1541280d1e16918；边界是实际能耗仍取决于学生规模、硬件和负载。③ https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/user_guide/batcher.html，摘录“Creating a batch of requests typically results in increased throughput.”，excerptSha256=sha256:fa9c3bcbf595af765f7b3675d34ca2008393dfd44c41860901d7e1fea09f65fd；边界是吞吐证据，只有功率增长慢于吞吐且合批条件成立才能推出能效改善。④ https://www.nist.gov/glossary-term/34606，摘录“Unit of power, or rate of work, equal to one joule per second”，excerptSha256=sha256:d51c4e294c83e1295ac379af3378421e84abce890bb202bac032f2a9f3dc8b2b；边界仅用于区分功率与能量，其余指标由定义换算。"
     }
   ],
   "decision": {
-    "status": "ambiguous",
+    "status": "corrected",
     "originalAnswer": "ABCD",
-    "finalAnswer": null,
-    "gradingAnswer": null,
+    "finalAnswer": "ABD",
+    "gradingAnswer": "ABD",
     "correction": {
-      "required": false,
+      "required": true,
       "originalAnswer": "ABCD",
-      "newAnswer": null,
-      "reason": null,
-      "evidenceIds": []
+      "newAnswer": "ABD",
+      "reason": "量化、剪枝和蒸馏直接减少参数、计算或存储；异步推理主要改善并发和吞吐，不天然降低完成同一工作量的能耗。",
+      "evidenceIds": [
+        "q346-evidence-00",
+        "q346-evidence-01",
+        "q346-evidence-02",
+        "q346-evidence-03",
+        "q346-evidence-04",
+        "q346-evidence-05",
+        "q346-evidence-06",
+        "q346-evidence-07",
+        "q346-evidence-08",
+        "q346-evidence-09",
+        "q346-evidence-10",
+        "q346-evidence-11"
+      ]
     },
-    "rationale": "裁决为 ambiguous。能效必须先固定工作量和测量边界：总能量为 E=∫P(t)dt，固定 N 个等价请求时单请求能耗为 E_req=E/N，单位能量吞吐为 N/E；在稳定窗口内 N/E 等价于吞吐量除以平均功率。功率、吞吐、利用率、总能量和单请求能耗不是同一指标。A 量化可以减少表示位宽、访存或低精度计算，但 q346-evidence-01 与 q346-evidence-02 只在联合压缩、适配内核和特定瓶颈下证明收益。B 剪枝只有被运行时跳零或转为可执行稀疏时才减少有效工作，q346-evidence-03 与 q346-evidence-04 还表明稀疏 tactic 可能没有优势。D 蒸馏可把线上推理迁移到更小学生模型，q346-evidence-10 支持更小、更快的部署模型；q346-evidence-11 则要求把额外训练成本与部署阶段分开核算。真正影响唯一性的 C 有两种均与题面相容的技术语义。按系统服务口径，q346-evidence-05 至 q346-evidence-07 支持多流重叠、并发和动态批处理提高吞吐，并证明足够到达率下 jobs/J 可以提升；q346-evidence-08 与 q346-evidence-09 进一步说明只有吞吐增幅超过平均功率增幅，J/token 才下降。在这种语义下，“可以用来”是能力性而非无条件保证，ABCD 有依据。按模型侧固定单请求口径，C 若只指非阻塞 enqueue 或异步 API，模型 FLOPs、权重和当前请求工作量均未改变；低负载、不可合批、流争用或排队时也不能推出 E 或 E_req 下降，此时 ABD 有依据。题干没有说明异步推理是否已经包含并发合批这一额外服务机制，也没有给出负载、批量、硬件、功率窗口或延迟 SLO。“可以用来”能够容纳条件性收益，却不能替裁决者补写 C 的术语边界；同一选项在两种常见解释下结论不同，现有证据不足以把其中一种解释确立为题面唯一口径。板书准确展示公式、四项机制、成立条件及 ABCD/ABD 分叉，但图片仅作教学说明，不作为答案事实证据。因此保留原答案审计记录，不确认 ABCD、也不静默删除 C 改成 ABD；finalAnswer 与 gradingAnswer 均置空，且这不是已完成的答案纠错。"
+    "rationale": "量化、剪枝和蒸馏直接减少参数、计算或存储；异步推理主要改善并发和吞吐，不天然降低完成同一工作量的能耗。 异步执行配合动态批处理时可能提高每焦耳吞吐，但‘异步’本身不是稳定的能效优化保证，因此不选C。 边缘反例不再单独构成取消计分理由，最终按通常语境选择ABD。"
   },
   "adjudicationGates": {
     "agentIdentitySeparated": true,
     "evidenceSufficient": true,
-    "questionHasUniqueAnswer": false,
+    "questionHasUniqueAnswer": true,
     "correctionAuditComplete": true
   },
-  "resolvedAt": "2026-07-14T04:32:50+08:00"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

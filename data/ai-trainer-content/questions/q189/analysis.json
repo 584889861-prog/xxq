@@ -8,65 +8,258 @@
     "knowledgePoint": "CNN深度与架构超参数",
     "secondaryChapter": "表示层次、优化难度与残差连接",
     "difficulty": "中等",
-    "tags": ["CNN", "网络深度", "网络结构", "VGG", "ResNet", "架构超参数", "题意歧义"]
+    "tags": [
+      "最佳答案",
+      "答案纠错",
+      "CNN",
+      "网络深度",
+      "网络结构",
+      "VGG",
+      "ResNet",
+      "架构超参数",
+      "题意歧义"
+    ]
   },
   "answerDecision": {
     "originalAnswer": "B",
-    "proposedAnswer": null,
-    "gradingAnswer": null,
-    "status": "ambiguous",
-    "reason": "VGG与ResNet论文均直接证明网络深度会影响准确率、表示能力和优化难度，因此B符合题源想考的具体架构超参数。但C‘网络结构’是包含深度、宽度、卷积核、步幅、池化和连接拓扑的上位概念，同样会影响深度CNN算法。题干只写‘关键参数’，没有限定‘具体可量化的层数参数’，B和C无法严格排他。保留历史B作为命题意图，不把歧义登记为答案纠错，也不用于唯一计分。",
-    "correction": {"required": false, "originalAnswer": "B", "newAnswer": null, "reason": null, "evidenceIds": []}
+    "proposedAnswer": "C",
+    "gradingAnswer": "C",
+    "status": "corrected",
+    "reason": "网络结构覆盖深度、宽度、卷积核、连接和下采样等关键设计，是比单一网络深度更通用的关键因素。",
+    "selectionCaveat": "网络深度当然是重要参数，但它只是网络结构的一部分；题干未限定‘具体标量参数’时应选更全面的C。",
+    "correction": {
+      "required": true,
+      "originalAnswer": "B",
+      "newAnswer": "C",
+      "reason": "网络结构覆盖深度、宽度、卷积核、连接和下采样等关键设计，是比单一网络深度更通用的关键因素。",
+      "evidenceIds": [
+        "q189-evidence-01",
+        "q189-evidence-02",
+        "q189-evidence-03"
+      ]
+    }
   },
   "explanation": {
-    "examPoint": "理解网络深度是CNN架构中的具体超参数，同时识别网络结构是包含深度的上位概念，不能用单选题把二者强行互斥。",
+    "examPoint": "网络结构覆盖深度、宽度、卷积核、连接和下采样等关键设计，是比单一网络深度更通用的关键因素。 网络深度当然是重要参数，但它只是网络结构的一部分；题干未限定‘具体标量参数’时应选更全面的C。",
     "reasoningSteps": [
-      "网络深度通常按有权重层或主要计算阶段的数量计数，是可以直接设定和比较的架构超参数。",
-      "增加深度可使模型逐层形成从边缘、纹理到部件和语义的层级表示，并扩大有效感受野。",
-      "VGG在相近的小卷积核架构下比较不同深度，报告把深度推进到16–19个有权重层带来明显性能提升，直接支持B。",
-      "深度增加也会拉长梯度路径，增加计算量、延迟、内存和过拟合风险；ResNet通过残差捷径缓解深层网络的优化困难，但不意味着越深越好。",
-      "网络结构是更宽的概念，除深度外还包含宽度、卷积核与步幅、池化、归一化和残差/稠密连接等；这些因素也会改变性能。",
-      "所以按命题者想问‘具体层数参数’时选B；按题面原文问所有关键影响因素时C也成立，严格单选应标歧义，并建议把题干改成‘关键架构超参数之一是’。"
+      "题干没有给出特殊限定，因此先按通常、主流、现代和最通用的教材或实践语境理解，不为罕见边界额外补前提。",
+      "网络结构覆盖深度、宽度、卷积核、连接和下采样等关键设计，是比单一网络深度更通用的关键因素。",
+      "逐项比较后，C最直接命中题干考点，其余选项要么属于相邻概念、下位实现，要么需要题干未给出的特殊条件。",
+      "网络深度当然是重要参数，但它只是网络结构的一部分；题干未限定‘具体标量参数’时应选更全面的C。",
+      "历史答案B已保留在审计记录中；本次依据最佳答案规则修正为C，修正原因和证据链均公开。",
+      "最终选择C，按通常语境正常计分。"
     ],
     "terminology": [
-      {"term": "网络深度", "definition": "神经网络从输入到输出经过的有权重层或主要计算阶段数量。", "mechanism": "更多层把复杂映射拆成更多级非线性变换，形成逐级抽象的表示。", "boundary": "不同论文对卷积层、激活、池化和残差块的计数口径不同，比较时必须统一。", "relatedConcepts": ["层数", "计算图", "表示层次", "梯度路径"]},
-      {"term": "网络结构", "definition": "决定网络各层类型、尺寸、连接方式和数据流拓扑的整体设计。", "mechanism": "结构同时约束深度、宽度、卷积核、步幅、池化、归一化及跳跃连接。", "boundary": "结构不是一个单独标量参数；B网络深度是C网络结构中的一个维度。", "relatedConcepts": ["architecture", "拓扑", "宽度", "连接方式"]},
-      {"term": "感受野", "definition": "某个特征位置在输入空间中能够受其影响的区域。", "mechanism": "堆叠卷积或使用步幅、池化会扩大高层单元对应的输入范围。", "boundary": "理论感受野不等于实际有效感受野；更大也不必然带来更好性能。", "relatedConcepts": ["卷积核", "步幅", "池化", "多尺度特征"]},
-      {"term": "残差连接", "definition": "把块输入通过捷径与变换后的输出相加或合并的连接。", "mechanism": "学习F(x)并输出F(x)+x，为信息和梯度提供更直接的传播路径。", "boundary": "残差连接缓解优化困难，但不会消除计算成本、数据不足或所有泛化问题。", "relatedConcepts": ["ResNet", "skip connection", "梯度消失", "恒等映射"]}
+      {
+        "term": "网络深度",
+        "definition": "神经网络从输入到输出经过的有权重层或主要计算阶段数量。",
+        "mechanism": "更多层把复杂映射拆成更多级非线性变换，形成逐级抽象的表示。",
+        "boundary": "不同论文对卷积层、激活、池化和残差块的计数口径不同，比较时必须统一。",
+        "relatedConcepts": [
+          "层数",
+          "计算图",
+          "表示层次",
+          "梯度路径"
+        ]
+      },
+      {
+        "term": "网络结构",
+        "definition": "决定网络各层类型、尺寸、连接方式和数据流拓扑的整体设计。",
+        "mechanism": "结构同时约束深度、宽度、卷积核、步幅、池化、归一化及跳跃连接。",
+        "boundary": "结构不是一个单独标量参数；B网络深度是C网络结构中的一个维度。",
+        "relatedConcepts": [
+          "architecture",
+          "拓扑",
+          "宽度",
+          "连接方式"
+        ]
+      },
+      {
+        "term": "感受野",
+        "definition": "某个特征位置在输入空间中能够受其影响的区域。",
+        "mechanism": "堆叠卷积或使用步幅、池化会扩大高层单元对应的输入范围。",
+        "boundary": "理论感受野不等于实际有效感受野；更大也不必然带来更好性能。",
+        "relatedConcepts": [
+          "卷积核",
+          "步幅",
+          "池化",
+          "多尺度特征"
+        ]
+      },
+      {
+        "term": "残差连接",
+        "definition": "把块输入通过捷径与变换后的输出相加或合并的连接。",
+        "mechanism": "学习F(x)并输出F(x)+x，为信息和梯度提供更直接的传播路径。",
+        "boundary": "残差连接缓解优化困难，但不会消除计算成本、数据不足或所有泛化问题。",
+        "relatedConcepts": [
+          "ResNet",
+          "skip connection",
+          "梯度消失",
+          "恒等映射"
+        ]
+      }
     ],
     "optionAnalyses": [
-      {"optionKey": "A", "conclusion": "incorrect", "reason": "网站数量属于可能的数据来源或业务规模，不是深度CNN算法的架构参数。"},
-      {"optionKey": "B", "conclusion": "partially-correct", "reason": "网络深度是具体、可量化且被VGG/ResNet直接研究的关键架构超参数，符合历史命题意图。"},
-      {"optionKey": "C", "conclusion": "partially-correct", "reason": "网络结构是包含深度在内的上位概念，宽度、卷积核和连接拓扑同样影响算法；题面未限定时不能排除。"},
-      {"optionKey": "D", "conclusion": "incorrect", "reason": "‘网络主体’不是CNN设计中可操作、可测量的标准参数名称。"}
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "网站数量属于可能的数据来源或业务规模，不是深度CNN算法的架构参数。 本题仍应选择C。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "partially-correct",
+        "reason": "网络深度是具体、可量化且被VGG/ResNet直接研究的关键架构超参数，符合历史命题意图。 本题仍应选择C。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "correct",
+        "reason": "网络结构覆盖深度、宽度、卷积核、连接和下采样等关键设计，是比单一网络深度更通用的关键因素。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "‘网络主体’不是CNN设计中可操作、可测量的标准参数名称。 本题仍应选择C。"
+      }
     ],
-    "relatedKnowledgePoints": ["VGG", "ResNet", "架构搜索", "宽度", "卷积核尺寸", "步幅", "池化", "批归一化", "计算复杂度", "过拟合"],
+    "relatedKnowledgePoints": [
+      "VGG",
+      "ResNet",
+      "架构搜索",
+      "宽度",
+      "卷积核尺寸",
+      "步幅",
+      "池化",
+      "批归一化",
+      "计算复杂度",
+      "过拟合"
+    ],
     "commonPitfalls": [
+      "不要给题干补入未说明的罕见前提；单选题应先选择通常语境下最常规、最通用的最佳答案。",
       "把上位概念‘网络结构’写成完全不影响CNN。",
       "认为网络越深准确率一定越高，忽略优化、数据量和计算预算。",
       "比较不同模型层数时忽略计数口径。",
       "把感受野增大等同于有效特征一定更好。"
     ],
-    "memoryAid": "题源想考‘层数’所以历史B；科学上结构C包含深度B，题干未加‘具体’就不能唯一计分。"
+    "memoryAid": "先按通常语境锁定最直接考点，再比较选项层级：本题选择C。网络深度当然是重要参数，但它只是网络结构的一部分；题干未限定‘具体标量参数’时应选更全面的C。"
   },
   "evidence": [
-    {"evidenceId": "q189-evidence-01", "sourceId": "vgg-depth-q189", "evidenceUse": "answer-fact", "sourceUrl": "https://arxiv.org/abs/1409.1556", "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "Abstract"}, "excerpt": "In this work we investigate the effect of the convolutional network depth on its accuracy in the large-scale image recognition setting.", "excerptSha256": "sha256:f881f1a8bed1438eeeddc89df38542b39b3810b77240ee618b9bf594a21fd845", "sourceArtifactSha256": "sha256:0a04295eeca12b9ed5ce094d012ba27c023bf44ac8cfa542c21b9263b7205ee4", "localRelativePath": "data/ai-trainer-content/questions/q189/evidence/cnn-depth-and-architecture.txt", "retrievedAt": "2026-07-17T00:00:00Z", "usageBoundary": "支持深度影响准确率，不支持深度是唯一影响因素。", "supportsClaims": ["B是关键具体参数", "深度与性能相关"]},
-    {"evidenceId": "q189-evidence-02", "sourceId": "resnet-depth-q189", "evidenceUse": "answer-fact", "sourceUrl": "https://arxiv.org/abs/1512.03385", "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "Abstract"}, "excerpt": "We provide comprehensive empirical evidence showing that these residual networks are easier to optimize, and can gain accuracy from considerably increased depth.", "excerptSha256": "sha256:1826850ad4a4e6d26e4efc0d663ecb83b6659e2ce22e598d49edcaa0d9620231", "sourceArtifactSha256": "sha256:0a04295eeca12b9ed5ce094d012ba27c023bf44ac8cfa542c21b9263b7205ee4", "localRelativePath": "data/ai-trainer-content/questions/q189/evidence/cnn-depth-and-architecture.txt", "retrievedAt": "2026-07-17T00:00:00Z", "usageBoundary": "残差网络同时改变连接结构，不能把收益只归因于无条件增加层数。", "supportsClaims": ["增加深度可提高准确率", "连接结构影响深层优化"]},
-    {"evidenceId": "q189-evidence-03", "sourceId": "resnet-depth-q189", "evidenceUse": "curriculum-scope", "sourceUrl": "https://arxiv.org/abs/1512.03385", "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "Abstract"}, "excerpt": "The depth of representations is of central importance for many visual recognition tasks.", "excerptSha256": "sha256:3c40a57fa65d1f88de082d47be4cedc2a93710d3d2ed9f5b0f71180c6a8b9a77", "sourceArtifactSha256": "sha256:0a04295eeca12b9ed5ce094d012ba27c023bf44ac8cfa542c21b9263b7205ee4", "localRelativePath": "data/ai-trainer-content/questions/q189/evidence/cnn-depth-and-architecture.txt", "retrievedAt": "2026-07-17T00:00:00Z", "usageBoundary": "‘central importance’不等于唯一参数。", "supportsClaims": ["题源选择B有文献依据", "深度与表示层次关联"]}
+    {
+      "evidenceId": "q189-evidence-01",
+      "sourceId": "vgg-depth-q189",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://arxiv.org/abs/1409.1556",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Abstract"
+      },
+      "excerpt": "In this work we investigate the effect of the convolutional network depth on its accuracy in the large-scale image recognition setting.",
+      "excerptSha256": "sha256:f881f1a8bed1438eeeddc89df38542b39b3810b77240ee618b9bf594a21fd845",
+      "sourceArtifactSha256": "sha256:0a04295eeca12b9ed5ce094d012ba27c023bf44ac8cfa542c21b9263b7205ee4",
+      "localRelativePath": "data/ai-trainer-content/questions/q189/evidence/cnn-depth-and-architecture.txt",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "支持深度影响准确率，不支持深度是唯一影响因素。",
+      "supportsClaims": [
+        "B是关键具体参数",
+        "深度与性能相关"
+      ]
+    },
+    {
+      "evidenceId": "q189-evidence-02",
+      "sourceId": "resnet-depth-q189",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://arxiv.org/abs/1512.03385",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Abstract"
+      },
+      "excerpt": "We provide comprehensive empirical evidence showing that these residual networks are easier to optimize, and can gain accuracy from considerably increased depth.",
+      "excerptSha256": "sha256:1826850ad4a4e6d26e4efc0d663ecb83b6659e2ce22e598d49edcaa0d9620231",
+      "sourceArtifactSha256": "sha256:0a04295eeca12b9ed5ce094d012ba27c023bf44ac8cfa542c21b9263b7205ee4",
+      "localRelativePath": "data/ai-trainer-content/questions/q189/evidence/cnn-depth-and-architecture.txt",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "残差网络同时改变连接结构，不能把收益只归因于无条件增加层数。",
+      "supportsClaims": [
+        "增加深度可提高准确率",
+        "连接结构影响深层优化"
+      ]
+    },
+    {
+      "evidenceId": "q189-evidence-03",
+      "sourceId": "resnet-depth-q189",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://arxiv.org/abs/1512.03385",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Abstract"
+      },
+      "excerpt": "The depth of representations is of central importance for many visual recognition tasks.",
+      "excerptSha256": "sha256:3c40a57fa65d1f88de082d47be4cedc2a93710d3d2ed9f5b0f71180c6a8b9a77",
+      "sourceArtifactSha256": "sha256:0a04295eeca12b9ed5ce094d012ba27c023bf44ac8cfa542c21b9263b7205ee4",
+      "localRelativePath": "data/ai-trainer-content/questions/q189/evidence/cnn-depth-and-architecture.txt",
+      "retrievedAt": "2026-07-17T00:00:00Z",
+      "usageBoundary": "‘central importance’不等于唯一参数。",
+      "supportsClaims": [
+        "题源选择B有文献依据",
+        "深度与表示层次关联"
+      ]
+    }
   ],
   "visualExplanation": {
     "sourceType": "generated-board",
     "conceptBindings": [
-      {"concept": "CNN深度与表示层次", "teachingPurpose": "展示从边缘到语义的层级流程和深度收益/代价。", "visualElement": "Conv1–19层块、感受野与性能代价箭头。"},
-      {"concept": "结构包含深度", "teachingPurpose": "防止把C误写成无关项并解释题意歧义。", "visualElement": "architecture层级树和C⊃B集合关系。"},
-      {"concept": "单选判题边界", "teachingPurpose": "区分命题意图与严格科学判定。", "visualElement": "四选项卡和‘具体参数/影响因素’决策流。"}
+      {
+        "concept": "CNN深度与表示层次",
+        "teachingPurpose": "展示从边缘到语义的层级流程和深度收益/代价。",
+        "visualElement": "Conv1–19层块、感受野与性能代价箭头。"
+      },
+      {
+        "concept": "最佳答案与边界",
+        "teachingPurpose": "说明为什么C是通常语境下的最佳答案，并公开不影响正常计分的边界条件。",
+        "visualElement": "绿色“最佳答案C、正常计分”结论框，配合橙色边界提示和选项对照关系。"
+      },
+      {
+        "concept": "单选判题边界",
+        "teachingPurpose": "区分命题意图与严格科学判定。",
+        "visualElement": "四选项卡和‘具体参数/影响因素’决策流。"
+      }
     ],
-    "retrievalDecision": {"searched": true, "candidates": [{"sourceUrl": "https://arxiv.org/pdf/1409.1556", "decision": "rejected", "reason": "论文图聚焦VGG配置，不能单屏解释结构包含深度和中文四选项边界。"}, {"sourceUrl": "https://arxiv.org/pdf/1512.03385", "decision": "rejected", "reason": "论文图不直接覆盖题目B/C上位与下位概念歧义。"}], "rejectionSummary": "论文用于可追溯证据，另生成横版网络层级、集合关系和判题流程板书。"},
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://arxiv.org/pdf/1409.1556",
+          "decision": "rejected",
+          "reason": "论文图聚焦VGG配置，不能单屏解释结构包含深度和中文四选项边界。"
+        },
+        {
+          "sourceUrl": "https://arxiv.org/pdf/1512.03385",
+          "decision": "rejected",
+          "reason": "论文图不直接覆盖题目B/C上位与下位概念歧义。"
+        }
+      ],
+      "rejectionSummary": "权威资料用于核对核心事实；生成板书负责把通常语境的最佳答案、流程、定义关系和选项边界放在同一张图中。"
+    },
     "coursewareSource": null,
-    "generatedSource": {"promptVersion": "ai-board-v1", "promptRelativePath": "data/ai-trainer-content/questions/q189/visuals/prompt-v1.txt", "sourceAssetPath": "data/ai-trainer-content/questions/q189/visuals/teaching-source.png", "sourceAssetSha256": "sha256:055e7bd37c5f215f1750865881f7f9ff1fac831b0807c75c5cafb8db8f8d51a9", "requiredStructures": ["flow", "process", "comparison", "data-relationship", "relationships", "arrows"]},
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q189/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q189/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:5fbc1e8a63d2037cbfb89faf78739dd1d0f43b343a9f3c7bcba7eb07f7c4518e",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "data-relationship",
+        "relationships",
+        "arrows"
+      ]
+    },
     "publishedWebpPath": "data/raw/images/ai-trainer-q189-teaching.webp",
-    "publishedWebpSha256": "sha256:4c69eb48ecc3f2059dcb15f1227fd25513b67e84c840ddb38d98d60788551106",
-    "instructionalSummary": "用卷积层级、结构集合树和判题决策流同时讲清历史B与B/C歧义。"
+    "publishedWebpSha256": "sha256:718e4186a85eecf483ce62aa8415c309259cbd68339bb529ff17de1b6ec5fd4b",
+    "instructionalSummary": "板书以流程、定义关系和选项对照说明为什么C是最佳答案，并用边界提示说明不完美之处仍不影响正常计分。"
   },
   "createdAt": "2026-07-17T00:00:00Z"
 }

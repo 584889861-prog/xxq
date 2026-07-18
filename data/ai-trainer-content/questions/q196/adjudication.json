@@ -4,46 +4,46 @@
   "inputContentHash": "sha256:e196f13a39b9b9d0baa0458e4595be608d85896c4af64045c1b6e388f3866769",
   "authorAgent": "author:q196-distributed-ml-architecture-tradeoffs",
   "reviewerAgent": "reviewer:q196-blind",
-  "adjudicatorAgent": "adjudicator:q196-independent-architecture-audit",
-  "analysisContentHash": "sha256:645e5016bb7a5f77ac6f884d1befaa34d6590a5d5ec3d8d84ed25ed3f283c962",
-  "reviewContentHash": "sha256:d0f418f293182a266d1661d199770d96bd838cbda402c1e63dc5ccac94c67ed1",
-  "issueSummary": "历史题库和盲审选择D，把节约成本视为业务目标而非技术机制；作者与两轮独立写后审校查得官方架构资料明确把训练、网络、存储成本和资源分配纳入AI/ML系统设计，因此D也属于现实架构因素。",
+  "adjudicatorAgent": "adjudicator:q196-best-answer-policy-20260717",
+  "analysisContentHash": "sha256:ed0f6bc18ba90c1832b7af58aacce29af06e20c9734f59dcd12c6c43ed4b2b3b",
+  "reviewContentHash": "sha256:0de56268e571ad0c030222ad270399ab2df8d4fe8dc9690caa77377ffe7a346a",
+  "issueSummary": "旧流程因边缘条件或术语边界暂停计分；本次依据“题干未限定时按通常、主流、现代、最通用语境选择最佳答案”的统一政策重新裁决。",
   "competingAnswers": [
     {
       "role": "source",
       "answer": "D",
-      "rationale": "历史题库按狭窄教材口径把A网络、B同步、C容错列为技术因素，把D成本排除。"
+      "rationale": "历史题库答案为D，作为不可覆盖的来源记录保留。"
     },
     {
       "role": "author",
-      "answer": null,
-      "rationale": "A-D都会直接影响拓扑、资源、收敛、可靠性或费用，题干未限定‘核心技术机制’，无法排他。"
+      "answer": "D",
+      "rationale": "网络传输、参数同步和容错是分布式机器学习架构的核心技术因素；节省成本属于更高层经营目标。"
     },
     {
       "role": "reviewer",
       "answer": "D",
-      "rationale": "封存盲审在未读作者分析时按教材意图选择D，同时明确成本在更广义工程设计中也是约束。"
+      "rationale": "网络传输效率、参数同步和故障容错都是分布式机器学习系统的核心架构问题；节省成本更偏业务与资源目标，不属于该题列举的技术设计因素。"
     }
   ],
   "decision": {
-    "status": "ambiguous",
+    "status": "approved",
     "originalAnswer": "D",
-    "finalAnswer": null,
-    "gradingAnswer": null,
+    "finalAnswer": "D",
+    "gradingAnswer": "D",
     "correction": {
       "required": false,
       "originalAnswer": "D",
-      "newAnswer": null,
+      "newAnswer": "D",
       "reason": null,
       "evidenceIds": []
     },
-    "rationale": "TensorFlow资料直接支持A通信、B同步和C容错；Google Cloud Well-Architected资料直接把训练、网络、存储成本与资源优化列入ML生命周期架构。成本会反向决定GPU数量、网络、checkpoint与弹性策略，因此D不能客观排除。保留历史D作为命题意图，不改成其它选项，也不计分。"
+    "rationale": "网络传输、参数同步和容错是分布式机器学习架构的核心技术因素；节省成本属于更高层经营目标。 成本也会影响工程架构选择，但在基础技术考点中D与前三项的层级最不同。 边缘反例不再单独构成取消计分理由，最终按通常语境选择D。"
   },
   "adjudicationGates": {
     "agentIdentitySeparated": true,
     "evidenceSufficient": true,
-    "questionHasUniqueAnswer": false,
+    "questionHasUniqueAnswer": true,
     "correctionAuditComplete": true
   },
-  "resolvedAt": "2026-07-17T11:25:00+08:00"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

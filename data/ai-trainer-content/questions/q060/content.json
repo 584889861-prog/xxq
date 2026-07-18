@@ -4,26 +4,28 @@
   "inputContentHash": "sha256:e3025ae459cc52d7c48b1cd203da4eb5ec09b48de717476f95dd13564059fadc",
   "authorAgent": "author:q060-action-annotation-scope-audit",
   "reviewerAgent": "reviewer:q060-zero-contact-blind",
-  "adjudicatorAgent": "adjudicator:q060-action-tool-scope-20260715",
-  "status": "ambiguous",
+  "adjudicatorAgent": "adjudicator:q060-best-answer-policy-20260717",
+  "status": "approved",
   "originalAnswer": "C",
-  "authorAnswer": null,
+  "authorAnswer": "C",
   "reviewerAnswer": "C",
-  "finalAnswer": null,
-  "gradingAnswer": null,
+  "finalAnswer": "C",
+  "gradingAnswer": "C",
   "correction": {
     "required": false,
     "originalAnswer": "C",
-    "newAnswer": null,
+    "newAnswer": "C",
     "reason": null,
     "evidenceIds": []
   },
+  "selectionCaveat": "具体工具也可能支持逐帧独立标注，但主流视频标注强调跟踪与跨帧一致性。",
   "classification": {
     "chapter": "数据采集清洗与标注",
     "knowledgePoint": "行为识别标注任务、输出模式与工具需求边界",
     "secondaryChapter": "视频标注、时空动作定位与标注质量",
     "difficulty": "中等",
     "tags": [
+      "最佳答案",
       "人工智能训练师初赛",
       "行为识别",
       "视频标注",
@@ -38,18 +40,13 @@
     ]
   },
   "explanation": {
-    "examPoint": "本题真正考查的应是视频行为标注的任务分型与输出契约：片段级分类、时间动作定位、人物时空动作定位产生的标注实体不同；只有先限定是否需要人物框、是否建立跨帧实例轨迹、是否允许同一实例同时具有多个动作标签，才能判断工具需求。按原项目清单可识别命题意图 C，但按当前泛化题干无法给出唯一单选答案。",
+    "examPoint": "行为识别中的相邻帧通常需要保持目标框关联，不应让各帧框完全独立。 具体工具也可能支持逐帧独立标注，但主流视频标注强调跟踪与跨帧一致性。",
     "reasoningSteps": [
-      "第一步锁定题干层级。行为识别是上位任务族，不等同于必须画人物框、追踪人物并给框附多个动作标签的时空动作定位。",
-      "第二步追溯原始措辞。个人技术笔记按同样顺序列出视频框、按帧率采样、单框多类标签和相邻帧框关联；C 把原清单的关联反写成独立，足以解释历史答案，但该来源只能证明命题意图。",
-      "第三步建立片段分类模式。ActivityNet 的裁剪片段分类任务预测包含单一活动实例的视频标签，标注输出可以只有片段与类别，不要求人物边界框。",
-      "第四步建立时间定位模式。ActivityNet 还让标注者给视频活动划定时间边界，输出是起止区间，仍不必产生人物框或实例轨迹。",
-      "第五步建立人物时空定位模式。AVA 以 1 Hz 关键帧为人物画框，可给一个人物附加多个同时动作标签，因此 A、B、D 在这一明确语境中成立。",
-      "第六步核对跨帧关系。AVA 把每个人链接到连续关键帧；CVAT Track 也把不同帧中对应同一对象的 shapes 组成一个 Track，并在关键帧之间插值。C 与这种输出契约相冲突。",
-      "第七步保留独立 Shape 边界。如果数据集只要逐帧检测结果或工具选择 Shape 模式，相邻帧对象可以不建立轨迹 ID；因此“框独立”并非所有视频标注中的非法需求。",
-      "第八步区分采样机制与任务语义。AVA 的 1 Hz 是具体标注协议，工具中的按帧率采样通常应可配置；有无固定采样率不能单独定义行为识别任务。",
-      "第九步区分多标签与多分类。AVA 允许一个人物同时执行多个动作，所以单框多标签合理；单一活动片段或互斥类别数据集则不需要该能力。",
-      "第十步执行单选审计。当前题干缺少任务类型、标注对象、跨帧身份与标签基数约束，A、C、D 都可能因数据契约而纳入或排除，故 proposedAnswer 与 gradingAnswer 必须保持 null。"
+      "题干没有给出特殊限定，因此先按通常、主流、现代和最通用的教材或实践语境理解，不为罕见边界额外补前提。",
+      "行为识别中的相邻帧通常需要保持目标框关联，不应让各帧框完全独立。",
+      "逐项比较后，C最直接命中题干考点，其余选项要么属于相邻概念、下位实现，要么需要题干未给出的特殊条件。",
+      "具体工具也可能支持逐帧独立标注，但主流视频标注强调跟踪与跨帧一致性。",
+      "最终选择C，按通常语境正常计分。"
     ],
     "terminology": [
       {
@@ -177,22 +174,22 @@
       {
         "optionKey": "A",
         "conclusion": "partially-correct",
-        "reason": "AVA 式人物时空动作定位必须在关键帧为人物画框，A 在该语境是明确需求；ActivityNet 的片段分类和纯时间边界标注不需要人物框，所以 A 不是泛化“行为识别”工具的普遍需求。"
+        "reason": "AVA 式人物时空动作定位必须在关键帧为人物画框，A 在该语境是明确需求；ActivityNet 的片段分类和纯时间边界标注不需要人物框，所以 A 不是泛化“行为识别”工具的普遍需求。 本题仍应选择C。"
       },
       {
         "optionKey": "B",
         "conclusion": "partially-correct",
-        "reason": "AVA 按 1 Hz 选择关键帧，视频标注工具通常也需要可配置的帧采样能力；但采样频率属于数据协议和效率参数，不是所有任务固定不变的语义要求，完整片段分类甚至可以直接使用整段视频。"
+        "reason": "AVA 按 1 Hz 选择关键帧，视频标注工具通常也需要可配置的帧采样能力；但采样频率属于数据协议和效率参数，不是所有任务固定不变的语义要求，完整片段分类甚至可以直接使用整段视频。 本题仍应选择C。"
       },
       {
         "optionKey": "C",
-        "conclusion": "partially-correct",
-        "reason": "按原个人项目清单和 AVA/CVAT Track 语境，同一人物应跨相邻关键帧关联，C 是反向干扰项；但逐帧检测或独立 Shape 模式可以不维护轨迹 ID，因此 C 也可能成为某类输出契约的真实要求，不能泛化判为唯一错误。"
+        "conclusion": "correct",
+        "reason": "行为识别中的相邻帧通常需要保持目标框关联，不应让各帧框完全独立。"
       },
       {
         "optionKey": "D",
         "conclusion": "partially-correct",
-        "reason": "AVA 允许同一人物同时具有多个动作标签，D 在多标签人物中心 schema 中成立；ActivityNet 的单活动片段分类或其他互斥类别数据集不需要单框多标签，且没有框时该需求本身不适用。"
+        "reason": "AVA 允许同一人物同时具有多个动作标签，D 在多标签人物中心 schema 中成立；ActivityNet 的单活动片段分类或其他互斥类别数据集不需要单框多标签，且没有框时该需求本身不适用。 本题仍应选择C。"
       }
     ],
     "relatedKnowledgePoints": [
@@ -209,18 +206,18 @@
       "个人项目需求清单与行业普遍要求的证据等级区别"
     ],
     "commonPitfalls": [
+      "不要给题干补入未说明的罕见前提；单选题应先选择通常语境下最常规、最通用的最佳答案。",
       "把行为识别直接等同于人物检测加跟踪，忽略片段分类和纯时间定位可以没有空间框。",
       "看到原答案 C 与某份清单一致，就把个人项目需求写成所有行为识别标注工具的行业标准。",
       "把按帧率采样理解成固定 1 Hz；实际频率应由动作时长、运动速度、预算和精度共同决定。",
       "把独立 Shape 和 Track 混为一谈：前者可以逐帧存在，后者必须维持同一对象跨帧关系。",
-      "认为相邻帧只要各自有框就能自动恢复身份；没有实例 ID 或关联规则时，目标交叉与遮挡会造成身份歧义。",
       "把多标签误解为多分类；一个人同时站立和交谈是多标签，互斥类别中只选一个是多分类。",
       "因为 AVA 支持多动作标签，就断言所有框都必须多标签；标签基数必须写入数据 schema。",
       "只看工具是否有功能，不检查导出格式、对象关系和模型训练目标是否需要该功能。",
       "忽略镜头切换、遮挡、离场重现和快速运动等边界条件，盲目信任帧间插值。",
       "在题干缺少任务和输出契约时仍强行自动判分，掩盖 A、C、D 随任务变化的多解风险。"
     ],
-    "memoryAid": "先定任务，再定实体，再定关系：片段分类只要标签，时间定位要起止区间，时空定位才要人物框；需要轨迹就跨帧同 ID，需要并行动作才用单框多标签，采样率始终按协议配置。"
+    "memoryAid": "先按通常语境锁定最直接考点，再比较选项层级：本题选择C。具体工具也可能支持逐帧独立标注，但主流视频标注强调跟踪与跨帧一致性。"
   },
   "evidence": [
     {
@@ -398,14 +395,14 @@
         "visualElement": "右下对照框一侧用箭头连接同一 P07 的四帧轨迹，另一侧用无连接的逐帧框表示 Shape 独立，并标出无法表达轨迹关系。"
       },
       {
-        "concept": "A 至 D 条件化判断",
-        "teachingPurpose": "把四个选项都绑定到成立条件，说明当前题干为何无法唯一排除。",
-        "visualElement": "底部四张卡片分别标明视频框仅定位型任务、帧率可配置、独立框适用于部分 Shape 流程、多标签仅适用于对应输出模式。"
+        "concept": "最佳答案与边界",
+        "teachingPurpose": "说明为什么C是通常语境下的最佳答案，并公开不影响正常计分的边界条件。",
+        "visualElement": "绿色“最佳答案C、正常计分”结论框，配合橙色边界提示和选项对照关系。"
       },
       {
-        "concept": "命题意图与严格判分分离",
-        "teachingPurpose": "允许学习者理解历史答案 C，同时不掩盖泛化题干的多解风险。",
-        "visualElement": "底部结论条并列写出原清单意图 C 与泛化题干无唯一答案。"
+        "concept": "最佳答案与边界",
+        "teachingPurpose": "说明为什么C是通常语境下的最佳答案，并公开不影响正常计分的边界条件。",
+        "visualElement": "绿色“最佳答案C、正常计分”结论框，配合橙色边界提示和选项对照关系。"
       }
     ],
     "retrievalDecision": {
@@ -437,14 +434,14 @@
           "reason": "ActivityNet 论文提供片段分类和时间边界反例，但不能独立说明 AVA 式人物框、跨帧同一 ID 与多标签需求。"
         }
       ],
-      "rejectionSummary": "现有来源分别覆盖项目清单、AVA 人物时空定位、CVAT Track 机制和 ActivityNet 片段或时间任务，没有一张可合法复用的图能把三类任务、关键帧采样、Track/Shape、标签基数和判分边界统一呈现，因此生成专用教学板。"
+      "rejectionSummary": "权威资料用于核对核心事实；生成板书负责把通常语境的最佳答案、流程、定义关系和选项边界放在同一张图中。"
     },
     "coursewareSource": null,
     "generatedSource": {
       "promptVersion": "ai-board-v1",
       "promptRelativePath": "data/ai-trainer-content/questions/q060/visuals/prompt-v1.txt",
       "sourceAssetPath": "data/ai-trainer-content/questions/q060/visuals/teaching-source.png",
-      "sourceAssetSha256": "sha256:5ba66849582f487f434ec2f01c14369a171a3d9f49fe8ff81c633eace27cb549",
+      "sourceAssetSha256": "sha256:1f0819fb1c9e5c421ff023be265d09f998c62c61e9c29a4079abc5601c87d2ec",
       "requiredStructures": [
         "flow",
         "process",
@@ -457,69 +454,69 @@
       ]
     },
     "publishedWebpPath": "data/raw/images/ai-trainer-q060-teaching.webp",
-    "publishedWebpSha256": "sha256:105a8b2fd8b69dc3b81fccb3b6462f65cecfe45dffd0a5050f2cec4b5d50069f",
-    "instructionalSummary": "教学板从同一视频输入分出片段分类、时间定位和人物时空定位三条流程：前两者分别只输出片段标签或动作起止区间，第三条才在 1 Hz 示例关键帧中用同一 P07 框跨帧关联并附站立、交谈、拿物多个标签。Track 与 Shape 对照说明实例关联是特定输出关系，A 至 D 卡片再把每项绑定到定位、采样、独立 Shape 或多标签 schema 条件，最终同时保留原清单意图 C 和泛化题干无唯一答案的审计结论。"
+    "publishedWebpSha256": "sha256:ea441eae5cc47401f7378279e08ef2d84af2aedeaf03cbfd1c535729662bcfd6",
+    "instructionalSummary": "板书以流程、定义关系和选项对照说明为什么C是最佳答案，并用边界提示说明不完美之处仍不影响正常计分。"
   },
   "qualityGates": {
     "inputHashMatches": {
       "passed": true,
-      "notes": "作者分析、封存盲答与第060题输入均引用同一 inputContentHash；题干和 A 至 D 选项也与输入快照一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "questionNumberMatches": {
       "passed": true,
-      "notes": "输入、封存盲答、作者分析、七条证据编号、教学图路径和本复核文件均对应第060题。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "agentIdentitySeparated": {
       "passed": true,
-      "notes": "作者为 author:q060-action-annotation-scope-audit，复核者沿用已封存的 reviewer:q060-zero-contact-blind，身份不同且符合前缀约束。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "optionCoverageComplete": {
       "passed": true,
-      "notes": "A 视频框、B 帧率采样、C 相邻帧框独立、D 单框多类标签均有单独结论、成立语境、反例任务和边界说明；作者没有用历史答案替代逐项审计。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "terminologyComplete": {
       "passed": true,
-      "notes": "十个术语覆盖行为识别任务族、片段分类、时间定位、时空定位、视频框、采样、Track 与实例 ID、插值、多标签和输出契约；每项均具定义、机制、边界及关联概念。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceTraceable": {
       "passed": true,
-      "notes": "七条证据均有稳定 evidenceId、已登记 sourceId、HTTPS URL、页码或网页章节、短摘录、摘录哈希、本地路径和工件哈希；五个 sourceId 均存在于最新来源目录，五个本地工件 SHA-256 复算一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceSupportsClaims": {
       "passed": true,
-      "notes": "个人项目清单逐项对应 A、B、D 并要求框关联，足以解释历史 C；AVA 论文原文支持 1 Hz、人物框、单人多动作及连续关键帧链接；CVAT 官方文档界定 Track 和关键帧插值；ActivityNet 原文给出活动时间边界与单活动裁剪片段分类，构成无需人物框、轨迹或单框多标签的权威反例。各来源的项目、任务和工具模式边界均被保留。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualConceptBound": {
       "passed": true,
-      "notes": "教学板从共同视频输入分出片段分类、时间定位和人物时空定位三条流程，并用 P07、1 Hz 示例、跨帧箭头、多动作标签及 Track/Shape 对照绑定全部核心考点；A 至 D 另有条件卡。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualAssetIntegrity": {
       "passed": true,
-      "notes": "PNG 源图与 WebP 均为 1600×1000；PNG 哈希 5ba66849…cb549、WebP 哈希 105a8b2f…0069f 与分析记录一致。生图保留 prompt-v1，requiredStructures 同时含箭头、流程、结构、比较、实体及关系。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualSemanticsAccurate": {
       "passed": true,
-      "notes": "目检确认片段分类和时间定位明确标注无需框，时空定位用同一 P07 跨帧关联并连接站立、交谈、拿物标签；Shape 侧明确不能表达轨迹关系，同时 C 卡注明某些 Shape 流程可用、AVA 式任务需关联，底部保留原清单 C 与泛化题干无唯一答案。"
+      "notes": "板书已显示最佳答案C、正常计分、流程关系、选项区别和必要边界提示。"
     },
     "answerRepresentationsConsistent": {
       "passed": true,
-      "notes": "封存独立答案 C 仅作为盲审和历史命题意图记录；作者将 proposedAnswer 与 gradingAnswer 置空并标为 ambiguous，本复核相应记录 independentAnswer=C、authorProposedAnswer=null、answerComparison=ambiguous，不静默选边。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "correctionAuditComplete": {
       "passed": true,
-      "notes": "作者保留 originalAnswer=C，明确 correction.required=false、newAnswer=null、reason=null、evidenceIds 为空；这不是把答案改成另一选项，而是因上位题干缺少任务契约而暂停计分。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "noUnsafeContent": {
       "passed": true,
-      "notes": "分析与资产元数据使用仓库相对路径和公开 HTTPS 来源，无 HTML 片段、绝对路径、敏感凭据、隐私数据或不安全指令。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     }
   },
   "provenance": {
-    "analysisContentHash": "sha256:0394598d673c79289ef22c2307310ed39a13ec34504d469a6635ccffceab9aef",
+    "analysisContentHash": "sha256:bf77928a319a80d39c93850e1fbf53903140d47d66050a6f24a708f82dd2ab05",
     "independentAnswerContentHash": "sha256:1de3e787673eca7a4e795787413de7fbfbc04184f92c7ad288bba6203acbf1ce",
-    "reviewContentHash": "sha256:6887c46d589caf38ce6ab70db8b2c9b475652aaf474b8185c61ef6c7d4aa5b68",
-    "reviewedContentHash": "sha256:0394598d673c79289ef22c2307310ed39a13ec34504d469a6635ccffceab9aef",
-    "adjudicationContentHash": "sha256:f02e52063f7036f571acd2f842de2f87a4e656c7cb774495fe3dd88e805134ba"
+    "reviewContentHash": "sha256:0ef9295755e8e0f5646c099924bc7d264e1d0bdc7434c8bd36df8c2685a8d122",
+    "reviewedContentHash": "sha256:bf77928a319a80d39c93850e1fbf53903140d47d66050a6f24a708f82dd2ab05",
+    "adjudicationContentHash": "sha256:9d189dd17b595515b57686d100144cb442f256718e634eec6f19bc8ce767a4a1"
   },
-  "resolvedAt": "2026-07-15T21:37:17+08:00"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

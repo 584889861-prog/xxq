@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 247,
+  "inputContentHash": "sha256:387cf94b3f4a5affa2d2abf864b74b9d7a579353ac0152c67a3352a7b01b6c8f",
+  "authorAgent": "author:q247-image-quality-recoverability",
+  "classification": {
+    "chapter": "数据采集清洗与标注",
+    "knowledgePoint": "图像坏数据的可恢复性与可识别性判断",
+    "secondaryChapter": "图像数据质量、任务适用性与拒收规则",
+    "difficulty": "容易",
+    "tags": ["图像质检", "坏数据", "可恢复性", "可识别性", "模糊", "裁切", "旋转", "数据清洗"]
+  },
+  "answerDecision": {
+    "originalAnswer": "C",
+    "proposedAnswer": "C",
+    "gradingAnswer": "C",
+    "status": "confirmed",
+    "reason": "C明确说明图片模糊且放大后仍无法看清，关键视觉信息不可恢复，不能支持可靠识别或标注，是四项中最明确的坏数据。",
+    "selectionCaveat": "局部缺失若恰好丢失任务所需关键对象也可能拒收；B没有给出这一条件，题干应按通常情形选择明确写出‘修复后仍不可识别’的C。",
+    "correction": {"required": false, "originalAnswer": "C", "newAnswer": "C", "reason": null, "evidenceIds": []}
+  },
+  "explanation": {
+    "examPoint": "判断坏数据不能只看‘有没有缺陷’，而要看缺陷经过允许的旋转、缩放等操作后，关键内容是否仍能完成目标任务。",
+    "reasoningSteps": [
+      "先识别任务目标：图像至少要让标注者或模型看清与任务相关的关键对象、文字或属性。",
+      "再区分质量缺陷与不可用样本：方向错误、轻度模糊或边缘裁切是缺陷，但不一定破坏任务信息。",
+      "对可修复缺陷尝试不改变语义的查看操作，如旋转、放大、缩小和平移。",
+      "A旋转后可恢复方向，D放大后可以看清，通常仍可使用。",
+      "B只说明局部显示不全，没有说明关键主体或必需属性缺失，不能默认判坏。",
+      "C放大后仍看不清，说明已有像素没有保存足够细节；简单插值不能凭空恢复未采集的信息。",
+      "因此C最符合‘不可恢复且无法可靠识别/标注’的坏数据条件。"
+    ],
+    "terminology": [
+      {
+        "term": "图像质量缺陷（quality flaw）",
+        "definition": "图像在清晰度、亮度、方向、构图、遮挡或颜色等方面偏离理想采集状态的问题。",
+        "mechanism": "采集设备、拍摄动作、光照和编码过程会引入模糊、旋转、欠曝、过曝、裁切或压缩伪影。",
+        "boundary": "存在缺陷不等于样本一定不可用；如果关键内容仍可识别且符合项目阈值，可以保留并记录缺陷。",
+        "relatedConcepts": ["模糊", "曝光", "构图", "旋转", "压缩伪影"]
+      },
+      {
+        "term": "坏数据（unusable sample）",
+        "definition": "无法满足当前任务输入、识别或标注要求，且在允许的修复范围内不能恢复到可用状态的样本。",
+        "mechanism": "样本因关键内容丢失、严重失焦、文件损坏、标签不可确定等原因，无法形成可靠的输入—标签关系。",
+        "boundary": "坏数据是相对于任务定义的；同一图片对颜色分类不可用，仍可能对场景粗分类有用。",
+        "relatedConcepts": ["拒收", "数据清洗", "任务适用性", "标注一致性"]
+      },
+      {
+        "term": "可识别性（recognizability）",
+        "definition": "观察者能否从图像中稳定辨认任务需要的对象、文字、边界或属性。",
+        "mechanism": "视觉信号中的形状、纹理、颜色和空间关系被人或模型提取并与目标类别对应。",
+        "boundary": "‘能看见有东西’不等于可识别；必须达到当前标注任务所需的细节水平。",
+        "relatedConcepts": ["可标注性", "目标对象", "视觉特征", "任务阈值"]
+      },
+      {
+        "term": "可恢复性（recoverability）",
+        "definition": "通过项目允许的查看或预处理操作，样本能否恢复到足以完成任务的状态。",
+        "mechanism": "旋转可修正方向，平移和缩放可改善查看方式，某些去噪或增强可提高已有信号的可见度。",
+        "boundary": "恢复操作不能制造原本没有被传感器采集的真实细节，也不能以生成内容替代事实标注。",
+        "relatedConcepts": ["旋转", "缩放", "图像增强", "信息损失"]
+      },
+      {
+        "term": "失焦模糊",
+        "definition": "成像焦点未落在目标平面上，使物体边缘和细节在邻近像素间扩散。",
+        "mechanism": "光学点扩散函数把原本尖锐的结构卷积成平滑区域，高频细节因此衰减或消失。",
+        "boundary": "轻微失焦可能仍可识别；题目强调放大后仍看不清，属于严重且不可通过查看操作恢复的情形。",
+        "relatedConcepts": ["点扩散函数", "高频细节", "运动模糊", "锐度"]
+      },
+      {
+        "term": "图像缩放与插值",
+        "definition": "把已有像素映射到新的尺寸，并用最近邻、双线性或双三次等方法估计新像素值。",
+        "mechanism": "插值依据邻域像素计算显示值，可以让图像变大或更平滑，但本质上重排或估计已有信息。",
+        "boundary": "普通放大不会恢复采集时已经丢失的文字笔画和边缘；生成式超分辨率的推测细节也不能直接当作真实证据。",
+        "relatedConcepts": ["最近邻", "双线性插值", "超分辨率", "像素"]
+      },
+      {
+        "term": "构图不全（framing flaw）",
+        "definition": "拍摄范围没有完整覆盖预期场景，导致图像边缘切掉部分对象或背景。",
+        "mechanism": "镜头指向、距离或取景范围不合适，使对象的一部分落在传感器视场之外。",
+        "boundary": "只有当缺失部分包含任务必需信息时才必然不可用；主体完整、边缘无关内容被裁切时仍可能合格。",
+        "relatedConcepts": ["裁切", "视场", "关键主体", "目标完整性"]
+      }
+    ],
+    "optionAnalyses": [
+      {"optionKey": "A", "conclusion": "incorrect", "reason": "方向错误通常可用无损旋转修正；只要旋转后关键内容清楚，就不应仅凭方向错误判坏数据。"},
+      {"optionKey": "B", "conclusion": "incorrect", "reason": "局部不全是质量缺陷，但题目未说明缺失的是关键主体或任务必需区域；按通常情形不足以直接拒收。"},
+      {"optionKey": "C", "conclusion": "correct", "reason": "严重模糊且放大后仍无法看清，说明关键细节不可恢复，无法可靠识别或标注，符合坏数据。"},
+      {"optionKey": "D", "conclusion": "incorrect", "reason": "虽不够清晰，但放大后可以看清，说明任务信息仍存在且可通过查看操作恢复，通常应保留。"}
+    ],
+    "relatedKnowledgePoints": ["图像数据质量维度", "任务相关质量", "可标注性", "图像旋转与缩放", "插值不能恢复丢失信息", "失焦与运动模糊", "构图不全", "数据拒收规则", "人工复核与一致性"],
+    "commonPitfalls": [
+      "看到任何画质问题就直接标坏，混淆质量缺陷和不可用样本。",
+      "认为把图放大就一定能变清晰，忽略插值不能补回未采集细节。",
+      "看到局部裁切就默认关键对象缺失，为题干补入没有给出的条件。",
+      "用生成式修复猜出的内容替代真实像素并据此制作事实标签。",
+      "脱离具体任务谈绝对画质，不检查关键目标是否仍可辨认。"
+    ],
+    "memoryAid": "能修能认先保留；修后仍不能认，才是坏数据。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q247-evidence-01",
+      "sourceId": "cvpr-vizwiz-quality-issues-q247",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://openaccess.thecvf.com/content_CVPR_2020/papers/Chiu_Assessing_Image_Quality_Issues_for_Real-World_Problems_CVPR_2020_paper.pdf",
+      "locator": {"kind": "page", "pageNumber": 2, "sectionTitle": "Image Labeling Task"},
+      "excerpt": "Quality issues are too severe to recognize the visual content.",
+      "excerptSha256": "sha256:bd74446b17e6a4ed7701b96cb79c2046bc75413d719257d45695b1b1ece2e879",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T07:10:00+08:00",
+      "usageBoundary": "论文用不可识别作为不可描述图像的过滤条件；本题借用这一通用判断，不把论文数据集阈值当作所有项目的唯一规范。",
+      "supportsClaims": ["严重质量问题使内容不可识别时应过滤", "坏数据判断应关注任务内容能否识别"]
+    },
+    {
+      "evidenceId": "q247-evidence-02",
+      "sourceId": "cvpr-vizwiz-quality-issues-q247",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://openaccess.thecvf.com/content_CVPR_2020/papers/Chiu_Assessing_Image_Quality_Issues_for_Real-World_Problems_CVPR_2020_paper.pdf",
+      "locator": {"kind": "page", "pageNumber": 2, "sectionTitle": "Image Labeling Task"},
+      "excerpt": "The interface enabled workers to adjust their view of the image, using the toolbar to zoom in, zoom out, pan around, or rotate the image if needed.",
+      "excerptSha256": "sha256:159cbec77e2435174688d254af46388eff8b072192aed044393007e4401a91f4",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T07:10:00+08:00",
+      "usageBoundary": "缩放、平移和旋转是查看与判断手段，不保证所有缺陷都可恢复，也不等于允许改变图像语义。",
+      "supportsClaims": ["可先用缩放、平移、旋转评估可恢复性", "方向错误和轻度显示问题不必自动拒收"]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {"concept": "可恢复性质检流程", "teachingPurpose": "形成先修复再判断关键内容的顺序。", "visualElement": "输入图→方向/构图/清晰度→旋转缩放平移→可辨认分支→保留或拒收。"},
+      {"concept": "四种图像缺陷边界", "teachingPurpose": "直接看见A、B、C、D差异。", "visualElement": "横倒杯子、边缘裁切猫、失焦路牌和可放大标签四张示意照片。"},
+      {"concept": "质量缺陷与坏数据", "teachingPurpose": "避免把所有缺陷等同于拒收。", "visualElement": "可恢复性×可识别性二维矩阵和flaw≠unusable sample提示。"},
+      {"concept": "放大不能制造细节", "teachingPurpose": "理解C为何不可恢复。", "visualElement": "场景→相机采样→像素格→插值放大→细节未增加的信息链。"}
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {"sourceUrl": "https://openaccess.thecvf.com/content_CVPR_2020/papers/Chiu_Assessing_Image_Quality_Issues_for_Real-World_Problems_CVPR_2020_paper.pdf", "decision": "rejected", "reason": "论文图表用于研究统计，不能同时呈现四个选项的可恢复操作、像素信息链和质检决策。"}
+      ],
+      "rejectionSummary": "权威论文承担坏数据与可恢复查看操作的事实依据，另生成原创横向板书完成选项比较和像素机制教学。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q247/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q247/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:b6ddea759b0d1eb945fbdf7c64faac87e72f0e04e57b926174adba45295d7df7",
+      "requiredStructures": ["flow", "process", "comparison", "entities", "data-relationship", "relationships", "arrows"]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q247-teaching.webp",
+    "publishedWebpSha256": "sha256:82b594fc83a3e38bcb1a2fcacfd5fc77585dcb9b4fe08d69aa852831bdcff2c0",
+    "instructionalSummary": "以四张缺陷示例、可恢复判断矩阵和像素信息链解释为什么C才是坏数据。"
+  },
+  "createdAt": "2026-07-18T07:20:00+08:00"
+}

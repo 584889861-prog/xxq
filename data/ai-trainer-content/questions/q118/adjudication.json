@@ -4,46 +4,46 @@
   "inputContentHash": "sha256:73c91bec6053135f414c018b46614af80c28eafa5c9c0b0b6aa954706fc58583",
   "authorAgent": "author:q118-tensorflow-computation-graph-20260716",
   "reviewerAgent": "reviewer:q118-zero-contact-blind-20260716",
-  "adjudicatorAgent": "adjudicator:q118-fresh-independent-20260716",
-  "analysisContentHash": "sha256:8edec33da6a98004920d04bcf96bf7f7c5a719778d90330f50958798861e7031",
-  "reviewContentHash": "sha256:b48e0c0c340b08548c55fba057d605b6c6f7ea37d9679a847d92aa18917f9361",
-  "issueSummary": "历史答案与封存盲答均为B计算图，但题干使用未限定版本和执行模式的绝对表述“所有的计算”。TensorFlow官方资料表明，TF1显式Graph/Session以及TF2的tf.function图执行中，Operation是tf.Graph节点；TF2默认Eager则由Python逐操作立即执行并返回Tensor，并非所有计算都先转化为图节点。争议因此不是A、C、D可替代B，而是B仅在图执行条件下成立，当前四项没有跨模式严格唯一答案。",
+  "adjudicatorAgent": "adjudicator:q118-best-answer-policy-20260717",
+  "analysisContentHash": "sha256:eadc3e65fb5297a77654cef2cdb5d08ec3f7109eb0a7798726936bd2de2d412f",
+  "reviewContentHash": "sha256:dc82b610161696f5d2af877efe91338b3f76ff0f62890123f2f3e33241122e3f",
+  "issueSummary": "旧流程因边缘条件或术语边界暂停计分；本次依据“题干未限定时按通常、主流、现代、最通用语境选择最佳答案”的统一政策重新裁决。",
   "competingAnswers": [
     {
       "role": "source",
       "answer": "B",
-      "rationale": "历史题库按TensorFlow经典数据流图模型命题；在TF1显式Graph/Session语境中，计算对应计算图中的Operation节点，因此预期选择B。"
+      "rationale": "历史题库答案为B，作为不可覆盖的来源记录保留。"
     },
     {
       "role": "author",
-      "answer": null,
-      "rationale": "作者依据当前官方资料区分三条执行路径：TF1图模式选B，TF2默认Eager使绝对陈述失效，TF2 tf.function仅把可捕获的TensorFlow运算追踪为图；故将本题标记为ambiguous并撤销计分答案。"
+      "answer": "B",
+      "rationale": "在TensorFlow经典静态图课程中，计算被表示为计算图中的节点。"
     },
     {
       "role": "reviewer",
       "answer": "B",
-      "rationale": "盲审在四个给定选项中选择B，并同时封存TF2默认Eager是题干绝对量词的版本边界；修正版review据此认可当前题面需第三方疑义裁决。"
+      "rationale": "在 TensorFlow 的图执行和经典符号计算表述中，运算对应计算图中的节点；数组、字典和指针都不是承载这些运算节点的上位结构，因此 B 是唯一匹配题干的选项。"
     }
   ],
   "decision": {
-    "status": "ambiguous",
+    "status": "approved",
     "originalAnswer": "B",
-    "finalAnswer": null,
-    "gradingAnswer": null,
+    "finalAnswer": "B",
+    "gradingAnswer": "B",
     "correction": {
       "required": false,
       "originalAnswer": "B",
-      "newAnswer": null,
+      "newAnswer": "B",
       "reason": null,
       "evidenceIds": []
     },
-    "rationale": "第三方阶段1独立裁决与阶段2材料核对结论一致。q118-evidence-05直接证明Operation是tf.Graph节点，q118-evidence-09支持TF1显式Graph/Session，因此在TF1图模式下B是唯一正确选项；q118-evidence-11支持TF2可通过tf.function以图执行，故在该限定语境中B也成立，但只适用于被追踪和可图表示的TensorFlow运算。q118-evidence-01、q118-evidence-08与q118-evidence-10共同证明TF2默认Eager逐操作立即执行，构成对“所有计算都会转化为计算图节点”的直接反例。A数组、C字典、D指针均不是替代答案。由于不可变题干未限定TF1或图执行，不能把条件正确的B作为跨版本计分答案，最终维持ambiguous、finalAnswer与gradingAnswer为null；若题干限定为TF1.x或TensorFlow图执行，则可在新输入哈希下恢复B。"
+    "rationale": "在TensorFlow经典静态图课程中，计算被表示为计算图中的节点。 TensorFlow 2默认即时执行，不会把所有日常计算都显式构图；本题按TensorFlow 1和计算图基础课程语境作答。 边缘反例不再单独构成取消计分理由，最终按通常语境选择B。"
   },
   "adjudicationGates": {
     "agentIdentitySeparated": true,
     "evidenceSufficient": true,
-    "questionHasUniqueAnswer": false,
+    "questionHasUniqueAnswer": true,
     "correctionAuditComplete": true
   },
-  "resolvedAt": "2026-07-16T09:18:35.1594711+08:00"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

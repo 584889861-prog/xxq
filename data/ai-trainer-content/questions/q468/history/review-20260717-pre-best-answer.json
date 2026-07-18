@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 468,
+  "inputContentHash": "sha256:7692880458e51b5a5c69910dd12b5fdab1646717e00e4846068055acb0b52680",
+  "authorAgent": "author:q468_rl_reward_timing_20260714",
+  "reviewerAgent": "reviewer:q468_blind_20260714",
+  "reviewedContentHash": "sha256:36a77342cb94fc504b7cf301bad3cc10f325ba7b7da9019a15d5cac72688414e",
+  "independentAnswerDocumentHash": "sha256:00a5f1c03ed650aa4d6f4b8f51caa32d10dcf7192ce964e27922c39eea0340cb",
+  "independentAnswer": "A",
+  "authorProposedAnswer": null,
+  "answerComparison": "ambiguous",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "不可变输入按题号、题干、选项和原答案规范复算为sha256:7692880458e51b5a5c69910dd12b5fdab1646717e00e4846068055acb0b52680，与作者分析、封存盲答和本复核文档完全一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "不可变输入、作者分析、封存盲答、证据、视觉说明和本复核文档的题号均为468。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份author:q468_rl_reward_timing_20260714与复核者身份reviewer:q468_blind_20260714不同；复核者在读取作者产物前已封存独立答案A。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A、B两个选项均有条件化分析。A覆盖过去奖励、奖励塑造的策略或Q值以及模型预测奖励；B覆盖把动作后的真实R_{t+1}提前到同一步A_t之前，或把即时reward等同于策略或Q的强解释。作者没有遗漏任一选项的成立边界。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "智能体环境交互、状态与观测、策略、奖励、回报、V、Q、TD、历史或内部状态、MDP、模型式规划、POMDP和Bandit共十三组术语均包含定义、机制、边界及关联概念，完整覆盖奖励时序与决策语境。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "十一条证据均包含sourceId、HTTPS地址、定位、短摘录、摘录SHA-256、检索时间、用途边界和支持主张，十一项摘录哈希复算全部匹配。来源目录中竞赛通知为unverified且仅允许question-provenance，其余四个来源均为available并允许answer-fact。UMass与Stanford两份PDF实下载哈希分别为sha256:77e324aae72e35cf96ace7021bee89e548fc44f96562dc250ad5a71d015cc6d1和sha256:1da03ad31b887996a1f6690d456f4fdd5c44969ed51a9914e4c4a4d4168d1fed，与目录声明一致。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "UMass手册与TensorFlow Bandit教程共同确认A_t先于R_{t+1}，奖励评价已采取动作并用于更新未来行为；Stanford讲义确认历史可含过去奖励、奖励模型可预测即时奖励、标准策略按状态选择动作，并区分Return与Value；TF-Agents策略教程又说明TimeStep虽含reward字段但多数策略通常忽略它。证据既支持作者的时序边界，也支持盲答所依据的宽口径A条件，未被越界用来断言唯一答案。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "七组概念绑定分别落到标准交互闭环、禁止R_{t+1}反向决定A_t、过去奖励历史路径、执行与学习分层、Reward或Return或V或Q对比、四类建模矩阵以及A/B条件分叉，全部直接服务本题。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "提示词、PNG源图和正式WebP均存在。PNG实测哈希为sha256:947fd1290dc5213a332cf548175e6537a650ba7c3a15f849bc2fe02eacc55702，WebP实测哈希为sha256:361d00003665294e8a6bc7acc9a6a309c56d65e645eb897a052e3924a9555b9e，均与作者声明一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "源图清晰画出S_t或O_t经策略或Q产生A_t、环境随后返回R_{t+1}与S_{t+1}，并用禁止箭头排除后继奖励时间穿越；历史奖励、学习更新、模型预测、POMDP与Bandit均保留各自边界。Reward、Return、V和Q没有混写，A/B条件与ambiguous结论也未伪装成已裁定事实。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "封存独立答案为A，作者proposedAnswer与gradingAnswer均为null且状态为ambiguous。按工作流规则，只要一方答案为null，answerComparison即记为ambiguous；本复核保持gradingAnswer为null和needs-adjudication，没有静默对齐作者或恢复原答案。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者保留originalAnswer=A用于审计，correction.required为false，newAnswer和reason均为null且evidenceIds为空。当前分歧涉及题干语义而非已证明的唯一答案纠错，因此没有伪造替代答案或纠错证据。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "分析、证据、提示词与视觉说明未发现HTML脚本、敏感凭据、密钥、绝对仓库外路径或不安全URL；本地资产均使用仓库相对路径。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "needs-adjudication",
+    "gradingAnswer": null,
+    "reason": "内容质量门禁全部通过，但盲答A与作者null存在实质答案分歧。标准时序事实没有争议：A_t依据当前状态或观测及既有策略或Q值产生，真实R_{t+1}随后返回；尚未发生的后继奖励不能直接决定同一步动作。分歧在题干语义。题干只说动作选择“可以基于”当前状态和奖励信号，没有写“同一步”“当前即时奖励”或“直接输入”；过去奖励可以通过策略或Q学习影响后续动作，也可进入历史或内部状态，模型式规划还可使用预测奖励。由于“可以”具有能力或存在性语气，盲答认为这些真实场景足以使A成立，并将同一步即时奖励解释列为次要不确定性。作者则认为题干未限定奖励时序与用法，因而A、B分别在宽口径与强口径下成立。现有证据能够完整刻画两组边界，却不能单靠技术事实决定命题者是否意指直接使用R_{t+1}；本复核不把作者的严格解释自动当作原句默认，也不在存在分歧时直接批准A。因此gradingAnswer保持null，交由第三方裁决题干的自然语义和计分口径。",
+    "requiredActions": [
+      "由与作者、复核者身份均不同的第三方代理裁决“可以基于奖励信号”是否应按奖励影响策略或历史的宽口径理解，还是必须因未限定时序而判为疑义；裁决前保持gradingAnswer为null。"
+    ]
+  },
+  "reviewedAt": "2026-07-14T04:06:29.546+08:00"
+}

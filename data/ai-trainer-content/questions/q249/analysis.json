@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 249,
+  "inputContentHash": "sha256:c681993047618e3e4558689f2d3a0a893dd4fb43c4616e2b4486dc70977177cb",
+  "authorAgent": "author:q249-retail-ai-boundary",
+  "classification": {
+    "chapter": "人工智能行业应用",
+    "knowledgePoint": "消费品与电商业务应用和AIoT产品定位的区别",
+    "secondaryChapter": "智慧零售、智能客服、无人门店与智能硬件",
+    "difficulty": "中等",
+    "tags": ["智慧零售", "消费品与电商", "智能店铺", "智能客服", "无人超市", "AIoT", "天猫精灵", "答案纠错"]
+  },
+  "answerDecision": {
+    "originalAnswer": "B",
+    "proposedAnswer": "D",
+    "gradingAnswer": "D",
+    "status": "corrected",
+    "reason": "官方资料明确把智能客服定义为新零售领域产品，A智能店铺管理、B智能客服、C无人超市均直接落在零售/电商经营链；天猫精灵的主要定位是AIoT智能设备与语音助手，因此应从原B修正为D。",
+    "selectionCaveat": "天猫精灵可以接入购物技能或品牌服务，但题干没有限定这一外围能力；单选应按产品主要处理对象和行业落点，而不是按‘是否可能与电商发生任何联系’判断。",
+    "correction": {
+      "required": true,
+      "originalAnswer": "B",
+      "newAnswer": "D",
+      "reason": "原答案B与官方‘新零售领域的智能客服产品’定位直接冲突；D的主要定位为AIoT智能设备和语音助手，不属于零售/电商业务流程本身。",
+      "evidenceIds": ["q249-evidence-02", "q249-evidence-04"]
+    }
+  },
+  "explanation": {
+    "examPoint": "行业应用判断应看AI直接解决哪个行业对象和业务流程：店铺、消费者咨询与门店交易属于零售电商；语音助手和智能硬件生态主要属于AIoT。",
+    "reasoningSteps": [
+      "先把题干的‘消费品与电商领域行业应用’理解为直接服务商品、店铺、顾客咨询、订单、库存和交易的业务系统。",
+      "A智能店铺管理直接处理选品、库存、营销和经营分析，属于零售/电商运营。",
+      "B智能客服连接商品知识、消费者问题、订单和售后，阿里云官方明确称其为新零售领域智能客服产品。",
+      "C无人超市把人工智能、机器视觉、传感器和自动结算用于线下零售交易，属于智慧零售。",
+      "D天猫精灵主要把ASR、NLU、TTS和IoT控制封装为智能音箱及多形态硬件能力，主要类别是AIoT设备生态。",
+      "虽然D可以通过技能接入购物服务，但这种间接关联不能盖过其主要产品定位。",
+      "因此原答案B不成立，按通常、主流和最直接行业落点修正为D。"
+    ],
+    "terminology": [
+      {
+        "term": "智慧零售",
+        "definition": "利用数据、云计算、人工智能和联网设备改造商品、门店、顾客、供应链和交易流程的零售模式。",
+        "mechanism": "系统汇聚线上线下行为、商品和库存数据，进行预测、推荐、自动服务和经营决策。",
+        "boundary": "使用数字系统不自动等于使用AI；本题中的‘智能’选项按其通常AI增强形态理解。",
+        "relatedConcepts": ["新零售", "全渠道", "供应链", "消费者运营"]
+      },
+      {
+        "term": "智能店铺管理",
+        "definition": "面向店铺经营的智能化系统，覆盖商品、库存、营销、员工、订单和经营分析。",
+        "mechanism": "通过需求预测、商品推荐、库存预警、用户分群和经营指标分析辅助门店或网店决策。",
+        "boundary": "普通后台管理不必然含AI；题目采用‘智能店铺管理’这一行业应用名称，通常指数据与AI增强运营。",
+        "relatedConcepts": ["选品", "库存预测", "精准营销", "经营看板"]
+      },
+      {
+        "term": "智能客服",
+        "definition": "利用自然语言处理、知识库和对话管理自动理解并响应消费者咨询的服务系统。",
+        "mechanism": "系统识别用户意图，检索商品、订单和售后知识，生成回答或在低置信度时转人工。",
+        "boundary": "智能客服可用于金融、政务等多个行业；当它处理商品、订单和零售售后时，就是电商/零售行业应用。",
+        "relatedConcepts": ["意图识别", "知识库", "对话管理", "人机协同"]
+      },
+      {
+        "term": "无人超市",
+        "definition": "在顾客进店、选购、结算和离店环节减少或取消固定收银人员的智能零售门店。",
+        "mechanism": "摄像头、机器视觉、货架传感器、身份或商品识别与支付系统共同形成自动结算链。",
+        "boundary": "不同无人店可采用视觉、RFID或扫码等不同技术组合，不代表所有门店技术栈完全相同。",
+        "relatedConcepts": ["机器视觉", "传感器融合", "自动结算", "智能商业"]
+      },
+      {
+        "term": "AIoT",
+        "definition": "人工智能与物联网结合的系统形态，使联网设备具备感知、理解、决策或交互能力。",
+        "mechanism": "设备采集语音、图像或环境信号，经端侧或云侧AI处理后控制家电、车辆、可穿戴设备等。",
+        "boundary": "AIoT是技术与产品生态类别，可以服务零售、家居、汽车等行业，但不自动等于某一个行业业务应用。",
+        "relatedConcepts": ["物联网", "智能硬件", "边缘计算", "设备生态"]
+      },
+      {
+        "term": "语音助手",
+        "definition": "以语音为主要交互入口，完成唤醒、识别、语言理解、服务调用和语音反馈的软件或设备。",
+        "mechanism": "麦克风输入经过唤醒和ASR转写，NLU识别意图，服务层执行任务，再由TTS播报结果。",
+        "boundary": "语音助手可以调用购物、音乐或家居控制技能；应按主要产品定位与题干业务对象判断行业归属。",
+        "relatedConcepts": ["ASR", "NLU", "TTS", "技能平台"]
+      },
+      {
+        "term": "行业应用",
+        "definition": "把通用AI能力嵌入特定行业对象、流程和指标，以解决该行业业务问题的实现。",
+        "mechanism": "通用识别、预测或生成能力连接行业数据、规则、系统和人员，产生可衡量的业务结果。",
+        "boundary": "品牌来自电商集团或产品能连接电商，并不足以证明它的主要行业类别就是电商。",
+        "relatedConcepts": ["业务流程", "垂直场景", "通用能力", "主要用途"]
+      },
+      {
+        "term": "主要定位",
+        "definition": "产品最核心的用户、处理对象、能力组合和使用场景共同形成的类别归属。",
+        "mechanism": "比较官方描述、核心功能和典型部署场景，判断产品直接解决的主要问题。",
+        "boundary": "产品可能跨界或扩展技能；单选题应选择主要定位，而不是被任何边缘能力推翻。",
+        "relatedConcepts": ["产品类别", "核心场景", "边缘能力", "最佳答案"]
+      }
+    ],
+    "optionAnalyses": [
+      {"optionKey": "A", "conclusion": "incorrect", "reason": "智能店铺管理直接处理商品、库存、营销和经营分析，是消费品与电商/零售运营的典型AI应用。"},
+      {"optionKey": "B", "conclusion": "incorrect", "reason": "官方文档明确把RetailBot称为‘新零售领域的智能客服产品’，并连接商品、订单、消费者行为和售后，原答案B因此错误。"},
+      {"optionKey": "C", "conclusion": "incorrect", "reason": "无人超市直接改造门店选购和结算流程，政府文件也把AI、机器人与无人超市列为智能商业新业态。"},
+      {"optionKey": "D", "conclusion": "correct", "reason": "天猫精灵的主要定位是语音助手和软硬一体AIoT智能设备生态；虽可接入购物技能，但不属于零售/电商业务应用本身。"}
+    ],
+    "relatedKnowledgePoints": ["零售电商业务链", "全渠道经营", "商品与库存预测", "推荐系统", "智能客服意图识别", "无人门店自动结算", "ASR-NLU-TTS语音链", "AIoT设备生态", "通用AI能力与行业落点", "主要用途分类"],
+    "commonPitfalls": [
+      "因为天猫精灵名称含‘天猫’，就按品牌归属而不是产品主要用途判断。",
+      "把智能客服当作通用工具，忽略它处理商品、订单和售后时就是零售行业应用。",
+      "认为产品能接入购物技能就必然属于电商行业，混淆外围能力与主要定位。",
+      "只看技术名称，不追踪AI最终作用于店、客、场还是智能硬件设备。",
+      "沿用原答案B而不核对官方产品定义，导致与新零售智能客服事实直接冲突。"
+    ],
+    "memoryAid": "看主要业务落点：店、客、场属于零售；智能音箱主要属于AIoT。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q249-evidence-01",
+      "sourceId": "aliyun-smart-retail-q249",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://help.aliyun.com/en/document_detail/306089.html",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "Smart Retail overview"},
+      "excerpt": "Smart Retail builds a brand's online E-commerce store from scratch, combining online and offline traffic to drive growth.",
+      "excerptSha256": "sha256:67ad81d03c452b5ca5d5bd3dbff890ecf8cbbddfc2211626e97a37c1f39f0b0c",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T07:10:00+08:00",
+      "usageBoundary": "官方页面用于证明店铺和库存等经营管理属于智慧零售范围，不宣称所有普通店铺后台都包含AI。",
+      "supportsClaims": ["智能店铺管理直接服务零售电商运营", "线上店铺和线下门店可形成智慧零售闭环"]
+    },
+    {
+      "evidenceId": "q249-evidence-02",
+      "sourceId": "aliyun-retailbot-q249",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://help.aliyun.com/zh/retailbot/product-overview/what-is-retailbot",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "什么是新零售智能助理"},
+      "excerpt": "新零售智能助理（RetailBot）是阿里巴巴自研，专注于新零售领域的智能客服产品。",
+      "excerptSha256": "sha256:4c186cb389fd2539ca1faafeca19bb103b700d10e92419a94e984fba51cccd56",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T07:10:00+08:00",
+      "usageBoundary": "页面虽已停止维护，但其产品定义可用于证明智能客服的零售行业归属，不用于判断当前售卖状态。",
+      "supportsClaims": ["智能客服是新零售行业AI应用", "原答案B与官方产品定义冲突"]
+    },
+    {
+      "evidenceId": "q249-evidence-03",
+      "sourceId": "beijing-unmanned-retail-q249",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.beijing.gov.cn/zhengce/zfgb/lsgb/201905/W020190531525306167915.pdf",
+      "locator": {"kind": "page", "pageNumber": 70, "sectionTitle": "互联网+流通创新示范项目申报指南"},
+      "excerpt": "鼓励企业应用人脸识别、人工智能、机器人等新技术、新装备创新商业模式，发展智能商业新业态。如建设无人超市、无人便利店等。",
+      "excerptSha256": "sha256:0aa7458d450ef8186720def4e9b5f0205201ca8f57430e13c9ccd4754978ac50",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T07:10:00+08:00",
+      "usageBoundary": "政府文件用于证明无人超市属于AI驱动的智慧流通/零售应用，不规定所有无人店必须采用相同识别和支付技术。",
+      "supportsClaims": ["无人超市属于智能商业新业态", "人工智能可直接用于线下零售流程"]
+    },
+    {
+      "evidenceId": "q249-evidence-04",
+      "sourceId": "aligenie-aiot-platform-q249",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://product.aligenie.com/",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "天猫精灵AI平台"},
+      "excerpt": "提供一整套软硬一体的AIoT解决方案，打造更懂用户的AIoT智能设备。",
+      "excerptSha256": "sha256:9a80806f0923c13f03afca18bb6a9e73cbce76c38a42fbf2311deade0c4c353c",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T07:10:00+08:00",
+      "usageBoundary": "官方定位说明主要类别是AIoT设备生态；天猫精灵仍可通过技能连接购物服务，不能外推为完全与电商无关。",
+      "supportsClaims": ["天猫精灵主要定位为AIoT智能设备", "D在给定选项中是最合适的非零售业务应用"]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {"concept": "零售电商业务闭环", "teachingPurpose": "看见A、B、C直接作用的店、客、场。", "visualElement": "商品库存→店铺管理→顾客咨询→智能客服→无人超市→经营数据回流的绿色链。"},
+      {"concept": "智能客服行业归属", "teachingPurpose": "直观纠正原答案B。", "visualElement": "连接商品、订单、售后和消费者聊天记录的客服对话卡。"},
+      {"concept": "AIoT语音助手链", "teachingPurpose": "理解D的主要类别。", "visualElement": "天猫精灵设备、麦克风→ASR→NLU→TTS→IoT灯/电视/手表的紫色结构。"},
+      {"concept": "答案纠错证据链", "teachingPurpose": "公开原答案、修正答案和修正理由。", "visualElement": "原B→官方RetailBot零售客服→官方天猫精灵AIoT定位→修正D的红色证据链。"}
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {"sourceUrl": "https://help.aliyun.com/zh/retailbot/product-overview/what-is-retailbot", "decision": "rejected", "reason": "页面截图只能证明智能客服定位，不能同时讲店铺管理、无人超市和AIoT语音链。"},
+        {"sourceUrl": "https://product.aligenie.com/", "decision": "rejected", "reason": "官网产品图可以展示设备，但没有与零售电商业务流程的四选项横向边界和纠错证据链。"},
+        {"sourceUrl": "https://www.beijing.gov.cn/zhengce/zfgb/lsgb/201905/W020190531525306167915.pdf", "decision": "rejected", "reason": "政策页以文字为主，不适合直接作为A-D行业分类教学图。"}
+      ],
+      "rejectionSummary": "官方资料分别承担A、B、C、D的事实定位，生成原创板书把零售闭环、AIoT结构和答案纠错放到同一张横图。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q249/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q249/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:812bc7f3eba553e6b16863dd291d4a77b2ca99d6a8fb73088d7a4d21578d7168",
+      "requiredStructures": ["flow", "process", "comparison", "entities", "hierarchy", "data-relationship", "relationships", "arrows"]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q249-teaching.webp",
+    "publishedWebpSha256": "sha256:19d3c2526267c50d10dcda5b295006563cb73a70dfad1894a07108ed3659767e",
+    "instructionalSummary": "用零售业务闭环、AIoT语音结构和公开纠错证据链说明为什么原B必须修正为D。"
+  },
+  "createdAt": "2026-07-18T07:20:00+08:00"
+}

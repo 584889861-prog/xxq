@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 256,
+  "inputContentHash": "sha256:1e746b6bb7e989f386d234dd5c232ae02bf8c0bd5f30c10e19bec00e3c46e3c8",
+  "authorAgent": "author:q256-ai-cognitive-loop",
+  "reviewerAgent": "reviewer:q256-blind-agent",
+  "reviewedContentHash": "sha256:33e9b076271fbcac6629b07f9c8dae903a4741b5682091dd3c24b5829083431b",
+  "independentAnswerDocumentHash": "sha256:a52669a809574768d0167fb9e891d0941cd8059edc14dbf0ef97117890948f5f",
+  "independentAnswer": "D",
+  "authorProposedAnswer": "D",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "作者解析与封存盲答绑定第256题同一输入哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "题干和A至D的自主学习、判断、决策、执行组合与原题一致。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "盲答未读取作者解析，作者与复核身份不同且独立选择D。"},
+    "optionCoverageComplete": {"passed": true, "notes": "A缺决策、B缺自主学习、C缺判断、D三项完整均已逐项说明。"},
+    "terminologyComplete": {"passed": true, "notes": "自主学习、判断、决策、执行、认知闭环和智能体均包含定义、机制、边界与关联。"},
+    "evidenceTraceable": {"passed": true, "notes": "清华教材第2页和NASA定义章节均有来源目录、定位、摘录哈希和用途边界。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "教材支持学习、判断和规划行动能力分层，NASA支持learning、reasoning、decision-making与acting可区分。"},
+    "visualConceptBound": {"passed": true, "notes": "认知闭环、四选项缺环、三词机制卡和现代行动边界均绑定正文考点。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "源图sha256:66d094f5af9ddf9003ed1aadb82be3cc6200c27c250c0f652f4620a179bf303f与WebP sha256:eb7c84f4201246b9952d9c3cb26b0d26f6fb75cdfb5e6dc90c4a47e4ef124b0f匹配。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "板书把D标为课程固定三词组合，同时明确执行是决策后的行动层且仍属于完整智能系统。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "原答案、作者答案、盲答、板书和计分答案均为D。"},
+    "correctionAuditComplete": {"passed": true, "notes": "答案未修正，correction.required=false；选择边界已单独披露。"},
+    "noUnsafeContent": {"passed": true, "notes": "合成流程板书不含真实个人、敏感数据或危险操作。"}
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "D",
+    "reason": "D完整覆盖自主学习、判断和决策；A、B、C各缺一个认知环节。执行仍是智能系统行动层，但不是本题固定三词组合。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-18T12:30:00+08:00"
+}

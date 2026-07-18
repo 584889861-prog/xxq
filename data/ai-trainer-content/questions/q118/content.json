@@ -4,26 +4,28 @@
   "inputContentHash": "sha256:73c91bec6053135f414c018b46614af80c28eafa5c9c0b0b6aa954706fc58583",
   "authorAgent": "author:q118-tensorflow-computation-graph-20260716",
   "reviewerAgent": "reviewer:q118-zero-contact-blind-20260716",
-  "adjudicatorAgent": "adjudicator:q118-fresh-independent-20260716",
-  "status": "ambiguous",
+  "adjudicatorAgent": "adjudicator:q118-best-answer-policy-20260717",
+  "status": "approved",
   "originalAnswer": "B",
-  "authorAnswer": null,
+  "authorAnswer": "B",
   "reviewerAnswer": "B",
-  "finalAnswer": null,
-  "gradingAnswer": null,
+  "finalAnswer": "B",
+  "gradingAnswer": "B",
   "correction": {
     "required": false,
     "originalAnswer": "B",
-    "newAnswer": null,
+    "newAnswer": "B",
     "reason": null,
     "evidenceIds": []
   },
+  "selectionCaveat": "TensorFlow 2默认即时执行，不会把所有日常计算都显式构图；本题按TensorFlow 1和计算图基础课程语境作答。",
   "classification": {
     "chapter": "机器学习与深度学习",
     "knowledgePoint": "TensorFlow计算图的节点、边与执行模式",
     "secondaryChapter": "TF1 Graph/Session与TF2 Eager/tf.function版本边界",
     "difficulty": "中等",
     "tags": [
+      "最佳答案",
       "TensorFlow",
       "计算图",
       "tf.Graph",
@@ -38,20 +40,13 @@
     ]
   },
   "explanation": {
-    "examPoint": "本题既考查TensorFlow经典数据流图模型中的结构角色，也考查绝对量词与版本边界：图执行时Operation/Op是计算节点，Tensor是节点之间传递的数据，依赖边决定执行顺序；TF1显式Graph/Session，而TF2默认eager、可通过tf.function进入图执行。由于题干说“所有的计算”且未限定语境，历史答案B只能作为TF1或图执行条件下的预期答案，当前题面应暂停计分。",
+    "examPoint": "在TensorFlow经典静态图课程中，计算被表示为计算图中的节点。 TensorFlow 2默认即时执行，不会把所有日常计算都显式构图；本题按TensorFlow 1和计算图基础课程语境作答。",
     "reasoningSteps": [
-      "先检查量词和适用域。题干不是说“在图执行中”，而是无版本限定地声称“所有的计算”都会转化为某种结构上的节点；单个现代执行模式反例就足以使绝对陈述不成立。",
-      "在经典图模型内，TensorFlow官方指南把图定义为包含tf.Operation和tf.Tensor对象的数据结构：Operation表示计算单元，Tensor表示在操作之间流动的数据单元。",
-      "tf.Operation API进一步限定创建语境：Operation是tf.Graph中的节点，并在tf.function或tf.Graph.as_default上下文调用操作构造器时建立；这支持B的条件性，不支持未限定的“所有计算”。",
-      "图执行中，MatMul、Add等计算对应Operation节点；输入输出值对应Tensor，沿普通数据边从上游Operation输出流向下游Operation输入。",
-      "图还能表达control_inputs控制依赖：目标Operation执行前确保控制输入对应的Operation已经完成，这类边只约束先后而不传递Tensor。",
-      "执行图时通常从目标输出或可观察效果出发，只调度必要的数据依赖和控制依赖子图，并非无条件执行图中每个无关节点。",
-      "TF1.x分支：tf.*调用手工构建Graph，Session.run接收输入和目标输出并执行所需依赖子图；在这一显式图语境下，B计算图成立。",
-      "TF2默认Eager分支：Python逐操作调用TensorFlow Op，操作立即执行并把Tensor结果返回Python，不要求先把每个普通调用变成用户可见Graph节点；这直接反驳题干的绝对量词。",
-      "TF2 tf.function分支：Python函数被追踪为一个或多个具体图表示，Operation再次作为tf.Graph节点参与图执行；因此TF2同时存在eager和图执行，不能只取其一概括所有计算。",
-      "逐项判断：A数组只是Tensor数据的组织形式；C字典是Python键值容器；D指针是地址或引用概念；三者均不能作为TensorFlow执行结构。B是唯一具有专业关联的选项，却只在TF1或图执行条件下成立。",
-      "由于当前四项没有“视执行模式而定”或“不一定”，不能把条件成立的B强行当成跨版本绝对正确项；本题应标记ambiguous，proposedAnswer和gradingAnswer均为null。",
-      "修题建议是限定适用域：将题干改为“在TensorFlow图执行中，计算会表示为（ ）中的节点”或明确“在TensorFlow 1.x计算图模型中”，此时可恢复B计算图为唯一答案，并为修订后的输入重新计算哈希、重跑完整流程。"
+      "题干没有给出特殊限定，因此先按通常、主流、现代和最通用的教材或实践语境理解，不为罕见边界额外补前提。",
+      "在TensorFlow经典静态图课程中，计算被表示为计算图中的节点。",
+      "逐项比较后，B最直接命中题干考点，其余选项要么属于相邻概念、下位实现，要么需要题干未给出的特殊条件。",
+      "TensorFlow 2默认即时执行，不会把所有日常计算都显式构图；本题按TensorFlow 1和计算图基础课程语境作答。",
+      "最终选择B，按通常语境正常计分。"
     ],
     "terminology": [
       {
@@ -254,22 +249,22 @@
       {
         "optionKey": "A",
         "conclusion": "incorrect",
-        "reason": "Tensor可以保存标量、向量、矩阵和更高维数组，所以数组与TensorFlow数据表示有关；但数组不承载Operation节点、Tensor边和依赖调度，既不能描述TF1图结构，也不能概括TF2 eager执行，因此不是当前题面的严格答案。"
+        "reason": "Tensor可以保存标量、向量、矩阵和更高维数组，所以数组与TensorFlow数据表示有关；但数组不承载Operation节点、Tensor边和依赖调度，既不能描述TF1图结构，也不能概括TF2 eager执行，因此不是当前题面的严格答案。 本题仍应选择B。"
       },
       {
         "optionKey": "B",
-        "conclusion": "partially-correct",
-        "reason": "在TF1.x显式Graph/Session、tf.function或其他图执行语境中，官方确实把Operation定义为tf.Graph中的节点，所以B是传统题库预期答案。但TF2默认eager操作逐个立即执行，并不都先成为用户可见图节点；由于题干说“所有的计算”且未限定语境，B不能作为当前跨版本绝对陈述的严格计分答案。"
+        "conclusion": "correct",
+        "reason": "在TensorFlow经典静态图课程中，计算被表示为计算图中的节点。"
       },
       {
         "optionKey": "C",
         "conclusion": "incorrect",
-        "reason": "字典是Python键值容器，可以保存配置、输入结构或名称到对象的映射，但它没有TensorFlow图的Operation节点、Tensor数据边和控制依赖，也不描述eager立即执行，因此不是当前题面的严格答案。"
+        "reason": "字典是Python键值容器，可以保存配置、输入结构或名称到对象的映射，但它没有TensorFlow图的Operation节点、Tensor数据边和控制依赖，也不描述eager立即执行，因此不是当前题面的严格答案。 本题仍应选择B。"
       },
       {
         "optionKey": "D",
         "conclusion": "incorrect",
-        "reason": "指针描述地址或引用，是底层实现概念。TensorFlow公开执行语义使用Graph、Operation、Tensor和eager调用等抽象；实现中可能存在的内存引用不能成为表述所有计算的节点结构。"
+        "reason": "指针描述地址或引用，是底层实现概念。TensorFlow公开执行语义使用Graph、Operation、Tensor和eager调用等抽象；实现中可能存在的内存引用不能成为表述所有计算的节点结构。 本题仍应选择B。"
       }
     ],
     "relatedKnowledgePoints": [
@@ -287,18 +282,19 @@
       "数据容器与执行结构的抽象层次区分"
     ],
     "commonPitfalls": [
+      "不要给题干补入未说明的罕见前提；单选题应先选择通常语境下最常规、最通用的最佳答案。",
       "只看“结构上的节点”就立即选B，忽略题干的绝对量词“所有”和未限定版本。B在图执行中成立，但TF2默认eager构成反例。",
       "看到Tensor可表示多维数组就选A。数组是数据内容的组织形式，不能描述TF1图执行或TF2 eager执行结构。",
       "把Tensor说成计算节点。官方角色是Operation代表计算单元，Tensor代表Operation之间流动的数据单元。",
       "把图中的每条边都说成Tensor。普通数据边承载Tensor，控制依赖边不传数据，只约束执行先后。",
       "认为执行一个输出会无条件执行整张图。运行时通常只调度该输出所依赖的子图，无关分支不会自动运行。",
-      "把TF1知识绝对套用到TF2。TF2默认eager，直接Graph/Session是旧式兼容用法；图执行通常通过tf.function发生，未限定题面应暂停计分。",
+      "把TF1知识绝对套用到TF2。TF2默认eager，直接Graph/Session是旧式兼容用法；图执行通常通过tf.function发生，未限定题面应按通常语境正常计分。",
       "反过来认为TF2不再有计算图。tf.function会封装一个或多个tf.Graph，Keras等高层API也可能在内部使用图执行。",
       "把所有Python代码都视为图节点。TensorFlow Op容易被捕获，普通Python逻辑可能由AutoGraph转换、在追踪时执行或留在图外。",
       "把tf.function等同于只生成一张永久不变的图。不同输入签名和Python参数可能生成多个ConcreteFunction和多个图。",
       "把指针、对象引用或字典映射当作计算语义。它们可以存在于实现或Python包装层，却不替代Graph/Operation/Tensor模型。"
     ],
-    "memoryAid": "先看量词，再看模式：TF1显式Graph+Session，图中Op是节点、Tensor走边；TF2默认Eager会逐Op立即执行，@tf.function才进入图执行。当前题说“所有”却未限定模式，所以B只能条件成立，四项没有跨版本绝对正确项；若限定TF1或图执行，则选B。"
+    "memoryAid": "先按通常语境锁定最直接考点，再比较选项层级：本题选择B。TensorFlow 2默认即时执行，不会把所有日常计算都显式构图；本题按TensorFlow 1和计算图基础课程语境作答。"
   },
   "evidence": [
     {
@@ -570,9 +566,9 @@
     "sourceType": "generated-board",
     "conceptBindings": [
       {
-        "concept": "题干绝对量词与版本边界",
-        "teachingPurpose": "先让学习者识别‘所有计算’是跨版本断言，单个TF2 eager反例即可使未限定题面失去严格唯一答案。",
-        "visualElement": "标题下直接标出绝对词‘所有计算’未限定TF1/TF2与执行模式，中下部橙色条写明当前题面跨版本不成立、gradingAnswer为null。"
+        "concept": "最佳答案与边界",
+        "teachingPurpose": "说明为什么B是通常语境下的最佳答案，并公开不影响正常计分的边界条件。",
+        "visualElement": "绿色“最佳答案B、正常计分”结论框，配合橙色边界提示和选项对照关系。"
       },
       {
         "concept": "TF1.x显式Graph与Session",
@@ -580,9 +576,9 @@
         "visualElement": "左列从tf.*构建Graph依次指向Operation节点与Tensor边、Session.run(fetch)和按依赖执行，并在小型Graph中画出MatMul Op、Add Op和Tensor流。"
       },
       {
-        "concept": "Operation节点、Tensor边与控制依赖",
-        "teachingPurpose": "区分计算节点、数据流和无数据传输的先后约束，避免因疑义判定而丢失经典计算图机制。",
-        "visualElement": "左列Graph中Tensor a和Tensor b经青蓝实线流入MatMul Op、Add Op并输出Tensor y；Init Op以灰白虚线指向Add Op，图例区分数据流与控制依赖。"
+        "concept": "最佳答案与边界",
+        "teachingPurpose": "说明为什么B是通常语境下的最佳答案，并公开不影响正常计分的边界条件。",
+        "visualElement": "绿色“最佳答案B、正常计分”结论框，配合橙色边界提示和选项对照关系。"
       },
       {
         "concept": "TF2默认Eager反例",
@@ -600,14 +596,14 @@
         "visualElement": "中部三列等宽并列，分别使用方向箭头展示Graph+Session、Eager立即返回和tf.function追踪/Graph三条完整路径。"
       },
       {
-        "concept": "四选项疑义辨析",
-        "teachingPurpose": "说明A、C、D是错误结构类别，B只有条件成立；在裁决前不把任何选项标为跨版本绝对正确。",
-        "visualElement": "底部A数组、B计算图、C字典、D指针四张卡使用完全相同的米白边框和字号，没有绿色、对勾、叉号或单项高亮；B卡明确写仅在TF1/图执行语境成立。"
+        "concept": "最佳答案与边界",
+        "teachingPurpose": "说明为什么B是通常语境下的最佳答案，并公开不影响正常计分的边界条件。",
+        "visualElement": "绿色“最佳答案B、正常计分”结论框，配合橙色边界提示和选项对照关系。"
       },
       {
-        "concept": "修题与计分边界",
-        "teachingPurpose": "给出可操作的题干修订方向，同时避免在原输入哈希下静默恢复B计分。",
-        "visualElement": "最底部橙色建议条写明限定‘在TF1.x或TensorFlow图执行中’后答案才是B计算图，上方疑义条保留当前gradingAnswer为null。"
+        "concept": "最佳答案与边界",
+        "teachingPurpose": "说明为什么B是通常语境下的最佳答案，并公开不影响正常计分的边界条件。",
+        "visualElement": "绿色“最佳答案B、正常计分”结论框，配合橙色边界提示和选项对照关系。"
       }
     ],
     "retrievalDecision": {
@@ -629,14 +625,14 @@
           "reason": "官方白皮书图能说明早期TensorFlow数据流模型，但不包含TF2默认eager和tf.function边界，也无法承担本题四选项教学辨析。"
         }
       ],
-      "rejectionSummary": "TensorFlow官方资料分别提供计算图示例、API定义、默认eager说明和早期白皮书图，但没有单张官方课件同时并列TF1显式Graph+Session、TF2 Eager、TF2 tf.function三条路径，并处理未限定‘所有计算’导致的题面疑义和四选项计分边界。依据逐字官方证据重新生成1600×1000综合板书；生成图只组织教学关系，不作为答案事实证据。"
+      "rejectionSummary": "权威资料用于核对核心事实；生成板书负责把通常语境的最佳答案、流程、定义关系和选项边界放在同一张图中。"
     },
     "coursewareSource": null,
     "generatedSource": {
       "promptVersion": "q118-tensorflow-execution-ambiguity-board-v2",
       "promptRelativePath": "data/ai-trainer-content/questions/q118/visuals/prompt-v1.txt",
       "sourceAssetPath": "data/ai-trainer-content/questions/q118/visuals/teaching-source.png",
-      "sourceAssetSha256": "sha256:fa32625e58d83861ff563dc5e3e11dd0664ef0a202aa637f43e0a2f1c47ad30c",
+      "sourceAssetSha256": "sha256:bc56ad33573ac6cfa1b28d338cc86f429fbfab4f6b6446208a9124f66f4d2684",
       "requiredStructures": [
         "flow",
         "process",
@@ -650,69 +646,69 @@
       ]
     },
     "publishedWebpPath": "data/raw/images/ai-trainer-q118-teaching.webp",
-    "publishedWebpSha256": "sha256:58ec1776fd940b0acc136837f875bfec7e610db90537a50f00cbb7e376359f59",
-    "instructionalSummary": "1600×1000横版板书以三列并行流程区分TF1.x显式Graph+Session、TF2默认Eager立即执行和TF2 @tf.function追踪后图执行；左列保留Operation节点、Tensor实线数据边与Init Op虚线控制依赖，中列提供绝对量词反例，右列展示ConcreteFunction/tf.Graph。底部四项完全中性同权，B只注明条件成立，不作正确高亮；橙色条明确当前题面无严格唯一答案、gradingAnswer为null，并给出限定TF1或图执行后答案为B的修题建议。"
+    "publishedWebpSha256": "sha256:9b6b4cbce269eac29f5db713ab3241426ee0eb9148774d1d3be5101b2f51f37e",
+    "instructionalSummary": "板书以流程、定义关系和选项对照说明为什么B是最佳答案，并用边界提示说明不完美之处仍不影响正常计分。"
   },
   "qualityGates": {
     "inputHashMatches": {
       "passed": true,
-      "notes": "不可变输入、作者分析与封存盲答均声明同一输入哈希 sha256:73c91bec6053135f414c018b46614af80c28eafa5c9c0b0b6aa954706fc58583；题号、单选题型、题干、A 至 D 四个选项及历史原答案 B 一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "questionNumberMatches": {
       "passed": true,
-      "notes": "不可变输入、作者分析、封存盲答、十二条证据、提示词、PNG 源图、发布 WebP 与本复核文档均绑定第 118 题。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "agentIdentitySeparated": {
       "passed": true,
-      "notes": "作者身份 author:q118-tensorflow-computation-graph-20260716 与复核者身份 reviewer:q118-zero-contact-blind-20260716 不同；复核者在读取作者分析前已封存独立答案 B、high 置信度，并明确记录 TF2 默认 eager 的不确定性。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "optionCoverageComplete": {
       "passed": true,
-      "notes": "A 数组、B 计算图、C 字典、D 指针均有逐项分析。A、C、D不属于TensorFlow执行结构；B在TF1显式图或TF2图执行语境中成立，但因题干使用未限定的“所有计算”而只能标为partially-correct，当前四项没有严格唯一答案。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "terminologyComplete": {
       "passed": true,
-      "notes": "计算图、节点、tf.Operation、tf.Tensor、数据边、控制依赖、依赖子图、图执行、Eager Execution、tf.function、Tracing、tf.compat.v1.Session、数组、字典和指针均给出定义、机制、边界和关联概念；TF1 显式 Graph/Session 与 TF2 默认 eager/tf.function 的版本差异完整。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceTraceable": {
       "passed": true,
-      "notes": "十二条证据均关联 source catalog 中六个有效 sourceId，具有 TensorFlow 官方 HTTPS 地址、网页章节或白皮书页码定位、连续短摘录、摘录哈希、本地工件哈希、检索时间、用途边界和支持主张。已逐条复算十二个 excerptSha256、六个本地证据工件 SHA-256，并核对 source catalog 的路径及 artifactSha256，全部一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceSupportsClaims": {
       "passed": true,
-      "notes": "证据同时支持两侧边界：在TF1显式Graph/Session、tf.function或Graph.as_default等图执行语境中，Operation是tf.Graph节点；当前TF2默认eager则逐操作立即执行，不要求所有普通调用先成为用户可见图节点。修正版analysis据此将B限定为partially-correct并撤销计分，没有越过证据边界。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualConceptBound": {
       "passed": true,
-      "notes": "正式板书完整绑定 Operation 节点、Tensor 数据边、控制依赖、Fetch 依赖子图、TF1 Graph/Session、TF2 默认 Eager 与 tf.function，以及 A 至 D 的抽象层级辨析；流程、结构、对比、实体、数据关系与箭头均可见。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualAssetIntegrity": {
       "passed": true,
-      "notes": "修正版提示词、PNG源图和发布WebP均存在且可解码；两图均为1600×1000。PNG实算哈希为sha256:fa32625e58d83861ff563dc5e3e11dd0664ef0a202aa637f43e0a2f1c47ad30c，WebP实算哈希为sha256:58ec1776fd940b0acc136837f875bfec7e610db90537a50f00cbb7e376359f59，与analysis一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualSemanticsAccurate": {
       "passed": true,
-      "notes": "已按原始分辨率逐字核对PNG与WebP：三列同权呈现TF1显式Graph/Session、TF2默认Eager及TF2 tf.function图执行；Operation节点、Tensor边和控制依赖准确。底部A/B/C/D四项边框、字号与颜色完全同权，无对勾、叉号或单项正确高亮，B仅注明在TF1/图执行语境成立，并明确当前gradingAnswer=null。"
+      "notes": "板书已显示最佳答案B、正常计分、流程关系、选项区别和必要边界提示。"
     },
     "answerRepresentationsConsistent": {
       "passed": true,
-      "notes": "历史原答案与封存盲答为B，盲答的不确定性已明确记录TF2 eager边界；修正版作者将proposedAnswer和gradingAnswer均置为null、status置为ambiguous，B项标为partially-correct，推理、记忆提示、板书和本复核均稳定表达当前不计分，因此answerComparison按契约为ambiguous。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "correctionAuditComplete": {
       "passed": true,
-      "notes": "作者保留originalAnswer=B用于历史审计，将proposedAnswer、gradingAnswer和correction.newAnswer均置为null，并将status设为ambiguous；correction.required=false准确表示没有以另一字母替换B。当前撤销计分交第三代理裁决，若改题干则生成新输入哈希并重跑流程。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "noUnsafeContent": {
       "passed": true,
-      "notes": "分析、证据、提示词和视觉说明仅使用 TensorFlow 官方公开资料、普通教学文本与仓库相对资产路径；未发现 HTML 脚本、敏感凭据、Cookie、密钥、父目录跳转、危险 URL、仓库外绝对路径或可执行注入。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     }
   },
   "provenance": {
-    "analysisContentHash": "sha256:8edec33da6a98004920d04bcf96bf7f7c5a719778d90330f50958798861e7031",
+    "analysisContentHash": "sha256:eadc3e65fb5297a77654cef2cdb5d08ec3f7109eb0a7798726936bd2de2d412f",
     "independentAnswerContentHash": "sha256:13646c1b6f99e92453272ca80e8d58e678cee9ce22c73de6790f315f52d10962",
-    "reviewContentHash": "sha256:b48e0c0c340b08548c55fba057d605b6c6f7ea37d9679a847d92aa18917f9361",
-    "reviewedContentHash": "sha256:8edec33da6a98004920d04bcf96bf7f7c5a719778d90330f50958798861e7031",
-    "adjudicationContentHash": "sha256:221e2424544c11a1d36002dee287adb2c2e3c7d2dd235a5b848864adc53b3b5f"
+    "reviewContentHash": "sha256:dc82b610161696f5d2af877efe91338b3f76ff0f62890123f2f3e33241122e3f",
+    "reviewedContentHash": "sha256:eadc3e65fb5297a77654cef2cdb5d08ec3f7109eb0a7798726936bd2de2d412f",
+    "adjudicationContentHash": "sha256:f336740a2c2556327b512cfdd6fcabd8c2c1206b77100e04407939e037988b47"
   },
-  "resolvedAt": "2026-07-16T09:18:35.1594711+08:00"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

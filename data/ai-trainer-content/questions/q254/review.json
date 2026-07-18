@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 254,
+  "inputContentHash": "sha256:e169134c610c89868fccb40e4c3618a81dd78a6b7e58e88c90492c1da5103ce2",
+  "authorAgent": "author:q254-ai-definition-boundary",
+  "reviewerAgent": "reviewer:q254-blind-agent",
+  "reviewedContentHash": "sha256:ca5bb04995a419583e97c2ff959ca70adf79c9b9eea1cfce8ee5e37ee829e22b",
+  "independentAnswerDocumentHash": "sha256:d4e42c942eec3809a3fb14ccc54341c63c368f3de67f9ca0cc67787b870719df",
+  "independentAnswer": "A",
+  "authorProposedAnswer": "A",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "作者解析和封存盲答均绑定第254题修正转录后的同一输入哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "A保留‘不能’这一命题差异，B仅补全谓语；题干与四选项均对应原题。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "盲答未读取作者解析并独立选择A，作者与复核身份分离。"},
+    "optionCoverageComplete": {"passed": true, "notes": "A的身份/功能反转、B信息过程、C学科范围和D任务定义均逐项说明。"},
+    "terminologyComplete": {"passed": true, "notes": "AI、人类智能、功能模拟、信息过程、模拟延伸扩展、智能工作、意识和单项超人类能力均有四要素说明。"},
+    "evidenceTraceable": {"passed": true, "notes": "清华出版社两份教材的物理第62页和第22页均有来源、页码、摘录哈希与用途边界。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "教材直接给出‘不是人的智能但能像人思考’，并支持C和D的常见定义。"},
+    "visualConceptBound": {"passed": true, "notes": "能/不能反转、身份功能分层、B/C/D三视角和意识边界均与正文绑定。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "源图sha256:1afc934106cbc3ffb583ce997f75782f44ff9e4afaac9596c133f7e74e5183a5与WebP sha256:394d1ffbc0a468fd023fa217a758fd60257453dc958ce169d79eab01aa645ac4匹配。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "板书没有把功能相似解释为拥有人类意识，且B与C保持不同定义层次。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "原答案、作者答案、盲答、板书和计分答案均为A。"},
+    "correctionAuditComplete": {"passed": true, "notes": "答案未修正；A和B的题面转录修正已在raw sourceText及textCorrectionReason中保留。"},
+    "noUnsafeContent": {"passed": true, "notes": "身份、功能和信息过程均为抽象教学图示，不含真实个人或敏感认知数据。"}
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "A",
+    "reason": "A用‘不能’反转课程原句，是唯一错误项；B、C、D分别属于信息过程、学科范围和智能任务的成立表述。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-18T10:25:00+08:00"
+}

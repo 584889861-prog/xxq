@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 253,
+  "inputContentHash": "sha256:1f7fdabaf76bad11cd05ee9677dc83783f6b25fe2a6c5e08657c97634393aad2",
+  "authorAgent": "author:q253-specialized-ai-boundary",
+  "reviewerAgent": "reviewer:q253-blind-agent",
+  "reviewedContentHash": "sha256:dd9682e731431ed46bf0cb926057e27c9c9ca63c9313031c7da7147e9e7b3f50",
+  "independentAnswerDocumentHash": "sha256:30fe5fcd02f720ced15d38b508955e9609a8852ff195229d23f1f56c0d9180f8",
+  "independentAnswer": "A",
+  "authorProposedAnswer": "A",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "作者解析和封存盲答均绑定第253题同一输入哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "题干、A特定领域、B现实主角、C跨任务迁移和D科幻形象与原题一致。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "盲答在未读取作者解析时独立选择A，作者与复核身份不同。"},
+    "optionCoverageComplete": {"passed": true, "notes": "A至D分别按专用定义、现实影响、AGI迁移和超级智能文化形象解释。"},
+    "terminologyComplete": {"passed": true, "notes": "专用/窄AI、领域、任务受限、AGI、迁移和超级智能均包含定义、机制、边界与关联。"},
+    "evidenceTraceable": {"passed": true, "notes": "NIST第14页、清华教材第64页和白皮书第6页均有来源目录、定位、摘录哈希和用途边界。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "NIST和教材直接支持A，白皮书直接反证B，C/D由定义边界排除。"},
+    "visualConceptBound": {"passed": true, "notes": "任务岛、跨域迁移网络、四选项卡和窄不等于弱均与正文概念绑定。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "源图sha256:993723b5c7f6fd325ceb7645bea2d2300aece1fc9946269f5eed3912502e0039与WebP sha256:5e5602941402a3a9f3574df15b0acf3cf30766c1e7a06b91371ca276eabd7a08匹配。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "板书把A标为专用AI定义，把C归入AGI、D归入科幻/超级智能，并明确窄AI可单项很强。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "原答案、作者答案、盲答、板书和计分答案均为A。"},
+    "correctionAuditComplete": {"passed": true, "notes": "答案未修正，correction.required=false，无需新增答案纠错记录。"},
+    "noUnsafeContent": {"passed": true, "notes": "任务岛与能力网络为合成概念图，不含真实个人、敏感数据或危险操作。"}
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "A",
+    "reason": "A直接命中专用AI的特定领域和任务受限定义；B结论方向错误，C属于AGI迁移能力，D属于科幻或超级智能形象。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-18T10:20:00+08:00"
+}

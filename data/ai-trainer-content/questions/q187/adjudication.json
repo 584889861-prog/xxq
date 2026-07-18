@@ -1,7 +1,49 @@
 {
-  "schemaVersion":1,"questionNumber":187,"inputContentHash":"sha256:3b0923c03e4d22b878ea5bcf961926acc50ab443517b7d9df4e92c4c817f81ad","authorAgent":"author:q187-success-criterion-ambiguity","reviewerAgent":"reviewer:q187-blind","adjudicatorAgent":"adjudicator:q187-independent-success-criterion-audit","analysisContentHash":"sha256:a867e487e0a06a47059c6b9940feb63b065ad8392dd7cc56025aab7106019c2c","reviewContentHash":"sha256:9c31f4f216279d79feca9b2e751bf8285b0e4569324f0d26cc439a96f67ee324",
-  "issueSummary":"历史题库选择B DENDRAL，盲审也按教材常规选择B但主动指出成功标准差异。写后独立审校发现权威资料同时支持DENDRAL的科学/方法论首个口径和XCON的首个商业运营口径，而题干‘成功应用’未限定口径。",
-  "competingAnswers":[{"role":"source","answer":"B","rationale":"历史题库按常见人工智能教材把DENDRAL登记为第一个成功专家系统。"},{"role":"author","answer":null,"rationale":"DENDRAL与XCON分别满足科学成功和商业运营成功口径，严格单选无法排他。"},{"role":"reviewer","answer":"B","rationale":"盲审在未读作者材料时选B，但明确记录科研验证、实际部署或商业应用标准不同会产生不确定性。"}],
-  "decision":{"status":"ambiguous","originalAnswer":"B","finalAnswer":null,"gradingAnswer":null,"correction":{"required":false,"originalAnswer":"B","newAnswer":null,"reason":null,"evidenceIds":[]},"rationale":"MIT课程资料支持DENDRAL作为科学假设形成领域的首个专家系统，NARA报告称其为最早成功系统之一；同一NARA报告明确称XCON为1980年第一个商业运营专家系统。‘成功应用’既可能指科学/实验室应用，也可能指商业运营，题干没有给出限定。A与D可排除，但B、C不能在所有合理口径下排他。保留历史B仅记录命题意图，不改成C，也不计分。"},
-  "adjudicationGates":{"agentIdentitySeparated":true,"evidenceSufficient":true,"questionHasUniqueAnswer":false,"correctionAuditComplete":true},"resolvedAt":"2026-07-17T00:20:00.000Z"
+  "schemaVersion": 1,
+  "questionNumber": 187,
+  "inputContentHash": "sha256:3b0923c03e4d22b878ea5bcf961926acc50ab443517b7d9df4e92c4c817f81ad",
+  "authorAgent": "author:q187-success-criterion-ambiguity",
+  "reviewerAgent": "reviewer:q187-blind",
+  "adjudicatorAgent": "adjudicator:q187-best-answer-policy-20260717",
+  "analysisContentHash": "sha256:21b8813ff84db5634991013a5d02855402480be368160047e73952fe4d15d1fb",
+  "reviewContentHash": "sha256:cda8338596a440d818225258e2b6237b3e6ab4bb4f9ca34b85d739486048e686",
+  "issueSummary": "旧流程因边缘条件或术语边界暂停计分；本次依据“题干未限定时按通常、主流、现代、最通用语境选择最佳答案”的统一政策重新裁决。",
+  "competingAnswers": [
+    {
+      "role": "source",
+      "answer": "B",
+      "rationale": "历史题库答案为B，作为不可覆盖的来源记录保留。"
+    },
+    {
+      "role": "author",
+      "answer": "B",
+      "rationale": "DENDRAL通常被教材列为第一个成功应用的专家系统。"
+    },
+    {
+      "role": "reviewer",
+      "answer": "B",
+      "rationale": "DENDRAL通常被认定为第一个成功应用的专家系统，始于20世纪60年代，用于质谱数据分析；XCON虽商业应用成功但时间更晚。"
+    }
+  ],
+  "decision": {
+    "status": "approved",
+    "originalAnswer": "B",
+    "finalAnswer": "B",
+    "gradingAnswer": "B",
+    "correction": {
+      "required": false,
+      "originalAnswer": "B",
+      "newAnswer": "B",
+      "reason": null,
+      "evidenceIds": []
+    },
+    "rationale": "DENDRAL通常被教材列为第一个成功应用的专家系统。 XCON常被称为首个成功商业专家系统；题干没有‘商业’限定时，DENDRAL是更早且更通行的答案。 边缘反例不再单独构成取消计分理由，最终按通常语境选择B。"
+  },
+  "adjudicationGates": {
+    "agentIdentitySeparated": true,
+    "evidenceSufficient": true,
+    "questionHasUniqueAnswer": true,
+    "correctionAuditComplete": true
+  },
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

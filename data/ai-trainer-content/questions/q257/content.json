@@ -1,0 +1,360 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 257,
+  "inputContentHash": "sha256:f5b8f7063623b59797bd813e39812020d3532c1c11813954b38701dd65b4e188",
+  "authorAgent": "author:q257-automotive-adas",
+  "reviewerAgent": "reviewer:q257-blind-agent",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "B",
+  "authorAnswer": "B",
+  "reviewerAnswer": "B",
+  "finalAnswer": "B",
+  "gradingAnswer": "B",
+  "correction": {
+    "required": false,
+    "originalAnswer": "B",
+    "newAnswer": "B",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "selectionCaveat": "题干中的‘目前’沿用2017年题源语境，不代表2026年的实时市场排名；现代安全评测仍说明辅助驾驶是重要技术方向，但不能把评测协议当成热度排行榜。",
+  "classification": {
+    "chapter": "人工智能行业应用",
+    "knowledgePoint": "汽车人工智能中的驾驶辅助系统",
+    "secondaryChapter": "ADAS感知、决策、控制与安全责任",
+    "difficulty": "中等",
+    "tags": [
+      "汽车人工智能",
+      "ADAS",
+      "驾驶辅助",
+      "传感器融合",
+      "安全后备",
+      "驾驶员监督",
+      "时间语境"
+    ]
+  },
+  "explanation": {
+    "examPoint": "四个选项都能用AI，但作用层不同：营销在销售端、预测维修在售后端、产品优化在研发端，只有驾驶辅助把感知、决策和控制实时接入车辆行驶闭环，因此按题源语境选B。",
+    "reasoningSteps": [
+      "先识别‘最为火热的方向’问的是题源对汽车AI应用方向的判断，而不是问哪些选项能使用大数据或机器学习。",
+      "2017年中国人工智能学会与罗兰贝格白皮书在汽车章节直接写明驾驶辅助系统是汽车人工智能领域当时最为火热的方向，题干与原句高度一致。",
+      "驾驶辅助把摄像头和雷达感知、多传感器融合、目标与车道识别、风险预测、决策规划以及制动转向控制连成实时闭环。",
+      "A整车智能营销主要优化用户洞察、渠道和销售；C预测维修利用状态数据判断部件故障；D数据驱动产品优化用于研发分析和迭代，它们不直接承担行驶中的安全控制。",
+      "现代Euro NCAP仍把驾驶员参与、车辆辅助和安全后备作为辅助驾驶的独立评价维度，说明该方向持续重要。",
+      "因此按通常、最直接的单选口径选择B；同时要记住辅助驾驶不等于完全自动驾驶，驾驶员监督和接管责任仍是安全边界。"
+    ],
+    "terminology": [
+      {
+        "term": "驾驶辅助系统",
+        "definition": "利用环境感知、风险判断和车辆控制帮助驾驶员完成部分驾驶任务或降低事故风险的系统。",
+        "mechanism": "传感器采集道路和车辆状态，经融合、识别、预测与规划后输出加速、制动、转向或告警。",
+        "boundary": "辅助系统不是无条件完全自动驾驶，驾驶员必须按系统设计保持监督并能接管。",
+        "relatedConcepts": [
+          "ADAS",
+          "ACC",
+          "LKA",
+          "AEB"
+        ]
+      },
+      {
+        "term": "多传感器融合",
+        "definition": "把摄像头、毫米波雷达、超声波、定位和车辆状态等多源信息组合成统一环境表示。",
+        "mechanism": "系统对齐时间与坐标，估计目标位置、速度、类别和置信度，以弥补单一传感器局限。",
+        "boundary": "融合能提高鲁棒性但不能消除遮挡、恶劣天气、标定错误和未知场景风险。",
+        "relatedConcepts": [
+          "摄像头",
+          "毫米波雷达",
+          "目标检测",
+          "状态估计"
+        ]
+      },
+      {
+        "term": "ACC",
+        "definition": "自适应巡航控制，根据前车距离和设定速度自动调节纵向加减速。",
+        "mechanism": "雷达或摄像头估计相对距离和速度，控制器计算期望加速度并驱动油门或制动。",
+        "boundary": "ACC主要负责纵向辅助，不能替代驾驶员对全部道路环境的观察和操控。",
+        "relatedConcepts": [
+          "纵向控制",
+          "跟车距离",
+          "巡航",
+          "制动"
+        ]
+      },
+      {
+        "term": "LKA",
+        "definition": "车道保持辅助，通过识别车道边界并施加转向辅助，使车辆保持在车道内。",
+        "mechanism": "视觉模型估计车道线和车辆横向偏差，控制器计算修正转角。",
+        "boundary": "车道线模糊、施工改道或恶劣天气会降低可靠性，驾驶员仍需持续监督。",
+        "relatedConcepts": [
+          "横向控制",
+          "车道识别",
+          "转向辅助",
+          "车道偏离"
+        ]
+      },
+      {
+        "term": "AEB",
+        "definition": "自动紧急制动，在检测到高碰撞风险且驾驶员未及时响应时自动施加制动。",
+        "mechanism": "系统根据目标轨迹、相对速度和碰撞时间评估风险，分级告警并触发制动。",
+        "boundary": "AEB受探测范围、路面条件和目标类型限制，不能保证避免所有碰撞。",
+        "relatedConcepts": [
+          "碰撞时间",
+          "风险预测",
+          "紧急制动",
+          "安全后备"
+        ]
+      },
+      {
+        "term": "驾驶员监测",
+        "definition": "利用摄像头或方向盘状态等信息评估驾驶员注意力、疲劳和接管准备度。",
+        "mechanism": "系统分析视线、头部姿态、眼睑、手部或操控信号，并在分心或无响应时提示或降级。",
+        "boundary": "监测结果存在误差，且不能把系统安全责任简单转移给驾驶员或算法任何一方。",
+        "relatedConcepts": [
+          "DSM",
+          "注意力",
+          "接管提示",
+          "人机交互"
+        ]
+      },
+      {
+        "term": "安全后备",
+        "definition": "当主辅助功能失效、驾驶员无响应或环境超出能力边界时降低风险的备用机制。",
+        "mechanism": "系统通过冗余传感、故障检测、功能降级、最小风险动作和明确告警限制故障后果。",
+        "boundary": "安全后备降低风险而非创造绝对安全，也不能扩大系统获准使用的设计运行范围。",
+        "relatedConcepts": [
+          "故障降级",
+          "最小风险状态",
+          "冗余",
+          "接管"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "整车智能营销利用用户和渠道数据改善销售运营，属于营销层应用，不直接进入车辆实时驾驶安全闭环。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "correct",
+        "reason": "驾驶辅助把感知、预测、决策和控制集成在行驶过程，且题源白皮书直接称其为当时最火热的汽车AI方向。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "零部件预测维修根据状态和故障数据安排维护，属于售后运维层，不是题源所指的驾驶实时热点。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "AI和大数据驱动产品优化是研发工程方法，可提升设计迭代，但不直接承担道路上的实时辅助驾驶。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "自动驾驶分级",
+      "环境感知",
+      "传感器融合",
+      "目标预测",
+      "路径规划",
+      "车辆控制",
+      "功能安全",
+      "驾驶员监测"
+    ],
+    "commonPitfalls": [
+      "因为A、C、D也真实使用AI，就误以为题目没有唯一答案；单选要比较哪个最直接命中题源判断。",
+      "忽略‘目前’的来源时间，把2017年的报告结论说成2026实时市场排名。",
+      "把驾驶辅助等同于完全自动驾驶，忽略驾驶员监督、接管与系统能力边界。",
+      "只记ACC、LKA等产品名，不理解感知—预测—决策—控制的技术链。",
+      "把Euro NCAP安全评测强度直接当成市场投资或商业热度数据。"
+    ],
+    "memoryAid": "营销管卖、维修管养、优化管研；ADAS直接管行驶中的感知、判断和控制。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q257-evidence-01",
+      "sourceId": "caai-automotive-ai-q257",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://dl.caai.cn/storage/file/20210621/2d808ea99f61e5e3f9d72c12423dea4c.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 24,
+        "sectionTitle": "汽车行业人工智能应用·驾驶辅助"
+      },
+      "excerpt": "驾驶辅助系统是汽车人工智能领域目前最为火热的方向。",
+      "excerptSha256": "sha256:259588b00b2c8ad31c7d100753bcd5e2f46698392e731edc5c15640bd61d1d20",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T10:55:00+08:00",
+      "usageBoundary": "用于还原第257题的直接题源和B答案；句中的‘目前’限定于2017年报告语境，不外推为2026实时排名。",
+      "supportsClaims": [
+        "B是题源直接答案",
+        "驾驶辅助是该报告当时强调的汽车AI热点"
+      ]
+    },
+    {
+      "evidenceId": "q257-evidence-02",
+      "sourceId": "euroncap-assisted-driving-q257",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.euroncap.com/media/85831/euro-ncap-protocol-assisted-driving-v10.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 8,
+        "sectionTitle": "Assisted Driving Assessment"
+      },
+      "excerpt": "Given the importance of the technology, its potential safety benefits, but also its associated risks, a penalty/rewards approach is introduced for cars that offer assisted driving systems, whether fitted as an option or standard.",
+      "excerptSha256": "sha256:0074504e4de3b2f00bb531259220804282370d71ccaad1dd412adbeefe9803df",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T10:55:00+08:00",
+      "usageBoundary": "用于说明现代安全评测仍高度重视辅助驾驶技术及其收益和风险；协议不是全球汽车AI市场热度排名。",
+      "supportsClaims": [
+        "辅助驾驶仍是重要安全技术方向",
+        "收益与风险必须同时评价"
+      ]
+    },
+    {
+      "evidenceId": "q257-evidence-03",
+      "sourceId": "euroncap-assisted-driving-q257",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://www.euroncap.com/media/85831/euro-ncap-protocol-assisted-driving-v10.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 11,
+        "sectionTitle": "System Overview and Driver Information"
+      },
+      "excerpt": "It shall be clear to any potential driver that the system is an assistance system only and that driver oversight is always required.",
+      "excerptSha256": "sha256:0b0652ae0558d2e2ba7e3899a7f5cd108a6585c424ca4e74b5976972be3ed604",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T10:55:00+08:00",
+      "usageBoundary": "用于说明辅助驾驶与完全自动驾驶的责任边界，不用于否定系统可以自动执行部分纵向或横向控制。",
+      "supportsClaims": [
+        "辅助驾驶要求驾驶员监督",
+        "辅助不等于完全自动驾驶"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "ADAS技术闭环",
+        "teachingPurpose": "理解B为何直接进入车辆核心运行。",
+        "visualElement": "摄像头和雷达经融合、识别、预测、规划、控制到驾驶员监督的箭头链。"
+      },
+      {
+        "concept": "四选项应用层级",
+        "teachingPurpose": "区分都能使用AI但作用位置不同。",
+        "visualElement": "研发、制造、营销、驾驶、售后生命周期轴及A至D定位卡。"
+      },
+      {
+        "concept": "题源与现代时间边界",
+        "teachingPurpose": "既还原答案又避免过时绝对化。",
+        "visualElement": "2017题源语境与2025现代核验两张时间卡。"
+      },
+      {
+        "concept": "能力与责任边界",
+        "teachingPurpose": "避免把辅助驾驶误解为完全自动。",
+        "visualElement": "感知失效、传感器遮挡、驾驶员分心连接安全后备、状态提示和驾驶员接管。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://dl.caai.cn/storage/file/20210621/2d808ea99f61e5e3f9d72c12423dea4c.pdf",
+          "decision": "rejected",
+          "reason": "白皮书原页能证明答案，但没有把实时技术闭环、四个生命周期位置和现代责任边界合并展示。"
+        },
+        {
+          "sourceUrl": "https://www.euroncap.com/media/85831/euro-ncap-protocol-assisted-driving-v10.pdf",
+          "decision": "rejected",
+          "reason": "协议图表用于评分，不适合直接充当中文四选项教学板书。"
+        }
+      ],
+      "rejectionSummary": "权威白皮书承担题源结论，现代评测协议承担安全边界，生成板书把技术闭环、应用层级、时间轴和接管责任整合。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q257/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q257/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:bfe1513d6336c8de3afb9ec9c1f0f47363b29ca31b76fd180cef3fc35d45b795",
+      "requiredStructures": [
+        "flow",
+        "hierarchy",
+        "comparison",
+        "process",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q257-teaching.webp",
+    "publishedWebpSha256": "sha256:a84cfb471e61602931054b288cf2178d5a230c73d3124b7ae101ed41be73fe3a",
+    "instructionalSummary": "用ADAS实时技术闭环与汽车生命周期对照解释B，并用2017—2025时间轴和驾驶员接管回路标明结论边界。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "作者解析与封存盲答绑定第257题同一输入哈希。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "题干与A营销、B驾驶辅助、C预测维修、D产品优化四项均和原题一致。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "盲答未读取作者解析，作者与复核身份不同且独立选择B。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A至D分别按销售运营、实时驾驶、售后运维和研发工程层解释。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "ADAS、传感器融合、ACC、LKA、AEB、驾驶员监测和安全后备均包含定义、机制、边界与关联。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "2017白皮书第24页与2025 Euro NCAP第8、11页均有来源目录、定位、摘录哈希和用途边界。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "白皮书逐字支持B，Euro NCAP支持现代重要性及辅助而非完全自动的监督边界。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "ADAS技术闭环、生命周期选项层级、时间轴和责任边界均绑定正文。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "源图sha256:bfe1513d6336c8de3afb9ec9c1f0f47363b29ca31b76fd180cef3fc35d45b795与WebP sha256:a84cfb471e61602931054b288cf2178d5a230c73d3124b7ae101ed41be73fe3a匹配。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "板书准确呈现感知—融合—预测—规划—控制，并把驾驶员监督画成安全与接管回路而非完全自动。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "原答案、作者答案、盲答、板书和计分答案均为B。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "答案未修正；2017‘目前’的时间边界已通过selectionCaveat披露。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "合成汽车技术板书不含真实个人、敏感数据或可执行危险驾驶指令。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:88e7a683f691b803ffdadbfa04405d9c65519acdec89bdec2c4f8a67e7d3f7cd",
+    "independentAnswerContentHash": "sha256:0905410302a860a2b4dcb7bf15640f47b975158a79c23a0509e42d7e55d804c9",
+    "reviewContentHash": "sha256:dbe80bf63a59b0784eb44e1ceec0649d736a7143b939761fe0d5ae3006a48b23",
+    "reviewedContentHash": "sha256:88e7a683f691b803ffdadbfa04405d9c65519acdec89bdec2c4f8a67e7d3f7cd",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-18T12:35:00+08:00"
+}

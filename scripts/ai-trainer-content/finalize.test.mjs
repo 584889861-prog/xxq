@@ -291,6 +291,21 @@ test('projects an adjudicated answer correction with complete provenance', async
   assert.equal(contentDocument.resolvedAt, adjudicationDocument.resolvedAt);
 });
 
+test('projects a best-answer caveat without changing a confirmed grading answer', async () => {
+  const workflow = await createApprovedWorkflow();
+  workflow.analysisDocument.answerDecision.selectionCaveat = '按通常教材口径选择 B，特殊实现只作为边界提示。';
+  recomputeReviewHashes(workflow);
+
+  const contentDocument = finalizeWorkflow(workflow);
+
+  assert.equal(contentDocument.status, 'approved');
+  assert.equal(contentDocument.gradingAnswer, 'B');
+  assert.equal(
+    contentDocument.selectionCaveat,
+    '按通常教材口径选择 B，特殊实现只作为边界提示。',
+  );
+});
+
 test('projects an adjudicated ambiguous question without a grading answer', async () => {
   const workflow = await createApprovedWorkflow();
   Object.assign(workflow.analysisDocument.answerDecision, {

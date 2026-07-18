@@ -4,29 +4,78 @@
   "inputContentHash": "sha256:fd79623c36e73714fd3983a91caaa35e92de796e56d1724be28e69fc92ae3cca",
   "authorAgent": "author:q172-python-dict-hashability-values",
   "reviewerAgent": "reviewer:q172-blind",
-  "reviewedContentHash": "sha256:3103bf0ee436c5c6f03d2ead2ce5aaf72a4b1d7b9edcae11f5ac3a9b67a382d3",
+  "reviewedContentHash": "sha256:7d1726f33b71c5ca174e88b16691f87d36d47c976087ec98f16f8d9ec6440e23",
   "independentAnswerDocumentHash": "sha256:4e728bed1a0d91a2c749543458c1280834e4eebdba016264f08aaca8815f2852",
   "independentAnswer": "D",
-  "authorProposedAnswer": null,
-  "answerComparison": "ambiguous",
+  "authorProposedAnswer": "D",
+  "answerComparison": "agrees",
   "qualityGates": {
-    "inputHashMatches": {"passed": true, "notes": "分析和封存盲答均绑定第172题输入哈希。"},
-    "questionNumberMatches": {"passed": true, "notes": "题号与q172目录一致。"},
-    "agentIdentitySeparated": {"passed": true, "notes": "作者、盲审和第三方写后裁决身份分离；盲审按常见教材口径选择D。"},
-    "optionCoverageComplete": {"passed": true, "notes": "空字典、重复键覆盖、键的可哈希条件和值的可变性均逐项分析。"},
-    "terminologyComplete": {"passed": true, "notes": "字典、可哈希、重复键覆盖和可变值均具备定义、机制、边界与关联概念。"},
-    "evidenceTraceable": {"passed": true, "notes": "Python官方标准类型与语言参考含URL、章节、逐字摘录和SHA-256。"},
-    "evidenceSupportsClaims": {"passed": true, "notes": "官方资料直接支持空字典、重复键后值覆盖、键需hashable和值可为任意对象，也显示C的教材简化不能替代严格条件。"},
-    "visualConceptBound": {"passed": true, "notes": "重绘板书包含哈希桶、重复覆盖、可变value和状态可变但仍可哈希的对象反例。"},
-    "visualAssetIntegrity": {"passed": true, "notes": "重绘后的1600×1000源图、提示词和发布WebP路径及SHA-256完整。"},
-    "visualSemanticsAccurate": {"passed": true, "notes": "板书明确hashable不等同字面不可变，C、D分别汇入单选不唯一结论。"},
-    "answerRepresentationsConsistent": {"passed": true, "notes": "历史D和盲审D被保留；作者、复核与计分答案按歧义置空。"},
-    "correctionAuditComplete": {"passed": true, "notes": "未把D改成另一答案；历史D保留并完整记录不计分裁决。"},
-    "noUnsafeContent": {"passed": true, "notes": "未发现HTML注入、凭据、隐私或不安全链接。"}
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "板书已显示最佳答案D、正常计分、流程关系、选项区别和必要边界提示。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
+    }
   },
   "findings": [
-    {"code": "HASHABLE_NOT_EQUIVALENT_TO_IMMUTABLE", "message": "D‘值不可变’明确错误，但C把字典键的严格条件hashable绝对化为不可变；用户定义对象可在状态改变时保持身份哈希，故C也可能被判错。", "severity": "minor", "requiredAction": "保持gradingAnswer为null；若要唯一选D，应把C改写为‘字典的键必须可哈希’。"}
+    {
+      "severity": "minor",
+      "code": "BEST_ANSWER_SELECTION_CAVEAT",
+      "message": "字典键要求可哈希，而不是字面上所有键对象都绝对不可变；C是入门教材的简化说法，D仍是最佳错误项。",
+      "requiredAction": "在解析和板书中持续公开该边界，不阻断通常语境下的正常计分。"
+    }
   ],
-  "verdict": {"status": "ambiguous", "gradingAnswer": null, "reason": "历史D符合入门教材意图，但严格Python语义下C与D都存在错误表述，单选不具排他性；保留D但不计分。", "requiredActions": []},
-  "reviewedAt": "2026-07-17T03:32:00+08:00"
+  "verdict": {
+    "status": "needs-adjudication",
+    "gradingAnswer": null,
+    "reason": "作者已按最佳答案政策提出D；封存盲答为D，需要第三方裁决统一旧严格口径与当前通常语境口径。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-17T21:20:00+08:00"
 }

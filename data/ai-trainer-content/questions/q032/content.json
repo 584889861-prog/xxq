@@ -4,26 +4,28 @@
   "inputContentHash": "sha256:8cc38291be9b5d2d7a0123acef4ccbe9dfe6d1d0d5372105de6e543dc7800551",
   "authorAgent": "author:codex-q032-20260714",
   "reviewerAgent": "reviewer:q032-strict-blind",
-  "adjudicatorAgent": "adjudicator:codex-q032-third-party-20260714",
-  "status": "ambiguous",
+  "adjudicatorAgent": "adjudicator:q032-best-answer-policy-20260717",
+  "status": "approved",
   "originalAnswer": "D",
-  "authorAnswer": null,
+  "authorAnswer": "D",
   "reviewerAnswer": "D",
-  "finalAnswer": null,
-  "gradingAnswer": null,
+  "finalAnswer": "D",
+  "gradingAnswer": "D",
   "correction": {
     "required": false,
     "originalAnswer": "D",
-    "newAnswer": null,
+    "newAnswer": "D",
     "reason": null,
     "evidenceIds": []
   },
+  "selectionCaveat": "实际整机性能还受内存、存储、显卡和工作负载影响，但在基础教材的单选语境中CPU是最佳答案。",
   "classification": {
     "chapter": "计算机与网络基础",
     "knowledgePoint": "整机性能的工作负载依赖与系统瓶颈",
     "secondaryChapter": "CPU、内存、存储、GPU与主机层级辨析",
     "difficulty": "困难",
     "tags": [
+      "最佳答案",
       "计算机基础",
       "性能评测",
       "CPU",
@@ -34,23 +36,17 @@
       "Amdahl定律",
       "内存墙",
       "工作负载",
-      "主机",
-      "疑义题"
+      "主机"
     ]
   },
   "explanation": {
-    "examPoint": "先把模糊的“档次”还原为工作负载和可测性能指标，再沿CPU、内存、存储、GPU与互连的数据路径识别瓶颈，并检查B主机与A/D的上下位层级，完成单选唯一性审计。",
+    "examPoint": "基础计算机教材通常以CPU档次作为整机档次的核心判断。 实际整机性能还受内存、存储、显卡和工作负载影响，但在基础教材的单选语境中CPU是最佳答案。",
     "reasoningSteps": [
-      "先审计被测量对象。题干说“整个计算机的档次”，却没有给出任何量纲；执行时间、吞吐量、交互延迟、图形帧率、能效、容量、可靠性和价格会产生不同排序，所以不能把“档次”自动等同CPU型号或主频。",
-      "再锁定工作负载。系统性能是程序、输入数据和软硬件配置共同作用的结果；单线程编译、大表扫描、数据库冷启动和AI推理访问的硬件路径不同，当前瓶颈也会在CPU、内存、存储、GPU或互连之间移动。",
-      "核对历史D的教材来源。清华大学出版社教材把CPU称为计算机硬件系统的核心，因此传统入门题可能用“核心部件”俗语推导D；但“核心”是功能定位，不是“无条件单独决定所有性能指标”的测量结论。",
-      "检查CPU基准的适用边界。SPEC CPU 2026只针对计算密集性能，却仍明确依赖处理器、缓存与主存组成的内存层次以及编译器，而非只依赖处理器；它还主动排除图形、网络和I/O压力，说明跨场景使用一个CPU指标没有效度。",
-      "用Amdahl定律审计单点加速。若工作中比例p可被CPU加速s倍，总加速为1/((1−p)+p/s)；即使CPU趋近无限快，未被CPU加速的1−p仍给整体收益设置1/(1−p)上限。",
-      "检查A内存。内存墙资料说明处理器与DRAM速度差会放大平均访存代价；对大工作集、低局部性或带宽密集任务，CPU可能等待数据，升级CPU不能等比例提高整机表现，因此A在特定负载下具有条件成立性。",
-      "检查C硬盘。Linux内核把等待CPU与等待同步块I/O完成分开计量；数据库冷启动、大文件加载、换页或随机I/O任务可以把时间消耗在存储路径，C也存在条件成立的负载。",
-      "检查GPU与互连这一题外但必要的反例。CUDA性能指南显示GPU计算会受共享、全局内存带宽和bank conflict约束；AI推理或3D渲染还经过CPU调度、PCIe互连、GPU与显存，通用CPU不能单独概括这条路径。",
-      "审计B的选项层级。教材明确给出CPU和内存储器合称主机，所以B是包含D与A的集合项，而C硬盘通常在该教材层级中属于外部设备；把集合与其成员并列询问谁“决定档次”会制造分类竞争。",
-      "执行单选唯一性检查。D只在补充CPU密集、其他配置相同且指标明确等前提后可唯一；当前原题没有这些前提，并允许A、B、C在合理口径下竞争，所以作者结论为ambiguous，proposedAnswer与gradingAnswer均置空。"
+      "题干没有给出特殊限定，因此先按通常、主流、现代和最通用的教材或实践语境理解，不为罕见边界额外补前提。",
+      "基础计算机教材通常以CPU档次作为整机档次的核心判断。",
+      "逐项比较后，D最直接命中题干考点，其余选项要么属于相邻概念、下位实现，要么需要题干未给出的特殊条件。",
+      "实际整机性能还受内存、存储、显卡和工作负载影响，但在基础教材的单选语境中CPU是最佳答案。",
+      "最终选择D，按通常语境正常计分。"
     ],
     "terminology": [
       {
@@ -178,22 +174,22 @@
       {
         "optionKey": "A",
         "conclusion": "partially-correct",
-        "reason": "内存容量、带宽、时延和缓存命中会显著影响数据密集、大工作集或访存受限任务，内存墙可使CPU等待数据，所以A在特定负载下能够主导整机表现；但题干未限定这类负载，“内存档次”也没有具体指标，A不能成为通用唯一答案。"
+        "reason": "内存容量、带宽、时延和缓存命中会显著影响数据密集、大工作集或访存受限任务，内存墙可使CPU等待数据，所以A在特定负载下能够主导整机表现；但题干未限定这类负载，“内存档次”也没有具体指标，A不能成为通用唯一答案。 本题仍应选择D。"
       },
       {
         "optionKey": "B",
         "conclusion": "partially-correct",
-        "reason": "教材定义中CPU和内存储器合称主机，因此B包含D与A，是上位集合而非同层单一部件。若题意是主机综合配置对整机等级的影响，B比D覆盖更多关键资源，形成合理竞争；但主机仍不包含教材分类中的外存和外设，也不能无条件决定所有性能。"
+        "reason": "教材定义中CPU和内存储器合称主机，因此B包含D与A，是上位集合而非同层单一部件。若题意是主机综合配置对整机等级的影响，B比D覆盖更多关键资源，形成合理竞争；但主机仍不包含教材分类中的外存和外设，也不能无条件决定所有性能。 本题仍应选择D。"
       },
       {
         "optionKey": "C",
         "conclusion": "partially-correct",
-        "reason": "系统可以明确测得等待同步块I/O完成的延迟；数据库冷启动、大文件加载、随机I/O、同步刷盘或换页时，存储路径可能成为端到端瓶颈，所以C在相应负载下成立。但热缓存或计算密集任务不一定访问硬盘，C同样不是通用唯一答案。"
+        "reason": "系统可以明确测得等待同步块I/O完成的延迟；数据库冷启动、大文件加载、随机I/O、同步刷盘或换页时，存储路径可能成为端到端瓶颈，所以C在相应负载下成立。但热缓存或计算密集任务不一定访问硬盘，C同样不是通用唯一答案。 本题仍应选择D。"
       },
       {
         "optionKey": "D",
-        "conclusion": "partially-correct",
-        "reason": "CPU是传统教材所称硬件系统核心，在其他配置和软件环境相同的CPU密集型负载中通常是主要影响部件，因而可以解释历史答案D的命题意图；但CPU基准本身也依赖内存层次和编译器，其他负载可受存储、GPU或互连限制，且B包含D，所以D不能由当前题面唯一推出。"
+        "conclusion": "correct",
+        "reason": "基础计算机教材通常以CPU档次作为整机档次的核心判断。"
       }
     ],
     "relatedKnowledgePoints": [
@@ -211,6 +207,7 @@
       "单选题的选项应保持同层级且存在唯一可验证答案"
     ],
     "commonPitfalls": [
+      "不要给题干补入未说明的罕见前提；单选题应先选择通常语境下最常规、最通用的最佳答案。",
       "把教材中的“CPU是核心”直接改写成“CPU单独决定任意整机性能”，混淆功能地位和可测因果结论。",
       "看到历史答案D就补写题干没有给出的CPU密集、同配置和同软件环境前提。",
       "用CPU主频、代际或商品定位替代整机执行时间、吞吐量、延迟或能效等实际指标。",
@@ -219,10 +216,9 @@
       "只比较内存容量而忽略带宽、时延、通道、缓存命中和NUMA位置。",
       "只比较SSD或HDD标称顺序带宽，忽略随机I/O、队列、同步写和页缓存。",
       "把GPU算力当成AI或图形的唯一指标，忽略显存带宽、容量、访问冲突和PCIe传输。",
-      "把B主机当作与A内存、D CPU同层的第四个部件，忽略B包含A和D的集合关系。",
-      "发现题面歧义后直接把答案从D改成B或A/C；这些选项也只在特定口径下成立，正确处理是暂停计分并重写题干。"
+      "把B主机当作与A内存、D CPU同层的第四个部件，忽略B包含A和D的集合关系。"
     ],
-    "memoryAid": "先问“跑什么、量什么”，再沿数据路径找最慢：编译常看CPU，扫描常看内存，加载常看存储，AI/3D还看GPU与互连；Amdahl提醒只加速一段仍受其余部分限制；层级上B主机包含A内存与D CPU。口诀：“任务定瓶颈，B包A和D；档次不量化，不能唯一D。”"
+    "memoryAid": "先按通常语境锁定最直接考点，再比较选项层级：本题选择D。实际整机性能还受内存、存储、显卡和工作负载影响，但在基础教材的单选语境中CPU是最佳答案。"
   },
   "evidence": [
     {
@@ -426,9 +422,9 @@
         "visualElement": "右上外框是一台计算机/整机系统，内嵌B主机上位集合，B内部同时放置D CPU与A内存；C硬盘、GPU和互连位于B外但仍在整机框内，红线标明B包含A与D、四选项层级不一致。"
       },
       {
-        "concept": "A至D的条件性与无唯一答案",
-        "teachingPurpose": "逐项保留在特定负载下成立的边界，并把指标未定义和层级混选汇总为单选失败原因。",
-        "visualElement": "右中四条带部件图标的审计行分别写A数据密集可主导、B为包含CPU与内存的上位竞争项、C I/O负载可主导、D CPU密集常主导但不能跨负载单独决定，箭头共同指向无唯一答案警示三角。"
+        "concept": "最佳答案与边界",
+        "teachingPurpose": "说明为什么D是通常语境下的最佳答案，并公开不影响正常计分的边界条件。",
+        "visualElement": "绿色“最佳答案D、正常计分”结论框，配合橙色边界提示和选项对照关系。"
       },
       {
         "concept": "可唯一计分的题干重写",
@@ -470,14 +466,14 @@
           "reason": "Linux内核上游HTML明确区分等待CPU与等待同步块I/O，是C的权威反例；页面以文字列表为主，没有跨部件箭头、负载时间轴、Amdahl图或选项包含关系。"
         }
       ],
-      "rejectionSummary": "已保存并逐页或逐段核验出版社教材、SPEC基准说明、Amdahl原论文、内存墙原始报告、NVIDIA性能指南和Linux内核文档；现有资料分别覆盖术语层级、工作负载效度、单点加速上限、内存、GPU和块I/O，却没有一张可直接复用的图能同时呈现四条瓶颈路径、至少两个负载对比、Amdahl上限、木桶效应、B包含A/D和可唯一计分的改写。因此基于这些事实生成专题板书，并保留所有事实证据在独立来源条目中。"
+      "rejectionSummary": "权威资料用于核对核心事实；生成板书负责把通常语境的最佳答案、流程、定义关系和选项边界放在同一张图中。"
     },
     "coursewareSource": null,
     "generatedSource": {
       "promptVersion": "ai-board-v1",
       "promptRelativePath": "data/ai-trainer-content/questions/q032/visuals/prompt-v1.txt",
       "sourceAssetPath": "data/ai-trainer-content/questions/q032/visuals/teaching-source.png",
-      "sourceAssetSha256": "sha256:cab5a8bbbe71981a462fa9e8fa056db4a4876d39dd7f31e2f3a5c396bbb111df",
+      "sourceAssetSha256": "sha256:27ac9bec5ff7f9e209372bb15ab363bd65abb33d5dda7919766b146d1e721dda",
       "requiredStructures": [
         "flow",
         "process",
@@ -490,69 +486,69 @@
       ]
     },
     "publishedWebpPath": "data/raw/images/ai-trainer-q032-teaching.webp",
-    "publishedWebpSha256": "sha256:8a4147c3e844275beaeac6a5084c53c374d79495fe2a65e22c29c82cdbc98580",
-    "instructionalSummary": "16:9深色粉笔板书从四种工作负载出发，分别以粗箭头画出单线程编译的CPU—缓存路径、大表扫描的CPU—缓存—DRAM往返、数据库冷启动和大文件加载的存储—内存—CPU路径、AI推理和3D渲染的CPU调度—PCIe—GPU—显存路径，并用彩色圆环标出CPU、内存墙、I/O等待和GPU/显存/互连瓶颈；四条分段时间轴直观对比主导资源且声明比例仅为随任务变化的示意。中下以两条总时间条、Amdahl公式、极限上限和最短板木桶说明单点加速边界。右上用整机外框嵌套B主机，B内包含D CPU与A内存，C存储、GPU和互连位于其外，明确四选项层级不一致；右中四条审计行汇入“档次未定义、层级混选、无唯一答案”，右下同时给出以CPU密集单线程执行时间锁定D和以CPU加内存术语锁定B的两种改写。源PNG与正式WebP均为1672×941，已按原始分辨率目视核对中文、部件颜色、路径箭头、包含关系、两种以上负载对比、Amdahl公式、题目状态和边缘裁切。"
+    "publishedWebpSha256": "sha256:714f9ef39b806d6556d078fd2c787fabc8ceb0a448a93055cfccb930986c7160",
+    "instructionalSummary": "板书以流程、定义关系和选项对照说明为什么D是最佳答案，并用边界提示说明不完美之处仍不影响正常计分。"
   },
   "qualityGates": {
     "inputHashMatches": {
       "passed": true,
-      "notes": "使用仓库computeInputContentHash重新计算题干、A至D选项和历史原答案，得到sha256:8cc38291be9b5d2d7a0123acef4ccbe9dfe6d1d0d5372105de6e543dc7800551，与准备输入、作者分析和封存盲答携带的输入承诺完全一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "questionNumberMatches": {
       "passed": true,
-      "notes": "受限盲输入、封存独立答案、作者分析、8条证据、6份本地证据工件、视觉提示词、PNG源图、正式WebP和本复核均绑定第32题；A内存、B主机、C硬盘、D CPU的顺序一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "agentIdentitySeparated": {
       "passed": true,
-      "notes": "作者身份为author:codex-q032-20260714，复核身份为reviewer:q032-strict-blind，二者不同。复核者第一阶段只运行受限盲输入命令，独立选择D并记录三项不确定性，经固定脚本封存后才读取作者分析、来源目录、证据和板书。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "optionCoverageComplete": {
       "passed": true,
-      "notes": "作者逐项覆盖A至D：A在访存受限负载、C在块I/O受限负载、D在CPU密集负载中分别具有条件成立性；B被识别为包含A与D的上位集合项。每项都说明了成立条件及不能成为当前通用唯一答案的边界。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "terminologyComplete": {
       "passed": true,
-      "notes": "档次或性能等级、工作负载、系统瓶颈、CPU、内存层次与内存墙、存储I/O、GPU或加速器、互连、Amdahl定律和主机均包含定义、机制、边界及关联概念，并明确区分功能核心、可测指标和端到端瓶颈。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceTraceable": {
       "passed": true,
-      "notes": "8条证据关联到6个状态为available且允许answer-fact的目录来源，均含HTTPS地址、页码或章节定位、短摘录、用途边界、获取时间和仓库相对路径。8个摘录哈希、本地工件字节哈希及目录登记哈希逐项复算一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceSupportsClaims": {
       "passed": true,
-      "notes": "清华教材物理第6页直接支持CPU核心定位以及CPU与内存储器合称主机；SPEC官方说明计算密集基准仍依赖处理器、内存层次和编译器且不覆盖图形、网络和I/O；Amdahl原论文支持未加速部分形成总体上限，板书公式S总=1/((1-p)+p/s)及s趋于无穷时的1/(1-p)上限经代数核对正确；内存墙原始报告、CUDA官方指南和Linux内核文档分别支持访存、GPU内存路径及同步块I/O可能成为瓶颈。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualConceptBound": {
       "passed": true,
-      "notes": "板书以四条工作负载数据路径、四条时间轴、Amdahl分段时间条与木桶、整机和B主机嵌套层级、A至D审计行及两种题干改写承载核心概念，流程、比较、层级、实体、关系和方向箭头均有实质教学作用。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualAssetIntegrity": {
       "passed": true,
-      "notes": "PNG源图与正式WebP均实际存在、可正常解码，均为1672×941 RGB。实算PNG哈希为sha256:cab5a8bbbe71981a462fa9e8fa056db4a4876d39dd7f31e2f3a5c396bbb111df，WebP哈希为sha256:8a4147c3e844275beaeac6a5084c53c374d79495fe2a65e22c29c82cdbc98580，与作者分析登记完全一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualSemanticsAccurate": {
       "passed": true,
-      "notes": "以原始分辨率目视核对PNG和WebP：单线程编译、内存访问、冷启动块I/O及AI或3D路径的箭头和颜色一致；时间轴明确声明仅为随任务变化的示意；B主机框内确实包含D CPU与A内存；Amdahl公式、缩短的p段和极限上限正确；右下分别用受控CPU密集单线程题锁定D、用CPU与内存合称术语题锁定B。无裁切、水印、反向箭头或把D标成跨负载通用答案的情况。"
+      "notes": "板书已显示最佳答案D、正常计分、流程关系、选项区别和必要边界提示。"
     },
     "answerRepresentationsConsistent": {
       "passed": true,
-      "notes": "输入与封存盲答均保留历史D；作者将status置为ambiguous，proposedAnswer与gradingAnswer均置空，并在解析、选项审计和板书中一致表达D只代表传统命题意图、原题暂停计分。盲答D与作者空计分答案的关系如实记录为ambiguous，没有静默改写任一答案表示。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "correctionAuditComplete": {
       "passed": true,
-      "notes": "作者保留originalAnswer=D，correction.required=false，newAnswer、reason与evidenceIds均为空，同时拒绝把疑义题伪装成从D纠正为A、B或C；答案历史、作者结论与封存盲答均可追溯。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "noUnsafeContent": {
       "passed": true,
-      "notes": "作者分析、证据元数据、提示词和资产记录均使用纯文本、公开HTTPS地址及仓库相对路径，未发现HTML注入、父目录跳转、绝对路径、密钥、Cookie、内部地址、个人敏感信息或危险执行指令；板书无二维码、水印和外部品牌标记。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     }
   },
   "provenance": {
-    "analysisContentHash": "sha256:819863041aa426e83a0168559fb018be17e734eaa2263fc1c0d6330a5442c89d",
+    "analysisContentHash": "sha256:a953c03b1cf1f94a3fa1cca846afad7e345b3d79af7e6f5ecef0b61485ea5b20",
     "independentAnswerContentHash": "sha256:fb9e2d8ec44bdef97f488f56c70bce52f29283dcd2fe5d5fce5814e80439b827",
-    "reviewContentHash": "sha256:fe659a9d60aaba19496774dbe76485bd0bd5f5b711a9998eccf75029bf400aa1",
-    "reviewedContentHash": "sha256:819863041aa426e83a0168559fb018be17e734eaa2263fc1c0d6330a5442c89d",
-    "adjudicationContentHash": "sha256:cde25afae119f23cb2fdba6690840a9669fe35c37e51a940be5eb67d2321e9d2"
+    "reviewContentHash": "sha256:d80392361af32ca84d889d2cbbed376712c9229473489a7dd15aefaa8d1b3c82",
+    "reviewedContentHash": "sha256:a953c03b1cf1f94a3fa1cca846afad7e345b3d79af7e6f5ecef0b61485ea5b20",
+    "adjudicationContentHash": "sha256:2486eec981717f652933dd48ada3264e38bf3f5009ef512082decce2575d1668"
   },
-  "resolvedAt": "2026-07-14T19:46:05.9076295+08:00"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

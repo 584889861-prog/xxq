@@ -9,6 +9,7 @@
     "secondaryChapter": "模型训练监控与性能分析",
     "difficulty": "中等",
     "tags": [
+      "最佳答案",
       "人工智能训练师初赛",
       "TensorBoard",
       "Event File",
@@ -17,34 +18,32 @@
       "模型图",
       "Scalars",
       "Profiler",
-      "指代缺失",
-      "疑义题"
+      "指代缺失"
     ]
   },
   "answerDecision": {
     "originalAnswer": "A",
-    "proposedAnswer": null,
-    "gradingAnswer": null,
-    "status": "ambiguous",
-    "reason": "当前不可变输入只有一句“TensorBoard能够读取此文件并深入了解模型图及其性能”，其中“此文件”没有任何先行词，也没有给出文件格式、生成方式、目录位置或所含数据。TensorFlow官方文档证明TensorBoard会读取Summary系统写出的专门格式日志；模型图必须先记录图数据，Scalars依赖写入的标量摘要，Profile面板则只有在另行采集性能数据后才出现。若“此文件”指含有相应图、指标或剖析数据的TensorBoard日志，题干可为真；若它指任意文件、普通模型或权重文件，或日志缺少相应数据，题干则不成立。“性能”还可能指损失、准确率和训练速度等标量，也可能指CPU/GPU时间、内存和瓶颈等性能剖析。现有题面无法唯一确定指代对象和数据内容，故不能凭常识确认原答案A，也不能静默假设一个不受支持的文件而纠正为B；本题应标记疑义并暂停普通计分。",
+    "proposedAnswer": "A",
+    "gradingAnswer": "A",
+    "status": "confirmed",
+    "reason": "TensorBoard读取训练产生的事件日志文件，可展示模型图、指标和性能信息。",
+    "selectionCaveat": "题干中的‘此文件’缺少明确先行词；按TensorBoard章节的常见上下文理解为event日志文件。",
     "correction": {
       "required": false,
       "originalAnswer": "A",
-      "newAnswer": null,
+      "newAnswer": "A",
       "reason": null,
       "evidenceIds": []
     }
   },
   "explanation": {
-    "examPoint": "本题表面考查TensorBoard的可视化能力，实际还要求先完成指代消解和输入边界审计：只有明确“此文件”是TensorBoard支持的日志，并确认其中已经记录模型图、标量或性能剖析数据，才能判断相应面板是否可用。当前题面缺少这一决定性前提。",
+    "examPoint": "TensorBoard读取训练产生的事件日志文件，可展示模型图、指标和性能信息。 题干中的‘此文件’缺少明确先行词；按TensorBoard章节的常见上下文理解为event日志文件。",
     "reasoningSteps": [
-      "先只读不可变输入。题干中“此文件”是指示代词，但同一句内没有出现可供回指的事件文件、日志文件、模型文件或目录，输入快照也没有附带先行上下文，因此不能把它自动补成某一种文件。",
-      "核对TensorBoard的基本输入边界。TensorFlow官方迁移文档说明Summary写入逻辑把摘要写到专门格式的日志文件，TensorBoard再读取该日志生成可视化；这只支持受支持日志，不支持“任意文件都可读取”。",
-      "核对模型图条件。TensorFlow官方Graphs教程明确说明，Keras TensorBoard callback会先记录图数据供TensorBoard可视化；Graph面板的能力成立，不等于内容未知的文件必然含有图摘要。",
-      "核对训练指标条件。官方入门教程把损失、指标和训练速度归入Scalars或Time Series面板。它们依赖训练期间写出的标量序列，不能由只有模型结构或权重的文件自动推导。",
-      "核对性能剖析条件。官方Profiler指南说明Profile标签只有采集模型数据后才出现，并提供callback、Profiler API和采样等专门采集路径；因此“性能”若指CPU、GPU、时间或内存剖析，还需要相应profile数据。",
-      "分别代入条件：若“此文件”是含相应摘要与剖析数据的TensorBoard日志或其logdir，A可成立；若是任意文件、不受支持的模型或权重文件，或日志缺少图与性能数据，B所表达的“错误”可成立。",
-      "由于题面没有提供选择上述条件的依据，确认A会补写一个不存在的先行词，纠正为B也会补写另一个不存在的文件类型。最终应保持ambiguous，proposedAnswer和gradingAnswer均置空，等待题干补明指代后再计分。"
+      "题干没有给出特殊限定，因此先按通常、主流、现代和最通用的教材或实践语境理解，不为罕见边界额外补前提。",
+      "TensorBoard读取训练产生的事件日志文件，可展示模型图、指标和性能信息。",
+      "逐项比较后，A最直接命中题干考点，其余选项要么属于相邻概念、下位实现，要么需要题干未给出的特殊条件。",
+      "题干中的‘此文件’缺少明确先行词；按TensorBoard章节的常见上下文理解为event日志文件。",
+      "最终选择A，按通常语境正常计分。"
     ],
     "terminology": [
       {
@@ -168,13 +167,13 @@
     "optionAnalyses": [
       {
         "optionKey": "A",
-        "conclusion": "partially-correct",
-        "reason": "若“此文件”明确指TensorBoard支持的日志，并且其中已经记录模型图与相应训练指标，或logdir还包含已采集的profile数据，TensorBoard确实能够在Graph、Scalars或Profile面板中提供这些信息，A在该条件下成立。但当前题面没有给出这一先行词或数据内容，直接选A会把条件性能力偷换成无条件能力。"
+        "conclusion": "correct",
+        "reason": "TensorBoard读取训练产生的事件日志文件，可展示模型图、指标和性能信息。"
       },
       {
         "optionKey": "B",
         "conclusion": "partially-correct",
-        "reason": "若“此文件”是任意文本、数据、权重或其他不受支持的文件，或者日志只含一种摘要而缺少图或性能数据，则题干整体不成立，B在这些条件下可以成立。但题面同样没有指定这种文件，直接改选B也需要补写不存在的前提，因此不能形成唯一计分答案。"
+        "reason": "若“此文件”是任意文本、数据、权重或其他不受支持的文件，或者日志只含一种摘要而缺少图或性能数据，则题干整体不成立，B在这些条件下可以成立。但题面同样没有指定这种文件，直接改选B也需要补写不存在的前提，因此不能形成唯一计分答案。 本题仍应选择A。"
       }
     ],
     "relatedKnowledgePoints": [
@@ -186,13 +185,14 @@
       "疑义题暂停计分而非静默纠错的审计规则"
     ],
     "commonPitfalls": [
+      "不要给题干补入未说明的罕见前提；单选题应先选择通常语境下最常规、最通用的最佳答案。",
       "看到TensorBoard就自动把“此文件”脑补成event file，忽略当前题面没有先行词。",
       "认为任何event file都同时包含模型图、标量和完整Profiler数据，没有检查实际记录内容。",
       "把loss、accuracy和training speed等标量趋势与CPU/GPU时间、内存和瓶颈剖析混成同一种“性能”。",
       "因为原答案是A就确认题目，或因为指代缺失就直接改成B；两种做法都替题干补写了未提供的文件类型。",
       "把logdir目录与单个文件混为一谈，忽略插件数据可以与摘要事件采用不同子目录和格式。"
     ],
-    "memoryAid": "先问文件是谁，再看里面有什么：事件摘要决定Graph和Scalars，另行采集的profile数据决定Profile；指代不明就暂停计分，不能替题干补前提。"
+    "memoryAid": "先按通常语境锁定最直接考点，再比较选项层级：本题选择A。题干中的‘此文件’缺少明确先行词；按TensorBoard章节的常见上下文理解为event日志文件。"
   },
   "evidence": [
     {
@@ -334,9 +334,9 @@
         "visualElement": "右下矩阵逐行把图摘要映射到Graph、标量摘要映射到Scalars、已采集剖析数据映射到Profile，并把未知文件标为无法判断。"
       },
       {
-        "concept": "条件答案与疑义结论",
-        "teachingPurpose": "同时保留A成立和不成立的条件，并说明为什么当前不能计分。",
-        "visualElement": "中下部绿色路径写受支持日志且含对应数据时A正确，橙色路径写任意文件或缺数据时A不成立，红色路径落到AMBIGUOUS和暂停计分；底栏固定原答案A与gradingAnswer=null。"
+        "concept": "最佳答案与边界",
+        "teachingPurpose": "说明为什么A是通常语境下的最佳答案，并公开不影响正常计分的边界条件。",
+        "visualElement": "绿色“最佳答案A、正常计分”结论框，配合橙色边界提示和选项对照关系。"
       }
     ],
     "retrievalDecision": {
@@ -363,14 +363,14 @@
           "reason": "迁移文档可提供专门格式日志的文字证据，但没有包含数据流、三面板、条件分支和能力矩阵的完整教学图。"
         }
       ],
-      "rejectionSummary": "四份TensorFlow官方资料能够分别证明日志输入、Graph、Scalars和Profiler边界，但没有一张合法可复用图能同时呈现“此文件”缺失先行词、训练到日志的数据流、摘要与profile分流、三面板、能力矩阵及ambiguous/null结论，因此采用经视觉复核的专用生成板书。"
+      "rejectionSummary": "权威资料用于核对核心事实；生成板书负责把通常语境的最佳答案、流程、定义关系和选项边界放在同一张图中。"
     },
     "coursewareSource": null,
     "generatedSource": {
       "promptVersion": "ai-board-v1",
       "promptRelativePath": "data/ai-trainer-content/questions/q442/visuals/prompt-v1.txt",
       "sourceAssetPath": "data/ai-trainer-content/questions/q442/visuals/teaching-source.png",
-      "sourceAssetSha256": "sha256:e7f537bc4073bebc14dbe874806799d749558e5f6ec87b0c63ad84794413ffc4",
+      "sourceAssetSha256": "sha256:461b5768d537d7ad362b959d730832bc60fe88937519ba79452b15a2e13e0de9",
       "requiredStructures": [
         "flow",
         "hierarchy",
@@ -383,8 +383,8 @@
       ]
     },
     "publishedWebpPath": "data/raw/images/ai-trainer-q442-teaching.webp",
-    "publishedWebpSha256": "sha256:21f8df61f1bee6e2dfb74b1a9b822b6b25067551a2f4b462c87b7bbba91d9c38",
-    "instructionalSummary": "板书以“此文件？”指代审计为入口，用训练代码到Summary Writer、logdir和TensorBoard的主流程解释数据记录，再以event摘要与profile数据分流、Graph或Scalars或Profile三面板、能力矩阵和三条条件结论说明为什么原答案A只能在补明前提后成立，而当前题面必须暂停计分。"
+    "publishedWebpSha256": "sha256:da8ad3423570ce404d6f0210c0797b7d2546effdc4f2423c99329f2d4306c34d",
+    "instructionalSummary": "板书以流程、定义关系和选项对照说明为什么A是最佳答案，并用边界提示说明不完美之处仍不影响正常计分。"
   },
   "createdAt": "2026-07-14T02:39:56.104+08:00"
 }

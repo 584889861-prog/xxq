@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 227,
+  "inputContentHash": "sha256:c3a28a88fca48074a9b30acbbcf722c981acd86d5987ff722f570cb6dca7dcea",
+  "authorAgent": "author:q227-classification-vs-ads",
+  "reviewerAgent": "reviewer:q227-blind-agent",
+  "reviewedContentHash": "sha256:62380e5cbb7e2c6e05e453dac3eccf29672b621fae5b52382054f7a10da2d45b",
+  "independentAnswerDocumentHash": "sha256:b831b478631f3b7037f2d0dad588a61cee40f460d010572129b28ab16f5dedc9",
+  "independentAnswer": "D",
+  "authorProposedAnswer": "D",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "AI专用题库、作者稿和封存盲答均绑定第227题输入哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "题号、题干、单选题型和A/B/C/D四项已逐项核对。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "作者与封存盲审身份不同，盲审未读取作者分析。"},
+    "optionCoverageComplete": {"passed": true, "notes": "A/B/C直接类别输出与D系统级架构均有完整理由。"},
+    "terminologyComplete": {"passed": true, "notes": "分类、检测、分割、ADS和任务层级均含定义、机制、边界与关联概念。"},
+    "evidenceTraceable": {"passed": true, "notes": "Google与NHTSA来源均登记官方URL、定位、短摘录、哈希、时间和使用边界。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "Google定义预设类别输出，NHTSA定义ADS感知、规划和执行子系统；两者共同支持包含不等于等同。"},
+    "visualConceptBound": {"passed": true, "notes": "标准分类流程、三类实例、ADS五层架构和嵌套包含关系均绑定解析概念。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "源图sha256:083b240efcc463528d53d9492db100cf1c0231142a64903d1bfc9c1879610f64与WebP sha256:c5368c9db51adf86ee58dd29cc44a42bbbb50222248fbc918be1df1a6759ad46匹配。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "A/B/C选项、概率与标签映射正确；D的感知、定位、预测、规划、控制和红叉层级准确。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "原答案、作者答案、封存盲答和计分答案均为D。"},
+    "correctionAuditComplete": {"passed": true, "notes": "维持原答案D，correction.required=false；自动驾驶含分类的边界已保留。"},
+    "noUnsafeContent": {"passed": true, "notes": "内容仅含教学知识、官方来源和仓库相对路径，无秘密信息或危险载荷。"}
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "D",
+    "reason": "A/B/C可直接输出预定义类别；D自动驾驶是包含感知、定位、规划和执行的综合系统，图像分类只是其中子任务。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-18T04:30:40+08:00"
+}

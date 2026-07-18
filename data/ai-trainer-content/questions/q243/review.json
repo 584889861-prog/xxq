@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 243,
+  "inputContentHash": "sha256:fe64f799e1efadbcd86b7effc0d7a0f7dc8d05ffdb82cc5bf2c3ff876822d52d",
+  "authorAgent": "author:q243-transcription-insertion-error",
+  "reviewerAgent": "reviewer:q243-blind-agent",
+  "reviewedContentHash": "sha256:fda7217d972549295a9b509ee96e47a4699adc463a452f14c8b51035bbe9cb45",
+  "independentAnswerDocumentHash": "sha256:c7e8bd335f2d7be33a5d26c5bf99d19b32c7058cd88f04a530459fd3a78464a5",
+  "independentAnswer": "B",
+  "authorProposedAnswer": "B",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "题库、作者稿和封存盲答均绑定第243题同一输入哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "题号及A无效、B删多字、C反馈语音有误、D忽略逐项核对。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "盲答先封存，作者完成后另由独立代理核验错误定义、操作流程、证据和图片。"},
+    "optionCoverageComplete": {"passed": true, "notes": "B按清晰音频最小编辑成立，A/C保留给音频异常条件，D因污染数据被排除。"},
+    "terminologyComplete": {"passed": true, "notes": "转写、音文对齐、插入、删除、替代和WER均有定义、机制、边界和关联概念。"},
+    "evidenceTraceable": {"passed": true, "notes": "AISHELL PDF与Google Cloud文档均有URL、页码/章节、摘录、哈希和使用边界。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "AISHELL直接要求不能多字，Google直接定义转写多出的字词为插入错误。"},
+    "visualConceptBound": {"passed": true, "notes": "波形对齐、I/D/S、删除复听、异常决策树和质检闭环均绑定具体图示。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "源图sha256:356791dccefe3ec0ecfe532feba5f2395a4e67319f49d46f7a65c6e626347837与WebP sha256:cb4205649f9e697d814a5f9c6b9b247c76dc2fa639ac4ea83821126be53372b2匹配。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "波形和时间轴为示意；‘的’无对应发音、I/D/S方向、B分支与复核闭环均准确。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "原答案、作者答案、盲答、板书和计分答案均为B。"},
+    "correctionAuditComplete": {"passed": true, "notes": "维持原答案B；未擅自增加音频缺失或失真的前置条件。"},
+    "noUnsafeContent": {"passed": true, "notes": "板书使用虚构音频波形，不含真实录音或个人信息。"}
+  },
+  "findings": [],
+  "verdict": {"status": "approved", "gradingAnswer": "B", "reason": "文本比清晰可辨的语音多一个字属于插入错误，应删除多余字并复听确认。", "requiredActions": []},
+  "reviewedAt": "2026-07-18T08:20:00+08:00"
+}

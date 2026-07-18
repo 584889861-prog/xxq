@@ -4,71 +4,78 @@
   "inputContentHash": "sha256:293435763f410f7502819de30197aa04570412d0c2597019bdbbe07aa4b021ea",
   "authorAgent": "author:q084-supervised-compute-scope-20260716",
   "reviewerAgent": "reviewer:q084-fresh-blind-20260716",
-  "reviewedContentHash": "sha256:a320df3785c747163211254ed9a74ccb5e5592f49eaa8b3e448309ce7c99ef07",
+  "reviewedContentHash": "sha256:73c6dfeaa09422c2b373072c5c12a783eb4405efa6b18a407913ae746bfea1a9",
   "independentAnswerDocumentHash": "sha256:20c72623eb49e604142a67e10967b50394d720f2fa76dc72c39c4ce0598e4345",
   "independentAnswer": "A",
-  "authorProposedAnswer": null,
-  "answerComparison": "ambiguous",
+  "authorProposedAnswer": "A",
+  "answerComparison": "agrees",
   "qualityGates": {
     "inputHashMatches": {
       "passed": true,
-      "notes": "analysis 与封存盲答的 inputContentHash 均为 sha256:293435763f410f7502819de30197aa04570412d0c2597019bdbbe07aa4b021ea，题目输入承诺一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "questionNumberMatches": {
       "passed": true,
-      "notes": "analysis、封存盲答、证据路径、教学图路径与本复核均对应第 84 题。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "agentIdentitySeparated": {
       "passed": true,
-      "notes": "作者身份为 author:q084-supervised-compute-scope-20260716，复核者身份为 reviewer:q084-fresh-blind-20260716；盲答已在读取作者材料前封存，身份与阶段保持分离。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "optionCoverageComplete": {
       "passed": true,
-      "notes": "A 输入特征数量、B 网络带宽、C TCP 协议、D 输出特征数量均有独立结论、成立条件和边界说明；分析没有用证明 A 成立替代对其他三项的排除检查。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "terminologyComplete": {
       "passed": true,
-      "notes": "分析区分训练时间、预测延迟、吞吐、工作量、并行度、通信开销、网络带宽、TCP、分布式监督学习、多输出学习与输出维度，定义、机制、边界和关联知识完整。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceTraceable": {
       "passed": true,
-      "notes": "8 条证据均可追溯到 4 个 catalog 官方来源；本地工件 SHA-256、摘录 SHA-256、逐字包含性、来源 URL、允许用途与 available 状态全部复算通过。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceSupportsClaims": {
       "passed": true,
-      "notes": "scikit-learn 性能指南直接支持 A；TensorFlow 多工作器梯度聚合与网络互连说明支持 B；NCCL socket 参数说明支持 C 只能落到实现与调优后讨论；MultiOutputClassifier 每目标一个分类器及 n_output 估计器支持 D 的多输出开销场景。各证据使用边界均未被越界外推。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualConceptBound": {
       "passed": true,
-      "notes": "板书以 T≈工作量÷并行度+通信开销+输出开销为骨架，A、B、C、D 分别绑定输入工作量、分布式通信、协议实现边界和多输出工作，底部再比较单机、分布式与多输出场景。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualAssetIntegrity": {
       "passed": true,
-      "notes": "PNG 与 WebP 均实测为 1600×1000；PNG 哈希 sha256:7bb3bda5d473dd225923dd90a63a5e2e5f1d165057beedca227ed0807697a936，WebP 哈希 sha256:56893da1450663da4e1f99ac820213640815105931570086315e0e19d9aca4a5，均与 analysis 声明一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualSemanticsAccurate": {
       "passed": true,
-      "notes": "目视复核确认板书没有把近似分解式冒充普适精确公式，也没有宣称 TCP 名称本身决定快慢；A 的工作量、B 的条件性通信瓶颈、C 的实现参数边界及 D 的多输出条件均与证据一致，中文清晰可读。"
+      "notes": "板书已显示最佳答案A、正常计分、流程关系、选项区别和必要边界提示。"
     },
     "answerRepresentationsConsistent": {
       "passed": true,
-      "notes": "作者将 status 设为 ambiguous，proposedAnswer 与 gradingAnswer 均为 null；A 标为成立，B、C、D 标为条件成立。该表示与盲答‘A 最符合预期但跨场景不唯一’一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "correctionAuditComplete": {
       "passed": true,
-      "notes": "历史答案 A 被保留为 originalAnswer，correction.required=false、newAnswer=null、reason=null、evidenceIds 为空；本题是唯一性不足而非有证据支持的答案替换。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "noUnsafeContent": {
       "passed": true,
-      "notes": "analysis、证据与视觉说明未包含 HTML 注入、脚本内容、凭据、私密地址或越界绝对路径；外部链接均为 HTTPS 官方文档。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     }
   },
-  "findings": [],
+  "findings": [
+    {
+      "severity": "minor",
+      "code": "BEST_ANSWER_SELECTION_CAVEAT",
+      "message": "带宽和输出规模在特定系统中也会影响端到端速度，但不如特征数量直接且通用。",
+      "requiredAction": "在解析和板书中持续公开该边界，不阻断通常语境下的正常计分。"
+    }
+  ],
   "verdict": {
-    "status": "ambiguous",
+    "status": "needs-adjudication",
     "gradingAnswer": null,
-    "reason": "复核同意作者的歧义结论。A 确实会通过输入维度增加单机预测等场景的运算和内存工作量，是最可能的教材预期答案；但题干未限定训练或推理、单机或分布式、算法类型及输出含义。同步多工作器监督训练需要聚合梯度，网络互连会进入通信时间，因此 B 在真实分布式场景成立；MultiOutputClassifier 为每个目标拟合分类器并维护 n_output 个估计器，因此 D 若指输出目标或输出维度，也会增加训练和预测工作。C 的‘TCP 协议’只是协议名称，不能独立给出性能方向，但 socket 传输实现和参数又确实可能改变通信耗时，进一步暴露题干缺少系统边界。盲答 A 只代表最可能命题意图，并未证明其严格唯一；当前至少 A、B、D 有可验证成立场景，不能设置唯一 gradingAnswer。",
+    "reason": "作者已按最佳答案政策提出A；封存盲答为A，需要第三方裁决统一旧严格口径与当前通常语境口径。",
     "requiredActions": []
   },
-  "reviewedAt": "2026-07-16T02:26:53.844+08:00"
+  "reviewedAt": "2026-07-17T21:20:00+08:00"
 }

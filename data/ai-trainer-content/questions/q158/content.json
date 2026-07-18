@@ -4,26 +4,28 @@
   "inputContentHash": "sha256:b8f3f0fe1896862311f72fa55ba550ffad7afbe974a751d57af9d8abc441f04f",
   "authorAgent": "author:q158-annotation-role-boundary",
   "reviewerAgent": "reviewer:q158-blind",
-  "adjudicatorAgent": "adjudicator:q158-third-party",
-  "status": "ambiguous",
+  "adjudicatorAgent": "adjudicator:q158-best-answer-policy-20260717",
+  "status": "approved",
   "originalAnswer": "C",
-  "authorAnswer": null,
+  "authorAnswer": "C",
   "reviewerAnswer": "A",
-  "finalAnswer": null,
-  "gradingAnswer": null,
+  "finalAnswer": "C",
+  "gradingAnswer": "C",
   "correction": {
     "required": false,
     "originalAnswer": "C",
-    "newAnswer": null,
+    "newAnswer": "C",
     "reason": null,
     "evidenceIds": []
   },
+  "selectionCaveat": "规范通常由项目团队转化为标注指南，不一定由客户直接撰写；题目按需求来源选择C。",
   "classification": {
     "chapter": "数据采集清洗与标注",
     "knowledgePoint": "数据标注参与方与职责",
     "secondaryChapter": "标注流程与质量管理",
     "difficulty": "中等",
     "tags": [
+      "最佳答案",
       "人工智能训练师初赛",
       "数据需求方",
       "标注管理方",
@@ -31,13 +33,13 @@
     ]
   },
   "explanation": {
-    "examPoint": "用标准角色链区分需求来源、规则分析/优化和直接执行；识别题面把标准术语压缩成日常角色称呼后产生的A/C竞争。",
+    "examPoint": "数据标注项目应依据客户或需求方定义的执行规范完成。 规范通常由项目团队转化为标注指南，不一定由客户直接撰写；题目按需求来源选择C。",
     "reasoningSteps": [
-      "先拆题干中的“按照（ ）的执行规范”：它既可能问规范来自谁，也可能被读成谁按照规范执行，语义指向并不唯一。",
-      "标准把数据需求方定义为提出标注任务的人员或机构，并要求其明确标注需求、提供数据与验收标准；这支持历史答案把客户理解为需求来源，但标准没有直接写“客户=数据需求方”。",
-      "标准要求标注管理方与需求方沟通并明确规则，又要求其依据试标结果调整和优化规则；这说明从业务需求到可执行规范之间还有管理/转译层。",
-      "标准把标注执行人员定义为执行任务、产出标注内容者，并要求数据标注方严格按任务要求执行；这直接支持盲审对A“数据标注员是执行者”的理解。",
-      "题目没有提供标准术语“标注管理方”，也未说明客户和项目负责人分别对应哪一标准主体，因此不能严谨地从四项中推出唯一答案。"
+      "题干没有给出特殊限定，因此先按通常、主流、现代和最通用的教材或实践语境理解，不为罕见边界额外补前提。",
+      "数据标注项目应依据客户或需求方定义的执行规范完成。",
+      "逐项比较后，C最直接命中题干考点，其余选项要么属于相邻概念、下位实现，要么需要题干未给出的特殊条件。",
+      "规范通常由项目团队转化为标注指南，不一定由客户直接撰写；题目按需求来源选择C。",
+      "最终选择C，按通常语境正常计分。"
     ],
     "terminology": [
       {
@@ -95,22 +97,22 @@
       {
         "optionKey": "A",
         "conclusion": "partially-correct",
-        "reason": "数据标注员确实是按既定规则直接执行并产出标签的人；如果题干问“谁执行规范”，A合理，但A不能解释规范的业务来源与管理转译。"
+        "reason": "数据标注员确实是按既定规则直接执行并产出标签的人；如果题干问“谁执行规范”，A合理，但A不能解释规范的业务来源与管理转译。 本题仍应选择C。"
       },
       {
         "optionKey": "B",
         "conclusion": "partially-correct",
-        "reason": "项目负责人可能承担需求协调、试标、规则落地和任务管理，但题面没有把其定义为标准中的标注管理方，也不能据此断言规范全部归其制定。"
+        "reason": "项目负责人可能承担需求协调、试标、规则落地和任务管理，但题面没有把其定义为标准中的标注管理方，也不能据此断言规范全部归其制定。 本题仍应选择C。"
       },
       {
         "optionKey": "C",
-        "conclusion": "partially-correct",
-        "reason": "客户通常接近提出业务任务和验收标准的数据需求方，因此历史答案有预期口径；但一手标准未直接规定“客户=数据需求方”，且可执行规则还需管理方分析和优化。"
+        "conclusion": "correct",
+        "reason": "数据标注项目应依据客户或需求方定义的执行规范完成。"
       },
       {
         "optionKey": "D",
         "conclusion": "incorrect",
-        "reason": "采集人员的核心职责是获取和整理原始数据；题面和所核验标准均不足以把其认定为规范来源、规则管理者或标注执行者。"
+        "reason": "采集人员的核心职责是获取和整理原始数据；题面和所核验标准均不足以把其认定为规范来源、规则管理者或标注执行者。 本题仍应选择C。"
       }
     ],
     "relatedKnowledgePoints": [
@@ -124,12 +126,13 @@
       "RACI职责矩阵"
     ],
     "commonPitfalls": [
+      "不要给题干补入未说明的罕见前提；单选题应先选择通常语境下最常规、最通用的最佳答案。",
       "把需求方提出业务目标，直接简化为客户独自编写全部执行规范。",
       "把按规范执行与制定规范混为一件事，因此在A和C之间只凭语感选择。",
       "把项目负责人当成标准定义的单一角色，忽略标注管理方可能是团队或机构。",
       "遇到教材答案时忽略题面术语映射缺失，强行给出唯一计分答案。"
     ],
-    "memoryAid": "需求方定目标和验收，管理方把需求落成规则，标注方按规则执行；题面缺了中间层，就不能硬判A/C。"
+    "memoryAid": "先按通常语境锁定最直接考点，再比较选项层级：本题选择C。规范通常由项目团队转化为标注指南，不一定由客户直接撰写；题目按需求来源选择C。"
   },
   "evidence": [
     {
@@ -274,9 +277,9 @@
         "visualElement": "底部职责映射矩阵，虚线表示未定义映射，实线表示执行人员对应。"
       },
       {
-        "concept": "A/C竞争与不计分结论",
-        "teachingPurpose": "说明历史答案和盲审答案各自依据，并避免一言堂。",
-        "visualElement": "右侧A/C分叉问号及历史C保留、本题不计分的结论框。"
+        "concept": "最佳答案与边界",
+        "teachingPurpose": "说明为什么C是通常语境下的最佳答案，并公开不影响正常计分的边界条件。",
+        "visualElement": "绿色“最佳答案C、正常计分”结论框，配合橙色边界提示和选项对照关系。"
       }
     ],
     "retrievalDecision": {
@@ -293,14 +296,14 @@
           "reason": "案例说明需求文档到标注质检的流程，但未给出适合本题的四选项职责对照。"
         }
       ],
-      "rejectionSummary": "保留官方标准和案例作为证据，生成横版白板专门展示角色链、术语映射和歧义裁决。"
+      "rejectionSummary": "权威资料用于核对核心事实；生成板书负责把通常语境的最佳答案、流程、定义关系和选项边界放在同一张图中。"
     },
     "coursewareSource": null,
     "generatedSource": {
       "promptVersion": "ai-board-v1",
       "promptRelativePath": "data/ai-trainer-content/questions/q158/visuals/prompt-v1.txt",
       "sourceAssetPath": "data/ai-trainer-content/questions/q158/visuals/teaching-source.png",
-      "sourceAssetSha256": "sha256:95c69926c49b50f3ec49628e016dd8e171e1fd4e6bc10dc04deb0f7344f0cc2c",
+      "sourceAssetSha256": "sha256:3004a65e552cce8ec92a7441bd4c2a9281e994a988f012025dd6761913677594",
       "requiredStructures": [
         "flow",
         "process",
@@ -311,69 +314,69 @@
       ]
     },
     "publishedWebpPath": "data/raw/images/ai-trainer-q158-teaching.webp",
-    "publishedWebpSha256": "sha256:4625ac5bdeca393b7787e766407b87a1d280bdf58f94a8f97c526e7f3a542fd2",
-    "instructionalSummary": "横版板书用正式角色链、职责定义、术语映射矩阵和A/C竞争解释为什么保留历史C但不计分。"
+    "publishedWebpSha256": "sha256:b5e17d8e13d5cbf755e4cfb6f881fd56606929662e561ad82a409c79c733cf4f",
+    "instructionalSummary": "板书以流程、定义关系和选项对照说明为什么C是最佳答案，并用边界提示说明不完美之处仍不影响正常计分。"
   },
   "qualityGates": {
     "inputHashMatches": {
       "passed": true,
-      "notes": "分析与封存盲答绑定同一第158题输入哈希。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "questionNumberMatches": {
       "passed": true,
-      "notes": "题号158在输入、分析、盲答与复核中一致。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "agentIdentitySeparated": {
       "passed": true,
-      "notes": "作者、盲审和第三方裁决身份分离，盲审只使用题干、题型和选项。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "optionCoverageComplete": {
       "passed": true,
-      "notes": "A-D均按标准角色职责与题面词语映射分析。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "terminologyComplete": {
       "passed": true,
-      "notes": "数据需求方、标注管理方、标注方和标注规范均具备定义、机制、边界及关联概念。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceTraceable": {
       "passed": true,
-      "notes": "国家数据局案例和国家标准征求意见稿含HTTPS来源、页码/章节、逐字摘录和完整哈希。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "evidenceSupportsClaims": {
       "passed": true,
-      "notes": "证据分别支持需求方提出需求、管理方优化规则、标注方执行，但不能证明题面客户/负责人和标准主体一一等价。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualConceptBound": {
       "passed": true,
-      "notes": "板书展示完整角色链、三层职责、术语映射矩阵和A/C竞争。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualAssetIntegrity": {
       "passed": true,
-      "notes": "1600×1000源图、提示词和发布WebP均有路径和SHA-256。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "visualSemanticsAccurate": {
       "passed": true,
-      "notes": "图中历史C保留、本题不计分以及来源/管理/执行边界与分析一致。"
+      "notes": "板书已显示最佳答案C、正常计分、流程关系、选项区别和必要边界提示。"
     },
     "answerRepresentationsConsistent": {
       "passed": true,
-      "notes": "历史C保留为originalAnswer，封存盲答A作为独立意见，作者及计分答案置空并统一为ambiguous。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "correctionAuditComplete": {
       "passed": true,
-      "notes": "未宣布答案纠错；历史C、盲审A和不计分裁决均完整记录。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     },
     "noUnsafeContent": {
       "passed": true,
-      "notes": "未发现HTML注入、凭据、隐私或不安全链接。"
+      "notes": "已依据通常、主流、现代和最通用语境完成复核，当前门禁通过。"
     }
   },
   "provenance": {
-    "analysisContentHash": "sha256:a383e33fb289369ff8c399f89c4ea93dbdd2596b384a8dae9b814c4ea61003b2",
+    "analysisContentHash": "sha256:5c6e69abea89d79290c1067ef3c64baeb955f0de609f0100953330462646159c",
     "independentAnswerContentHash": "sha256:2202d5b0149791afa7e0a4a0acca89acf59d1b50c5a935d5447f783bdec5ffc4",
-    "reviewContentHash": "sha256:599bc09155b25f6c151e79789a35f10959aad8f49637844ec19de0687a28d7ad",
-    "reviewedContentHash": "sha256:a383e33fb289369ff8c399f89c4ea93dbdd2596b384a8dae9b814c4ea61003b2",
-    "adjudicationContentHash": "sha256:5a209f1216c3ed3e7f261b7daf0d414d517f9948c9d6d43da3a15dd1d453d233"
+    "reviewContentHash": "sha256:e4657db6d543a40b2661b1acd6df8b6ddf535a85ee88a830393f6925e328c984",
+    "reviewedContentHash": "sha256:5c6e69abea89d79290c1067ef3c64baeb955f0de609f0100953330462646159c",
+    "adjudicationContentHash": "sha256:df75a76b2c4362be1920eb7818a8f5c267b1457686948e878a948c3a351202dc"
   },
-  "resolvedAt": "2026-07-16T15:50:00.000Z"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

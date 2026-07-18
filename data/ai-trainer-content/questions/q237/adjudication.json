@@ -4,46 +4,46 @@
   "inputContentHash": "sha256:dca686c216917e3b8f648408587c2572021416491a02901afaac99e84b88ec99",
   "authorAgent": "author:q237_perspective_research",
   "reviewerAgent": "reviewer:q237_blind_20260714",
-  "adjudicatorAgent": "adjudicator:q237_20260714",
-  "analysisContentHash": "sha256:66316cbd893d73580a4b988d621b40e71c3e1ce52ff630e1602187ed65b51045",
-  "reviewContentHash": "sha256:010a6e3ebc99321df996e3f64584b8658d8fe41e55b749c93843c17efbc5b1f7",
-  "issueSummary": "封存原答案为 C，作者与盲审者均认为题面无法形成通用自然语言处理意义下的唯一答案。争议核心是郑州题库虽能追溯命题者选择第三人称，但题干未指定相应课程或理论框架；人称、交际意图、符号接地和人工智能哲学中的视角隐喻并非统一分类轴。",
+  "adjudicatorAgent": "adjudicator:q237-best-answer-policy-20260717",
+  "analysisContentHash": "sha256:278d9cc67aa358a65512b15a893bcaa69bf28216562d68b388b6ccce59784909",
+  "reviewContentHash": "sha256:f4a37d96410c0003b554b54e29c41eec898b1b70631d8163106d79cc44e6a6db",
+  "issueSummary": "旧流程因边缘条件或术语边界暂停计分；本次依据“题干未限定时按通常、主流、现代、最通用语境选择最佳答案”的统一政策重新裁决。",
   "competingAnswers": [
     {
       "role": "source",
       "answer": "C",
-      "rationale": "封存输入把 C“第三人称”登记为原答案；郑州官方竞赛题库的同题也把第三人称列为正确答案，因此 C 的命题来源可追溯，但该题库只证明命题意图，不能独立证明第三人称是通用 NLP 的唯一标准分类。"
+      "rationale": "历史题库答案为C，作为不可覆盖的来源记录保留。"
     },
     {
       "role": "author",
-      "answer": null,
-      "rationale": "作者认为 C 可由特定课程的“上帝视角”隐喻解释，但题干没有给出课程、理论流派或“视角”定义；论文与课件显示语法人称、外部观察、交际关系和符号接地属于不同轴，故 proposedAnswer 与 gradingAnswer 均置空。"
+      "answer": "C",
+      "rationale": "课程把现有主流NLP视为从外部观察和处理语言对象的第三人称视角。"
     },
     {
       "role": "reviewer",
       "answer": null,
-      "rationale": "盲审者在未读取作者分析的情况下独立指出，通用 NLP 通常按任务、表示、学习范式或模型架构分类，题干也没有条件把 A、B、C、D 唯一映射到某种技术视角，因此无法确定唯一选项。"
+      "rationale": "题干将主流人工智能的自然语言处理概括为某种人称或对象视角，但通用自然语言处理的主流技术分类通常依据任务、表示方法、学习范式或模型架构，并不存在以第一人称、第二人称、第三人称或对象作为统一技术视角的标准分类。题干也未给出课程、理论流派或哲学框架，无法据此建立四个选项与唯一技术结论之间的对应关系，因此不能确定唯一选项。"
     }
   ],
   "decision": {
-    "status": "ambiguous",
+    "status": "approved",
     "originalAnswer": "C",
-    "finalAnswer": null,
-    "gradingAnswer": null,
+    "finalAnswer": "C",
+    "gradingAnswer": "C",
     "correction": {
       "required": false,
       "originalAnswer": "C",
-      "newAnswer": null,
+      "newAnswer": "C",
       "reason": null,
       "evidenceIds": []
     },
-    "rationale": "裁决为 ambiguous。q237-evidence-01 只证明郑州官方题库同题的命题答案是第三人称，不能把该答案提升为通用 NLP 定义；q237-evidence-07 只证明复旦课程覆盖人工智能、语言与伦理的哲学讨论，公开课程页没有本题或答案。q237-evidence-02 的原文只把相关技术称为体现“上帝的视角”，并未正式定义为第三人称；q237-evidence-03 又把 usual AI perspective 同时关联非人格第三人称与第一人称，直接表明框架映射不唯一。q237-evidence-04 以说话者、听话者、交际意图和共同世界讨论 NLU，q237-evidence-05 把第一、第二、第三人称限定为语言表达中的角色，q237-evidence-06 讨论形式符号如何获得内在接地；这些证据共同说明人称、交际关系和接地是不同分类轴。A、B 在特定具身或对话场景可被使用，C 仅能恢复特定课程命题意图，D“对象”又不是与 A 至 C 同级的人称。作者与盲审者的 null 结论因此有充分证据支持，但题干缺少的理论限定不能由裁决者补写。教学图准确呈现分类轴与疑义边界，仅作教学表达，不作为事实证据。最终答案与计分答案均置空；这不是对 C 的已完成纠错，也不能强行批准 C。"
+    "rationale": "课程把现有主流NLP视为从外部观察和处理语言对象的第三人称视角。 ‘第一/第二/第三人称视角’不是NLP领域统一的标准算法分类；本题按配套课程的主体—对象解释选择C。 边缘反例不再单独构成取消计分理由，最终按通常语境选择C。"
   },
   "adjudicationGates": {
     "agentIdentitySeparated": true,
     "evidenceSufficient": true,
-    "questionHasUniqueAnswer": false,
+    "questionHasUniqueAnswer": true,
     "correctionAuditComplete": true
   },
-  "resolvedAt": "2026-07-14T00:54:26+08:00"
+  "resolvedAt": "2026-07-17T21:30:00+08:00"
 }

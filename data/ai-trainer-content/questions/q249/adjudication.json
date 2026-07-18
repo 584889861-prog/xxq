@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 249,
+  "inputContentHash": "sha256:c681993047618e3e4558689f2d3a0a893dd4fb43c4616e2b4486dc70977177cb",
+  "authorAgent": "author:q249-retail-ai-boundary",
+  "reviewerAgent": "reviewer:q249-blind-agent",
+  "adjudicatorAgent": "adjudicator:q249-retail-ai-correction",
+  "analysisContentHash": "sha256:4fa57dc472247375674b5ad5e433a1895448ef7c12cc96c65915bff13e372180",
+  "reviewContentHash": "sha256:51410aa57949e1a2d40cd999745ab747d62fbf9c6aa25673260d349f4ae2f05b",
+  "issueSummary": "历史答案为B，但官方资料明确把智能客服归为新零售应用；作者与独立盲审均主张按主要产品定位改为D，需第三角色裁决。",
+  "competingAnswers": [
+    {"role": "source", "answer": "B", "rationale": "原始题库标注B，作为历史答案保留，但原解析没有提供行业归属依据。"},
+    {"role": "author", "answer": "D", "rationale": "A、B、C直接作用于零售电商业务链，D天猫精灵主要定位为AIoT智能设备与语音助手。"},
+    {"role": "reviewer", "answer": "D", "rationale": "智能客服直接服务商品、订单和售后，天猫精灵虽可接入购物技能但主要类别仍为AIoT，因此独立选择D。"}
+  ],
+  "decision": {
+    "status": "corrected",
+    "originalAnswer": "B",
+    "finalAnswer": "D",
+    "gradingAnswer": "D",
+    "correction": {
+      "required": true,
+      "originalAnswer": "B",
+      "newAnswer": "D",
+      "reason": "原B错误地排除了智能客服：阿里云官方明确将RetailBot定义为新零售领域智能客服；天猫精灵官方主要定位为AIoT智能设备和语音助手，因此按通常主要用途修正为D。",
+      "evidenceIds": ["q249-evidence-02", "q249-evidence-04"]
+    },
+    "rationale": "官方智慧零售和政府资料分别支持A店铺管理与C无人超市，RetailBot文档直接支持B智能客服；天猫精灵官网把D定位为AIoT软硬一体解决方案。题干未限定购物技能等边缘能力，按通常、主流、最直接行业落点，D是唯一最佳答案。"
+  },
+  "adjudicationGates": {
+    "agentIdentitySeparated": true,
+    "evidenceSufficient": true,
+    "questionHasUniqueAnswer": true,
+    "correctionAuditComplete": true
+  },
+  "resolvedAt": "2026-07-18T07:45:00+08:00"
+}

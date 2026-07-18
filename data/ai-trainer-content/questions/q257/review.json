@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 257,
+  "inputContentHash": "sha256:f5b8f7063623b59797bd813e39812020d3532c1c11813954b38701dd65b4e188",
+  "authorAgent": "author:q257-automotive-adas",
+  "reviewerAgent": "reviewer:q257-blind-agent",
+  "reviewedContentHash": "sha256:88e7a683f691b803ffdadbfa04405d9c65519acdec89bdec2c4f8a67e7d3f7cd",
+  "independentAnswerDocumentHash": "sha256:0905410302a860a2b4dcb7bf15640f47b975158a79c23a0509e42d7e55d804c9",
+  "independentAnswer": "B",
+  "authorProposedAnswer": "B",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "作者解析与封存盲答绑定第257题同一输入哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "题干与A营销、B驾驶辅助、C预测维修、D产品优化四项均和原题一致。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "盲答未读取作者解析，作者与复核身份不同且独立选择B。"},
+    "optionCoverageComplete": {"passed": true, "notes": "A至D分别按销售运营、实时驾驶、售后运维和研发工程层解释。"},
+    "terminologyComplete": {"passed": true, "notes": "ADAS、传感器融合、ACC、LKA、AEB、驾驶员监测和安全后备均包含定义、机制、边界与关联。"},
+    "evidenceTraceable": {"passed": true, "notes": "2017白皮书第24页与2025 Euro NCAP第8、11页均有来源目录、定位、摘录哈希和用途边界。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "白皮书逐字支持B，Euro NCAP支持现代重要性及辅助而非完全自动的监督边界。"},
+    "visualConceptBound": {"passed": true, "notes": "ADAS技术闭环、生命周期选项层级、时间轴和责任边界均绑定正文。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "源图sha256:bfe1513d6336c8de3afb9ec9c1f0f47363b29ca31b76fd180cef3fc35d45b795与WebP sha256:a84cfb471e61602931054b288cf2178d5a230c73d3124b7ae101ed41be73fe3a匹配。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "板书准确呈现感知—融合—预测—规划—控制，并把驾驶员监督画成安全与接管回路而非完全自动。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "原答案、作者答案、盲答、板书和计分答案均为B。"},
+    "correctionAuditComplete": {"passed": true, "notes": "答案未修正；2017‘目前’的时间边界已通过selectionCaveat披露。"},
+    "noUnsafeContent": {"passed": true, "notes": "合成汽车技术板书不含真实个人、敏感数据或可执行危险驾驶指令。"}
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "B",
+    "reason": "题源白皮书直接将驾驶辅助系统称为当时最火热方向；其余三项分别位于营销、售后和研发层。时间边界已明确。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-18T12:35:00+08:00"
+}
