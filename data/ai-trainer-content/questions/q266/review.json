@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 266,
+  "inputContentHash": "sha256:02a2c6aca88da46c38e5afe3f232aad4725857a8289c1c0f14e391b3a4872d83",
+  "authorAgent": "author:q266-ai-capability-boundary",
+  "reviewerAgent": "reviewer:q266-two-stage-20260718",
+  "reviewedContentHash": "sha256:06410fc81aee8f4144606f132849f3d94b659dc0403fb9acaaf61d040d0b4ac1",
+  "independentAnswerDocumentHash": "sha256:5a34593a4f9442f810f0f02e1a9d7abec9918a653c9dcad4e5ebe1218586b6ef",
+  "independentAnswer": "B",
+  "authorProposedAnswer": "B",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "作者稿与封存盲答均绑定第266题同一输入哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "题干、四个说法、作者分析与盲答均对应第266题。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "author:q266-ai-capability-boundary与reviewer:q266-two-stage-20260718身份不同，盲答先于作者稿读取封存。"},
+    "optionCoverageComplete": {"passed": true, "notes": "A至D均有结论和范围词分析，B的全面取代与A、C、D的可成立边界被逐项解释。"},
+    "terminologyComplete": {"passed": true, "notes": "人工智能、窄域AI、通用AI、人机协作、社会影响与风险治理均含定义、机制、边界及关联概念。"},
+    "evidenceTraceable": {"passed": true, "notes": "四条证据均有sourceId、官方HTTPS URL、章节或页码、短摘录与哈希；NIST PDF复制到本题证据目录且哈希一致。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "IBM支持窄域单任务边界，NIST支持安全与隐私风险，OpenAI Charter补充现实AI的广泛社会影响，均与具体声称匹配。"},
+    "visualConceptBound": {"passed": true, "notes": "板书绑定窄域任务链、模仿与全面取代、四项能力缺口以及社会收益—风险—治理反馈。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "PNG源图和正式WebP存在，哈希分别为sha256:290735ebd6d951bb8765c82efbb62486e54e75a003e95700453fbcf084ae7a2e与sha256:d7ea373d5cb98b9d5278f76ffe06968869a0243c134c6c736c87157fc5ba9daa。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "图中可见数据到窄域任务与人类监督流程、模仿/全面取代天平、能力缺口及社会影响反馈，语义与正文一致。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "原答案、作者答案、计分答案、封存盲答和板书红叉均指向B。"},
+    "correctionAuditComplete": {"passed": true, "notes": "答案未修正，correction.required=false；局部任务替代不等于全面取代的边界已公开说明。"},
+    "noUnsafeContent": {"passed": true, "notes": "文本无HTML、绝对路径或敏感信息，图片不含品牌、水印或真实个人数据。"}
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "B",
+    "reason": "盲答、作者答案与计分答案一致；能力范围、社会影响证据和板书共同支持B为错误说法。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-18T15:50:00+08:00"
+}

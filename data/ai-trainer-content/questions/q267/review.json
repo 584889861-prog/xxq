@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 267,
+  "inputContentHash": "sha256:ba19a256998a49d60375c4c19b3267cbf4f8388cc8a747f046e107a59c657eb2",
+  "authorAgent": "author:q267-customer-service-chatbot",
+  "reviewerAgent": "reviewer:q267-two-stage-20260718",
+  "reviewedContentHash": "sha256:0e62395c5528ef9ddc0fed041787db4f15f7ab677316f1e3df8e80a9c8a097f3",
+  "independentAnswerDocumentHash": "sha256:02288734d3cfe7adcc02eb231c6cd6d138f1cff238c9ae8003db275e3d035440",
+  "independentAnswer": "C",
+  "authorProposedAnswer": "C",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "作者稿与封存盲答均绑定第267题同一输入哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "题干、选项、作者分析、盲答和视觉资产均对应第267题。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "author:q267-customer-service-chatbot与reviewer:q267-two-stage-20260718身份不同，盲答在读取作者稿前封存。"},
+    "optionCoverageComplete": {"passed": true, "notes": "A至D均有明确结论，闲聊、全能、聊天机器人上位类别和任务导向四个边界完整覆盖。"},
+    "terminologyComplete": {"passed": true, "notes": "聊天机器人、客服机器人、闲聊机器人、任务导向对话、NLU、知识库和转人工均含定义、机制、边界与关联概念。"},
+    "evidenceTraceable": {"passed": true, "notes": "两条证据均有稳定sourceId、官方HTTPS URL、章节定位、短摘录、摘录哈希和使用边界。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "腾讯云资料支持Chatbot使用NLU和知识库回答查询，阿里云资料支持智能客服属于具体行业任务产品，足以支撑C并排除A、D。"},
+    "visualConceptBound": {"passed": true, "notes": "板书绑定客服任务流程、聊天机器人层级、低置信转人工、能力边界与四选项对照。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "PNG源图和正式WebP存在，哈希分别为sha256:a2caf47fe011885f58c350a1ec3523e0da99ca868b03533e398547a01c1ed076与sha256:5abeba3364ae2969acb01e191df280511ea1214ece7f321ec0a752fcd84f6f96。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "图中客服机器人位于聊天机器人层级下的任务导向分支，能力墙与转人工分支准确说明不能回答所有问题。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "原答案、作者答案、计分答案、封存盲答、选项分析和板书绿色勾均为C。"},
+    "correctionAuditComplete": {"passed": true, "notes": "答案未修正，correction.required=false；聊天机器人上位类别与具体实现差异已公开说明。"},
+    "noUnsafeContent": {"passed": true, "notes": "文本无HTML、绝对路径或敏感信息，图片无品牌、水印和真实客户数据。"}
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "C",
+    "reason": "独立答案与作者计分答案一致；证据、术语、选项分析和教学图均支持客服机器人属于任务导向聊天机器人。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-18T15:50:00+08:00"
+}

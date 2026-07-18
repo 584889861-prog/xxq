@@ -1,0 +1,369 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 266,
+  "inputContentHash": "sha256:02a2c6aca88da46c38e5afe3f232aad4725857a8289c1c0f14e391b3a4872d83",
+  "authorAgent": "author:q266-ai-capability-boundary",
+  "reviewerAgent": "reviewer:q266-two-stage-20260718",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "B",
+  "authorAnswer": "B",
+  "reviewerAnswer": "B",
+  "finalAnswer": "B",
+  "gradingAnswer": "B",
+  "correction": {
+    "required": false,
+    "originalAnswer": "B",
+    "newAnswer": "B",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "selectionCaveat": "某些重复、规则明确的岗位任务可能被高度自动化，但任务替代不等于在所有领域、情境和责任层面全面取代人类。",
+  "classification": {
+    "chapter": "人工智能基础",
+    "knowledgePoint": "人工智能能力边界与社会影响",
+    "secondaryChapter": "窄域能力、人机协作与风险治理",
+    "difficulty": "容易",
+    "tags": [
+      "人工智能基础",
+      "窄域AI",
+      "能力边界",
+      "人机协作",
+      "社会影响",
+      "AI风险"
+    ]
+  },
+  "explanation": {
+    "examPoint": "区分‘在限定任务上模仿或自动化’与‘全面取代全部人类活动’：现有AI主要是窄域能力，应用会改变社会，同时必须管理偏差、隐私、安全和责任风险。",
+    "reasoningSteps": [
+      "题目要求找错误说法，先比较四个选项中的程度词和范围词。",
+      "A含有‘一定程度’限定：识别、生成、规划和控制等系统确实能模拟人类完成某些认知或操作活动，因此通常成立。",
+      "现有主流AI多在特定任务和训练分布内工作，单项性能强不代表拥有跨领域的通用理解与责任能力。",
+      "B使用‘全面取代’这一全称断言，要求AI在所有任务、情境、价值判断和责任承担上替代人类，超出现有能力边界。",
+      "AI进入工作、教育、医疗、交通和公共服务会改变流程、岗位与生活方式，所以C是合理的社会影响判断。",
+      "模型可能出现偏差，系统也涉及隐私、安全、误用和就业结构变化，说明D所说的负面影响需要被治理。",
+      "因此A、C、D均可成立，唯一错误的是把局部能力无限外推的B。"
+    ],
+    "terminology": [
+      {
+        "term": "人工智能",
+        "definition": "使计算系统执行通常需要人类感知、学习、推理、语言或决策能力任务的技术与方法集合。",
+        "mechanism": "系统利用数据、规则、模型和计算资源把输入映射为预测、生成内容、建议或控制动作。",
+        "boundary": "执行智能任务不等于具有人类意识、价值观或无限通用能力。",
+        "relatedConcepts": [
+          "机器学习",
+          "自然语言处理",
+          "计算机视觉",
+          "智能体"
+        ]
+      },
+      {
+        "term": "窄域人工智能",
+        "definition": "针对单一或有限任务、场景和数据分布设计或训练的人工智能系统。",
+        "mechanism": "系统在明确目标和训练数据上优化，在相似输入上快速执行分类、生成、识别或控制。",
+        "boundary": "在一个任务上超过人类不代表能把技能可靠迁移到任意新领域。",
+        "relatedConcepts": [
+          "专用人工智能",
+          "任务分布",
+          "泛化",
+          "领域迁移"
+        ]
+      },
+      {
+        "term": "通用人工智能",
+        "definition": "理论上能够在广泛任务和新情境中学习、推理并迁移知识的通用智能形态。",
+        "mechanism": "设想中的系统需要跨任务表征、持续学习、规划和适应，而非只复用单一领域模型。",
+        "boundary": "通用人工智能的定义和测量仍有争议，不能把当前所有AI系统都当成已经实现的通用智能。",
+        "relatedConcepts": [
+          "AGI",
+          "知识迁移",
+          "持续学习",
+          "通用性"
+        ]
+      },
+      {
+        "term": "人机协作",
+        "definition": "人和AI根据各自优势共同完成任务，由系统提供自动化、建议或生成结果，人负责目标、监督和必要处置。",
+        "mechanism": "AI处理规模化数据和重复步骤，人对低置信、高风险或价值冲突情境进行复核与决策。",
+        "boundary": "人机协作不意味着任何输出都需逐项人工确认，也不意味着责任可以完全交给模型。",
+        "relatedConcepts": [
+          "人在回路",
+          "辅助决策",
+          "自动化",
+          "问责"
+        ]
+      },
+      {
+        "term": "AI社会影响",
+        "definition": "人工智能扩散对劳动、教育、医疗、文化、公共服务和日常生活产生的制度与行为变化。",
+        "mechanism": "自动化和智能辅助改变成本、流程、技能需求与资源配置，进一步影响组织和个人选择。",
+        "boundary": "影响可能同时包含收益和代价，不能预设必然全好或全坏。",
+        "relatedConcepts": [
+          "技术扩散",
+          "生产率",
+          "岗位转型",
+          "数字鸿沟"
+        ]
+      },
+      {
+        "term": "AI风险治理",
+        "definition": "识别、评估、缓解和持续监测AI系统可能造成偏差、隐私、安全、可靠性和社会伤害的过程。",
+        "mechanism": "组织在设计、部署和运行中设置数据治理、测试、访问控制、人类监督、事件响应和持续监测。",
+        "boundary": "风险存在不等于AI必然有害；治理目标是按情境把风险控制到可接受范围。",
+        "relatedConcepts": [
+          "可信AI",
+          "偏差",
+          "隐私增强",
+          "安全与韧性"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "题目问错误说法。A用‘一定程度’限定，AI确实能在识别、语言、规划和控制等特定任务上模仿人类活动，因此A本身是正确描述。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "correct",
+        "reason": "‘全面取代’把特定任务能力无限扩展到所有领域、情境、价值判断和责任活动，超出现有窄域AI与人机协作边界，是本题错误说法。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "AI应用会改变工作流程、服务方式、技能需求和日常交互，‘将改变社会生活’是合理判断。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "偏差、隐私泄露、安全威胁、误用和就业结构变化都是需要治理的潜在负面影响，因此D可以成立。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "窄域AI与AGI",
+      "任务自动化与职业替代",
+      "人机协作",
+      "可信AI",
+      "算法偏差",
+      "隐私增强",
+      "AI安全",
+      "责任治理"
+    ],
+    "commonPitfalls": [
+      "看到AI在某项任务超过人类，就推断它能全面替代所有人类活动。",
+      "把‘模仿人类活动’误解为AI具有意识、情感或完整人类理解。",
+      "只看到AI带来的效率收益，忽略偏差、隐私、安全和就业结构风险。",
+      "把岗位中的部分任务自动化等同于整个职业和全部责任被替代。",
+      "忽略‘一定程度’和‘全面’两个范围词对判断结论的决定作用。"
+    ],
+    "memoryAid": "模仿不等于全面取代；改变社会，也要治理风险。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q266-evidence-01",
+      "sourceId": "ibm-ai-types-agi-theory-q259",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.ibm.com/think/topics/artificial-intelligence-types",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "The three kinds of AI based on capabilities"
+      },
+      "excerpt": "It can be trained to perform a single or narrow task, often far faster and better than a human mind can.",
+      "excerptSha256": "sha256:577dfc3d7490d4529faecf4a7741e897b3ecbc9637931f21719cb033ee741f0f",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T13:05:00+08:00",
+      "usageBoundary": "用于说明窄域AI可以在单一任务上很强但任务范围受限；IBM分类不是唯一学术标准，也不直接预测岗位替代比例。",
+      "supportsClaims": [
+        "现有AI的强性能常局限于单一或有限任务",
+        "局部超越不等于全面取代人类活动"
+      ]
+    },
+    {
+      "evidenceId": "q266-evidence-02",
+      "sourceId": "nist-ai-rmf-1-0-2023-pdf",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 20,
+        "sectionTitle": "3.3 Secure and Resilient"
+      },
+      "excerpt": "Common security concerns relate to adversarial examples, data poisoning, and the exfiltration of models, training data, or other intellectual property through AI system endpoints.",
+      "excerptSha256": "sha256:0aa3275f94464551c9d672b473e9175fd4a884fb039ca39326a65571a1c97729",
+      "sourceArtifactSha256": "sha256:7576edb531d9848825814ee88e28b1795d3a84b435b4b797d3670eafdc4a89f1",
+      "localRelativePath": "data/ai-trainer-content/questions/q266/evidence/nist-ai-rmf-1.0.pdf",
+      "retrievedAt": "2026-07-15T17:56:16+08:00",
+      "usageBoundary": "用于支持AI会带来需要治理的安全与数据风险；列举常见风险不表示所有系统都会发生这些问题。",
+      "supportsClaims": [
+        "AI系统存在对抗样本、数据投毒和数据外泄风险",
+        "D所说的负面社会影响有具体技术来源"
+      ]
+    },
+    {
+      "evidenceId": "q266-evidence-03",
+      "sourceId": "nist-ai-rmf-1-0-2023-pdf",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 22,
+        "sectionTitle": "3.6 Privacy-Enhanced"
+      },
+      "excerpt": "Privacy values such as anonymity, confidentiality, and control generally should guide choices for AI system design, development, and deployment.",
+      "excerptSha256": "sha256:9db7e896e530333444dd810eefb812587f7f0bcae6053955036102663888ee9f",
+      "sourceArtifactSha256": "sha256:7576edb531d9848825814ee88e28b1795d3a84b435b4b797d3670eafdc4a89f1",
+      "localRelativePath": "data/ai-trainer-content/questions/q266/evidence/nist-ai-rmf-1.0.pdf",
+      "retrievedAt": "2026-07-15T17:56:16+08:00",
+      "usageBoundary": "用于说明隐私应贯穿AI设计、开发和部署；隐私风险不等于AI应用必然失败。",
+      "supportsClaims": [
+        "AI发展伴随隐私治理需求",
+        "D中的负面影响并非空泛断言"
+      ]
+    },
+    {
+      "evidenceId": "q266-evidence-04",
+      "sourceId": "openai-charter-agi-q252",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://openai.com/charter/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Long-term safety"
+      },
+      "excerpt": "We expect AI to have broad societal impact before AGI.",
+      "excerptSha256": "sha256:ce0bf34ca2678328c059229dd37e1af584af19dc8bfd9c19f554ee1c7a45b41b",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T07:50:00+08:00",
+      "usageBoundary": "用于补充说明现实AI在通用智能实现前已经可能产生广泛社会影响；该组织口径不是社会影响规模的统计测量。",
+      "supportsClaims": [
+        "AI发展会改变社会生活",
+        "社会影响不以全面取代人类或实现AGI为前提"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "窄域AI工作链",
+        "teachingPurpose": "理解数据、模型、特定任务输出和人类监督的关系。",
+        "visualElement": "图像、文本和传感器进入窄域AI，再分流到分类、问答和辅助决策并回到人类监督。"
+      },
+      {
+        "concept": "模仿与全面取代",
+        "teachingPurpose": "用能力范围而不是单项性能区分A和B。",
+        "visualElement": "中央天平对比一定程度模仿的绿色勾与全面取代的红叉。"
+      },
+      {
+        "concept": "全面取代的四项缺口",
+        "teachingPurpose": "解释为何局部自动化不能外推为全领域替代。",
+        "visualElement": "跨领域迁移、价值判断、责任承担和人类监督四个实体框。"
+      },
+      {
+        "concept": "社会收益与风险",
+        "teachingPurpose": "同时理解C和D为何成立。",
+        "visualElement": "改变社会树分出效率、服务、创新以及偏差、隐私、安全、就业结构，并由治理反馈箭头回到系统。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.ibm.com/think/topics/artificial-intelligence-types",
+          "decision": "rejected",
+          "reason": "官方技术页面提供AI类型文字定义，但没有一张同时呈现能力边界、人类监督和社会风险关系的中文图。"
+        },
+        {
+          "sourceUrl": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-ai-rmf-10",
+          "decision": "rejected",
+          "reason": "NIST框架图适合风险管理流程，不直接回答本题的四选项能力范围对比。"
+        }
+      ],
+      "rejectionSummary": "官方资料承担事实依据，生成板书把窄域任务链、全面取代缺口与社会双向影响放在同一关系图中。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q266/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q266/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:290735ebd6d951bb8765c82efbb62486e54e75a003e95700453fbcf084ae7a2e",
+      "requiredStructures": [
+        "flow",
+        "hierarchy",
+        "comparison",
+        "entities",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q266-teaching.webp",
+    "publishedWebpSha256": "sha256:d7ea373d5cb98b9d5278f76ffe06968869a0243c134c6c736c87157fc5ba9daa",
+    "instructionalSummary": "用窄域AI任务链说明可模仿的范围，用天平和四项缺口否定全面取代，再以收益—风险—治理反馈解释社会影响。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "作者稿与封存盲答均绑定第266题同一输入哈希。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "题干、四个说法、作者分析与盲答均对应第266题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "author:q266-ai-capability-boundary与reviewer:q266-two-stage-20260718身份不同，盲答先于作者稿读取封存。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A至D均有结论和范围词分析，B的全面取代与A、C、D的可成立边界被逐项解释。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "人工智能、窄域AI、通用AI、人机协作、社会影响与风险治理均含定义、机制、边界及关联概念。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "四条证据均有sourceId、官方HTTPS URL、章节或页码、短摘录与哈希；NIST PDF复制到本题证据目录且哈希一致。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "IBM支持窄域单任务边界，NIST支持安全与隐私风险，OpenAI Charter补充现实AI的广泛社会影响，均与具体声称匹配。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书绑定窄域任务链、模仿与全面取代、四项能力缺口以及社会收益—风险—治理反馈。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "PNG源图和正式WebP存在，哈希分别为sha256:290735ebd6d951bb8765c82efbb62486e54e75a003e95700453fbcf084ae7a2e与sha256:d7ea373d5cb98b9d5278f76ffe06968869a0243c134c6c736c87157fc5ba9daa。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "图中可见数据到窄域任务与人类监督流程、模仿/全面取代天平、能力缺口及社会影响反馈，语义与正文一致。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "原答案、作者答案、计分答案、封存盲答和板书红叉均指向B。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "答案未修正，correction.required=false；局部任务替代不等于全面取代的边界已公开说明。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "文本无HTML、绝对路径或敏感信息，图片不含品牌、水印或真实个人数据。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:06410fc81aee8f4144606f132849f3d94b659dc0403fb9acaaf61d040d0b4ac1",
+    "independentAnswerContentHash": "sha256:5a34593a4f9442f810f0f02e1a9d7abec9918a653c9dcad4e5ebe1218586b6ef",
+    "reviewContentHash": "sha256:fb2908baeb264d223a990863c24cc4868b5d8487597076d04b7803bba9ebdfef",
+    "reviewedContentHash": "sha256:06410fc81aee8f4144606f132849f3d94b659dc0403fb9acaaf61d040d0b4ac1",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-18T15:50:00+08:00"
+}

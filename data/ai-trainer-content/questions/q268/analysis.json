@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 268,
+  "inputContentHash": "sha256:d252d8149a370f9f32abafc4b18646eb0905c2310326eaacd94fa8eab5e0ca90",
+  "authorAgent": "author:q268-domain-qa",
+  "classification": {
+    "chapter": "AI产品运营与培训",
+    "knowledgePoint": "领域知识问答机器人与物流执行机器人的边界",
+    "secondaryChapter": "智能客服、知识库问答与行业机器人分类",
+    "difficulty": "容易",
+    "tags": ["领域知识问答", "智能客服", "知识库", "意图识别", "分拣机器人", "机器人分类"]
+  },
+  "answerDecision": {
+    "originalAnswer": "C",
+    "proposedAnswer": "C",
+    "gradingAnswer": "C",
+    "status": "confirmed",
+    "reason": "淘宝、航空和电信客服都围绕特定行业知识与业务流程理解用户问题并给出自然语言答复；分拣机器人识别包裹并执行输送、分流等物理动作，通常不属于领域知识智能问答机器人。",
+    "selectionCaveat": "分拣系统可以带有语音运维助手或知识问答模块，但题目按设备的主要用途和通常产品形态分类；不能因为可能附加对话功能，就改变其物流执行设备的主类别。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "C",
+      "newAnswer": "C",
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "判断机器人类别要看主要服务对象、输入、核心处理和输出：领域知识问答机器人服务人类咨询并输出答案，分拣机器人服务包裹流转并输出物理分流动作。",
+    "reasoningSteps": [
+      "先抓题干限定词‘领域知识智能问答’，它要求系统围绕一个行业或业务领域回答人的问题。",
+      "淘宝客服面对订单、商品和售后咨询，航空客服面对航班、行李和票务咨询，电信客服面对套餐、账单和网络业务咨询，三者都有明确领域知识。",
+      "这类系统通常把自然语言输入映射为意图和实体，再从知识库检索内容或调用业务接口，由对话管理组织回复。",
+      "分拣机器人主要读取条码、图像、重量或目的地信息，规划输送路径，并通过机械臂、传送带或分流机构搬运包裹。",
+      "它的输出是包裹被送往指定格口或线路，而不是面向用户生成自然语言答案，因此主功能不属于问答。",
+      "所以A、B、D是行业智能客服的常见实例，C是物流执行机器人。"
+    ],
+    "terminology": [
+      {
+        "term": "领域知识智能问答机器人",
+        "definition": "围绕特定行业、组织或业务范围理解用户问题，并依据受控知识与流程给出答案的对话系统。",
+        "mechanism": "系统识别意图和实体，检索领域知识库或调用业务接口，再由对话策略生成文字或语音回复。",
+        "boundary": "它不等于开放域全能助手，回答范围受知识覆盖、权限、时效和业务规则约束。",
+        "relatedConcepts": ["智能客服", "FAQ", "知识库问答", "任务导向对话"]
+      },
+      {
+        "term": "领域知识库",
+        "definition": "保存某一业务领域术语、规则、产品、流程和标准答案的结构化或非结构化信息集合。",
+        "mechanism": "系统对问题进行检索或语义匹配，把相关条目提供给回答模块或客服人员。",
+        "boundary": "知识库可能不完整或过期，命中条目也要经过版本、权限和上下文校验。",
+        "relatedConcepts": ["FAQ", "信息检索", "RAG", "知识更新"]
+      },
+      {
+        "term": "意图识别",
+        "definition": "判断用户一句话想完成什么业务目标，例如查订单、改签航班或查询套餐。",
+        "mechanism": "分类模型或大语言模型结合上下文，把自然语言映射到预定义意图并提取关键实体。",
+        "boundary": "一句话可能包含多意图、歧义或域外请求，低置信时应澄清或转人工。",
+        "relatedConcepts": ["NLU", "实体抽取", "槽位填充", "置信度"]
+      },
+      {
+        "term": "对话管理",
+        "definition": "跟踪会话状态并决定下一步提问、检索、调用接口或回复动作的控制层。",
+        "mechanism": "它依据当前意图、已收集参数、业务规则和历史轮次选择对话策略。",
+        "boundary": "对话管理负责会话流程，不替代知识内容本身，也不直接完成所有后台业务。",
+        "relatedConcepts": ["对话状态", "策略选择", "上下文", "转人工"]
+      },
+      {
+        "term": "分拣机器人",
+        "definition": "在物流或仓储场景中识别货物属性并把货物输送到指定位置或线路的自动化设备。",
+        "mechanism": "它通过扫码、机器视觉或传感器获取包裹信息，结合路径和格口规则驱动机械或输送机构。",
+        "boundary": "其主输出是物理搬运与分流；即使系统带有人机界面，也不因此成为问答机器人。",
+        "relatedConcepts": ["机器视觉", "条码识别", "路径规划", "执行器"]
+      },
+      {
+        "term": "服务机器人与工业/物流机器人",
+        "definition": "前者主要向人提供信息或服务，后者主要在生产和物流环境中操作物体、设备或流程。",
+        "mechanism": "分类通常依据主要任务、服务对象、工作环境和输出动作，而不是只看是否使用人工智能。",
+        "boundary": "复合机器人可能跨多个类别，考试题应按题干给出的典型主功能判断。",
+        "relatedConcepts": ["主功能分类", "人机交互", "工业自动化", "物流自动化"]
+      }
+    ],
+    "optionAnalyses": [
+      {"optionKey": "A", "conclusion": "incorrect", "reason": "淘宝智能客服围绕商品、订单、物流和售后等电商领域知识回答用户咨询，是典型领域知识问答应用。"},
+      {"optionKey": "B", "conclusion": "incorrect", "reason": "南航智能客服围绕航班、票务、行李和出行规则等航空领域知识提供问答，符合题干类别。"},
+      {"optionKey": "C", "conclusion": "correct", "reason": "分拣机器人识别包裹并执行输送、分流等物流动作，主要输出是物理执行结果，而不是自然语言答案。"},
+      {"optionKey": "D", "conclusion": "incorrect", "reason": "电信智能客服围绕套餐、账单、流量和网络业务等电信领域知识回答咨询，属于领域问答机器人。"}
+    ],
+    "relatedKnowledgePoints": ["任务导向对话", "自然语言理解", "知识库检索", "业务接口调用", "客服转人工", "机器视觉", "物流分拣", "机器人主功能分类"],
+    "commonPitfalls": [
+      "只要名称里有‘机器人’就归为同一类，忽略服务对象和输出动作。",
+      "把机器视觉识别包裹误当成理解人的自然语言问题。",
+      "认为客服只会固定话术，忽略知识库、意图和业务接口形成的问答闭环。",
+      "用设备可能附加的语音助手功能替代其主要物流用途。"
+    ],
+    "memoryAid": "问答机器人回答人，分拣机器人搬包裹；看主输出，一眼定类别。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q268-evidence-01",
+      "sourceId": "tencent-cloud-desk-nlu-q228",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://intl.cloud.tencent.com/document/product/1047/63268",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "Chatbot — Natural Language Understanding"},
+      "excerpt": "Natural Language Understanding(NLU) Intelligently matches user messages and knowledge base to provide answers to user queries",
+      "excerptSha256": "sha256:6a826dd0335b1be13074c63484f25af6840fd0c130d1114fbfd0d978a4b265c7",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T04:45:00+08:00",
+      "usageBoundary": "用于说明客服聊天机器人以用户消息和知识库匹配来回答查询；不把某一产品实现外推为所有客服系统的唯一架构。",
+      "supportsClaims": ["领域问答机器人服务用户咨询", "NLU与知识库是智能客服的典型机制"]
+    },
+    {
+      "evidenceId": "q268-evidence-02",
+      "sourceId": "aliyun-retailbot-q249",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://help.aliyun.com/zh/retailbot/product-overview/what-is-retailbot",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "什么是新零售智能助理"},
+      "excerpt": "新零售智能助理（RetailBot）是阿里巴巴自研，专注于新零售领域的智能客服产品。",
+      "excerptSha256": "sha256:4c186cb389fd2539ca1faafeca19bb103b700d10e92419a94e984fba51cccd56",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T07:10:00+08:00",
+      "usageBoundary": "用于证明电商智能客服具有明确行业领域；页面停止维护不影响本题的类别事实，也不用于说明当前售卖状态。",
+      "supportsClaims": ["淘宝类智能客服属于领域智能客服", "领域问答围绕具体行业知识"]
+    },
+    {
+      "evidenceId": "q268-evidence-03",
+      "sourceId": "uetd-smart-logistics-robots-q265",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.uetd.gov.cn/jjjskfq/c119845/202109/d98fc649c8814f18993df0da88ef7b25.shtml",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "智慧物流园仓储中心"},
+      "excerpt": "仓储中心还将投入货架穿梭车、搬运机器人、分拣机器人等物流机器人构成的“机器天团”，将实现货物从入库、存储、包装、分拣的全流程、全系统的智能化。",
+      "excerptSha256": "sha256:c8bb2413b92d6832e54a19825c0263df74f1d6a703b986186ed20584a1516b3b",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T15:37:00+08:00",
+      "usageBoundary": "用于说明分拣机器人属于物流机器人并进入货物流转流程；一个园区案例不代表所有分拣系统采用相同设备结构。",
+      "supportsClaims": ["分拣机器人属于物流执行设备", "分拣机器人的主要对象是货物而非用户问答"]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {"concept": "领域问答主流程", "teachingPurpose": "理解行业知识如何转化为客服答案。", "visualElement": "淘宝、航空、电信三类客服汇入知识库、意图识别、检索与对话管理、自然语言答复的流程箭头。"},
+      {"concept": "物流分拣执行链", "teachingPurpose": "识别分拣机器人的服务对象与输出。", "visualElement": "包裹经扫码/视觉、地址识别、输送分流到不同区域的物理流程。"},
+      {"concept": "四维类别边界", "teachingPurpose": "从服务对象、输入、核心机制和输出稳定分类。", "visualElement": "领域问答机器人与分拣机器人的四行对照表。"},
+      {"concept": "四选项归类", "teachingPurpose": "把A、B、D归为问答，把C归为物流执行。", "visualElement": "底部三张绿色客服卡与一张红色分拣卡。"}
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {"sourceUrl": "https://intl.cloud.tencent.com/document/product/1047/63268", "decision": "rejected", "reason": "官方产品文档能核验NLU和知识库机制，但没有同时对比三类行业客服与物流分拣执行链的中文教学图。"},
+        {"sourceUrl": "https://www.uetd.gov.cn/jjjskfq/c119845/202109/d98fc649c8814f18993df0da88ef7b25.shtml", "decision": "rejected", "reason": "新闻页面说明物流机器人类别，但现场图不能表达问答流程、输入输出边界和四选项归类。"}
+      ],
+      "rejectionSummary": "官方资料用于核验类别和机制，生成板书把三类客服问答链与分拣物理执行链放在同一视图比较。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q268/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q268/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:d0bdd5e2c7ba43b109f4281ec2a75869492610655094e612102fde5b8f6be911",
+      "requiredStructures": ["flow", "comparison", "entities", "relationships", "arrows"]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q268-teaching.webp",
+    "publishedWebpSha256": "sha256:546559e6b0938affebe5543eeb1c59a899a7f11d2a676c53b8ea2524258c5c22",
+    "instructionalSummary": "用三类行业客服的知识问答流程对比分拣机器人的包裹执行链，再按服务对象、输入、机制和输出完成四选项归类。"
+  },
+  "createdAt": "2026-07-18T16:25:00+08:00"
+}

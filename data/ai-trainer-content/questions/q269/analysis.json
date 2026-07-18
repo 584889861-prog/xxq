@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 269,
+  "inputContentHash": "sha256:623b024bbcc3283d04f63b934f91927973a5ba5c8b1b126a8aaf061e1166f82d",
+  "authorAgent": "author:q269-nlu",
+  "classification": {
+    "chapter": "自然语言处理与智能交互",
+    "knowledgePoint": "智能客服的人机交流语言与输入模态",
+    "secondaryChapter": "自然语言、关键词、语音和文字的层级区别",
+    "difficulty": "容易",
+    "tags": ["自然语言", "智能客服", "NLP", "NLU", "语音识别", "多模态交互"]
+  },
+  "answerDecision": {
+    "originalAnswer": "B",
+    "proposedAnswer": "B",
+    "gradingAnswer": "B",
+    "status": "confirmed",
+    "reason": "人们与智能客服交流时表达的是具有词法、句法、语义和上下文的人类自然语言；它既可以通过文字输入，也可以通过语音输入。关键词只是局部匹配策略，纯语音和纯文字都把交互错误限制为单一通道。",
+    "selectionCaveat": "具体客服产品可能只开放文字窗口或只开放电话语音，但题目问的是通常的人机交流内容，而不是某一产品的接入通道；上位概念应选自然语言。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "B",
+      "newAnswer": "B",
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "区分‘表达的内容’与‘传输通道’：自然语言是人类表达系统，文字和语音是承载它的不同模态，关键词只是系统内部的一种简化检索方法。",
+    "reasoningSteps": [
+      "先确定交流对象是智能客服机器人，用户需要用人类可理解的词句表达查询、要求或问题。",
+      "这种包含词汇、句法、语义和上下文的表达统称自然语言，不限定只能说或只能打字。",
+      "文字输入可以直接进入自然语言处理；语音输入通常先由自动语音识别转成文本，再进入自然语言理解。",
+      "自然语言理解进一步识别意图和实体，对话管理结合知识库或业务接口组织回复。",
+      "关键词匹配可作为早期规则或检索环节，但少量词项不能代表用户完整表达，也不是人与机器人交流的上位方式。",
+      "‘纯语音’和‘纯文字’分别只描述单一输入模态，现实客服可同时支持两者，因此都不如B完整。"
+    ],
+    "terminology": [
+      {
+        "term": "自然语言",
+        "definition": "人类在日常交流中自然形成和使用的语言系统，如汉语、英语及其口语和书面表达。",
+        "mechanism": "它通过词汇、句法、语义、语用和上下文共同传递意图，可由文字或语音等形式承载。",
+        "boundary": "自然语言不是编程语言，也不等同于单个关键词或某一种输入设备。",
+        "relatedConcepts": ["口语", "书面语", "语义", "语用"]
+      },
+      {
+        "term": "自然语言处理",
+        "definition": "让计算机分析、理解或生成人类语言的一组人工智能方法与任务。",
+        "mechanism": "系统对文本或语音转写进行分词、表示、分类、抽取、检索或生成。",
+        "boundary": "NLP是上位技术领域，单个客服系统通常只实现其中与业务相关的部分能力。",
+        "relatedConcepts": ["NLP", "NLU", "NLG", "文本表示"]
+      },
+      {
+        "term": "自然语言理解",
+        "definition": "把人类语言输入映射为计算机可处理的意图、实体、关系或语义表示的能力。",
+        "mechanism": "模型结合句法、语义与上下文识别用户目标，并把关键参数交给对话或业务系统。",
+        "boundary": "NLU不能保证消除所有歧义，域外、口语省略和多意图输入可能需要澄清。",
+        "relatedConcepts": ["NLU", "意图识别", "实体抽取", "上下文"]
+      },
+      {
+        "term": "自动语音识别",
+        "definition": "把人说出的语音信号转换为文字或词序列的技术。",
+        "mechanism": "声学和语言模型从音频特征推断最可能的文字，再交给NLU理解内容。",
+        "boundary": "ASR解决‘说了什么’，不等于理解意图；文字输入时也不需要经过ASR。",
+        "relatedConcepts": ["ASR", "语音转写", "声学模型", "语音客服"]
+      },
+      {
+        "term": "关键词匹配",
+        "definition": "根据输入中是否出现预设词项来触发检索、规则或分类的一种方法。",
+        "mechanism": "系统建立词表或倒排索引，对命中词项赋权并返回候选知识或动作。",
+        "boundary": "它容易忽略否定、同义表达和上下文，属于处理策略而不是完整的人类交流语言。",
+        "relatedConcepts": ["词表", "规则引擎", "信息检索", "语义匹配"]
+      },
+      {
+        "term": "输入模态",
+        "definition": "用户向系统传递信息所采用的信号形式，如文字、语音、图像或触控。",
+        "mechanism": "不同模态先由相应前端模块转换为统一或可融合的表示，再进入任务处理。",
+        "boundary": "模态描述载体，不决定表达内容一定是什么；文字和语音都能承载自然语言。",
+        "relatedConcepts": ["文字交互", "语音交互", "多模态", "通道"]
+      }
+    ],
+    "optionAnalyses": [
+      {"optionKey": "A", "conclusion": "incorrect", "reason": "关键词是系统可能使用的局部规则或检索特征，用户实际表达通常是完整或省略的自然语言句子。"},
+      {"optionKey": "B", "conclusion": "correct", "reason": "智能客服接收并理解人的自然语言，文字和语音都只是承载自然语言的输入形式。"},
+      {"optionKey": "C", "conclusion": "incorrect", "reason": "语音是一种输入模态，许多客服也支持文字；‘纯语音’把交互范围不必要地缩窄。"},
+      {"optionKey": "D", "conclusion": "incorrect", "reason": "文字也是一种输入模态，电话或语音助手场景并非纯文字；它不是本题所问的上位交流方式。"}
+    ],
+    "relatedKnowledgePoints": ["NLP与NLU层级", "自动语音识别", "意图识别", "实体抽取", "对话管理", "知识库问答", "多模态交互", "关键词检索与语义检索"],
+    "commonPitfalls": [
+      "把聊天窗口里看到的文字界面误当成交流内容只能是文字。",
+      "把电话客服的语音通道误当成系统直接理解声波而无需ASR。",
+      "把后台使用关键词检索混同为用户只能输入关键词。",
+      "忽略上位概念与实现通道的层级，优先选择了更窄的‘纯语音’或‘纯文字’。"
+    ],
+    "memoryAid": "说也好、打字也好，传递的都是自然语言；模态是路，语言是内容。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q269-evidence-01",
+      "sourceId": "ibm-nlu-ai-subset-q242",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.ibm.com/think/topics/natural-language-understanding",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "What is natural language understanding (NLU)?"},
+      "excerpt": "Natural language understanding (NLU) is a subset of artificial intelligence (AI) that uses semantic and syntactic analysis to enable computers to understand human-language inputs.",
+      "excerptSha256": "sha256:d0b5005b9c0069c9c4ad7744c75c56baef45a9a008c2d0aba552984d71682df6",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-17T22:10:00+08:00",
+      "usageBoundary": "用于说明NLU处理的是人类语言输入并依赖语义和句法；不以IBM的术语页面规定所有客服产品的实现。",
+      "supportsClaims": ["智能客服处理人类自然语言输入", "自然语言理解关注语义和句法而非单个关键词"]
+    },
+    {
+      "evidenceId": "q269-evidence-02",
+      "sourceId": "tencent-cloud-desk-nlu-q228",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://intl.cloud.tencent.com/document/product/1047/63268",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "Chatbot — Natural Language Understanding"},
+      "excerpt": "Natural Language Understanding(NLU) Intelligently matches user messages and knowledge base to provide answers to user queries",
+      "excerptSha256": "sha256:6a826dd0335b1be13074c63484f25af6840fd0c130d1114fbfd0d978a4b265c7",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T04:45:00+08:00",
+      "usageBoundary": "用于说明客服机器人把用户消息与知识库匹配并回答查询；不外推具体产品支持的全部输入通道。",
+      "supportsClaims": ["智能客服通过NLU处理用户消息", "客服交流目标是理解问题并给出答复"]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {"concept": "自然语言与关键词层级", "teachingPurpose": "理解完整人类表达与局部词项匹配不是同一层级。", "visualElement": "顶部自然语言和关键词的左右对照定义。"},
+      {"concept": "文字与语音汇流", "teachingPurpose": "看清两种输入模态都承载自然语言。", "visualElement": "人物的键盘文字与麦克风语音两条箭头汇入自然语言节点。"},
+      {"concept": "客服理解流程", "teachingPurpose": "理解语音、NLU、对话管理和知识库的分工。", "visualElement": "自然语言输入经可选ASR、NLU、对话管理/知识库到自然语言回复的流程。"},
+      {"concept": "四选项边界", "teachingPurpose": "排除关键词和两个单一模态选项。", "visualElement": "底部A至D卡片，B绿色勾，其余红叉。"}
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {"sourceUrl": "https://www.ibm.com/think/topics/natural-language-understanding", "decision": "rejected", "reason": "官方资料提供定义和机制文字，但没有同时展示文字/语音模态汇流、ASR可选位置和四选项层级的中文教学图。"},
+        {"sourceUrl": "https://intl.cloud.tencent.com/document/product/1047/63268", "decision": "rejected", "reason": "产品功能页可核验客服NLU与知识库匹配，但其界面图不能解释自然语言与关键词、通道的概念区别。"}
+      ],
+      "rejectionSummary": "官方资料用于核验自然语言理解与客服消息处理，生成板书集中展示表达内容、输入模态和处理链的层级。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q269/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q269/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:05ef6cc352f20eb88c04fc09b3e9843d30d2284850275179f4b5703e4d6305b7",
+      "requiredStructures": ["flow", "comparison", "entities", "relationships", "arrows"]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q269-teaching.webp",
+    "publishedWebpSha256": "sha256:86c36f26a2b2716bcad94acc5f2dc7e6b72fad0d07a87432403abc2f03c1bf80",
+    "instructionalSummary": "把文字与语音两条输入通道汇入自然语言处理链，并用四选项卡区分交流内容、局部策略和单一模态。"
+  },
+  "createdAt": "2026-07-18T16:25:00+08:00"
+}

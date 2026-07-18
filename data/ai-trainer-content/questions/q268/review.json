@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 268,
+  "inputContentHash": "sha256:d252d8149a370f9f32abafc4b18646eb0905c2310326eaacd94fa8eab5e0ca90",
+  "authorAgent": "author:q268-domain-qa",
+  "reviewerAgent": "reviewer:q268-two-stage-20260718b",
+  "reviewedContentHash": "sha256:d55c2d3e607b640c3d20acc8fd3fd0555f85d84a6c0453d07e5e0bdc235386f8",
+  "independentAnswerDocumentHash": "sha256:b37b30fa059733a6c10d551e6d56c0b8a20b0a491ba7c8441a080cf7d7d78859",
+  "independentAnswer": "C",
+  "authorProposedAnswer": "C",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "作者稿与封存盲答均绑定第268题同一输入哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "题干、A至D选项、作者分析、盲答与视觉资产均对应第268题。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "author:q268-domain-qa与reviewer:q268-two-stage-20260718b身份不同，复核者在读取作者稿前已提交并封存盲答C。"},
+    "optionCoverageComplete": {"passed": true, "notes": "A淘宝客服、B南航客服、C分拣机器人、D电信客服均有明确结论和主功能解释。"},
+    "terminologyComplete": {"passed": true, "notes": "领域问答、知识库、意图识别、对话管理、分拣机器人及机器人分类均含定义、机制、边界和关联概念。"},
+    "evidenceTraceable": {"passed": true, "notes": "三条证据均有稳定sourceId、官方HTTPS URL、章节定位、短摘录、摘录哈希、检索时间和使用边界。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "腾讯云和阿里云资料支持客服问答与领域知识，政府物流报道支持分拣机器人属于物流执行设备，证据用途与声称一致。"},
+    "visualConceptBound": {"passed": true, "notes": "板书绑定行业客服问答流程、物流分拣执行链、四维类别对照与四选项归类。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "PNG源图和正式WebP存在，哈希分别为sha256:d0bdd5e2c7ba43b109f4281ec2a75869492610655094e612102fde5b8f6be911与sha256:546559e6b0938affebe5543eeb1c59a899a7f11d2a676c53b8ea2524258c5c22。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "图中A、B、D进入知识问答链，C进入扫码、识别、输送与分流链，服务对象和输出边界与正文一致。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "原答案、作者答案、计分答案、封存盲答、选项分析与板书均指向C。"},
+    "correctionAuditComplete": {"passed": true, "notes": "答案未修正，correction.required=false；复合设备附加问答功能不改变主类别的边界已公开说明。"},
+    "noUnsafeContent": {"passed": true, "notes": "文本无HTML、绝对路径或敏感信息，图片无品牌Logo、水印和真实个人数据。"}
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "C",
+    "reason": "独立盲答与作者答案一致；主功能分类、官方证据、术语边界和教学图共同支持C。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-18T16:35:00+08:00"
+}

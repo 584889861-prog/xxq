@@ -1,5 +1,6 @@
 
 import { type CSSProperties, type ReactNode, type RefObject, type TouchEvent, useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   BookOutlined,
   CheckCircleOutlined,
@@ -500,7 +501,7 @@ export function PracticePanel({
     return () => {
       window.clearTimeout(autoAdvanceReviewNoticeTimerId);
     };
-  }, [lastAutoAdvanceReviewEntry?.questionId]);
+  }, [lastAutoAdvanceReviewEntry]);
 
   useEffect(() => {
     if (!practiceStatusNotice || practiceStatusNotice.source !== 'answer') {
@@ -517,7 +518,7 @@ export function PracticePanel({
     return () => {
       window.clearTimeout(answerStatusNoticeTimerId);
     };
-  }, [practiceStatusNotice?.questionId, practiceStatusNotice?.source]);
+  }, [practiceStatusNotice]);
 
   useEffect(() => {
     if (!isMobile) {
@@ -1895,6 +1896,11 @@ export function PracticePanel({
     void goToAdjacentQuestion(horizontalDistance < 0 ? 1 : -1);
   }
 
+  const floatingAnswerStatusNotice = (
+    practiceStatusNotice?.source === 'answer'
+    && practiceStatusNotice.questionId !== lastAutoAdvanceReviewEntry?.questionId
+  ) ? practiceStatusNotice : null;
+
   return (
     <section>
       <Spin fullscreen spinning={isAiLoading} tip="AI 生成中" />
@@ -1996,15 +2002,35 @@ export function PracticePanel({
               </>
             )}
           />
-          {lastAutoAdvanceReviewEntry && (
-            <div className="autoAdvanceReviewNotice">
-              <span>上一题 #{lastAutoAdvanceReviewEntry.questionNumber} 已答对</span>
-              <AntdButton size="small" icon={<BookOutlined />} onClick={returnToAutoAdvancedQuestion}>
-                返回刚才解析
-              </AntdButton>
-            </div>
+          {(lastAutoAdvanceReviewEntry || floatingAnswerStatusNotice) && (
+            <PracticeFloatingFeedbackPortal>
+              {lastAutoAdvanceReviewEntry && (
+                <div className="autoAdvanceReviewToast">
+                  <CheckCircleOutlined aria-hidden="true" />
+                  <span role="status" aria-live="polite" aria-atomic="true">
+                    上一题 #{lastAutoAdvanceReviewEntry.questionNumber} 已答对
+                  </span>
+                  <AntdButton size="small" type="text" icon={<BookOutlined />} onClick={returnToAutoAdvancedQuestion}>
+                    回看解析
+                  </AntdButton>
+                </div>
+              )}
+              {floatingAnswerStatusNotice && (
+                <div
+                  className={`practiceAnswerFeedbackToast ${floatingAnswerStatusNotice.tone}`}
+                  role="status"
+                  aria-live="polite"
+                  aria-atomic="true"
+                >
+                  {floatingAnswerStatusNotice.tone === 'warning'
+                    ? <ClearOutlined aria-hidden="true" />
+                    : <CheckCircleOutlined aria-hidden="true" />}
+                  <strong>{floatingAnswerStatusNotice.title}</strong>
+                </div>
+              )}
+            </PracticeFloatingFeedbackPortal>
           )}
-          {practiceStatusNotice && shouldRenderPracticeStatusNotice(practiceStatusNotice.source) && (
+          {practiceStatusNotice && practiceStatusNotice.source !== 'answer' && shouldRenderPracticeStatusNotice(practiceStatusNotice.source) && (
             <PracticeStatusNoticePanel
               notice={practiceStatusNotice}
               onAction={handlePracticeStatusAction}
@@ -2615,6 +2641,19 @@ function getGroupAnswerStatusLabel(item: PracticeGroupAnswerItem): string {
     return GROUP_ANSWER_UNANSWERED_LABEL;
   }
   return item.isWrong ? GROUP_ANSWER_WRONG_LABEL : GROUP_ANSWER_CORRECT_LABEL;
+}
+
+function PracticeFloatingFeedbackPortal({ children }: { children: ReactNode }) {
+  if (typeof document === 'undefined') {
+    return null;
+  }
+
+  return createPortal(
+    <div className="practiceFloatingFeedbackLayer">
+      {children}
+    </div>,
+    document.body,
+  );
 }
 
 function PracticeStatusNoticePanel({

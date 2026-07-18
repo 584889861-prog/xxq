@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 265,
+  "inputContentHash": "sha256:16ffa9184a53c07dfe96e1948f30dd6b5b4855bced3eda0351ea0d08edc6e117",
+  "authorAgent": "author:q265-smart-logistics-robot",
+  "classification": {
+    "chapter": "人工智能行业应用",
+    "knowledgePoint": "智能物流机器人应用识别",
+    "secondaryChapter": "仓储搬运、货架存取与自动分拣",
+    "difficulty": "容易",
+    "tags": ["智能物流", "物流机器人", "搬运机器人", "货架穿梭车", "分拣机器人", "服务机器人"]
+  },
+  "answerDecision": {
+    "originalAnswer": "A",
+    "proposedAnswer": "A",
+    "gradingAnswer": "A",
+    "status": "confirmed",
+    "reason": "搬运机器人、货架穿梭车和分拣机器人分别直接承担仓内搬运、货架存取和订单分流，均处于智能物流作业链。迎宾机器人的通常主要任务是接待、导览和问答，不直接处理货物流转，因此本题选择A。",
+    "selectionCaveat": "迎宾机器人可以部署在物流园入口承担接待，但部署地点不等于业务类别；按设备的主要作业对象和输出判断，它仍属于接待服务机器人，而不是物流作业机器人。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "A",
+      "newAnswer": "A",
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "判断机器人所属领域要看它直接处理的对象和所在作业环节：围绕货物入库、存储、搬运、分拣与出库工作的设备属于智能物流；面向访客接待与导览的迎宾机器人不在这条物流作业链。",
+    "reasoningSteps": [
+      "先识别题干中的否定词‘不是’，目标是在四个选项中找出不承担物流作业的一项。",
+      "智能物流围绕订单与货物流转组织入库、存储、搬运、拣选、分拣和出库，机器人是否进入这条链是主要判断标准。",
+      "搬运机器人接收调度指令，把货物、料箱或整组货架从一个工位移动到另一个工位，直接承担物流搬运。",
+      "货架穿梭车在立体货架巷道或层间运行，完成托盘、料箱的存入和取出，属于自动化存储设备。",
+      "分拣机器人依据条码、地址或视觉识别结果把包裹送入不同流向，直接完成订单分流。",
+      "迎宾机器人通常与访客交互，提供接待、问答和导览，作业对象是人和信息，不是货物。",
+      "因此B、C、D构成物流作业设备集合，A是接待服务机器人，是题目要求的非物流项。"
+    ],
+    "terminology": [
+      {
+        "term": "智能物流",
+        "definition": "利用感知、计算、通信、自动化设备和优化调度提升货物存储、搬运与配送效率的物流形态。",
+        "mechanism": "订单与库存系统产生任务，仓储控制系统分解任务并调度机器人、输送线和存储设备执行，再把完成状态反馈给业务系统。",
+        "boundary": "智能物流按货物与订单作业定义，不是只要某个场所使用机器人就都属于物流机器人。",
+        "relatedConcepts": ["WMS", "WCS", "自动化仓库", "供应链"]
+      },
+      {
+        "term": "搬运机器人",
+        "definition": "在仓库或工厂内自动移动货物、料箱、托盘或货架的移动机器人。",
+        "mechanism": "机器人接收取货点与送达点，利用二维码、激光或视觉定位规划路径并完成点到点运输。",
+        "boundary": "搬运机器人主要解决水平或短距离物流，不等同于负责库存策略的WMS，也不必具备分拣功能。",
+        "relatedConcepts": ["AGV", "AMR", "路径规划", "任务调度"]
+      },
+      {
+        "term": "货架穿梭车",
+        "definition": "在密集货架巷道或货架层内运行，用于存取托盘或料箱的自动化设备。",
+        "mechanism": "系统指定货位后，穿梭车沿轨道到达目标位置，配合提升机或输送机完成货物存入、取出和换层。",
+        "boundary": "穿梭车主要服务货架内部存取，运行范围和载荷结构通常比自由移动的AMR更受约束。",
+        "relatedConcepts": ["AS/RS", "密集存储", "提升机", "货位管理"]
+      },
+      {
+        "term": "分拣机器人",
+        "definition": "根据订单、目的地或类别把物品自动分配到不同流向的机器人或自动化单元。",
+        "mechanism": "扫描条码、读取标签或使用视觉识别获取分拣属性，再控制机械臂、移动平台或滑槽完成分流。",
+        "boundary": "分拣强调分类与流向决策，单纯把物品从甲地搬到乙地不一定构成分拣。",
+        "relatedConcepts": ["条码", "RFID", "机器视觉", "订单分流"]
+      },
+      {
+        "term": "迎宾机器人",
+        "definition": "面向访客提供问候、接待、咨询、导览或信息展示的人机交互服务机器人。",
+        "mechanism": "通过语音、屏幕、导航和对话模块识别访客需求并提供信息或引导。",
+        "boundary": "它可以出现在物流园、仓库展厅或商场，但只要主要任务仍是接待访客，就不因部署地点而变成物流作业机器人。",
+        "relatedConcepts": ["服务机器人", "语音交互", "室内导航", "导览"]
+      },
+      {
+        "term": "WMS与WCS",
+        "definition": "WMS负责库存与仓储业务管理，WCS负责把作业任务转成对自动化设备的控制和协同。",
+        "mechanism": "WMS确定订单、库存和作业优先级，WCS再调度穿梭车、搬运机器人、输送线和分拣设备并回传状态。",
+        "boundary": "二者是管理与控制软件，不是某一种机器人；具体系统的职责边界会随厂商架构变化。",
+        "relatedConcepts": ["仓储管理系统", "仓储控制系统", "设备调度", "库存管理"]
+      }
+    ],
+    "optionAnalyses": [
+      {"optionKey": "A", "conclusion": "correct", "reason": "迎宾机器人通常面向访客执行接待、导览和问答，不直接处理入库、存储、搬运、分拣或出库，是题目要求的非物流机器人。"},
+      {"optionKey": "B", "conclusion": "incorrect", "reason": "搬运机器人按调度指令移动货物或货架，是仓内点到点运输的典型物流设备。"},
+      {"optionKey": "C", "conclusion": "incorrect", "reason": "货架穿梭车在立体货架中存取托盘或料箱，直接服务自动化仓储和高密度存储。"},
+      {"optionKey": "D", "conclusion": "incorrect", "reason": "分拣机器人依据订单或地址信息把包裹送往不同流向，直接完成物流分拣。"}
+    ],
+    "relatedKnowledgePoints": ["AGV与AMR", "自动化立体仓库", "货到人拣选", "WMS与WCS", "条码与RFID", "机器视觉分拣", "仓内任务调度"],
+    "commonPitfalls": [
+      "忽略题干中的‘不是’，把三个典型物流设备当成答案。",
+      "只看设备都叫机器人，不看其直接服务的是访客还是货物。",
+      "认为迎宾机器人只要部署在物流园就属于物流机器人，混淆部署地点与主要业务功能。",
+      "把货架穿梭车当作普通车辆，忽略它承担的是货架内部存取。",
+      "混淆搬运和分拣：搬运强调位置移动，分拣强调按属性决定流向。"
+    ],
+    "memoryAid": "搬、穿、分都围着货物转；迎宾围着访客转。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q265-evidence-01",
+      "sourceId": "uetd-smart-logistics-robots-q265",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.uetd.gov.cn/jjjskfq/c119845/202109/d98fc649c8814f18993df0da88ef7b25.shtml",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "智慧物流园仓储中心"},
+      "excerpt": "仓储中心还将投入货架穿梭车、搬运机器人、分拣机器人等物流机器人构成的“机器天团”，将实现货物从入库、存储、包装、分拣的全流程、全系统的智能化。",
+      "excerptSha256": "sha256:c8bb2413b92d6832e54a19825c0263df74f1d6a703b986186ed20584a1516b3b",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T15:37:00+08:00",
+      "usageBoundary": "用于确认货架穿梭车、搬运机器人和分拣机器人均被明确归为物流机器人；案例不表示所有物流园都采用完全相同的设备组合。",
+      "supportsClaims": ["B、C、D均属于智能物流机器人", "三类设备覆盖存储、搬运与分拣作业"]
+    },
+    {
+      "evidenceId": "q265-evidence-02",
+      "sourceId": "mot-logistics-robots-q265",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.mot.gov.cn/zhuanti/2025chunyun/chunyunbaodao/202502/t20250210_4163950.html",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "智能穿梭车货到人系统"},
+      "excerpt": "接到订单指令后，智能穿梭车在立体货架间快速穿梭，根据系统指令准确地抓取货物，然后通过提升机和输送系统将货物送到指定地点。",
+      "excerptSha256": "sha256:2f5c4bc86f11388fc4ca251077b148e90d087b0df388c53417210e2134942ab4",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T15:37:00+08:00",
+      "usageBoundary": "用于解释货架穿梭车的仓储存取机制；具体项目的导航、提升和输送结构可能不同。",
+      "supportsClaims": ["货架穿梭车直接承担仓储货物存取", "C属于智能物流设备"]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {"concept": "智能物流作业链", "teachingPurpose": "把订单、入库、存储、搬运、分拣和出库串成一条可追踪流程。", "visualElement": "WMS/WCS、仓门、货架、移动机器人、分拣机械臂和出库车辆之间的绿色方向箭头。"},
+      {"concept": "三类物流机器人", "teachingPurpose": "分别理解搬运、货架存取和分拣的直接作业对象。", "visualElement": "搬运机器人托举货箱、穿梭车位于货架巷道、分拣机器人把包裹送入不同料箱。"},
+      {"concept": "迎宾机器人边界", "teachingPurpose": "区分接待服务与货物流转。", "visualElement": "迎宾机器人面对访客接待导览，位于红色独立区域并以叉号标注非物流。"},
+      {"concept": "四选项对照", "teachingPurpose": "快速建立A与B、C、D的功能边界。", "visualElement": "底部四格实体卡片，A红色非物流，B、C、D绿色物流。"}
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {"sourceUrl": "https://www.uetd.gov.cn/jjjskfq/c119845/202109/d98fc649c8814f18993df0da88ef7b25.shtml", "decision": "rejected", "reason": "政府报道可核验三类物流机器人，但页面照片不能同时清楚呈现完整作业链、迎宾边界和四选项差异。"},
+        {"sourceUrl": "https://www.mot.gov.cn/zhuanti/2025chunyun/chunyunbaodao/202502/t20250210_4163950.html", "decision": "rejected", "reason": "交通运输部页面提供设备机制文字与现场图片，但缺少可直接裁剪的统一中文教学流程图。"}
+      ],
+      "rejectionSummary": "官方资料用于事实核验，生成板书把物流闭环、三类设备实体和迎宾机器人边界集中到一张可比较教学图。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q265/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q265/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:3f022353ee3f82eb06c2195b97b1a7d9f1ee8b4734ca824045c8bcf2e2aa70b3",
+      "requiredStructures": ["flow", "process", "comparison", "entities", "relationships", "arrows"]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q265-teaching.webp",
+    "publishedWebpSha256": "sha256:8653eb59cb81642079465ac874a4d334fe7ec67fe38fe62bb8be6f19616dd4e5",
+    "instructionalSummary": "以入库到出库物流链连接搬运、穿梭与分拣实体，再把迎宾机器人放入独立接待区域，直观说明主要作业对象决定机器人类别。"
+  },
+  "createdAt": "2026-07-18T15:37:00+08:00"
+}

@@ -159,8 +159,24 @@ describe('PracticePanel source contracts', () => {
     expect(source).toContain('const ANSWER_STATUS_NOTICE_DISMISS_DELAY_MS = 5000;');
     expect(source).toMatch(/const autoAdvanceReviewNoticeTimerId = window\.setTimeout\(\(\) => \{\s*setLastAutoAdvanceReviewEntry\(\(currentEntry\) =>/u);
     expect(source).toContain('window.clearTimeout(autoAdvanceReviewNoticeTimerId);');
+    expect(source).toContain('}, [lastAutoAdvanceReviewEntry]);');
     expect(source).toContain("practiceStatusNotice.source !== 'answer'");
     expect(source).toMatch(/const answerStatusNoticeTimerId = window\.setTimeout\(\(\) => \{\s*setPracticeStatusNotice\(\(currentNotice\) =>/u);
     expect(source).toContain('window.clearTimeout(answerStatusNoticeTimerId);');
+    expect(source).toContain('}, [practiceStatusNotice]);');
+  });
+
+  it('renders transient answer feedback in a portal without changing question layout', () => {
+    const source = readFileSync(practicePanelPath, 'utf8');
+
+    expect(source).toContain("import { createPortal } from 'react-dom';");
+    expect(source).toContain('<PracticeFloatingFeedbackPortal>');
+    expect(source).toContain("practiceStatusNotice?.source === 'answer'");
+    expect(source).toContain('practiceStatusNotice.questionId !== lastAutoAdvanceReviewEntry?.questionId');
+    expect(source).toContain("practiceStatusNotice.source !== 'answer'");
+    expect(source).toContain('className="autoAdvanceReviewToast"');
+    expect(source).toContain('className={`practiceAnswerFeedbackToast ${floatingAnswerStatusNotice.tone}`}');
+    expect(source).toContain('floatingAnswerStatusNotice.tone === \'warning\'');
+    expect(source).not.toContain('className="autoAdvanceReviewNotice"');
   });
 });

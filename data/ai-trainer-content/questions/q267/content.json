@@ -1,0 +1,344 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 267,
+  "inputContentHash": "sha256:ba19a256998a49d60375c4c19b3267cbf4f8388cc8a747f046e107a59c657eb2",
+  "authorAgent": "author:q267-customer-service-chatbot",
+  "reviewerAgent": "reviewer:q267-two-stage-20260718",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "C",
+  "authorAnswer": "C",
+  "reviewerAnswer": "C",
+  "finalAnswer": "C",
+  "gradingAnswer": "C",
+  "correction": {
+    "required": false,
+    "originalAnswer": "C",
+    "newAnswer": "C",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "selectionCaveat": "‘聊天机器人’是交互形态的上位概念，具体客服系统可以由规则、检索、机器学习或生成式模型实现；本题判断的是类别关系，不要求所有实现都采用同一种算法。",
+  "classification": {
+    "chapter": "AI产品运营与培训",
+    "knowledgePoint": "企业客服机器人的类别与能力边界",
+    "secondaryChapter": "任务导向对话、知识库问答与转人工",
+    "difficulty": "容易",
+    "tags": [
+      "客服机器人",
+      "聊天机器人",
+      "任务导向对话",
+      "意图识别",
+      "知识库",
+      "转人工"
+    ]
+  },
+  "explanation": {
+    "examPoint": "企业客服机器人是聊天机器人中的任务导向子类：它通过对话识别用户意图，连接知识库或业务接口完成咨询与事务；闲聊、全知全能和非任务导向都不符合其通常边界。",
+    "reasoningSteps": [
+      "先看交互方式：企业客服机器人通过文本或语音与用户轮流交流，属于对话式或聊天机器人。",
+      "再看业务目标：客服场景围绕查询、售后、订单、退换货和业务分流等明确任务，不是为了维持开放域闲聊。",
+      "系统通常先识别用户意图和关键实体，再从知识库检索答案，必要时调用订单、工单或账户等业务接口。",
+      "当问题在知识覆盖和权限范围内时，机器人可以回答或办理简单事务，因此C的上位类别判断成立。",
+      "知识缺失、低置信、高风险或需要授权时应澄清或转人工，这说明它不能回答所有用户提出的问题。",
+      "A把任务导向客服缩成闲聊，B把有限能力夸大为全能，D又否定了客服系统最核心的任务目标。",
+      "所以只有C在通常企业客服语境下正确。"
+    ],
+    "terminology": [
+      {
+        "term": "聊天机器人",
+        "definition": "通过文本或语音模拟人机对话、接收用户输入并返回响应的软件系统。",
+        "mechanism": "系统使用规则、自然语言理解、检索或生成模型分析消息并组织回复。",
+        "boundary": "聊天机器人描述对话交互形态，不等同于人类通用智能，也不保证回答任何问题。",
+        "relatedConcepts": [
+          "chatbot",
+          "对话式AI",
+          "虚拟助理",
+          "自然语言处理"
+        ]
+      },
+      {
+        "term": "企业客服机器人",
+        "definition": "面向企业客户支持渠道自动回答咨询、分流请求或办理有限业务的聊天机器人。",
+        "mechanism": "它识别问题意图，检索FAQ或产品知识，调用业务接口，并按策略回复、澄清或转人工。",
+        "boundary": "能力受业务领域、知识库、权限、合规和升级策略约束，不能替代全部人工客服。",
+        "relatedConcepts": [
+          "智能客服",
+          "呼叫中心",
+          "工单",
+          "客户体验"
+        ]
+      },
+      {
+        "term": "闲聊机器人",
+        "definition": "以开放域社交、陪伴或娱乐对话为主要目的的聊天机器人。",
+        "mechanism": "系统依据上下文生成或选择自然的社交回复，重点是维持交流而不是完成业务事务。",
+        "boundary": "闲聊能力可以嵌入客服系统，但只具备闲聊并不能完成订单、售后和账户等任务。",
+        "relatedConcepts": [
+          "开放域对话",
+          "社交机器人",
+          "陪伴",
+          "生成式对话"
+        ]
+      },
+      {
+        "term": "任务导向对话系统",
+        "definition": "围绕一个或多个明确业务目标收集必要信息并执行相应动作的对话系统。",
+        "mechanism": "系统跟踪对话状态，识别意图和槽位，选择下一步策略并调用知识或业务接口。",
+        "boundary": "任务导向系统通常只覆盖定义好的领域与流程，超范围问题需要澄清、拒答或转人工。",
+        "relatedConcepts": [
+          "意图",
+          "槽位填充",
+          "对话状态",
+          "工具调用"
+        ]
+      },
+      {
+        "term": "自然语言理解",
+        "definition": "把用户文本或语音转写结果映射为意图、实体、情绪或其他可处理语义的技术。",
+        "mechanism": "分类器、序列标注模型或大语言模型从输入中提取用户目标和关键参数。",
+        "boundary": "歧义、多意图、口语省略和域外表达会降低置信度，不能把识别结果当成绝对事实。",
+        "relatedConcepts": [
+          "NLU",
+          "意图识别",
+          "实体抽取",
+          "置信度"
+        ]
+      },
+      {
+        "term": "客服知识库",
+        "definition": "保存产品、政策、流程、FAQ和标准答案，供客服检索和回答的受控信息集合。",
+        "mechanism": "系统把用户问题与知识条目匹配，或使用检索增强生成把相关内容提供给回复模型。",
+        "boundary": "知识库可能过期或覆盖不足，检索到内容也要受权限、版本和业务规则约束。",
+        "relatedConcepts": [
+          "FAQ",
+          "信息检索",
+          "RAG",
+          "知识更新"
+        ]
+      },
+      {
+        "term": "转人工",
+        "definition": "机器人在超出能力、低置信或高风险时把会话和上下文交给人工客服继续处理。",
+        "mechanism": "策略根据置信度、用户请求、敏感意图或失败次数触发路由，并传递已收集的信息。",
+        "boundary": "转人工是客服体系的安全和服务边界，不代表机器人完全失败；转接也需要排队与权限控制。",
+        "relatedConcepts": [
+          "人工兜底",
+          "会话路由",
+          "升级策略",
+          "人机协同"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "企业客服机器人通常围绕咨询和业务办理等明确目标工作；它可以具有寒暄能力，但不能因此归为以开放域社交为主的闲聊机器人。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "客服机器人的知识覆盖、权限、意图范围和安全策略有限，域外或高风险问题应澄清或转人工，不能回答所有问题。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "correct",
+        "reason": "企业客服机器人通过文本或语音进行人机对话，是聊天机器人这一上位类别中的任务导向应用。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "客服系统的核心目标就是解决咨询、查询订单、办理售后或分流工单，具有明确任务导向。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "对话式AI分类",
+      "意图识别与实体抽取",
+      "对话状态跟踪",
+      "知识库问答",
+      "RAG",
+      "业务API调用",
+      "置信度与转人工",
+      "客服人机协同"
+    ],
+    "commonPitfalls": [
+      "把所有采用聊天界面的系统都理解成闲聊机器人，忽略任务目标。",
+      "把全天候在线或高并发宣传误解为能回答所有问题。",
+      "认为聊天机器人只能回答，忽略客服机器人还可以调用接口办理有限事务。",
+      "把具体子类与上位类别对立起来，误以为任务导向系统不属于聊天机器人。",
+      "把转人工看成系统缺陷，而不是能力与风险治理边界。"
+    ],
+    "memoryAid": "客服是聊天机器人的任务派；能问答能办事，但超范围要转人工。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q267-evidence-01",
+      "sourceId": "tencent-cloud-desk-nlu-q228",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://intl.cloud.tencent.com/document/product/1047/63268",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Chatbot — Natural Language Understanding"
+      },
+      "excerpt": "Natural Language Understanding(NLU) Intelligently matches user messages and knowledge base to provide answers to user queries",
+      "excerptSha256": "sha256:6a826dd0335b1be13074c63484f25af6840fd0c130d1114fbfd0d978a4b265c7",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T04:45:00+08:00",
+      "usageBoundary": "用于说明客服聊天机器人通过NLU匹配用户消息与知识库并回答；具体产品能力不代表所有客服机器人都采用同一实现。",
+      "supportsClaims": [
+        "企业客服机器人属于聊天机器人应用",
+        "客服机器人可使用NLU和知识库回答用户查询"
+      ]
+    },
+    {
+      "evidenceId": "q267-evidence-02",
+      "sourceId": "aliyun-retailbot-q249",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://help.aliyun.com/zh/retailbot/product-overview/what-is-retailbot",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "什么是新零售智能助理"
+      },
+      "excerpt": "新零售智能助理（RetailBot）是阿里巴巴自研，专注于新零售领域的智能客服产品。",
+      "excerptSha256": "sha256:4c186cb389fd2539ca1faafeca19bb103b700d10e92419a94e984fba51cccd56",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T07:10:00+08:00",
+      "usageBoundary": "用于证明智能客服是面向具体行业和业务目标的产品；页面已停止维护，不用于判断当前产品售卖状态。",
+      "supportsClaims": [
+        "企业客服机器人是任务导向的行业应用",
+        "客服机器人不是单纯开放域闲聊"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "客服任务闭环",
+        "teachingPurpose": "理解用户问题如何经过意图识别、知识和业务接口得到结果。",
+        "visualElement": "用户问题、意图识别、知识库与业务API、回答或办理任务之间的主流程箭头。"
+      },
+      {
+        "concept": "低置信与转人工",
+        "teachingPurpose": "说明客服机器人不能回答所有问题。",
+        "visualElement": "低置信或超范围的红色分支连接澄清与转人工。"
+      },
+      {
+        "concept": "聊天机器人层级",
+        "teachingPurpose": "区分上位类别、任务导向客服和开放域闲聊。",
+        "visualElement": "聊天机器人分叉为任务导向客服机器人和开放域闲聊机器人的层级树。"
+      },
+      {
+        "concept": "能力边界",
+        "teachingPurpose": "把知识、权限、安全和域外输入四类限制可视化。",
+        "visualElement": "右侧边界墙及知识覆盖、权限限制、安全策略和域外输入四个实体框。"
+      },
+      {
+        "concept": "四选项区别",
+        "teachingPurpose": "快速排除闲聊、全能和非任务导向说法。",
+        "visualElement": "底部A、B、C、D四格对照，C绿色勾，其余红叉。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://intl.cloud.tencent.com/document/product/1047/63268",
+          "decision": "rejected",
+          "reason": "产品文档能核验NLU和知识库机制，但没有一张同时呈现聊天机器人层级、业务流程、能力边界和转人工的中文教学图。"
+        },
+        {
+          "sourceUrl": "https://help.aliyun.com/zh/retailbot/product-overview/what-is-retailbot",
+          "decision": "rejected",
+          "reason": "页面是产品说明文字，不适合直接裁剪为无品牌、可比较的四选项板书图。"
+        }
+      ],
+      "rejectionSummary": "官方资料用于核验客服产品与对话机制，生成板书集中展示任务闭环、聊天机器人层级、能力墙和转人工分支。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q267/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q267/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:a2caf47fe011885f58c350a1ec3523e0da99ca868b03533e398547a01c1ed076",
+      "requiredStructures": [
+        "flow",
+        "hierarchy",
+        "comparison",
+        "entities",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q267-teaching.webp",
+    "publishedWebpSha256": "sha256:5abeba3364ae2969acb01e191df280511ea1214ece7f321ec0a752fcd84f6f96",
+    "instructionalSummary": "以客服任务流程连接意图、知识和业务接口，用层级树区分客服与闲聊，并用能力墙和转人工分支说明不能回答所有问题。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "作者稿与封存盲答均绑定第267题同一输入哈希。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "题干、选项、作者分析、盲答和视觉资产均对应第267题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "author:q267-customer-service-chatbot与reviewer:q267-two-stage-20260718身份不同，盲答在读取作者稿前封存。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A至D均有明确结论，闲聊、全能、聊天机器人上位类别和任务导向四个边界完整覆盖。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "聊天机器人、客服机器人、闲聊机器人、任务导向对话、NLU、知识库和转人工均含定义、机制、边界与关联概念。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "两条证据均有稳定sourceId、官方HTTPS URL、章节定位、短摘录、摘录哈希和使用边界。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "腾讯云资料支持Chatbot使用NLU和知识库回答查询，阿里云资料支持智能客服属于具体行业任务产品，足以支撑C并排除A、D。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书绑定客服任务流程、聊天机器人层级、低置信转人工、能力边界与四选项对照。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "PNG源图和正式WebP存在，哈希分别为sha256:a2caf47fe011885f58c350a1ec3523e0da99ca868b03533e398547a01c1ed076与sha256:5abeba3364ae2969acb01e191df280511ea1214ece7f321ec0a752fcd84f6f96。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "图中客服机器人位于聊天机器人层级下的任务导向分支，能力墙与转人工分支准确说明不能回答所有问题。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "原答案、作者答案、计分答案、封存盲答、选项分析和板书绿色勾均为C。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "答案未修正，correction.required=false；聊天机器人上位类别与具体实现差异已公开说明。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "文本无HTML、绝对路径或敏感信息，图片无品牌、水印和真实客户数据。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:0e62395c5528ef9ddc0fed041787db4f15f7ab677316f1e3df8e80a9c8a097f3",
+    "independentAnswerContentHash": "sha256:02288734d3cfe7adcc02eb231c6cd6d138f1cff238c9ae8003db275e3d035440",
+    "reviewContentHash": "sha256:1978bca87b697fceb6c65ab9e80320f3c9c0e314826cbdce7ec2146bf964beb3",
+    "reviewedContentHash": "sha256:0e62395c5528ef9ddc0fed041787db4f15f7ab677316f1e3df8e80a9c8a097f3",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-18T15:50:00+08:00"
+}

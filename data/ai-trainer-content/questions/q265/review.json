@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 265,
+  "inputContentHash": "sha256:16ffa9184a53c07dfe96e1948f30dd6b5b4855bced3eda0351ea0d08edc6e117",
+  "authorAgent": "author:q265-smart-logistics-robot",
+  "reviewerAgent": "reviewer:q265-two-stage-20260718",
+  "reviewedContentHash": "sha256:ca502cd0c7b32cf96c40b17e05c05783032f718d6aaa057ed830895c041a111e",
+  "independentAnswerDocumentHash": "sha256:5f12e8764f9602ed5290614d14d2515b3ddaa043750b4b3f631b36b152db71ee",
+  "independentAnswer": "A",
+  "authorProposedAnswer": "A",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "作者解析与封存盲答均绑定第265题同一输入哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "题干、选项、作者稿、盲答和视觉资产均对应第265题。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "author:q265-smart-logistics-robot与reviewer:q265-two-stage-20260718身份不同，盲答在读取作者稿前封存。"},
+    "optionCoverageComplete": {"passed": true, "notes": "A至D均有明确结论和具体作业功能依据，正确项A与三个物流设备均被区分。"},
+    "terminologyComplete": {"passed": true, "notes": "智能物流、搬运机器人、货架穿梭车、分拣机器人、迎宾机器人和WMS/WCS均含定义、机制、边界与关联知识。"},
+    "evidenceTraceable": {"passed": true, "notes": "两条证据均提供稳定sourceId、官方HTTPS页面、章节定位、短摘录、摘录哈希和使用边界。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "政府报道明确把货架穿梭车、搬运机器人和分拣机器人归为物流机器人，交通运输部页面补充穿梭车的仓储存取机制。"},
+    "visualConceptBound": {"passed": true, "notes": "板书绑定物流作业链、三类物流机器人、迎宾边界和四选项实体对照。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "PNG源图和正式WebP均存在，哈希分别为sha256:3f022353ee3f82eb06c2195b97b1a7d9f1ee8b4734ca824045c8bcf2e2aa70b3与sha256:8653eb59cb81642079465ac874a4d334fe7ec67fe38fe62bb8be6f19616dd4e5。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "图中A迎宾标为非物流，B、C、D标为物流，入库至出库流程与选项语义一致。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "原答案、作者答案、计分答案、封存盲答、选项分析和板书均指向A。"},
+    "correctionAuditComplete": {"passed": true, "notes": "答案未修正，correction.required=false；部署地点与主要功能的选择边界已公开说明。"},
+    "noUnsafeContent": {"passed": true, "notes": "文本无HTML、绝对路径、敏感信息或不安全内容，图片无品牌、水印和真实个人信息。"}
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "A",
+    "reason": "盲答与作者计分答案一致；四选项功能边界、官方证据和教学图均支持迎宾机器人为非物流项。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-18T15:50:00+08:00"
+}

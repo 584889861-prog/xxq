@@ -5450,7 +5450,6 @@ section {
 }
 
 .answerResultPanel,
-.autoAdvanceReviewNotice,
 .practiceStatusNotice,
 .questionQuickActions {
   display: flex;
@@ -5489,7 +5488,7 @@ section {
 }
 
 .answerResultPanel > div:first-child span,
-.autoAdvanceReviewNotice span {
+.autoAdvanceReviewToast span {
   color: #617083;
   line-height: 1.45;
 }
@@ -5605,12 +5604,75 @@ section {
   color: #be123c;
 }
 
-.autoAdvanceReviewNotice {
-  justify-content: space-between;
+.practiceFloatingFeedbackLayer {
+  --practice-floating-feedback-top: calc(76px + env(safe-area-inset-top));
+  position: fixed;
+  top: var(--practice-floating-feedback-top);
+  left: 50%;
+  z-index: 1210;
+  width: min(560px, calc(100vw - 32px));
+  display: grid;
+  gap: 8px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.autoAdvanceReviewToast,
+.practiceAnswerFeedbackToast {
   border: 1px solid #cfe6e1;
-  border-radius: 8px;
+  border-radius: 10px;
   padding: 10px 12px;
-  background: #eef8f6;
+  background: rgba(238, 248, 246, 0.98);
+  box-shadow: 0 14px 34px rgba(15, 53, 65, 0.18);
+  pointer-events: auto;
+}
+
+.autoAdvanceReviewToast {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+}
+
+.autoAdvanceReviewToast > .anticon,
+.practiceAnswerFeedbackToast > .anticon {
+  color: #0f766e;
+  font-size: 17px;
+}
+
+.autoAdvanceReviewToast span {
+  min-width: 0;
+  font-weight: 700;
+}
+
+.autoAdvanceReviewToast .ant-btn {
+  color: #0f766e;
+  font-weight: 800;
+}
+
+.practiceAnswerFeedbackToast {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+.practiceAnswerFeedbackToast strong {
+  color: #164e49;
+  font-size: 15px;
+}
+
+.practiceAnswerFeedbackToast.warning {
+  border-color: rgba(201, 121, 47, 0.32);
+  background: rgba(255, 250, 243, 0.98);
+}
+
+.practiceAnswerFeedbackToast.warning > .anticon,
+.practiceAnswerFeedbackToast.warning strong {
+  color: #a95b18;
 }
 
 .practiceStatusNotice {
@@ -8587,7 +8649,8 @@ section {
 .dark .answerResultPanel,
 .dark .groupAnswerOverview,
 .dark .groupAnswerItem,
-.dark .autoAdvanceReviewNotice,
+.dark .autoAdvanceReviewToast,
+.dark .practiceAnswerFeedbackToast,
 .dark .practiceStatusNotice,
 .dark .routeLoadingPage.compact,
 .dark .statsFocusPanel,
@@ -8619,7 +8682,7 @@ section {
 .dark .answerResultPanel > div:first-child span,
 .dark .groupAnswerOverviewHeader span,
 .dark .groupAnswerItem strong,
-.dark .autoAdvanceReviewNotice span,
+.dark .autoAdvanceReviewToast span,
 .dark .practiceStatusNotice span,
 .dark .routeLoadingPage span,
 .dark .statsFocusPanel span {
@@ -10585,9 +10648,23 @@ section {
   }
 
   .answerResultPanel,
-  .autoAdvanceReviewNotice {
+  .practiceFloatingFeedbackLayer .practiceStatusNotice {
     align-items: stretch;
     flex-direction: column;
+  }
+
+  .practiceFloatingFeedbackLayer {
+    --practice-floating-feedback-top: calc(62px + env(safe-area-inset-top));
+    width: calc(100vw - 24px);
+  }
+
+  .autoAdvanceReviewToast {
+    gap: 8px;
+    padding: 9px 10px;
+  }
+
+  .autoAdvanceReviewToast .ant-btn {
+    padding-inline: 6px;
   }
 
   .groupAnswerGrid {
@@ -10610,7 +10687,7 @@ section {
   }
 
   .answerResultPanel .ant-btn,
-  .autoAdvanceReviewNotice .ant-btn,
+  .practiceFloatingFeedbackLayer .practiceStatusNotice .ant-btn,
   .questionQuickActions .ant-btn {
     width: 100%;
   }

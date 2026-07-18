@@ -479,6 +479,18 @@ describe('global styles', () => {
     );
   });
 
+  it('keeps transient practice feedback fixed outside the question layout', () => {
+    const styles = readFileSync(stylesPath, 'utf8');
+
+    expect(styles).toMatch(
+      /\.practiceFloatingFeedbackLayer\s*\{[\s\S]*position:\s*fixed;[\s\S]*z-index:\s*1210;[\s\S]*display:\s*grid;[\s\S]*pointer-events:\s*none;/u,
+    );
+    expect(styles).toMatch(
+      /\.autoAdvanceReviewToast,\s*\.practiceAnswerFeedbackToast\s*\{[\s\S]*pointer-events:\s*auto;/u,
+    );
+    expect(styles).not.toContain('.autoAdvanceReviewNotice {');
+  });
+
   it('keeps filtered practice navigation free of redundant jump controls', () => {
     const styles = readFileSync(stylesPath, 'utf8');
 
