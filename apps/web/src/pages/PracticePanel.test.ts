@@ -2,12 +2,34 @@ import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { createPracticeAiPresentation, focusExplanationContainer } from './PracticePanel';
+import { centerElementInContainerView, createPracticeAiPresentation, focusExplanationContainer } from './PracticePanel';
 
 const practicePanelPath = resolve(dirname(fileURLToPath(import.meta.url)), 'PracticePanel.tsx');
 const questionViewerPath = resolve(dirname(fileURLToPath(import.meta.url)), '../components/QuestionViewer.tsx');
 
 describe('PracticePanel source contracts', () => {
+  it('centers the current desktop question inside the answer card even when it is already visible', () => {
+    const scrollEvents: ScrollToOptions[] = [];
+    const container = {
+      clientHeight: 176,
+      getBoundingClientRect: () => ({ top: 100 }),
+      scrollTo: (options: ScrollToOptions) => scrollEvents.push(options),
+      scrollTop: 200,
+    } as unknown as HTMLDivElement;
+    const currentQuestionButton = {
+      clientHeight: 34,
+      getBoundingClientRect: () => ({ top: 160 }),
+    } as unknown as HTMLButtonElement;
+
+    centerElementInContainerView(currentQuestionButton, container);
+
+    expect(scrollEvents).toEqual([{
+      top: 189,
+      left: 0,
+      behavior: 'auto',
+    }]);
+  });
+
   it('does not import or mount the study companion while keeping practice progress', () => {
     const source = readFileSync(practicePanelPath, 'utf8');
 
