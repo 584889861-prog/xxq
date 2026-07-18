@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 278,
+  "inputContentHash": "sha256:1287a95ec63a9c1cb470a36d34af30b58f0ae9aa985b75b388e96c8646ed0b73",
+  "reviewerAgent": "reviewer:q278-two-stage-20260718e",
+  "reviewStage": "blind-independent-answer",
+  "independentAnswer": "C",
+  "confidence": "high",
+  "rationale": "Python 3没有独立char内置类型，单字符仍由长度1的str表示；list和dict可以包含字符串，题面string按通俗称呼对应str，因此选C。",
+  "uncertaintyReasons": [
+    "选项string不是Python精确类型名，严格代码使用str，但基础单选题通常把string作为字符串概念名称。"
+  ],
+  "blindReviewDeclaration": {
+    "authorAnalysisRead": false,
+    "authorIdentityKnown": false,
+    "allowedInputs": [
+      "question",
+      "questionType",
+      "options"
+    ]
+  },
+  "createdAt": "2026-07-18T18:27:00+08:00"
+}

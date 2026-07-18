@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 273,
+  "inputContentHash": "sha256:44941018c95c9f5925569df123e458f8d05bcfd963239cd0c07eef6e03114e70",
+  "authorAgent": "author:q273-ai-schools",
+  "classification": {
+    "chapter": "人工智能基础与发展史",
+    "knowledgePoint": "符号主义、连接主义与行为主义的核心路线",
+    "secondaryChapter": "人工智能三大流派",
+    "difficulty": "中等",
+    "tags": ["符号主义", "连接主义", "行为主义", "控制论", "神经网络", "机器人", "知识表示"]
+  },
+  "answerDecision": {
+    "originalAnswer": "C",
+    "proposedAnswer": "C",
+    "gradingAnswer": "C",
+    "status": "confirmed",
+    "reason": "按常见教材的典型映射，符号主义以知识表示和符号推理为核心，连接主义以神经网络和深度学习为核心，行为主义强调感知—行动、行为控制和环境反馈，并在行为式机器人中得到典型实现。四项中只有C把行为主义、控制反馈思想和机器人应用放在同一路线上。",
+    "selectionCaveat": "C是题库采用的课程化简写，不代表控制论只影响行为主义，也不代表行为主义严格沿唯一单线演化为机器人。应理解为‘核心思想与典型应用的最匹配路线’，而不是唯一历史谱系。",
+    "correction": {"required": false, "originalAnswer": "C", "newAnswer": "C", "reason": null, "evidenceIds": []}
+  },
+  "explanation": {
+    "examPoint": "三大流派要按核心机制匹配：符号主义看知识与推理，连接主义看神经网络与学习，行为主义看感知—行动闭环、控制与机器人。",
+    "reasoningSteps": [
+      "先建立三条基准路线，而不是把题目中的技术名词按出现年代机械串联。",
+      "符号主义把知识和概念表示成符号，通过规则、逻辑和启发式知识进行推理，知识表示和知识图谱更接近这条路线。",
+      "连接主义以人工神经元和网络连接为模型，通过权重学习形成分布式表示，现代代表包括神经网络和深度学习。",
+      "行为主义把智能落在系统与环境的持续交互中，强调感知—行动、反馈、适应和行为控制，行为式机器人是典型工程载体。",
+      "A前两段属于符号主义，但最后把机器人作为其专属演化终点，缺少题库要求的行为控制链；D更明显把神经网络跨接进符号主义。",
+      "B虽然深度学习属于连接主义，但控制论影响多个方向，教材通常不会把它作为连接主义到深度学习的唯一中间节点。",
+      "因此按最常见、最通用的课程口径，C是四项中的最佳答案，同时需公开其简化边界。"
+    ],
+    "terminology": [
+      {
+        "term": "符号主义",
+        "definition": "把知识与概念表示为可操作符号，并通过逻辑规则或启发式知识进行推理的人工智能路线。",
+        "mechanism": "系统构建事实、规则和关系，推理机对符号表达执行匹配、演绎、搜索或规划。",
+        "boundary": "知识表示和知识图谱可服务符号路线，但现代系统也会与统计学习结合；机器人不是符号主义的专属终点。",
+        "relatedConcepts": ["知识表示", "专家系统", "逻辑推理", "知识图谱"]
+      },
+      {
+        "term": "连接主义",
+        "definition": "用大量相互连接的人工神经元及其权重模拟分布式信息处理和学习的路线。",
+        "mechanism": "网络根据数据和误差调整连接权重，逐层形成表示并完成预测、生成或控制。",
+        "boundary": "连接主义的核心是神经网络学习，不等于任何使用反馈的系统都属于连接主义。",
+        "relatedConcepts": ["人工神经网络", "反向传播", "深度学习", "分布式表示"]
+      },
+      {
+        "term": "行为主义",
+        "definition": "把智能看成系统在真实环境中通过感知与行动持续交互所表现出的适应性行为。",
+        "mechanism": "传感器获取环境状态，行为模块直接产生动作，反馈再抑制、选择或调整后续行为。",
+        "boundary": "行为式AI强调可观察行为和环境耦合，不表示内部模型、学习或规划在所有系统中都必须完全不存在。",
+        "relatedConcepts": ["感知—行动", "行为控制", "具身智能", "行为式机器人"]
+      },
+      {
+        "term": "控制论",
+        "definition": "研究系统如何通过信息、控制和反馈保持目标行为或适应环境的跨学科思想。",
+        "mechanism": "系统比较目标与实际状态，根据误差调整控制输入，形成闭环反馈。",
+        "boundary": "控制论影响机器人、自动控制、神经网络等多个领域，不能机械归为某一流派独占的单一历史节点。",
+        "relatedConcepts": ["反馈控制", "闭环系统", "稳定性", "自适应"]
+      },
+      {
+        "term": "行为式机器人",
+        "definition": "以若干直接连接感知和行动的行为模块组织控制，使机器人在环境中产生稳健行为的机器人方法。",
+        "mechanism": "低层避障、运动等行为持续运行，高层行为可抑制或协调低层输出，在实时反馈中完成任务。",
+        "boundary": "机器人也可采用符号规划、神经网络或混合架构；这里说的是行为主义的典型应用，不是机器人唯一范式。",
+        "relatedConcepts": ["包容架构", "移动机器人", "反应式控制", "环境交互"]
+      },
+      {
+        "term": "深度学习",
+        "definition": "使用多层神经网络从数据中学习层级表示和任务映射的方法。",
+        "mechanism": "模型通过前向计算产生输出，再用误差和优化算法调整大量连接权重。",
+        "boundary": "深度学习是连接主义的现代代表，不属于符号主义的知识表示链，也不能由控制论单独解释其全部发展。",
+        "relatedConcepts": ["神经网络", "表示学习", "梯度下降", "反向传播"]
+      }
+    ],
+    "optionAnalyses": [
+      {"optionKey": "A", "conclusion": "incorrect", "reason": "符号主义与知识表示匹配，但机器人是多流派共同应用，题库的典型路线应把行为控制与机器人对应。"},
+      {"optionKey": "B", "conclusion": "incorrect", "reason": "连接主义与深度学习匹配，但控制论是跨领域基础，不是连接主义到深度学习的标准唯一中间阶段。"},
+      {"optionKey": "C", "conclusion": "correct", "reason": "行为主义强调环境反馈、感知—行动和行为控制，控制论提供闭环思想，机器人是其最典型工程载体；这是四项中的最佳课程映射。"},
+      {"optionKey": "D", "conclusion": "incorrect", "reason": "符号主义可关联知识图谱，但神经网络属于连接主义，把三者串成同一流派路线发生跨流派混接。"}
+    ],
+    "relatedKnowledgePoints": ["专家系统", "知识图谱", "神经网络与深度学习", "反馈控制", "感知—行动闭环", "包容架构", "具身智能", "混合智能架构"],
+    "commonPitfalls": [
+      "只看一条选项的首尾正确，就忽略中间节点是否跨流派。",
+      "把机器人当成某一流派专属技术，而不看它采用的控制和学习架构。",
+      "把控制论的跨领域影响误写成连接主义独有发展阶段。",
+      "把教材典型对应夸大成唯一、严格、无交叉的历史谱系。"
+    ],
+    "memoryAid": "符号看规则知识，连接看神经网络，行为看感知行动；机器人最能把行为闭环画出来。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q273-evidence-01",
+      "sourceId": "springer-ai-three-schools-q273",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://link.springer.com/chapter/10.1007/978-981-19-2879-6_1",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "1.1.5 The Three Main Schools of AI"},
+      "excerpt": "The core connectionism lies in neuron networks and deep learning. Behaviorism introduces a “perception-action” model for intelligent activities. The core behaviorism lies in behavior control, adaptation and evolutionary computing.",
+      "excerptSha256": "sha256:506fea9cbcd2d4ea94d6fd9c72be4450b79043ba4099f86c04be81c877f078f4",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T16:56:00+08:00",
+      "usageBoundary": "用于三大流派的核心机制映射；不据此宣称各技术只受一个流派影响或存在唯一单线演化。",
+      "supportsClaims": ["符号主义核心是符号与机器推理", "连接主义核心关联神经网络和深度学习", "行为主义核心关联行为控制与适应"]
+    },
+    {
+      "evidenceId": "q273-evidence-02",
+      "sourceId": "mitpress-behavior-robotics-q273",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://mitpress.mit.edu/9780262522632/cambrian-intelligence/",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "Description"},
+      "excerpt": "Rodney A. Brooks turned the field of AI on its head by introducing the behavior-based approach to robotics. The cornerstone of behavior-based robotics is the realization that the coupling of perception and action gives rise to all the power of intelligence.",
+      "excerptSha256": "sha256:b6d65b1b8f601c1f4516e15d7f4f0b767bcbd40c6fbd309cda2414ec1899ee11",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T16:56:00+08:00",
+      "usageBoundary": "用于交叉支持感知—行动耦合和行为式机器人关联；不把机器人限定为行为主义独占。",
+      "supportsClaims": ["行为式AI强调感知与行动耦合", "行为主义路线在自主移动和类人机器人中有典型实现"]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {"concept": "三流派并列", "teachingPurpose": "用核心机制而非年代死记三条路线。", "visualElement": "符号、连接、行为三条彩色路线。"},
+      {"concept": "感知行动闭环", "teachingPurpose": "理解行为主义为何典型关联机器人。", "visualElement": "环境、传感器、行为模块、机器人和反馈循环。"},
+      {"concept": "跨流派边界", "teachingPurpose": "防止把技术错误串成唯一谱系。", "visualElement": "交叉影响虚线与非唯一单线提示。"},
+      {"concept": "四选项映射", "teachingPurpose": "指出A、B、D的跨流派错接和C的最佳匹配。", "visualElement": "C绿勾及其他三项红叉原因。"}
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {"sourceUrl": "https://link.springer.com/chapter/10.1007/978-981-19-2879-6_1", "decision": "rejected", "reason": "开放教材可直接核验三流派，但原页面图不包含本题四条演化选项。"},
+        {"sourceUrl": "https://mitpress.mit.edu/9780262522632/cambrian-intelligence/", "decision": "rejected", "reason": "MIT Press书页证明行为式机器人关系，但封面不具备教学流程与选项对照。"}
+      ],
+      "rejectionSummary": "现有权威资料用于裁决和边界，生成板书把三条核心路线、行为闭环和错误跨接集中呈现。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q273/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q273/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:de5822006ca03b68af445e382a4ec2581fe57b0cf590c4d26ef60938a3542903",
+      "requiredStructures": ["hierarchy", "flow", "comparison", "entities", "relationships", "arrows"]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q273-teaching.webp",
+    "publishedWebpSha256": "sha256:f7d826585bc75bb896beb7b1b83294d6b58d3a05881e13ef2e5036dae2b9f686",
+    "instructionalSummary": "用三条流派路线和行为式机器人闭环解释C为何是最佳课程映射，同时公开它不是唯一历史谱系。"
+  },
+  "createdAt": "2026-07-18T16:57:00+08:00"
+}

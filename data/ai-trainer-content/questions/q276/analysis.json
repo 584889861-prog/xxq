@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 276,
+  "inputContentHash": "sha256:33f34a9d79cf4417a5aaa8196226ab1ba25f5e4daba94c5e63ae146503b61cd1",
+  "authorAgent": "author:q276-weak-ai",
+  "classification": {
+    "chapter": "人工智能基础分类",
+    "knowledgePoint": "弱人工智能的特定任务边界",
+    "secondaryChapter": "窄AI、强AI与超AI",
+    "difficulty": "容易",
+    "tags": ["弱人工智能", "窄AI", "强人工智能", "通用人工智能", "超人工智能", "任务边界"]
+  },
+  "answerDecision": {
+    "originalAnswer": "B",
+    "proposedAnswer": "B",
+    "gradingAnswer": "B",
+    "status": "confirmed",
+    "reason": "NIST把窄AI定义为面向特定应用或任务受限需求，清华大学出版社教材直接说明专用人工智能也称弱人工智能、面向特定领域。题干‘只专注于某个特别设定的任务’逐字命中弱AI的范围边界，因此选B。",
+    "selectionCaveat": "弱AI中的‘弱’指能力范围窄，不代表单项性能低；围棋、人脸识别等专用系统可以在自己的任务上超过人类，但不能自然把技能迁移到任意新领域。",
+    "correction": {"required": false, "originalAnswer": "B", "newAnswer": "B", "reason": null, "evidenceIds": []}
+  },
+  "explanation": {
+    "examPoint": "只做特定任务或服务特定领域属于弱人工智能/窄AI；分类依据是能力范围和迁移能力，不是单项性能强弱。",
+    "reasoningSteps": [
+      "先抓题干限定词‘只专注’‘特别设定的任务’，它描述的是任务范围窄而明确。",
+      "弱人工智能也称窄AI或专用AI，在给定领域和目标内训练，可高效完成识别、推荐、下棋或转写等任务。",
+      "当任务超出训练和设计边界时，弱AI通常不能像人一样自主迁移知识并处理任意领域问题。",
+      "强人工智能/AGI要求跨任务、跨领域学习、推理和迁移，明显超出题干。",
+      "超人工智能强调在广泛认知领域全面超越人类，更不是只做一个特别任务的系统。",
+      "认知智能是理解、推理、学习和决策等能力层或研究方向，不是按任务范围与弱AI同级的分类，因此应选B。"
+    ],
+    "terminology": [
+      {
+        "term": "弱人工智能",
+        "definition": "为特定应用、任务或领域设计并在该范围内表现智能的人工智能，也称窄AI或专用AI。",
+        "mechanism": "系统围绕明确目标收集数据、设计模型和指标，在封闭或受限任务分布内训练和优化。",
+        "boundary": "‘弱’表示通用范围有限，不表示速度、准确率或单项竞技水平一定低。",
+        "relatedConcepts": ["窄AI", "专用人工智能", "任务受限", "领域模型"]
+      },
+      {
+        "term": "强人工智能",
+        "definition": "设想能够像人类一样在广泛任务和领域中理解、学习、推理并迁移知识的通用智能。",
+        "mechanism": "理论上需要可迁移学习、长期记忆、世界模型、推理规划和自主适应等综合能力。",
+        "boundary": "它是研究目标和理论分类，现有系统是否达到强AI没有公认结论，不能用单项高性能替代通用性。",
+        "relatedConcepts": ["AGI", "通用人工智能", "迁移学习", "通用问题求解"]
+      },
+      {
+        "term": "超人工智能",
+        "definition": "假想在几乎所有重要认知领域广泛超过最优秀人类能力的智能形态。",
+        "mechanism": "常见设想包括自我改进、跨领域优化和远超人类的学习与决策能力，但没有现实公认实现。",
+        "boundary": "它比强AI更高一层，不应把在单项任务击败人类的窄AI误称为超人工智能。",
+        "relatedConcepts": ["ASI", "智能爆炸", "超级智能", "AI安全"]
+      },
+      {
+        "term": "认知智能",
+        "definition": "关注知识理解、联想、推理、学习、规划和决策等高阶认知能力的能力层或研究方向。",
+        "mechanism": "系统整合语言、知识、记忆、推理和环境反馈以形成更复杂的决策。",
+        "boundary": "它不是本题按任务覆盖范围划分的弱AI、强AI、超AI同级类型。",
+        "relatedConcepts": ["知识推理", "自然语言理解", "规划", "决策"]
+      },
+      {
+        "term": "任务边界",
+        "definition": "系统设计、训练和评测所覆盖的输入、目标、场景和允许行动范围。",
+        "mechanism": "边界由数据分布、模型接口、规则约束和指标共同确定，边界外输入可能导致性能下降。",
+        "boundary": "任务描述清晰不等于环境完全可控；弱AI仍需处理分布漂移、异常输入和安全限制。",
+        "relatedConcepts": ["训练分布", "域外输入", "泛化", "鲁棒性"]
+      },
+      {
+        "term": "能力迁移",
+        "definition": "把在一个任务或领域获得的知识和技能有效应用到不同的新任务或新领域。",
+        "mechanism": "系统复用表示、知识和策略，并根据少量新信息调整到目标任务。",
+        "boundary": "有限迁移学习不等于通用智能；弱AI可以有迁移能力，但仍受总体任务范围约束。",
+        "relatedConcepts": ["迁移学习", "泛化", "多任务学习", "持续学习"]
+      }
+    ],
+    "optionAnalyses": [
+      {"optionKey": "A", "conclusion": "incorrect", "reason": "超人工智能要求在广泛认知领域整体超越人类，题干反而强调范围受限的单一任务。"},
+      {"optionKey": "B", "conclusion": "correct", "reason": "弱人工智能就是面向特定应用、任务或领域的专用AI，与‘只专注特别设定的任务’完全对应。"},
+      {"optionKey": "C", "conclusion": "incorrect", "reason": "强人工智能强调跨任务和跨领域的通用学习、推理与迁移，不受单一特别任务限定。"},
+      {"optionKey": "D", "conclusion": "incorrect", "reason": "认知智能描述理解、推理和决策等能力方向，不是按任务范围划分的同级AI类型。"}
+    ],
+    "relatedKnowledgePoints": ["窄AI与AGI", "专用模型", "任务分布", "跨域迁移", "域外泛化", "强人工智能", "超人工智能", "认知智能"],
+    "commonPitfalls": [
+      "把‘弱’理解成性能差，忽略弱AI可以在围棋、识别等单项任务超过人类。",
+      "看到理解或推理任务就选认知智能，不先判断题目是在按任务范围分类。",
+      "把单项超人表现误判成超人工智能，忽略超AI要求广泛超越。",
+      "把有限的多任务或迁移能力直接等同于强AI，忽略总体范围仍可能受限。"
+    ],
+    "memoryAid": "专门一件事=窄；什么都能学=强；广泛超人=超。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q276-evidence-01",
+      "sourceId": "nist-narrow-general-ai-q253",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.nist.gov/system/files/documents/2018/05/22/nist_michael_garris.pdf",
+      "locator": {"kind": "page", "pageNumber": 14, "sectionTitle": "Narrow AI vs General AI"},
+      "excerpt": "Artificial Intelligence that addresses application specific or task limited needs.",
+      "excerptSha256": "sha256:74d3c89c232b8f8131810e81f9605afac361a0138a7503cb8f178f84ea4eac0f",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T17:20:00+08:00",
+      "usageBoundary": "用于窄AI的应用特定和任务受限边界；NIST演示文稿不是所有AI系统的强制分类标准。",
+      "supportsClaims": ["特定应用或任务受限属于窄AI", "题干中的特别设定任务命中窄AI定义"]
+    },
+    {
+      "evidenceId": "q276-evidence-02",
+      "sourceId": "tup-digital-management-ai-q253-q255",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/091759-01.pdf",
+      "locator": {"kind": "page", "pageNumber": 64, "sectionTitle": "专用人工智能"},
+      "excerpt": "专用人工智能也称弱人工智能，是面向特定领域的人工智能。",
+      "excerptSha256": "sha256:5eed0e79db716117b4a002f7601896f98b721f8df09df2513bb2e64b07450d2e",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T17:20:00+08:00",
+      "usageBoundary": "用于还原课程直接定义；面向特定领域不表示系统单项性能必然低。",
+      "supportsClaims": ["弱人工智能等同于专用人工智能", "弱人工智能面向特定领域"]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {"concept": "任务范围漏斗", "teachingPurpose": "理解弱AI在边界内高性能、边界外难迁移。", "visualElement": "四类专用任务进入漏斗并被陌生任务边界墙挡住。"},
+      {"concept": "四类型对比", "teachingPurpose": "区分弱AI、强AI、超AI和认知智能的分类层级。", "visualElement": "B绿勾及A/C/D能力与目标说明。"},
+      {"concept": "做题判断流程", "teachingPurpose": "把特定任务信号快速映射到B。", "visualElement": "题干关键词—先判窄AI—选B流程。"},
+      {"concept": "专用不等于弱性能", "teachingPurpose": "纠正弱AI名称误解。", "visualElement": "围棋奖杯和单项超人提示。"}
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {"sourceUrl": "https://www.nist.gov/system/files/documents/2018/05/22/nist_michael_garris.pdf", "decision": "rejected", "reason": "NIST表格可定义窄AI，但没有题目四选项和任务漏斗教学关系。"},
+        {"sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/091759-01.pdf", "decision": "rejected", "reason": "教材提供直接中文定义，原页不足以展示迁移边界与单项性能误区。"}
+      ],
+      "rejectionSummary": "直接定义来自权威材料，生成板书用于展示范围、迁移、类型层级和做题流程。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q276/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q276/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:e6329cb39a5c36cf45c45145ef65bc8fc208bece7bacf2abe2b996453c5b8c7c",
+      "requiredStructures": ["hierarchy", "flow", "comparison", "entities", "relationships", "arrows"]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q276-teaching.webp",
+    "publishedWebpSha256": "sha256:5c1f3703aea96984cf2a27fc6cd78627af99962f3e6d245741ca2ceb588cb116",
+    "instructionalSummary": "用任务范围漏斗和类型对比说明只做特别任务就是弱AI，并强调专用不等于单项性能弱。"
+  },
+  "createdAt": "2026-07-18T17:22:00+08:00"
+}

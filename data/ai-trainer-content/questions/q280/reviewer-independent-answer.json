@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 280,
+  "inputContentHash": "sha256:3ce7cd725e7e856e8c19360a27d313928750afba258f7576dfa440b5421ed592",
+  "reviewerAgent": "reviewer:q280-two-stage-20260718a",
+  "reviewStage": "blind-independent-answer",
+  "independentAnswer": "C",
+  "confidence": "high",
+  "rationale": "函数内赋值a=100默认创建局部变量，不修改全局a=10；调用setNumber()后，模块层print(a)仍打印全局值10。题面按正常Python缩进语义理解。",
+  "uncertaintyReasons": [
+    "题面OCR缺失缩进并混入分号，但按常规题意，a=100位于函数体且外部打印全局变量。"
+  ],
+  "blindReviewDeclaration": {
+    "authorAnalysisRead": false,
+    "authorIdentityKnown": false,
+    "allowedInputs": [
+      "question",
+      "questionType",
+      "options"
+    ]
+  },
+  "createdAt": "2026-07-18T19:30:00+08:00"
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 271,
+  "inputContentHash": "sha256:6e3c2b845376d946fab4100d3d197e9a726367779c81b426bfd1dc77088b9de0",
+  "authorAgent": "author:q271-biometric-modality",
+  "reviewerAgent": "reviewer:q271-two-stage-20260718c",
+  "reviewedContentHash": "sha256:f29c2545ce22a023592ef7ac6153c1b55467ad881db2712e00a9f4d1ba13bb3e",
+  "independentAnswerDocumentHash": "sha256:002d68e867b88a638850b8e9f7e7906704ad376eaa3114f3c922586dbea9af07",
+  "independentAnswer": "B",
+  "authorProposedAnswer": "B",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "analysis与封存盲答的inputContentHash均为sha256:6e3c...de0；封存命令输出的sha256:002d...f07是盲答文档哈希，不是输入哈希，已核对语义并消除复核阶段的误读。"},
+    "questionNumberMatches": {"passed": true, "notes": "题干、选项、模态与方法分析、证据和板书均对应第271题。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "author:q271-biometric-modality与reviewer:q271-two-stage-20260718c身份分离，复核者先盲答B再读取作者稿。"},
+    "optionCoverageComplete": {"passed": true, "notes": "A至D逐项覆盖，人脸、3D、虹膜和声纹均说明所属层级与判别理由。"},
+    "terminologyComplete": {"passed": true, "notes": "生物特征识别、模态、3D识别、人脸、虹膜与声纹均含定义、机制、边界和关联概念。"},
+    "evidenceTraceable": {"passed": true, "notes": "两条NIST证据均有sourceId、HTTPS URL、章节定位、短摘录、摘录哈希、检索时间与使用边界。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "SP800-63B直接列出面部、虹膜和声纹，NIST研究把3D表面几何用于face recognition，支持模态—方法区分。"},
+    "visualConceptBound": {"passed": true, "notes": "板书绑定识别流程、三种模态、3D方法、3D人脸归属和四选项映射。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "PNG和WebP存在，实测哈希与analysis声明的sha256:ff8f...bd7b和sha256:7618...cff9一致。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "图中A/C/D为模态，B为维度/采集表示方法并打红叉，3D人脸仍归人脸模态，与正文一致。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "原答案、作者答案、评分答案、封存盲答、逐项分析和板书均指向B。"},
+    "correctionAuditComplete": {"passed": true, "notes": "答案未修正，correction.required=false；3D特指具体人体模态时可用于生物识别的边界已公开说明。"},
+    "noUnsafeContent": {"passed": true, "notes": "文本无HTML、绝对路径或敏感信息，图片无真实个人数据、品牌与水印。"}
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "B",
+    "reason": "独立盲答与作者答案一致；权威证据、分类层级、逐项辨析和教学图共同支持B，哈希字段语义已复核。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-18T17:08:00+08:00"
+}

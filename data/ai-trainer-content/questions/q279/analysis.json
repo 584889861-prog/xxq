@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 279,
+  "inputContentHash": "sha256:4a57cef14b361ad87dea5037bd9557fdedaa4341cb3392006145999be5c1dfc3",
+  "authorAgent": "author:q279-python-def-keyword",
+  "classification": {
+    "chapter": "Python编程基础",
+    "knowledgePoint": "函数定义语法",
+    "secondaryChapter": "函数与名称绑定",
+    "difficulty": "容易",
+    "tags": ["Python", "def", "函数定义", "函数调用", "import", "main"]
+  },
+  "answerDecision": {
+    "originalAnswer": "A",
+    "proposedAnswer": "A",
+    "gradingAnswer": "A",
+    "status": "confirmed",
+    "reason": "Python语言参考的funcdef语法以def开头，官方教程也直接说明关键字def引入函数定义。function不是Python函数定义关键字，import用于导入模块或名称，main只是常见入口函数名约定，因此选A。",
+    "selectionCaveat": "异步函数写作async def，仍由def承担函数定义核心语法；装饰器可以出现在def之前，但不改变def是定义函数关键字。",
+    "correction": {"required": false, "originalAnswer": "A", "newAnswer": "A", "reason": null, "evidenceIds": []}
+  },
+  "explanation": {
+    "examPoint": "Python普通函数定义以def开头；定义阶段创建函数对象并把函数名绑定到它，调用表达式才执行函数体。",
+    "reasoningSteps": [
+      "先识别题目问的是Python函数定义的关键字，而不是函数名称、模块导入或程序入口约定。",
+      "Python函数定义基本结构是def 函数名(参数):，下一行缩进书写函数体。",
+      "执行def语句时会创建函数对象并把给定名称绑定到该对象，函数体通常在以后调用时执行。",
+      "function是某些语言或伪代码中的常见词，但不是Python普通函数定义关键字。",
+      "import负责加载模块或把名称引入当前命名空间，与创建函数无关。",
+      "main只是常用入口函数名；Python通过if __name__ == '__main__'约定控制脚本入口，它也不是关键字，因此选A。"
+    ],
+    "terminology": [
+      {
+        "term": "def",
+        "definition": "Python用于引入函数定义语句的关键字。",
+        "mechanism": "解释器执行def语句时创建函数对象，将函数名绑定到该对象，并保存参数、代码体和定义环境。",
+        "boundary": "def定义函数但不等于立即调用函数；异步函数使用async def。",
+        "relatedConcepts": ["funcdef", "函数对象", "名称绑定", "async def"]
+      },
+      {
+        "term": "函数定义",
+        "definition": "声明函数名称、参数、可选返回标注和缩进函数体的复合语句。",
+        "mechanism": "语法头以冒号结束，函数体形成代码对象；调用时参数绑定并执行函数体。",
+        "boundary": "定义阶段的默认参数表达式会被求值，但一般函数体不会在定义时完整执行。",
+        "relatedConcepts": ["参数列表", "返回值", "缩进块", "作用域"]
+      },
+      {
+        "term": "函数调用",
+        "definition": "用可调用对象加圆括号传入实参，触发其执行并取得返回结果的表达式。",
+        "mechanism": "调用时实参与形参绑定，建立调用帧，顺序执行函数体并由return返回。",
+        "boundary": "函数定义和调用是两个阶段；只执行def不会自动运行其函数体。",
+        "relatedConcepts": ["实参", "形参", "调用帧", "return"]
+      },
+      {
+        "term": "import",
+        "definition": "Python用于查找、加载模块并把模块或其中名称绑定到当前命名空间的语句。",
+        "mechanism": "导入系统解析模块路径、执行必要初始化并完成名称绑定。",
+        "boundary": "import可以导入已定义函数，但不用于定义新函数。",
+        "relatedConcepts": ["模块", "包", "命名空间", "from import"]
+      },
+      {
+        "term": "main",
+        "definition": "开发者常用的入口函数名称约定，而不是Python保留关键字。",
+        "mechanism": "程序可自行定义def main()，再在入口判断中主动调用main()。",
+        "boundary": "Python不会因为函数名是main就自动执行它；入口行为由代码显式控制。",
+        "relatedConcepts": ["__name__", "__main__", "脚本入口", "命名约定"]
+      },
+      {
+        "term": "关键字",
+        "definition": "被Python语法保留并具有固定句法意义的标识词，不能按普通变量名使用。",
+        "mechanism": "词法分析器识别关键字，语法分析器据其构造相应语句结构。",
+        "boundary": "常见英文单词或函数名不一定是关键字，可用keyword模块检查。",
+        "relatedConcepts": ["保留字", "标识符", "词法分析", "keyword模块"]
+      }
+    ],
+    "optionAnalyses": [
+      {"optionKey": "A", "conclusion": "correct", "reason": "def是Python语言参考和官方教程明确规定的函数定义关键字。"},
+      {"optionKey": "B", "conclusion": "incorrect", "reason": "function在其他语言或自然语言中常见，但Python不使用它引入普通函数定义。"},
+      {"optionKey": "C", "conclusion": "incorrect", "reason": "import用于导入模块或名称，可以导入函数，却不能定义函数。"},
+      {"optionKey": "D", "conclusion": "incorrect", "reason": "main是开发者可选的函数名称和入口约定，不是Python关键字。"}
+    ],
+    "relatedKnowledgePoints": ["函数对象", "名称绑定", "参数与实参", "return", "局部作用域", "模块导入", "脚本入口", "async def"],
+    "commonPitfalls": [
+      "受JavaScript等语言影响误选function。",
+      "把import能引入函数误解成import能定义函数。",
+      "把main当作Python强制入口关键字，忽略它只是普通函数名约定。",
+      "把执行def和调用函数混为一谈，认为定义时会立即执行完整函数体。"
+    ],
+    "memoryAid": "def负责定义，函数名加括号负责调用；import只负责导入。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q279-evidence-01",
+      "sourceId": "python-function-definition-reference-q279",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.python.org/3/reference/compound_stmts.html#function-definitions",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "Function definitions"},
+      "excerpt": "funcdef: [decorators] \"def\" funcname [type_params] \"(\" [parameter_list] \")\" [\"->\" expression] \":\" suite",
+      "excerptSha256": "sha256:308a1bed59971374d8f07de819924020a95b06ae83f184bde2c6897c894c4a78",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T18:10:00+08:00",
+      "usageBoundary": "用于正式语法确认def位于函数定义产生式开头；摘录为便于阅读的单行规范化表示。",
+      "supportsClaims": ["函数定义语法以def开头", "函数定义还包含名称、参数、冒号和函数体"]
+    },
+    {
+      "evidenceId": "q279-evidence-02",
+      "sourceId": "python-tutorial-def-keyword-q279",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.python.org/3/tutorial/controlflow.html#defining-functions",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "Defining Functions"},
+      "excerpt": "The keyword def introduces a function definition.",
+      "excerptSha256": "sha256:1250be6e81dbab2e7acffe81d11a3818b4874a2f418b4318a0a4d8ed8bfb6b09",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T18:10:00+08:00",
+      "usageBoundary": "用于入门口径直接确认A；装饰器、异步函数和类型标注不改变def的核心作用。",
+      "supportsClaims": ["def是函数定义关键字", "A直接符合官方教程表述"]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {"concept": "函数定义代码结构", "teachingPurpose": "识别def、函数名、参数、冒号和缩进函数体。", "visualElement": "中央def add(a,b):代码骨架与彩色标注。"},
+      {"concept": "定义与调用分离", "teachingPurpose": "理解def阶段不执行完整函数体。", "visualElement": "左侧定义阶段和add(2,3)调用阶段双栏。"},
+      {"concept": "函数对象名称绑定", "teachingPurpose": "解释def的运行时机制。", "visualElement": "def语句到函数对象、名称add、调用帧和返回5的流程箭头。"},
+      {"concept": "四选项区别", "teachingPurpose": "排除function、import和main。", "visualElement": "右侧A绿勾、B/C/D红叉及各自语义卡。"}
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {"sourceUrl": "https://docs.python.org/3/reference/compound_stmts.html#function-definitions", "decision": "rejected", "reason": "规范语法能确认def，但无法直观看到函数对象绑定、调用和选项区别。"},
+        {"sourceUrl": "https://docs.python.org/3/tutorial/controlflow.html#defining-functions", "decision": "rejected", "reason": "教程包含代码示例，原页面仍不具备单屏定义—调用流程和四选项对比。"}
+      ],
+      "rejectionSummary": "官方参考和教程提供事实，生成板书把语法结构、名称绑定、函数调用与四选项对照整合展示。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q279/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q279/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:b5ed98dac1e0bf7f0edc890151d79b85b0245a4e9e729ead11493a35d7706b24",
+      "requiredStructures": ["flow", "comparison", "entities", "relationships", "arrows"]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q279-teaching.webp",
+    "publishedWebpSha256": "sha256:29fd46812f9858371500b921745b85f83eecf0aa66bda22ce7cb72009be08e2d",
+    "instructionalSummary": "用代码骨架、函数对象绑定、定义到调用流程和选项对比说明def是Python函数定义关键字。"
+  },
+  "createdAt": "2026-07-18T18:18:00+08:00"
+}

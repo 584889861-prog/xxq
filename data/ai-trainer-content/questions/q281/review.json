@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 281,
+  "inputContentHash": "sha256:239e789be258e3f48bbc14338917ab2a23ea52e026cf7607bb59764f30f5b2d9",
+  "authorAgent": "author:q281-python-list-types",
+  "reviewerAgent": "reviewer:q281-two-stage-20260718a",
+  "reviewedContentHash": "sha256:4ae6249777a2f2d5cbc0aae00769984b9d8cf7300813cc1195f629b0844c02bd",
+  "independentAnswerDocumentHash": "sha256:1225ee4b9145efd2eee50bc22cb48c9fff3b7c3875d65cc8458d98984e8c98f6",
+  "independentAnswer": "D",
+  "authorProposedAnswer": "D",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "规范化输入内容重新计算结果为sha256:239e...b2d9，与input快照字段、analysis和盲答一致；文件字节哈希不是该业务哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "列表结构、异构元素、嵌套列表和A至D选项均对应第281题。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "作者与复核者身份分离；复核者在读取作者稿前独立盲答D并完成封存。"},
+    "optionCoverageComplete": {"passed": true, "notes": "A逗号分隔、B嵌套列表、C数字元素和D同类型限制均逐项判断。"},
+    "terminologyComplete": {"passed": true, "notes": "list、列表显示、异构元素、嵌套列表、容器和动态类型均含定义、机制、边界与关联知识。"},
+    "evidenceTraceable": {"passed": true, "notes": "Python官方教程和语言参考均登记sourceId、URL、章节定位、摘录、哈希、时间与边界。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "教程直接说明列表项可属于不同类型，语言参考正式说明逗号表达式和求值顺序。"},
+    "visualConceptBound": {"passed": true, "notes": "板书绑定异构列表槽位、对象类型、列表形成流程、嵌套关系、四选项和建模边界。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "PNG与WebP实测哈希分别匹配sha256:f48d...f223和sha256:1f19...a0d3，尺寸1672×941。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "图中[1,'AI',[2,3],True]、A/B/C绿勾、D红叉及同类型非强制说明均与正文一致。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "原答案、作者答案、评分答案、封存盲答、选项分析和板书均指向D。"},
+    "correctionAuditComplete": {"passed": true, "notes": "答案未修正，correction.required=false；允许异构与通常同类的边界已说明。"},
+    "noUnsafeContent": {"passed": true, "notes": "文本和图片无HTML注入、绝对路径、密钥、个人数据、品牌水印或人物。"}
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "D",
+    "reason": "独立盲答与作者答案一致；Python官方教程明确列表允许不同类型元素，因此D是错误描述。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-18T19:38:00+08:00"
+}

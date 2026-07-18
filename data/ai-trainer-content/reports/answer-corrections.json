@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "examId": 2026070501,
-  "generatedFromResolvedAt": "2026-07-18T16:35:00+08:00",
-  "count": 18,
+  "generatedFromResolvedAt": "2026-07-18T19:45:00+08:00",
+  "count": 19,
   "items": [
     {
       "questionNumber": 39,
@@ -824,6 +824,55 @@
         "independentAnswerContentHash": "sha256:77ff502aa65f76322ed540fbd8c2d74d3cf388e8ac03f1732d6c43c019aad08d",
         "reviewContentHash": "sha256:51410aa57949e1a2d40cd999745ab747d62fbf9c6aa25673260d349f4ae2f05b",
         "adjudicationContentHash": "sha256:1194a4fb4b5933bff764575121ab10b9da7453dbe6b70074d5548811e463501b"
+      }
+    },
+    {
+      "questionNumber": 282,
+      "question": "下列哪种说法是错误的 ( )",
+      "originalAnswer": "B",
+      "correctedAnswer": "D",
+      "reason": "B按支持过程式范式理解成立；D把执行机制描述为逐条源语句临时编译，而主流CPython实际先将代码单元编译为代码对象/字节码，再由解释器执行。",
+      "evidence": [
+        {
+          "evidenceId": "q282-evidence-01",
+          "sourceId": "python-general-faq-paradigms-q282",
+          "sourceTitle": "General Python FAQ — What is Python?",
+          "sourceUrl": "https://docs.python.org/3/faq/general.html#what-is-python",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "What is Python?"
+        },
+        {
+          "evidenceId": "q282-evidence-02",
+          "sourceId": "python-code-object-bytecode-q282",
+          "sourceTitle": "Python Language Reference — Code objects",
+          "sourceUrl": "https://docs.python.org/3/reference/datamodel.html#code-objects",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Code objects"
+        },
+        {
+          "evidenceId": "q282-evidence-03",
+          "sourceId": "python-dis-bytecode-q282",
+          "sourceTitle": "dis — Disassembler for Python bytecode",
+          "sourceUrl": "https://docs.python.org/3/library/dis.html",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "dis — Disassembler for Python bytecode"
+        }
+      ],
+      "agents": {
+        "author": "author:q282-python-paradigm-bytecode",
+        "reviewer": "reviewer:q282-two-stage-20260718a",
+        "adjudicator": "adjudicator:q282-mainstream-cpython-20260718"
+      },
+      "hashes": {
+        "inputContentHash": "sha256:d1a572de6e0d46eefd165eb08feab25866e5e618b2be1f36ca7e6730f6e221b0",
+        "contentHash": "sha256:2414d7754cd3d51793e0acedf8b28165b8da68e25086448190da50790dede233",
+        "analysisContentHash": "sha256:ab0fef669f16faaa3918d4a9013fbc7424fb0d9d09fac7f5346fae41a467b94d",
+        "independentAnswerContentHash": "sha256:f6b6e4cd4f663b079db47e72a898d2924575234e6f3471558f8d1e986ece4d01",
+        "reviewContentHash": "sha256:5f2f9028126998fed91781ed7c08d669d11e0fe28d101190460f4e6cd6600da1",
+        "adjudicationContentHash": "sha256:bb5a6be612eefdde86bcd66a69ef83b0f4b11d4fed484f97bbb853a11aea383a"
       }
     },
     {

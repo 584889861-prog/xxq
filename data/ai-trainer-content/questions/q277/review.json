@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 277,
+  "inputContentHash": "sha256:b0326cc1372ce0d91e607872e061a76704611e0cb9505295c09f7d47efa2d25e",
+  "authorAgent": "author:q277-strong-ai-capabilities",
+  "reviewerAgent": "reviewer:q277-two-stage-20260718e",
+  "reviewedContentHash": "sha256:3d593ef01e767bacfd4daf979b164e6ddbd50aa0b70647ed9121b98dc65f1f64",
+  "independentAnswerDocumentHash": "sha256:b509698789cc49e71fd90110e1e5b82f6109e7ef3851a898cca08ec03dd9cbea",
+  "independentAnswer": "D",
+  "authorProposedAnswer": "C",
+  "answerComparison": "disagrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "analysis与封存盲答均绑定第277题输入哈希sha256:b032...d25e；sha256:b509...cbea是盲答文档哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "多能力、未见任务、交互学习、四类智能选项、教材原文和板书均对应第277题。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "作者与复核人身份分离；复核人先盲答D并封存，再读取作者稿，分歧未被静默覆盖。"},
+    "optionCoverageComplete": {"passed": true, "notes": "A至D从能力范围、是否超越人类和系统类型与能力成分层级完整比较。"},
+    "terminologyComplete": {"passed": true, "notes": "强人工智能、交互式学习、未见情境泛化、认知智能、超人工智能和非监督学习均含定义、机制、边界与关联知识。"},
+    "evidenceTraceable": {"passed": true, "notes": "Stanford HAI、NIST和机械工业出版社教材均有sourceId、URL、定位、摘录、哈希、检索时间与使用边界。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "初审认为现代定义不足以唯一排除D；补充的题源教材在强人工智能小节逐字覆盖完整题干，直接支持C并把认知列为组成能力。"},
+    "visualConceptBound": {"passed": true, "notes": "教材圈注图绑定题源原句，板书绑定六能力网络、三类新任务、迁移闭环、能力阶梯和选项判定。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "课程圈注PNG、板书PNG与发布WebP实测哈希分别匹配sha256:7e0a...2163、sha256:3c57...c8ff和sha256:1043...6078。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "圈注图保持教材原文并准确标出关键句；板书C绿勾、D能力层及强AI尚未实现边界与证据一致。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "封存盲答D与作者C不一致已如实登记；原答案、作者、评分提案、教材原文和板书均为C，复核阶段保持gradingAnswer=null并转第三方裁决。"},
+    "correctionAuditComplete": {"passed": true, "notes": "题库原答案与题源教材均为C，不构成答案修正；C/D混淆原因已公开而非吹毛求疵。"},
+    "noUnsafeContent": {"passed": true, "notes": "文本无HTML、绝对路径或敏感信息；圈注与板书无真实个人数据和不安全内容。"}
+  },
+  "findings": [],
+  "verdict": {
+    "status": "needs-adjudication",
+    "gradingAnswer": null,
+    "reason": "盲审仅看题干时把六项认知能力理解为D认知智能；作者和原答案选C。后续补充的机械工业出版社题源教材在‘（2）强人工智能’小节逐字写出完整题干，实质证据支持C，但封存盲答不能由同一复核人改写，需由身份独立的第三方裁决后设置计分答案。",
+    "requiredActions": [
+      "由未参与作者和盲答阶段的第三方核对题源教材第31页，裁定C与D的课程层级关系。"
+    ]
+  },
+  "reviewedAt": "2026-07-18T18:38:00+08:00"
+}

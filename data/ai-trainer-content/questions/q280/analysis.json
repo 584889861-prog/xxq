@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 280,
+  "inputContentHash": "sha256:3ce7cd725e7e856e8c19360a27d313928750afba258f7576dfa440b5421ed592",
+  "authorAgent": "author:q280-python-scope",
+  "classification": {
+    "chapter": "Python编程基础",
+    "knowledgePoint": "函数作用域与名称绑定",
+    "secondaryChapter": "局部变量和全局变量",
+    "difficulty": "中等",
+    "tags": ["Python", "作用域", "局部变量", "全局变量", "global", "LEGB"]
+  },
+  "answerDecision": {
+    "originalAnswer": "C",
+    "proposedAnswer": "C",
+    "gradingAnswer": "C",
+    "status": "confirmed",
+    "reason": "模块级a先绑定整数10；setNumber函数体中的a=100没有global声明，因此只在函数局部作用域重新绑定名称a。函数返回后模块级a仍为10，模块层的print(a)读取该全局名称，所以输出10，选C。",
+    "selectionCaveat": "题面由PDF转写造成换行和分号混杂，按正常Python缩进把a=100视为setNumber函数体。若函数体加入global a，结果才会变为100。",
+    "correction": {"required": false, "originalAnswer": "C", "newAnswer": "C", "reason": null, "evidenceIds": []}
+  },
+  "explanation": {
+    "examPoint": "函数内赋值默认创建或重新绑定局部名称；没有global声明时，不会改写模块级同名变量。",
+    "reasoningSteps": [
+      "先按正确缩进还原程序：a=10在模块层，a=100在setNumber函数体内，函数调用和print又位于模块层。",
+      "执行a=10后，模块全局命名空间中名称a绑定整数对象10。",
+      "调用setNumber时建立函数局部作用域；函数体对a赋值，所以局部名称a绑定整数对象100。",
+      "原函数没有global a，局部赋值不会把模块命名空间中的a重新绑定为100。",
+      "函数返回后该局部作用域结束；随后模块层执行print(a)，查到的仍是全局a→10。",
+      "程序只打印一个整数，没有加法或字符串拼接，因此10100和10010也不可能，最终选C。"
+    ],
+    "terminology": [
+      {
+        "term": "作用域",
+        "definition": "名称可以被直接访问和解析的代码区域。",
+        "mechanism": "Python按当前代码块及其外层命名空间查找名称，不同函数调用拥有各自的局部作用域。",
+        "boundary": "作用域描述名称可见性，不等同于对象的实际生命周期。",
+        "relatedConcepts": ["命名空间", "LEGB", "代码块", "名称解析"]
+      },
+      {
+        "term": "局部变量",
+        "definition": "在函数代码块内绑定、且未声明为global或nonlocal的名称。",
+        "mechanism": "函数被调用时创建局部命名空间，赋值a=100把局部名称a绑定到整数对象100。",
+        "boundary": "局部名称与模块层同名名称可以同时存在，二者不是同一个绑定。",
+        "relatedConcepts": ["函数帧", "局部命名空间", "遮蔽", "赋值"]
+      },
+      {
+        "term": "全局变量",
+        "definition": "绑定在模块命名空间中的名称，可被模块代码和函数内自由变量读取。",
+        "mechanism": "模块执行a=10后建立全局绑定；模块层print(a)直接读取该绑定。",
+        "boundary": "函数内可以读取全局名称，但要在函数内重新绑定它通常必须先声明global。",
+        "relatedConcepts": ["模块", "全局命名空间", "自由变量", "global"]
+      },
+      {
+        "term": "名称绑定",
+        "definition": "让一个标识符引用某个对象的关系。",
+        "mechanism": "赋值先计算右侧对象，再在当前适用的命名空间中把左侧名称绑定到该对象。",
+        "boundary": "Python赋值不是把整数内容复制进固定类型存储格；同名名称可在不同命名空间分别绑定。",
+        "relatedConcepts": ["对象", "赋值", "引用", "动态类型"]
+      },
+      {
+        "term": "global语句",
+        "definition": "声明当前代码块中的指定名称按模块全局名称解释。",
+        "mechanism": "函数体写global a后，后续a=100会重新绑定模块级a，而不创建同名局部绑定。",
+        "boundary": "global不是把局部值自动同步到全局；它改变的是名称绑定位置。",
+        "relatedConcepts": ["声明", "模块作用域", "重新绑定", "nonlocal"]
+      },
+      {
+        "term": "LEGB",
+        "definition": "Python名称读取时常用的Local、Enclosing、Global、Builtins查找顺序助记。",
+        "mechanism": "函数内读取未绑定名称时逐层向外查找；模块层读取通常直接从Global再到Builtins。",
+        "boundary": "LEGB帮助解释读取；赋值绑定位置还要结合global、nonlocal和具体语法判断。",
+        "relatedConcepts": ["Local", "Enclosing", "Global", "Builtins"]
+      }
+    ],
+    "optionAnalyses": [
+      {"optionKey": "A", "conclusion": "incorrect", "reason": "100只是函数调用期间局部a的值；原题没有global，模块级a没有被改写。"},
+      {"optionKey": "B", "conclusion": "incorrect", "reason": "程序没有把10和100做加法，也没有把它们作为字符串拼接，无法输出10100。"},
+      {"optionKey": "C", "conclusion": "correct", "reason": "函数内a=100是局部绑定，模块层print(a)读取未改变的全局a=10。"},
+      {"optionKey": "D", "conclusion": "incorrect", "reason": "程序只调用一次print且没有任何拼接表达式，不会依次组合100与10。"}
+    ],
+    "relatedKnowledgePoints": ["函数调用帧", "命名空间", "变量遮蔽", "global", "nonlocal", "可变对象原地修改", "LEGB"],
+    "commonPitfalls": [
+      "看到函数内a=100就误以为所有同名变量都会被修改。",
+      "忽略PDF转写丢失的缩进，无法正确还原函数体边界。",
+      "把名称重新绑定与可变对象的原地修改混为一谈。",
+      "凭选项数字猜测存在字符串拼接，而不逐句跟踪程序。"
+    ],
+    "memoryAid": "函数内赋值先落本地；想改模块同名量，先写global。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q280-evidence-01",
+      "sourceId": "python-execution-model-scope-q280",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.python.org/3/reference/executionmodel.html",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "Naming and binding"},
+      "excerpt": "If a name is bound in a block, it is a local variable of that block, unless declared as nonlocal or global.",
+      "excerptSha256": "sha256:e97a675113a04ffa1e635e2bd776ab25720aa768f31ed10f17ef1b5432988fdf",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T19:10:00+08:00",
+      "usageBoundary": "用于确认函数体内a=100默认创建局部绑定；题面按正常函数缩进解释。",
+      "supportsClaims": ["函数内赋值默认绑定局部名称", "没有global时不会改写全局a"]
+    },
+    {
+      "evidenceId": "q280-evidence-02",
+      "sourceId": "python-global-statement-q280",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://docs.python.org/3/reference/simple_stmts.html#the-global-statement",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "The global statement"},
+      "excerpt": "The global statement causes the listed identifiers to be interpreted as globals.",
+      "excerptSha256": "sha256:9313afd47cadfae7080056fbe3587ca79f17385eca6832459d6fe7c9ff538173",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T19:10:00+08:00",
+      "usageBoundary": "用于说明改写模块级a所需的显式global机制；原题没有该声明。",
+      "supportsClaims": ["global改变名称解释范围", "加入global a后才会输出100"]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {"concept": "全局与局部双重绑定", "teachingPurpose": "看清两个同名a分别引用10和100。", "visualElement": "模块作用域与函数局部作用域两个盒子及名称—对象箭头。"},
+      {"concept": "函数调用生命周期", "teachingPurpose": "理解局部绑定只在调用帧中存在。", "visualElement": "调用setNumber、创建局部a、函数返回和局部盒淡出的流程。"},
+      {"concept": "global反例", "teachingPurpose": "掌握何时才会改写模块级a。", "visualElement": "右侧加入global a后全局值从10变100的对照流程。"},
+      {"concept": "选项排除", "teachingPurpose": "排除局部值和不存在的数字拼接。", "visualElement": "底部A/B/C/D结果卡，C绿勾其余红叉。"}
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {"sourceUrl": "https://docs.python.org/3/reference/executionmodel.html", "decision": "rejected", "reason": "规范能确认局部绑定规则，但不能单屏展示两个命名空间、调用返回和四个输出选项。"},
+        {"sourceUrl": "https://docs.python.org/3/reference/simple_stmts.html#the-global-statement", "decision": "rejected", "reason": "global定义适合作为依据，不具备原程序与反例的可视化对照。"}
+      ],
+      "rejectionSummary": "官方资料提供名称绑定事实，生成板书把程序执行、作用域盒、global反例和选项区别整合成一条可追踪流程。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q280/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q280/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:1a6349c38d25ada8e6f894663d5846ba714fde5200c86689c826a2b46b4d215d",
+      "requiredStructures": ["flow", "comparison", "entities", "relationships", "arrows"]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q280-teaching.webp",
+    "publishedWebpSha256": "sha256:35739b6bec59d6cad70bd900c7409de1e22d1c3f8dc6d4f4bbfb60544fbc1055",
+    "instructionalSummary": "用两个作用域盒和函数调用流程说明局部a=100不改写全局a=10，并以global反例锁定输出10。"
+  },
+  "createdAt": "2026-07-18T19:25:00+08:00"
+}

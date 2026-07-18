@@ -134,6 +134,17 @@
 - 输入哈希：sha256:c681993047618e3e4558689f2d3a0a893dd4fb43c4616e2b4486dc70977177cb
 - 内容哈希：sha256:be38f0e26b2849f30bcb772e5145cb5b325b2267926ff8eac688cfc16e9a35c7
 
+## 第 282 题
+
+- 题目：下列哪种说法是错误的 ( )
+- 原答案：B
+- 修正答案：D
+- 修正原因：B按支持过程式范式理解成立；D把执行机制描述为逐条源语句临时编译，而主流CPython实际先将代码单元编译为代码对象/字节码，再由解释器执行。
+- 证据：q282-evidence-01｜General Python FAQ — What is Python?｜What is Python?；q282-evidence-02｜Python Language Reference — Code objects｜Code objects；q282-evidence-03｜dis — Disassembler for Python bytecode｜dis — Disassembler for Python bytecode
+- 三角色：author:q282-python-paradigm-bytecode / reviewer:q282-two-stage-20260718a / adjudicator:q282-mainstream-cpython-20260718
+- 输入哈希：sha256:d1a572de6e0d46eefd165eb08feab25866e5e618b2be1f36ca7e6730f6e221b0
+- 内容哈希：sha256:2414d7754cd3d51793e0acedf8b28165b8da68e25086448190da50790dede233
+
 ## 第 310 题
 
 - 题目：工匠精神包含着以下方面。（ ）

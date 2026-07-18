@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 274,
+  "inputContentHash": "sha256:d462f93145e64dd49158a34fcc266cff7623ed440ec9fc5ea3a71c913aedc133",
+  "authorAgent": "author:q274-mobile-ai-apps",
+  "reviewerAgent": "reviewer:q274-two-stage-20260718d",
+  "reviewedContentHash": "sha256:b22966bfd7f17ee99e804dbf500913b26365ac6244fab3d24acd93d5e5392a37",
+  "independentAnswerDocumentHash": "sha256:52ef83d3e693ed6e11f7371bc3a9c2435686a94425cf4c4184b1604ecaca24e9",
+  "independentAnswer": "C",
+  "authorProposedAnswer": "C",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "analysis与封存盲答均绑定第274题输入哈希sha256:d462...133；sha256:52ef...24e9是盲答文档哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "题干、四个手机应用选项、证据与板书均对应第274题。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "作者与复核人身份分离；复核人先盲答C并封存，再读取作者稿。"},
+    "optionCoverageComplete": {"passed": true, "notes": "A至D逐项比较用户入口、产品形态与内嵌能力层级。"},
+    "terminologyComplete": {"passed": true, "notes": "智能APP、内嵌AI能力、人脸识别与身份认证均含定义、机制、边界和关联知识。"},
+    "evidenceTraceable": {"passed": true, "notes": "Apple Siri、Apple Face ID与Google Translate官方页面均有URL、定位、摘录、哈希和使用边界。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "官方资料分别支持智能助手入口、Face ID跨场景认证能力和Translate独立应用形态。"},
+    "visualConceptBound": {"passed": true, "notes": "板书绑定手机用户入口、A/B/D应用流程、C认证调用链和应用与能力对照。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "PNG与WebP实测哈希分别匹配sha256:cb8b...e3ab和sha256:ce9e...1834。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "图中C红叉及‘通常不是独立APP’提示与正文一致，同时保留现实反例边界。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "原答案、作者答案、评分答案、封存盲答、选项分析和板书均指向C。"},
+    "correctionAuditComplete": {"passed": true, "notes": "答案未修正，correction.required=false；独立人脸识别APP的例外已公开说明。"},
+    "noUnsafeContent": {"passed": true, "notes": "文本无HTML、绝对路径或敏感信息，板书无水印和真实个人数据。"}
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "C",
+    "reason": "独立盲答与作者答案一致；按大众手机的通常产品层级，C是跨场景认证能力，A、B、D是用户可直接使用的应用或服务。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-18T17:50:00+08:00"
+}

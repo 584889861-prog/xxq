@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 281,
+  "inputContentHash": "sha256:239e789be258e3f48bbc14338917ab2a23ea52e026cf7607bb59764f30f5b2d9",
+  "authorAgent": "author:q281-python-list-types",
+  "classification": {
+    "chapter": "Python编程基础",
+    "knowledgePoint": "列表结构与元素类型",
+    "secondaryChapter": "序列和容器",
+    "difficulty": "容易",
+    "tags": ["Python", "list", "列表字面量", "异构元素", "嵌套列表", "容器"]
+  },
+  "answerDecision": {
+    "originalAnswer": "D",
+    "proposedAnswer": "D",
+    "gradingAnswer": "D",
+    "status": "confirmed",
+    "reason": "Python列表字面量用方括号包围、元素表达式用逗号分隔；元素可以是数字，也可以是另一个列表。官方教程明确说明列表项可以属于不同类型，因此‘元素类型必须相同’不是语法要求，错误项为D。",
+    "selectionCaveat": "真实项目常为便于批量处理而让同一列表保存同类数据，但这是建模惯例，不是Python强制规则；异构记录较复杂时字典或数据类通常更清晰。",
+    "correction": {"required": false, "originalAnswer": "D", "newAnswer": "D", "reason": null, "evidenceIds": []}
+  },
+  "explanation": {
+    "examPoint": "Python列表是可变有序容器，元素可引用任意类型对象，并不要求所有元素类型一致。",
+    "reasoningSteps": [
+      "题目要求找错误描述，先把列表的语法结构与元素类型限制分开判断。",
+      "列表显示使用方括号，普通元素表达式之间以逗号分隔，所以A正确。",
+      "列表元素本质上是对象引用，另一个list也是对象，因此列表可以嵌套列表，B正确。",
+      "整数、浮点数等数字对象都能作为列表元素，所以C正确。",
+      "Python不会在创建列表时检查并强制所有元素属于同一类型，例如[1, 'AI', [2,3], True]合法。",
+      "同类元素只是常见数据组织习惯而非语言约束，因此D是唯一错误项。"
+    ],
+    "terminology": [
+      {
+        "term": "list",
+        "definition": "Python内置的有序、可变序列容器。",
+        "mechanism": "列表按位置保存对象引用，可索引、切片、追加、删除或替换元素。",
+        "boundary": "有序表示保留位置顺序，不表示元素会自动排序。",
+        "relatedConcepts": ["序列", "索引", "切片", "可变容器"]
+      },
+      {
+        "term": "列表显示",
+        "definition": "用方括号和逗号分隔表达式直接创建列表对象的语法。",
+        "mechanism": "各元素表达式从左到右求值，结果按顺序放入一个新列表。",
+        "boundary": "列表推导式和list()构造器也能创建列表，不都写成普通逗号枚举形式。",
+        "relatedConcepts": ["字面量", "表达式", "求值顺序", "列表推导式"]
+      },
+      {
+        "term": "异构元素",
+        "definition": "同一容器中的元素分别属于不同运行时类型。",
+        "mechanism": "列表保存对象引用，不在容器层声明统一元素类型，因此可同时引用int、str、list和bool对象。",
+        "boundary": "语言允许异构不代表任何场景都适合异构；批量数值计算通常偏好同类数据。",
+        "relatedConcepts": ["动态类型", "对象引用", "同构数据", "数据建模"]
+      },
+      {
+        "term": "嵌套列表",
+        "definition": "把一个列表对象作为另一个列表的元素。",
+        "mechanism": "外层槽位保存内层列表的引用，可用连续索引如matrix[0][1]逐层访问。",
+        "boundary": "各内层列表长度不一定相同；表示矩阵时通常需要主动保持同形。",
+        "relatedConcepts": ["二维列表", "对象嵌套", "连续索引", "矩阵"]
+      },
+      {
+        "term": "容器",
+        "definition": "能够组织并引用其他对象的数据结构。",
+        "mechanism": "容器管理元素的排列或映射关系，元素对象仍保有各自类型和行为。",
+        "boundary": "容器的类型与元素的类型是两个层级，list中放数字不会让list本身变成数字。",
+        "relatedConcepts": ["元素", "对象", "序列", "映射"]
+      },
+      {
+        "term": "动态类型",
+        "definition": "对象在运行时具有类型，而变量名称不需预先固定声明一种类型。",
+        "mechanism": "不同列表元素位置可引用不同类型对象，运行时操作再根据对象类型分派。",
+        "boundary": "动态类型不等于没有类型检查；不兼容操作仍会在运行时抛出TypeError。",
+        "relatedConcepts": ["运行时类型", "变量绑定", "鸭子类型", "TypeError"]
+      }
+    ],
+    "optionAnalyses": [
+      {"optionKey": "A", "conclusion": "incorrect", "reason": "该说法正确：普通列表显示中的多个元素表达式用逗号分隔。"},
+      {"optionKey": "B", "conclusion": "incorrect", "reason": "该说法正确：list对象可以作为另一个list的元素，形成嵌套列表。"},
+      {"optionKey": "C", "conclusion": "incorrect", "reason": "该说法正确：整数、浮点数等数字对象都可以放入列表。"},
+      {"optionKey": "D", "conclusion": "correct", "reason": "该说法错误：Python列表允许异构元素，同类型只是常见习惯而非必须条件。"}
+    ],
+    "relatedKnowledgePoints": ["列表索引", "列表切片", "嵌套容器", "列表推导式", "动态类型", "对象引用", "数据类", "二维矩阵"],
+    "commonPitfalls": [
+      "把静态类型语言中的数组限制套到Python列表上。",
+      "把‘通常保存同类数据’误记为‘必须相同类型’。",
+      "认为列表元素只能是标量，忽略列表、字典等容器本身也是对象。",
+      "把列表元素类型与列表对象自身类型混为一谈。"
+    ],
+    "memoryAid": "列表是对象收纳盒：逗号分槽，类型不限，还能盒中套盒。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q281-evidence-01",
+      "sourceId": "python-list-tutorial-q281",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.python.org/3/tutorial/introduction.html#lists",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "Lists"},
+      "excerpt": "Lists might contain items of different types, but usually the items all have the same type.",
+      "excerptSha256": "sha256:e2ac3b898f45f26804fcfe2e62c124d509b2bce11b554c4ac9d4b4e111b38a50",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T19:10:00+08:00",
+      "usageBoundary": "用于区分‘允许不同类型’与‘通常同类型’；后者是常见性，不是强制规则。",
+      "supportsClaims": ["列表允许异构元素", "D把常见习惯错误写成必须条件"]
+    },
+    {
+      "evidenceId": "q281-evidence-02",
+      "sourceId": "python-list-display-reference-q281",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://docs.python.org/3/reference/expressions.html#list-displays",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "List displays"},
+      "excerpt": "When a comma-separated list of expressions is supplied, its elements are evaluated from left to right and placed into the list object in that order.",
+      "excerptSha256": "sha256:267302eae6ed51222570964b65b7fb7bb1c6c3772caee871a03db5aa55e275c2",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T19:10:00+08:00",
+      "usageBoundary": "用于正式说明普通列表显示的逗号分隔和从左到右求值；列表推导式是另一分支。",
+      "supportsClaims": ["A描述普通列表显示结构", "元素按表达式求值后进入列表"]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {"concept": "异构列表对象", "teachingPurpose": "直观看到一个列表可同时引用多种类型。", "visualElement": "[1,'AI',[2,3],True]四个槽位分别连到int、str、list、bool。"},
+      {"concept": "列表显示形成流程", "teachingPurpose": "理解方括号、逗号和求值顺序。", "visualElement": "方括号到逗号表达式、从左到右求值再到新列表的流程箭头。"},
+      {"concept": "嵌套列表", "teachingPurpose": "确认列表本身也能作为元素。", "visualElement": "B选项中的外层槽位与内层[2,3]盒子。"},
+      {"concept": "允许与推荐的边界", "teachingPurpose": "区分语言规则和数据建模习惯。", "visualElement": "底部同类二维矩阵与异构记录/字典的对照。"}
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {"sourceUrl": "https://docs.python.org/3/tutorial/introduction.html#lists", "decision": "rejected", "reason": "官方教程能确认异构元素，但页面不能同时显示对象槽位、嵌套结构和四选项关系。"},
+        {"sourceUrl": "https://docs.python.org/3/reference/expressions.html#list-displays", "decision": "rejected", "reason": "形式语法适合核验，不适合作为初学者单屏理解异构容器的教学图。"}
+      ],
+      "rejectionSummary": "官方文档负责事实核验，生成板书通过列表槽位、类型箭头、嵌套盒和建模边界呈现完整概念结构。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q281/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q281/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:f48dce4a0750736596f8bb94bb74c7f40481c5ed7622c03ce5b27b836419f223",
+      "requiredStructures": ["flow", "comparison", "entities", "relationships", "arrows"]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q281-teaching.webp",
+    "publishedWebpSha256": "sha256:1f19589b2538da460a5a4bd8bf29c51106d581368bec89a50afce165df76a0d3",
+    "instructionalSummary": "用异构列表槽位、列表显示流程和嵌套关系说明元素类型无需一致，并区分语言允许与建模惯例。"
+  },
+  "createdAt": "2026-07-18T19:25:00+08:00"
+}

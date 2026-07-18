@@ -1,0 +1,319 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 278,
+  "inputContentHash": "sha256:1287a95ec63a9c1cb470a36d34af30b58f0ae9aa985b75b388e96c8646ed0b73",
+  "authorAgent": "author:q278-python-no-char-type",
+  "reviewerAgent": "reviewer:q278-two-stage-20260718e",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "C",
+  "authorAnswer": "C",
+  "reviewerAnswer": "C",
+  "finalAnswer": "C",
+  "gradingAnswer": "C",
+  "correction": {
+    "required": false,
+    "originalAnswer": "C",
+    "newAnswer": "C",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "selectionCaveat": "严格来说Python的正式类型名是str而不是string；题目把string作为通俗类型名称。第三方库可以自定义名为char的类，C或Java也有char，但本题通常语境是Python 3内置类型。",
+  "classification": {
+    "chapter": "Python编程基础",
+    "knowledgePoint": "字符串与容器数据类型",
+    "secondaryChapter": "Python内置类型",
+    "difficulty": "容易",
+    "tags": [
+      "Python",
+      "str",
+      "char",
+      "list",
+      "dict",
+      "字符串索引"
+    ]
+  },
+  "explanation": {
+    "examPoint": "Python 3没有独立char内置类型，单个字符仍是str；list和dict是能包含字符串对象的容器。",
+    "reasoningSteps": [
+      "先识别题目问的是哪一种数据类型在Python 3通常内置类型体系中不成立，而不是变量能否保存文本信息。",
+      "直接给var赋字符串字面量时，对象类型是str；题面B的string是对字符串的通俗称呼。",
+      "字符串索引不会生成char，var[0]的结果仍是长度1的str，这是排除C的关键。",
+      "list可以把多个str作为元素，例如['AI', 'ML']，所以A可以创建包含字符串内容的var。",
+      "dict可以把str作为键或值，例如{'name': 'AI'}，所以D也可以创建包含字符串内容的var。",
+      "因此只有C char不是Python 3独立内置数据类型，按通常入门语境选C。"
+    ],
+    "terminology": [
+      {
+        "term": "str",
+        "definition": "Python用于表示文本的内置字符串类型，本质上是Unicode码点的不可变序列。",
+        "mechanism": "字符串字面量或str()构造器创建str对象，变量名绑定该对象，索引和切片返回新的str。",
+        "boundary": "不可变表示字符串对象内容不能原地修改，不表示变量名不能重新绑定到另一个字符串。",
+        "relatedConcepts": [
+          "Unicode",
+          "字符串字面量",
+          "不可变序列",
+          "切片"
+        ]
+      },
+      {
+        "term": "char",
+        "definition": "许多语言用于表示单个字符的独立类型名称，但Python 3内置类型体系没有单独char。",
+        "mechanism": "Python用长度1的str表示单个字符，因此'A'和'AI'的运行时类型都为str。",
+        "boundary": "第三方包或用户代码可以定义名为char的类，但这不是Python标准内置类型。",
+        "relatedConcepts": [
+          "字符",
+          "码点",
+          "长度1字符串",
+          "跨语言类型差异"
+        ]
+      },
+      {
+        "term": "list",
+        "definition": "可按顺序保存多个对象的可变序列容器。",
+        "mechanism": "列表保存对象引用，可通过索引访问并通过append、赋值等操作修改元素。",
+        "boundary": "list本身不是字符串类型，但它可以包含任意数量的str元素。",
+        "relatedConcepts": [
+          "序列",
+          "索引",
+          "可变容器",
+          "元素"
+        ]
+      },
+      {
+        "term": "dict",
+        "definition": "把可哈希键映射到任意值对象的可变映射容器。",
+        "mechanism": "字典通过键定位值；字符串可作为键，也可作为值。",
+        "boundary": "dict包含字符串不意味着dict的类型变成str，判断类型时应区分容器与容器中的对象。",
+        "relatedConcepts": [
+          "映射",
+          "键值对",
+          "hashable",
+          "容器"
+        ]
+      },
+      {
+        "term": "变量绑定",
+        "definition": "Python变量名与对象之间的引用关系，而不是预先固定存储格的数据类型声明。",
+        "mechanism": "赋值语句计算右侧对象，再把左侧名称绑定到该对象。",
+        "boundary": "变量名以后可以重新绑定到不同类型对象；type(var)反映当前所绑定对象的类型。",
+        "relatedConcepts": [
+          "对象模型",
+          "动态类型",
+          "赋值",
+          "引用"
+        ]
+      },
+      {
+        "term": "字符串索引",
+        "definition": "用整数位置从str序列中取得对应的单个Unicode码点表示。",
+        "mechanism": "表达式s[i]定位序列元素并返回长度1的新str对象。",
+        "boundary": "索引结果不是char；超出有效范围会引发IndexError。",
+        "relatedConcepts": [
+          "序列协议",
+          "切片",
+          "IndexError",
+          "长度"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "list是合法内置容器，可创建var=['AI','ML']并让其中元素为字符串。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "题面string是字符串的通俗称呼；Python实际内置类型名为str，可直接创建并保存文本。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "correct",
+        "reason": "Python 3没有独立char内置类型，单个字符'A'的类型仍是str。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "dict是合法内置容器，字符串可作为键或值，因此能创建包含字符串内容的var。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "Python对象模型",
+      "动态类型",
+      "Unicode字符串",
+      "不可变序列",
+      "列表容器",
+      "字典映射",
+      "索引与切片",
+      "跨语言类型差异"
+    ],
+    "commonPitfalls": [
+      "把Python与C或Java混用，误以为单字符必须是char。",
+      "把题面string当成Python精确类名，从而同时认为B和C不成立；入门题中string通常指str。",
+      "误以为list或dict包含字符串后本身就变成字符串类型，混淆容器和元素。",
+      "认为var[0]返回字符类型，忽略官方文档说明它仍是长度1的str。"
+    ],
+    "memoryAid": "Python没有char：一个字符也是str；list、dict只是装str的容器。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q278-evidence-01",
+      "sourceId": "python-str-no-char-q278",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Text Sequence Type — str"
+      },
+      "excerpt": "Textual data in Python is handled with str objects, or strings. Strings are immutable sequences of Unicode code points.",
+      "excerptSha256": "sha256:0a48bb9a5816ce573d1260086b25e2fd809d71b85512a7d364cab5805282d455",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T18:10:00+08:00",
+      "usageBoundary": "用于确认Python文本的正式内置类型名是str；不把题面string误解为另一个独立类。",
+      "supportsClaims": [
+        "Python文本由str对象处理",
+        "str是Unicode码点的不可变序列"
+      ]
+    },
+    {
+      "evidenceId": "q278-evidence-02",
+      "sourceId": "python-str-no-char-q278",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Text Sequence Type — str"
+      },
+      "excerpt": "Since there is no separate “character” type, indexing a string produces strings of length 1.",
+      "excerptSha256": "sha256:85f28d97a165af392d5e00c0f96e038a7b05278362fb918dbde891e963bc7c70",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T18:10:00+08:00",
+      "usageBoundary": "用于确认Python 3没有独立character类型且索引结果仍是str；用户自定义char类不在本题范围。",
+      "supportsClaims": [
+        "C char不是独立内置类型",
+        "长度1文本仍是str"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "变量到str对象绑定",
+        "teachingPurpose": "建立Python变量与对象类型关系。",
+        "visualElement": "var名称箭头指向AI字符串对象及type(var)=str。"
+      },
+      {
+        "concept": "索引仍返回str",
+        "teachingPurpose": "直接解释为什么不存在独立char。",
+        "visualElement": "var[0]定位A并输出type(var[0])=str。"
+      },
+      {
+        "concept": "容器与元素类型",
+        "teachingPurpose": "区分A、D容器和其中字符串对象。",
+        "visualElement": "list索引格与dict键值表分别指向str元素和值。"
+      },
+      {
+        "concept": "跨语言边界",
+        "teachingPurpose": "纠正从C/Java迁移来的char直觉。",
+        "visualElement": "C/Java char与Python长度1 str对照。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str",
+          "decision": "rejected",
+          "reason": "官方页面提供精确文本规则，但没有变量对象图、list/dict容器和四选项做题流程。"
+        }
+      ],
+      "rejectionSummary": "官方文档承担类型事实，生成板书用代码、对象绑定、容器结构和跨语言对比解释选项差异。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q278/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q278/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:a14aee58db0e2277ad29d3f2ea7980e72f1f4828996e077b540a3a4aaf605d3f",
+      "requiredStructures": [
+        "flow",
+        "comparison",
+        "entities",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q278-teaching.webp",
+    "publishedWebpSha256": "sha256:0bae90dd5c7deef7c32c3bf6cc07a2eabf609f1851f224cad3934451fd24d488",
+    "instructionalSummary": "用变量对象绑定、字符串索引、list/dict容器和跨语言对比说明Python没有独立char类型。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "analysis与封存盲答均绑定第278题输入哈希sha256:1287...0b73；sha256:ae10...5866是盲答文档哈希。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "Python字符串、list、string、char、dict及对应代码和板书均对应第278题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者与复核人身份分离；复核人先盲答C并封存，再读取作者稿。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A至D均用可执行示例和容器与元素层级解释。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "str、char、list、dict、变量绑定和字符串索引均含定义、机制、边界与关联知识。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "Python官方Built-in Types页面有sourceId、URL、章节定位、两段摘录、哈希、检索时间和使用边界。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "官方文档直接说明文本由str处理、没有独立character类型，且字符串索引返回长度1的str。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书绑定var对象、type结果、索引流程、list/dict容器、四选项和跨语言边界。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "PNG与WebP实测哈希分别匹配sha256:a14a...5d3f和sha256:0bae...d488。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "图中C char红叉、长度1仍是str、B为通俗称呼及A/D容器可含str与正文一致。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "原答案、作者答案、评分答案、封存盲答、选项分析和板书均指向C。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "答案未修正，correction.required=false；string/str术语不严谨已公开而不改变通常答案。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "文本和代码无HTML、绝对路径或敏感信息，板书无水印和真实个人数据。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:179a054792e63ee1738478a1d18aaa1554c1dbb3dde215128549cd5aebfe4e89",
+    "independentAnswerContentHash": "sha256:ae101bf72ab94b04bcd509b3aa682232189a3f1bf064b69a787d7e4faabd5866",
+    "reviewContentHash": "sha256:876c8e7e08a59f6ac2a639b6b5bef710af9d7818138dd87aaf58d89ad7f3145a",
+    "reviewedContentHash": "sha256:179a054792e63ee1738478a1d18aaa1554c1dbb3dde215128549cd5aebfe4e89",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-18T18:34:00+08:00"
+}

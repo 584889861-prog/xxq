@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 282,
+  "inputContentHash": "sha256:d1a572de6e0d46eefd165eb08feab25866e5e618b2be1f36ca7e6730f6e221b0",
+  "authorAgent": "author:q282-python-paradigm-bytecode",
+  "classification": {
+    "chapter": "Python编程基础",
+    "knowledgePoint": "编程范式与执行机制",
+    "secondaryChapter": "解释器、编译器和字节码",
+    "difficulty": "中等",
+    "tags": ["Python", "多范式", "面向对象", "过程式", "解释型", "字节码", "CPython"]
+  },
+  "answerDecision": {
+    "originalAnswer": "B",
+    "proposedAnswer": "D",
+    "gradingAnswer": "D",
+    "status": "corrected",
+    "reason": "Python官方FAQ明确说明Python既是解释型、面向对象语言，也支持过程式和函数式等多种范式，所以A、B、C在通常课程语境下都成立。D把解释型误解为运行时逐条语句临时编译；通常CPython会先把代码单元编译成代码对象/字节码，再由解释器执行，因此错误项应为D。",
+    "selectionCaveat": "D前半句若把‘二进制代码’专指本地机器码，可以视为粗略口语；但后半句‘执行时对语句一条一条编译’仍错误。不同Python实现可能采用JIT，单选按主流CPython与官方通用口径选择D。",
+    "correction": {
+      "required": true,
+      "originalAnswer": "B",
+      "newAnswer": "D",
+      "reason": "原答案把‘支持过程式编程’误判为错误。Python官方FAQ明确列出procedural programming；同时官方数据模型和dis文档说明CPython存在源代码编译为代码对象/字节码的阶段，D的逐语句临时编译说法不成立。",
+      "evidenceIds": ["q282-evidence-01", "q282-evidence-02", "q282-evidence-03"]
+    }
+  },
+  "explanation": {
+    "examPoint": "Python是多范式解释型语言；在通常CPython中，源代码先编译为代码对象/字节码，再由解释器执行，解释型不等于完全没有编译阶段。",
+    "reasoningSteps": [
+      "题目问错误说法，先分别检查语言支持的编程范式和实现层执行机制。",
+      "Python有class、对象和方法等机制，官方也直接称其为object-oriented，因此A正确。",
+      "Python可以用函数、顺序、分支和循环组织过程式程序，官方FAQ明确列出procedural programming，因此B也正确。",
+      "Python通常被归为解释型语言，程序由Python实现提供的解释器环境执行，所以C在入门语境下正确。",
+      "解释型与编译型不是‘有无任何编译’的绝对二分；CPython会先把代码单元编译成代码对象和Python字节码。",
+      "解释器随后执行字节码，模块还可能缓存为.pyc；这不是对源语句一条一条临时编译，因此D为错误项，原答案B应修正为D。"
+    ],
+    "terminology": [
+      {
+        "term": "编程范式",
+        "definition": "组织程序结构和表达计算过程的一类方法论。",
+        "mechanism": "语言通过语法和运行时能力支持对象、过程、函数等不同组织方式，开发者可按问题组合使用。",
+        "boundary": "支持某范式不表示语言只能按该范式编程，也不要求每个程序同时使用全部范式。",
+        "relatedConcepts": ["面向对象", "过程式", "函数式", "多范式语言"]
+      },
+      {
+        "term": "面向对象编程",
+        "definition": "围绕对象、类、属性和方法组织状态与行为的范式。",
+        "mechanism": "Python用class定义类，通过实例、继承和方法调用实现对象协作。",
+        "boundary": "Python支持面向对象，但脚本不必定义类也能完成任务。",
+        "relatedConcepts": ["class", "对象", "封装", "继承"]
+      },
+      {
+        "term": "过程式编程",
+        "definition": "按步骤、函数和控制流描述任务处理过程的范式。",
+        "mechanism": "函数把步骤封装为过程，顺序、if和循环控制执行路径与重复。",
+        "boundary": "说Python支持过程式不等于把Python限定成传统单范式过程语言。",
+        "relatedConcepts": ["函数", "顺序结构", "分支", "循环"]
+      },
+      {
+        "term": "解释型语言",
+        "definition": "通常由解释器或虚拟机在运行环境中执行程序，而不是只交付预先生成的本地机器码。",
+        "mechanism": "CPython加载并编译代码单元为字节码，再由解释器循环读取和执行字节码指令。",
+        "boundary": "解释型不等于没有编译步骤；现代实现也可能缓存字节码或使用JIT。",
+        "relatedConcepts": ["解释器", "虚拟机", "编译器", "JIT"]
+      },
+      {
+        "term": "字节码",
+        "definition": "面向Python虚拟机的中间指令表示，不是特定CPU直接执行的本地机器码。",
+        "mechanism": "编译器把源代码结构转换成字节码指令，CPython解释器按其操作码执行。",
+        "boundary": "CPython字节码是实现细节，版本间可变化，其他Python实现不必采用相同格式。",
+        "relatedConcepts": ["opcode", "虚拟机", "dis", ".pyc"]
+      },
+      {
+        "term": "代码对象",
+        "definition": "保存字节编译后可执行Python代码及相关元数据的不可变运行时对象。",
+        "mechanism": "模块、函数体等代码单元经编译生成代码对象，函数对象再关联代码对象和全局环境。",
+        "boundary": "代码对象不等同于函数对象；函数对象还携带全局引用、默认参数等上下文。",
+        "relatedConcepts": ["compile()", "函数对象", "co_code", "执行帧"]
+      },
+      {
+        "term": ".pyc缓存",
+        "definition": "Python模块导入时可保存的字节码缓存文件。",
+        "mechanism": "缓存有效时，后续导入可直接加载相应字节码，减少重复解析和编译开销。",
+        "boundary": ".pyc不是本地可执行文件，也不是所有交互输入都会写入缓存。",
+        "relatedConcepts": ["__pycache__", "模块导入", "字节码缓存", "py_compile"]
+      }
+    ],
+    "optionAnalyses": [
+      {"optionKey": "A", "conclusion": "incorrect", "reason": "该说法正确：Python提供类、对象、继承和方法等面向对象能力，官方也将其描述为面向对象语言。"},
+      {"optionKey": "B", "conclusion": "incorrect", "reason": "该说法按‘支持过程式范式’理解是正确的；Python可用函数与顺序、分支、循环组织过程式程序。"},
+      {"optionKey": "C", "conclusion": "incorrect", "reason": "该说法在通常分类中正确；Python常由解释器/虚拟机执行，但解释执行前仍可有字节码编译。"},
+      {"optionKey": "D", "conclusion": "correct", "reason": "该说法错误：通常CPython按代码单元生成代码对象/字节码，再由解释器执行，并非对源语句逐条临时编译。"}
+    ],
+    "relatedKnowledgePoints": ["多范式语言", "函数式编程", "CPython", "compile()", "代码对象", "字节码", "虚拟机", ".pyc", "JIT"],
+    "commonPitfalls": [
+      "把‘Python支持过程式’误解成‘Python只能是面向过程语言’，进而错误否定B。",
+      "把面向对象和面向过程看成互斥标签，忽略Python是多范式语言。",
+      "把解释型简单等同于完全不编译，忽略字节码和代码对象。",
+      "把Python字节码误认为CPU机器码，或把.pyc误认为独立本地可执行文件。"
+    ],
+    "memoryAid": "范式可并存：对象、过程都能写；执行分两步：先成字节码，再由解释器跑。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q282-evidence-01",
+      "sourceId": "python-general-faq-paradigms-q282",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.python.org/3/faq/general.html#what-is-python",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "What is Python?"},
+      "excerpt": "Python is an interpreted, interactive, object-oriented programming language. It supports multiple programming paradigms beyond object-oriented programming, such as procedural and functional programming.",
+      "excerptSha256": "sha256:d29174b9eecb9eb841afb643c700be466addbf7ccf76b7a26c5aefcc7d7af149",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T19:10:00+08:00",
+      "usageBoundary": "用于确认A、B、C的通常分类；过程式表示支持该范式，不把Python限定为单一范式。",
+      "supportsClaims": ["Python是解释型和面向对象语言", "Python支持过程式编程", "原答案B不成立"]
+    },
+    {
+      "evidenceId": "q282-evidence-02",
+      "sourceId": "python-code-object-bytecode-q282",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.python.org/3/reference/datamodel.html#code-objects",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "Code objects"},
+      "excerpt": "Code objects represent byte-compiled executable Python code, or bytecode.",
+      "excerptSha256": "sha256:6eb5f3677260b841d851bcc359c34ba18e9cb64ac575fec42f59c751bafdcbbc",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T19:10:00+08:00",
+      "usageBoundary": "用于确认Python运行时存在字节编译后的代码对象；不把CPython字节码格式推广到所有实现。",
+      "supportsClaims": ["解释型不等于完全没有编译", "Python代码可先成为字节码代码对象"]
+    },
+    {
+      "evidenceId": "q282-evidence-03",
+      "sourceId": "python-dis-bytecode-q282",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://docs.python.org/3/library/dis.html",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "dis — Disassembler for Python bytecode"},
+      "excerpt": "Strings are first compiled to code objects with the compile() built-in function before being disassembled.",
+      "excerptSha256": "sha256:56ab050b81e745ec38e0d66776e14dfb23330a8b5ed28d29aa4626ecad93e803",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T19:10:00+08:00",
+      "usageBoundary": "用于展示源代码字符串先整体编译为代码对象的机制；具体编译单元随输入环境而变化。",
+      "supportsClaims": ["源代码先编译为代码对象", "D的逐语句临时编译描述不准确"]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {"concept": "Python多范式", "teachingPurpose": "理解面向对象与过程式可以同时成立。", "visualElement": "Python中心节点分别连到面向对象、过程式和函数式三条分支。"},
+      {"concept": "源代码执行链", "teachingPurpose": "纠正解释型等于不编译的误解。", "visualElement": ".py源代码到compile()、代码对象/字节码、CPython解释器和结果的连续箭头。"},
+      {"concept": ".pyc缓存边界", "teachingPurpose": "区分字节码缓存和本地机器码。", "visualElement": "模块导入时从编译阶段分叉到.pyc，再回到字节码加载的虚线流程。"},
+      {"concept": "原答案纠正", "teachingPurpose": "明确B为真而D为错误项。", "visualElement": "底部A/B/C真、D假的四选项卡以及D逐语句编译红叉。"}
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {"sourceUrl": "https://docs.python.org/3/faq/general.html#what-is-python", "decision": "rejected", "reason": "FAQ能确认多范式，但不能视觉呈现三种范式的并列关系和执行链。"},
+        {"sourceUrl": "https://docs.python.org/3/reference/datamodel.html#code-objects", "decision": "rejected", "reason": "代码对象定义准确，但缺少从源代码到编译器、字节码、解释器的单屏流程。"},
+        {"sourceUrl": "https://docs.python.org/3/library/dis.html", "decision": "rejected", "reason": "dis页面适合查字节码细节，不便直接对比四个入门选项。"}
+      ],
+      "rejectionSummary": "官方文档分别核验范式和字节码机制，生成板书把多范式关系、CPython执行链、缓存分支和答案修正统一展示。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q282/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q282/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:cab37b00f9cfcf4768c3fcf0a8bc694994be6abab3ad70dcf31684ae7b4f63d6",
+      "requiredStructures": ["flow", "comparison", "entities", "relationships", "arrows"]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q282-teaching.webp",
+    "publishedWebpSha256": "sha256:59955874101937eac647b48d883eb3ccf90225e3ad1da454295e3b71798ab805",
+    "instructionalSummary": "用多范式关系图与源代码—字节码—解释器流程说明A/B/C均成立、D错误，并公开原答案B修正为D的依据。"
+  },
+  "createdAt": "2026-07-18T19:25:00+08:00"
+}

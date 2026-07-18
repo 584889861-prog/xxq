@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 280,
+  "inputContentHash": "sha256:3ce7cd725e7e856e8c19360a27d313928750afba258f7576dfa440b5421ed592",
+  "authorAgent": "author:q280-python-scope",
+  "reviewerAgent": "reviewer:q280-two-stage-20260718a",
+  "reviewedContentHash": "sha256:17138890c9b3480e6983993f4601854dfef692b52713b70d3417a378faeac3b3",
+  "independentAnswerDocumentHash": "sha256:762bc5c7c191b9628e1f5897b80983daaebeac24da009444a88103a72d762ad4",
+  "independentAnswer": "C",
+  "authorProposedAnswer": "C",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "analysis与封存盲答均绑定第280题规范化输入哈希sha256:3ce7...d592。"},
+    "questionNumberMatches": {"passed": true, "notes": "题干程序、a的两个绑定、输出选项和教学图均对应第280题。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "作者与复核者身份分离；复核者先在禁止读取仓库的条件下盲答C，封存后才读取作者稿。"},
+    "optionCoverageComplete": {"passed": true, "notes": "A至D均结合局部值、全局值以及不存在的拼接逐项解释。"},
+    "terminologyComplete": {"passed": true, "notes": "作用域、局部变量、全局变量、名称绑定、global和LEGB均包含定义、机制、边界与关联知识。"},
+    "evidenceTraceable": {"passed": true, "notes": "Python执行模型和global语言参考均登记sourceId、URL、章节、摘录、哈希、时间与使用边界。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "官方执行模型直接规定函数块内绑定默认局部，global文档说明显式改变名称解释范围。"},
+    "visualConceptBound": {"passed": true, "notes": "板书绑定正确缩进代码、全局/局部盒、调用返回、LEGB、global反例和四个输出选项。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "PNG与WebP实测哈希分别匹配sha256:1a63...215d和sha256:3573...1055，尺寸1672×941。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "图中局部a=100在返回后销毁、全局a=10保留、print输出10及C绿勾均与正文一致。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "原答案、作者答案、评分答案、封存盲答、选项分析和板书均指向C。"},
+    "correctionAuditComplete": {"passed": true, "notes": "答案未修正，correction.required=false；OCR缩进和global反例边界已公开说明。"},
+    "noUnsafeContent": {"passed": true, "notes": "文本和图片无HTML注入、绝对路径、密钥、个人数据、品牌水印或人物。"}
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "C",
+    "reason": "独立盲答与作者答案一致；官方名称绑定规则和global语义共同确认模块层print(a)输出10。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-18T19:38:00+08:00"
+}

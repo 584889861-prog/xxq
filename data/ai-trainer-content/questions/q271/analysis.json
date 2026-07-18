@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 271,
+  "inputContentHash": "sha256:6e3c2b845376d946fab4100d3d197e9a726367779c81b426bfd1dc77088b9de0",
+  "authorAgent": "author:q271-biometric-modality",
+  "classification": {
+    "chapter": "人工智能应用与模式识别",
+    "knowledgePoint": "生物特征模态与采集方法的边界",
+    "secondaryChapter": "身份识别与认证",
+    "difficulty": "中等",
+    "tags": ["生物特征识别", "人脸识别", "虹膜识别", "声纹识别", "三维成像", "身份认证"]
+  },
+  "answerDecision": {
+    "originalAnswer": "B",
+    "proposedAnswer": "B",
+    "gradingAnswer": "B",
+    "status": "confirmed",
+    "reason": "人脸、虹膜和声纹都直接指向人的某种生理或行为特征；‘3D识别’只描述三维采集或表示方式，没有指出用哪一种人体特征识别身份。NIST也把三维表面几何放在人脸识别任务之下，因此B不是与A、C、D同层级的独立生物特征模态。",
+    "selectionCaveat": "现实中确有3D人脸识别、3D掌形识别等技术，但其中的生物特征仍是人脸或掌形，3D只是获取和表示方法。按题目通常的同层级分类，应选B，不需要假设‘3D识别绝不涉及生物特征’。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "B",
+      "newAnswer": "B",
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "判断一个名称是不是生物特征识别模态，要看它是否回答‘测量人的哪一种生理或行为特征’，而不是只回答‘用二维还是三维方式采集和表示’。",
+    "reasoningSteps": [
+      "先提取上位定义：生物特征识别利用个体的生理特征或行为特征完成身份识别与认证。",
+      "A的人脸和C的虹膜属于生理特征，D的声纹来自说话产生的声音模式，通常归入行为或生物声学特征；三者都能明确回答‘测量什么人身特征’。",
+      "B只给出‘3D’这个维度，既没有指定人体部位，也没有指定行为模式，因此它描述的是采集、建模或表示方法。",
+      "把3D和具体模态组合即可看出层级：3D人脸识别仍是人脸识别，3D掌形识别仍以掌形为模态。",
+      "NIST研究直接使用3D表面几何进行face recognition，印证3D是人脸任务中的一种信息表示，而非与人脸、虹膜、声纹并列的模态。",
+      "所以按同层级分类排除法，B最不属于题目所列的独立生物特征识别技术名称。"
+    ],
+    "terminology": [
+      {
+        "term": "生物特征识别",
+        "definition": "根据个人可测量的生理特征或行为特征，自动确认或验证身份的技术。",
+        "mechanism": "传感器采集样本，系统提取特征并形成模板，再与注册模板进行一对一验证或一对多识别。",
+        "boundary": "它识别的是人与身份，不等同于普通物体识别；生物特征的可区分性、稳定性和防伪能力都会影响可靠性。",
+        "relatedConcepts": ["身份验证", "身份识别", "特征模板", "活体检测"]
+      },
+      {
+        "term": "生物特征模态",
+        "definition": "系统实际测量的某一类人体生理或行为特征，如人脸、虹膜、指纹、声纹或步态。",
+        "mechanism": "不同模态由相应传感器采集，并通过专用特征表示和匹配算法形成身份分数。",
+        "boundary": "模态回答‘测量什么’，不能和二维、三维、红外、深度学习等采集或算法方法混为一层。",
+        "relatedConcepts": ["多模态生物识别", "生理特征", "行为特征", "传感器"]
+      },
+      {
+        "term": "3D识别",
+        "definition": "利用深度、三维几何或空间点云表示进行检测、重建、匹配或分类的一类方法性称谓。",
+        "mechanism": "深度相机或多视角数据获取空间形状，算法提取三维几何特征并与目标模型比较。",
+        "boundary": "只写3D不能确定识别对象；只有与人脸、掌形等具体人体特征结合时，才构成相应生物特征识别方案。",
+        "relatedConcepts": ["深度相机", "点云", "三维表面", "3D人脸识别"]
+      },
+      {
+        "term": "人脸识别",
+        "definition": "利用面部结构、纹理或三维形状等可区分信息，对人的身份进行验证或识别。",
+        "mechanism": "检测与对齐人脸，提取面部嵌入或几何特征，再与注册模板计算相似度。",
+        "boundary": "人脸是模态，二维图像、三维表面、红外成像是不同采集或表示方式；还需处理活体、防攻击和偏差问题。",
+        "relatedConcepts": ["面部嵌入", "人脸对齐", "3D人脸", "活体检测"]
+      },
+      {
+        "term": "虹膜识别",
+        "definition": "利用眼睛虹膜区域细密而稳定的纹理差异进行身份识别。",
+        "mechanism": "近红外或可见光采集眼部图像，分割虹膜、编码纹理并比较模板距离。",
+        "boundary": "虹膜位于瞳孔与巩膜之间，不能与视网膜识别混称；眼部图像质量会显著影响匹配。",
+        "relatedConcepts": ["虹膜纹理", "眼部成像", "模板匹配", "视网膜识别"]
+      },
+      {
+        "term": "声纹识别",
+        "definition": "利用说话者发声器官、生理结构和说话习惯共同形成的声音特征识别身份。",
+        "mechanism": "从语音中提取频谱、音色或说话者嵌入，并与注册声纹模板计算相似度。",
+        "boundary": "声纹识别回答‘是谁在说’，语音识别回答‘说了什么’；两者任务目标不同。",
+        "relatedConcepts": ["说话人识别", "说话人验证", "语音识别", "反欺骗"]
+      }
+    ],
+    "optionAnalyses": [
+      {"optionKey": "A", "conclusion": "incorrect", "reason": "人脸是明确的人体生理特征模态，既可用二维图像，也可用三维表面信息完成身份匹配。"},
+      {"optionKey": "B", "conclusion": "correct", "reason": "3D只说明空间采集或表示方法，没有指定用于身份识别的生理或行为特征；3D人脸仍归入人脸识别。"},
+      {"optionKey": "C", "conclusion": "incorrect", "reason": "虹膜纹理是典型且可区分的生理特征，可经采集、编码和模板匹配完成身份认证。"},
+      {"optionKey": "D", "conclusion": "incorrect", "reason": "声纹反映说话者特征，用于判断说话者身份，属于常见生物特征识别模态。"}
+    ],
+    "relatedKnowledgePoints": ["身份识别与身份验证", "生理特征与行为特征", "多模态生物识别", "特征提取与模板匹配", "深度相机与点云", "活体检测", "语音识别与说话人识别"],
+    "commonPitfalls": [
+      "因为3D技术很先进，就误认为它天然是一种独立生物特征模态。",
+      "把‘识别对象’与‘采集/表示方法’放在同一分类层级比较。",
+      "把声纹识别与语音识别混淆，前者判断说话者身份，后者转写内容。",
+      "把3D人脸识别理解成同时属于‘3D模态’和人脸模态，而忽略模态按人体特征命名。"
+    ],
+    "memoryAid": "模态问‘识别谁的什么特征’，方法问‘怎么采、怎么表示’；人脸/虹膜/声纹是特征，3D是方法。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q271-evidence-01",
+      "sourceId": "nist-biometrics-q171",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://pages.nist.gov/800-63-4/sp800-63b.html",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "Use of Biometrics"},
+      "excerpt": "Biological characteristics include but are not limited to fingerprints, palm prints, facial features, iris and retina patterns, voice prints, and vein patterns.",
+      "excerptSha256": "sha256:07806aaf5fb6aa8431b23990c09e51a195b6499337bff7a09ad16de31dbc5d7e",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T16:56:00+08:00",
+      "usageBoundary": "用于确认面部、虹膜和声纹属于生物特征；不用于断言这些模态在所有场景具有相同安全等级。",
+      "supportsClaims": ["人脸属于生物特征", "虹膜属于生物特征", "声纹属于生物特征"]
+    },
+    {
+      "evidenceId": "q271-evidence-02",
+      "sourceId": "nist-3d-face-recognition-q271",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://www.nist.gov/publications/face-recognition-using-3d-facial-shape-and-color-map-information-comparison-and",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "Abstract"},
+      "excerpt": "In this paper, we investigate the use of 3D surface geometry for face recognition and compare it to one based on color map information.",
+      "excerptSha256": "sha256:9d79407a060a71ff454d0d7417f05cdf3a7646aa44b6bed187a08e82fd9cc228",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T16:56:00+08:00",
+      "usageBoundary": "用于说明3D表面是人脸识别可采用的信息表示；不把该论文的具体性能结论推广到所有数据集。",
+      "supportsClaims": ["3D可作为人脸识别的采集或表示方法", "3D人脸识别仍以人脸为识别模态"]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {"concept": "生物识别流程", "teachingPurpose": "建立从人体样本到身份判定的完整机制。", "visualElement": "特征采集、特征提取、模板比对、身份判定四段流程。"},
+      {"concept": "模态与方法", "teachingPurpose": "把识别对象和采集方式分层。", "visualElement": "左侧人脸、虹膜、声纹模态卡与右侧3D方法卡。"},
+      {"concept": "3D人脸归属", "teachingPurpose": "理解3D不形成独立生物模态。", "visualElement": "深度相机采集三维表面后仍流向人脸识别的箭头。"},
+      {"concept": "四选项辨析", "teachingPurpose": "快速排除不与其他选项同层级的B。", "visualElement": "A/C/D模态标记与B红叉。"}
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {"sourceUrl": "https://pages.nist.gov/800-63-4/sp800-63b.html", "decision": "rejected", "reason": "标准文字能列举生物特征，但没有可直接用于本题的模态—方法关系图。"},
+        {"sourceUrl": "https://www.nist.gov/publications/face-recognition-using-3d-facial-shape-and-color-map-information-comparison-and", "decision": "rejected", "reason": "论文页面证明3D用于人脸识别，但缺少四选项和身份识别流程的教学视图。"}
+      ],
+      "rejectionSummary": "权威页面提供事实证据，生成板书用于把模态、三维方法和身份匹配流程整合为可视关系。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q271/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q271/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:ff8f01bd1ac71bec71b47acc24d4afc767e00c2c1e8f00ad1dca7bff8cb4bd7b",
+      "requiredStructures": ["flow", "comparison", "entities", "relationships", "arrows"]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q271-teaching.webp",
+    "publishedWebpSha256": "sha256:76180efa7f6b6df49513e95833042d75e8f469f0d717aff2b07a1e39bc46cff9",
+    "instructionalSummary": "用生物识别流程和模态—方法两层分类，说明3D人脸仍归入人脸识别，从而排除B。"
+  },
+  "createdAt": "2026-07-18T16:57:00+08:00"
+}

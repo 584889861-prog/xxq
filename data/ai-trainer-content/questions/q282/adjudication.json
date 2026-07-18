@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 282,
+  "inputContentHash": "sha256:d1a572de6e0d46eefd165eb08feab25866e5e618b2be1f36ca7e6730f6e221b0",
+  "authorAgent": "author:q282-python-paradigm-bytecode",
+  "reviewerAgent": "reviewer:q282-two-stage-20260718a",
+  "adjudicatorAgent": "adjudicator:q282-mainstream-cpython-20260718",
+  "analysisContentHash": "sha256:ab0fef669f16faaa3918d4a9013fbc7424fb0d9d09fac7f5346fae41a467b94d",
+  "reviewContentHash": "sha256:5f2f9028126998fed91781ed7c08d669d11e0fe28d101190460f4e6cd6600da1",
+  "issueSummary": "历史题库答案为B，作者和封存盲答均选择D。争议焦点是B应被理解为Python支持过程式范式，还是把Python限定为单一面向过程语言，以及解释型是否等于执行时逐条编译源语句。",
+  "competingAnswers": [
+    {
+      "role": "source",
+      "answer": "B",
+      "rationale": "历史题库把B列为错误项，但未提供出处，也没有解释Python官方所说的过程式编程支持。"
+    },
+    {
+      "role": "author",
+      "answer": "D",
+      "rationale": "作者依据Python官方FAQ确认Python支持面向对象、过程式和函数式等多种范式，并依据代码对象与dis文档确认CPython先编译为字节码再解释执行。"
+    },
+    {
+      "role": "reviewer",
+      "answer": "D",
+      "rationale": "复核者在看不到原答案和作者稿时，按常规现代CPython课程语境独立选择D，认为B是支持过程式编程的合理表述。"
+    }
+  ],
+  "decision": {
+    "status": "corrected",
+    "originalAnswer": "B",
+    "finalAnswer": "D",
+    "gradingAnswer": "D",
+    "correction": {
+      "required": true,
+      "originalAnswer": "B",
+      "newAnswer": "D",
+      "reason": "B按支持过程式范式理解成立；D把执行机制描述为逐条源语句临时编译，而主流CPython实际先将代码单元编译为代码对象/字节码，再由解释器执行。",
+      "evidenceIds": ["q282-evidence-01", "q282-evidence-02", "q282-evidence-03"]
+    },
+    "rationale": "裁定将原答案B修正为D。第一，Python官方FAQ同一段明确称Python为解释型、面向对象语言，同时明确列出procedural和functional programming，因此A、B、C在通常、主流的课程语境下均可成立；B只表示Python支持过程式范式，不表示它只能采用这一范式。第二，官方数据模型把代码对象定义为byte-compiled executable Python code，dis文档又说明源代码字符串会先由compile()编译为代码对象，主流CPython链路因此是源代码到代码对象/字节码再由解释器执行，不是执行时把源语句一条一条临时编译。第三，D前半句若把二进制代码狭义理解为本地机器码，可以视为粗略口语，但后半句仍使整项错误。第四，其他实现可能采用JIT属于实现边界，不改变本题按主流CPython选择D。作者、盲审和独立裁决三方一致，三条官方证据能够完整支撑修正。"
+  },
+  "adjudicationGates": {
+    "agentIdentitySeparated": true,
+    "evidenceSufficient": true,
+    "questionHasUniqueAnswer": true,
+    "correctionAuditComplete": true
+  },
+  "resolvedAt": "2026-07-18T19:45:00+08:00"
+}

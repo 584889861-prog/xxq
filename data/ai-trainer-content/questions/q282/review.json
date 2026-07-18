@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 282,
+  "inputContentHash": "sha256:d1a572de6e0d46eefd165eb08feab25866e5e618b2be1f36ca7e6730f6e221b0",
+  "authorAgent": "author:q282-python-paradigm-bytecode",
+  "reviewerAgent": "reviewer:q282-two-stage-20260718a",
+  "reviewedContentHash": "sha256:ab0fef669f16faaa3918d4a9013fbc7424fb0d9d09fac7f5346fae41a467b94d",
+  "independentAnswerDocumentHash": "sha256:f6b6e4cd4f663b079db47e72a898d2924575234e6f3471558f8d1e986ece4d01",
+  "independentAnswer": "D",
+  "authorProposedAnswer": "D",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "规范化输入内容重新计算结果为sha256:d1a5...21b0，与input快照字段、analysis和盲答一致。"},
+    "questionNumberMatches": {"passed": true, "notes": "多范式、解释型、CPython字节码及A至D选项均对应第282题。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "作者与复核者身份分离；复核者先独立盲答D，封存后再读取作者解析与图片。"},
+    "optionCoverageComplete": {"passed": true, "notes": "A、B、C作为正确陈述和D作为错误项均按题目‘找错误项’的选项结论语义逐项解释。"},
+    "terminologyComplete": {"passed": true, "notes": "编程范式、面向对象、过程式、解释型、字节码、代码对象和.pyc均含定义、机制、边界与关联知识。"},
+    "evidenceTraceable": {"passed": true, "notes": "Python FAQ、数据模型和dis文档均登记sourceId、URL、章节、摘录、哈希、时间与使用边界。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "FAQ直接支持解释型、面向对象和过程式；代码对象与dis文档共同证明先编译为字节码而非逐语句临时编译。"},
+    "visualConceptBound": {"passed": true, "notes": "板书绑定多范式关系、.py到字节码执行链、.pyc分支、逐语句编译反例和四选项。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "PNG与WebP实测哈希分别匹配sha256:cab3...63d6和sha256:5995...805，尺寸1672×941。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "图中A/B/C为真、D为假，源代码经compile()到代码对象/字节码再由CPython执行，与正文一致。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "作者答案、评分答案、封存盲答、选项分析和板书均指向D；原答案B仅作为修正前历史记录保留。"},
+    "correctionAuditComplete": {"passed": true, "notes": "已完整记录题号282、原答案B、新答案D、修正原因和三条官方证据；仍需独立裁决者确认修正。"},
+    "noUnsafeContent": {"passed": true, "notes": "文本和图片无HTML注入、绝对路径、密钥、个人数据、品牌水印或人物。"}
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "D",
+    "reason": "独立盲答与作者答案一致；官方FAQ证明B成立，官方字节码资料证明D的逐语句临时编译说法错误。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-18T19:38:00+08:00"
+}

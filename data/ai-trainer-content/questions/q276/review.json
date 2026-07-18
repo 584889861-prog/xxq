@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 276,
+  "inputContentHash": "sha256:33f34a9d79cf4417a5aaa8196226ab1ba25f5e4daba94c5e63ae146503b61cd1",
+  "authorAgent": "author:q276-weak-ai",
+  "reviewerAgent": "reviewer:q276-two-stage-20260718d",
+  "reviewedContentHash": "sha256:25df3e6218d1c1db4d55626c0f029c9fcb01473f858a2eeec8517c8fd75fdcd0",
+  "independentAnswerDocumentHash": "sha256:320148920ba13601ae6445ce80dcb9e4ba47c06400af085174fe2a8b703c3cf3",
+  "independentAnswer": "B",
+  "authorProposedAnswer": "B",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {"passed": true, "notes": "analysis与封存盲答均绑定第276题输入哈希sha256:33f3...1cd1；sha256:3201...3cf3是盲答文档哈希。"},
+    "questionNumberMatches": {"passed": true, "notes": "特定任务能力范围、四类人工智能选项、证据和板书均对应第276题。"},
+    "agentIdentitySeparated": {"passed": true, "notes": "作者与复核人身份分离；复核人先盲答B并封存，再读取作者稿。"},
+    "optionCoverageComplete": {"passed": true, "notes": "A至D均从任务范围、迁移能力和术语层级完整区分。"},
+    "terminologyComplete": {"passed": true, "notes": "弱人工智能、窄人工智能、强人工智能、超人工智能和迁移能力均含定义、机制、边界与关联知识。"},
+    "evidenceTraceable": {"passed": true, "notes": "NIST官方材料与清华大学出版社教材均有URL、页码、摘录、哈希和使用边界。"},
+    "evidenceSupportsClaims": {"passed": true, "notes": "NIST直接定义任务受限的窄AI，中文教材直接说明专用人工智能也称弱人工智能。"},
+    "visualConceptBound": {"passed": true, "notes": "板书绑定任务输入、专用模型漏斗、能力边界、类型层级和做题流程。"},
+    "visualAssetIntegrity": {"passed": true, "notes": "PNG与WebP实测哈希分别匹配sha256:e632...8c7c和sha256:5c1f...b116。"},
+    "visualSemanticsAccurate": {"passed": true, "notes": "图中B绿勾、任务漏斗和‘专用不等于性能弱’提示与正文一致。"},
+    "answerRepresentationsConsistent": {"passed": true, "notes": "原答案、作者答案、评分答案、封存盲答、选项分析和板书均指向B。"},
+    "correctionAuditComplete": {"passed": true, "notes": "答案未修正，correction.required=false；‘弱’不等于性能低的边界已公开。"},
+    "noUnsafeContent": {"passed": true, "notes": "文本无HTML、绝对路径或敏感信息，板书无水印和真实个人数据。"}
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "B",
+    "reason": "独立盲答与作者答案一致；只处理特别设定任务就是主流分类中的弱人工智能或窄人工智能。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-18T17:50:00+08:00"
+}

@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 274,
+  "inputContentHash": "sha256:d462f93145e64dd49158a34fcc266cff7623ed440ec9fc5ea3a71c913aedc133",
+  "authorAgent": "author:q274-mobile-ai-apps",
+  "classification": {
+    "chapter": "人工智能典型应用",
+    "knowledgePoint": "手机智能应用与内嵌AI能力的产品形态",
+    "secondaryChapter": "移动智能应用",
+    "difficulty": "中等",
+    "tags": ["智能APP", "美颜", "语音助手", "人脸识别", "机器翻译", "身份认证"]
+  },
+  "answerDecision": {
+    "originalAnswer": "C",
+    "proposedAnswer": "C",
+    "gradingAnswer": "C",
+    "status": "confirmed",
+    "reason": "按大众手机的通常产品形态，美颜、语音助手和机器翻译都可作为用户直接打开或调用的应用/服务；人脸识别主要作为锁屏、支付、登录等场景复用的身份验证能力，而不是通常以‘人脸识别’命名的独立常用APP，因此选C。",
+    "selectionCaveat": "现实中可以存在人脸识别演示、考勤或门禁APP，也有手机把美颜、语音助手做成系统内置功能。本题不是按安装包形式做技术审计，而是按最常见的用户产品分类：A/B/D是应用或服务名称，C是被应用调用的能力。",
+    "correction": {"required": false, "originalAnswer": "C", "newAnswer": "C", "reason": null, "evidenceIds": []}
+  },
+  "explanation": {
+    "examPoint": "区分用户面对的应用/服务名称和被多个系统或应用调用的底层AI能力；同一种能力可以嵌入多个APP，并不必然成为独立APP。",
+    "reasoningSteps": [
+      "先确定题目问的是‘手机里常用的智能APP’，判断重点是常见产品形态和用户入口，而不是某项技术能否在手机运行。",
+      "美颜通常从相机或修图入口进入，利用人脸检测、分割、增强和生成技术处理照片，是用户可直接使用的功能型应用。",
+      "语音助手具有明确唤醒或按键入口，用户提出问题和请求后由系统理解并执行；Apple官方直接称Siri为内置智能助手。",
+      "机器翻译具有可下载和直接打开的应用形态，Google官方帮助明确提供Translate app。",
+      "人脸识别则在解锁、支付认证和应用登录等多个场景被调用，Apple官方把Face ID描述为这些功能的身份认证能力。",
+      "因此按通常产品层级，C与A/B/D不在同一层：它更像基础能力而非独立常用APP名称。"
+    ],
+    "terminology": [
+      {
+        "term": "智能APP",
+        "definition": "向用户提供明确入口和任务服务，并在内部调用机器学习、感知、语言或推荐能力的移动应用或系统服务。",
+        "mechanism": "用户触发入口，应用采集输入并调用模型或系统能力，最后以界面、语音或动作返回结果。",
+        "boundary": "智能能力可内置在系统中，不一定需要从应用商店下载；但通常仍有可感知的用户入口和服务目标。",
+        "relatedConcepts": ["移动应用", "系统服务", "用户入口", "AI能力"]
+      },
+      {
+        "term": "内嵌AI能力",
+        "definition": "由操作系统、硬件或公共服务提供，可被多个应用和场景调用的智能技术模块。",
+        "mechanism": "应用通过系统接口提交图像、语音或身份请求，能力模块完成推理并返回结果。",
+        "boundary": "能力本身不等于独立APP；同一能力可以同时服务锁屏、支付、门禁、相机和社交应用。",
+        "relatedConcepts": ["系统API", "能力平台", "模型服务", "跨应用复用"]
+      },
+      {
+        "term": "美颜",
+        "definition": "对人像图像进行检测、分割、肤色与纹理调整、局部几何修饰或风格增强的图像处理应用。",
+        "mechanism": "相机采集图像后定位人脸和关键点，再按参数或生成模型完成增强并输出照片或视频。",
+        "boundary": "美颜可以是独立APP，也可嵌入相机或社交应用；本题按用户可直接使用的应用/服务名称归类。",
+        "relatedConcepts": ["人脸检测", "关键点", "图像增强", "生成式编辑"]
+      },
+      {
+        "term": "语音助手",
+        "definition": "接受语音或文本请求，理解用户意图并提供信息或执行操作的交互式智能服务。",
+        "mechanism": "唤醒与语音识别把声音转成文本，意图理解和任务编排再调用设备或网络服务。",
+        "boundary": "语音助手不等于单纯语音识别；后者只负责‘说了什么’，助手还要理解和执行。",
+        "relatedConcepts": ["语音识别", "自然语言理解", "意图识别", "任务执行"]
+      },
+      {
+        "term": "人脸识别",
+        "definition": "从面部图像或深度信息提取身份特征，并与注册模板比较以验证或识别个人的技术。",
+        "mechanism": "相机采集面部，系统检测与对齐人脸、生成特征向量并完成模板匹配。",
+        "boundary": "在手机中它通常是解锁、支付和登录的能力；虽然可以存在独立应用，但不是题目所问的常见应用名称。",
+        "relatedConcepts": ["Face ID", "身份验证", "模板匹配", "活体检测"]
+      },
+      {
+        "term": "机器翻译",
+        "definition": "使用计算模型把一种自然语言的文本或语音自动转换成另一种语言的技术与应用。",
+        "mechanism": "系统编码源语言语义和上下文，再由翻译模型生成目标语言，可结合语音识别和语音合成。",
+        "boundary": "机器翻译既可作为独立APP，也可嵌入浏览器、聊天和相机；其任务目标是语言转换。",
+        "relatedConcepts": ["神经机器翻译", "多语言模型", "语音翻译", "文本翻译"]
+      }
+    ],
+    "optionAnalyses": [
+      {"optionKey": "A", "conclusion": "incorrect", "reason": "美颜是用户可从相机或修图入口直接使用的常见智能应用/服务，内部可调用人脸检测和图像增强。"},
+      {"optionKey": "B", "conclusion": "incorrect", "reason": "语音助手具有明确唤醒或按键入口并完成用户请求，官方用户指南也直接称其为智能助手。"},
+      {"optionKey": "C", "conclusion": "correct", "reason": "人脸识别在手机中通常作为解锁、支付和应用登录的跨场景身份认证能力，不是与A/B/D同层级的独立常用APP名称。"},
+      {"optionKey": "D", "conclusion": "incorrect", "reason": "机器翻译有成熟的手机APP和明确用户入口，可处理文本、图片、手写和语音翻译。"}
+    ],
+    "relatedKnowledgePoints": ["系统能力与应用层", "移动端AI", "人脸识别与身份认证", "语音识别和意图理解", "图像增强", "机器翻译", "能力API"],
+    "commonPitfalls": [
+      "只判断技术是否常见，不判断它以独立应用还是内嵌能力出现。",
+      "认为系统内置就不能算应用或服务，忽略语音助手仍有明确用户入口。",
+      "因为相机里有人脸检测，就把美颜和人脸识别看成同一产品类型。",
+      "为了找反例而假设某个考勤或门禁APP，偏离题目按通常大众手机分类的口径。"
+    ],
+    "memoryAid": "能直接打开办事的是应用；被解锁、支付、登录共同调用的是能力。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q274-evidence-01",
+      "sourceId": "apple-siri-iphone-q274",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://support.apple.com/guide/iphone/turn-on-and-activate-siri-iph83aad8922/ios",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "Turn on and activate Siri on iPhone"},
+      "excerpt": "Siri is an intelligent assistant that’s built into your iPhone to help you get things done.",
+      "excerptSha256": "sha256:335ae6fc440825f184db75d435a43342d31c79eae978837cc829d8650dd7e51b",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T17:20:00+08:00",
+      "usageBoundary": "用于确认语音助手在手机上是用户可直接调用的智能服务；不以某一厂商实现定义所有语音助手。",
+      "supportsClaims": ["语音助手是手机常见智能服务", "系统内置服务仍可具有明确用户入口"]
+    },
+    {
+      "evidenceId": "q274-evidence-02",
+      "sourceId": "apple-face-id-capability-q274",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://support.apple.com/en-us/118243",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "Face ID uses"},
+      "excerpt": "If you need help using Face ID to unlock your iPhone or iPad, authenticate purchases, sign in to apps, or if you're asked to enter your passcode, learn what to do.",
+      "excerptSha256": "sha256:5d0eb28979958f054bbbc6dfd1daaed90ae3ab15b7042d98e01a1dda1dfa4c14",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T17:20:00+08:00",
+      "usageBoundary": "用于说明人脸识别能力被解锁、购买认证和应用登录复用；不否认存在独立人脸识别应用。",
+      "supportsClaims": ["人脸识别通常作为跨场景身份认证能力", "人脸识别可被多个应用和系统功能调用"]
+    },
+    {
+      "evidenceId": "q274-evidence-03",
+      "sourceId": "google-translate-app-q274",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://support.google.com/translate/answer/6350850?co=GENIE.Platform%3DAndroid&hl=en",
+      "locator": {"kind": "web-fragment", "pageNumber": null, "sectionTitle": "Download & use Google Translate"},
+      "excerpt": "You can translate text, handwriting, photos, and speech in over 200 languages with the Google Translate app. You can also use Translate on the web.",
+      "excerptSha256": "sha256:41d3ac2345448cf5faebaf6cf9291437897f30245c73f1ac6f7c5bef16fd5c72",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T17:20:00+08:00",
+      "usageBoundary": "用于证明机器翻译具有常见独立手机应用形态；产品支持语言数量会更新，不作为答案依据。",
+      "supportsClaims": ["机器翻译是常见手机应用", "机器翻译有明确下载与使用入口"]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {"concept": "应用与能力", "teachingPurpose": "理解用户入口和底层复用能力的产品层级。", "visualElement": "智能APP定义框、内嵌能力定义框和双向调用箭头。"},
+      {"concept": "三类常用应用", "teachingPurpose": "识别A/B/D的入口和处理流程。", "visualElement": "手机内美颜、语音助手和机器翻译三张应用卡。"},
+      {"concept": "人脸识别复用", "teachingPurpose": "理解C为何通常不是独立APP名称。", "visualElement": "锁屏、支付共同调用相机—模板—验证流程。"},
+      {"concept": "四选项对照", "teachingPurpose": "从入口、核心能力和常见形态快速做题。", "visualElement": "A/B/D绿勾、C红叉的对照表。"}
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {"sourceUrl": "https://support.apple.com/guide/iphone/turn-on-and-activate-siri-iph83aad8922/ios", "decision": "rejected", "reason": "官方用户指南能证明Siri入口，但不能同时对比四个选项的产品层级。"},
+        {"sourceUrl": "https://support.apple.com/en-us/118243", "decision": "rejected", "reason": "Face ID页面展示身份认证用途，未提供应用与能力的统一教学图。"}
+      ],
+      "rejectionSummary": "官方页面用于事实核验，生成板书用手机界面和跨应用调用关系解释产品层级。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q274/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q274/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:cb8b065967bc9dd210c9558a51f7400b945fae85343c065580729c6e6022e3ab",
+      "requiredStructures": ["flow", "comparison", "entities", "relationships", "arrows"]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q274-teaching.webp",
+    "publishedWebpSha256": "sha256:ce9ecb4aaf8e3c7f4cc9ef6be5334a9f2e2ed43d2b23531ab82f3ee04cf61834",
+    "instructionalSummary": "用手机用户入口和跨场景能力复用对比，说明C通常是身份认证能力而不是独立智能APP名称。"
+  },
+  "createdAt": "2026-07-18T17:22:00+08:00"
+}

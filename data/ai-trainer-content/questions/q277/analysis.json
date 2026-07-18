@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 277,
+  "inputContentHash": "sha256:b0326cc1372ce0d91e607872e061a76704611e0cb9505295c09f7d47efa2d25e",
+  "authorAgent": "author:q277-strong-ai-capabilities",
+  "classification": {
+    "chapter": "人工智能基础分类",
+    "knowledgePoint": "强人工智能的跨任务通用能力",
+    "secondaryChapter": "窄AI、强AI与超AI",
+    "difficulty": "中等",
+    "tags": ["强人工智能", "AGI", "通用能力", "交互学习", "迁移学习", "认知智能"]
+  },
+  "answerDecision": {
+    "originalAnswer": "C",
+    "proposedAnswer": "C",
+    "gradingAnswer": "C",
+    "status": "confirmed",
+    "reason": "机械工业出版社教材《人工智能导论》在“（2）强人工智能”小节逐字写出本题完整题干，因此题源口径明确选C。Stanford HAI对AGI跨广泛任务和领域学习、推理、应用知识的现代定义也与该教材方向一致。",
+    "selectionCaveat": "脱离题源时，‘认知智能’与综合认知能力可能造成C/D混淆；但原教材明确把认知列为强人工智能系统包含的能力之一，而不是本句的系统类型答案。强AI/AGI的精确定义仍无全球统一标准，非监督学习也不是单独判据。",
+    "correction": {"required": false, "originalAnswer": "C", "newAnswer": "C", "reason": null, "evidenceIds": []}
+  },
+  "explanation": {
+    "examPoint": "强人工智能/AGI强调跨任务、跨领域的学习、推理、知识迁移与规划；不能只凭单项性能或某一种训练方式判断。",
+    "reasoningSteps": [
+      "先看能力范围：题干同时列出学习、语言、认知、推理、创造和计划，说明系统不是只解决一种封闭任务。",
+      "再看任务新颖性：系统要处理前所未见的细节，要求把已有知识迁移到新情境，而不是仅在固定数据分布内匹配。",
+      "再看学习方式：与人开展交互式学习意味着系统能吸收反馈、更新知识并继续规划行动。",
+      "弱人工智能只覆盖特定应用或任务受限需求，与题干的综合通用能力相反。",
+      "认知智能描述理解、推理、学习等能力层，但题干给出的是由多能力组成的整体通用系统目标，范围更接近强人工智能。",
+      "超人工智能要求在广泛认知领域整体超过人类；题干只要求通用学习和交互，没有给出全面超越人类的条件，因此选C。"
+    ],
+    "terminology": [
+      {
+        "term": "强人工智能",
+        "definition": "设想能够在广泛任务和领域中学习、理解、推理、规划并迁移知识的通用人工智能，也常与AGI对应。",
+        "mechanism": "理论上需整合感知、语言、世界模型、记忆、推理、规划和持续学习，使知识能跨任务复用。",
+        "boundary": "它是研究目标而非已被统一认证的现成产品；多任务模型或高性能大模型不自动等于强人工智能。",
+        "relatedConcepts": ["AGI", "通用人工智能", "世界模型", "自主规划"]
+      },
+      {
+        "term": "交互式学习",
+        "definition": "系统在与人或环境持续交互时，根据反馈、示范、纠正或奖励更新知识与策略。",
+        "mechanism": "系统提出行动或问题，接收反馈，修正内部表示和策略，再在后续任务中验证。",
+        "boundary": "交互式学习可以用于窄AI；只有当它服务跨任务通用能力时，才构成本题的强AI线索。",
+        "relatedConcepts": ["人在回路", "强化学习", "主动学习", "持续学习"]
+      },
+      {
+        "term": "未见情境泛化",
+        "definition": "系统面对训练中没有直接出现的新任务、新组合或新环境时仍能形成有效判断和行动。",
+        "mechanism": "复用抽象表示、因果关系、规则和经验，根据新信息重组方案。",
+        "boundary": "普通模型也能有限泛化；强AI讨论关注更广、更稳健的跨领域泛化。",
+        "relatedConcepts": ["域外泛化", "组合泛化", "迁移学习", "少样本学习"]
+      },
+      {
+        "term": "认知智能",
+        "definition": "以理解、学习、记忆、推理、规划和决策等高阶认知活动为对象的能力层或研究方向。",
+        "mechanism": "通过知识表示、语言理解、推理与决策模块把感知信息转为行动方案。",
+        "boundary": "它可成为强AI的一部分，但不是本题按能力覆盖范围划分的同级系统类型。",
+        "relatedConcepts": ["知识推理", "自然语言理解", "决策", "认知计算"]
+      },
+      {
+        "term": "超人工智能",
+        "definition": "假想在几乎所有重要认知领域广泛超过最优秀人类的智能形态。",
+        "mechanism": "常见设想涉及跨领域优化、自我改进和远超人类的学习决策能力。",
+        "boundary": "‘能处理新任务’不等于‘全面超过人类’，题干未满足超AI的超越性条件。",
+        "relatedConcepts": ["ASI", "超级智能", "智能爆炸", "AI安全"]
+      },
+      {
+        "term": "非监督学习",
+        "definition": "在没有逐样本人工标签的情况下，从数据结构、分布或关系中学习表示与模式。",
+        "mechanism": "可使用聚类、密度估计、表示学习或自监督目标提取数据规律。",
+        "boundary": "它是训练范式而非智能范围分类；窄AI也能使用非监督或自监督学习。",
+        "relatedConcepts": ["无监督学习", "自监督学习", "表示学习", "聚类"]
+      }
+    ],
+    "optionAnalyses": [
+      {"optionKey": "A", "conclusion": "incorrect", "reason": "超人工智能要求在广泛领域整体超越人类，题干只描述通用学习、推理和交互目标，并未给出全面超越条件。"},
+      {"optionKey": "B", "conclusion": "incorrect", "reason": "弱人工智能面向特定应用或任务受限需求，无法覆盖题干所列多模块协同与新情境迁移目标。"},
+      {"optionKey": "C", "conclusion": "correct", "reason": "学习、语言、推理、创造、计划、处理未见情境和交互学习共同指向跨任务通用能力，即课程口径中的强人工智能。"},
+      {"optionKey": "D", "conclusion": "incorrect", "reason": "原教材在强人工智能小节明确把‘认知’列为系统包含的能力之一；题干问的是整合这些能力的系统类型，不是单独的认知能力层。"}
+    ],
+    "relatedKnowledgePoints": ["ANI与AGI", "知识迁移", "未见情境泛化", "持续学习", "交互式学习", "认知架构", "规划与推理", "ASI"],
+    "commonPitfalls": [
+      "看到‘认知’一词就选认知智能，忽略题干还列出语言、创造、计划和跨情境学习。",
+      "把非监督学习当成强AI的唯一判据，忘记窄AI同样可使用该训练范式。",
+      "把能完成多个相关任务的模型直接判为强AI，不检查是否具备跨领域迁移和持续学习能力。",
+      "把处理未见任务误解为已全面超越人类，从而误选超人工智能。"
+    ],
+    "memoryAid": "单任务是窄，多能力跨任务是强，广泛超人再叫超。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q277-evidence-01",
+      "sourceId": "stanford-hai-agi-definition-q259",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://hai.stanford.edu/ai-definitions/what-is-agi-artificial-general-intelligence",
+      "locator": {"kind": "section", "pageNumber": null, "sectionTitle": "What is AGI (Artificial General Intelligence)?"},
+      "excerpt": "general, human-level (or beyond) ability to learn, reason, and apply knowledge across a wide range of tasks and domains.",
+      "excerptSha256": "sha256:ca57ab393d611b39f2eaacbe7f611dd927e194ad32b4c8afbc652c594fbb87f9",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T18:10:00+08:00",
+      "usageBoundary": "用于强AI/AGI的广泛任务、跨领域学习推理与知识应用边界；页面同时说明术语和测试仍有争议。",
+      "supportsClaims": ["强AI目标覆盖广泛任务和领域", "学习、推理与知识应用是通用能力核心"]
+    },
+    {
+      "evidenceId": "q277-evidence-02",
+      "sourceId": "nist-narrow-general-ai-q253",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.nist.gov/system/files/documents/2018/05/22/nist_michael_garris.pdf",
+      "locator": {"kind": "page", "pageNumber": 14, "sectionTitle": "Narrow AI vs General AI"},
+      "excerpt": "Artificial Intelligence that addresses application specific or task limited needs.",
+      "excerptSha256": "sha256:74d3c89c232b8f8131810e81f9605afac361a0138a7503cb8f178f84ea4eac0f",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T18:10:00+08:00",
+      "usageBoundary": "用于排除B：弱AI/窄AI面向特定应用和受限任务；NIST演示文稿不是所有AI系统的强制分类标准。",
+      "supportsClaims": ["弱AI任务范围受限", "题干的多能力跨任务目标不属于弱AI定义"]
+    },
+    {
+      "evidenceId": "q277-evidence-03",
+      "sourceId": "cmp-ai-introduction-strong-ai-q277",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://oss0-cdn.changxianggu.com/book/chapter/5_9787111677987.pdf",
+      "locator": {"kind": "page", "pageNumber": 31, "sectionTitle": "1.7.3 按智能化强弱程度分—（2）强人工智能"},
+      "excerpt": "强人工智能系统包括学习、语言、认知、推理、创造和计划，目标是使人工智能在非监督学习的情况下处理前所未见的细节，并同时与人类开展交互式学习。",
+      "excerptSha256": "sha256:cc49a9a5fb68fb08c797943146f62cb2f0ab806ec0c12db73a984240a6d7d27f",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-18T18:36:00+08:00",
+      "usageBoundary": "用于还原题源课程的直接定义并区分C与D；教材分类是本题计分口径，不把强AI描述宣称为现有系统已实现事实。",
+      "supportsClaims": ["题干逐字属于强人工智能小节", "认知是强人工智能系统包含的能力之一", "C是题源明确答案"]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "hybrid",
+    "conceptBindings": [
+      {"concept": "题源教材直接定义", "teachingPurpose": "用圈注原文解决C与D的术语歧义。", "visualElement": "机械工业出版社教材第31页强人工智能段落及黄色高亮红框。"},
+      {"concept": "通用能力网络", "teachingPurpose": "展示强AI不是单模块，而是多能力协同。", "visualElement": "学习、语言、认知、推理、创造、计划六模块连接通用能力核心。"},
+      {"concept": "新情境迁移流程", "teachingPurpose": "理解处理未见任务所需的学习、迁移、规划和反馈。", "visualElement": "新情境输入到交互学习、迁移知识、规划推理和完成任务的五步箭头。"},
+      {"concept": "四类型层级", "teachingPurpose": "区分弱AI、认知智能、强AI和超AI。", "visualElement": "左侧能力范围阶梯与C绿色勾。"},
+      {"concept": "题干关键词判定", "teachingPurpose": "把多能力和跨任务信号映射到C。", "visualElement": "右侧关键词提取、特征分析和范围判定流程。"}
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {"sourceUrl": "https://oss0-cdn.changxianggu.com/book/chapter/5_9787111677987.pdf", "decision": "selected", "reason": "教材第31页在强人工智能小节逐字覆盖完整题干，已制作原文圈注图。"},
+        {"sourceUrl": "https://hai.stanford.edu/ai-definitions/what-is-agi-artificial-general-intelligence", "decision": "rejected", "reason": "定义页能交叉支持通用性，但没有六能力网络、三类新任务和四选项层级教学图。"},
+        {"sourceUrl": "https://www.nist.gov/system/files/documents/2018/05/22/nist_michael_garris.pdf", "decision": "rejected", "reason": "NIST对照表适合定义边界，不能完整呈现题干的交互学习与迁移流程。"}
+      ],
+      "rejectionSummary": "选用题源教材圈注原文解决C/D裁决，并保留生成板书讲解多能力网络、新情境迁移、类型层级和做题路径。"
+    },
+    "coursewareSource": {
+      "evidenceId": "q277-evidence-03",
+      "sourceId": "cmp-ai-introduction-strong-ai-q277",
+      "pageNumber": 31,
+      "cropSourcePath": "data/ai-trainer-content/questions/q277/visuals/courseware-source.png",
+      "cropSourceSha256": "sha256:7e0abb2be9888b4976ad77e39f193cbff0784ce54903331d814b890dc3ea2163"
+    },
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q277/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q277/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:3c570b2e693e67a9d083c3dff701c8353a0f5041eed4336555ead6f82fb8c8ff",
+      "requiredStructures": ["hierarchy", "flow", "comparison", "entities", "relationships", "arrows"]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q277-teaching.webp",
+    "publishedWebpSha256": "sha256:10430149707200a4fcdb15b7dbc1f70b8ca4e5cf29f442c6d4c807e6bcf86078",
+    "instructionalSummary": "用题源教材圈注原文裁定C，再用六能力网络、三类新任务、迁移闭环和能力范围阶梯解释强人工智能目标。"
+  },
+  "createdAt": "2026-07-18T18:18:00+08:00"
+}
