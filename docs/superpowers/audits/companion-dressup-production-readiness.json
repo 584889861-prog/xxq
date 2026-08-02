@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-09T04:17:55.368Z",
+  "generatedAt": "2026-07-10T01:37:51.135Z",
   "totalItemCount": 49,
   "cleanBaseReadiness": {
     "status": "ready",
@@ -13,6 +13,7 @@
   "readyItemIds": [
     "school-q",
     "rabbit-sleepwear",
+    "cat-chef",
     "white-lolita",
     "sport-buruma",
     "retro-gym-shorts",
@@ -20,7 +21,10 @@
     "frilled-skirt",
     "white-sport-socks",
     "navy-stripe-sport-socks",
+    "yellow-mismatched-socks",
+    "pink-slippers",
     "uwabaki",
+    "yellow-flats",
     "yellow-cloche",
     "chef-hat",
     "frilled-headband",
@@ -31,7 +35,6 @@
     "pink-sailor",
     "retro-garden",
     "retro-gym-sport",
-    "cat-chef",
     "hoodie-backpack",
     "navy-pleated-skirt",
     "pink-skirt",
@@ -42,15 +45,12 @@
     "white-loose-socks",
     "dark-tights-white-socks",
     "white-short-socks",
-    "yellow-mismatched-socks",
     "red-socks",
     "white-pantyhose",
     "pink-sneakers",
     "loafers",
-    "pink-slippers",
     "red-gym-shoes",
     "brown-boots",
-    "yellow-flats",
     "black-mary-janes",
     "black-choker",
     "soft-choker",
@@ -78,7 +78,8 @@
       "currentManifestState": {
         "sourceMode": "production-png",
         "approvalStatus": "blocked",
-        "approvedForMixAndMatch": false
+        "approvedForMixAndMatch": false,
+        "approvedForLockedOutfit": false
       },
       "fitGateStatus": "pass",
       "pixelFitGateStatus": "pass",
@@ -104,6 +105,9 @@
         "productionCopyAllowed": false,
         "productionCopyApproved": false
       },
+      "lockedOutfitSourceMatchedEvidence": {
+        "status": "not-required"
+      },
       "productionFiles": {}
     },
     {
@@ -119,7 +123,8 @@
       "currentManifestState": {
         "sourceMode": "production-png",
         "approvalStatus": "blocked",
-        "approvedForMixAndMatch": false
+        "approvedForMixAndMatch": false,
+        "approvedForLockedOutfit": false
       },
       "fitGateStatus": "rejected-regenerate",
       "pixelFitGateStatus": "pass",
@@ -145,6 +150,9 @@
         "productionCopyAllowed": false,
         "productionCopyApproved": false
       },
+      "lockedOutfitSourceMatchedEvidence": {
+        "status": "not-required"
+      },
       "productionFiles": {
         "idle": "/live2d/study-companion/layers-production/top/pink-sailor/q-companion-idle.png",
         "correct": "/live2d/study-companion/layers-production/top/pink-sailor/q-companion-correct.png",
@@ -162,7 +170,8 @@
       "currentManifestState": {
         "sourceMode": "production-png",
         "approvalStatus": "approved",
-        "approvedForMixAndMatch": true
+        "approvedForMixAndMatch": true,
+        "approvedForLockedOutfit": false
       },
       "fitGateStatus": "pass",
       "pixelFitGateStatus": "pass",
@@ -196,6 +205,9 @@
         "sourcePixelDeletionGateStatus": "pass",
         "status": "pass"
       },
+      "lockedOutfitSourceMatchedEvidence": {
+        "status": "not-required"
+      },
       "productionFiles": {
         "idle": "/live2d/study-companion/layers-production/top/school-q/q-companion-idle.png",
         "correct": "/live2d/study-companion/layers-production/top/school-q/q-companion-correct.png",
@@ -220,7 +232,8 @@
       "currentManifestState": {
         "sourceMode": "imagegen-layer",
         "approvalStatus": "draft",
-        "approvedForMixAndMatch": false
+        "approvedForMixAndMatch": false,
+        "approvedForLockedOutfit": false
       },
       "fitGateStatus": "rejected-regenerate",
       "pixelFitGateStatus": "pass",
@@ -246,6 +259,9 @@
         "productionCopyAllowed": false,
         "productionCopyApproved": false
       },
+      "lockedOutfitSourceMatchedEvidence": {
+        "status": "not-required"
+      },
       "productionFiles": {}
     },
     {
@@ -258,7 +274,8 @@
       "currentManifestState": {
         "sourceMode": "production-png",
         "approvalStatus": "approved",
-        "approvedForMixAndMatch": true
+        "approvedForMixAndMatch": true,
+        "approvedForLockedOutfit": false
       },
       "fitGateStatus": "pass",
       "pixelFitGateStatus": "pass",
@@ -291,6 +308,9 @@
         "sourcePixelAnchorCoverageGateStatus": "pass",
         "sourcePixelDeletionGateStatus": "pass",
         "status": "pass"
+      },
+      "lockedOutfitSourceMatchedEvidence": {
+        "status": "not-required"
       },
       "productionFiles": {
         "idle": "/live2d/study-companion/layers-production/top/rabbit-sleepwear/q-companion-idle.png",
@@ -335,7 +355,8 @@
       "currentManifestState": {
         "sourceMode": "production-png",
         "approvalStatus": "blocked",
-        "approvedForMixAndMatch": false
+        "approvedForMixAndMatch": false,
+        "approvedForLockedOutfit": false
       },
       "fitGateStatus": "rejected-regenerate",
       "pixelFitGateStatus": "pass",
@@ -369,6 +390,9 @@
         "sourcePixelDeletionGateStatus": "pass",
         "status": "fail"
       },
+      "lockedOutfitSourceMatchedEvidence": {
+        "status": "not-required"
+      },
       "productionFiles": {
         "idle": "/live2d/study-companion/layers-production/top/retro-gym-sport/q-companion-idle.png",
         "correct": "/live2d/study-companion/layers-production/top/retro-gym-sport/q-companion-correct.png",
@@ -379,22 +403,21 @@
     {
       "itemId": "cat-chef",
       "slot": "top",
-      "status": "blocked",
-      "readyForProductionApproval": false,
-      "nextState": "rejected-regenerate",
-      "blockers": [
-        "visual-review-rejected-regenerate",
-        "manifest-not-production-approved"
-      ],
+      "status": "ready",
+      "readyForProductionApproval": true,
+      "nextState": "production-approved",
+      "blockers": [],
       "currentManifestState": {
         "sourceMode": "production-png",
-        "approvalStatus": "blocked",
-        "approvedForMixAndMatch": false
+        "approvalStatus": "approved",
+        "approvedForMixAndMatch": false,
+        "approvedForLockedOutfit": true,
+        "sourceMatchedSetId": "cat-chef-v011-fullsplit"
       },
-      "fitGateStatus": "rejected-regenerate",
+      "fitGateStatus": "pass",
       "pixelFitGateStatus": "pass",
-      "fitStatus": "rejected-regenerate",
-      "visualReviewStatus": "rejected-regenerate",
+      "fitStatus": "pass",
+      "visualReviewStatus": "pass",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
         "status": "ready",
@@ -411,17 +434,26 @@
         "failedPoseIds": []
       },
       "sourcePixelExtraction": {
-        "batchId": "top-cat-chef-v005",
+        "batchId": "cat-chef-v011-fullsplit:cat-chef",
+        "sourceMatchedSetId": "cat-chef-v011-fullsplit",
+        "sourcePixelFullsplitSummaryPath": "docs/superpowers/audits/source-pixel-extractions/cat-chef-v011-fullsplit/cat-chef-v011-fullsplit-summary.json",
+        "photoshopSourcePixelValidationStatus": "pass",
         "fitStatus": "pass",
-        "productionCopyAllowed": false,
-        "productionCopyApproved": false,
-        "reviewDecisionStatus": "missing",
-        "reviewProductionCopyAllowed": false,
-        "reviewStatus": "fail",
+        "productionCopyAllowed": true,
+        "productionCopyApproved": true,
+        "reviewDecisionStatus": "approved-for-production-copy",
+        "reviewProductionCopyAllowed": true,
+        "reviewStatus": "pass",
         "semanticStatus": "pass",
         "sourcePixelAnchorCoverageGateStatus": "pass",
         "sourcePixelDeletionGateStatus": "pass",
-        "status": "fail"
+        "status": "pass"
+      },
+      "lockedOutfitSourceMatchedEvidence": {
+        "status": "pass",
+        "sourceMatchedSetId": "cat-chef-v011-fullsplit",
+        "sourcePixelFullsplitSummaryPath": "docs/superpowers/audits/source-pixel-extractions/cat-chef-v011-fullsplit/cat-chef-v011-fullsplit-summary.json",
+        "photoshopSourcePixelValidationStatus": "pass"
       },
       "productionFiles": {
         "idle": "/live2d/study-companion/layers-production/top/cat-chef/q-companion-idle.png",
@@ -443,7 +475,8 @@
       "currentManifestState": {
         "sourceMode": "production-png",
         "approvalStatus": "blocked",
-        "approvedForMixAndMatch": false
+        "approvedForMixAndMatch": false,
+        "approvedForLockedOutfit": false
       },
       "fitGateStatus": "rejected-regenerate",
       "pixelFitGateStatus": "pass",
@@ -469,6 +502,9 @@
         "productionCopyAllowed": false,
         "productionCopyApproved": false
       },
+      "lockedOutfitSourceMatchedEvidence": {
+        "status": "not-required"
+      },
       "productionFiles": {
         "idle": "/live2d/study-companion/layers-production/top/hoodie-backpack/q-companion-idle.png",
         "correct": "/live2d/study-companion/layers-production/top/hoodie-backpack/q-companion-correct.png",
@@ -486,7 +522,8 @@
       "currentManifestState": {
         "sourceMode": "production-png",
         "approvalStatus": "approved",
-        "approvedForMixAndMatch": true
+        "approvedForMixAndMatch": true,
+        "approvedForLockedOutfit": false
       },
       "fitGateStatus": "pass",
       "pixelFitGateStatus": "pass",
@@ -520,6 +557,9 @@
         "sourcePixelDeletionGateStatus": "pass",
         "status": "pass"
       },
+      "lockedOutfitSourceMatchedEvidence": {
+        "status": "not-required"
+      },
       "productionFiles": {
         "idle": "/live2d/study-companion/layers-production/top/white-lolita/q-companion-idle.png",
         "correct": "/live2d/study-companion/layers-production/top/white-lolita/q-companion-correct.png",
@@ -541,7 +581,8 @@
       "currentManifestState": {
         "sourceMode": "production-png",
         "approvalStatus": "blocked",
-        "approvedForMixAndMatch": false
+        "approvedForMixAndMatch": false,
+        "approvedForLockedOutfit": false
       },
       "fitGateStatus": "rejected-regenerate",
       "pixelFitGateStatus": "pass",
@@ -575,6 +616,9 @@
         "sourcePixelDeletionGateStatus": "missing",
         "status": "fail"
       },
+      "lockedOutfitSourceMatchedEvidence": {
+        "status": "not-required"
+      },
       "productionFiles": {
         "idle": "/live2d/study-companion/layers-production/bottom/navy-pleated-skirt/q-companion-idle.png",
         "correct": "/live2d/study-companion/layers-production/bottom/navy-pleated-skirt/q-companion-correct.png",
@@ -595,7 +639,8 @@
       "currentManifestState": {
         "sourceMode": "production-png",
         "approvalStatus": "blocked",
-        "approvedForMixAndMatch": false
+        "approvedForMixAndMatch": false,
+        "approvedForLockedOutfit": false
       },
       "fitGateStatus": "rejected-regenerate",
       "pixelFitGateStatus": "pass",
@@ -620,6 +665,9 @@
         "status": "missing",
         "productionCopyAllowed": false,
         "productionCopyApproved": false
+      },
+      "lockedOutfitSourceMatchedEvidence": {
+        "status": "not-required"
       },
       "productionFiles": {
         "idle": "/live2d/study-companion/layers-production/bottom/pink-skirt/q-companion-idle.png",
@@ -641,7 +689,8 @@
       "currentManifestState": {
         "sourceMode": "production-png",
         "approvalStatus": "blocked",
-        "approvedForMixAndMatch": false
+        "approvedForMixAndMatch": false,
+        "approvedForLockedOutfit": false
       },
       "fitGateStatus": "rejected-regenerate",
       "pixelFitGateStatus": "pass",
@@ -666,6 +715,9 @@
         "status": "missing",
         "productionCopyAllowed": false,
         "productionCopyApproved": false
+      },
+      "lockedOutfitSourceMatchedEvidence": {
+        "status": "not-required"
       },
       "productionFiles": {
         "idle": "/live2d/study-companion/layers-production/bottom/plaid-skirt/q-companion-idle.png",
@@ -688,7 +740,8 @@
       "currentManifestState": {
         "sourceMode": "production-png",
         "approvalStatus": "blocked",
-        "approvedForMixAndMatch": false
+        "approvedForMixAndMatch": false,
+        "approvedForLockedOutfit": false
       },
       "fitGateStatus": "missing",
       "pixelFitGateStatus": "missing",
@@ -714,6 +767,9 @@
         "productionCopyAllowed": false,
         "productionCopyApproved": false
       },
+      "lockedOutfitSourceMatchedEvidence": {
+        "status": "not-required"
+      },
       "productionFiles": {
         "idle": "/live2d/study-companion/layers-production/bottom/hoodie-plaid-skirt/q-companion-idle.png",
         "correct": "/live2d/study-companion/layers-production/bottom/hoodie-plaid-skirt/q-companion-correct.png",
@@ -734,7 +790,8 @@
       "currentManifestState": {
         "sourceMode": "production-png",
         "approvalStatus": "blocked",
-        "approvedForMixAndMatch": false
+        "approvedForMixAndMatch": false,
+        "approvedForLockedOutfit": false
       },
       "fitGateStatus": "rejected-regenerate",
       "pixelFitGateStatus": "pass",
@@ -760,6 +817,9 @@
         "productionCopyAllowed": false,
         "productionCopyApproved": false
       },
+      "lockedOutfitSourceMatchedEvidence": {
+        "status": "not-required"
+      },
       "productionFiles": {
         "idle": "/live2d/study-companion/layers-production/bottom/navy-dress/q-companion-idle.png",
         "correct": "/live2d/study-companion/layers-production/bottom/navy-dress/q-companion-correct.png",
@@ -781,7 +841,8 @@
       "currentManifestState": {
         "sourceMode": "production-png",
         "approvalStatus": "blocked",
-        "approvedForMixAndMatch": false
+        "approvedForMixAndMatch": false,
+        "approvedForLockedOutfit": false
       },
       "fitGateStatus": "rejected-regenerate",
       "pixelFitGateStatus": "pass",
@@ -815,6 +876,9 @@
         "sourcePixelDeletionGateStatus": "missing",
         "status": "ps-source-pixel-pass-candidate"
       },
+      "lockedOutfitSourceMatchedEvidence": {
+        "status": "not-required"
+      },
       "productionFiles": {
         "idle": "/live2d/study-companion/layers-production/bottom/rabbit-shorts/q-companion-idle.png",
         "correct": "/live2d/study-companion/layers-production/bottom/rabbit-shorts/q-companion-correct.png",
@@ -832,7 +896,8 @@
       "currentManifestState": {
         "sourceMode": "production-png",
         "approvalStatus": "approved",
-        "approvedForMixAndMatch": true
+        "approvedForMixAndMatch": true,
+        "approvedForLockedOutfit": false
       },
       "fitGateStatus": "pass",
       "pixelFitGateStatus": "pass",
@@ -866,6 +931,9 @@
         "sourcePixelDeletionGateStatus": "pass",
         "status": "pass"
       },
+      "lockedOutfitSourceMatchedEvidence": {
+        "status": "not-required"
+      },
       "productionFiles": {
         "idle": "/live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-idle.png",
         "correct": "/live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-correct.png",
@@ -883,7 +951,8 @@
       "currentManifestState": {
         "sourceMode": "production-png",
         "approvalStatus": "approved",
-        "approvedForMixAndMatch": true
+        "approvedForMixAndMatch": true,
+        "approvedForLockedOutfit": false
       },
       "fitGateStatus": "pass",
       "pixelFitGateStatus": "pass",
@@ -917,6 +986,9 @@
         "sourcePixelDeletionGateStatus": "pass",
         "status": "pass"
       },
+      "lockedOutfitSourceMatchedEvidence": {
+        "status": "not-required"
+      },
       "productionFiles": {
         "idle": "/live2d/study-companion/layers-production/bottom/retro-gym-shorts/q-companion-idle.png",
         "correct": "/live2d/study-companion/layers-production/bottom/retro-gym-shorts/q-companion-correct.png",
@@ -934,7 +1006,9 @@
       "currentManifestState": {
         "sourceMode": "production-png",
         "approvalStatus": "approved",
-        "approvedForMixAndMatch": true
+        "approvedForMixAndMatch": false,
+        "approvedForLockedOutfit": true,
+        "sourceMatchedSetId": "cat-chef-v011-fullsplit"
       },
       "fitGateStatus": "pass",
       "pixelFitGateStatus": "pass",
@@ -956,7 +1030,10 @@
         "failedPoseIds": []
       },
       "sourcePixelExtraction": {
-        "batchId": "bottom-chef-apron-skirt-v003",
+        "batchId": "cat-chef-v011-fullsplit:chef-apron-skirt",
+        "sourceMatchedSetId": "cat-chef-v011-fullsplit",
+        "sourcePixelFullsplitSummaryPath": "docs/superpowers/audits/source-pixel-extractions/cat-chef-v011-fullsplit/cat-chef-v011-fullsplit-summary.json",
+        "photoshopSourcePixelValidationStatus": "pass",
         "fitStatus": "pass",
         "productionCopyAllowed": true,
         "productionCopyApproved": true,
@@ -967,6 +1044,12 @@
         "sourcePixelAnchorCoverageGateStatus": "pass",
         "sourcePixelDeletionGateStatus": "pass",
         "status": "pass"
+      },
+      "lockedOutfitSourceMatchedEvidence": {
+        "status": "pass",
+        "sourceMatchedSetId": "cat-chef-v011-fullsplit",
+        "sourcePixelFullsplitSummaryPath": "docs/superpowers/audits/source-pixel-extractions/cat-chef-v011-fullsplit/cat-chef-v011-fullsplit-summary.json",
+        "photoshopSourcePixelValidationStatus": "pass"
       },
       "productionFiles": {
         "idle": "/live2d/study-companion/layers-production/bottom/chef-apron-skirt/q-companion-idle.png",
@@ -985,7 +1068,8 @@
       "currentManifestState": {
         "sourceMode": "production-png",
         "approvalStatus": "approved",
-        "approvedForMixAndMatch": true
+        "approvedForMixAndMatch": true,
+        "approvedForLockedOutfit": false
       },
       "fitGateStatus": "pass",
       "pixelFitGateStatus": "pass",
@@ -1023,6 +1107,9 @@
         "sourcePixelDeletionGateStatus": "pass",
         "status": "pass"
       },
+      "lockedOutfitSourceMatchedEvidence": {
+        "status": "not-required"
+      },
       "productionFiles": {
         "idle": "/live2d/study-companion/layers-production/bottom/frilled-skirt/q-companion-idle.png",
         "correct": "/live2d/study-companion/layers-production/bottom/frilled-skirt/q-companion-correct.png",
@@ -1043,7 +1130,8 @@
       "currentManifestState": {
         "sourceMode": "production-png",
         "approvalStatus": "blocked",
-        "approvedForMixAndMatch": false
+        "approvedForMixAndMatch": false,
+        "approvedForLockedOutfit": false
       },
       "fitGateStatus": "rejected-regenerate",
       "pixelFitGateStatus": "pass",
@@ -1069,6 +1157,9 @@
         "productionCopyAllowed": false,
         "productionCopyApproved": false
       },
+      "lockedOutfitSourceMatchedEvidence": {
+        "status": "not-required"
+      },
       "productionFiles": {
         "idle": "/live2d/study-companion/layers-production/legwear/white-loose-socks/q-companion-idle.png",
         "correct": "/live2d/study-companion/layers-production/legwear/white-loose-socks/q-companion-correct.png",
@@ -1089,7 +1180,8 @@
       "currentManifestState": {
         "sourceMode": "production-png",
         "approvalStatus": "blocked",
-        "approvedForMixAndMatch": false
+        "approvedForMixAndMatch": false,
+        "approvedForLockedOutfit": false
       },
       "fitGateStatus": "fail",
       "pixelFitGateStatus": "fail",
@@ -1123,6 +1215,9 @@
         "sourcePixelDeletionGateStatus": "pass",
         "status": "pass"
       },
+      "lockedOutfitSourceMatchedEvidence": {
+        "status": "not-required"
+      },
       "productionFiles": {
         "idle": "/live2d/study-companion/layers-production/legwear/dark-tights-white-socks/q-companion-idle.png",
         "correct": "/live2d/study-companion/layers-production/legwear/dark-tights-white-socks/q-companion-correct.png",
@@ -1144,7 +1239,8 @@
       "currentManifestState": {
         "sourceMode": "imagegen-layer",
         "approvalStatus": "draft",
-        "approvedForMixAndMatch": false
+        "approvedForMixAndMatch": false,
+        "approvedForLockedOutfit": false
       },
       "fitGateStatus": "rejected-regenerate",
       "pixelFitGateStatus": "pass",
@@ -1170,6 +1266,9 @@
         "productionCopyAllowed": false,
         "productionCopyApproved": false
       },
+      "lockedOutfitSourceMatchedEvidence": {
+        "status": "not-required"
+      },
       "productionFiles": {}
     },
     {
@@ -1182,7 +1281,8 @@
       "currentManifestState": {
         "sourceMode": "production-png",
         "approvalStatus": "approved",
-        "approvedForMixAndMatch": true
+        "approvedForMixAndMatch": true,
+        "approvedForLockedOutfit": false
       },
       "fitGateStatus": "pass",
       "pixelFitGateStatus": "pass",
@@ -1216,6 +1316,9 @@
         "sourcePixelDeletionGateStatus": "pass",
         "status": "pass"
       },
+      "lockedOutfitSourceMatchedEvidence": {
+        "status": "not-required"
+      },
       "productionFiles": {
         "idle": "/live2d/study-companion/layers-production/legwear/white-sport-socks/q-companion-idle.png",
         "correct": "/live2d/study-companion/layers-production/legwear/white-sport-socks/q-companion-correct.png",
@@ -1233,7 +1336,8 @@
       "currentManifestState": {
         "sourceMode": "production-png",
         "approvalStatus": "approved",
-        "approvedForMixAndMatch": true
+        "approvedForMixAndMatch": true,
+        "approvedForLockedOutfit": false
       },
       "fitGateStatus": "pass",
       "pixelFitGateStatus": "pass",
@@ -1267,6 +1371,9 @@
         "sourcePixelDeletionGateStatus": "pass",
         "status": "pass"
       },
+      "lockedOutfitSourceMatchedEvidence": {
+        "status": "not-required"
+      },
       "productionFiles": {
         "idle": "/live2d/study-companion/layers-production/legwear/navy-stripe-sport-socks/q-companion-idle.png",
         "correct": "/live2d/study-companion/layers-production/legwear/navy-stripe-sport-socks/q-companion-correct.png",
@@ -1277,23 +1384,21 @@
     {
       "itemId": "yellow-mismatched-socks",
       "slot": "legwear",
-      "status": "blocked",
-      "readyForProductionApproval": false,
-      "nextState": "rejected-regenerate",
-      "blockers": [
-        "visual-review-rejected-regenerate",
-        "production-png-missing:idle,correct,cheer,thinking",
-        "manifest-not-production-approved"
-      ],
+      "status": "ready",
+      "readyForProductionApproval": true,
+      "nextState": "production-approved",
+      "blockers": [],
       "currentManifestState": {
-        "sourceMode": "imagegen-layer",
-        "approvalStatus": "draft",
-        "approvedForMixAndMatch": false
+        "sourceMode": "production-png",
+        "approvalStatus": "approved",
+        "approvedForMixAndMatch": false,
+        "approvedForLockedOutfit": true,
+        "sourceMatchedSetId": "cat-chef-v011-fullsplit"
       },
-      "fitGateStatus": "rejected-regenerate",
+      "fitGateStatus": "pass",
       "pixelFitGateStatus": "pass",
-      "fitStatus": "rejected-regenerate",
-      "visualReviewStatus": "rejected-regenerate",
+      "fitStatus": "pass",
+      "visualReviewStatus": "pass",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
         "status": "ready",
@@ -1310,11 +1415,33 @@
         "failedPoseIds": []
       },
       "sourcePixelExtraction": {
-        "status": "missing",
-        "productionCopyAllowed": false,
-        "productionCopyApproved": false
+        "batchId": "cat-chef-v011-fullsplit:yellow-mismatched-socks",
+        "sourceMatchedSetId": "cat-chef-v011-fullsplit",
+        "sourcePixelFullsplitSummaryPath": "docs/superpowers/audits/source-pixel-extractions/cat-chef-v011-fullsplit/cat-chef-v011-fullsplit-summary.json",
+        "photoshopSourcePixelValidationStatus": "pass",
+        "fitStatus": "pass",
+        "productionCopyAllowed": true,
+        "productionCopyApproved": true,
+        "reviewDecisionStatus": "approved-for-production-copy",
+        "reviewProductionCopyAllowed": true,
+        "reviewStatus": "pass",
+        "semanticStatus": "pass",
+        "sourcePixelAnchorCoverageGateStatus": "pass",
+        "sourcePixelDeletionGateStatus": "pass",
+        "status": "pass"
       },
-      "productionFiles": {}
+      "lockedOutfitSourceMatchedEvidence": {
+        "status": "pass",
+        "sourceMatchedSetId": "cat-chef-v011-fullsplit",
+        "sourcePixelFullsplitSummaryPath": "docs/superpowers/audits/source-pixel-extractions/cat-chef-v011-fullsplit/cat-chef-v011-fullsplit-summary.json",
+        "photoshopSourcePixelValidationStatus": "pass"
+      },
+      "productionFiles": {
+        "idle": "/live2d/study-companion/layers-production/legwear/yellow-mismatched-socks/q-companion-idle.png",
+        "correct": "/live2d/study-companion/layers-production/legwear/yellow-mismatched-socks/q-companion-correct.png",
+        "cheer": "/live2d/study-companion/layers-production/legwear/yellow-mismatched-socks/q-companion-cheer.png",
+        "thinking": "/live2d/study-companion/layers-production/legwear/yellow-mismatched-socks/q-companion-thinking.png"
+      }
     },
     {
       "itemId": "red-socks",
@@ -1329,7 +1456,8 @@
       "currentManifestState": {
         "sourceMode": "production-png",
         "approvalStatus": "blocked",
-        "approvedForMixAndMatch": false
+        "approvedForMixAndMatch": false,
+        "approvedForLockedOutfit": false
       },
       "fitGateStatus": "rejected-regenerate",
       "pixelFitGateStatus": "pass",
@@ -1354,6 +1482,9 @@
         "status": "missing",
         "productionCopyAllowed": false,
         "productionCopyApproved": false
+      },
+      "lockedOutfitSourceMatchedEvidence": {
+        "status": "not-required"
       },
       "productionFiles": {
         "idle": "/live2d/study-companion/layers-production/legwear/red-socks/q-companion-idle.png",
@@ -1376,7 +1507,8 @@
       "currentManifestState": {
         "sourceMode": "production-png",
         "approvalStatus": "blocked",
-        "approvedForMixAndMatch": false
+        "approvedForMixAndMatch": false,
+        "approvedForLockedOutfit": false
       },
       "fitGateStatus": "rejected-regenerate",
       "pixelFitGateStatus": "pass",
@@ -1410,6 +1542,9 @@
         "sourcePixelDeletionGateStatus": "pass",
         "status": "rejected-regenerate"
       },
+      "lockedOutfitSourceMatchedEvidence": {
+        "status": "not-required"
+      },
       "productionFiles": {
         "idle": "/live2d/study-companion/layers-production/legwear/white-pantyhose/q-companion-idle.png",
         "correct": "/live2d/study-companion/layers-production/legwear/white-pantyhose/q-companion-correct.png",
@@ -1431,7 +1566,8 @@
       "currentManifestState": {
         "sourceMode": "production-png",
         "approvalStatus": "blocked",
-        "approvedForMixAndMatch": false
+        "approvedForMixAndMatch": false,
+        "approvedForLockedOutfit": false
       },
       "fitGateStatus": "rejected-regenerate",
       "pixelFitGateStatus": "pass",
@@ -1465,6 +1601,9 @@
         "sourcePixelDeletionGateStatus": "missing",
         "status": "rejected-regenerate"
       },
+      "lockedOutfitSourceMatchedEvidence": {
+        "status": "not-required"
+      },
       "productionFiles": {
         "idle": "/live2d/study-companion/layers-production/shoes/pink-sneakers/q-companion-idle.png",
         "correct": "/live2d/study-companion/layers-production/shoes/pink-sneakers/q-companion-correct.png",
@@ -1485,7 +1624,8 @@
       "currentManifestState": {
         "sourceMode": "production-png",
         "approvalStatus": "blocked",
-        "approvedForMixAndMatch": false
+        "approvedForMixAndMatch": false,
+        "approvedForLockedOutfit": false
       },
       "fitGateStatus": "rejected-regenerate",
       "pixelFitGateStatus": "pass",
@@ -1511,6 +1651,9 @@
         "productionCopyAllowed": false,
         "productionCopyApproved": false
       },
+      "lockedOutfitSourceMatchedEvidence": {
+        "status": "not-required"
+      },
       "productionFiles": {
         "idle": "/live2d/study-companion/layers-production/shoes/loafers/q-companion-idle.png",
         "correct": "/live2d/study-companion/layers-production/shoes/loafers/q-companion-correct.png",
@@ -1521,23 +1664,20 @@
     {
       "itemId": "pink-slippers",
       "slot": "shoes",
-      "status": "blocked",
-      "readyForProductionApproval": false,
-      "nextState": "rejected-regenerate",
-      "blockers": [
-        "visual-review-rejected-regenerate",
-        "manifest-not-production-approved",
-        "source-pixel-extraction-anchor-coverage-gate-missing:shoes-pink-slippers-v020"
-      ],
+      "status": "ready",
+      "readyForProductionApproval": true,
+      "nextState": "production-approved",
+      "blockers": [],
       "currentManifestState": {
         "sourceMode": "production-png",
-        "approvalStatus": "blocked",
-        "approvedForMixAndMatch": false
+        "approvalStatus": "approved",
+        "approvedForMixAndMatch": true,
+        "approvedForLockedOutfit": false
       },
-      "fitGateStatus": "rejected-regenerate",
+      "fitGateStatus": "pass",
       "pixelFitGateStatus": "pass",
-      "fitStatus": "rejected-regenerate",
-      "visualReviewStatus": "rejected-regenerate",
+      "fitStatus": "pass",
+      "visualReviewStatus": "pass",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
         "status": "ready",
@@ -1555,16 +1695,19 @@
       },
       "sourcePixelExtraction": {
         "batchId": "shoes-pink-slippers-v020",
-        "fitStatus": "missing",
-        "productionCopyAllowed": false,
-        "productionCopyApproved": false,
-        "reviewDecisionStatus": "missing",
-        "reviewProductionCopyAllowed": false,
-        "reviewStatus": "missing",
-        "semanticStatus": "missing",
-        "sourcePixelAnchorCoverageGateStatus": "missing",
-        "sourcePixelDeletionGateStatus": "missing",
-        "status": "ps-source-pixel-pass-candidate"
+        "fitStatus": "pass",
+        "productionCopyAllowed": true,
+        "productionCopyApproved": true,
+        "reviewDecisionStatus": "approved-for-production-copy",
+        "reviewProductionCopyAllowed": true,
+        "reviewStatus": "pass",
+        "semanticStatus": "pass",
+        "sourcePixelAnchorCoverageGateStatus": "pass",
+        "sourcePixelDeletionGateStatus": "pass",
+        "status": "pass"
+      },
+      "lockedOutfitSourceMatchedEvidence": {
+        "status": "not-required"
       },
       "productionFiles": {
         "idle": "/live2d/study-companion/layers-production/shoes/pink-slippers/q-companion-idle.png",
@@ -1583,7 +1726,8 @@
       "currentManifestState": {
         "sourceMode": "production-png",
         "approvalStatus": "approved",
-        "approvedForMixAndMatch": true
+        "approvedForMixAndMatch": true,
+        "approvedForLockedOutfit": false
       },
       "fitGateStatus": "pass",
       "pixelFitGateStatus": "pass",
@@ -1617,6 +1761,9 @@
         "sourcePixelDeletionGateStatus": "pass",
         "status": "pass"
       },
+      "lockedOutfitSourceMatchedEvidence": {
+        "status": "not-required"
+      },
       "productionFiles": {
         "idle": "/live2d/study-companion/layers-production/shoes/uwabaki/q-companion-idle.png",
         "correct": "/live2d/study-companion/layers-production/shoes/uwabaki/q-companion-correct.png",
@@ -1638,7 +1785,8 @@
       "currentManifestState": {
         "sourceMode": "production-png",
         "approvalStatus": "blocked",
-        "approvedForMixAndMatch": false
+        "approvedForMixAndMatch": false,
+        "approvedForLockedOutfit": false
       },
       "fitGateStatus": "missing",
       "pixelFitGateStatus": "missing",
@@ -1664,6 +1812,9 @@
         "productionCopyAllowed": false,
         "productionCopyApproved": false
       },
+      "lockedOutfitSourceMatchedEvidence": {
+        "status": "not-required"
+      },
       "productionFiles": {
         "idle": "/live2d/study-companion/layers-production/shoes/red-gym-shoes/q-companion-idle.png",
         "correct": "/live2d/study-companion/layers-production/shoes/red-gym-shoes/q-companion-correct.png",
@@ -1684,7 +1835,8 @@
       "currentManifestState": {
         "sourceMode": "production-png",
         "approvalStatus": "blocked",
-        "approvedForMixAndMatch": false
+        "approvedForMixAndMatch": false,
+        "approvedForLockedOutfit": false
       },
       "fitGateStatus": "rejected-regenerate",
       "pixelFitGateStatus": "pass",
@@ -1709,6 +1861,9 @@
         "status": "missing",
         "productionCopyAllowed": false,
         "productionCopyApproved": false
+      },
+      "lockedOutfitSourceMatchedEvidence": {
+        "status": "not-required"
       },
       "productionFiles": {
         "idle": "/live2d/study-companion/layers-production/shoes/brown-boots/q-companion-idle.png",
@@ -1720,22 +1875,21 @@
     {
       "itemId": "yellow-flats",
       "slot": "shoes",
-      "status": "blocked",
-      "readyForProductionApproval": false,
-      "nextState": "rejected-regenerate",
-      "blockers": [
-        "visual-review-rejected-regenerate",
-        "manifest-not-production-approved"
-      ],
+      "status": "ready",
+      "readyForProductionApproval": true,
+      "nextState": "production-approved",
+      "blockers": [],
       "currentManifestState": {
         "sourceMode": "production-png",
-        "approvalStatus": "blocked",
-        "approvedForMixAndMatch": false
+        "approvalStatus": "approved",
+        "approvedForMixAndMatch": false,
+        "approvedForLockedOutfit": true,
+        "sourceMatchedSetId": "cat-chef-v011-fullsplit"
       },
-      "fitGateStatus": "rejected-regenerate",
+      "fitGateStatus": "pass",
       "pixelFitGateStatus": "pass",
-      "fitStatus": "rejected-regenerate",
-      "visualReviewStatus": "rejected-regenerate",
+      "fitStatus": "pass",
+      "visualReviewStatus": "pass",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
         "status": "ready",
@@ -1752,9 +1906,26 @@
         "failedPoseIds": []
       },
       "sourcePixelExtraction": {
-        "status": "missing",
-        "productionCopyAllowed": false,
-        "productionCopyApproved": false
+        "batchId": "cat-chef-v011-fullsplit:yellow-flats",
+        "sourceMatchedSetId": "cat-chef-v011-fullsplit",
+        "sourcePixelFullsplitSummaryPath": "docs/superpowers/audits/source-pixel-extractions/cat-chef-v011-fullsplit/cat-chef-v011-fullsplit-summary.json",
+        "photoshopSourcePixelValidationStatus": "pass",
+        "fitStatus": "pass",
+        "productionCopyAllowed": true,
+        "productionCopyApproved": true,
+        "reviewDecisionStatus": "approved-for-production-copy",
+        "reviewProductionCopyAllowed": true,
+        "reviewStatus": "pass",
+        "semanticStatus": "pass",
+        "sourcePixelAnchorCoverageGateStatus": "pass",
+        "sourcePixelDeletionGateStatus": "pass",
+        "status": "pass"
+      },
+      "lockedOutfitSourceMatchedEvidence": {
+        "status": "pass",
+        "sourceMatchedSetId": "cat-chef-v011-fullsplit",
+        "sourcePixelFullsplitSummaryPath": "docs/superpowers/audits/source-pixel-extractions/cat-chef-v011-fullsplit/cat-chef-v011-fullsplit-summary.json",
+        "photoshopSourcePixelValidationStatus": "pass"
       },
       "productionFiles": {
         "idle": "/live2d/study-companion/layers-production/shoes/yellow-flats/q-companion-idle.png",
@@ -1777,7 +1948,8 @@
       "currentManifestState": {
         "sourceMode": "production-png",
         "approvalStatus": "blocked",
-        "approvedForMixAndMatch": false
+        "approvedForMixAndMatch": false,
+        "approvedForLockedOutfit": false
       },
       "fitGateStatus": "rejected-regenerate",
       "pixelFitGateStatus": "pass",
@@ -1811,6 +1983,9 @@
         "sourcePixelDeletionGateStatus": "missing",
         "status": "rejected-regenerate"
       },
+      "lockedOutfitSourceMatchedEvidence": {
+        "status": "not-required"
+      },
       "productionFiles": {
         "idle": "/live2d/study-companion/layers-production/shoes/black-mary-janes/q-companion-idle.png",
         "correct": "/live2d/study-companion/layers-production/shoes/black-mary-janes/q-companion-correct.png",
@@ -1831,7 +2006,8 @@
       "currentManifestState": {
         "sourceMode": "production-png",
         "approvalStatus": "blocked",
-        "approvedForMixAndMatch": false
+        "approvedForMixAndMatch": false,
+        "approvedForLockedOutfit": false
       },
       "fitGateStatus": "rejected-regenerate",
       "pixelFitGateStatus": "pass",
@@ -1857,6 +2033,9 @@
         "productionCopyAllowed": false,
         "productionCopyApproved": false
       },
+      "lockedOutfitSourceMatchedEvidence": {
+        "status": "not-required"
+      },
       "productionFiles": {
         "idle": "/live2d/study-companion/layers-production/necklace/black-choker/q-companion-idle.png",
         "correct": "/live2d/study-companion/layers-production/necklace/black-choker/q-companion-correct.png",
@@ -1878,7 +2057,8 @@
       "currentManifestState": {
         "sourceMode": "imagegen-layer",
         "approvalStatus": "draft",
-        "approvedForMixAndMatch": false
+        "approvedForMixAndMatch": false,
+        "approvedForLockedOutfit": false
       },
       "fitGateStatus": "pass",
       "pixelFitGateStatus": "pass",
@@ -1903,6 +2083,9 @@
         "status": "missing",
         "productionCopyAllowed": false,
         "productionCopyApproved": false
+      },
+      "lockedOutfitSourceMatchedEvidence": {
+        "status": "not-required"
       },
       "productionFiles": {}
     },
@@ -1920,7 +2103,8 @@
       "currentManifestState": {
         "sourceMode": "imagegen-layer",
         "approvalStatus": "draft",
-        "approvedForMixAndMatch": false
+        "approvedForMixAndMatch": false,
+        "approvedForLockedOutfit": false
       },
       "fitGateStatus": "pass",
       "pixelFitGateStatus": "pass",
@@ -1945,6 +2129,9 @@
         "status": "missing",
         "productionCopyAllowed": false,
         "productionCopyApproved": false
+      },
+      "lockedOutfitSourceMatchedEvidence": {
+        "status": "not-required"
       },
       "productionFiles": {}
     },
@@ -1962,7 +2149,8 @@
       "currentManifestState": {
         "sourceMode": "imagegen-layer",
         "approvalStatus": "draft",
-        "approvedForMixAndMatch": false
+        "approvedForMixAndMatch": false,
+        "approvedForLockedOutfit": false
       },
       "fitGateStatus": "pass",
       "pixelFitGateStatus": "pass",
@@ -1988,6 +2176,9 @@
         "productionCopyAllowed": false,
         "productionCopyApproved": false
       },
+      "lockedOutfitSourceMatchedEvidence": {
+        "status": "not-required"
+      },
       "productionFiles": {}
     },
     {
@@ -2000,7 +2191,8 @@
       "currentManifestState": {
         "sourceMode": "production-png",
         "approvalStatus": "approved",
-        "approvedForMixAndMatch": true
+        "approvedForMixAndMatch": true,
+        "approvedForLockedOutfit": false
       },
       "fitGateStatus": "pass",
       "pixelFitGateStatus": "pass",
@@ -2034,6 +2226,9 @@
         "sourcePixelDeletionGateStatus": "pass",
         "status": "pass"
       },
+      "lockedOutfitSourceMatchedEvidence": {
+        "status": "not-required"
+      },
       "productionFiles": {
         "idle": "/live2d/study-companion/layers-production/headwear/yellow-cloche/q-companion-idle.png",
         "correct": "/live2d/study-companion/layers-production/headwear/yellow-cloche/q-companion-correct.png",
@@ -2056,7 +2251,8 @@
       "currentManifestState": {
         "sourceMode": "imagegen-layer",
         "approvalStatus": "draft",
-        "approvedForMixAndMatch": false
+        "approvedForMixAndMatch": false,
+        "approvedForLockedOutfit": false
       },
       "fitGateStatus": "pass",
       "pixelFitGateStatus": "pass",
@@ -2090,6 +2286,9 @@
         "sourcePixelDeletionGateStatus": "missing",
         "status": "ps-source-pixel-pass-candidate"
       },
+      "lockedOutfitSourceMatchedEvidence": {
+        "status": "not-required"
+      },
       "productionFiles": {}
     },
     {
@@ -2102,7 +2301,9 @@
       "currentManifestState": {
         "sourceMode": "production-png",
         "approvalStatus": "approved",
-        "approvedForMixAndMatch": true
+        "approvedForMixAndMatch": false,
+        "approvedForLockedOutfit": true,
+        "sourceMatchedSetId": "cat-chef-v011-fullsplit"
       },
       "fitGateStatus": "pass",
       "pixelFitGateStatus": "pass",
@@ -2124,7 +2325,10 @@
         "failedPoseIds": []
       },
       "sourcePixelExtraction": {
-        "batchId": "headwear-chef-hat-v001",
+        "batchId": "cat-chef-v011-fullsplit:chef-hat",
+        "sourceMatchedSetId": "cat-chef-v011-fullsplit",
+        "sourcePixelFullsplitSummaryPath": "docs/superpowers/audits/source-pixel-extractions/cat-chef-v011-fullsplit/cat-chef-v011-fullsplit-summary.json",
+        "photoshopSourcePixelValidationStatus": "pass",
         "fitStatus": "pass",
         "productionCopyAllowed": true,
         "productionCopyApproved": true,
@@ -2135,6 +2339,12 @@
         "sourcePixelAnchorCoverageGateStatus": "pass",
         "sourcePixelDeletionGateStatus": "pass",
         "status": "pass"
+      },
+      "lockedOutfitSourceMatchedEvidence": {
+        "status": "pass",
+        "sourceMatchedSetId": "cat-chef-v011-fullsplit",
+        "sourcePixelFullsplitSummaryPath": "docs/superpowers/audits/source-pixel-extractions/cat-chef-v011-fullsplit/cat-chef-v011-fullsplit-summary.json",
+        "photoshopSourcePixelValidationStatus": "pass"
       },
       "productionFiles": {
         "idle": "/live2d/study-companion/layers-production/headwear/chef-hat/q-companion-idle.png",
@@ -2153,7 +2363,8 @@
       "currentManifestState": {
         "sourceMode": "production-png",
         "approvalStatus": "approved",
-        "approvedForMixAndMatch": true
+        "approvedForMixAndMatch": true,
+        "approvedForLockedOutfit": false
       },
       "fitGateStatus": "pass",
       "pixelFitGateStatus": "pass",
@@ -2187,6 +2398,9 @@
         "sourcePixelDeletionGateStatus": "pass",
         "status": "pass"
       },
+      "lockedOutfitSourceMatchedEvidence": {
+        "status": "not-required"
+      },
       "productionFiles": {
         "idle": "/live2d/study-companion/layers-production/headwear/frilled-headband/q-companion-idle.png",
         "correct": "/live2d/study-companion/layers-production/headwear/frilled-headband/q-companion-correct.png",
@@ -2202,13 +2416,13 @@
       "nextState": "rejected-regenerate",
       "blockers": [
         "visual-review-rejected-regenerate",
-        "base-neutrality-failed:idle,correct,cheer,thinking",
         "manifest-not-production-approved"
       ],
       "currentManifestState": {
         "sourceMode": "production-png",
         "approvalStatus": "blocked",
-        "approvedForMixAndMatch": false
+        "approvedForMixAndMatch": false,
+        "approvedForLockedOutfit": false
       },
       "fitGateStatus": "rejected-regenerate",
       "pixelFitGateStatus": "pass",
@@ -2225,14 +2439,9 @@
         "blockers": []
       },
       "baseNeutrality": {
-        "auditStatus": "fail",
-        "productionApprovalAllowed": false,
-        "failedPoseIds": [
-          "idle",
-          "correct",
-          "cheer",
-          "thinking"
-        ],
+        "auditStatus": "pass",
+        "productionApprovalAllowed": true,
+        "failedPoseIds": [],
         "auditItemId": "red-side-bow",
         "auditSlot": "hairAccessory",
         "auditItemIdMatches": true,
@@ -2250,6 +2459,9 @@
         "sourcePixelAnchorCoverageGateStatus": "pass",
         "sourcePixelDeletionGateStatus": "pass",
         "status": "pass"
+      },
+      "lockedOutfitSourceMatchedEvidence": {
+        "status": "not-required"
       },
       "productionFiles": {
         "idle": "/live2d/study-companion/layers-production/hairAccessory/red-side-bow/q-companion-idle.png",
@@ -2272,7 +2484,8 @@
       "currentManifestState": {
         "sourceMode": "imagegen-layer",
         "approvalStatus": "draft",
-        "approvedForMixAndMatch": false
+        "approvedForMixAndMatch": false,
+        "approvedForLockedOutfit": false
       },
       "fitGateStatus": "pass",
       "pixelFitGateStatus": "pass",
@@ -2297,6 +2510,9 @@
         "status": "missing",
         "productionCopyAllowed": false,
         "productionCopyApproved": false
+      },
+      "lockedOutfitSourceMatchedEvidence": {
+        "status": "not-required"
       },
       "productionFiles": {}
     },
@@ -2314,7 +2530,8 @@
       "currentManifestState": {
         "sourceMode": "imagegen-layer",
         "approvalStatus": "draft",
-        "approvedForMixAndMatch": false
+        "approvedForMixAndMatch": false,
+        "approvedForLockedOutfit": false
       },
       "fitGateStatus": "pass",
       "pixelFitGateStatus": "pass",
@@ -2340,6 +2557,9 @@
         "productionCopyAllowed": false,
         "productionCopyApproved": false
       },
+      "lockedOutfitSourceMatchedEvidence": {
+        "status": "not-required"
+      },
       "productionFiles": {}
     },
     {
@@ -2355,7 +2575,8 @@
       "currentManifestState": {
         "sourceMode": "production-png",
         "approvalStatus": "blocked",
-        "approvedForMixAndMatch": false
+        "approvedForMixAndMatch": false,
+        "approvedForLockedOutfit": false
       },
       "fitGateStatus": "rejected-regenerate",
       "pixelFitGateStatus": "pass",
@@ -2381,6 +2602,9 @@
         "productionCopyAllowed": false,
         "productionCopyApproved": false
       },
+      "lockedOutfitSourceMatchedEvidence": {
+        "status": "not-required"
+      },
       "productionFiles": {
         "idle": "/live2d/study-companion/layers-production/accessory/school-bag/q-companion-idle.png",
         "correct": "/live2d/study-companion/layers-production/accessory/school-bag/q-companion-correct.png",
@@ -2402,7 +2626,8 @@
       "currentManifestState": {
         "sourceMode": "production-png",
         "approvalStatus": "blocked",
-        "approvedForMixAndMatch": false
+        "approvedForMixAndMatch": false,
+        "approvedForLockedOutfit": false
       },
       "fitGateStatus": "missing",
       "pixelFitGateStatus": "missing",
@@ -2428,6 +2653,9 @@
         "productionCopyAllowed": false,
         "productionCopyApproved": false
       },
+      "lockedOutfitSourceMatchedEvidence": {
+        "status": "not-required"
+      },
       "productionFiles": {
         "idle": "/live2d/study-companion/layers-production/accessory/hoodie-school-bag/q-companion-idle.png",
         "correct": "/live2d/study-companion/layers-production/accessory/hoodie-school-bag/q-companion-correct.png",
@@ -2445,7 +2673,9 @@
       "currentManifestState": {
         "sourceMode": "production-png",
         "approvalStatus": "approved",
-        "approvedForMixAndMatch": true
+        "approvedForMixAndMatch": false,
+        "approvedForLockedOutfit": true,
+        "sourceMatchedSetId": "cat-chef-v011-fullsplit"
       },
       "fitGateStatus": "pass",
       "pixelFitGateStatus": "pass",
@@ -2467,7 +2697,10 @@
         "failedPoseIds": []
       },
       "sourcePixelExtraction": {
-        "batchId": "accessory-oven-mitt-v001",
+        "batchId": "cat-chef-v011-fullsplit:oven-mitt",
+        "sourceMatchedSetId": "cat-chef-v011-fullsplit",
+        "sourcePixelFullsplitSummaryPath": "docs/superpowers/audits/source-pixel-extractions/cat-chef-v011-fullsplit/cat-chef-v011-fullsplit-summary.json",
+        "photoshopSourcePixelValidationStatus": "pass",
         "fitStatus": "pass",
         "productionCopyAllowed": true,
         "productionCopyApproved": true,
@@ -2478,6 +2711,12 @@
         "sourcePixelAnchorCoverageGateStatus": "pass",
         "sourcePixelDeletionGateStatus": "pass",
         "status": "pass"
+      },
+      "lockedOutfitSourceMatchedEvidence": {
+        "status": "pass",
+        "sourceMatchedSetId": "cat-chef-v011-fullsplit",
+        "sourcePixelFullsplitSummaryPath": "docs/superpowers/audits/source-pixel-extractions/cat-chef-v011-fullsplit/cat-chef-v011-fullsplit-summary.json",
+        "photoshopSourcePixelValidationStatus": "pass"
       },
       "productionFiles": {
         "idle": "/live2d/study-companion/layers-production/accessory/oven-mitt/q-companion-idle.png",

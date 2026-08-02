@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-07-10T01:34:38.431Z",
+  "status": "fail",
+  "poseIds": [
+    "thinking"
+  ],
+  "failedPoseCount": 1,
+  "productionPromotionAllowed": false,
+  "manifestApprovalAllowed": false,
+  "canvasSize": 1024,
+  "baseImagePattern": "apps/web/public/live2d/study-companion/base/q-companion-base-{pose}.png",
+  "candidatePattern": "docs/superpowers/audits/base-neutrality-red-side-bow-imagegen-candidates/thinking-v001-crop-hole/q-companion-base-{pose}-v003.png",
+  "maskPattern": "docs/superpowers/audits/base-neutrality-red-side-bow-imagegen-candidates/thinking-v001-crop-hole/q-companion-base-{pose}-actual-diff-mask.png",
+  "poses": {
+    "thinking": {
+      "pose": "thinking",
+      "status": "fail",
+      "blockers": [
+        "masked-target-red-accessory-remnant",
+        "masked-non-hair-contamination"
+      ],
+      "baseImagePath": "apps/web/public/live2d/study-companion/base/q-companion-base-thinking.png",
+      "candidatePath": "docs/superpowers/audits/base-neutrality-red-side-bow-imagegen-candidates/thinking-v001-crop-hole/q-companion-base-thinking-v003.png",
+      "maskPath": "docs/superpowers/audits/base-neutrality-red-side-bow-imagegen-candidates/thinking-v001-crop-hole/q-companion-base-thinking-actual-diff-mask.png",
+      "width": 1024,
+      "height": 1024,
+      "hasAlpha": true,
+      "maskVisiblePixelCount": 6300,
+      "outsideMaskChangedPixelCount": 0,
+      "largestMaskedFlatRegionPixelCount": 591,
+      "largestMaskedFlatRegionRatio": 0.0938,
+      "maxMaskedFlatColorRunPx": 15,
+      "lowTextureMaskedPixelRatio": 0.2172,
+      "maskedTargetRedRemnantPixelCount": 139,
+      "maskedTargetRedRemnantRatio": 0.0221,
+      "maskedNonHairContaminationPixelCount": 765,
+      "maskedNonHairContaminationRatio": 0.1214,
+      "productionPromotionAllowed": false,
+      "manifestApprovalAllowed": false
+    }
+  }
+}

@@ -112,8 +112,7 @@
 - 发布页版本异常时，先看 `scripts/write-build-info.mjs` 生成的 `version.json`，再看 `apps/web/config/config.ts` 注入的 `XQQ_STUDY_*` define 常量，以及前端 `buildInfo` 回退逻辑。
 - 当前发布说明来源是 `docs/current-release-notes.md`；更新发布展示时保持页面、`/version.json` 和构建信息一致。
 - 首屏 boot loading 由 `scripts/inject-web-boot-loading.mjs` 注入到 `apps/web/dist/index.html`，应位于 `umi.js` 之前。
-- 用户要求“编译打包到 ssh47 上”时，默认交付 build、package、deploy、verify 全流程。
-- ssh47 线上布局：项目目录 `/opt/xqq-study`，systemd 服务 `xqq-study`，Nginx root `/opt/xqq-study/apps/web/dist`，`/api/` 反代 `127.0.0.1:3001`，`/question-images/` alias `/opt/xqq-study/images/`。
+- 当前生产环境部署在境外服务器；远程操作优先使用 `mcp__ssh`，先通过 `list_servers` 确认目标（当前连接名为 `overseas-server`），不使用历史本机 SSH 别名推断主机。
 - 远端验证关注 `nginx -t`、`systemctl is-active xqq-study`、`https://yvzhu.cn/dashboard?v=<version>`、HTML 中的 `umi` hash、静态 bundle、题图响应头和 `/api/config`。
 
 ## 资料与大文件

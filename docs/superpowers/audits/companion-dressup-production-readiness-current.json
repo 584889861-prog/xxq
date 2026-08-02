@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-09T07:26:11.148Z",
+  "generatedAt": "2026-07-10T01:37:51.135Z",
   "totalItemCount": 49,
   "cleanBaseReadiness": {
     "status": "ready",
@@ -2416,7 +2416,6 @@
       "nextState": "rejected-regenerate",
       "blockers": [
         "visual-review-rejected-regenerate",
-        "base-neutrality-failed:idle,correct,cheer,thinking",
         "manifest-not-production-approved"
       ],
       "currentManifestState": {
@@ -2440,14 +2439,9 @@
         "blockers": []
       },
       "baseNeutrality": {
-        "auditStatus": "fail",
-        "productionApprovalAllowed": false,
-        "failedPoseIds": [
-          "idle",
-          "correct",
-          "cheer",
-          "thinking"
-        ],
+        "auditStatus": "pass",
+        "productionApprovalAllowed": true,
+        "failedPoseIds": [],
         "auditItemId": "red-side-bow",
         "auditSlot": "hairAccessory",
         "auditItemIdMatches": true,
